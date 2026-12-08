@@ -341,8 +341,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     source: 'https://www.unilever.com/brands/',
     checkedAt: '2026-12-05',
     note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
-    tierSource: 'transcript',
-    prefixes: ['622104821']
+    tierSource: 'transcript'
   },
   {
     id: 'BX109-007',
@@ -1314,7 +1313,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-05',
     note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Tier moved to rafeeq-verified-family-policy 2026-12-06 (BX498): the row rests on a verified ownership chain to PepsiCo, and the chain is now recorded on the row as a relationship naming the source it was verified from and the day it was verified: PepsiCo\'s own 10-K, read 2026-12-05; the brand-to-parent link is the Egyptian operation the row already names, because no PepsiCo page names Chipsy. The earlier version of this line carried the date 2026-11-23, which came from a test\'s pinned expectation rather than from any check on that day; it is replaced with the dates the sources were actually read. Verdict unchanged (YES). The chain record lives once, in the corpus policy_relationships list (BX498, 2026-12-06); the generator writes it onto this row and into src/data/brandPolicyRelationships.js from that one place, so the same fact is not kept twice with two dates. The row keeps the family-policy tier, which is the verdict label it renders.',
     tierSource: 'transcript',
-    prefixes: ['622103100'],
     relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-23' }
   },
   {
@@ -9913,7 +9911,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-08',
     note: 'The row\'s owner line named Abu Auf (Egypt) alone. Abu Auf\'s own page shows it joined Agthia Group in 2022, so the parent is Agthia, and Agthia\'s filing is the nationality leg. This is why the row could not be closed on the Abu Auf page alone.',
     tierSource: 'transcript',
-    prefixes: ['622301143', '622300631', '622300169', '622300476']
+    prefixes: ['622301143', '622300631', '622300169'],
+    prefixBasis: { source: 'data-queue/2.10.51/prefix-candidates.tsv', counts: { '622300169': 3, '622300631': 6, '622301143': 11 } }
   },
   {
     id: 'BX283-002',
@@ -10113,7 +10112,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     source: 'https://english.mubasher.info/markets/EGX/stocks/JUFO/profile/',
     checkedAt: '2026-12-05',
     note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
-    tierSource: 'transcript'
+    tierSource: 'transcript',
+    prefixes: ['622201430', '622300035', '622201431'],
+    prefixBasis: { source: 'data-queue/2.10.51/prefix-candidates.tsv', counts: { '622201430': 16, '622201431': 3, '622300035': 3 } }
   },
   {
     id: 'BX289-003',
@@ -12074,7 +12075,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-05',
     note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
-    prefixes: ['622300136'],
     relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-23' }
   },
   {
@@ -15807,8 +15807,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     source: 'https://edita.com.eg/our-brands/molto/',
     checkedAt: '2026-12-05',
     note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged.',
-    tierSource: 'transcript',
-    prefixes: ['622301517']
+    tierSource: 'transcript'
   },
   {
     id: 'BX75-003',
@@ -15859,7 +15858,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-05',
     note: 'Source added: Domty\'s own investor page, which lists its EGX filings. Verdict, tier and owner unchanged; the Arla bid is still not a completed sale.',
     tierSource: 'transcript',
-    prefixes: ['622300075', '622301657']
+    prefixes: ['622300075', '622301657'],
+    prefixBasis: { source: 'data-queue/2.10.51/prefix-candidates.tsv', counts: { '622300075': 12, '622301657': 4 } }
   },
   {
     id: 'BX76-002',
@@ -15970,7 +15970,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-05',
     note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
-    prefixes: ['622103300', '622103317']
+    prefixes: ['622103300', '622103317'],
+    prefixBasis: { source: 'data-queue/2.10.51/prefix-candidates.tsv', counts: { '622103300': 4, '622103317': 3 } }
   },
   {
     id: 'BX78-003',

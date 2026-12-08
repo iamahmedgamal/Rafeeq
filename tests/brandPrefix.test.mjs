@@ -38,7 +38,44 @@ test('prefix shorter than 9 digits or longer than 12 is rejected', () => {
   assert.equal(cleanPrefixes(['6220001119999']), null)
   assert.deepEqual(cleanPrefixes(['622000111', '622000111']), ['622000111'])
   assert.equal(brandOverlayRow(row('Eps', 'not-boycotted-verified', ['6220'])), null)
-  assert.ok(brandOverlayRow(row('Eps', 'not-boycotted-verified', ['622000555'])))
+  // A valid prefix with no basis is not carried: every prefix is inferred from the product catalogue, so the
+  // row has to say what it was inferred from and how many products carry it.
+  assert.equal(brandOverlayRow(row('Eps', 'not-boycotted-verified', ['622000555'])).prefixes, undefined)
+  const withBasis = extra => ({ ...row('Eps', 'not-boycotted-verified', ['622000555']), ...extra })
+  assert.ok(brandOverlayRow(withBasis({ prefixBasis: { source: 'data-queue/2.10.51/prefix-candidates.tsv', counts: { '622000555': 3 } } })))
+  // An unsupported prefix drops the inference only: the row and its verdict still show, because the brand's
+  // judgement does not rest on the number.
+  const dropped = [
+    { source: 'data-queue/2.10.51/prefix-candidates.tsv', counts: { '622000555': 2 } }, // two products is a coin flip
+    { source: 'x', counts: { '622000999': 5 } }, // counts belong to another prefix
+    { counts: { '622000555': 5 } }, // no source
+    undefined // no basis at all
+  ]
+  for (const prefixBasis of dropped) {
+    const kept = brandOverlayRow(withBasis({ prefixBasis }))
+    assert.ok(kept, 'the row disappeared instead of losing its prefix')
+    assert.equal(kept.prefixes, undefined)
+    assert.equal(kept.prefixBasis, undefined)
+    assert.equal(kept.tier, 'not-boycotted-verified')
+  }
+})
+
+// Every prefix the app ships carries the basis it was inferred from, and that basis is at least three products.
+// The pinned counts are the guard: a thin number cannot come back with the next catalogue addition.
+const SHIPPED = { '622201430': 16, '622300035': 3, '622201431': 3, '622301143': 11, '622300631': 6, '622300169': 3, '622300075': 12, '622301657': 4, '622103300': 4, '622103317': 3 }
+test('every shipped prefix names its basis, and the basis is three products or more', () => {
+  const shipped = {}
+  for (const row of BOYCOTT_BRAND_REFERENCE) {
+    if (!row.prefixes || !row.prefixes.length) continue
+    assert.ok(row.prefixBasis && row.prefixBasis.source, row.brand + ': a prefix ships with no basis')
+    assert.ok(row.prefixBasis.source.includes('prefix-candidates'), row.brand + ': the basis does not name the catalogue file')
+    for (const prefix of row.prefixes) {
+      assert.ok(Number.isInteger(row.prefixBasis.counts[prefix]), row.brand + ' ' + prefix + ': no product count')
+      assert.ok(row.prefixBasis.counts[prefix] >= 3, row.brand + ' ' + prefix + ': fewer than three products behind it')
+      shipped[prefix] = row.prefixBasis.counts[prefix]
+    }
+  }
+  assert.deepEqual(shipped, SHIPPED, 'the shipped prefix set changed without a basis check')
 })
 test('a company whose rows disagree fails the conflict check', () => {
   const rows = [row('P1', 'not-boycotted-verified', ['622000666'], 'Parent'), row('P2', 'albadeel-boycott-list', [], 'Parent')]
@@ -46,7 +83,14 @@ test('a company whose rows disagree fails the conflict check', () => {
 })
 test('bundled reference and overlay with conflicts are checked', () => {
   assert.deepEqual(brandPrefixConflicts(BOYCOTT_BRAND_REFERENCE), [])
-  assert.equal(normalizeBrandOverlay({ schemaVersion: 1, rows: [row('Fine', 'albadeel-boycott-list', ['622000777']), row('Zed', 'albadeel-boycott-list', ['622000777'])] }), null)
+  const based = (brand, tier, prefixes) => ({ ...row(brand, tier, prefixes), prefixBasis: { source: 'data-queue/2.10.51/prefix-candidates.tsv', counts: Object.fromEntries(prefixes.map(p => [p, 3])) } })
+  assert.equal(normalizeBrandOverlay({ schemaVersion: 1, rows: [based('Fine', 'albadeel-boycott-list', ['622000777']), based('Zed', 'albadeel-boycott-list', ['622000777'])] }), null)
+  // Without a basis neither row carries the prefix, so the overlay loads and both verdicts stand: two brands
+  // disagreeing about a number is a reason to drop the number, not to lose the rows.
+  const bare = normalizeBrandOverlay({ schemaVersion: 1, rows: [row('Fine', 'albadeel-boycott-list', ['622000777']), row('Zed', 'albadeel-boycott-list', ['622000777'])] })
+  assert.ok(bare)
+  assert.equal(bare.rows.length, 2)
+  assert.ok(bare.rows.every(r => r.prefixes === undefined))
 })
 test('screen shows one message for an unknown barcode', () => {
   const s = readFileSync(new URL('../src/components/ProductsDirectory.jsx', import.meta.url), 'utf8')

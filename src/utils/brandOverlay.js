@@ -6,7 +6,7 @@ import { hasArabicIndicDigits } from './dataValidation.js'
 // bundled list, so new or corrected brands reach the app without a new APK. A row with the same brand
 // (by canonical key) REPLACES the bundled row. Nothing here can delete a bundled row.
 export const BRAND_OVERLAY_MAX_ROWS = 400
-const ROW_KEYS = ['brand', 'company', 'tier', 'source', 'checkedAt', 'note', 'prefixes']
+const ROW_KEYS = ['brand', 'company', 'tier', 'source', 'checkedAt', 'note', 'prefixes', 'prefixBasis']
 export const CLEAR_TIERS = ['egypt-local-verified', 'not-boycotted-verified']
 const text = (value, max) => typeof value === 'string' && value.trim() && value.trim().length <= max && !/[<>\u0000-\u001f]/.test(value) && !hasArabicIndicDigits(value) ? value.trim() : ''
 const day = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value + 'T00:00:00Z')) && new Date(value + 'T00:00:00Z').toISOString().slice(0, 10) === value
@@ -14,6 +14,8 @@ export const brandOverlayTiers = () => Object.keys(BOYCOTT_TIERS)
 
 // Curated GS1 company prefixes (9 to 12 digits) a brand row may list. Used only for the unknown-barcode brand fallback.
 export const BRAND_PREFIX_MIN = 9, BRAND_PREFIX_MAX = 12
+// The least evidence a prefix may rest on: three catalogue products carrying it.
+export const BRAND_PREFIX_MIN_PRODUCTS = 3
 export function cleanPrefixes(list) {
   if (!Array.isArray(list) || list.length > 8) return null
   const out = []
@@ -63,7 +65,21 @@ export function brandOverlayRow(input, today = new Date().toISOString().slice(0,
   if (input.prefixes !== undefined) {
     const prefixes = cleanPrefixes(input.prefixes)
     if (!prefixes) return null
-    if (prefixes.length) row.prefixes = prefixes
+    if (prefixes.length) {
+      // A prefix ships with how it was built: it is inferred from the product catalogue, and the row says which
+      // catalogue and how many products carry it. Without that basis the inference is dropped, but the row and
+      // its verdict stand - a thin or unexplained number must not take the brand's judgement down with it.
+      const basis = input.prefixBasis
+      const source = basis && text(basis.source, 300)
+      const counts = basis && basis.counts
+      const keys = counts && typeof counts === 'object' && !Array.isArray(counts) ? Object.keys(counts) : []
+      const supported = !!source && keys.length === prefixes.length && prefixes.every(p => keys.includes(p))
+        && prefixes.every(p => Number.isInteger(counts[p]) && counts[p] >= BRAND_PREFIX_MIN_PRODUCTS)
+      if (supported) {
+        row.prefixes = prefixes
+        row.prefixBasis = { source, counts: Object.fromEntries(prefixes.map(p => [p, counts[p]])) }
+      }
+    }
   }
   if (CLEAR_TIERS.includes(tier) && (row.note || '').length < 30) return null
   return row

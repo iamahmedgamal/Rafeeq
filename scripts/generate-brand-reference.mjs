@@ -192,6 +192,11 @@ for (const r of live) {
   // An owner ruling always rests on the owner's own words, whatever an older base row said.
   fields.push(['tierSource', q(r.tier === 'owner-ruling' ? 'transcript' : (r.tierSource || 'inferred-from-note'))])
   if (Array.isArray(r.prefixes) && r.prefixes.length) fields.push(['prefixes', '[' + r.prefixes.map(q).join(', ') + ']'])
+  // A prefix row says how it was built. The brand page is the source of the brand, never of the number.
+  if (r.prefixBasis && r.prefixBasis.counts && Object.keys(r.prefixBasis.counts).length) {
+    const counts = Object.entries(r.prefixBasis.counts).map(([k, v]) => `${q(k)}: ${Number(v)}`).join(', ')
+    fields.push(['prefixBasis', `{ source: ${q(r.prefixBasis.source || '')}, counts: { ${counts} } }`])
+  }
   for (const key of ['identityNoteAr', 'identityNoteEn']) if (r[key]) fields.push([key, q(r[key])])
   if (r.card_line) fields.push(['cardLine', q(r.card_line)])
   if (r.card_line_ar) fields.push(['cardLineAr', q(r.card_line_ar)])

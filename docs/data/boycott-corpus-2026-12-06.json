@@ -783,9 +783,6 @@
    ],
    "tierSource": "transcript",
    "display": "Sunsilk",
-   "prefixes": [
-    "622104821"
-   ],
    "rulingSource": "https://albadeel.org/%d8%b5%d8%a7%d9%86%d8%b3%d9%8a%d9%84%d9%83-sunsilk/",
    "rulingSourceKind": "page",
    "rulingScope": "parent-level",
@@ -4690,10 +4687,7 @@
    "checkedAt": "2026-12-05",
    "note": "Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Tier moved to rafeeq-verified-family-policy 2026-12-06 (BX498): the row rests on a verified ownership chain to PepsiCo, and the chain is now recorded on the row as a relationship naming the source it was verified from and the day it was verified: PepsiCo's own 10-K, read 2026-12-05; the brand-to-parent link is the Egyptian operation the row already names, because no PepsiCo page names Chipsy. The earlier version of this line carried the date 2026-11-23, which came from a test's pinned expectation rather than from any check on that day; it is replaced with the dates the sources were actually read. Verdict unchanged (YES). The chain record lives once, in the corpus policy_relationships list (BX498, 2026-12-06); the generator writes it onto this row and into src/data/brandPolicyRelationships.js from that one place, so the same fact is not kept twice with two dates. The row keeps the family-policy tier, which is the verdict label it renders.",
    "tierSource": "transcript",
-   "display": "Chipsy",
-   "prefixes": [
-    "622103100"
-   ]
+   "display": "Chipsy"
   },
   {
    "id": "BX144-001",
@@ -29970,11 +29964,18 @@
    "prefixes": [
     "622301143",
     "622300631",
-    "622300169",
-    "622300476"
+    "622300169"
    ],
    "ruling_quote": "\"Abu Auf became one of the largest specialty food retailers in Egypt\"; \"with over 300 stores across Egypt and UAE\"; \"Abu Auf opened logistic centers in Cairo and Alexandria\".",
-   "ruling_source_page": "Abu Auf, About page, read live"
+   "ruling_source_page": "Abu Auf, About page, read live",
+   "prefixBasis": {
+    "source": "data-queue/2.10.51/prefix-candidates.tsv",
+    "counts": {
+     "622301143": 11,
+     "622300631": 6,
+     "622300169": 3
+    }
+   }
   },
   {
    "id": "BX283-002",
@@ -30512,7 +30513,20 @@
    "checkedAt": "2026-12-05",
    "note": "Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.",
    "tierSource": "transcript",
-   "display": "Juhayna"
+   "display": "Juhayna",
+   "prefixes": [
+    "622201430",
+    "622300035",
+    "622201431"
+   ],
+   "prefixBasis": {
+    "source": "data-queue/2.10.51/prefix-candidates.tsv",
+    "counts": {
+     "622201430": 16,
+     "622300035": 3,
+     "622201431": 3
+    }
+   }
   },
   {
    "id": "BX289-003",
@@ -36549,9 +36563,6 @@
    "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.",
    "tierSource": "transcript",
    "display": "Pepsi",
-   "prefixes": [
-    "622300136"
-   ],
    "rulingSource": "https://albadeel.org/%d8%a8%d9%8a%d8%a8%d8%b3%d9%8a-pepsi/",
    "rulingSourceKind": "page",
    "rulingScope": "parent-level",
@@ -40949,10 +40960,7 @@
    "checkedAt": "2026-12-05",
    "note": "Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged.",
    "tierSource": "transcript",
-   "display": "Molto",
-   "prefixes": [
-    "622301517"
-   ]
+   "display": "Molto"
   },
   {
    "id": "BX75-003",
@@ -41079,7 +41087,14 @@
    "prefixes": [
     "622300075",
     "622301657"
-   ]
+   ],
+   "prefixBasis": {
+    "source": "data-queue/2.10.51/prefix-candidates.tsv",
+    "counts": {
+     "622300075": 12,
+     "622301657": 4
+    }
+   }
   },
   {
    "id": "BX76-001",
@@ -41491,7 +41506,14 @@
    "rulingScope": "parent-level",
    "rulingSourceFamily": "Kraft Heinz",
    "reasonCriterion": "US parent: the page states in its own words that the product belongs to Kraft Heinz, an American company, and names the American state support as the reason.",
-   "pageReason": "هاينز Heinz؟ لأنها من منتجات شركة كرافت هاينز الأمريكية ، وأمريكا هي الداعم الرئيسي للكيان المحتل. الدليل بدائل في مصر بدائل في الأردن بدائل في الكويت بدائل في السعودية بدائل في قطر بدائل في العراق بدائل في تونس بدائل في عُمان بدائل في الإمارات بدائل في تركيا "
+   "pageReason": "هاينز Heinz؟ لأنها من منتجات شركة كرافت هاينز الأمريكية ، وأمريكا هي الداعم الرئيسي للكيان المحتل. الدليل بدائل في مصر بدائل في الأردن بدائل في الكويت بدائل في السعودية بدائل في قطر بدائل في العراق بدائل في تونس بدائل في عُمان بدائل في الإمارات بدائل في تركيا ",
+   "prefixBasis": {
+    "source": "data-queue/2.10.51/prefix-candidates.tsv",
+    "counts": {
+     "622103300": 4,
+     "622103317": 3
+    }
+   }
   },
   {
    "id": "BX78-003",
