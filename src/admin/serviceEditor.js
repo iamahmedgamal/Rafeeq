@@ -72,7 +72,12 @@ export function serviceEditorProblem(row){
 export function serviceEditorBaseline(builtinRow,remoteData){
  if(!builtinRow)return null
  if(!remoteData||typeof remoteData!=='object'||Array.isArray(remoteData))return {...builtinRow}
- return mergeServiceCatalog([builtinRow],[remoteData])[0]||{...builtinRow}
+ // A record's id is the document's name in the collection, and the stored fields do not have to repeat it. The merge
+ // matches a stored row to its built-in row by id, so a document without one matched nothing and the editor was handed
+ // the built-in row alone: the record's own cloud rows vanished from the form, and the save that followed was refused
+ // for a fee nobody had touched. Naming the document here is what makes the editor edit the record on screen.
+ const remote=Object.hasOwn(remoteData,'id')?remoteData:{...remoteData,id:builtinRow.id}
+ return mergeServiceCatalog([builtinRow],[remote])[0]||{...builtinRow}
 }
 
 // A verdict row («مفيش تعريفة منشورة») is edited in its own three fields, not in the priced box, so the form loads it
