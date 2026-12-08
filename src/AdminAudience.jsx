@@ -81,7 +81,7 @@ export default function AdminAudience({ canReadTickets }){
     if(!reach){setSt(m.push?'مفيش سجل ربط إشعارات مربوط، فمفيش جهاز هيوصله Push. اختار «صامت في صندوق الوارد» أو مستلمين عندهم سجل إشعارات.':(mode==='all'?'مفيش سجلات جمهور محمّلة، فمش هنقدر نأكد إن فيه مستلم واحد. حمّل الجمهور الأول.':'مفيش مستلمين في المجموعة.'));return}
     const scheduledForMs=m.scheduledFor?Date.parse(m.scheduledFor):0
     if(m.scheduledFor&&(!Number.isFinite(scheduledForMs)||scheduledForMs<=Date.now()+30000)){setSt('اختار موعد في المستقبل.');return}
-    setSendError('');setConfirmation({ ...m, all:mode==='all', count:targets.length, loaded:users.length, pushCount, reach, uids:targets.map(row=>row.id), scheduledForMs,id:doc(collection(db,'messages')).id,accountUid:auth.currentUser?.uid,by:auth.currentUser?.email,count:targets.length,loaded:users.length })
+    setSendError('');setConfirmation({ ...m, all:mode==='all', pushCount, reach, uids:targets.map(row=>row.id), scheduledForMs,id:doc(collection(db,'messages')).id,accountUid:auth.currentUser?.uid,by:auth.currentUser?.email,count:targets.length,loaded:users.length })
   }
 
   const send=async plan=>{

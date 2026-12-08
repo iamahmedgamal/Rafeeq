@@ -296,6 +296,8 @@ function AdminSession({s}){
   const [socialPostTitle,setSocialPostTitle]=useState('تحديث جديد في تطبيق رفيق')
   const [socialPreview,setSocialPreview]=useState({url:'',error:''})
 
+  const [socialPostBody,setSocialPostBody]=useState('اعرف الأوراق والرسوم الرسمية، خطوط المترو والترددي، وتابع صحة أسرتك ومصحفك أوفلاين بعد أول تحميل في تطبيق واحد.')
+  const [socialPostTag,setSocialPostTag]=useState('رفيق · دليلك اليومي في مصر')
   // The card is drawn before anyone downloads it: the same generator that builds the file builds the preview,
   // so what the panel shows is what the button produces. Debounced, so typing does not redraw on every key.
   useEffect(()=>{
@@ -312,8 +314,6 @@ function AdminSession({s}){
     },400)
     return()=>{alive=false;clearTimeout(timer)}
   },[socialPostTag,socialPostTitle,socialPostBody])
-  const [socialPostBody,setSocialPostBody]=useState('اعرف الأوراق والرسوم الرسمية، خطوط المترو والترددي، وتابع صحة أسرتك ومصحفك أوفلاين بعد أول تحميل في تطبيق واحد.')
-  const [socialPostTag,setSocialPostTag]=useState('رفيق · دليلك اليومي في مصر')
 
   // Fields this build no longer reads. adsEnabled gated an ads feature that was never built, and tariffsUpdatedAt
   // described a tariff date the app never showed. Neither has a reader anywhere in the dashboard, the app or the
