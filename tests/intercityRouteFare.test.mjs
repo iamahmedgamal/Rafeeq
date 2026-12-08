@@ -24,7 +24,7 @@ test('moving the route keeps the fare text and drops the verification it carried
   assert.equal(after.fareSourceUrl,undefined,'the link answered for the old pair too')
   assert.deepEqual(after.contentEdit.farePairMoved,{from:'القاهرة',to:'الإسكندرية'},'the record keeps the pair the fare was read for')
   assert.equal(intercityFarePasses(after,{today}),true,'the row still reaches the app: it says its own fare is unverified')
-  assert.equal(after.scheduleVerifiedAt,row.scheduleVerifiedAt,'the timetable text did not move, so its stamp is not this rule\'s to drop')
+  assert.equal(after.scheduleVerifiedAt,undefined,'the timetable was read for the old pair too, so a route move un-verifies it as well (patch 4)')
 })
 
 test('a fare re-read in the same save keeps its own new date and link',()=>{
