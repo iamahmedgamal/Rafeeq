@@ -16,7 +16,7 @@
 // - The count is per segment, not per train: train 1902 on 2026-12-12 is AC 2 = 5 to LUXOR and
 //   AC 2 = 43 to ASWAN. The request must carry the exact from/to the person is asking about.
 
-import { enrStationId } from '../data/enrStations.js'
+import { ENR_STATIONS, enrStationId } from '../data/enrStations.js'
 import { dmyToIso, isoToDmy } from './dateFormat.js'
 
 const SEARCH_URL = 'https://obs.enr.gov.eg/api/v1/tickets/search'
@@ -33,6 +33,20 @@ const digits = value => {
   return /^\d+$/.test(text) ? Number(text) : value
 }
 const nonNegativeInteger = value => Number.isSafeInteger(value) && value >= 0
+
+// The flat station ids are 18-digit JSON numbers and can be rounded. Trust them only for a station
+// whose rounded double is unique in the official station list; otherwise require the nested string id
+// or the station name. In particular, LUXOR's rounded value is shared by IDFU and ISNA.
+const roundedStationId = value => /^\d+$/.test(String(value ?? '')) ? Number(String(value)) : null
+const stationDoubleIsUnique = id => {
+  const rounded = roundedStationId(id)
+  return rounded !== null && ENR_STATIONS.filter(station => roundedStationId(station.id) === rounded).length === 1
+}
+const answerStationMatches = (station, flatId, expectedId, expectedName) => {
+  if (station?.id != null) return String(station.id) === String(expectedId)
+  if (station?.name) return String(station.name).trim().toUpperCase() === String(expectedName ?? '').trim().toUpperCase()
+  return flatId != null && roundedStationId(flatId) === roundedStationId(expectedId) && stationDoubleIsUnique(expectedId)
+}
 
 // The official page for a route and date. It takes station NAMES; adding &trainNumber= breaks the page.
 export function enrRouteLink({ from, to, date }) {
@@ -72,13 +86,10 @@ export function parseEnrSeats(routes, trainNumber, expect = null) {
   if (String(step.train?.name ?? '').trim() !== String(trainNumber).trim()) return { state: 'error', reason: 'train mismatch' }
   // Guard: never print a number for a different journey than the one asked about.
   if (expect) {
-    // step.fromId is a JSON number, and these ids are longer than a JavaScript number can hold:
-    // 606534187276566625 arrives as 606534187276566700. The station object keeps the id as a string,
-    // so that is the copy to compare; reading the number first made every real check say «مش متأكد».
-    const fromId = step.from?.id ?? step.fromId
-    const toId = step.to?.id ?? step.toId
+    const fromMatches = answerStationMatches(step?.from, step?.fromId, expect.fromId, expect.fromEn)
+    const toMatches = answerStationMatches(step?.to, step?.toId, expect.toId, expect.toEn)
     const date = String(step.fromDate ?? '').slice(0, 10)
-    if (String(fromId) !== String(expect.fromId) || String(toId) !== String(expect.toId)) return { state: 'error', reason: 'segment mismatch' }
+    if (!fromMatches || !toMatches) return { state: 'error', reason: 'segment unverified' }
     if (expect.date && date !== expect.date) return { state: 'error', reason: 'date mismatch' }
   }
 
@@ -129,7 +140,7 @@ export async function fetchEnrSeats({ from, to, trainNumber, date }) {
   try {
     const response = await fetch(`${SEARCH_URL}?${query.toString()}`, { signal: controller.signal, headers: { Accept: 'application/json' } })
     if (!response.ok) return { state: 'error', reason: `HTTP ${response.status}`, readAt: new Date(), link }
-    const parsed = parseEnrSeats(await response.json(), trainNumber, { fromId: fromStation.id, toId: toStation.id, date })
+    const parsed = parseEnrSeats(await response.json(), trainNumber, { fromId: fromStation.id, toId: toStation.id, fromEn: fromStation.en, toEn: toStation.en, date })
     return { ...parsed, readAt: new Date(), link }
   } catch (error) {
     return { state: 'error', reason: String(error?.name || error), readAt: new Date(), link }

@@ -127,13 +127,22 @@ test('Arabic-Indic digits are read before matching, and counts and fares must be
   assert.equal(overflow.state, 'error', 'a sum that cannot be held exactly is refused')
 })
 
-test('the answer must be the journey we asked about, or it is not a count', () => {
-  const routes = [{ steps: [{ fromId: '1', toId: '2', fromDate: '2026-12-12T06:00:00.000+02:00', train: { name: '903', servicePoints: [
+test('the answer must be the journey we asked about, and the rounded fromId/toId cannot prove it alone', () => {
+  const cairo = '606534187276566625', alex = '606535384603557938', luxor = '606535391914229829'
+  const route = extra => [{ steps: [{ ...extra, fromDate: '2026-12-12T06:00:00.000+02:00', train: { name: '903', servicePoints: [
     { params: { seatCount: '4' }, coachClass: { id: '1', shortName: 'AC 1' } },
   ] } }] }]
-  assert.equal(parseEnrSeats(routes, '903', { fromId: '1', toId: '2', date: '2026-12-12' }).state, 'ok')
-  assert.equal(parseEnrSeats(routes, '903', { fromId: '1', toId: '9', date: '2026-12-12' }).state, 'error', 'another arrival station')
-  assert.equal(parseEnrSeats(routes, '903', { fromId: '1', toId: '2', date: '2026-12-13' }).state, 'error', 'another date')
+  const asked = { fromId: cairo, toId: alex, fromEn: 'CAIRO', toEn: 'ALEXANDRIA', date: '2026-12-12' }
+  // The live answer carries both: exact string ids inside from/to, and a rounded number in fromId/toId.
+  const live = route({ from: { id: cairo, name: 'CAIRO' }, to: { id: alex, name: 'ALEXANDRIA' }, fromId: JSON.parse(cairo), toId: JSON.parse(alex) })
+  assert.equal(JSON.parse(cairo), 606534187276566700, 'JSON really does round this id')
+  assert.equal(parseEnrSeats(live, '903', asked).state, 'ok', 'a correct answer is not sunk by the rounded number')
+  const other = route({ from: { id: cairo, name: 'CAIRO' }, to: { id: luxor, name: 'LUXOR' }, fromId: JSON.parse(cairo), toId: JSON.parse(luxor) })
+  assert.equal(parseEnrSeats(other, '903', asked).state, 'error', 'another arrival station')
+  assert.equal(parseEnrSeats(route({ from: { id: cairo, name: 'CAIRO' }, to: { id: alex, name: 'ALEXANDRIA' }, fromId: JSON.parse(cairo), toId: JSON.parse(alex) }), '903', { ...asked, date: '2026-12-13' }).state, 'error', 'another date')
+  // Numbers only: acceptable while the expected station still owns its double, refused once it does not.
+  assert.equal(parseEnrSeats(route({ fromId: JSON.parse(cairo), toId: JSON.parse(alex) }), '903', asked).state, 'ok')
+  assert.equal(parseEnrSeats(route({ fromId: JSON.parse(cairo), toId: JSON.parse(luxor) }), '903', { ...asked, toId: luxor, toEn: 'LUXOR' }).state, 'error', 'LUXOR shares its double with two other stations, so the number cannot prove it')
 })
 
 test('a question we should not ask is refused before it reaches the railway', async () => {
