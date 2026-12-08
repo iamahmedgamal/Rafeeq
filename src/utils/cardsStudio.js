@@ -5,7 +5,9 @@ import { normalizeDailyCards } from './dailyCards.js'
 export const CARD_PALETTES = Object.freeze({
   nile:{ label:'النيل', background:'#F0F8F4', accent:'#123F46' },
   sand:{ label:'البردي', background:'#FFF8E8', accent:'#78350F' },
-  sea:{ label:'البحر', background:'#EFF7FF', accent:'#0C4A6E' }
+  sea:{ label:'البحر', background:'#EFF7FF', accent:'#0C4A6E' },
+  // الخلفية الغامقة متاحة للكل مش لـ«برو»: بطاقة بيضاء في الوضع الغامق بتبقى فلاشة في العين.
+  night:{ label:'ليلي', background:'#0F172A', accent:'#E2E8F0', dark:true }
 })
 // Pro-only card looks: [start, end, ink, accent] replace the kind colours. The core look stays free.
 export const CARD_SKINS = Object.freeze({
@@ -13,7 +15,11 @@ export const CARD_SKINS = Object.freeze({
   emerald:{ label:'زمردي', colors:['#0B3B2E','#0F5A44','#E9FFF6','#6EE7B7'] },
   night:{ label:'ليلي', colors:['#0F172A','#1E293B','#F1F5F9','#93C5FD'] }
 })
-export const skinColors = (id, isPro) => (isPro && Object.hasOwn(CARD_SKINS, id) ? CARD_SKINS[id].colors : null)
+// شكل غامق مجاني للكل. بيشتغل زي أي شكل تاني في الرسم، والفارق الوحيد إنه مش محتاج اشتراك.
+export const CARD_FREE_SKINS = Object.freeze({
+  dark:{ label:'غامق', colors:['#0B1220','#16233A','#F1F5F9','#93C5FD'] }
+})
+export const skinColors = (id, isPro) => (Object.hasOwn(CARD_FREE_SKINS, id) ? CARD_FREE_SKINS[id].colors : isPro && Object.hasOwn(CARD_SKINS, id) ? CARD_SKINS[id].colors : null)
 export const CARD_KINDS = Object.freeze({
   devotional:['دعاء وذكر','Supplication'],
   information:['معلومات وخدمات','Information'],

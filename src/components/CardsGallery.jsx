@@ -1,14 +1,19 @@
 import { HEALTH_FEATURES } from '../utils/features.js'
 import { useEffect, useState } from 'react'
-import { CARD_FORMATS, CARD_SKINS, publicCardsStudio } from '../utils/cardsStudio'
+import { CARD_FORMATS, CARD_FREE_SKINS, CARD_SKINS, publicCardsStudio } from '../utils/cardsStudio'
 import DailyCardHome from './DailyCardHome'
-import { cairoDay, dailyCardHistory, dailyCardOn } from '../utils/dailyCards'
+import { cairoDay, dailyCardLibrary, dailyCardOn } from '../utils/dailyCards'
+import { dailyCardHistory, recordDailyCard } from '../utils/dailyCardLog'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent } from '../utils/appContent'
 import { uiTextMap } from '../utils/uiText'
 import { useSubscription } from '../utils/pro'
 import { requestOpenSubscription, openProLocked } from './ProUpsell'
 import { generateStudioCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
+
+// الوضع الغامق بيفتح على الشكل الغامق، عشان أول حاجة المستخدم يشوفها ما تبقاش بطاقة فاتحة في نص شاشة سودة.
+const darkSurface=()=>{try{return document.documentElement.classList.contains('dark')}catch{return false}}
+const firstSkin=()=>darkSurface()?'dark':''
 
 export function CardPreview({ template, format='square', lang='ar', skin='', isPro=false }) {
   const tx = uiTextMap(usePublishedConfig('appContent', normalizeAppContent))
@@ -41,16 +46,18 @@ export default function CardsGallery({ lang='ar', initialId='', title }) {
   const [selected,setSelected]=useState(initialId)
   const [format,setFormat]=useState('portrait')
   const {isPro}=useSubscription()
-  const [skin,setSkin]=useState('')
+  const [skin,setSkin]=useState(firstSkin)
   const [busy,setBusy]=useState(false)
   const [message,setMessage]=useState('')
   const [skinNote,setSkinNote]=useState('')
-  const templates=config?.templates?.filter(row=>row.published)||[]
+  const templates=dailyCardLibrary(config)
   const today=cairoDay()
   const todayCard=dailyCardOn(config,today)
+  // كل يوم البطاقة بتظهر فيه بيتكتب لها صف في السجل، والسجل ده هو اللي بيبني «بطاقات الأيام اللي فاتت».
+  useEffect(()=>{if(todayCard)recordDailyCard(today,todayCard)},[today,todayCard?.id])
   const current=templates.find(row=>row.id===selected)||(!selected?(todayCard||templates[0]):null)
   const isToday=!!current&&!!todayCard&&current.id===todayCard.id
-  const archive=dailyCardHistory(config,today).slice(1,8)
+  const archive=dailyCardHistory(today,{days:7})
   const unavailable=status==='denied'||status==='offline'||status==='invalid'
   const share=async()=>{
     if(busy||!current)return
@@ -71,6 +78,7 @@ export default function CardsGallery({ lang='ar', initialId='', title }) {
       <div key={current.id} className="rf-page-enter"><CardPreview template={current} format={format} lang={lang} skin={skin} isPro={isPro}/></div>
       <div role="group" aria-label={en?'Card style':tx('cards-style-label')} className="flex flex-wrap items-center gap-1.5">
         <button type="button" aria-pressed={!skin} onClick={()=>setSkin('')} className={'rounded-full border px-3 py-1 text-xs font-bold '+(!skin?'border-brand bg-brand text-white':'border-line')}>{en?'Classic':tx('cards-classic')}</button>
+        {Object.entries(CARD_FREE_SKINS).map(([id,s])=><button key={id} type="button" aria-pressed={skin===id} onClick={()=>{setSkinNote('');setSkin(skin===id?'':id)}} className={'rounded-full border px-3 py-1 text-xs font-bold '+(skin===id?'border-brand bg-brand text-white':'border-line')}>{s.label}</button>)}
         {Object.entries(CARD_SKINS).map(([id,s])=><button key={id} type="button" aria-pressed={skin===id&&isPro} aria-disabled={!isPro} onClick={()=>{if(isPro){setSkinNote('');setSkin(id)}else{setSkinNote(en?(HEALTH_FEATURES?'This style is for Rafeeq Pro subscribers.':'This style is for subscribers.'):(HEALTH_FEATURES?'الشكل ده لمشتركي رفيق برو.':'الشكل ده للمشتركين.'));openProLocked(tx('cards-style-label'))}}} className={'rounded-full border px-3 py-1 text-xs font-bold '+(skin===id&&isPro?'border-brand bg-brand text-white':'border-line')+(!isPro?' opacity-60':'')}>{s.label}</button>)}
       </div>
       {skinNote&&!isPro&&<div className="flex flex-wrap items-center gap-2">

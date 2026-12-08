@@ -99,14 +99,17 @@ test('the original starter profile images meet the same validation as uploads',(
   assert.ok(profileAssets({schemaVersion:1,assets:[{...row,kind:'background',motion:'',image:data('mint-horizon.jpg','image/jpeg')}]}))
 })
 
-test('daily cards rotate by Cairo date, honor a time-bounded pin and omit drafts',()=>{
+test('daily cards change by Cairo date, honor a time-bounded pin and omit drafts',()=>{
   const draft={...STARTER_CARDS[0],id:'draft',published:false}
   const templates=[...STARTER_CARDS,draft]
   const today=cairoDay(Date.parse('2026-11-20T22:15:00Z'))
   assert.equal(today,'2026-11-21')
   const config={templates}
-  const history=dailyCardHistory(config,today,6)
-  assert.equal(new Set(history.map(row=>row.card.id)).size,6)
+  const yesterday=new Date(Date.parse(today+'T00:00:00Z')-86400000).toISOString().slice(0,10)
+  assert.notEqual(dailyCardOn(config,today).id,dailyCardOn(config,yesterday).id)
+  // الأيام اللي فاتت بتيجي من السجل اللي بيتكتب فعلًا، مش حساب رجعي من الإعدادات الحالية.
+  const storage={getItem:()=>null,setItem:()=>{}}
+  assert.deepEqual(dailyCardHistory(today,{storage}),[])
   const daily={pin:'check-the-source',from:'2026-11-20',through:'2026-11-22',hour:12,interval:1,notices:true}
   assert.equal(dailyCardOn({templates,daily},today).id,'check-the-source')
   assert.equal(normalizeDailyCards({...daily,pin:'draft'},templates),null)

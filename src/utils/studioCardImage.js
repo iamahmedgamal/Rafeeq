@@ -68,14 +68,22 @@ export async function generateStudioCardPng(template, format='square', { skin=''
   canvas.height=h
   const ctx=canvas.getContext('2d')
   const [start,end,ink,accent]=skinColors(skin,isPro)||kindColors[kind]
+  // الباليتة الغامقة (ليلي) بتتطبّق على السطح والنص مع بعض، عشان البطاقة ما تطلعش خلفية غامقة
+  // بحروف غامقة. الشكل المدفوع بيغلبها زي ما بيغلب ألوان التصنيف.
+  const palette=CARD_PALETTES[template.palette]
+  const darkPalette=!skinColors(skin,isPro)&&!!palette?.dark
+  const surfaceStart=darkPalette?palette.background:start
+  const surfaceEnd=darkPalette?palette.background:end
+  const surfaceInk=darkPalette?palette.accent:ink
+  const surfaceAccent=darkPalette?palette.accent:accent
   const devotional=kind==='devotional'
   const gradient=ctx.createLinearGradient(0,0,w,h)
-  gradient.addColorStop(0,kind==='information'&&!skinColors(skin,isPro)?(CARD_PALETTES[template.palette]?.background||start):start)
-  gradient.addColorStop(1,end)
+  gradient.addColorStop(0,kind==='information'&&!skinColors(skin,isPro)&&!darkPalette?(palette?.background||start):surfaceStart)
+  gradient.addColorStop(1,surfaceEnd)
   ctx.fillStyle=gradient
   ctx.fillRect(0,0,w,h)
 
-  ctx.strokeStyle=accent
+  ctx.strokeStyle=surfaceAccent
   ctx.lineWidth=2
   ctx.globalAlpha=.32
   if(devotional){
@@ -93,7 +101,7 @@ export async function generateStudioCardPng(template, format='square', { skin=''
       }
     }
   }else{
-    ctx.fillStyle=accent
+    ctx.fillStyle=surfaceAccent
     if(kind==='information')ctx.fillRect(w-60,64,10,h-164)
     if(kind==='family')ctx.strokeRect(42,42,w-84,h-84)
     if(kind==='product')ctx.strokeRect(60,60,w-120,h-180)
@@ -120,19 +128,19 @@ export async function generateStudioCardPng(template, format='square', { skin=''
   const body=block(ctx,copy.body,textWidth,available-(heading?.height||0)-gap,devotional?86:44,devotional?700:500)
   const height=(heading?.height||0)+gap+body.height
   const top=88+Math.max(0,(available-height)/2)
-  ctx.fillStyle=ink
+  ctx.fillStyle=surfaceInk
   if(heading)drawBlock(ctx,heading,x,top,textWidth)
   drawBlock(ctx,body,x,top+(heading?.height||0)+gap,textWidth)
 
   const host=!devotional&&template.source?new URL(template.source).hostname:''
   const source=template.attribution||(host===SITE_HOST?'':host)
   if(source){
-    ctx.fillStyle=ink
+    ctx.fillStyle=surfaceInk
     ctx.direction=textDirection(source)
     ctx.font=`500 22px ${font}`
     ctx.fillText(toLatinDigits(source),x,devotional?Math.min(h-134,top+height+33):h-134,textWidth)
   }
-  ctx.strokeStyle=accent
+  ctx.strokeStyle=surfaceAccent
   ctx.globalAlpha=.48
   ctx.beginPath()
   ctx.moveTo(margin,h-105)

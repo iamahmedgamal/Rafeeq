@@ -1,9 +1,11 @@
+import { DAILY_CARD_DECK } from '../data/dailyCardDeck.js'
+export { readDailyCardLog, recordDailyCard, dailyCardHistory, DAILY_CARD_LOG_KEY, DAILY_CARD_LOG_LIMIT } from './dailyCardLog.js'
+
 const dayMs=86400000
 const cairoDate=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'})
 const cairoOffset=new Intl.DateTimeFormat('en',{timeZone:'Africa/Cairo',timeZoneName:'longOffset'})
 const dayString=day=>new Date(day*dayMs).toISOString().slice(0,10)
 const ordinal=date=>Math.floor(Date.parse(date+'T00:00:00Z')/dayMs)
-const hash=id=>[...id].reduce((value,c)=>(Math.imul(value,31)+c.charCodeAt(0))>>>0,5381)
 
 export function cairoDay(now=Date.now()) {
   const fields=Object.fromEntries(cairoDate.formatToParts(now).map(part=>[part.type,part.value]))
@@ -18,24 +20,26 @@ export function normalizeDailyCards(raw, templates) {
   return {pin,from:pin?from:'',through:pin?through:'',hour,interval,notices}
 }
 
-export function dailyCardOn(config,day) {
-  const rows=(config?.templates||[]).filter(row=>row.published)
-    .sort((a,b)=>hash(a.id)-hash(b.id)||a.id.localeCompare(b.id))
+// البطاقة اليومية بتيجي من ديك محمّل مع التطبيق، وكل بطاقة فيه ليها مصدر منشور. الاختيار بيمشي على
+// التقويم بترتيب ثابت: النهاردة غير إمبارح دايمًا، ومفيش يوم بيرجع بطاقة الأسبوع اللي فات، والبطاقة
+// بترجع تاني بعد ما الدورة (طول الديك) تخلص. اللوحة تقدر تثبّت بطاقة لفترة بحد أقصى ٣٠ يوم.
+export function dailyCardOn(config, day) {
   const index=ordinal(day)
-  if(!rows.length||!Number.isFinite(index))return null
-  const pin=config.daily
+  if(!Number.isFinite(index))return null
+  const pin=config?.daily
   if(pin?.pin&&day>=pin.from&&day<=pin.through){
-    const match=rows.find(row=>row.id===pin.pin)
+    const match=(config?.templates||[]).find(row=>row.id===pin.pin&&row.published)
     if(match)return match
   }
-  const rotated=dayIndex=>rows[((dayIndex%rows.length)+rows.length)%rows.length]
-  const after=pin?.pin&&day>pin.through&&rotated(ordinal(pin.through)+1)?.id===pin.pin
-  return rotated(index+(after?1:0))
+  if(!DAILY_CARD_DECK.length)return null
+  return DAILY_CARD_DECK[((index%DAILY_CARD_DECK.length)+DAILY_CARD_DECK.length)%DAILY_CARD_DECK.length]
 }
 
-export function dailyCardHistory(config,today,days=14) {
-  return Array.from({length:days},(_,i)=>dayString(ordinal(today)-i))
-    .map(day=>({day,card:dailyCardOn(config,day)})).filter(row=>row.card)
+// كل اللي المستخدم يقدر يفتحه: الديك المحمّل الأول، وبعده البطاقات اللي متشيرة من لوحة التحكم.
+export function dailyCardLibrary(config) {
+  const published=(config?.templates||[]).filter(row=>row.published)
+  const ids=new Set(DAILY_CARD_DECK.map(row=>row.id))
+  return [...DAILY_CARD_DECK,...published.filter(row=>!ids.has(row.id))]
 }
 
 export function dailyCardReminders(config,now,isQuiet=()=>false) {

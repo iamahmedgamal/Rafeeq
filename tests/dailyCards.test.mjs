@@ -1,0 +1,128 @@
+// البطاقة اليومية: كل يوم بطاقة مختلفة من ديك محمّل مع التطبيق، وكل بطاقة ليها مصدر منشور،
+// والسجل بيقرا أيام حقيقية بس. الملف ده بيقفل التلاتة: الاختيار اليومي، المصدر، والسجل.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { DAILY_CARD_DECK } from '../src/data/dailyCardDeck.js'
+import { cairoDay, dailyCardLibrary, dailyCardOn, dailyCardReminders, normalizeDailyCards } from '../src/utils/dailyCards.js'
+import { dailyCardHistory, readDailyCardLog, recordDailyCard } from '../src/utils/dailyCardLog.js'
+import { CARD_PALETTES, STARTER_CARDS, cardsStudio } from '../src/utils/cardsStudio.js'
+import fs from 'node:fs'
+
+const memory = () => {
+  const map = new Map()
+  return { getItem: k => (map.has(k) ? map.get(k) : null), setItem: (k, v) => map.set(k, String(v)) }
+}
+const shift = (day, by) => new Date(Date.parse(day + 'T00:00:00Z') + by * 86400000).toISOString().slice(0, 10)
+
+test('the bundled deck covers weeks and mixes Rafeeq data with a smaller share of Quran', () => {
+  assert.ok(DAILY_CARD_DECK.length >= 50, 'the deck needs to cover weeks, not a week')
+  const ids = new Set()
+  for (let i = 0; i < DAILY_CARD_DECK.length; i += 1) ids.add(dailyCardOn(null, shift('2026-12-01', i)).id)
+  assert.equal(ids.size, DAILY_CARD_DECK.length, 'every card in the deck lands on its own day before any repeat')
+  const quran = DAILY_CARD_DECK.filter(card => /^https:\/\/quran\.com\//.test(card.source)).length
+  const share = quran / DAILY_CARD_DECK.length
+  assert.ok(share >= 0.15 && share <= 0.3, `the deck is ${Math.round(share * 100)}% Quran; it is the app's card, not a Quran reader`)
+  assert.ok(DAILY_CARD_DECK.length - quran >= 30, 'most cards come from the app data itself')
+})
+
+test('every deck card names a published page and the date it was read, and no card carries a bare figure', () => {
+  const ids = new Set()
+  for (const card of DAILY_CARD_DECK) {
+    assert.match(card.id, /^[a-z0-9-]{1,60}$/, `${card.id} is not a safe id`)
+    assert.ok(!ids.has(card.id), `${card.id} is repeated in the deck`)
+    ids.add(card.id)
+    assert.ok(card.title.trim().length > 1 && card.body.trim().length > 1, `${card.id} is missing its text`)
+    assert.ok(card.attribution.trim().length > 1, `${card.id} is missing its attribution`)
+    assert.match(card.source, /^https:\/\/[^\s]+$/, `${card.id} has no published page`)
+    assert.match(card.verifiedOn, /^\d{4}-\d{2}-\d{2}$/, `${card.id} does not say when the page was read`)
+    assert.ok(Object.hasOwn(CARD_PALETTES, card.palette), `${card.id} uses an unknown palette`)
+    if (/^https:\/\/quran\.com\//.test(card.source)) {
+      const [, surah, ayah] = card.id.match(/^quran-(\d{1,3})-(\d{1,3})$/) || []
+      assert.equal(card.source, `https://quran.com/${surah}/${ayah}`, `${card.id} links to another verse`)
+      assert.doesNotMatch(card.body, /[0-9\u0660-\u0669]/, `${card.id} carries a figure with no source beside it`)
+    } else {
+      // A fee or a paper from the app data: the card itself has to show the page and the date it was read.
+      assert.ok(card.attribution.includes(`قراءة ${card.verifiedOn}`), `${card.id} does not carry its read date`)
+      assert.doesNotMatch(card.body, /[\u0660-\u0669]/, `${card.id} writes its figure in Arabic-Indic digits`)
+    }
+  }
+})
+
+test('the card changes every day, stays the same all day, and does not depend on the published settings', () => {
+  const day = '2026-12-08'
+  const empty = { templates: [] }
+  assert.equal(dailyCardOn(empty, day).id, dailyCardOn(null, day).id, 'the day decides the card, not the settings')
+  assert.equal(dailyCardOn(empty, day).id, dailyCardOn(empty, day).id)
+  assert.notEqual(dailyCardOn(empty, day).id, dailyCardOn(empty, shift(day, -1)).id, 'today is not yesterday')
+  assert.notEqual(dailyCardOn(empty, day).id, dailyCardOn(empty, shift(day, 1)).id, 'today is not tomorrow')
+  assert.equal(dailyCardOn(empty, 'not-a-day'), null)
+})
+
+test('a published pin still wins inside its own window, and a draft cannot be pinned', () => {
+  const templates = [...STARTER_CARDS, { ...STARTER_CARDS[0], id: 'draft', published: false }]
+  const daily = { pin: 'check-the-source', from: '2026-12-06', through: '2026-12-09', hour: 12, interval: 1, notices: true }
+  assert.equal(dailyCardOn({ templates, daily }, '2026-12-08').id, 'check-the-source')
+  assert.notEqual(dailyCardOn({ templates, daily }, '2026-12-10').id, 'check-the-source', 'the pin ends with its window')
+  assert.equal(normalizeDailyCards({ ...daily, pin: 'draft' }, templates), null)
+})
+
+test('the gallery library is the deck plus published cards, and never a draft', () => {
+  const templates = [...STARTER_CARDS, { ...STARTER_CARDS[1], id: 'hidden', published: false }]
+  const library = dailyCardLibrary({ templates })
+  assert.equal(library.length, DAILY_CARD_DECK.length + STARTER_CARDS.length)
+  assert.ok(library.some(row => row.id === DAILY_CARD_DECK[0].id))
+  assert.ok(!library.some(row => row.id === 'hidden'))
+  assert.equal(new Set(library.map(row => row.id)).size, library.length, 'no card is listed twice')
+})
+
+test('the history is only the days that were actually served, newest first, never a computed past', () => {
+  const storage = memory()
+  assert.deepEqual(dailyCardHistory('2026-12-08', { storage }), [], 'a fresh install has no past cards to show')
+
+  const card = DAILY_CARD_DECK[3]
+  recordDailyCard('2026-12-05', card, { storage, now: Date.parse('2026-12-05T09:00:00Z') })
+  recordDailyCard('2026-12-07', card, { storage, now: Date.parse('2026-12-07T09:00:00Z') })
+  recordDailyCard('2026-12-08', card, { storage, now: Date.parse('2026-12-08T09:00:00Z') })
+
+  const history = dailyCardHistory('2026-12-08', { storage })
+  assert.deepEqual(history.map(row => row.day), ['2026-12-07', '2026-12-05'], 'today is not in the past list, and no day is invented')
+  assert.equal(history[0].card.title, card.title, 'the row keeps the card that was actually shown')
+  assert.deepEqual(dailyCardHistory('2026-12-06', { storage }).map(row => row.day), ['2026-12-05'])
+})
+
+test('a day is written once, a future day is refused, and a broken log reads as empty', () => {
+  const storage = memory()
+  const first = DAILY_CARD_DECK[0]
+  const other = DAILY_CARD_DECK[1]
+  const now = Date.parse('2026-12-08T09:00:00Z')
+  recordDailyCard('2026-12-08', first, { storage, now })
+  recordDailyCard('2026-12-08', other, { storage, now })
+  assert.equal(readDailyCardLog(storage).length, 1)
+  assert.equal(readDailyCardLog(storage)[0].card.id, first.id, 'the card the user first saw is the one recorded')
+
+  recordDailyCard('2026-12-20', other, { storage, now })
+  assert.ok(!readDailyCardLog(storage).some(row => row.day === '2026-12-20'), 'a day that has not happened is not logged')
+
+  storage.setItem('rfq_daily_card_log', '{not json')
+  assert.deepEqual(readDailyCardLog(storage), [])
+})
+
+test('the daily reminder routes to the same card the screen shows', () => {
+  const config = { templates: STARTER_CARDS, daily: { notices: true, hour: 12, interval: 1 } }
+  const now = Date.parse('2026-12-08T06:00:00Z')
+  const items = dailyCardReminders(config, now)
+  assert.ok(items.length > 0)
+  for (const item of items) assert.equal(item.extra.cardId, dailyCardOn(config, item.key).id)
+  assert.equal(cairoDay(Date.parse('2026-11-20T22:15:00Z')), '2026-11-21')
+})
+
+test('the deck stays bundled and never becomes the published cardTemplates document', () => {
+  // settings/cardTemplates has a 20-card ceiling (src/utils/cardsStudio.js and the server validator). The deck is
+  // deliberately bigger, so it must stay in the APK and be merged at render time, never published as templates.
+  assert.equal(cardsStudio({ schemaVersion: 1, templates: DAILY_CARD_DECK }), null, 'the deck is not a publishable document')
+  assert.equal(dailyCardLibrary({ templates: [] }).length, DAILY_CARD_DECK.length, 'the deck still renders with an empty published doc')
+  const admin = fs.readFileSync(new URL('../src/admin/AdminCardsStudio.jsx', import.meta.url), 'utf8')
+  assert.ok(!/dailyCardLibrary|DAILY_CARD_DECK/.test(admin), 'the studio edits published cards only, never the bundled deck')
+  const gallery = fs.readFileSync(new URL('../src/components/CardsGallery.jsx', import.meta.url), 'utf8')
+  assert.ok(!/publish_settings|adminApi|setDoc|updateDoc/.test(gallery), 'the gallery never writes the deck back to settings')
+})
