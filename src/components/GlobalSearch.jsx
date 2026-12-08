@@ -9,6 +9,8 @@ import {
 } from '../utils/globalSearch'
 import { loadEgyptSchoolsInfo } from '../data/schools'
 import { pushRecentSearch } from '../utils/recentSections'
+import { answerRouteQuery } from '../utils/routePlanner'
+import RouteAnswerCard from './RouteAnswerCard'
 
 const GROUP_ICONS = {
   services: Landmark, offices: MapPin, products: ShoppingBag, schools: GraduationCap,
@@ -23,8 +25,6 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } cat
 
 const PER_GROUP = 5
 
-import { answerRouteQuery } from '../utils/routePlanner'
-import RouteAnswerCard from './RouteAnswerCard'
 
 export default function GlobalSearch({ openPortal, openService, sections = [], t = (k => k), lang = 'ar', remoteCfg = {}, live = null, originPoint = null }) {
   const en = lang === 'en'
@@ -149,14 +149,14 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
     </form>
     {focused && !searching && !!recentQ.length && <div className="rounded-2xl border border-line bg-white p-2 dark:border-night-line dark:bg-night-2">
       <div className="flex items-center justify-between px-3 pt-1"><p className="text-xs font-extrabold text-slate-500 dark:text-slate-400">{en ? 'Recent searches' : 'آخر ما بحثت عنه'}</p>
-        <button type="button" onMouseDown={e => e.preventDefault()} onClick={() => { setRecentQ([]); lsSet('rfq_recent_searches', []) }} className="min-h-9 px-2 text-xs font-bold text-brand dark:text-mint">{en ? 'Clear' : 'مسح'}</button></div>
+        <button type="button" onMouseDown={e => e.preventDefault()} onClick={() => { setRecentQ([]); lsSet('rfq_recent_searches', []) }} className="min-h-11 px-2 text-xs font-bold text-brand dark:text-mint">{en ? 'Clear' : 'مسح'}</button></div>
       <ul>{recentQ.map(term => <li key={term}><button type="button" onMouseDown={e => e.preventDefault()} onClick={() => { setQ(term); input.current?.focus() }} className="flex min-h-11 w-full items-center gap-2 rounded-xl px-3 py-2 text-start text-sm hover:bg-paper dark:hover:bg-night"><Search size={14} aria-hidden="true" className="shrink-0 text-slate-400" /><span className="min-w-0 break-words" dir="auto">{term}</span></button></li>)}</ul>
     </div>}
     {searching && <div className="rounded-2xl border border-line bg-white p-2 dark:border-night-line dark:bg-night-2">
       {routeAnswer && <div className="px-1 pb-2"><RouteAnswerCard answer={routeAnswer} onPickCandidate={name => { setQ(name); input.current?.focus() }} /></div>}
       <p role="status" className={results.length || routeAnswer ? 'sr-only' : 'px-3 py-2 text-sm text-slate-600 dark:text-slate-300'}>
         {/* A route answer is an answer: the no-results line under it would contradict it. */}
-        {routeAnswer && !results.length ? '' : results.length ? countLine(ranked.length, groups.length, lang) : schoolsLoading ? (en ? 'One moment, loading the school directory…' : 'ثانية واحدة، بيحمّل دليل المدارس…') : schoolsLoadFailed ? (en ? 'School directory could not be loaded. Other results are shown.' : 'دليل المدارس ما اتحمّلش. النتايج المعروضة من باقي الأقسام بس.') : t('noResults')}</p>
+        {routeAnswer && !results.length ? '' : results.length ? countLine(ranked.length, groups.length, lang) : schoolsLoading ? (en ? 'One moment, loading the school directory…' : 'ثانية واحدة، بيحمّل دليل المدارس…') : schoolsLoadFailed ? (en ? 'School directory could not be loaded. Other results are shown.' : (en?'No results, and the school directory could not be loaded.':'مفيش نتايج، ودليل المدارس ما اتحمّلش.')) : t('noResults')}</p>
       {!!fallback && (fallback.suggestions.length > 0 || fallback.action) && <div className="px-1 pb-2">
         {fallback.suggestions.length > 0 && <>
           <p className="px-2 pb-1 text-xs font-extrabold text-slate-500 dark:text-slate-400">{en ? `Did you mean «${fallback.label || fallback.query}»?` : `تقصد «${fallback.label || fallback.query}»؟`}</p>
@@ -184,7 +184,7 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
             <p className="flex items-center gap-1.5 px-3 pt-2 text-xs font-extrabold text-slate-500 dark:text-slate-400">
               <Icon size={12} aria-hidden="true" />{searchGroupLabel(g.group, lang)}
               {g.overflow > 0 && <span className="font-bold text-slate-400">· {countOthers(g.overflow, lang)}</span>}
-              {g.overflow > 0 && <button type="button" onMouseDown={e => e.preventDefault()} onClick={() => setExpanded(prev => { const next = new Set(prev); next.add(g.group); return next })} className="ms-auto min-h-9 shrink-0 rounded-lg px-2 text-xs font-bold text-brand dark:text-mint">{en ? 'See all results' : 'شوف كل النتائج'}</button>}
+              {g.overflow > 0 && <button type="button" onMouseDown={e => e.preventDefault()} onClick={() => setExpanded(prev => { const next = new Set(prev); next.add(g.group); return next })} className="ms-auto min-h-11 shrink-0 rounded-lg px-2 text-xs font-bold text-brand dark:text-mint">{en ? 'See all results' : 'شوف كل النتائج'}</button>}
             </p>
             <ul>{g.items.map(record => {
               optionIdx++

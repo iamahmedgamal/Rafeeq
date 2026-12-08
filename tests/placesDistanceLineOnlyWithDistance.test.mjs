@@ -12,7 +12,7 @@ const read = rel => fs.readFileSync(new URL('../' + rel, import.meta.url), 'utf8
 test('the straight-line caveat only shows when a distance is shown', () => {
   const src = read('src/components/Places.jsx')
   assert.ok(!/^\s*<p [^\n]*>المسافة خط مستقيم/m.test(src), 'the caveat still renders on its own, with no distance above it')
-  assert.ok(/\{nearest&&<p [^\n]*>المسافة خط مستقيم تقريبي، اتصل بالمكتب قبل ما تتحرك\.<\/p>\}/.test(src), 'the caveat rides on the nearest-office card')
+  assert.ok(/\{nearest&&<p [^\n]*>\{trEn\('المسافة خط مستقيم تقريبي، اتصل بالمكتب قبل ما تتحرك\.', lang\)\}<\/p>\}/.test(src), 'the caveat rides on the nearest-office card')
 })
 
 test('the distance the caveat describes is still printed, with its own warning', () => {

@@ -11,8 +11,8 @@ export default function HomeSectionsHeader({title,lang='ar',editOrder=false,hasU
     <div className="flex items-center justify-between gap-2 px-0.5">
       <h2 className="text-[14px] font-bold text-nile dark:text-white">{title}</h2>
       {editOrder&&<span data-testid="home-reorder-bar" className="flex items-center gap-2">
-        <button type="button" onClick={onDone} className="inline-flex min-h-9 items-center rounded-full bg-mint-wash px-3 text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint">{ar?'تم':'Done'}</button>
-        <button type="button" onClick={onReset} disabled={!hasUserOrder} className="inline-flex min-h-9 items-center rounded-full border border-line px-3 text-xs font-bold text-slate-600 disabled:opacity-40 dark:border-night-line dark:text-slate-300">{ar?'رجّع الترتيب الأصلي':'Reset to default'}</button>
+        <button type="button" onClick={onDone} className="inline-flex min-h-11 items-center rounded-full bg-mint-wash px-3 text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint">{ar?'تم':'Done'}</button>
+        <button type="button" onClick={onReset} disabled={!hasUserOrder} className="inline-flex min-h-11 items-center rounded-full border border-line px-3 text-xs font-bold text-slate-600 disabled:opacity-40 dark:border-night-line dark:text-slate-300">{ar?'رجّع الترتيب الأصلي':'Reset to default'}</button>
       </span>}
     </div>
     {editOrder&&<p data-testid="home-reorder-hint" className="rf-page-enter px-0.5 pb-0.5 text-xs font-semibold text-slate-500 dark:text-slate-400">{ar?'اضغط مطوّل على أي قسم واسحبه للمكان اللي تحبه.':'Press and hold a card, then drag it where you want.'}</p>}

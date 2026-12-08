@@ -1,4 +1,5 @@
 import {privacyIdentity,privacySections,deletionAttemptMessage} from './privacyCopy.js'
+import {dmy} from './utils/dateFormat.js'
 import { arCount, REQUEST_TYPES_FORMS } from './utils/arPlural'
 import HolidaysCard from './components/HolidaysCard'
 import SupportChoiceDialog from './components/SupportChoiceDialog'
@@ -369,7 +370,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
          {visibleNote(cur)&&<details data-testid="service-conditions" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">الشروط والتفاصيل من الجهة</summary><p className="mt-2 rounded-2xl bg-paper p-3 text-xs leading-6 text-nile dark:bg-night dark:text-mint"><ClampText text={visibleNote(cur)}/></p></details>}
 
 
-          {hasNearbyBlock(cur.id,appContent.items)&&<details data-testid="service-places-fold" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">المكاتب والخدمات القريبة</summary><div id="svc-places" className="mt-2"><Places id={cur.id}/><OfficesDirectory id={cur.id}/></div></details>}
+          {hasNearbyBlock(cur.id,appContent.items)&&<details data-testid="service-places-fold" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">المكاتب والخدمات القريبة</summary><div id="svc-places" className="mt-2"><Places id={cur.id} lang={lang}/><OfficesDirectory id={cur.id} lang={lang}/></div></details>}
           <button onClick={()=>toggleTrip(cur,v)} className={'rounded-xl px-4 py-2 text-xs font-bold '+(inTrip(cur,v)?'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white':'border border-brand/40 bg-brand/10 text-brand')}>{inTrip(cur,v)?'شيل من مشاويري ✓':'ضيف لمشاويري'}</button>
           {tripToastEl}
           {(()=>{
@@ -393,9 +394,9 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
                   {keep.map((line,i)=><p key={i}><ClampText text={line}/></p>)}
                   {tplHas&&(()=>{const ov=v&&v.online!==undefined?v.online:null,t=ov!==null?ov:(cur.online?pickLang(cur,'online',lang):'');return t?<p>{t}</p>:null})()}
                   {((v&&v.sourceNote)||cur.sourceNote)&&<p>{(v&&v.sourceNote)||cur.sourceNote}</p>}
-                  {((v&&v.checkedAt)||cur.checkedAt)&&<p>آخر مراجعة: {String((v&&v.checkedAt)||cur.checkedAt)}</p>}
+                  {((v&&v.checkedAt)||cur.checkedAt)&&<p>آخر مراجعة: {dmy((v&&v.checkedAt)||cur.checkedAt)}</p>}
                   <CatalogEvidence record={cur} lang={lang} suppressUnknown={cur.contentEdit?.verification==='unconfirmed'}/>
-                  {cur.contentEdit?.verification==='unconfirmed'&&<p data-testid="service-manual-edit-detail">التعديل اليدوي مسجّل بتاريخ <bdi dir="ltr">{String(cur.contentEdit.recordedAt||'').slice(0,10)}</bdi>، ومش مراجعة رسمية أو اعتماد للرسوم، والمصدر القديم يخص النسخة السابقة أو الحقول غير المعدّلة.</p>}
+                  {cur.contentEdit?.verification==='unconfirmed'&&<p data-testid="service-manual-edit-detail">التعديل اليدوي مسجّل بتاريخ <bdi dir="ltr">{dmy(String(cur.contentEdit.recordedAt||'').slice(0,10))}</bdi>، ومش مراجعة رسمية أو اعتماد للرسوم، والمصدر القديم يخص النسخة السابقة أو الحقول غير المعدّلة.</p>}
                   {sn.map((line,i)=><p key={i}><ClampText text={line}/></p>)}
                   {vs.length>0&&<p>{VARIANTS_NOTE}</p>}
             {Array.isArray(v?.sources)&&<div className="flex flex-col gap-1 text-xs">{v.sources.filter(source=>/^https:\/\//.test(source.url)).map(source=><a key={source.url} href={source.url} target="_blank" rel="noreferrer" className="break-words font-bold text-brand underline dark:text-mint">{source.label}</a>)}</div>}
@@ -468,7 +469,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
       if(other.length)secs.push({name:'أخرى',rows:other})
       return secs.filter(g=>g.rows.length).map(g=><section key={g.name} data-testid="svc-family" aria-label={g.name} className="space-y-2"><h2 className="px-1 pt-1 text-xs font-extrabold text-slate-500 dark:text-slate-400">{g.name}</h2>{g.rows.map(renderRow)}</section>)
     })()}
-    <HolidaysCard/>
+    <HolidaysCard lang={lang}/>
     <div data-testid="services-ref-status"><RefStatus compact names={['services']} onRefreshed={out=>{const fs=out[0]&&out[0].docs;const merged=mergeServiceCatalog(BUILTIN,fs);if(merged){setItems(merged);setCloudFields(remoteServiceFields(fs))}}}/></div>
   </div>
 }
@@ -1787,7 +1788,7 @@ export default function SuperApp({theme,setTheme}){
       </form>
     </div>}
     {tour&&<Tour onClose={()=>{ls.set('tour_done','1');setTour(false)}}/>}
-    {ok&&!themeIntro&&permsIntro&&tab==='home'&&<FirstRunPermissions onClose={closePermsIntro}/>}
+    {ok&&!themeIntro&&permsIntro&&tab==='home'&&<FirstRunPermissions onClose={closePermsIntro} lang={lang}/>}
     <div ref={feedbackRef} tabIndex={-1}>
     {feedbackVisible&&<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-navy/60 p-4 backdrop-blur-sm">
       <div role="dialog" aria-modal="true" aria-labelledby="feedback-dialog-title" tabIndex={-1} className={"rf-sheet-up w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 shadow-2xl dark:bg-night-2 "+(lang==='en'?'text-left':'text-right')}>
@@ -1843,7 +1844,7 @@ export default function SuperApp({theme,setTheme}){
       {tab==='inbox'&&<div className="space-y-3"><Inbox msgs={inbox} onOpenMsg={x=>{const pid=x.postId||'';const cid=x.commentId||'';if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}));openPortal('community')}else if(x.targetTab){openPortal(x.targetTab)}else if(String(x.from||'').startsWith('community')){openPortal('community')}}}/></div>}
       {tab==='suggest'&&<Support tickets={myTickets} listState={ticketSource.state} retryTickets={ticketSource.retry}/>}
       {tab==='ask'&&<section className="space-y-2 rounded-2xl border border-line bg-white p-5 dark:border-night-line dark:bg-night-2"><h1 className="text-lg font-extrabold">{section.title||(lang==='en'?'Ask Rafeeq':'اسأل رفيق')}</h1>{remoteCfg.aiEnabled===false&&<p>{lang==='en'?'The assistant is unavailable right now.':'المساعد غير متاح حاليًا.'}</p>}</section>}
-      <ProUpsellHost policy={policy} goToAccount={()=>{setTab('profile');ls.set('rfq_last_tab','profile')}}/>{tab==='profile'&&<div className="space-y-4"><Profile accountTools={<><ProBanner/><SubscriptionCard lang={lang} policy={policy}/><RewardsCenter lang={lang}/></>} studioAssets={studio?.assets} rewardGrants={rewardGrants} theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenPermissions={()=>setPermsIntro(true)} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang}/></div>}
+      <ProUpsellHost policy={policy} lang={lang} goToAccount={()=>{setTab('profile');ls.set('rfq_last_tab','profile')}}/>{tab==='profile'&&<div className="space-y-4"><Profile accountTools={<><ProBanner lang={lang}/><SubscriptionCard lang={lang} policy={policy}/><RewardsCenter lang={lang}/></>} studioAssets={studio?.assets} rewardGrants={rewardGrants} theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenPermissions={()=>setPermsIntro(true)} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang}/></div>}
       </>}
     </Suspense></div></ErrorBoundary>
     </main>

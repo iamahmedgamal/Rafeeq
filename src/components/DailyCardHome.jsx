@@ -4,6 +4,7 @@ import { cairoDay, dailyCardOn, dailyCardReminders } from '../utils/dailyCards'
 import { recordDailyCard } from '../utils/dailyCardLog'
 import { getNotifPrefs, isWithinQuietHours, saveNotifPrefs } from '../utils/notificationPrefs'
 import { isNative, syncGroup } from '../utils/reminders'
+import { openAppSettings } from '../utils/nativeSystem'
 
 const preference='rfq_daily_card_notice'
 const optedIn=()=>{try{return localStorage.getItem(preference)==='1'}catch{return false}}
@@ -41,6 +42,7 @@ export default function DailyCardHome({config,lang='ar',openCard,titleHidden=fal
   const [enabled,setEnabled]=useState(optedIn)
   const [message,setMessage]=useState('')
   const [working,setWorking]=useState(false)
+  const [needSettings,setNeedSettings]=useState(false)
   const [quiet,setQuiet]=useState(()=>getNotifPrefs().quietHours||{enabled:false,from:'23:00',to:'07:00'})
   useEffect(()=>{
     const update=()=>setDay(cairoDay())
@@ -60,12 +62,13 @@ export default function DailyCardHome({config,lang='ar',openCard,titleHidden=fal
         const permission=old.display==='granted'?old:await LocalNotifications.requestPermissions()
         if(permission.display!=='granted'){
           setMessage(en?'Allow notifications in Android settings first.':'اسمح بالإشعارات من إعدادات أندرويد الأول.')
+          setNeedSettings(true)
           return
         }
       }
       localStorage.setItem(preference,enabled?'0':'1')
       setEnabled(!enabled)
-      setMessage('')
+      setMessage('');setNeedSettings(false)
       window.dispatchEvent(new Event('rfq_notification_prefs'))
     }catch{setMessage(en?'The reminder setting could not be saved.':'إعداد التذكير ما اتحفظش.')}
     finally{setWorking(false)}
@@ -78,16 +81,17 @@ export default function DailyCardHome({config,lang='ar',openCard,titleHidden=fal
     <div className="flex flex-wrap items-center gap-3">
       {openCard?<button type="button" onClick={()=>openCard(card.id)} className="rf-tap rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white dark:border dark:border-brand-light">{label}</button>:
         <a href={`?card=${encodeURIComponent(card.id)}&lang=${lang}`} className="rf-tap rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white dark:border dark:border-brand-light">{label}</a>}
-      {openCard&&isNative()&&config?.daily?.notices&&<button type="button" disabled={working} aria-pressed={enabled} onClick={toggle} className="text-sm underline">{enabled?(en?'Turn off reminder':'اقفل تذكير البطاقة'):(en?'Remind me':'فكّرني بالبطاقة')}</button>}
+      {openCard&&isNative()&&config?.daily?.notices&&<button type="button" disabled={working} aria-pressed={enabled} onClick={toggle} className="inline-flex min-h-11 items-center text-sm underline">{enabled?(en?'Turn off reminder':'اقفل تذكير البطاقة'):(en?'Remind me':'فكّرني بالبطاقة')}</button>}
     </div>
-    {openCard&&enabled&&config?.daily?.notices&&<details className="mt-3 text-sm">
+    {openCard&&enabled&&config?.daily?.notices&&<details className="mt-3 text-sm" open={quiet.enabled}>
       <summary className="cursor-pointer">{en?'Quiet hours':'ساعات الهدوء'}</summary>
       <div className="mt-2 flex flex-wrap items-center gap-3">
         <label><input type="checkbox" checked={quiet.enabled} onChange={event=>updateQuiet({...quiet,enabled:event.target.checked})}/> {en?'Skip reminders during quiet hours':'تخطّي التذكير في ساعات الهدوء'}</label>
-        {quiet.enabled&&<><label>{en?'From':'من'} <input dir="ltr" type="time" value={quiet.from} onChange={event=>updateQuiet({...quiet,from:event.target.value})}/></label>
-          <label>{en?'Until':'لحد'} <input dir="ltr" type="time" value={quiet.to} onChange={event=>updateQuiet({...quiet,to:event.target.value})}/></label></>}
+        {quiet.enabled&&<><label>{en?'From':'من'} <input className="min-h-11" dir="ltr" type="time" value={quiet.from} onChange={event=>updateQuiet({...quiet,from:event.target.value})}/></label>
+          <label>{en?'Until':'لحد'} <input className="min-h-11" dir="ltr" type="time" value={quiet.to} onChange={event=>updateQuiet({...quiet,to:event.target.value})}/></label></>}
       </div>
     </details>}
     {message&&<p role="status" className="mt-2 text-sm">{message}</p>}
+    {needSettings&&<button type="button" onClick={()=>openAppSettings()} className="mt-2 inline-flex min-h-11 items-center justify-center rounded-xl border border-line px-3 text-sm font-bold">{en?'Open Android settings':'افتح إعدادات أندرويد'}</button>}
   </section>
 }

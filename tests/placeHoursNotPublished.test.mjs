@@ -22,7 +22,7 @@ test('no row prints an empty hours line: the list row, the nearest card and the 
   // The list row prints the hours only on the rows that have them. The sentence for a row whose hours nobody
   // publishes belongs to the office sheet, where one office is open on screen: 478 rows repeating it is noise.
   assert.ok(!src.includes('}>{placeHoursText(p)}</p>'), 'the list row still prints the hours sentence on every row')
-  assert.ok(src.includes('{hasHours&&<p className="mt-0.5 truncate'), 'the list row does not guard its hours line')
+  assert.ok(src.includes('{hasHours&&<p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400"'), 'the list row does not guard its hours line')
   assert.ok(src.includes('placeHoursText(nearest.p)'), 'the nearest card does not read the shared hours text')
   assert.ok(src.includes('placeHoursDetailText(sheet)'), 'the sheet does not read the shared hours text')
   assert.ok(src.includes('{hasHours&&'), 'the unconfirmed-hours badge is not conditional on the row carrying hours')

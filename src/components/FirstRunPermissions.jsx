@@ -3,6 +3,7 @@
 // stays changeable later from the profile. Battery uses a settings deep link only — Play policy
 // forbids the direct battery-exemption system dialog.
 import { useEffect, useState } from 'react'
+import { useModal } from '../utils/useModal'
 import { onAuthStateChanged } from 'firebase/auth'
 import { BatteryCharging, BellRing, CheckCircle2, Loader2, MapPin, User } from 'lucide-react'
 import { getCurrentCoords, getLocationPermissionState } from '../utils/location'
@@ -26,7 +27,9 @@ function Row({ icon: I, title, note, state, busy, actionLabel, onAction }) {
   )
 }
 
-export default function FirstRunPermissions({ onClose }) {
+export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
+  const en = lang === 'en'
+  const panel = useModal(true, () => onClose('skip'))
   const native = isNativeApp()
   const [loc, setLoc] = useState('checking')
   const [notif, setNotif] = useState('checking')
@@ -42,7 +45,7 @@ export default function FirstRunPermissions({ onClose }) {
     let live = true
     getLocationPermissionState().then(s => { if (live) setLoc(s) }).catch(() => { if (live) setLoc('unknown') })
     getNotificationPermissionState().then(s => { if (live) setNotif(s) }).catch(() => { if (live) setNotif('unknown') })
-    if (native) getDeviceNotificationInfo().then(i => { if (live) setBattery(i?.batteryUnrestricted === true ? 'ok' : 'restricted') }).catch(() => {})
+    if (native) getDeviceNotificationInfo().then(i => { if (live) setBattery(i?.batteryUnrestricted === true ? 'ok' : 'restricted') }).catch(() => { if (live) setBattery('unknown') })
     return () => { live = false }
   }, [])
 
@@ -62,7 +65,7 @@ export default function FirstRunPermissions({ onClose }) {
       if (document.visibilityState === 'hidden') return
       getLocationPermissionState().then(setLoc).catch(() => {})
       getNotificationPermissionState().then(setNotif).catch(() => {})
-      if (native) getDeviceNotificationInfo().then(i => setBattery(i?.batteryUnrestricted === true ? 'ok' : 'restricted')).catch(() => {})
+      if (native) getDeviceNotificationInfo().then(i => setBattery(i?.batteryUnrestricted === true ? 'ok' : 'restricted')).catch(() => setBattery('unknown'))
     }
     window.addEventListener('focus', onBack)
     document.addEventListener('visibilitychange', onBack)
@@ -103,21 +106,22 @@ export default function FirstRunPermissions({ onClose }) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-5" role="dialog" aria-modal="true" aria-label="صلاحيات التطبيق">
-      <div className="max-h-[85vh] w-full max-w-sm overflow-y-auto rounded-3xl bg-white p-6 text-right shadow-xl dark:bg-night-2">
-        <h3 className="text-lg font-bold text-nile dark:text-white">خلينا نظبط رفيق على موبايلك</h3>
-        <p className="mb-2 mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">شوية ظبط سريع عشان الخدمات المهمة تشتغل صح. تقدر تتخطى دلوقتي وترجع لهم في أي وقت من «حسابي».</p>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-5" role="dialog" aria-modal="true" aria-label={en ? 'App permissions' : 'صلاحيات التطبيق'}>
+      <div ref={panel} tabIndex={-1} dir={en ? 'ltr' : 'rtl'} className="max-h-[85vh] w-full max-w-sm overflow-y-auto rounded-3xl bg-white p-6 text-start shadow-xl dark:bg-night-2">
+        <h3 className="text-lg font-bold text-nile dark:text-white">{en ? 'Let us set Rafeeq up on your phone' : 'خلينا نظبط رفيق على موبايلك'}</h3>
+        <p className="mb-2 mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{en ? 'A quick setup so the important services work properly. You can skip it now and come back any time from «Account».' : 'شوية ظبط سريع عشان الخدمات المهمة تشتغل صح. تقدر تتخطى دلوقتي وترجع لهم في أي وقت من «حسابي».'}</p>
         <ul className="divide-y divide-line dark:divide-night-line">
-          <Row icon={MapPin} title="الموقع (GPS)" note="عشان مواقيت الصلاة والطقس يتظبطوا على مكانك بالظبط." state={loc} busy={busy === 'loc'} actionLabel={native && loc === 'denied' ? 'افتح الإعدادات' : 'اسمح بالموقع'} onAction={askLocation} />
-          <Row icon={BellRing} title="الإشعارات" note="عشان يوصلك تنبيه الأذان وتنبيهاتك المهمة في ميعادها." state={notif} busy={busy === 'notif'} actionLabel={native && notif === 'denied' ? 'افتح الإعدادات' : 'اسمح بالإشعارات'} onAction={askNotifications} />
-          <Row icon={User} title={acct === 'signed' ? 'حسابك' : 'سجّل دخولك'} note={acct === 'signed' ? <span dir="ltr">{acctEmail}</span> : 'التطبيق شغال من غير حساب. لو سجّلت بجوجل هتوصلك ردودنا ورسائلك على أي جهاز، وتاخد كود دعوة ونقاط.'} state={acct === 'signed' ? 'granted' : acct} busy={busy === 'acct'} actionLabel="المتابعة بجوجل" onAction={askAccount} />
+          <Row icon={MapPin} title={en ? 'Location (GPS)' : 'الموقع (GPS)'} note={en ? 'So prayer times and the weather match your exact place.' : 'عشان مواقيت الصلاة والطقس يتظبطوا على مكانك بالظبط.'} state={loc} busy={busy === 'loc'} actionLabel={native && loc === 'denied' ? (en ? 'Open settings' : 'افتح الإعدادات') : (en ? 'Allow location' : 'اسمح بالموقع')} onAction={askLocation} />
+          <Row icon={BellRing} title={en ? 'Notifications' : 'الإشعارات'} note={en ? 'So the adhan alert and your important reminders arrive on time.' : 'عشان يوصلك تنبيه الأذان وتنبيهاتك المهمة في ميعادها.'} state={notif} busy={busy === 'notif'} actionLabel={native && notif === 'denied' ? (en ? 'Open settings' : 'افتح الإعدادات') : (en ? 'Allow notifications' : 'اسمح بالإشعارات')} onAction={askNotifications} />
+          <Row icon={User} title={acct === 'signed' ? (en ? 'Your account' : 'حسابك') : (en ? 'Sign in' : 'سجّل دخولك')} note={acct === 'signed' ? <span dir="ltr">{acctEmail}</span> : (en ? 'The app works without an account. If you sign in with Google, our replies and your messages reach you on any device, and you get an invite code and points.' : 'التطبيق شغال من غير حساب. لو سجّلت بجوجل هتوصلك ردودنا ورسائلك على أي جهاز، وتاخد كود دعوة ونقاط.')} state={acct === 'signed' ? 'granted' : acct} busy={busy === 'acct'} actionLabel={en ? 'Continue with Google' : 'المتابعة بجوجل'} onAction={askAccount} />
           {native && (
             <li className="flex items-start gap-3 py-3">
               <span className={'grid h-10 w-10 shrink-0 place-items-center rounded-xl ' + (battery === 'ok' ? 'bg-mint-wash text-brand dark:bg-brand/20' : 'bg-slate-100 text-nile dark:bg-night dark:text-slate-200')}><BatteryCharging size={19} /></span>
               <div className="min-w-0 flex-1">
-                <p className="text-[14px] font-bold text-nile dark:text-white">توفير البطارية</p>
-                <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{battery === 'ok' ? 'بطارية رفيق من غير قيود. ده يقلل احتمال تأخير الأذان والتنبيهات، لكن أندرويد أو إعدادات الجهاز ممكن تأثر عليها.' : 'هيفتحلك إعدادات التطبيق: ادخل على «البطارية» وخلّيها «بدون قيود» عشان الأذان والتنبيهات ما تتأخرش.'}</p>
-                {battery !== 'ok' && <button type="button" onClick={() => { Promise.resolve(openAppSettings()).catch(() => {}) }} className="mt-2 min-h-10 w-full rounded-xl bg-slate-100 px-4 text-xs font-bold text-nile dark:bg-night dark:text-slate-100">افتح الإعدادات</button>}
+                <p className="text-[14px] font-bold text-nile dark:text-white">{en ? 'Battery saving' : 'توفير البطارية'}</p>
+                <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{battery === 'ok' ? (en ? 'Rafeeq is unrestricted on battery. That makes a delayed adhan or alert less likely, though Android or the device settings can still affect it.' : 'بطارية رفيق من غير قيود. ده يقلل احتمال تأخير الأذان والتنبيهات، لكن أندرويد أو إعدادات الجهاز ممكن تأثر عليها.') : battery === 'restricted' ? (en ? 'This opens the app settings: go to «Battery» and set it to «Unrestricted» so the adhan and alerts are not delayed.' : 'هيفتحلك إعدادات التطبيق: ادخل على «البطارية» وخلّيها «بدون قيود» عشان الأذان والتنبيهات ما تتأخرش.') : (en ? 'We cannot check the battery setting right now.' : 'مش قادرين نتحقق من البطارية دلوقتي.')}</p>
+                {battery === 'restricted' && <button type="button" onClick={() => { Promise.resolve(openAppSettings()).catch(() => {}) }} className="mt-2 min-h-11 w-full rounded-xl bg-slate-100 px-4 text-xs font-bold text-nile dark:bg-night dark:text-slate-100">{en ? 'Open settings' : 'افتح الإعدادات'}</button>}
+                {battery === 'unknown' && <button type="button" onClick={() => { getDeviceNotificationInfo().then(i => setBattery(i?.batteryUnrestricted === true ? 'ok' : 'restricted')).catch(() => setBattery('unknown')) }} className="mt-2 min-h-11 w-full rounded-xl bg-slate-100 px-4 text-xs font-bold text-nile dark:bg-night dark:text-slate-100">{en ? 'Check again' : 'اتأكد تاني'}</button>}
               </div>
               {battery === 'ok' && <CheckCircle2 size={18} className="mt-2 shrink-0 text-brand" />}
             </li>
@@ -125,8 +129,8 @@ export default function FirstRunPermissions({ onClose }) {
         </ul>
         {acctErr && <p role="alert" className="mt-2 text-xs font-bold text-rose-600">{acctErr}</p>}
         <div className="mt-3 flex items-center justify-between gap-2">
-          <button type="button" onClick={() => onClose('skip')} className="inline-flex min-h-11 items-center px-2 text-xs font-semibold text-slate-500">تخطي دلوقتي، افتح التطبيق</button>
-          <button type="button" onClick={() => onClose('start')} className="rounded-xl bg-brand px-5 py-2.5 text-xs font-bold text-white">يلا نبدأ</button>
+          <button type="button" onClick={() => onClose('skip')} className="inline-flex min-h-11 items-center px-2 text-xs font-semibold text-slate-500">{en ? 'Skip for now, open the app' : 'تخطي دلوقتي، افتح التطبيق'}</button>
+          <button type="button" onClick={() => onClose('start')} className="min-h-11 rounded-xl bg-brand px-5 py-2.5 text-xs font-bold text-white">{en ? "Let's start" : 'يلا نبدأ'}</button>
         </div>
       </div>
     </div>

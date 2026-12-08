@@ -17,8 +17,12 @@ test('the embassy card names its source and its read date per record', () => {
   const first = line.slice(0, 1200)
   assert.ok(first.includes('مصدر بيانات البعثة'))
   assert.ok(first.includes('cur.url'), 'the link is the record\'s own page')
-  assert.ok(first.includes('EMBASSY_CHECKS[cur.cityEn]?.checkedAt || EMBASSY_CHECKED_AT'), 'the date is the record check date')
-  assert.ok(first.includes('اتراجع'))
+  assert.ok(!first.includes('EMBASSY_CHECKS[cur.cityEn]?.checkedAt || EMBASSY_CHECKED_AT'), 'the footer names the source only, without the card date')
+  assert.ok(!card.includes('اتراجع'), 'no screen still says اتراجع')
+  const cardLine = card.slice(card.indexOf('data-testid="embassy-check-date"'))
+  assert.ok(cardLine.slice(0, 400).includes('آخر مراجعة للبيانات'), 'the card line says when the record was last checked')
+  assert.ok(cardLine.slice(0, 400).includes('EMBASSY_CHECKS[cur.cityEn]?.checkedAt || EMBASSY_CHECKED_AT'), 'the card falls back to the record check date')
+  assert.equal((card.match(/آخر مراجعة للبيانات/g) || []).length, 1, 'the date is stated once on the screen, not twice')
 })
 
 test('the read date the card falls back to is the one the data carries', () => {

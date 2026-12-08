@@ -417,7 +417,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
       <details className="text-xs text-slate-500 dark:text-slate-400"><summary className="cursor-pointer">{trEn('عن مصادر دليل المدارس', lang)}</summary>      <p className="text-center text-xs leading-5 text-slate-500 dark:text-slate-400">
         {SCHOOLS_META.note}<br />
         {trEn('المصدر:', lang)} <a href="https://egyptschools.info/" target="_blank" rel="noreferrer" className="font-bold text-brand underline">{trEn('دليل المدارس المصرية (EgyptSchools.info)', lang)}</a> {trEn('وبوابات وزارة التربية والتعليم', lang)}
-        {typeof syncedSchools?.syncedAt === 'string' && syncedSchools.syncedAt ? ` )} ${en?'· last synced:':'· آخر مزامنة:'} ${syncedSchools.syncedAt.slice(0, 10)}` : ` · تاريخ قديم في الدليل (${SCHOOLS_META.legacyVerifiedAt}) وده مش تحقق من الصفحات الرسمية، راجع بوابة الجهة قبل التقديم`}
+        {typeof syncedSchools?.syncedAt === 'string' && syncedSchools.syncedAt ? ` ${en?'· last synced:':'· آخر مزامنة:'} ${dmy(syncedSchools.syncedAt.slice(0, 10))}` : ` · تاريخ قديم في الدليل (${dmy(SCHOOLS_META.legacyVerifiedAt)}) وده مش تحقق من الصفحات الرسمية، راجع بوابة الجهة قبل التقديم`}
       </p>
 </details>
 

@@ -21,7 +21,7 @@ function* walk(dir) {
 test('first-open permissions screen shows once, is skippable, and sets the once-forever flag', () => {
   assert.ok(app.includes("localStorage.getItem('rfq_perms_done')!=='1'"))
   assert.ok(app.includes("localStorage.setItem('rfq_perms_done','1')"))
-  assert.ok(app.includes('<FirstRunPermissions onClose={closePermsIntro}/>'))
+  assert.ok(app.includes('<FirstRunPermissions onClose={closePermsIntro} lang={lang}/>'))
   assert.ok(first.includes('تخطي دلوقتي، افتح التطبيق'))
 })
 

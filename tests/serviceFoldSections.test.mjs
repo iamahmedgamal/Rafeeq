@@ -16,7 +16,7 @@ test('the conditions and the offices fold, and stay in the app', () => {
   assert.match(app, /<details data-testid="service-conditions"/)
   assert.match(app, /\{hasNearbyBlock\(cur\.id,appContent\.items\)&&<details data-testid="service-places-fold"/, 'the offices fold is rendered only when one of the two blocks inside it has something to draw')
   assert.ok(app.includes('id="svc-places"'), 'the offices block still renders')
-  assert.ok(app.includes('<Places id={cur.id}/>') && app.includes('<OfficesDirectory id={cur.id}/>'))
+  assert.ok(app.includes('<Places id={cur.id} lang={lang}/>') && app.includes('<OfficesDirectory id={cur.id} lang={lang}/>'))
   assert.ok(app.includes('الشروط والتفاصيل من الجهة') && app.includes('المكاتب والخدمات القريبة'))
 })
 

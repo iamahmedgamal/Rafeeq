@@ -9,8 +9,10 @@ import { normalizeAppContent, mergeVisaCreations, visaNoteFor, visaProcedureFor,
 import { dmy } from '../utils/dateFormat.js'
 import { telHref } from '../utils/telHref'
 import { trEn } from '../utils/i18nContent'
+import { visaAvailabilityFor } from '../utils/visaAvailability'
 
-const KIND = lang => ({ official: trEn('رسمي', lang), 'official-listing': trEn('قائمة على منصة رسمية', lang), 'authorized-agent': trEn('وكيل معتمد', lang), news: trEn('خبر', lang), secondary: trEn('مصدر ثانوي (تقدير)', lang) })
+const AVAIL = lang => ({ online: trEn('أونلاين', lang), center: trEn('حضوري', lang), third: trEn('عن طريق جهة تانية', lang), 'on-arrival': trEn('تأشيرة عند الوصول', lang), 'none-required': trEn('بدون تقديم مسبق', lang) })
+const KIND = lang => ({ official: trEn('رسمي', lang), 'official-listing': trEn('قائمة على منصة رسمية', lang), 'authorized-agent': trEn('وكيل معتمد', lang), news: trEn('خبر منشور، مش مصدر رسمي', lang), secondary: trEn('مصدر غير رسمي، تقدير', lang) })
 
 function Srcs() { return null }
 
@@ -22,6 +24,22 @@ const travelFields=lang=>({name:trEn('الاسم', lang),city:trEn('المدين
 function ReferenceSource({item,fields,testId,lang='ar'}){
  return <span data-testid={testId} className="mt-1 block text-xs leading-5 text-slate-600 dark:text-slate-300">{trEn('مصدر تعديل', lang)} {fields}: <a href={item.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">{trEn('المصدر', lang)}</a> {trEn('· آخر مراجعة', lang)} <bdi dir="ltr" className="whitespace-nowrap">{dmy(item.sourceDate)}</bdi>{trEn('. باقي الحقول مش مراجعة جديدة، ومش تأكيد اعتماد أو توفر موعد.', lang)}</span>
 }
+// A block the official page we read did not publish: the data says so explicitly, an empty array alone never does.
+function notPublishedLine(t, g, lang) {
+  const miss = Array.isArray(t.notPublished) ? t.notPublished : []
+  if (!miss.length) return null
+  const steps = miss.includes('steps'), docs = miss.includes('documents')
+  const what = steps && docs
+    ? trEn('الخطوات والأوراق المطلوبة مش مكتوبين في الصفحة الرسمية اللي قريناها.', lang)
+    : steps
+      ? trEn('الخطوات مش مكتوبة في الصفحة الرسمية اللي قريناها.', lang)
+      : trEn('الأوراق المطلوبة مش مكتوبة في الصفحة الرسمية اللي قريناها.', lang)
+  const tail = docs && !steps ? trEn('واسأل الجهة قبل ما تقدم.', lang) : trEn('واسأل الجهة قبل ما تبدأ.', lang)
+  const official = (g.sources || []).find(s => s.kind === 'official')
+  const host = (() => { try { return new URL(official.url).hostname.replace(/^www\./, '') } catch { return '' } })()
+  return { what, tail, host, url: official && official.url }
+}
+
 export default function VisaGuide({ initialCountry = '', lang = 'ar' }) {
   const en = lang === 'en'
   const appContent = usePublishedConfig('appContent', normalizeAppContent)
@@ -56,7 +74,18 @@ export default function VisaGuide({ initialCountry = '', lang = 'ar' }) {
       </div>
       {selectionRemoved&&<p role="status" className="rounded-xl border border-amber-300 p-3 text-xs leading-6">{trEn('الدولة أو النوع اللي اخترته لم يعد متاحًا في النسخة الجديدة. المعروض الآن موضح في الاختيارات والعنوان؛ اختار من جديد قبل تجهيز الأوراق.', lang)}</p>}
       {t.creationSource&&<p data-testid="visa-created-source" className="rounded-xl border border-amber-300 p-3 text-xs leading-6">{trEn('حالة أضافها فريق رفيق، ليست تأكيد أهلية أو قبول أو اكتمال أوراق. الرسوم والفحص الطبي غير مؤكدة.', lang)} <a href={t.creationSource.url} target="_blank" rel="noreferrer" className="font-bold underline">{trEn('مصدر الحالة', lang)}</a> {trEn('· آخر مراجعة', lang)} <bdi dir="ltr">{dmy(t.creationSource.date)}</bdi></p>}
+      {(() => {
+        const channels = visaAvailabilityFor(g.id, t.id)
+        if (!channels.length) return null
+        const officialUrl = (t.where || []).flatMap(w => w.src || []).map(id => byId[id]?.url).find(Boolean)
+        return <div data-testid="visa-availability" className="flex flex-wrap items-center gap-2">
+          {channels.map(channel => <span key={channel} className="inline-flex min-h-9 items-center rounded-full bg-brand/10 px-3 text-xs font-bold text-brand-ink dark:text-mint">{AVAIL(lang)[channel] || channel}</span>)}
+          {officialUrl && <a data-testid="visa-availability-source" href={officialUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 text-xs font-bold text-brand underline dark:text-mint">{trEn('الجهة الرسمية', lang)}<ExternalLink size={12}/></a>}
+        </div>
+      })()}
       <p data-testid="visa-selected-type" className="rounded-xl bg-brand/10 px-3 py-2 text-xs font-bold leading-6 text-brand-ink dark:text-mint">{g.country} · {t.name}</p>
+      {(() => { const m = notPublishedLine(t, g, lang); return m ? <p data-testid="visa-not-published" className="rounded-xl border border-line px-3 py-2 text-xs leading-6 dark:border-night-line">{m.what} {m.host ? <>{trEn('راجع المصدر الرسمي', lang)} <a href={m.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">(<bdi dir="ltr">{m.host}</bdi>)</a> {m.tail}</> : <>{trEn('راجع المصادر تحت', lang)} {m.tail}</>}</p> : null })()}
+
       <p className="rounded-xl bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">{trEn('الأرقام والشروط بتتغير. راجع السفارة أو البوابة الرسمية قبل ما تقدّم.', lang)}</p>
       <div className="space-y-3 rounded-2xl bg-paper p-3 text-xs leading-6 dark:bg-night">
         <details className="rounded-xl border border-line p-3 dark:border-night-line"><summary className="cursor-pointer text-xs font-bold">{trEn('قبل تجهيز الأوراق · مين يقدر يقدّم؟', lang)}</summary><p className="pt-2">{eligibility?.patch.eligibility || t.eligibility.text}{eligibility?.patch.eligibility ? <a data-testid="visa-eligibility-source" href={eligibility.sourceUrl} target="_blank" rel="noreferrer" className="ms-1 font-bold text-brand underline">{trEn('مصدر تعديل الأهلية ·', lang)} <bdi dir="ltr">{dmy(eligibility.sourceDate)}</bdi></a> : <Srcs ids={t.eligibility.src} byId={byId} />}</p></details>

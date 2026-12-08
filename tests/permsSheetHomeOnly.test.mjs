@@ -7,6 +7,6 @@ import { readFileSync } from 'node:fs'
 const src = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
 
 test('the permissions sheet only renders on the home screen', () => {
-  assert.match(src, /\{ok&&!themeIntro&&permsIntro&&tab==='home'&&<FirstRunPermissions onClose=\{closePermsIntro\}\/>\}/)
+  assert.match(src, /\{ok&&!themeIntro&&permsIntro&&tab==='home'&&<FirstRunPermissions onClose=\{closePermsIntro\} lang=\{lang\}\/>\}/)
   assert.ok(!/\{ok&&!themeIntro&&permsIntro&&<FirstRunPermissions/.test(src), 'the sheet still renders on any tab')
 })

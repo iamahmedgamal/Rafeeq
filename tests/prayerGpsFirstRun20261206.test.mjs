@@ -23,7 +23,7 @@ test('first open asks for GPS, notifications and an account for sync — all in 
 test('the account row follows the real session and never ticks an anonymous one', () => {
   assert.ok(first.includes('onAuthStateChanged(auth'))
   assert.ok(first.includes('!u.isAnonymous && u.email'))
-  assert.ok(first.includes("acct === 'signed' ? 'حسابك'"))
+  assert.ok(first.includes("acct === 'signed' ? (en ? 'Your account' : 'حسابك')"))
 })
 
 test('the account row is never buttonless while auth settles', () => {

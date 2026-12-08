@@ -38,7 +38,7 @@ export const frames={n:render(<N/>),v:render(<V itemId="v_r1"/>),h:render(<H/>),
   assert.match(frames.v,/2026-11-26/)
   assert.match(frames.v,/مصدر التعديل المنشور/)
   assert.match(frames.h,/TEST HOLIDAY/)
-  assert.match(frames.h,/مؤكدة بقرار/)
+  assert.match(frames.h,/مؤكد بقرار/)
   assert.match(frames.h,/https:\/\/cabinet.gov.eg\/test-proof/)
   assert.match(frames.h,/01\/12\/2026/)
   assert.match(frames.i,/TEST INDEPENDENCE/)

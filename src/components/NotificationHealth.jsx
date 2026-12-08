@@ -19,7 +19,7 @@ function Row({ ok, warn, icon: I, title, note, action, onAction }) {
         {note && <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{note}</p>}
       </div>
       {ok ? <CheckCircle2 size={17} className="shrink-0 text-brand" />
-        : action ? <button type="button" onClick={onAction} className="basis-full rounded-lg bg-nile px-2.5 py-2 text-xs font-bold text-white dark:bg-brand">{action}</button>
+        : action ? <button type="button" onClick={onAction} className="inline-flex min-h-11 basis-full items-center justify-center rounded-lg bg-nile px-2.5 py-2 text-xs font-bold text-white dark:bg-brand">{action}</button>
           : <XCircle size={17} className={'shrink-0 ' + tone} />}
     </li>
   )
@@ -60,9 +60,13 @@ export default function NotificationHealth() {
     setBusy(key); setResult(null)
     try {
       const r = await fn()
-      const res = typeof r === 'string' ? { ok: !/مقدرتش|مقفول|تعذر|لازم|رفض/.test(r), msg: r } : r
-      setResult({ key, ...res })
-    } catch (e) { setResult({ key, ok: false, msg: 'فشل الاختبار: ' + (e?.message || 'خطأ غير معروف') }) }
+      // Ahmed, 8 Dec: the verdict is the call's own result. Reading success out of the words in a message made the
+      // card guess, and this card is what a person uses to decide whether the adhan will arrive.
+      setResult(r && typeof r === 'object' && typeof r.ok === 'boolean' ? { key, ...r } : { key, ok: false, msg: 'الاختبار مترجعش نتيجة. جرّب تاني، ولو فضل كده شوف إعدادات الإشعارات.' })
+    } catch (e) {
+      try { console.warn('notification test failed', e) } catch {}
+      setResult({ key, ok: false, msg: 'الاختبار مترجعش نتيجة. جرّب تاني، ولو فضل كده شوف إعدادات الإشعارات.' })
+    }
     setBusy(''); refresh()
   }
 
@@ -123,7 +127,7 @@ export default function NotificationHealth() {
       {result && (
         <div role="status" className={'mt-3 rounded-xl px-3 py-2.5 text-xs leading-5 ' + (result.ok ? 'bg-mint-wash text-nile dark:bg-brand/15 dark:text-white' : 'bg-rose-50 text-rose-900 dark:bg-rose-950/40 dark:text-rose-200')}>
           <p className="flex items-start gap-2">{result.ok ? <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-brand" /> : <XCircle size={15} className="mt-0.5 shrink-0" />}{result.msg}</p>
-          {result.needsExact && native && <button type="button" onClick={openExactAlarmSettings} className="mt-2 rounded-lg bg-nile px-3 py-1.5 text-xs font-bold text-white dark:bg-brand">فعّل المنبهات والتذكيرات</button>}
+          {result.needsExact && native && <button type="button" onClick={openExactAlarmSettings} className="mt-2 inline-flex min-h-11 items-center rounded-lg bg-nile px-3 py-1.5 text-xs font-bold text-white dark:bg-brand">فعّل المنبهات والتذكيرات</button>}
         </div>
       )}
 

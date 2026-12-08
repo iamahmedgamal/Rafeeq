@@ -3,11 +3,15 @@ import { CalendarDays, ChevronDown } from 'lucide-react'
 import { isoToDmy } from '../utils/dateFormat'
 import {usePublishedHolidays} from '../utils/publishedAreas'
 
-const DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربع', 'الخميس', 'الجمعة', 'السبت']
+const DAYS = {
+  ar: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+  en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+}
 const utc = iso => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10))
 const cairoToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
 
-export default function HolidaysCard() {
+export default function HolidaysCard({ lang = 'ar' }) {
+  const en = lang === 'en'
   const [open, setOpen] = useState(false)
   const {holidays,holidaysLeftOut} = usePublishedHolidays()
   const today = cairoToday()
@@ -16,24 +20,25 @@ export default function HolidaysCard() {
   if (!upcoming.length) return null
   const next = upcoming[0]
   const left = Math.round((utc(next.date) - utc(today)) / 86400000)
-  const dayName = iso => DAYS[new Date(utc(iso)).getUTCDay()]
-  const when = left === 0 ? 'النهارده' : left === 1 ? 'بكرة' : `بعد ${left} يوم`
+  const dayName = iso => DAYS[en ? 'en' : 'ar'][new Date(utc(iso)).getUTCDay()]
+  const when = left === 0 ? (en ? 'Today' : 'النهارده') : left === 1 ? (en ? 'Tomorrow' : 'بكرة')
+    : en ? `In ${left} days` : left === 2 ? 'بعد يومين' : left <= 10 ? `بعد ${left} أيام` : `بعد ${left} يوم`
   return <div className="rounded-2xl border border-line bg-white px-3 py-1 shadow-sm dark:border-night-line dark:bg-night-2" data-testid="holidays-card">
     <button type="button" aria-expanded={open} onClick={() => setOpen(v => !v)} className="flex min-h-11 w-full items-center gap-2 text-right">
       <CalendarDays size={18} aria-hidden="true" className="shrink-0 text-brand dark:text-mint" />
-      <span className="min-w-0 flex-1 line-clamp-2 text-xs font-bold leading-5 text-nile dark:text-white">{next.name} · {next.closes==='confirmed'?'مؤكدة بقرار':'التعطيل غير مؤكد'}</span>
+      <span className="min-w-0 flex-1 line-clamp-2 text-xs font-bold leading-5 text-nile dark:text-white">{next.name} · {next.closes==='confirmed'?(en?'Confirmed by decree':'مؤكد بقرار'):(en?'Not confirmed':'غير مؤكد')}</span>
       <span className="rf-num shrink-0 whitespace-nowrap text-xs font-semibold text-slate-600 dark:text-slate-300">· {isoToDmy(next.date)}<span className="hidden min-[360px]:inline"> · {when}</span></span>
       <ChevronDown size={16} aria-hidden="true" className={'shrink-0 text-slate-400 transition-transform ' + (open ? 'rotate-180' : '')} />
     </button>
     {open && <div className="mt-3 space-y-2 border-t border-line pt-3 dark:border-night-line">
       <ul className="space-y-1.5">
         {upcoming.map(h => <li key={h.date} className="flex items-start justify-between gap-2 text-xs">
-          <span className="min-w-0 font-bold text-nile dark:text-slate-100">{h.name} · {h.closes==='confirmed'?'مؤكدة بقرار':'التعطيل غير مؤكد'}{h.note && <span className="block text-xs font-normal text-slate-500 dark:text-slate-400">{h.note}</span>}{h.contentSource&&<a href={h.contentSource.url} target="_blank" rel="noreferrer" className="block font-normal text-brand underline">مصدر التعديل · <bdi>{isoToDmy(h.contentSource.date)}</bdi></a>}</span>
+          <span className="min-w-0 font-bold text-nile dark:text-slate-100">{h.name} · {h.closes==='confirmed'?(en?'Confirmed by decree':'مؤكد بقرار'):(en?'Not confirmed':'غير مؤكد')}{h.note && <span className="block text-xs font-normal text-slate-500 dark:text-slate-400">{h.note}</span>}{h.contentSource&&<a href={h.contentSource.url} target="_blank" rel="noreferrer" className="block font-normal text-brand underline">مصدر التعديل · <bdi>{isoToDmy(h.contentSource.date)}</bdi></a>}</span>
           <span className="rf-num shrink-0 font-semibold text-slate-600 dark:text-slate-300">{dayName(h.date)} {isoToDmy(h.date)}</span>
         </li>)}
       </ul>
-      {!!holidaysLeftOut.length && <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">تاريخها لسه ما اتعلنش: {holidaysLeftOut.join('، ')}.</p>}
-      <p className="rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-600 dark:bg-night dark:text-slate-300">التواريخ دي حسب قائمة الإجازات الرسمية. يوم الإجازة الفعلي والتعطيل بيتأكدوا بقرار رسمي من مجلس الوزراء قبلها بوقت قصير، وممكن يتنقل لخميس. اتابع الإعلان الرسمي.</p>
+      {!!holidaysLeftOut.length && <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{en?'Not announced yet: ':'تاريخها لسه ما اتعلنش: '}{holidaysLeftOut.join(en?', ':'، ')}.</p>}
+      <p className="rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-600 dark:bg-night dark:text-slate-300">{en?'These dates follow the official holiday list. The actual day off and any closure are confirmed by a cabinet decree shortly before, and the day can move to a Thursday. Follow the official announcement.':'التواريخ دي حسب قائمة الإجازات الرسمية. يوم الإجازة الفعلي والتعطيل بيتأكدوا بقرار رسمي من مجلس الوزراء قبلها بوقت قصير، وممكن يتنقل لخميس. اتبع الإعلان الرسمي.'}</p>
     </div>}
   </div>
 }

@@ -27,14 +27,24 @@ import { normalizeAppContent, embassyNoteFor, consularGuideFor, mergeAbroadServi
 import { dmy } from '../utils/dateFormat.js'
 import { formatPrayerTime } from '../utils/prayerCalendar'
 
+// The provider sends its own date for the day the times belong to; the app prints dates dd/mm/yyyy everywhere.
+const apiDateToDmy = value => {
+  const dmy = /^(\d{2})-(\d{2})-(\d{4})$/.exec(String(value || ''))
+  if (dmy) return `${dmy[1]}/${dmy[2]}/${dmy[3]}`
+  const ymd = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ''))
+  return ymd ? `${ymd[3]}/${ymd[2]}/${ymd[1]}` : ''
+}
+
 export default function Abroad({ initialSection = 'currency', initialCountry = '', onOpenSupport, lang = 'ar' }) {
   const en = lang === 'en'
   const appContent = usePublishedConfig('appContent', normalizeAppContent)
   const [sel, setSel] = useState(0)
   const [section, setSection] = useState(['visas','embassies','currency'].includes(initialSection)?initialSection:'currency')
   // The footer names the sources the visible section actually uses. AlAdhan only feeds the prayer times, and those
-  // name it with its host on their own line, so the embassy footer does not claim it.
-  const footerSource = section === 'embassies' ? ABROAD_META.source.split(' · ').filter(s => !s.startsWith('AlAdhan')).join(' · ') : ABROAD_META.source
+  // name it with its host on their own line, so the embassy footer does not claim it. The visa section reads neither
+  // AlAdhan nor the expatriates platform: its own per-country sources are listed inside the guide.
+  const footerDrops = section === 'visas' ? ['AlAdhan', 'منصة أبنائنا'] : section === 'embassies' ? ['AlAdhan'] : []
+  const footerSource = ABROAD_META.source.split(' · ').filter(s => !footerDrops.some(d => s.startsWith(d))).join(' · ')
   useEffect(() => { setSection(['visas','embassies','currency'].includes(initialSection) ? initialSection : 'currency') }, [initialSection])
   const [prayer, setPrayer] = useState(null)
   const { snapshot: rates, loading: ratesLoading, refresh: refreshRates } = useExchangeRates()
@@ -44,6 +54,9 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
   const [convCur, setConvCur] = useState('USD')
   const [egpToForeign, setEgpToForeign] = useState(false)
   const [showGuide, setShowGuide] = useState(false)
+  const [prayerState, setPrayerState] = useState('idle')
+  const [prayerMeta, setPrayerMeta] = useState(null)
+  const [prayerTry, setPrayerTry] = useState(0)
   const [goldData, setGoldData] = useState(null)
   // Report goes to the same tickets collection the suggest form uses; buildReport() keeps the payload inside the create rule.
   const submitReport = async (payload) => {
@@ -55,15 +68,21 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
   const detail = detailsOverride?.patch || {}
 
   useEffect(() => {
-    setPrayer(null)
-    if (section !== 'embassies') return
+    setPrayer(null); setPrayerMeta(null)
+    if (section !== 'embassies') { setPrayerState('idle'); return }
     const controller = new AbortController()
-    fetch(`${ABROAD_META.prayerApi}?city=${encodeURIComponent(cur.cityEn)}&country=${encodeURIComponent(cur.countryEn)}&method=${cur.method}`, { signal: controller.signal })
-      .then(r => r.json())
-      .then(j => { if (j?.data?.timings) setPrayer(j.data.timings) })
-      .catch(() => {})
+    setPrayerState('loading')
+    fetch(`${ABROAD_META.prayerApi}?city=${encodeURIComponent(cur.cityEn)}&country=${encodeURIComponent(cur.countryEn)}${cur.method ? '&method=' + cur.method : ''}`, { signal: controller.signal })
+      .then(r => { if (!r.ok) throw Error('unavailable'); return r.json() })
+      .then(j => {
+        if (!j?.data?.timings) throw Error('unavailable')
+        setPrayer(j.data.timings)
+        setPrayerMeta({ date: apiDateToDmy(j.data.date?.gregorian?.date), methodId: j.data.meta?.method?.id ?? cur.method, methodName: j.data.meta?.method?.name || '' })
+        setPrayerState('ready')
+      })
+      .catch(e => { if (e?.name !== 'AbortError') setPrayerState('failed') })
     return () => controller.abort()
-  }, [sel, section])
+  }, [sel, section, prayerTry])
 
 
   return (
@@ -82,7 +101,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
             <h3 className="flex items-center gap-2 text-sm font-bold text-nile dark:text-white"><Coins size={16} className="text-brass" />{trEn('أسعار الصرف مقابل الجنيه المصري', lang)}</h3>
             <button type="button" onClick={refreshRates} disabled={ratesLoading} className="inline-flex min-h-11 items-center rounded-lg border border-softgray px-3 text-xs font-bold text-brand disabled:opacity-50">{ratesLoading ? trEn('جارٍ التحقق…', lang) : trEn('تحديث', lang)}</button>
           </div>
-                    {rateNote&&<p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{trEn(rateNote.template, lang).replace('{delay}', String(rateNote.delayMinutes)).replace('{time}', exchangeUpdatedLabel(rates.fetchedAt))}</p>}
+                    {rateNote&&<p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{trEn(rateNote.template, lang).replace('{delay}', String(rateNote.delayMinutes)).replace('{time}', exchangeUpdatedLabel(rates.updatedAt || rates.fetchedAt))}</p>}
           <p className="text-xs leading-5 text-slate-500">{trEn('آخر تغيير في السعر:', lang)} {exchangeUpdatedLabel(rates.effectiveAt?.[convCur] || rates.updatedAt)}<br />{trEn('آخر فحص:', lang)} {exchangeUpdatedLabel(rates.fetchedAt)} · المصدر: <a href={rates.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-brand underline">{trEn('جنيه', lang)}{sourceHost(rates.sourceUrl)?<> · <bdi dir="ltr">{sourceHost(rates.sourceUrl)}</bdi></>:null}</a> {trEn('· مراجعة كل ساعة', lang)}</p>
           {rates.fetchedAt && Date.now() - Date.parse(rates.fetchedAt) > 2 * 3600000 && <p role="status" className="rounded-xl bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-900 dark:bg-amber-500/15 dark:text-amber-200">{trEn('الأسعار ممكن تكون قديمة، بنحاول نحدّث. المعروض آخر سعر محفوظ.', lang)}</p>}
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 text-xs">
@@ -94,9 +113,10 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
             ))}
           </div>
           <details className="text-xs text-slate-600 dark:text-slate-300">
-            <summary className="cursor-pointer">{trEn('مقارنة أسعار البنوك', lang)}</summary>
+            <summary className="cursor-pointer">{trEn('مقارنة أسعار البنوك', lang)} · {trEn(CURRENCY_NAMES_AR[convCur] || convCur, lang)}</summary>
             <p className="py-1">{trEn('شراء: البنك يشتري منك. بيع: تشتري من البنك. اتأكد منه قبل الصرف.', lang)}</p>
-            {(rates.bankRates?.[convCur] || []).map(bank => <p key={bank.bank} className="py-1">{{misr:trEn('بنك مصر', lang),nbe:trEn('البنك الأهلي المصري', lang),cib:'CIB'}[bank.bank]} · شراء {exchangeRateLabel(bank.buy)} · بيع {exchangeRateLabel(bank.sell)}<span className="block text-xs text-slate-500">{exchangeUpdatedLabel(bank.updatedAt)}</span></p>)}
+            {(rates.bankRates?.[convCur] || []).map(bank => <p key={bank.bank} className="py-1">{{misr:trEn('بنك مصر', lang),nbe:trEn('البنك الأهلي المصري', lang),cib:'CIB'}[bank.bank] || bank.bank} · شراء {exchangeRateLabel(bank.buy)} · بيع {exchangeRateLabel(bank.sell)}<span className="block text-xs text-slate-500">{exchangeUpdatedLabel(bank.updatedAt)}</span></p>)}
+            {!(rates.bankRates?.[convCur] || []).length && <p className="py-1">{trEn('مفيش أسعار بنوك للعملة دي عندنا.', lang)}</p>}
             <a href="https://geneh.app/en/rates" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline">{trEn('كل البنوك على جنيه', lang)} · <bdi dir="ltr">geneh.app</bdi></a>
           </details>
           <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
@@ -151,7 +171,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
         <div id="selected-embassy" role="region" aria-labelledby="embassy-selection" className="rounded-2xl bg-paper p-4 dark:bg-night space-y-2 text-sm">
           <h4 className="font-bold">{cur.country} · {cur.name}</h4>
           <p className="text-xs text-slate-500 dark:text-slate-400"><bdi dir="auto">{detail.address || cur.address}</bdi>{(()=>{const ck=EMBASSY_CHECKS[cur.cityEn];return !detail.address&&ck&&!/العنوان|الحي/.test(ck.supported||'')?' (العنوان لم يتأكد)':''})()}</p>
-          <p data-testid="embassy-check-date" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{trEn('اتراجع', lang)} <bdi dir="ltr" className="whitespace-nowrap">{dmy(EMBASSY_CHECKS[cur.cityEn]?.checkedAt || EMBASSY_CHECKED_AT)}</bdi></p>
+          <p data-testid="embassy-check-date" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{trEn('آخر مراجعة للبيانات', lang)} <bdi dir="ltr" className="whitespace-nowrap">{dmy(EMBASSY_CHECKS[cur.cityEn]?.checkedAt || EMBASSY_CHECKED_AT)}</bdi></p>
           {detailsOverride&&<p data-testid="embassy-details-source" className="rounded-xl border border-brand/20 p-2 text-xs leading-5 text-slate-600 dark:text-slate-300">{trEn('الحقول المعدّلة فقط:', lang)} {Object.keys(detail).map(key=>({address:trEn('العنوان', lang),phone:trEn('الهاتف', lang),hours:trEn('المواعيد', lang),url:trEn('الموقع', lang)}[key])).join('، ')}. <a href={detailsOverride.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-bold text-brand underline">{trEn('المصدر', lang)}</a> {trEn('· اتقرا', lang)} <bdi dir="ltr" className="whitespace-nowrap">{dmy(detailsOverride.sourceDate)}</bdi>{trEn('. مش تأكيد لكل بيانات البعثة أو الإحداثيات، واتأكد قبل الزيارة.', lang)}</p>}
           {(()=>{const n=embassyNoteFor(appContent?.items,cur.cityEn);return n?<p data-testid="embassy-note" className="rounded-xl bg-white p-2 text-xs leading-5 text-slate-700 dark:bg-night-2 dark:text-slate-300">{n.patch.note} <a href={n.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-bold text-brand underline">{trEn('المصدر', lang)}</a> ({trEn('اتقرا', lang)} {dmy(n.sourceDate)}).</p>:null})()}
           {detail.address&&<p data-testid="embassy-override-map-note" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{trEn('زر الخريطة مخفي لأن العنوان اتعدّل، والإحداثيات الأصلية مش دليل على مكان العنوان الجديد.', lang)}</p>}
@@ -171,6 +191,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
       {prayer && (
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
           <h3 className="mb-2 text-sm font-bold">{trEn('مواقيت الصلاة في', lang)} {cur.country}</h3>
+          {prayerMeta?.date&&<p className="mb-2 text-xs text-slate-500 dark:text-slate-400">{trEn('مواقيت يوم', lang)} <bdi dir="ltr">{prayerMeta.date}</bdi></p>}
           <div className="grid grid-cols-3 gap-2 text-center text-xs sm:grid-cols-6">
             {[['Fajr', trEn('الفجر', lang)], ['Sunrise', trEn('الشروق', lang)], ['Dhuhr', trEn('الظهر', lang)], ['Asr', trEn('العصر', lang)], ['Maghrib', trEn('المغرب', lang)], ['Isha', trEn('العشاء', lang)]].map(([k, l]) => (
               <div key={k} className="rounded-xl bg-paper p-2 dark:bg-night">
@@ -179,9 +200,13 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
               </div>
             ))}
           </div>
+          {(prayerMeta?.methodName||prayerMeta?.methodId)&&<p data-testid="prayer-method" className="mt-2 text-xs text-slate-500 dark:text-slate-400">{trEn('طريقة الحساب:', lang)} <bdi dir="ltr">{prayerMeta.methodId}{prayerMeta.methodName ? ' — ' + prayerMeta.methodName : ''}</bdi></p>}
           <p data-testid="prayer-source" className="mt-2 text-xs text-slate-500 dark:text-slate-400">{trEn('مصدر المواقيت:', lang)} <a href={ABROAD_META.prayerApi} target="_blank" rel="noreferrer" className="font-bold text-brand underline">AlAdhan API · <bdi dir="ltr">api.aladhan.com</bdi></a></p>
         </div>
       )}
+
+      {!prayer && prayerState === 'loading' && <div role="status" className="rounded-3xl bg-white p-4 text-xs leading-6 dark:bg-night-2">{trEn('جارٍ جلب مواقيت الصلاة…', lang)}</div>}
+      {!prayer && prayerState === 'failed' && <div role="status" className="rounded-3xl bg-white p-4 text-xs leading-6 dark:bg-night-2"><p>{trEn('مش قادرين نجيب مواقيت الصلاة دلوقتي، ومزوّد المواقيت مش بيرد. جرّب تاني أو راجع موقع البعثة.', lang)}</p><button type="button" onClick={() => setPrayerTry(n => n + 1)} className="mt-2 rounded-xl border border-softgray px-3 py-1 font-bold text-brand">{trEn('إعادة المحاولة', lang)}</button></div>}
 
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
         <h3 className="mb-2 text-sm font-bold">{trEn('روابط رسمية للمصريين بالخارج', lang)}</h3>
@@ -199,7 +224,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
         {ABROAD_META.note}<br />{trEn('المصدر:', lang)} {footerSource}
       </p>
       {section==='embassies'&&<div className="space-y-1 text-center text-xs leading-5 text-slate-500 dark:text-slate-400">
-          <p data-testid="embassy-record-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{trEn('مصدر بيانات البعثة:', lang)} <a href={/^https:\/\//.test(cur.url||'')?cur.url:undefined} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-bold text-brand underline">{(()=>{try{return new URL(cur.url).hostname.replace(/^www\./,'')}catch{return trEn('صفحة البعثة', lang)}})()}</a> {trEn('· اتراجع', lang)} <bdi dir="ltr" className="whitespace-nowrap">{dmy(EMBASSY_CHECKS[cur.cityEn]?.checkedAt || EMBASSY_CHECKED_AT)}</bdi>{(()=>{const ck=EMBASSY_CHECKS[cur.cityEn];const h=ck?.source?(()=>{try{return new URL(ck.source).hostname.replace(/^www\./,'')}catch{return ''}})():'';return h&&h!==(()=>{try{return new URL(cur.url).hostname.replace(/^www\./,'')}catch{return ''}})()?` · ${en?'and compare with':'ومقارنة مع'} ${h}`:''})()}</p>
+          <p data-testid="embassy-record-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{trEn('مصدر بيانات البعثة:', lang)} <a href={/^https:\/\//.test(cur.url||'')?cur.url:undefined} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-bold text-brand underline">{(()=>{try{return new URL(cur.url).hostname.replace(/^www\./,'')}catch{return trEn('صفحة البعثة', lang)}})()}</a>{(()=>{const ck=EMBASSY_CHECKS[cur.cityEn];const h=ck?.source?(()=>{try{return new URL(ck.source).hostname.replace(/^www\./,'')}catch{return ''}})():'';return h&&h!==(()=>{try{return new URL(cur.url).hostname.replace(/^www\./,'')}catch{return ''}})()?` · ${en?'and compare with':'ومقارنة مع'} ${h}`:''})()}</p>
           {(()=>{const ck=EMBASSY_CHECKS[cur.cityEn];if(!ck)return null;const t={matched:trEn('اتطابق مع المصدر', lang),partial:trEn('اتطابق جزئيًا', lang),conflict:trEn('مش محسوم', lang),unconfirmed:trEn('لم يتأكد من مصدر رسمي', lang)}[ck.status];return <p className="text-xs leading-5 text-slate-600 dark:text-slate-400">{detailsOverride?trEn('مراجعة بيانات الدليل الأصلي: ', lang):''}{t} · <a href={ck.source} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-bold text-brand underline">{trEn('المصدر', lang)}</a> <span className="block pt-0.5">{trEn('دي مقارنة مصادر مش توثيق رسمي.', lang)}</span></p>})()}
       </div>}
     </div>

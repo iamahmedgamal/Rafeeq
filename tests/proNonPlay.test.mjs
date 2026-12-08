@@ -26,7 +26,7 @@ test('upsell is disabled on Play builds and wired to locked items and account ba
   assert.match(u, /export function ProBanner/)
   const a = read('src/App.jsx')
   assert.ok((a.match(/openProUpsell/g) || []).length >= 3)
-  assert.match(a, /<ProBanner\/><SubscriptionCard/)
+  assert.match(a, /<ProBanner lang=\{lang\}\/><SubscriptionCard/)
   assert.match(a, /<ProUpsellHost/)
 })
 test('website has no Pro section, nav link or FAQ mention', () => {
