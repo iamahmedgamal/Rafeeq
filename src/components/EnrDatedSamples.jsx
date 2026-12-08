@@ -1,4 +1,5 @@
 import {isoToDmy,todayIso} from '../utils/dateFormat'
+import {durationAr,minutesBetween} from '../utils/durationAr'
 import {dmyAge} from '../utils/readAge'
 import {useEffect,useMemo,useRef,useState} from 'react'
 import {ENR_DATED_READS as evidence} from '../data/enrDatedReads'
@@ -83,9 +84,10 @@ export default function EnrDatedSamples({period='all',klass='all',focusStation='
   const renderCard=({row},keyPrefix='')=>{
       const candidate=evidence.stopLists23[`${row.no}|${routeKey}`]
       const stops=candidate?.fromDate===row.dep?candidate:null
+      const tripMinutes=minutesBetween(row.dep,row.arr)
       return <article key={keyPrefix+routeKey+row.no+row.dep} className="space-y-2 rounded-2xl border border-line bg-paper p-3 leading-6 dark:border-night-line dark:bg-night">
         <h4 className="font-extrabold text-brand dark:text-mint">قطار <bdi>{row.no}</bdi>{typeByNo.get(row.no)?` · ${TRAIN_TYPE_AR[typeByNo.get(row.no)]||typeByNo.get(row.no)}`:''} · {stationName(fromKey)} ← {stationName(to)}{stops?` · ${arabicCount(stops.route.length,STATION_COUNT)}`:""}</h4>
-        <p>قيام <bdi>{row.dep.slice(11,16)}</bdi> يوم <bdi>{isoToDmy(row.dep.slice(0,10))}</bdi><br/>وصول <bdi>{row.arr.slice(11,16)}</bdi> يوم <bdi>{isoToDmy(row.arr.slice(0,10))}</bdi></p>
+        <p>قيام <bdi>{row.dep.slice(11,16)}</bdi> يوم <bdi>{isoToDmy(row.dep.slice(0,10))}</bdi><br/>وصول <bdi>{row.arr.slice(11,16)}</bdi> يوم <bdi>{isoToDmy(row.arr.slice(0,10))}</bdi>{durationAr(tripMinutes)?<> · المدة <bdi>{durationAr(tripMinutes)}</bdi></>:null}</p>
         <p className="font-bold">{row.fares.map(([label,fare],i)=><span key={label}>{i>0&&' · '}<bdi>{CLASS_AR[label]||label}: {Number(fare).toLocaleString('en-US')}</bdi> ج.م</span>)}</p>
         {stops&&<details className="rounded-xl border border-line p-2 dark:border-night-line"><summary className="cursor-pointer font-bold">محطات القطار في القراءة دي</summary><p className="mt-2 break-words" dir="ltr">{stops.route.join(' → ')}</p><p className="mt-2 text-slate-500 dark:text-slate-400">الأسماء زي المصدر. مفيش مواعيد وصول وقيام لكل محطة في القراءة دي. «UPPER EGYPT» اسم مصدر، ومش هنحوّله لموقع تخميني.</p></details>}
         <EnrSeatCheck train={{no:row.no}} from={fromKey} to={to} cardDate={row.dep.slice(0,10)}/>

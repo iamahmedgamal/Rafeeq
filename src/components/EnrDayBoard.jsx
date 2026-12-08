@@ -1,3 +1,4 @@
+import { durationAr } from '../utils/durationAr.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeftRight, Clock, ExternalLink, MapPin, Ticket } from 'lucide-react'
 import DateInput from './ui/DateInput'
@@ -14,13 +15,6 @@ const clockCairo = value => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', 
 const timeCairo = iso => {
   const ms = Date.parse(iso)
   return Number.isFinite(ms) ? clockCairo(new Date(ms)) : ''
-}
-const durationAr = minutes => {
-  if (!Number.isFinite(minutes) || minutes <= 0) return ''
-  const hours = Math.floor(minutes / 60)
-  const rest = minutes % 60
-  if (!hours) return `${rest}د`
-  return rest ? `${hours}س ${rest}د` : `${hours}س`
 }
 const classRank = name => {
   const at = ENR_CLASS_ORDER.indexOf(name)
