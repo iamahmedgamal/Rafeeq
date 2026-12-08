@@ -249,10 +249,10 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
           column and the card sits beside them, so nothing useful waits below the fold. */}
       <div className={'mb-4 grid gap-4 '+(queueShown?'xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]':'')}>
       <div className="order-2 grid grid-cols-2 gap-3 xl:order-1">
-        <Stat label="نشطين آخر 30 يوم (مسجلين من الإطلاق)" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={d.usersLoaded?(usersCapped?'وصلنا لحد 1000 سجل، الرقم تقريبي':'عدّ من سجلات المسجلين من الإطلاق مباشرة، مش اتصال حي'):status('users')} />
-        <Stat label="كل سجلات المستخدمين من الإطلاق" value={fmtNum(uc?.all)} icon={Users} foot={uc ? 'عدّ مباشر من الخادم للسجلات المسجّلة من تاريخ الإطلاق، نفس تعريف القايمة اللي تحت، مش حسابات دخول' : status('userCounts')} />
-        <Stat label="نشطين آخر 30 يوم (كل السجلات)" value={fmtNum(uc?.active30)} icon={Activity} foot={uc ? 'عدّ مباشر من الخادم حسب آخر ظهور، مش اتصال حي' : status('userCounts')} />
-        <Stat label="أقسام فيها شغل مستني" value={measuredQueues.length ? fmtNum(queueNeeds) : '—'} icon={LifeBuoy} tone={queueNeeds ? 'warn' : 'brand'} foot={measuredQueues.length ? `اتراجع ${measuredQueues.length} من ${queue.length} أقسام` : sourceMessage(familyStates.queues?.state || 'not_requested')} />
+        <Stat label="نشطين آخر 30 يوم (مسجلين من الإطلاق)" value={d.usersLoaded&&Number.isFinite(act.mau)?fmtNum(act.mau):'لسه ما اتقرأش'} icon={Activity} foot={d.usersLoaded?(usersCapped?'وصلنا لحد 1000 سجل، الرقم تقريبي':'عدّ من سجلات المسجلين من الإطلاق مباشرة، مش اتصال حي'):status('users')} />
+        <Stat label="كل سجلات المستخدمين من الإطلاق" value={Number.isFinite(uc?.all)?fmtNum(uc.all):'لسه ما اتقرأش'} icon={Users} foot={uc ? 'عدّ مباشر من الخادم للسجلات المسجّلة من تاريخ الإطلاق، نفس تعريف القايمة اللي تحت، مش حسابات دخول' : status('userCounts')} />
+        <Stat label="نشطين آخر 30 يوم (كل السجلات)" value={Number.isFinite(uc?.active30)?fmtNum(uc.active30):'لسه ما اتقرأش'} icon={Activity} foot={uc ? 'عدّ مباشر من الخادم حسب آخر ظهور، مش اتصال حي' : status('userCounts')} />
+        <Stat label="أقسام فيها شغل مستني" value={measuredQueues.length ? fmtNum(queueNeeds) : 'لسه ما اتقرأش'} icon={LifeBuoy} tone={queueNeeds ? 'warn' : 'brand'} foot={measuredQueues.length ? `اتراجع ${measuredQueues.length} من ${queue.length} أقسام` : sourceMessage(familyStates.queues?.state || 'not_requested')} />
       </div>
       {/* The card earns its place only when something is waiting on a person: rows that still have work,
           or one quiet line when nothing does. Rows that were never read are counted in that line instead of

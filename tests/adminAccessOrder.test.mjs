@@ -46,7 +46,7 @@ test('the queue card keeps its permission gate and its tickets shortcut', () => 
 test('the queue figure counts sections and says so', () => {
   assert.match(overview, /const measuredQueues = queue\.map\(item => overviewQueueRowCount\(queueCounts, ticketCount, item\.tab\)\?\.value\)\.filter\(Number\.isFinite\)/, 'only rows that were read are measured')
   assert.match(overview, /const queueNeeds = measuredQueues\.filter\(value => value > 0\)\.length/, 'the number is a count of sections with work')
-  assert.match(overview, /<Stat label="أقسام فيها شغل مستني" value=\{measuredQueues\.length \? fmtNum\(queueNeeds\) : '—'\}/, 'the label matches the number, and nothing measured reads as a dash')
+  assert.match(overview, /<Stat label="أقسام فيها شغل مستني" value=\{measuredQueues\.length \? fmtNum\(queueNeeds\) : 'لسه ما اتقرأش'\}/, 'the label matches the number, and nothing measured names the state instead of a dash')
   assert.match(overview, /foot=\{measuredQueues\.length \? `اتراجع \$\{measuredQueues\.length\} من \$\{queue\.length\} أقسام`/, 'the foot says how many sections were measured')
 })
 
