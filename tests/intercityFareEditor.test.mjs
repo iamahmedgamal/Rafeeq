@@ -32,7 +32,7 @@ test('a plain amount is stored as written and stamped with the read date and the
  assert.equal(after.fareVerifiedAt,TODAY)
  assert.equal(after.fareSourceUrl,'https://go-bus.com/fares')
  assert.deepEqual(after.contentEdit.fields,['fare','currency'])
- assert.equal(after.scheduleVerifiedAt,undefined)
+ assert.equal(after.scheduleVerifiedAt,row.scheduleVerifiedAt,'a fare edit does not un-verify a timetable nobody touched')
  assert.equal(edit({fare:'250.5'}).fare,'250.5')
  assert.equal(edit({fare:'0'}).fare,'0')
 })

@@ -42,7 +42,9 @@ export function intercityDraft(form,before,today=new Date().toLocaleDateString('
  if(changed.some(k=>before?.[k]&&!patch[k]))throw Error('الحقل المنشور غير الفارغ ما يتمسحش ضمنيًا.')
  if(!changed.length&&!fareChanged&&!currencyChanged)throw Error('مفيش تغيير في بيانات الرحلة.')
  const after={...before,...patch}
- delete after.scheduleVerifiedAt
+ // A stamp is evidence for a value. The schedule stamp answers for the timetable text and the duration, so it is dropped
+ // only when one of those moved; a note, a fare or a link edit does not un-verify a timetable nobody touched.
+ if(changed.includes('schedule')||changed.includes('duration'))delete after.scheduleVerifiedAt
  if(fareChanged){after.fare=fareText;after.fareVerifiedAt=form.sourceDate;after.fareSourceUrl=form.sourceUrl}
  if(currencyChanged){if(currency)after.currency=currency;else delete after.currency}
  return{...after,contentEdit:{sourceUrl:form.sourceUrl,sourceDate:form.sourceDate,fields:[...changed,...(fareChanged?['fare']:[]),...(currencyChanged?['currency']:[])],verification:'unconfirmed'}}
