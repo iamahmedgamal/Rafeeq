@@ -229,10 +229,6 @@ export async function playRecitation({ url, alternatives = [], title = '', artis
 }
 
 export function resumeRecitation() {
-  // Nothing is loaded, so there is nothing to resume. Asking the service anyway makes it start whatever URL it still
-  // remembers from earlier in the session, which is sound that no press asked for. A play press goes through
-  // playRecitation, which loads the track first.
-  if (!current.url) return
   paused = false
   const mn = mediaNotif()
   if (mn?.resumeNative) {

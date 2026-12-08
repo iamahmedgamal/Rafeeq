@@ -27,7 +27,6 @@ import {
   JUZ_START_PAGES,
   juzForPage,
   mushafDirectImageCandidates,
-  MUSHAF_FRAME_ASPECT,
   surahForPage
 } from '../utils/mushafCache'
 import { allowMushafAutoDownload, getMushafRunState, mushafLinkNoteShown, startMushafRun, stopMushafRun, subscribeMushafRun } from '../utils/mushafOffline'
@@ -576,9 +575,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       setPage(restore.at.page)
       setActiveAyahIdx(restore.at.idx)
       playingModeRef.current = 'page'
-      // A paused recitation is where the person left it, not something playing: showing it as playing is what put
-      // «إيقاف التلاوة» and the floating stop button on a mushaf that was silent.
-      setPlayingAudio(restore.playing)
+      setPlayingAudio(true)
       setRecitationHandlers({
         onEnded: () => endedRef.current?.(),
         onTrack: ({ index }) => {
@@ -1217,14 +1214,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               <p className={'text-xs font-bold ' + (darkShell ? 'text-white/70' : 'text-slate-500')}>جاري تحميل صفحة {page} من مصحف المدينة...</p>
             </div>
           ) : !svgFailed && !showAyahOverlay && activeImgSrc ? (
-            <div
-              className={'mx-auto flex max-h-full w-full max-w-[540px] flex-col items-center overflow-hidden rounded-2xl border p-1.5 sm:p-2.5 shadow-sm ' + (night ? 'border-white/10 bg-[#0D2226]' : dim ? 'border-brass-deep/25 bg-[#E7DCC4]' : sepia ? 'border-amber-700/25 bg-[#FBF3E4]' : 'border-amber-200/80 bg-[#FFFDF9]')}
-              // The frame takes the page's own shape instead of the height of the screen. A full-height card letterboxed
-              // the page and left a band of card above it and another below it: those bands were the empty patches on
-              // the reading screen. The frame now ends where the page ends, centred on the screen.
-              style={{ aspectRatio: MUSHAF_FRAME_ASPECT }}
-            >
-              <div className="relative flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden">
+            <div className={'mx-auto flex h-full w-full max-w-[540px] flex-col items-center justify-between rounded-2xl border p-1.5 sm:p-2.5 shadow-sm ' + (night ? 'border-white/10 bg-[#0D2226]' : dim ? 'border-brass-deep/25 bg-[#E7DCC4]' : sepia ? 'border-amber-700/25 bg-[#FBF3E4]' : 'border-amber-200/80 bg-[#FFFDF9]')}>
+              <div className="relative flex flex-1 min-h-0 w-full items-center justify-center overflow-hidden">
                 <img
                   src={activeImgSrc}
                   onTouchStart={() => { if (pageMeta?.ayahs?.[activeAyahIdx]) startLongPressAyah(pageMeta.ayahs[activeAyahIdx], activeAyahIdx) }}
@@ -1245,7 +1236,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   }}
                   alt={`صفحة ${page} من مصحف المدينة`}
                   draggable={false}
-                  className={'h-full w-full object-contain ' + (night ? 'brightness-95 contrast-125 invert-[0.92] hue-rotate-180' : dim ? 'brightness-[0.84] contrast-[0.94] sepia-[0.18]' : '')}
+                  className={'max-h-full max-w-full h-full w-full object-contain mx-auto ' + (night ? 'brightness-95 contrast-125 invert-[0.92] hue-rotate-180' : dim ? 'brightness-[0.84] contrast-[0.94] sepia-[0.18]' : '')}
                 />
               </div>
 
