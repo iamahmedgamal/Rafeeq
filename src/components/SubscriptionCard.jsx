@@ -393,7 +393,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
             )}
           </div>
         </div>
-        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-paper px-3 py-1 text-xs font-bold text-nile dark:bg-night dark:text-mint">
+        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-nile dark:text-mint">
           {loading ? null : isPro ? 'التفاصيل' : 'الباقات'}
           {expanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
         </span>
