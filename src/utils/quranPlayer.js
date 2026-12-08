@@ -253,11 +253,21 @@ export async function syncWithService() {
   if (state !== 'playing' && state !== 'loading' && state !== 'paused') return null
   playing = state === 'playing'
   starting = state === 'loading'
+  // The queue travels back with the snapshot, so the page can follow an entry the service starts on its own even
+  // though this page never queued it.
+  const queue = Array.isArray(live.queue)
+    ? live.queue.map(item => ({ url: item?.url || '', title: item?.title || '', alternatives: [], meta: typeof item?.meta === 'string' ? item.meta : '' }))
+    : current.queue
+  if (live.snapshotError) {
+    // The service could not build its snapshot: say so out loud instead of looking like nothing is playing.
+    try { console.warn('Rafeeq playback snapshot failed:', live.snapshotError) } catch {}
+  }
   current = {
     ...current,
     url: live.url || current.url,
     title: live.title || current.title,
     source: live.source || current.source,
+    queue,
     serviceIndex: typeof live.index === 'number' ? live.index : -1,
     serviceQueueLength: typeof live.queueLength === 'number' ? live.queueLength : 0
   }

@@ -39,6 +39,7 @@ import { registerNativePushToken } from '../firebase'
 import { haptic } from '../utils/haptics'
 import { markWirdRead, readWirdResume, saveAudioResume, wirdResumeLabel } from '../utils/wirdResume'
 import { appendRecitationQueue, playRecitation, setRecitationHandlers, stopRecitation, playerState, subscribePlayer, syncWithService } from '../utils/quranPlayer'
+import { readerRestoreFromService } from '../utils/readerQueueRestore'
 import { apiUrl } from '../utils/apiBase'
 
 
@@ -550,21 +551,15 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     let cancelled = false
     syncWithService().then(st => {
       if (cancelled || !st || st.source !== 'reader') return
-      const items = Array.isArray(st.queue) ? st.queue : []
-      const map = items.map(item => {
-        try {
-          const m = JSON.parse(item?.meta || 'null')
-          return m && Number.isFinite(m.page) && Number.isFinite(m.idx) ? { page: Number(m.page), idx: Number(m.idx) } : null
-        } catch { return null }
-      })
-      // A surah queue carries no page identity: there is no ayah to highlight, so the reader stays as it is.
-      if (!map.length || map.some(entry => !entry)) return
-      const at = Math.max(0, Math.min(map.length - 1, Number(st.index) || 0))
-      readerQueueMapRef.current = map
-      readerBasePageRef.current = map[0].page
-      readerTopPageRef.current = map[map.length - 1].page
-      setPage(map[at].page)
-      setActiveAyahIdx(map[at].idx)
+      // The mapping lives in readerQueueRestore, so it is a function a test can call: a surah queue, a broken meta
+      // or another screen's recitation all come back as null and the reader is left alone.
+      const restore = readerRestoreFromService(st)
+      if (!restore) return
+      readerQueueMapRef.current = restore.map
+      readerBasePageRef.current = restore.basePage
+      readerTopPageRef.current = restore.topPage
+      setPage(restore.at.page)
+      setActiveAyahIdx(restore.at.idx)
       playingModeRef.current = 'page'
       setPlayingAudio(true)
       setRecitationHandlers({

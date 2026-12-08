@@ -30,6 +30,8 @@ public class RafeeqAudioService extends Service {
   static volatile String radioStatus = "idle";
   // Short machine-readable reason for the last radio failure (resolve / mp_error / prepare_timeout / stall), shown in the app so a device failure can be diagnosed.
   static volatile String radioDetail = "";
+  // The last failure while building the page's playback snapshot, empty when the last one succeeded.
+  static volatile String snapshotError = "";
   // Stage timings of the last radio start (ms since the play request), read by the app to show where the time went.
   static volatile String radioTrace = "";
   private static volatile long traceT0 = 0;
@@ -750,27 +752,38 @@ public class RafeeqAudioService extends Service {
   // the queue is. Only the service knows, because it is what keeps playing while the page is not running.
   public void fillPlaybackSnapshot(org.json.JSONObject out) {
     if (out == null) return;
-    String state = isPlaying ? "playing" : (preparing ? "loading" : (player != null && curUrl != null && !curUrl.isEmpty() ? "paused" : "idle"));
+    // The shape is built in PlaybackSnapshot, which has no Android types and is therefore run by a test. This method
+    // only copies it into the bridge object.
     try {
-      out.put("state", state);
-      out.put("title", curTitle == null ? "" : curTitle);
-      out.put("url", curUrl == null ? "" : curUrl);
-      out.put("index", queue.isEmpty() ? -1 : queueIndex);
-      out.put("queueLength", queue.size());
-      out.put("source", curSource == null ? "" : curSource);
-      // The whole queue travels back, with each entry's page identity, so a page that reopens can rebuild the
-      // map from a queue index to the page and ayah it queued the entry for.
-      org.json.JSONArray entries = new org.json.JSONArray();
-      for (QueueItem item : queue) {
-        org.json.JSONObject entry = new org.json.JSONObject();
-        entry.put("url", item.url == null ? "" : item.url);
-        entry.put("title", item.title == null ? "" : item.title);
-        entry.put("meta", item.meta == null ? "" : item.meta);
-        entries.put(entry);
+      java.util.List<PlaybackSnapshot.Entry> items = new java.util.ArrayList<>();
+      for (QueueItem item : queue) items.add(new PlaybackSnapshot.Entry(item.url, item.title, item.meta));
+      String state = PlaybackSnapshot.state(isPlaying, preparing, player != null, curUrl);
+      java.util.Map<String, Object> snapshot = PlaybackSnapshot.build(state, curTitle, curUrl, queueIndex, items, curSource);
+      for (java.util.Map.Entry<String, Object> field : snapshot.entrySet()) {
+        Object value = field.getValue();
+        if (value instanceof java.util.List) {
+          org.json.JSONArray rows = new org.json.JSONArray();
+          for (Object row : (java.util.List<?>) value) {
+            if (!(row instanceof java.util.Map)) continue;
+            org.json.JSONObject entry = new org.json.JSONObject();
+            for (java.util.Map.Entry<?, ?> pair : ((java.util.Map<?, ?>) row).entrySet()) {
+              entry.put(String.valueOf(pair.getKey()), pair.getValue());
+            }
+            rows.put(entry);
+          }
+          out.put(field.getKey(), rows);
+        } else {
+          out.put(field.getKey(), value);
+        }
       }
-      out.put("queue", entries);
-      out.put("meta", currentMeta());
-    } catch (Exception ignored) {}
+      snapshotError = "";
+    } catch (Exception e) {
+      // A snapshot that fails half way used to come back partial and silent, and the page simply sat there. Name it,
+      // in the log and in the snapshot, so a device report can point at the cause.
+      snapshotError = e.getClass().getSimpleName() + ":" + e.getMessage();
+      android.util.Log.e("RafeeqAudio", "playback snapshot failed: " + snapshotError, e);
+      try { out.put("snapshotError", snapshotError); } catch (Exception ignored) {}
+    }
   }
 
   private void publishRadio(String status) {

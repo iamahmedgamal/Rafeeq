@@ -196,7 +196,11 @@ public class MediaNotifPlugin extends Plugin {
           if (alt != null && alt.startsWith("https://") && !alt.equals(itemUrl)) alts.add(alt);
         }
       }
-      queue.add(new RafeeqAudioService.QueueItem(itemUrl, item.optString("title", ""), alts, item.optString("meta", "")));
+      // A meta that is not a string is refused rather than stringified: an object would reach the page as
+      // "{page=1, idx=2}", fail to parse there, and the reader would quietly stay on the wrong ayah.
+      Object rawMeta = item.opt("meta");
+      String meta = rawMeta instanceof String ? (String) rawMeta : "";
+      queue.add(new RafeeqAudioService.QueueItem(itemUrl, item.optString("title", ""), alts, meta));
     }
     return queue;
   }
