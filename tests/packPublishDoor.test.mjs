@@ -45,7 +45,7 @@ test('rows carry both what was published and what the server serves, and only di
 test('a publish result counts the classes it wrote, and refuses to claim a publish that wrote none', () => {
   const { manifest } = renderPacks({ collections: {}, documents: {}, now })
   const text = publishResultText({ manifest })
-  assert.match(text, /اتنشر 4 باكدج من 6/)
+  assert.match(text, /النشر رجع بدون أي باكدج/)
   assert.match(publishResultText({ manifest: { packs: {} } }), /بدون أي باكدج/)
 })
 

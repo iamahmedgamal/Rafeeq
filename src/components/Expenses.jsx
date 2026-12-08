@@ -7,6 +7,7 @@ import DateInput from './ui/DateInput'
 import { haptic } from '../utils/haptics'
 import { motion } from '../motion/motion.js'
 import { useSubscription } from '../utils/pro'
+import { openProLocked } from './ProUpsell'
 import DataBackupCard from './DataBackupCard'
 import { expensesToCsv } from '../utils/expensesCsv'
 import { expensesReportHtml } from '../utils/expensesReport'
@@ -269,8 +270,8 @@ export default function Expenses({ focusAdd = false, lang = 'ar' }){
     </div>}
 
     <BudgetPanel lang="ar"/>
-    {isPro&&rows.length>0&&<button type="button" onClick={exportCsv} className="rf-tap min-h-[44px] w-full rounded-2xl bg-white text-[13px] font-bold text-brand shadow-sm dark:bg-night-2">{trEn('تصدير المصروفات كملف CSV', lang)+(HEALTH_FEATURES?' (برو)':'')}</button>}
-    {isPro&&rows.length>0&&<button type="button" onClick={printReport} className="rf-tap min-h-[44px] w-full rounded-2xl bg-white text-[13px] font-bold text-brand shadow-sm dark:bg-night-2">{trEn('تقرير المصروفات الشهري PDF', lang)+(HEALTH_FEATURES?' (برو)':'')}</button>}
+    {rows.length>0&&<button type="button" data-pro-locked="expenses-csv" aria-disabled={!isPro} onClick={()=>{if(!isPro){openProLocked('تصدير المصروفات');return}exportCsv()}} className={'rf-tap min-h-[44px] w-full rounded-2xl bg-white text-[13px] font-bold shadow-sm dark:bg-night-2 '+(isPro?'text-brand':'text-slate-500 dark:text-slate-400')}>{trEn('تصدير المصروفات كملف CSV', lang)+(HEALTH_FEATURES?' (برو)':'')}{!isPro&&' · للبرو'}</button>}
+    {rows.length>0&&<button type="button" data-pro-locked="expenses-pdf" aria-disabled={!isPro} onClick={()=>{if(!isPro){openProLocked('تقرير المصروفات الشهري');return}printReport()}} className={'rf-tap min-h-[44px] w-full rounded-2xl bg-white text-[13px] font-bold shadow-sm dark:bg-night-2 '+(isPro?'text-brand':'text-slate-500 dark:text-slate-400')}>{trEn('تقرير المصروفات الشهري PDF', lang)+(HEALTH_FEATURES?' (برو)':'')}{!isPro&&' · للبرو'}</button>}
     {isPro&&<DataBackupCard/>}
     {!isPro&&rows.length>0&&<p className="px-1 text-center text-xs leading-5 text-slate-500 dark:text-slate-400">{HEALTH_FEATURES?trEn('تصدير CSV وتقرير PDF شهري متاحين في رفيق برو.', lang):trEn('تصدير CSV وتقرير PDF شهري متاحين للمشتركين.', lang)}</p>}
     <p className="px-1 text-center text-xs leading-5 text-slate-500 dark:text-slate-400">{trEn('المصروفات محفوظة على موبايلك بس. مفيش حاجة بتترفع على النت.', lang)}</p>

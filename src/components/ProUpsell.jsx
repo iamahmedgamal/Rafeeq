@@ -16,6 +16,15 @@ export function openProUpsell() {
   window.dispatchEvent(new Event(UPSELL_EVENT))
   return true
 }
+// Every locked control goes through here: it names the thing the person just tapped, then opens the same
+// subscription dialog, so the answer is always «‹this› is Pro» and the way to buy is one tap away.
+export function openProLocked(label) {
+  if (!PRO_UPSELL_ENABLED || typeof window === 'undefined') return false
+  // The label rides on the event itself: the dialog is opened by whichever locked control was tapped, and two
+  // taps in a row must each name their own feature instead of inheriting the first one's name.
+  window.dispatchEvent(new CustomEvent(UPSELL_EVENT, { detail: { label: String(label || '').trim() } }))
+  return true
+}
 export function requestOpenSubscription() {
   if (!PRO_UPSELL_ENABLED || typeof window === 'undefined') return false
   pendingOpen = true
@@ -37,10 +46,11 @@ export function ProLockIcon({ size = 12 }) {
 // Mounted once in App. Opens when a locked Pro item is tapped.
 export function ProUpsellHost({ policy, goToAccount }) {
   const [open, setOpen] = useState(false)
+  const [label, setLabel] = useState('')
   const { isPro } = useSubscription()
   useEffect(() => {
     if (!PRO_UPSELL_ENABLED) return undefined
-    const show = () => setOpen(true)
+    const show = event => { setLabel(event?.detail?.label || ''); setOpen(true) }
     window.addEventListener(UPSELL_EVENT, show)
     const goSub = () => { setOpen(false); goToAccount?.() }
     window.addEventListener(OPEN_SUB_EVENT, goSub)
@@ -53,6 +63,7 @@ export function ProUpsellHost({ policy, goToAccount }) {
         <h2 className="inline-flex items-center gap-1.5 text-base font-extrabold text-nile dark:text-white"><Crown size={18} className="text-brass" />رفيق برو</h2>
         <button type="button" aria-label="إغلاق" onClick={() => setOpen(false)} className="rounded-full p-1.5"><X size={16} /></button>
       </div>
+      {label&&<p data-pro-locked={label} className="rounded-xl bg-brass/15 px-2.5 py-1.5 text-xs font-extrabold text-nile dark:text-brass">{label} للبرو</p>}
       <p className="text-xs font-bold">الميزة دي ضمن رفيق برو. اشترك وهتفتح:</p>
       <ul className="space-y-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{proBenefits(policy).map(line => <li key={line}>• {line}</li>)}</ul>
       <button type="button" onClick={() => requestOpenSubscription()} className="rf-grad-btn w-full rounded-xl py-2.5 text-xs font-bold">شوف الباقات واشترك</button>

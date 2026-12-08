@@ -10,6 +10,7 @@ import { familyHealthWorkbook, medicationsWorkbook } from '../utils/xlsx'
 import { buildFamilyItems } from '../utils/familyReminders'
 import { nextVaccineStage, isVerifiedVaccine } from '../utils/familyDates'
 import { readBudgetSummary, EXPENSES_CHANGED_EVENT } from '../utils/expensesStore'
+import { openProLocked } from './ProUpsell'
 import { ENTITLEMENT_DEFAULTS, isChildMember, isPersonalMember, reminderEntitlements, selectionWithinLimit } from '../utils/entitlements'
 import { SectionSwitch } from './ui/StateViews'
 import { syncAllWidgets } from '../utils/widgets'
@@ -397,7 +398,12 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
   })():null
   const openFever=mFevers.find(x=>Number(x.temp)>=38&&x.remindAt&&new Date(x.remindAt).getTime()>Date.now())||null
   const lastLab=mLabs.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0]||null
-  const allQa=[...PARENTING_QA,...remoteGuides.filter(x=>!x.type||x.type==='qa')]
+  // A cloud row that carries the id of a bundled row replaces it: an edit made in the dashboard shows once, on the row
+  // it came from, instead of arriving as a second row beside it. A row with no matching id is added, which is how a
+  // guide written in the dashboard appears at all.
+  const remoteQa=remoteGuides.filter(x=>!x.type||x.type==='qa')
+  const remoteQaIds=new Set(remoteQa.map(x=>x.id).filter(Boolean))
+  const allQa=[...PARENTING_QA.filter(x=>!remoteQaIds.has(x.id)),...remoteQa]
   // Chips come from the data itself: an age label that is not listed still gets its own chip,
   // so a question can never disappear just because its age wording changed.
   const qaAgeOrder=['0-3 شهور','3-6 شهور','6-12 شهر','1-3 سنوات','3-6 سنوات','6-12 سنة','0-12 شهر','0-3 سنوات','3-12 سنة']
@@ -410,6 +416,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
     {!famPro&&children.length>policy.freeChildren&&<div className="rounded-2xl bg-paper p-4 text-sm dark:bg-night">
       <p>اختار {policy.freeChildren===1?'الطفل النشط في الباقة المجانية':`لحد ${policy.freeChildren} أطفال نشطين`}. باقي الملفات محفوظة للقراءة والتصدير والحذف.</p>
       <div className="mt-2 flex flex-wrap gap-2">{children.map(child=><button type="button" key={child.id} aria-pressed={activeFree.includes(child.id)} onClick={()=>chooseFree(child.id)} className="rounded-lg border border-line px-3 py-2">{child.name}{activeFree.includes(child.id)?' ✓':''}</button>)}</div>
+      <button type="button" data-pro-locked="family-members" onClick={()=>openProLocked('ملفات أسرة أكتر')} className="mt-2 rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white">شوف رفيق برو · أفراد أكتر</button>
     </div>}
     {storeWarn&&<div role="alert" className="rounded-2xl border border-amber-400/60 bg-amber-50 p-3 text-xs leading-6 text-amber-950 dark:border-amber-500/40 dark:bg-night-2 dark:text-amber-200">
       <b>مقدرناش نحفظ آخر تغيير على الموبايل.</b> مساحة التطبيق اتملّت، والتغييرات الجديدة مش محفوظة وممكن تضيع لو قفلت التطبيق. صدّر بيانات الأسرة دلوقتي، وبعدها امسح صور تحاليل قديمة عشان الحفظ يرجع.

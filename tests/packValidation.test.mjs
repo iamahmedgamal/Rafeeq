@@ -41,7 +41,7 @@ test('services: a fees field that is not a list is refused, a list is kept', () 
 })
 
 test('transit: an unknown type, a train with no number, and half a coordinate are all refused', () => {
-  assert.deepEqual([...TRANSIT_TYPES], ['hub', 'train', 'metro'])
+  assert.deepEqual([...TRANSIT_TYPES], ['hub', 'train', 'metro', 'bus'])
   assert.equal(rowPasses('transitData', { id: 'a', type: 'hub', name: 'محطة' }), true)
   assert.equal(rowPasses('transitData', { id: 'a', type: 'train', no: '986' }), true)
   assert.equal(rowPasses('transitData', { id: 'a', type: 'train' }), false)

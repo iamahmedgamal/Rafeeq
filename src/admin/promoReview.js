@@ -1,3 +1,5 @@
+// Past this many days a code needs the owner to confirm it in the review, not just a keystroke in the form.
+export const PROMO_MAX_DAYS = 90
 export function promoCreateReview({codes,packageName,durationDays,maxUses,expiresAt},now=Date.now()){
  if(!Array.isArray(codes)||codes.length<1||codes.length>50)throw Error('اختار من1لـ50كود.')
  const clean=codes.map(value=>String(value).trim().toUpperCase())
@@ -6,7 +8,7 @@ export function promoCreateReview({codes,packageName,durationDays,maxUses,expire
  if(!name||name.length>60||!Number.isInteger(days)||days<1||days>365||!Number.isInteger(uses)||uses<1||uses>10000)throw Error('راجع اسم الباقة والأيام1لـ365والاستخدامات1لـ10000.')
  let expiry=''
  if(expiresAt){expiry=new Date(expiresAt).toISOString();if(Date.parse(expiry)<=now)throw Error('انتهاء الصلاحية لازم يكون في المستقبل.')}
- return {action:'admin_create',codes:clean,packageName:name,durationDays:days,maxUses:uses,expiresAt:expiry}
+ return {action:'admin_create',codes:clean,packageName:name,durationDays:days,maxUses:uses,expiresAt:expiry,long:days>PROMO_MAX_DAYS}
 }
 export function promoExtendReview(uid,days){
  uid=String(uid||'').trim();days=Number(days)

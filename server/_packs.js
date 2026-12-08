@@ -149,8 +149,12 @@ export function renderPacks({ collections = {}, documents = {}, now = () => new 
   const publishedAt = now()
   const packs = {}
   const writes = []
-  for (const name of ['services', 'transitData', 'intercityData', 'familyGuides']) {
+  for (const name of PACK_COLLECTIONS) {
     const { version, body } = buildPack(name, collections[name] || [], publishedAt)
+    // An empty pack says nothing. Left in the manifest it costs every install one fetch, and it makes a class that has
+    // no rows look like a class the owner emptied on purpose. A class the manifest does not name is already handled on
+    // the device: packClient answers 'not-published' and the read falls through to Firestore and then the built-ins.
+    if (!body.rows.length) continue
     packs[name] = version
     writes.push({ path: packDocPath(name, version), data: { class: name, version, publishedAt, body: JSON.stringify(body) } })
   }

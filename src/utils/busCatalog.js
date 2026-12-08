@@ -4,10 +4,16 @@ import { isValidHttpsUrl, isValidIsoDate } from './dataValidation.js'
 // from another operator, or a similar label, never binds an identity.
 export function mergeBusCatalog(bundled = [], remote = []) {
   const rows = bundled.map(row => ({ ...row }))
+  // A cloud row that carries the id of a bundled row replaces it whole: an edit made in the dashboard has to show
+  // once, on the row it came from, instead of arriving as a second row beside it. Rows without a matching id keep the
+  // reviewed correction path below.
+  const bundledIndex = new Map()
+  rows.forEach((row, index) => { if (typeof row.id === 'string' && row.id) bundledIndex.set(row.id, index) })
   const targets = new Map()
   for (const item of remote) if (item?.targetNo !== undefined) targets.set(item.targetNo, (targets.get(item.targetNo) || 0) + 1)
   for (const item of remote) {
     if (!item || item.type !== 'bus') continue
+    if (typeof item.id === 'string' && item.id && bundledIndex.has(item.id)) { rows[bundledIndex.get(item.id)] = { ...item }; continue }
     if (item.targetNo !== undefined) {
       if (typeof item.targetNo !== 'string' || !/^نقل جماعي (?:\d{1,4}|G[12])$/.test(item.targetNo) || item.no !== item.targetNo || typeof item.route !== 'string' || !item.route.trim() || item.route.length > 450 || !isValidHttpsUrl(item.source) || !isValidIsoDate(item.sourceDocumentDate) || Date.parse(item.sourceDocumentDate) > Date.now() || targets.get(item.targetNo) !== 1) continue
       const matches = rows.map((row,index)=>row.no===item.targetNo?index:-1).filter(index=>index>=0)

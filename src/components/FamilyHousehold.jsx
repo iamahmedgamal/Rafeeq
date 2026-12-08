@@ -5,6 +5,7 @@ import { addDoc, arrayRemove, collection, doc, getDocs, limit, onSnapshot, order
 import { Users, UserPlus, ShieldAlert, Pill, Trash2, Copy, Check, Crown } from 'lucide-react'
 import { db, ensureAuth } from '../firebase'
 import { canManageFamily, checkDuplicateAdministration, FAMILY_ROLES } from '../utils/familySafety'
+import { openProLocked } from './ProUpsell'
 import { usePageVisible } from '../utils/usePageVisible'
 
 function genInviteCode() {
@@ -304,7 +305,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
               <option value="wife">دوري: الزوجة</option>
               <option value="parent">دوري: ولي أمر</option>
             </select>
-            <button type="button" disabled={busy||!isPro} onClick={createFamily} className="rounded-xl bg-brand px-4 py-2 font-bold text-white disabled:opacity-50">{busy ? 'جاري الإنشاء...' : 'إنشاء أسرة مشتركة'}</button>
+            <button type="button" data-pro-locked="family-sharing" disabled={busy} onClick={()=>{if(!isPro){openProLocked('مشاركة الأسرة');return}createFamily()}} className="rounded-xl bg-brand px-4 py-2 font-bold text-white disabled:opacity-50">{busy ? 'جاري الإنشاء...' : 'إنشاء أسرة مشتركة'}{!isPro&&' · للبرو'}</button>
           </div>
           <form onSubmit={acceptInvite} className="flex gap-2">
             <input aria-label="كود دعوة الأسرة" maxLength={8} autoCapitalize="characters" autoComplete="off" value={joinCode} onChange={e => setJoinCode(e.target.value.toUpperCase())} placeholder="أو أدخل كود الدعوة (8 حروف)" dir="ltr" className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-paper px-3 py-2 uppercase dark:border-night-line dark:bg-night" />

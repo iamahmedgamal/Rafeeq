@@ -12,6 +12,16 @@ import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
 
+// A code that activates Pro is the same entitlement as approving a payment, so minting one is the owner's call,
+// and a long code is a decision, not a keystroke: anything past the cap needs the owner to confirm it explicitly.
+export const PROMO_MAX_DAYS = 90
+
+export function promoDaysGuard(days, ownerConfirmed) {
+  if (!Number.isInteger(days) || days < 1 || days > 365) return 'مدة الكود لازم تكون بين 1 و365 يوم.'
+  if (days > PROMO_MAX_DAYS && ownerConfirmed !== true) return `أقصى مدة كود من غير تأكيد إضافي ${PROMO_MAX_DAYS} يوم. الكود الأطول محتاج تأكيد المالك صريح.`
+  return ''
+}
+
 export const RATE_WINDOW_MS = 15000
 export const HOURLY_WINDOW_MS = 3600000
 export const HOURLY_MAX_ATTEMPTS = 12
@@ -310,6 +320,11 @@ export default async function handler(req, res) {
     const staff = await requireStaff(req, action === 'admin_update_payment' ? ['payments', 'settings'] : 'settings')
     if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
 
+    // Minting Pro - as a code or as an extension - is the owner's decision, the same as approving a payment.
+    if (['admin_create', 'admin_extend'].includes(action) && staff.role !== 'owner') {
+      return res.status(403).json({ error: 'إنشاء أكواد البرومو وتمديد Pro محتاج المالك.' })
+    }
+
     if (action === 'admin_update_code_status') {
       const { code, field, value, expectedFlags } = req.body || {}
       const changed = await updatePromoStatus({ base, projectId: sa.project_id, headers: fsHeaders, staff, code, field, value, expectedFlags })
@@ -320,7 +335,10 @@ export default async function handler(req, res) {
     if (action === 'admin_create') {
       const { codes = [], packageName = 'Rafeeq Pro', durationDays = 30, maxUses = 1, startsAt = '', expiresAt = '' } = req.body
       if (!Array.isArray(codes)) return res.status(400).json({ error: 'قائمة الأكواد غير صالحة' })
-      const days = Math.max(1, Math.min(365, Math.floor(Number(durationDays) || 30)))
+      const requestedDays = Math.floor(Number(durationDays) || 30)
+      const daysError = promoDaysGuard(requestedDays, req.body?.ownerConfirmedLong)
+      if (daysError) return res.status(400).json({ error: daysError, maxDays: PROMO_MAX_DAYS })
+      const days = requestedDays
       const uses = Math.max(1, Math.min(10000, Math.floor(Number(maxUses) || 1)))
       const validIso = s => (s && Number.isFinite(Date.parse(s)) ? new Date(s).toISOString() : '')
       const cleanList = codes.map(cleanCode).filter(c => c.length >= 4 && c.length <= 32).slice(0, 50)

@@ -202,7 +202,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     return true
   }
 
-  const allHubs=[...MICROBUS_HUBS,...remoteTransit.filter(x=>x.type==='hub')].map(normalizeTransitHub)
+  // Cloud rows win over the bundled row they carry the id of, so an edit is never shown twice.
+  const remoteHubs=remoteTransit.filter(x=>x.type==='hub')
+  const remoteHubIds=new Set(remoteHubs.map(x=>x.id).filter(Boolean))
+  const allHubs=[...MICROBUS_HUBS.filter(x=>!remoteHubIds.has(x.id)),...remoteHubs].map(normalizeTransitHub)
   const allBuses=useMemo(()=>[...mergeBusCatalog(PUBLIC_BUSES,remoteTransit),...gizaBusRows()].filter(b=>!b.hidden),[remoteTransit])
   const busQn=busQ.trim().toLowerCase()
   const busMatches=useMemo(()=>allBuses.filter(b=>!busQn||`${b.no} ${b.type} ${b.route}`.toLowerCase().includes(busQn)),[allBuses,busQn])
@@ -763,7 +766,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     </div>}
 
     {sub==='intercity'&&(()=>{
-      const allIc=[...INTERCITY_BUSES,...remoteIntercity]
+      const remoteIcIds=new Set(remoteIntercity.map(x=>x.id).filter(Boolean))
+      const allIc=[...INTERCITY_BUSES.filter(x=>!remoteIcIds.has(x.id)),...remoteIntercity]
       const companies=[ALL,...Array.from(new Set(allIc.map(x=>x.company).filter(Boolean)))]
       const froms=[ALL,...Array.from(new Set(allIc.map(x=>x.from).filter(Boolean)))]
       const tos=[ALL,...Array.from(new Set(allIc.map(x=>x.to).filter(Boolean)))]

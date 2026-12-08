@@ -41,7 +41,7 @@ export function rowUsable(row) {
 
 // What the transit screen actually switches on (Transit.jsx): a hub, a managed train, a metro entry. Anything else
 // falls through every branch there and renders as an empty row.
-export const TRANSIT_TYPES = Object.freeze(['hub', 'train', 'metro'])
+export const TRANSIT_TYPES = Object.freeze(['hub', 'train', 'metro', 'bus'])
 const coordinate = value => typeof value === 'number' && Number.isFinite(value) && value !== 0
 
 export const ROW_RULES = Object.freeze({

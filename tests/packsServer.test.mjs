@@ -144,9 +144,11 @@ test('rendering is stable: the same content gives the same version, so no device
   const one = renderPacks({ collections, documents, now: fixedNow })
   const two = renderPacks({ collections, documents, now: () => '2027-01-01T00:00:00.000Z' })
   assert.deepEqual(one.manifest.packs, two.manifest.packs)
-  // four collections plus the one published document, plus the index document
-  assert.equal(one.writes.length, 6)
-  assert.equal(Object.keys(one.manifest.packs).length, 5)
+  // Two populated collections, one published document, plus the index; empty collections are omitted.
+  assert.equal(one.writes.length, 4)
+  assert.equal(Object.keys(one.manifest.packs).length, 3)
+  assert.equal('intercityData' in one.manifest.packs, false)
+  assert.equal('familyGuides' in one.manifest.packs, false)
 })
 
 test('changed content gives a new version, and only for the class that changed', () => {
@@ -164,17 +166,31 @@ test('rows the device would refuse never reach a pack', () => {
   const { writes } = renderPacks({ collections, documents: {}, now: fixedNow })
   const services = JSON.parse(writes.find(w => w.path.startsWith('packs/services_')).data.body)
   assert.deepEqual(services.rows.map(r => r.id), ['b'])
-  const transit = JSON.parse(writes.find(w => w.path.startsWith('packs/transitData_')).data.body)
-  assert.deepEqual(transit.rows, [])
+  assert.equal(writes.some(w => w.path.startsWith('packs/transitData_')), false, 'a class with zero valid rows is omitted rather than written as an empty pack')
 })
 
 test('a class with no published document is simply absent from the manifest', () => {
   const { manifest, writes } = renderPacks({ collections: {}, documents: {}, now: fixedNow })
   assert.equal('appContent' in manifest.packs, false)
   assert.equal('brandReference' in manifest.packs, false)
-  // four collections plus the index
-  assert.equal(writes.length, 5)
+  // No populated collections and no optional documents: only the index remains.
+  assert.equal(writes.length, 1)
+  assert.deepEqual(manifest.packs, {})
   assert.equal(writes.at(-1).path, PACK_INDEX_PATH)
+})
+
+test('empty or fully rejected collection packs are not written or listed in the manifest', () => {
+  const { manifest, writes } = renderPacks({ collections: {
+    services: [{ id: 'bad', name: null }],
+    transitData: [{ id: 'bad', type: 'plane' }],
+    intercityData: [],
+    familyGuides: []
+  }, documents: {}, now: fixedNow })
+  for (const name of ['services', 'transitData', 'intercityData', 'familyGuides']) {
+    assert.equal(name in manifest.packs, false, `${name} must be absent from the manifest`)
+    assert.equal(writes.some(write => write.path.startsWith(`packs/${name}_`)), false, `${name} must not get a stored pack document`)
+  }
+  assert.deepEqual(writes.map(write => write.path), [PACK_INDEX_PATH])
 })
 
 test('the pack body carries the envelope the client checks', () => {
