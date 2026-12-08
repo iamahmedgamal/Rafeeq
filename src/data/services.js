@@ -116,6 +116,15 @@ export const BUILTIN=[
         "source": "https://traffic.moi.gov.eg/Arabic/Pages/terms-drivinglicense-replacement-of-lost.aspx",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 8/12/2026: شروط ومستندات بس، من غير أي مبلغ منشور."
+      },
+      {
+        "label": "بدل فاقد أو تالف — الرسم في جدول قانون المرور",
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الرسم حسب جدول قانون المرور — المبلغ المحصل بيظهر في الوحدة. الجدول على بوابة المرور، اتقرأ 8/12/2026.",
+        "source": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/Fees-tax-table.aspx",
+        "sourceKind": "official",
+        "note": "الجدول، بند «عن بدل الفاقد أو التالف» تحت رسوم رخص النقل السريع: 200 مليم."
       }
     ],
     "link": "https://traffic.moi.gov.eg/Arabic/Pages/terms-drivinglicense-replacement-of-lost.aspx",
@@ -571,6 +580,15 @@ export const BUILTIN=[
         "source": "https://psm.gov.eg/Services/381?serviceName=%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%B1%D8%AE%D8%B5%D8%A9-%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D8%AE%D8%A7%D8%B5%D8%A9-%D8%A3%D9%88-%D8%AF%D8%B1%D8%A7%D8%AC%D8%A9-%D9%86%D8%A7%D8%B1%D9%8A%D8%A9",
         "sourceKind": "official",
         "note": "دليل الخدمات العامة بيطلب اختيار المحافظة والمنطقة الأول، ومش بينشر جدول رسوم للرخصة."
+      },
+      {
+        "label": "الرسم في جدول قانون المرور (مصدر تاني غير صفحة الخدمة)",
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الرسم حسب جدول قانون المرور — المبلغ المحصل بيظهر في الوحدة. الجدول على بوابة المرور، اتقرأ 8/12/2026.",
+        "source": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/Fees-tax-table.aspx",
+        "sourceKind": "official",
+        "note": "جدول القانون: 1 جنيه عن الرخصة التي تسير خمس سنوات، و400 مليم عن سنتين. الأرقام محفوظة هنا للتدقيق ومش بتتطبع على الشاشة، والمبلغ المحصل في الوحدة ممكن يختلف."
       }
     ],
     "link": "https://psm.gov.eg/Services/381?serviceName=%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%B1%D8%AE%D8%B5%D8%A9-%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D8%AE%D8%A7%D8%B5%D8%A9-%D8%A3%D9%88-%D8%AF%D8%B1%D8%A7%D8%AC%D8%A9-%D9%86%D8%A7%D8%B1%D9%8A%D8%A9",
@@ -825,6 +843,15 @@ export const BUILTIN=[
         "source": "https://psm.gov.eg/services/384",
         "sourceKind": "official",
         "note": "دليل الخدمات العامة بيطلب اختيار المحافظة والمنطقة الأول، ومش بينشر جدول رسوم للتجديد."
+      },
+      {
+        "label": "الرسم في جدول قانون المرور (مصدر تاني غير صفحة الخدمة)",
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الرسم حسب جدول قانون المرور — المبلغ المحصل بيظهر في الوحدة. الجدول على بوابة المرور، اتقرأ 8/12/2026.",
+        "source": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/Fees-tax-table.aspx",
+        "sourceKind": "official",
+        "note": "الجدول: «تكون رسوم رخص القيادة وتجديدها كالآتى» — 1 جنيه لخمس سنوات، 400 مليم لسنتين."
       }
     ],
     "link": "https://psm.gov.eg/services/384",
@@ -3624,6 +3651,15 @@ export const BUILTIN=[
         "source": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=2",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 8/12/2026: الرسوم محالة على سداد رسوم النماذج في الجهة المنقول إليها المركبة، من غير مبلغ."
+      },
+      {
+        "label": "مش في جدول قانون المرور",
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الجدول مش فيه بند لنقل القيد أو الملكية؛ صفحة الخدمة بتتكلم عن رسوم النماذج بس. الجدول اتقرأ 8/12/2026.",
+        "source": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/Fees-tax-table.aspx",
+        "sourceKind": "official",
+        "note": "اتفحص ضد جدول الرسوم والضرائب 8/12/2026: مفيش بند لنقل القيد أو الملكية."
       }
     ],
     "link": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=2",
@@ -3678,7 +3714,7 @@ export const BUILTIN=[
         "verdictText": "صفحة تفاصيل الخدمة على بوابة مرور مصر بتقول «سداد الرسوم المقررة طبقاً لقانون المرور ولائحته التنفيذية»، ومفيش مبلغ منشور.",
         "source": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=6",
         "sourceKind": "official",
-        "note": "الصفحة اتقرأت 8/12/2026: الرسوم محالة على قانون المرور ولائحته، من غير مبلغ."
+        "note": "الصفحة اتقرأت 8/12/2026: الرسوم محالة على قانون المرور ولائحته، من غير مبلغ. جدول الرسوم والضرائب على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/Fees-tax-table.aspx) فيه بند «رسم فاقد أو تالف لرخصة تسيير أية مركبة من مركبات النقل السريع» بـ400 مليم، والجدول منشور من غير تاريخ والمبلغ المحصل في الوحدة ممكن يختلف؛ اتقرأ 8/12/2026."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%A8%D8%AF%D9%84-%D9%81%D8%A7%D9%82%D8%AF-%D8%B1%D8%AE%D8%B5%D8%A9-%D9%85%D8%B1%D9%83%D8%A8%D8%A9",
@@ -3958,6 +3994,15 @@ export const BUILTIN=[
         "source": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=7",
         "sourceKind": "official",
         "note": "الصفحة اتقرأت 8/12/2026: الرسوم محالة على القانون، من غير مبلغ."
+      },
+      {
+        "label": "مش في جدول قانون المرور",
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الجدول مش فيه بند لشهادة بيانات مركبة. الجدول اتقرأ 8/12/2026.",
+        "source": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/Fees-tax-table.aspx",
+        "sourceKind": "official",
+        "note": "اتفحص ضد جدول الرسوم والضرائب 8/12/2026: مفيش بند لشهادة البيانات."
       }
     ],
     "link": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=7",
