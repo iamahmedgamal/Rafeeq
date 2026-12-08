@@ -17,7 +17,7 @@ import { trEn } from '../utils/i18nContent'
 import { uiTextMap } from '../utils/uiText'
 import ConfirmModal from './ui/ConfirmModal'
 import {useEffect,useState} from 'react'
-import {Plus,Trash2,Syringe,Pill,TrendingUp,FlaskConical,BookOpen,Bell,Check,Thermometer,Camera,ShieldCheck, Stethoscope, ClipboardList, AlertTriangle, Phone, Clock, Activity } from 'lucide-react'
+import {Plus,Trash2,Syringe,Pill,TrendingUp,FlaskConical,BookOpen,Bell,Check,Thermometer,Camera,ShieldCheck, Stethoscope, ClipboardList, AlertTriangle, Phone, Clock, Activity, Download, Lock } from 'lucide-react'
 import {ensurePermission,isNative,syncGroup,takeMissed} from '../utils/reminders'
 import { collection, getDocs } from 'firebase/firestore'
 import { db } from '../firebase'
@@ -31,6 +31,7 @@ import { generateFamilyHealthCardPng } from '../utils/familyHealthCard'
 import {useSubscription} from '../utils/pro'
 import {proLimitMessage} from '../utils/proCopy'
 import ProLimitCard from './ProLimitCard'
+import { openProUpsell } from './ProUpsell'
 import {familyReportHtml} from '../utils/familyReport'
 import {mergedTemps,mergedGrowth,newFever,newGrowth} from '../utils/healthMerge'
 import {initialFamilyTab} from '../utils/familyTab'
@@ -208,6 +209,22 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
       const bytes=familyHealthWorkbook({members,medications:meds,temperature:mergedTemps(fevers,vitals),growth:mergedGrowth(growth,vitals),readings:vitals,labs},{vaccineLabels})
       saveFileOut(bytes,'rafeeq-family-health.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet').catch(()=>setNotice('ما قدرناش نحفظ ملف Excel. جرّب تاني.'))
     }catch{setNotice('ما قدرناش نجهّز ملف Excel. جرّب تاني.')}
+  }
+
+  // CSV beside the workbook: the same records in the format every other tool opens, written with a BOM so
+  // Arabic columns keep their letters in Excel on Windows.
+  const exportFamilyCsv=()=>{
+    try{
+      const cell=v=>`"${String(v??'').replace(/"/g,'""')}"`
+      const rows=[['الفرد','النوع','تاريخ الميلاد','البند','القيمة','التاريخ']]
+      const nameOf=id=>(members.find(m=>m.id===id)||{}).name||''
+      for(const m of members) rows.push([m.name||'',m.relation||'',m.birthDate||'','فرد','',''])
+      for(const md of meds) rows.push([nameOf(md.memberId),'','','دواء',[md.name,md.dose].filter(Boolean).join(' · '),md.startDate||md.date||''])
+      for(const t of mergedTemps(fevers,vitals)) rows.push([nameOf(t.memberId),'','','حرارة',String(t.temp??t.v??t.value??''),t.at||t.date||''])
+      for(const g of mergedGrowth(growth,vitals)) rows.push([nameOf(g.memberId),'','','نمو',[g.w&&('وزن '+g.w),g.h&&('طول '+g.h),g.head&&('محيط رأس '+g.head)].filter(Boolean).join(' · '),g.date||g.at||''])
+      const csv='\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n')
+      saveFileOut(new TextEncoder().encode(csv),'rafeeq-family-data.csv','text/csv;charset=utf-8').catch(()=>setNotice('ما قدرناش نحفظ ملف CSV. جرّب تاني.'))
+    }catch{setNotice('ما قدرناش نجهّز ملف CSV. جرّب تاني.')}
   }
 
   useEffect(()=>{if(isAdultMem(active)&&(tab==='vaccines'||tab==='growth'))setTab('meds')},[active?.id,active?.relation])
@@ -394,16 +411,6 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
       <p>اختار {policy.freeChildren===1?'الطفل النشط في الباقة المجانية':`لحد ${policy.freeChildren} أطفال نشطين`}. باقي الملفات محفوظة للقراءة والتصدير والحذف.</p>
       <div className="mt-2 flex flex-wrap gap-2">{children.map(child=><button type="button" key={child.id} aria-pressed={activeFree.includes(child.id)} onClick={()=>chooseFree(child.id)} className="rounded-lg border border-line px-3 py-2">{child.name}{activeFree.includes(child.id)?' ✓':''}</button>)}</div>
     </div>}
-    <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-white p-3.5 dark:border-night-line dark:bg-night-2">
-      {!famPro&&paidDeadline>0&&<p className="min-w-0 flex-1 basis-52 text-xs leading-6 text-slate-700 dark:text-slate-300">
-        {Date.now()<paidDeadline?<>التذكيرات الإضافية هتتوقف في <bdi className="font-bold">{dmyTime(paidDeadline)}</bdi>. صدّر جدول الجرعات وراجع بديل قبل الموعد.</>:'الفترة الانتقالية خلصت. التذكيرات الإضافية متوقفة والجداول محفوظة.'}
-      </p>}
-      <details className="basis-full space-y-2"><summary className="cursor-pointer text-xs font-bold text-slate-600 dark:text-slate-300">خيارات تصدير كل بيانات الأسرة (اختياري)</summary>
-      <button type="button" onClick={exportHealth} className="min-h-10 rounded-xl bg-mint-wash px-3 py-2 text-start text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint">ملف Excel لكل الأسرة (اختياري)</button>
-      {famPro&&active&&<button type="button" onClick={printReport} className="min-h-10 rounded-xl bg-mint-wash px-3 py-2 text-start text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint">تقرير PDF للتطعيمات والنمو ({active.name}) (برو)</button>}
-      <p className="basis-full text-xs leading-5 text-slate-600 dark:text-slate-400">ملف مقروء فيه سجل أفراد الأسرة والأدوية والجرعات والتطعيمات والحرارة والنمو والتحاليل زي ما اتسجلوا، من غير صور مرفقات التحاليل أو نصيحة طبية. بيانات صحية حساسة وغير مشفّرة، بتتحفظ على جهازك من غير مشاركة. احفظه في مكان آمن. للصورة استخدم «بطاقة متابعة الأدوية» ومعاينتها.</p>
-      </details>
-    </section>
     {storeWarn&&<div role="alert" className="rounded-2xl border border-amber-400/60 bg-amber-50 p-3 text-xs leading-6 text-amber-950 dark:border-amber-500/40 dark:bg-night-2 dark:text-amber-200">
       <b>مقدرناش نحفظ آخر تغيير على الموبايل.</b> مساحة التطبيق اتملّت، والتغييرات الجديدة مش محفوظة وممكن تضيع لو قفلت التطبيق. صدّر بيانات الأسرة دلوقتي، وبعدها امسح صور تحاليل قديمة عشان الحفظ يرجع.
       <button type="button" onClick={exportHealth} className="mt-2 block rounded-xl bg-brand px-3 py-2 font-bold text-white">صدّر بيانات الأسرة دلوقتي</button>
@@ -843,5 +850,18 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
       {remMsg&&<p className="font-semibold text-emerald">{remMsg}</p>}
       <p className="text-xs text-slate-500">التذكيرات بتتبع المواعيد اللي بتسجلها وإنت أو الطبيب، ورفيق مش بيحدد جرعات.</p>
     </div>
+    <section data-family-export="1" className="rounded-3xl border border-line bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
+      <div className="flex items-center justify-between gap-3">
+        <h3 className="flex min-w-0 flex-1 items-center gap-2 text-[13px] font-bold leading-snug"><Download size={16} className="shrink-0 text-brand"/><span>تصدير بيانات الأسرة</span></h3>
+        {!famPro&&<Lock size={14} className="shrink-0 text-brass" aria-label="رفيق برو"/>}
+      </div>
+      <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-400">{famPro?'سجل أفراد الأسرة والأدوية والجرعات والتطعيمات والحرارة والنمو والتحاليل زي ما اتسجلوا، من غير صور مرفقات التحاليل أو نصيحة طبية. بيانات صحية حساسة وغير مشفّرة، بتتحفظ على جهازك — احفظ الملف في مكان آمن.':'تصدير بيانات الأسرة (CSV وExcel وPDF) ميزة رفيق برو. كل بياناتك الحالية محفوظة زي ما هي، وتقدر تفتحها في أي وقت.'}</p>
+      <div className="mt-2 flex flex-wrap gap-2">{[
+        ['csv','CSV','ملف CSV لكل الأسرة',exportFamilyCsv],
+        ['xlsx','Excel','ملف Excel لكل الأسرة',exportHealth],
+        ['pdf','PDF','تقرير PDF للتطعيمات والنمو',printReport]
+      ].map(([id,label,desc,run])=><button key={id} type="button" data-family-export-format={id} aria-disabled={!famPro} onClick={()=>{if(!famPro){openProUpsell();return}run()}} className={'min-h-10 rounded-xl px-3 py-2 text-start text-xs font-bold '+(famPro?'bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint':'bg-paper text-slate-500 dark:bg-night dark:text-slate-400')}>{label}<span className="mt-0.5 block text-xs font-normal opacity-80">{desc}</span></button>)}</div>
+      {!famPro&&<p className="mt-2 text-xs font-bold text-brand dark:text-mint">تصدير بيانات الأسرة للبرو — دوس على أي صيغة تشوف المزايا.</p>}
+    </section>
   </div>
 }

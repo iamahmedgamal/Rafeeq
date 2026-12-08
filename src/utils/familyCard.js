@@ -452,28 +452,37 @@ export async function generateSocialPostCardPng({ tag = 'تحديث رسمي · 
   ctx.lineWidth = 3
   ctx.stroke()
 
-  // Title inside card
+  // Title, divider and body are one block. A short card gets its extra room above and below the block, evenly,
+  // rather than a band opening up between the heading and the paragraph.
+  const TITLE_STEP = 62, BODY_STEP = 52, DIVIDER_GAP = 34
+  const contentTop = 340, contentBottom = 872
   ctx.fillStyle = '#0B2529'
   ctx.font = `800 44px ${RAFEEQ_FONT_FAMILY}`
-  const titleLines = wrapRtlLines(ctx, title || 'تحديث جديد في تطبيق رفيق', w - 240)
-  let ty = 390
-  titleLines.slice(0, 2).forEach(ln => {
+  const titleLines = wrapRtlLines(ctx, title || 'تحديث جديد في تطبيق رفيق', w - 240).slice(0, 2)
+  ctx.fillStyle = '#334155'
+  ctx.font = `600 30px ${RAFEEQ_FONT_FAMILY}`
+  const bodyLines = wrapRtlLines(ctx, body || '', w - 240).slice(0, 6)
+  const blockHeight = (titleLines.length - 1) * TITLE_STEP + DIVIDER_GAP + Math.max(0, bodyLines.length - 1) * BODY_STEP
+  let ty = contentTop + Math.max(0, (contentBottom - contentTop - blockHeight) / 2)
+
+  ctx.fillStyle = '#0B2529'
+  ctx.font = `800 44px ${RAFEEQ_FONT_FAMILY}`
+  titleLines.forEach(ln => {
     ctx.fillText(ln, w - 120, ty)
-    ty += 62
+    ty += TITLE_STEP
   })
 
   // Divider line
   ctx.fillStyle = '#168B78'
   ctx.fillRect(w - 320, ty - 24, 200, 5)
-  ty += 34
+  ty += DIVIDER_GAP
 
   // Body lines inside card
   ctx.fillStyle = '#334155'
   ctx.font = `600 30px ${RAFEEQ_FONT_FAMILY}`
-  const bodyLines = wrapRtlLines(ctx, body || '', w - 240)
-  bodyLines.slice(0, 6).forEach(ln => {
+  bodyLines.forEach(ln => {
     ctx.fillText(ln, w - 120, ty)
-    ty += 52
+    ty += BODY_STEP
   })
 
   // Bottom Gold Call-to-Action Bar with Official Link
@@ -485,13 +494,15 @@ export async function generateSocialPostCardPng({ tag = 'تحديث رسمي · 
   ctx.direction = 'rtl'
   ctx.textAlign = 'right'
   ctx.fillStyle = '#0B2529'
-  ctx.font = `800 28px ${RAFEEQ_FONT_FAMILY}`
-  ctx.fillText('حمّل تطبيق رفيق أو افتحه الآن مجاناً:', w - 186, 958)
+  // The sentence and the link used to share one baseline in a 104px bar and ran into each other. They sit on
+  // their own lines now, both inside the bar, with the logo clear of the text.
+  ctx.font = `800 24px ${RAFEEQ_FONT_FAMILY}`
+  ctx.fillText('حمّل تطبيق رفيق أو افتحه الآن مجاناً:', w - 186, 946)
   ctx.direction = 'ltr'
   ctx.textAlign = 'left'
   ctx.fillStyle = '#0B2529'
-  ctx.font = `800 28px ${RAFEEQ_FONT_FAMILY}`
-  ctx.fillText(RAFEEQ_OFFICIAL_URL, 108, 972)
+  ctx.font = `700 24px ${RAFEEQ_FONT_FAMILY}`
+  ctx.fillText(RAFEEQ_OFFICIAL_URL, 108, 990)
 
   return new Promise(resolve => canvas.toBlob(blob => resolve(blob), 'image/png'))
 }

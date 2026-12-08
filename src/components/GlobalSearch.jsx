@@ -154,8 +154,9 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
     </div>}
     {searching && <div className="rounded-2xl border border-line bg-white p-2 dark:border-night-line dark:bg-night-2">
       {routeAnswer && <div className="px-1 pb-2"><RouteAnswerCard answer={routeAnswer} onPickCandidate={name => { setQ(name); input.current?.focus() }} /></div>}
-      <p role="status" className={results.length ? 'sr-only' : 'px-3 py-2 text-sm text-slate-600 dark:text-slate-300'}>
-        {results.length ? countLine(ranked.length, groups.length, lang) : schoolsLoading ? (en ? 'One moment, loading the school directory…' : 'ثانية واحدة، بيحمّل دليل المدارس…') : schoolsLoadFailed ? (en ? 'School directory could not be loaded. Other results are shown.' : 'دليل المدارس ما اتحمّلش. النتايج المعروضة من باقي الأقسام بس.') : t('noResults')}</p>
+      <p role="status" className={results.length || routeAnswer ? 'sr-only' : 'px-3 py-2 text-sm text-slate-600 dark:text-slate-300'}>
+        {/* A route answer is an answer: the no-results line under it would contradict it. */}
+        {routeAnswer && !results.length ? '' : results.length ? countLine(ranked.length, groups.length, lang) : schoolsLoading ? (en ? 'One moment, loading the school directory…' : 'ثانية واحدة، بيحمّل دليل المدارس…') : schoolsLoadFailed ? (en ? 'School directory could not be loaded. Other results are shown.' : 'دليل المدارس ما اتحمّلش. النتايج المعروضة من باقي الأقسام بس.') : t('noResults')}</p>
       {!!fallback && (fallback.suggestions.length > 0 || fallback.action) && <div className="px-1 pb-2">
         {fallback.suggestions.length > 0 && <>
           <p className="px-2 pb-1 text-xs font-extrabold text-slate-500 dark:text-slate-400">{en ? `Did you mean «${fallback.label || fallback.query}»?` : `تقصد «${fallback.label || fallback.query}»؟`}</p>
