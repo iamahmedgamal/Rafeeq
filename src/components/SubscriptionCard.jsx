@@ -409,7 +409,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
           </div>
 
           <table className="w-full text-xs" aria-label={lang==='en'?'Free versus Pro':'مقارنة المجاني وبرو'}>
-            <thead><tr className="text-start"><th className="p-2 text-start"></th><th className="p-2 text-start">Free</th><th className="p-2 text-start text-brand dark:text-mint">Pro</th></tr></thead>
+            <thead><tr className="text-start"><th className="p-2 text-start"></th><th className="p-2 text-start">{lang==='en'?'Free':'المجاني'}</th><th className="p-2 text-start text-brand dark:text-mint">{lang==='en'?'Pro':'برو'}</th></tr></thead>
             <tbody>{proComparisonRows(policy,lang).map(row=><tr key={row.id} className="border-t border-slate-200/70 dark:border-night-line"><th scope="row" className="p-2 text-start font-bold">{row.label}</th><td className="p-2">{row.free}</td><td className="p-2 font-bold">{row.pro}</td></tr>)}</tbody>
           </table>
           <p className="text-xs">{proDataNote(policy,lang)}</p>

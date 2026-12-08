@@ -40,7 +40,7 @@ export function SectionCard({ children, className = '' }) {
 // A horizontal chip row that scrolls. No edge fade and no negative margin: the fade made the chip at the
 // end read as a cut-off sliver, and the negative margin on the services row clipped it under the card edge.
 // Every screen that scrolls chips uses this one string, so the fix lands once.
-export const CHIP_ROW_CLS = 'flex gap-1.5 overflow-x-auto px-1 pb-0.5 scroll-px-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden '
+export const CHIP_ROW_CLS = 'flex gap-1.5 overflow-x-auto px-1 pb-0.5 scroll-px-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,transparent,black_24px,black_calc(100%-24px),transparent)] '
 
 export function SectionSwitch({ label, value, onChange, options, grid = false, scroll = false, compact = false, wrap = false }) {
   return <div role="group" aria-label={label} className={(wrap ? "flex flex-wrap gap-1.5 px-1 " : compact ? "flex gap-1 overflow-x-auto px-1.5 pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden " : scroll ? CHIP_ROW_CLS : grid ? "grid auto-rows-fr grid-cols-2 gap-1.5 " : "grid auto-rows-fr grid-cols-[repeat(auto-fit,minmax(5.5rem,1fr))] gap-1.5 ") + "rounded-2xl border border-line bg-paper p-1.5 dark:border-night-line dark:bg-night"}>

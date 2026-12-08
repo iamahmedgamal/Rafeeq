@@ -304,7 +304,7 @@ if(opts.length===1&&known.length){const o=opts[0],rawFee=fs[o.idx]||{},feeSrc=fe
                   {(()=>{const states=tariff.map(o=>feeStateOf(o))
                     const shared=states[0]&&states.every(s=>s&&s.badge===states[0].badge&&s.line===states[0].line)?states[0]:null
                     return <>
-                      {shared&&(()=>{const href=feeSourceHref(tariff[0]);return <p data-testid="tariff-shared-source" className="rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-600 dark:bg-night dark:text-slate-300"><span className="me-1.5 rounded-md bg-slate-100 px-1.5 font-bold dark:bg-night-line">{shared.badge}</span>{shared.line}{href&&<>{' '}<a data-testid="tariff-shared-source-link" href={href} target="_blank" rel="noreferrer" className="font-bold underline">صفحة المصدر</a></>}</p>})()}
+                      {shared&&(()=>{const href=feeSourceHref(tariff[0]);return <p data-testid="tariff-shared-source" className="rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-600 dark:bg-night dark:text-slate-300"><span className="me-1.5 rounded-md bg-slate-100 px-1.5 font-bold dark:bg-night-line">{shared.badge}</span>{' — '}{shared.line}{href&&<>{' '}<a data-testid="tariff-shared-source-link" href={href} target="_blank" rel="noreferrer" className="font-bold underline">صفحة المصدر</a></>}</p>})()}
                       <ul className="divide-y divide-slate-100 rounded-xl bg-paper px-3 dark:divide-night-line dark:bg-night">{tariff.map(o=><TariffRow key={o.idx} row={o} showState={!shared}/>)}</ul>
                     </>})()}
                   <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">الرسوم النهائية بتختلف حسب حالتك، فاسأل المكتب قبل ما تدفع.{where&&(' · المكان: '+where)}</p>
@@ -421,8 +421,8 @@ if(opts.length===1&&known.length){const o=opts[0],rawFee=fs[o.idx]||{},feeSrc=fe
     </div>
     {(()=>{
       const renderRow=s=>{const isFav=favs.includes(s.id);return <div key={s.id} onClick={()=>{setStack([]);setOpenId(s.id)}} className={cardCls+' rf-tap flex w-full cursor-pointer items-center justify-between gap-2 text-right font-bold'}>
-      <button type="button" onClick={e=>{e.stopPropagation();setStack([]);setOpenId(s.id)}} className="flex-1 text-right font-bold">{s.name}{varsOf(s).length>0&&<span className="block text-xs font-normal text-slate-500">{arCount(varsOf(s).length,REQUEST_TYPES_FORMS)}</span>}</button>
-      <button onClick={e=>toggleFav(e,s.id)} aria-label="تثبيت في المفضلة" className={'rounded-lg p-2.5 '+(isFav?'text-gold':'text-slate-500 dark:text-slate-400')}><Star size={16} fill={isFav?'currentColor':'none'}/></button>
+      <button type="button" onClick={e=>{e.stopPropagation();setStack([]);setOpenId(s.id)}} className="flex min-h-11 flex-1 items-center text-right font-bold">{s.name}{varsOf(s).length>0&&<span className="block text-xs font-normal text-slate-500">{arCount(varsOf(s).length,REQUEST_TYPES_FORMS)}</span>}</button>
+      <button onClick={e=>toggleFav(e,s.id)} aria-label={isFav?`شيل ${s.name} من المفضلة`:`ثبّت ${s.name} في المفضلة`} aria-pressed={isFav} className={'grid h-11 w-11 shrink-0 place-items-center rounded-lg '+(isFav?'text-gold':'text-slate-500 dark:text-slate-400')}><Star size={16} fill={isFav?'currentColor':'none'}/></button>
       <span aria-hidden="true" className="rounded-xl bg-emerald/15 px-3 py-1 text-xs text-nile dark:text-mint">افتح</span>
     </div>}
       // 32: an empty result used to render nothing at all, so the screen read as if the services had gone. It now
@@ -520,16 +520,21 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   const [liveIds,setLiveIds]=useState([])
   useEffect(()=>{
     if(sheet!=='edit')return
-    const root=gridRef.current
-    if(!root)return
     let frame=0
+    let tries=0
+    let retryFrame=0
+    let root=gridRef.current
     const measure=()=>{
       frame=0
+      if(!root)return
       const vh=window.innerHeight||document.documentElement.clientHeight
       const vw=window.innerWidth||document.documentElement.clientWidth
       const cards=Array.from(root.querySelectorAll('[data-avatar-card]'))
       const next=[]
       for(const el of cards){
+        // Only the pro-only avatars animate: a free avatar renders still by design, so counting one spent part of
+        // the twelve-card budget on a card that could never move.
+        if(el.dataset.avatarAnim!=='1')continue
         const r=el.getBoundingClientRect()
         if(r.height>0&&r.bottom>0&&r.top<vh&&r.right>0&&r.left<vw)next.push(el.dataset.avatarCard||'')
         if(next.length===12)break
@@ -537,13 +542,22 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       setLiveIds(prev=>prev.length===next.length&&prev.every((id,i)=>id===next[i])?prev:next)
     }
     const schedule=()=>{if(!frame)frame=requestAnimationFrame(measure)}
-    measure()
-    window.addEventListener('scroll',schedule,{passive:true,capture:true})
-    window.addEventListener('resize',schedule)
+    const start=()=>{
+      if(!root){
+        // The grid mounts inside the sheet, so on the first frame after it opens the ref can still be empty.
+        if(tries++<180)retryFrame=requestAnimationFrame(start)
+        return
+      }
+      measure()
+      window.addEventListener('scroll',schedule,{passive:true,capture:true})
+      window.addEventListener('resize',schedule)
+    }
+    start()
     return()=>{
       window.removeEventListener('scroll',schedule,{capture:true})
       window.removeEventListener('resize',schedule)
       if(frame)cancelAnimationFrame(frame)
+      if(retryFrame)cancelAnimationFrame(retryFrame)
     }
   },[sheet])
   const [testMsg,setTestMsg]=useState('')
@@ -600,7 +614,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
 
   const tier=getTierForPoints(cStats.points||0)
   const myRefCode=cStats.referralCode||(au?.uid&&au?.email?referralCodeForUid(au.uid):'')
-  const shareBase=fillInviteCode(remoteCfg?.shareMessage||'أنا بستخدم تطبيق رفيق — تطبيق مصري شامل للمصالح الحكومية، المواصلات، المصحف أوفلاين بعد أول تحميل، ورعاية الأسرة! نزّله من هنا واستخدم كود الدعوة بتاعي {CODE} عشان تاخد نقاط هدية فوراً:')
+  const shareBase=fillInviteCode(remoteCfg?.shareMessage||'أنا بستخدم تطبيق رفيق — تطبيق مصري شامل للمصالح الحكومية، المواصلات، المصحف بيحمّل الصفحات وقت القراءة، ورعاية الأسرة! نزّله من هنا واستخدم كود الدعوة بتاعي {CODE} عشان تاخد نقاط هدية فوراً:')
   useEffect(()=>{rememberOwnReferral(myRefCode)},[myRefCode])
   const shareLink=withReferral(remoteCfg?.shareUrl||(remoteCfg?.playStoreEnabled&&remoteCfg?.playStoreUrl)||SHARE_SITE,myRefCode)
   const shareApp=async()=>{try{if(window?.Capacitor?.isNativePlatform?.()){const {Share}=await import('@capacitor/share');await Share.share({title:'تطبيق رفيق',text:shareBase,url:shareLink,dialogTitle:'مشاركة تطبيق رفيق'});return}}catch{}try{if(navigator.share){await navigator.share({title:'تطبيق رفيق',text:shareBase,url:shareLink});return}}catch{}navigator.clipboard?.writeText(`${shareBase}\n${shareLink}`);setCMsg('تم نسخ رسالة المشاركة والرابط ✓')}
@@ -658,11 +672,13 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
           // next thing they can do.
           const nextUp=locked.slice().sort((a,b)=>{const ra=Number(cStats[EARNED_BADGE_PROGRESS[a].stat]||0)/EARNED_BADGE_PROGRESS[a].target,rb=Number(cStats[EARNED_BADGE_PROGRESS[b].stat]||0)/EARNED_BADGE_PROGRESS[b].target;return rb-ra})[0]
           const proUntil=profIsPro&&profProUntil?dmyOf(Date.parse(profProUntil)):''
-          const proLabel=/تجريب|trial/i.test(String(profPackage||''))?`تجربة حتى ${proUntil}`:`رفيق برو · حتى ${proUntil}`
+          // The plan and its date are named once, in the subscription card. This chip only says what that card
+          // cannot: the plan is still a trial. (Ahmed, 8 Dec: one «رفيق برو · حتى …» on the screen.)
+          const proLabel=/تجريب|trial/i.test(String(profPackage||''))&&proUntil?`تجربة حتى ${proUntil}`:''
           return <div className="border-b border-line px-4 py-3 dark:border-night-line">
             <p className="mb-1.5 text-[12px] font-bold text-slate-500 dark:text-slate-400">{en?'Badges':'الشارات'}</p>
             {!earned.length&&<p className="mb-1.5 text-xs font-bold text-slate-500 dark:text-slate-400">الشارة الجاية: {BADGE_DEFS[nextUp].label} · <span dir="ltr">{progressOf(nextUp)}</span></p>}
-            <div className="flex flex-wrap gap-1.5">{earned.map(b=><span key={b} className={'rounded-full px-2 py-0.5 text-xs font-bold '+BADGE_DEFS[b].color}>{BADGE_DEFS[b].label}</span>)}{!!earned.length&&locked.map(b=><span key={b} title={BADGE_DEFS[b].label+' — لسه'} className="rounded-full border border-dashed border-line px-2 py-0.5 text-xs font-bold text-slate-500 dark:border-night-line dark:text-slate-400">{BADGE_DEFS[b].label} · <span dir="ltr">{progressOf(b)}</span></span>)}{proUntil&&<span className="rounded-full bg-nile px-2 py-0.5 text-xs font-bold text-brass dark:bg-brass dark:text-nile">{proLabel}</span>}</div>
+            <div className="flex flex-wrap gap-1.5">{earned.map(b=><span key={b} className={'rounded-full px-2 py-0.5 text-xs font-bold '+BADGE_DEFS[b].color}>{BADGE_DEFS[b].label}</span>)}{!!earned.length&&locked.map(b=><span key={b} title={BADGE_DEFS[b].label+' — لسه'} className="rounded-full border border-dashed border-line px-2 py-0.5 text-xs font-bold text-slate-500 dark:border-night-line dark:text-slate-400">{BADGE_DEFS[b].label} · <span dir="ltr">{progressOf(b)}</span></span>)}{proLabel&&<span className="rounded-full bg-nile px-2 py-0.5 text-xs font-bold text-brass dark:bg-brass dark:text-nile">{proLabel}</span>}</div>
           </div>
         })()}
         {myRefCode&&<div className="p-4">
@@ -765,7 +781,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">اسم المستخدم</span><input value={cUsername} onChange={e=>setCUsername(normalizeUsername(e.target.value))} dir="ltr" placeholder="username" className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/><span className="mt-1 block text-xs text-slate-500">الاسم المخصص من الإدارة هيفضل محفوظ طالما ما غيّرتوش. اختيار اسم جديد يخضع للحدود العادية.</span></label>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">النوع</p><div className="flex flex-wrap gap-1.5">{GENDERS.map(g=><button type="button" key={g.id} onClick={()=>setCGen(g.id)} className={'rounded-xl px-3 py-1.5 text-[12px] font-bold '+(cGen===g.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{g.label}</button>)}</div></div>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">الصورة الرمزية</p>
-          <div ref={gridRef} className="grid grid-cols-5 gap-1.5 sm:grid-cols-7">{[...AVATARS.filter(a=>!a.proOnly&&!a.vipOnly),...(Array.isArray(remoteCfg?.customAvatars)?remoteCfg.customAvatars.filter(ca=>ca.public||ca.url===cAv).map(ca=>({id:ca.url,proOnly:false,vipOnly:false})):[]),...AVATARS.filter(a=>a.proOnly&&!a.vipOnly||a.vipOnly&&(a.id===cAv||avatarOwned(a.id)))].map(a=>{const lk=!allowedCosmetic(a,avatarOwned(a.id));return <button type="button" key={a.id} aria-disabled={lk} onClick={()=>{if(lk){setPrevAv(a.id);return}setPrevAv('');setCAv(a.id)}} data-avatar-card={a.id} className={'relative flex flex-col items-center rounded-xl p-1 '+(cAv===a.id?'bg-mint-wash ring-2 ring-brand dark:bg-brand/15':'')+(lk?' opacity-40':'')}><AvatarSvg still={!liveIds.includes(a.id)} avatarId={a.id} frameId="default" isPro={a.proOnly} size="sm"/>{a.proOnly&&!IS_PLAY_BUILD&&<span className="mt-0.5 inline-flex items-center gap-0.5 rounded bg-nile px-1 text-xs font-bold text-brass">{lk&&<ProLockIcon size={8}/>}{a.vipOnly?'VIP':'PRO'}</span>}</button>})}</div>
+          <div ref={gridRef} className="grid grid-cols-5 gap-1.5 sm:grid-cols-7">{[...AVATARS.filter(a=>!a.proOnly&&!a.vipOnly),...(Array.isArray(remoteCfg?.customAvatars)?remoteCfg.customAvatars.filter(ca=>ca.public||ca.url===cAv).map(ca=>({id:ca.url,proOnly:false,vipOnly:false})):[]),...AVATARS.filter(a=>a.proOnly&&!a.vipOnly||a.vipOnly&&(a.id===cAv||avatarOwned(a.id)))].map(a=>{const lk=!allowedCosmetic(a,avatarOwned(a.id));return <button type="button" key={a.id} aria-disabled={lk} onClick={()=>{if(lk){setPrevAv(a.id);return}setPrevAv('');setCAv(a.id)}} data-avatar-card={a.id} data-avatar-anim={a.proOnly&&!a.vipOnly?'1':'0'} className={'relative flex flex-col items-center rounded-xl p-1 '+(cAv===a.id?'bg-mint-wash ring-2 ring-brand dark:bg-brand/15':'')+(lk?' opacity-40':'')}><AvatarSvg still={!liveIds.includes(a.id)} avatarId={a.id} frameId="default" isPro={a.proOnly} size="sm"/>{a.proOnly&&!IS_PLAY_BUILD&&<span className="mt-0.5 inline-flex items-center gap-0.5 rounded bg-nile px-1 text-xs font-bold text-brass">{lk&&<ProLockIcon size={8}/>}{a.vipOnly?'VIP':'PRO'}</span>}</button>})}</div>
         </div>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">الإطار</p><div className="flex flex-wrap gap-1.5">{AVATAR_FRAMES.filter(f=>!f.vipOnly||f.id===cFrame||frameOwned(f.id)).map(f=>{const lk=!allowedCosmetic(f,frameOwned(f.id));return <button type="button" key={f.id} aria-disabled={lk} onClick={()=>{if(lk){setPrevFrame(f.id);return}setPrevFrame('');setCFrame(f.id)}} className={'rounded-xl px-2.5 py-1.5 text-xs font-bold '+(cFrame===f.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')+(lk?' opacity-40':'')}>{f.label}{f.proOnly?' ★':''}</button>})}</div></div>
         {studioAssets.length>0&&<div className="space-y-3">
@@ -893,8 +909,8 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     <PfSheet open={sheet==='sources'} onClose={closeSheet} title={en?'Information sources':'مصادر المعلومات'}>
       <div className="space-y-4 text-xs leading-7 text-slate-600 dark:text-slate-300">
         <p>رفيق تطبيق مصري مستقل، لا يمثل جهة حكومية أو بنكًا. دي مصادر قسم الأسعار، وباقي الأقسام تعرض المراجع الخاصة بها عند الحاجة.</p>
-        <div><h3 className="font-bold">أسعار العملات</h3><p>جنيه: أسعار البنك المركزي وأسعار البنوك المعروضة. المصدر ووقت التحديث يظهران بجوار البيانات، والأسعار استرشادية.</p><a className="underline text-brand" href="https://geneh.app/en/rates" target="_blank" rel="noreferrer">جنيه، أسعار العملات</a></div>
-        <div><h3 className="font-bold">أسعار الدهب المحلي</h3><p>دليلك، بنقل سعر بيع آي صاغة للمشتري لعيارات18 و21 و24 والجنيه الدهب. ليس متوسط السوق ولا أفضل سعر مضمون. السعر لا يشمل المصنعية والدمغة، وقد يختلف عند التاجر. لا نستبدله بسعر عالمي محوّل.</p><a className="underline text-brand" href="https://getdaleelak.com/ar/api" target="_blank" rel="noreferrer">دليلك، بيانات الأسعار</a></div>
+        <div><h3 className="font-bold">أسعار العملات</h3><p>جنيه: أسعار البنك المركزي وأسعار البنوك المعروضة. المصدر ووقت التحديث يظهران بجوار البيانات، والأسعار استرشادية.</p><a className="underline text-brand" href="https://geneh.app/en/rates" target="_blank" rel="noreferrer">جنيه، أسعار العملات · <bdi dir="ltr">{siteLabel('https://geneh.app/en/rates')}</bdi></a></div>
+        <div><h3 className="font-bold">أسعار الدهب المحلي</h3><p>دليلك، بنقل سعر بيع آي صاغة للمشتري لعيارات18 و21 و24 والجنيه الدهب. ليس متوسط السوق ولا أفضل سعر مضمون. السعر لا يشمل المصنعية والدمغة، وقد يختلف عند التاجر. لا نستبدله بسعر عالمي محوّل.</p><a className="underline text-brand" href="https://getdaleelak.com/ar/api" target="_blank" rel="noreferrer">دليلك، بيانات الأسعار · <bdi dir="ltr">{siteLabel('https://getdaleelak.com/ar/api')}</bdi></a></div>
         <p>وقت التحديث هو وقت بيانات المصدر، مش وقت فتحك للتطبيق. السعر للمعلومة فقط، وليس توصية بالشراء أو البيع. اتأكد من البنك أو التاجر قبل أي معاملة.</p>
         <button type="button" className="w-full rounded-xl bg-brand py-2 text-white" onClick={closeSheet}>رجوع لحسابي</button>
       </div>
@@ -1107,7 +1123,7 @@ function Inbox({msgs,onOpenMsg}){
 
 const TOUR_STEPS=[
   {t:'خلص ورقك ومشاويرك',d:'أوراق أكتر من 60 خدمة حكومية، أقرب مكتب على الخريطة، وطرق المترو والترددي والقطارات.'},
-  {t:'صلاتك ومصحفك أوفلاين',d:'مصحف كامل، أوفلاين بعد أول تحميل، مواقيت الصلاة، صوت مؤذن وإشعار أذان مخصص، وإذاعة القرآن بعدة سيرفرات.'},
+  {t:'صلاتك ومصحفك أوفلاين',d:'مصحف كامل، بيحمّل الصفحات وقت القراءة، مواقيت الصلاة، صوت مؤذن وإشعار أذان مخصص، وإذاعة القرآن بعدة سيرفرات.'},
   {t:'اسأل مجرب بحسابك',d:'اختار اسم مستخدم فريد (@username)، شارك تجاربك، ورد على التعليقات بالمنشن مع نقاط وبادجات.'},
   {t:(HEALTH_FEATURES?'بيتك وولادك وحساباتك':'حساباتك ومستنداتك'),d:(HEALTH_FEATURES?'متابعة التطعيمات ونمو الطفل، حاسبة فواتير الكهرباء والمياه، وخزنة مستنداتك المحلية.':'حاسبة فواتير الكهرباء والمياه، وخزنة مستنداتك المحلية.')},
   {t:'خصّص شكل تطبيقك',d:'6 ثيمات ألوان متناسقة، وضع نهاري وليلي، وقابلية تعديل ملفك وإشعاراتك في أي وقت من حسابك.'}
@@ -1143,7 +1159,7 @@ const HOME_CARDS=[
   {id:'products',t:'بدّل منتجك',d:'ابحث بالاسم أو الباركود',I:IcBag,core:false},
   {id:'services',t:'خلّص ورقك',d:'الأوراق والرسوم وأقرب مكتب',I:IcPapers,core:true},
   {id:'transit',t:'أروح إزاي؟',d:'مترو، ترددي، وقطارات',I:IcTransit,core:true},
-  {id:'worship',t:'صلاتك ومصحفك',d:'مصحف أوفلاين بعد أول تحميل، مواقيت، وأذكار',I:IcWorship,core:true},
+  {id:'worship',t:'صلاتك ومصحفك',d:'مصحف بيحمّل الصفحات وقت القراءة، مواقيت، وأذكار',I:IcWorship,core:true},
   ...(HEALTH_FEATURES?[{id:'family',t:'بيتك وولادك',d:'تطعيمات، أدوية، ونمو',I:IcFamily,core:true}]:[]),
   {id:'bills',t:'فاتورتك بكام؟',d:'حاسبة شرائح الكهرباء والمياه',I:IcBolt,core:false},
   {id:'vault',t:'الخزنة',d:'مستنداتك بقفل',I:IcVault,core:false},
@@ -1566,7 +1582,7 @@ export default function SuperApp({theme,setTheme}){
     const slides=[
       {t:'خلص ورقك ومشاويرك',d:'أوراق ورسوم عشرات المصالح الحكومية، أقرب مكتب، وخطوط المترو والترددي.'},
       {t:(HEALTH_FEATURES?'بيتك وأسرتك بأمان':'مستنداتك بأمان'),d:(HEALTH_FEATURES?'تطعيمات وأدوية الأولاد، وخزنة مستندات محفوظة محلياً على جهازك لخصوصيتك.':'خزنة مستندات محفوظة محلياً على جهازك لخصوصيتك.')},
-      {t:'صلاتك ومصحفك أوفلاين',d:'مصحف كامل، أوفلاين بعد أول تحميل، مواقيت الصلاة والأذان، وإذاعة القرآن. رفيق تطبيق مصري مستقل ولا يمثل جهة رسمية.'}
+      {t:'صلاتك ومصحفك أوفلاين',d:'مصحف كامل، بيحمّل الصفحات وقت القراءة، مواقيت الصلاة والأذان، وإذاعة القرآن.'}
     ]
     const curSlide=slides[onbStep]||slides[0]
     return <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center p-6 text-right" dir="rtl">
@@ -1581,6 +1597,8 @@ export default function SuperApp({theme,setTheme}){
             :<button type="button" className="w-full rounded-2xl bg-nile py-3.5 text-sm font-bold text-white dark:bg-brand" onClick={handleDisclaimerAgree}>موافق، يلا نبدأ</button>}
         </div>
       </div>
+      {/* Ahmed, 8 Dec: the legal line sat inside the promise. It stands alone now, under the card. */}
+      <p className="mt-4 text-center text-xs leading-6 text-slate-500 dark:text-slate-400">رفيق تطبيق مصري مستقل ولا يمثل جهة رسمية.</p>
     </div>
   }
 
@@ -1600,7 +1618,7 @@ export default function SuperApp({theme,setTheme}){
       <button type="button" onClick={()=>setTopToast(null)} aria-label={lang==='en'?'Dismiss notification':'اقفل الإشعار'} className="me-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white/80 hover:bg-white/10"><X size={16}/></button>
     </div>}
 
-    <header className={"rf-appbar sticky top-0 z-30 mb-2 flex items-center justify-between gap-2 pb-2 pt-[calc(env(safe-area-inset-top,0px)+8px)] "+(tab==='products'?'-mx-2 px-2':'-mx-4 px-4')}>
+    <header className={"rf-appbar sticky top-0 z-30 mb-2 flex items-center justify-between gap-2 border-b border-transparent pb-2 pt-[calc(env(safe-area-inset-top,0px)+8px)] dark:border-white/10 "+(tab==='products'?'-mx-2 px-2':'-mx-4 px-4')}>
       {isHome
         ?<div className="flex min-w-0 items-center gap-2.5">
           <Logo s={34}/>
@@ -1611,7 +1629,10 @@ export default function SuperApp({theme,setTheme}){
         </div>
         :<div className="flex min-w-0 flex-1 items-center gap-1.5">
           <button onClick={goHome} className="rf-icon-btn" aria-label={t('backHome')}>{lang==='en'?<ArrowLeft size={19}/>:<ArrowRight size={19}/>}</button>
-          <button onClick={goHomeReplace} className="flex shrink-0 items-center gap-1.5" aria-label={lang==='en'?'Rafeeq, back to home':'رفيق، رجوع للرئيسية'}><Logo s={22}/><span className="text-sm font-bold text-nile dark:text-white">{t('appName')}</span></button>
+          {/* The brand sits in the mark on a sub-screen, not as a word beside the title: «رفيق» + «فواتيرك بكام؟» read as one
+              sentence at 14px/700 next to 15px/700 (Ahmed, 8 Dec). The mark still goes home, and a rule separates it. */}
+          <button onClick={goHomeReplace} className="flex shrink-0 items-center" aria-label={lang==='en'?'Rafeeq, back to home':'رفيق، رجوع للرئيسية'}><Logo s={22}/></button>
+          <span aria-hidden="true" className="mx-0.5 h-4 w-px shrink-0 bg-slate-200 dark:bg-night-line"/>
           <h1 className="min-w-0 break-words text-[15px] font-bold leading-6 text-nile sm:text-[17px] dark:text-white">{section.state==='hidden'?(lang==='en'?'Section unavailable':'القسم غير متاح'):section.title||sectionTitle(tab)}</h1>
         </div>}
       <div className="flex shrink-0 items-center gap-1">
@@ -1620,7 +1641,7 @@ export default function SuperApp({theme,setTheme}){
         {visible('inbox')&&<button onClick={()=>openPortal('inbox')} className="rf-icon-btn relative" aria-label={t('notificationsAria')}><Bell size={19}/>{unreadInbox>0&&<span className="absolute right-1 top-1 grid h-4 min-w-[16px] place-items-center rounded-full bg-rose-600 px-1 text-xs font-extrabold text-white ring-2 ring-paper dark:ring-night">{unreadInbox>9?'9+':unreadInbox}</span>}</button>}
       </div>
     </header>
-      {!['worship','vault','emergency'].includes(tab)&&['active','maintenance'].includes(liveSection(live,'ask').state)&&<div className="flex shrink-0 items-center" data-testid="assistant-floating-host">
+      {tab!=='emergency'&&['active','maintenance'].includes(liveSection(live,'ask').state)&&<div className="flex shrink-0 items-center" data-testid="assistant-floating-host">
         {liveSection(live,'ask').state==='active'&&<AiAssistant remoteCfg={remoteCfg} lang={lang} tab={tab} autoOpen={tab==='ask'} openService={id=>openPortal('services',{service:id})}/>}
         {liveSection(live,'ask').state==='maintenance'&&tab!=='ask'&&<button type="button" onClick={()=>openPortal('ask')}  className="mb-3 min-h-[44px] rounded-full bg-nile px-2.5 py-1.5 text-[12px] font-bold text-white">{lang==='en'?'Ask Rafeeq':'اسأل رفيق'}</button>}
       </div>}
@@ -1714,7 +1735,7 @@ export default function SuperApp({theme,setTheme}){
       </form>
     </div>}
     {tour&&<Tour onClose={()=>{ls.set('tour_done','1');setTour(false)}}/>}
-    {ok&&!themeIntro&&permsIntro&&<FirstRunPermissions onClose={closePermsIntro}/>}
+    {ok&&!themeIntro&&permsIntro&&tab==='home'&&<FirstRunPermissions onClose={closePermsIntro}/>}
     <div ref={feedbackRef} tabIndex={-1}>
     {feedbackVisible&&<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-navy/60 p-4 backdrop-blur-sm">
       <div role="dialog" aria-modal="true" aria-labelledby="feedback-dialog-title" tabIndex={-1} className={"rf-sheet-up w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 shadow-2xl dark:bg-night-2 "+(lang==='en'?'text-left':'text-right')}>

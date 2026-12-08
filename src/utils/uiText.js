@@ -250,7 +250,7 @@ export const UI_TEXT = Object.freeze({
   'products-no-match': 'مفيش نتائج مطابقة',
   'products-retry': 'جرّب تاني',
   'products-min-two-chars': 'اكتب حرفين على الأقل.',
-  'products-loading-records': 'جاري تحميل السجلات…',
+  'products-loading-records': 'جاري تحميل النتايج…',
   'products-switch-product': 'بدّل منتجك',
   'products-scan-barcode': 'امسح باركود المنتج',
   'products-close-camera': 'اقفل الكاميرا',

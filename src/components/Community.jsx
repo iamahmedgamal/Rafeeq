@@ -757,14 +757,14 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             ))}
           </div>
           <div className="-mx-1 flex gap-1.5 overflow-x-auto px-2 pb-1 [mask-image:linear-gradient(to_right,transparent,black_36px,black_calc(100%-36px),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>button]:shrink-0 [&>button]:whitespace-nowrap">
-            <button onClick={() => setTagFilter('all')} className={'rounded-full px-2.5 py-1 text-xs font-bold ' + (tagFilter === 'all' ? 'rf-grad-btn' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{en ? 'All' : 'الكل'}</button>
+            <button onClick={() => setTagFilter('all')} className={'inline-flex min-h-11 items-center rounded-full px-2.5 py-1 text-xs font-bold ' + (tagFilter === 'all' ? 'rf-grad-btn' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{en ? 'All' : 'الكل'}</button>
             {activeTags.map(tg => (
-              <button key={tg.id} onClick={() => setTagFilter(tg.id)} className={'rounded-full px-2.5 py-1 text-xs font-bold ' + (tagFilter === tg.id ? 'rf-grad-btn' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{tg.label}</button>
+              <button key={tg.id} onClick={() => setTagFilter(tg.id)} className={'inline-flex min-h-11 items-center rounded-full px-2.5 py-1 text-xs font-bold ' + (tagFilter === tg.id ? 'rf-grad-btn' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{tg.label}</button>
             ))}
-            <button onClick={() => setTagFilter('solved')} className={'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ' + (tagFilter === 'solved' ? 'bg-emerald-600 text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>
-              تم الحل ({posts.filter(p => !!p.acceptedCommentId).length})
+            <button onClick={() => setTagFilter('solved')} className={'inline-flex min-h-11 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ' + (tagFilter === 'solved' ? 'bg-emerald-600 text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>
+              تم الحل{(() => { const n = posts.filter(p => !!p.acceptedCommentId).length; return n > 0 ? ` (${n})` : '' })()}
             </button>
-            <button onClick={() => setTagFilter('saved')} className={'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ' + (tagFilter === 'saved' ? 'bg-brass text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>
+            <button onClick={() => setTagFilter('saved')} className={'inline-flex min-h-11 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ' + (tagFilter === 'saved' ? 'bg-brass text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>
               <Bookmark size={11} />المحفوظات
             </button>
           </div>
@@ -845,7 +845,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             {savedError && <p>{savedError}</p>}
             {(savedMore || savedError) && <button type="button" disabled={savedLoading} className="font-bold text-brand dark:text-mint" onClick={() => loadSaved(false)}>{savedError ? (en ? 'Retry saved posts' : 'إعادة محاولة المحفوظات') : (en ? 'Load more saved posts' : 'تحميل محفوظات أكتر')}</button>}
           </div>}
-          {!(tagFilter === 'saved' ? savedLoading || savedError || savedMore : loading || feedError) && !visiblePosts.length && <div role="status" className="flex flex-col items-center gap-1 rounded-3xl bg-white p-6 text-center dark:bg-night-2"><span className="mb-1 grid h-12 w-12 place-items-center rounded-2xl bg-brand/10 text-brand dark:bg-mint/10 dark:text-mint">{tagFilter==='saved'?<Bookmark size={22} />:<MessageSquare size={22} />}</span><p className="text-sm font-extrabold text-ink dark:text-white">{tagFilter==='saved'?'مفيش محفوظات لسه':'لسه مفيش مشاركات هنا'}</p><p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{tagFilter==='saved'?'احفظ أي مشاركة بعلامة الحفظ وهتلاقيها هنا.':'ابدأ بأول سؤال أو نصيحة، أو جرّب قسم تاني.'}</p><button type="button" onClick={()=>tagFilter!=='all'?setTagFilter('all'):setShowNew(true)} className="mt-2 min-h-11 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">{tagFilter!=='all'?'اعرض كل المشاركات':'اكتب أول مشاركة'}</button></div>}
+          {!(tagFilter === 'saved' ? savedLoading || savedError || savedMore : loading || feedError) && !visiblePosts.length && <div role="status" className="flex flex-col items-center gap-1 rounded-3xl bg-white p-6 text-center dark:bg-night-2"><span className="mb-1 grid h-12 w-12 place-items-center rounded-2xl bg-brand/10 text-brand dark:bg-mint/10 dark:text-mint">{tagFilter==='saved'?<Bookmark size={22} />:<MessageSquare size={22} />}</span><p className="text-sm font-extrabold text-ink dark:text-white">{tagFilter==='saved'?'مفيش محفوظات لسه':'لسه مفيش مشاركات هنا'}</p><p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{tagFilter==='saved'?'احفظ أي مشاركة بعلامة الحفظ وهتلاقيها هنا.':'ابدأ بأول سؤال أو نصيحة، أو جرّب قسم تاني.'}</p>{tagFilter!=='all'&&<button type="button" onClick={()=>setTagFilter('all')} className="mt-2 min-h-11 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">اعرض كل المشاركات</button>}</div>}
           {visiblePosts.map(rawP => { const p = resolveAuthor(rawP)
             const tr = getTierForPoints(p.authorPoints || 0)
             const tagObj = activeTags.find(t => t.id === (p.tag || 'question')) || POST_TAGS.find(t => t.id === (p.tag || 'question')) || activeTags[0] || POST_TAGS[0]

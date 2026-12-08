@@ -268,7 +268,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
           <Users size={17} className="text-brand" /> مشاركة العائلة (Pro) <span aria-hidden="true" className="transition-transform group-open:rotate-180">⌄</span>
         </h3>
         <div className="flex items-center gap-1.5">
-          {isPro && <span className="inline-flex items-center gap-1 rounded-full bg-brass/20 px-2.5 py-0.5 text-xs font-bold text-nile dark:text-brass"><Crown size={11} /> Pro عائلي</span>}
+          {isPro && <span className="inline-flex items-center gap-1 rounded-full bg-brass/20 px-2.5 py-0.5 text-xs font-bold text-nile dark:text-brass"><Crown size={11} /> مشاركة العائلة</span>}
           {family && <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-xs font-bold text-brand dark:text-mint">{FAMILY_ROLES[myMemberRole]?.label || 'عضو'}</span>}
         </div>
       </summary>

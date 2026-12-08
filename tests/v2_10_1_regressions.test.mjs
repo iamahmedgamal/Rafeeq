@@ -58,7 +58,7 @@ test('seed fallback pages locally 25 at a time and legacy posts without a room s
 
 test('assistant is a visible named floating button with a real tap target and community areas use the three broad domains', () => {
   assert.match(read('src/App.jsx'), /data-testid="assistant-floating-host"/)
-  assert.match(read('src/App.jsx'), /\['worship','vault','emergency'\]\.includes\(tab\)/)
+  assert.match(read('src/App.jsx'), /tab!==\'emergency\'/, 'the floating assistant stays visible on every screen except emergency')
   const post = read('src/components/Community.jsx')
   assert.match(post, /flex flex-col gap-1\.5 sm:flex-row sm:items-start sm:justify-between/)
   assert.doesNotMatch(post, /truncate text-sm font-extrabold hover:underline/)

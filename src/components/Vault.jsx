@@ -622,13 +622,19 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       <input type="text" value={title} onChange={e=>setTitle(e.target.value)} placeholder={cat==='أوراق أخرى'?'اسم المستند (إجباري)':'اسم أو وصف للمستند (اختياري)'} className="w-full rounded-xl border border-slate-300 bg-paper p-2.5 dark:border-night-line dark:bg-night"/>
       <div><label className="block mb-1 text-slate-500">تاريخ الانتهاء للتذكير (اختياري):</label><DateInput  value={expiry} onChange={e=>setExpiry(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-paper p-2.5 dark:border-night-line dark:bg-night"/></div>
       <div className="space-y-2">
-        <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-dashed border-brand bg-emerald/10 px-4 py-2.5 font-bold text-brand">
-          <Plus size={15}/>{imgs.length?`إضافة صورة أخرى (تم اختيار ${imgs.length})`:'رفع صور المستند (صورة أو أكثر)'}
-          <input type="file" accept="image/*" multiple disabled={cropBusy} className="hidden" onChange={e=>{addImageFiles(e.target.files);e.target.value=''}}/>
-        </label>
-        <label className="ms-2 inline-flex cursor-pointer items-center rounded-xl border border-line px-3 py-2 font-bold text-brand dark:border-night-line dark:text-mint">{en?'Capture a page':'صوّر صفحة'}
-          <input type="file" accept="image/*" capture="environment" disabled={cropBusy} className="hidden" onChange={e=>{addImageFiles(e.target.files);e.target.value=''}}/>
-        </label>
+        <details className="rounded-xl border border-dashed border-brand bg-emerald/10 px-4 py-2.5 text-brand">
+          <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 font-bold">
+            <Plus size={15}/>{imgs.length?`إضافة صورة أخرى (تم اختيار ${imgs.length})`:(en?'Add a photo':'أضف صورة')}
+          </summary>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <label className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-xl border border-line bg-white px-3 font-bold dark:border-night-line dark:bg-night-2">{en?'Camera':'الكاميرا'}
+              <input type="file" accept="image/*" capture="environment" disabled={cropBusy} className="hidden" onChange={e=>{addImageFiles(e.target.files);e.target.value=''}}/>
+            </label>
+            <label className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-xl border border-line bg-white px-3 font-bold dark:border-night-line dark:bg-night-2">{en?'Gallery':'المعرض'}
+              <input type="file" accept="image/*" multiple disabled={cropBusy} className="hidden" onChange={e=>{addImageFiles(e.target.files);e.target.value=''}}/>
+            </label>
+          </div>
+        </details>
         {!!imgs.length&&<div className="flex flex-wrap gap-2">{imgs.map((src,idx)=><div key={idx} className="relative">
           <img src={src} alt="" className="h-20 w-20 rounded-xl object-cover border border-slate-200"/>
           <button onClick={()=>setImgs(imgs.filter((_,i)=>i!==idx))} className="absolute -top-1.5 -left-1.5 rounded-full bg-red-600 p-0.5 text-white"><X size={12}/></button>

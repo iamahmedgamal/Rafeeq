@@ -5,8 +5,8 @@ import { ENTITLEMENT_DEFAULTS as P } from '../src/utils/entitlements.js'
 
 test('comparison rows use the live policy numbers', () => {
   const rows = proComparisonRows({ ...P, proDocuments: 30 })
-  assert.equal(rows.find(r => r.id === 'documents').pro, 'لحد 30')
-  assert.equal(rows.find(r => r.id === 'members').free, `${P.freeChildren} طفل`)
+  assert.equal(rows.find(r => r.id === 'documents').pro, '30')
+  assert.equal(rows.find(r => r.id === 'members').free, String(P.freeChildren))
   assert.equal(proComparisonRows(P, 'en')[0].label, 'Family profiles')
 })
 test('limit messages name both limits and reassure that data stays', () => {

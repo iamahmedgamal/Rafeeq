@@ -4,13 +4,13 @@ import { HEALTH_FEATURES } from './features.js'
 export function proComparisonRows(policy, lang = 'ar') {
   const en = lang === 'en'
   return [
-    ...(HEALTH_FEATURES ? [{ id: 'members', label: en ? 'Family profiles' : 'ملفات الأسرة', free: en ? `${policy.freeChildren} child` : `${policy.freeChildren} طفل`, pro: en ? `up to ${policy.proMembers} people` : `لحد ${policy.proMembers} فرد` }] : []),
-    { id: 'documents', label: en ? 'Vault documents' : 'مستندات الخزنة', free: String(policy.freeDocuments), pro: en ? `up to ${policy.proDocuments}` : `لحد ${policy.proDocuments}` },
+    ...(HEALTH_FEATURES ? [{ id: 'members', label: en ? 'Family profiles' : 'ملفات الأسرة', free: String(policy.freeChildren), pro: String(policy.proMembers) }] : []),
+    { id: 'documents', label: en ? 'Vault documents' : 'مستندات الخزنة', free: String(policy.freeDocuments), pro: String(policy.proDocuments) },
     ...(HEALTH_FEATURES ? [
-      { id: 'meds', label: en ? 'Active medication reminders' : 'تذكيرات الدواء النشطة', free: String(policy.freeReminders), pro: en ? `up to ${policy.proReminders}` : `لحد ${policy.proReminders}` },
+      { id: 'meds', label: en ? 'Active medication reminders' : 'تذكيرات الدواء النشطة', free: String(policy.freeReminders), pro: String(policy.proReminders) },
       { id: 'share', label: en ? 'Family sharing with a partner' : 'مشاركة الأسرة مع شريكك', free: '-', pro: en ? 'Included' : 'متاحة' }
     ] : []),
-    { id: 'ai', label: en ? 'Daily questions to Rafeeq assistant' : 'أسئلة مساعد رفيق اليومية', free: en ? 'Daily limit' : 'حد يومي', pro: en ? 'Higher daily limit' : 'حد يومي أعلى' },
+    { id: 'ai', label: en ? 'Daily questions to Rafeeq assistant' : 'أسئلة مساعد رفيق اليومية', free: en ? 'Daily limit' : 'حد يومي', pro: en ? 'Higher daily limit' : 'حد أعلى' },
     { id: 'edit', label: en ? 'Editing your community posts' : 'تعديل منشوراتك في المجتمع', free: en ? 'First 15 minutes' : 'أول 15 دقيقة', pro: en ? 'Any time' : 'في أي وقت' },
     { id: 'report', label: en ? 'Monthly expenses PDF report and CSV export' : 'تقرير مصروفات شهري PDF وتصدير CSV', free: '-', pro: en ? 'Included' : 'متاح' },
     { id: 'cards', label: en ? 'Extra card styles' : 'أشكال إضافية لبطاقات رفيق', free: en ? 'Classic' : 'الكلاسيك', pro: en ? 'Gold, emerald, night' : 'ذهبي وزمردي وليلي' },
@@ -52,8 +52,9 @@ export function shouldShowPayment({ isPro = false, inRenewalGrace = false } = {}
 // Data-stays-saved line under the comparison. The 7-day transition for extra medication schedules exists only where medication features exist.
 export function proDataNote(policy = {}, lang = 'ar') {
   const en = lang === 'en'
-  if (!HEALTH_FEATURES) return en ? 'Your saved data stays saved after expiry.' : 'بياناتك بتفضل محفوظة بعد انتهاء الاشتراك.'
+  const aiNote = en ? ' The daily assistant limit is set in the app settings.' : ' وحد أسئلة المساعد اليومي بيتحدد من إعدادات التطبيق.'
+  if (!HEALTH_FEATURES) return (en ? 'Your saved data stays saved after expiry.' : 'بياناتك بتفضل محفوظة بعد انتهاء الاشتراك.') + aiNote
   return en
-    ? `Data stays saved after expiry. Extra medication schedules have a ${policy.reminderGraceDays}-day transition.`
-    : `بياناتك بتفضل محفوظة بعد انتهاء الاشتراك. جداول الأدوية الإضافية ليها فترة انتقالية ${policy.reminderGraceDays} أيام.`
+    ? `Data stays saved after expiry. Extra medication schedules have a ${policy.reminderGraceDays}-day transition.` + aiNote
+    : `بياناتك بتفضل محفوظة بعد انتهاء الاشتراك. جداول الأدوية الإضافية ليها فترة انتقالية ${policy.reminderGraceDays} أيام.` + aiNote
 }

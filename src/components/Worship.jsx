@@ -8,6 +8,7 @@ import { useModal } from '../utils/useModal'
 import { deviceTimeZone, formatPrayerTime, localDateKey, prayerMethodLabel } from '../utils/prayerCalendar'
 import { inferredPlace, loadPrayerSchedule, readCachedPrayerSchedule, prayerCityPreference, prayerCountryCityPreference, prayerCountryPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
 import { PRAYER_COUNTRIES, prayerCityNameNote } from '../data/prayerCountries'
+import { wordsMatch } from '../utils/searchWords'
 import { prayerCountryCities } from '../data/prayerCountryCities'
 import { syncAllWidgets } from '../utils/widgets'
 import { onReconnect } from '../utils/reconnect'
@@ -222,6 +223,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [city, setCity] = useState(prayerCityPreference)
   const [country, setCountry] = useState(prayerCountryPreference)
   const [countryCity, setCountryCity] = useState(prayerCountryCityPreference)
+  // 44: the country list ran to every country in the world with no way to look one up.
+  const [countryQ, setCountryQ] = useState('')
   // A saved value is either a governorate key (the original 27) or a town key that hangs under one.
   const cityGov = prayerTownGov(city) || city
   const cityTowns = prayerTownsFor(cityGov)
@@ -1411,6 +1414,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               </div>
               <div className="flex min-w-0 max-w-[62%] shrink flex-col gap-1">
                 <label htmlFor="rfq-prayer-country" className="text-[13px] font-bold text-slate-500 dark:text-slate-400">الدولة</label>
+                <input type="search" value={countryQ} onChange={e=>setCountryQ(e.target.value)} placeholder="دوّر على الدولة" aria-label="بحث في الدول" className="w-full min-w-0 rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night" />
                 <select id="rfq-prayer-country" aria-label="دولة مواقيت الصلاة" value={shownCountry} onChange={e => {
                   const value = e.target.value
                   setCountry(value)
@@ -1420,9 +1424,11 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 }} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
                   <option value="">حسب موقعي</option>
                   <option value="EG">مصر (محافظات ومدن)</option>
-                  {PRAYER_COUNTRIES.filter(c => c.code !== 'EG').map(c => (
-                    <option key={c.code} value={c.code}>{c.name}</option>
-                  ))}
+                  <optgroup label="دول أخرى">
+                    {PRAYER_COUNTRIES.filter(c => c.code !== 'EG' && (wordsMatch(c.name, countryQ) || c.code === shownCountry)).map(c => (
+                      <option key={c.code} value={c.code}>{c.name}</option>
+                    ))}
+                  </optgroup>
                 </select>
                 {shownCountry && shownCountry !== 'EG' && prayerCountryCities(shownCountry).length > 0 && (
                   <>

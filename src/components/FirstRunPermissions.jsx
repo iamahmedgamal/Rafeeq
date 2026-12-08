@@ -19,7 +19,7 @@ function Row({ icon: I, title, note, state, busy, actionLabel, onAction }) {
       <div className="min-w-0 flex-1">
         <p className="text-[14px] font-bold text-nile dark:text-white">{title}</p>
         <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{note}</p>
-        {!granted && state !== 'checking' && <button type="button" disabled={busy} aria-busy={busy || undefined} onClick={onAction} className="mt-2 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 text-xs font-bold text-white disabled:opacity-60">{busy ? <><Loader2 size={14} className="motion-safe:animate-spin" aria-hidden="true"/>{actionLabel}</> : actionLabel}</button>}
+        {!granted && state !== 'checking' && <button type="button" disabled={busy} aria-busy={busy || undefined} onClick={onAction} className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-slate-100 px-4 text-xs font-bold text-nile disabled:opacity-60 dark:bg-night dark:text-slate-100">{busy ? <><Loader2 size={14} className="motion-safe:animate-spin" aria-hidden="true"/>{actionLabel}</> : actionLabel}</button>}
       </div>
       {granted && <CheckCircle2 size={18} className="mt-2 shrink-0 text-brand" />}
     </li>
@@ -125,7 +125,7 @@ export default function FirstRunPermissions({ onClose }) {
         </ul>
         {acctErr && <p role="alert" className="mt-2 text-xs font-bold text-rose-600">{acctErr}</p>}
         <div className="mt-3 flex items-center justify-between gap-2">
-          <button type="button" onClick={() => onClose('skip')} className="text-xs font-semibold text-slate-500">تخطي دلوقتي، افتح التطبيق</button>
+          <button type="button" onClick={() => onClose('skip')} className="inline-flex min-h-11 items-center px-2 text-xs font-semibold text-slate-500">تخطي دلوقتي، افتح التطبيق</button>
           <button type="button" onClick={() => onClose('start')} className="rounded-xl bg-brand px-5 py-2.5 text-xs font-bold text-white">يلا نبدأ</button>
         </div>
       </div>
