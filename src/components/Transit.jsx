@@ -162,15 +162,19 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   const [filtersOpen,setFiltersOpen]=useState(false)
   // A train station picked in the global search lands on the trains tab as the boarding station, because the
   // tab is a recorded station pair now and a free-text train query has nowhere to go.
-  const [trainFocusQ,setTrainFocusQ]=useState('')
+  // The deep link's station is read on the first render too, so the tab can say straight away when the booking
+  // engine has no station by that name instead of quietly dropping it.
+  const [trainFocusQ,setTrainFocusQ]=useState(()=>focus?.sub==='trains'&&focus.query?focus.query:'')
   // A station chosen in the app-wide search lands in the tab's one search box, which every list reads.
+  const focusStationName=String(trainFocusQ||'').trim()
+  const focusStation=focusStationName?enrStationId(focusStationName):null
+  // A station the booking engine does not know cannot become a route. It used to be dropped without a word, so
+  // the tab looked like it had simply ignored the search; now the screen says so and leaves the route alone.
+  const focusStationUnknown=Boolean(focusStationName)&&!focusStation
   useEffect(()=>{
-    const wanted=String(trainFocusQ||'').trim()
-    if(!wanted)return
-    const station=enrStationId(wanted)
-    if(!station)return
-    setTrainRoute(cur=>cur.from===station.ar?cur:{...cur,from:station.ar})
-  },[trainFocusQ])
+    if(!focusStation)return
+    setTrainRoute(cur=>cur.from===focusStation.ar?cur:{...cur,from:focusStation.ar})
+  },[focusStation])
   const [remoteTransit,setRemoteTransit]=useState([])
   const [remoteIntercity,setRemoteIntercity]=useState([])
   const [icQ,setIcQ]=useState('')
@@ -723,6 +727,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       {/* The tab opens on the railway's own day board for today: every train on the route, its seats in
           each class, its fares, and its stops with their times. The recorded reads of 22–24 November are
           folded under it and say which days they hold, so nobody reads an old read as today's timetable. */}
+      {focusStationUnknown&&<p role="alert" data-testid="trains-focus-unknown" className="rounded-xl bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">مش لاقيين محطة اسمها «<bdi>{focusStationName}</bdi>» في محطات الحجز الرسمي، فالمسار اللي تحت زي ما هو. اختار المحطة من صندوق البحث.</p>}
       <TrainsSearch lang={lang} from={trainRoute.from} to={trainRoute.to} date={trainRoute.date}
         onChange={patch=>setTrainRoute(cur=>({...cur,...patch}))}
         onSearch={()=>setTrainSearchTick(n=>n+1)}

@@ -104,7 +104,7 @@ export default function RailJourneyFinder({lang = 'ar', from = '', to = '', date
     {index && <form className="space-y-3" onSubmit={event => { event.preventDefault(); runSearch() }}>
       <label className="space-y-1 text-sm font-bold">{trEn('رقم القطار', lang)}<input className={field} type="search" inputMode="numeric" value={number} onChange={event => setNumber(event.target.value)} placeholder={trEn('مثال 2025', lang)} /></label>
       <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{trEn('التاريخ ده للحجز بس: النتايج من الدليل المحفوظ ومش بتتفلتر بالتاريخ، وكل نتيجة بتقول متقراة ليوم كام.', lang)}</p>
-      <button type="submit" className="min-h-11 w-full rounded-xl bg-brand px-3 text-sm font-bold text-white disabled:opacity-50" disabled={pastDate || !number.trim()}>{trEn('اعرض القطارات', lang)}</button>
+      <button type="submit" className="min-h-11 w-full rounded-xl bg-brand px-3 text-sm font-bold text-white disabled:opacity-50" disabled={pastDate || (!number.trim() && !(from && to))}>{trEn('اعرض القطارات', lang)}</button>
       <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{trEn('القايمة فيها المحطات اللي اتسجلت في العينة بس، مش كل محطات الشبكة.', lang)}</p>
       {pastDate && <p role="alert" className="text-sm">{trEn('اختار النهارده أو يوم بعده.', lang)}</p>}
     </form>}

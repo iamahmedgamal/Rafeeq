@@ -1,7 +1,7 @@
 import {isoToDmy,todayIso} from '../utils/dateFormat'
 import {durationAr,minutesBetween} from '../utils/durationAr'
 import {dmyAge} from '../utils/readAge'
-import {useEffect,useMemo,useState} from 'react'
+import {useMemo,useState} from 'react'
 import {ENR_DATED_READS as evidence} from '../data/enrDatedReads'
 import {catalogSearchKey,trainDeparturePeriod} from '../utils/catalogBrowse'
 import {ENR_SAMPLE_FARES} from '../data/enrSampleFares'
@@ -43,7 +43,7 @@ const CLASS_FILTERS={
 const BOOKING_URL='https://obs.enr.gov.eg/o-city/obs/enr/railway/en/booktickets'
 
 // `today` pins the day the split is made on so a test can hold it still; the screen always uses the phone's day.
-export default function EnrDatedSamples({period='all',klass='all',sort='time',focusStation='',fromName='',toName='',today}={}){
+export default function EnrDatedSamples({period='all',klass='all',sort='time',fromName='',toName='',today}={}){
   const dates=Object.keys(evidence.dates)
   const pairs=useMemo(()=>dates.flatMap(d=>Object.keys(evidence.dates[d])),[dates])
   const stationName=s=>placeAr(evidence.stations[s]||s)
