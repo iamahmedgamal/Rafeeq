@@ -62,15 +62,26 @@ export async function writeUserEntries({
   let written = 0
   const trimmed = []
   const skipped = []
+  const failed = []
+  let failureReason = ''
   let batch = fs.writeBatch(db)
-  let inBatch = 0
+  let pending = []
   let batchBytes = 0
   const commit = async () => {
-    if (!inBatch) return
-    await batch.commit()
-    batch = fs.writeBatch(db)
-    inBatch = 0
+    if (!pending.length) return
+    const sending = pending
+    pending = []
     batchBytes = 0
+    try {
+      await batch.commit()
+      written += sending.length
+    } catch (error) {
+      // The batch did not land, so those records are still only on this phone. They are reported, never
+      // swallowed: a sync that fails in silence is a sync the user trusts until they lose a phone.
+      failureReason = error?.code || error?.message || 'write-failed'
+      for (const item of sending) failed.push({ ...item, reason: 'write-failed' })
+    }
+    batch = fs.writeBatch(db)
   }
   for (const entry of list) {
     const id = syncDocumentId(collection, entry)
@@ -78,16 +89,19 @@ export async function writeUserEntries({
     // A record that cannot fit even after its photo stays behind is reported, never sent: sending it
     // would fail the commit and take every other record in the batch down with it.
     if (planned.tooLarge) { skipped.push({ id, collection, reason: 'too-large' }); continue }
+    // After a batch fails the rest are not attempted: an offline phone fails every batch, and walking
+    // the whole list to fail it one record at a time says the same thing more slowly.
+    if (failureReason) { failed.push({ id, collection, reason: 'not-attempted' }); continue }
     const size = documentBytes(planned.document)
-    if (inBatch && (inBatch >= MAX_BATCH || batchBytes + size > maxBatchBytes)) await commit()
+    if (pending.length && (pending.length >= MAX_BATCH || batchBytes + size > maxBatchBytes)) await commit()
+    if (failureReason) { failed.push({ id, collection, reason: 'not-attempted' }); continue }
     batch.set(fs.doc(db, SYNC_ROOT, uid, collection, id), planned.document, { merge: true })
-    inBatch += 1
+    pending.push({ id, collection })
     batchBytes += size
-    written += 1
     if (planned.dropped.length) trimmed.push({ id, collection, dropped: planned.dropped })
   }
   await commit()
-  return { ok: true, written, trimmed, skipped }
+  return { ok: failed.length === 0, written, trimmed, skipped, failed, reason: failureReason || undefined }
 }
 
 // A delete is a fact about the entry, written to the same document id the entry lives at, so a
@@ -140,6 +154,7 @@ export async function syncDeviceData({ db, storage, user, deviceId, now, api }) 
   let written = 0
   const trimmed = []
   const tooLarge = []
+  const failed = []
   for (const [collection, collectionPlan] of Object.entries(plan.plans)) {
     if (!collectionPlan.toWrite.length) continue
     const result = await writeUserEntries({
@@ -149,8 +164,25 @@ export async function syncDeviceData({ db, storage, user, deviceId, now, api }) 
     // What had to stay on the phone travels up with the result, so a screen can say it.
     if (result.trimmed?.length) trimmed.push(...result.trimmed)
     if (result.skipped?.length) tooLarge.push(...result.skipped)
+    if (result.failed?.length) failed.push(...result.failed)
   }
-  return { ok: true, ...plan, written, trimmed, tooLarge }
+  // ok:false means the daily marker is left alone, so the next open tries again instead of the phone
+  // staying quiet about those records for a day.
+  const failedByCollection = failed.reduce((counts, item) => {
+    counts[item.collection] = (counts[item.collection] || 0) + 1
+    return counts
+  }, {})
+  return {
+    ok: failed.length === 0,
+    ...plan,
+    written,
+    trimmed,
+    tooLarge,
+    failed,
+    failedCount: failed.length,
+    failedByCollection,
+    reason: failed.length ? (failed[0].reason || 'write-failed') : undefined,
+  }
 }
 
 // Everything the account holds, read once. The restore uses it; the upload path below keeps its own

@@ -17,6 +17,7 @@
 // Nothing here talks to a network and nothing here draws anything: storage is passed in, so the
 // tests run in node against a plain object and the same code runs on every device.
 
+import { arCount } from './arPlural.js'
 import {
   LOCAL_SOURCES, LAST_WRITE_WINS_KINDS, DOCUMENT_FIELDS, fingerprintFor,
   sourcesForCollection, sourceForDocument,
@@ -262,13 +263,15 @@ export function applyRestore(plan, storage) {
   return { applied, failedKeys }
 }
 
-// The nouns the quiet line uses. Settings and budgets are deliberately absent: they are not records
-// the user counts, and "3 إعداد" in a restore message reads like a bug.
+// The nouns the quiet line uses, in the forms Arabic counts them: 1 and 2 have their own words, 3 to
+// 10 take the plural and 11 and up the singular accusative. arCount owns that rule, so the number and
+// the noun cannot drift apart here or on any other screen. Settings and budgets are deliberately
+// absent: they are not records the user counts, and "3 إعداد" in a restore message reads like a bug.
 export const RESTORE_LABELS = Object.freeze({
-  meds: 'دوا',
-  expenses: 'مصروف',
-  family: 'سجل عيلي',
-  khatma: 'يوم ختمة',
+  meds: { one: 'دوا واحد', two: 'دوايتين', few: 'أدوية', many: 'دوا' },
+  expenses: { one: 'مصروف واحد', two: 'مصروفين', few: 'مصروفات', many: 'مصروف' },
+  family: { one: 'سجل عيلي واحد', two: 'سجلين عيليين', few: 'سجلات عيلية', many: 'سجل عيلي' },
+  khatma: { one: 'يوم ختمة واحد', two: 'يومين ختمة', few: 'أيام ختمة', many: 'يوم ختمة' },
 })
 
 // The same nouns in the English UI, so a notice is not the only Arabic sentence on an English screen.
@@ -284,43 +287,74 @@ const countLabel = (collection, count, lang) => {
     const [one, many] = RESTORE_LABELS_EN[collection]
     return `${count} ${count === 1 ? one : many}`
   }
-  return `${count} ${RESTORE_LABELS[collection]}`
+  return arCount(count, RESTORE_LABELS[collection])
 }
 
-// One quiet line, or nothing at all. Silence is the answer for an account with nothing to bring back:
-// a message that says "restored 0 records" teaches the user to ignore the message.
-export function restoreLine(restoredByCollection, lang = 'ar') {
-  const restored = restoredByCollection || {}
-  const parts = Object.keys(RESTORE_LABELS)
-    .filter((collection) => Number(restored[collection] || 0) > 0)
-    .map((collection) => countLabel(collection, Number(restored[collection]), lang))
-  if (!parts.length) return null
-  if (lang === 'en') return `Restored from your account: ${parts.join(', ')}.`
-  return `رجّعنا بياناتك من حسابك: ${parts.join('، ')}.`
-}
+const countParts = (byCollection, lang) => Object.keys(RESTORE_LABELS)
+  .filter((collection) => Number(byCollection?.[collection] || 0) > 0)
+  .map((collection) => countLabel(collection, Number(byCollection[collection]), lang))
+
+const totalOf = (byCollection) => Object.keys(RESTORE_LABELS)
+  .reduce((sum, collection) => sum + Number(byCollection?.[collection] || 0), 0)
 
 // What a delete that landed on this device has to say out loud. A record can disappear because
 // another phone deleted it, and a screen that stays silent leaves the user thinking the app lost it.
-// The reason is named rather than implied: "اتحذف من جهاز تاني" is the whole answer to "فين مصروفي".
+// The reason is in the sentence rather than implied: "فين مصروفي" has one answer and the app gives it.
 // Nothing here fires for an account with nothing removed, because a line that says "0" teaches the
 // user to ignore the line.
 export function removalLine(removedByCollection, lang = 'ar') {
-  const removed = removedByCollection || {}
-  const parts = []
-  let total = 0
-  for (const collection of Object.keys(RESTORE_LABELS)) {
-    const count = Number(removed[collection] || 0)
-    if (!(count > 0)) continue
-    total += count
-    parts.push(lang === 'en' || count > 1 ? countLabel(collection, count, lang) : `${RESTORE_LABELS[collection]} واحد`)
-  }
+  const parts = countParts(removedByCollection, lang)
   if (!parts.length) return null
+  const total = totalOf(removedByCollection)
   if (lang === 'en') {
-    if (total === 1) return `Removed here: ${parts[0]}. It was deleted on another device.`
-    return `Removed here: ${parts.join(', ')}. They were deleted on another device.`
+    return total === 1
+      ? `Removed here: ${parts[0]}. It was deleted on another device.`
+      : `Removed here: ${parts.join(', ')}. They were deleted on another device.`
   }
-  if (total === 1) return `اتشال من هنا ${parts[0]} لأنه اتحذف من جهاز تاني.`
-  return `اتشالوا من هنا ${parts.join(' و')} لأنهم اتحذفوا من جهاز تاني.`
+  return total === 1
+    ? `اتشال من هنا ${parts[0]} لأنه اتحذف من جهاز تاني.`
+    : `اتشالوا من هنا ${parts.join(' و')} لأنهم اتحذفوا من جهاز تاني.`
+}
+
+// One quiet line, or nothing at all, and it carries both halves of what a restore did: what came back
+// and what left. A line that reports only the records it restored leaves the person counting rows and
+// guessing, so the deletion rides in the same sentence. Silence is the answer when nothing moved: a
+// message that says "restored 0 records" teaches the user to ignore the message.
+export function restoreLine(restoredByCollection, removedByCollection, lang = 'ar') {
+  if (typeof removedByCollection === 'string') { lang = removedByCollection; removedByCollection = {} }
+  const restored = countParts(restoredByCollection, lang)
+  const removal = removalLine(removedByCollection, lang)
+  if (!restored.length) return removal
+  const restoredClause = lang === 'en'
+    ? `Restored from your account: ${restored.join(', ')}.`
+    : `رجّعنا بياناتك من حسابك: ${restored.join('، ')}.`
+  return removal ? `${restoredClause} ${removal}` : restoredClause
+}
+
+// The mirror case: a record that never reached the account. A sync that reports only what it uploaded
+// teaches people to trust it, so a failed upload says how many records are still only on this phone and
+// that it will try again. It lives here because the counted nouns live here: one place owns the forms,
+// so "3 مصروفات" reads the same in every sentence the sync can say.
+export function syncFailedLine(failedByCollection, lang = 'ar') {
+  const parts = countParts(failedByCollection, lang)
+  if (!parts.length) return null
+  const total = totalOf(failedByCollection)
+  if (lang === 'en') {
+    return total === 1
+      ? `${parts[0]} has not uploaded yet. It is saved on this phone and will be sent when the connection is back.`
+      : `${parts.join(', ')} have not uploaded yet. They are saved on this phone and will be sent when the connection is back.`
+  }
+  return total === 1
+    ? `${parts[0]} لسه ما اترفعش. محفوظ على الموبايل وهنحاول تاني.`
+    : `${parts.join(' و')} لسه ما اترفعوش. محفوظة على الموبايل وهنحاول تاني.`
+}
+
+// The whole pass failed before it could count anything: no network, no permission, a read that threw.
+// No number, because a number here would be made up.
+export function syncUnreachableLine(lang = 'ar') {
+  return lang === 'en'
+    ? 'Uploading to your account did not go through. Everything on this phone is saved, and the app will try again.'
+    : 'الرفع للحساب ما نجحش دلوقتي. اللي على الموبايل محفوظ وهنحاول تاني.'
 }
 
 // Plan and apply in one call, shaped for the sync result: what came back, per collection, plus the
@@ -341,7 +375,7 @@ export function restoreLocalFromAccount({ remoteByCollection, storage } = {}) {
     restoreSkippedCount: plan.skippedCount,
     applied: applied.applied,
     failedKeys: applied.failedKeys,
-    line: restoreLine(plan.restoredByCollection),
+    line: restoreLine(plan.restoredByCollection, plan.removedByCollection),
     removedLine: removalLine(plan.removedByCollection),
   }
 }

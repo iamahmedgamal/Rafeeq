@@ -66,7 +66,11 @@ test('a second open the same day does not read or write anything', async () => {
 test('a failed run does not mark the day, so the next open tries again', async () => {
   const storage = memoryStorage({ rfq_expenses_v1: JSON.stringify([{ id: 'e1', amount: 5, category: 'other', note: '', date: '2026-12-05', createdAt: 1 }]) })
   const api = { collection: () => ({}), doc: () => ({}), getDocs: async () => { throw new Error('offline') } }
-  await assert.rejects(() => runUserDataSync({ user: account, storage, db: {}, api, now: Date.now() }))
+  // It reports the failure instead of rejecting: a rejection used to vanish into the caller's .catch,
+  // and nothing told the person whose record never left the phone.
+  const result = await runUserDataSync({ user: account, storage, db: {}, api, now: Date.now() })
+  assert.equal(result.ok, false)
+  assert.equal(result.unreachable, 'offline')
   assert.equal(storage.getItem(SYNC_RUN_KEY), null)
 })
 

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  planRestore, applyRestore, restoreLocalFromAccount, restoreLine, RESTORE_LABELS,
+  planRestore, applyRestore, restoreLocalFromAccount, restoreLine, RESTORE_LABELS, syncUnreachableLine,
 } from '../src/utils/userRestore.js'
 import {
   SYNC_COLLECTIONS, LOCAL_SOURCES, collectLocalEntries, toDocument, planImport, planMigration, documentIdFor,
@@ -304,7 +304,7 @@ test('signing in restores first and uploads second, so nothing comes back up twi
   assert.equal(storage.value('rfq_expenses_v1').length, 2, 'the account expense joined the offline one')
   assert.equal(result.restoredByCollection.meds, 1)
   assert.equal(result.restoredByCollection.expenses, 1)
-  assert.equal(result.line, 'رجّعنا بياناتك من حسابك: 1 دوا، 1 مصروف.')
+  assert.equal(result.line, 'رجّعنا بياناتك من حسابك: دوا واحد، مصروف واحد.')
 
   const uploaded = commits.filter((commit) => commit.data.date === '2026-12-02')
   assert.equal(uploaded.length, 0, 'the record that just came down is not uploaded again')
@@ -355,19 +355,31 @@ test('the runner hands the restore line to the screen that shows it', async () =
     assert.equal(storage.getItem(SYNC_RUN_KEY), String(at), 'the day is marked after the restore')
     const detail = events[0].detail
     assert.equal(events[0].type, SYNC_EVENT)
-    assert.equal(detail.line, 'رجّعنا بياناتك من حسابك: 1 دوا.')
+    assert.equal(detail.line, 'رجّعنا بياناتك من حسابك: دوا واحد.')
     assert.equal(detail.restored.meds, 1)
   } finally {
     delete globalThis.window
   }
 })
 
-test('a read that fails leaves the device untouched and the day unmarked', async () => {
+test('a read that fails leaves the device untouched, the day unmarked, and says so', async () => {
   const storage = memoryStorage({ rfq_fam_meds: JSON.stringify([{ id: 'm1', name: 'دوا' }]) })
   const api = { collection: () => ({}), doc: () => ({}), getDocs: async () => { throw new Error('offline') } }
-  await assert.rejects(() => runUserDataSync({ user: account, storage, db: {}, api, now: Date.now() }))
-  assert.equal(storage.getItem(SYNC_RUN_KEY), null)
-  assert.equal(storage.value('rfq_fam_meds').length, 1, 'local data is exactly as it was')
+  const events = []
+  globalThis.window = { dispatchEvent: (event) => events.push(event) }
+  try {
+    // It reports instead of throwing: a rejected promise used to vanish into a .catch on the caller's
+    // side, and the person whose record never left the phone was never told.
+    const result = await runUserDataSync({ user: account, storage, db: {}, api, now: Date.now() })
+    assert.equal(result.ok, false)
+    assert.equal(result.unreachable, 'offline')
+    assert.equal(storage.getItem(SYNC_RUN_KEY), null, 'the day stays unmarked, so the next open tries again')
+    assert.equal(storage.value('rfq_fam_meds').length, 1, 'local data is exactly as it was')
+    const detail = events.find((event) => event.type === SYNC_EVENT).detail
+    assert.equal(detail.failedLine, syncUnreachableLine())
+  } finally {
+    delete globalThis.window
+  }
 })
 
 test('the store-facing helper hands back the counts and the one line together', () => {
@@ -381,7 +393,7 @@ test('the store-facing helper hands back the counts and the one line together', 
   assert.deepEqual(result.restoredKeys, ['rfq_fam_meds'])
   assert.equal(result.applied, 1)
   assert.deepEqual(result.failedKeys, [])
-  assert.equal(result.line, 'رجّعنا بياناتك من حسابك: 1 دوا.')
+  assert.equal(result.line, 'رجّعنا بياناتك من حسابك: دوا واحد.')
 })
 
 test('a real expense keeps its own createdAt, a number, not the sync layer string', () => {

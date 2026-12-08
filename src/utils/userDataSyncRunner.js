@@ -7,6 +7,7 @@
 
 import { isSyncAccount, syncDeviceData, restoreFromAccount } from './userSyncStore.js'
 import { sizeLimitLine } from './userSync.js'
+import { syncFailedLine, syncUnreachableLine } from './userRestore.js'
 import { watchVisibility, isVisible } from './pageVisibility.js'
 
 export const SYNC_RUN_KEY = 'rfq_user_sync_last'
@@ -41,32 +42,48 @@ export async function runUserDataSync({ user, storage, db, api, win = null, now 
   if (!isSyncAccount(user)) return { ok: false, reason: 'not-signed-in', written: 0 }
   if (!shouldRunSync(user, storage, now)) return { ok: true, skipped: true, reason: 'recently-run', written: 0 }
   const deviceId = deviceIdFor(storage)
-  // Down before up. What the account holds lands on this device first, so the upload plan below sees
-  // it as already on the account and does not send the same record back as a new one.
-  const restored = await restoreFromAccount({ db, storage, user, api })
-  const result = await syncDeviceData({ db, storage, user, deviceId, now: new Date(now).toISOString(), api })
-  if (result.ok) {
-    try { storage?.setItem?.(SYNC_RUN_KEY, String(now)) } catch {}
-    try {
-      if (typeof window !== 'undefined' && window.dispatchEvent) {
-        window.dispatchEvent(new CustomEvent(SYNC_EVENT, {
-          detail: {
-            written: result.written,
-            skippedCount: result.skippedCount,
-            uploadedKeys: result.uploadedKeys,
-            restored: restored.restoredByCollection || {},
-            restoredCount: restored.restoredCount || 0,
-            removed: restored.removedByCollection || {},
-            removedCount: restored.removedCount || 0,
-            line: restored.line || null,
-            removedLine: restored.removedLine || null,
-            keptOnDevice: result.trimmed || [],
-            keptOnDeviceLine: sizeLimitLine(result.trimmed || []),
-          },
-        }))
-      }
-    } catch {}
+  const target = win || (typeof window === 'undefined' ? null : window)
+  let restored = { restoredByCollection: {}, restoredCount: 0, removedByCollection: {}, removedCount: 0, line: null, removedLine: null }
+  let result = { ok: false, written: 0, trimmed: [], failed: [], failedCount: 0, failedByCollection: {} }
+  let unreachable = null
+  try {
+    // Down before up. What the account holds lands on this device first, so the upload plan below sees
+    // it as already on the account and does not send the same record back as a new one.
+    restored = await restoreFromAccount({ db, storage, user, api })
+    result = await syncDeviceData({ db, storage, user, deviceId, now: new Date(now).toISOString(), api })
+  } catch (error) {
+    // A read or a write that threw is the case a silent sync hides best: the records the person just
+    // made are on the phone, and nothing on the screen says they never left it.
+    unreachable = String(error?.code || error?.message || 'sync-failed')
   }
+  if (result.ok && !unreachable) {
+    try { storage?.setItem?.(SYNC_RUN_KEY, String(now)) } catch {}
+  }
+  const failedByCollection = result.failedByCollection || {}
+  const failedLine = unreachable ? syncUnreachableLine() : syncFailedLine(failedByCollection)
+  const detail = {
+    written: result.written || 0,
+    skippedCount: result.skippedCount,
+    uploadedKeys: result.uploadedKeys,
+    restored: restored.restoredByCollection || {},
+    restoredCount: restored.restoredCount || 0,
+    removed: restored.removedByCollection || {},
+    removedCount: restored.removedCount || 0,
+    line: restored.line || null,
+    removedLine: restored.removedLine || null,
+    keptOnDevice: result.trimmed || [],
+    keptOnDeviceLine: sizeLimitLine(result.trimmed || []),
+    failed: result.failed || [],
+    failedCount: unreachable ? 0 : (result.failedCount || 0),
+    failedByCollection,
+    failedLine,
+    unreachable,
+  }
+  try {
+    if (target && typeof target.dispatchEvent === 'function') {
+      target.dispatchEvent(new CustomEvent(SYNC_EVENT, { detail }))
+    }
+  } catch {}
   // A screen that is already open read its records when it opened. A record that came down from the
   // account has to reach that screen now, not on the next launch: signing in on a new phone and then
   // seeing an empty expenses screen until the app is restarted is the same data, shown as missing.
@@ -76,7 +93,7 @@ export async function runUserDataSync({ user, storage, db, api, win = null, now 
   for (const map of [restored.restoredByCollection || {}, restored.removedByCollection || {}]) {
     for (const [collection, count] of Object.entries(map)) announced[collection] = (announced[collection] || 0) + Number(count || 0)
   }
-  announceRestored(announced, win || (typeof window === 'undefined' ? null : window))
+  announceRestored(announced, target)
   return {
     ...result,
     restoredByCollection: restored.restoredByCollection || {},
@@ -85,6 +102,8 @@ export async function runUserDataSync({ user, storage, db, api, win = null, now 
     removedCount: restored.removedCount || 0,
     line: restored.line || null,
     removedLine: restored.removedLine || null,
+    failedLine,
+    unreachable,
     keptOnDeviceLine: sizeLimitLine(result.trimmed || []),
   }
 }

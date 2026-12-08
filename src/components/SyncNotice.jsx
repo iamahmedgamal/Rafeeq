@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { X } from 'lucide-react'
 import { SYNC_EVENT } from '../utils/userDataSyncRunner'
-import { removalLine, restoreLine } from '../utils/userRestore'
+import { restoreLine, syncFailedLine } from '../utils/userRestore'
 
 // What the sync did, said out loud once, in the app's own language.
 //
@@ -18,8 +18,10 @@ export default function SyncNotice({ lang = 'ar' }) {
     const onSync = (event) => {
       const detail = event?.detail || {}
       const next = [
-        Number(detail.restoredCount || 0) > 0 ? restoreLine(detail.restored || {}, lang) : null,
-        Number(detail.removedCount || 0) > 0 ? removalLine(detail.removed || {}, lang) : null,
+        Number(detail.restoredCount || 0) > 0 || Number(detail.removedCount || 0) > 0
+          ? restoreLine(detail.restored || {}, detail.removed || {}, lang)
+          : null,
+        detail.failedLine || (Number(detail.failedCount || 0) > 0 ? syncFailedLine(detail.failedByCollection || {}, lang) : null),
       ].filter(Boolean)
       if (next.length) setLines(next)
     }
