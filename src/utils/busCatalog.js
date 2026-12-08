@@ -24,7 +24,7 @@ export function mergeBusCatalog(bundled = [], remote = []) {
     const manual=item.contentEdit?.verification==='unconfirmed'
     if(item.contentEdit&&(!manual||!isValidHttpsUrl(item.contentEdit.sourceUrl)||!isValidIsoDate(item.contentEdit.sourceDate)||Date.parse(item.contentEdit.sourceDate)>Date.now()||!Array.isArray(item.contentEdit.fields)||!item.contentEdit.fields.length||item.contentEdit.fields.some(field=>!['route','note'].includes(field))))return null
     const route = item.route.trim(), stops = route.split(/\s+[–−—]\s+/)
-    return { ...local, from: stops[0], to: stops.at(-1), route, source: item.source, sourceDocumentDate: item.sourceDocumentDate, reviewedAt: manual?'':item.verifiedAt || '', currentOperationConfirmed: false, fareVerifiedAt: undefined, scheduleVerifiedAt:undefined,...(manual?{contentEdit:item.contentEdit,note:typeof item.note==='string'?item.note:''}:{}) }
+    return { ...local, from: stops[0], to: stops.at(-1), route, source: item.source, sourceDocumentDate: item.sourceDocumentDate, reviewedAt: manual?'':item.verifiedAt || '', currentOperationConfirmed: false, scheduleVerifiedAt:undefined,...(manual?{contentEdit:item.contentEdit,note:typeof item.note==='string'?item.note:''}:{}) }
   }
 
   for (const item of remote) {
