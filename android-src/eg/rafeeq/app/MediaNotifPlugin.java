@@ -184,12 +184,12 @@ public class MediaNotifPlugin extends Plugin {
     java.util.ArrayList<RafeeqAudioService.QueueItem> queue = new java.util.ArrayList<>();
     if (queueArray == null) return queue;
     for (int i = 0; i < Math.min(300, queueArray.length()); i++) {
-      JSObject item = queueArray.optJSONObject(i);
+      org.json.JSONObject item = queueArray.optJSONObject(i);
       if (item == null) continue;
       String itemUrl = item.optString("url", "");
       if (!itemUrl.startsWith("https://")) continue;
       java.util.ArrayList<String> alts = new java.util.ArrayList<>();
-      com.getcapacitor.JSArray itemAlts = item.optJSONArray("alternatives");
+      org.json.JSONArray itemAlts = item.optJSONArray("alternatives");
       if (itemAlts != null) {
         for (int j = 0; j < Math.min(6, itemAlts.length()); j++) {
           String alt = itemAlts.optString(j);
