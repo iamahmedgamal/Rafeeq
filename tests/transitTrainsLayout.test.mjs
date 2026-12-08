@@ -7,7 +7,7 @@ const root = new URL('..', import.meta.url).pathname
 const src = readFileSync(root + 'src/components/Transit.jsx', 'utf8')
 
 test('the train search is reachable without opening the recorded reads', () => {
-  const finder = src.indexOf('<RailJourneyFinder lang={lang}/>')
+  const finder = src.indexOf('<RailJourneyFinder')
   assert.ok(finder > -1, 'the finder is on the trains screen')
   assert.equal(src.split('<RailJourneyFinder').length - 1, 1, 'exactly one finder, so there is no second route')
   const board = src.indexOf('<EnrDayBoard')

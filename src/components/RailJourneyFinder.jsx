@@ -1,6 +1,4 @@
 import {useEffect, useMemo, useRef, useState} from 'react'
-import {ArrowLeftRight} from 'lucide-react'
-import DateInput from './ui/DateInput'
 import {trEn} from '../utils/i18nContent'
 import {isoToDmy} from '../utils/dateFormat'
 import {railKey, searchRailJourneys} from '../utils/railJourneySearch'
@@ -28,28 +26,15 @@ const loadFile = file => {
   return job
 }
 const field = 'block min-h-11 w-full min-w-0 rounded-xl border border-line bg-paper px-3 py-2 text-sm dark:border-night-line dark:bg-night'
-const empty = {from: '', to: '', number: '', date: ''}
 
-function StationPicker({label, hint, value, stations, lang, onChange}) {
-  const [query, setQuery] = useState('')
-  const q = railKey(query)
-  return <fieldset className="min-w-0 space-y-1">
-    <legend className="mb-1 text-sm font-bold">{label}</legend>
-    <input className={field} type="search" aria-label={trEn('ابحث عن {label}', lang, {label})} value={query} onChange={event => setQuery(event.target.value)} placeholder={trEn('اكتب اسم المحطة', lang)} />
-    <select className={field} aria-label={label} value={value} onChange={event => {onChange(event.target.value); setQuery('')}}>
-      <option value="">{trEn('اختار محطة', lang)}</option>
-      {stations.filter(name => name === value || !q || railKey(name).includes(q)).map(name => <option key={name}>{name}</option>)}
-    </select>
-    {hint}
-  </fieldset>
-}
-
-export default function RailJourneyFinder({lang = 'ar'}) {
+// The route and the day come from the tab's one search box; this panel searches the saved catalogue for that
+// route (or for a train number) and says which day its times were read for.
+export default function RailJourneyFinder({lang = 'ar', from = '', to = '', date = '', searchTick = 0}) {
   const [index, setIndex] = useState(null)
   const [loadError, setLoadError] = useState(false)
   const [rows, setRows] = useState([])
   const [pending, setPending] = useState(false)
-  const [draft, setDraft] = useState(empty)
+  const [number, setNumber] = useState('')
   const [search, setSearch] = useState(null)
   const [type, setType] = useState('')
   const [fareClass, setFareClass] = useState('')
@@ -74,18 +59,19 @@ export default function RailJourneyFinder({lang = 'ar'}) {
   const types = [...new Set(matches.map(journey => journey.trainTypeAr).filter(Boolean))]
   const classes = [...new Set(matches.flatMap(journey => journey.fares.map(fare => fare.serviceClassAr)).filter(Boolean))]
   const numberOnly = Boolean(search?.number && !search.from && !search.to)
+  // The day in the shared box is the day a person intends to travel. The catalogue has no matching on it, so it
+  // never filters a result; every result says the day its times were read for instead.
+  const travelDay = date || ''
   const today = CAIRO_DAY.format(new Date())
-  const pastDate = Boolean(draft.date && draft.date < today)
-  const update = (key, value) => setDraft(current => ({...current, [key]: value}))
-  async function submit(event) {
-    event.preventDefault()
-    if (pastDate) return
+  const pastDate = Boolean(travelDay && travelDay < today)
+  async function runSearch(next = {}) {
+    const wanted = {from, to, number, ...next}
     const mine = ++run.current
     setType(''); setFareClass(''); setLimit(12)
-    setSearch({...draft, number: railKey(draft.number)})
+    setSearch({from: railKey(wanted.from), to: railKey(wanted.to), number: railKey(wanted.number), date: wanted.date || travelDay})
     setRows([]); setPending(true)
     const origins = index?.trains?.origins || []
-    const boarding = origins.find(origin => railKey(origin.origin) === railKey(draft.from))
+    const boarding = origins.find(origin => railKey(origin.origin) === railKey(wanted.from))
     const first = boarding ? await loadFile(boarding.file).catch(() => []) : []
     if (mine !== run.current || !alive.current) return
     if (first.length) setRows(first)
@@ -97,27 +83,27 @@ export default function RailJourneyFinder({lang = 'ar'}) {
     }
     if (mine === run.current && alive.current) setPending(false)
   }
+  // The shared search box asks for both lists at once, so the catalogue answers on the same route and day the
+  // board asks about, without a second button of its own.
+  useEffect(() => {
+    if (!index || pastDate || !(from || to || number)) return
+    if (from && to && railKey(from) === railKey(to)) return
+    runSearch()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [index, from, to, number, searchTick])
+
   return <section className="space-y-4 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2" aria-label={trEn('البحث في قطارات السكة الحديد', lang)}>
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <h3 className="text-base font-extrabold text-nile dark:text-white">{trEn('دور على قطار', lang)}</h3>
+      <h3 className="text-base font-extrabold text-nile dark:text-white">{trEn('نتايج البحث في الدليل المحفوظ', lang)}</h3>
       <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-xl bg-brand px-3 text-sm font-bold text-white">{trEn('الحجز الرسمي', lang)}</a>
     </div>
     {loadError && <p role="alert">{trEn('دليل القطارات ما اتحمّلش.', lang)} <button className="underline" type="button" onClick={() => { setLoadError(false); loadIndex().then(setIndex).catch(() => setLoadError(true)) }}>{trEn('جرّب تاني', lang)}</button></p>}
     {!index && !loadError && <p role="status">{trEn('جاري تحميل دليل القطارات…', lang)}</p>}
-    {index && <form className="space-y-3" onSubmit={submit}>
-      <div className="grid grid-cols-2 gap-2">
-        <StationPicker label={trEn('محطة الركوب', lang)} value={draft.from} stations={stations} lang={lang} onChange={value => update('from', value)} />
-        <StationPicker label={trEn('محطة النزول', lang)} value={draft.to} stations={stations} lang={lang} onChange={value => update('to', value)} />
-      </div>
-      <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{trEn('القايمة فيها المحطات اللي اتسجلت في العينة بس، مش كل محطات الشبكة.', lang)}</p>
-      {(draft.from || draft.to) && <button type="button" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-brand dark:text-mint" onClick={() => setDraft(current => ({...current, from: current.to, to: current.from}))}><ArrowLeftRight size={16} aria-hidden="true" />{trEn('بدّل المحطتين', lang)}</button>}
-      <div className="grid grid-cols-2 gap-2">
-        <label className="space-y-1 text-sm font-bold">{trEn('رقم القطار', lang)}<input className={field} type="search" inputMode="numeric" value={draft.number} onChange={event => update('number', event.target.value)} placeholder={trEn('مثال 2025', lang)} /></label>
-        <label className="space-y-1 text-sm font-bold">{trEn('يوم السفر (اختياري)', lang)}<DateInput className={field} value={draft.date} onChange={event => update('date', event.target.value)} aria-label={trEn('يوم السفر', lang)} /></label>
-      </div>
+    {index && <form className="space-y-3" onSubmit={event => { event.preventDefault(); runSearch() }}>
+      <label className="space-y-1 text-sm font-bold">{trEn('رقم القطار', lang)}<input className={field} type="search" inputMode="numeric" value={number} onChange={event => setNumber(event.target.value)} placeholder={trEn('مثال 2025', lang)} /></label>
       <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{trEn('التاريخ ده للحجز بس: النتايج من الدليل المحفوظ ومش بتتفلتر بالتاريخ، وكل نتيجة بتقول متقراة ليوم كام.', lang)}</p>
+      <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{trEn('القايمة فيها المحطات اللي اتسجلت في العينة بس، مش كل محطات الشبكة.', lang)}</p>
       {pastDate && <p role="alert" className="text-sm">{trEn('اختار النهارده أو يوم بعده.', lang)}</p>}
-      <button className="min-h-11 w-full rounded-xl bg-brand px-3 text-sm font-bold text-white disabled:opacity-50" disabled={pastDate || !(railKey(draft.number) || (draft.from && draft.to)) || Boolean(draft.from && draft.from === draft.to)}>{trEn('اعرض القطارات', lang)}</button>
     </form>}
     {search && <>
       {search.date && <div className="rounded-xl border border-line bg-paper p-3 text-sm dark:border-night-line dark:bg-night">

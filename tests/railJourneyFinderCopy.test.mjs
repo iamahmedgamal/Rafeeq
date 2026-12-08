@@ -30,13 +30,21 @@ test('booking goes to the official ENR portal, not a commercial site', () => {
   assert.ok(!/12go|bookaway|omio|railway\.com/i.test(src))
 })
 
-test('the date field is ours, not a native date input', () => {
-  assert.ok(src.includes("import DateInput from './ui/DateInput'"))
-  assert.ok(src.includes('<DateInput'))
+// The finder used to carry its own from/to pickers and its own day field. The tab now has one search box, so the
+// finder must not grow a second route surface back: the day field it reads is the shared one, and that field is
+// the app's own DateInput rather than a native input that follows the phone's locale.
+test('the finder keeps no route or day field of its own, and the shared box uses the app date input', () => {
+  const search = readFileSync(new URL('../src/components/TrainsSearch.jsx', import.meta.url), 'utf8')
+  assert.ok(!src.includes("import DateInput from './ui/DateInput'"), 'the finder does not own a date field')
+  assert.ok(!src.includes('<DateInput'), 'no date field on the finder')
   assert.ok(!src.includes('type="date"'))
+  assert.ok(!src.includes('StationPicker'), 'no from/to pickers on the finder')
+  assert.ok(search.includes("import DateInput from './ui/DateInput'"), 'the one search box uses the app date input')
+  assert.ok(search.includes('<DateInput'))
+  assert.ok(!search.includes('type="date"'))
 })
 
 test('the component takes lang and routes its Arabic through trEn', () => {
-  assert.ok(src.includes("export default function RailJourneyFinder({lang = 'ar'})"))
+  assert.ok(src.includes("export default function RailJourneyFinder({lang = 'ar', from = '', to = '', date = '', searchTick = 0})"))
   assert.ok(src.includes('trEn('))
 })

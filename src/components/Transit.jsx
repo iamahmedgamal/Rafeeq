@@ -7,6 +7,8 @@ import {LINE_INK,focusPan,routeOnMap} from '../utils/metroMapDraw'
 import {METRO_MAP_SIZE} from '../data/metroMapPixels'
 import TransportPrices from './TransportPrices'
 import { enrSampleDays } from '../utils/enrSampleDays.js'
+import TrainsSearch from './TrainsSearch'
+import TrainsFilters from './TrainsFilters'
 import { mergeBusCatalog } from '../utils/busCatalog'
 import { mergeById } from '../utils/refMerge'
 import { rowPasses } from '../utils/packValidation'
@@ -49,7 +51,7 @@ import NileBusCard from './NileBusCard'
 import {usePublishedConfig} from '../utils/publishedConfig'
 import {normalizeAppContent,mergeMetroSubscriptionOverrides,mergeMetroLineOverrides,mergeMetroStationOverrides} from '../utils/appContent'
 import {normalizeSiteContent} from '../utils/siteContent'
-import { dmy } from '../utils/dateFormat.js'
+import { dmy, todayIso } from '../utils/dateFormat.js'
 
 // «الكل» is the sentinel every filter in this file starts on and compares against: the state seeds, the
 // option lists and the predicates all use it. It is a value, not copy, so it is named once here. The chips
@@ -149,8 +151,13 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       await shareOrDownloadPngBlob(blob,filename,title,{preview:true})
     }catch{setShareStatus('الصورة ما اتجهزتش. جرّب تاني.')}
   }
-  const [trainPeriod,setTrainPeriod]=useState('all')
-  const [trainClass,setTrainClass]=useState('all')
+  // One route, one day, one filter sheet for the whole trains tab. Before this each list carried its own
+  // pickers, so two answers on the same screen could be about two different journeys.
+  const [trainRoute,setTrainRoute]=useState(()=>({from:'القاهره',to:'الاسكندريه',date:todayIso()}))
+  const [trainSearchTick,setTrainSearchTick]=useState(0)
+  const [trainFilters,setTrainFilters]=useState({period:'all',klass:'all',sort:'time',boardKlass:'',availableOnly:false})
+  const [boardClasses,setBoardClasses]=useState([])
+  const [filtersOpen,setFiltersOpen]=useState(false)
   // A train station picked in the global search lands on the trains tab as the boarding station, because the
   // tab is a recorded station pair now and a free-text train query has nowhere to go.
   const [trainFocusQ,setTrainFocusQ]=useState('')
@@ -706,26 +713,26 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       {/* The tab opens on the railway's own day board for today: every train on the route, its seats in
           each class, its fares, and its stops with their times. The recorded reads of 22–24 November are
           folded under it and say which days they hold, so nobody reads an old read as today's timetable. */}
-      <EnrDayBoard lang={lang} focusStation={trainFocusQ}/>
-      {/* The finder is a search tool, not a recorded read: it sits under the day board as its own element,
-          reachable without opening anything. Only the saved reads stay folded. */}
-      <RailJourneyFinder lang={lang}/>
+      <TrainsSearch lang={lang} from={trainRoute.from} to={trainRoute.to} date={trainRoute.date}
+        onChange={patch=>setTrainRoute(cur=>({...cur,...patch}))}
+        onSearch={()=>setTrainSearchTick(n=>n+1)}
+        onOpenFilters={()=>setFiltersOpen(true)}
+        filterCount={(trainFilters.period!=='all'?1:0)+(trainFilters.klass!=='all'?1:0)+(trainFilters.sort!=='time'?1:0)+(trainFilters.boardKlass?1:0)+(trainFilters.availableOnly?1:0)}/>
+      <EnrDayBoard lang={lang} focusStation={trainFocusQ} fromName={trainRoute.from} toName={trainRoute.to} date={trainRoute.date}
+        klass={trainFilters.boardKlass} availableOnly={trainFilters.availableOnly} searchTick={trainSearchTick}
+        onClasses={setBoardClasses}
+        onClearFilters={()=>setTrainFilters(cur=>({...cur,boardKlass:'',availableOnly:false}))}
+        onDateChange={next=>setTrainRoute(cur=>({...cur,date:next}))}/>
+      <RailJourneyFinder lang={lang} from={trainRoute.from} to={trainRoute.to} date={trainRoute.date} searchTick={trainSearchTick}/>
       <details className="rounded-2xl border border-line bg-white p-3 dark:border-night-line dark:bg-night-2">
         <summary className="cursor-pointer text-sm font-extrabold text-nile dark:text-white">{trEn('القراءات المسجّلة من الموقع الرسمي', lang)}{enrSampleDays()?` (${enrSampleDays()})`:' (أيام سابقة)'}</summary>
         <div className="mt-3 space-y-3">
-      <div className="flex flex-wrap gap-1.5">
-        {[['all','الكل'],['dawn','فجراً'],['morning','صباحاً'],['afternoon','بعد الظهر'],['night','مساءً']].map(([pk,pl])=>(
-          <button key={pk} type="button" onClick={()=>setTrainPeriod(pk)} className={'whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold '+(trainPeriod===pk?'bg-brand text-white':'bg-white border border-line text-slate-600 dark:bg-night-2 dark:border-night-line dark:text-slate-300')}>{pl}</button>
-        ))}
-      </div>
-      <div className="flex flex-wrap gap-1.5">
-        {TRAIN_CLASSES.map(tc=>(
-          <button key={tc.id} type="button" onClick={()=>setTrainClass(tc.id)} className={'whitespace-nowrap rounded-xl px-2.5 py-1 text-xs font-bold '+(trainClass===tc.id?'bg-nile text-white dark:bg-brand':'bg-paper text-nile dark:bg-night dark:text-slate-300')}>{tc.label}</button>
-        ))}
-      </div>
-      <EnrDatedSamples period={trainPeriod} klass={trainClass} focusStation={trainFocusQ}/>
+          <EnrDatedSamples period={trainFilters.period} klass={trainFilters.klass} sort={trainFilters.sort} fromName={trainRoute.from} toName={trainRoute.to} focusStation={trainFocusQ}/>
         </div>
       </details>
+      <TrainsFilters lang={lang} open={filtersOpen} onClose={()=>setFiltersOpen(false)} value={trainFilters} boardClasses={boardClasses} readClasses={TRAIN_CLASSES}
+        onChange={patch=>setTrainFilters(cur=>({...cur,...patch}))}
+        onClear={()=>setTrainFilters({period:'all',klass:'all',sort:'time',boardKlass:'',availableOnly:false})}/>
     </div>}
 
     {picker&&<div onClick={()=>setPicker(null)} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">

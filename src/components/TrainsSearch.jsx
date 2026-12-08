@@ -1,0 +1,71 @@
+import { useMemo, useState } from 'react'
+import { ArrowLeftRight, Search, SlidersHorizontal } from 'lucide-react'
+import DateInput from './ui/DateInput'
+import { ENR_STATIONS } from '../data/enrStations.js'
+import { trEn } from '../utils/i18nContent'
+import { enrPlaceAr } from '../utils/enrDay.js'
+
+// One route and one day for the whole trains tab. Before this, the day board and the catalogue search each had
+// their own from/to pickers and their own day field, so two answers on the same screen could be about two
+// different journeys. Both lists now read this selection, and this is the only place it is set.
+const searchKey = value => String(value ?? '')
+  .normalize('NFKC')
+  .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+  .replace(/[أإآٱ]/g, 'ا')
+  .replace(/ى/g, 'ي')
+  .replace(/ة/g, 'ه')
+  .replace(/\s+/g, ' ')
+  .trim()
+
+export default function TrainsSearch({ lang = 'ar', from = '', to = '', date = '', onChange, onSearch, onOpenFilters, filterCount = 0 }) {
+  const [picker, setPicker] = useState('')
+  const [query, setQuery] = useState('')
+  const options = useMemo(() => {
+    const q = searchKey(query)
+    return ENR_STATIONS.filter(station => !q || searchKey(station.ar).includes(q) || searchKey(station.en).includes(q))
+  }, [query])
+  const set = patch => onChange?.({ from, to, date, ...patch })
+  const pick = name => {
+    if (picker === 'from') set({ from: name })
+    else set({ to: name })
+    setPicker('')
+    setQuery('')
+  }
+  const station = (kind, value, label) => (
+    <button key={kind} type="button" onClick={() => { setQuery(''); setPicker(kind) }} data-testid={`trains-pick-${kind}`} className="flex min-w-0 flex-col items-start gap-0.5 rounded-2xl border border-line bg-paper px-3 py-2 text-start dark:border-night-line dark:bg-night">
+      <span className="text-xs font-bold text-slate-500 dark:text-slate-400">{label}</span>
+      <span className="w-full truncate font-extrabold text-nile dark:text-white">{value ? enrPlaceAr(value) : trEn('اختار محطة', lang)}</span>
+    </button>
+  )
+  return <section data-testid="trains-search" aria-label={trEn('دور على قطار بين محطتين', lang)} className="space-y-2 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
+    <h3 className="flex items-center gap-1 text-base font-extrabold text-nile dark:text-white"><Search size={16} aria-hidden="true"/> {trEn('دور على قطار', lang)}</h3>
+    <div className="grid grid-cols-2 gap-2">
+      {station('from', from, trEn('محطة القيام', lang))}
+      {station('to', to, trEn('محطة النزول', lang))}
+    </div>
+    <div className="flex flex-wrap items-center gap-2">
+      <button type="button" onClick={() => set({ from: to, to: from })} className="inline-flex min-h-11 items-center gap-2 text-xs font-bold text-brand dark:text-mint"><ArrowLeftRight size={14} aria-hidden="true"/> {trEn('بدّل المحطتين', lang)}</button>
+      <DateInput aria-label={trEn('يوم السفر', lang)} value={date} onChange={event => set({ date: event.target.value })} className="min-h-11 w-32 rounded-xl border border-line bg-paper px-2 py-1.5 text-xs font-bold dark:border-night-line dark:bg-night" />
+    </div>
+    <div className="flex flex-wrap items-center gap-2">
+      <button type="button" onClick={() => onSearch?.()} disabled={!from || !to || from === to || !date} data-testid="trains-search-go" className="min-h-11 rounded-xl bg-nile px-4 text-sm font-bold text-white disabled:opacity-50 dark:bg-brand">{trEn('ابحث', lang)}</button>
+      <button type="button" onClick={() => onOpenFilters?.()} data-testid="trains-filters-open" className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-line px-3 text-xs font-bold text-slate-600 dark:border-night-line dark:text-slate-300"><SlidersHorizontal size={14} aria-hidden="true"/> {trEn('فلاتر', lang)}{filterCount > 0 ? ` (${filterCount})` : ''}</button>
+    </div>
+    {picker && <div onClick={() => setPicker('')} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">
+      <div role="dialog" aria-modal="true" aria-label={picker === 'from' ? trEn('محطة القيام', lang) : trEn('محطة النزول', lang)} onClick={event => event.stopPropagation()} className="flex max-h-[80vh] w-full max-w-md flex-col gap-2 rounded-t-3xl bg-white p-4 dark:bg-night-2 sm:rounded-3xl">
+        <div className="flex items-center justify-between">
+          <h4 className="text-sm font-extrabold text-nile dark:text-white">{picker === 'from' ? trEn('اختار محطة القيام', lang) : trEn('اختار محطة النزول', lang)}</h4>
+          <button type="button" onClick={() => setPicker('')} aria-label={trEn('إغلاق', lang)} className="rounded-xl bg-slate-100 px-2 py-1 dark:bg-night">×</button>
+        </div>
+        <input autoFocus type="search" aria-label={trEn('اكتب اسم المحطة', lang)} value={query} onChange={event => setQuery(event.target.value)} placeholder={trEn('اكتب اسم المحطة', lang)} className="w-full rounded-xl border border-line bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night"/>
+        <div className="flex-1 space-y-1 overflow-y-auto">
+          {options.map(item => <button key={item.id} type="button" onClick={() => pick(item.ar)} className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-start text-xs font-bold hover:bg-slate-50 dark:hover:bg-night">
+            <span>{enrPlaceAr(item.ar)}</span>
+            <bdi dir="ltr" className="text-slate-400">{item.en}</bdi>
+          </button>)}
+          {!options.length && <p role="status" className="py-4 text-center text-xs font-semibold text-slate-500 dark:text-slate-400">{trEn('مفيش محطة بالاسم ده في المحطات اللي الحجز الرسمي بيعرفها. جرّب حروف أقل.', lang)}</p>}
+        </div>
+      </div>
+    </div>}
+  </section>
+}

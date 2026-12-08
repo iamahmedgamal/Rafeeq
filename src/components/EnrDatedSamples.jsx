@@ -43,20 +43,31 @@ const CLASS_FILTERS={
 const BOOKING_URL='https://obs.enr.gov.eg/o-city/obs/enr/railway/en/booktickets'
 
 // `today` pins the day the split is made on so a test can hold it still; the screen always uses the phone's day.
-export default function EnrDatedSamples({period='all',klass='all',focusStation='',today}={}){
+export default function EnrDatedSamples({period='all',klass='all',sort='time',focusStation='',fromName='',toName='',today}={}){
   const dates=Object.keys(evidence.dates)
   const pairs=useMemo(()=>dates.flatMap(d=>Object.keys(evidence.dates[d])),[dates])
   const stationName=s=>placeAr(evidence.stations[s]||s)
   const froms=[...new Set(pairs.map(p=>p.split('->')[0]))]
   const destsFor=f=>[...new Set(pairs.filter(p=>p.split('->')[0]===f).map(p=>p.split('->')[1]))]
-  const [fromKey,setFromKey]=useState(froms[0])
+  // The route comes from the tab's one search box. The read's own keys are not the booking site's names, so the
+  // name is matched against the stations the read recorded; a name it never recorded leaves the read on its own
+  // default route and says nothing about a station it cannot show.
+  const keyFor=(name,keys)=>{
+    const wanted=catalogSearchKey(name||'')
+    if(!wanted)return ''
+    return keys.find(k=>{const n=catalogSearchKey(stationName(k));return !!n&&(n===wanted||n.includes(wanted)||wanted.includes(n))})||''
+  }
+  const [fromKeyState,setFromKey]=useState(froms[0])
+  const routedFrom=keyFor(fromName,froms)
+  const fromKey=routedFrom||fromKeyState
   const dests=destsFor(fromKey)
   const [toKey,setToKey]=useState(dests[0])
-  const to=dests.includes(toKey)?toKey:dests[0]
+  const routedTo=keyFor(toName,dests)
+  const to=routedTo||(dests.includes(toKey)?toKey:dests[0])
   const [search,setSearch]=useState(''),[visible,setVisible]=useState(15),[sheet,setSheet]=useState(null),[q,setQ]=useState('')
   // Same control as the metro sheet: it opens at a usable height and drags to the full screen.
   const [sheetTall,setSheetTall]=useState(false)
-  const [sortBy,setSortBy]=useState('time')
+  const sortBy=sort
   const sheetDrag=useRef(null)
   // The passenger picks a boarding station and an alighting station, the same way the metro tab works.
   // The pair is the direction: no direction list to read, and no date to pick before anything shows.
@@ -119,15 +130,6 @@ export default function EnrDatedSamples({period='all',klass='all',focusStation='
   <section data-testid="enr-dated-observations" className="space-y-3 rounded-3xl border border-line bg-white p-4 text-xs dark:border-night-line dark:bg-night-2">
     <h3 className="text-base font-extrabold text-nile dark:text-white">أسعار قطارات من موقع الحجز {sampleLabel(dates)}</h3>
     <p className="leading-6 text-slate-600 dark:text-slate-300">رحلات مسجلة من موقع حجز السكة الحديد، اتقرت <bdi>{dmyAge(evidence.readOn)}</bdi>. الدرجات المتاحة بتختلف من يوم ليوم، والسعر هنا هو اللي كان معروض في اليوم اللي جنبه، وبدون الخدمات الإضافية.</p>
-    <div className="grid gap-2 sm:grid-cols-2">
-      {stationButton('from',fromKey)}
-      {stationButton('to',to)}
-    </div>
-    <div className="flex flex-wrap gap-1.5">
-      {[['time','حسب القيام'],['cheap','الأرخص أولاً']].map(([id,label])=>
-        <button key={id} type="button" onClick={()=>{setSortBy(id);setVisible(15)}} className={'whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold '+(sortBy===id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{label}</button>
-      )}
-    </div>
     <input type="search" aria-label="رقم القطار أو كود الدرجة" value={search} onChange={e=>{setSearch(e.target.value);setVisible(15)}} placeholder="رقم القطار أو كود الدرجة، مثل 965 أو تكييف درجة تانية" className="w-full rounded-xl border border-line bg-paper p-2.5 dark:border-night-line dark:bg-night"/>
     {goneAll.length>0&&<p role="note" className="rounded-xl bg-amber-50 p-3 leading-6 text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">في القراءة دي <bdi>{goneAll.length}</bdi> رحلة عدّى ميعادها، وشيلناها من القايمة ومقفولة تحت في آخر القسم. القايمة اللي فوق للرحلات اللي لسه جاية بس.</p>}
     <p role="status" className="leading-5 text-slate-500 dark:text-slate-400">عرض {Math.min(visible,rows.length)} من {rows.length} رحلة مسجلة لهذا الاتجاه. الدرجات مكتوبة بالعربي زي ما الراكب بيشوفها في الحجز.</p>

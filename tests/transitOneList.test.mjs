@@ -12,12 +12,15 @@ test('the trains tab has one list, not a second answer to the same question', ()
   assert.equal((t.match(/<EnrDatedSamples/g) || []).length, 1, 'the recorded list is the only list on the tab')
 })
 
-test('the chips filter that one list, above it', () => {
+// The chips used to sit loose above the list. They now live in the tab's one filter sheet, and the list still
+// receives them: the sheet narrows the same single list, it did not become a second place that answers.
+test('one filter sheet filters that one list', () => {
   const t = read('Transit.jsx')
-  const chips = t.indexOf('setTrainPeriod')
   const list = t.indexOf('<EnrDatedSamples')
-  assert.ok(chips > -1 && list > -1 && chips < list, 'the chips come before the list they filter')
-  assert.match(t, /<EnrDatedSamples period=\{trainPeriod\} klass=\{trainClass\} focusStation=\{trainFocusQ\}\/>/, 'the list receives both chips and the station the search handed it')
+  const sheet = t.indexOf('<TrainsFilters')
+  assert.ok(list > -1 && sheet > -1 && sheet > list, 'the one filter sheet sits after the list it narrows')
+  assert.match(t, /<EnrDatedSamples period=\{trainFilters\.period\} klass=\{trainFilters\.klass\} sort=\{trainFilters\.sort\} fromName=\{trainRoute\.from\} toName=\{trainRoute\.to\} focusStation=\{trainFocusQ\}\/>/, 'the list receives the sheet filters and the route the search handed it')
+  assert.equal(t.includes('setTrainPeriod'), false, 'no loose period chips are left on the tab body')
 })
 
 test('the recorded list applies the chips to its own rows', () => {

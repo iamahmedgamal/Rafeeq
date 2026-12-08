@@ -5,8 +5,10 @@ import fs from 'node:fs'
 const src = fs.readFileSync(new URL('../src/components/EnrDatedSamples.jsx', import.meta.url), 'utf8')
 
 test('the trips can be ordered by price, cheapest first', () => {
-  assert.match(src, /const \[sortBy,setSortBy\]=useState\('time'\)/)
-  assert.match(src, /\['cheap','الأرخص أولاً'\]/, 'the control is on the screen')
+  // The control moved into the tab's one filter sheet; the ordering it drives is the same one.
+  const filters = fs.readFileSync(new URL('../src/components/TrainsFilters.jsx', import.meta.url), 'utf8')
+  assert.match(src, /const sortBy=sort/)
+  assert.match(filters, /\['cheap',\s*'الأرخص أولاً'\]/, 'the control is on the screen')
   assert.match(src, /const minFare=row=>Math\.min\(\.\.\.row\.fares\.map\(\(\[,fare\]\)=>Number\(fare\)\)\)/, 'the order uses the cheapest class each train actually shows')
   assert.match(src, /sortBy==='cheap'\?\[\.\.\.kept\]\.sort\(\(a,b\)=>minFare\(a\.row\)-minFare\(b\.row\)\):kept/, 'default stays in departure order')
 })
