@@ -22,7 +22,11 @@ test('the answer is built from that service data and says nothing the data does 
   // press row that does have one, and says where it came from in the same line.
   const priced = service.fees.find(row => String(row.price || '').trim())
   assert.ok(fee && fee.value.includes(priced.price), 'the answer lost the fee line')
-  assert.match(fee.value, /غير رسمي/, 'the answer prints a press figure without saying it is not official')
+  // The badge follows the row it came from: a press figure says it is unofficial, and a figure the authority
+  // publishes on its own page prints as itself. The lost-card fee became a published figure on 8 Dec 2026, so the
+  // answer prints it bare, and the disclaimer still rides along whenever the priced row is press-sourced.
+  if (priced.state === 'current') assert.doesNotMatch(fee.value, /غير رسمي/, 'an official figure must not be labelled unofficial')
+  else assert.match(fee.value, /غير رسمي/, 'the answer prints a press figure without saying it is not official')
   assert.ok(answer.facts.some(fact => fact.label === 'المكتب' && fact.value.includes('السجل المدني')))
   assert.equal(answer.sourceUrl, service.sourceUrl)
   assert.ok(answer.checkedAt)

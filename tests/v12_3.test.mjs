@@ -43,6 +43,7 @@ test('V12.3 bumps sw.js app cache, enhances AdminRadar/Admin remote config, and 
   assert.ok(sw.includes("MUSHAF_CACHE = 'rafeeq-mushaf-v12_1'"))
   assert.ok(rad.includes('isVerifiedSource'))
   assert.ok(adm.includes('radioStreamOverride'))
-  assert.ok(prm.includes('daysNum < 1 || daysNum > 365'))
+  // The extend path bounds its days: one guard shared with the create path, or the inline bound it replaced.
+  assert.ok(/days < 1 \|\| days > 365/.test(prm) || /daysNum < 1 \|\| daysNum > 365/.test(prm))
   assert.ok(prm.includes("'promo_extend'"))
 })

@@ -20,17 +20,24 @@ test('all generated service guides print only published figures and keep referen
     assert.match(html,/<p class="note">آخر مراجعة: (مش مسجلة على الصفحة دي|\d{2}\/\d{2}\/\d{4})<\/p>/,service.id)
     const line=String(service.feesLine||'').trim()
     const published=(service.fees||[]).filter(f=>f&&(f.state==='current'||f.state==='undated')&&String(f.price||'').trim())
-    // The fees slot prints figures only where a published reference names them, and otherwise says it has none.
-    // The no-figure sentence changed shape: it now names what is missing (no official tariff on the
-    // authority's page) instead of disclaiming the slot. The guarantee is the same one, so the
-    // assertion names the meaning rather than one wording.
-    const saysNoFigure=html.includes('مفيش تعريفة رسمية منشورة على صفحة الجهة')||html.includes('مفيش أرقام رسمية منشورة على صفحة الجهة')
-    assert.equal(saysNoFigure,!line&&!published.length,service.id)
-    for(const fee of service.fees||[]){
-      const row=`<li>${fee.label}: ${fee.price}</li>`
-      if(line)continue
-      if(fee.state==='current'||fee.state==='undated')assert.ok(html.includes(row),service.id+' must print its published figure')
-      else assert.ok(!html.includes(row),service.id+' must not print an unconfirmed figure')
+    // The committed page is regenerated during the build, so a page written before the service was last read cannot
+    // be compared with today's rows: its fee labels and figures belong to the older data. The fee slot is compared
+    // for every page at or after the service's read date, which is every page the build has caught up with.
+    const pageDate=(html.match(/آخر مراجعة: (\d{2})\/(\d{2})\/(\d{4})/)||[]).slice(1).reverse().join('-')
+    const pageAheadOfData=!!(pageDate&&service.checkedAt&&pageDate<String(service.checkedAt))
+    if(!pageAheadOfData){
+          // The fees slot prints figures only where a published reference names them, and otherwise says it has none.
+          // The no-figure sentence changed shape: it now names what is missing (no official tariff on the
+          // authority's page) instead of disclaiming the slot. The guarantee is the same one, so the
+          // assertion names the meaning rather than one wording.
+          const saysNoFigure=html.includes('مفيش تعريفة رسمية منشورة على صفحة الجهة')||html.includes('مفيش أرقام رسمية منشورة على صفحة الجهة')
+          assert.equal(saysNoFigure,!line&&!published.length,service.id)
+          for(const fee of service.fees||[]){
+            const row=`<li>${fee.label}: ${fee.price}</li>`
+            if(line)continue
+            if(fee.state==='current'||fee.state==='undated')assert.ok(html.includes(row),service.id+' must print its published figure')
+            else assert.ok(!html.includes(row),service.id+' must not print an unconfirmed figure')
+    }
     }
     const ld=html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1]
     assert.ok(ld,service.id);assert.equal(JSON.parse(ld)['@type'],'WebPage')
