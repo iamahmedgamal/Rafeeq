@@ -499,7 +499,7 @@ export default function SiteLanding() {
               <li><a href="/terms.html">{tx('شروط الاستخدام', 'Terms of use')}</a></li>
               <li><a href={HEALTH_FEATURES?"/delete-account.html":"/delete-account-play.html"}>{tx('حذف الحساب', 'Delete account')}</a></li>
               <li><a href="mailto:rafeeqapp.eg@gmail.com" dir="ltr">rafeeqapp.eg@gmail.com</a></li>
-              <li><a href="/support/">{tx('ادعمنا','Support us')}</a></li>
+              {cfg.landingShowSupport !== false && (pricing?.instapayEnabled !== false || pricing?.paypalEnabled !== false) && <li><a href="/support/">{tx('ادعمنا','Support us')}</a></li>}
             </ul>
             {!!socials.length && <div className="rs-socials">{socials.map(([e, a, u]) => <a key={e} href={u} target="_blank" rel="noreferrer" aria-label={en ? e : a} title={en ? e : a}>{SOCIAL_LOGO_PATHS[e.toLowerCase()]?<SocialLogo platform={e.toLowerCase()} />:(en ? e : a)}</a>)}</div>}
           </div>

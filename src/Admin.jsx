@@ -197,6 +197,10 @@ function AdminSession({s}){
   const [landingShowPlans,setLandingShowPlans]=useState(true)
   const [landingShowFaq,setLandingShowFaq]=useState(true)
   const [landingShowSupport,setLandingShowSupport]=useState(true)
+  // The landing's support block renders only when the toggle is on AND at least one payment method is open in pricing,
+  // so the toggle can look dead while pricing is what hid the block. This read lets that row say which of the two it is.
+  const [landingPricing,setLandingPricing]=useState(null)
+  useEffect(()=>{if(selectedTab!=='website')return undefined;let live=true;getDoc(doc(db,'settings','pricing')).then(snap=>{if(live&&snap.exists())setLandingPricing(snap.data())}).catch(()=>{});return()=>{live=false}},[selectedTab])
   const [proPriceMonthly,setProPriceMonthly]=useState('34.99')
   const [proPriceYearly,setProPriceYearly]=useState('299.99')
   const [defaultPrayerStyle,setDefaultPrayerStyle]=useState('voice')
@@ -1032,6 +1036,7 @@ function AdminSession({s}){
                   {[[landingShowMockups,setLandingShowMockups,'معاينة الشاشات'],[landingShowPlans,setLandingShowPlans,'الباقات'],[landingShowFaq,setLandingShowFaq,'الأسئلة الشائعة'],[landingShowSupport,setLandingShowSupport,'أزرار الدعم']].map(([checked,setChecked,label])=>
                     <label key={label} className="flex min-h-11 items-center gap-2 text-sm accent-brand"><input type="checkbox" checked={checked} onChange={e=>setChecked(e.target.checked)}/>{label}<span className="text-xs text-slate-500 dark:text-slate-400">{checked?'ظاهر':'مخفي'}</span></label>)}
                 </div>
+                {landingPricing&&landingPricing.instapayEnabled===false&&landingPricing.paypalEnabled===false&&<div className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200" data-testid="support-toggle-no-method"><p>المفتاح ده مالوش أثر دلوقتي: بلوك الدعم مش بيظهر على الموقع لأن إنستاباي وباي بال مقفولين في «الاشتراكات والمدفوعات». افتح طريقة دفع واحدة على الأقل، والبلوك هيظهر على الموقع حسب المفتاح.</p><Button size="sm" className="mt-1.5" onClick={()=>go('promos')}>افتح الاشتراكات والمدفوعات</Button></div>}
               </fieldset>
               <WebsiteFaqEditor value={customFaqs} onChange={setCustomFaqs} disabled={saving||staticLoading||!settingsReady||!!settingsReview}/>
 
