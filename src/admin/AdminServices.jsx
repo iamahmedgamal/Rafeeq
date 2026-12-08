@@ -9,7 +9,7 @@ import {SERVICE_RESEARCH} from '../data/serviceResearch'
 import {VARIANTS} from '../data/variants'
 import {researchServiceRecord,channelBadge} from '../utils/serviceTemplate'
 import {invalidateRefCache} from '../utils/refCache'
-import {EMPTY_SERVICE_FORM,serviceForm,serviceDraft,sameService,serviceEditorProblem,serviceEditorBaseline,serviceVerdictFees,servicePricedFeeCount,serviceFeesRows,serviceEditorCatalog,filterServiceEditorRows,sortServiceEditorRows} from './serviceEditor'
+import {EMPTY_SERVICE_FORM,serviceForm,serviceDraft,sameService,serviceEditorProblem,serviceEditorBaseline,serviceVerdictFees,servicePricedFeeCount,serviceFeesRows,serviceEditorCatalog,filterServiceEditorRows,sortServiceEditorRows,storedRecordDocs} from './serviceEditor'
 import {feeReplacementRefusal,refusedFeeReplacements} from '../utils/serviceCatalog'
 import {serviceReviewStatus} from './serviceReviewStatus'
 import {commitServiceChange,serviceRestoreSnapshot,serviceHistoryEntry} from './serviceHistory'
@@ -28,7 +28,7 @@ export default function AdminServices({canEdit}){
  const [history,setHistory]=useState(null),[historyState,setHistoryState]=useState('idle'),[historyId,setHistoryId]=useState('')
  const catalog=serviceEditorCatalog(BUILTIN,rows),shown=sortServiceEditorRows(filterServiceEditorRows(catalog,search,scope),order)
  const builtinRow=picked?BUILTIN.find(row=>row.id===picked.id)||{id:picked.id}:null,verdictFees=picked?serviceVerdictFees(picked.data):[],feesRefusal=picked?feeReplacementRefusal(builtinRow,picked.data):null
- const refused=state==='ready'?refusedFeeReplacements(BUILTIN,rows.map(row=>row.data).filter(Boolean)):[]
+ const refused=state==='ready'?refusedFeeReplacements(BUILTIN,storedRecordDocs(rows)):[]
  const lock=useRef(false),baseline=picked?serviceEditorBaseline(builtinRow,picked.data):null,dirty=!sameService(form,serviceForm(baseline))
  const pricedInForm=String(form.fees||'').split('\n').map(line=>line.trim()).filter(Boolean).filter(line=>{const at=line.indexOf(':');return at>0&&line.slice(at+1).trim()}).length
  const canReplaceFees=Boolean(picked)&&pricedInForm<servicePricedFeeCount(baseline?.fees)

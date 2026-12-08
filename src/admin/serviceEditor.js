@@ -80,6 +80,9 @@ export function serviceEditorBaseline(builtinRow,remoteData){
  return mergeServiceCatalog([builtinRow],[remote])[0]||{...builtinRow}
 }
 
+// The dashboard holds a row's id beside its stored fields, and a stored document does not have to repeat it. Anything
+// that reads a stored row as a record has to name the id back, or the row looks like a record with no identity.
+export const storedRecordDocs=rows=>(Array.isArray(rows)?rows:[]).filter(row=>row&&row.data).map(row=>({...row.data,id:row.id}))
 // A verdict row («مفيش تعريفة منشورة») is edited in its own three fields, not in the priced box, so the form loads it
 // from the row the record already carries. Only the first one is loaded: the editor writes one verdict per save.
 const verdictRowsOf=row=>(Array.isArray(row?.fees)?row.fees:[]).filter(entry=>entry&&typeof entry==='object'&&!Array.isArray(entry)&&String(entry.price??'').trim()==='')
