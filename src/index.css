@@ -1112,3 +1112,15 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
   border-color: rgb(var(--c-night-line));
   background: rgb(var(--c-night-2));
 }
+/* A control and the line that explains it were touching: the paragraph under a select or an
+   input sat on the field's own edge, which reads as one overlapping block. Give the line under
+   a control its own space, and let the tickets count read as a caption under the search box. */
+.rf-admin-shell .rf-admin-main .rf-a-card label + p,
+.rf-admin-shell .rf-admin-main .rf-a-card input + p,
+.rf-admin-shell .rf-admin-main .rf-a-card select + p,
+.rf-admin-shell .rf-admin-main .rf-a-card label + div { margin-top: 10px !important; }
+.rf-admin-shell .rf-admin-main fieldset[class*="md:grid-cols-["] > div:first-child > p[role="status"] {
+  margin-top: 14px !important;
+  color: rgb(148 163 184) !important;
+  line-height: 1.7;
+}
