@@ -89,11 +89,19 @@ test('radio 354: native wait up to 15 s while loading, web pause keeps the notif
   assert.match(read('android-src/eg/rafeeq/app/RafeeqAudioService.java'), /trace\("mp_prepared"\)[\s\S]*trace\("exo_ready"\)/)
 })
 
-test('radio 355: notification Stop pauses and keeps the notification (plugin and service)', () => {
+test('radio 355: the shade Stop on live radio pauses and keeps the notification (service owns it)', () => {
   const pl = read('android-src/eg/rafeeq/app/MediaNotifPlugin.java')
-  assert.doesNotMatch(pl, /nm\.cancel\(NOTIF_ID\)[\s\S]{0,10}else if \(ACT_TOGGLE/)
-  assert.match(pl, /onStop\(\) \{ emitAction\("pause"\)/)
-  assert.doesNotMatch(pl + read('android-src/eg/rafeeq/app/RafeeqAudioService.java'), /"إغلاق"/)
+  const svc = read('android-src/eg/rafeeq/app/RafeeqAudioService.java')
+  // Re-pinned 08/12/2026: the plugin used to carry a second MediaSession whose onStop emitted 'pause'. It no
+  // longer creates a session at all - two sessions are what made the lock screen flip between two players - so
+  // the same guarantee now lives in the service, which owns the one session and the one notification.
+  assert.doesNotMatch(pl, /new MediaSession/)
+  assert.match(svc, /new MediaSession\(this, "RafeeqMediaSession"\)/)
+  assert.match(svc, /onStop\(\) \{ handler\.post\(\(\) -> \{ pausedByFocusLoss = false; if \(isPlaying \|\| preparing\) pausePlayback\(\); \}\);/)
+  const pause = svc.slice(svc.indexOf('private void pausePlayback'), svc.indexOf('private void resumePlayback'))
+  assert.match(pause, /showNotification\(\)/, 'a paused stream keeps its notification')
+  assert.match(svc, /running \? android\.R\.drawable\.ic_media_pause : android\.R\.drawable\.ic_media_play/, 'and shows a play button')
+  assert.doesNotMatch(pl + svc, /"إغلاق"/)
   assert.match(read('src/components/Worship.jsx'), /ev\?\.action === 'pause' && radioRef/)
 })
 

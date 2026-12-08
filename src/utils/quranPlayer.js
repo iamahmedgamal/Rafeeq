@@ -5,9 +5,13 @@
 // only way to stop it was to leave the app. This module owns the single player and its state, and
 // both screens read from it, so what is playing stays true wherever the person goes.
 //
-// On the phone the sound is played by RafeeqAudioService through the MediaNotif plugin, which is
-// what posts the ongoing media notification with its Stop action and keeps playing with the screen
-// off. In a browser the same calls fall back to one HTMLAudioElement plus the Media Session API.
+// On the phone the sound, the media session and the notification all belong to RafeeqAudioService,
+// through the MediaNotif plugin. The page hands the service a queue (the rest of the page's ayahs, or
+// the surahs from here on) and then only mirrors what the service reports: which entry is playing and
+// what to show. That split is what keeps a recitation going with the screen off, where the WebView's
+// JavaScript is paused, and it is why the notification never has to be posted from here.
+//
+// In a browser the same calls fall back to one HTMLAudioElement plus the Media Session API.
 //
 // The radio is not part of this player: it is a live stream with its own start/stop/failure path.
 
@@ -20,7 +24,7 @@ const mediaNotif = () => {
 
 let audio = null
 let listening = false
-let current = { url: '', title: '', artist: '', alternatives: [], source: '', meta: null, onEnded: null }
+let current = { url: '', title: '', artist: '', alternatives: [], queue: [], source: '', meta: null, onEnded: null, onTrack: null }
 let playing = false
 let starting = false
 const listeners = new Set()
@@ -53,22 +57,51 @@ function webAudio() {
   return audio
 }
 
-// The notification's Stop button reaches us here: the service stops the sound, and the web player
-// stops with it so the two can never disagree about what is playing.
+function stopWebAudio() {
+  if (!audio) return
+  try { audio.pause(); audio.removeAttribute('src'); audio.load() } catch {}
+}
+
+// Everything the service reports lands here: the state it is in, the title to show, and the queue entry it is
+// on. The page never decides that a track ended or started on its own.
+function handleNativeAction(ev) {
+  const action = ev?.action
+  if (action === 'playing') {
+    playing = true
+    starting = false
+    const index = typeof ev?.index === 'number' ? ev.index : -1
+    const item = index >= 0 ? current.queue[index] : null
+    if (item) current = { ...current, url: item.url, title: item.title || current.title }
+    else if (ev?.title) current = { ...current, title: ev.title }
+    emit()
+    if (index >= 0) { try { current.onTrack?.({ index, title: ev?.title || current.title }) } catch {} }
+    return
+  }
+  if (action === 'paused') { playing = false; starting = false; emit(); return }
+  if (action === 'stopped') { playing = false; starting = false; emit(); return }
+  if (action === 'ended') {
+    // The queue ran out: the next ayah or surah is now the page's call (a new page, a new queue).
+    const done = current.onEnded
+    playing = false
+    emit()
+    try { done?.() } catch {}
+    return
+  }
+  if (action === 'stopQuran' || action === 'stop') { stopRecitation(); return }
+}
+
 function listenOnce() {
   if (listening) return
   const mn = mediaNotif()
   if (!mn?.addListener) return
   listening = true
   try {
-    Promise.resolve(mn.addListener('mediaAction', ev => {
-      if (ev?.action === 'ended') { const done = current.onEnded; playing = false; emit(); try { done?.() } catch {} }
-      else if (ev?.action === 'stop' || ev?.action === 'pause') { stopRecitation() }
-    })).catch(() => { listening = false })
+    Promise.resolve(mn.addListener('mediaAction', ev => handleNativeAction(ev)))
+      .catch(() => { listening = false })
   } catch { listening = false }
 }
 
-function setMediaSession(title, artist) {
+function setWebMediaSession(title, artist) {
   try {
     if (!('mediaSession' in navigator)) return
     navigator.mediaSession.metadata = new MediaMetadata({
@@ -78,15 +111,21 @@ function setMediaSession(title, artist) {
       artwork: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }]
     })
     navigator.mediaSession.setActionHandler('play', () => resumeRecitation())
-    navigator.mediaSession.setActionHandler('pause', () => stopRecitation())
+    navigator.mediaSession.setActionHandler('pause', () => pauseRecitation())
     navigator.mediaSession.setActionHandler('stop', () => stopRecitation())
   } catch {}
 }
 
-export async function playRecitation({ url, alternatives = [], title = '', artist = '', source = '', meta = null, onEnded = null } = {}) {
+// queue: the tracks the service may continue through, the one passed as `url` first. Each entry is
+// { url, title, alternatives }. An empty queue means this single track and nothing after it.
+export async function playRecitation({ url, alternatives = [], title = '', artist = '', source = '', meta = null, onEnded = null, onTrack = null, queue = [] } = {}) {
   if (!url) return false
-  stopRecitation()
-  current = { url, title, artist, alternatives, source, meta, onEnded }
+  const raw = Array.isArray(queue) && queue.length ? queue : [{ url, title, alternatives }]
+  const list = raw
+    .map(item => ({ url: item?.url || '', title: item?.title || '', alternatives: Array.isArray(item?.alternatives) ? item.alternatives : [] }))
+    .filter(item => item.url)
+  if (!list.length) return false
+  current = { url: list[0].url, title: list[0].title || title, artist, alternatives, queue: list, source, meta, onEnded, onTrack }
   starting = true
   playing = false
   emit()
@@ -95,7 +134,16 @@ export async function playRecitation({ url, alternatives = [], title = '', artis
   const mn = mediaNotif()
   if (mn?.playUrl) {
     try {
-      await mn.playUrl({ url, title: title || 'تلاوة القرآن الكريم', artist: artist || 'رفيق', alternatives, live: false })
+      // No stop first. The service is told to play this queue, so its one notification is updated in place
+      // instead of being removed and posted again between ayahs, which is what made it blink and left a gap.
+      await mn.playUrl({
+        url: current.url,
+        title: current.title || 'تلاوة القرآن الكريم',
+        artist: artist || 'رفيق',
+        alternatives,
+        live: false,
+        queue: list
+      })
       starting = false
       playing = true
       emit()
@@ -110,6 +158,7 @@ export async function playRecitation({ url, alternatives = [], title = '', artis
 
   const el = webAudio()
   if (!el) { starting = false; emit(); return false }
+  stopWebAudio()
   const urls = [url, ...alternatives].filter(Boolean)
   for (const candidate of urls) {
     try {
@@ -117,7 +166,7 @@ export async function playRecitation({ url, alternatives = [], title = '', artis
       await el.play()
       starting = false
       playing = true
-      setMediaSession(title, artist)
+      setWebMediaSession(title, artist)
       emit()
       return true
     } catch {}
@@ -130,28 +179,31 @@ export async function playRecitation({ url, alternatives = [], title = '', artis
 
 export function resumeRecitation() {
   const mn = mediaNotif()
-  if (mn?.pauseNative && current.url) {
-    // A recitation is a single track; the native service has no pause for one, so resuming restarts
-    // the same address. It is the same behaviour the notification's Play had before this file.
-    playRecitation(current).catch(() => {})
+  if (mn?.resumeNative) {
+    try { Promise.resolve(mn.resumeNative()).catch(() => {}) } catch {}
     return
   }
   if (audio && current.url) audio.play().then(() => { playing = true; emit() }).catch(() => {})
 }
 
+export function pauseRecitation() {
+  const mn = mediaNotif()
+  if (mn?.pauseNative) {
+    try { Promise.resolve(mn.pauseNative()).catch(() => {}) } catch {}
+    return
+  }
+  if (audio && !audio.paused) { try { audio.pause() } catch {} ; playing = false; emit() }
+}
+
 export function stopRecitation() {
   const mn = mediaNotif()
   try { mn?.stopNative?.().catch?.(() => {}) } catch {}
-  if (audio) {
-    try { audio.pause(); audio.removeAttribute('src'); audio.load() } catch {}
-  }
+  stopWebAudio()
   try { if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'none' } catch {}
-  const was = playing || starting
   playing = false
   starting = false
-  current = { ...current, url: '', onEnded: null }
-  if (was) emit()
-  else emit()
+  current = { ...current, url: '', queue: [], onEnded: null, onTrack: null }
+  emit()
 }
 
 export function isRecitationPlaying() { return playing }

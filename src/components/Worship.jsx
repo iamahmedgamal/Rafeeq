@@ -1,7 +1,6 @@
 import { hijriApiToWords, remainingAr } from '../utils/dateFormat'
 import { PRAYER_CITIES, prayerCityLabel, prayerTownGov, prayerTownsFor } from '../utils/prayerCities'
 import { adhkarPeriodFor } from '../utils/adhkarPeriod'
-import { ANDROID_NOTIFICATION_BRAND } from '../utils/notificationBrand'
 import { motion } from '../motion/motion.js'
 import { SectionSwitch } from './ui/StateViews'
 import { useModal } from '../utils/useModal'
@@ -43,58 +42,43 @@ import { playRecitation, stopRecitation, playerState, subscribePlayer } from '..
 import { apiUrl } from '../utils/apiBase'
 
 
-async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن الكريم — القاهرة', artist = 'تطبيق رفيق', streamUrl = '', alternatives = [], live = false, pausedKeep = false) {
+// The native service owns the sound, the media session and the notification; the page only tells it what to
+// play. Nothing here posts a notification of its own, so there is never a second one to blink or to linger:
+// the shade shows exactly one entry, the service's, and it is updated in place on every state change.
+async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن الكريم — القاهرة', artist = 'تطبيق رفيق', streamUrl = '', alternatives = [], live = false) {
   try {
     if ('mediaSession' in navigator) {
       navigator.mediaSession.playbackState = playing ? 'playing' : 'paused'
     }
   } catch {}
+  const cap = typeof window !== 'undefined' ? window.Capacitor : null
+  if (!cap?.isNativePlatform?.()) return
+  const mn = cap?.Plugins?.MediaNotif
+  if (!mn) return
   try {
-    const cap = typeof window !== 'undefined' ? window.Capacitor : null
-    if (!cap?.isNativePlatform?.()) return
-    const mn = cap?.Plugins?.MediaNotif
-    if (mn) {
-      if (pausedKeep && mn.show) {
-        await mn.show({ title: title || 'إذاعة القرآن الكريم — القاهرة', artist: artist || 'بث مباشر · تطبيق رفيق', paused: true })
-        return
-      }
-      if (playing) {
-        if (streamUrl && mn.playUrl) await mn.playUrl({ url: streamUrl, title, artist, alternatives, live })
-        else await mn.show({ title, artist })
-      } else {
-        if (mn.stopNative) await mn.stopNative()
-        await mn.hide()
-      }
-      return
-    }
-    const { LocalNotifications } = await import('@capacitor/local-notifications')
     if (playing) {
-      try {
-        await LocalNotifications.createChannel({
-          id: 'rafeeq_media_playback',
-          name: 'تشغيل الصوت والقرآن',
-          importance: 3,
-          visibility: 1,
-          vibration: false
-        })
-      } catch {}
-      await LocalNotifications.schedule({
-        notifications: [{
-          ...ANDROID_NOTIFICATION_BRAND,
-          id: 9901,
-          title: `🎧 ${title}`,
-          body: `${artist} · اضغط للعودة إلى المشغل`,
-          ongoing: true,
-          autoCancel: false,
-          channelId: 'rafeeq_media_playback'
-        }]
-      })
-    } else {
-      await LocalNotifications.cancel({ notifications: [{ id: 9901 }] })
+      // Only the live stream starts the service from here: a recitation is handed over as a queue, by
+      // utils/quranPlayer, in the call that begins it.
+      if (streamUrl && mn.playUrl) await mn.playUrl({ url: streamUrl, title, artist, alternatives, live })
+    } else if (mn.stopNative) {
+      await mn.stopNative()
     }
   } catch (error) {
     if (streamUrl) throw error
   }
+}
+
+// The surahs from the chosen one on, wrapping at the end, as one queue for the service. Both players use it:
+// the listening screen from the surah it is on, the mushaf from the surah its page falls in.
+function surahQueue(startNum, reciterId) {
+  const baseUrl = RECITER_URLS[reciterId]
+  const list = []
+  for (let i = 0; i < 114; i += 1) {
+    const n = ((Math.max(1, Number(startNum) || 1) - 1 + i) % 114) + 1
+    const name = (SURAHS.find(x => x[0] === n) || [n, 'سورة'])[1]
+    list.push({ url: baseUrl ? `${baseUrl}/${String(n).padStart(3, '0')}.mp3` : `${WORSHIP_META.audioCdn}/${n}.mp3`, title: `سورة ${name}`, alternatives: [] })
+  }
+  return list
 }
 
 const ls = {
@@ -215,6 +199,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   // The native service reports the end of a track as mediaAction{action:'ended'}; the listener is registered
   // once on mount, so it reaches the current handler through this ref (same pattern as SurahPlayer's goRef).
   const endedRef = useRef(null)
+  // Set when the service reports its queue ran out, so the stop that follows does not cancel the page move.
+  const queueEndedRef = useRef(false)
   const playingModeRef = useRef('')
   // One player for the whole app (utils/quranPlayer): the reader and the listening screen mirror its state
   // instead of owning playback, so the same recitation is what the notification's Stop button stops.
@@ -437,11 +423,25 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   // recitation keeps playing with the screen off. The WebView <audio> element stays as the web fallback.
   const nativeMedia = () => (typeof window !== 'undefined' && window.Capacitor?.isNativePlatform?.() ? window.Capacitor?.Plugins?.MediaNotif : null)
 
+  // The rest of the page, or the surahs from here on, as one queue. The service moves through it on its own,
+  // so a locked screen keeps reciting instead of waiting for this page to start the next ayah. The page only
+  // mirrors the entry the service reports, and takes over again when the queue runs out.
+  const queueBaseRef = useRef(0)
+  const ayahQueueFrom = (startIdx) => {
+    const list = pageMeta?.page === page && Array.isArray(pageMeta?.ayahs) ? pageMeta.ayahs : []
+    if (!list.length) return []
+    const start = Math.max(0, Math.min(list.length - 1, startIdx))
+    return list.slice(start).map(a => {
+      const urls = buildEveryAyahUrls(reciter, a.sura || surahForPage(page), a.n || 1)
+      return { url: urls[0], title: `${a.surah || curSurahName} — آية ${a.n}`, alternatives: urls.slice(1) }
+    })
+  }
   const playSpecificAyah = async (ayahObj, idx = 0, mode = 'page') => {
     if (!ayahObj) return false
     const urls = buildEveryAyahUrls(reciter, ayahObj.sura || surahForPage(page), ayahObj.n || 1)
     setActiveAyahIdx(idx)
     setAudioErr('')
+    queueBaseRef.current = idx
     const ok = await playRecitation({
       url: urls[0],
       alternatives: urls.slice(1),
@@ -449,7 +449,12 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       artist: RECITERS.find(r => r.id === reciter)?.name || 'رفيق',
       source: 'reader',
       meta: { page, ayah: ayahObj.n, surah: ayahObj.sura, surahName: ayahObj.surah || curSurahName, reciter },
-      onEnded: () => endedRef.current?.()
+      queue: mode === 'page' ? ayahQueueFrom(idx) : [],
+      onEnded: () => endedRef.current?.(),
+      onTrack: ({ index }) => {
+        if (mode !== 'page' || index < 0) return
+        setActiveAyahIdx(queueBaseRef.current + index)
+      }
     })
     if (!ok) {
       setAudioErr('مقدرتش أشغّل التلاوة. اتأكد من اتصالك بالنت وحاول تاني.')
@@ -525,7 +530,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       }
     }
     listen('mediaAction', ev => {
-      if (ev?.action === 'ended') { endedRef.current?.(); return }
+      if (ev?.action === 'ended') { queueEndedRef.current = true; endedRef.current?.(); return }
       if (ev?.action === 'toggle' && radioRef.current?.getAttribute('src') && !quranAudioRef.current?.getAttribute('src')) {
         if (!webRadioCtl.current.pause?.()) webRadioCtl.current.resume?.()
         return
@@ -537,6 +542,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       // The service is the source of truth for what is audible, whichever screen started it.
       if (ev?.action === 'playing') { setPlayingAudio(true); return }
       if (ev?.action === 'paused' || ev?.action === 'stopped') {
+        // The queue ran out on its own: the page is already moving to the next one, and this stop must not
+        // cancel that move. Any other stop clears everything.
+        if (queueEndedRef.current) { queueEndedRef.current = false; return }
         playingModeRef.current = null
         setPlayingAudio(false)
         setAutoAdvancePage(false)
@@ -553,7 +561,6 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         setPlayingAudio(false)
         setAutoAdvancePage(false)
         setRadioOn(false)
-        mn.hide?.().catch(()=>{})
       }
     }).catch(()=>{})
     if (mn.getRadioState) listen('radioState', reflectRadioState)
@@ -595,7 +602,16 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       artist: RECITERS.find(r => r.id === reciter)?.name || 'رفيق',
       source: 'reader',
       meta: { page, surah: sNum, surahName: curSurahName, reciter },
-      onEnded: () => endedRef.current?.()
+      queue: surahQueue(sNum, reciter),
+      onEnded: () => endedRef.current?.(),
+      // Listening to a whole surah takes the mushaf with it, surah by surah, so the page always shows what is
+      // being recited, including one the service started while the screen was off.
+      onTrack: ({ index }) => {
+        if (index <= 0) return
+        const n = ((sNum - 1 + index) % 114) + 1
+        const p = SURAH_START_PAGES[n - 1]
+        if (p) setPage(p)
+      }
     })
     if (!ok) { setAudioErr('مقدرتش أشغّل التلاوة. اتأكد من اتصالك بالنت وحاول تاني.'); return }
     playingModeRef.current = 'surah'
@@ -632,25 +648,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   // Kept current on every render so the mount-time mediaAction listener always calls the latest one.
   endedRef.current = handleAudioEnded
 
-  // A recitation stops the moment the app leaves the foreground; the radio is a live stream and keeps playing.
-  useEffect(() => {
-    if (!playingAudio) return undefined
-    const stopOnHide = () => {
-      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') stopAudioRef.current?.()
-    }
-    document.addEventListener('visibilitychange', stopOnHide)
-    let handle = null
-    let active = true
-    import('@capacitor/app')
-      .then(({ App }) => App.addListener('appStateChange', ({ isActive }) => { if (!isActive) stopAudioRef.current?.() }))
-      .then(h => { if (active) handle = h; else h?.remove?.() })
-      .catch(() => {})
-    return () => {
-      active = false
-      document.removeEventListener('visibilitychange', stopOnHide)
-      handle?.remove?.()
-    }
-  }, [playingAudio])
+  // A recitation is not stopped when the app leaves the foreground. It used to be, and that one listener was
+  // why locking the screen ended the recitation and took the notification down with it. The service owns
+  // playback now: it keeps reciting with the screen off, and the app, the notification and the lock screen
+  // are the only things that stop it.
 
   useEffect(() => {
     if (sub !== 'prayers') return
@@ -1702,7 +1703,10 @@ function SurahPlayer({lang='ar'}){ const en=lang==='en';
       artist:art,
       source:'listen',
       meta:{surah:n,reciter:r},
-      onEnded:()=>{const cur=Number(n)||1;goRef.current?.(cur<114?cur+1:1,r)}
+      // The surahs from this one on, wrapping at the end: the service advances through them with the screen off.
+      queue:surahQueue(n,r),
+      onEnded:()=>{const cur=Number(n)||1;goRef.current?.(cur<114?cur+1:1,r)},
+      onTrack:({index})=>{ if(index<=0)return; const k=((n-1+index)%114)+1; setSura(k); ls.set('rafeeq_listen_surah',String(k)) }
     })
     if(!ok)setErr('تعذر تشغيل التلاوة. تأكد من الإنترنت وجرّب مرة تانية.')
   }

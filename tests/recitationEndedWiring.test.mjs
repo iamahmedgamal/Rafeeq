@@ -16,8 +16,9 @@ test('the ayah advance listens on the event MediaNotif really emits', () => {
   assert.doesNotMatch(plugin, /notifyListeners\("ended"/, 'no bare ended event exists')
 
   // Worship must handle it inside the listener it registers for mediaAction, through a ref so the mount-time
-  // listener still reaches the current page/ayah state.
-  assert.match(worship, /listen\('mediaAction', ev => \{\s*if \(ev\?\.action === 'ended'\) \{ endedRef\.current\?\.\(\); return \}/, 'ended is handled in the mediaAction listener')
+  // listener still reaches the current page/ayah state. Re-pinned 08/12/2026: the branch now also marks the
+  // queue as finished, so the stop that follows the end of a queue does not cancel the page move.
+  assert.match(worship, /listen\('mediaAction', ev => \{\s*if \(ev\?\.action === 'ended'\) \{ queueEndedRef\.current = true; endedRef\.current\?\.\(\); return \}/, 'ended is handled in the mediaAction listener')
   assert.doesNotMatch(worship, /addListener\('ended'/, 'no listener is registered for an event nothing emits')
   assert.match(worship, /endedRef\.current = handleAudioEnded/, 'the ref points at the live handler')
 })

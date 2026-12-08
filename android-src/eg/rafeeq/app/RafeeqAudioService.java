@@ -41,6 +41,11 @@ public class RafeeqAudioService extends Service {
   private static synchronized void traceReset() { traceT0 = System.currentTimeMillis(); radioTrace = ""; }
   public static final String ACT_STOP = "eg.rafeeq.app.AUDIO_STOP";
   public static final String ACT_PAUSE_ONLY = "eg.rafeeq.app.AUDIO_PAUSE_ONLY";
+  public static final String ACT_RESUME = "eg.rafeeq.app.AUDIO_RESUME";
+  // Shade and lock-screen transport for a recitation. The queue lives in this service, so previous and next
+  // move the recitation with the screen off, where the page's JavaScript is not running.
+  public static final String ACT_NEXT = "eg.rafeeq.app.AUDIO_NEXT";
+  public static final String ACT_PREV = "eg.rafeeq.app.AUDIO_PREV";
   // A non-live track reached its end: the web layer advances to the next surah and reposts the notification.
   public static final String ACT_TRACK_ENDED = "eg.rafeeq.app.TRACK_ENDED";
   // Recitation state, so the page knows the service is playing even when the page did not start it.
@@ -66,6 +71,21 @@ public class RafeeqAudioService extends Service {
   private boolean preparing = false;
   private boolean pausedByFocusLoss = false;
   private ArrayList<String> alternatives = new ArrayList<>();
+  // One recitation is a queue of ayahs or surahs, handed over by the page when the play starts. Advancing it
+  // here, instead of in the page, is what keeps the recitation going and the notification truthful while the
+  // WebView is paused with the screen off.
+  public static class QueueItem implements java.io.Serializable {
+    public final String url;
+    public final String title;
+    public final ArrayList<String> alts;
+    QueueItem(String url, String title, ArrayList<String> alts) {
+      this.url = url;
+      this.title = title == null ? "" : title;
+      this.alts = alts == null ? new ArrayList<>() : alts;
+    }
+  }
+  private ArrayList<QueueItem> queue = new ArrayList<>();
+  private int queueIndex = 0;
   private int retryCount = 0;
   // Bumped on every release/start so a slow redirect lookup from an older start can never create a second player.
   private int startGen = 0;
@@ -130,6 +150,8 @@ public class RafeeqAudioService extends Service {
       @Override public void onPlay() { resumePlayback(); }
       @Override public void onPause() { pausedByFocusLoss = false; pausePlayback(); }
       @Override public void onStop() { handler.post(() -> { pausedByFocusLoss = false; if (isPlaying || preparing) pausePlayback(); }); }
+      @Override public void onSkipToNext() { handler.post(() -> skipTo(1)); }
+      @Override public void onSkipToPrevious() { handler.post(() -> skipTo(-1)); }
     });
     mediaSession.setActive(true);
 
@@ -164,6 +186,13 @@ public class RafeeqAudioService extends Service {
       else resumePlayback();
       return START_STICKY;
     }
+    if (ACT_RESUME.equals(action)) {
+      pausedByFocusLoss = false;
+      resumePlayback();
+      return START_STICKY;
+    }
+    if (ACT_NEXT.equals(action)) { skipTo(1); return START_STICKY; }
+    if (ACT_PREV.equals(action)) { skipTo(-1); return START_STICKY; }
     if (ACT_PLAY.equals(action)) {
       String t = intent.getStringExtra("title");
       String a = intent.getStringExtra("artist");
@@ -176,7 +205,21 @@ public class RafeeqAudioService extends Service {
       traceReset();
       trace("play");
       liveStream = intent.getBooleanExtra("live", false);
-      if (u != null && !u.isEmpty() && (!u.equals(curUrl) || player == null)) {
+      readQueue(intent);
+      if (!queue.isEmpty()) {
+        // A new recitation replaces whatever was playing inside the same service: the one notification is
+        // updated in place instead of being removed and posted again, which is what used to make it blink
+        // and leave a gap between one ayah and the next.
+        queueIndex = Math.max(0, Math.min(queue.size() - 1, intent.getIntExtra("queueIndex", 0)));
+        QueueItem item = queue.get(queueIndex);
+        curUrl = item.url;
+        if (!item.title.isEmpty()) curTitle = item.title;
+        alternatives = new ArrayList<>(item.alts);
+        publishRadio(liveStream ? "loading" : "idle");
+        updateSessionState();
+        showNotification();
+        startUrl(curUrl);
+      } else if (u != null && !u.isEmpty() && (!u.equals(curUrl) || player == null)) {
         curUrl = u;
         ArrayList<String> nextSources = intent.getStringArrayListExtra("alternatives");
         alternatives = nextSources == null ? new ArrayList<>() : nextSources;
@@ -229,6 +272,12 @@ public class RafeeqAudioService extends Service {
     try {
       final String targetUrl = url;
       final int gen = ++startGen;
+      // A recitation is a plain mp3 that MediaPlayer follows redirects for on its own, so it starts straight away:
+      // the extra round trip here would only add a gap between one ayah and the next.
+      if (!liveStream) {
+        handler.post(() -> { if (gen == startGen) startResolvedUrl(targetUrl); });
+        return;
+      }
       new Thread(() -> {
         String resolved = targetUrl;
         try {
@@ -299,6 +348,7 @@ public class RafeeqAudioService extends Service {
         if (liveStream) { holdWifi(); lastPos = -1; frozenChecks = 0; handler.removeCallbacks(progressWatchdog); handler.postDelayed(progressWatchdog, 4000); }
         updateSessionState();
         showNotification();
+        if (!liveStream) publishPlayback("playing");
       });
       player.setOnErrorListener((mp, what, extra) -> {
         if (mp == player) { radioDetail = "mp_error:" + what + "/" + extra; trace("mp_err:" + what + "/" + extra); handleStreamFailure(); }
@@ -312,13 +362,12 @@ public class RafeeqAudioService extends Service {
       });
       player.setOnCompletionListener(mp -> {
         if (mp != player) return;
-        if (liveStream) handleStreamFailure();
-        else {
-          // Tell the page the track ended before the service goes away, so it can start the next surah
-          // and repost the notification with that surah's name.
-          try { sendBroadcast(new Intent(ACT_TRACK_ENDED).setPackage(getPackageName())); } catch (Exception ignored) {}
-          shutdownService();
-        }
+        if (liveStream) { handleStreamFailure(); return; }
+        // The queue advances here so the next ayah or surah starts with the screen off and no page running.
+        if (queueIndex + 1 < queue.size()) { playQueueItem(queueIndex + 1); return; }
+        // Nothing left: tell the page, then take the notification down with the service.
+        try { sendBroadcast(new Intent(ACT_TRACK_ENDED).setPackage(getPackageName())); } catch (Exception ignored) {}
+        shutdownService();
       });
       trace("mp_start");
       player.prepareAsync();
@@ -429,6 +478,40 @@ public class RafeeqAudioService extends Service {
     handler.postDelayed(() -> startUrl(curUrl), liveStream ? 2000L * Math.min(Math.max(retryCount, 1), 5) : 2000L);
   }
 
+  private void readQueue(Intent intent) {
+    queue = new ArrayList<>();
+    queueIndex = 0;
+    try {
+      java.io.Serializable raw = intent.getSerializableExtra("queue");
+      if (raw instanceof ArrayList) {
+        for (Object entry : (ArrayList<?>) raw) if (entry instanceof QueueItem) queue.add((QueueItem) entry);
+      }
+    } catch (Exception ignored) {}
+  }
+
+  private void playQueueItem(int index) {
+    if (index < 0 || index >= queue.size()) return;
+    queueIndex = index;
+    QueueItem item = queue.get(index);
+    curUrl = item.url;
+    if (!item.title.isEmpty()) curTitle = item.title;
+    alternatives = new ArrayList<>(item.alts);
+    retryCount = 0;
+    pausedByFocusLoss = false;
+    preparing = true;
+    updateSessionState();
+    showNotification();
+    startUrl(curUrl);
+  }
+
+  private void skipTo(int delta) {
+    if (liveStream || queue.isEmpty()) return;
+    int next = queueIndex + delta;
+    if (next < 0) next = 0;
+    if (next >= queue.size()) return;
+    playQueueItem(next);
+  }
+
   private void pausePlayback() {
     handler.removeCallbacksAndMessages(null);
     // A paused live stream keeps a dead socket and comes back stalled, so live radio is released and restarted fresh on resume.
@@ -492,7 +575,12 @@ public class RafeeqAudioService extends Service {
 
   private void publishPlayback(String state) {
     try {
-      sendBroadcast(new Intent(ACT_PLAYBACK_STATE).setPackage(getPackageName()).putExtra("state", state).putExtra("title", curTitle));
+      // The page mirrors this: the title it shows, the ayah it highlights and which queue entry is playing.
+      sendBroadcast(new Intent(ACT_PLAYBACK_STATE).setPackage(getPackageName())
+        .putExtra("state", state)
+        .putExtra("title", curTitle)
+        .putExtra("url", curUrl)
+        .putExtra("index", queue.isEmpty() ? -1 : queueIndex));
     } catch (Exception ignored) {}
   }
 
@@ -514,11 +602,12 @@ public class RafeeqAudioService extends Service {
       .putString(MediaMetadata.METADATA_KEY_TITLE, curTitle)
       .putString(MediaMetadata.METADATA_KEY_ARTIST, curArtist)
       .build());
-    // A recitation is a single track, so the only control that means anything is stop; pausing it from
-    // the shade used to look like a pause and behave like a stop. Live radio keeps play/pause.
+    // A recitation now really pauses and resumes (the player is kept) and moves through its queue, so the
+    // lock screen offers the same four controls as the app: previous, play/pause, next, stop.
     long actions = liveStream
       ? (PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_PLAY_PAUSE | PlaybackState.ACTION_STOP)
-      : PlaybackState.ACTION_STOP;
+      : (PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_PLAY_PAUSE
+        | PlaybackState.ACTION_SKIP_TO_NEXT | PlaybackState.ACTION_SKIP_TO_PREVIOUS | PlaybackState.ACTION_STOP);
     int state = isPlaying ? PlaybackState.STATE_PLAYING : preparing ? PlaybackState.STATE_BUFFERING : PlaybackState.STATE_PAUSED;
     mediaSession.setPlaybackState(new PlaybackState.Builder().setActions(actions).setState(state, PlaybackState.PLAYBACK_POSITION_UNKNOWN, isPlaying ? 1.0f : 0.0f).build());
   }
@@ -530,6 +619,10 @@ public class RafeeqAudioService extends Service {
     PendingIntent pausePi = PendingIntent.getService(this, 1, pauseIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     Intent stopIntent = new Intent(this, RafeeqAudioService.class).setAction(ACT_STOP);
     PendingIntent stopPi = PendingIntent.getService(this, 2, stopIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    Intent nextIntent = new Intent(this, RafeeqAudioService.class).setAction(ACT_NEXT);
+    PendingIntent nextPi = PendingIntent.getService(this, 3, nextIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    Intent prevIntent = new Intent(this, RafeeqAudioService.class).setAction(ACT_PREV);
+    PendingIntent prevPi = PendingIntent.getService(this, 4, prevIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
 
     Notification.Builder b = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
@@ -549,15 +642,26 @@ public class RafeeqAudioService extends Service {
       .setOnlyAlertOnce(true)
       .setColor(0xFF0F766E)
       .setVisibility(Notification.VISIBILITY_PUBLIC);
-    // One button whose meaning is true in this state: a recitation gets stop, live radio keeps pause/play.
+    // The same controls the lock screen offers, so the shade never gives less than the app: a recitation gets
+    // previous / play-pause / next plus a stop that ends it, live radio keeps pause-play and stop. There is one
+    // notification, owned by this service, and every state change updates it in place.
+    boolean running = isPlaying || preparing;
     if (liveStream) {
-      b.addAction(new Notification.Action.Builder(isPlaying || preparing ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play, isPlaying || preparing ? "إيقاف مؤقت" : "تشغيل", pausePi).build());
+      b.addAction(new Notification.Action.Builder(running ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play, running ? "إيقاف مؤقت" : "تشغيل", pausePi).build());
+      b.addAction(new Notification.Action.Builder(android.R.drawable.ic_menu_close_clear_cancel, "إيقاف", stopPi).build());
     } else {
+      b.addAction(new Notification.Action.Builder(android.R.drawable.ic_media_previous, "السابق", prevPi).build());
+      b.addAction(new Notification.Action.Builder(running ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play, running ? "إيقاف مؤقت" : "تشغيل", pausePi).build());
+      b.addAction(new Notification.Action.Builder(android.R.drawable.ic_media_next, "التالي", nextPi).build());
       b.addAction(new Notification.Action.Builder(android.R.drawable.ic_menu_close_clear_cancel, "إيقاف", stopPi).build());
     }
+    // Dismissing a paused notification stops the sound too, so no notification is ever left behind an idle service.
+    b.setDeleteIntent(stopPi);
     if (art != null) b.setLargeIcon(art);
     if (mediaSession != null) {
-      b.setStyle(new Notification.MediaStyle().setMediaSession(mediaSession.getSessionToken()).setShowActionsInCompactView(0));
+      try { mediaSession.setSessionActivity(openPi); } catch (Exception ignored) {}
+      b.setStyle(new Notification.MediaStyle().setMediaSession(mediaSession.getSessionToken())
+        .setShowActionsInCompactView(liveStream ? new int[]{0, 1} : new int[]{0, 1, 2}));
     }
     Notification n = b.build();
     try {
@@ -583,8 +687,8 @@ public class RafeeqAudioService extends Service {
 
   @Override
   public void onTaskRemoved(Intent rootIntent) {
-    // A recitation must not outlive the app. The live radio is a stream and keeps playing.
-    if (!liveStream) shutdownService();
+    // Swiping the app out of recents must not silence what is playing: from here the notification is the control,
+    // and the service stops when it is told to (or when the queue runs out).
     super.onTaskRemoved(rootIntent);
   }
 
