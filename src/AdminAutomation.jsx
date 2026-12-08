@@ -172,7 +172,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
         </p>
         {lastReport.jobId==='source_health'&&Array.isArray(lastReport.results)&&<div className="mt-3 space-y-2 text-xs">{lastReport.results.map(row=><div key={row.id} className="rounded-lg border p-3"><a href={row.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">{row.label}</a><p>{({reachable:'صفحة عامة قابلة للوصول، لم نتحقق من بياناتها',challenge:'صفحة منع أو تحدي، المحتوى غير متحقق',redirect_review:'تحويل لموقع مختلف، يحتاج مراجعة',unverified_content:'استجابة قصيرة، المحتوى غير متحقق',unavailable:'القراءة غير متاحة، مش دليل أن الموقع متعطل'})[row.status]||'غير متحقق'}</p><bdi className="block break-all">{dmy(row.checkedAt)}</bdi></div>)}</div>}
         {Array.isArray(lastReport.candidates)&&lastReport.jobId==='community_moderation'&&<div className="mt-3 space-y-2 text-xs"><p>مرشحات للمراجعة فقط، افتح قسم المجتمع وافحص الهوية والمحتوى قبل أي قرار. السجلات بدون تاريخ الترتيب مش ضمن العينة.</p>{lastReport.candidates.map(row=><div key={row.postId} className="rounded-lg border border-line p-2 dark:border-night-line"><bdi className="block break-all">{row.postId}</bdi><p>{row.reasons.map(reason=>({duplicate_text_sample:'نص متكرر داخل العينة',member_safety_report:'بلاغ عضو: إساءة أو بيانات شخصية',member_report:'بلاغ عضو'}[reason]||reason)).join(' · ')}</p><p>{row.reportIds.length} بلاغ ضمن العينة</p></div>)}</div>}
-        {lastReport.jobId==='school_sync'&&Array.isArray(lastReport.candidates)&&<div className="mt-3 space-y-2 text-xs"><p>تاريخ نسخة المصدر المسجل: <bdi dir="ltr" className="block break-all">{lastReport.sourceSnapshotAt||'غير متاح'}</bdi>، مش تاريخ تحقق جديد.</p><p>اختلافات للمراجعة فقط، مش اختيار تلقائي للقيمة الصحيحة.</p>{lastReport.candidates.map(row=><div key={row.schoolId} className="rounded-lg border p-2"><bdi className="block break-all">{row.schoolId}</bdi><p>{row.fields.map(field=>({name:'الاسم',type:'النوع',gov:'المحافظة',area:'المنطقة',address:'العنوان',phone:'الهاتف',url:'الموقع',fees:'نص المصروفات'}[field]||field)).join(' · ')}</p></div>)}<p>مطابقات الهوية: {lastReport.summary.matched} · بدون هوية مقابلة: {lastReport.summary.unmatched} · هويات مصدر مكررة: {lastReport.summary.ambiguousCount}</p></div>}
+        {lastReport.jobId==='school_sync'&&Array.isArray(lastReport.candidates)&&<div className="mt-3 space-y-2 text-xs"><p>تاريخ نسخة المصدر المسجل: <bdi dir="ltr" className="block break-all">{lastReport.sourceSnapshotAt||'غير متاح'}</bdi>، مش تاريخ تحقق جديد.</p><p>اختلافات للمراجعة فقط، مش اختيار تلقائي للقيمة الصحيحة.</p>{lastReport.candidates.map(row=><div key={row.schoolId} className="rounded-lg border p-2"><bdi className="block break-all">{row.schoolId}</bdi><p>{row.fields.map(field=>({name:'الاسم',type:'النوع',gov:'المحافظة',area:'المنطقة',address:'العنوان',phone:'الهاتف',url:'الموقع',fees:'نص المصروفات'}[field]||field)).join(' · ')}</p></div>)}<p>{['matched','unmatched','ambiguousCount'].every(key=>Number.isFinite(lastReport.summary?.[key]))?`مطابقات الهوية: ${lastReport.summary.matched} · بدون هوية مقابلة: ${lastReport.summary.unmatched} · هويات مصدر مكررة: ${lastReport.summary.ambiguousCount}`:'أعداد المطابقة مش مسجّلة في التقرير.'}</p></div>}
       </section>}
 
       {/* Manual job controls */}
@@ -190,6 +190,8 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
           const enabled = st.enabled !== false
           const isRunning = busyJob === job.id
           const denied=job.id==='community_moderation'&&!canReviewCommunity||job.id==='school_sync'&&!canReviewSchools
+          // The day a run happened, not just the clock time: a run from three days ago must not read as this evening's.
+          const lastRun=formatRunDate(st.lastRunAt)
           return (
             <div key={job.id} className="rounded-2xl border border-line bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2 flex flex-col justify-between gap-3">
               <div className="space-y-1.5">
@@ -211,9 +213,9 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
                 <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-slate-500 dark:text-slate-400">
                   <span className="rounded-lg bg-paper px-2 py-0.5 font-mono dark:bg-night">تشغيل يدوي من هنا</span>
                   <span className="rounded-lg bg-paper px-2 py-0.5 dark:bg-night">مفيش إعادة تلقائية من الشاشة</span>
-                  {st.lastRunAt && (
+                  {lastRun && (
                     <span className="rounded-lg bg-mint-wash/60 px-2 py-0.5 font-bold text-brand dark:bg-brand/15 dark:text-mint">
-                      آخر تشغيل: {new Date(st.lastRunAt).toLocaleTimeString('ar-EG-u-nu-latn')} ({st.lastDurationMs ?? '—'}ms · {st.lastProcessed ?? '—'} سجل)
+                      {`آخر تشغيل: ${lastRun} · ${Number.isFinite(st.lastDurationMs) ? `${st.lastDurationMs}ms` : 'المدة مش مسجّلة'} · ${Number.isFinite(st.lastProcessed) ? `${st.lastProcessed} سجل` : 'عدد السجلات مش مسجّل'}`}
                     </span>
                   )}
                 </div>
@@ -275,7 +277,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
               <div className="flex items-center gap-2">
                 <span className="font-semibold">{({success:'اكتمل',warning:'تحذير',unavailable:'غير متاح',not_implemented:'غير منفّذ',local_fallback:'فحص محلي'})[r.status]||'حالة غير معروفة'}</span>
                 <span className="font-bold text-nile dark:text-mint">{r.jobId}</span>
-                <span className="text-slate-500">عولج {r.processedCount ?? '—'} سجل في {r.durationMs ?? '—'}ms</span>
+                <span className="text-slate-500">{`${Number.isFinite(r.processedCount) ? `عولج ${r.processedCount} سجل` : 'عدد السجلات مش مسجّل'} · ${Number.isFinite(r.durationMs) ? `${r.durationMs}ms` : 'المدة مش مسجّلة'}`}</span>
               </div>
               <span className="text-xs text-slate-400" dir="ltr">{formatRunDate(r.executedAt)}</span>
             </div>
