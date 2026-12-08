@@ -14,7 +14,7 @@ export default function UserDirectory({onOpen}){
   const value=needle.trim();if(!value||value.includes('/')||value.length>254){setError('اكتب هوية أو بريد أو اسم مستخدم صحيح.');return}
   let found=[]
   if(mode==='uid'){const snapshots=await Promise.all(['users','communityProfiles'].map(name=>getDocFromServer(doc(db,name,value))));if(snapshots.some(s=>s.exists()))found=[{...snapshots[0].data(),...snapshots[1].data(),uid:value}]}
-  else{const name=mode==='username'?'communityProfiles':'users',field=mode==='username'?'username':'email',snapshot=await getDocsFromServer(query(collection(db,name),where(field,'==',value),orderBy(documentId()),limit(USER_DIRECTORY_PAGE+1)));found=userDirectoryPage(snapshot.docs).rows;if(snapshot.size>USER_DIRECTORY_PAGE){setError('فيه أكثر من 100 نتيجة مطابقة. استخدم UID للحساب المحدد.');return}}
+  else{const name=mode==='username'?'communityProfiles':'users',field=mode==='username'?'username':'email',snapshot=await getDocsFromServer(query(collection(db,name),where(field,'==',value),orderBy(documentId()),limit(USER_DIRECTORY_PAGE+1)));found=userDirectoryPage(snapshot.docs).rows;if(snapshot.size>USER_DIRECTORY_PAGE){setError('فيه أكثر من 25 نتيجة مطابقة. استخدم UID للحساب المحدد.');return}}
   setRows(found);setCursor(null);setMore(false);setStatus('lookup')
  })
  const open=uid=>run(async()=>{const [u,cp]=await Promise.all(['users','communityProfiles'].map(name=>getDocFromServer(doc(db,name,uid))));if(!u.exists()&&!cp.exists()){setError('مفيش ملف تطبيق بالهوية دي في القراءة الحالية. ده لا ينفي وجود حساب دخول منفصل. لم يتم إنشاء أي سجل.');return false}onOpen(uid,{u:{...u.data(),uid},cp:cp.exists()?cp.data():undefined});return true})
