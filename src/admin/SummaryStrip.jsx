@@ -22,6 +22,10 @@ function Cell({ label, value, why, foot }) {
 
 // The server counts these on open, it does not read a saved copy. When it cannot count, it answers with the stored
 // summary and says so, and this strip labels that honestly instead of presenting it as current.
+// The build that first stamped its environment on every event row, read from the release record (version 2.10.55,
+// commit 8d321b1b, dated 2026-12-06; the stamp itself landed in c8c05e55). Rows written before it carry no env, so the
+// production figures count from this build - and the screen says the date instead of implying the count is all-time.
+export const ENV_STAMPED_FROM = { version: '2.10.55', date: '06/12/2026' }
 export default function SummaryStrip({ summary, state, onRetry }) {
   if (!summary) {
     return (
@@ -81,7 +85,7 @@ export default function SummaryStrip({ summary, state, onRetry }) {
           : <p className="rf-num text-xl font-bold">{fmt(shownOpens)}</p>}
         <p className="text-xs leading-5 text-slate-600 dark:text-slate-400">أول مرة يفتح فيها المتصفح التطبيق. مش تثبيت من المتجر، ومش عدّاد نشاط.</p>
         {opens ? null : prodOpens
-          ? <p className="text-xs leading-5 text-slate-600 dark:text-slate-400">العدّ من أول نسخة بتسجّل بيئتها، وبيئة الإنتاج بس. اللي اتسجّل قبلها مش داخل.</p>
+          ? <p className="text-xs leading-5 text-slate-600 dark:text-slate-400">العدّ من أول نسخة بتسجّل بيئتها (2.10.55، 06/12/2026)، وبيئة الإنتاج بس. اللي اتسجّل قبلها مش داخل.</p>
           : <p role="status" className="text-xs leading-5 text-amber-700 dark:text-amber-300">الرقم ده مش محدّث: بيشمل تسجيلات من نسخ تجريبية. العدّ الصح بيتحسب من أول نسخة جديدة.</p>}
       </div>
       <p className="mt-3 text-xs leading-5 text-slate-600 dark:text-slate-400">{windowLine(s)}</p>

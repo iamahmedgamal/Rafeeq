@@ -17,7 +17,7 @@ import {dynamicDuration} from './utils/feeDuration'
 import {normalizeOptions,channelBadge,docText,docCondition,overlayVariants,overlayServices} from './utils/serviceTemplate'
 import CatalogEvidence from './components/ui/CatalogEvidence'
 import TariffRow from './components/TariffRow'
-import {feeStateOf} from './utils/feeState'
+import {feeStateOf,feeSourceHref} from './utils/feeState'
 import { profileAssets, visibleProfileAsset } from './utils/profileAssets'
 import { cosmeticTargets, SEASONAL_BADGES } from './utils/cosmetics'
 import { loadLocalFamilySchedule,syncProExpiryNotices } from './utils/familyReminders'
@@ -297,7 +297,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
                   {(()=>{const states=tariff.map(o=>feeStateOf(o))
                     const shared=states[0]&&states.every(s=>s&&s.badge===states[0].badge&&s.line===states[0].line)?states[0]:null
                     return <>
-                      {shared&&<p data-testid="tariff-shared-source" className="rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-600 dark:bg-night dark:text-slate-300"><span className="me-1.5 rounded-md bg-slate-100 px-1.5 font-bold dark:bg-night-line">{shared.badge}</span>{shared.line}</p>}
+                      {shared&&(()=>{const href=feeSourceHref(tariff[0]);return <p data-testid="tariff-shared-source" className="rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-600 dark:bg-night dark:text-slate-300"><span className="me-1.5 rounded-md bg-slate-100 px-1.5 font-bold dark:bg-night-line">{shared.badge}</span>{shared.line}{href&&<>{' '}<a data-testid="tariff-shared-source-link" href={href} target="_blank" rel="noreferrer" className="font-bold underline">صفحة المصدر</a></>}</p>})()}
                       <ul className="divide-y divide-slate-100 rounded-xl bg-paper px-3 dark:divide-night-line dark:bg-night">{tariff.map(o=><TariffRow key={o.idx} row={o} showState={!shared}/>)}</ul>
                     </>})()}
                   <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">الرسوم النهائية بتختلف حسب حالتك، فاسأل المكتب قبل ما تدفع.{where&&(' · المكان: '+where)}</p>
