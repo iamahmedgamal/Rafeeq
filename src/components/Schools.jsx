@@ -225,7 +225,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
       <div className="rf-tabs-bare">
         <style>{'.rf-tabs-bare>[role="group"]{border:0;background:transparent}'}</style>
         <SectionSwitch label={trEn('أقسام المدارس', lang)} value={sub} onChange={setSub}
-          options={ [['wizard',trEn('خطوات التقديم', lang)],['portals',trEn('بوابات التقديم', lang)],['dir',egyptState === 'ready' ? `دليل المدارس (${allSchools.length})` : 'دليل المدارس']] } />
+          options={ [['wizard',trEn('خطوات التقديم', lang)],['portals',trEn('بوابات التقديم', lang)],['dir',egyptState === 'ready' ? `دليل المدارس (${list.length})` : 'دليل المدارس']] } />
       </div>
 
       {sub === 'wizard' && (

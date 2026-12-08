@@ -57,7 +57,7 @@ export default function VitalsLog({ member, adult, ageMonths = null, vitals, set
           <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400"><span>{t.label}</span><Icon size={15} aria-hidden="true"/></div>
           <div className="mt-1 flex items-baseline gap-1"><span className="text-2xl font-extrabold tabular-nums text-nile dark:text-white">{last ? formatReading(last) : '--'}</span><span className="text-xs text-slate-500">{t.unit}</span></div>
           <Spark values={seriesOf(readingsFor(vitals, member.id, t.id))} color={tone.line}/>
-          {v?.label ? <span className={'mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-bold ' + tone.chip}>{v.label}</span> : <span className="mt-1 inline-block text-xs text-slate-400">{last ? '' : 'مفيش قراءات'}</span>}
+          {v?.label && <span className={'mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-bold ' + tone.chip}>{v.label}</span>}
         </button>
       })}
     </div>

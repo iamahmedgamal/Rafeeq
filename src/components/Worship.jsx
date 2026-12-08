@@ -1418,7 +1418,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   if (value) { ls.set('rafeeq_prayer_country', value); ls.set('rafeeq_prayer_city_mode', 'country'); setCity('') }
                   else { ls.set('rafeeq_prayer_country', ''); ls.set('rafeeq_prayer_city_mode', 'auto') }
                 }} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
-                  <option value="">{usingFallbackLocation(prayers, country, city) ? 'حسب موقعي (مش متاح)' : 'حسب موقعي'}</option>
+                  <option value="">حسب موقعي</option>
                   <option value="EG">مصر (محافظات ومدن)</option>
                   {PRAYER_COUNTRIES.filter(c => c.code !== 'EG').map(c => (
                     <option key={c.code} value={c.code}>{c.name}</option>
