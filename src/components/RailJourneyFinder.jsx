@@ -2,6 +2,7 @@ import {useEffect, useMemo, useRef, useState} from 'react'
 import {ArrowLeftRight} from 'lucide-react'
 import DateInput from './ui/DateInput'
 import {trEn} from '../utils/i18nContent'
+import {isoToDmy} from '../utils/dateFormat'
 import {railKey, searchRailJourneys} from '../utils/railJourneySearch'
 
 // Finds a recorded train by station pair or by number in the saved catalogue and books nothing: the button goes
@@ -114,6 +115,7 @@ export default function RailJourneyFinder({lang = 'ar'}) {
         <label className="space-y-1 text-sm font-bold">{trEn('رقم القطار', lang)}<input className={field} type="search" inputMode="numeric" value={draft.number} onChange={event => update('number', event.target.value)} placeholder={trEn('مثال 2025', lang)} /></label>
         <label className="space-y-1 text-sm font-bold">{trEn('يوم السفر (اختياري)', lang)}<DateInput className={field} value={draft.date} onChange={event => update('date', event.target.value)} aria-label={trEn('يوم السفر', lang)} /></label>
       </div>
+      <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{trEn('التاريخ ده للحجز بس: النتايج من الدليل المحفوظ ومش بتتفلتر بالتاريخ، وكل نتيجة بتقول متقراة ليوم كام.', lang)}</p>
       {pastDate && <p role="alert" className="text-sm">{trEn('اختار النهارده أو يوم بعده.', lang)}</p>}
       <button className="min-h-11 w-full rounded-xl bg-brand px-3 text-sm font-bold text-white disabled:opacity-50" disabled={pastDate || !(railKey(draft.number) || (draft.from && draft.to)) || Boolean(draft.from && draft.from === draft.to)}>{trEn('اعرض القطارات', lang)}</button>
     </form>}
@@ -138,6 +140,8 @@ export default function RailJourneyFinder({lang = 'ar'}) {
           <h4 className="font-extrabold">{trEn('قطار', lang)} <bdi>{journey.trainNumber}</bdi>{journey.trainTypeAr && ` · ${journey.trainTypeAr}`}</h4>
           <p>{journey.originAr || journey.origin} ← {journey.destinationAr || journey.destination}</p>
           {journey.segmentOnly && <p className="text-xs text-slate-600 dark:text-slate-300">{trEn('القطار بيعدّي على المحطتين في المسار المسجّل. اتأكد من الميعاد والسعر في الحجز الرسمي.', lang)}</p>}
+          {/* The times were read for the catalogue's own day, not for the day typed in the field. */}
+          {journey.priceTravelDate && <p className="text-xs text-slate-600 dark:text-slate-300">{trEn('المواعيد من قراءة يوم', lang)} <bdi>{isoToDmy(journey.priceTravelDate)}</bdi>{journey.priceTravelDate < today ? ` — ${trEn('اليوم ده عدّى، فدي مواعيد مسجلة مش مواعيد النهارده', lang)}` : ''}</p>}
           {journey.departAr && journey.arriveAr && <p>{trEn('قيام', lang)} <bdi>{journey.departAr}</bdi> · {trEn('وصول', lang)} <bdi>{journey.arriveAr}</bdi></p>}
           <details open={numberOnly || undefined} className="rounded-xl border border-line px-3 py-2 dark:border-night-line">
             <summary className="cursor-pointer font-bold">{trEn('محطات المسار المسجّل', lang)} ({stops.length})</summary>

@@ -16,7 +16,8 @@ test('the finder says where its results come from, that times move, and where th
 test('the finder prints no price of its own', () => {
   assert.equal(src.includes('عينة سعر يوم'), false)
   assert.equal(src.includes('startFrom'), false)
-  assert.equal(src.includes('priceTravelDate'), false)
+  // priceTravelDate is not a fare: it now names the day the times were read for. What must not return is a
+  // price printed from it, which the two assertions above and below hold.
   assert.equal(src.includes('ج.م'), false)
 })
 
