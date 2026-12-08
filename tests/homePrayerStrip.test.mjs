@@ -59,15 +59,20 @@ test('the two runs are isolated and the currency label cannot separate from its 
   assert.ok(/\.rf-prayer-strip-rate\s*\{[^}]*border-inline-start:\s*1px solid rgb\(255 255 255 \/ \.18\)/.test(css), 'the two ends are separated by a hairline')
 })
 
-test('the dollar rate is on the strip, on the same line as the place, and is its own tap target', () => {
+test('the dollar rate is its own thin white row under the prayer card, not on its green', () => {
+  // 9 Dec, the 00:09 video: «عايز الجيزة بالدولار دي تبقى بره... تبقى مش لونهم اخضر زيه... كارت بس رفيع».
+  // The rate left the card's footer. The place and its temperature stay on the strip; the currency is a bare
+  // row under the card, the same shape as «مشوار قادم», and it is still its own tap target.
   assert.ok(home.includes('data-testid="home-prayer-strip"'))
-  assert.ok(home.indexOf('data-testid="home-trip-row"') > home.indexOf('data-testid="home-prayer-strip"'), 'the trip row comes after the card')
-  const strip = home.slice(home.indexOf('data-testid="home-prayer-strip"'), home.indexOf('data-testid="home-trip-row"'))
-  assert.ok(strip.includes('home-rate-row'), 'the rate renders inside the strip')
-  assert.ok(strip.includes('rf-prayer-strip-rate'), 'and on the strip it is the second stop, not a caption')
-  assert.ok(strip.indexOf('stripPlace') < strip.indexOf('home-rate-row'), 'the place comes first, the rate second, both on the strip')
-  assert.ok(/home-rate-row[\s\S]{0,200}openPortal\('abroad',\{section:'currency'\}\)/.test(home), 'and it opens العملات')
-  assert.equal(/data-testid="home-rate-row"[^>]*rf-trip-row/.test(home), false, 'the rate is no longer a bare row under the card')
+  const stripStart = home.indexOf('data-testid="home-prayer-strip"')
+  const cardEnd = home.indexOf('</section>}', stripStart)
+  const strip = home.slice(stripStart, cardEnd)
+  assert.ok(strip.includes('stripPlace'), 'the place stays on the strip')
+  assert.equal(strip.includes('home-rate-row'), false, 'the rate is no longer drawn on the strip')
+  assert.equal(strip.includes('rf-prayer-strip-rate'), false, 'and the strip rate style is gone with it')
+  assert.ok(home.indexOf('data-testid="home-rate-row"') > cardEnd, 'the rate row renders after the card')
+  assert.ok(/home-rate-row[\s\S]{0,240}rf-trip-row/.test(home), 'the rate row is a bare row, not a card surface')
+  assert.ok(/home-rate-row[\s\S]{0,240}openPortal\('abroad',\{section:'currency'\}\)/.test(home), 'and it opens العملات')
   assert.equal(home.includes('home-fx-original'), false, 'the dollar pill is gone')
   assert.equal(home.includes('الدولار يساوي'), false, 'the pill wording is gone')
   assert.equal(home.includes('غائم'), false, 'the weather condition left the home')
@@ -76,7 +81,7 @@ test('the dollar rate is on the strip, on the same line as the place, and is its
 
 test('a known rate never creates an empty prayer card when worship is off', () => {
   assert.ok(/\{worshipActive&&<section aria-label="النهارده"/.test(home), 'the prayer card is gated on the worship section')
-  assert.ok(home.includes("{!worshipActive&&homeRate&&<button type=\"button\" data-testid=\"home-rate-row\""), 'without worship, the rate uses a standalone row')
+  assert.ok(home.includes("{homeRate&&<button type=\"button\" data-testid=\"home-rate-row\""), 'the rate row renders with or without the prayer card')
   assert.ok(home.includes("className={'rf-trip-row rf-tap '+TAP}"), 'the rate-only row has no prayer-card surface or countdown area')
   assert.equal(/\{\(worshipActive\|\|homeRate\)&&<section aria-label="النهارده"/.test(home), false, 'a rate alone never renders the prayer card')
 })

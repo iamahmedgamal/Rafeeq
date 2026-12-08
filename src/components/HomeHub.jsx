@@ -100,9 +100,6 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   // decision, not a missing line.
   const [userOrder,setUserOrder]=useState(()=>{const v=ls.getJson('rfq_home_order',null);return Array.isArray(v)?v.filter(x=>typeof x==='string'):null})
   const [editOrder,setEditOrder]=useState(false)
-  // Six cells on the home grid, the last control being a full-width «كل الأقسام» row: the three occasional
-  // sections wait behind it instead of taking cells of their own.
-  const [allSections,setAllSections]=useState(false)
   const saveOrder=next=>{setUserOrder(next);if(next)ls.setJson('rfq_home_order',next);else{try{localStorage.removeItem('rfq_home_order')}catch{}}}
   const baseItems=(live?.cards?.length?applyLiveCards(orderedCards,live,lang):['expenses','products','community','bills','cards','services','transit','worship','family','vault','schools','goals','emergency','abroad'].map(id=>orderedCards.find(c=>c.id===id))).filter(c=>c&&!(disabledTabs||[]).includes(c.id))
   const userOrderedCards=userOrder?[...userOrder.map(id=>baseItems.find(c=>c.id===id)).filter(Boolean),...baseItems.filter(c=>!userOrder.includes(c.id))]:baseItems
@@ -307,13 +304,11 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
           </button>}
           {(showStrip||homeRate)&&<div data-testid="home-prayer-strip" className="rf-prayer-strip">
           {stripPlace&&<span className="rf-prayer-strip-end"><MapPin size={12} className="shrink-0" aria-hidden="true"/><span>{weather?.temp!=null?`${stripPlace} ${LRI}${weather.temp}°${PDI}`:stripPlace}</span></span>}
-          {homeRate&&<button type="button" data-testid="home-rate-row" onClick={()=>openPortal('abroad',{section:'currency'})} className={'rf-prayer-strip-end rf-prayer-strip-rate rf-tap '+TAP}>
-            <span className="rf-strip-rate-label">دولار</span>
-            <span className="rf-num">= {LRI}{homeRate}{PDI} ج.م</span>
-          </button>}
         </div>}
       </section>}
-      {!worshipActive&&homeRate&&<button type="button" data-testid="home-rate-row" onClick={()=>openPortal('abroad',{section:'currency'})} className={'rf-trip-row rf-tap '+TAP}>
+      {/* 9 Dec, from the video: the currency sat on the prayer card's green. It is its own thin white row
+          below the card now - the same weight as «مشوار قادم», not the prayer card's colour. */}
+      {homeRate&&<button type="button" data-testid="home-rate-row" onClick={()=>openPortal('abroad',{section:'currency'})} className={'rf-trip-row rf-tap '+TAP}>
         <span className="shrink-0 text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-card-ink)'}}>دولار</span>
         <span className="min-w-0 truncate text-[12.5px] font-normal leading-4 rf-num" style={{color:'var(--rf-card-2nd-ink)'}}>= {LRI}{homeRate}{PDI} ج.م</span>
         <Chev size={16} className="ms-auto shrink-0" style={{color:'var(--rf-card-2nd-ink)'}} aria-hidden="true"/>
@@ -375,10 +370,6 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                   <Chev size={16} className="shrink-0 text-brand dark:text-mint"/>
                 </button>}
               </div>
-              {(()=>{const tiles=homeTilesWithDayCard(rest,day,{showFamily});const HOME_SIX=['services','transit','worship','vault','emergency'];const capped=tiles.filter(c=>HOME_SIX.includes(c.id)||(day&&c.id===day.id));const shown=(allSections||capped.length<3)?tiles:capped;const more=!allSections&&shown.length<tiles.length;return (shown.length>0||more)&&<div className="flex flex-col gap-2.5"><div data-testid="home-small-tiles" className="grid grid-cols-3 gap-2.5">{shown.map(c=>{const Icon=c.I;return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} className="rf-service-card rf-tap flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-[18px] border border-line bg-white px-1.5 py-2.5 text-center dark:border-night-line dark:bg-night-2">
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><Icon size={20}/></span>
-                <span className="text-[12px] font-bold leading-tight text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
-              </button>})}</div>{more&&<button type="button" data-testid="home-all-sections" onClick={()=>setAllSections(true)} className={'rf-tap '+TAP+' flex w-full items-center gap-2 rounded-[18px] border border-line bg-white px-3.5 py-2.5 text-start dark:border-night-line dark:bg-night-2'}><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-mint/70 text-[16px] font-bold text-nile dark:bg-brand/30 dark:text-mint">⋯</span><span className="min-w-0 flex-1 text-[13px] font-bold text-nile dark:text-white">كل الأقسام</span><Chev size={16} className="shrink-0 text-brand dark:text-mint"/></button>}</div>})()}
               {ask&&<div data-testid="home-more-cards" className="grid grid-cols-1 gap-3">
                 {ask&&<div data-testid="home-ask-card" className={'flex min-h-[104px] flex-col justify-between bg-mint-wash dark:bg-brand/15 '+shell}>
                   <button type="button" onClick={()=>openPortal('community')} className={'rf-tap '+TAP+' block w-full text-start'}>
@@ -386,6 +377,10 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                     <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{ask.liveDescription||cardDesc(ask)}</span>
                   </button>
                 </div>}
+              {(()=>{const tiles=homeTilesWithDayCard(rest,day,{showFamily});return tiles.length>0&&<div data-testid="home-small-tiles" className="grid grid-cols-3 gap-2.5">{tiles.map(c=>{const Icon=c.I;return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} className="rf-service-card rf-tap flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-[18px] border border-line bg-white px-1.5 py-2.5 text-center dark:border-night-line dark:bg-night-2">
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><Icon size={20}/></span>
+                <span className="text-[12px] font-bold leading-tight text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
+              </button>})}</div>})()}
               </div>}
               {showFamily&&<section aria-label="بيتك">
                 {/* 8 Dec, from the critique: «بيتك» was a heading, a row of member chips and up to four lines of

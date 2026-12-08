@@ -29,15 +29,18 @@ test('«بدّل منتجك» carries an icon like the cards around it', () => {
   assert.ok(card.includes('grid h-8 w-8 shrink-0 place-items-center rounded-lg'), 'in the same badge shape the tiles use')
 })
 
-test('«بطاقة اليوم» sits with سفر وفلوس as a tile, and «اسأل مجرب» under the tiles', () => {
+test('«بطاقة اليوم» sits with سفر وفلوس as a tile, and «اسأل مجرب» sits above the tiles', () => {
   const lead = hub.indexOf('data-testid="home-lead-cards"')
   const tiles = hub.indexOf('data-testid="home-small-tiles"')
   const more = hub.indexOf('data-testid="home-more-cards"')
-  assert.ok(lead > 0 && tiles > lead && more > tiles, 'the two cards render after the tile grid, not above it')
+  // 9 Dec, the 00:09 video: «هات لي كده اسأل مجرب ده فين... انا مش عارف ليه رزعته تحت خالص». The ask card sat under
+  // a grid nine tiles tall, off the screen. It renders between the lead row and the grid now; the requirement
+  // changed, not the test's rigour.
+  assert.ok(lead > 0 && more > lead && tiles > more, 'the ask card sits between the lead row and the tile grid')
   const leadBlock = hub.slice(lead, tiles)
   assert.ok(leadBlock.includes('home-expenses-row'), 'the lead row keeps the expenses card')
   assert.ok(leadBlock.includes('home-products-card'), 'and the product card')
-  assert.equal(leadBlock.includes('home-ask-card'), false, 'اسأل مجرب is not above the fold any more')
+  assert.ok(leadBlock.includes('home-ask-card'), 'اسأل مجرب now sits with the lead row, above the tile grid')
   assert.equal(leadBlock.includes('bg-amber-50'), false, 'and neither is بطاقة اليوم')
   // This test was written for the wide amber card that sat under the tiles. Ahmed asked for that card to lose
   // the colour and stop being the loudest thing on the screen, so it is now a tile in the row that ends with
@@ -45,10 +48,9 @@ test('«بطاقة اليوم» sits with سفر وفلوس as a tile, and «ا�
   // still below the lead row, still next to سفر وفلوس, still reachable, and the amber is gone from the file.
   assert.equal(hub.includes('bg-amber-50'), false, 'the amber day card is drawn nowhere in the home screen')
   assert.ok(hub.includes('homeTilesWithDayCard(rest,day'), 'the day card is placed in the tile row by the rule')
-  const moreBlock = hub.slice(more, hub.indexOf('aria-label="بيتك"'))
-  assert.ok(moreBlock.includes('home-ask-card'), 'اسأل مجرب keeps its card below the tiles')
+  const moreBlock = hub.slice(more, tiles)
+  assert.ok(moreBlock.includes('home-ask-card'), 'اسأل مجرب keeps its own card')
   assert.equal(moreBlock.includes('بطاقة اليوم'), false, 'the day card is no longer a wide card below the tiles')
-  assert.ok(more > hub.indexOf('abroad'), 'the tile grid that ends with سفر وفلوس comes before them')
 })
 
 test('a fee line shows its amount, and «منقول من تقرير» is not printed on it', () => {
