@@ -4,9 +4,10 @@ import DateInput from './ui/DateInput'
 import {trEn} from '../utils/i18nContent'
 import {railKey, searchRailJourneys} from '../utils/railJourneySearch'
 
-// Finds a recorded train by station pair or by number. It reads the same sample the prices screen reads and
-// books nothing: the button goes to the official ENR portal, and a price is printed only for the day the sample
-// recorded. The station list comes from the sample's own rows, so a station nobody recorded cannot be offered.
+// Finds a recorded train by station pair or by number in the saved catalogue and books nothing: the button goes
+// to the official ENR portal. It prints no fare. The one price on this tab comes from the dated read below, so a
+// train number cannot show two different prices on one screen. The station list comes from the sample's own rows,
+// so a station nobody recorded cannot be offered.
 const chunks = import.meta.glob('../data/transportPrices/train/*.json')
 const BOOKING_URL = 'https://obs.enr.gov.eg/o-city/obs/enr/railway/en/booktickets'
 const CAIRO_DAY = new Intl.DateTimeFormat('en-CA', {timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit'})
@@ -51,7 +52,7 @@ export default function RailJourneyFinder({lang = 'ar'}) {
   const [search, setSearch] = useState(null)
   const [type, setType] = useState('')
   const [fareClass, setFareClass] = useState('')
-  const [sort, setSort] = useState('time')
+
   const [limit, setLimit] = useState(12)
   const run = useRef(0)
   const alive = useRef(true)
@@ -68,7 +69,7 @@ export default function RailJourneyFinder({lang = 'ar'}) {
     return [...names.values()].sort((a, b) => a.localeCompare(b, 'ar'))
   }, [index])
   const matches = useMemo(() => search ? searchRailJourneys(rows, search) : [], [rows, search])
-  const results = useMemo(() => search ? searchRailJourneys(rows, {...search, type, fareClass, sort}) : [], [rows, search, type, fareClass, sort])
+  const results = useMemo(() => search ? searchRailJourneys(rows, {...search, type, fareClass, sort: 'time'}) : [], [rows, search, type, fareClass])
   const types = [...new Set(matches.map(journey => journey.trainTypeAr).filter(Boolean))]
   const classes = [...new Set(matches.flatMap(journey => journey.fares.map(fare => fare.serviceClassAr)).filter(Boolean))]
   const numberOnly = Boolean(search?.number && !search.from && !search.to)
@@ -79,7 +80,7 @@ export default function RailJourneyFinder({lang = 'ar'}) {
     event.preventDefault()
     if (pastDate) return
     const mine = ++run.current
-    setType(''); setFareClass(''); setSort('time'); setLimit(12)
+    setType(''); setFareClass(''); setLimit(12)
     setSearch({...draft, number: railKey(draft.number)})
     setRows([]); setPending(true)
     const origins = index?.trains?.origins || []
@@ -123,23 +124,21 @@ export default function RailJourneyFinder({lang = 'ar'}) {
         <p className="my-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{trEn('استخدم نفس الاختيارات على بوابة السكة الحديد.', lang)}</p>
         <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-bold text-brand underline dark:text-mint">{trEn('شوف المقاعد في الحجز الرسمي', lang)}</a>
       </div>}
-      <p role="status" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{trEn('النتائج من الدليل المحفوظ. المواعيد والأسعار ممكن تتغير.', lang)}</p>
+      <p role="status" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{trEn('النتائج من الدليل المحفوظ والمواعيد ممكن تتغير. السعر في كروت القراءة المسجلة تحت، ومفيش سعر تاني على الشاشة.', lang)}</p>
       {pending && <p role="status" className="text-xs text-slate-500 dark:text-slate-400">{trEn('بندور كمان في بقية العينة…', lang)}</p>}
       {matches.length > 0 && <div className="grid grid-cols-2 gap-2">
         <select className={field} aria-label={trEn('نوع القطار', lang)} value={type} onChange={event => { setType(event.target.value); setLimit(12) }}><option value="">{trEn('كل الأنواع', lang)}</option>{types.map(value => <option key={value}>{value}</option>)}</select>
         <select className={field} aria-label={trEn('الدرجة', lang)} value={fareClass} onChange={event => { setFareClass(event.target.value); setLimit(12) }}><option value="">{trEn('كل الدرجات', lang)}</option>{classes.map(value => <option key={value}>{value}</option>)}</select>
-        {!numberOnly && <select className={field} aria-label={trEn('ترتيب النتائج', lang)} value={sort} onChange={event => { setSort(event.target.value); setLimit(12) }}><option value="time">{trEn('الأبكر أولًا', lang)}</option><option value="price">{trEn('الأقل سعرًا في العينة', lang)}</option></select>}
+
       </div>}
       {!results.length && !pending && <p className="text-sm">{trEn('مفيش نتائج مطابقة في الدليل المحفوظ للبحث ده. امسح البحث أو رجّع الفلاتر على «الكل» وهتشوف كل اللي في الدليل.', lang)}</p>}
       {results.slice(0, limit).map(journey => {
         const stops = journey.stopsAr?.length > 1 ? journey.stopsAr : [journey.originAr || journey.origin, journey.destinationAr || journey.destination]
-        const showFares = journey.fares.length > 0 && !numberOnly && (!search.date || search.date === journey.priceTravelDate)
         return <article key={journey.key} className="space-y-2 border-t border-line pt-3 text-sm dark:border-night-line">
           <h4 className="font-extrabold">{trEn('قطار', lang)} <bdi>{journey.trainNumber}</bdi>{journey.trainTypeAr && ` · ${journey.trainTypeAr}`}</h4>
           <p>{journey.originAr || journey.origin} ← {journey.destinationAr || journey.destination}</p>
           {journey.segmentOnly && <p className="text-xs text-slate-600 dark:text-slate-300">{trEn('القطار بيعدّي على المحطتين في المسار المسجّل. اتأكد من الميعاد والسعر في الحجز الرسمي.', lang)}</p>}
           {journey.departAr && journey.arriveAr && <p>{trEn('قيام', lang)} <bdi>{journey.departAr}</bdi> · {trEn('وصول', lang)} <bdi>{journey.arriveAr}</bdi></p>}
-          {showFares && <p className="text-xs leading-6">{trEn('عينة سعر يوم', lang)} <bdi>{journey.priceTravelDate}</bdi> · {journey.fares.filter(fare => Number.isFinite(fare.startFrom)).map(fare => <span key={fare.id} className="me-2 inline-block">{fare.serviceClassAr} <bdi>{fare.startFrom}</bdi> {trEn('ج.م', lang)}</span>)}</p>}
           <details open={numberOnly || undefined} className="rounded-xl border border-line px-3 py-2 dark:border-night-line">
             <summary className="cursor-pointer font-bold">{trEn('محطات المسار المسجّل', lang)} ({stops.length})</summary>
             <ol className="mt-2 list-decimal space-y-1 ps-6">{stops.map((name, index) => <li key={index}>{name}</li>)}</ol>

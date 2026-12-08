@@ -6,13 +6,18 @@ const src = readFileSync(new URL('../src/components/RailJourneyFinder.jsx', impo
 
 // The finder answers from a saved sample. Each of these lines is the reason a result cannot be mistaken for a
 // live seat, a current price, or a complete station list, so they are asserted rather than left to review.
-test('the finder says where its results come from and that times and prices move', () => {
-  assert.ok(src.includes('النتائج من الدليل المحفوظ. المواعيد والأسعار ممكن تتغير.'))
+test('the finder says where its results come from, that times move, and where the one price is', () => {
+  assert.ok(src.includes('النتائج من الدليل المحفوظ والمواعيد ممكن تتغير. السعر في كروت القراءة المسجلة تحت، ومفيش سعر تاني على الشاشة.'))
 })
 
-test('a price is printed only for the day the sample recorded it', () => {
-  assert.ok(src.includes('!search.date || search.date === journey.priceTravelDate'))
-  assert.ok(src.includes('عينة سعر يوم'))
+// This assertion used to require a per-result sample fare. That was the second price on the screen: the same
+// train number printed one price here and another in the dated read below it. The fare is gone, so the test now
+// holds the absence that keeps a single price source.
+test('the finder prints no price of its own', () => {
+  assert.equal(src.includes('عينة سعر يوم'), false)
+  assert.equal(src.includes('startFrom'), false)
+  assert.equal(src.includes('priceTravelDate'), false)
+  assert.equal(src.includes('ج.م'), false)
 })
 
 test('the station list says it holds the recorded stations only', () => {
