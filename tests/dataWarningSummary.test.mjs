@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { summarizeDataWarnings, dataWarningSentence } from '../src/admin/dataWarningSummary.js'
 import { runAllDataValidations } from '../src/utils/dataValidation.js'
+import { HOURS_UNPUBLISHED } from '../src/utils/placeHours.js'
 import { PLACES_BY_SERVICE, PUBLIC_HOSPITALS_AND_STATIONS } from '../src/data/places.js'
 import { SCHOOLS, SCHOOL_PORTALS } from '../src/data/schools.js'
 import { BUILTIN, EMERGENCY } from '../src/data/services.js'
@@ -38,7 +39,7 @@ test('a documented omission is counted as one, and the sentence says it is not a
   assert.equal(dataWarningSentence(summarizeDataWarnings({})), '')
 })
 
-test('the real catalogue: the row count the card used to print and the distinct number behind it', () => {
+test('the real catalogue: the absence is recorded in the row, so the card stops calling it a defect', () => {
   const result = runAllDataValidations({
     placesByService: PLACES_BY_SERVICE, publicStations: PUBLIC_HOSPITALS_AND_STATIONS,
     schools: SCHOOLS, portals: SCHOOL_PORTALS,
@@ -46,13 +47,18 @@ test('the real catalogue: the row count the card used to print and the distinct 
     transit: { METRO_STATIONS, BRT_ROUTE, LRT_AND_MONORAIL, TRAINS, TRAIN_STATIONS, TRANSIT_SOURCES }
   })
   const summary = summarizeDataWarnings(result)
-  // 722 rows, 553 distinct: 478 places with no published hours + 75 schools with coordinates marked unavailable.
-  // 169 ports sit in both driving and driving-renew, which is the whole gap between the two numbers.
-  assert.equal(summary.rows, 722)
-  assert.equal(summary.distinct, 553)
-  assert.equal(summary.repeatedRows, 169)
-  const hours = summary.groups.find(group => group.key === 'hours')
-  const schools = summary.groups.find(group => group.key === 'schoolCoordinates')
-  assert.deepEqual([hours.distinct, schools.distinct], [478, 75])
+  // The 478 places whose hours were never published, and the 75 schools whose coordinates are recorded as
+  // unavailable, now say so in their own rows: the validator has nothing left to warn about, and the card no longer
+  // tells the user his data is broken. The rows still print the state; it is recorded, not hidden.
+  assert.equal(summary.rows, 0)
+  assert.equal(summary.distinct, 0)
   assert.equal(result.places.errors.length + result.schools.errors.length + result.services.errors.length + result.transit.errors.length, 0)
+  const seen = new Map()
+  for (const list of Object.values(PLACES_BY_SERVICE)) for (const p of list) if (!seen.has(p.id)) seen.set(p.id, p)
+  // No row is left blank: every place either carries a published timetable or says in its own field that none is
+  // published. 490 distinct places record the absence, 689 rows because the driving services share their units.
+  assert.equal([...seen.values()].filter(p => !String(p.hours || '').trim()).length, 0)
+  assert.equal([...seen.values()].filter(p => p.hours === HOURS_UNPUBLISHED).length, 490)
+  assert.equal(Object.values(PLACES_BY_SERVICE).flat().filter(p => p.hours === HOURS_UNPUBLISHED).length, 689)
+  assert.equal(SCHOOLS.filter(s => s.coordinatesUnavailable === true).length, 75)
 })

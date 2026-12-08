@@ -24,7 +24,7 @@ test('field evidence does not silently verify school coordinates or all contact 
 
 test('explicit absent coordinates are a warning, not a request to invent a pin',async()=>{
  const {validateSchoolsDataset}=await import('../src/utils/dataValidation.js');
- const safe=validateSchoolsDataset([{name:'Official text-only entry',coordinatesUnavailable:true}],[]);assert(safe.ok);assert.equal(safe.warnings.length,1);
+ const safe=validateSchoolsDataset([{name:'Official text-only entry',coordinatesUnavailable:true}],[]);assert(safe.ok);assert.equal(safe.warnings.length,0);
  assert(!validateSchoolsDataset([{name:'Accidentally missing pin'}],[]).ok);
  assert(!validateSchoolsDataset([{name:'Invalid provided pin',coordinatesUnavailable:true,lat:0,lng:0}],[]).ok);
 });

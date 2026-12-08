@@ -1,3 +1,4 @@
+import {HOURS_UNPUBLISHED} from './placeHours.js'
 function to24h(h,meridiem){
   const n=Number(h)
   if(Number.isNaN(n))return null
@@ -8,7 +9,9 @@ function to24h(h,meridiem){
 
 export function getPlaceStatus(hours='',now=new Date()){
   const h=String(hours||'')
-  if(!h)return{isOpen:null,isEvening:false,label:'راجع المواعيد'}
+  // A row that records «غير معلنة في مصدر رسمي» knows no hours either: without this guard the Friday rule below
+  // would read the sentence as a published timetable and answer «مغلق (الجمعة)» for an office nobody published.
+  if(!h||h===HOURS_UNPUBLISHED)return{isOpen:null,isEvening:false,label:'راجع المواعيد'}
   if(h.includes('24 ساعة'))return{isOpen:true,isEvening:true,label:'مفتوح 24 ساعة'}
 
   const isEvening=/(5\s*م|6\s*م|7\s*م|8\s*م|9\s*م|10\s*م|مسائي)/.test(h)

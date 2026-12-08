@@ -85,7 +85,8 @@ export function validateSchoolsDataset(schools = [], portals = []) {
 
     const noCoordinates = (s?.lat == null || s.lat === '') && (s?.lng == null || s.lng === '')
     if (noCoordinates && s?.coordinatesUnavailable === true) {
-      warnings.push(`School coordinates explicitly unavailable: "${s?.name}"`)
+      // A school whose coordinates are recorded as unavailable is a documented omission, not a data defect: the
+      // dataset already says so, and a warning here only repeated the row back to the health card.
     } else if (!isValidEgyptCoord(s?.lat, s?.lng)) {
       errors.push(`Invalid Egypt coordinates for school "${s?.name}": (${s?.lat}, ${s?.lng})`)
     }
