@@ -344,6 +344,7 @@ const EN_UI = {
   'مدرسة': 'school',
   'المصادر': 'Sources',
   'خطوط الناس': "People's lines",
+  'أتوبيسات السفر': 'Intercity buses',
   'تاريخ الاطلاع:': 'Date checked:',
   // Visa guide 2
   'مصدر تعديل': 'Edit source',

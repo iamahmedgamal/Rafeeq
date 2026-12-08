@@ -314,7 +314,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     <RefStatus compact lang={lang} names={['transitData','intercityData']} onRefreshed={out=>{if(out[0]?.ok)setRemoteTransit(out[0].docs||[]);if(out[1]?.ok)setRemoteIntercity(out[1].docs||[])}}/>
     <SectionSwitch label={trEn('نوع المواصلة',lang)} value={sub} wrap
       onChange={key=>{haptic(8);setSub(key);if(key==='lrt')setLrtNet('lrt');if(key==='monorail')setLrtNet('monorail_east')}}
-      options={ [['metro',trEn('المترو',lang),Navigation],['trains',trEn('القطارات',lang),Search],['intercity',trEn('سوبر جيت',lang),Bus],['community',trEn('خطوط الناس',lang),MapPin],['buses',trEn('النقل العام',lang),Bus],['brt',trEn('الأتوبيس الترددي',lang),Bus],['lrt',trEn('قطار العاصمة والمونوريل',lang),Train]] } />
+      options={ [['metro',trEn('المترو',lang),Navigation],['trains',trEn('القطارات',lang),Search],['intercity',trEn('أتوبيسات السفر',lang),Bus],['community',trEn('خطوط الناس',lang),MapPin],['buses',trEn('النقل العام',lang),Bus],['brt',trEn('الأتوبيس الترددي',lang),Bus],['lrt',trEn('قطار العاصمة والمونوريل',lang),Train]] } />
     <div className="space-y-2 px-1">
       <div data-testid="transit-mini-actions" className="flex flex-wrap items-center gap-1.5">
         <button onClick={locateAnyTransit} aria-label="الأقرب ليا من كل المواصلات" disabled={nearAllBusy} className={"inline-flex min-h-11 min-w-0 flex-1 basis-[calc(50%-0.375rem)] whitespace-nowrap min-[380px]:basis-0 items-center justify-center gap-1 rounded-full px-2 text-xs font-bold disabled:opacity-60 "+(nearAll?.hits?"bg-brand text-white":"border border-line bg-transparent text-nile dark:border-night-line dark:text-slate-200")}><Compass size={15}/>{nearAllBusy?'بنحدد...':'الأقرب ليا'}</button>
@@ -805,8 +805,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h3 className="font-bold text-sm text-nile dark:text-mint">أتوبيسات السفر بين المحافظات (سوبر جيت)</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">اختر من وإلى أو ابحث بالشركة</p>
+              <h3 className="font-bold text-sm text-nile dark:text-mint">أتوبيسات السفر بين المحافظات</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">كل شركات الأتوبيس بين المحافظات — اختر من وإلى أو ابحث بالشركة</p>
             </div>
             <span className="rounded-full bg-brand/10 px-2.5 py-1 text-xs font-bold text-brand-ink">{arabicCount(filtered.length,LINE_COUNT)}</span>
           </div>
