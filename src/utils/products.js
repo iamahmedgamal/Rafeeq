@@ -181,6 +181,11 @@ export function currentProductClassification(row, criteria) {
     (PRODUCT_CLASSIFICATIONS.includes(row.classification)?row.classification:'unknown') : 'unknown'
 }
 
+// The number a person can match to the pack. A GTIN-14 carries a packaging indicator in front, so a
+// 14-digit code that starts with 0 is the 13-digit EAN on the label; printing the padding makes the
+// number on screen disagree with the number in their hand.
+export const displayBarcode = code => String(code || '').replace(/^0(?=\d{13}$)/, '')
+
 export function gs1CountryHint(gtin) {
   const code = productBarcode(gtin)
   if (!code) return null

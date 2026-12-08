@@ -6,6 +6,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { nextScanHold, SCAN_STEADY_READS } from '../src/utils/scanHold.js'
 import { reportBarcodeMiss, readSentMisses } from '../src/utils/barcodeMiss.js'
+import { displayBarcode, gs1CountryHint } from '../src/utils/products.js'
+import * as products from '../src/utils/products.js'
 
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8')
 const store = () => { const m = new Map(); return { getItem: k => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)) } }
@@ -43,7 +45,7 @@ test('the scan screen holds the digits it read and looks nothing up until the pe
   assert.match(dir, /\{scanHold&&<div/)
   assert.match(dir, /onClick=\{\(\)=>acceptScan\(scanHold\.code\)\}/)
   assert.match(dir, /setScanHold\(current=>nextScanHold\(current,code\)\)/)
-  assert.match(dir, /const acceptScan=code=>\{[\s\S]{0,200}setSearch\(String\(code\)\)/)
+  assert.match(dir, /const acceptScan=code=>\{[\s\S]{0,200}setSearch\(displayBarcode\(code\)\)/)
   // the camera path no longer pushes the code into the search on its own
   assert.doesNotMatch(dir, /const finish=\(message,code=''\)=>/)
   assert.doesNotMatch(dir, /code=>finish\(code\?'':tx\('products-code-unknown'\),code\)/)
@@ -82,4 +84,40 @@ test('an anonymous session is asked to sign in instead of being told the barcode
   assert.equal(await reportBarcodeMiss('6221007007050', { storage, getUser: async () => ({ isAnonymous: true }) }), 'signin')
   assert.equal(await reportBarcodeMiss('6221007007050', { storage, getUser: async () => null }), 'signin')
   assert.deepEqual(readSentMisses(storage), [])
+})
+
+test('the number on screen is the number on the pack, not the padded GTIN-14', () => {
+  assert.equal(displayBarcode('04015400439110'), '4015400439110')
+  assert.equal(displayBarcode('06221031325007'), '6221031325007')
+  assert.equal(displayBarcode('6221031325007'), '6221031325007')
+  assert.equal(displayBarcode('4015400439110'), '4015400439110')
+  assert.equal(displayBarcode('0401540043911'), '0401540043911')
+  assert.equal(displayBarcode(''), '')
+  assert.equal(displayBarcode(null), '')
+  const dir = read('src/components/ProductsDirectory.jsx')
+  assert.match(dir, /\{displayBarcode\(scanHold\.code\)\}/)
+  assert.match(dir, /brandHit\?brandHit\.brand:displayBarcode\(exact\)/)
+  assert.match(dir, /<bdi>\{displayBarcode\(exact\)\}<\/bdi>/)
+  assert.match(dir, /const barcodeDigits=displayBarcode\(row\.gtin\)/)
+})
+
+test('the country line reads the company prefix and only shows when there is no record', () => {
+  assert.equal(gs1CountryHint('04015400439110').en, 'Germany')
+  assert.equal(gs1CountryHint('04015400439110').ar, 'ألمانيا')
+  assert.equal(gs1CountryHint('4015400439110').code, '40')
+  assert.equal(gs1CountryHint('6221031325007').code, '622')
+  assert.equal(gs1CountryHint(''), null)
+  assert.equal(gs1CountryHint('123'), null)
+  const dir = read('src/components/ProductsDirectory.jsx')
+  assert.match(dir, /const gs1Hint = useMemo\(\(\) => exact \? gs1CountryHint\(exact\) : null, \[exact\]\)/)
+  assert.match(dir, /\{exact&&!brandHit&&gs1Hint&&<p[^>]*>\{en\?'Barcode registered in '\+gs1Hint\.en:'الباركود ده مسجّل في '\+gs1Hint\.ar\}<\/p>\}/)
+  // a record that already says something keeps the card's own line, and the hint never states a verdict
+  for (const hint of ['ألمانيا','فرنسا','هولندا','المملكة المتحدة','سويسرا']) assert.doesNotMatch(hint, /مقاطعة|حلال|حرام/)
+})
+
+test('the pack number is only what is shown: lookups and the report still take the GTIN-14', () => {
+  const { codeFromScan } = products
+  assert.equal(codeFromScan(displayBarcode('04015400439110')), '04015400439110')
+  assert.equal(codeFromScan(displayBarcode('6221031325007')), '06221031325007')
+  assert.equal(displayBarcode(codeFromScan('04015400439110')), '4015400439110')
 })

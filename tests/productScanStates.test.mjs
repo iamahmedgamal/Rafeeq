@@ -12,8 +12,9 @@ test('the scan card prints the barcode line and the state, and drops the alterna
   assert.match(dir, /\{!scanView&&classification!=='unknown'&&!!alternativesFor\(row\)\.items\.length&&/)
 })
 
+// exact is always the padded GTIN-14 (codeFromScan pads to 14), so the line prints displayBarcode(exact).
 test('a brand-level record prints its own barcode line above the brand caveat', () => {
-  assert.match(dir, /\{exact&&brandHit&&<p className="text-xs font-medium[^>]*>\{tr\('باركود ','Barcode '\)\}<bdi>\{exact\}<\/bdi><\/p>\}/)
+  assert.match(dir, /\{exact&&brandHit&&<p className="text-xs font-medium[^>]*>\{tr\('باركود ','Barcode '\)\}<bdi>\{displayBarcode\(exact\)\}<\/bdi><\/p>\}/)
   assert.match(dir, /\{exact&&brandHit&&<p[^>]*>\{tr\('ده سجل على مستوى العلامة، مش منتج بعينه\.'/)
 })
 

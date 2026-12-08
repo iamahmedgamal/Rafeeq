@@ -7,7 +7,7 @@ import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit
 import { Camera, ChevronDown, CupSoda, ExternalLink, Info, Package, PackageSearch, Search, SprayCan, Sparkles, UtensilsCrossed, Wheat } from 'lucide-react'
 import { auth, db } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
-import { alternativesFor, codeFromScan, currentProductClassification, gs1CountryHint, isValidProductImage, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productBrowseKeys, productCriteria, productSearchKeys, productSearchText } from '../utils/products'
+import { alternativesFor, codeFromScan, currentProductClassification, displayBarcode, gs1CountryHint, isValidProductImage, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productBrowseKeys, productCriteria, productSearchKeys, productSearchText } from '../utils/products'
 import { EGYPT_PRODUCTS_SEED } from '../data/productsSeed'
 import { mergeProductSources } from '../utils/productMerge'
 import { reportBarcodeMiss, validMissCode } from '../utils/barcodeMiss'
@@ -182,6 +182,9 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
   const brandRows = getBrandReferenceRows()
   const brandHit = useMemo(() => exact && !match ? brandForBarcode(exact, brandRows) : null, [exact, match, brandRows])
   const brandHitVerdict = brandHit ? brandCardPresentation(brandHit) : null
+  // Where the barcode is registered, from the GS1 prefix. It is a fact about the number, not a verdict:
+  // the same number can be on a product made anywhere.
+  const gs1Hint = useMemo(() => exact ? gs1CountryHint(exact) : null, [exact])
   const watching = useMemo(() => Boolean(exact) && readWatched().includes(exact), [exact, watchState])
   const term = productSearchText(search)
   const browsing=!term&&!exact
@@ -376,7 +379,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
   }
   const acceptScan=code=>{
     if(!code)return
-    setScanHold(null);setScanMessage('');setCamera(false);setSearch(String(code))
+    setScanHold(null);setScanMessage('');setCamera(false);setSearch(displayBarcode(code))
   }
   // The report goes by itself on the result screen; this only repeats a send that did not land.
   const reportUnknown=async()=>{
@@ -479,7 +482,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
     </div>
     {scanHold&&<div className="space-y-2 rounded-2xl border-2 border-brand/30 bg-white p-3 dark:border-mint/30 dark:bg-night-2">
       <p className="text-xs font-bold text-slate-600 dark:text-slate-300">{tr(tx('products-scan-hold-title'),'We read this barcode')}</p>
-      <p dir="ltr" className="select-all text-center text-2xl font-extrabold tracking-[0.15em] text-nile dark:text-white">{scanHold.code}</p>
+      <p dir="ltr" className="select-all text-center text-2xl font-extrabold tracking-[0.15em] text-nile dark:text-white">{displayBarcode(scanHold.code)}</p>
       <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{scanHold.reads>1?tr(tx('products-scan-hold-twice'),'It came back twice in a row. Check it is the number on the product.'):tr(tx('products-scan-hold-once'),'It was read once. Continue if it is right, or scan again.')}</p>
       <div className="grid grid-cols-2 gap-2">
         <button type="button" className={btnMain} onClick={()=>acceptScan(scanHold.code)}>{tr(tx('products-scan-accept'),'Show the product')}</button>
@@ -504,13 +507,14 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
     </div>}
     {empty&&<section className="space-y-2 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2" role="status">
       <PackageSearch size={24} className="text-brand dark:text-mint" aria-hidden="true"/>
-      <h2 dir="auto" className="text-base font-bold text-nile dark:text-white">{exact?(brandHit?brandHit.brand:exact):narrowed?tr(tx('products-no-match'),'No matching products'):tr(tx('products-none-published'),'No products published yet')}</h2>
-      {exact&&brandHit&&<p className="text-xs font-medium text-slate-500 dark:text-slate-400">{tr('باركود ','Barcode ')}<bdi>{exact}</bdi></p>}
+      <h2 dir="auto" className="text-base font-bold text-nile dark:text-white">{exact?(brandHit?brandHit.brand:displayBarcode(exact)):narrowed?tr(tx('products-no-match'),'No matching products'):tr(tx('products-none-published'),'No products published yet')}</h2>
+      {exact&&brandHit&&<p className="text-xs font-medium text-slate-500 dark:text-slate-400">{tr('باركود ','Barcode ')}<bdi>{displayBarcode(exact)}</bdi></p>}
       {exact&&<span className={'inline-block rounded-full px-2.5 py-0.5 text-xs font-bold '+(brandHit?BRAND_STATUS_TONES[brandHitVerdict.tone]:label.unknown[2])}>{brandHit?(en?brandHitVerdict.en:brandHitVerdict.ar):(en?label.unknown[1]:label.unknown[0])}</span>}
       {exact&&brandHit&&<p className="text-xs font-semibold text-slate-600 dark:text-slate-300">{tr(tx('products-not-added'),'This product is not added yet')}</p>}
       {exact&&brandHit&&<p className="text-xs font-semibold text-slate-600 dark:text-slate-300">{tr('ده سجل على مستوى العلامة، مش منتج بعينه.','This is a brand-level record, not one specific product.')}</p>}
       {exact&&brandHit&&isValidHttpsUrl(brandHit.source)&&<div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs"><a className={link} href={brandHit.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr('المصدر','Source')}</a></div>}
       {exact&&!brandHit&&<p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{tr('ده مش معناه إنه مش مقاطعة.','This does not mean it is not boycotted.')}</p>}
+      {exact&&!brandHit&&gs1Hint&&<p className="text-xs font-semibold leading-5 text-slate-600 dark:text-slate-300">{en?'Barcode registered in '+gs1Hint.en:'الباركود ده مسجّل في '+gs1Hint.ar}</p>}
       {!exact&&<p className="text-sm leading-6 text-slate-600 dark:text-slate-300">{narrowed?tr('جرّب اسم تاني أو امسح الفلاتر.','Try another name or clear the filters.'):tr('تقدر تبعت اسم منتج ورابط مصدره لرادار، ويتضاف للدليل بعد المراجعة والنشر.','Send a product name and its source to Radar for review and publication.')}</p>}
       {!exact&&narrowed&&<button type="button" className={btnSoft} onClick={()=>{setFilters({});setSearch('')}}>{tr(tx('products-clear-search'),'Clear search and filters')}</button>}
       {exact&&<div className="space-y-2">
@@ -567,7 +571,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       const productLogoSrc=/^\/product-logos\/[A-Za-z0-9._-]+\.(?:webp|png|jpe?g)$/i.test(String(row.logo||'').trim())?String(row.logo).trim():''
       const imageSrc=isValidProductImage(row.imageUrl)?row.imageUrl.trim():productLogoSrc
       const brandLevel=Boolean(row.brand)&&(brandDuplicatesName||String(row.name||'').trim()===String(row.brand||'').trim())
-      const barcodeDigits=String(row.gtin||'').replace(/^0(?=\d{13}$)/,'')
+      const barcodeDigits=displayBarcode(row.gtin)
       const nameKey=displayName.toLowerCase()
       const repeatedName=!exact&&!!barcodeDigits&&visible.some(item=>item.id!==row.id&&((en?item.nameEn:item.name)||item.name||item.nameEn||'').trim().toLowerCase()===nameKey&&canonicalBrandKey(item.brand||'')===canonicalBrandKey(row.brand||''))
       const variants=brandLevel&&exact?seedProductsList.filter(item=>item.id!==row.id&&canonicalBrandKey(item.brand||'')===canonicalBrandKey(row.brand||'')).slice(0,6):[]
