@@ -1,5 +1,5 @@
 import {useState,useMemo,useEffect} from 'react'
-import {routePriceLabel} from '../utils/routePrice'
+import {orderPriceRows, routePriceLabel} from '../utils/routePrice'
 import IndependenceBanner from './IndependenceBanner'
 import {priceDatesFor,priceSets,readRange,snapshotKey} from '../utils/transportPriceDates'
 
@@ -52,6 +52,8 @@ export default function TransportPrices({kind}){
   const [rows,setRows]=useState(null)
   const [rowsErr,setRowsErr]=useState(false)
   const [limit,setLimit]=useState(PAGE)
+  // 'time' is the order the list always had; the two price orders are what item 46 asked for.
+  const [order,setOrder]=useState('time')
   const load=e=>{if(!e.target.open||index||err)return;import('../data/transportPrices.index.json').then(m=>setIndex(m.default||m)).catch(()=>setErr(true))}
   // Each kind is dated by its own set. The scalar date pair in the index is the bus values only
   // and must never be used for trains; priceDatesFor is the only place that decides.
@@ -82,11 +84,15 @@ export default function TransportPrices({kind}){
     loadChunk(snapshotKey(index,mode,dates.travelDate),mode,entry.file).then(r=>{if(alive)setRows(r)}).catch(()=>{if(alive)setRowsErr(true)})
     return()=>{alive=false}
   },[mode,entry,dates])
+  // The list's own order first - departure for trains, cheapest for buses - and the price orders on top of it.
+  // A price order never drops a row: one without a readable price goes last, because a missing price is not a
+  // cheap one, and hiding it would be the app deciding for the person.
   const shown=useMemo(()=>{
     if(!rows||!to)return []
     const r=rows.filter(x=>String(x.destinationAr||x.destination||'').trim()===to)
-    return mode==='train'?r.sort((a,b)=>String(a.departAr||'').localeCompare(String(b.departAr||''))):r.sort((a,b)=>a.startFrom-b.startFrom)
-  },[rows,to,mode])
+    const base=mode==='train'?r.sort((a,b)=>String(a.departAr||'').localeCompare(String(b.departAr||''))):r.sort((a,b)=>a.startFrom-b.startFrom)
+    return orderPriceRows(base,order)
+  },[rows,to,mode,order])
   const sel='min-h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-night-line dark:bg-night'
   return <details data-testid={'transport-prices-'+kind} onToggle={load} className="rounded-2xl border border-slate-200/80 bg-white p-3 text-xs dark:border-night-line dark:bg-night-2">
     <summary className="cursor-pointer font-extrabold text-nile dark:text-white">{kind==='train'?'أسعار قطارات':'أسعار أتوبيسات جو باص وسوبر جيت'}{dates&&dates.travelDate?` ليوم ${dmy(dates.travelDate)} (عينة)`:' (عينة)'}</summary>
@@ -106,6 +112,14 @@ export default function TransportPrices({kind}){
         <select aria-label="من" value={from} onChange={e=>{setFrom(e.target.value);setTo('');setLimit(PAGE)}} className={sel}><option value="">من</option>{origins.map(x=><option key={x.origin} value={x.origin}>{x.origin}</option>)}</select>
         <select aria-label="إلى" value={to} onChange={e=>{setTo(e.target.value);setLimit(PAGE)}} className={sel} disabled={!from||!rows}><option value="">{from&&!rows?'جاري تحميل الوجهات…':'إلى'}</option>{tos.map(x=><option key={x} value={x}>{x}</option>)}</select>
       </div>
+      {shown.length>1&&<label className="flex items-center gap-2">
+        <span className="font-bold text-nile dark:text-white">الترتيب</span>
+        <select aria-label="ترتيب الأسعار" value={order} onChange={e=>{setOrder(e.target.value);setLimit(PAGE)}} className={sel}>
+          <option value="time">حسب الميعاد</option>
+          <option value="cheap">الأرخص الأول</option>
+          <option value="dear">الأغلى الأول</option>
+        </select>
+      </label>}
       {entry&&rowsErr&&<p role="alert" className="text-rose-700 dark:text-rose-300">أسعار الخط ده ما اتحمّلتش. جرّب تاني.</p>}
       {entry&&!rows&&!rowsErr&&<p role="status" className="text-slate-500">جاري تحميل أسعار الخط…</p>}
       {from&&to&&rows&&!shown.length&&<p className="text-slate-500">مفيش رحلات مقروءة للخط ده يوم العينة. ده مش معناه إن مفيش رحلات.</p>}

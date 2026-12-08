@@ -1,0 +1,62 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+
+const nav = readFileSync(new URL('../src/admin/AdminNavigation.jsx', import.meta.url), 'utf8')
+const overview = readFileSync(new URL('../src/admin/AdminOverview.jsx', import.meta.url), 'utf8')
+const users = readFileSync(new URL('../src/admin/AdminUsers.jsx', import.meta.url), 'utf8')
+
+// Access work taken from the export the reviewer read: the sidebar search becomes a real form, the overview puts the
+// card that asks for action first on a phone and beside the numbers from xl up, and a user's address is readable in
+// full instead of truncated. Everything already on main stays: the handoff to app-content search, the heading dedupe,
+// the queue card's permission gate and tickets shortcut, the once-per-session load and the user labels.
+
+test('the sidebar search is a form: Enter opens the single match, and a clear button empties it', () => {
+  assert.match(nav, /<form role="search" aria-label="بحث في أقسام لوحة التحكم"[^>]*onSubmit=\{event=>\{event\.preventDefault\(\);if\(needle&&matches\.length===1\)go\(matches\[0\]\[0\]\)\}\}/, 'Enter opens a single result and never a guess')
+  assert.match(nav, /enterKeyHint="go"/, 'the phone keyboard offers Go')
+  assert.match(nav, /aria-label="امسح البحث"/, 'the clear button is named')
+  assert.match(nav, /event\.currentTarget\.form\?\.querySelector\('input'\)\?\.focus\(\);setSearch\(''\)/, 'clearing returns focus to the field')
+  assert.match(nav, /نتيجة واحدة · Enter للفتح/, 'one result says Enter opens it')
+  assert.match(nav, /\$\{matches\.length\} نتائج/, 'more than one result shows the count')
+})
+
+test('the sidebar list scrolls itself, and its sections are separated', () => {
+  assert.match(nav, /className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain/, 'the list can shrink, so it scrolls instead of pushing the layout')
+  assert.match(nav, /mb-1 border-t border-white\/10 px-2\.5 pt-2 text-xs font-medium/, 'each section heading is separated by a hairline')
+})
+
+test('the handoff and the heading dedupe are still ours', () => {
+  assert.match(nav, /setPendingContentSearch\(search\);go\('appContent'\)/, 'a query that matches no section still hands over to app-content search')
+  assert.match(nav, /const selfNamed=whole\.length===1&&whole\[0\]\[1\]===gl/, 'a section named after its only screen still prints once')
+})
+
+test('on a phone the queue card comes before the numbers, two per row', () => {
+  assert.match(overview, /\{queueShown&&<div className="order-1 min-w-0 xl:order-2">/, 'the card is first in the flow on a phone, second from xl up')
+  assert.match(overview, /<div className="order-2 grid grid-cols-2 gap-3 xl:order-1">/, 'the numbers follow it on a phone, two per row, and take the wide column from xl up')
+  assert.match(overview, /xl:grid-cols-\[minmax\(0,3fr\)_minmax\(0,2fr\)\]/, 'from xl up the card sits beside the numbers, not below them')
+  assert.equal(/grid-cols-1 gap-3 sm:grid-cols-2/.test(overview), false, 'the numbers are not one per row on a phone')
+})
+
+test('the queue card keeps its permission gate and its tickets shortcut', () => {
+  assert.match(overview, /const queueShown = visibleQueue\.length > 0 \|\| canReadTickets/, 'a role without tickets and with nothing waiting sees no card')
+  assert.match(overview, /\{queueShown&&<div className="order-1 min-w-0 xl:order-2">/, 'the card renders only behind that gate')
+  assert.match(overview, /افتح قائمة المراجعة/, 'the quiet state still opens the review list')
+})
+
+test('the queue figure counts sections and says so', () => {
+  assert.match(overview, /const measuredQueues = queue\.map\(item => overviewQueueRowCount\(queueCounts, ticketCount, item\.tab\)\?\.value\)\.filter\(Number\.isFinite\)/, 'only rows that were read are measured')
+  assert.match(overview, /const queueNeeds = measuredQueues\.filter\(value => value > 0\)\.length/, 'the number is a count of sections with work')
+  assert.match(overview, /<Stat label="أقسام فيها شغل مستني" value=\{measuredQueues\.length \? fmtNum\(queueNeeds\) : '—'\}/, 'the label matches the number, and nothing measured reads as a dash')
+  assert.match(overview, /foot=\{measuredQueues\.length \? `اتراجع \$\{measuredQueues\.length\} من \$\{queue\.length\} أقسام`/, 'the foot says how many sections were measured')
+})
+
+test('the overview still reads once per session, and adds no read', () => {
+  assert.match(overview, /rfq_overview_autoload_v1/, 'the once-per-session load is still there')
+  assert.equal(/onSnapshot/.test(overview), false, 'no live listener was added')
+})
+
+test('a user address is readable in full in the card, and the labels are still ours', () => {
+  assert.match(users, /import \{ accountLabel, shownOr \} from '\.\/userRowLabel'/, 'the row labels stay')
+  assert.match(users, /className="block max-w-full break-all text-sm text-slate-500 dark:text-slate-400" dir=\{\/@\/\.test\(accountLabel\(r\)\.sub\) \? 'ltr' : 'auto'\}/, 'the address wraps instead of truncating, and only an address is forced LTR')
+  assert.match(users, /<p className="truncate font-semibold text-brand dark:text-mint">\{accountLabel\(r\)\.name\}<\/p>/, 'the name line is unchanged')
+})

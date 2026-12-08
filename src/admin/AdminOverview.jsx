@@ -227,7 +227,11 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const queueNote = queueAllPending ? sourceMessage(queueStateLabel(visibleQueue.map(item => overviewQueueRowCount(queueCounts, ticketCount, item.tab)).find(c => c?.state)?.state, familyStates.queues?.state)) : ''
   const openTickets = overviewTicketCount(queueCounts, ticketCount)
   const openTicketState = overviewTicketState(queueCounts, ticketCount)
-  const queueNeeds = (() => { const vals = queue.map(item => queueCounts[item.tab]?.value).filter(v => typeof v === 'number'); return vals.length ? vals.reduce((a, b) => a + b, 0) : null })()
+  // The card counts sections with work waiting, not the items inside them: a sum printed under a label about queues
+  // read as a queue count. Only rows that were actually read are measured, and the foot says how many were.
+  const measuredQueues = queue.map(item => overviewQueueRowCount(queueCounts, ticketCount, item.tab)?.value).filter(Number.isFinite)
+  const queueNeeds = measuredQueues.filter(value => value > 0).length
+  const queueShown = visibleQueue.length > 0 || canReadTickets
   const sources = d.sources || {}
   const status = key => sourceMessage(sources[key] || 'not_requested')
   const providerFoot = authStats ? `${authStats.truncated ? 'عينة محدودة من نظام الدخول' : 'من نظام الدخول'} · طرق مرتبطة، مش تاريخ التسجيل` : d.usersLoaded ? 'الطريقة المحفوظة في سجلات المسجلين من الإطلاق' : status('users')
@@ -241,23 +245,26 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         subtitle="ملخص الاستخدام والمحتاج مراجعة."
         actions={<Segmented value={range} onChange={setRange} options={[['launch', 'من الإطلاق'], ['7', '7 أيام'], ['30', '30 يوم'], ['90', '90 يوم']]} />}
       />
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {/* On a phone the card that asks for action comes before the numbers; from xl up the numbers take the wide
+          column and the card sits beside them, so nothing useful waits below the fold. */}
+      <div className={'mb-4 grid gap-4 '+(queueShown?'xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]':'')}>
+      <div className="order-2 grid grid-cols-2 gap-3 xl:order-1">
         <Stat label="نشطين آخر 30 يوم (مسجلين من الإطلاق)" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={d.usersLoaded?(usersCapped?'وصلنا لحد 1000 سجل، الرقم تقريبي':'عدّ من سجلات المسجلين من الإطلاق مباشرة، مش اتصال حي'):status('users')} />
         <Stat label="كل سجلات المستخدمين من الإطلاق" value={fmtNum(uc?.all)} icon={Users} foot={uc ? 'عدّ مباشر من الخادم للسجلات المسجّلة من تاريخ الإطلاق، نفس تعريف القايمة اللي تحت، مش حسابات دخول' : status('userCounts')} />
         <Stat label="نشطين آخر 30 يوم (كل السجلات)" value={fmtNum(uc?.active30)} icon={Activity} foot={uc ? 'عدّ مباشر من الخادم حسب آخر ظهور، مش اتصال حي' : status('userCounts')} />
-        <div className="col-span-2 lg:col-span-1"><Stat label="طوابير تحتاج إجراء" value={queueNeeds == null ? '—' : fmtNum(queueNeeds)} icon={LifeBuoy} tone={queueNeeds ? 'warn' : 'brand'} foot={queueNeeds == null ? sourceMessage(familyStates.queues?.state || 'not_requested') : 'مجموع الطوابير اللي ليها عدد محمّل. صفر معناه صفر فعلاً، والشرطة معناها لسه مش متقاس'} /></div>
+        <Stat label="أقسام فيها شغل مستني" value={measuredQueues.length ? fmtNum(queueNeeds) : '—'} icon={LifeBuoy} tone={queueNeeds ? 'warn' : 'brand'} foot={measuredQueues.length ? `اتراجع ${measuredQueues.length} من ${queue.length} أقسام` : sourceMessage(familyStates.queues?.state || 'not_requested')} />
       </div>
       {/* The card earns its place only when something is waiting on a person: rows that still have work,
           or one quiet line when nothing does. Rows that were never read are counted in that line instead of
           five dashed chips, so an unread source reads as a state, not as five broken numbers. */}
-      {(visibleQueue.length>0||canReadTickets)&&<div className="mb-4">
+      {queueShown&&<div className="order-1 min-w-0 xl:order-2">
         <Card title="محتاج انتباهك" subtitle={queueNote||undefined} pad={false}>
           {visibleQueue.length ? (
             <ul className="divide-y divide-line dark:divide-night-line">
               {visibleQueue.map(item => {
                 const count = overviewQueueRowCount(queueCounts, ticketCount, item.tab)
                 return <li key={item.tab}>
-                  <button onClick={() => setTab(item.tab)} className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-start transition-colors hover:bg-paper dark:hover:bg-white/[.03]">
+                  <button type="button" onClick={() => setTab(item.tab)} className="flex min-h-12 w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2.5 text-start transition-colors hover:bg-paper dark:hover:bg-white/[.03]">
                     <span className="min-w-0 text-[13px] text-slate-700 dark:text-slate-200">{item.label}</span>
                     <span className={count?.value == null ? 'shrink-0 rounded-full border border-dashed border-slate-400 px-2.5 py-0.5 text-end text-xs font-semibold text-slate-500 dark:border-slate-500 dark:text-slate-400' : 'shrink-0 text-end text-[13px] font-semibold text-brand-ink rf-num dark:text-brand-light'}>{count?.value == null ? (queueAllPending ? 'لسه ما اتقرأش' : sourceMessage(queueStateLabel(count?.state, familyStates.queues?.state))) : fmtNum(count.value)}</span>
                   </button>
@@ -269,6 +276,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
           )}
         </Card>
       </div>}
+      </div>
       {allowedTabs.includes('services')&&<GovernmentQuality lang={lang}/>}
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
         <Button size="sm" disabled={autoBusy.current||sourceBusy} onClick={runAutoLoad}><RefreshCw size={14}/>تحديث</Button>

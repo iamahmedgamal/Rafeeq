@@ -1,6 +1,7 @@
 import {isValidHttpsUrl} from '../utils/dataValidation'
 import { TRIP_LOG_LIMIT, appendTripLog, tripLogTotal } from '../utils/tripLog'
 import EnrDatedSamples from './EnrDatedSamples'
+import RailJourneyFinder from './RailJourneyFinder'
 import TransportPrices from './TransportPrices'
 import { mergeBusCatalog } from '../utils/busCatalog'
 import { mergeById } from '../utils/refMerge'
@@ -667,6 +668,9 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       </div>
     </div>}
     {sub==='trains'&&<div className="w-full min-w-0 space-y-3">
+      {/* The finder comes first: someone who opens the trains tab is looking for a train, and the recorded
+          sample list below is what they read after they have one. */}
+      <RailJourneyFinder lang={lang}/>
       <div className="flex flex-wrap gap-1.5">
         {[['all','الكل'],['dawn','فجراً'],['morning','صباحاً'],['afternoon','بعد الظهر'],['night','مساءً']].map(([pk,pl])=>(
           <button key={pk} type="button" onClick={()=>setTrainPeriod(pk)} className={'whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold '+(trainPeriod===pk?'bg-brand text-white':'bg-white border border-line text-slate-600 dark:bg-night-2 dark:border-night-line dark:text-slate-300')}>{pl}</button>

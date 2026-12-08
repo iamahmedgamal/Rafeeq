@@ -72,20 +72,36 @@ test('the official link carries the route and the date, and no train filter', ()
   assert.equal(/trainNumber/.test(link), false, 'a train filter breaks the page')
 })
 
-test('the screen states the source, the read time and every refusal wording', () => {
+test('rule 1: the panel states the source and the time of the last read', () => {
   const src = fs.readFileSync(new URL('../src/components/EnrSeatCheck.jsx', import.meta.url), 'utf8')
-  assert.match(src, /عدد المقاعد من موقع السكة الحديد الرسمي، اتقرأ الساعة/)
-  assert.match(src, /مالقيناش القطار ده على الحجز في التاريخ ده/)
-  assert.match(src, /ده مش معناها إن المقاعد خلصت/)
-  assert.match(src, /مكتمل/)
-  assert.match(src, /مفيش رقم بنعرضه/)
+  assert.match(src, /عدد المقاعد من موقع السكة الحديد الرسمي، آخر قراءة الساعة/)
+  assert.equal((src.match(/clockCairo\(result\.readAt\)/g) || []).length >= 3, true, 'the read time rides every state')
   assert.match(src, /fetchEnrSeats/)
   assert.equal(/setInterval|localStorage|sessionStorage/.test(src), false, 'no polling and no cached count')
 })
 
-test('the train row carries the check, and the row file changes by two lines only', () => {
-  const src = fs.readFileSync(new URL('../src/components/EnrDatedSamples.jsx', import.meta.url), 'utf8')
-  assert.equal((src.match(/^import EnrSeatCheck from '\.\/EnrSeatCheck'$/gm) || []).length, 1, 'one import')
-  assert.equal((src.match(/<EnrSeatCheck /g) || []).length, 1, 'one render inside the train row')
-  assert.match(src, /<EnrSeatCheck train=\{\{no:row\.no\}\} from=\{fromKey\} to=\{to\}\/>/)
+test('rule 2: «التذاكر نفدت» is printed only from a returned zero for that class', () => {
+  const src = fs.readFileSync(new URL('../src/components/EnrSeatCheck.jsx', import.meta.url), 'utf8')
+  assert.equal((src.match(/التذاكر نفدت/g) || []).length, 2, 'once in the zero branch, once in the sentence that says absence is not sold out')
+  assert.match(src, /row\.seats === 0 \? <b[^>]*>\{trEn\('التذاكر نفدت', lang\)\}<\/b>/)
+  const soldOutElsewhere = parseEnrSeats([], '2006')
+  assert.notEqual(soldOutElsewhere.state, 'ok', 'an empty answer never reaches the sold-out branch')
+})
+
+test('rule 3: anything we could not confirm says «التوافر مش متأكد» and keeps the link', () => {
+  const src = fs.readFileSync(new URL('../src/components/EnrSeatCheck.jsx', import.meta.url), 'utf8')
+  for (const state of ['not_found', 'unlinked', 'error']) {
+    const branch = src.slice(src.indexOf(`result?.state === '${state}'`))
+    assert.match(branch.slice(0, 400), /التوافر مش متأكد/, `${state} must say the availability is unconfirmed`)
+  }
+  assert.match(src, /href=\{result\?\.link \|\| link\}/, 'the official link is rendered outside every branch')
+})
+
+test('rule 4: no price is shown for a segment that has no fare of its own', () => {
+  const src = fs.readFileSync(new URL('../src/components/EnrSeatCheck.jsx', import.meta.url), 'utf8')
+  assert.equal(/startingPrice/.test(src), false, 'the full-route starting price is never read')
+  assert.match(src, /row\.price === null \? trEn\('السعر على الموقع', lang\)/)
+  const noFare = parseEnrSeats([{ classesCostMap: {}, steps: [{ train: { name: '903', servicePoints: [coach('1210000', 'AC 1', 4)] } }] }], '903')
+  assert.equal(noFare.state, 'ok')
+  assert.deepEqual(noFare.classes.map(row => [row.name, row.seats, row.price]), [['AC 1', 4, null]], 'a class with no documented fare carries no number')
 })

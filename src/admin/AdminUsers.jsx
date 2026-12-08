@@ -101,7 +101,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
               <p className="truncate font-semibold text-brand dark:text-mint">{accountLabel(r).name}</p>
-              {accountLabel(r).sub && <p className="block max-w-full truncate text-sm text-slate-500 dark:text-slate-400" dir="auto" style={{ textAlign: 'start' }}>{accountLabel(r).sub}</p>}
+              {accountLabel(r).sub && <p className="block max-w-full break-all text-sm text-slate-500 dark:text-slate-400" dir={/@/.test(accountLabel(r).sub) ? 'ltr' : 'auto'} style={{ textAlign: 'start' }}>{accountLabel(r).sub}</p>}
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{shownOr(PLATFORM_LABELS[r.platform] || r.platform)}{shownOr(r.appVersion, '') ? ` · v${shownOr(r.appVersion, '')}` : ''} · {r.native ? 'التطبيق مثبّت' : 'جلسة ويب'} · آخر ظهور {rel(r.lastSeen || r.firstSeen)}</p>
             </div>
             <div className="flex shrink-0 flex-col items-end gap-1">

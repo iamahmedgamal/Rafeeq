@@ -53,3 +53,59 @@ test('the home screen listens for the release while browsing too', () => {
   assert.ok(hub.includes('hold.stop()'), 'release and cancel clear the timer')
   assert.ok(hub.includes('createHoldTimer'), 'and the timer comes from the testable module')
 })
+
+// The three cases Ahmed asked for after the 408 regression, in the order a finger produces them: a tap, a
+// press that ends before the threshold, and a press that outlasts it. The choice between opening the card
+// and arranging the grid is made in HomeHub.jsx, so these read that file's own handlers instead of a copy
+// of them; the timing comes from the real timer.
+const lineWith = (src, needle) => src.split('\n').find(l => l.includes(needle)) || ''
+const holdCallback = src => {
+  const from = src.indexOf('hold.start(()=>{')
+  if (from < 0) return ''
+  const to = src.indexOf('\n  }\n', from)
+  return to < 0 ? src.slice(from) : src.slice(from, to)
+}
+
+test('a normal tap opens the card', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  let holds = 0
+  const hold = createHoldTimer()
+  hold.start(() => holds++)
+  hold.stop()
+  t.mock.timers.tick(HOLD_MS * 4)
+  assert.equal(holds, 0, 'a tap never becomes a hold')
+  const click = lineWith(hub, 'onClick={()=>{if(holdEntry.current)')
+  assert.ok(click, 'the card decides on click whether the hold already claimed the gesture')
+  assert.match(click, /holdEntry\.current=false/, 'and clears the mark once it has swallowed the click')
+  assert.match(click, /openPortal\(c\.id\)/, 'and otherwise opens the section')
+})
+
+test('a press shorter than 500ms opens the card and leaves no timer behind', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  let holds = 0
+  const hold = createHoldTimer()
+  hold.start(() => holds++)
+  t.mock.timers.tick(480)
+  hold.stop()
+  t.mock.timers.tick(HOLD_MS * 4)
+  assert.equal(holds, 0, '480ms is a press, not a hold')
+  assert.equal(hold.pending, false, 'and nothing is left armed to fire after the card is gone')
+  const release = lineWith(hub, 'const up=()=>{')
+  assert.ok(release, 'the release listener exists')
+  assert.match(release, /hold\.stop\(\)/, 'and lifting the finger is what disarms the timer')
+})
+
+test('a full long press enters arrange mode', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  let holds = 0
+  const hold = createHoldTimer()
+  hold.start(() => holds++)
+  t.mock.timers.tick(HOLD_MS)
+  assert.equal(holds, 1, 'the hold fires once, at the threshold')
+  t.mock.timers.tick(HOLD_MS * 4)
+  assert.equal(holds, 1, 'and does not repeat while the finger stays down')
+  const body = holdCallback(hub)
+  assert.ok(body, 'the card arms the hold')
+  assert.match(body, /holdEntry\.current=true/, 'the hold marks itself so the click that follows is swallowed')
+  assert.match(body, /setEditOrder\(true\)/, 'and the grid goes into arrange mode')
+})

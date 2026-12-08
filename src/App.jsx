@@ -801,6 +801,10 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       <PfRow icon={Trash2} danger label={en?'Delete my account & data':'حذف حسابي وبياناتي'} hint="نهائي ومش بيرجع" onClick={()=>setDelOpen(true)} end={null}/>
     </PfGroup>}
     <ConfirmModal open={delOpen} danger title="حذف الحساب والبيانات" message="هل تريد طلب حذف الحساب والبيانات المرتبطة به؟ الإجراء لا يمكن التراجع عنه. قد تحتاج بعض السجلات إلى متابعة كما هو موضح في سياسة الخصوصية." confirmText="تأكيد طلب الحذف" onCancel={()=>setDelOpen(false)} onConfirm={deleteAccount}/>
+    {/* Item 56 (video): the account menu never said what this app is and is not. The sentence already exists -
+        it is the one every public-service screen ends with, and it is editable from the dashboard - so the account
+        menu shows that one rather than a second wording that could drift from it. */}
+    <div className="mb-3 px-1"><IndependenceBanner lang={lang} /></div>
     <p className="pb-2 text-center text-xs text-slate-600 dark:text-slate-400" dir="ltr">Rafeeq v{installed.version} · build {installed.build}</p>
 
         <PfSheet open={sheet==='widgets'} onClose={closeSheet} title={en?'Home screen widgets':'ويدجت الشاشة الرئيسية'}>

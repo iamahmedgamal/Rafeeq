@@ -55,23 +55,23 @@ export default function EnrSeatCheck({ train, from, to, lang = 'ar' }) {
         <div data-testid="enr-seat-ok" className="space-y-1">
           {result.classes.map(row => (
             <p key={row.name} className="leading-5">
-              <bdi dir="ltr">{row.name}</bdi>: {row.price === null ? trEn('السعر على الموقع', lang) : <><bdi dir="ltr">{row.price.toLocaleString('en-US')}</bdi> {trEn('ج', lang)}</>} · {row.seats === 0 ? <b className="text-red-700 dark:text-red-300">{trEn('مكتمل', lang)}</b> : <><bdi dir="ltr">{row.seats}</bdi> {trEn('مقعد', lang)}</>}
+              <bdi dir="ltr">{row.name}</bdi>: {row.price === null ? trEn('السعر على الموقع', lang) : <><bdi dir="ltr">{row.price.toLocaleString('en-US')}</bdi> {trEn('ج', lang)}</>} · {row.seats === 0 ? <b className="text-red-700 dark:text-red-300">{trEn('التذاكر نفدت', lang)}</b> : <><bdi dir="ltr">{row.seats}</bdi> {trEn('مقعد', lang)}</>}
             </p>
           ))}
-          <p data-testid="enr-seat-attribution" className="leading-5 text-slate-600 dark:text-slate-300">{trEn('عدد المقاعد من موقع السكة الحديد الرسمي، اتقرأ الساعة', lang)} <bdi dir="ltr">{clockCairo(result.readAt)}</bdi>. {trEn('المقاعد بتتغير كل دقيقة، فاتأكد على الموقع قبل ما تحجز.', lang)}</p>
+          <p data-testid="enr-seat-attribution" className="leading-5 text-slate-600 dark:text-slate-300">{trEn('عدد المقاعد من موقع السكة الحديد الرسمي، آخر قراءة الساعة', lang)} <bdi dir="ltr">{clockCairo(result.readAt)}</bdi>. {trEn('المقاعد بتتغير كل دقيقة، فاتأكد على الموقع قبل ما تحجز.', lang)}</p>
         </div>
       )}
 
       {result?.state === 'not_found' && (
-        <p data-testid="enr-seat-not-found" className="leading-5 text-amber-800 dark:text-amber-200">{trEn('مالقيناش القطار ده على الحجز في التاريخ ده. يعني مش معروض للبيع في اليوم ده — إما الحجز لسه مفتحش، أو مش شغال على الخط ده النهاردة. ده مش معناها إن المقاعد خلصت.', lang)}</p>
+        <p data-testid="enr-seat-not-found" className="leading-5 text-amber-800 dark:text-amber-200"><b>{trEn('التوافر مش متأكد', lang)}</b> ({trEn('آخر قراءة', lang)} <bdi dir="ltr">{clockCairo(result.readAt)}</bdi>) — {trEn('مالقيناش القطار ده على الحجز في التاريخ ده، فمش معروض للبيع في اليوم ده: إما الحجز لسه مفتحش، أو مش شغال على الخط ده النهاردة. ده مش معناها إن التذاكر نفدت.', lang)}</p>
       )}
 
       {result?.state === 'unlinked' && (
-        <p data-testid="enr-seat-unlinked" className="leading-5 text-amber-800 dark:text-amber-200">{trEn('المحطة دي مش من المحطات المربوطة بالحجز الرسمي، فمش بنقدر نسأل عن مقاعدها. شوف الحجز الرسمي.', lang)}</p>
+        <p data-testid="enr-seat-unlinked" className="leading-5 text-amber-800 dark:text-amber-200"><b>{trEn('التوافر مش متأكد', lang)}</b> — {trEn('المحطة دي مش من المحطات المربوطة بالحجز الرسمي، فمش بنقدر نسأل عن مقاعدها.', lang)}</p>
       )}
 
       {result?.state === 'error' && (
-        <p data-testid="enr-seat-error" className="leading-5 text-amber-800 dark:text-amber-200">{trEn('— معرفناش نقرا المقاعد من الحجز الرسمي دلوقتي. مفيش رقم بنعرضه، شوف الحجز الرسمي.', lang)}</p>
+        <p data-testid="enr-seat-error" className="leading-5 text-amber-800 dark:text-amber-200"><b>{trEn('التوافر مش متأكد', lang)}</b> ({trEn('آخر قراءة', lang)} <bdi dir="ltr">{clockCairo(result.readAt)}</bdi>) — {trEn('معرفناش نقرا المقاعد من الحجز الرسمي دلوقتي، أو الرد جه بشكل مش متوقع. مفيش رقم بنعرضه.', lang)}</p>
       )}
 
       <a href={result?.link || link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-bold text-brand dark:text-mint">{trEn('الحجز الرسمي للخط والتاريخ ده', lang)} <ExternalLink size={12} aria-hidden="true"/></a>
