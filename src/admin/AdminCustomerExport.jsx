@@ -10,6 +10,7 @@ import {useAdminDraftProtection} from './useAdminDraftProtection'
 import { createExportWriter } from './customerExportFormat'
 import {EXPORT_AUDIT_PAGE,exportAuditPage,mergeExportAudit,exportAuditDate} from './exportAuditPages'
 import { withDeadline } from './queueState'
+import LastRead, { useReadState } from './LastReadLine'
 import {sectionText,auditField} from './exportAuditText'
 import DateInput from '../components/ui/DateInput.jsx'
 
@@ -29,7 +30,7 @@ export default function AdminCustomerExport() {
   const [format, setFormat] = useState('json')
   const [authAt,setAuthAt]=useState(0)
   const [audit,setAudit]=useState([])
-  const [auditState,setAuditState]=useState('idle')
+  const [auditState,setAuditState,lastRead]=useReadState('idle')
   const [auditCursor,setAuditCursor]=useState(null),[auditMore,setAuditMore]=useState(false)
   const auditEpoch=useRef(0),auditLock=useRef(false)
   const [busy, setBusy] = useState(false)
@@ -193,6 +194,7 @@ export default function AdminCustomerExport() {
 
   return <div className="space-y-4">
     <PageHeader title="تصدير بيانات العملاء" subtitle="التصدير الكامل متاح للمالك فقط. هيتطلب تأكيد الدخول بجوجل وهتتسجل العملية في سجل التدقيق."/>
+    <LastRead at={lastRead} state={auditState} />
     <Card title="نطاق التصدير">
       <form className="space-y-4" onSubmit={event=>{event.preventDefault();exportData()}}>
         <div className="grid gap-3 sm:grid-cols-2">

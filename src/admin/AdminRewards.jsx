@@ -5,6 +5,7 @@ import {useAdminDraftProtection} from './useAdminDraftProtection'
 import { cosmeticTargets, COSMETIC_KINDS } from '../utils/cosmetics'
 import { adminApi } from './api'
 import { Button, Card, inputCls, PageHeader } from './ui'
+import LastRead, { useReadState } from './LastReadLine'
 import DateInput from '../components/ui/DateInput.jsx'
 import { rewardTitleFor, redemptionCost, redemptionAt } from './rewardRowText'
 
@@ -17,7 +18,7 @@ export default function AdminRewards(){
   const [rows,setRows]=useState([])
   const [redemptions,setRedemptions]=useState([])
   const [status,setStatus]=useState('')
-  const [busy,setBusy]=useState(false),[source,setSource]=useState('loading'),[review,setReview]=useState(null),[reviewError,setReviewError]=useState('')
+  const [busy,setBusy]=useState(false),[source,setSource,lastRead]=useReadState('loading'),[review,setReview]=useState(null),[reviewError,setReviewError]=useState('')
   const lock=useRef(false),mounted=useRef(true),baseline=useRef(empty)
   const dirty=JSON.stringify(draft)!==JSON.stringify(baseline.current)||!!grant.uid
   useAdminDraftProtection(dirty,busy)
@@ -53,6 +54,7 @@ export default function AdminRewards(){
   const message=review&&(review.kind==='save'?<span className="block space-y-2 break-words"><b className="block">{review.payload.value.title}</b><span className="block">{review.payload.value.titleEn}</span><span className="block">{COSMETIC_KINDS[review.payload.value.kind]} · {review.payload.value.target}</span>{Object.entries(fields).map(([key,label])=><span className="block" key={key}>{label}: {review.payload.value[key]}</span>)}<span className="block">الحالة: {review.payload.value.enabled?'متاحة للاستبدال':'مخفية'}</span><span className="block">الموسم: {review.payload.value.seasonStart||'بدون بداية'} إلى {review.payload.value.seasonEnd||'بدون نهاية'}</span><span className="block">الحفظ بنفس الهوية، من غير تغيير عمليات الاستبدال السابقة.</span></span>:<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">معرّف الحساب: {review.payload.uid}</b><span className="block">{review.payload.kind} · {review.payload.target}</span><span className="block">المدة: {review.payload.days} يوم من وقت الحفظ. نفس المنحة السابقة لنفس الحساب/التخصيص هيتحدد انتهاؤها بالمدة دي، مش إضافة تلقائية.</span><span className="block">طابق المعرّف من ملف المستخدم قبل التأكيد. مفيش تحقق بصري من اسم صاحب الحساب هنا.</span></span>)
   return <div className="space-y-4">
     <PageHeader title="متجر المكافآت" subtitle="مكافآت رقمية بالنقاط. التفعيل داخل التطبيق بيحترم مدة الاستبدال."/>
+    <LastRead at={lastRead} state={source} />
     {source==='loading'&&<p role="status" className="text-sm text-slate-500 dark:text-slate-400">لسه ما اتقرأش: مكافآت المتجر. الفورمين مقفولين لحد ما توصل.</p>}
     {source==='error'&&<p role="status" className="text-sm text-slate-500 dark:text-slate-400">المكافآت مش مقروءة من الخادم، فالفورمين مقفولين. جرّب «تحديث المكافآت» تحت.</p>}
     <BestAnswerPolicySettings/>

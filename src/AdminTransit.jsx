@@ -5,6 +5,7 @@ import AdminTransitRecords from './admin/AdminTransitRecords'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import { adminApi } from './admin/api'
 import { Button, PageHeader } from './admin/ui'
+import LastRead, { useReadState } from './admin/LastReadLine'
 import { useEffect, useState,useRef } from 'react'
 import { collection, doc, getDocsFromServer, limit, orderBy, query, serverTimestamp, startAfter, updateDoc } from 'firebase/firestore'
 import { db } from './firebase'
@@ -20,7 +21,7 @@ export default function AdminTransit({go,publishedBuild}) {
   const [reports, setReports] = useState([])
   const [stops, setStops] = useState([])
   const [fareEvidence, setFareEvidence] = useState({})
-  const [loadState, setLoadState] = useState('loading')
+  const [loadState, setLoadState, lastRead] = useReadState('loading')
   const [reviewing, setReviewing] = useState('')
   const [reviewMsg, setReviewMsg] = useState('')
   const [proposal,setProposal]=useState(null),[reviewError,setReviewError]=useState('')
@@ -130,6 +131,7 @@ export default function AdminTransit({go,publishedBuild}) {
     <div className="space-y-4">
       <PageHeader title="إدارة المواصلات" subtitle="راجع الخطوط المقترحة والبلاغات واستورد بيانات المواصلات."
         actions={<Button disabled={loadState==='loading'||!!reviewing} onClick={load}>تحديث البيانات</Button>} />
+      <LastRead at={lastRead} state={loadState} />
       {loadState==='loading'&&<p role="status" className="text-sm">لسه ما اتقرأش: بيانات المواصلات.</p>}
       {reviewMsg&&<p role="status" className="text-sm font-semibold">{reviewMsg}</p>}
       <ConfirmModal open={!!proposal} title={'مراجعة قرار الخط: '+(proposal?.route.name||proposal?.route.id||'')} message={proposal?`الهوية: ${proposal.route.id}. ${proposal.route.origin} إلى ${proposal.route.destination}. الأجرة المعروضة: ${proposal.route.fare||'غير مكتوبة'}. ${proposal.kind==='status'?'الحالة المطلوبة: '+(ROUTE_STATUSES[proposal.value]?.label||proposal.value)+(['verified','community_confirmed'].includes(proposal.value)?'. الاعتماد قد يضيف مكافأة المساهمة حسب إعدادات النقاط الحالية، ولا يوثق الأجرة.':'. القرار ده مش اعتماد أجرة ولا مكافأة جديدة.'):proposal.value?'إزالة مراجعة الأجرة فقط.':'مصدر مراجعة هذه الأجرة فقط: '+proposal.evidence}. أي تغيير في بيانات المسار المعروضة هيوقف القرار لحد التحديث.`:''} confirmDisabled={!!reviewing||!!reviewError} cancelDisabled={!!reviewing} error={reviewError} onCancel={()=>{if(!reviewing)setProposal(null)}} onConfirm={()=>proposal.kind==='status'?setStatus(proposal.route,proposal.value):reviewFare(proposal.route,proposal.value)}/>

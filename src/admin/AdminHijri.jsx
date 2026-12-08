@@ -8,6 +8,7 @@ import { mergeMonthRows, monthRow, HIJRI_MONTHS_DOC } from '../utils/hijriMonths
 import { REVISION_UNREAD, saveBlockedReason } from './hijriSaveGate.js'
 import CardState from './CardState'
 import { withDeadline } from './queueState'
+import LastRead, { useReadState } from './LastReadLine'
 
 // بداية الشهر الهجري: the month file, set by hand when the watcher missed or a statement is late. Every row
 // says who set it and on what, and a month set by hand can always be given back to the announcement.
@@ -24,7 +25,7 @@ export default function AdminHijri() {
   const [watch, setWatch] = useState(null)
   const [form, setForm] = useState({ hy: '', hm: '', start: '', source: '' })
   // An empty list is not the same as a list that has not been read yet, and it is not the same as a read that failed.
-  const [loadState, setLoadState] = useState('loading')
+  const [loadState, setLoadState, lastRead] = useReadState('loading')
 
   const load = async () => {
     setError('')
@@ -108,6 +109,7 @@ export default function AdminHijri() {
   return (
     <div className="space-y-4">
       <PageHeader title="بداية الشهر الهجري" subtitle="الشهر اللي بيتحفظ هنا هو اللي التطبيقات بتقراه، من غير تحديث." />
+      <LastRead at={lastRead} state={loadState} />
       <Card title="الفحص الليلي">
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
           <p>

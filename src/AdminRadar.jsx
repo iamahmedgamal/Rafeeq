@@ -10,6 +10,7 @@ import { sharedTopics } from './utils/radarTopics'
 import { adminApi } from './admin/api'
 import ConfirmModal from './components/ui/ConfirmModal'
 import { Button, PageHeader } from './admin/ui'
+import LastRead, { useReadState } from './admin/LastReadLine'
 import { apiUrl } from './utils/apiBase'
 import { useEffect, useRef, useState } from 'react'
 import { CheckCircle2, Eye, Radio, Rocket } from 'lucide-react'
@@ -47,7 +48,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
   })
   const [msg, setMsg] = useState('')
 
-  const [readState,setReadState]=useState('loading')
+  const [readState,setReadState,lastRead]=useReadState('loading')
   const [readErrors,setReadErrors]=useState([])
   const [confirmRemove,setConfirmRemove]=useState(null),[removeError,setRemoveError]=useState('')
   const [rollbackReview,setRollbackReview]=useState(null),[rollbackError,setRollbackError]=useState('')
@@ -342,6 +343,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
   return (
     <div className="space-y-4">
       <PageHeader title="الرادار ومراجعة البيانات" actions={<Button disabled={readState==='loading'||reviewBusy} onClick={loadAll}>تحديث السجلات</Button>}/>
+      <LastRead at={lastRead} state={readState} />
       {readState==='loading'&&<p role="status" className="text-sm">لسه ما اتقرأش: سجلات المراجعة.</p>}
       {!!readErrors.length&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">تعذر تحميل {readErrors.join('، ')}.</p>}
       <ConfirmModal open={!!rollbackReview} danger title="مراجعة استرجاع نسخة الخدمة" confirmText="تأكيد استرجاع الخدمة" confirmDisabled={reviewBusy||!!rollbackError} cancelDisabled={reviewBusy} error={rollbackError} onCancel={()=>{if(!reviewBusy){setRollbackReview(null);setRollbackError('')}}} onConfirm={()=>review(rollbackSnapshot)} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><bdi className="block">{rollbackReview?.expectedVersion.serviceId}</bdi><b className="block">{rollbackReview?.expectedVersion.serviceName}</b><span className="block">الاسترجاع يعيد السجل السابق بالكامل، أو يزيل التجاوز السحابي لو الخدمة كانت مدمجة فقط. أي تعديل أحدث يوقف العملية. النسخ القديمة غير المسجلة بالمقارنة الآمنة لا تُسترجع تلقائيًا.</span><span className="block whitespace-pre-wrap" dir="auto">{rollbackReview&&JSON.stringify(rollbackReview.expectedVersion.previousCloud,null,2)}</span></span>}/>
