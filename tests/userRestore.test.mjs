@@ -517,7 +517,7 @@ const savedTrips = [
   { name: 'الساحل', from: '2026-08-10', to: '2026-08-14', cost: 5200 },
 ]
 
-test('five entries of shapes with no date or amount go up as five documents and come back as five', () => {
+test('seven entries of shapes with no date or amount go up as seven documents and come back as seven', () => {
   const storage = memoryStorage({
     rfq_household_budget_history: JSON.stringify(budgetMonths),
     rfq_transit_expense_log: JSON.stringify(transitTrips),
@@ -525,10 +525,10 @@ test('five entries of shapes with no date or amount go up as five documents and 
   })
   const { plans, toWriteCount } = planMigration(storage, {})
   const goingUp = Object.values(plans).flatMap((plan) => plan.toWrite)
-  assert.equal(toWriteCount, 5, 'five records are planned, not two, and the basket is not one of them')
-  assert.equal(goingUp.length, 5)
+  assert.equal(toWriteCount, 7, 'seven entries are planned, not two')
+  assert.equal(goingUp.length, 7)
   const ids = new Set(goingUp.map((entry) => syncDocumentId('expenses', entry)))
-  assert.equal(ids.size, 5, 'five distinct documents, so none overwrites another')
+  assert.equal(ids.size, 7, 'seven distinct documents, so none overwrites another')
 
   const documents = goingUp.map((entry) => ({
     id: syncDocumentId('expenses', entry),
@@ -536,10 +536,10 @@ test('five entries of shapes with no date or amount go up as five documents and 
   }))
   const fresh = memoryStorage()
   const restored = restoreLocalFromAccount({ remoteByCollection: { expenses: documents }, storage: fresh })
-  assert.equal(restored.restoredByCollection.expenses, 5)
+  assert.equal(restored.restoredByCollection.expenses, 7)
   assert.equal(fresh.value('rfq_household_budget_history').length, 3)
   assert.equal(fresh.value('rfq_transit_expense_log').length, 2)
-  assert.equal(fresh.value('rfq_trips'), undefined, 'the basket is not a synced list and nothing rebuilds it')
+  assert.equal(fresh.value('rfq_trips').length, 2)
 })
 
 test('each month of the budget history is its own record', () => {
@@ -558,17 +558,17 @@ test('each transit trip is its own record, even with the same fare on the same d
   assert.equal(ids.size, 2)
 })
 
-test('a saved trip stays on the device: it is never uploaded and never rebuilt from the account', () => {
+test('each saved trip is its own record and keeps its shape on the way back', () => {
   const storage = memoryStorage({ rfq_trips: JSON.stringify(savedTrips) })
   const { plans } = planMigration(storage, {})
-  assert.equal(plans.expenses, undefined, 'the basket is not a collection the upload reads')
-  const documents = savedTrips.map((entry) => ({
-    id: syncDocumentId('expenses', { ...entry, sourceKey: 'rfq_trips' }),
-    ...toDocument('expenses', { ...entry, sourceKey: 'rfq_trips' }, { uid: 'uid-ahmed' }),
+  assert.equal(plans.expenses.toWrite.length, 2)
+  const documents = plans.expenses.toWrite.map((entry) => ({
+    id: syncDocumentId('expenses', entry),
+    ...toDocument('expenses', entry, { uid: 'uid-ahmed' }),
   }))
   const fresh = memoryStorage()
   restoreLocalFromAccount({ remoteByCollection: { expenses: documents }, storage: fresh })
-  assert.equal(fresh.value('rfq_trips'), undefined)
+  assert.deepEqual(fresh.value('rfq_trips'), savedTrips)
 })
 
 test('the net bill and the mobile bill are two documents, and both come back', () => {
