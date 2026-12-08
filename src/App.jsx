@@ -17,7 +17,7 @@ import {mergeServiceCatalog,remoteServiceFields} from './utils/serviceCatalog'
 import {dynamicDuration} from './utils/feeDuration'
 import {normalizeOptions,channelBadge,docText,docIf,docCondition,docCitation,docCitationUrl,docSources,sourceLabelWithDomain,channelLinkLabel,overlayVariants,overlayServices} from './utils/serviceTemplate'
 import {submissionChannel,UNSETTLED_LINE} from './utils/submissionChannel'
-import CatalogEvidence from './components/ui/CatalogEvidence'
+import {catalogEvidence} from './utils/catalogEvidence'
 import {feeStateOf,feeSourceHref,feeRowsForReader} from './utils/feeState'
 import { profileAssets, visibleProfileAsset } from './utils/profileAssets'
 import { cosmeticTargets, SEASONAL_BADGES } from './utils/cosmetics'
@@ -408,13 +408,25 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
               <details data-testid="service-source-row" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">المصادر</summary>
                 <div className="mt-2 space-y-2 leading-5 text-slate-600 dark:text-slate-300">
                   {(()=>{const ch=submissionChannel(cur,v||(vs.length?{id:'__none__',online:''}:undefined));return !ch.online&&ch.unsettled?<p data-testid="service-channel-unsettled" className="font-bold text-nile dark:text-white">{UNSETTLED_LINE}</p>:null})()}
-                  <p className="font-bold">المصدر: {cur.source||g.sourceLabel}</p>
+                  {(()=>{const rows=[]
+                    // One place for sources: every page this screen stands on, once, with the day it was read. The
+                    // same page reached from a record line and from a paper line is one row, and a page read twice
+                    // shows the later reading only.
+                    const add=(label,url,date)=>{const u=String(url||'').trim();if(!/^https:\/\//.test(u))return
+                      const d=/^\d{4}-\d{2}-\d{2}$/.test(String(date||''))?String(date):''
+                      const i=rows.findIndex(r=>r.url===u)
+                      if(i<0)rows.push({label:String(label||'').trim()||u,url:u,date:d})
+                      else if(d&&(!rows[i].date||d>rows[i].date))rows[i].date=d}
+                    add(cur.source,cur.sourceUrl,cur.checkedAt||'')
+                    add(v&&v.source,v&&v.sourceSource,(v&&v.checkedAt)||cur.checkedAt)
+                    for(const src of (Array.isArray(v?.sources)?v.sources:[]))add(src.label,src.url,(v&&v.checkedAt)||cur.checkedAt)
+                    for(const d of ds){const own=docSources(d,cur.id);for(const src of own)add(src.label,src.url,(d&&d.citationDate)||(v&&v.checkedAt)||cur.checkedAt||'')}
+                    return rows.length?<div data-testid="service-source-list" className="space-y-1">{rows.map(r=><p key={r.url} className="break-words"><a href={r.url} target="_blank" rel="noreferrer" className="font-semibold underline">{r.label}</a>{r.date&&<> · قرئ <bdi dir="ltr" className="whitespace-nowrap">{dmy(r.date)}</bdi></>}</p>)}</div>:null})()}
                   {short&&<p>{short}</p>}
                   {keep.map((line,i)=><p key={i}><ClampText text={line}/></p>)}
                   {tplHas&&(()=>{const ov=v&&v.online!==undefined?v.online:null,t=ov!==null?ov:(cur.online?pickLang(cur,'online',lang):'');return t?<p>{t}</p>:null})()}
                   {((v&&v.sourceNote)||cur.sourceNote)&&<p>{(v&&v.sourceNote)||cur.sourceNote}</p>}
-                  {((v&&v.checkedAt)||cur.checkedAt)&&<p>آخر مراجعة: {dmy((v&&v.checkedAt)||cur.checkedAt)}</p>}
-                  <CatalogEvidence record={cur} lang={lang} suppressUnknown={cur.contentEdit?.verification==='unconfirmed'}/>
+                  {(()=>{const st=catalogEvidence(cur).state;return st==='stale'?<p data-testid="service-source-stale">المراجعة قديمة · محتاجة تحديث</p>:null})()}
                   {cur.contentEdit?.verification==='unconfirmed'&&<p data-testid="service-manual-edit-detail">التعديل اليدوي مسجّل بتاريخ <bdi dir="ltr">{dmy(String(cur.contentEdit.recordedAt||'').slice(0,10))}</bdi>، ومش مراجعة رسمية أو اعتماد للرسوم، والمصدر القديم يخص النسخة السابقة أو الحقول غير المعدّلة.</p>}
                   {sn.map((line,i)=><p key={i}><ClampText text={line}/></p>)}
                   {vs.length>0&&<p>{VARIANTS_NOTE}</p>}
