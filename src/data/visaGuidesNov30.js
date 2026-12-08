@@ -95,9 +95,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
-      "amount": "",
-      "unknown": true,
-      "src": []
+      "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
     "medical": {
@@ -121,9 +119,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
-      "amount": "",
-      "unknown": true,
-      "src": []
+      "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
     "medical": {
@@ -147,9 +143,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
-      "amount": "",
-      "unknown": true,
-      "src": []
+      "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
     "medical": {
@@ -197,9 +191,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
-      "amount": "",
-      "unknown": true,
-      "src": []
+      "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
     "medical": {
@@ -224,9 +216,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
-      "amount": "",
-      "unknown": true,
-      "src": []
+      "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
     "medical": {
@@ -250,9 +240,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
-      "amount": "",
-      "unknown": true,
-      "src": []
+      "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
     "medical": {
@@ -276,9 +264,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
-      "amount": "",
-      "unknown": true,
-      "src": []
+      "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
     "medical": {
@@ -302,9 +288,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
-      "amount": "",
-      "unknown": true,
-      "src": []
+      "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
     "medical": {
@@ -441,9 +425,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
-      "amount": "",
-      "unknown": true,
-      "src": []
+      "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
     "medical": {
@@ -505,9 +487,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
-      "amount": "",
-      "unknown": true,
-      "src": []
+      "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
     "medical": {
@@ -529,9 +509,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
-      "amount": "",
-      "unknown": true,
-      "src": []
+      "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
     "medical": {
@@ -553,9 +531,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
-      "amount": "",
-      "unknown": true,
-      "src": []
+      "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
     "medical": {
@@ -798,9 +774,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
-      "amount": "",
-      "unknown": true,
-      "src": []
+      "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
     "medical": {
@@ -965,9 +939,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
-      "amount": "",
-      "unknown": true,
-      "src": []
+      "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
     "medical": {
@@ -989,9 +961,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
-      "amount": "",
-      "unknown": true,
-      "src": []
+      "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
     "medical": {
@@ -1013,9 +983,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
-      "amount": "",
-      "unknown": true,
-      "src": []
+      "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
     "medical": {
@@ -1248,9 +1216,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
-      "amount": "",
-      "unknown": true,
-      "src": []
+      "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
     "medical": {
@@ -1588,9 +1554,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
-      "amount": "",
-      "unknown": true,
-      "src": []
+      "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
     "medical": {
@@ -1616,9 +1580,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
-      "amount": "",
-      "unknown": true,
-      "src": []
+      "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
     "medical": {
@@ -1828,9 +1790,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
-      "amount": "",
-      "unknown": true,
-      "src": []
+      "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
     "medical": {
@@ -1882,9 +1842,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
-      "amount": "",
-      "unknown": true,
-      "src": []
+      "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
     "medical": {
@@ -1915,9 +1873,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
-      "amount": "",
-      "unknown": true,
-      "src": []
+      "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
     "medical": {
