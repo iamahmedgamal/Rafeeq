@@ -155,6 +155,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [page, setPage] = useState(() => { const n = Number(ls.get('rafeeq_last_mushaf_page')); return n >= 1 && n <= 604 ? n : 1 })
   const [pageMeta, setPageMeta] = useState(null)
   const [topSurah, setTopSurah] = useState(0)
+  // The reading surface scrolls on its own once the page is taller than the screen, so a page turn has to put it
+  // back at the top: the next page must start where its text starts, not where the last one left off.
+  const readerScrollRef = useRef(null)
   const [blobUrl, setBlobUrl] = useState(null)
   const [svgFailed, setSvgFailed] = useState(false)
   const [imgCandidateIdx, setImgCandidateIdx] = useState(0)
@@ -349,6 +352,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
   useEffect(() => {
     const pNum = Math.min(604, Math.max(1, Number(page) || 1))
+    if (readerScrollRef.current) readerScrollRef.current.scrollTop = 0
     ls.set('rafeeq_last_mushaf_page', pNum)
     setLastPage(pNum)
     setActiveAyahIdx(0)
@@ -575,7 +579,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       setPage(restore.at.page)
       setActiveAyahIdx(restore.at.idx)
       playingModeRef.current = 'page'
-      setPlayingAudio(true)
+      // A paused recitation is where the person left it, not something playing: showing it as playing is what put
+      // «إيقاف التلاوة» and the floating stop button on a mushaf that was silent.
+      setPlayingAudio(restore.playing)
       setRecitationHandlers({
         onEnded: () => endedRef.current?.(),
         onTrack: ({ index }) => {
@@ -1206,7 +1212,11 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             else if (dx < -45) setPage(p => Math.max(1, p - 1))
           }}
           onClick={() => setReaderControls(v => !v)}
-          className={'flex h-full w-full max-w-full flex-1 items-center justify-center overflow-hidden select-none touch-pan-y transition-all ' + (readerControls ? 'px-2 py-11' : 'px-1 py-1') + ' ' + bgClass}
+          // The column is the page: no card, no frame, no aspect ratio. 5% of the screen is the only margin left on
+          // each side, which puts the text at 90% of the width - big, but not touching the edge («زوّد شوية وسيب
+          // هوامش»). Pages whose column is taller than the screen scroll vertically instead of shrinking.
+          ref={readerScrollRef}
+          className={'flex h-full w-full flex-1 flex-col items-center overflow-y-auto overflow-x-hidden select-none touch-pan-y transition-all px-[5%] ' + (readerControls ? 'py-11' : 'py-0') + ' ' + bgClass}
         >
           {loadingPage && !activeImgSrc ? (
             <div className="text-center space-y-2">
@@ -1214,8 +1224,13 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               <p className={'text-xs font-bold ' + (darkShell ? 'text-white/70' : 'text-slate-500')}>جاري تحميل صفحة {page} من مصحف المدينة...</p>
             </div>
           ) : !svgFailed && !showAyahOverlay && activeImgSrc ? (
-            <div className={'mx-auto flex h-full w-full max-w-[540px] flex-col items-center justify-between rounded-2xl border p-1.5 sm:p-2.5 shadow-sm ' + (night ? 'border-white/10 bg-[#0D2226]' : dim ? 'border-brass-deep/25 bg-[#E7DCC4]' : sepia ? 'border-amber-700/25 bg-[#FBF3E4]' : 'border-amber-200/80 bg-[#FFFDF9]')}>
-              <div className="relative flex flex-1 min-h-0 w-full items-center justify-center overflow-hidden">
+            <div
+              // No border, no radius, no padding: the column runs to both edges of the screen, and the page's own
+              // shape decides the height. A card that fitted the screen height letterboxed the page, and the bands
+              // of card colour above and below it were the empty patches Ahmed was pointing at.
+              className={'w-full ' + (night ? 'bg-[#0D2226]' : dim ? 'bg-[#E7DCC4]' : sepia ? 'bg-[#FBF3E4]' : 'bg-[#FFFDF9]')}
+            >
+              <div className="relative w-full">
                 <img
                   src={activeImgSrc}
                   onTouchStart={() => { if (pageMeta?.ayahs?.[activeAyahIdx]) startLongPressAyah(pageMeta.ayahs[activeAyahIdx], activeAyahIdx) }}
@@ -1236,7 +1251,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   }}
                   alt={`صفحة ${page} من مصحف المدينة`}
                   draggable={false}
-                  className={'max-h-full max-w-full h-full w-full object-contain mx-auto ' + (night ? 'brightness-95 contrast-125 invert-[0.92] hue-rotate-180' : dim ? 'brightness-[0.84] contrast-[0.94] sepia-[0.18]' : '')}
+                  className={'block h-auto w-full ' + (night ? 'brightness-95 contrast-125 invert-[0.92] hue-rotate-180' : dim ? 'brightness-[0.84] contrast-[0.94] sepia-[0.18]' : '')}
                 />
               </div>
 

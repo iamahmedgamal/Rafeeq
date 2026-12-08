@@ -9,6 +9,11 @@ export const MUSHAF_CDN_BASE = `https://cdn.jsdelivr.net/gh/iamahmedgamal/Mushaf
 export const MUSHAF_RAW_BASE = `https://raw.githubusercontent.com/iamahmedgamal/MushafDatabase-Ligature-Based-SVG/${MUSHAF_CDN_REF}/${MUSHAF_FOLDER}`
 export const MIN_SVG_BYTES = 400
 
+// The page's shape, and the shape of the frame around it once cropMushafSvg has padded it. The reader sizes its
+// frame from this instead of filling the screen height, so the page is never letterboxed inside a taller card.
+export const MUSHAF_PAGE_SIZE = { w: 382.68, h: 547.09 }
+export const MUSHAF_FRAME_ASPECT = (MUSHAF_PAGE_SIZE.w * (1 + 0.018 * 2)) / (MUSHAF_PAGE_SIZE.h * (1 + 0.015 * 2))
+
 // Official Madinah Mushaf 604-page Juz starting pages
 export const JUZ_START_PAGES = [
   1, 22, 42, 62, 82, 102, 121, 142, 162, 182,
@@ -48,16 +53,108 @@ export const firstSurahInSvg = text => {
   return n >= 1 && n <= 114 ? n : 0
 }
 
-// Preserves full calligraphy margins and centers the Mushaf page without clipping left/right edges
+// Where the calligraphy of a page actually sits, in viewBox units.
+//
+// Every path in this dataset is one "M x,y" followed by relative cubic segments and a close, so the box is the
+// union of the move points and the curve control points. A cubic never leaves the hull of its control points, so
+// this box is never smaller than the drawn page: a page moved until this box is centred can never lose a letter.
+// Anything it does not understand (an arc, a transform) returns null, and the page is then left exactly as it was.
+export function mushafInkBox(svgText) {
+  if (typeof svgText !== 'string') return null
+  const tags = svgText.match(/<path\b[^>]*\sd="[^"]*"/g)
+  if (!tags || !tags.length) return null
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity
+  const point = (x, y) => {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return false
+    if (x < minX) minX = x
+    if (x > maxX) maxX = x
+    if (y < minY) minY = y
+    if (y > maxY) maxY = y
+    return true
+  }
+  for (const tag of tags) {
+    const d = /\sd="([^"]*)"/.exec(tag)[1]
+    const tokens = d.match(/[A-Za-z]|-?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/g)
+    if (!tokens) continue
+    let i = 0, cx = 0, cy = 0, cmd = ''
+    while (i < tokens.length) {
+      const token = tokens[i]
+      if (/^[A-Za-z]$/.test(token)) { cmd = token; i++; continue }
+      if (cmd === 'M' || cmd === 'L') {
+        const x = Number(tokens[i]), y = Number(tokens[i + 1])
+        if (!point(x, y)) return null
+        cx = x; cy = y; i += 2
+        cmd = 'L'
+      } else if (cmd === 'm' || cmd === 'l') {
+        const x = cx + Number(tokens[i]), y = cy + Number(tokens[i + 1])
+        if (!point(x, y)) return null
+        cx = x; cy = y; i += 2
+        cmd = 'l'
+      } else if (cmd === 'c' || cmd === 'C') {
+        const rel = cmd === 'c'
+        const bx = rel ? cx : 0, by = rel ? cy : 0
+        const x1 = bx + Number(tokens[i]), y1 = by + Number(tokens[i + 1])
+        const x2 = bx + Number(tokens[i + 2]), y2 = by + Number(tokens[i + 3])
+        const x3 = bx + Number(tokens[i + 4]), y3 = by + Number(tokens[i + 5])
+        if (!point(x1, y1) || !point(x2, y2) || !point(x3, y3)) return null
+        cx = x3; cy = y3; i += 6
+      } else if (cmd === 'z' || cmd === 'Z') {
+        cmd = ''
+        i++
+      } else {
+        return null
+      }
+    }
+  }
+  if (!(maxX >= minX) || !(maxY >= minY)) return null
+  return { x: minX, y: minY, w: maxX - minX, h: maxY - minY }
+}
+
+// The marker a page carries once its viewBox has been set, so a page read back from the cache is never framed
+// twice and the frame never creeps.
+// The Quran lines of a page, and nothing else. A page file holds three things besides the text: the surah name,
+// the juz name («الجزء الأول» and friends) and the page number, each in its own named group. Ahmed wants the text
+// alone on screen («مش عايز الحزب الأول والحزب التاني على الجنب»), so the crop is measured from the line group
+// rather than from the page, and the ornaments leave the screen with the margins instead of being guessed at.
+export const MUSHAF_TEXT_GROUP = 'md-page-inner'
+
+export function mushafTextColumnBox(svgText) {
+  if (typeof svgText !== 'string') return null
+  const at = svgText.indexOf(`id="${MUSHAF_TEXT_GROUP}"`)
+  if (at < 0) return null
+  // The line groups are the last thing in the file, so the rest of the document is exactly the Quran text.
+  return mushafInkBox(svgText.slice(at))
+}
+
+export const MUSHAF_FRAME_MARK = 'data-mushaf-frame'
+
+// Frames the page: a hair of padding so nothing touches the edge, and the page moved until its own calligraphy is
+// centred. The source pages are halves of a printed spread, so their text block sits about 23 units off centre, to
+// the left on an odd page and to the right on an even one; a phone shows one page at a time, and a page that sits
+// left of centre inside its own frame is exactly what «جايه على الشمال شويه» was. The frame keeps the page's size,
+// so every page renders at the same scale.
 export function cropMushafSvg(svgText) {
   if (typeof svgText !== 'string' || !svgText.includes('viewBox')) return svgText
-  return svgText.replace(/viewBox="([\d.\-]+)[\s,]+([\d.\-]+)[\s,]+([\d.\-]+)[\s,]+([\d.\-]+)"/, (_, x, y, w, h) => {
+  if (svgText.includes(MUSHAF_FRAME_MARK)) return svgText
+  const framed = svgText.replace(/viewBox="([\d.\-]+)[\s,]+([\d.\-]+)[\s,]+([\d.\-]+)[\s,]+([\d.\-]+)"/, (_, x, y, w, h) => {
     const nx = Number(x), ny = Number(y), nw = Number(w), nh = Number(h)
     if (!Number.isFinite(nw) || !Number.isFinite(nh) || nw <= 0 || nh <= 0) return _
+    // The frame is the Quran column and nothing else, so the page fills the screen edge to edge: the surah and
+    // juz names at the top, the page number at the bottom and the page's own wide margins all leave the screen.
+    const column = mushafTextColumnBox(svgText)
+    const ink = column || mushafInkBox(svgText)
+    // A box with no width or height is one stray path, not a page: that page keeps the plain symmetric padding.
+    if (ink && ink.w > nw * 0.1 && ink.h > nh * 0.1) {
+      const padX = ink.w * 0.004
+      const padY = ink.h * 0.004
+      return `viewBox="${(ink.x - padX).toFixed(1)} ${(ink.y - padY).toFixed(1)} ${(ink.w + padX * 2).toFixed(1)} ${(ink.h + padY * 2).toFixed(1)}"`
+    }
     const padX = nw * 0.018
     const padY = nh * 0.015
-    return `viewBox="${(nx - padX).toFixed(1)} ${(ny - padY).toFixed(1)} ${(nw + padX * 2).toFixed(1)} ${(nh + padY * 2).toFixed(1)}" preserveAspectRatio="xMidYMid meet"`
+    return `viewBox="${(nx - padX).toFixed(1)} ${(ny - padY).toFixed(1)} ${(nw + padX * 2).toFixed(1)} ${(nh + padY * 2).toFixed(1)}"`
   })
+  if (framed === svgText) return svgText
+  return framed.replace(/<svg\b/, `<svg ${MUSHAF_FRAME_MARK}="1"`)
 }
 
 export const MUSHAF_SVG_TYPE = 'image/svg+xml'
