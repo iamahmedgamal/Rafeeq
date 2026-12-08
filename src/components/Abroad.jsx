@@ -93,7 +93,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
             <summary className="cursor-pointer">{trEn('مقارنة أسعار البنوك', lang)}</summary>
             <p className="py-1">{trEn('شراء: البنك يشتري منك. بيع: تشتري من البنك. اتأكد منه قبل الصرف.', lang)}</p>
             {(rates.bankRates?.[convCur] || []).map(bank => <p key={bank.bank} className="py-1">{{misr:trEn('بنك مصر', lang),nbe:trEn('البنك الأهلي المصري', lang),cib:'CIB'}[bank.bank]} · شراء {exchangeRateLabel(bank.buy)} · بيع {exchangeRateLabel(bank.sell)}<span className="block text-xs text-slate-500">{exchangeUpdatedLabel(bank.updatedAt)}</span></p>)}
-            <a href="https://geneh.app/en/rates" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline">{trEn('كل البنوك على جنيه', lang)}</a>
+            <a href="https://geneh.app/en/rates" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline">{trEn('كل البنوك على جنيه', lang)} · <bdi dir="ltr">geneh.app</bdi></a>
           </details>
           <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
             <span className="font-bold">{trEn('حاسبة سريعة:', lang)}</span>
