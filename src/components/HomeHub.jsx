@@ -17,6 +17,11 @@ import { clearObsoleteGpsPrayerNotifications, scheduleWorshipNotifications } fro
 import { syncAllWidgets } from '../utils/widgets'
 import { expensesWidgetData } from '../utils/expensesStore'
 import { readWirdResume, wirdResumeLabel } from '../utils/wirdResume'
+import { arCount, MEMBERS_FORMS } from '../utils/arPlural'
+import { FAMILY_VACCINES } from '../data/family'
+import { nextVaccineStage, isVerifiedVaccine } from '../utils/familyDates'
+import { isChildMember } from '../utils/entitlements'
+import { mergedTemps } from '../utils/healthMerge'
 
 const ls={
   getJson:(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}},
@@ -165,10 +170,24 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
 
   const famMeds=HEALTH_FEATURES?ls.getJson('rfq_fam_meds',[]):[]
   const famMembers=HEALTH_FEATURES?ls.getJson('rfq_fam_members',[]):[]
-  const nextMed=HEALTH_FEATURES&&sectionActive('family')&&Array.isArray(famMeds)?famMeds.find(m=>(m.taken||0)<(m.total||1)):null
+  const famVitals=HEALTH_FEATURES?ls.getJson('rfq_fam_vitals',[]):[]
+  const famFevers=HEALTH_FEATURES?ls.getJson('rfq_fam_fevers',[]):[]
+  const famLabs=HEALTH_FEATURES?ls.getJson('rfq_fam_labs',[]):[]
+  const famTemps=mergedTemps(famFevers,famVitals)
   // بيتك: the members the app actually holds. With no members there is no face stack, and the family tile
   // stays in the grid instead, so the section is never an empty decoration.
   const famList=(HEALTH_FEATURES&&Array.isArray(famMembers)?famMembers:[]).filter(m=>m&&String(m.name||'').trim())
+  const familySummary=famList.map(member=>{
+    const vaccine=isChildMember(member)?nextVaccineStage(FAMILY_VACCINES,member.birthDate,stage=>stage.mandatory.filter(item=>!item.supplement&&isVerifiedVaccine(item)).some(item=>!(member.vaccines||[]).includes(item.id))):null
+    const med=(Array.isArray(famMeds)?famMeds:[]).find(item=>{
+      if(item.memberId!==member.id||item.stopped||(!item.ongoing&&(item.taken||0)>=(item.total||1)))return false
+      const started=new Date(item.startAt||Number(String(item.id).replace(/\D/g,''))||Date.now()).getTime()
+      return Number.isFinite(started)&&started+(item.taken||0)*(Number(item.hrs)||0)*3600000<=Date.now()
+    })
+    const fever=famTemps.find(item=>item.memberId===member.id&&Number(item.temp)>=38&&item.remindAt&&new Date(item.remindAt).getTime()>Date.now())
+    const lab=(Array.isArray(famLabs)?famLabs:[]).filter(item=>item.memberId===member.id&&String(item.name||'').trim()).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0]
+    return {member,vaccine:vaccine?.overdue?vaccine:null,med,fever,lab}
+  })
   const showFamily=HEALTH_FEATURES&&sectionActive('family')&&famList.length>0&&!editOrder
   const wird=worshipActive?readWirdResume():null
   const savedTrips=ls.getJson('rfq_trips',[])
@@ -354,14 +373,16 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
               {showFamily&&<section aria-label="بيتك" className="rounded-[18px] border border-line bg-white p-3.5 dark:border-night-line dark:bg-night-2">
                 <div className="flex items-baseline justify-between gap-2">
                   <h2 className="text-[15px] font-bold text-nile dark:text-white">بيتك</h2>
-                  <span className="text-[13px] text-slate-500 dark:text-slate-400">{famList.length} أفراد</span>
+                  <span className="text-[13px] text-slate-500 dark:text-slate-400">{arCount(famList.length,MEMBERS_FORMS)}</span>
                 </div>
-                <div className="mt-2.5 flex items-end justify-between gap-3">
-                  <div className="flex items-center">
-                    {famList.slice(0,3).map((m,i)=><span key={i} className="grid h-8 w-8 place-items-center rounded-full border-2 border-white bg-mint-wash text-[13px] font-bold text-brand dark:border-night-2 dark:bg-brand/20 dark:text-mint" style={{marginInlineStart:i?-8:0}}>{String(m.name).trim().charAt(0)}</span>)}
-                    {famList.length>3&&<span className="grid h-8 w-8 place-items-center rounded-full border-2 border-white bg-slate-100 text-[13px] font-bold text-slate-500 dark:border-night-2 dark:bg-night-line dark:text-slate-300" style={{marginInlineStart:-8}}>+{famList.length-3}</span>}
-                  </div>
-                  {nextMed&&<button type="button" onClick={()=>openPortal('family')} className={'rf-tap '+TAP+' flex min-w-0 items-center gap-2 rounded-full bg-mint-wash px-3 py-1.5 text-[15px] font-bold text-brand dark:bg-brand/15 dark:text-mint'}><span className="truncate">جرعة · {nextMed.name}</span></button>}
+                {famList.length>1&&<div className="mt-2 flex flex-wrap gap-1.5">{famList.map(member=><span key={member.id} className="rounded-full bg-mint-wash px-2.5 py-1 text-xs font-semibold text-nile dark:bg-brand/15 dark:text-mint">{member.name}</span>)}</div>}
+                <div className="mt-2 space-y-1.5 text-xs leading-5 text-slate-600 dark:text-slate-300">
+                  {familySummary.flatMap(({member,vaccine,med,fever,lab})=>[
+                    med&&<p key={member.id+'-med'}>{member.name}: الجرعة المستحقة · {med.name}</p>,
+                    vaccine&&<p key={member.id+'-vaccine'}>{member.name}: تطعيم متأخر · {vaccine.stage.label}</p>,
+                    fever&&<p key={member.id+'-fever'}>{member.name}: آخر حرارة · {fever.temp}°C</p>,
+                    lab&&<p key={member.id+'-lab'}>{member.name}: آخر تحليل · {lab.name}</p>
+                  ].filter(Boolean))}
                 </div>
               </section>}
             </>})()

@@ -140,7 +140,7 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
         onFocus={() => setFocused(true)} onBlur={() => setTimeout(() => setFocused(false), 150)}
         onKeyDown={onKeyDown}
         aria-label={en ? 'Search everything in Rafeeq' : 'دوّر في كل رفيق'}
-        placeholder={en ? 'Search: service, school, product, station, surah…' : 'خدمة، منتج، محطة، سورة…'}
+        placeholder={en ? 'Search: service, school, product, station, surah…' : 'خدمة، مدرسة، منتج، محطة، سورة…'}
         className="min-h-12 min-w-0 flex-1 bg-transparent py-2 text-sm font-medium leading-6 outline-none placeholder:text-[13px] placeholder:font-normal" />
       {q && <button type="button" onClick={clear} aria-label={t('clearSearch')} className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-slate-600 hover:bg-paper dark:text-slate-300 dark:hover:bg-night"><X size={17} aria-hidden="true" /></button>}
     </form>

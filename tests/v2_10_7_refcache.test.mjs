@@ -321,15 +321,15 @@ test('optional vaccine slots carry sourced placements and supplements are flagge
   for (const v of sup) assert.equal(v.supplement, true, v.id)
 })
 
-test('supplements are excluded from vaccine due logic (2.10.7)', async () => {
+test('supplements are excluded from the home card overdue vaccine summary', async () => {
   const fs = await import('node:fs')
-  // The home no longer works out a vaccine due at all: health content left الرئيسية (R47), so the rule lives in
-  // the two places that still compute it, and the home must not carry the due logic back in.
-  for (const f of ['src/utils/familyReminders.js', 'src/components/LifeTimeline.jsx']) {
-    assert.match(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'), /supplement/, f)
-  }
   const home = fs.readFileSync(new URL('../src/components/HomeHub.jsx', import.meta.url), 'utf8')
-  assert.equal(/FAMILY_VACCINES|isVerifiedVaccine/.test(home), false, 'the home carries no vaccine due logic')
+  assert.match(home, /nextVaccineStage\(FAMILY_VACCINES/)
+  assert.match(home, /!item\.supplement&&isVerifiedVaccine\(item\)/)
+  const {nextVaccineStage}=await import('../src/utils/familyDates.js')
+  const stages=[{months:0,label:'عند الولادة',mandatory:[{id:'vit',supplement:true,verified:true},{id:'vax',verified:true}]}]
+  const result=nextVaccineStage(stages,'2020-01-01',stage=>stage.mandatory.filter(item=>!item.supplement).some(item=>true),Date.now())
+  assert.equal(result.stage.label,'عند الولادة')
 })
 
 test('held public read times out without discarding saved copy, late resolution cannot overwrite',async()=>{

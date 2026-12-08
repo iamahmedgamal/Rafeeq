@@ -668,7 +668,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           </div>
         </div>
         {t.contentEdit?.verification==='unconfirmed'&&<p data-testid="train-manual-entry" className="text-xs leading-6 text-amber-800 dark:text-amber-200">اتعدّلت يدويًا ولسه ما اتأكدتش · <bdi>{dmy(t.contentEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(t.contentEdit.sourceUrl||'')?t.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. رقم القطار ومحطاته محفوظة؛ المصدر القديم مش اعتماد للمواعيد أو الدرجة المعدلة. راجع الجهة لتاريخ رحلتك.</p>}
-        <p className="leading-5">{t.leg.scheduled?'المواعيد المجدولة':'مواعيد استرشادية من الدليل'}: قيام {t.leg.dep||'—'} · وصول {t.leg.arr||'—'}</p>
+        <p className="leading-5">{t.leg.scheduled?'المواعيد المجدولة':'مواعيد من الدليل، مش مؤكدة ليوم السفر'}: قيام {t.leg.dep||'—'} · وصول {t.leg.arr||'—'}</p>
         {t.unconfirmed&&<p data-testid="train-unconfirmed" className="text-xs leading-6 text-amber-800 dark:text-amber-200">بيانات القطار غير مؤكدة رسمياً — اتأكد من موقع الحجز الرسمي لتاريخ رحلتك.</p>}
         {routePriceLabel(t)&&<p data-testid="route-start-price" className="text-xs font-bold leading-6 text-amber-800 dark:text-amber-200">{routePriceLabel(t)}</p>}
         {t.sampleDate&&<p data-testid="train-dated-sample" className="text-xs leading-6 text-amber-800 dark:text-amber-200">عينة مواعيد وأسعار ليوم <bdi>{dmy(t.sampleDate)}</bdi> من موقع الحجز الرسمي (اتقرا <bdi>{dmy(t.checkedAt)}</bdi>). المواعيد تتغير حسب اليوم والموسم — اتأكد قبل الحجز.</p>}

@@ -1,6 +1,8 @@
 // Generates static, indexable public pages (Arabic) into public/. Run: npm run seo
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { BUILTIN } from '../src/data/services.js'
+import { SCHOOLS } from '../src/data/schools.js'
+import { arCount } from '../src/utils/arPlural.js'
 import { verifiedGuideFees } from '../src/site/settings.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
 import { SITE_ORIGIN } from '../src/site/siteOrigin.js'
@@ -161,6 +163,88 @@ urls.push('/services/')
 // and the licences page cannot drift apart.
 const licencesAbout = JSON.parse(readFileSync(new URL('../src/data/licences.json', import.meta.url), 'utf8')).about
 
+// ---------- schools by governorate ----------
+// 8 Dec, Ahmed: the schools page listed nothing. The 64 rows carry an area string that is not uniform — some name
+// the governorate and the district after a middot, some name only a district — so this table folds the ones that
+// name no governorate and everything else splits on the middot. A wrong fold puts a school on the wrong page, so
+// the table is the only place that decides a page and it is short enough to read.
+const AREA_GOV = {
+  '6 أكتوبر / طريق الواحات': 'الجيزة',
+  'أسوان الجديدة': 'أسوان',
+  'الأقصر (طيبة الجديدة)': 'الأقصر',
+  'الأندلس (القاهرة الجديدة)': 'القاهرة',
+  'التجمع الأول / البنفسج': 'القاهرة',
+  'التجمع الخامس': 'القاهرة',
+  'القاهرة الجديدة / التجمع الثالث': 'القاهرة',
+  'القاهرة الجديدة / التجمع الخامس': 'القاهرة',
+  'المريوطية / الهرم': 'الجيزة',
+  'المعادي': 'القاهرة',
+  'المعادي / دجلة': 'القاهرة',
+  'المعادي الجديدة / زهراء المعادي': 'القاهرة',
+  'الياسمين (القاهرة الجديدة)': 'القاهرة',
+  'حدائق أكتوبر / 6 أكتوبر': 'الجيزة',
+}
+// The address of a governorate page. A governorate with no slug here throws instead of getting a made-up URL.
+const GOV_SLUG = {
+  'القاهرة': 'cairo', 'الجيزة': 'giza', 'الإسكندرية': 'alexandria', 'الشرقية': 'sharqia',
+  'الدقهلية': 'daqahlia', 'دمياط': 'damietta', 'المنوفية': 'menoufia', 'الإسماعيلية': 'ismailia',
+  'أسوان': 'aswan', 'مرسى مطروح': 'matrouh', 'كفر الشيخ': 'kafr-elsheikh', 'قنا': 'qena',
+  'سوهاج': 'sohag', 'جنوب سيناء': 'south-sinai', 'بورسعيد': 'portsaid', 'المنيا': 'minya',
+  'الفيوم': 'fayoum', 'أسيوط': 'assiut', 'الأقصر': 'luxor', 'البحيرة': 'beheira',
+  'السويس': 'suez', 'الغربية': 'gharbia', 'القليوبية': 'qalyubia', 'بني سويف': 'beni-suef',
+  'الوادي الجديد': 'new-valley',
+  'شمال سيناء': 'north-sinai', 'البحر الأحمر': 'red-sea',
+}
+const SCHOOL_FORMS = { one: 'مدرسة واحدة', two: 'مدرستان', few: 'مدارس', many: 'مدرسة' }
+// A governorate written short in the data folds into the page that already exists for it.
+const GOV_ALIAS = { 'مطروح': 'مرسى مطروح' }
+const GOV_NAMES = Object.keys(GOV_SLUG).sort((a, b) => b.length - a.length)
+// A governorate named inside a longer area string still wins: دمياط الجديدة is دمياط, أسوان الجديدة is أسوان.
+const govOf = area => {
+  const text = String(area || '').trim()
+  if (AREA_GOV[text]) return AREA_GOV[text]
+  const head = text.split('·')[0].trim()
+  if (GOV_SLUG[head]) return head
+  if (GOV_ALIAS[head]) return GOV_ALIAS[head]
+  const named = GOV_NAMES.find(g => head.startsWith(g)) || GOV_NAMES.find(g => text.includes(g))
+  return named || head
+}
+const slugOf = gov => {
+  const slug = GOV_SLUG[gov]
+  if (!slug) throw new Error('no slug for governorate: ' + gov)
+  return slug
+}
+const govGroups = (() => {
+  const groups = new Map()
+  for (const s of SCHOOLS) {
+    const gov = govOf(s.area)
+    if (!groups.has(gov)) groups.set(gov, [])
+    groups.get(gov).push(s)
+  }
+  return [...groups.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], 'ar'))
+})()
+
+const schoolsIndexSection = () => '<h2>المدارس حسب المحافظة</h2>'
+  + '<p>الدليل مقسوم على صفحات بحسب المحافظة. كل صف على صفحته بيقول مصدره وتاريخ آخر مراجعة ليه، واللي لسه محتاج تأكيد مكتوب إنه كده.</p><ul>'
+  + govGroups.map(([gov, rows]) => `<li><a href="/schools/${slugOf(gov)}/">مدارس ${esc(gov)}</a> — ${esc(arCount(rows.length, SCHOOL_FORMS))}</li>`).join('')
+  + '</ul>'
+
+const hostOf = u => { try { return new URL(u).host.replace(/^www\./, '') } catch { return '' } }
+// A row prints only the fields it has. The source and the review date are on every row: a row that cannot name
+// where it came from says so, rather than reading like a checked fact.
+const schoolRow = s => {
+  const meta = [s.type, s.area].filter(Boolean).map(esc).join(' · ')
+  const src = isValidHttpsUrl(s.sourceUrl)
+    ? `<a href="${esc(s.sourceUrl)}" rel="nofollow noopener">${esc(hostOf(s.sourceUrl))}</a>`
+    : 'مصدر مش منشور'
+  return `<article><h2>${esc(s.name)}</h2>`
+    + (meta ? `<p class="note">${meta}</p>` : '')
+    + (s.address ? `<p>${esc(s.address)}</p>` : '')
+    + (s.fees ? `<p>${esc(s.fees)}</p>` : '')
+    + (s.phone ? `<p class="note">الهاتف: <bdi dir="ltr">${esc(s.phone)}</bdi></p>` : '')
+    + `<p class="note">المصدر: ${src}${s.checkedAt ? ' · آخر مراجعة: ' + esc(dmy(s.checkedAt)) : ' · تاريخ المراجعة مش مسجل'}</p></article>`
+}
+
 const simple = [
   ['/transit/', 'دليل المواصلات داخل تطبيق رفيق', 'مترو القاهرة والقطار الكهربائي والمونوريل والأتوبيس الترددي والقطارات والسوبر جيت.', '<h1>دليل المواصلات داخل تطبيق رفيق</h1><p>تصفح أدلة المترو والقطار الكهربائي والمونوريل والأتوبيس الترددي، وقراءات قطارات مرتبطة بتاريخها داخل تطبيق رفيق. التغطية والمواعيد والأسعار مش كلها متحققة أو لحظية؛ راجع المشغل قبل السفر.</p>'
     + '<h2>القسم بيغطي إيه</h2><ul><li>مترو القاهرة: الخطوط ومسار كل خط والمحطات.</li><li>القطار الكهربائي الخفيف (LRT) والمونوريل.</li><li>الأتوبيس الترددي (BRT) والقطارات والسوبر جيت.</li></ul>'
@@ -171,7 +255,8 @@ const simple = [
     + '<h2>القسم بيغطي إيه</h2><ul><li>دليل مدارس بأنواعها ومراحلها.</li><li>شروط التقديم والتحويل.</li><li>بوابة التقديم الرسمية اللي بتفتحها، حيث تكون متاحة.</li></ul>'
     + '<h2>تقدر تعمل إيه</h2><p>تدور على مدرسة، وتشوف شروط التقديم والتحويل المكتوبة عنها، وتفتح بوابة التقديم لو موجودة، وتقرا مصدر كل حقل وتاريخ مراجعته قبل ما تعتمد عليه.</p>'
     + '<h2>حدود البيانات</h2><p>الدليل مش سجل رسمي شامل، ومش كل مدرسة لها هاتف أو موقع متحقق، وبعض الشروط بتتغير كل سنة. اتأكد من المدرسة أو من البوابة الرسمية قبل التقديم، والمصادر وتواريخ المراجعة في <a href="/official-sources">صفحة المصادر</a>.</p>'
-    + '<p class="note">المصادر تشمل صفحات رسمية وأدلة مرجعية. المصدر والتاريخ وحدود كل حقل موضحين حيث تتوفر الأدلة.</p>'],
+    + '<p class="note">المصادر تشمل صفحات رسمية وأدلة مرجعية. المصدر والتاريخ وحدود كل حقل موضحين حيث تتوفر الأدلة.</p>'
+    + schoolsIndexSection()],
   ['/help/', 'مساعدة رفيق', 'أسئلة وإجابات عن استخدام تطبيق رفيق.', '<h1>مساعدة</h1><h2>هل التطبيق مجاني؟</h2><p>نعم، الخدمات الأساسية مجانية، وبرو اختياري وحدود مزاياه موضحة داخل التطبيق.</p><h2>هل مستندات الخزنة ترفع للإنترنت؟</h2><p>لا، صور المستندات تبقى على جهازك. التشفير مرتبط بتفعيل قفل الخزنة برقم سري؛ بعض الملفات القديمة غير المقفلة قد تكون محفوظة من غير تشفير.</p><h2>كيف أبلغ عن معلومة خاطئة؟</h2><p>من داخل التطبيق عبر «تواصل معنا».</p>'
     + '<h2>هل رفيق تطبيق حكومي؟</h2><p>لأ. رفيق تطبيق مصري مستقل ومش تابع لأي جهة حكومية. المصادر وتواريخ المراجعة بتظهر حيث تتوفر، وفيه بيانات لسه محتاجة تحقق، فاتأكد من المصدر الرسمي قبل أي إجراء.</p>'
     + '<h2>أنزّله إزاي على أندرويد؟</h2><p>اضغط «حمّل التطبيق»، افتح الملف بعد ما يخلص، ولو الموبايل سألك اسمح بالتثبيت من المتصفح، وبعدين «تثبيت». التحديثات الجاية بتوصلك من جوه التطبيق، والخطوات بالتفصيل في <a href="/install">صفحة التثبيت</a>.</p>'
@@ -185,6 +270,24 @@ const simple = [
     + '<h2>لو لقيت حاجة غلط</h2><p>من داخل التطبيق عبر «تواصل معنا»، أو من <a href="/help/">صفحة المساعدة</a>.</p>']
 ]
 for (const [path, title, desc, body] of simple) { write(path, page({ path, title, desc, body })); urls.push(path) }
+// One page per governorate, each row carrying its own source and its own review date.
+for (const [gov, rows] of govGroups) {
+  const path = `/schools/${slugOf(gov)}/`
+  const dates = rows.map(s => s.checkedAt).filter(Boolean).sort()
+  const newest = dates.length ? dates[dates.length - 1] : ''
+  write(path, page({
+    path,
+    title: `مدارس ${gov}`,
+    desc: `دليل مدارس ${gov}: ${arCount(rows.length, SCHOOL_FORMS)}، بالنوع والعنوان ومصدر كل صف وتاريخ مراجعته.`,
+    body: `<h1>مدارس ${esc(gov)}</h1>`
+      + `<p>${esc(arCount(rows.length, SCHOOL_FORMS))} في دليل رفيق. كل صف بيقول مصدره وتاريخ آخر مراجعة ليه، واللي لسه محتاج تأكيد مكتوب إنه كده.</p>`
+      + (newest ? `<p class="note">أحدث مراجعة على الصفحة دي: ${esc(dmy(newest))}</p>` : '')
+      + '<p class="note">دي نسخة من الدليل المدمج جوه تطبيق رفيق. الدليل مش سجل رسمي شامل، وبعض الشروط بتتغير كل سنة، فاتأكد من المدرسة أو من البوابة الرسمية قبل التقديم.</p>'
+      + rows.map(schoolRow).join('')
+      + '<p><a href="/schools/">كل المحافظات</a> · <a href="/official-sources">المصادر وتواريخ المراجعة</a></p>'
+  }))
+  urls.push(path)
+}
 // Pages Play Console and users link to; they are static HTML in public/.
 // Pages serves the extensionless path with 200 and 308s the .html form, so the sitemap
 // must list the URL that answers 200.

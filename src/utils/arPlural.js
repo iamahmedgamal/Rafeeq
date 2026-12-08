@@ -9,4 +9,4 @@ export function arCount(n, forms) {
   return count + ' ' + word
 }
 export const MEMBERS_FORMS = { zero: 'لا أفراد', one: 'فرد واحد', two: 'فردان', few: 'أفراد', many: 'فردًا' }
-export const REQUEST_TYPES_FORMS = { one: 'نوع طلب واحد', two: 'نوعا طلب', few: 'أنواع طلب', many: 'نوع طلب' }
+export const REQUEST_TYPES_FORMS = { one: 'نوع طلب واحد', two: 'نوعان', few: 'أنواع من الطلبات', many: 'نوعاً' }

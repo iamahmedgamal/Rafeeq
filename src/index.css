@@ -338,23 +338,25 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 html.amoled {
   --rf-card-wash: .20;
   --rf-card-ink: #F4F7F5; --rf-card-2nd-ink: #CFD9D5;
-  --rf-card-amber: #E0AE6E; --rf-card-amber-track: rgba(224,174,110,.20); --rf-card-amber-halo: rgba(224,174,110,.14);
-  --rf-fasting-ink: #FFD37A;
+  --rf-card-amber: #E0AE6E; --rf-card-amber-track: rgba(255,255,255,.30); --rf-card-amber-halo: rgba(224,174,110,.14);
+  --rf-card-2nd-ink: #FFFFFF; --rf-fasting-ink: #FFFFFF;
 }
-.rf-prayer-card { display: block; }
+.rf-prayer-card { display: block; --rf-card-ink: #fff; --rf-card-2nd-ink: #fff; --rf-fasting-ink: #fff; --rf-card-amber-track: rgb(255 255 255 / .30); --rf-card-amber: #fff; }
 .rf-prayer-body { box-sizing: border-box; display: flex; width: 100%; height: 134px; flex-direction: column;
-  padding: 14px 16px; border: 1px solid rgb(var(--c-line)); border-bottom: 0; border-radius: 20px 20px 0 0;
-  background: rgb(var(--c-mint-wash) / var(--rf-card-wash)); color: var(--rf-card-ink); }
-.dark .rf-prayer-body { border-color: rgb(var(--c-night-line)); }
-.rf-prayer-card.rf-no-strip .rf-prayer-body { border-bottom: 1px solid rgb(var(--c-line)); border-radius: 20px; }
-.dark .rf-prayer-card.rf-no-strip .rf-prayer-body { border-bottom-color: rgb(var(--c-night-line)); }
+  padding: 14px 16px; border: 1px solid rgb(var(--c-line)); border-bottom: 1px solid rgb(255 255 255 / .18); border-radius: 20px 20px 0 0;
+  background: rgb(var(--c-nile)); color: #fff; }
+.dark .rf-prayer-body { border-color: rgb(var(--c-night-line)); border-bottom-color: rgb(255 255 255 / .18); }
+.rf-prayer-card.rf-no-strip .rf-prayer-body { border-bottom: 1px solid rgb(255 255 255 / .18); border-radius: 20px; }
+.dark .rf-prayer-card.rf-no-strip .rf-prayer-body { border-bottom-color: rgb(255 255 255 / .18); }
 /* The 7dp dot with its 5dp halo at 14% of the same amber, the card's one accent mark. */
 .rf-prayer-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rf-card-amber); box-shadow: 0 0 0 5px var(--rf-card-amber-halo); }
 .rf-prayer-strip { box-sizing: border-box; display: flex; height: 28px; align-items: center;
   justify-content: space-between; gap: 12px; padding: 0 15px; border: 1px solid rgb(var(--c-line));
-  border-top: 0; border-radius: 0 0 20px 20px; background: var(--rf-strip); color: var(--rf-strip-ink);
+  border-top: 0; border-radius: 0 0 20px 20px; background: rgb(var(--c-nile)); color: #fff;
   font-size: 12px; font-weight: 600; }
+/* Keep every descendant legible over the brand surface, even when it has a local text-color utility. */
 .dark .rf-prayer-strip { border-color: rgb(var(--c-night-line)); }
+.rf-prayer-body *, .rf-prayer-strip * { color: #fff !important; }
 /* Each end is one unbroken run: a currency label never separates from its number, at any width. */
 /* Each end is one unbroken run, and the rate's end is its own tap target into العملات while the card opens
    الصلاة: the strip has two distinct ends, so neither route is lost. */
@@ -762,9 +764,23 @@ html.amoled .rf-home-intro { background: #080808; border-color: #282828; }
 @media(max-width:380px){.rf-home-intro,.rf-admin-page-header{padding:12px}.rf-home .rf-service-card{overflow-wrap:anywhere}.rf-admin-main th,.rf-admin-main td{padding:9px 10px}}
 @media(prefers-reduced-motion:reduce){.rf-home .rf-service-card,.rf-a-card,.rf-appbar{transition:none!important;animation:none!important}.rf-home .rf-service-card:active{transform:none}}
 
+/* VIP avatars have identity-scoped wrapper motion; shared glyph paths stay untouched. */
+.rfa.rfa-vip-1{transform-origin:50% 50%;animation:rfa-flame-dance 2.4s ease-in-out infinite}
+.rfa.rfa-vip-2{transform-origin:50% 50%;animation:rfa-star-turn 18s linear infinite}
+.rfa.rfa-vip-3{transform-origin:50% 50%;animation:rfa-ember-rise 2.8s ease-in-out infinite}
+.rfa.rfa-vip-4{transform-origin:50% 50%;animation:rfa-ring-breathe 2.6s ease-in-out infinite}
+.rfa.rfa-vip-5{transform-origin:50% 50%;animation:rfa-gem-shimmer 3.6s ease-in-out infinite}
+.rfa.rfa-vip-6{transform-origin:50% 50%;animation:rfa-star-twinkle 3.2s ease-in-out infinite}
+.rfa.rfa-breathe-slow{animation:rfa-breathe-slow 5s ease-in-out infinite}
+.rfa.rfa-beat{animation:rfa-beat 2.2s ease-in-out infinite}
+.rfa.rfa-still{animation:none!important}.rfa.rfa-still *{animation:none!important}
+[data-avatar-card]:hover{outline:2px solid rgb(var(--c-brand) / .35);outline-offset:1px}
+[data-avatar-card]:active{transform:scale(.96)}
+
 /* Animated avatars (AnimatedGlyphs.jsx). Scoped by .rfa; still/reduced-motion freeze them. Each character mixes its own head motion (rfa-m-*), eye lid and pupil path. */
-.rfa-still *{animation:none!important}
+.rfa.rfa-still{animation:none!important}.rfa.rfa-still *{animation:none!important}
 @media (prefers-reduced-motion:reduce){.rfa *{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.rfa.rfa-bob,.rfa.rfa-sway,.rfa.rfa-flicker,.rfa.rfa-shine,.rfa.rfa-floaty,.rfa.rfa-spin,.rfa.rfa-tilt,.rfa.rfa-breathe-slow,.rfa.rfa-beat,.rfa[class*="rfa-vip-"]{animation:none!important}}
 .rfa [class*="rfa-"]{transform-box:fill-box;transform-origin:50% 50%}
 .rfa .rfa-pu{animation-duration:4.4s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
 .rfa .rfa-p-look{animation-name:p-look}.rfa .rfa-p-up{animation-name:p-up;animation-duration:5.2s}.rfa .rfa-p-down{animation-name:p-down;animation-duration:6s}
@@ -807,6 +823,15 @@ html.amoled .rf-home-intro { background: #080808; border-color: #282828; }
 .rfa.rfa-bob{animation:bobkf 2.6s ease-in-out infinite}.rfa.rfa-sway{transform-origin:50% 100%;animation:swaykf 3.2s ease-in-out infinite}
 .rfa.rfa-flicker{animation:flick 1.8s ease-in-out infinite}.rfa.rfa-shine{animation:shinekf 3s ease-in-out infinite}
 .rfa.rfa-floaty{animation:bobkf 3.4s ease-in-out infinite}.rfa.rfa-spin{animation:spinkf 5s ease-in-out infinite}.rfa.rfa-tilt{transform-origin:50% 100%;animation:m-tilt 4.8s ease-in-out infinite}
+@keyframes rfa-flame-dance{0%,100%{transform:translateY(0) scale(1,1)}35%{transform:translateY(-1.2px) scale(.97,1.06)}70%{transform:translateY(-.4px) scale(1.02,.97)}}
+@keyframes rfa-ember-rise{0%{transform:translateY(0);opacity:.85}100%{transform:translateY(-2.2px);opacity:.5}}
+@keyframes rfa-star-turn{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+@keyframes rfa-star-twinkle{0%,100%{opacity:.85}50%{opacity:1}}
+@keyframes rfa-ring-breathe{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.06);opacity:1}}
+@keyframes rfa-gem-shimmer{0%,100%{transform:rotate(-3deg) scale(1);opacity:.9}50%{transform:rotate(3deg) scale(1.04);opacity:1}}
+@keyframes rfa-breathe-slow{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.4px)}}
+@keyframes rfa-beat{0%,100%{transform:scale(1)}12%{transform:scale(1.05)}24%{transform:scale(1)}36%{transform:scale(1.03)}48%{transform:scale(1)}}
+
 @keyframes p-look{0%,12%,100%{transform:translateX(0)}25%,42%{transform:translateX(-.9px)}58%,76%{transform:translateX(.9px)}}
 @keyframes p-up{0%,15%,100%{transform:translate(0,0)}30%,48%{transform:translate(.4px,-.9px)}62%,80%{transform:translate(-.3px,.5px)}}
 @keyframes p-down{0%,20%,100%{transform:translate(0,0)}40%,70%{transform:translate(0,.9px)}}

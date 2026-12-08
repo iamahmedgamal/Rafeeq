@@ -31,7 +31,7 @@ export const DICT={
     mainSections:'الأقسام الرئيسية',
     newBadge:'جديد',
     clearSearch:'مسح',
-    noResults:'مفيش نتيجة. جرّب كلمة تانية أو ابعت لنا اقتراح من "تواصل معانا".',
+    noResults:'مفيش نتيجة للكلمة دي. جرّب جزء من الاسم بس، أو اكتبه زي ما هو مكتوب على الورق.',
     notificationsAria:'الإشعارات والأخبار',
     supportAria:'الرسائل والدعم',
     proBadge:HEALTH_FEATURES?'رفيق برو':'عضو مميز',

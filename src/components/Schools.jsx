@@ -370,7 +370,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
             <p className="text-xs text-slate-500 dark:text-slate-400">{en?'Showing':'عرض'} {shown.length} {en?'of':'من أصل'} {list.length} {schoolUnit(list.length)}</p>
           </div>
 
-          {!shown.length && <p role="status" className="text-center text-xs text-slate-500">{trEn('مفيش مدارس مطابقة للبحث ده.', lang)}</p>}
+          {!shown.length && <p role="status" className="text-center text-xs text-slate-500">{trEn('مفيش مدارس مطابقة للبحث ده. جرّب جزء من اسم المدرسة أو اسم المحافظة بدل الاسم الكامل.', lang)}</p>}
           {cardError&&<p role="alert" className="text-sm text-red-700 dark:text-red-300">{cardError}</p>}
           {shown.map((s, i) => (
             <div key={s.id || i} className="rounded-3xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">

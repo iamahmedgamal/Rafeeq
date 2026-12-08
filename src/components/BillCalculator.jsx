@@ -52,12 +52,13 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
     </div>
 
     {mode==='elec'?<div className="space-y-3">
-      <div className="flex flex-wrap gap-1.5 text-xs">{[['regular',trEn('منزلي عادي', lang)],['kodi',trEn('عداد كودي', lang)],['prepaid',trEn('مسبق الدفع (كارت)', lang)],['old',trEn('عداد قديم', lang)]].map(([k,l])=><button key={k} type="button" onClick={()=>setMeterType(k)} className={'rounded-xl px-2.5 py-1 font-bold '+(meterType===k?'bg-nile text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{l}</button>)}</div>
+      <div className="grid grid-cols-2 gap-1.5 text-xs">{[['regular',trEn('منزلي عادي', lang),trEn('فاتورة بشرائح ورقم اشتراك', lang)],['kodi',trEn('عداد كودي', lang),trEn('كود بيتكتب في العداد', lang)],['prepaid',trEn('مسبق الدفع (كارت)', lang),trEn('شحن بكارت في العداد', lang)],['old',trEn('عداد قديم', lang),trEn('عداد قديم مش مسبق الدفع ولا كودي', lang)]].map(([k,l,hint])=><button key={k} type="button" onClick={()=>setMeterType(k)} className={'rounded-xl px-2.5 py-1.5 text-start font-bold '+(meterType===k?'bg-nile text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}><span className="block">{l}</span><span className={'mt-0.5 block text-[11px] font-normal '+(meterType===k?'text-white/80':'text-slate-500 dark:text-slate-400')}>{hint}</span></button>)}</div>
       <div>
         <div className="flex items-center justify-between text-xs font-bold mb-1.5">
           <span>{trEn('الاستهلاك الشهري (كيلووات/ساعة)', lang)}</span>
           <span className="text-brand">{kwh} {trEn('ك.و.س', lang)}</span>
         </div>
+        <p className="mb-1.5 text-[11px] leading-4 text-slate-500 dark:text-slate-400">{trEn('الرقم ده في الفاتورة غالبًا اسمه «الاستهلاك» أو «كمية الاستهلاك»، وبالكيلووات ساعة.', lang)}</p>
         <input type="range" min="0" max="1200" step="10" value={kwh} onChange={e=>setKwh(Number(e.target.value))} className="w-full accent-brand"/>
         <div className="flex items-center gap-2 mt-2">
           <input type="number" min="0" max="5000" value={kwh} onChange={e=>setKwh(Math.max(0,Number(e.target.value)||0))} className="w-28 rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs font-bold dark:border-night-line dark:bg-night"/>

@@ -13,8 +13,8 @@ export default function OfflineModeNotice({ lang = 'ar' }) {
   const { works, needsNet } = offlineEssentials(lang)
   return <div className="mb-3 space-y-1.5" role="status" aria-live="polite">
     <OfflineBanner message={en
-      ? 'No internet right now. The essentials keep working from what is saved on your phone.'
-      : 'مفيش نت دلوقتي. الأساسيات شغالة من المحفوظ على موبايلك.'} />
+      ? `No internet right now. Working from what is saved on your phone: ${works.slice(0, 3).map(x => x.label).join(' · ')}${works.length > 3 ? ' and more' : ''}.`
+      : `مفيش نت دلوقتي. شغال من المحفوظ على موبايلك: ${works.slice(0, 3).map(x => x.label).join(' · ')}${works.length > 3 ? ' وغيره' : ''}.`} />
     <button type="button" onClick={() => setShowDetails(v => !v)} aria-expanded={showDetails}
       className="inline-flex min-h-9 items-center gap-1 rounded-full bg-amber-100/80 px-3 text-xs font-bold text-amber-950 dark:bg-amber-500/15 dark:text-amber-100">
       <WifiOff size={12} aria-hidden="true" />

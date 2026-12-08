@@ -437,7 +437,7 @@ function FrameArt({ id, uid }) {
   return null
 }
 
-export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = false, isPro = false, size = 'md', still = false, studioAvatar, studioFrame }) {
+export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = false, isPro = false, size = 'md', still = false, bareFrame = false, studioAvatar, studioFrame }) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   if (isOfficial || avatarId === 'official' || avatarId === 'rafeeq_logo') {
     return <img src="/icon-512.png" alt="رفيق الرسمي" className="h-10 w-10 rounded-full object-cover border-2 border-brand shadow-sm shrink-0" />
@@ -452,9 +452,9 @@ export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = 
   }
   const av = getAvatarById(avatarId)
   const fr = getFrameById(frameId)
-  const animCls = av.anim === 'flame' ? 'rf-av-flame' : av.anim === 'pulse' ? 'rf-av-pulse' : av.anim === 'float' ? 'rf-av-float' : ''
+  const animCls = av.vipOnly ? '' : av.anim === 'flame' ? 'rf-av-flame' : av.anim === 'pulse' ? 'rf-av-pulse' : av.anim === 'float' ? 'rf-av-float' : ''
   const artFrame = av.vipOnly ? null : (ART_FRAMES.has(frameId) ? frameId : null)
-  const frameCls = av.vipOnly
+  const frameCls = bareFrame ? '' : av.vipOnly
     ? 'ring-2 ring-fuchsia-400'
     : artFrame
       ? ''
@@ -479,7 +479,7 @@ export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = 
     >
       <div className="h-full w-full overflow-hidden rounded-full">
         <svg viewBox="0 0 40 40" className="h-full w-full" aria-hidden="true">
-          {ANIMATED_SHAPES.includes(av.shape)?<AnimatedGlyph shape={av.shape} fg={av.fg} accent={av.accent} still={still||!av.proOnly}/>:OBJECT_MOTION[av.shape]?<g className={`rfa ${OBJECT_MOTION[av.shape]}${still||!av.proOnly?' rfa-still':''}`}><ShapeGlyph shape={av.shape} fg={av.fg} accent={av.accent} /></g>:<ShapeGlyph shape={av.shape} fg={av.fg} accent={av.accent} />}
+          {ANIMATED_SHAPES.includes(av.shape)?<AnimatedGlyph shape={av.shape} fg={av.fg} accent={av.accent} still={still||!av.proOnly}/>:OBJECT_MOTION[av.shape]?<g className={`rfa ${OBJECT_MOTION[av.shape]}${still||!av.proOnly?' rfa-still':''}`}><ShapeGlyph shape={av.shape} fg={av.fg} accent={av.accent} /></g>:av.vipOnly?<g className={`rfa rfa-vip-${avatarId.replace('av_vip_','')}${still||!av.proOnly?' rfa-still':''}`}><ShapeGlyph shape={av.shape} fg={av.fg} accent={av.accent}/></g>:<g className={`rfa${still||!av.proOnly?' rfa-still':''}`}><ShapeGlyph shape={av.shape} fg={av.fg} accent={av.accent}/></g>}
         </svg>
       </div>
       {artFrame&&<FrameArt id={artFrame} uid={uid}/>}

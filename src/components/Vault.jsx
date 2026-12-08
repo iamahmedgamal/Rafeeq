@@ -641,7 +641,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       </div>
     </div>}
 
-    {!isPro&&docs.length>policy.freeDocuments&&<p className="rounded-xl bg-paper p-3 text-sm dark:bg-night">{en?'Choose the documents to keep active. You can still download or delete all stored files.':'اختار المستندات النشطة مجانًا. تقدر تحمل أو تحذف كل الملفات المحفوظة.'}</p>}
+    {!isPro&&docs.length>policy.freeDocuments&&<p className="rounded-xl bg-paper p-3 text-sm dark:bg-night">{en?'Choose the documents to keep active. The rest are not deleted: download or delete them whenever you want.':'اختار المستندات اللي تفضل نشطة. الباقي مش بيتمسح: تقدر تحمّله أو تحذفه وقت ما تحب.'}</p>}
     {isPro&&docs.length>1&&<div className="flex flex-wrap gap-2" role="group" aria-label={en?'Filter by category':'فلتر حسب النوع'}>
       {['',...new Set(docs.map(d=>d.cat))].map(c=><button type="button" key={c||'all'} aria-pressed={catFilter===c} onClick={()=>setCatFilter(c)} className={'rounded-full border px-3 py-1 text-xs font-bold '+(catFilter===c?'border-brand bg-brand text-white':'border-line')}>{c||(en?'All':'الكل')}</button>)}
     </div>}

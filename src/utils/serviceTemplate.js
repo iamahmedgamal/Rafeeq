@@ -29,14 +29,11 @@ export function normalizeOptions(rec, v, fees) {
   if (raw) return raw.map((o, idx) => {
     const fee = Number.isFinite(Number(o.feeEgp)) && o.feeEgp !== null && o.feeEgp !== '' && o.feeState !== 'unconfirmed' ? Number(o.feeEgp) : null
     const range = Array.isArray(o.feeRangeEgp) && o.feeRangeEgp.length === 2 && o.feeState === 'estimate' ? `${o.feeRangeEgp[0]} إلى ${o.feeRangeEgp[1]} جنيه` : ''
-    return { idx, label: shortSpeedLabel(o.label), fee: range || (fee == null ? '' : `${fee} جنيه`), feeTag: o.feeState === 'estimate' ? 'تقدير' : '', verdict: String(o.verdictText || '').trim(), durationTag: o.durationState === 'estimate' && String(o.duration || '').trim() ? 'تقدير' : '', durationNote: String(o.durationNote || ''), duration: String(o.duration || durationText(o)).replace(/^0 إلى (\d+) (يوم|ساعة)/, 'نفس اليوم إلى $1 $2').replace('نفس اليوم إلى 1 ساعة','حتى ساعة'), channel: o.channel || 'unknown' }
+    return { idx, label: shortSpeedLabel(o.label), fee: range || (fee == null ? '' : `${fee} جنيه`), feeTag: o.feeState === 'estimate' ? 'تقدير' : '', durationTag: o.durationState === 'estimate' && String(o.duration || '').trim() ? 'تقدير' : '', durationNote: String(o.durationNote || ''), duration: String(o.duration || durationText(o)).replace(/^0 إلى (\d+) (يوم|ساعة)/, 'نفس اليوم إلى $1 $2').replace('نفس اليوم إلى 1 ساعة','حتى ساعة'), channel: o.channel || 'unknown' }
   })
   return (fees || []).map((f, idx) => {
     const unconfirmed = f.state === 'unconfirmed' || /غير مؤكد/.test(String(f.price || ''))
-    // A fee row with no price is a verdict («مفيش تعريفة منشورة») and its sentence is the whole row. The options grid
-    // draws a verdict in the slot where an amount would go, so dropping it here left the row as a label with an empty
-    // box under it: the screen showed a price-shaped hole where the record's own sentence should have been.
-    return { idx, label: shortSpeedLabel(f.label), fee: unconfirmed ? '' : (p => (/^\s*[+]?\d[\d.,]*(\s*[-–]\s*\d[\d.,]*)?\s*$/.test(p) ? p.trim().replace(/\s*[-–]\s*/, ' إلى ') + ' جنيه' : p))(String(f.price || '')), feeTag: f.state === 'estimate' ? 'تقدير' : '', verdict: String(f.verdictText || '').trim(), duration: durationFromLabel(f.label), channel: /أونلاين/.test(`${f.label} ${f.price}`) ? 'online' : 'unknown' }
+    return { idx, label: shortSpeedLabel(f.label), fee: unconfirmed ? '' : (p => (/^\s*[+]?\d[\d.,]*(\s*[-–]\s*\d[\d.,]*)?\s*$/.test(p) ? p.trim().replace(/\s*[-–]\s*/, ' إلى ') + ' جنيه' : p))(String(f.price || '')), feeTag: f.state === 'estimate' ? 'تقدير' : '', duration: durationFromLabel(f.label), channel: /أونلاين/.test(`${f.label} ${f.price}`) ? 'online' : 'unknown' }
   })
 }
 // A document entry is either a plain string or {text, condition}. Some research rows carry the condition inside

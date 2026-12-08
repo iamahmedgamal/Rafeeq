@@ -93,6 +93,8 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
   const [chatId, setChatId] = useState(() => newId())
   const [messages, setMessages] = useState([welcome])
   const [copied, setCopied] = useState(-1)
+  // 8 Dec: copying and clearing history used to fail in silence. One line says what happened.
+  const [notice, setNotice] = useState('')
   const listRef = useRef(null)
   const inputRef = useRef(null)
   const abortRef = useRef(null)
@@ -199,7 +201,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
     try {
       const tok = auth.currentUser ? await auth.currentUser.getIdToken().catch(() => '') : ''
       if (tok) await fetch(apiUrl('/api/ai'), { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` }, body: JSON.stringify({ action: 'delete_conversations' }) })
-    } catch {}
+    } catch { setNotice(isEn ? 'Cleared on this phone, but your account copy was not deleted. Try again when the connection is back.' : 'المحادثات اتشالت من الموبايل، ومقدرناش نمسحها من حسابك. جرّب تاني لما النت يرجع.') }
   }
   const [reportIdx, setReportIdx] = useState(-1)
   const [reported, setReported] = useState({})
@@ -211,7 +213,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
       setReported(x => ({ ...x, [i]: r.ok ? 'sent' : 'error' }))
     } catch { setReported(x => ({ ...x, [i]: 'error' })) }
   }
-  const copy = async (text, i) => { try { await navigator.clipboard.writeText(text); setCopied(i); setTimeout(() => setCopied(-1), 1500) } catch {} }
+  const copy = async (text, i) => { try { setNotice(''); await navigator.clipboard.writeText(text); setCopied(i); setTimeout(() => setCopied(-1), 1500) } catch { setNotice(isEn ? 'Could not copy. Select the text and copy it yourself.' : 'مقدرناش ننسخ. حدّد النص وانسخه بإيدك.') } }
   const openServicePage = service => { try { openService?.(service.serviceId) } catch {} setOpen(false) }
 
   const chips = isEn ? ['Lost National ID steps?', 'Nearest metro to Ramses', 'Emergency numbers'] : [tx('ai-chip-lost-id'), tx('ai-chip-metro'), tx('ai-chip-emergency')]
@@ -253,6 +255,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
               </div>
             ) : (
               <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto overscroll-contain bg-paper px-3.5 py-4 dark:bg-night" style={{ WebkitOverflowScrolling: 'touch' }}>
+                {notice && <p role="status" className="mx-auto max-w-[82%] rounded-xl bg-amber-50 px-3 py-2 text-xs font-semibold leading-5 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">{notice}</p>}
                 {messages.map((m, idx) => m.role === 'user' ? (
                   <div key={idx} className="flex justify-end"><div className="max-w-[82%] whitespace-pre-line rounded-[20px] rounded-ee-md bg-brand px-3.5 py-2.5 text-[14px] leading-6 text-white">{m.text}</div></div>
                 ) : (

@@ -18,7 +18,7 @@ import { uiTextMap } from '../utils/uiText'
 import ConfirmModal from './ui/ConfirmModal'
 import {useEffect,useState} from 'react'
 import {Plus,Trash2,Syringe,Pill,TrendingUp,FlaskConical,BookOpen,Bell,Check,Thermometer,Camera,ShieldCheck, Stethoscope, ClipboardList, AlertTriangle, Phone, Clock, Activity } from 'lucide-react'
-import {ensurePermission,isNative,syncGroup,takeMissed,testReminder} from '../utils/reminders'
+import {ensurePermission,isNative,syncGroup,takeMissed} from '../utils/reminders'
 import { collection, getDocs } from 'firebase/firestore'
 import { db } from '../firebase'
 import { loadRefCollection } from '../utils/refCache'
@@ -809,7 +809,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
       {remOn&&<details className="rounded-xl border border-line px-3 py-2 dark:border-night-line"><summary className="cursor-pointer select-none font-bold">{tx('family-rem-details')}</summary><div className="mt-2 space-y-2">
         <p className="font-bold">تذكيرات مجدولة: {remCount} (أدوية وتطعيمات وحرارة){dueVaccines>0?` · تطعيمات مستحقة: ${dueVaccines}`:''}</p>
         <label className="flex items-center gap-2 font-semibold"><input type="checkbox" checked={showNames} onChange={e=>setShowNames(e.target.checked)}/>اظهر اسم الدواء والطفل في الإشعار (مش مفضّل لو الموبايل بيشوفه غيرك)</label>
-        <button onClick={async()=>setRemMsg(await testReminder())} className="rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">جرّب إشعار بعد 5 ثواني</button>
+        
       </div></details>}
       {remMsg&&<p className="font-semibold text-emerald">{remMsg}</p>}
       <p className="text-xs text-slate-500">التذكيرات بتتبع المواعيد اللي بتسجلها إنت أو الطبيب، ورفيق مش بيحدد جرعات.</p>

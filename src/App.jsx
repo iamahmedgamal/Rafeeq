@@ -276,12 +276,12 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
                 <span className="font-extrabold text-brand rf-num">{formatFeeRange(totalRange)}{extraDocsFee===0&&feeTagNow&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{feeTagNow}</span>}</span>
                 {extraDocsFee>0&&<p data-testid="service-total-breakdown" className="basis-full text-xs font-normal leading-5 text-slate-500 dark:text-slate-400">الرسم {formatFeeRange(est.base)} + أوراق ناقصة {formatFeeRange(est.extra)}</p>}
               </div>}
-              {(()=>{const opts=normalizeOptions(cur,v,fs),known=opts.filter(o=>o.fee||o.duration||o.verdict),where=(v&&v.where)||cur.where||'',chan=(v&&v.channel)||cur.channel||'unknown',chanNote=(v&&v.channelNote)||cur.channelNote||''
-                if(opts.length>=2&&known.length)return <div className="space-y-1"><div data-testid="service-options" className="grid grid-cols-2 gap-2">{opts.map(o=>{const on=(feePick[cur.id]||0)===o.idx;return <button key={o.idx} type="button" onClick={()=>setFeePick(p=>({...p,[cur.id]:o.idx}))} className={'flex flex-col items-start gap-1 rounded-2xl border px-3 py-2 text-start text-xs '+(on?'border-brand bg-brand/10 text-nile dark:text-white':'border-slate-200 bg-white dark:border-night-line dark:bg-night-2')}><span className="font-extrabold">{o.label}</span>{o.fee&&<span className="font-bold text-brand rf-num dark:text-mint">{o.fee}{o.feeTag&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{o.feeTag}</span>}</span>}{(o.duration||o.durationNote)&&<span className="text-slate-500 dark:text-slate-400">{o.duration}{o.durationTag&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{o.durationTag}</span>}{o.durationNote&&<span className="block text-xs leading-4">{o.durationNote}</span>}</span>}{!o.fee&&o.verdict&&<span className="text-slate-500 dark:text-slate-400">{o.verdict}</span>}{channelBadge(o.channel)&&<span className="rounded-full bg-mint-wash px-2 py-0.5 font-bold text-nile dark:bg-brand/20 dark:text-mint">{channelBadge(o.channel)}</span>}</button>})}</div>{(()=>{const raw=fs[feePick[cur.id]||0]||{},src=/^https:\/\//.test(raw.sourceUrl||'')?raw.sourceUrl:'',dt=/^\d{4}-\d{2}-\d{2}$/.test(raw.sourceDate||'')?raw.sourceDate:'';return (src||dt)?<p data-testid="service-option-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{'مصدر الرسم المختار: '}{src&&<a href={src} target="_blank" rel="noreferrer" className="font-bold underline"><bdi dir="ltr">{sourceLabel(cur,src)}</bdi></a>}{src&&dt&&' · '}{dt&&<>مُراجع{'\u00A0'}<bdi dir="ltr">{dmyOf(Date.parse(dt))}</bdi></>}</p>:null})()}</div>
+              {(()=>{const opts=normalizeOptions(cur,v,fs),known=opts.filter(o=>o.fee||o.duration),where=(v&&v.where)||cur.where||'',chan=(v&&v.channel)||cur.channel||'unknown',chanNote=(v&&v.channelNote)||cur.channelNote||''
+                if(opts.length>=2&&known.length)return <div className="space-y-1"><div data-testid="service-options" className="grid grid-cols-2 gap-2">{opts.map(o=>{const on=(feePick[cur.id]||0)===o.idx;return <button key={o.idx} type="button" onClick={()=>setFeePick(p=>({...p,[cur.id]:o.idx}))} className={'flex flex-col items-start gap-1 rounded-2xl border px-3 py-2 text-start text-xs '+(on?'border-brand bg-brand/10 text-nile dark:text-white':'border-slate-200 bg-white dark:border-night-line dark:bg-night-2')}><span className="font-extrabold">{o.label}</span>{o.fee&&<span className="font-bold text-brand rf-num dark:text-mint">{o.fee}{o.feeTag&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{o.feeTag}</span>}</span>}{(o.duration||o.durationNote)&&<span className="text-slate-500 dark:text-slate-400">{o.duration}{o.durationTag&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{o.durationTag}</span>}{o.durationNote&&<span className="block text-xs leading-4">{o.durationNote}</span>}</span>}{channelBadge(o.channel)&&<span className="rounded-full bg-mint-wash px-2 py-0.5 font-bold text-nile dark:bg-brand/20 dark:text-mint">{channelBadge(o.channel)}</span>}</button>})}</div>{(()=>{const raw=fs[feePick[cur.id]||0]||{},src=/^https:\/\//.test(raw.sourceUrl||'')?raw.sourceUrl:'',dt=/^\d{4}-\d{2}-\d{2}$/.test(raw.sourceDate||'')?raw.sourceDate:'';return (src||dt)?<p data-testid="service-option-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{'مصدر الرسم المختار: '}{src&&<a href={src} target="_blank" rel="noreferrer" className="font-bold underline"><bdi dir="ltr">{sourceLabel(cur,src)}</bdi></a>}{src&&dt&&' · '}{dt&&<>مُراجع{'\u00A0'}<bdi dir="ltr">{dmyOf(Date.parse(dt))}</bdi></>}</p>:null})()}</div>
                 // A price names its own source. The tariff block above is the estimate's basis, not this row's, so the
                 // row carries the fee's date and the link the record holds instead of leaving the reader to guess which
                 // of the links below belongs to the number.
-                if(opts.length===1&&known.length){const o=opts[0],rawFee=fs[o.idx]||{},feeSrc=feeSourceHref(rawFee)||'',feeDate=/^\d{4}-\d{2}-\d{2}$/.test(rawFee.sourceDate||'')?rawFee.sourceDate:'';return <p data-testid="service-options" className="rounded-2xl border border-slate-200/80 bg-white px-3 py-2.5 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-white">{[o.label,channelBadge(o.channel)||channelBadge(chan),o.fee,o.duration,o.fee?'':o.verdict].filter(Boolean).join(' · ')}{o.feeTag&&<span className="ms-1 text-amber-700 dark:text-gold">({o.feeTag})</span>}{o.durationTag&&<span className="ms-1 text-amber-700 dark:text-gold">({o.durationTag})</span>}{o.durationNote&&<span className="block text-xs leading-4">{o.durationNote}</span>}{(feeSrc||feeDate)&&<span className="whitespace-nowrap">{'\u00A0·\u00A0'}{feeSrc&&<a href={feeSrc} target="_blank" rel="noreferrer" className="font-bold underline"><bdi dir="ltr">{sourceLabel(cur,feeSrc)}</bdi></a>}{feeSrc&&feeDate&&'\u00A0·\u00A0'}{feeDate&&<>مُراجع{'\u00A0'}<bdi dir="ltr">{dmyOf(Date.parse(feeDate))}</bdi></>}</span>}</p>}
+if(opts.length===1&&known.length){const o=opts[0],rawFee=fs[o.idx]||{},feeSrc=feeSourceHref(rawFee)||'',feeDate=/^\d{4}-\d{2}-\d{2}$/.test(rawFee.sourceDate||'')?rawFee.sourceDate:'';return <p data-testid="service-options" className="rounded-2xl border border-slate-200/80 bg-white px-3 py-2.5 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-white">{[o.label,channelBadge(o.channel)||channelBadge(chan),o.fee,o.duration,o.fee?'':o.verdict].filter(Boolean).join(' · ')}{o.feeTag&&<span className="ms-1 text-amber-700 dark:text-gold">({o.feeTag})</span>}{o.durationTag&&<span className="ms-1 text-amber-700 dark:text-gold">({o.durationTag})</span>}{o.durationNote&&<span className="block text-xs leading-4">{o.durationNote}</span>}{(feeSrc||feeDate)&&<span className="whitespace-nowrap">{'\u00A0·\u00A0'}{feeSrc&&<a href={feeSrc} target="_blank" rel="noreferrer" className="font-bold underline"><bdi dir="ltr">{sourceLabel(cur,feeSrc)}</bdi></a>}{feeSrc&&feeDate&&'\u00A0·\u00A0'}{feeDate&&<>مُراجع{'\u00A0'}<bdi dir="ltr">{dmyOf(Date.parse(feeDate))}</bdi></>}</span>}</p>}
                 // A chosen request type with no price of its own must not erase the tariff the service publishes.
                 // Only rows that open with an amount and a currency word count as prices: real-estate-tax publishes
                 // percentages and exemption thresholds, and those in a two-column fee grid read as fees.
@@ -291,7 +291,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
                 // its own label to الإصدار لأول مرة, so it is not the fee for تجديد أو بدل فاقد أو تالف and stays out.
                 const priceOf=o=>/^\s*[+]?\d[\d.,]*\s*(جنيه|جنيهًا|جنيهات)/.test(o.fee)&&!o.fee.includes('%')
                 const rawFees=feesOf(cur,null)
-                const tariff=['integrated-card.renew'].includes(`${cur.id}.${v?.id||''}`)?[]:normalizeOptions({...cur,options:null},null,rawFees).map(o=>{const raw=rawFees[o.idx]||{};return {...o,label:String(raw.label||o.label),state:raw.state,verdictText:raw.verdictText,source:raw.source,sourceUrl:raw.sourceUrl,sourceDate:raw.sourceDate,sourceDateKind:raw.sourceDateKind,sourceReachable:raw.sourceReachable}}).filter(o=>priceOf(o)||(o.state&&!o.fee))
+                const tariff=['integrated-card.renew'].includes(`${cur.id}.${v?.id||''}`)?[]:normalizeOptions({...cur,options:null},null,rawFees).map(o=>{const raw=rawFees[o.idx]||{};return {...o,label:String(raw.label||o.label),state:raw.state,source:raw.source,sourceUrl:raw.sourceUrl,sourceDate:raw.sourceDate,sourceDateKind:raw.sourceDateKind,sourceReachable:raw.sourceReachable}}).filter(o=>priceOf(o)||(o.state&&!o.fee))
                 if(tariff.length)return <div data-testid="service-options-tariff" className="space-y-2">
                   <p className="text-xs font-bold text-nile dark:text-white">التعريفة الرسمية للخدمة</p>
                   {(()=>{const states=tariff.map(o=>feeStateOf(o))
@@ -500,6 +500,36 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   const [prevFrame,setPrevFrame]=useState('')
   const [backgroundId,setBackgroundId]=useState('')
   const [sheet,setSheet]=useState(null)
+  const gridRef=useRef(null)
+  const [liveIds,setLiveIds]=useState([])
+  useEffect(()=>{
+    if(sheet!=='edit')return
+    const root=gridRef.current
+    if(!root)return
+    let frame=0
+    const measure=()=>{
+      frame=0
+      const vh=window.innerHeight||document.documentElement.clientHeight
+      const vw=window.innerWidth||document.documentElement.clientWidth
+      const cards=Array.from(root.querySelectorAll('[data-avatar-card]'))
+      const next=[]
+      for(const el of cards){
+        const r=el.getBoundingClientRect()
+        if(r.height>0&&r.bottom>0&&r.top<vh&&r.right>0&&r.left<vw)next.push(el.dataset.avatarCard||'')
+        if(next.length===12)break
+      }
+      setLiveIds(prev=>prev.length===next.length&&prev.every((id,i)=>id===next[i])?prev:next)
+    }
+    const schedule=()=>{if(!frame)frame=requestAnimationFrame(measure)}
+    measure()
+    window.addEventListener('scroll',schedule,{passive:true,capture:true})
+    window.addEventListener('resize',schedule)
+    return()=>{
+      window.removeEventListener('scroll',schedule,{capture:true})
+      window.removeEventListener('resize',schedule)
+      if(frame)cancelAnimationFrame(frame)
+    }
+  },[sheet])
   const [testMsg,setTestMsg]=useState('')
   const [previewPlaying,setPreviewPlaying]=useState(false)
   const [updMsg,setUpdMsg]=useState('')
@@ -580,9 +610,9 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
           {studioBackground&&<img src={studioBackground.image} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"/>}
           <div className="pointer-events-none absolute inset-0 opacity-[0.14]" style={{background:'radial-gradient(circle at 85% 0%,#5fd3b6 0,transparent 55%)'}}/>
           <div className="relative flex items-center gap-3.5">
-            <div className="shrink-0 rounded-full ring-4 ring-white/15"><AvatarSvg avatarId={shownAvatar} frameId={shownFrame} studioAvatar={studioAvatar} studioFrame={studioFrame} isPro={profIsPro} size="md"/></div>
+            <div className="shrink-0"><AvatarSvg avatarId={shownAvatar} frameId="default" studioAvatar={studioAvatar} isPro={profIsPro} size="md" bareFrame/></div>
             <div className="min-w-0 flex-1">
-              <p className={'truncate text-lg font-extrabold '+(profIsPro&&cColor?'rf-glow-name':'')} title={cName||au.displayName||''} style={{color:profIsPro&&cColor?(NAME_ON_DARK[cColor.toUpperCase()]||cColor):'#fff'}}>{cName||au.displayName||'ملفك الشخصي'}</p>
+              <p className={'truncate text-lg font-extrabold '+(profIsPro&&cColor?'rf-glow-name':'')} title={cName||au.displayName||''} style={{color:'#fff'}}>{cName||au.displayName||'ملفك الشخصي'}</p>
               {cUsername&&<p className="truncate text-[12px] font-semibold text-mint" dir="ltr" title={'@'+cUsername} style={{textAlign:'start'}}>@{cUsername}</p>}
               <p className="truncate text-xs leading-5 text-white/60" dir="ltr" title={au.email} style={{textAlign:'start'}}>{au.email}</p>
             </div>
@@ -624,7 +654,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
             <Gift size={20} className="shrink-0 text-brand"/>
             <div className="min-w-0 flex-1">
               <p className="text-[12px] font-bold text-nile dark:text-white">{en?'Your invite code':'كود الدعوة بتاعك'}</p>
-              <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{en?`Friend gets ${remoteCfg?.communityPointsRules?.referralInvitee??5} pts & you get ${remoteCfg?.communityPointsRules?.referralInviter??15} pts`:`صاحبك ياخد ${remoteCfg?.communityPointsRules?.referralInvitee??5} نقاط وانت تاخد ${remoteCfg?.communityPointsRules?.referralInviter??15}`}</p>
+              <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{en?`Friend gets ${remoteCfg?.communityPointsRules?.referralInvitee??5} pts & you get ${remoteCfg?.communityPointsRules?.referralInviter??15} pts`:`صاحبك ياخد ${remoteCfg?.communityPointsRules?.referralInvitee??5} نقاط وإنت تاخد ${remoteCfg?.communityPointsRules?.referralInviter??15}`}</p>
             </div>
             <button type="button" onClick={()=>{navigator.clipboard?.writeText(myRefCode);haptic(8);setCMsg('تم نسخ كود الدعوة ✓')}} className="flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-2.5 py-1.5 font-mono text-[13px] font-extrabold tracking-wider text-brand shadow-sm dark:bg-night-2" dir="ltr" aria-label="نسخ كود الدعوة">{myRefCode}<Copy size={13}/></button>
           </div>
@@ -719,7 +749,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">اسم المستخدم</span><input value={cUsername} onChange={e=>setCUsername(normalizeUsername(e.target.value))} dir="ltr" placeholder="username" className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/><span className="mt-1 block text-xs text-slate-500">الاسم المخصص من الإدارة هيفضل محفوظ طالما ما غيّرتوش. اختيار اسم جديد يخضع للحدود العادية.</span></label>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">النوع</p><div className="flex flex-wrap gap-1.5">{GENDERS.map(g=><button type="button" key={g.id} onClick={()=>setCGen(g.id)} className={'rounded-xl px-3 py-1.5 text-[12px] font-bold '+(cGen===g.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{g.label}</button>)}</div></div>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">الصورة الرمزية</p>
-          <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-7">{[...AVATARS.filter(a=>!a.proOnly&&!a.vipOnly),...(Array.isArray(remoteCfg?.customAvatars)?remoteCfg.customAvatars.filter(ca=>ca.public||ca.url===cAv).map(ca=>({id:ca.url,proOnly:false,vipOnly:false})):[]),...AVATARS.filter(a=>a.proOnly&&!a.vipOnly||a.vipOnly&&(a.id===cAv||avatarOwned(a.id)))].map(a=>{const lk=!allowedCosmetic(a,avatarOwned(a.id));return <button type="button" key={a.id} aria-disabled={lk} onClick={()=>{if(lk){setPrevAv(a.id);return}setPrevAv('');setCAv(a.id)}} className={'relative flex flex-col items-center rounded-xl p-1 '+(cAv===a.id?'bg-mint-wash ring-2 ring-brand dark:bg-brand/15':'')+(lk?' opacity-40':'')}><AvatarSvg still avatarId={a.id} frameId="default" isPro={a.proOnly} size="sm"/>{a.proOnly&&!IS_PLAY_BUILD&&<span className="mt-0.5 inline-flex items-center gap-0.5 rounded bg-nile px-1 text-xs font-bold text-brass">{lk&&<ProLockIcon size={8}/>}{a.vipOnly?'VIP':'PRO'}</span>}</button>})}</div>
+          <div ref={gridRef} className="grid grid-cols-5 gap-1.5 sm:grid-cols-7">{[...AVATARS.filter(a=>!a.proOnly&&!a.vipOnly),...(Array.isArray(remoteCfg?.customAvatars)?remoteCfg.customAvatars.filter(ca=>ca.public||ca.url===cAv).map(ca=>({id:ca.url,proOnly:false,vipOnly:false})):[]),...AVATARS.filter(a=>a.proOnly&&!a.vipOnly||a.vipOnly&&(a.id===cAv||avatarOwned(a.id)))].map(a=>{const lk=!allowedCosmetic(a,avatarOwned(a.id));return <button type="button" key={a.id} aria-disabled={lk} onClick={()=>{if(lk){setPrevAv(a.id);return}setPrevAv('');setCAv(a.id)}} data-avatar-card={a.id} className={'relative flex flex-col items-center rounded-xl p-1 '+(cAv===a.id?'bg-mint-wash ring-2 ring-brand dark:bg-brand/15':'')+(lk?' opacity-40':'')}><AvatarSvg still={!liveIds.includes(a.id)} avatarId={a.id} frameId="default" isPro={a.proOnly} size="sm"/>{a.proOnly&&!IS_PLAY_BUILD&&<span className="mt-0.5 inline-flex items-center gap-0.5 rounded bg-nile px-1 text-xs font-bold text-brass">{lk&&<ProLockIcon size={8}/>}{a.vipOnly?'VIP':'PRO'}</span>}</button>})}</div>
         </div>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">الإطار</p><div className="flex flex-wrap gap-1.5">{AVATAR_FRAMES.filter(f=>!f.vipOnly||f.id===cFrame||frameOwned(f.id)).map(f=>{const lk=!allowedCosmetic(f,frameOwned(f.id));return <button type="button" key={f.id} aria-disabled={lk} onClick={()=>{if(lk){setPrevFrame(f.id);return}setPrevFrame('');setCFrame(f.id)}} className={'rounded-xl px-2.5 py-1.5 text-xs font-bold '+(cFrame===f.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')+(lk?' opacity-40':'')}>{f.label}{f.proOnly?' ★':''}</button>})}</div></div>
         {studioAssets.length>0&&<div className="space-y-3">

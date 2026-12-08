@@ -749,9 +749,6 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             <p className="text-xs text-slate-500 dark:text-slate-400">اسأل، ساعد الناس بتجربتك، واكسب نقاط ورتب</p>
           </div>
           <div className="flex items-center gap-1.5">
-            <button onClick={toggleMute} aria-label="كتم الصوت" className="rounded-xl bg-paper p-2 text-slate-600 dark:bg-night dark:text-slate-300">
-              {muted ? <VolumeX size={16} /> : <Volume2 size={16} className="rf-theme-text" />}
-            </button>
             <button onClick={() => setViewMode(v => v === 'feed' ? 'leaderboard' : 'feed')} className={'inline-flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-bold ' + (viewMode === 'leaderboard' ? 'bg-brass text-nile' : 'bg-paper text-nile dark:bg-night dark:text-white')}>
               <Trophy size={14} />{viewMode === 'leaderboard' ? (en ? 'Back to feed' : 'الرجوع للمشاركات') : (en ? 'Top Helpers' : 'الأكثر مساعدة')}
             </button>

@@ -11,6 +11,22 @@ test('every generated public page route is allowed by the Pages middleware (no v
   for (const top of ['about', 'help', 'schools', 'services', 'transit']) if (fs.existsSync(`public/${top}/index.html`)) assert.ok(listed.has('/' + top), 'missing /' + top)
   for (const page of ['/privacy', '/privacy-play', '/privacy-play-en', '/delete-account', '/delete-account-play', '/official-sources-play', '/licences']) assert.ok(listed.has(page), page)
 })
+// 8 Dec: the schools pages are generated per governorate by scripts/gen-seo.mjs. A page that exists in public/
+// and is not listed above answers 404 to a reader who followed the index link, so the files and the list are
+// checked against each other in both directions.
+test('every generated governorate page is served, and no route points at a page that is not there', () => {
+  const listed = new Set([...src.matchAll(/^\s*"([^"]+)",$/gm)].map(m => m[1]))
+  const dirs = fs.readdirSync('public/schools', { withFileTypes: true })
+    .filter(d => d.isDirectory() && fs.existsSync(`public/schools/${d.name}/index.html`))
+    .map(d => d.name)
+  assert.ok(dirs.length > 0, 'no governorate pages were generated')
+  for (const slug of dirs) assert.ok(listed.has('/schools/' + slug), 'missing governorate page in middleware: ' + slug)
+  for (const route of listed) {
+    if (!route.startsWith('/schools/')) continue
+    const slug = route.slice('/schools/'.length)
+    assert.ok(dirs.includes(slug), 'middleware serves a governorate page that was never generated: ' + slug)
+  }
+})
 test('version.json is never intercepted: the static manifest keeps serving', () => {
   assert.ok(!src.includes('android_release') && !src.includes('/version.json'))
 })

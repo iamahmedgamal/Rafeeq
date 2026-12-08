@@ -34,46 +34,21 @@ test('the card is one object: 134dp of body, 28dp of strip, then a bare 34dp tri
   assert.equal(/\.rf-trip-row\s*\{[^}]*background/.test(css), false, 'the trip row carries no fill')
 })
 
-test('the strip is the light surface in every mode, on a token no mode rewrites', () => {
-  assert.equal(token('rf-strip'), '#F0F4F2')
-  const rewrites = css.split('\n').filter(line => /--rf-strip\s*:/.test(line))
-  assert.equal(rewrites.length, 1, 'a mode must not rewrite the strip fill')
-  assert.ok(/\.rf-prayer-strip\s*\{[^}]*background:\s*var\(--rf-strip\)/.test(css))
-  assert.ok(contrast(hex('#5B6B68'), hex('#F0F4F2')) >= 4.5, 'strip ink clears 4.5:1 on the strip')
+test('the prayer card and strip use the identity surface with white text', () => {
+  assert.ok(/\.rf-prayer-body\s*\{[^}]*background:\s*rgb\(var\(--c-nile\)\);\s*color:\s*#fff/.test(css))
+  assert.ok(/\.rf-prayer-strip\s*\{[^}]*background:\s*rgb\(var\(--c-nile\)\);\s*color:\s*#fff/.test(css))
+  assert.ok(/\.rf-prayer-body\s*\*,\s*\.rf-prayer-strip\s*\*\s*\{[^}]*color:\s*#fff\s*!important/.test(css), 'local text colors cannot darken descendants')
 })
 
-test('every ink on the card clears 4.5:1 on the fill it sits on, in all three modes', () => {
-  const inks = ['rf-card-ink', 'rf-card-2nd-ink', 'rf-fasting-ink']
-  for (const name of inks) {
-    assert.ok(token(name), name + ' has a value')
-    for (const [i, mode] of ['light', 'dark', 'black'].entries()) {
-      const value = css.match(new RegExp('--' + name + ':\\s*(#[0-9A-Fa-f]{6})', 'g'))
-      // :root first, then .dark, then html.amoled — one value per mode, in that order.
-      assert.equal(value.length, 3, name + ' has one value per mode')
-      const colour = hex(value[i].split(':')[1].trim())
-      const measured = contrast(colour, BODY[mode])
-      assert.ok(measured >= 4.5, name + ' in ' + mode + ' measures ' + measured.toFixed(2) + ':1')
-    }
-  }
-})
-
-test('the body wash is 30% by day and 20% at night, and the strip keeps its own fill', () => {
-  assert.ok(/--rf-card-wash:\s*\.30/.test(css))
-  const values = css.match(/--rf-card-wash:\s*\.\d+/g)
-  assert.equal(values.length, 3, 'one wash per mode')
-  assert.equal(values[1].includes('.20'), true, 'dark drops to 20%')
-  assert.equal(values[2].includes('.20'), true, 'black drops to 20%')
-  assert.ok(/\.rf-prayer-body\s*\{[^}]*background:\s*rgb\(var\(--c-mint-wash\) \/ var\(--rf-card-wash\)\)/.test(css))
-  assert.ok(/\.rf-prayer-strip\s*\{[^}]*background:\s*var\(--rf-strip\)/.test(css), 'the strip is not the body wash')
-})
-
-test('the amber is its own token per mode, and the bar has a track to read against', () => {
-  assert.ok(token('rf-card-amber'))
-  assert.ok(/--rf-card-amber-track:\s*rgba\(122,78,18,\.20\)/.test(css))
-  assert.ok(/--rf-card-amber-track:\s*rgba\(232,184,122,\.20\)/.test(css))
-  assert.ok(/--rf-card-amber-track:\s*rgba\(224,174,110,\.20\)/.test(css))
-  assert.equal(css.includes('#F4B94224'), false, 'the old halo is gone')
-  assert.equal(/#EFC964/.test(css), false, 'the gold drawn against the navy card is dead')
+test('white prayer-card text clears AA contrast against every Nile token in every theme', () => {
+  const colors=[...css.matchAll(/--c-nile:\s*(\d+)\s+(\d+)\s+(\d+)/g)].map(m=>m.slice(1).map(Number))
+  assert.ok(colors.length>=10, 'all identity theme tokens are included')
+  for(const rgb of colors) assert.ok(contrast([255,255,255],rgb)>=4.5, `white text contrast fails on rgb(${rgb.join(' ')})`)
+  assert.ok(/--rf-card-2nd-ink:\s*#FFFFFF/i.test(css))
+  assert.ok(/--rf-fasting-ink:\s*#FFFFFF/i.test(css))
+  assert.ok(/--rf-card-amber-track:\s*rgb\(255 255 255 \/ \.30\)/.test(css))
+  assert.ok(/--rf-card-amber:\s*#fff/i.test(css))
+  assert.ok(/border-bottom:\s*1px solid rgb\(255 255 255 \/ \.18\)/.test(css))
 })
 
 test('the two runs are isolated and the currency label cannot separate from its number', () => {

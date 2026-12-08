@@ -185,7 +185,7 @@ function Human({ skin = 'tan', body = '#168B78', hair = INK, style = 'short', gl
 const HUMANS = {
   h_man: { skin: 'tan', hair: INK, style: 'short', body: '#168B78', m: 'nod', eyes: 'stare', lid: 'wink', extra: 'grin' },
   h_man_glasses: { skin: 'light', hair: '#4b2e1f', style: 'short', glasses: true, body: '#0284C7', m: 'tilt', eyes: 'up', lid: 'blink' },
-  h_man_beard: { skin: 'brown', hair: INK, style: 'short', beard: true, body: '#9A3412', m: 'think', eyes: 'think', lid: 'blink' },
+  h_man_beard: { skin: 'brown', hair: INK, style: 'short', beard: true, body: '#9A3412', m: 'nod', eyes: 'think', lid: 'blink' },
   h_boy_cap: { skin: 'tan', hair: '#DC2626', style: 'cap', body: '#374151', m: 'hop', eyes: 'dart', lid: 'blink', extra: 'grin' },
   h_tech: { skin: 'light', hair: '#111827', style: 'short', glasses: true, body: '#0D9488', m: 'type', eyes: 'dart', lid: 'rare' },
   h_elder: { skin: 'tan', hair: '#E5E7EB', style: 'short', mustache: true, body: '#64748B', m: 'slownod', eyes: 'stare', lid: 'sleepy' },
@@ -195,25 +195,25 @@ const HUMANS = {
   h_girl_curly: { skin: 'brown', hair: INK, style: 'curly', body: '#0D9488', m: 'bounce', eyes: 'look', lid: 'blink' },
   h_girl_bob: { skin: 'light', hair: '#92400E', style: 'short', bow: '#38BDF8', body: '#6366F1', m: 'swing', eyes: 'up', lid: 'blink' },
   h_hijab: { skin: 'tan', style: 'hijab', scarf: '#7C3AED', body: '#312E81', m: 'sway', eyes: 'look', lid: 'squint' },
-  h_hijab2: { skin: 'light', style: 'hijab', scarf: '#0D9488', body: '#115E59', m: 'nod', eyes: 'down', lid: 'blink' },
+  h_hijab2: { skin: 'light', style: 'hijab', scarf: '#0D9488', body: '#115E59', m: 'sway', eyes: 'down', lid: 'blink' },
 }
 // Pro avatars (Dec 5 2026): their own art — royal/glow accessories and their own motion — instead of
 // the flat Egyptian set with a container animation on top.
 const PRO_HUMANS = {
   pro_1: { skin: 'tan', hair: '#1F2937', style: 'short', body: '#0F766E', robe: '#F4B942', crown: '#F4B942', m: 'aura', eyes: 'stare', lid: 'blink', extra: 'grin' },
   pro_2: { skin: 'light', style: 'hijab', scarf: '#1E3A8A', body: '#0B2529', halo: '#FDE68A', m: 'glow', eyes: 'up', lid: 'slow' },
-  pro_3: { skin: 'brown', hair: '#0F172A', style: 'short', glasses: true, body: '#111827', headset: '#38BDF8', robe: '#38BDF8', m: 'type', eyes: 'dart', lid: 'rare' },
-  pro_4: { skin: 'tan', hair: '#3B1D14', style: 'long', body: '#7C2D12', tiara: '#F59E0B', flower: '#FB7185', m: 'bounce', eyes: 'stare', lid: 'wink', extra: 'grin' },
-  pro_5: { skin: 'tan', hair: '#E5E7EB', style: 'short', beard: true, body: '#14532D', turban: '#F4B942', robe: '#34D399', m: 'slownod', eyes: 'stare', lid: 'sleepy' },
-  pro_6: { skin: 'tan', hair: '#E5E7EB', style: 'hijab', scarf: '#312E81', body: '#1E1B4B', brooch: '#F4B942', m: 'sway', eyes: 'look', lid: 'squint' },
+  pro_3: { skin: 'brown', hair: '#0F172A', style: 'short', glasses: true, body: '#111827', headset: '#38BDF8', robe: '#38BDF8', m: 'snap', eyes: 'dart', lid: 'rare' },
+  pro_4: { skin: 'tan', hair: '#3B1D14', style: 'long', body: '#7C2D12', tiara: '#F59E0B', flower: '#FB7185', m: 'pop', eyes: 'stare', lid: 'wink', extra: 'grin' },
+  pro_5: { skin: 'tan', hair: '#E5E7EB', style: 'short', beard: true, body: '#14532D', turban: '#F4B942', robe: '#34D399', m: 'breathe', eyes: 'stare', lid: 'sleepy' },
+  pro_6: { skin: 'tan', hair: '#E5E7EB', style: 'hijab', scarf: '#312E81', body: '#1E1B4B', brooch: '#F4B942', m: 'swivel', eyes: 'look', lid: 'squint' },
   pro_7: { skin: 'light', hair: '#111827', style: 'short', glasses: true, body: '#3B0764', bowtie: '#FDE047', robe: '#C084FC', m: 'tilt', eyes: 'up', lid: 'blink' },
-  pro_8: { skin: 'brown', style: 'hijab', scarf: '#4C0519', body: '#831843', flower: '#FDE68A', halo: '#FB7185', m: 'nod', eyes: 'down', lid: 'blink' }
+  pro_8: { skin: 'brown', style: 'hijab', scarf: '#4C0519', body: '#831843', flower: '#FDE68A', halo: '#FB7185', m: 'think', eyes: 'down', lid: 'blink' }
 }
 Object.assign(HUMANS, PRO_HUMANS)
 
 export const OBJECT_MOTION = {
   nile_felucca: 'rfa-bob', islamic_lantern: 'rfa-flicker', palm_oasis: 'rfa-sway', pharaoh_crown: 'rfa-shine',
-  lotus: 'rfa-bob', astronaut: 'rfa-floaty', compass: 'rfa-spin', engineer_helmet: 'rfa-tilt', doctor_care: 'rfa-bob'
+  lotus: 'rfa-breathe-slow', astronaut: 'rfa-floaty', compass: 'rfa-spin', engineer_helmet: 'rfa-tilt', doctor_care: 'rfa-beat'
 }
 export const ANIMATED_SHAPES = [...Object.keys(ANIMALS), ...Object.keys(HUMANS)]
 export function AnimatedGlyph({ shape, fg, accent, still = false }) {
