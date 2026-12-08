@@ -452,7 +452,11 @@ export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = 
   }
   const av = getAvatarById(avatarId)
   const fr = getFrameById(frameId)
-  const animCls = av.vipOnly ? '' : av.anim === 'flame' ? 'rf-av-flame' : av.anim === 'pulse' ? 'rf-av-pulse' : av.anim === 'float' ? 'rf-av-float' : ''
+  // `still` is a picture, not a paused animation. It used to reach only the character inside, so the
+  // wrapper's own ring motion, an illustrated frame's embers and the entrance kept running: a Pro
+  // "flame" frame looped on a post in the feed (Ahmed, 9 Dec: «الصورة ... بتتحرك كاني انزل البوست»).
+  const animCls = still || av.vipOnly ? '' : av.anim === 'flame' ? 'rf-av-flame' : av.anim === 'pulse' ? 'rf-av-pulse' : av.anim === 'float' ? 'rf-av-float' : ''
+  const stillCls = still ? ' rf-av-still' : ''
   const artFrame = av.vipOnly ? null : (ART_FRAMES.has(frameId) ? frameId : null)
   const frameCls = bareFrame ? '' : av.vipOnly
     ? 'ring-2 ring-fuchsia-400'
@@ -463,7 +467,7 @@ export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = 
         : (isPro ? 'ring-2 ring-brass' : fr.ring)
   const source=studioAvatar?.image||(validAvatarImage(avatarId)?avatarId:null)
   if(source||studioFrame){
-    return <span className={`${dim} relative inline-block shrink-0 rounded-full ${studioFrame?'':frameCls} ${studioAvatar?.motion||studioFrame?.motion?'rf-pop':''}`} style={{backgroundColor:av.bg}}>
+    return <span className={`${dim} relative inline-block shrink-0 rounded-full ${studioFrame?'':frameCls} ${still?'':(studioAvatar?.motion||studioFrame?.motion?'rf-pop':'')}${stillCls}`} style={{backgroundColor:av.bg}}>
       {source?<img src={source} alt="" className="h-full w-full rounded-full object-cover"/>:
         <svg viewBox="0 0 40 40" className="h-full w-full" aria-hidden="true"><ShapeGlyph shape={av.shape} fg={av.fg} accent={av.accent}/></svg>}
       {studioFrame&&<img src={studioFrame.image} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-contain"/>}
@@ -475,10 +479,10 @@ export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = 
   // twelve-card budget only ever counts pro cards. What it did not have was any sign of arriving, so a
   // grid of them read as a wall of stickers. One entrance, 260 ms, no loop, opacity and scale only, and
   // reduce-motion drops the scale and keeps the fade.
-  const entrance = !av.proOnly ? 'rf-av-in' : ''
+  const entrance = still || av.proOnly ? '' : 'rf-av-in'
   return (
     <div
-      className={`${dim} relative shrink-0 rounded-full ${animCls} ${frameCls} ${entrance}`}
+      className={`${dim} relative shrink-0 rounded-full ${animCls} ${frameCls} ${entrance}${stillCls}`}
       style={{ backgroundColor: av.bg }}
       title={av.label}
     >

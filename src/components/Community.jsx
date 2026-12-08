@@ -802,8 +802,12 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       </div>
 
       <div className="flex items-center gap-2.5 rounded-3xl bg-white p-3 shadow-sm dark:bg-night-2">
+        {/* A feed is a wall of pictures, not a slideshow. Ahmed, 9 Dec, pointing at this avatar and the one
+            on the post below it: «الصورة شايف الصورة دي ما بتتحركش، شايف دي بتتحرك كاني انزل البوست». Every
+            post, comment and reply avatar is already frozen; this one, at the top of the same screen, was
+            the only one still breathing and glancing on its own. */}
         <button type="button" aria-label={en ? 'My profile' : 'ملفي'} onClick={() => openUserModal(user.uid, profile?.displayName, profile?.avatarId, isPro)} className="shrink-0">
-          <AvatarSvg avatarId={profile?.avatarId || pickDefaultAvatar(user.uid).id} isPro={isPro} />
+          <AvatarSvg still avatarId={profile?.avatarId || pickDefaultAvatar(user.uid).id} isPro={isPro} />
         </button>
         <button type="button" onClick={() => setShowNew(v => !v)} className="min-h-11 flex-1 rounded-full bg-paper px-4 py-2 text-start text-sm font-semibold text-slate-600 dark:bg-night dark:text-slate-300">
           {showNew ? (en ? 'Cancel' : 'إلغاء') : (en ? 'Ask or share your experience...' : 'اسأل أو شارك تجربتك...')}
@@ -874,7 +878,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
               <div id={'rfq-post-' + p.id} key={p.id} className={'rounded-3xl border bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5 ' + (p.pinned ? 'border-brass' : 'border-softgray dark:border-night-line')}>
                 <div className="space-y-1.5">
                   <div className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:justify-between sm:gap-2">
-                    <button onClick={() => openUserModal(p.uid, p.authorName, p.authorAvatar, p.authorIsPro, p.isOfficialRafeeq)} className="flex min-w-0 flex-1 items-center gap-2.5 text-right">
+                    <button onClick={() => openUserModal(p.uid, p.authorName, p.authorAvatar, p.authorIsPro, p.isOfficialRafeeq)} className="flex min-w-0 flex-1 items-start gap-2.5 text-right">
                       <AvatarSvg still avatarId={p.authorAvatar} frameId={p.authorFrame} studioAvatar={visibleProfileAsset(studioAssets,p.authorAvatar,'avatar',p.authorIsPro)} studioFrame={visibleProfileAsset(studioAssets,p.authorFrame,'frame',p.authorIsPro)} isOfficial={p.isOfficialRafeeq} isPro={p.authorIsPro} size="sm" />
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
@@ -911,13 +915,6 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                       <button type="button" onClick={() => setTagFilter(tagFilter === tagObj.id ? 'all' : tagObj.id)} className={`whitespace-nowrap rounded-md px-1.5 py-0.5 text-xs font-bold transition hover:opacity-80 ${tagObj.color}`}>#{tagObj.label}</button>
                     </div>
                   </div>
-                  {isAdminUser && (
-                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                      <button onClick={() => moderatePost(p.id, 'admin_pin_lock', { pinned: !p.pinned })} title={p.pinned ? 'إلغاء التثبيت' : 'تثبيت'} className={'rounded-lg px-2 py-1 text-xs font-bold ' + (p.pinned ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>{p.pinned ? 'مثبّت' : 'تثبيت'}</button>
-                      <button onClick={() => moderatePost(p.id, 'admin_pin_lock', { locked: !p.locked })} title={p.locked ? 'فتح التعليقات' : 'قفل التعليقات'} className={'rounded-lg px-2 py-1 text-xs font-bold ' + (p.locked ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>{p.locked ? 'مقفول' : 'قفل'}</button>
-                      <button onClick={() => moderatePost(p.id, 'admin_moderate', { status: 'hold' })} title="إخفاء للمراجعة" className="rounded-lg bg-amber-50 px-2 py-1 text-xs font-bold text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">مراجعة</button>
-                    </div>
-                  )}
                 </div>
 
                 {editingPost?.id === p.id ? (
@@ -932,7 +929,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                 ) : (
                   <div>
                     {p.title && <h4 className="break-words [overflow-wrap:anywhere] text-sm font-extrabold text-nile dark:text-white">{p.title}</h4>}
-                    <p className="mt-1 break-words [overflow-wrap:anywhere] text-xs leading-6 text-slate-600 dark:text-slate-300 whitespace-pre-line">{renderMentionText(p.body, openUserByUsername)}</p>
+                    <p className="mt-1 break-words [overflow-wrap:anywhere] text-[13px] leading-[1.75] text-slate-600 dark:text-slate-300 whitespace-pre-line">{renderMentionText(p.body, openUserByUsername)}</p>
                   </div>
                 )}
 
@@ -950,6 +947,19 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                   </button>
                   {p.acceptedCommentId && <span className="inline-flex items-center gap-1 rounded-full bg-emerald/15 px-2.5 py-1 text-xs font-bold text-brand-ink"><Award size={12} />محلولة ✓</span>}
                 </div>
+
+                {/* Moderation tools used to sit between the header and the title, styled like the post's own
+                    status pills: «مراجعة» beside «قفل» read as "this post is held and locked", and they pushed
+                    the title a third of the way down the card. They are tools, so they live at the foot of the
+                    card, under a hairline, with a label that says so. */}
+                {isAdminUser && (
+                  <div className="flex flex-wrap items-center gap-1.5 border-t border-softgray pt-2 text-xs dark:border-night-line">
+                    <span className="font-bold text-slate-500 dark:text-slate-400">أدوات الإشراف:</span>
+                    <button onClick={() => moderatePost(p.id, 'admin_pin_lock', { pinned: !p.pinned })} title={p.pinned ? 'إلغاء التثبيت' : 'تثبيت'} className={'rounded-lg px-2 py-1 text-xs font-bold ' + (p.pinned ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>{p.pinned ? 'مثبّت' : 'تثبيت'}</button>
+                    <button onClick={() => moderatePost(p.id, 'admin_pin_lock', { locked: !p.locked })} title={p.locked ? 'فتح التعليقات' : 'قفل التعليقات'} className={'rounded-lg px-2 py-1 text-xs font-bold ' + (p.locked ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>{p.locked ? 'مقفول' : 'قفل'}</button>
+                    <button onClick={() => moderatePost(p.id, 'admin_moderate', { status: 'hold' })} title="إخفاء للمراجعة" className="rounded-lg bg-amber-50 px-2 py-1 text-xs font-bold text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">مراجعة</button>
+                  </div>
+                )}
 
                 {openPostId === p.id && (
                   <div className="mt-2 space-y-2 border-t border-softgray pt-3 dark:border-night-line">
