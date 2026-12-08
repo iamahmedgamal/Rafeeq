@@ -6,7 +6,7 @@ import { readAdminApp } from './admin/adminApps'
 import { dmyTime } from './utils/dateFormat.js'
 import WebsiteFaqEditor from './admin/WebsiteFaqEditor'
 import {validateWebsiteFaqs} from './admin/websiteFaqs.js'
-import {adminSourcesForTab,selectAdminReaders} from './admin/readBudget'
+import {SOURCE_LIMITS,adminSourcesForTab,selectAdminReaders} from './admin/readBudget'
 import {captureSubscriptionAction,subscriptionActionReview} from './admin/userSubscriptionReview'
 import {computeSubscriptionStatus} from './utils/proLogic.js'
 import {captureDirectMessage,directMessageReview,writeDirectMessage,deliverDirectMessage} from './admin/userDirectMessage'
@@ -454,7 +454,7 @@ function AdminSession({s}){
       }:null,
       events:()=>rows(query(col('events'),where('ts','>=',LAUNCH_CUTOFF_DATE),orderBy('ts','desc'),limit(200)),x=>x.data()),
       redemptions:can(s,'settings')?()=>rows(query(col('promoRedemptions'),limit(100)),x=>x.data()):null,
-      payments:canReadPayments?()=>rows(query(col('paymentRequests'),orderBy('createdAt','desc'),limit(200)),x=>({id:x.id,...x.data()})):null,
+      payments:canReadPayments?()=>rows(query(col('paymentRequests'),orderBy('createdAt','desc'),limit(SOURCE_LIMITS.payments)),x=>({id:x.id,...x.data()})):null,
       profiles:()=>rows(query(col('communityProfiles'),limit(300)),x=>({uid:x.id,...x.data()})),
       // Pro lives on the subscription record, not on the profile. Read as a sample, and every screen says so.
       subs:()=>rows(query(col('subscriptions'),limit(300)),x=>({uid:x.id,...x.data()})),
@@ -731,7 +731,7 @@ function AdminSession({s}){
       </header>
       <main id="admin-main" tabIndex={-1} className="rf-admin-main mx-auto min-w-0 max-w-[1400px] space-y-4 px-4 py-6 lg:px-8">
         {!['home','tickets','promos'].includes(tab)&&(openCount>0||pendingPays>0)&&<div data-testid="admin-attention-bar" className="flex items-center justify-between gap-2 rounded-2xl border border-brass/50 bg-brass/15 px-3 py-1.5 text-xs font-bold text-nile dark:text-brass">
-          <span className="min-w-0 truncate">{openCount>0?`${openCount} تذكرة مفتوحة`:''}{openCount>0&&pendingPays>0?' · ':''}{pendingPays>0?`${pendingPays} دفع معلّق`:''}</span>
+          <span className="min-w-0 truncate">{openCount>0?`${openCount} تذكرة مفتوحة`:''}{openCount>0&&pendingPays>0?' · ':''}{pendingPays>0?`${pendingPays} دفع معلّق من آخر ${SOURCE_LIMITS.payments} طلب`:''}</span>
           <div className="flex shrink-0 gap-1.5">
             {openCount>0&&<button type="button" onClick={()=>go('tickets')} className="rounded-xl bg-nile px-2.5 py-1 text-xs text-white">التذاكر</button>}
             {pendingPays>0&&<button type="button" onClick={()=>go('promos')} className="rounded-xl bg-brand px-2.5 py-1 text-xs text-white">الدفع</button>}
