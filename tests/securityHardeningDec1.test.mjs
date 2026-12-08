@@ -2,11 +2,17 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {isAllowedOrigin} from '../server/_cors.js'
-test('landing headers ship only with the landing build',()=>{
+test('landing security headers ship only with the landing build',()=>{
  const v=fs.readFileSync('vite.config.js','utf8')
  assert.ok(v.includes("writeFileSync(join(out,'_headers')"))
  assert.ok(v.includes("apply:()=>landingOnly"))
- assert.ok(!fs.existsSync('public/_headers'))
+ // public/_headers now exists, but only to keep the two build manifests out of the edge cache. The landing
+ // security headers still come from config/landing.headers and are still written for the landing build alone.
+ const pub=fs.existsSync('public/_headers')?fs.readFileSync('public/_headers','utf8'):''
+ for(const line of ['X-Frame-Options','Content-Security-Policy','Strict-Transport-Security','Permissions-Policy'])assert.ok(!pub.includes(line),'public/_headers must not carry '+line)
+ assert.match(pub,/^\/version\.json$/m)
+ assert.match(pub,/^\/build-info\.json$/m)
+ assert.match(pub,/no-store/)
 })
 test('legacy Vercel routes redirect and cannot receive CORS privileges',()=>{
  const v=JSON.parse(fs.readFileSync('vercel.json','utf8'))

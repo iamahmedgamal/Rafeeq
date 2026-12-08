@@ -1,0 +1,7 @@
+# The app reads these two files to decide whether a new build exists. A stale edge copy hides a release, so they are
+# never stored: a phone that asks twice in a row must get the same answer the origin has now.
+/version.json
+  Cache-Control: no-store, max-age=0
+
+/build-info.json
+  Cache-Control: no-store, max-age=0

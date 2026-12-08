@@ -31,7 +31,10 @@ test('Play static boundary removes medical guides, aliases policies and preserve
     for(const id of PLAY_MEDICAL_IDS)assert.ok(!fs.existsSync(path.join(out,'services',id)))
     assert.ok(!fs.existsSync(path.join(out,'landing/screens/family.webp')))
     assert.ok(fs.existsSync(path.join(out,'services/id-card/index.html')))
-    assert.equal(fs.readFileSync(path.join(out,'privacy.html'),'utf8'),'play')
+    // The full page survives: the site hands out the full APK, so the policy a reader lands on has to cover it. The
+    // Play wording keeps its own file for the store link and is never written over the full one.
+    assert.equal(fs.readFileSync(path.join(out,'privacy.html'),'utf8'),'full')
+    assert.equal(fs.readFileSync(path.join(out,'privacy-play.html'),'utf8'),'play')
     assert.doesNotMatch(fs.readFileSync(path.join(out,'sitemap.xml'),'utf8'),/poison-centers/)
     assert.match(fs.readFileSync(path.join(out,'manifest.json'),'utf8'),/مستقل/)
   }finally{fs.rmSync(out,{recursive:true,force:true})}

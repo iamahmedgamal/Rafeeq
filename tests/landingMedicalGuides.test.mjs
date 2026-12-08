@@ -33,7 +33,10 @@ test('the website keeps the six medical government guides, their hub links and t
     }
     // The rest of the Play boundary still applies to the landing build.
     assert.ok(!fs.existsSync(path.join(out, 'landing/screens/family.webp')), 'landing kept the family art')
-    assert.equal(fs.readFileSync(path.join(out, 'privacy.html'), 'utf8'), 'play')
+    // Ahmed, 8 Dec: the site shows the full policy on /privacy. The Play wording keeps its own file for the store
+    // link and is never written over the page a reader lands on.
+    assert.equal(fs.readFileSync(path.join(out, 'privacy.html'), 'utf8'), 'full')
+    assert.equal(fs.readFileSync(path.join(out, 'privacy-play.html'), 'utf8'), 'play')
     assert.match(fs.readFileSync(path.join(out, 'manifest.json'), 'utf8'), /مستقل/)
   } finally {
     fs.rmSync(out, { recursive: true, force: true })

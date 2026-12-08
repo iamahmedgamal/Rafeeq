@@ -9,7 +9,11 @@ const svcIndex=fs.readFileSync(p('services/index.html'),'utf8')
 for(const id of PLAY_MEDICAL_IDS)assert.ok(!svcIndex.includes(id),`Play services/index.html still names ${id}`)
 const swText=fs.readFileSync(p('firebase-messaging-sw.js'),'utf8')
 assert.ok(!swText.includes('tab=family')&&!/دواء|جرعة|تطعيم|بيتك/.test(swText),'Play firebase-messaging-sw.js keeps medical/family routing')
-for(const [a,b] of [['privacy.html','privacy-play.html'],['delete-account.html','delete-account-play.html'],['official-sources.html','official-sources-play.html']])assert.equal(fs.readFileSync(p(a),'utf8'),fs.readFileSync(p(b),'utf8'),`Play copy mismatch ${a}`)
+// Ahmed, 8 Dec: the full policy pages stay as they are in every build; the Play wording lives in its own -play file
+// and the store listing links there. The Play package must ship those three files non-empty, and nothing may swap
+// them over the pages a reader lands on.
+for(const f of ['privacy-play.html','delete-account-play.html','official-sources-play.html'])assert.ok(fs.statSync(p(f)).size>0,`missing Play copy ${f}`)
+for(const f of ['privacy.html','delete-account.html','official-sources.html'])assert.ok(fs.statSync(p(f)).size>0,`missing page ${f}`)
 const files=fs.readdirSync(p('assets')).filter(f=>f.endsWith('.js'))
 assert.ok(files.length>0,'Missing web assets')
 assert.ok(!files.some(f=>/^(Family|Admin|admin)[-_.]/.test(f)),'Play contains family or admin chunks')
