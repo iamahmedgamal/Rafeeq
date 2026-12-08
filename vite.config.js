@@ -20,6 +20,11 @@ const sha=process.env.CF_PAGES_COMMIT_SHA||process.env.VERCEL_GIT_COMMIT_SHA||re
 const branch=process.env.VERCEL_GIT_COMMIT_REF||revision(['branch','--show-current'])
 // Landing-only public site: set VITE_LANDING_ONLY=1, or let the public Cloudflare Pages project opt in through site-mode.json.
 const siteMode=JSON.parse(readFileSync(new URL('./site-mode.json',import.meta.url),'utf8'))
+// Two numbers the landing prints: how many services the catalogue holds and how many governorates the app covers.
+// Both are counted from the app's own data here, at build time, so the page can never drift from the app and nobody
+// types a figure by hand. They are passed in as literals so the data files themselves stay out of the landing bundle.
+import { BUILTIN } from './src/data/services.js'
+import { PRAYER_CITIES } from './src/utils/prayerCities.js'
 const landingOnly=process.env.VITE_LANDING_ONLY==='1'||(process.env.CF_PAGES==='1'&&siteMode.publicLandingOnly===true&&String(process.env.CF_PAGES_URL||'').includes(siteMode.publicProjectHost))
 const dashboardOnly=process.env.VITE_DASHBOARD_ONLY==='1'||(process.env.CF_PAGES==='1'&&(siteMode.dashboardProjectHosts||[]).some(host=>String(process.env.CF_PAGES_URL||'').includes(host)))
 const PRUNE_FROM_LANDING=['manifest.json','dashboard-manifest.json','product-logos','brand-logos','audio','profile-starter','rank-insignia','cairo-metro-map-hires.png','cairo-metro-map-2024.jpg','open-data/egypt-products-open-food-facts.json']
@@ -118,7 +123,7 @@ export default defineConfig({
   // build when a vaccine name reaches any asset, and a static import keeps the module in the graph even when the
   // code that reads it is stripped. Aliasing the module to an empty stub keeps every importer unchanged.
   ...(playBuild||landingOnly?{resolve:{alias:[{find:/^\.\.\/data\/family(\.js)?$/,replacement:resolve(process.cwd(),'src/data/family.play-stub.js')}]}}:{}),
-  define:{'import.meta.env.VITE_RAFEEQ_WEB_BUILD':JSON.stringify(webBuild),'import.meta.env.VITE_LANDING_ONLY':JSON.stringify(landingOnly?'1':'')},
+  define:{'import.meta.env.VITE_RAFEEQ_WEB_BUILD':JSON.stringify(webBuild),'import.meta.env.VITE_LANDING_ONLY':JSON.stringify(landingOnly?'1':''),'__RAFEEQ_SERVICE_COUNT__':JSON.stringify(BUILTIN.length),'__RAFEEQ_GOVERNORATE_COUNT__':JSON.stringify(PRAYER_CITIES.length)},
   build: {
     chunkSizeWarningLimit: 900,
     rollupOptions: {

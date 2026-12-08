@@ -567,3 +567,45 @@ html:has(.rs-site) { scroll-behavior: smooth; }
 .rs-channel-foot { margin-top:14px;color:var(--rs-muted);font-size:12px;line-height:1.9; }
 @media(max-width:680px){.rs-channel-grid{grid-template-columns:1fr}.rs-channel-section{padding-block:34px}.rs-channel-card .rs-cta{width:100%}}
 @media(prefers-reduced-motion:reduce){.rs-site *, .rs-site *::before, .rs-site *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* the two figures in the hero: counted from the app's data at build time, walked up once on first view */
+.rs-facts { margin: 14px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--rs-muted); }
+@media (min-width: 1024px) { .rs-facts { justify-content: flex-start; } }
+.rs-facts b { font-size: 17px; font-weight: 900; color: var(--rs-mint); font-variant-numeric: tabular-nums; }
+
+/* ================= motion layer: order, direction, breathing ================= */
+/* Everything here is opt-in by device: prefers-reduced-motion: no-preference. The block above already turns the
+   existing animations off for a device that asked for less motion, and none of these rules add anything hidden
+   that could stay hidden there. */
+@media (prefers-reduced-motion: no-preference) {
+  /* (1) order: motion.js numbers the reveals inside each group, so cards and rows arrive one after the other */
+  .rs-reveal { transition-delay: calc(var(--rs-i, 0) * 70ms); }
+  /* (2) direction: a section header rises, the tab strip settles, a screenshot card comes up a little closer */
+  .rs-sec-head.rs-reveal:not(.rs-in) { transform: translateY(34px); }
+  .rs-tabs.rs-reveal:not(.rs-in) { transform: translateY(18px) scale(.985); }
+  .rs-feature-panel.rs-reveal:not(.rs-in) { transform: translateY(22px); }
+  .rs-invite.rs-reveal:not(.rs-in), .rs-final.rs-reveal:not(.rs-in) { transform: translateY(30px) scale(.99); }
+  /* (3) alive: the screenshot inside the feature panel breathes slowly, the way the hero phones do */
+  .rs-feature-shot .rs-phone-screen { animation: rsBreath 8.5s ease-in-out infinite; }
+  .rs-hero-mobile-shot img { animation: rsBreath 9.5s ease-in-out .4s infinite; }
+  @keyframes rsBreath {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-7px) scale(1.006); }
+  }
+  /* The FAQ rows and the plan cards set their own transition for the hover state, and that shorthand replaced the
+     reveal's, so those rows snapped in instead of fading. They reveal on translate/opacity instead, which leaves the
+     hover transform on its own timing. */
+  .rs-faq-item.rs-reveal, .rs-plan.rs-reveal { transform: none; transition: opacity .6s ease, translate .6s cubic-bezier(.22,.61,.36,1), border-color .18s ease, background .18s ease; }
+  .rs-faq-item.rs-reveal:not(.rs-in), .rs-plan.rs-reveal:not(.rs-in) { opacity: 0; translate: 0 22px; }
+  .rs-faq-item.rs-reveal.rs-in, .rs-plan.rs-reveal.rs-in { opacity: 1; translate: none; }
+  /* the step badges pop in with the row they belong to, instead of appearing flat */
+  .rs-step.rs-reveal.rs-in .rs-step-num { animation: rsBadgeIn .5s cubic-bezier(.22,.61,.36,1) both; }
+  @keyframes rsBadgeIn { from { transform: scale(.6); opacity: .2; } to { transform: scale(1); opacity: 1; } }
+}
+
+/* A device that asked for less motion still gets the order, with no movement: the rows just appear in sequence. */
+@media (prefers-reduced-motion: reduce) {
+  .rs-reveal { transition-delay: 0s !important; }
+  .rs-feature-shot .rs-phone-screen, .rs-hero-mobile-shot img { animation: none !important; }
+  .rs-step .rs-step-num { animation: none !important; }
+}

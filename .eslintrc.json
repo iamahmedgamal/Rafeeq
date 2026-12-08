@@ -14,7 +14,9 @@
   },
   "globals": {
     "globalThis": "readonly",
-    "BigInt": "readonly"
+    "BigInt": "readonly",
+    "__RAFEEQ_SERVICE_COUNT__": "readonly",
+    "__RAFEEQ_GOVERNORATE_COUNT__": "readonly"
   },
   "plugins": [
     "react",

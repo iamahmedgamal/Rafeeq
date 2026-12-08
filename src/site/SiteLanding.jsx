@@ -13,6 +13,11 @@ import { APK_URL, INSTAPAY, PAYPAL } from '../config'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 // One hour of landing settings on the device: the two documents behind the pricing block and the download card
 // change by hand, rarely, and a visitor does not need them to the second.
+// Counted at build time from the app's data (see vite.config.js): the catalogue length and the governorate list the
+// prayer picker opens on. Neither figure is typed here, and if the build ever stops passing them the page prints
+// nothing rather than a wrong number.
+const SERVICE_COUNT = typeof __RAFEEQ_SERVICE_COUNT__ === 'number' ? __RAFEEQ_SERVICE_COUNT__ : 0
+const GOVERNORATE_COUNT = typeof __RAFEEQ_GOVERNORATE_COUNT__ === 'number' ? __RAFEEQ_GOVERNORATE_COUNT__ : 0
 const SITE_DOC_TTL_MS = 3600e3
 const SITE_PRICING_KEY = 'rfq_site_pricing_v1'
 const SITE_CFG_KEY = 'rfq_site_app_v1'
@@ -27,6 +32,7 @@ function readCachedSiteDoc(key, now = Date.now()) {
 function writeCachedSiteDoc(key, value) { try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), value })) } catch {} }
 
 import { resolveLandingSettings } from './settings'
+import { numberRevealGroups, startCounters } from './motion'
 import { landingCopyDefault, landingCopyLines } from './landingCopy'
 import { PLAN_PRICES } from '../utils/planPricing.js'
 import { normalizeSiteContent, featureCopy } from '../utils/siteContent'
@@ -195,13 +201,17 @@ export default function SiteLanding() {
     // no dep array: late-rendered reveals (e.g. dashboard FAQs after settings load) get observed too
     const els = Array.from(document.querySelectorAll('.rs-reveal:not(.rs-in)'))
     if (!els.length) return
+    // Numbers the reveals inside each group so the list arrives in order, and walks the two hero figures up once
+    // (see site/motion.js).
+    numberRevealGroups()
+    const stopCounters = startCounters()
     const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduced || typeof IntersectionObserver === 'undefined') { els.forEach(el => el.classList.add('rs-in')); return }
     const io = new IntersectionObserver(entries => {
       entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('rs-in'); io.unobserve(entry.target) } })
     }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' })
     els.forEach(el => io.observe(el))
-    return () => io.disconnect()
+    return () => { io.disconnect(); stopCounters() }
   })
 
   const { showMockups, copy, customFaqs, playStoreUrl } = resolveLandingSettings(cfg, pricing, lang, APK_URL)
@@ -324,6 +334,11 @@ export default function SiteLanding() {
             <span className="rs-pill"><Sparkles size={14} aria-hidden="true" />{tx('رفيق لأندرويد','Rafeeq for Android')}</span>
             <h1 className="rs-h1">{copy.landingTitle || <>{titleLine1}<br /><span className="rs-accent">{titleLine2}</span></>}</h1>
             <p className="rs-sub">{copy.landingSubtitle || landingCopyDefault('landingSubtitle', lang)}</p>
+            {(SERVICE_COUNT > 0 || GOVERNORATE_COUNT > 0) && <p className="rs-facts">
+              {SERVICE_COUNT > 0 && <span><b data-rs-count={SERVICE_COUNT}>{SERVICE_COUNT}</b> {tx('خدمة', 'services')}</span>}
+              {SERVICE_COUNT > 0 && GOVERNORATE_COUNT > 0 && <span aria-hidden="true">·</span>}
+              {GOVERNORATE_COUNT > 0 && <span><b data-rs-count={GOVERNORATE_COUNT}>{GOVERNORATE_COUNT}</b> {tx('محافظة', 'governorates')}</span>}
+            </p>}
             <div className="rs-cta-row">
               <DownloadLink {...download} big />
               <PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" />
