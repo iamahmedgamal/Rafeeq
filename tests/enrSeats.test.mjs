@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { parseEnrSeats, enrRouteLink, enrTrainNumber } from '../src/utils/enrSeats.js'
+import { parseEnrSeats, enrRouteLink, enrTrainNumber, fetchEnrSeats } from '../src/utils/enrSeats.js'
 import { ENR_STATIONS, ENR_ZONE_ONLY, enrStationId } from '../src/data/enrStations.js'
 
 const coach = (id, shortName, seatCount, code = '1') => ({
@@ -25,7 +25,7 @@ test('seat counts are the sum per coach class, priced in pounds', () => {
   assert.deepEqual(result.classes.map(row => [row.name, row.seats, row.price]), [['AC 2', 162, 170], ['AC 1', 35, 220]])
 })
 
-test('a returned zero is kept as a class, so the screen can say مكتمل', () => {
+test('a returned zero is kept as a class, so the screen can say التذاكر نفدت', () => {
   const result = parseEnrSeats(answer('2006', [coach('1210001', 'AC 2', 0)]), '2006')
   assert.equal(result.state, 'ok')
   assert.equal(result.total, 0)
@@ -82,7 +82,7 @@ test('rule 1: the panel states the source and the time of the last read', () => 
 
 test('rule 2: «التذاكر نفدت» is printed only from a returned zero for that class', () => {
   const src = fs.readFileSync(new URL('../src/components/EnrSeatCheck.jsx', import.meta.url), 'utf8')
-  assert.equal((src.match(/التذاكر نفدت/g) || []).length, 2, 'once in the zero branch, once in the sentence that says absence is not sold out')
+  assert.equal((src.match(/التذاكر نفدت/g) || []).length, 1, 'printed in the zero branch and nowhere else')
   assert.match(src, /row\.seats === 0 \? <b[^>]*>\{trEn\('التذاكر نفدت', lang\)\}<\/b>/)
   const soldOutElsewhere = parseEnrSeats([], '2006')
   assert.notEqual(soldOutElsewhere.state, 'ok', 'an empty answer never reaches the sold-out branch')
@@ -104,4 +104,47 @@ test('rule 4: no price is shown for a segment that has no fare of its own', () =
   const noFare = parseEnrSeats([{ classesCostMap: {}, steps: [{ train: { name: '903', servicePoints: [coach('1210000', 'AC 1', 4)] } }] }], '903')
   assert.equal(noFare.state, 'ok')
   assert.deepEqual(noFare.classes.map(row => [row.name, row.seats, row.price]), [['AC 1', 4, null]], 'a class with no documented fare carries no number')
+})
+
+test('Arabic-Indic digits are read before matching, and counts and fares must be plain non-negative integers', () => {
+  assert.equal(enrTrainNumber('٢٠٣٠ تالجو'), '2030')
+  const arabic = parseEnrSeats([{ classesCostMap: { 1210000: '٢٢٠٠٠' }, steps: [{ train: { name: '٩٠٣', servicePoints: [
+    { params: { seatCount: '٣١' }, coachClass: { id: '1210000', shortName: 'AC 1' } },
+  ] } }] }], '٩٠٣')
+  assert.equal(arabic.state, 'ok')
+  assert.deepEqual(arabic.classes.map(row => [row.name, row.seats, row.price]), [['AC 1', 31, 220]])
+
+  const negative = parseEnrSeats([{ steps: [{ train: { name: '903', servicePoints: [{ params: { seatCount: '-1' }, coachClass: { id: '1', shortName: 'AC 1' } }] } }] }], '903')
+  assert.equal(negative.state, 'error', 'a negative count is not a count')
+
+  const fractional = parseEnrSeats([{ classesCostMap: { 1: '220.5' }, steps: [{ train: { name: '903', servicePoints: [{ params: { seatCount: '4' }, coachClass: { id: '1', shortName: 'AC 1' } }] } }] }], '903')
+  assert.equal(fractional.classes[0].price, null, 'a fare that is not a whole number of piastres is not printed')
+
+  const overflow = parseEnrSeats([{ steps: [{ train: { name: '903', servicePoints: [
+    { params: { seatCount: '9007199254740991' }, coachClass: { id: '1', shortName: 'AC 1' } },
+    { params: { seatCount: '9007199254740991' }, coachClass: { id: '1', shortName: 'AC 1' } },
+  ] } }] }], '903')
+  assert.equal(overflow.state, 'error', 'a sum that cannot be held exactly is refused')
+})
+
+test('the answer must be the journey we asked about, or it is not a count', () => {
+  const routes = [{ steps: [{ fromId: '1', toId: '2', fromDate: '2026-12-12T06:00:00.000+02:00', train: { name: '903', servicePoints: [
+    { params: { seatCount: '4' }, coachClass: { id: '1', shortName: 'AC 1' } },
+  ] } }] }]
+  assert.equal(parseEnrSeats(routes, '903', { fromId: '1', toId: '2', date: '2026-12-12' }).state, 'ok')
+  assert.equal(parseEnrSeats(routes, '903', { fromId: '1', toId: '9', date: '2026-12-12' }).state, 'error', 'another arrival station')
+  assert.equal(parseEnrSeats(routes, '903', { fromId: '1', toId: '2', date: '2026-12-13' }).state, 'error', 'another date')
+})
+
+test('a question we should not ask is refused before it reaches the railway', async () => {
+  const same = await fetchEnrSeats({ from: 'القاهرة', to: 'القاهرة', trainNumber: '903', date: '2026-12-12' })
+  assert.equal(same.state, 'error')
+  assert.equal(same.reason, 'invalid search')
+  const badDate = await fetchEnrSeats({ from: 'القاهرة', to: 'الإسكندرية', trainNumber: '903', date: '2026-02-31' })
+  assert.equal(badDate.reason, 'invalid search')
+  const badNumber = await fetchEnrSeats({ from: 'القاهرة', to: 'الإسكندرية', trainNumber: 'abc', date: '2026-12-12' })
+  assert.equal(badNumber.reason, 'invalid search')
+  const unlinked = await fetchEnrSeats({ from: 'بشتيل', to: 'الإسكندرية', trainNumber: '903', date: '2026-12-12' })
+  assert.equal(unlinked.state, 'unlinked')
+  assert.equal(typeof unlinked.readAt.getTime(), 'number', 'every state carries the read time')
 })

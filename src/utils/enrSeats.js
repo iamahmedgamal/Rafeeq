@@ -3,28 +3,42 @@
 // Access-Control-Allow-Origin: *, so the app calls it directly with no relay of our own.
 //
 // WHAT THIS MODULE WILL AND WILL NOT SAY
-// - A class count only ever comes from params.seatCount summed per coachClass in the answer.
-// - A returned total of 0 is «مكتمل»: train 2006 CAIRO->LUXOR on 2026-12-12 comes back with
+// - A class count only ever comes from params.seatCount summed per coachClass in the answer, and only
+//   when every value is a non-negative integer that cannot overflow the sum.
+// - A returned total of 0 is «التذاكر نفدت»: train 2006 CAIRO->LUXOR on 2026-12-12 comes back with
 //   AC 2: 0 and the API still lists the train, so zero is proven, not inferred.
-// - A train absent from the answer is «مالقيناش القطار ده على الحجز في التاريخ ده». We never claim
-//   sold out from absence: an empty answer means the train is not offered on that route and date
-//   (not on sale yet, not running that day, or nothing returned for the route at all).
-// - No count is ever cached. Any failure returns state 'error' and the screen shows «—» plus the link.
+// - Before any of that, the answer must be the one we asked for: same train, same two stations, same
+//   date. Anything else is «التوافر مش متأكد», never a number borrowed from another journey.
+// - A train absent from the answer is «التوافر مش متأكد» too. We never claim sold out from absence:
+//   an empty answer means the train is not offered on that route and date (not on sale yet, not
+//   running that day, or nothing returned for the route at all).
+// - No count is ever cached. Any failure returns state 'error' and the screen keeps the official link.
 // - The count is per segment, not per train: train 1902 on 2026-12-12 is AC 2 = 5 to LUXOR and
 //   AC 2 = 43 to ASWAN. The request must carry the exact from/to the person is asking about.
 
 import { enrStationId } from '../data/enrStations.js'
+import { dmyToIso, isoToDmy } from './dateFormat.js'
 
 const SEARCH_URL = 'https://obs.enr.gov.eg/api/v1/tickets/search'
 const TIMEOUT_MS = 20000
 
 export const ENR_SEATS_SOURCE = 'https://obs.enr.gov.eg/o-city/obs/enr/railway/en/booktickets'
 
+// A date we can ask about: it must survive the app's own dd/mm/yyyy round trip.
+const validDate = value => Boolean(value && dmyToIso(isoToDmy(value)) === value)
+// The portal prints Arabic-Indic digits in some fields; read them before matching.
+const digits = value => {
+  if (typeof value !== 'string') return value
+  const text = value.trim().replace(/[٠-٩۰-۹]/g, char => String(char.charCodeAt(0) - (char < '۰' ? 0x660 : 0x6f0)))
+  return /^\d+$/.test(text) ? Number(text) : value
+}
+const nonNegativeInteger = value => Number.isSafeInteger(value) && value >= 0
+
 // The official page for a route and date. It takes station NAMES; adding &trainNumber= breaks the page.
 export function enrRouteLink({ from, to, date }) {
   const fromStation = enrStationId(from)
   const toStation = enrStationId(to)
-  if (!fromStation || !toStation) return ENR_SEATS_SOURCE
+  if (!fromStation || !toStation || fromStation.id === toStation.id || !validDate(date)) return ENR_SEATS_SOURCE
   const back = new Date(`${date}T00:00:00Z`)
   back.setUTCDate(back.getUTCDate() + 1)
   const query = new URLSearchParams({
@@ -37,14 +51,18 @@ export function enrRouteLink({ from, to, date }) {
   return `${ENR_SEATS_SOURCE}?${query.toString()}`
 }
 
-// The app writes some numbers with a class word attached («2030 تالجو»); the booking engine wants digits.
+// The app writes some numbers with a class word attached («2030 تالجو») and sometimes in Arabic-Indic
+// digits; the booking engine wants 1-5 Latin digits.
 export function enrTrainNumber(value) {
-  const match = String(value ?? '').match(/\d{1,5}/)
+  const match = String(value ?? '')
+    .replace(/[٠-٩۰-۹]/g, char => String(char.charCodeAt(0) - (char < '۰' ? 0x660 : 0x6f0)))
+    .match(/\d{1,5}/)
   return match ? match[0] : ''
 }
 
-// Pure: turn one /api/v1/tickets/search answer into the four states the screen can show.
-export function parseEnrSeats(routes, trainNumber) {
+// Pure: turn one /api/v1/tickets/search answer into the states the screen can show.
+// expect = { fromId, toId, date } when the caller knows what it asked for; the answer must match it.
+export function parseEnrSeats(routes, trainNumber, expect = null) {
   if (!Array.isArray(routes)) return { state: 'error', reason: 'not an array' }
   if (routes.length === 0) return { state: 'not_found' }
   const step = routes[0]?.steps?.[0]
@@ -52,18 +70,27 @@ export function parseEnrSeats(routes, trainNumber) {
   if (!Array.isArray(coaches)) return { state: 'error', reason: 'unexpected shape' }
   // Guard: never print a number for a train we did not ask about.
   if (String(step.train?.name ?? '').trim() !== String(trainNumber).trim()) return { state: 'error', reason: 'train mismatch' }
+  // Guard: never print a number for a different journey than the one asked about.
+  if (expect) {
+    const fromId = step.fromId ?? step.from?.id
+    const toId = step.toId ?? step.to?.id
+    const date = String(step.fromDate ?? '').slice(0, 10)
+    if (String(fromId) !== String(expect.fromId) || String(toId) !== String(expect.toId)) return { state: 'error', reason: 'segment mismatch' }
+    if (expect.date && date !== expect.date) return { state: 'error', reason: 'date mismatch' }
+  }
 
   const byClass = new Map()
   for (const coach of coaches) {
     const name = coach?.coachClass?.shortName
     if (!name) continue
-    const seats = Number(coach?.params?.seatCount)
-    if (!Number.isFinite(seats)) return { state: 'error', reason: 'bad seatCount' }
+    const seats = digits(coach?.params?.seatCount)
+    if (!nonNegativeInteger(seats)) return { state: 'error', reason: 'bad seatCount' }
     const row = byClass.get(name) || { name, seats: 0, price: null }
+    if (!Number.isSafeInteger(row.seats + seats)) return { state: 'error', reason: 'seat count overflow' }
     row.seats += seats
     if (row.price === null) {
-      const raw = Number(routes[0]?.classesCostMap?.[coach.coachClass.id])
-      row.price = Number.isFinite(raw) ? raw / 100 : null // classesCostMap is in piastres
+      const raw = digits(routes[0]?.classesCostMap?.[coach.coachClass.id])
+      row.price = nonNegativeInteger(raw) ? raw / 100 : null // classesCostMap is in piastres
     }
     byClass.set(name, row)
   }
@@ -76,9 +103,12 @@ export function parseEnrSeats(routes, trainNumber) {
 export async function fetchEnrSeats({ from, to, trainNumber, date }) {
   const fromStation = enrStationId(from)
   const toStation = enrStationId(to)
-  const readAt = new Date()
   const link = enrRouteLink({ from, to, date })
-  if (!fromStation || !toStation) return { state: 'unlinked', readAt, link }
+  if (!fromStation || !toStation) return { state: 'unlinked', readAt: new Date(), link }
+  // Do not ask a question we know is meaningless, and do not blame the railway for our bad input.
+  if (fromStation.id === toStation.id || !validDate(date) || !/^\d{1,5}$/.test(String(trainNumber))) {
+    return { state: 'error', reason: 'invalid search', readAt: new Date(), link }
+  }
 
   const query = new URLSearchParams({
     from: fromStation.id,
@@ -95,11 +125,11 @@ export async function fetchEnrSeats({ from, to, trainNumber, date }) {
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
   try {
     const response = await fetch(`${SEARCH_URL}?${query.toString()}`, { signal: controller.signal, headers: { Accept: 'application/json' } })
-    if (!response.ok) return { state: 'error', reason: `HTTP ${response.status}`, readAt, link }
-    const parsed = parseEnrSeats(await response.json(), trainNumber)
-    return { ...parsed, readAt, link }
+    if (!response.ok) return { state: 'error', reason: `HTTP ${response.status}`, readAt: new Date(), link }
+    const parsed = parseEnrSeats(await response.json(), trainNumber, { fromId: fromStation.id, toId: toStation.id, date })
+    return { ...parsed, readAt: new Date(), link }
   } catch (error) {
-    return { state: 'error', reason: String(error?.name || error), readAt, link }
+    return { state: 'error', reason: String(error?.name || error), readAt: new Date(), link }
   } finally {
     clearTimeout(timer)
   }
