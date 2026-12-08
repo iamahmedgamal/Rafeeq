@@ -1197,7 +1197,7 @@ const BASE_VISA_GUIDES = [
           }
         ],
         "medical": {
-          "text": "غير متاحة",
+          "text": "",
           "src": []
         },
         "caveats": [
@@ -1780,7 +1780,7 @@ const BASE_VISA_GUIDES = [
           }
         ],
         "medical": {
-          "text": "غير متاحة",
+          "text": "",
           "src": []
         },
         "caveats": [
