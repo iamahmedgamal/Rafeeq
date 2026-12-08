@@ -72,8 +72,11 @@ export function parseEnrSeats(routes, trainNumber, expect = null) {
   if (String(step.train?.name ?? '').trim() !== String(trainNumber).trim()) return { state: 'error', reason: 'train mismatch' }
   // Guard: never print a number for a different journey than the one asked about.
   if (expect) {
-    const fromId = step.fromId ?? step.from?.id
-    const toId = step.toId ?? step.to?.id
+    // step.fromId is a JSON number, and these ids are longer than a JavaScript number can hold:
+    // 606534187276566625 arrives as 606534187276566700. The station object keeps the id as a string,
+    // so that is the copy to compare; reading the number first made every real check say «مش متأكد».
+    const fromId = step.from?.id ?? step.fromId
+    const toId = step.to?.id ?? step.toId
     const date = String(step.fromDate ?? '').slice(0, 10)
     if (String(fromId) !== String(expect.fromId) || String(toId) !== String(expect.toId)) return { state: 'error', reason: 'segment mismatch' }
     if (expect.date && date !== expect.date) return { state: 'error', reason: 'date mismatch' }

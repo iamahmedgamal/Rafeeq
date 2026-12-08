@@ -2,6 +2,7 @@ import {isValidHttpsUrl} from '../utils/dataValidation'
 import { TRIP_LOG_LIMIT, appendTripLog, tripLogTotal } from '../utils/tripLog'
 import EnrDatedSamples from './EnrDatedSamples'
 import RailJourneyFinder from './RailJourneyFinder'
+import EnrDayBoard from './EnrDayBoard'
 import {LINE_INK,focusPan,routeOnMap} from '../utils/metroMapDraw'
 import {METRO_MAP_SIZE} from '../data/metroMapPixels'
 import TransportPrices from './TransportPrices'
@@ -696,7 +697,14 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     {sub==='trains'&&<div className="w-full min-w-0 space-y-3">
       {/* The finder comes first: someone who opens the trains tab is looking for a train, and the recorded
           sample list below is what they read after they have one. */}
+      {/* The day board answers the first question someone has about a train: what runs on the date I
+          want to travel, with how many seats and what each class costs, from the railway's own booking
+          engine. The finder below reads the recorded catalogue, and the samples stay for reference. */}
+      <EnrDayBoard lang={lang} focusStation={trainFocusQ}/>
       <RailJourneyFinder lang={lang}/>
+      <details className="rounded-2xl border border-line bg-white p-3 dark:border-night-line dark:bg-night-2">
+        <summary className="cursor-pointer text-sm font-extrabold text-nile dark:text-white">{trEn('القراءات المسجّلة من الموقع الرسمي (أيام سابقة)', lang)}</summary>
+        <div className="mt-3 space-y-3">
       <div className="flex flex-wrap gap-1.5">
         {[['all','الكل'],['dawn','فجراً'],['morning','صباحاً'],['afternoon','بعد الظهر'],['night','مساءً']].map(([pk,pl])=>(
           <button key={pk} type="button" onClick={()=>setTrainPeriod(pk)} className={'whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold '+(trainPeriod===pk?'bg-brand text-white':'bg-white border border-line text-slate-600 dark:bg-night-2 dark:border-night-line dark:text-slate-300')}>{pl}</button>
@@ -708,6 +716,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         ))}
       </div>
       <EnrDatedSamples period={trainPeriod} klass={trainClass} focusStation={trainFocusQ}/>
+        </div>
+      </details>
     </div>}
 
     {picker&&<div onClick={()=>setPicker(null)} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">
