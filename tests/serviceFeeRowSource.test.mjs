@@ -9,7 +9,9 @@ const row = app.split('\n').find(l => l.includes('data-testid="service-options"'
 
 test('the fee row reads its own record, not the block above', () => {
   assert.match(row, /rawFee=fs\[o\.idx\]\|\|\{\}/, 'the row must take the fee it displays')
-  assert.match(row, /rawFee\.sourceUrl/)
+  // The record keeps a row's own page in source; sourceUrl is the older spelling. feeSourceHref reads both, and it
+  // refuses a row whose source could not be opened, so the row can never offer a dead link.
+  assert.match(row, /feeSourceHref\(rawFee\)/)
   assert.match(row, /rawFee\.sourceDate/)
 })
 
@@ -21,7 +23,7 @@ test('a sourced fee shows an openable link and the review date on the row', () =
 })
 
 test('nothing is invented when the record has neither', () => {
-  assert.ok(row.includes("test(rawFee.sourceUrl||'')"), 'only a checked source is rendered')
+  assert.ok(!/rawFee\.sourceUrl/.test(row), 'the row does not read one spelling of the source and miss the other')
   assert.ok(row.includes("test(rawFee.sourceDate||'')"), 'only a checked date is rendered')
   assert.match(row, /feeSrc&&/, 'no empty link')
   assert.match(row, /feeDate&&/, 'no empty date')
