@@ -66,7 +66,7 @@ const ALL = 'الكل'
 // wrong body for every number above it, so the line follows the tab.
 const SOURCE_LINE_BY_TAB={
   metro:'الهيئة القومية للأنفاق (nat.gov.eg) وشركة مترو القاهرة',
-  brt:'الهيئة القومية للأنفاق',
+  brt:'بوابة محافظة القاهرة (cairo.gov.eg) لأسعار التذاكر',
   lrt:'الهيئة القومية للأنفاق',
   trains:'الهيئة القومية لسكك حديد مصر (obs.enr.gov.eg)',
   intercity:'مواقع شركات الأتوبيس نفسها (سوبر جيت، جو باص وغيرهم)',
@@ -544,8 +544,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     {sub==='brt'&&<div className="w-full min-w-0 space-y-3">
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint">{BRT_ROUTE.name}</h3>
+          <div className="min-w-0">
+            {/* The route name sat inside a 40px circle meant for an icon, so a long name spilled over the line
+                under it. It is a heading now, with the meta line under it. */}
+            <h3 className="text-base font-extrabold text-nile dark:text-white">{BRT_ROUTE.name}</h3>
             <p className="text-xs text-slate-500">{arabicCount(BRT_ROUTE.stations.length,STATION_COUNT)} · طول المسار {BRT_ROUTE.lengthKm} كم · يومياً 6 ص – 12 م (كل 5–10 د)</p>
           </div>
           <span className="rounded-full bg-mint-wash px-2.5 py-1 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{brtFareRange}</span>
@@ -576,6 +578,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         <div className="flex flex-wrap gap-1.5">
           {BRT_ROUTE.fares.map(f=><span key={f.label} className="rounded-xl bg-paper px-2.5 py-1 text-xs font-bold dark:bg-night">{f.label}: <span className="text-brand">{f.price}</span></span>)}
           {BRT_ROUTE.faresNote&&<span className="text-xs text-slate-500 dark:text-slate-400">{BRT_ROUTE.faresNote}</span>}
+          {BRT_ROUTE.faresSource&&<p data-testid="brt-fare-source" className="w-full text-xs leading-5 text-slate-500 dark:text-slate-400">التعريفة من <a href={BRT_ROUTE.faresSourceUrl} target="_blank" rel="noreferrer" className="underline">صفحة محافظة القاهرة للأتوبيس الترددي</a>{BRT_ROUTE.faresCheckedAt?<>، اتقرأت <bdi dir="ltr">{dmy(BRT_ROUTE.faresCheckedAt)}</bdi></>:null}.</p>}
         </div>
         <input value={brtQ} onChange={e=>setBrtQ(e.target.value)} placeholder="ابحث باسم محطة الأتوبيس الترددي (مثال: عدلي منصور، المعادي، المريوطية)..." className="w-full rounded-xl border border-softgray bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
       </div>
@@ -627,6 +630,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           <span className="shrink-0 whitespace-nowrap rounded-full bg-mint-wash px-3 py-1 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{arabicCount(n.stations.length,STATION_COUNT)}</span>
         </div>
         <p className="text-brand font-bold">{n.fares}</p>
+        {n.faresSourceUrl&&<p data-testid="lrt-fare-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">التعريفة من <a href={n.faresSourceUrl} target="_blank" rel="noreferrer" className="underline">صفحة محافظة القاهرة</a>{n.faresCheckedAt?<>، اتقرأت <bdi dir="ltr">{dmy(n.faresCheckedAt)}</bdi></>:null}.</p>}
         {n.hours&&<p className="text-ink/80 dark:text-white/80">{n.hours}</p>}
         <div className="flex flex-wrap gap-1.5">{n.stations.map((s,i)=>{const hasXY=hasCatalogCoordinates(s);const Tag=hasXY?'a':'span';return <Tag key={i} {...(hasXY?{href:`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`,target:'_blank',rel:'noreferrer'}:{})} title={s.hub||s.name} className="inline-flex items-center gap-1 rounded-xl bg-paper border border-slate-200 px-2.5 py-1.5 font-semibold dark:bg-night dark:border-night-line"><MapPin size={12} className="text-brand"/><span>{s.name}</span>{s.hub&&<span className="rounded bg-amber-100 px-1 text-xs font-bold text-amber-800">تبادلية</span>}</Tag>})}</div>
       </div>)}
@@ -941,6 +945,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       {mapRoute&&mapRoute.line4&&<p data-testid="metro-map-line4" className="text-center text-xs leading-5 text-amber-300">الرسمة دي مش فيها الخط الرابع.</p>}
     </div>,document.body)}
     <p data-testid="transit-source-line" className="mt-4 text-center text-xs leading-5 text-slate-600 dark:text-slate-400">مصادر البيانات: {SOURCE_LINE_BY_TAB[sub]}. الأسعار والمواعيد قد تتغير، راجع الجهة الرسمية.</p>
+    {TRANSIT_SOURCES?.[sub]?.verifiedAt&&<p data-testid="transit-source-date" className="mt-1 text-center text-xs leading-5 text-slate-500 dark:text-slate-400">آخر تحديث مكتوب على المصدر: {TRANSIT_SOURCES[sub].verifiedAt}.</p>}
     {sub==='trains'&&<details className="mt-2 px-2 text-xs leading-6 text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">عن المصدر</summary><p className="mt-1">الأسعار والمواعيد في قائمة القطارات دي نتائج بحث مسجلة من موقع حجز السكة الحديد الرسمي، مش جدول دائم ولا سعر حالي ولا تأكيد مقاعد. أما عدد المقاعد فمش مسجل هنا: بيتقرأ من نفس الموقع لحظة ما تطلبه، ومكتوب جنبه وقت القراءة. اختلاف النتائج بين يومين أو غياب رقم مش دليل إن خدمة اتلغت. كل الأسعار بالجنيه، لاتجاه واحد وبدون الخدمات الإضافية.</p></details>}
   </div>
 }
