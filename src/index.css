@@ -803,11 +803,12 @@ button.rf-a-card:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -1
 .rf-admin-gate-btn:active{ transform:translateY(0); }
 
 /* Extra room under page content so the floating assistant button never covers the last card */
-/* Bottom inset must clear the floating assistant button: its bottom offset (84px)
-   + its height (44px) + a 4px gap. The 56px here was winning over the
-   pb-[calc(...172px)] class on <main id="app-content"> because an ID beats a
-   class, so the last row of any list could sit under the button. */
-#app-content { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 132px); }
+/* 9 Dec: this inset and the 138px on the app shell were each right on their own and they
+   stacked, so every list ended in a dead band (132 + 138 = 270px of padding for an 81px tab
+   bar). The shell's 138px already clears the floating assistant button (its top sits 128px
+   from the bottom of the screen), so this only adds breathing room. Measured at 390x844 with
+   12px: 69px above the tab bar and 22px above the assistant, on all six tabs. */
+#app-content { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
 
 /* Light theme eye comfort (app only, classic theme): off-white cards on a soft grey-green page, no large pure white areas */
 html.rf-app-on[data-theme="classic"]:not(.dark){--c-paper:232 238 234;--c-line:214 223 219;--c-ink:30 43 40;--c-mint-wash:222 236 230;--rf-surface:#F0F4F2}
