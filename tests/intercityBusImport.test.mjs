@@ -10,7 +10,7 @@ const rowsOf = s => originsOf(s).flatMap(o => JSON.parse(readFileSync(`src/data/
 const all = sets.flatMap(rowsOf)
 
 test('buses are three dated sets, one per travel date, each carrying its own origins', () => {
-  assert.deepEqual(sets.map(s => s.date), ['2026-12-07', '2026-12-08', '2026-12-09'])
+  assert.deepEqual(sets.map(s => s.date), ['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-12'])
   for (const s of sets) {
     assert.equal(s.travelDate, s.date)
     assert.ok(originsOf(s).length > 0, s.date)
@@ -30,12 +30,12 @@ test('every imported row carries the Arabic names its own operator published', (
   for (const r of imported) {
     assert.ok(r.originAr && r.destinationAr, r.id)
     assert.ok(r.operator, r.id)
-    assert.match(r.sourceUrl, /^https:\/\/(go-bus\.com|(www\.)?eg-bus\.com|whitebusegypt\.com|highbus-eg\.com|horustrans\.com|(www\.)?ontime-bus\.com|expresselwadi\.com)\//, r.id)
+    assert.match(r.sourceUrl, /^https:\/\/(go-bus\.com|(www\.)?eg-bus\.com|whitebusegypt\.com|highbus-eg\.com|horustrans\.com|(www\.)?ontime-bus\.com|expresselwadi\.com|(www\.)?new\.highjet-eg\.com)\//, r.id)
     assert.ok(r.departureCount >= 1, r.id)
     assert.ok(Number(r.startFrom) > 0, r.id)
   }
   const operators = [...new Set(imported.map(r => r.operator))].sort()
-  assert.deepEqual(operators, ['Egypt Bus', 'Express El Wadi', 'Go Bus', 'HighBus', 'Horus', 'On Time Bus', 'White Bus'])
+  assert.deepEqual(operators, ['Egypt Bus', 'Express El Wadi', 'Go Bus', 'High Jet', 'HighBus', 'Horus', 'On Time Bus', 'White Bus'])
 })
 
 test('a class the operator never published is absent, not an empty or made-up label', () => {
