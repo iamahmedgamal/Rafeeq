@@ -184,7 +184,7 @@ function AdminSession({s}){
   const [aiOn,setAiOn]=useState(true)
   const [aiFreeLim,setAiFreeLim]=useState('5')
   const [aiProLim,setAiProLim]=useState('30')
-  const [ptsCfg,setPtsCfg]=useState({post:0,comment:0,like:1,bestAnswer:15,usefulPost:10,radarApproved:25,qualifiedLike:1,correctReport:10,recipientDailyLikes:5,dailyActionCap:10,dailyLikeCap:25,referralInviter:15,referralInvitee:5,transitApprove:10})
+  const [ptsCfg,setPtsCfg]=useState({})
   const [playOn,setPlayOn]=useState(false)
   const [widgetsOn,setWidgetsOn]=useState(true)
   const [uiScale,setUiScale]=useState('normal')
@@ -326,6 +326,10 @@ function AdminSession({s}){
   // described a tariff date the app never showed. Neither has a reader anywhere in the dashboard, the app or the
   // server, so the form stops writing them and the next settings save deletes them off the document.
   const RETIRED_SETTINGS_FIELDS=['adsEnabled','tariffsUpdatedAt']
+  // The points rules are a map the app reads by key. A key the stored settings do not carry stays missing: the
+  // screen names it instead of showing 0, and the save only writes the keys that were actually read.
+  const POINTS_KEYS=[['post','بوست'],['comment','تعليق'],['like','لايك'],['usefulPost','منشور مفيد معتمد'],['qualifiedLike','تفاعل مؤهل'],['recipientDailyLikes','سقف التفاعلات المؤهلة يوميًا'],['radarApproved','اعتماد Radar'],['correctReport','بلاغ صحيح'],['bestAnswer','أفضل إجابة بالنظام القديم؛ الجديد من متجر المكافآت'],['dailyActionCap','سقف يومي'],['dailyLikeCap','سقف لايكات'],['referralInviter','نقاط الداعي'],['referralInvitee','نقاط المدعو'],['transitApprove','اعتماد خط مواصلات']]
+  const readPointsRules=raw=>Object.fromEntries(POINTS_KEYS.filter(([key])=>Number.isFinite(raw?.[key])).map(([key])=>[key,String(raw[key])]))
   const buildSettingsPayload=()=>({
     apkUrl:apk.trim(),
     playStoreUrl:playUrl.trim(),
@@ -352,7 +356,7 @@ function AdminSession({s}){
     aiEnabled:aiOn,
     aiDailyFreeLimit:Math.max(1,Number(aiFreeLim)||5),
     aiDailyProLimit:Math.max(1,Number(aiProLim)||30),
-    communityPointsRules:ptsCfg,
+    communityPointsRules:Object.fromEntries(Object.entries(ptsCfg).map(([key,value])=>[key,Number(value)])),
     playStoreEnabled:playOn,widgetsEnabled:widgetsOn,
     uiScale,
     badgeSize,
@@ -418,6 +422,7 @@ function AdminSession({s}){
       if(Object.hasOwn(after,'customFaqs'))validateWebsiteFaqs(after.customFaqs)
       if(after.tariffsSources&&Object.values(after.tariffsSources).some(source=>(source?.url||source?.verifiedAt)&&(!isValidHttpsUrl(source?.url)||!/^\d{4}-\d{2}-\d{2}$/.test(source?.verifiedAt||'')||Date.parse(source.verifiedAt)>Date.now())))throw Error('كل تعريفة موثقة محتاجة رابط HTTPS وتاريخ مراجعة صالح.')
       if(['fbUrl','igUrl','ttUrl','ytUrl','shareUrl'].some(key=>after[key]&&!isValidHttpsUrl(after[key])))throw Error('استخدم روابط HTTPS صالحة.')
+      if(after.communityPointsRules&&Object.values(after.communityPointsRules).some(value=>!Number.isInteger(value)||value<0))throw Error('قواعد النقط محتاجة عدد صحيح غير سالب لكل قيمة مقروءة.')
       setSettingsError('');setSettingsReview({section,after,expected:settingsFieldSnapshot(settingsRaw.current,Object.keys(after))})
     }catch(e){console.warn('settings propose failed:',e?.code||e);setMsg(/[\u0600-\u06FF]/.test(e?.message||'')?e.message:'مش عرفنا نراجع الإعدادات، جرّب تاني')}
   }
@@ -502,7 +507,7 @@ function AdminSession({s}){
     if(Object.hasOwn(result,'settings')&&sourceHasData(settings.state)){
       settingsRaw.current=apd;settingsCapture.current=true
       setSettingsReady(true)
-      setAdvEnabled(apd.advicePolicy?.enabled!==false);setAdvMax(Number.isInteger(apd.advicePolicy?.maxPerDay)?apd.advicePolicy.maxPerDay:3);setUpdNoticeOn(apd.advicePolicy?.updateNotice!==false);{const sp=sanitizeAdvicePolicy(apd.advicePolicy);setAdvQuietOn(sp.quiet.enabled);setAdvQuietFrom(sp.quiet.from);setAdvQuietTo(sp.quiet.to);setAdvCats(sp.categoryDefaults);setUpdText(sp.updateText)};setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setLatestBuild(String(apd.latestBuild||''));setTariffsSources(apd.tariffsSources||{});setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'');setWelcomeTitle(apd.welcomeTitle||'');setDisabledTabs(Array.isArray(apd.disabledTabs)?apd.disabledTabs:[]);setProThemes(Array.isArray(apd.proThemes)?apd.proThemes:APP_THEMES.filter(t=>t.proOnly).map(t=>t.id));setMetroLine4On(!!apd.metroLine4Enabled);setMinUnameLen(String(apd.minUsernameLen||5));setVaultDays(Array.isArray(apd.vaultAlertDays)?apd.vaultAlertDays.join(','):'30,15,1,0');setCustomAvatars(Array.isArray(apd.customAvatars)?apd.customAvatars:[]);setCustomFaqs(Array.isArray(apd.customFaqs)?apd.customFaqs:[]);setCustomAdhkar(Array.isArray(apd.customAdhkar)?apd.customAdhkar:[]);setSmartTemplates(Array.isArray(apd.smartNotificationTemplates)&&apd.smartNotificationTemplates.length?apd.smartNotificationTemplates:DEFAULT_SMART_TEMPLATES);setAiOn(apd.aiEnabled!==false);setAiFreeLim(String(apd.aiDailyFreeLimit||5));setAiProLim(String(apd.aiDailyProLimit||25));setPtsCfg({post:0,comment:0,like:1,bestAnswer:15,usefulPost:10,radarApproved:25,qualifiedLike:1,correctReport:10,recipientDailyLikes:5,dailyActionCap:10,dailyLikeCap:25,referralInviter:15,referralInvitee:5,...(apd.communityPointsRules||{})});setPlayOn(!!apd.playStoreEnabled);setWidgetsOn(apd.widgetsEnabled!==false);setUiScale(apd.uiScale||'normal');setBadgeSize(apd.badgeSize||'tiny');setLandingCta(apd.landingCta||'');setLandingBadge(apd.landingBadge||'');setLandingNotice(apd.landingNotice||'');setLandingShowMockups(apd.landingShowMockups!==false);setLandingShowPlans(apd.landingShowPlans!==false);setLandingShowFaq(apd.landingShowFaq!==false);setLandingShowSupport(apd.landingShowSupport!==false);setProPriceMonthly(String(apd.proPriceMonthly||34.99));setProPriceYearly(String(apd.proPriceYearly||299.99));setDefaultPrayerStyle(apd.defaultPrayerStyle||'voice');setDefaultAppTone(apd.defaultAppTone||'tone1');setPrayerAudioOverrides({Fajr:'',Dhuhr:'',Asr:'',Maghrib:'',Isha:'',...(apd.prayerAudioOverrides||{})});setDisabledTones(Array.isArray(apd.disabledTones)?apd.disabledTones:[]);setShareMsg(apd.shareMessage||'');setShareUrl(apd.shareUrl||SHARE_SITE)
+      setAdvEnabled(apd.advicePolicy?.enabled!==false);setAdvMax(Number.isInteger(apd.advicePolicy?.maxPerDay)?apd.advicePolicy.maxPerDay:3);setUpdNoticeOn(apd.advicePolicy?.updateNotice!==false);{const sp=sanitizeAdvicePolicy(apd.advicePolicy);setAdvQuietOn(sp.quiet.enabled);setAdvQuietFrom(sp.quiet.from);setAdvQuietTo(sp.quiet.to);setAdvCats(sp.categoryDefaults);setUpdText(sp.updateText)};setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setLatestBuild(String(apd.latestBuild||''));setTariffsSources(apd.tariffsSources||{});setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'');setWelcomeTitle(apd.welcomeTitle||'');setDisabledTabs(Array.isArray(apd.disabledTabs)?apd.disabledTabs:[]);setProThemes(Array.isArray(apd.proThemes)?apd.proThemes:APP_THEMES.filter(t=>t.proOnly).map(t=>t.id));setMetroLine4On(!!apd.metroLine4Enabled);setMinUnameLen(String(apd.minUsernameLen||5));setVaultDays(Array.isArray(apd.vaultAlertDays)?apd.vaultAlertDays.join(','):'30,15,1,0');setCustomAvatars(Array.isArray(apd.customAvatars)?apd.customAvatars:[]);setCustomFaqs(Array.isArray(apd.customFaqs)?apd.customFaqs:[]);setCustomAdhkar(Array.isArray(apd.customAdhkar)?apd.customAdhkar:[]);setSmartTemplates(Array.isArray(apd.smartNotificationTemplates)&&apd.smartNotificationTemplates.length?apd.smartNotificationTemplates:DEFAULT_SMART_TEMPLATES);setAiOn(apd.aiEnabled!==false);setAiFreeLim(String(apd.aiDailyFreeLimit||5));setAiProLim(String(apd.aiDailyProLimit||25));setPtsCfg(readPointsRules(apd.communityPointsRules));setPlayOn(!!apd.playStoreEnabled);setWidgetsOn(apd.widgetsEnabled!==false);setUiScale(apd.uiScale||'normal');setBadgeSize(apd.badgeSize||'tiny');setLandingCta(apd.landingCta||'');setLandingBadge(apd.landingBadge||'');setLandingNotice(apd.landingNotice||'');setLandingShowMockups(apd.landingShowMockups!==false);setLandingShowPlans(apd.landingShowPlans!==false);setLandingShowFaq(apd.landingShowFaq!==false);setLandingShowSupport(apd.landingShowSupport!==false);setProPriceMonthly(String(apd.proPriceMonthly||34.99));setProPriceYearly(String(apd.proPriceYearly||299.99));setDefaultPrayerStyle(apd.defaultPrayerStyle||'voice');setDefaultAppTone(apd.defaultAppTone||'tone1');setPrayerAudioOverrides({Fajr:'',Dhuhr:'',Asr:'',Maghrib:'',Isha:'',...(apd.prayerAudioOverrides||{})});setDisabledTones(Array.isArray(apd.disabledTones)?apd.disabledTones:[]);setShareMsg(apd.shareMessage||'');setShareUrl(apd.shareUrl||SHARE_SITE)
       setLandingEnglish(Object.fromEntries(LANDING_COPY_KEYS.map(key=>[key,typeof apd[key+'En']==='string'?apd[key+'En']:''])))
       setLabelsCfg(apd.labels||{});setCommunityTags(Array.isArray(apd.communityTags)&&apd.communityTags.length?apd.communityTags:POST_TAGS);setFbOn(apd.feedbackEnabled!==false);setFbDays(String(apd.feedbackIntervalDays||3))
     }
@@ -1267,8 +1272,10 @@ function AdminSession({s}){
               <div className="rounded-2xl border border-softgray bg-paper p-3 dark:border-night-line dark:bg-night space-y-2">
                 <p className="text-xs font-extrabold text-nile dark:text-mint">🏆 قواعد النقط في المجتمع (بدون خصم ديسلايك)</p>
                 <div className="grid grid-cols-3 gap-2 text-xs">
-                  {[['post','بوست'],['comment','تعليق'],['like','لايك'],['usefulPost','منشور مفيد معتمد'],['qualifiedLike','تفاعل مؤهل'],['recipientDailyLikes','سقف التفاعلات المؤهلة يوميًا'],['radarApproved','اعتماد Radar'],['correctReport','بلاغ صحيح'],['bestAnswer','أفضل إجابة بالنظام القديم؛ الجديد من متجر المكافآت'],['dailyActionCap','سقف يومي'],['dailyLikeCap','سقف لايكات'],['referralInviter','نقاط الداعي'],['referralInvitee','نقاط المدعو'],['transitApprove','اعتماد خط مواصلات']].map(([k,lb])=>(
-                    <label key={k} className="space-y-0.5"><span className="text-xs font-bold">{lb}</span><input type="number" className={inp} value={ptsCfg[k]??0} onChange={e=>setPtsCfg(p=>({...p,[k]:Number(e.target.value)||0}))}/></label>
+                  {POINTS_KEYS.map(([k,lb])=>(
+                    <label key={k} className="space-y-0.5"><span className="text-xs font-bold">{lb}</span>{ptsCfg[k]===undefined
+                      ? <span className="block rounded-xl border border-dashed border-slate-400 px-2 py-1.5 text-xs font-semibold text-slate-500 dark:border-night-line">مش مسجّل في الإعدادات المحفوظة، ومش هيتكتب</span>
+                      : <input type="number" min="0" className={inp} value={ptsCfg[k]} onChange={e=>setPtsCfg(p=>({...p,[k]:e.target.value}))}/>}</label>
                   ))}
                 </div>
               </div>
