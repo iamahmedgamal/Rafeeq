@@ -62,3 +62,17 @@ test('the bundled module is the map, byte for byte', async () => {
   const mod = (await import('../src/data/serviceSourceMap.js')).default
   assert.deepEqual(mod, map, 'serviceSourceMap.js drifted from serviceSourceMap.json - run npm run seo')
 })
+
+// dg-5dc26a2a: the official page the app links to is not there any more. Read in the browser on 2026-12-09 it
+// answers 404 Not Found with no service content at all, so there is no document list to record - and the card
+// must not go on saying the page carries the papers.
+test('the debt-settlement page is marked gone, and the card does not claim it carries papers', () => {
+  const entry = MAP['dg-5dc26a2a']
+  assert.equal(entry.pageGone, true)
+  assert.equal(entry.page.readDate, '2026-12-09')
+  assert.deepEqual(entry.kept, [])
+  const row = BUILTIN.find(r => r.id === 'dg-5dc26a2a')
+  assert.deepEqual(row.docs, [])
+  assert.ok(!row.online.includes('فيها الأوراق'), 'the card still claims the page carries the papers')
+  assert.match(row.online, /404/)
+})
