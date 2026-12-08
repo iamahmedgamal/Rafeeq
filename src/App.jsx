@@ -17,7 +17,7 @@ import {dynamicDuration} from './utils/feeDuration'
 import {normalizeOptions,channelBadge,docText,docCondition,docCitation,overlayVariants,overlayServices} from './utils/serviceTemplate'
 import {submissionChannel,UNSETTLED_LINE} from './utils/submissionChannel'
 import CatalogEvidence from './components/ui/CatalogEvidence'
-import {feeStateOf,feeSourceHref} from './utils/feeState'
+import {feeStateOf,feeSourceHref,feeRowsForReader} from './utils/feeState'
 import { profileAssets, visibleProfileAsset } from './utils/profileAssets'
 import { cosmeticTargets, SEASONAL_BADGES } from './utils/cosmetics'
 import { loadLocalFamilySchedule,syncProExpiryNotices } from './utils/familyReminders'
@@ -202,7 +202,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const back=()=>{if(stack.length){setOpenId(stack[stack.length-1]);setStack(s=>s.slice(0,-1))}else setOpenId(null)}
   const varsOf=s=>VARIANTS[s.id]||[]
   const curVarOf=s=>varsOf(s).find(v=>v.id===varPick[s.id])
-  const docsRaw=(s,v)=>(v&&v.docs)||s.docs||[],docsOf=(s,v)=>docsRaw(s,v).map(docText),stepsOf=(s,v)=>{const rs=s.steps||[],vs=(v&&v.steps)||[];return vs.length>rs.length?vs:rs},feesOf=(s,v)=>(v&&v.fees)||s.fees||[]
+  const docsRaw=(s,v)=>(v&&v.docs)||s.docs||[],docsOf=(s,v)=>docsRaw(s,v).map(docText),stepsOf=(s,v)=>{const rs=s.steps||[],vs=(v&&v.steps)||[];return vs.length>rs.length?vs:rs},feesOf=(s,v)=>feeRowsForReader((v&&v.fees)||s.fees||[])
   const dk=(s,v,i)=>`${s.id}.${v?v.id:'x'}.${v?.customVariant&&Array.isArray(v.documentKeys)?v.documentKeys[i]:!v&&Array.isArray(s.documentKeys)?s.documentKeys[i]??i:i}`
   const tripKey=(s,v)=>`${s.id}.${v?v.id:'x'}`
   const inTrip=(s,v)=>trips.some(t=>t.k===tripKey(s,v))
