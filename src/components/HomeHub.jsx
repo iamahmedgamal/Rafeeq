@@ -143,7 +143,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       setDrag({id:c.id,to:ids.indexOf(c.id),card:c})
       haptic(12)
       if(!editOrder){holdEntry.current=true;setEditOrder(true)}
-    },220)
+    })
   }
 
   // The release listeners are attached for the whole screen, not only in arrange mode. Gated on editOrder a

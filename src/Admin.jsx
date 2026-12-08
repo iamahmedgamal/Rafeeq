@@ -197,10 +197,12 @@ function AdminSession({s}){
   const [landingShowPlans,setLandingShowPlans]=useState(true)
   const [landingShowFaq,setLandingShowFaq]=useState(true)
   const [landingShowSupport,setLandingShowSupport]=useState(true)
-  // The landing's support block renders only when the toggle is on AND at least one payment method is open in pricing,
-  // so the toggle can look dead while pricing is what hid the block. This read lets that row say which of the two it is.
+  // The landing footer link renders only when the toggle is on AND at least one payment method is open in pricing,
+  // so the toggle can look dead while pricing is what hid the link. This read lets that row say which of the two it is.
+  // The state is tracked apart from the data: a failed read must not pass for «a payment method is open».
   const [landingPricing,setLandingPricing]=useState(null)
-  useEffect(()=>{if(selectedTab!=='website')return undefined;let live=true;getDoc(doc(db,'settings','pricing')).then(snap=>{if(live&&snap.exists())setLandingPricing(snap.data())}).catch(()=>{});return()=>{live=false}},[selectedTab])
+  const [landingPricingState,setLandingPricingState]=useState('idle'),[landingPricingTry,setLandingPricingTry]=useState(0)
+  useEffect(()=>{if(selectedTab!=='website')return undefined;let live=true;setLandingPricingState('loading');getDoc(doc(db,'settings','pricing')).then(snap=>{if(!live)return;setLandingPricing(snap.exists()?snap.data():{});setLandingPricingState('ok')}).catch(()=>{if(live)setLandingPricingState('error')});return()=>{live=false}},[selectedTab,landingPricingTry])
   const [proPriceMonthly,setProPriceMonthly]=useState('34.99')
   const [proPriceYearly,setProPriceYearly]=useState('299.99')
   const [defaultPrayerStyle,setDefaultPrayerStyle]=useState('voice')
@@ -1033,10 +1035,12 @@ function AdminSession({s}){
                 <legend className="mb-1 text-xs font-bold">اللي بيظهر للزوّار</legend>
                 <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">المعلّم بيظهر في صفحة الموقع، وغير المعلّم مخفي. دي مش تنقّل بين أقسام.</p>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  {[[landingShowMockups,setLandingShowMockups,'معاينة الشاشات'],[landingShowPlans,setLandingShowPlans,'الباقات'],[landingShowFaq,setLandingShowFaq,'الأسئلة الشائعة'],[landingShowSupport,setLandingShowSupport,'أزرار الدعم']].map(([checked,setChecked,label])=>
+                  {[[landingShowMockups,setLandingShowMockups,'معاينة الشاشات'],[landingShowPlans,setLandingShowPlans,'الباقات'],[landingShowFaq,setLandingShowFaq,'الأسئلة الشائعة'],[landingShowSupport,setLandingShowSupport,'رابط الدعم في تذييل الموقع']].map(([checked,setChecked,label])=>
                     <label key={label} className="flex min-h-11 items-center gap-2 text-sm accent-brand"><input type="checkbox" checked={checked} onChange={e=>setChecked(e.target.checked)}/>{label}<span className="text-xs text-slate-500 dark:text-slate-400">{checked?'ظاهر':'مخفي'}</span></label>)}
                 </div>
-                {landingPricing&&landingPricing.instapayEnabled===false&&landingPricing.paypalEnabled===false&&<div className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200" data-testid="support-toggle-no-method"><p>المفتاح ده مالوش أثر دلوقتي: بلوك الدعم مش بيظهر على الموقع لأن إنستاباي وباي بال مقفولين في «الاشتراكات والمدفوعات». افتح طريقة دفع واحدة على الأقل، والبلوك هيظهر على الموقع حسب المفتاح.</p><Button size="sm" className="mt-1.5" onClick={()=>go('promos')}>افتح الاشتراكات والمدفوعات</Button></div>}
+                <p className="mt-2 text-xs text-slate-500 dark:text-slate-400" data-testid="support-toggle-page-stays">المفتاح ده بيخفي لينك «ادعمنا» من تذييل الموقع بس. صفحة الدعم نفسها بتفضل شغالة على <bdi dir="ltr">/support/</bdi>، واللينك المباشر عليها بيفضل يفتح.</p>
+                {landingPricingState==='error'&&<div className="mt-2 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700 dark:bg-night dark:text-slate-200" data-testid="support-toggle-unconfirmed"><p>مش قادرين نتأكد إن طريقة دفع مفتوحة، فمش بنقدر نقول إن لينك الدعم بيظهر ولا لأ. المفتاح زي ما هو، والحفظ مش متأثر.</p><Button size="sm" className="mt-1.5" onClick={()=>setLandingPricingTry(n=>n+1)}>اقرأ الاشتراكات تاني</Button></div>}
+                {landingPricingState==='ok'&&landingPricing&&landingPricing.instapayEnabled===false&&landingPricing.paypalEnabled===false&&<div className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200" data-testid="support-toggle-no-method"><p>المفتاح ده بيخص لينك «ادعمنا» في تذييل الموقع. اللينك مش بيظهر دلوقتي لأن إنستاباي وباي بال مقفولين في «الاشتراكات والمدفوعات». افتح طريقة دفع واحدة على الأقل، واللينك هيظهر في التذييل حسب المفتاح.</p><Button size="sm" className="mt-1.5" onClick={()=>go('promos')}>افتح الاشتراكات والمدفوعات</Button></div>}
               </fieldset>
               <WebsiteFaqEditor value={customFaqs} onChange={setCustomFaqs} disabled={saving||staticLoading||!settingsReady||!!settingsReview}/>
 
