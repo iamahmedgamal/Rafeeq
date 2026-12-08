@@ -125,26 +125,8 @@ public class MediaNotifPlugin extends Plugin {
       svc.putStringArrayListExtra("alternatives", alternatives);
     }
     // The recitation queue: previous and next move through this list inside the service, with no page running.
-    com.getcapacitor.JSArray queueArray = call.getArray("queue");
-    if (queueArray != null) {
-      java.util.ArrayList<RafeeqAudioService.QueueItem> queue = new java.util.ArrayList<>();
-      for (int i = 0; i < Math.min(300, queueArray.length()); i++) {
-        JSObject item = queueArray.optJSONObject(i);
-        if (item == null) continue;
-        String itemUrl = item.optString("url", "");
-        if (!itemUrl.startsWith("https://")) continue;
-        java.util.ArrayList<String> alts = new java.util.ArrayList<>();
-        com.getcapacitor.JSArray itemAlts = item.optJSONArray("alternatives");
-        if (itemAlts != null) {
-          for (int j = 0; j < Math.min(6, itemAlts.length()); j++) {
-            String alt = itemAlts.optString(j);
-            if (alt != null && alt.startsWith("https://") && !alt.equals(itemUrl)) alts.add(alt);
-          }
-        }
-        queue.add(new RafeeqAudioService.QueueItem(itemUrl, item.optString("title", ""), alts));
-      }
-      if (!queue.isEmpty()) svc.putExtra("queue", queue);
-    }
+    java.util.ArrayList<RafeeqAudioService.QueueItem> queue = readQueueItems(call.getArray("queue"));
+    if (!queue.isEmpty()) svc.putExtra("queue", queue);
     svc.putExtra("title", title);
     svc.putExtra("artist", artist);
     try {
@@ -176,6 +158,43 @@ public class MediaNotifPlugin extends Plugin {
     } catch (Exception e) {
       call.reject(e.getMessage());
     }
+  }
+
+  private java.util.ArrayList<RafeeqAudioService.QueueItem> readQueueItems(com.getcapacitor.JSArray queueArray) {
+    java.util.ArrayList<RafeeqAudioService.QueueItem> queue = new java.util.ArrayList<>();
+    if (queueArray == null) return queue;
+    for (int i = 0; i < Math.min(300, queueArray.length()); i++) {
+      JSObject item = queueArray.optJSONObject(i);
+      if (item == null) continue;
+      String itemUrl = item.optString("url", "");
+      if (!itemUrl.startsWith("https://")) continue;
+      java.util.ArrayList<String> alts = new java.util.ArrayList<>();
+      com.getcapacitor.JSArray itemAlts = item.optJSONArray("alternatives");
+      if (itemAlts != null) {
+        for (int j = 0; j < Math.min(6, itemAlts.length()); j++) {
+          String alt = itemAlts.optString(j);
+          if (alt != null && alt.startsWith("https://") && !alt.equals(itemUrl)) alts.add(alt);
+        }
+      }
+      queue.add(new RafeeqAudioService.QueueItem(itemUrl, item.optString("title", ""), alts));
+    }
+    return queue;
+  }
+
+  // Extends a recitation that is already playing. The page calls this while it is still in the foreground, so
+  // the queue reaches past the end of the page it started on and a locked screen keeps going.
+  @PluginMethod
+  public void appendQueue(PluginCall call) {
+    java.util.ArrayList<RafeeqAudioService.QueueItem> queue = readQueueItems(call.getArray("queue"));
+    if (queue.isEmpty()) { call.resolve(); return; }
+    Context ctx = getContext();
+    try {
+      Intent svc = new Intent(ctx, RafeeqAudioService.class);
+      svc.setAction(RafeeqAudioService.ACT_QUEUE_APPEND);
+      svc.putExtra("queue", queue);
+      ctx.startService(svc);
+    } catch (Exception ignored) {}
+    call.resolve();
   }
 
   @PluginMethod

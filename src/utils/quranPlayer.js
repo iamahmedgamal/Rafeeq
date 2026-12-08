@@ -195,6 +195,20 @@ export function pauseRecitation() {
   if (audio && !audio.paused) { try { audio.pause() } catch {} ; playing = false; emit() }
 }
 
+// Extends the queue the service is already playing, without touching what is audible. The reader uses it to
+// stay a few pages ahead while it is still in the foreground, so a locked screen does not stop at the page end.
+export function appendRecitationQueue(items) {
+  if (!Array.isArray(items) || !items.length) return
+  const list = items
+    .map(item => ({ url: item?.url || '', title: item?.title || '', alternatives: Array.isArray(item?.alternatives) ? item.alternatives : [] }))
+    .filter(item => item.url)
+  if (!list.length) return
+  current = { ...current, queue: [...current.queue, ...list] }
+  const mn = mediaNotif()
+  if (!mn?.appendQueue) return
+  try { Promise.resolve(mn.appendQueue({ queue: list })).catch(() => {}) } catch {}
+}
+
 export function stopRecitation() {
   const mn = mediaNotif()
   try { mn?.stopNative?.().catch?.(() => {}) } catch {}

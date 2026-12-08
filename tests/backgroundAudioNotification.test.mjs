@@ -58,7 +58,7 @@ test('the queue advances inside the service, so the shade works with the screen 
   assert.match(service, /if \(ACT_NEXT\.equals\(action\)\) \{ skipTo\(1\); return START_STICKY; \}/)
   assert.match(service, /if \(ACT_PREV\.equals\(action\)\) \{ skipTo\(-1\); return START_STICKY; \}/)
   // The page hands over the rest of the page's ayahs, and the surahs from here on for the listening screen.
-  assert.match(worship, /queue: mode === 'page' \? ayahQueueFrom\(idx\) : \[\]/)
+  assert.match(worship, /const queue = mode === 'page' \? ayahQueueFrom\(idx, map\) : \[\]/)
   assert.match(worship, /queue:surahQueue\(n,r\)/)
   assert.match(worship, /queue: surahQueue\(sNum, reciter\)/)
 })
@@ -88,4 +88,34 @@ test('swiping the app out of recents keeps playing; the notification is the cont
   const task = service.slice(service.indexOf('public void onTaskRemoved'), service.indexOf('public IBinder onBind'))
   assert.doesNotMatch(task, /shutdownService\(\)/)
   assert.doesNotMatch(task, /stopSelf\(\)/)
+})
+
+test('the reader keeps the queue three pages ahead, fetched while the app is still in the foreground', () => {
+  // Stopping at the end of the page was the remaining visible limit: the queue now reaches past it, and the
+  // pages after it are fetched and cached before the screen goes off, not at the moment it is needed.
+  assert.match(worship, /readerTopPageRef\.current < readerBasePageRef\.current \+ 3/)
+  assert.match(worship, /const meta = await ensurePageMeta\(nextPage\)\.catch\(\(\) => null\)/)
+  assert.match(worship, /appendRecitationQueue\(items\)/)
+  assert.match(worship, /topUpReaderQueue\(\)\.catch/)
+  // The service extends a queue that is already playing, without touching what is audible.
+  assert.match(service, /public static final String ACT_QUEUE_APPEND/)
+  assert.match(service, /if \(ACT_QUEUE_APPEND\.equals\(action\)\) \{ appendQueue\(intent\); return START_STICKY; \}/)
+  assert.match(service, /private void appendQueue\(Intent intent\) \{\s*\n\s*\/\/ Nothing to extend while the radio is on/)
+  assert.match(plugin, /public void appendQueue\(PluginCall call\)/)
+  assert.match(player, /export function appendRecitationQueue/)
+  // And the page follows the entry the service reports to the right page and ayah, even one it never started.
+  assert.match(worship, /const entry = readerQueueMapRef\.current\[index\]/)
+  assert.match(worship, /if \(entry\) \{ setPage\(entry\.page\); setActiveAyahIdx\(entry\.idx\) \}/)
+})
+
+test('the radio and a recitation cannot fight over the service', () => {
+  // Whichever was asked for last wins, inside one service, and the page is told which: a radio taking over
+  // reports the recitation as stopped, and a recitation taking over reports the radio as idle.
+  assert.match(service, /if \(liveStream && hadRecitation\) \{[\s\S]{0,260}publishPlayback\("stopped"\);/)
+  assert.match(service, /publishRadio\(liveStream \? "loading" : "idle"\);/)
+  // Starting a recitation no longer stops the service first, so the radio is replaced rather than torn down.
+  assert.doesNotMatch(worship, /const stopRadio = \(\) => \{ radioRef\.current\?\.pause\(\); setRadioOn\(false\); syncMediaPlaybackNotif\(false\) \}/)
+  assert.match(worship, /const stopRadio = \(\) => \{ radioRef\.current\?\.pause\(\); radioWebPaused\.current = false; setRadioOn\(false\) \}/)
+  // And the reader stops showing a recitation as playing once the radio is the thing on.
+  assert.match(worship, /if \(state === 'playing' \|\| state === 'loading'\) \{\s*\n\s*playingModeRef\.current = null\s*\n\s*setPlayingAudio\(false\)/)
 })

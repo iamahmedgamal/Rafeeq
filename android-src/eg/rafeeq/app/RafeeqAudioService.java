@@ -46,6 +46,9 @@ public class RafeeqAudioService extends Service {
   // move the recitation with the screen off, where the page's JavaScript is not running.
   public static final String ACT_NEXT = "eg.rafeeq.app.AUDIO_NEXT";
   public static final String ACT_PREV = "eg.rafeeq.app.AUDIO_PREV";
+  // The page tops the queue up while it is still in the foreground, so a locked screen keeps reciting past the
+  // end of the page it started on instead of stopping there.
+  public static final String ACT_QUEUE_APPEND = "eg.rafeeq.app.AUDIO_QUEUE_APPEND";
   // A non-live track reached its end: the web layer advances to the next surah and reposts the notification.
   public static final String ACT_TRACK_ENDED = "eg.rafeeq.app.TRACK_ENDED";
   // Recitation state, so the page knows the service is playing even when the page did not start it.
@@ -193,6 +196,7 @@ public class RafeeqAudioService extends Service {
     }
     if (ACT_NEXT.equals(action)) { skipTo(1); return START_STICKY; }
     if (ACT_PREV.equals(action)) { skipTo(-1); return START_STICKY; }
+    if (ACT_QUEUE_APPEND.equals(action)) { appendQueue(intent); return START_STICKY; }
     if (ACT_PLAY.equals(action)) {
       String t = intent.getStringExtra("title");
       String a = intent.getStringExtra("artist");
@@ -205,7 +209,13 @@ public class RafeeqAudioService extends Service {
       traceReset();
       trace("play");
       liveStream = intent.getBooleanExtra("live", false);
+      boolean hadRecitation = !queue.isEmpty();
       readQueue(intent);
+      if (liveStream && hadRecitation) {
+        // The radio takes the service over: the page must stop showing the recitation as playing, and the
+        // recitation's queue goes with it. One service, one thing playing, and the page is told which.
+        publishPlayback("stopped");
+      }
       if (!queue.isEmpty()) {
         // A new recitation replaces whatever was playing inside the same service: the one notification is
         // updated in place instead of being removed and posted again, which is what used to make it blink
@@ -478,15 +488,26 @@ public class RafeeqAudioService extends Service {
     handler.postDelayed(() -> startUrl(curUrl), liveStream ? 2000L * Math.min(Math.max(retryCount, 1), 5) : 2000L);
   }
 
-  private void readQueue(Intent intent) {
-    queue = new ArrayList<>();
-    queueIndex = 0;
+  private ArrayList<QueueItem> readQueueItems(Intent intent) {
+    ArrayList<QueueItem> items = new ArrayList<>();
     try {
       java.io.Serializable raw = intent.getSerializableExtra("queue");
       if (raw instanceof ArrayList) {
-        for (Object entry : (ArrayList<?>) raw) if (entry instanceof QueueItem) queue.add((QueueItem) entry);
+        for (Object entry : (ArrayList<?>) raw) if (entry instanceof QueueItem) items.add((QueueItem) entry);
       }
     } catch (Exception ignored) {}
+    return items;
+  }
+
+  private void readQueue(Intent intent) {
+    queue = readQueueItems(intent);
+    queueIndex = 0;
+  }
+
+  private void appendQueue(Intent intent) {
+    // Nothing to extend while the radio is on: a live stream has no queue.
+    if (queue.isEmpty()) return;
+    for (QueueItem item : readQueueItems(intent)) if (!item.url.isEmpty()) queue.add(item);
   }
 
   private void playQueueItem(int index) {

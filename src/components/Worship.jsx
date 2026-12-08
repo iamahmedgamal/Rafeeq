@@ -38,7 +38,7 @@ import { isNativeApp, openAppSettings, openNotificationSettings } from '../utils
 import { registerNativePushToken } from '../firebase'
 import { haptic } from '../utils/haptics'
 import { markWirdRead, readWirdResume, saveAudioResume, wirdResumeLabel } from '../utils/wirdResume'
-import { playRecitation, stopRecitation, playerState, subscribePlayer } from '../utils/quranPlayer'
+import { appendRecitationQueue, playRecitation, stopRecitation, playerState, subscribePlayer } from '../utils/quranPlayer'
 import { apiUrl } from '../utils/apiBase'
 
 
@@ -291,7 +291,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const radioToken = useRef(0)
   const radioDetailRef = useRef('')
   useEffect(() => {
-    const stopRadio = () => { radioRef.current?.pause(); setRadioOn(false); syncMediaPlaybackNotif(false) }
+    // Only the WebView element is silenced here. A recitation starting now takes the same service over, so the
+    // stream is replaced inside it and the one notification is updated in place instead of blinking.
+    const stopRadio = () => { radioRef.current?.pause(); radioWebPaused.current = false; setRadioOn(false) }
     window.addEventListener('rfq_stop_radio', stopRadio)
     return () => window.removeEventListener('rfq_stop_radio', stopRadio)
   }, [])
@@ -423,25 +425,57 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   // recitation keeps playing with the screen off. The WebView <audio> element stays as the web fallback.
   const nativeMedia = () => (typeof window !== 'undefined' && window.Capacitor?.isNativePlatform?.() ? window.Capacitor?.Plugins?.MediaNotif : null)
 
-  // The rest of the page, or the surahs from here on, as one queue. The service moves through it on its own,
-  // so a locked screen keeps reciting instead of waiting for this page to start the next ayah. The page only
-  // mirrors the entry the service reports, and takes over again when the queue runs out.
-  const queueBaseRef = useRef(0)
-  const ayahQueueFrom = (startIdx) => {
+  // The rest of the page as one queue, and the pages after it are added to it while the app is still in the
+  // foreground, so a locked screen keeps reciting past the end of the page instead of stopping there. The page
+  // keeps a parallel map of where every queue entry came from, so it can show the right page and ayah for an
+  // entry the service started on its own.
+  const readerQueueMapRef = useRef([])
+  const readerBasePageRef = useRef(0)
+  const readerTopPageRef = useRef(0)
+  const ayahQueueFrom = (startIdx, map) => {
     const list = pageMeta?.page === page && Array.isArray(pageMeta?.ayahs) ? pageMeta.ayahs : []
     if (!list.length) return []
     const start = Math.max(0, Math.min(list.length - 1, startIdx))
-    return list.slice(start).map(a => {
+    return list.slice(start).map((a, i) => {
       const urls = buildEveryAyahUrls(reciter, a.sura || surahForPage(page), a.n || 1)
+      if (map) map.push({ page, idx: start + i })
       return { url: urls[0], title: `${a.surah || curSurahName} — آية ${a.n}`, alternatives: urls.slice(1) }
     })
+  }
+  const pageQueueItems = (pNum, meta) => {
+    const items = []
+    const entries = []
+    ;(meta?.ayahs || []).forEach((a, i) => {
+      const urls = buildEveryAyahUrls(reciter, a.sura || surahForPage(pNum), a.n || 1)
+      items.push({ url: urls[0], title: `${a.surah || curSurahName} — آية ${a.n}`, alternatives: urls.slice(1) })
+      entries.push({ page: pNum, idx: i })
+    })
+    return { items, entries }
+  }
+  // Three pages ahead of the recitation. Each one is fetched and cached now, while the app is in the foreground,
+  // so nothing has to be fetched at the moment the screen goes off.
+  const topUpReaderQueue = async () => {
+    if (!readerQueueMapRef.current.length) return
+    while (readerTopPageRef.current < 604 && readerTopPageRef.current < readerBasePageRef.current + 3) {
+      const nextPage = readerTopPageRef.current + 1
+      const meta = await ensurePageMeta(nextPage).catch(() => null)
+      if (!meta?.ayahs?.length) return
+      readerTopPageRef.current = nextPage
+      const { items, entries } = pageQueueItems(nextPage, meta)
+      readerQueueMapRef.current.push(...entries)
+      appendRecitationQueue(items)
+    }
   }
   const playSpecificAyah = async (ayahObj, idx = 0, mode = 'page') => {
     if (!ayahObj) return false
     const urls = buildEveryAyahUrls(reciter, ayahObj.sura || surahForPage(page), ayahObj.n || 1)
     setActiveAyahIdx(idx)
     setAudioErr('')
-    queueBaseRef.current = idx
+    const map = []
+    const queue = mode === 'page' ? ayahQueueFrom(idx, map) : []
+    readerQueueMapRef.current = map
+    readerBasePageRef.current = page
+    readerTopPageRef.current = page
     const ok = await playRecitation({
       url: urls[0],
       alternatives: urls.slice(1),
@@ -449,19 +483,23 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       artist: RECITERS.find(r => r.id === reciter)?.name || 'رفيق',
       source: 'reader',
       meta: { page, ayah: ayahObj.n, surah: ayahObj.sura, surahName: ayahObj.surah || curSurahName, reciter },
-      queue: mode === 'page' ? ayahQueueFrom(idx) : [],
+      queue,
       onEnded: () => endedRef.current?.(),
       onTrack: ({ index }) => {
         if (mode !== 'page' || index < 0) return
-        setActiveAyahIdx(queueBaseRef.current + index)
+        const entry = readerQueueMapRef.current[index]
+        if (entry) { setPage(entry.page); setActiveAyahIdx(entry.idx) }
+        topUpReaderQueue().catch(() => {})
       }
     })
     if (!ok) {
+      readerQueueMapRef.current = []
       setAudioErr('مقدرتش أشغّل التلاوة. اتأكد من اتصالك بالنت وحاول تاني.')
       return false
     }
     playingModeRef.current = mode
     saveAudioResume({ page, ayah: ayahObj.n, surah: ayahObj.sura, surahName: ayahObj.surah || curSurahName, mode: 'page', reciter })
+    topUpReaderQueue().catch(() => {})
     return true
   }
 
@@ -517,6 +555,14 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       if (!active) return
       setRadioLoading(state === 'loading')
       setRadioOn(state === 'playing')
+      // One service, one thing playing: a radio that is starting or playing means the recitation it replaced is
+      // over, so the reader and the listening screen must not keep showing it as playing.
+      if (state === 'playing' || state === 'loading') {
+        playingModeRef.current = null
+        setPlayingAudio(false)
+        setAutoAdvancePage(false)
+        readerQueueMapRef.current = []
+      }
       if (state === 'failed') {
         if (detail) radioDetailRef.current = detail
         const a = radioRef.current
@@ -574,6 +620,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const toggleSurahAudio = async () => {
     if (playingAudio) {
       stopRecitation()
+      readerQueueMapRef.current = []
       setAutoAdvancePage(false)
       return
     }
@@ -596,6 +643,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     const sNum = topSurah || (pageMeta?.page === page ? pageMeta?.surahNum : 0) || surahForPage(page) || 1
     const baseUrl = RECITER_URLS[reciter]
     const surahUrl = baseUrl ? `${baseUrl}/${String(sNum).padStart(3, '0')}.mp3` : `${WORSHIP_META.audioCdn}/${sNum}.mp3`
+    readerQueueMapRef.current = []
     const ok = await playRecitation({
       url: surahUrl,
       title: curSurahName || 'تلاوة القرآن الكريم',
@@ -621,6 +669,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   // The one stop path for the recitation: in-app control, the shade, leaving the reader, backgrounding.
   const stopQuranAudio = () => {
     stopRecitation()
+    readerQueueMapRef.current = []
     playingModeRef.current = null
     setPlayingAudio(false)
     setAutoAdvancePage(false)
