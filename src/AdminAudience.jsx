@@ -16,7 +16,9 @@ import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 const inp='w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const days=(t,now=Date.now())=>{const date=toDate(t);const age=date?(now-date.getTime())/DAY:Infinity;return age<0?Infinity:age}
-const ago=t=>{const d=days(t);return d<1?'اليوم':d<2?'امبارح':d<999?Math.floor(d)+' يوم':'أقدم من 999 يوم'}
+// A record with no readable date is a missing state, not an old one: the old formula turned both a missing stamp and
+// a stamp later than the screen's clock into «أقدم من 999 يوم».
+const ago=t=>{const date=toDate(t);if(!date)return 'مفيش تاريخ مسجل';const age=(Date.now()-date.getTime())/DAY;if(age<0)return 'تاريخ لاحق لوقت الشاشة';return age<1?'اليوم':age<2?'امبارح':age<999?Math.floor(age)+' يوم':'أقدم من 999 يوم'}
 const Sel=({v,set,opts})=><select className={inp} value={v} onChange={e=>set(e.target.value)}>{opts.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
 
 export default function AdminAudience({ canReadTickets }){
@@ -171,6 +173,6 @@ export default function AdminAudience({ canReadTickets }){
     </div>
     </fieldset>
     <div className={card+' space-y-2'}><h2 className="font-bold">سجل الرسائل والحملات</h2>{historyState==='ready'&&<p className="text-xs" title="25 في الدفعة بترتيب الهوية، مش الأحدث. يشمل الرسائل بلا تاريخ، والقراءة مش لقطة ثابتة. الجدولة وقت عرض داخل التطبيق، مش إثبات وصول.">محمّل {hist.length} رسالة</p>}<div className="flex flex-wrap gap-2"><Button disabled={sending||historyState==='loading'} onClick={()=>loadHistory(false)}>تحديث سجل الحملات</Button>{historyMore&&<Button disabled={sending||historyState==='loading'} onClick={()=>loadHistory(true)}>تحميل 25 رسالة تالية</Button>}</div>{historyState==='loading'&&<p role="status">جاري تحميل سجل الحملات…</p>}{historyError&&<p role="alert">{historyError}</p>}{historyState==='ready'&&!hist.length&&<p>مفيش رسائل في القراءة المؤكدة.</p>}</div>
-    {hist.map(x=><div key={x.id} className={card}><p className="text-xs text-slate-500 dark:text-slate-400">{x.to==='all'?'للجميع':x.to==='group'?`مجموعة${Array.isArray(x.toUids)&&x.toUids.length?` (${x.toUids.length})`:''}`:x.to} · {x.kind==='popup'?'منبثقة':'صندوق'} · {ago(x.ts)}</p><p className="break-all text-xs text-slate-500" dir="ltr">{x.id}</p><p className="font-semibold">{x.title}</p><p className="text-sm">{x.body}</p></div>)}
+    {hist.map(x=><div key={x.id} className={card}><p className="text-xs text-slate-500 dark:text-slate-400">{x.to==='all'?'للجميع':x.to==='group'?`مجموعة${Array.isArray(x.toUids)&&x.toUids.length?` (${x.toUids.length})`:''}`:x.to||'جمهور غير مسجل'} · {x.kind==='popup'?'منبثقة':'صندوق'} · {ago(x.ts)}</p><p className="break-all text-xs text-slate-500" dir="ltr">{x.id}</p><p className="font-semibold">{x.title}</p><p className="text-sm">{x.body}</p></div>)}
   </div>
 }
