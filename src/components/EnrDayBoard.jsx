@@ -6,7 +6,7 @@ import { enrStationId } from '../data/enrStations.js'
 import { trEn } from '../utils/i18nContent'
 import {
   ENR_CLASS_ORDER, cairoReadStamp, enrClassAr, enrPlaceAr, enrSeatsLabel,
-  boardCanShowRows, fetchEnrDay, fetchEnrTimetable, focusBlocksBoard, loadEnrStationNames, matchTripStops,
+  boardCanShowRows, fetchEnrDay, fetchEnrTimetable, loadEnrStationNames, matchTripStops,
 } from '../utils/enrDay.js'
 
 const CAIRO_DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' })
@@ -26,11 +26,11 @@ const field = 'min-h-11 w-full min-w-0 rounded-xl border border-line bg-paper px
 // read. A train's stop list comes from the railway's own day timetable and is accepted only when its
 // boarding departure and alighting arrival match the times the booking answer printed for that train;
 // anything that cannot be read says so in words instead of borrowing a number from somewhere else.
-export default function EnrDayBoard({ lang = 'ar', focusStation = '', fromName: fromProp, toName: toProp, date: dateProp, klass: klassProp = '', availableOnly = false, searchTick = 0, onClasses, onClearFilters, onDateChange }) {
+export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: toProp, date: dateProp, klass: klassProp = '', availableOnly = false, searchTick = 0, onClasses, onClearFilters, onDateChange }) {
   const today = CAIRO_DAY.format(new Date())
   // The route and the day belong to the tab's one search box, not to this board: two lists on one screen must
   // never answer about two different journeys. The board only asks the question.
-  const [fromName, setFromName] = useState(() => enrStationId(focusStation)?.ar || 'القاهره')
+  const [fromName] = useState('القاهره')
   const [toName] = useState('الاسكندريه')
   const [dateState, setDate] = useState(today)
   const fromNameValue = fromProp ?? fromName
@@ -40,39 +40,15 @@ export default function EnrDayBoard({ lang = 'ar', focusStation = '', fromName: 
   const [busy, setBusy] = useState(false)
   const [result, setResult] = useState(null)
   const [stops, setStops] = useState({})
-  const [focusOverridden, setFocusOverridden] = useState(false)
   const run = useRef(0)
-
-  // A station picked in the app-wide search arrives here as a name. When the booking engine does not know
-  // that name the board drops the answer it was showing and says it cannot ask about the station: another
-  // route's trains must never stay on the screen under a station nothing could match.
-  useEffect(() => {
-    const wanted = String(focusStation ?? '').trim()
-    if (!wanted) return
-    run.current += 1
-    setBusy(false)
-    setStops({})
-    onClearFilters?.()
-    setFocusOverridden(false)
-    const station = enrStationId(wanted)
-    if (!station) {
-      setFromName('')
-      setResult({ state: 'unlinked', readAt: new Date() })
-      return
-    }
-    setResult(null)
-    setFromName(station.ar)
-  }, [focusStation])
 
   const fromStation = enrStationId(fromNameValue)
   const toStation = enrStationId(toNameValue)
   const sameStation = Boolean(fromStation && toStation && fromStation.id === toStation.id)
   const pastDate = Boolean(date && date < today)
-  // A station from the app-wide search that the booking engine does not know blocks the board until the
-  // person picks a route themselves: it says so instead of listing another route's trains underneath it.
-  const focusActive = Boolean(String(focusStation ?? '').trim()) && !focusOverridden
-  const focusBlocked = focusActive && focusBlocksBoard(focusStation)
-  const canAsk = Boolean(fromStation && toStation && !sameStation && date && !pastDate && !focusBlocked)
+  // One route, one day, one answer: the board asks about the route the tab's search box holds and nothing else
+  // can narrow or block it from outside.
+  const canAsk = Boolean(fromStation && toStation && !sameStation && date && !pastDate)
 
   const ask = async () => {
     if (!canAsk) return
@@ -189,7 +165,7 @@ export default function EnrDayBoard({ lang = 'ar', focusStation = '', fromName: 
 
     {busy && <p role="status" data-testid="enr-day-busy" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{trEn('بنسأل موقع السكة الحديد عن كل قطارات اليوم ده…', lang)}</p>}
 
-    {boardCanShowRows({ focusStation: focusActive ? focusStation : '', state: result?.state }) && <div className="space-y-2">
+    {boardCanShowRows({ state: result?.state }) && <div className="space-y-2">
       {/* The number says what it counts: the trains the railway answered with, and — once a filter is on —
           how many of them are left. A filtered count labelled as the day's trains is a wrong number. */}
       <p data-testid="enr-day-count" className="text-sm font-extrabold">{filtersOn ? `${trEn('بيظهر', lang)} ${rows.length} ${trEn('من', lang)} ${result.trains.length} ${trEn('قطار', lang)}` : `${result.trains.length} ${trEn('قطار', lang)}`} · <bdi dir="ltr">{date.split('-').reverse().join('/')}</bdi> · {enrPlaceAr(fromNameValue)} ← {enrPlaceAr(toNameValue)}</p>

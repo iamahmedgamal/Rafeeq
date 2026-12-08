@@ -1,7 +1,7 @@
 import {isoToDmy,todayIso} from '../utils/dateFormat'
 import {durationAr,minutesBetween} from '../utils/durationAr'
 import {dmyAge} from '../utils/readAge'
-import {useEffect,useMemo,useRef,useState} from 'react'
+import {useEffect,useMemo,useState} from 'react'
 import {ENR_DATED_READS as evidence} from '../data/enrDatedReads'
 import {catalogSearchKey,trainDeparturePeriod} from '../utils/catalogBrowse'
 import {ENR_SAMPLE_FARES} from '../data/enrSampleFares'
@@ -57,20 +57,18 @@ export default function EnrDatedSamples({period='all',klass='all',sort='time',fo
     if(!wanted)return ''
     return keys.find(k=>{const n=catalogSearchKey(stationName(k));return !!n&&(n===wanted||n.includes(wanted)||wanted.includes(n))})||''
   }
-  const [fromKeyState,setFromKey]=useState(froms[0])
+  const [fromKeyState]=useState(froms[0])
   const routedFrom=keyFor(fromName,froms)
   const fromKey=routedFrom||fromKeyState
   const dests=destsFor(fromKey)
-  const [toKey,setToKey]=useState(dests[0])
   const routedTo=keyFor(toName,dests)
-  const to=routedTo||(dests.includes(toKey)?toKey:dests[0])
-  const [search,setSearch]=useState(''),[visible,setVisible]=useState(15),[sheet,setSheet]=useState(null),[q,setQ]=useState('')
-  // Same control as the metro sheet: it opens at a usable height and drags to the full screen.
-  const [sheetTall,setSheetTall]=useState(false)
+  // A station the read never recorded cannot be answered with another station's trips: that would put a fare
+  // from one route under a heading about another. The list says it has no read for this route and shows nothing.
+  const routeMissing=Boolean(fromName||toName)&&(!routedFrom||(Boolean(toName)&&!routedTo))
+  const to=routeMissing?'':(routedTo||dests[0])
+  const [search,setSearch]=useState(''),[visible,setVisible]=useState(15)
   const sortBy=sort
-  const sheetDrag=useRef(null)
-  // The passenger picks a boarding station and an alighting station, the same way the metro tab works.
-  // The pair is the direction: no direction list to read, and no date to pick before anything shows.
+  // The route is the direction: no direction list to read, and no date to pick before anything shows.
   const routeKey=`${fromKey}->${to}`
   const all=useMemo(()=>dates.flatMap(d=>(evidence.dates[d][routeKey]||[]).map(row=>({row,date:d}))),[dates,routeKey])
   const minFare=row=>Math.min(...row.fares.map(([,fare])=>Number(fare)))
@@ -104,31 +102,15 @@ export default function EnrDatedSamples({period='all',klass='all',sort='time',fo
         <EnrSeatCheck train={{no:row.no}} from={fromKey} to={to} cardDate={row.dep.slice(0,10)}/>
       </article>  }
 
-  const pickFrom=k=>{const ds=destsFor(k);setFromKey(k);if(!ds.includes(to))setToKey(ds[0]);setVisible(15);setSheet(null)}
-  const pickTo=k=>{setToKey(k);setVisible(15);setSheet(null)}
-  // A station picked in the global search arrives as a name. It becomes the boarding station when the read has
-  // trips from it, and the alighting station when it is only a destination, so the search lands on real trips.
-  // The search writes a long name («محطة قطار المنصورة») and the read keeps a short one («المنصورة»), so the
-  // match accepts either direction instead of demanding the two spellings be identical.
-  useEffect(()=>{
-    const q=catalogSearchKey(focusStation||'')
-    if(!q)return
-    const matches=k=>{const n=catalogSearchKey(stationName(k));return !!n&&(q===n||q.includes(n)||n.includes(q))}
-    const origin=froms.find(matches)
-    if(origin){pickFrom(origin);return}
-    const destination=pairs.map(p=>p.split('->')[1]).find(matches)
-    if(destination)pickTo(destination)
-  },[focusStation])
-  const sheetList=(sheet==='from'?froms:dests).filter(k=>!q.trim()||catalogSearchKey(stationName(k)).includes(catalogSearchKey(q)))
-  const stationButton=(kind,value)=>(
-    <button type="button" onClick={()=>{setQ('');setSheet(kind)}} className="flex items-center justify-between gap-2 rounded-2xl border border-line bg-paper px-3 py-2 text-start dark:border-night-line dark:bg-night">
-      <span className="text-xs font-bold text-slate-500 dark:text-slate-400">{kind==='from'?'محطة الركوب':'محطة النزول'}</span>
-      <span className="truncate font-extrabold text-nile dark:text-white">{stationName(value)}</span>
-    </button>
-  )
+  if(routeMissing)return <section data-testid="enr-dated-observations" className="space-y-3 rounded-3xl border border-line bg-white p-4 text-xs dark:border-night-line dark:bg-night-2">
+    <h3 className="text-base font-extrabold text-nile dark:text-white">أسعار قطارات من موقع الحجز {sampleLabel(dates)}</h3>
+    <p className="leading-6 text-slate-600 dark:text-slate-300">رحلات مسجلة من موقع حجز السكة الحديد، اتقرت <bdi>{dmyAge(evidence.readOn)}</bdi>.</p>
+    <p role="status" data-testid="enr-read-route-missing" className="rounded-xl bg-amber-50 p-3 leading-6 text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">مفيش قراءة مسجلة للمسار ده. القراءة اللي عندنا مسجلة لمسارات تانية، ومش بنعرض أرقام مسار تاني مكانه. جرّب مسار من القراءة أو راجع الحجز الرسمي.</p>
+  </section>
   return <>
   <section data-testid="enr-dated-observations" className="space-y-3 rounded-3xl border border-line bg-white p-4 text-xs dark:border-night-line dark:bg-night-2">
     <h3 className="text-base font-extrabold text-nile dark:text-white">أسعار قطارات من موقع الحجز {sampleLabel(dates)}</h3>
+    {!routeMissing&&<p data-testid="enr-read-route" className="font-bold">المسار في القراءة دي: {stationName(fromKey)} ← {stationName(to)}</p>}
     <p className="leading-6 text-slate-600 dark:text-slate-300">رحلات مسجلة من موقع حجز السكة الحديد، اتقرت <bdi>{dmyAge(evidence.readOn)}</bdi>. الدرجات المتاحة بتختلف من يوم ليوم، والسعر هنا هو اللي كان معروض في اليوم اللي جنبه، وبدون الخدمات الإضافية.</p>
     <input type="search" aria-label="رقم القطار أو كود الدرجة" value={search} onChange={e=>{setSearch(e.target.value);setVisible(15)}} placeholder="رقم القطار أو كود الدرجة، مثل 965 أو تكييف درجة تانية" className="w-full rounded-xl border border-line bg-paper p-2.5 dark:border-night-line dark:bg-night"/>
     {goneAll.length>0&&<p role="note" className="rounded-xl bg-amber-50 p-3 leading-6 text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">في القراءة دي <bdi>{goneAll.length}</bdi> رحلة عدّى ميعادها، وشيلناها من القايمة ومقفولة تحت في آخر القسم. القايمة اللي فوق للرحلات اللي لسه جاية بس.</p>}
@@ -143,27 +125,5 @@ export default function EnrDatedSamples({period='all',klass='all',sort='time',fo
     </details>}
     <p className="text-center leading-6 text-amber-800 dark:text-amber-200">مفيش جدول حالي هنا. <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">افتح حجز السكة الحديد</a></p>
   </section>
-  {sheet&&<div onClick={()=>setSheet(null)} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">
-    <div role="dialog" aria-modal="true" aria-label={sheet==='from'?'محطة الركوب':'محطة النزول'} onClick={e=>e.stopPropagation()} style={{height:sheetTall?'92vh':'70vh'}} className="rf-sheet-panel flex max-h-[92vh] w-full max-w-md flex-col gap-2 rounded-t-3xl bg-white p-4 text-xs dark:bg-night-2 sm:rounded-3xl">
-      <div role="button" tabIndex={0} aria-label="اسحب القائمة لتكبيرها أو تصغيرها"
-        onPointerDown={e=>{sheetDrag.current={y:e.clientY}}}
-        onPointerMove={e=>{if(!sheetDrag.current)return;const dy=e.clientY-sheetDrag.current.y;if(dy<-40){setSheetTall(true);sheetDrag.current=null}else if(dy>40){setSheetTall(false);sheetDrag.current=null}}}
-        onPointerUp={()=>{sheetDrag.current=null}}
-        onPointerCancel={()=>{sheetDrag.current=null}}
-        onClick={()=>setSheetTall(v=>!v)}
-        className="mx-auto mb-1 flex h-6 w-16 shrink-0 cursor-grab touch-none items-center justify-center rounded-full bg-slate-200 dark:bg-night">
-        <span className="h-1.5 w-10 rounded-full bg-slate-400 dark:bg-slate-500"/>
-      </div>
-      <div className="flex items-center justify-between">
-        <h3 className="text-sm font-extrabold text-nile dark:text-white">{sheet==='from'?'اختر محطة الركوب':'اختر محطة النزول'}</h3>
-        <button type="button" onClick={()=>setSheet(null)} className="rounded-xl bg-slate-100 p-1.5 dark:bg-night" aria-label="إغلاق">×</button>
-      </div>
-      <input autoFocus type="search" aria-label="اسم محطة القطار" value={q} onChange={e=>setQ(e.target.value)} placeholder="اكتب اسم المحطة..." className="w-full rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night"/>
-      <div className="flex-1 space-y-1 overflow-y-auto">
-        {sheetList.map(k=><button type="button" key={k} onClick={()=>{if(sheet==='from')pickFrom(k);else pickTo(k)}} className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-start font-bold hover:bg-slate-50 dark:hover:bg-night">{stationName(k)}</button>)}
-        {!sheetList.length&&<p role="status" className="py-4 text-center font-semibold text-slate-500 dark:text-slate-400">مفيش محطة بالاسم ده. جرّب حروف أقل.</p>}
-      </div>
-    </div>
-  </div>}
   </>
 }

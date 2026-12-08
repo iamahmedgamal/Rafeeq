@@ -5,7 +5,9 @@ import fs from 'node:fs'
 const read = p => fs.readFileSync(new URL(`../src/components/${p}`, import.meta.url), 'utf8')
 
 test('the station sheet opens tall and can be dragged or tapped to fill the screen', () => {
-  for (const file of ['Transit.jsx', 'EnrDatedSamples.jsx']) {
+  // The station sheet moved out of the saved read and into the tab's one search box; the metro sheet in Transit
+  // is the control both of them follow.
+  for (const file of ['Transit.jsx', 'TrainsSearch.jsx']) {
     const s = read(file)
     assert.match(s, /aria-label="اسحب القائمة لتكبيرها أو تصغيرها"/, `${file} has a grab handle`)
     assert.match(s, /onPointerMove=\{e=>\{if\(!sheetDrag\.current\)return/, `${file} follows the drag`)

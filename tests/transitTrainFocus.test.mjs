@@ -3,7 +3,6 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
 const transit = readFileSync(new URL('../src/components/Transit.jsx', import.meta.url), 'utf8')
-const samples = readFileSync(new URL('../src/components/EnrDatedSamples.jsx', import.meta.url), 'utf8')
 
 // The trains tab is a recorded station pair now, not a searchable train list. A station picked in the global
 // search therefore becomes the boarding station of that pair; the free-text train query it used to fill has
@@ -12,8 +11,9 @@ test('a train station from the global search lands on the trains tab as a boardi
   assert.ok(transit.includes("const [trainFocusQ,setTrainFocusQ]=useState('')"), 'the tab keeps the searched station')
   assert.ok(transit.includes("if(focus.sub==='trains'&&focus.query)setTrainFocusQ(focus.query)"), 'the deep link sets it')
   assert.ok(!transit.includes('setTrainQ'), 'the train list state is gone with the train list')
-  assert.ok(transit.includes('focusStation={trainFocusQ}'), 'the panel receives the searched station')
-  assert.ok(samples.includes("focusStation=''"), 'the panel accepts a station from outside')
-  assert.ok(samples.includes('pickFrom(origin)'), 'a station with recorded trips becomes the boarding station')
-  assert.ok(samples.includes('pickTo(destination)'), 'a station that is only a destination becomes the alighting station')
+  // The station now lands in the tab's one search box, which every list reads, instead of being handed to one
+  // panel that could then disagree with the other.
+  assert.ok(transit.includes('setTrainRoute(cur=>cur.from===station.ar?cur:{...cur,from:station.ar})'), 'the searched station becomes the boarding station of the shared route')
+  assert.ok(transit.includes('enrStationId(wanted)'), 'and it is resolved to a station the booking engine knows')
+  assert.equal(transit.includes('focusStation={trainFocusQ}'), false, 'no list takes the station on its own any more')
 })

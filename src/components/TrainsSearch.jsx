@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { ArrowLeftRight, Search, SlidersHorizontal } from 'lucide-react'
 import DateInput from './ui/DateInput'
 import { ENR_STATIONS } from '../data/enrStations.js'
@@ -19,6 +19,9 @@ const searchKey = value => String(value ?? '')
 
 export default function TrainsSearch({ lang = 'ar', from = '', to = '', date = '', onChange, onSearch, onOpenFilters, filterCount = 0 }) {
   const [picker, setPicker] = useState('')
+  // The same sheet as the metro tab: it opens at a usable height and drags or taps to the full screen.
+  const [sheetTall, setSheetTall] = useState(false)
+  const sheetDrag = useRef(null)
   const [query, setQuery] = useState('')
   const options = useMemo(() => {
     const q = searchKey(query)
@@ -52,7 +55,16 @@ export default function TrainsSearch({ lang = 'ar', from = '', to = '', date = '
       <button type="button" onClick={() => onOpenFilters?.()} data-testid="trains-filters-open" className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-line px-3 text-xs font-bold text-slate-600 dark:border-night-line dark:text-slate-300"><SlidersHorizontal size={14} aria-hidden="true"/> {trEn('فلاتر', lang)}{filterCount > 0 ? ` (${filterCount})` : ''}</button>
     </div>
     {picker && <div onClick={() => setPicker('')} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">
-      <div role="dialog" aria-modal="true" aria-label={picker === 'from' ? trEn('محطة القيام', lang) : trEn('محطة النزول', lang)} onClick={event => event.stopPropagation()} className="flex max-h-[80vh] w-full max-w-md flex-col gap-2 rounded-t-3xl bg-white p-4 dark:bg-night-2 sm:rounded-3xl">
+      <div role="dialog" aria-modal="true" aria-label={picker === 'from' ? trEn('محطة القيام', lang) : trEn('محطة النزول', lang)} onClick={event => event.stopPropagation()} style={{height:sheetTall?'92vh':'70vh'}} className="rf-sheet-panel flex max-h-[92vh] w-full max-w-md flex-col gap-2 rounded-t-3xl bg-white p-4 dark:bg-night-2 sm:rounded-3xl">
+        <div role="button" tabIndex={0} aria-label="اسحب القائمة لتكبيرها أو تصغيرها"
+          onPointerDown={e=>{sheetDrag.current={y:e.clientY}}}
+          onPointerMove={e=>{if(!sheetDrag.current)return;const dy=e.clientY-sheetDrag.current.y;if(dy<-40){setSheetTall(true);sheetDrag.current=null}else if(dy>40){setSheetTall(false);sheetDrag.current=null}}}
+          onPointerUp={()=>{sheetDrag.current=null}}
+          onPointerCancel={()=>{sheetDrag.current=null}}
+          onClick={()=>setSheetTall(v=>!v)}
+          className="mx-auto mb-1 flex h-6 w-16 shrink-0 cursor-grab touch-none items-center justify-center rounded-full bg-slate-200 dark:bg-night">
+          <span className="h-1.5 w-10 rounded-full bg-slate-400 dark:bg-slate-500"/>
+        </div>
         <div className="flex items-center justify-between">
           <h4 className="text-sm font-extrabold text-nile dark:text-white">{picker === 'from' ? trEn('اختار محطة القيام', lang) : trEn('اختار محطة النزول', lang)}</h4>
           <button type="button" onClick={() => setPicker('')} aria-label={trEn('إغلاق', lang)} className="rounded-xl bg-slate-100 px-2 py-1 dark:bg-night">×</button>

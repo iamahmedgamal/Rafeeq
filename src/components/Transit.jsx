@@ -7,6 +7,7 @@ import {LINE_INK,focusPan,routeOnMap} from '../utils/metroMapDraw'
 import {METRO_MAP_SIZE} from '../data/metroMapPixels'
 import TransportPrices from './TransportPrices'
 import { enrSampleDays } from '../utils/enrSampleDays.js'
+import { enrStationId } from '../data/enrStations.js'
 import TrainsSearch from './TrainsSearch'
 import TrainsFilters from './TrainsFilters'
 import { mergeBusCatalog } from '../utils/busCatalog'
@@ -161,6 +162,14 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   // A train station picked in the global search lands on the trains tab as the boarding station, because the
   // tab is a recorded station pair now and a free-text train query has nowhere to go.
   const [trainFocusQ,setTrainFocusQ]=useState('')
+  // A station chosen in the app-wide search lands in the tab's one search box, which every list reads.
+  useEffect(()=>{
+    const wanted=String(trainFocusQ||'').trim()
+    if(!wanted)return
+    const station=enrStationId(wanted)
+    if(!station)return
+    setTrainRoute(cur=>cur.from===station.ar?cur:{...cur,from:station.ar})
+  },[trainFocusQ])
   const [remoteTransit,setRemoteTransit]=useState([])
   const [remoteIntercity,setRemoteIntercity]=useState([])
   const [icQ,setIcQ]=useState('')
@@ -718,7 +727,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         onSearch={()=>setTrainSearchTick(n=>n+1)}
         onOpenFilters={()=>setFiltersOpen(true)}
         filterCount={(trainFilters.period!=='all'?1:0)+(trainFilters.klass!=='all'?1:0)+(trainFilters.sort!=='time'?1:0)+(trainFilters.boardKlass?1:0)+(trainFilters.availableOnly?1:0)}/>
-      <EnrDayBoard lang={lang} focusStation={trainFocusQ} fromName={trainRoute.from} toName={trainRoute.to} date={trainRoute.date}
+      <EnrDayBoard lang={lang} fromName={trainRoute.from} toName={trainRoute.to} date={trainRoute.date}
         klass={trainFilters.boardKlass} availableOnly={trainFilters.availableOnly} searchTick={trainSearchTick}
         onClasses={setBoardClasses}
         onClearFilters={()=>setTrainFilters(cur=>({...cur,boardKlass:'',availableOnly:false}))}
@@ -727,7 +736,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       <details className="rounded-2xl border border-line bg-white p-3 dark:border-night-line dark:bg-night-2">
         <summary className="cursor-pointer text-sm font-extrabold text-nile dark:text-white">{trEn('القراءات المسجّلة من الموقع الرسمي', lang)}{enrSampleDays()?` (${enrSampleDays()})`:' (أيام سابقة)'}</summary>
         <div className="mt-3 space-y-3">
-          <EnrDatedSamples period={trainFilters.period} klass={trainFilters.klass} sort={trainFilters.sort} fromName={trainRoute.from} toName={trainRoute.to} focusStation={trainFocusQ}/>
+          <EnrDatedSamples period={trainFilters.period} klass={trainFilters.klass} sort={trainFilters.sort} fromName={trainRoute.from} toName={trainRoute.to}/>
         </div>
       </details>
       <TrainsFilters lang={lang} open={filtersOpen} onClose={()=>setFiltersOpen(false)} value={trainFilters} boardClasses={boardClasses} readClasses={TRAIN_CLASSES}

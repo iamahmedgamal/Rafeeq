@@ -85,12 +85,14 @@ export default function RailJourneyFinder({lang = 'ar', from = '', to = '', date
   }
   // The shared search box asks for both lists at once, so the catalogue answers on the same route and day the
   // board asks about, without a second button of its own.
+  // The route answers on its own; a train number is a query a person finishes typing, so it waits for the
+  // button instead of reloading the catalogue on every letter.
   useEffect(() => {
-    if (!index || pastDate || !(from || to || number)) return
+    if (!index || pastDate || !(from || to)) return
     if (from && to && railKey(from) === railKey(to)) return
     runSearch()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, from, to, number, searchTick])
+  }, [index, from, to, searchTick])
 
   return <section className="space-y-4 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2" aria-label={trEn('البحث في قطارات السكة الحديد', lang)}>
     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -102,6 +104,7 @@ export default function RailJourneyFinder({lang = 'ar', from = '', to = '', date
     {index && <form className="space-y-3" onSubmit={event => { event.preventDefault(); runSearch() }}>
       <label className="space-y-1 text-sm font-bold">{trEn('رقم القطار', lang)}<input className={field} type="search" inputMode="numeric" value={number} onChange={event => setNumber(event.target.value)} placeholder={trEn('مثال 2025', lang)} /></label>
       <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{trEn('التاريخ ده للحجز بس: النتايج من الدليل المحفوظ ومش بتتفلتر بالتاريخ، وكل نتيجة بتقول متقراة ليوم كام.', lang)}</p>
+      <button type="submit" className="min-h-11 w-full rounded-xl bg-brand px-3 text-sm font-bold text-white disabled:opacity-50" disabled={pastDate || !number.trim()}>{trEn('اعرض القطارات', lang)}</button>
       <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{trEn('القايمة فيها المحطات اللي اتسجلت في العينة بس، مش كل محطات الشبكة.', lang)}</p>
       {pastDate && <p role="alert" className="text-sm">{trEn('اختار النهارده أو يوم بعده.', lang)}</p>}
     </form>}

@@ -11,7 +11,7 @@ const transit = read('Transit.jsx')
 test('one search box owns the route and the day for every list on the tab', () => {
   assert.equal((transit.match(/<TrainsSearch/g) || []).length, 1, 'exactly one search box')
   assert.equal((transit.match(/<TrainsFilters/g) || []).length, 1, 'exactly one filter sheet')
-  assert.match(transit, /<EnrDayBoard lang=\{lang\} focusStation=\{trainFocusQ\} fromName=\{trainRoute\.from\} toName=\{trainRoute\.to\} date=\{trainRoute\.date\}/, 'the board asks about the shared route')
+  assert.match(transit, /<EnrDayBoard lang=\{lang\} fromName=\{trainRoute\.from\} toName=\{trainRoute\.to\} date=\{trainRoute\.date\}/, 'the board asks about the shared route, and nothing else can block or override it')
   assert.match(transit, /<RailJourneyFinder lang=\{lang\} from=\{trainRoute\.from\} to=\{trainRoute\.to\} date=\{trainRoute\.date\}/, 'the catalogue answers about the same route')
   assert.match(transit, /<EnrDatedSamples[^>]*fromName=\{trainRoute\.from\} toName=\{trainRoute\.to\}/, 'and the saved read follows it too')
 })
