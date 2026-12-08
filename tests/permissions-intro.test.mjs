@@ -1,6 +1,6 @@
 // Three ways out of the first-run permissions sheet, and only one of them is a decision about
 // notifications. «يلا نبدأ» sends the user on to the system prompt, so nothing is silenced.
-// «تخطي دلوقتي» is a decision, so the push prompt is silenced. Hardware back is a reflex: it closes
+// «تخطي دلوقتي، افتح التطبيق» is a decision, so the push prompt is silenced. Hardware back is a reflex: it closes
 // the sheet and leaves the prompt pending, neither shown nor silenced. The bug this covers is back
 // being read as a skip, which silently cost the user a prompt they never declined.
 import test from 'node:test'
@@ -37,7 +37,7 @@ test('«يلا نبدأ» closes the sheet and does not silence the push prompt'
   assert.equal(r.written.push_prompt_shown, undefined, 'start must not mark the prompt as shown')
 })
 
-test('«تخطي دلوقتي» closes the sheet and silences the push prompt', () => {
+test('«تخطي دلوقتي، افتح التطبيق» closes the sheet and silences the push prompt', () => {
   const r = closePermsIntro()('skip')
   assert.equal(r.introOpen, false)
   assert.equal(r.promptUp, false, 'skip must hide the push prompt')
@@ -67,6 +67,6 @@ test('every exit passes its own reason', () => {
   const lines = read('src/components/FirstRunPermissions.jsx').split('\n')
   const skip = lines.find(l => l.includes('تخطي دلوقتي'))
   const start = lines.find(l => l.includes('يلا نبدأ'))
-  assert.ok(skip && skip.includes("onClose('skip')"), '«تخطي دلوقتي» must close as skip')
+  assert.ok(skip && skip.includes("onClose('skip')"), '«تخطي دلوقتي، افتح التطبيق» must close as skip')
   assert.ok(start && start.includes("onClose('start')"), '«يلا نبدأ» must close as start')
 })

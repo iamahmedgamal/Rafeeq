@@ -28,7 +28,7 @@ test('the card is one object: 134dp of body, 28dp of strip, then a bare 34dp tri
   assert.ok(/\.rf-prayer-strip\s*\{[^}]*height:\s*28px/.test(css), 'strip is 28dp')
   assert.ok(/\.rf-prayer-strip\s*\{[^}]*border-radius:\s*0 0 20px 20px/.test(css), 'strip squares the join and rounds the bottom')
   assert.ok(/\.rf-prayer-strip\s*\{[^}]*padding:\s*0 15px/.test(css), 'strip side padding is 15dp')
-  assert.ok(/\.rf-prayer-strip\s*\{[^}]*font-size:\s*12px/.test(css), 'strip text is 12sp, the floor R6 and R66 set')
+  assert.ok(/\.rf-prayer-strip\s*\{[^}]*font-size:\s*13px/.test(css), 'location text on the strip is at least 13px')
   assert.ok(/\.rf-trip-row\s*\{[^}]*height:\s*34px/.test(css), 'trip row is 34dp')
   assert.ok(/\.rf-trip-row\s*\{[^}]*margin-top:\s*8px/.test(css), 'trip row sits 8dp under the strip')
   assert.equal(/\.rf-trip-row\s*\{[^}]*background/.test(css), false, 'the trip row carries no fill')

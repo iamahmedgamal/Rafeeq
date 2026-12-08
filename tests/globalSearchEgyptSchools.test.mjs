@@ -75,7 +75,8 @@ test('school directory load survives a quick blur and can be retried after a fai
   assert.ok(!/let active = true/.test(src))
   assert.ok(/mounted\.current/.test(src))
   // a failed load resets the one-shot flag so the next focus retries
-  assert.ok(/catch\(\(\) => \{ egyptRequested\.current = false \}\)/.test(src))
+  assert.ok(/catch\(\(\) => \{ egyptRequested\.current = false; if\(mounted\.current\)\{setSchoolsLoadFailed\(true\);setSchoolsLoading\(false\)\} \}\)/.test(src))
   // the loading line only shows while a request is actually pending
-  assert.ok(/egyptSchools === null && egyptRequested\.current/.test(src))
+  assert.ok(/schoolsLoading/.test(src), 'pending directory load is explicit')
+  assert.ok(/School directory could not be loaded/.test(src), 'failed directory load is explicit')
 })

@@ -1410,7 +1410,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 <h3 className="flex items-center gap-2 font-bold"><Clock size={18} className="text-emerald" />مواقيت الصلاة</h3>
               </div>
               <div className="flex min-w-0 max-w-[62%] shrink flex-col gap-1">
-                <label htmlFor="rfq-prayer-country" className="text-xs font-bold text-slate-500 dark:text-slate-400">الدولة</label>
+                <label htmlFor="rfq-prayer-country" className="text-[13px] font-bold text-slate-500 dark:text-slate-400">الدولة</label>
                 <select id="rfq-prayer-country" aria-label="دولة مواقيت الصلاة" value={shownCountry} onChange={e => {
                   const value = e.target.value
                   setCountry(value)
@@ -1426,7 +1426,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 </select>
                 {shownCountry && shownCountry !== 'EG' && prayerCountryCities(shownCountry).length > 0 && (
                   <>
-                    <label htmlFor="rfq-prayer-country-city" className="text-xs font-bold text-slate-500 dark:text-slate-400">المدينة</label>
+                    <label htmlFor="rfq-prayer-country-city" className="text-[13px] font-bold text-slate-500 dark:text-slate-400">المدينة</label>
                     <select id="rfq-prayer-country-city" aria-label="مدينة مواقيت الصلاة جوه الدولة" value={shownCountryCity} onChange={e => {const value=e.target.value;setCountryCity(value);ls.set('rafeeq_prayer_country_city',value)}} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
                       <option value="">{PRAYER_COUNTRIES.find(c => c.code === shownCountry)?.city || ''}</option>
                       {prayerCountryCities(shownCountry).map(c => (
@@ -1440,7 +1440,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 )}
                 {(!shownCountry || shownCountry === 'EG') && (
                   <>
-                    <label htmlFor="rfq-prayer-gov" className="text-xs font-bold text-slate-500 dark:text-slate-400">المحافظة</label>
+                    <label htmlFor="rfq-prayer-gov" className="text-[13px] font-bold text-slate-500 dark:text-slate-400">المحافظة</label>
                     <select id="rfq-prayer-gov" aria-label="مدينة مواقيت الصلاة" value={shownCountry && shownCountry !== 'EG' ? '' : cityGov} onChange={e => {const value=e.target.value;setCountry('');ls.set('rafeeq_prayer_country','');setCity(value);ls.set('rafeeq_prayer_city_mode',value?'manual':'auto');if(value)ls.set('rafeeq_prayer_city',value)}} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
                       <option value="">{usingFallbackLocation(prayers, country, city) ? `${prayers.gov || 'القاهرة'} (افتراضي)` : 'حسب موقعي'}</option>
                       {PRAYER_CITIES.map(([v, l]) => (
@@ -1453,7 +1453,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             </div>
             {cityTowns.length > 0 && (
               <div className="mb-2 flex flex-col gap-1">
-                <label htmlFor="rfq-prayer-town" className="text-xs font-bold text-slate-500 dark:text-slate-400">المدينة</label>
+                <label htmlFor="rfq-prayer-town" className="text-[13px] font-bold text-slate-500 dark:text-slate-400">المدينة</label>
                 <select id="rfq-prayer-town" aria-label="مدينة المواقيت جوه المحافظة" value={prayerTownGov(city)?city:''} onChange={e => {const value=e.target.value||cityGov;setCity(value);ls.set('rafeeq_prayer_city_mode','manual');ls.set('rafeeq_prayer_city',value)}} className="w-full truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
                   <option value="">{prayerCityLabel(cityGov)}</option>
                   {cityTowns.map(([v, l]) => (

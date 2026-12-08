@@ -164,11 +164,12 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   const [tripLogs,setTripLogs]=useState(()=>{try{const v=JSON.parse(localStorage.getItem('rfq_transit_expense_log')||'[]');return Array.isArray(v)?v:[]}catch{return []}})
 
   const logTripExpense=(label,cost)=>{
+    const amount=typeof cost==='number'?cost:typeof cost==='string'&&cost.trim()?Number(cost):NaN
+    if(!Number.isFinite(amount)||amount<0)return false
     haptic(10)
-    const entry={id:'tr_'+Date.now(),label,cost:Number(cost)||0,at:new Date().toISOString()}
-    const next=[entry,...tripLogs].slice(0,40)
-    setTripLogs(next)
-    try{localStorage.setItem('rfq_transit_expense_log',JSON.stringify(next))}catch{}
+    const entry={id:'tr_'+Date.now(),label,cost:amount,at:new Date().toISOString()}
+    setTripLogs(prev=>{const next=[entry,...prev];try{localStorage.setItem('rfq_transit_expense_log',JSON.stringify(next))}catch{};return next})
+    return true
   }
 
   const allHubs=[...MICROBUS_HUBS,...remoteTransit.filter(x=>x.type==='hub')].map(normalizeTransitHub)
@@ -292,7 +293,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       <a href={nearest.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><MapPin size={13}/>ودّيني للمحطة</a>
     </div>}
 
-    {(geoDenied||nearAll?.error)&&<div data-testid="transit-location-notice" className="rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-200">{geoDenied||nearAll?.error?<><p className="font-bold">تعذر تحديد موقعك. فعّل الـ GPS واسمح للمتصفح بالموقع.</p><p className="mt-1">وتقدر تختار الموقف أو المحطة بنفسك من القوائم تحت، وكل حاجة على الشاشة شغالة من غير الموقع.</p>{nearAll?.error&&<p className="mt-1 opacity-80">{nearAll.error}</p>}<button type="button" onClick={grantTransitLocation} disabled={nearAllBusy} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white disabled:opacity-60">{isNativeApp()?'افتح الإعدادات وفعّل الموقع':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-xs leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالموقع، وبعدين اضغط الزرار ده تاني.</p>}</>:<><p className="font-bold">محتاجين نعرف مكانك نبدأ منه.</p><p className="mt-1">هنجيب أقرب موقف أو محطة ليك، وتقدر كمان تختار بنفسك من القوائم تحت.</p><button type="button" onClick={locateAnyTransit} disabled={nearAllBusy} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white disabled:opacity-60">{nearAllBusy?'بنحدد...':'حدّد موقعي'}</button></>}</div>}
+    {(geoDenied||nearAll?.error)&&<div data-testid="transit-location-notice" className="rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-200">{geoDenied||nearAll?.error?<><p className="font-bold">تعذر تحديد موقعك. فعّل الـ GPS واسمح للمتصفح أو رفيق بالوصول للموقع.</p><p className="mt-1">وتقدر تختار الموقف أو المحطة بنفسك من القوائم تحت، وكل حاجة على الشاشة شغالة من غير الموقع.</p>{nearAll?.error&&<p className="mt-1 opacity-80">{nearAll.error}</p>}<button type="button" onClick={grantTransitLocation} disabled={nearAllBusy} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white disabled:opacity-60">{isNativeApp()?'افتح الإعدادات وفعّل الموقع':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-xs leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالموقع، وبعدين اضغط الزرار ده تاني.</p>}</>:<><p className="font-bold">محتاجين نعرف مكانك نبدأ منه.</p><p className="mt-1">هنجيب أقرب موقف أو محطة ليك، وتقدر كمان تختار بنفسك من القوائم تحت.</p><button type="button" onClick={locateAnyTransit} disabled={nearAllBusy} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white disabled:opacity-60">{nearAllBusy?'بنحدد...':'حدّد موقعي'}</button></>}</div>}
     {nearAll?.hits&&<div className="rf-page-enter space-y-2 rounded-2xl border border-emerald/30 bg-emerald/10 p-3" data-testid="nearest-any-transit">
       <p className="text-xs font-extrabold text-nile dark:text-white">أقرب مواصلات لموقعك دلوقتي <span className="font-semibold text-slate-500 dark:text-slate-400">(مسافة خط مستقيم تقريبية)</span></p>
       <ul className="space-y-1.5">{nearAll.hits.map((h,hi)=><li key={h.kind+':'+h.name} {...(hi===0?{"data-m-done":""}:{})} className="flex h-12 items-center justify-between gap-2 rounded-xl bg-white/80 px-3 text-xs dark:bg-night-2/80">

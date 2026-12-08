@@ -197,11 +197,19 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
   const openChat = c => { setChatId(c.id); setMessages([welcome, ...c.messages]); setView('chat') }
   const clearHistory = async () => {
     if (!confirm(isEn ? 'Delete all saved conversations?' : 'تمسح كل المحادثات المحفوظة؟')) return
-    saveChats([]); setChats([]); startNew()
+    setNotice('')
     try {
       const tok = auth.currentUser ? await auth.currentUser.getIdToken().catch(() => '') : ''
-      if (tok) await fetch(apiUrl('/api/ai'), { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` }, body: JSON.stringify({ action: 'delete_conversations' }) })
-    } catch { setNotice(isEn ? 'Cleared on this phone, but your account copy was not deleted. Try again when the connection is back.' : 'المحادثات اتشالت من الموبايل، ومقدرناش نمسحها من حسابك. جرّب تاني لما النت يرجع.') }
+      if (!tok) throw new Error('no-auth')
+      const response = await fetch(apiUrl('/api/ai'), { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` }, body: JSON.stringify({ action: 'delete_conversations' }) })
+      if (!response.ok) throw new Error('server')
+      const data=await response.json().catch(()=>null)
+      if (!data?.ok) throw new Error('not-confirmed')
+      saveChats([]); setChats([]); startNew()
+      setNotice(isEn ? 'Saved conversations deleted.' : 'اتمسحت المحادثات المحفوظة.')
+    } catch {
+      setNotice(isEn ? 'Could not delete saved conversations. Your local history was kept.' : 'ماقدرتش أمسح المحادثات من السيرفر. سيبت النسخة المحلية زي ما هي.')
+    }
   }
   const [reportIdx, setReportIdx] = useState(-1)
   const [reported, setReported] = useState({})
@@ -213,7 +221,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
       setReported(x => ({ ...x, [i]: r.ok ? 'sent' : 'error' }))
     } catch { setReported(x => ({ ...x, [i]: 'error' })) }
   }
-  const copy = async (text, i) => { try { setNotice(''); await navigator.clipboard.writeText(text); setCopied(i); setTimeout(() => setCopied(-1), 1500) } catch { setNotice(isEn ? 'Could not copy. Select the text and copy it yourself.' : 'مقدرناش ننسخ. حدّد النص وانسخه بإيدك.') } }
+  const copy = async (text, i) => { try { setNotice(''); if(!navigator.clipboard?.writeText)throw new Error('clipboard-unavailable'); await navigator.clipboard.writeText(text); setCopied(i); setTimeout(() => setCopied(-1), 1500) } catch { setNotice(isEn ? 'Could not copy this answer. Check clipboard permission and try again.' : 'ماقدرتش أنسخ الإجابة. راجع صلاحية الحافظة وجرب تاني.') } }
   const openServicePage = service => { try { openService?.(service.serviceId) } catch {} setOpen(false) }
 
   const chips = isEn ? ['Lost National ID steps?', 'Nearest metro to Ramses', 'Emergency numbers'] : [tx('ai-chip-lost-id'), tx('ai-chip-metro'), tx('ai-chip-emergency')]
@@ -244,6 +252,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
 
             {view === 'history' ? (
               <div className="flex-1 overflow-y-auto overscroll-contain">
+                {notice&&<p role="status" className="mx-4 mt-3 rounded-xl bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{notice}</p>}
                 <div className="flex items-center justify-between px-4 pb-1 pt-4"><p className="text-[13px] font-bold text-nile dark:text-white">{isEn ? 'Your conversations' : tx('ai-your-chats')}</p>{chats.length > 0 && <button onClick={clearHistory} className="inline-flex items-center gap-1 text-xs font-semibold text-rose-600"><Trash2 size={13} />{isEn ? 'Delete all' : 'مسح الكل'}</button>}</div>
                 {chats.length ? <ul className="divide-y divide-line dark:divide-night-line">{chats.map(c => <li key={c.id}><button onClick={() => openChat(c)} className="w-full px-4 py-3 text-start hover:bg-paper dark:hover:bg-night"><p className="truncate text-[13px] font-semibold text-nile dark:text-white">{c.title || (isEn ? 'Conversation' : tx('ai-chat'))}</p><p className="mt-0.5 text-xs text-slate-500">{dmyTime(c.updatedAt)} · {c.messages.length} {isEn ? 'messages' : tx('ai-message')}</p></button></li>)}</ul>
                   : <div className="flex flex-col items-center gap-2 px-4 py-8 text-center">

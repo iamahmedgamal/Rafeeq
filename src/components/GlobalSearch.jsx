@@ -32,7 +32,9 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
   const [focused, setFocused] = useState(false)
   const [activeIdx, setActiveIdx] = useState(0)
   const [recentQ, setRecentQ] = useState(() => pushRecentSearch(lsGet('rfq_recent_searches', []), ''))
-  const [egyptSchools, setEgyptSchools] = useState(null) // null = the lazy directory chunk was not loaded yet
+  const [egyptSchools, setEgyptSchools] = useState(null) // null until the lazy directory chunk loads
+  const [schoolsLoadFailed, setSchoolsLoadFailed] = useState(false)
+  const [schoolsLoading, setSchoolsLoading] = useState(false)
   const egyptRequested = useRef(false)
   const input = useRef(null)
   const listRef = useRef(null)
@@ -42,12 +44,13 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
   const mounted = useRef(true)
   useEffect(() => { mounted.current = true; return () => { mounted.current = false } }, [])
   useEffect(() => {
-    if (!focused || egyptRequested.current) return
+    if (foldSearchText(q).length < 2 || egyptRequested.current || egyptSchools) return
     egyptRequested.current = true
+    setSchoolsLoading(true)
     loadEgyptSchoolsInfo()
-      .then(rows => { if (mounted.current) setEgyptSchools(buildEgyptSchoolSearchRecords(rows)) })
-      .catch(() => { egyptRequested.current = false })
-  }, [focused])
+      .then(rows => { if (mounted.current) { setEgyptSchools(buildEgyptSchoolSearchRecords(rows)); setSchoolsLoadFailed(false); setSchoolsLoading(false) } })
+      .catch(() => { egyptRequested.current = false; if(mounted.current){setSchoolsLoadFailed(true);setSchoolsLoading(false)} })
+  }, [q, egyptSchools])
 
   const index = useMemo(() => buildGlobalSearchIndex({ lang, sections, live }), [lang, sections, live])
   const fullIndex = useMemo(() => egyptSchools?.length ? index.concat(egyptSchools) : index, [index, egyptSchools])
@@ -152,7 +155,7 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
     {searching && <div className="rounded-2xl border border-line bg-white p-2 dark:border-night-line dark:bg-night-2">
       {routeAnswer && <div className="px-1 pb-2"><RouteAnswerCard answer={routeAnswer} onPickCandidate={name => { setQ(name); input.current?.focus() }} /></div>}
       <p role="status" className={results.length ? 'sr-only' : 'px-3 py-2 text-sm text-slate-600 dark:text-slate-300'}>
-        {results.length ? countLine(ranked.length, groups.length, lang) : egyptSchools === null && egyptRequested.current ? (en ? 'One moment, loading the school directory…' : 'ثانية واحدة، بيحمّل دليل المدارس…') : t('noResults')}</p>
+        {results.length ? countLine(ranked.length, groups.length, lang) : schoolsLoading ? (en ? 'One moment, loading the school directory…' : 'ثانية واحدة، بيحمّل دليل المدارس…') : schoolsLoadFailed ? (en ? 'School directory could not be loaded. Other results are shown.' : 'دليل المدارس ما اتحمّلش. النتايج المعروضة من باقي الأقسام بس.') : t('noResults')}</p>
       {!!fallback && (fallback.suggestions.length > 0 || fallback.action) && <div className="px-1 pb-2">
         {fallback.suggestions.length > 0 && <>
           <p className="px-2 pb-1 text-xs font-extrabold text-slate-500 dark:text-slate-400">{en ? `Did you mean «${fallback.label || fallback.query}»?` : `تقصد «${fallback.label || fallback.query}»؟`}</p>

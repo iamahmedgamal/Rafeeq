@@ -809,10 +809,10 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
       {remOn&&<details className="rounded-xl border border-line px-3 py-2 dark:border-night-line"><summary className="cursor-pointer select-none font-bold">{tx('family-rem-details')}</summary><div className="mt-2 space-y-2">
         <p className="font-bold">تذكيرات مجدولة: {remCount} (أدوية وتطعيمات وحرارة){dueVaccines>0?` · تطعيمات مستحقة: ${dueVaccines}`:''}</p>
         <label className="flex items-center gap-2 font-semibold"><input type="checkbox" checked={showNames} onChange={e=>setShowNames(e.target.checked)}/>اظهر اسم الدواء والطفل في الإشعار (مش مفضّل لو الموبايل بيشوفه غيرك)</label>
-        
+
       </div></details>}
       {remMsg&&<p className="font-semibold text-emerald">{remMsg}</p>}
-      <p className="text-xs text-slate-500">التذكيرات بتتبع المواعيد اللي بتسجلها إنت أو الطبيب، ورفيق مش بيحدد جرعات.</p>
+      <p className="text-xs text-slate-500">التذكيرات بتتبع المواعيد اللي بتسجلها وإنت أو الطبيب، ورفيق مش بيحدد جرعات.</p>
     </div>
   </div>
 }

@@ -353,7 +353,7 @@ html.amoled {
 .rf-prayer-strip { box-sizing: border-box; display: flex; height: 28px; align-items: center;
   justify-content: space-between; gap: 12px; padding: 0 15px; border: 1px solid rgb(var(--c-line));
   border-top: 0; border-radius: 0 0 20px 20px; background: rgb(var(--c-nile)); color: #fff;
-  font-size: 12px; font-weight: 600; }
+  font-size: 13px; font-weight: 600; }
 /* Keep every descendant legible over the brand surface, even when it has a local text-color utility. */
 .dark .rf-prayer-strip { border-color: rgb(var(--c-night-line)); }
 .rf-prayer-body *, .rf-prayer-strip * { color: #fff !important; }

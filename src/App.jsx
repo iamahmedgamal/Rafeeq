@@ -103,7 +103,7 @@ import ErrorBoundary from './components/ui/ErrorBoundary'
 import ConfirmModal from './components/ui/ConfirmModal'
 import FirstRunPermissions from './components/FirstRunPermissions'
 import {useAppLang} from './utils/i18n'
-import {ADHAN_STYLES,APP_TONES,MUEZZINS,SMART_NOTIF_CATEGORIES,DEFAULT_NOTIF_PREFS,DEFAULT_SMART_TEMPLATES,getAdvicePolicy,getNotifPrefs,getNotificationPermissionState,previewAdhanSound,previewRafeeqChime,saveNotifPrefs,scheduleSmartNotifications,scheduleTestNotification,stopAdhanPreview,syncRemoteAudioConfig} from './utils/notificationPrefs'
+import {ADHAN_STYLES,APP_TONES,MUEZZINS,SMART_NOTIF_CATEGORIES,DEFAULT_NOTIF_PREFS,DEFAULT_SMART_TEMPLATES,getAdvicePolicy,getNotifPrefs,getNotificationPermissionState,previewAdhanSound,previewRafeeqChime,saveNotifPrefs,scheduleSmartNotifications,stopAdhanPreview,syncRemoteAudioConfig} from './utils/notificationPrefs'
 import {withReferral,referralFromInstallReferrer,referralFromSearch,rememberOwnReferral,ownReferral} from './utils/referralLink'
 import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,EARNED_BADGE_IDS,EARNED_BADGE_PROGRESS,GENDERS,PRO_NAME_COLORS,getTierForPoints,normalizeUsername,pickDefaultAvatar,referralCodeForUid,suggestUsername,computeEarnedBadges} from './utils/communityProfile'
 import AvatarSvg from './components/AvatarSvg'
@@ -482,7 +482,6 @@ function PfSegment({value,onChange,options}){
 function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,unreadSupport=0,remoteCfg={},lang="ar",rewardGrants=[],studioAssets=[],accountTools,onOpenPermissions=()=>{}}){
   const en=lang==='en'
   const [themeMsg,setThemeMsg]=useState('')
-  const [testBusy,setTestBusy]=useState(false)
   const [au,setAu]=useState(auth.currentUser),[aerr,setAerr]=useState(''),[gBusy,setGBusy]=useState(false)
   const [nprefs,setNprefs]=useState(()=>getNotifPrefs())
   const [hapticLvl,setHapticLvl]=useState(()=>getHapticLevel())
@@ -858,8 +857,6 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
           <p className="mb-2 text-[12px] font-semibold text-slate-500">تنبيه قبل انتهاء الاشتراك (اختياري)</p>
           <PfSegment value={nprefs.renewalReminders===true?'on':'off'} onChange={v=>updPref({...nprefs,renewalReminders:v==='on'})} options={[['on','شغّال'],['off','متوقف']]}/>
         </div>
-        <button type="button" disabled={testBusy} onClick={async()=>{setTestBusy(true);setTestMsg('جاري تجهيز إشعار تجريبي...');try{const r=await scheduleTestNotification();setTestMsg(r.msg||'تعذر جدولة الإشعار.')}catch(e){setTestMsg('فشل الاختبار: '+(e?.message||'حاول مرة أخرى.'))}finally{setTestBusy(false)}}} className="w-full rounded-xl bg-brand py-3 text-[13px] font-bold text-white disabled:opacity-60">{testBusy?'جاري الاختبار...':'جرّب تنبيه الصلاة بعد 5 ثواني'}</button>
-        {testMsg&&<p role="status" className="rounded-xl bg-mint-wash/70 px-3 py-2 text-[12px] font-bold text-nile dark:bg-brand/15 dark:text-mint">{testMsg}</p>}
       </div>
     </PfSheet>
 

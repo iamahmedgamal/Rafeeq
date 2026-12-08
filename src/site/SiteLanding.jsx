@@ -184,7 +184,7 @@ export default function SiteLanding() {
   })
 
   const { showMockups, copy, customFaqs, playStoreUrl } = resolveLandingSettings(cfg, pricing, lang, APK_URL)
-  const dlUrl = androidRelease?.apkUrl || APK_URL
+  const dlUrl = androidRelease?.apkUrl || ''
   const dlLabel = copy.landingCta || landingCopyDefault('landingCta', lang)
   const [titleLine1, titleLine2] = landingCopyLines('landingTitle', lang)
   // «نقرات تحميل» (download clicks, not downloads or installs): at most one per version per browser session.

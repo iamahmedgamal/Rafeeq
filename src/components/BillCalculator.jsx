@@ -16,6 +16,8 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
   const [sewage,setSewage]=useState(true)
   const [gasM3,setGasM3]=useState(28)
   const [meterType,setMeterType]=useState('regular')
+  const [hasUserInput,setHasUserInput]=useState(false)
+  const maxKwh=5000
 
 
   const elecSlabs=Array.isArray(remoteCfg.electricitySlabs)&&remoteCfg.electricitySlabs.length===7?remoteCfg.electricitySlabs:DEFAULT_ELECTRICITY_SLABS
@@ -28,7 +30,7 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
   const waterRes=calcWaterBill(m3,sewage,waterSlabs)
   const gasRes=calcGasBill(gasM3)
 
-  useEffect(()=>{try{localStorage.setItem('rfq_bill_calc_last',JSON.stringify({elec:elecRes.total,water:waterRes.total,gas:gasRes.total,kwh,m3,gasM3}))}catch{}},[elecRes.total,waterRes.total,gasRes.total,kwh,m3,gasM3])
+  useEffect(()=>{if(!hasUserInput)return;try{localStorage.setItem('rfq_bill_calc_last',JSON.stringify({elec:elecRes.total,water:waterRes.total,gas:gasRes.total,kwh,m3,gasM3}))}catch{}},[hasUserInput,elecRes.total,waterRes.total,gasRes.total,kwh,m3,gasM3])
   const switchMode=next=>{haptic(8);setMode(next)}
 
   return <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2 space-y-4">
@@ -52,16 +54,16 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
     </div>
 
     {mode==='elec'?<div className="space-y-3">
-      <div className="grid grid-cols-2 gap-1.5 text-xs">{[['regular',trEn('منزلي عادي', lang),trEn('فاتورة بشرائح ورقم اشتراك', lang)],['kodi',trEn('عداد كودي', lang),trEn('كود بيتكتب في العداد', lang)],['prepaid',trEn('مسبق الدفع (كارت)', lang),trEn('شحن بكارت في العداد', lang)],['old',trEn('عداد قديم', lang),trEn('عداد قديم مش مسبق الدفع ولا كودي', lang)]].map(([k,l,hint])=><button key={k} type="button" onClick={()=>setMeterType(k)} className={'rounded-xl px-2.5 py-1.5 text-start font-bold '+(meterType===k?'bg-nile text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}><span className="block">{l}</span><span className={'mt-0.5 block text-[11px] font-normal '+(meterType===k?'text-white/80':'text-slate-500 dark:text-slate-400')}>{hint}</span></button>)}</div>
+      <div className="grid grid-cols-2 gap-1.5 text-xs">{[['regular',trEn('منزلي عادي', lang),trEn('فاتورة بشرائح ورقم اشتراك', lang)],['kodi',trEn('عداد كودي', lang),trEn('كود بيتكتب في العداد', lang)],['prepaid',trEn('مسبق الدفع (كارت)', lang),trEn('شحن بكارت في العداد', lang)],['old',trEn('عداد قديم', lang),trEn('عداد قديم مش مسبق الدفع ولا كودي', lang)]].map(([k,l,hint])=><button key={k} type="button" onClick={()=>setMeterType(k)} className={'rounded-xl px-2.5 py-1.5 text-start font-bold '+(meterType===k?'bg-nile text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}><span className="block">{l}</span><span className={'mt-0.5 block text-xs font-normal '+(meterType===k?'text-white/80':'text-slate-500 dark:text-slate-400')}>{hint}</span></button>)}</div>
       <div>
         <div className="flex items-center justify-between text-xs font-bold mb-1.5">
           <span>{trEn('الاستهلاك الشهري (كيلووات/ساعة)', lang)}</span>
           <span className="text-brand">{kwh} {trEn('ك.و.س', lang)}</span>
         </div>
-        <p className="mb-1.5 text-[11px] leading-4 text-slate-500 dark:text-slate-400">{trEn('الرقم ده في الفاتورة غالبًا اسمه «الاستهلاك» أو «كمية الاستهلاك»، وبالكيلووات ساعة.', lang)}</p>
-        <input type="range" min="0" max="1200" step="10" value={kwh} onChange={e=>setKwh(Number(e.target.value))} className="w-full accent-brand"/>
+        <p className="mb-1.5 text-xs leading-4 text-slate-500 dark:text-slate-400">{trEn('الرقم ده في الفاتورة غالبًا اسمه «الاستهلاك» أو «كمية الاستهلاك»، وبالكيلووات ساعة.', lang)}</p>
+        <input type="range" min="0" max={maxKwh} step="10" value={kwh} onChange={e=>{setHasUserInput(true);setKwh(Math.min(maxKwh,Math.max(0,Number(e.target.value)||0)))}} className="w-full accent-brand"/>
         <div className="flex items-center gap-2 mt-2">
-          <input type="number" min="0" max="5000" value={kwh} onChange={e=>setKwh(Math.max(0,Number(e.target.value)||0))} className="w-28 rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs font-bold dark:border-night-line dark:bg-night"/>
+          <input type="number" min="0" max={maxKwh} value={kwh} onChange={e=>{setHasUserInput(true);setKwh(Math.min(maxKwh,Math.max(0,Number(e.target.value)||0)))}} className="w-28 rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs font-bold dark:border-night-line dark:bg-night"/>
           <span className="rounded-xl bg-mint-wash px-2.5 py-1.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{isKodi?(en?`Flat ${kodiRate} EGP/kWh`:`سعر موحد ${kodiRate} جنيه/ك.و.س`):slabEn(elecRes.slabLabel,en)}</span>
         </div>
       </div>
@@ -74,7 +76,7 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
         <div><div className="text-xs text-slate-500">{trEn('خدمة العملاء (رسوم ثابتة للشريحة)', lang)}</div><div className="text-sm font-extrabold">{elecRes.customerFee} {trEn('ج.م', lang)}</div></div>
         <div><div className="text-xs text-slate-500">{trEn('الإجمالي التقديري', lang)}</div><div className="text-base font-extrabold text-brand">{elecRes.total} {trEn('ج.م', lang)}</div></div>
       </div>}
-      {isKodi?<p className="rounded-2xl bg-mint-wash p-3 text-xs text-nile dark:bg-brand/20 dark:text-mint">{trEn('العداد الكودي بيتحاسب بسعر موحد 2.74 جنيه للكيلووات من غير شرائح، ومفيش رسوم خدمة عملاء منشورة للعداد الكودي فمش محسوبة هنا. ولو معاك شهادة موافقة على توصيل المرافق، شركات التوزيع بتحاسب العداد الكودي بنظام الشرائح لحد ما يتحول لعداد قانوني (بيان الشركة القابضة لكهرباء مصر 6 سبتمبر 2026)، فاسأل شركة التوزيع عن حالتك.', lang)}</p>:null}
+      {isKodi?<p className="rounded-2xl bg-mint-wash p-3 text-xs text-nile dark:bg-brand/20 dark:text-mint">{trEn(`العداد الكودي بيتحاسب بسعر موحد ${kodiRate} جنيه للكيلووات من غير شرائح, ومفيش رسوم خدمة عملاء منشورة للعداد الكودي فمش محسوبة هنا. ولو معاك شهادة موافقة على توصيل المرافق، شركات التوزيع بتحاسب العداد الكودي بنظام الشرائح لحد ما يتحول لعداد قانوني (بيان الشركة القابضة لكهرباء مصر 6 سبتمبر 2026)، فاسأل شركة التوزيع عن حالتك.`, lang)}</p>:null}
 
       <a href="https://egyptera.org/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-brand hover:underline">
         <ExternalLink size={12}/>{trEn('جهاز تنظيم مرفق الكهرباء وحماية المستهلك', lang)}
@@ -85,10 +87,10 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
           <span>{trEn('الاستهلاك الشهري (م³ — 25 م³ مجرد مثال افتراضي)', lang)}</span>
           <span className="text-brand">{m3} {trEn('م³', lang)}</span>
         </div>
-        <input type="range" min="0" max="80" step="1" value={m3} onChange={e=>setM3(Number(e.target.value))} className="w-full accent-brand"/>
+        <input type="range" min="0" max="500" step="1" value={m3} onChange={e=>{setHasUserInput(true);setM3(Number(e.target.value))}} className="w-full accent-brand"/>
         <div className="flex flex-wrap items-center justify-between gap-2 mt-2">
           <div className="flex items-center gap-2">
-            <input type="number" min="0" max="500" value={m3} onChange={e=>setM3(Math.max(0,Number(e.target.value)||0))} className="w-24 rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs font-bold dark:border-night-line dark:bg-night"/>
+            <input type="number" min="0" max="500" value={m3} onChange={e=>{setHasUserInput(true);setM3(Math.max(0,Number(e.target.value)||0))}} className="w-24 rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs font-bold dark:border-night-line dark:bg-night"/>
             <span className="rounded-xl bg-[#EDF2F8] px-2.5 py-1.5 text-xs font-bold text-nile dark:bg-[#6488B9]/20 dark:text-mint">{slabEn(waterRes.slabLabel,en)}</span>
           </div>
           <label className="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
@@ -109,7 +111,7 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
       </a>
     </div>:<div className="space-y-3">
       <div className="flex items-center justify-between text-xs"><span className="font-bold">{trEn('استهلاك الغاز الطبيعي (م³)', lang)}</span><span className="font-extrabold text-brand">{gasM3} {trEn('م³', lang)}</span></div>
-      <input type="range" min="1" max="150" value={gasM3} onChange={e=>setGasM3(Number(e.target.value))} className="w-full accent-brand"/>
+      <input type="range" min="1" max="150" value={gasM3} onChange={e=>{setHasUserInput(true);setGasM3(Number(e.target.value))}} className="w-full accent-brand"/>
       <div className="rounded-2xl bg-paper p-3 text-xs dark:bg-night flex items-center justify-between"><span>{gasRes.tier}</span><div className="text-end"><div className="text-xs text-slate-500">{trEn('الإجمالي التقديري', lang)}</div><strong className="text-base text-brand">{gasRes.total} {trEn('ج.م', lang)}</strong></div></div>
     </div>}
 

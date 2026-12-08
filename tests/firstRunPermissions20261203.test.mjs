@@ -22,7 +22,7 @@ test('first-open permissions screen shows once, is skippable, and sets the once-
   assert.ok(app.includes("localStorage.getItem('rfq_perms_done')!=='1'"))
   assert.ok(app.includes("localStorage.setItem('rfq_perms_done','1')"))
   assert.ok(app.includes('<FirstRunPermissions onClose={closePermsIntro}/>'))
-  assert.ok(first.includes('تخطي'))
+  assert.ok(first.includes('تخطي دلوقتي، افتح التطبيق'))
 })
 
 test('battery exemption is a settings deep link only; the direct-dialog intent and manifest permission exist nowhere (Play policy)', () => {

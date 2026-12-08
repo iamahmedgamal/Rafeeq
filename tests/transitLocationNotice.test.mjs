@@ -5,7 +5,7 @@ import fs from 'node:fs'
 const src = fs.readFileSync(new URL('../src/components/Transit.jsx', import.meta.url), 'utf8')
 
 test('مواصلات explains a missing location instead of showing an empty planner', () => {
-  assert.ok(src.includes('تعذر تحديد موقعك. فعّل الـ GPS واسمح للمتصفح بالموقع.'))
+  assert.ok(src.includes('تعذر تحديد موقعك. فعّل الـ GPS واسمح للمتصفح أو رفيق بالوصول للموقع.'))
   assert.ok(src.includes('وتقدر تختار الموقف أو المحطة بنفسك من القوائم تحت'))
   assert.ok(src.includes('data-testid="transit-location-notice"'))
   // The notice is driven by the failed read, not only by an empty result set.

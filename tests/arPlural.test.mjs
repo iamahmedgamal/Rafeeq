@@ -10,5 +10,5 @@ test('arabic counted nouns', () => {
   assert.equal(arCount(0, MEMBERS_FORMS), 'لا أفراد')
   assert.equal(arCount(5, REQUEST_TYPES_FORMS), '5 أنواع من الطلبات')
   assert.equal(arCount(2, REQUEST_TYPES_FORMS), 'نوعان')
-  assert.equal(arCount('x', REQUEST_TYPES_FORMS), '0 نوعاً')
+  assert.equal(arCount('x', REQUEST_TYPES_FORMS), '0 نوعًا')
 })

@@ -19,14 +19,14 @@ import ConfirmModal from './ui/ConfirmModal'
 import { communityDeletePrompt } from '../utils/communityDelete'
 import { collection, doc, documentId, getDoc, getDocs, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { onAuthStateChanged } from 'firebase/auth'
-import { RefreshCw, Search, Award, BadgeCheck, Bookmark, CornerDownLeft, Edit3, Flag, Lock, MessageSquare, Pin, Plus, Send, ShieldCheck, ThumbsDown, ThumbsUp, Trash2, Trophy, Volume2, VolumeX, WifiOff, X } from 'lucide-react'
+import { RefreshCw, Search, Award, BadgeCheck, Bookmark, CornerDownLeft, Edit3, Flag, Lock, MessageSquare, Pin, Plus, Send, ShieldCheck, ThumbsDown, ThumbsUp, Trash2, Trophy, WifiOff, X } from 'lucide-react'
 import { auth, db } from '../firebase'
 import { OWNER_EMAIL, OWNER_EMAILS } from '../config'
 import { signInWithGoogle, googleErrorText } from '../utils/googleAuth'
 import { useSubscription } from '../utils/pro'
 import RankInsignia from './RankInsignia'
 import { BADGE_DEFS, COMMUNITY_ROOMS, computeEarnedBadges, formatPoints, getTierForPoints, pickDefaultAvatar, POST_TAGS } from '../utils/communityProfile'
-import { isSoundMuted, playLikeSound, playPostSound, playReplySound, setSoundMuted } from '../utils/soundFx'
+import { playLikeSound, playPostSound, playReplySound } from '../utils/soundFx'
 import { haptic } from '../utils/haptics'
 import AvatarSvg from './AvatarSvg'
 
@@ -136,7 +136,6 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   const [hasMore, setHasMore] = useState(false)
   const [loading, setLoading] = useState(false)
   const [offline, setOffline] = useState(typeof navigator !== 'undefined' ? !navigator.onLine : false)
-  const [muted, setMuted] = useState(() => isSoundMuted())
   const [msg, setMsg] = useState('')
 
   const [showNew, setShowNew] = useState(false)
@@ -658,12 +657,6 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     } finally {
       if (reportWrite.current === operation) { reportWrite.current = null; setReportSending(false) }
     }
-  }
-
-  const toggleMute = () => {
-    const next = !muted
-    setMuted(next)
-    setSoundMuted(next)
   }
 
   const EN_ROOMS = {
