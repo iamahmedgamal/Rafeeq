@@ -18,17 +18,19 @@ export async function sha256Hex(text) {
   const digest = await crypto.subtle.digest('SHA-256', bytes)
   return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('')
 }
-// Returns 'sent' | 'skipped' | 'failed'. Never throws.
-export async function reportBarcodeMiss(code, { storage, send } = {}) {
+// Returns 'sent' | 'skipped' | 'signin' | 'failed'. Never throws.
+// 'skipped' means this device already sent this code. 'signin' means the queue only takes a real
+// account, so the screen must ask for sign-in instead of claiming the code went anywhere.
+export async function reportBarcodeMiss(code, { storage, send, getUser } = {}) {
   if (!validMissCode(code)) return 'skipped'
   if (readSentMisses(storage).includes(code)) return 'skipped'
   try {
     const id = await sha256Hex(code)
     if (send) await send(id, code)
     else {
-      const [{ doc, setDoc, serverTimestamp }, { db, ensureAuth }] = await Promise.all([import('firebase/firestore'), import('../firebase')])
-      const user = await ensureAuth()
-      if (user.isAnonymous) return 'skipped'
+      const user = getUser ? await getUser() : await (await import('../firebase')).ensureAuth()
+      if (!user || user.isAnonymous) return 'signin'
+      const [{ doc, setDoc, serverTimestamp }, { db }] = await Promise.all([import('firebase/firestore'), import('../firebase')])
       await setDoc(doc(db, 'barcodeMisses', id), { gtin: code, ts: serverTimestamp() })
     }
     rememberMiss(code, storage)

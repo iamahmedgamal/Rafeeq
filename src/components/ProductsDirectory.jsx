@@ -10,8 +10,9 @@ import { apiUrl } from '../utils/apiBase'
 import { alternativesFor, codeFromScan, currentProductClassification, gs1CountryHint, isValidProductImage, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productBrowseKeys, productCriteria, productSearchKeys, productSearchText } from '../utils/products'
 import { EGYPT_PRODUCTS_SEED } from '../data/productsSeed'
 import { mergeProductSources } from '../utils/productMerge'
-import { reportBarcodeMiss } from '../utils/barcodeMiss'
+import { reportBarcodeMiss, validMissCode } from '../utils/barcodeMiss'
 import { watchBarcode, readWatched } from '../utils/barcodeWatch'
+import { nextScanHold } from '../utils/scanHold'
 import { brandAliasesFor, canonicalBrandKey } from '../data/brandAliases'
 import { productSearchText as normalizeBrandText } from '../utils/products'
 const brandGroupKey = canonicalBrandKey
@@ -134,6 +135,9 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
   const [watchState, setWatchState] = useState('')
   const [state, setState] = useState('loading')
   const [scanMessage, setScanMessage] = useState('')
+  const [scanHold, setScanHold] = useState(null)
+  const [reportState, setReportState] = useState('')
+  const [reportError, setReportError] = useState('')
   const [camera, setCamera] = useState(false)
   const video = useRef(null)
   const [history, setHistory] = useState(null)
@@ -178,6 +182,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
   const brandRows = getBrandReferenceRows()
   const brandHit = useMemo(() => exact && !match ? brandForBarcode(exact, brandRows) : null, [exact, match, brandRows])
   const brandHitVerdict = brandHit ? brandCardPresentation(brandHit) : null
+  const watching = useMemo(() => Boolean(exact) && readWatched().includes(exact), [exact, watchState])
   const term = productSearchText(search)
   const browsing=!term&&!exact
   const browseKey=browsing?productBrowseKey({...filters,classification:filters.classification?`${criteria?.version||'_'}:${filters.classification}`:''}):'[]'
@@ -276,7 +281,17 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
   useEffect(() => {
     let current = true
     setMatch(undefined)
-    if (exact&&!REMOTE_PRODUCTS) offReady.then(() => {if(current){const local=filterSeedProducts('', '[]', exact)[0]||null;setMatch(local);if(!local)reportBarcodeMiss(exact)}}).catch(()=>{if(current)setMatch(null)})
+    setReportState('');setWatchState('');setReportError('')
+    // An unknown barcode goes to review by itself: the number alone, nothing about the person. The card
+    // prints what that send actually returned, so it never claims a send that did not happen.
+    if (exact&&!REMOTE_PRODUCTS) offReady.then(async () => {
+      if(!current)return
+      const local=filterSeedProducts('', '[]', exact)[0]||null
+      setMatch(local)
+      if(local||!validMissCode(exact))return
+      const result=await reportBarcodeMiss(exact)
+      if(current)setReportState(result==='sent'?'sent':result==='skipped'?'already':result==='signin'?'signin':'failed')
+    }).catch(()=>{if(current)setMatch(null)})
     else if (exact) offReady.then(() => getDocFromServer(doc(db, 'products', exact)).then(result => {
       if (current) setMatch(result.exists() && result.data().listed === true ? { ...result.data(), id:result.id } : (filterSeedProducts('', '[]', exact)[0] || null))
     }).catch(async error => {
@@ -317,13 +332,14 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
     if(!camera)return
     let active=true
     let scanner
-    const finish=(message,code='')=>{
+    let held=false
+    const finish=message=>{
       if(!active)return
-      if(code)setSearch(code)
       setScanMessage(message)
       setCamera(false)
     }
-    const timer=setTimeout(()=>finish(tx('products-no-barcode')),45000)
+    // The no-barcode timeout speaks only for a scan that has read nothing at all.
+    const timer=setTimeout(()=>{if(!held)finish(tx('products-no-barcode'))},45000)
     ;(async()=>{
       const cap=window.Capacitor
       if(cap?.isNativePlatform?.()&&cap?.Plugins?.RafeeqSystem?.ensureCameraPermission){
@@ -333,7 +349,11 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       }
       const {scanProductVideo}=await import('../utils/productScanner')
       if(!active)return
-      const controls=await scanProductVideo(video.current,code=>finish(code?'':tx('products-code-unknown'),code),message=>{if(active)setScanMessage(message)})
+      const controls=await scanProductVideo(video.current,
+        // A steady code is held on screen for the person to confirm; it is never looked up on its own.
+        code=>{if(!active)return;held=true;setScanHold(current=>nextScanHold(current,code));setScanMessage('');setCamera(false)},
+        message=>{if(active)setScanMessage(message)},
+        {onCandidate:(code,reads)=>{if(!active)return;held=true;setScanHold({code,reads,steady:reads>=2});setScanMessage('')}})
       if(active)scanner=controls
       else controls.stop()
     })().catch(()=>finish(tx('products-camera-failed')))
@@ -349,9 +369,37 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       const {scanProductImage}=await import('../utils/productScanner')
       const code=await scanProductImage(image)
       if(!code)throw new Error('missing code')
-      setSearch(code)
+      setCamera(false)
+      setScanHold(current=>nextScanHold(current,code))
       setScanMessage('')
     }catch{setScanMessage(tx('products-barcode-unread'))}
+  }
+  const acceptScan=code=>{
+    if(!code)return
+    setScanHold(null);setScanMessage('');setCamera(false);setSearch(String(code))
+  }
+  // The report goes by itself on the result screen; this only repeats a send that did not land.
+  const reportUnknown=async()=>{
+    if(reportState==='sending'||!validMissCode(exact))return
+    setReportState('sending')
+    const result=await reportBarcodeMiss(exact)
+    setReportState(result==='sent'?'sent':result==='skipped'?'already':result==='signin'?'signin':'failed')
+  }
+  // The queue takes a real account, so an anonymous session is offered the sign-in and the report then
+  // goes on its own, without a second button to press.
+  const signInForReport=async()=>{
+    if(reportState==='sending'||!validMissCode(exact))return
+    setReportError('');setReportState('sending')
+    const {signInWithGoogle,googleErrorText}=await import('../utils/googleAuth')
+    try{await signInWithGoogle()}catch(error){setReportState('signin');setReportError(googleErrorText(error));return}
+    const result=await reportBarcodeMiss(exact)
+    setReportState(result==='sent'?'sent':result==='skipped'?'already':result==='signin'?'signin':'failed')
+  }
+  const watchUnknown=async()=>{
+    if(watchState==='sending'||!validMissCode(exact))return
+    setWatchState('sending')
+    const result=await watchBarcode(exact)
+    setWatchState(result==='watching'?'watching':result==='already'?'already':'failed')
   }
   const suggest = async event => {
     event.preventDefault()
@@ -424,11 +472,20 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
         </form>
       </details>
     </div>}
-        <div className="flex flex-wrap gap-2">
-      <button className={action} type="button" onClick={()=>{setScanMessage('');setCamera(value=>!value)}} aria-expanded={camera}><Camera className="me-1 inline" size={16} aria-hidden="true"/>{camera?tx('products-close-camera'):tx('products-scan-barcode')}</button>
+        <div className="grid grid-cols-2 gap-2">
+      <button className="rf-tap flex min-h-11 w-full items-center justify-center rounded-xl bg-brand px-2 py-2 text-center text-xs font-bold leading-tight text-white" type="button" onClick={()=>{setScanMessage('');setCamera(value=>!value)}} aria-expanded={camera}><span className="min-w-0"><Camera className="me-1 inline align-[-2px]" size={15} aria-hidden="true"/>{camera?tx('products-close-camera'):tx('products-scan-barcode')}</span></button>
       <input hidden ref={file} type="file" accept="image/*" onChange={scan}/>
-      <button className="rounded-xl border border-line px-3 py-2 text-sm font-bold text-brand dark:border-night-line dark:text-mint" type="button" onClick={()=>{setCamera(false);file.current?.click()}}>اختار صورة باركود</button>
+      <button className="rf-tap min-h-11 w-full rounded-xl border border-line px-2 py-2 text-center text-xs font-bold leading-tight text-brand dark:border-night-line dark:text-mint" type="button" onClick={()=>{setCamera(false);file.current?.click()}}>اختار صورة باركود</button>
     </div>
+    {scanHold&&<div className="space-y-2 rounded-2xl border-2 border-brand/30 bg-white p-3 dark:border-mint/30 dark:bg-night-2">
+      <p className="text-xs font-bold text-slate-600 dark:text-slate-300">{tr(tx('products-scan-hold-title'),'We read this barcode')}</p>
+      <p dir="ltr" className="select-all text-center text-2xl font-extrabold tracking-[0.15em] text-nile dark:text-white">{scanHold.code}</p>
+      <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{scanHold.reads>1?tr(tx('products-scan-hold-twice'),'It came back twice in a row. Check it is the number on the product.'):tr(tx('products-scan-hold-once'),'It was read once. Continue if it is right, or scan again.')}</p>
+      <div className="grid grid-cols-2 gap-2">
+        <button type="button" className={btnMain} onClick={()=>acceptScan(scanHold.code)}>{tr(tx('products-scan-accept'),'Show the product')}</button>
+        <button type="button" className={btnSoft} onClick={()=>{setScanHold(null);setScanMessage('');setCamera(true)}}>{tr(tx('products-scan-again'),'Scan again')}</button>
+      </div>
+    </div>}
     {camera&&<div className="space-y-2 rounded-2xl bg-paper p-3 dark:bg-night">
       <div className="relative h-36 w-full overflow-hidden rounded-xl bg-night sm:h-44"><video ref={video} muted playsInline className="h-full w-full object-cover"/><span aria-hidden="true" className="pointer-events-none absolute inset-x-6 top-1/2 h-0.5 -translate-y-1/2 bg-rose-500/80"/><span aria-hidden="true" className="pointer-events-none absolute inset-x-4 inset-y-5 rounded-lg border-2 border-white/70"/></div>
       <p className="text-sm">وجّه الكاميرا للباركود وخلي الرقم واضح جوه الصورة.</p>
@@ -456,8 +513,27 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       {exact&&!brandHit&&<p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{tr('ده مش معناه إنه مش مقاطعة.','This does not mean it is not boycotted.')}</p>}
       {!exact&&<p className="text-sm leading-6 text-slate-600 dark:text-slate-300">{narrowed?tr('جرّب اسم تاني أو امسح الفلاتر.','Try another name or clear the filters.'):tr('تقدر تبعت اسم منتج ورابط مصدره لرادار، ويتضاف للدليل بعد المراجعة والنشر.','Send a product name and its source to Radar for review and publication.')}</p>}
       {!exact&&narrowed&&<button type="button" className={btnSoft} onClick={()=>{setFilters({});setSearch('')}}>{tr(tx('products-clear-search'),'Clear search and filters')}</button>}
-      {exact&&<p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{tr('اتبعت رقم الباركود بس للمراجعة، من غير أي بيانات عنك.','Only the barcode number was sent for review, with no personal data.')}</p>}
-      {exact&&<button type="button" className={btnMain} disabled={busy} onClick={openSuggest}>{tr(tx('products-add-data'),'Add the product details')}</button>}
+      {exact&&<div className="space-y-2">
+        {reportState==='sending'&&<p role="status" className="text-xs leading-5 text-slate-600 dark:text-slate-300">{tr(tx('products-report-sending'),'Sending…')}</p>}
+        {reportState==='sent'&&<p role="status" className="text-xs font-semibold leading-5 text-emerald-800 dark:text-mint">{tr(tx('products-report-sent'),'Sent for review. Only the barcode number, with no data about you.')}</p>}
+        {reportState==='already'&&<p role="status" className="text-xs font-semibold leading-5 text-slate-600 dark:text-slate-300">{tr(tx('products-report-already'),'This barcode was already sent for review, with no data about you.')}</p>}
+        {reportState==='signin'&&<>
+          <p role="status" className="text-xs font-semibold leading-5 text-amber-800 dark:text-amber-200">{tr(tx('products-report-signin'),'The report only goes from your account, and you are not signed in. Sign in with Google and it goes by itself.')}</p>
+          <button type="button" className={btnMain} onClick={signInForReport}>{tr(tx('products-report-signin-cta'),'Sign in with Google')}</button>
+          {reportError&&<p role="alert" className="text-xs leading-5 text-rose-800 dark:text-rose-200">{reportError}</p>}
+        </>}
+        {reportState==='failed'&&<>
+          <p role="status" className="text-xs font-semibold leading-5 text-rose-800 dark:text-rose-200">{tr(tx('products-report-failed'),'It did not send. Check your connection and try again.')}</p>
+          <button type="button" className={btnMain} onClick={reportUnknown}>{tr(tx('products-retry'),'Try again')}</button>
+        </>}
+        {(reportState==='sent'||reportState==='already')&&<>
+          {watching||watchState==='watching'||watchState==='already'
+            ?<p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{tr(tx('products-watch-already'),'You will be told when it is added.')}</p>
+            :<button type="button" className={btnMain} disabled={watchState==='sending'} onClick={watchUnknown}>{watchState==='sending'?tr(tx('products-watch-saving'),'Saving…'):tr(tx('products-watch'),'Tell me when it is added')}</button>}
+          {watchState==='failed'&&<p role="status" className="text-xs leading-5 text-rose-800 dark:text-rose-200">{tr(tx('products-watch-failed'),'Could not save it. Try again later.')}</p>}
+        </>}
+        <button type="button" className={btnSoft} disabled={busy} onClick={openSuggest}>{tr(tx('products-add-data'),'Add the product details')}</button>
+      </div>}
     </section>}
     {!exact&&<button type="button" className={action} disabled={busy} onClick={toggleSuggest}>{tr(tx('products-suggest'), 'Suggest a product or correction')}</button>}
     {showSuggest&&<form onSubmit={suggest} onChange={()=>setSuggestDirty(true)} className="grid min-w-0 grid-cols-1 gap-2 rounded-xl border border-line p-3 dark:border-night-line">

@@ -1,6 +1,7 @@
 import { BrowserMultiFormatReader } from '@zxing/browser'
 import { BarcodeFormat, DecodeHintType, MultiFormatReader, BinaryBitmap, HybridBinarizer, RGBLuminanceSource } from '@zxing/library'
 import { codeFromBarcodeDetection } from './products.js'
+import { nextScanHold, SCAN_STEADY_READS } from './scanHold.js'
 
 const formats = {
   [BarcodeFormat.EAN_8]:'ean_8', [BarcodeFormat.EAN_13]:'ean_13',
@@ -52,8 +53,11 @@ async function nativeDetector() {
 }
 
 // Live scan. Opens the camera at a readable resolution with continuous focus, then reads frames
-// until a valid product barcode is found. onStatus gets a short state so the screen is never silent.
-export async function scanProductVideo(video, onResult, onStatus=()=>{}) {
+// until the same valid product barcode comes back twice (steadyReads). onStatus gets a short state
+// so the screen is never silent; onCandidate reports every read so the screen can show the digits
+// while it waits. The scan resolves only on a steady code, and the screen still asks before it looks
+// the product up: one frame is a guess, two matching frames are what the person actually pointed at.
+export async function scanProductVideo(video, onResult, onStatus=()=>{}, { steadyReads = SCAN_STEADY_READS, onCandidate = ()=>{} } = {}) {
   const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{
     facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},
     advanced:[{focusMode:'continuous'}]
@@ -77,7 +81,7 @@ export async function scanProductVideo(video, onResult, onStatus=()=>{}) {
   const detector=await nativeDetector()
   const canvas=document.createElement('canvas')
   const ctx=canvas.getContext('2d',{willReadFrequently:true})
-  let stopped=false,frames=0,timer=0,misread=0
+  let stopped=false,frames=0,timer=0,misread=0,hold=null
   const stop=()=>{stopped=true;clearTimeout(timer);stream.getTracks().forEach(t=>t.stop());video.srcObject=null;video.style.transform='none'}
   const tick=async()=>{
     if(stopped)return
@@ -97,7 +101,14 @@ export async function scanProductVideo(video, onResult, onStatus=()=>{}) {
           ctx.drawImage(video,sx,sy,cw,ch,0,0,cw,ch)
           code=decodeRgbaFrame(cw,ch,ctx.getImageData(0,0,cw,ch).data)
         }
-        if(code){stop();onResult(code);return}
+        if(code){
+          hold=nextScanHold(hold,code,{required:steadyReads})
+          onCandidate(hold.code,hold.reads)
+          if(hold.steady){stop();onResult(hold.code);return}
+          // One read: keep looking for the same code instead of resolving on a single frame.
+          timer=setTimeout(tick,detector?120:180)
+          return
+        }
         if(frames%10===0)onStatus(misread?'قريبنا: قرّب الباركود وثبّت الموبايل.':'بدوّر على الباركود… قرّب وخلّي الخطوط مفرودة.')
       }
     } catch {/* skip a bad frame */}
