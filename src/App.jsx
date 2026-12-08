@@ -15,7 +15,7 @@ import OfficesDirectory from './components/OfficesDirectory'
 import {serviceVisible} from './utils/playContent.js'
 import {mergeServiceCatalog,remoteServiceFields} from './utils/serviceCatalog'
 import {dynamicDuration} from './utils/feeDuration'
-import {normalizeOptions,channelBadge,docText,docCondition,docCitation,docCitationUrl,docSources,sourceLabelWithDomain,channelLinkLabel,overlayVariants,overlayServices} from './utils/serviceTemplate'
+import {normalizeOptions,channelBadge,docText,docIf,docCondition,docCitation,docCitationUrl,docSources,sourceLabelWithDomain,channelLinkLabel,overlayVariants,overlayServices} from './utils/serviceTemplate'
 import {submissionChannel,UNSETTLED_LINE} from './utils/submissionChannel'
 import CatalogEvidence from './components/ui/CatalogEvidence'
 import {feeStateOf,feeSourceHref,feeRowsForReader} from './utils/feeState'
@@ -256,7 +256,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     const vs=varsOf(cur),v=curVarOf(cur)
     const ds=docsRaw(cur,v),fs=feesOf(cur,v),st=stepsOf(cur,v),pf=fs[feePick[cur.id]||0]||fs[0]
     const tplHas=normalizeOptions(cur,v,fs).some(o=>o.fee||o.duration)
-    const doneDocs=ds.filter((_,i)=>docHave[dk(cur,v,i)]).length
+    const doneDocs=ds.filter((d,i)=>!docIf(d)&&docHave[dk(cur,v,i)]).length
     const durChecked=!cur.checkedAt||(cur.checkedFields||[]).some(f=>/delivery-time|duration/.test(f))
     const estDuration=(v&&v.duration)||(durChecked?cur.duration:null)||(cur.checkedAt&&cur.duration?'مش متحققة':null)||'اسأل المكتب'
     const office=(v&&v.office)||cur.office||(cur.checkedAt?'راجع أقرب مكتب في الدليل':cur.source)||'راجع أقرب مكتب في الدليل'
@@ -343,28 +343,41 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
           })()}
 
       <div className="empty:hidden rounded-3xl border border-slate-200/80 bg-white p-3 shadow-sm dark:border-night-line dark:bg-night-2 space-y-2.5 text-sm leading-6">
-          {!!ds.length&&(()=>{const rows=ds.map((d,i)=>({d,i,key:dk(cur,v,i),checked:!!docHave[dk(cur,v,i)],dep:findDep(docText(d),cur.id),nm:docText(d)})).filter(r=>!/^لم نثبت/.test(String(r.nm)))
+          {!!ds.length&&(()=>{const rows=ds.map((d,i)=>({d,i,key:dk(cur,v,i),checked:!!docHave[dk(cur,v,i)],dep:findDep(docText(d),cur.id),nm:docText(d),iff:docIf(d)})).filter(r=>!/^لم نثبت/.test(String(r.nm)))
             if(!rows.length)return null
+            const main=rows.filter(r=>!r.iff),extra=rows.filter(r=>r.iff)
             // One line per linked service instead of a button on every paper that needs it.
-            const depRows=[...new Map(rows.filter(r=>r.dep&&!r.checked).map(r=>[r.dep.id,r.dep])).values()]
+            const depRows=[...new Map(main.filter(r=>r.dep&&!r.checked).map(r=>[r.dep.id,r.dep])).values()]
             return <section data-testid="service-docs" aria-label="الورق المطلوب" className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-sm font-extrabold text-nile dark:text-white">الورق المطلوب</h3>
-                <span className="rounded-full bg-paper px-2 py-0.5 text-xs font-bold text-brand dark:bg-night rf-num">{doneDocs} من {ds.length}</span>
+                <span className="rounded-full bg-paper px-2 py-0.5 text-xs font-bold text-brand dark:bg-night rf-num">{doneDocs} من {main.length}</span>
               </div>
               <ul className="divide-y divide-slate-100 dark:divide-night-line">
-                {rows.map(r=><li key={r.key} className="flex items-start gap-2 py-1">
+                {main.map(r=><li key={r.key} className="flex items-start gap-2 py-1">
                   <button type="button" aria-pressed={r.checked} onClick={()=>{haptic(6);setDocHave(p=>({...p,[r.key]:!p[r.key]}))}} className="flex min-w-0 flex-1 items-start gap-2 text-right">
                     {r.checked
                       ?<span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand text-white"><CheckCircle2 size={13}/></span>
                       :<span className="mt-0.5 h-5 w-5 shrink-0 rounded-full border-2 border-slate-300 dark:border-slate-600"/>}
                     <span className="min-w-0">
+                      {r.iff&&<span className="block text-xs font-bold leading-5 text-brand-ink dark:text-mint">{r.iff}</span>}
                       <span className={'block text-xs font-bold leading-5 '+(r.checked?'text-slate-400 line-through':'text-nile dark:text-slate-100')}>{r.nm}</span>
                       {docCondition(docsRaw(cur,v)[r.i])&&<span className="mt-0.5 block text-xs font-normal leading-4 text-slate-500 dark:text-slate-400">{docCondition(docsRaw(cur,v)[r.i])}</span>}
                     </span>
                   </button>
                 </li>)}
               </ul>
+              {extra.length>0&&<details data-testid="service-docs-conditional" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">ورقة زيادة لو حالتك كذا ({extra.length})</summary><ul className="mt-2 divide-y divide-slate-100 dark:divide-night-line">{extra.map(r=><li key={r.key} className="flex items-start gap-2 py-1">
+                  <button type="button" aria-pressed={r.checked} onClick={()=>{haptic(6);setDocHave(p=>({...p,[r.key]:!p[r.key]}))}} className="flex min-w-0 flex-1 items-start gap-2 text-right">
+                    {r.checked
+                      ?<span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand text-white"><CheckCircle2 size={13}/></span>
+                      :<span className="mt-0.5 h-5 w-5 shrink-0 rounded-full border-2 border-slate-300 dark:border-slate-600"/>}
+                    <span className="min-w-0">
+                      <span className="block text-xs font-bold leading-5 text-brand-ink dark:text-mint">{r.iff}</span>
+                      <span className={'block text-xs leading-5 '+(r.checked?'text-slate-400 line-through':'text-slate-600 dark:text-slate-300')}>{r.nm}</span>
+                    </span>
+                  </button>
+                </li>)}</ul></details>}
               {depRows.length>0&&<details data-testid="service-docs-deps" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">محتاج ورق تاني الأول؟ ({depRows.length})</summary><div className="mt-2 space-y-1">{depRows.map(d=><div key={d.id} className="flex items-center justify-between gap-2"><span className="text-xs font-medium leading-5 text-slate-600 dark:text-slate-300">محتاج {d.name}؟ اعملها الأول</span><button type="button" onClick={()=>goSvc(d.id)} className="shrink-0 rounded-lg bg-brand/10 px-2 py-1 text-xs font-bold text-brand-ink dark:text-mint">افتحها</button></div>)}</div></details>}
             </section>})()}
 

@@ -50,6 +50,9 @@ const docParts = d => {
   return at < 0 ? { text: raw, condition: '', citation: '', citationUrl: '', citationAlt: null } : { text: raw.slice(0, at).trim(), condition: raw.slice(at + 1).trim(), citation: '', citationUrl: '', citationAlt: null }
 }
 export const docText = d => docParts(d).text
+// A paper that only applies to some people carries the condition that makes it apply. The screen shows the papers
+// everyone brings first, and these behind one fold, so eleven conditional lines do not read as eleven obligations.
+export const docIf = d => (d && typeof d === 'object' && typeof d.if === 'string' ? d.if.trim() : '')
 // A paper's citation comes from its own field when the data has one. Nothing is inferred by cutting the text:
 // a paper's name is its whole sentence, and a step is never shown as if it were a source.
 export const docCitation = d => docParts(d).citation.trim()
