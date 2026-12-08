@@ -1,0 +1,11 @@
+{
+ "_note": "Keys whose shopper-visible spelling is not the folded form the corpus can produce. Keyed by the folded key the generator emits; 'key' is the spelling the table ships, and 'aliases' is the complete alias list for that row in the order it ships. This file carries spellings only: no brand, verdict, source or display name comes from here. An entry that matches no generated key fails the build, so a stale line cannot sit here pretending to matter.",
+ "flaminhotاشكيف": {
+  "key": "Flamin' Hot أشكيف",
+  "aliases": ["فلامين هوت أشكيف", "Doritos Flamin' Hot أشكيف"]
+ },
+ "ليزستاكس": {
+  "key": "ليز ستاكس",
+  "aliases": ["Lays Stax", "Lay's Stax"]
+ }
+}

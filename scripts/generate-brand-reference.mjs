@@ -37,6 +37,7 @@ const corpusPath = argOf('--corpus')
 const outPath = argOf('--out', path.resolve(process.cwd(), 'src/data/boycottBrandReference.js'))
 const aliasPath = argOf('--aliases-out', path.resolve(process.cwd(), 'src/data/brandAliases.js'))
 const pinsPath = argOf('--pins', path.resolve(process.cwd(), 'docs/data/alias_pins.json'))
+const spellingPath = argOf('--spelling', path.resolve(process.cwd(), 'docs/data/brand_alias_spelling.json'))
 const templateDir = argOf('--templates', path.resolve(process.cwd(), 'scripts/templates'))
 const check = args.includes('--check')
 if (!corpusPath) {
@@ -293,6 +294,34 @@ for (const r of retired) {
 if (retirementMissing.length) {
   console.error(`GUARD FAILED: retirements that name no live target and are not marked withdrawn: ${retirementMissing.slice(0, 12).join(', ')}`)
   process.exit(1)
+}
+
+// A shopper's word is not always the folded form: «Flamin' Hot أشكيف» and «ليز ستاكس» keep the spaces people
+// type, and the corpus cannot say that because every generated key is folded. This supplement carries the
+// spelling and the row's alias list, nothing else. It renames an entry in place, so the table's order - and the
+// generated file's bytes - stay exactly what they were; an entry that matches no generated key fails the build.
+if (fs.existsSync(spellingPath)) {
+  const spellingRaw = JSON.parse(read(spellingPath))
+  const spelled = new Map()
+  for (const [k, v] of Object.entries(spellingRaw)) if (!k.startsWith('_') && v && typeof v === 'object') spelled.set(k, v)
+  if (spelled.size) {
+    const rebuilt = new Map()
+    const applied = new Set()
+    for (const [key, values] of table) {
+      const override = spelled.get(aliasFold(key)) || spelled.get(key)
+      if (!override) { rebuilt.set(key, values); continue }
+      const nextKey = String(override.key || key)
+      const nextValues = Array.isArray(override.aliases) && override.aliases.length ? override.aliases.map(String) : values
+      if (rebuilt.has(nextKey)) { console.error('GUARD FAILED: spelling override collides with a key already in the table: ' + nextKey); process.exit(1) }
+      rebuilt.set(nextKey, nextValues)
+      applied.add(aliasFold(key))
+    }
+    const unmatched = [...spelled.keys()].filter((k) => !applied.has(aliasFold(k)))
+    if (unmatched.length) { console.error('GUARD FAILED: spelling entries that match no generated key: ' + unmatched.join(', ')); process.exit(1) }
+    table.clear()
+    for (const [k, v] of rebuilt) table.set(k, v)
+    console.log('spelled keys applied    :', applied.size)
+  }
 }
 
 const aliasSrc = read(path.join(templateDir, 'brandAliases.template.js'))
