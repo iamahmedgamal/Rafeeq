@@ -55,7 +55,7 @@ const TONES = {
   pro: 'bg-brass/15 text-brass-deep dark:text-brass'
 }
 export function Badge({ tone = 'neutral', children, className = '' }) {
-  return <span className={cx('inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[11px] font-semibold', TONES[tone], className)}>{children}</span>
+  return <span className={cx('inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-xs font-semibold', TONES[tone], className)}>{children}</span>
 }
 
 const nf = new Intl.NumberFormat('en-US')

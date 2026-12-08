@@ -208,16 +208,14 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const googleAccountsCount = providerCount('google.com')
   const guestsCount = sampleCount('anonymous')
   const queue = QUEUES.filter(item => allowedTabs.includes(item.tab))
-  // Only rows with a real number above zero are listed. A queue that was never read is not a row with a dash:
-  // it is counted once, in the card's empty state, so the list stays a list of work, not of unknowns.
-  const visibleQueue = queue.filter(item => { const c = overviewQueueRowCount(queueCounts, ticketCount, item.tab); return typeof c?.value === 'number' && c.value > 0 })
+  // A queue is listed when it has work above zero, or when it was never read: an unread queue carries a dashed
+  // pill, never a number, so it cannot be mistaken for a count. Queues read at zero drop out of the list.
+  const visibleQueue = queue.filter(item => { const c = overviewQueueRowCount(queueCounts, ticketCount, item.tab); return c?.value == null || c.value > 0 })
   // One sentence for the whole card: when every visible row is waiting on the same read, it is said once above the
   // list instead of five identical lines. Computed here, where the queue state is already resolved — the list
   // itself asks no source for anything.
   const queueAllPending = visibleQueue.length > 0 && visibleQueue.every(item => overviewQueueRowCount(queueCounts, ticketCount, item.tab)?.value == null)
   const queueNote = queueAllPending ? sourceMessage(queueStateLabel(visibleQueue.map(item => overviewQueueRowCount(queueCounts, ticketCount, item.tab)).find(c => c?.state)?.state, familyStates.queues?.state)) : ''
-  // How many queues have not been read yet. Said once, in the card's empty state, instead of one placeholder per row.
-  const queueUnread = queue.filter(item => overviewQueueRowCount(queueCounts, ticketCount, item.tab)?.value == null).length
   const openTickets = overviewTicketCount(queueCounts, ticketCount)
   const openTicketState = overviewTicketState(queueCounts, ticketCount)
   const queueNeeds = (() => { const vals = queue.map(item => queueCounts[item.tab]?.value).filter(v => typeof v === 'number'); return vals.length ? vals.reduce((a, b) => a + b, 0) : null })()
@@ -252,16 +250,13 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
                 return <li key={item.tab}>
                   <button onClick={() => setTab(item.tab)} className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-start transition-colors hover:bg-paper dark:hover:bg-white/[.03]">
                     <span className="min-w-0 text-[13px] text-slate-700 dark:text-slate-200">{item.label}</span>
-                    <span className="shrink-0 text-[13px] font-semibold text-brand-ink rf-num dark:text-brand-light" dir="ltr">{count?.value == null ? '—' : fmtNum(count.value)}</span>
+                    <span className={count?.value == null ? 'shrink-0 rounded-full border border-dashed border-slate-400 px-2.5 py-0.5 text-end text-xs font-semibold text-slate-500 dark:border-slate-500 dark:text-slate-400' : 'shrink-0 text-end text-[13px] font-semibold text-brand-ink rf-num dark:text-brand-light'}>{count?.value == null ? (queueAllPending ? 'لسه ما اتقرأش' : sourceMessage(queueStateLabel(count?.state, familyStates.queues?.state))) : fmtNum(count.value)}</span>
                   </button>
                 </li>
               })}
             </ul>
           ) : (
-            <p className="px-4 py-3.5 text-[13px] text-slate-500 dark:text-slate-400">
-              مفيش حاجة محتاجة انتباهك دلوقتي.
-              {queueUnread > 0 && ` في ${fmtNum(queueUnread)} قايمة لسه ما اتقرأتش، اضغط تحديث وهيظهر اللي فيها.`}
-            </p>
+            <p className="px-4 py-3.5 text-[13px] text-slate-500 dark:text-slate-400">مفيش حاجة محتاجة انتباهك دلوقتي.</p>
           )}
         </Card>
       </div>

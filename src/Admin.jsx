@@ -602,7 +602,7 @@ function AdminSession({s}){
   // (content), what people are telling us (messages & tickets), what they pay for (Pro & subscriptions),
   // and how the console itself is set up. Every earlier screen still exists inside its section.
   const NAV=[
-    ['home','نظرة عامة','overview',true],
+    ['home','نظرة عامة','today',true],
     ['users','المستخدمون','people',can(s,'outbound')||can(s,'tickets')],
     ['referrals','الدعوات','people',can(s,'analytics')||can(s,'settings')],
     ['staff','المشرفون والصلاحيات','people',top],
@@ -622,25 +622,29 @@ function AdminSession({s}){
     ['cards','بطاقات رفيق','content',can(s,'settings')],
     ['profileAssets','أصول البروفايل','content',can(s,'settings')],
     ['audio','الأذان والنغمات','content',can(s,'settings')],
-    ['packs','نشر الباكدجات','content',can(s,'settings')||can(s,'catalog')],
-    ['tickets',`الدعم الفني`,'support',can(s,'tickets'),openCount],
-    ['msgs','الإشعارات والحملات','support',can(s,'outbound')],
-    ['notifs','نصوص الرسائل','support',can(s,'settings')],
-    ['ai','المساعد الذكي','support',can(s,'ai')||can(s,'settings')],
+    ['packs','نشر الباكدجات','product',can(s,'settings')||can(s,'catalog')],
+    ['tickets',`الدعم الفني`,'community',can(s,'tickets'),openCount],
+    ['msgs','الإشعارات والحملات','community',can(s,'outbound')],
+    ['notifs','نصوص الرسائل','community',can(s,'settings')],
+    ['ai','المساعد الذكي','community',can(s,'ai')||can(s,'settings')],
     ['promos','الاشتراكات والمدفوعات','revenue',can(s,'settings')||can(s,'payments')],
     ['rewards','متجر المكافآت','revenue',role==='owner'],
     ['entitlements','حدود \u2066Free\u2069 و\u2066Pro\u2069','revenue',can(s,'settings')],
-    ['live','التحكم المباشر','system',can(s,'settings')],
-    ['releases','الإصدارات','system',can(s,'settings')],
-    ['website','الموقع','system',can(s,'settings')],
-    ['social','بطاقات السوشيال','system',can(s,'settings')],
-    ['health','التكاملات وسجل التدقيق','system',top],
-    ['export','تصدير بيانات العملاء','system',role==='owner'],
+    ['live','التحكم المباشر','product',can(s,'settings')],
+    ['releases','الإصدارات','product',can(s,'settings')],
+    ['website','الموقع','product',can(s,'settings')],
+    ['social','بطاقات السوشيال','product',can(s,'settings')],
+    ['health','التكاملات وسجل التدقيق','product',top],
+    ['export','تصدير بيانات العملاء','product',role==='owner'],
     ['hijri','بداية الشهر الهجري','system',can(s,'settings')],
-    ['set','الإعدادات العامة','system',can(s,'settings')]
+    ['set','الإعدادات العامة','product',can(s,'settings')]
   ].filter(x=>x[3])
-  const NAV_GROUPS=[['overview','نظرة عامة'],['people','المستخدمون'],['content','المحتوى'],['support','الرسائل والتذاكر'],['revenue','البرو والاشتراكات'],['system','الإعدادات']]
+  // Group ids stay what the rest of the repo knows them by; the sidebar shows six sections and
+  // merges the two operations ids ('product', 'system') under one heading.
+  const NAV_GROUPS=[['today','نظرة عامة'],['people','المستخدمون'],['content','المحتوى'],['community','الرسائل والتذاكر'],['revenue','البرو والاشتراكات'],['product','الإعدادات'],['system','الإعدادات']]
   const tabs=NAV.map(([k,l])=>[k,l])
+  // What the sidebar draws, in order: a heading and the group ids under it.
+  const NAV_SECTIONS=[['نظرة عامة',['today']],['المستخدمون',['people']],['المحتوى',['content']],['الرسائل والتذاكر',['community']],['البرو والاشتراكات',['revenue']],['الإعدادات',['product','system']]]
   const TAB_ICONS={hijri:CalendarDays,export:Download,packs:Package,users:UserRound,ai:Bot,referrals:Share2,releases:Rocket,home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,automation:Activity,tickets:LifeBuoy,community:Users,msgs:Bell,notifs:MessageSquareText,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,social:Share2,audio:Volume2,set:Settings}
   const groups=[
     [lang==='ar'?'نظرة عامة':'Overview',['home']],
@@ -735,7 +739,7 @@ function AdminSession({s}){
     setMobileNavOpen(false)
     window.scrollTo({top:0})
   }
-  const sidebar=<AdminNavigation sidebarCollapsed={sidebarCollapsed} NAV={NAV} NAV_GROUPS={NAV_GROUPS} TAB_ICONS={TAB_ICONS} tab={tab} go={go} user={user} role={role} onSignOut={()=>{if(allowAdminNavigation())signOut(auth)}}/>
+  const sidebar=<AdminNavigation sidebarCollapsed={sidebarCollapsed} NAV={NAV} NAV_GROUPS={NAV_GROUPS} SECTIONS={NAV_SECTIONS} TAB_ICONS={TAB_ICONS} tab={tab} go={go} user={user} role={role} onSignOut={()=>{if(allowAdminNavigation())signOut(auth)}}/>
   return <div className={(adminDark?'dark ':'')+'rf-admin-shell min-h-screen bg-paper text-nile dark:bg-night dark:text-slate-100'} dir={lang==='ar'?'rtl':'ltr'}>
     <a href="#admin-main" onClick={e=>{e.preventDefault();document.getElementById('admin-main')?.focus()}} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3">انتقل إلى المحتوى</a>
     <aside className={'rf-admin-sidebar fixed inset-y-0 z-40 hidden bg-nile lg:block '+(sidebarCollapsed?'w-[72px]':'w-[248px]')} style={{insetInlineStart:0}}>{sidebar}</aside>
@@ -744,7 +748,7 @@ function AdminSession({s}){
       <header className="sticky top-0 z-30 flex min-h-14 items-center gap-3 border-b border-line bg-white/85 px-4 py-1.5 backdrop-blur dark:border-night-line dark:bg-night/85 lg:px-6">
         <button type="button" onClick={()=>setMobileNavOpen(true)} className="rounded-lg p-2 hover:bg-paper lg:hidden dark:hover:bg-night" aria-label="القائمة"><Menu size={19}/></button>
         <button type="button" onClick={()=>setSidebarCollapsed(c=>!c)} className="hidden rounded-lg p-2 text-slate-500 hover:bg-paper lg:inline-flex dark:hover:bg-night" aria-label="طي القائمة">{sidebarCollapsed?<PanelRightOpen size={18}/>:<PanelRightClose size={18}/>}</button>
-        <div className="min-w-0 flex-1" aria-label={curNav[1]}><p className="hidden text-[11px] text-slate-500 dark:text-slate-400 lg:block">{curGroup}</p><p className="block text-[15px] font-semibold leading-snug">{curNav[1]}</p></div>
+        <div className="min-w-0 flex-1" aria-label={curNav[1]}><p className="hidden text-xs text-slate-500 dark:text-slate-400 lg:block">{curGroup}</p><p className="block text-[15px] font-semibold leading-snug">{curNav[1]}</p></div>
         <button type="button" onClick={()=>setCmdOpen(true)} className="hidden h-9 w-64 items-center gap-2 rounded-xl border border-line bg-paper px-3 text-[13px] text-slate-500 hover:border-brand/40 md:flex dark:border-night-line dark:bg-night"><Search size={15}/><span className="flex-1 text-start">بحث وأوامر</span><kbd className="rounded border border-line bg-white px-1.5 text-xs font-semibold dark:border-night-line dark:bg-night-2" dir="ltr">Ctrl K</kbd></button>
         <button type="button" onClick={()=>setCmdOpen(true)} className="rounded-lg p-2 hover:bg-paper md:hidden dark:hover:bg-night" aria-label="بحث"><Search size={18}/></button>
         <button type="button" onClick={()=>setLivePreviewOpen(v=>!v)} aria-pressed={livePreviewOpen} className={'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-bold '+(livePreviewOpen?'bg-mint-wash text-brand dark:bg-brand/20':'hover:bg-paper dark:hover:bg-night')} title="معاينة التطبيق" aria-label="معاينة التطبيق"><ChevronsUpDown size={16} className="rotate-90"/><span className="hidden sm:inline">معاينة التطبيق</span></button>
