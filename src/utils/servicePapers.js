@@ -39,8 +39,18 @@ export function stepsNotice(service, variant) {
   return stepsFor(service, variant).length ? null : NO_STEPS_SENTENCE
 }
 
+// An empty paper list is two different facts and the screen must not blur them. A reference service
+// (a tariff, a price list, a ceiling) has nothing to file and says so; a service whose page lists
+// papers we have not extracted yet is a data gap and must stay visible as one.
+export const NO_DOCS_REFERENCE_SENTENCE = 'الخدمة دي مرجع: مفيش ورق بيتقدم فيها، والأرقام المنشورة هي المعلومة.'
+export const NO_DOCS_GAP_SENTENCE = 'الصفحة الرسمية بتذكر مستندات للخدمة دي، ولسه ما استخرجناهاش؛ راجع الصفحة الرسمية قبل ما تروح.'
+
 export function docsNotice(service, variant) {
-  return papersOf(service, variant).docs.length ? null : DOCS_SENTENCE
+  if (papersOf(service, variant).docs.length) return null
+  const kind = String((service && service.noDocs) || '')
+  if (kind === 'gap') return NO_DOCS_GAP_SENTENCE
+  if (kind === 'reference') return String((service && service.noDocsLine) || NO_DOCS_REFERENCE_SENTENCE)
+  return DOCS_SENTENCE
 }
 
 // The portal's description-and-conditions block, shown as the authority wrote it. Short notes

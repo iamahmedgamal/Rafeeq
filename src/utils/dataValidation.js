@@ -118,7 +118,10 @@ export function validateServicesDataset(builtin = [], emergency = []) {
     if (!svc?.name) errors.push(`Service "${svc?.id}" missing name`)
     const unresolved = Array.isArray(svc?.unresolvedFields) ? svc.unresolvedFields : []
     if ((!Array.isArray(svc?.steps) || svc.steps.length === 0) && !unresolved.includes('steps')) errors.push(`Service "${svc?.id}" missing steps`)
-    if ((!Array.isArray(svc?.docs) || svc.docs.length === 0) && !unresolved.includes('docs')) errors.push(`Service "${svc?.id}" missing docs`)
+    // An empty paper list is only a defect when nobody declared why: reference = nothing to file,
+    // gap = papers the page lists that we have not extracted yet, shown on the card as a gap.
+    const noDocsDeclared = svc?.noDocs === 'reference' || svc?.noDocs === 'gap'
+    if ((!Array.isArray(svc?.docs) || svc.docs.length === 0) && !unresolved.includes('docs') && !noDocsDeclared) errors.push(`Service "${svc?.id}" missing docs`)
     if (!svc?.source) (unresolved.length ? errors : warnings).push(`Service "${svc?.id}" missing provenance source`)
     if (!svc?.verifiedAt && !svc?.checkedAt && !svc?.legacyVerifiedAt && svc?.unverified !== true) warnings.push(`Service "${svc?.id}" missing verifiedAt`)
     if (svc?.link && !isValidHttpUrl(svc.link)) errors.push(`Invalid link for service "${svc?.id}": ${svc.link}`)
