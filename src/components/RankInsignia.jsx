@@ -14,7 +14,7 @@ export const RANK_VISUALS = {
 // profile, never from Pro status or this renderer. Tapping the medal names the rank on screen
 // (it also carries the name for screen readers), so the badge can stand alone anywhere.
 export default function RankInsignia({ rankId = 'new', size = 24,
-  assetBase = '/rank-insignia', playToken, className = '' }) {
+  assetBase = '/rank-insignia', playToken, className = '', still = false }) {
   const key = Object.hasOwn(RANK_VISUALS, rankId) ? rankId : 'new'
   const rank = RANK_VISUALS[key]
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
@@ -69,9 +69,12 @@ export default function RankInsignia({ rankId = 'new', size = 24,
             <stop offset="1" stopColor="#FFF9DE" stopOpacity="0"/>
           </linearGradient>
         </defs>
+        {/* The shine fires the first time a post scrolls into view, which in a feed is movement nobody
+            asked for (Ahmed, 9 Dec: a post that «بتتحرك كاني انزل البوست»). A feed asks for the medal
+            without it; the profile sheet still gets the shine. */}
         <g clipPath={`url(#shield-${uid})`}>
-          <path className="rf-rank-sheen" d="M-30 10h25l35 80H5z"
-            fill={`url(#sheen-${uid})`}/>
+          {!still && <path className="rf-rank-sheen" d="M-30 10h25l35 80H5z"
+            fill={`url(#sheen-${uid})`}/>}
         </g>
       </svg>
     </button>

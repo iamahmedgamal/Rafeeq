@@ -884,7 +884,9 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                         <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                           <span className={'max-w-full break-words text-sm font-extrabold hover:underline ' + (p.authorIsPro && p.authorNameColor ? 'rf-glow-name' : '')} style={p.authorIsPro && p.authorNameColor ? { color: p.authorNameColor } : undefined}>{p.authorName}</span>
                           {(p.isOfficialRafeeq || p.authorVerified) && <BadgeCheck size={14} className="shrink-0 fill-sky-500 text-white" aria-label="حساب موثّق" />}
-                          {HEALTH_FEATURES && !p.isOfficialRafeeq && p.authorIsPro && <span className={`rf-pro-shimmer shrink-0 whitespace-nowrap rounded-full bg-nile font-extrabold text-brass ${badgeCls}`}>PRO</span>}
+                          {/* The Pro pill shimmers on a loop. In a feed that is one more thing moving beside the
+                              name, so the badge keeps its colours and drops the sweep; the profile sheet keeps it. */}
+                          {HEALTH_FEATURES && !p.isOfficialRafeeq && p.authorIsPro && <span className={`shrink-0 whitespace-nowrap rounded-full bg-nile font-extrabold text-brass ${badgeCls}`}>PRO</span>}
                           {p.authorCustomTag?.label && (
                             <span className={`shrink-0 whitespace-nowrap rounded-full font-extrabold ${badgeCls}`} style={{ backgroundColor: p.authorCustomTag.bg || '#123F46', color: p.authorCustomTag.text || '#F4B942' }}>
                               {p.authorCustomTag.label}
@@ -893,7 +895,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                         </div>
                         <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-400">
                           {p.authorUsername && <span dir="ltr" className="max-w-full break-all font-semibold">@{p.authorUsername}</span>}
-                          {!p.isOfficialRafeeq && <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full font-bold ${badgeCls} ${tr.bg} ${tr.text}`}><RankInsignia rankId={tr.id} size={18}/>{tr.label} · {formatPoints(p.authorPoints || 0)} نقطة</span>}
+                          {!p.isOfficialRafeeq && <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full font-bold ${badgeCls} ${tr.bg} ${tr.text}`}><RankInsignia rankId={tr.id} size={18} still/>{tr.label} · {formatPoints(p.authorPoints || 0)} نقطة</span>}
                           {p.pinned && <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-900"><Pin size={9} />مثبت</span>}
                           {p.locked && <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full bg-slate-200 px-1.5 py-0.5 text-xs font-bold text-slate-700"><Lock size={9} />مغلق</span>}
                           <CommunityTime row={p} lang={lang}/>
@@ -986,7 +988,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                                 <span className={'font-bold hover:underline ' + (c.authorIsPro && c.authorNameColor ? 'rf-glow-name' : '')} style={c.authorIsPro && c.authorNameColor ? { color: c.authorNameColor } : undefined}>{c.authorName}</span>
                                 {(c.isOfficialRafeeq || c.authorVerified) && <BadgeCheck size={13} className="fill-sky-500 text-white" aria-label="حساب موثّق" />}
                                 {c.authorUsername && <span className="max-w-full break-all text-xs text-slate-400" dir="ltr">@{c.authorUsername}</span>}
-                                {HEALTH_FEATURES && !c.isOfficialRafeeq && c.authorIsPro && <span className={`rf-pro-shimmer rounded-full bg-nile font-bold text-brass ${badgeCls}`}>PRO</span>}
+                                {HEALTH_FEATURES && !c.isOfficialRafeeq && c.authorIsPro && <span className={`rounded-full bg-nile font-bold text-brass ${badgeCls}`}>PRO</span>}
                                 {c.authorCustomTag?.label && (
                                   <span className="rounded-full px-1.5 py-0.5 text-xs font-bold" style={{ backgroundColor: c.authorCustomTag.bg || '#123F46', color: c.authorCustomTag.text || '#F4B942' }}>
                                     {c.authorCustomTag.label}

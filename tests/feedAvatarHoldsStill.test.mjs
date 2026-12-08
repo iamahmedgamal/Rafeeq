@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs'
 const community = readFileSync(new URL('../src/components/Community.jsx', import.meta.url), 'utf8')
 const svg = readFileSync(new URL('../src/components/AvatarSvg.jsx', import.meta.url), 'utf8')
 const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
+const rank = readFileSync(new URL('../src/components/RankInsignia.jsx', import.meta.url), 'utf8')
 
 test('every avatar on the feed screen holds still, the composer one included', () => {
   // The composer avatar was the only one on the screen still breathing and glancing on its own; the
@@ -42,4 +43,16 @@ test('the freeze reaches the frame and the ring, not only the character', () => 
 test('the paid loop itself is untouched, so a pro avatar still moves where it is meant to', () => {
   assert.ok(css.includes('.rfa .rfa-m-pop{transform-origin:50% 100%;animation:m-pop 3.6s ease-in-out infinite}'))
   assert.ok(css.includes('.rf-frame-ember{animation:rf-frame-ember 2.6s ease-in-out infinite}'))
+})
+
+test('the Pro pill keeps its colours but not its sweep in the feed', () => {
+  assert.ok(!community.includes('rf-pro-shimmer shrink-0'), 'the post header PRO pill should not shimmer')
+  assert.ok(community.includes('rf-pro-shimmer rounded bg-nile'), 'the profile sheet PRO pill keeps its sweep')
+})
+
+test('the rank medal does not shine on its own in the feed', () => {
+  // The 3 s sheen fires the first time a post scrolls into view: still movement, still unasked for.
+  assert.match(community, /<RankInsignia rankId=\{tr\.id\} size=\{18\} still\/>/, 'the post header medal should not shine')
+  assert.match(community, /<RankInsignia rankId=\{tr\.id\} size=\{28\}\/>/, 'the profile sheet keeps its shine')
+  assert.match(rank, /\{!still && <path className="rf-rank-sheen"/)
 })
