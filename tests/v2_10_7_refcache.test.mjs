@@ -253,8 +253,16 @@ test('id-lost, death copy and driving lost/damaged variants are scoped, separate
   assert.match(stolen.note, /لم نتحقق من خدمة مستقلة للمسروق/)
   const dl = _VARS.driving.filter(x => ['lost', 'damaged'].includes(x.id))
   assert.equal(dl.length, 2)
-  assert.ok(dl.find(x => x.id === 'damaged').docs.some(d => /الرخصة التالفة/.test(d)))
-  assert.ok(!dl.find(x => x.id === 'lost').docs.some(d => /التالفة/.test(d)))
+  const dtx = d => (typeof d === 'string' ? d : String((d && d.text) || ''))
+  assert.ok(dl.find(x => x.id === 'damaged').docs.some(d => /الرخصة التالفة/.test(dtx(d))))
+  assert.ok(!dl.find(x => x.id === 'lost').docs.some(d => /التالفة/.test(dtx(d))))
+  // 09/12/2026: the bare lines on both cases now carry the ministry page each one was read on. The old shape (a line
+  // with no source at all) is what the reader could not check, so it is guarded against rather than kept.
+  for (const v of dl) for (const d of v.docs) {
+    assert.ok(d && typeof d === 'object', `driving ${v.id}: a paper line is back to a bare string with no source`)
+    assert.match(d.citationUrl || '', /^https:\/\/traffic\.moi\.gov\.eg\/Arabic\/Pages\/terms-drivinglicense-replacement-of-(lost|damaged)\.aspx$/, `driving ${v.id}: the line does not open the ministry page it was read on`)
+    assert.match(d.citationDate || '', /^\d{4}-\d{2}-\d{2}$/, `driving ${v.id}: the line carries no read date`)
+  }
   const dc = _VARS['death-cert'].find(x => x.id === 'copy')
   assert.ok(dc.docs.some(d => /أقارب الدرجة الأولى/.test(d)))
 })

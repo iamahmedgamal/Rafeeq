@@ -380,8 +380,8 @@ export const VARIANTS = {
   "name": "بدل فاقد",
   "online": "بوابة مرور مصر أونلاين بشرط رخصة قيادة سارية مش تصريح وبراءة ذمة سارية. الحجز للحضور له شروط مختلفة؛ الرسوم والتسليم غير مؤكدين.",
   "docs": [
-   {"text":"صورة بطاقة الرقم القومي سارية والاطلاع على الأصل","citation":"المرور (الإسكندرية): بدل فاقد أو تالف لرخص القيادة","citationUrl":"http://www.alexandria.gov.eg/services/traffic5/traffic_services/license14.html","citationDate":"2026-12-08"},
-   "شهادة براءة الذمة (المخالفات) سارية"
+   {"text":"صورة بطاقة الرقم القومي سارية والاطلاع على الأصل","citation":"المرور: شروط وأحكام بدل فاقد رخصة القيادة (المستندات المطلوبة)","citationUrl":"https://traffic.moi.gov.eg/Arabic/Pages/terms-drivinglicense-replacement-of-lost.aspx","citationDate":"2026-12-09"},
+   {"text":"شهادة براءة الذمة (المخالفات) سارية","citation":"المرور: شروط وأحكام بدل فاقد رخصة القيادة (المستندات المطلوبة)","citationUrl":"https://traffic.moi.gov.eg/Arabic/Pages/terms-drivinglicense-replacement-of-lost.aspx","citationDate":"2026-12-09"}
   ],
   "steps": [
    "شرط بوابة مرور مصر للفاقد والتالف: الرخصة سارية وتكون رخصة مش تصريح.",
@@ -397,9 +397,9 @@ export const VARIANTS = {
   "name": "بدل تالف",
   "online": "بوابة مرور مصر أونلاين بشرط رخصة قيادة سارية مش تصريح وبراءة ذمة سارية. الحجز للحضور له شروط مختلفة؛ الرسوم والتسليم غير مؤكدين.",
   "docs": [
-   "صورة بطاقة الرقم القومي سارية والاطلاع على الأصل",
-   "تقديم الرخصة التالفة",
-   "شهادة براءة الذمة (المخالفات) سارية"
+   {"text":"صورة بطاقة الرقم القومي سارية والاطلاع على الأصل","citation":"المرور: شروط وأحكام بدل تالف رخصة القيادة (المستندات المطلوبة)","citationUrl":"https://traffic.moi.gov.eg/Arabic/Pages/terms-drivinglicense-replacement-of-damaged.aspx","citationDate":"2026-12-09"},
+   {"text":"تقديم الرخصة التالفة","citation":"المرور: شروط وأحكام بدل تالف رخصة القيادة (المستندات المطلوبة)","citationUrl":"https://traffic.moi.gov.eg/Arabic/Pages/terms-drivinglicense-replacement-of-damaged.aspx","citationDate":"2026-12-09"},
+   {"text":"شهادة براءة الذمة (المخالفات) سارية","citation":"المرور: شروط وأحكام بدل تالف رخصة القيادة (المستندات المطلوبة)","citationUrl":"https://traffic.moi.gov.eg/Arabic/Pages/terms-drivinglicense-replacement-of-damaged.aspx","citationDate":"2026-12-09"}
   ],
   "steps": [
    "شرط بوابة مرور مصر للفاقد والتالف: الرخصة سارية وتكون رخصة مش تصريح.",
