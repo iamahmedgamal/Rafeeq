@@ -24,7 +24,7 @@ test('every yard carries the printed name, the printed address and its page', ()
     assert.ok(y.address && y.address.trim(), `${y.id} has no address`)
     assert.ok(y.district && y.district.startsWith('حى'), `${y.id} has no district`)
     assert.match(String(y.source), /^http:\/\/giza\.gov\.eg\/areas\//, `${y.id} source is not a district page`)
-    assert.equal(y.sourceCheckedAt, '2026-12-06', `${y.id} has no check date`)
+    assert.equal(y.sourceCheckedAt, '2026-12-08', `${y.id} has no check date`)
     // A bare district name locates nothing, so it is not a terminal.
     const strip = (t) => t.replace(/^حى\s*/, '').replace(/\s+/g, ' ').trim()
     assert.notEqual(strip(y.address), strip(y.district), `${y.id} address is just its district`)
