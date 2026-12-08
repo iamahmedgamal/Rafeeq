@@ -18,10 +18,10 @@ const slug = s => String(s.id || '').replace(/[^a-zA-Z0-9-_]/g, '-')
 const css = `body{margin:0;font-family:Alexandria,Tahoma,sans-serif;background:#F4F7F6;color:#123F46;line-height:1.9;overflow-wrap:anywhere}
 main{max-width:760px;margin:0 auto;padding:24px 18px}a{color:#0F766E;font-weight:700}nav a{display:inline-block;padding:6px 0}
 h1{font-size:26px;margin:.2em 0}h2{font-size:18px;margin-top:1.4em}li{margin:.3em 0}
-.card{background:#fff;border:1px solid #dfe8e5;border-radius:18px;padding:16px;margin:12px 0}
+.card{background:#fff;border:1px solid #B9CCC6;border-radius:18px;padding:16px;margin:12px 0}
 .cta{display:inline-block;background:#0F766E;color:#fff;border-radius:14px;padding:10px 22px;text-decoration:none}
 .note{font-size:12px;color:#5b6b6e}nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
-.svc-filter{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #dfe8e5;border-radius:12px;font:inherit;background:Canvas;color:CanvasText;margin:0 0 12px}`
+.svc-filter{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #7C8F8C;border-radius:12px;font:inherit;background:Canvas;color:CanvasText;margin:0 0 12px}`
 
 // The push says what the app adds that the page cannot, in one sentence, then the button. Every page
 // carries it, and it closes the page: after the source line and after the disclaimer, never between the

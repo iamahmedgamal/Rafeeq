@@ -3,7 +3,7 @@ export function InstaPayLogo({ className = 'h-5 w-5' }) {
     <img
       src="/instapay-logo.png"
       alt="InstaPay"
-      className={`${className} rounded-md bg-white object-contain p-0.5`}
+      className={`${className} rf-logo-plate rounded-md object-contain p-0.5`}
     />
   )
 }

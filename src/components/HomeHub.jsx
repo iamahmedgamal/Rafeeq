@@ -241,7 +241,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
     {prayerMigrationError&&<p role="alert" className="rounded-xl border border-red-300 p-3 text-xs text-red-700">تعذر إلغاء تنبيهات الصلاة القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وافتح قسم الصلاة لإعادة المحاولة.</p>}
     <section className="rf-home-intro space-y-3">
       <div className="px-0.5">
-        <div className="flex items-center justify-between gap-2"><p className="text-[12px] font-medium text-slate-500/80 dark:text-slate-400/80">{todayStr}</p>{hijriToday&&<p data-testid="home-hijri-date" className="text-[12px] font-medium text-slate-500/80 dark:text-slate-400/80">{hijriToday}</p>}</div>
+        <div className="flex items-center justify-between gap-2"><p className="text-[12px] font-medium text-slate-600 dark:text-slate-400">{todayStr}</p>{hijriToday&&<p data-testid="home-hijri-date" className="text-[12px] font-medium text-slate-600 dark:text-slate-400">{hijriToday}</p>}</div>
         <h2 className="overflow-hidden whitespace-nowrap text-[clamp(15px,5.2vw,18px)] font-extrabold leading-relaxed text-nile dark:text-white">{welcomeTitle}</h2>
         <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{lang==='en'?'Find a guide, plan a trip or open your daily tools.':'ابحث عن إجراء، خطّط لمشوارك أو افتح أدواتك.'}</p>
       </div>

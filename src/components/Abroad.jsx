@@ -119,7 +119,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h3 className="flex min-w-0 items-center gap-2 font-bold"><Globe size={18} className="shrink-0 text-emerald" />{trEn('السفارات والقنصليات المصرية', lang)} ({EMBASSIES.length})</h3>
-          <button type="button" aria-expanded={showGuide} aria-controls="consular-guide" onClick={() => setShowGuide(v => !v)} className="shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-1.5 text-xs font-bold text-brand dark:text-mint">
+          <button type="button" aria-expanded={showGuide} aria-controls="consular-guide" onClick={() => setShowGuide(v => !v)} className="shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-1.5 text-xs font-bold text-brand-ink dark:text-mint">
             <BookOpen size={14} />{showGuide ? trEn('إخفاء الدليل', lang) : trEn('دليل الخدمات القنصلية', lang)}
           </button>
         </div>
@@ -151,7 +151,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
           {detail.address&&<p data-testid="embassy-override-map-note" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{trEn('زر الخريطة مخفي لأن العنوان اتعدّل، والإحداثيات الأصلية مش دليل على مكان العنوان الجديد.', lang)}</p>}
           {!!cur.services?.length && (
             <div className="flex flex-wrap gap-1 pt-1">
-              {cur.services.map(sv => <span key={sv} className="rounded-full bg-emerald/15 px-2.5 py-0.5 text-xs font-bold text-brand dark:text-mint">{sv}</span>)}
+              {cur.services.map(sv => <span key={sv} className="rounded-full bg-emerald/15 px-2.5 py-0.5 text-xs font-bold text-brand-ink dark:text-mint">{sv}</span>)}
             </div>
           )}
           <div className="flex flex-wrap gap-2 pt-2">

@@ -3,7 +3,10 @@ import { canonicalBrandKey } from '../data/brandAliases'
 
 export default function BrandMark({ brand }) {
   const logo = BRAND_LOGOS[canonicalBrandKey(brand)]
-  return <span style={{ backgroundColor: logo?.background || '#ffffff' }} className="flex h-16 w-28 max-w-full shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-white p-2" aria-label={logo ? undefined : `اسم ${brand}، لا يتوفر شعار مراجع`}>
+  // The plate a brand logo sits on is a surface, not a fixed white: rf-logo-plate keeps it light enough for the
+  // artwork while following the mode (white in light, dimmed in dark, dimmer still in AMOLED). The brand's own
+  // background still wins where the data supplies one.
+  return <span style={logo?.background ? { backgroundColor: logo.background } : undefined} className="rf-logo-plate flex h-16 w-28 max-w-full shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line p-2 dark:border-night-line" aria-label={logo ? undefined : `اسم ${brand}، لا يتوفر شعار مراجع`}>
     {logo ? <img src={logo.src} alt={`شعار ${brand}`} className="max-h-full max-w-full object-contain" loading="lazy" decoding="async" /> : <span className="break-words text-center text-xs font-extrabold text-slate-600" dir="auto">{brand}</span>}
   </span>
 }

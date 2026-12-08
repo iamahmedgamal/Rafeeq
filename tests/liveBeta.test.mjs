@@ -61,6 +61,16 @@ test('updater reads the installed native build and ignores unverified website me
   assert.equal(await checkForAppUpdate(),null)
 })
 
+test('updater rejects malformed published metadata with a visible validation failure, never offering its URL',async t=>{
+ const saved=globalThis.window
+ t.after(()=>{if(saved===undefined)delete globalThis.window;else globalThis.window=saved})
+ globalThis.window={Capacitor:{Plugins:{App:{getInfo:async()=>({version:'2.8.0',build:280})}}}}
+ const mock=t.mock.method(globalThis,'fetch',async()=>Response.json({...record,apkUrl:url+'rafeeq-not-the-pinned.apk'}))
+ await assert.rejects(checkForAppUpdate(),error=>error?.code==='invalid_update_manifest')
+ mock.mock.mockImplementation(async()=>Response.json({...record,apkSha256:'bad'}))
+ await assert.rejects(checkForAppUpdate(),error=>error?.code==='invalid_update_manifest')
+})
+
 test('starter cards validate and an explicitly empty publication stays empty',()=>{
   assert.equal(cardsStudio({schemaVersion:1,templates:STARTER_CARDS}).templates.length,6)
   assert.equal(publicCardsStudio(null).templates.length,6)

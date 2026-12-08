@@ -551,7 +551,7 @@ const EN_UI = {
   'الإجمالي التقديري': 'Estimated total',
   'قيمة الاستهلاك': 'Usage cost',
   'خدمة العملاء (رسوم ثابتة للشريحة)': 'Customer service (fixed fee per tier)',
-  'العداد الكودي بيتحاسب بسعر موحد 2.74 جنيه للكيلووات من غير شرائح، ومفيش رسوم خدمة عملاء منشورة للعداد الكودي فمش محسوبة هنا. ولو معاك شهادة موافقة على توصيل المرافق، شركات التوزيع بتحاسب العداد الكودي بنظام الشرائح لحد ما يتحول لعداد قانوني (بيان الشركة القابضة لكهرباء مصر 6 سبتمبر 2026)، فاسأل شركة التوزيع عن حالتك.': 'A code meter is billed at a flat 2.74 EGP per kWh with no tiers, and no customer-service fee is published for code meters, so none is included here. If you hold a utility connection approval certificate, distributors bill the code meter on tiers until it becomes a legal meter (Egyptian Electricity Holding Company statement, 6 September 2026), so ask your distributor about your case.',
+  'العداد الكودي بيتحاسب بسعر موحد {rate} جنيه للكيلووات من غير شرائح، ومفيش رسوم خدمة عملاء منشورة للعداد الكودي فمش محسوبة هنا. ولو معاك شهادة موافقة على توصيل المرافق، شركات التوزيع بتحاسب العداد الكودي بنظام الشرائح لحد ما يتحول لعداد قانوني (بيان الشركة القابضة لكهرباء مصر 6 سبتمبر 2026)، فاسأل شركة التوزيع عن حالتك.': 'A code meter is billed at a flat {rate} EGP per kWh with no tiers, and no customer-service fee is published for code meters, so none is included here. If you hold a utility connection approval certificate, distributors bill the code meter on tiers until it becomes a legal meter (Egyptian Electricity Holding Company statement, 6 September 2026), so ask your distributor about your case.',
   'الاستهلاك الشهري (م³ — 25 م³ مجرد مثال افتراضي)': 'Monthly usage (m³ — 25 m³ is only an example)',
   'المياه': 'Water',
   'الصرف والرسوم': 'Sewage and fees',
@@ -562,11 +562,11 @@ const EN_UI = {
   'الحسبة': 'The calculation',
   '= استهلاكك بيتقسم على الشريحة المناسبة +': '= your usage is priced on the right tier +',
   'خدمة العملاء': 'customer service',
-  '(رسوم ثابتة بتحددها الشركة حسب الشريحة، زي 11 ج.م في شريحة 4 كهرباء) + الصرف الصحي للمياه.': '(a fixed fee the company sets per tier, e.g. 11 EGP on electricity tier 4) + sewage for water.',
+  '(رسوم ثابتة بتحددها الشركة حسب الشريحة، زي {fee} ج.م في {tier}) + الصرف الصحي للمياه.': '(a fixed fee set by the company for each tier, e.g. {fee} EGP on {tier}) + sewage for water.',
   'أسعار تانية: الأنبوبة والإنترنت وتعريفة المياه': 'Other prices: gas cylinder, internet and the water tariff',
   'تقدير': 'Estimate',
   'المصدر': 'Source',
-  'تقريبي، بآخر جدول رسمي منشور للكهرباء (أبريل 2026). الوزارة أعلنت زيادة متوسطها 12% من فاتورة أغسطس 2026 والأرقام بالشريحة لسه غير مؤكدة. راجع التعريفة الحالية عند شركة المرافق.': 'Approximate, based on the last official published electricity tariff (April 2026). The ministry announced a rise averaging 12% from the August 2026 bill, and the per-tier figures are not confirmed yet. Check the current tariff with your utility.',
+  'تقريبي، بآخر جدول رسمي منشور للكهرباء ({tariffAsOf}). الوزارة أعلنت زيادة متوسطها {rate}% من فاتورة {effectiveMonth}، {detail}. راجع التعريفة الحالية عند شركة المرافق.': 'Approximate, based on the last official published electricity tariff ({tariffAsOf}). The ministry announced a rise averaging {rate}% from the {effectiveMonth} bill, and {detail}. Check the current tariff with your utility.',
   'منزلي عادي': 'Regular household',
   'عداد كودي': 'Code meter',
   'مسبق الدفع (كارت)': 'Prepaid (card)',
@@ -769,9 +769,10 @@ const EN_UI = {
   'اضغط على رقم الآية لتلاوتها مباشرة': 'Tap any Ayah number to recite it directly'
 }
 
-export function trEn(text, lang = 'ar') {
-  if (lang !== 'en' || !text) return text
-  return EN_UI[text] || text
+export function trEn(text, lang = 'ar', values = {}) {
+  if (!text) return text
+  const template = lang === 'en' ? (EN_UI[text] || text) : text
+  return Object.entries(values).reduce((out, [key, value]) => out.replaceAll(`{${key}}`, String(value)), template)
 }
 
 // Automatically prefers server/object *En fields when present, then static map, then fallback

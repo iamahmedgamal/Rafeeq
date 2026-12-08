@@ -7,6 +7,8 @@
   --rs-card: rgba(255, 255, 255, .045);
   --rs-card-2: rgba(255, 255, 255, .07);
   --rs-line: rgba(255, 255, 255, .09);
+  /* boundaries that carry meaning: control outlines need 3:1 against the surface, hairlines do not */
+  --rs-line-strong: rgba(255, 255, 255, .36);
   --rs-text: #e6efee;
   --rs-muted: rgba(244, 241, 232, .64);
   --rs-faint: rgba(244, 241, 232, .72);
@@ -57,7 +59,7 @@
 .rs-nav-side { margin-inline-start: auto; display: flex; align-items: center; gap: 8px; }
 .rs-icon-btn {
   display: inline-grid; place-items: center; height: 44px; width: 44px; border-radius: 13px;
-  color: var(--rs-muted); border: 1px solid var(--rs-line); background: var(--rs-card);
+  color: var(--rs-muted); border: 1px solid var(--rs-line-strong); background: var(--rs-card);
   cursor: pointer; transition: color .15s ease, border-color .15s ease;
 }
 .rs-icon-btn:hover { color: var(--rs-text); border-color: rgba(255, 255, 255, .2); }
@@ -200,7 +202,7 @@
 .rs-tab {
   display: inline-flex; align-items: center; gap: 8px; min-height: 46px;
   border-radius: 999px; padding: 9px 18px; font-size: 14px; font-weight: 800; font-family: inherit;
-  color: var(--rs-muted); background: var(--rs-card); border: 1px solid var(--rs-line);
+  color: var(--rs-muted); background: var(--rs-card); border: 1px solid var(--rs-line-strong);
   cursor: pointer; transition: all .16s ease;
 }
 .rs-tab:hover { color: var(--rs-text); border-color: rgba(255, 255, 255, .22); }
@@ -341,14 +343,14 @@
 .rs-support a {
   display: inline-flex; align-items: center; gap: 7px;
   border-radius: 10px; padding: 8px 14px; font-size: 12.5px; font-weight: 800; text-decoration: none;
-  background: var(--rs-card-2); color: var(--rs-text); border: 1px solid var(--rs-line);
+  background: var(--rs-card-2); color: var(--rs-text); border: 1px solid var(--rs-line-strong);
   transition: border-color .15s ease;
 }
 .rs-support a:hover { border-color: rgba(255, 255, 255, .25); }
 .rs-socials { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
 .rs-socials a {
   display: grid; place-items: center; min-width: 40px; height: 40px; padding-inline: 8px;
-  border-radius: 12px; background: var(--rs-card); border: 1px solid var(--rs-line);
+  border-radius: 12px; background: var(--rs-card); border: 1px solid var(--rs-line-strong);
   color: var(--rs-muted); text-decoration: none; font-size: 12px; font-weight: 800;
   transition: color .15s ease, border-color .15s ease, transform .15s ease;
 }

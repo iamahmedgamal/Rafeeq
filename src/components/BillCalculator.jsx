@@ -27,6 +27,17 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
   const isKodi=meterType==='kodi'
 
   const elecRes=isKodi?calcKodiMeterBill(kwh,kodiRate):calcElectricityBill(kwh,elecSlabs)
+  const exampleElectricity=calcElectricityBill(220,elecSlabs)
+  const tariffRecord=UTILITY_RATES.find(r=>r.id==='electricity')
+  const tariffAsOf=en?tariffRecord?.tariffAsOf?.en:tariffRecord?.tariffAsOf?.ar
+  const increaseNote=tariffRecord?.increaseNote
+  const increaseEffectiveMonth=en?increaseNote?.effectiveMonth?.en:increaseNote?.effectiveMonth?.ar
+  const increaseDetail=en?increaseNote?.detail?.en:increaseNote?.detail?.ar
+  const tariffSummary=trEn('تقريبي، بآخر جدول رسمي منشور للكهرباء ({tariffAsOf}). الوزارة أعلنت زيادة متوسطها {rate}% من فاتورة {effectiveMonth}، {detail}. راجع التعريفة الحالية عند شركة المرافق.',lang,{tariffAsOf,rate:increaseNote?.rate,effectiveMonth:increaseEffectiveMonth,detail:increaseDetail})
+  const kodiNote=en
+    ? `A code meter is billed at a flat ${kodiRate} EGP per kWh with no tiers, and no customer-service fee is published for code meters, so none is included here. If you hold a utility connection approval certificate, distributors bill the code meter on tiers until it becomes a legal meter (Egyptian Electricity Holding Company statement, 6 September 2026), so ask your distributor about your case.`
+    : trEn('العداد الكودي بيتحاسب بسعر موحد {rate} جنيه للكيلووات من غير شرائح، ومفيش رسوم خدمة عملاء منشورة للعداد الكودي فمش محسوبة هنا. ولو معاك شهادة موافقة على توصيل المرافق، شركات التوزيع بتحاسب العداد الكودي بنظام الشرائح لحد ما يتحول لعداد قانوني (بيان الشركة القابضة لكهرباء مصر 6 سبتمبر 2026)، فاسأل شركة التوزيع عن حالتك.',lang,{rate:kodiRate})
+  const exampleTier=slabEn(exampleElectricity.slabLabel,en)
   const waterRes=calcWaterBill(m3,sewage,waterSlabs)
   const gasRes=calcGasBill(gasM3)
 
@@ -37,7 +48,7 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div>
         <h3 className="font-bold text-sm text-nile dark:text-white">{trEn('حاسبة الكهرباء والمياه والغاز', lang)}</h3>
-        <p className="text-xs text-slate-500">{en?'Approximate, based on the August 2026 tariff. Check the current tariff with your provider.':trEn('تقريبي، بآخر جدول رسمي منشور للكهرباء (أبريل 2026). الوزارة أعلنت زيادة متوسطها 12% من فاتورة أغسطس 2026 والأرقام بالشريحة لسه غير مؤكدة. راجع التعريفة الحالية عند شركة المرافق.', lang)}</p>
+        <p className="text-xs text-slate-500">{tariffSummary}</p>
         <details className="mt-1 text-xs text-slate-500"><summary className="cursor-pointer select-none">{en?'About the source':'عن المصدر والمراجعة'}</summary><CatalogEvidence record={tariff} lang={lang}/></details>
       </div>
       <div className="inline-flex rounded-2xl bg-paper p-1 dark:bg-night">
@@ -76,7 +87,7 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
         <div><div className="text-xs text-slate-500">{trEn('خدمة العملاء (رسوم ثابتة للشريحة)', lang)}</div><div className="text-sm font-extrabold">{elecRes.customerFee} {trEn('ج.م', lang)}</div></div>
         <div><div className="text-xs text-slate-500">{trEn('الإجمالي التقديري', lang)}</div><div className="text-base font-extrabold text-brand">{elecRes.total} {trEn('ج.م', lang)}</div></div>
       </div>}
-      {isKodi?<p className="rounded-2xl bg-mint-wash p-3 text-xs text-nile dark:bg-brand/20 dark:text-mint">{trEn(`العداد الكودي بيتحاسب بسعر موحد ${kodiRate} جنيه للكيلووات من غير شرائح, ومفيش رسوم خدمة عملاء منشورة للعداد الكودي فمش محسوبة هنا. ولو معاك شهادة موافقة على توصيل المرافق، شركات التوزيع بتحاسب العداد الكودي بنظام الشرائح لحد ما يتحول لعداد قانوني (بيان الشركة القابضة لكهرباء مصر 6 سبتمبر 2026)، فاسأل شركة التوزيع عن حالتك.`, lang)}</p>:null}
+      {isKodi?<p className="rounded-2xl bg-mint-wash p-3 text-xs text-nile dark:bg-brand/20 dark:text-mint">{kodiNote}</p>:null}
 
       <a href="https://egyptera.org/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-brand hover:underline">
         <ExternalLink size={12}/>{trEn('جهاز تنظيم مرفق الكهرباء وحماية المستهلك', lang)}
@@ -118,7 +129,7 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
         <div className="rounded-2xl border border-softgray bg-paper p-3 text-xs leading-6 text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300 space-y-1">
       <p className="font-extrabold text-nile dark:text-mint">{trEn('إزاي تقرأ العداد وتحسبها؟', lang)}</p>
       <p>1. <strong>{trEn('الاستهلاك الشهري', lang)}</strong> {trEn('= القراءة الحالية في العداد − قراءة الشهر اللي فات (بالكيلووات للكهرباء أو بالمتر المكعب للمياه).', lang)}</p>
-      <p>2. <strong>{trEn('الحسبة', lang)}</strong> {trEn('= استهلاكك بيتقسم على الشريحة المناسبة +', lang)} <strong>{trEn('خدمة العملاء', lang)}</strong> {trEn('(رسوم ثابتة بتحددها الشركة حسب الشريحة، زي 11 ج.م في شريحة 4 كهرباء) + الصرف الصحي للمياه.', lang)}</p>
+      <p>2. <strong>{trEn('الحسبة', lang)}</strong> {trEn('= استهلاكك بيتقسم على الشريحة المناسبة +', lang)} <strong>{trEn('خدمة العملاء', lang)}</strong> {trEn('(رسوم ثابتة بتحددها الشركة حسب الشريحة، زي {fee} ج.م في {tier}) + الصرف الصحي للمياه.', lang, { fee: exampleElectricity.customerFee, tier: exampleTier })}</p>
     </div>
     <details data-testid="utility-rates" className="rounded-2xl border border-softgray bg-paper p-3 text-xs leading-6 text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300">
       <summary className="cursor-pointer select-none font-extrabold text-nile dark:text-mint">{trEn('أسعار تانية: الأنبوبة والإنترنت وتعريفة المياه', lang)}</summary>

@@ -28,6 +28,7 @@ import { uiTextMap } from './utils/uiText'
 import { readCommunityProfile } from './utils/communityProfileRead'
 import { publicCardsStudio } from './utils/cardsStudio'
 import { useDailyCardNotifications } from './components/DailyCardHome'
+import { usePageVisible } from './utils/usePageVisible'
 import { entitlementPolicy } from './utils/entitlements'
 import { liveConfiguration, liveSection, LIVE_SECTION_IDS } from './utils/liveControl'
 import { parseAppDeepLink,deepLinkRouteFromParams } from './utils/appDeepLinks'
@@ -108,6 +109,7 @@ import {withReferral,referralFromInstallReferrer,referralFromSearch,rememberOwnR
 import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,EARNED_BADGE_IDS,EARNED_BADGE_PROGRESS,GENDERS,PRO_NAME_COLORS,getTierForPoints,normalizeUsername,pickDefaultAvatar,referralCodeForUid,suggestUsername,computeEarnedBadges} from './utils/communityProfile'
 import AvatarSvg from './components/AvatarSvg'
 import SectionTutorial,{hasTutorial} from './components/SectionTutorial'
+import { liftForDark, nileHex } from './utils/nameColor'
 import {pushRecentSection} from './utils/recentSections'
 import { normalizePlace, haversineKm } from './utils/placesSchema'
 import { fillInviteCode } from './utils/inviteMessage'
@@ -208,7 +210,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const doc=(t,i,have,s,v)=>{const key=dk(s,v,i),dep=findDep(t,s.id)
     return <div key={key} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 px-3 py-2 dark:border-night-line">
       <button onClick={()=>setDocHave(p=>({...p,[key]:!p[key]}))} className="flex items-center gap-2 text-right">{docHave[key]?<CheckSquare size={18} className="text-emerald"/>:<Square size={18}/>}<span className={docHave[key]?'line-through opacity-60':''}>{t}</span></button>
-      {dep&&!docHave[key]&&<button onClick={()=>goSvc(dep.id)} className="rounded-lg bg-emerald/15 px-2 py-1 text-xs font-bold text-brand dark:text-mint">إزاي أطلعها؟</button>}
+      {dep&&!docHave[key]&&<button onClick={()=>goSvc(dep.id)} className="rounded-lg bg-emerald/15 px-2 py-1 text-xs font-bold text-brand-ink dark:text-mint">إزاي أطلعها؟</button>}
     </div>}
 
   if(view==='trips'){
@@ -232,7 +234,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
             <p data-testid="trip-fee-amount" className="text-xs text-slate-500">الرسوم: {fr&&fr.amount?fr.amount:'غير معلنة'}{fr&&fr.tag?` · ${fr.tag}`:''}</p>
             {fr&&fr.variant&&<p data-testid="trip-fee-category" className="text-xs text-slate-500">الفئة: {fr.variant}{fr.defaultVariant?' (الافتراضية)':''}</p>}
           </>})()}
-          <div className="flex gap-2 pt-1 text-xs"><button onClick={()=>{if(v)setVarPick(p=>({...p,[s.id]:v.id}));goSvc(s.id)}} className="rounded-lg bg-emerald/15 px-3 py-1.5 font-bold text-brand dark:text-mint">افتح</button><button onClick={()=>setTrips(x=>x.filter(y=>y.k!==t.k))} className="rounded-lg bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">شيل</button></div>
+          <div className="flex gap-2 pt-1 text-xs"><button onClick={()=>{if(v)setVarPick(p=>({...p,[s.id]:v.id}));goSvc(s.id)}} className="rounded-lg bg-emerald/15 px-3 py-1.5 font-bold text-brand-ink dark:text-mint">افتح</button><button onClick={()=>setTrips(x=>x.filter(y=>y.k!==t.k))} className="rounded-lg bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">شيل</button></div>
         </div>})}
       {!!rows.length&&<div className={cardCls+' space-y-2 text-xs'}>
         <p className="text-sm font-bold">{rows.some(r=>r.v?.removedVariant)?'إجمالي الرسوم المتوقعة: غير متاح لوجود حالة محذوفة':<>إجمالي الرسوم المتوقعة: {total} ج.م{unknown?` + ${arCount(unknown,UNPUBLISHED_TRIPS_FORMS)}`:''}</>}</p>
@@ -240,7 +242,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
         <button onClick={()=>{haptic(10);const txt='مشاويري من تطبيق رفيق:\n'+rows.map(r=>'• '+r.s.name+(r.v?' ('+r.v.name+')':'')).join('\n')+'\nإجمالي الرسوم التقديرية: '+(rows.some(r=>r.v?.removedVariant)?'غير متاح':total+' ج.م')+'\nالأوراق الناقصة: '+(rows.some(r=>r.v?.removedVariant)?'غير متاحة للحالة المحذوفة':Object.keys(missing).length?Object.keys(missing).join('، '):'كل الأوراق جاهزة')+'\n'+withReferral(SHARE_SITE,ownReferral());if(isNative()){import('@capacitor/share').then(({Share})=>Share.share({title:'مشاويري من رفيق',text:txt})).catch(()=>window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank'))}else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}} className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white"><Share2 size={14}/>مشاركة مشواري واتساب</button>
         <div><p className="mb-1 text-sm font-bold">{rows.some(r=>r.v?.removedVariant)?'الأوراق الناقصة: غير متاحة للحالة المحذوفة':`الأوراق الناقصة (${Object.keys(missing).length})`}</p>
           {Object.keys(missing).length?<ul className="space-y-1.5">{Object.entries(missing).map(([d,ss])=>{const dep=findDep(d,'')
-            return <li key={d} className="flex items-center justify-between gap-2"><span>{d}{` (مطلوبة في ${arCount(ss.length,REQUIRED_TRIPS_FORMS)})`}</span>{dep&&<button onClick={()=>goSvc(dep.id)} className="shrink-0 rounded-lg bg-emerald/15 px-2 py-1 text-xs font-bold text-brand dark:text-mint">إزاي أطلعها؟</button>}</li>})}</ul>:<p className="font-bold text-emerald">{rows.some(r=>r.v?.removedVariant)?'قائمة أوراق الحالة المحذوفة غير متاحة؛ لا يعني ذلك اكتمال الأوراق. راجع المصدر الرسمي.':'كل الأوراق جاهزة معاك.'}</p>}
+            return <li key={d} className="flex items-center justify-between gap-2"><span>{d}{` (مطلوبة في ${arCount(ss.length,REQUIRED_TRIPS_FORMS)})`}</span>{dep&&<button onClick={()=>goSvc(dep.id)} className="shrink-0 rounded-lg bg-emerald/15 px-2 py-1 text-xs font-bold text-brand-ink dark:text-mint">إزاي أطلعها؟</button>}</li>})}</ul>:<p className="font-bold text-emerald">{rows.some(r=>r.v?.removedVariant)?'قائمة أوراق الحالة المحذوفة غير متاحة؛ لا يعني ذلك اكتمال الأوراق. راجع المصدر الرسمي.':'كل الأوراق جاهزة معاك.'}</p>}
         </div></div>}
     </div>}
 
@@ -338,7 +340,7 @@ if(opts.length===1&&known.length){const o=opts[0],rawFee=fs[o.idx]||{},feeSrc=fe
         {!tplHas&&(()=>{const ov=v&&v.online!==undefined?v.online:null,t=ov!==null?ov:(cur.online?pickLang(cur,'online',lang):'');const longT=t&&(String(t).length>140||/قُرئت|مقروءة|غير مؤرخة|نوفمبر 2026|مش اعتماد|لم نثبت/.test(String(t)));return t?<p className="rounded-2xl bg-paper p-3 text-xs font-medium text-nile dark:bg-night dark:text-mint">{longT?'التقديم: في المكتب. الأونلاين غير مؤكد.':t}</p>:null})()}
           {!!ds.length&&<div>
             <div className="mb-2.5 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2"><span className="grid h-7 w-7 place-items-center rounded-xl bg-brand/15 text-brand"><FileText size={15}/></span><h3 className="text-sm font-extrabold text-nile dark:text-white">راجع المستندات</h3></div>
+              <div className="flex items-center gap-2"><span className="grid h-7 w-7 place-items-center rounded-xl bg-brand/15 text-brand-ink"><FileText size={15}/></span><h3 className="text-sm font-extrabold text-nile dark:text-white">راجع المستندات</h3></div>
               <span className="rounded-full bg-paper px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-night rf-num">{doneDocs} من {ds.length}</span>
             </div>
             <div className="divide-y divide-slate-100 rounded-2xl border border-slate-200/70 dark:divide-night-line dark:border-night-line">
@@ -352,7 +354,7 @@ if(opts.length===1&&known.length){const o=opts[0],rawFee=fs[o.idx]||{},feeSrc=fe
                       ?<span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand px-2.5 py-0.5 text-xs font-extrabold text-white"><CheckCircle2 size={11}/>معايا</span>
                       :<span className="h-4 w-4 shrink-0 rounded-full border-2 border-slate-300 dark:border-slate-600"/>}
                   </button>
-                  {dep&&!checked&&<button type="button" onClick={()=>goSvc(dep.id)} className="shrink-0 rounded-lg bg-brand/10 px-2 py-1 text-xs font-bold text-brand">إزاي أطلعها؟</button>}
+                  {dep&&!checked&&<button type="button" onClick={()=>goSvc(dep.id)} className="shrink-0 rounded-lg bg-brand/10 px-2 py-1 text-xs font-bold text-brand-ink">إزاي أطلعها؟</button>}
                 </div>})}
             </div>
           </div>}
@@ -371,7 +373,9 @@ if(opts.length===1&&known.length){const o=opts[0],rawFee=fs[o.idx]||{},feeSrc=fe
             const onl=v&&v.online!==undefined?v.online:(cur.online?pickLang(cur,'online',lang):'')
             const sn=[...lines.filter(isSn),...(onl&&isSn(onl)?[String(onl)]:[]),...ds.filter(d=>/^لم نثبت/.test(String(d)))],keep=lines.filter(l=>!isSn(l))
             const vname=String(v?.name||'')
-            const short=(cur.id==='driving'||cur.id==='driving-renew')?'الرسوم والتفاصيل تختلف من مرور لمرور، اتأكد من وحدتك.':(cur.id==='passport'||cur.id==='passport-renew')?(/فاقد|ضائع|تالف|مسروق/.test(vname)?'ابلّغ عن الفقد في قسم الشرطة وجهّز صور البطاقة، واسأل الجوازات عن الرسم.':'الرسم المنشور 705 جنيه، و1155 لبدل الفاقد أو التالف. العاجل +100 ونفس اليوم +500. راجع الجوازات قبل الدفع.'):''
+            const passportFee=cur.id==='passport'||cur.id==='passport-renew'
+            const passportSummary=passportFee?feesOf(cur,v).filter(f=>f?.label&&f?.price).map(f=>`${f.label}: ${f.price}`).join('، '):''
+            const short=(cur.id==='driving'||cur.id==='driving-renew')?'الرسوم والتفاصيل تختلف من مرور لمرور، اتأكد من وحدتك.':passportFee?(/فاقد|ضائع|تالف|مسروق/.test(vname)?'ابلّغ عن الفقد في قسم الشرطة وجهّز صور البطاقة، واسأل الجوازات عن الرسم.':`الرسوم المنشورة: ${passportSummary}. راجع الجوازات قبل الدفع.`):''
             const g=getServiceGovernance(cur.id)
             return <>
               <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">{String((v&&v.warning)||cur.warning||'').slice(0,80)||'الأوراق والرسوم للحالات الشائعة، واتأكد من المكتب. رفيق مش جهة حكومية.'}</p>
@@ -401,7 +405,7 @@ if(opts.length===1&&known.length){const o=opts[0],rawFee=fs[o.idx]||{},feeSrc=fe
             <Report s={cur}/>
           </div>
           <div className="grid grid-cols-2 gap-2 pt-1">
-            <button type="button" data-testid="service-share-card" onClick={()=>{shareTextCard(buildServiceShareCard(cur),'خلاصة '+cur.name)}} className="inline-flex items-center justify-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-brand">شارك المصلحة على واتساب</button>
+            <button type="button" data-testid="service-share-card" onClick={()=>{shareTextCard(buildServiceShareCard(cur),'خلاصة '+cur.name)}} className="inline-flex items-center justify-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-brand-ink">شارك المصلحة على واتساب</button>
             <button type="button" onClick={async()=>{const blob=await generateServiceSummaryCardPng(cur,v);await shareOrDownloadPngBlob(blob,`rafeeq-service-${cur.id||'guide'}.png`,`خلاصة ${cur.name} — رفيق`)}} className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-white"><Camera size={14} aria-hidden="true"/>بطاقة المصلحة</button>
           </div>
       </div>
@@ -412,7 +416,7 @@ if(opts.length===1&&known.length){const o=opts[0],rawFee=fs[o.idx]||{},feeSrc=fe
       <div className="space-y-2">
         <input className="w-full rounded-2xl border border-slate-200 bg-paper px-3.5 py-2.5 text-sm outline-none focus:border-brand dark:border-night-line dark:bg-night" placeholder="ابحث عن خدمة أو ورقة" value={q} onChange={e=>setQ(e.target.value)}/>
         <div className="flex flex-wrap items-center gap-2">
-          <button onClick={()=>setView('trips')} className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-brand/15 px-2 text-xs font-bold text-brand dark:text-mint"><ShoppingBag size={14}/>{trips.length?`مشاويري (${trips.length})`:'مشاويري'}</button>
+          <button onClick={()=>setView('trips')} className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-brand/15 px-2 text-xs font-bold text-brand-ink dark:text-mint"><ShoppingBag size={14}/>{trips.length?`مشاويري (${trips.length})`:'مشاويري'}</button>
           {onOpenCommunity&&<button onClick={onOpenCommunity} className='inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-paper px-2 text-xs font-bold text-nile dark:bg-night dark:text-mint'>اسأل مجرب</button>}
           <NearestOffice lang={lang} inline/>
         </div>
@@ -455,8 +459,8 @@ function Emergency({lang='ar',extra=[]}){
   const rest=all.filter(r=>!big.includes(r))
   const label=(n,p)=>{const enE=lang==='en'?EN_EMERGENCY[p]:null;return enE?enE.n:n}
   return <div className="space-y-3">
-    {big.length>0&&<div className="grid grid-cols-3 gap-2" data-testid="emergency-big">{big.map(([n,p])=><a key={p} href={'tel:'+p} aria-label={label(n,p)+' '+p} className="rf-press flex min-h-[104px] flex-col items-center justify-center gap-1.5 rounded-3xl bg-white p-3 text-center shadow-sm ring-1 ring-emerald/20 dark:bg-night-2"><span className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand dark:text-mint"><Phone size={20}/></span><span className="text-sm font-bold">{label(n,p)}</span><span className="text-lg font-black text-brand dark:text-mint" dir="ltr">{p}</span></a>)}</div>}
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{rest.map(([n,p,d])=>{const enE=lang==='en'?EN_EMERGENCY[p]:null;return <a key={p} href={'tel:'+p} className="flex items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2"><div><p className="font-bold text-sm">{enE?enE.n:n}</p>{(enE?.d||d)&&<p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{enE?enE.d:d}</p>}</div><span className="flex shrink-0 items-center gap-1 rounded-xl bg-emerald/10 px-3 py-1.5 text-xs font-bold text-brand dark:text-mint" dir="ltr"><Phone size={14}/>{p}</span></a>})}</div>
+    {big.length>0&&<div className="grid grid-cols-3 gap-2" data-testid="emergency-big">{big.map(([n,p])=><a key={p} href={'tel:'+p} aria-label={label(n,p)+' '+p} className="rf-press flex min-h-[104px] flex-col items-center justify-center gap-1.5 rounded-3xl bg-white p-3 text-center shadow-sm ring-1 ring-emerald/20 dark:bg-night-2"><span className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint"><Phone size={20}/></span><span className="text-sm font-bold">{label(n,p)}</span><span className="text-lg font-black text-brand dark:text-mint" dir="ltr">{p}</span></a>)}</div>}
+    <div className="grid grid-cols-3 gap-2">{rest.map(([n,p,d])=>{const enE=lang==='en'?EN_EMERGENCY[p]:null;return <a key={p} href={'tel:'+p} className="rf-press flex min-h-[104px] flex-col items-center justify-center gap-1.5 rounded-3xl bg-white p-3 text-center shadow-sm ring-1 ring-emerald/20 dark:bg-night-2"><div><p className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint">{enE?enE.n:n}</p>{(enE?.d||d)&&<p className="text-sm font-bold">{enE?enE.d:d}</p>}</div><span className="text-lg font-black text-brand dark:text-mint" dir="ltr"><Phone size={14}/>{p}</span></a>})}</div>
   </div>
 }
 
@@ -608,7 +612,10 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       if(typeof result==='string'&&result.startsWith('error:')){setUpdMsg('تعذر التحميل داخل التطبيق: '+result.slice(6));return}
       if(result){setUpdMsg('تم التحميل. أكمل التثبيت من نافذة أندرويد.');return}
       await applyOtaOrStoreUpdate(info)
-    }catch{setUpdMsg('تعذر فحص التحديث. تأكد من الاتصال وحاول مرة أخرى.')}
+    }catch(error){
+      if(error?.code==='invalid_update_manifest')setUpdMsg('بيانات التحديث المنشور مش متطابقة، ما بدأش التنزيل. جرّب لاحقاً أو تواصل مع الدعم.')
+      else setUpdMsg('تعذر فحص التحديث. تأكد من الاتصال وحاول مرة أخرى.')
+    }
     finally{checkingUpdateRef.current=false}
   }
 
@@ -642,7 +649,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
           <div className="relative flex items-center gap-3.5">
             <div className="shrink-0"><AvatarSvg avatarId={shownAvatar} frameId="default" studioAvatar={studioAvatar} isPro={profIsPro} size="md" bareFrame/></div>
             <div className="min-w-0 flex-1">
-              <p className={'truncate text-lg font-extrabold '+(profIsPro&&cColor?'rf-glow-name':'')} title={cName||au.displayName||''} style={{color:'#fff'}}>{cName||au.displayName||'ملفك الشخصي'}</p>
+              <p className={'truncate text-lg font-extrabold '+(profIsPro&&cColor?'rf-glow-name':'')} title={cName||au.displayName||''} style={{color:profIsPro&&cColor?(NAME_ON_DARK[cColor.toUpperCase()]||liftForDark(cColor,nileHex())):'#fff'}}>{cName||au.displayName||'ملفك الشخصي'}</p>
               {cUsername&&<p className="truncate text-[12px] font-semibold text-mint" dir="ltr" title={'@'+cUsername} style={{textAlign:'start'}}>@{cUsername}</p>}
               <p className="truncate text-xs leading-5 text-white/60" dir="ltr" title={au.email} style={{textAlign:'start'}}>{au.email}</p>
             </div>
@@ -768,7 +775,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         <div className="space-y-2">
           {WIDGET_DEFS.map(w=><div key={w.id} className="rounded-2xl border border-line bg-white p-3 dark:border-night-line dark:bg-night">
             <p className="font-extrabold text-nile dark:text-white">{w.title}</p>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{w.desc}</p>
+            <p className="text-sm font-bold">{w.desc}</p>
           </div>)}
         </div>
         <button type="button" onClick={async()=>{const r=await syncAllWidgets();setCMsg(r.ok?'تمت مزامنة بيانات الويدجت بنجاح':'تعذرت المزامنة');closeSheet()}} className="w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">تحديث ومزامنة بيانات الويدجت الآن</button>
@@ -954,24 +961,34 @@ const tAgo=t=>{const s=tsSecs(t);const d=Date.now()/1000-s;return !s?'':d<60?'د
 
 function useMyTickets(){
   const [u,setU]=useState(auth.currentUser),[source,setSource]=useState({uid:null,state:'loading',items:[]}),[revision,setRevision]=useState(0)
+  const pageVisible=usePageVisible(),liveKey=useRef(null)
   useEffect(()=>onAuthStateChanged(auth,setU),[])
   useEffect(()=>{
     const uid=u?.uid
-    if(!uid){setSource({uid:null,state:'signed-out',items:[]});return}
-    setSource({uid,state:'loading',items:[]})
+    if(!uid){liveKey.current=null;setSource({uid:null,state:'signed-out',items:[]});return}
+    // A hidden page keeps the list it last showed and drops the listener; becoming visible re-attaches it, so a ticket
+    // list left open in the background costs no reads. A different account or an explicit retry still starts empty.
+    if(!pageVisible)return
+    const key=uid+'|'+revision
+    if(liveKey.current!==key){liveKey.current=key;setSource({uid,state:'loading',items:[]})}
     return onSnapshot(query(collection(db,'tickets'),where('uid','==',uid)),{includeMetadataChanges:true},snapshot=>{
       setSource({uid,state:snapshot.metadata.fromCache?'cached':'ready',items:snapshot.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>secs(b.updatedAt||b.ts)-secs(a.updatedAt||a.ts))})
     },()=>setSource(previous=>({uid,state:'error',items:previous.uid===uid?previous.items:[]})))
-  },[u?.uid,revision])
+  },[u?.uid,revision,pageVisible])
   const visible=source.uid===u?.uid?source:{uid:u?.uid,state:u?.uid?'loading':'signed-out',items:[]}
   return {...visible,retry:()=>setRevision(value=>value+1)}
 }
 function useInbox(){
   const [u,setU]=useState(auth.currentUser),[m,setM]=useState([])
   const [firstSeenMs]=useState(()=>getOrInitFirstSeenMs())
+  const pageVisible=usePageVisible(),partsRef=useRef({a:[],b:[],c:[]}),inboxUid=useRef(null)
   useEffect(()=>onAuthStateChanged(auth,setU),[])
   useEffect(()=>{
-    const parts={a:[],b:[],c:[]};const sync=()=>{
+    // A hidden page drops its three listeners and keeps the list it last showed; becoming visible re-attaches them.
+    // Nothing else changes: each listener still replaces its own rows, and a different account starts from empty.
+    if(!pageVisible)return
+    if(inboxUid.current!==(u?.uid||'')){inboxUid.current=u?.uid||'';partsRef.current={a:[],b:[],c:[]}}
+    const parts=partsRef.current;const sync=()=>{
       const merged=[...parts.a,...parts.b,...parts.c].sort((x,y)=>toMillis(y.ts)-toMillis(x.ts))
       setM(filterMessagesForUser(merged.filter(msg=>!msg.scheduledForMs||Number(msg.scheduledForMs)<=Date.now()),firstSeenMs))
     }
@@ -980,7 +997,7 @@ function useInbox(){
     if(u?.email)subs.push(sub('b',query(collection(db,'messages'),where('to','==',u.email.toLowerCase()))))
     if(u?.uid)subs.push(sub('c',query(collection(db,'messages'),where('toUids','array-contains',u.uid))))
     return()=>subs.forEach(f=>f())
-  },[u?.uid,u?.email])
+  },[u?.uid,u?.email,pageVisible])
   return m
 }
 
@@ -1384,7 +1401,7 @@ export default function SuperApp({theme,setTheme}){
       autoScheduleStartupReminders().catch(()=>{})
       registerNativePushToken(false).catch(()=>{})
       syncAllWidgets().catch(()=>{})
-      const refreshUpdate=()=>checkForAppUpdate().then(u=>{if(active)setRemoteVersion(u);if(u)notifyAppUpdate(u)})
+      const refreshUpdate=()=>checkForAppUpdate().then(u=>{if(active)setRemoteVersion(u);if(u)notifyAppUpdate(u)}).catch(error=>{if(active&&error?.code==='invalid_update_manifest')console.warn('Published Android update metadata was rejected by validation.')})
       refreshUpdate().catch(()=>{})
       import('@capacitor/local-notifications').then(({LocalNotifications})=>listen(LocalNotifications,'localNotificationActionPerformed',ev=>{
         const n=ev?.notification||{}

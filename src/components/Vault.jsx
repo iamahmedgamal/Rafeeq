@@ -545,7 +545,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
   if(!restoreReady)return <div role="status" className="rounded-3xl bg-white p-5 text-sm dark:bg-night-2">{err||'بنراجع حالة استعادة الخزنة…'}</div>
 
   if(!introDone)return <div className="mx-auto max-w-md rounded-3xl border border-softgray bg-white p-6 shadow-sm dark:border-night-line dark:bg-night-2 space-y-4 text-right">
-    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand/15 text-brand"><Lock size={26}/></div>
+    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand/15 text-brand-ink"><Lock size={26}/></div>
     <div className="text-center"><h2 className="text-lg font-bold text-nile dark:text-white">{en?'Welcome to Local Vault':'أهلاً بيك في الخزنة المحلية'}</h2><p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{en?'A private encrypted space for your documents on this device only':'مكان آمن لحفظ صور مستنداتك المهمة على جهازك فقط'}</p></div>
     <div className="space-y-2 rounded-2xl bg-paper p-4 text-xs leading-6 text-slate-700 dark:bg-night dark:text-slate-300">
       <p>• احفظ صور البطاقة، جواز السفر، الرخص، وشهادات الميلاد مع تنبيه قبل انتهاء الصلاحية.</p>
@@ -557,7 +557,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
   </div>
 
   if(!unlocked)return <div className="mx-auto max-w-sm rounded-3xl bg-white p-6 text-center shadow-sm dark:bg-night-2 space-y-4">
-    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald/10 text-brand"><Lock size={26}/></div>
+    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald/10 text-brand-ink"><Lock size={26}/></div>
     <h2 className="text-lg font-bold">{en?'Vault Locked':'الخزنة مقفولة'}</h2>
     <p className="text-xs text-slate-500">{en?'Your documents are encrypted and stored locally.':'مستنداتك محفوظة ومشفّرة بخصوصية تامة.'}</p>
     <form onSubmit={event=>{event.preventDefault();unlockPin()}} className="space-y-3">
@@ -595,7 +595,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
         :<><button onClick={lock} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Lock size={13}/>{en?'Lock':'قفل الآن'}</button>
         {!bioId&&<button onClick={registerBio} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Fingerprint size={13}/>{en?'Enable Biometrics':'تفعيل البصمة'}</button>}
         <button onClick={removePin} className="inline-flex items-center gap-1 rounded-xl text-red-600 px-2 py-1.5"><Unlock size={13}/>{en?'Remove Lock':'إلغاء القفل'}</button></>}
-        <button type="button" onClick={guarded(async()=>{const raw=await dbGetAll();const meta=readJSON(VAULT_META_KEY,null);const blob=new Blob([JSON.stringify({v:2,exportedAt:new Date().toISOString(),meta,docs:raw})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`rafeeq-vault-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();markVaultBackup(localStorage)/* an export was pressed; this is not proof the file reached storage */})} className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-1.5 font-bold text-brand dark:bg-night dark:text-mint">{hasPin?(en?'Encrypted backup':'نسخة احتياطية مشفّرة'):(en?'Local backup':'نسخة احتياطية محلية')}</button>
+        <button type="button" onClick={guarded(async()=>{const raw=await dbGetAll();const meta=readJSON(VAULT_META_KEY,null);const blob=new Blob([JSON.stringify({v:2,exportedAt:new Date().toISOString(),meta,docs:raw})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`rafeeq-vault-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();markVaultBackup(localStorage)/* an export was pressed; this is not proof the file reached storage */})} className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-1.5 font-bold text-brand-ink dark:bg-night dark:text-mint">{hasPin?(en?'Encrypted backup':'نسخة احتياطية مشفّرة'):(en?'Local backup':'نسخة احتياطية محلية')}</button>
         <label className="cursor-pointer inline-flex items-center gap-1 rounded-xl bg-paper px-3 py-1.5 font-bold text-nile dark:bg-night dark:text-slate-200">{en?'Restore Backup':'استيراد نسخة'}<input aria-label="ملف نسخة الخزنة" disabled={restoreBusy||loading||saving||busy} type="file" accept=".json,application/json" className="hidden" onChange={event=>{setRestoreFile(event.target.files?.[0]||null);setRestorePin('');setErr('');event.target.value=''}}/></label>
         {restoreFile&&<div className="w-full space-y-2 rounded-xl border border-line p-3 text-xs">
           <p className="break-words">النسخة: {restoreFile.name}. الاستيراد لخزنة فارغة فقط. اقفل صفحات رفيق القديمة المفتوحة قبل الاستيراد. الملف هيتراجع بالكامل قبل حفظ أي مستند، ومش بيتبعت لأي سيرفر.</p>
@@ -615,14 +615,14 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     </div>}
 
     {adding&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3 text-xs">
-      <h3 className="font-bold text-sm">{editDoc?(en?'Edit document':'تعديل المستند'):(en?'New Document':'مستند جديد')}</h3>
+      <h3 className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint">{editDoc?(en?'Edit document':'تعديل المستند'):(en?'New Document':'مستند جديد')}</h3>
       <select value={cat} onChange={e=>setCat(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-paper p-2.5 dark:border-night-line dark:bg-night">
         {CATS.map(c=><option key={c} value={c}>{c}</option>)}
       </select>
       <input type="text" value={title} onChange={e=>setTitle(e.target.value)} placeholder={cat==='أوراق أخرى'?'اسم المستند (إجباري)':'اسم أو وصف للمستند (اختياري)'} className="w-full rounded-xl border border-slate-300 bg-paper p-2.5 dark:border-night-line dark:bg-night"/>
       <div><label className="block mb-1 text-slate-500">تاريخ الانتهاء للتذكير (اختياري):</label><DateInput  value={expiry} onChange={e=>setExpiry(e.target.value)} className="w-full rounded-xl border border-slate-300 bg-paper p-2.5 dark:border-night-line dark:bg-night"/></div>
       <div className="space-y-2">
-        <details className="rounded-xl border border-dashed border-brand bg-emerald/10 px-4 py-2.5 text-brand">
+        <details className="rounded-xl border border-dashed border-brand bg-emerald/10 px-4 py-2.5 text-brand-ink">
           <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 font-bold">
             <Plus size={15}/>{imgs.length?`إضافة صورة أخرى (تم اختيار ${imgs.length})`:(en?'Add a photo':'أضف صورة')}
           </summary>
@@ -656,7 +656,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       const list=d.images||[d.front,d.back].filter(Boolean)
       return <div key={d.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <div className="flex items-start justify-between gap-2">
-          <div><p className="font-bold text-sm">{d.title}</p><p className="text-xs text-slate-500">{d.cat} · {list.length} صورة{d.expiry?` · ينتهي ${dmy(d.expiry)}`:''}</p></div>
+          <div><p className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint">{d.title}</p><p className="text-xs text-slate-500">{d.cat} · {list.length} صورة{d.expiry?` · ينتهي ${dmy(d.expiry)}`:''}</p></div>
           <button onClick={async()=>{if(await askConfirm({message:'حذف المستند من الجهاز؟',confirmText:'حذف',danger:true}))deleteDoc(d.id)}} className="text-slate-400 hover:text-red-600"><Trash2 size={16}/></button>
         </div>
         {locked&&<button type="button" onClick={()=>chooseActive(d.id)} className="rounded-lg border border-line px-3 py-2 text-xs">{en?'Keep active on Free':'اختار كمستند نشط'}</button>}

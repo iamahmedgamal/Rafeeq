@@ -8,6 +8,7 @@ import { usernameMentions } from '../utils/usernames'
 import { createPortal } from 'react-dom'
 import { visibleProfileAsset } from '../utils/profileAssets'
 import { filterPostsByRoom } from '../utils/communityRooms.js'
+import { readCachedProfiles, writeCachedProfiles } from '../utils/communityProfileCache.js'
 import { communityFeedErrorText } from '../utils/communityFeedError.js'
 import { publicAppearance } from '../utils/cosmetics'
 import RewardsCenter from './RewardsCenter'
@@ -41,7 +42,7 @@ const REPORT_REASONS = [
 function renderMentionText(text = '', onMentionClick = null) {
   return usernameMentions(text).parts.map((part, i) =>
     part.handle
-      ? <button type="button" key={i} onClick={e => { e.stopPropagation(); onMentionClick?.(part.handle) }} className="mx-0.5 inline-block max-w-full break-all rounded bg-brand/15 px-1 font-bold text-brand hover:underline dark:text-mint" dir="ltr">{part.text}</button>
+      ? <button type="button" key={i} onClick={e => { e.stopPropagation(); onMentionClick?.(part.handle) }} className="mx-0.5 inline-block max-w-full break-all rounded bg-brand/15 px-1 font-bold text-brand-ink hover:underline dark:text-mint" dir="ltr">{part.text}</button>
       : <span key={i}>{part.text}</span>
   )
 }
@@ -508,15 +509,23 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
 
   const hydrateProfiles = async (items = []) => {
     const scope = savedState.current
-    const uids = [...new Set(items.filter(x => x?.uid && !x.isOfficialRafeeq).map(x => x.uid))].filter(uid => !liveProfiles[uid]).slice(0, 20)
+    const wanted = [...new Set(items.filter(x => x?.uid && !x.isOfficialRafeeq).map(x => x.uid))].slice(0, 20)
+    if (!wanted.length) return
+    // Authors already read in the last few hours come from the device copy; only the rest cost a read.
+    const cached = readCachedProfiles(wanted)
+    const fromCache = Object.entries(cached).filter(([uid]) => !liveProfiles[uid])
+    if (fromCache.length && savedState.current === scope) setLiveProfiles(prev => ({ ...prev, ...Object.fromEntries(fromCache) }))
+    const uids = wanted.filter(uid => !liveProfiles[uid] && !cached[uid])
     if (!uids.length) return
-    const entries = await Promise.all(uids.map(async uid => {
+    const entries = []
+    for (let at = 0; at < uids.length; at += 10) {
       try {
-        const s = await getDoc(doc(db, 'communityProfiles', uid))
-        return s.exists() ? [uid, s.data()] : null
-      } catch { return null }
-    }))
+        const snapshot = await getDocs(query(collection(db, 'communityProfiles'), where(documentId(), 'in', uids.slice(at, at + 10))))
+        for (const row of snapshot.docs) entries.push([row.id, row.data()])
+      } catch {}
+    }
     const valid = entries.filter(Boolean)
+    if (valid.length) writeCachedProfiles(Object.fromEntries(valid))
     if (valid.length && savedState.current === scope) setLiveProfiles(prev => ({ ...prev, ...Object.fromEntries(valid) }))
   }
 
@@ -845,7 +854,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             {savedError && <p>{savedError}</p>}
             {(savedMore || savedError) && <button type="button" disabled={savedLoading} className="font-bold text-brand dark:text-mint" onClick={() => loadSaved(false)}>{savedError ? (en ? 'Retry saved posts' : 'إعادة محاولة المحفوظات') : (en ? 'Load more saved posts' : 'تحميل محفوظات أكتر')}</button>}
           </div>}
-          {!(tagFilter === 'saved' ? savedLoading || savedError || savedMore : loading || feedError) && !visiblePosts.length && <div role="status" className="flex flex-col items-center gap-1 rounded-3xl bg-white p-6 text-center dark:bg-night-2"><span className="mb-1 grid h-12 w-12 place-items-center rounded-2xl bg-brand/10 text-brand dark:bg-mint/10 dark:text-mint">{tagFilter==='saved'?<Bookmark size={22} />:<MessageSquare size={22} />}</span><p className="text-sm font-extrabold text-ink dark:text-white">{tagFilter==='saved'?'مفيش محفوظات لسه':'لسه مفيش مشاركات هنا'}</p><p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{tagFilter==='saved'?'احفظ أي مشاركة بعلامة الحفظ وهتلاقيها هنا.':'ابدأ بأول سؤال أو نصيحة، أو جرّب قسم تاني.'}</p>{tagFilter!=='all'&&<button type="button" onClick={()=>setTagFilter('all')} className="mt-2 min-h-11 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">اعرض كل المشاركات</button>}</div>}
+          {!(tagFilter === 'saved' ? savedLoading || savedError || savedMore : loading || feedError) && !visiblePosts.length && <div role="status" className="flex flex-col items-center gap-1 rounded-3xl bg-white p-6 text-center dark:bg-night-2"><span className="mb-1 grid h-12 w-12 place-items-center rounded-2xl bg-brand/10 text-brand-ink dark:bg-mint/10 dark:text-mint">{tagFilter==='saved'?<Bookmark size={22} />:<MessageSquare size={22} />}</span><p className="text-sm font-extrabold text-ink dark:text-white">{tagFilter==='saved'?'مفيش محفوظات لسه':'لسه مفيش مشاركات هنا'}</p><p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{tagFilter==='saved'?'احفظ أي مشاركة بعلامة الحفظ وهتلاقيها هنا.':'ابدأ بأول سؤال أو نصيحة، أو جرّب قسم تاني.'}</p>{tagFilter!=='all'&&<button type="button" onClick={()=>setTagFilter('all')} className="mt-2 min-h-11 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">اعرض كل المشاركات</button>}</div>}
           {visiblePosts.map(rawP => { const p = resolveAuthor(rawP)
             const tr = getTierForPoints(p.authorPoints || 0)
             const tagObj = activeTags.find(t => t.id === (p.tag || 'question')) || POST_TAGS.find(t => t.id === (p.tag || 'question')) || activeTags[0] || POST_TAGS[0]
@@ -934,7 +943,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                   <button onClick={() => toggleComments(p.id)} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-paper px-3.5 font-bold text-nile dark:bg-night dark:text-white">
                     <MessageSquare size={13} />{(p.commentsCount || 0) > 0 ? `${p.commentsCount} تعليق` : 'اكتب أول تعليق'}
                   </button>
-                  {p.acceptedCommentId && <span className="inline-flex items-center gap-1 rounded-full bg-emerald/15 px-2.5 py-1 text-xs font-bold text-brand"><Award size={12} />محلولة ✓</span>}
+                  {p.acceptedCommentId && <span className="inline-flex items-center gap-1 rounded-full bg-emerald/15 px-2.5 py-1 text-xs font-bold text-brand-ink"><Award size={12} />محلولة ✓</span>}
                 </div>
 
                 {openPostId === p.id && (

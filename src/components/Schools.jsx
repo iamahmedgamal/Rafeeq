@@ -242,7 +242,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
           </div>
 
           <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2 space-y-3">
-            <h4 className="font-bold text-sm">{curFlow.label}</h4>
+            <h4 className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint">{curFlow.label}</h4>
             {curFlow.contentSource&&<SchoolTextEvidence row={curFlow} lang={lang}/>}
             <p className="rounded-xl bg-emerald/10 p-2.5 text-xs leading-6">{curFlow.age}</p>
             <div>
@@ -265,7 +265,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
                       </button>}
                       {d.contentSource&&<p className="w-full text-xs leading-6">{trEn('تعديل هذا البند فقط، مش تأكيد اكتمال الملف أو فتح التقديم.', lang)} <a className="underline" href={d.contentSource.url} target="_blank" rel="noreferrer">{trEn('مصدر بند المدرسة', lang)}</a> · <bdi>{d.contentSource.date}</bdi></p>}
                       {!done && d.classification!=='guidance' && d.serviceId && onOpenService && (
-                        <button onClick={() => onOpenService(d.serviceId)} className="rounded-lg bg-emerald/15 px-2.5 py-1 text-xs font-bold text-brand underline dark:text-mint">
+                        <button onClick={() => onOpenService(d.serviceId)} className="rounded-lg bg-emerald/15 px-2.5 py-1 text-xs font-bold text-brand-ink underline dark:text-mint">
                           {trEn('أستخرجها منين؟', lang)}
                         </button>
                       )}
@@ -379,7 +379,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
                   <h4 dir="auto" className="break-words text-base font-bold leading-snug text-nile dark:text-white">{schoolDisplayName(s.name)}</h4>
                   {s.type && <span className="mt-0.5 inline-block text-xs font-semibold text-brand">{s.type}</span>}
                 </div>
-                <span className="shrink-0 rounded-xl bg-emerald/15 px-2.5 py-1 text-xs font-bold text-brand dark:text-mint">{s.area}</span>
+                <span className="shrink-0 rounded-xl bg-emerald/15 px-2.5 py-1 text-xs font-bold text-brand-ink dark:text-mint">{s.area}</span>
               </div>
               {s.schoolEdit?.verification!=='unconfirmed'&&!Object.keys(schoolFieldEvidence(s)).length && <CatalogEvidence record={s} lang={lang}/>}
               {s.schoolEdit?.verification==='unconfirmed'&&<p data-testid="school-manual-entry" className="text-xs leading-5 text-amber-700 dark:text-amber-300">{trEn('اتعدّلت يدويًا ولسه ما اتأكدتش ·', lang)} <bdi dir="ltr" className="whitespace-nowrap">{dmy(s.schoolEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(s.schoolEdit.sourceUrl||'')?s.schoolEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">{trEn('مصدر الإدخال', lang)}</a></p>}
@@ -399,8 +399,8 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
                   : <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([s.name, s.area].filter(Boolean).join(' '))}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand/80 px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />{trEn('دوّر عليها في الخريطة', lang)}</a>)}
                 {telHref(s.phone) && <a href={telHref(s.phone)} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700" dir="ltr"><Phone size={14} />{s.phone}{!s.sourceUrl && !s.source && !schoolFieldEvidence(s).phone && <span className="text-xs font-semibold text-amber-700 dark:text-amber-300">{trEn('(غير مؤكد)', lang)}</span>}</a>}
                 {/^https?:\/\//i.test(s.url || s.sourceUrl || '') && <a href={s.url || s.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700"><ExternalLink size={14} />{trEn('المصدر / الموقع', lang)}</a>}
-                <button onClick={() => { const t = s.type || ""; setFlowId(/نيل|يابان|stem/i.test(t) ? "nile_ejs_stem" : /حكوم|تجريب/i.test(t) ? "gov_first" : "priv_first"); setSub("wizard"); }} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-brand dark:text-mint">{trEn('شروط التقديم والأوراق', lang)}</button>
-                <button type="button" disabled={cardBusy} onClick={() => previewSchool(s, i)} className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-brand/10 px-3 py-2 text-xs font-bold text-brand disabled:opacity-60 dark:text-mint"><Image size={15} aria-hidden="true"/>{lang==='en'?'Preview school card':trEn('معاينة بطاقة المدرسة', lang)}</button>
+                <button onClick={() => { const t = s.type || ""; setFlowId(/نيل|يابان|stem/i.test(t) ? "nile_ejs_stem" : /حكوم|تجريب/i.test(t) ? "gov_first" : "priv_first"); setSub("wizard"); }} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-brand-ink dark:text-mint">{trEn('شروط التقديم والأوراق', lang)}</button>
+                <button type="button" disabled={cardBusy} onClick={() => previewSchool(s, i)} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-brand-ink dark:text-mint"><Image size={15} aria-hidden="true"/>{lang==='en'?'Preview school card':trEn('معاينة بطاقة المدرسة', lang)}</button>
               </div>
             </div>
           ))}

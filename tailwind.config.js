@@ -13,6 +13,7 @@ export default {
       },
       colors: {
         brand: v('brand'),          // actions, links, active states
+        'brand-ink': v('brand-ink'),// brand as text on a brand tint, a shade darker so it clears AA
         nile: v('nile'),            // headings, primary dark surfaces
         paper: v('paper'),          // app background
         line: v('line'),            // hairline borders and dividers

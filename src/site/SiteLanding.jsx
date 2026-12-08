@@ -11,6 +11,21 @@ import { auth, db } from '../firebase'
 import { downloadOnce, eventMeta } from '../utils/eventMeta.js'
 import { APK_URL, INSTAPAY, PAYPAL } from '../config'
 import { isValidHttpsUrl } from '../utils/dataValidation'
+// One hour of landing settings on the device: the two documents behind the pricing block and the download card
+// change by hand, rarely, and a visitor does not need them to the second.
+const SITE_DOC_TTL_MS = 3600e3
+const SITE_PRICING_KEY = 'rfq_site_pricing_v1'
+const SITE_CFG_KEY = 'rfq_site_app_v1'
+function readCachedSiteDoc(key, now = Date.now()) {
+  try {
+    const raw = localStorage.getItem(key); if (!raw) return null
+    const parsed = JSON.parse(raw)
+    if (!parsed || typeof parsed.at !== 'number' || parsed.at > now + 60000 || now - parsed.at > SITE_DOC_TTL_MS) { localStorage.removeItem(key); return null }
+    return parsed.value && typeof parsed.value === 'object' ? parsed.value : null
+  } catch { return null }
+}
+function writeCachedSiteDoc(key, value) { try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), value })) } catch {} }
+
 import { resolveLandingSettings } from './settings'
 import { landingCopyDefault, landingCopyLines } from './landingCopy'
 import { PLAN_PRICES } from '../utils/planPricing.js'
@@ -157,8 +172,14 @@ export default function SiteLanding() {
     fetch('/api/account?action=android_release',{signal:controller.signal}).then(response=>response.ok?response.json():null).then(data=>{
       if(data?.packageName==='eg.rafeeq.app'&&/^\d+\.\d+\.\d+$/.test(data.version)&&Number.isSafeInteger(data.build)&&data.build>0&&isValidHttpsUrl(data.apkUrl))setAndroidRelease(data)
     }).catch(()=>{})
-    getDoc(doc(db, 'settings', 'pricing')).then(snapshot => { if (snapshot.exists()) setPricing(snapshot.data()) }).catch(() => {})
-    try { getDoc(doc(db, 'settings', 'app')).then(d => { if (d.exists()) { const x = d.data(); setCfg(c => ({ ...c, ...x, apkUrl: x.apkUrl || APK_URL })) } }).catch(() => {}) } catch {}
+    // The landing page is the public front door and it is opened far more often than these two settings change,
+    // so a visitor within the hour is answered from the device copy instead of two reads from the free tier.
+    const cachedPricing = readCachedSiteDoc(SITE_PRICING_KEY)
+    if (cachedPricing) setPricing(cachedPricing)
+    const cachedCfg = readCachedSiteDoc(SITE_CFG_KEY)
+    if (cachedCfg) setCfg(c => ({ ...c, ...cachedCfg, apkUrl: cachedCfg.apkUrl || APK_URL }))
+    if (!cachedPricing) getDoc(doc(db, 'settings', 'pricing')).then(snapshot => { if (snapshot.exists()) { setPricing(snapshot.data()); writeCachedSiteDoc(SITE_PRICING_KEY, snapshot.data()) } }).catch(() => {})
+    if (!cachedCfg) try { getDoc(doc(db, 'settings', 'app')).then(d => { if (d.exists()) { const x = d.data(); setCfg(c => ({ ...c, ...x, apkUrl: x.apkUrl || APK_URL })); writeCachedSiteDoc(SITE_CFG_KEY, x) } }).catch(() => {}) } catch {}
     return()=>controller.abort()
   }, [])
   useEffect(() => {

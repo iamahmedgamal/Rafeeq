@@ -30,11 +30,18 @@ export async function checkForAppUpdate(manifestUrl = `${SITE_ORIGIN}/api/accoun
     if (!res.ok) return null
     const data = await res.json()
     const expected='https://github.com/iamahmedgamal/Rafeeq-eg/releases/download/v'+data?.version+'/rafeeq.apk'
-    if (data?.packageName==='eg.rafeeq.app' && /^\d+\.\d+\.\d+$/.test(data.version) &&
-      Number.isInteger(data.build) && /^[a-f0-9]{64}$/.test(data.apkSha256) &&
+    if (data?.packageName==='eg.rafeeq.app' && typeof data.version==='string' && /^\d+\.\d+\.\d+$/.test(data.version) &&
+      Number.isInteger(data.build) && data.build>0 && /^[a-f0-9]{64}$/.test(data.apkSha256) &&
       data.apkUrl===expected && isNewerBuild(data.build, installed.build)) return data
+    if (data?.packageName==='eg.rafeeq.app' && Number.isInteger(data?.build) && data.build>installed.build &&
+      (data.apkUrl!==expected || !/^[a-f0-9]{64}$/.test(data.apkSha256 || ''))) {
+      const error = Object.assign(new Error('Published update metadata did not match its versioned APK URL or SHA-256.'), { code: 'invalid_update_manifest' })
+      console.warn('Android update manifest rejected:', error.message)
+      throw error
+    }
     return null
-  } catch {
+  } catch (error) {
+    if (error?.code === 'invalid_update_manifest') throw error
     return null
   } finally {
     clearTimeout(timer)

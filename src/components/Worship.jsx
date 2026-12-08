@@ -945,7 +945,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const fardNames = [['Fajr', 'الفجر'], ['Dhuhr', 'الظهر'], ['Asr', 'العصر'], ['Maghrib', 'المغرب'], ['Isha', 'العشاء']]
   const isBookmarked = bookmarks.includes(page)
   // A resume line exists only when the person actually read something. A fresh install used to be told
-  // it would resume «الفاتحة · صفحة ١» it never opened.
+  // it would resume «الفاتحة · صفحة 1» it never opened.
   const readResume = readWirdResume()
   const curSurahNum = topSurah || (pageMeta?.page === page ? pageMeta?.surahNum : 0) || surahForPage(page)
   const curSurahName = (SURAHS.find(x => x[0] === curSurahNum) || [])[1] || pageMeta?.surahName || 'المصحف الشريف'
@@ -1011,7 +1011,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             tafsirData.map((item, idx) => (
               <div key={`${item.sura}_${item.n}_${idx}`} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1.5 dark:border-night-line dark:bg-night">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-xs font-extrabold text-brand dark:text-mint">{item.surahName} · آية {item.n}</span>
+                  <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-xs font-extrabold text-brand-ink dark:text-mint">{item.surahName} · آية {item.n}</span>
                   <button
                     type="button"
                     onClick={() => playSpecificAyah({ sura: item.sura, n: item.n, surah: item.surahName }, idx, 'ayah')}
@@ -1284,7 +1284,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 <p className="mt-0.5 text-xs text-slate-400">{cachedCount > 0 ? `${cachedCount} صفحة محفوظة أوفلاين` : 'حمّل جزءاً للقراءة بدون إنترنت'}</p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <button onClick={() => { setPage(lastPage); setTafsirOpen(true) }} className="inline-flex items-center gap-1.5 rounded-2xl border border-brand/30 bg-brand/10 px-3 py-2 text-xs font-extrabold text-brand dark:text-mint"><BookOpen size={14} aria-hidden="true"/> التفسير الميسر</button>
+                <button onClick={() => { setPage(lastPage); setTafsirOpen(true) }} className="inline-flex items-center gap-1.5 rounded-2xl border border-brand/30 bg-brand/10 px-3 py-2 text-xs font-extrabold text-brand-ink dark:text-mint"><BookOpen size={14} aria-hidden="true"/> التفسير الميسر</button>
                 <button onClick={() => setShowTools(v => !v)} className="rounded-2xl border border-softgray bg-cream px-3 py-2 text-xs font-bold text-ink dark:border-night-line dark:bg-night dark:text-softgray">{showTools ? 'إخفاء الإعدادات' : 'إعدادات والتحميل'}</button>
                 {cachedCount === 0 && !dlState.busy
                   ? <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl border border-brand/40 bg-white px-5 py-2.5 text-sm font-extrabold text-brand shadow-sm dark:border-mint/30 dark:bg-night dark:text-mint">{readResume ? 'كمّل من هنا' : 'افتح المصحف'}</button>
@@ -1537,7 +1537,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="font-bold text-sm">متابعة صلوات اليوم</h3>
+              <h3 className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint">متابعة صلوات اليوم</h3>
               <span role="status" aria-live="polite" className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">
                 {fardNames.filter(([k]) => !!todayPrayers[k]).length} / 5 فروض
               </span>

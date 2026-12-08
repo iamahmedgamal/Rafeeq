@@ -5,6 +5,7 @@ import { addDoc, arrayRemove, collection, doc, getDocs, limit, onSnapshot, order
 import { Users, UserPlus, ShieldAlert, Pill, Trash2, Copy, Check, Crown } from 'lucide-react'
 import { db, ensureAuth } from '../firebase'
 import { canManageFamily, checkDuplicateAdministration, FAMILY_ROLES } from '../utils/familySafety'
+import { usePageVisible } from '../utils/usePageVisible'
 
 function genInviteCode() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
@@ -66,10 +67,24 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
     }).catch(() => {})
   }, [])
 
+  const pageVisible = usePageVisible()
+  const liveKeyRef = useRef(null)
   useEffect(() => {
     let alive = true
-    setFamily(null); setFamilyCurrent(false); setMedLogs([]); setLogsState('loading'); setDupWarning(null)
-    if (!familyId) return
+    if (!familyId) {
+      liveKeyRef.current = null
+      setFamily(null); setFamilyCurrent(false); setMedLogs([]); setLogsState('loading'); setDupWarning(null)
+      return
+    }
+    // A hidden page drops both listeners and keeps the family and the log rows it last showed; becoming visible
+    // re-attaches them, so a family screen left open in the background costs no reads. Rows already on screen stay
+    // until the first snapshot of the new listener arrives, and a different family or an explicit retry starts empty.
+    if (!pageVisible) return
+    const liveKey = familyId + '|' + logsRetry
+    if (liveKeyRef.current !== liveKey) {
+      liveKeyRef.current = liveKey
+      setFamily(null); setFamilyCurrent(false); setMedLogs([]); setLogsState('loading'); setDupWarning(null)
+    }
     const u1 = onSnapshot(doc(db, 'families', familyId), { includeMetadataChanges: true }, snap => {
       if (!alive) return
       setSyncErr(!snap.exists()); setFamilyCurrent(snap.exists() && !snap.metadata?.fromCache && !snap.metadata?.hasPendingWrites)
@@ -89,7 +104,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
       setLogsState(current ? 'ready' : 'cached')
     }, () => { if (alive) { setLogsState('error'); setDupWarning(null) } })
     return () => { alive = false; u1(); u2() }
-  }, [familyId, logsRetry])
+  }, [familyId, logsRetry, pageVisible])
 
   const myMemberRole = family?.members?.[myUid]?.role || null
   const isAdmin = canManageFamily(myMemberRole)
@@ -269,7 +284,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
         </h3>
         <div className="flex items-center gap-1.5">
           {isPro && <span className="inline-flex items-center gap-1 rounded-full bg-brass/20 px-2.5 py-0.5 text-xs font-bold text-nile dark:text-brass"><Crown size={11} /> مشاركة العائلة</span>}
-          {family && <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-xs font-bold text-brand dark:text-mint">{FAMILY_ROLES[myMemberRole]?.label || 'عضو'}</span>}
+          {family && <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-xs font-bold text-brand-ink dark:text-mint">{FAMILY_ROLES[myMemberRole]?.label || 'عضو'}</span>}
         </div>
       </summary>
 
@@ -280,7 +295,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
 
       {!hasFamilyPro&&family&&<p role="status" className="rounded-xl bg-paper p-3 text-xs dark:bg-night">الأسرة المشتركة محفوظة للقراءة. تسجيل الجرعات المشتركة والدعوات يحتاجوا اشتراك صاحب الأسرة.</p>}
       {syncErr && <p role="status" className="rounded-xl bg-amber-50 p-3 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-100">تعذرت مزامنة الأسرة. تحقق من الاتصال والحساب المستخدم؛ بياناتك المحفوظة لم تُحذف.</p>}
-      {localMsg && <p role="status" className="rounded-xl bg-brand/10 px-3 py-1.5 text-xs font-bold text-brand dark:text-mint">{localMsg}</p>}
+      {localMsg && <p role="status" className="rounded-xl bg-brand/10 px-3 py-1.5 text-xs font-bold text-brand-ink dark:text-mint">{localMsg}</p>}
       {!family ? (
         <div className="space-y-3 text-xs">
           <div className="flex flex-wrap gap-2">

@@ -115,7 +115,7 @@ export default function TransportPrices({kind}){
         {mode==='bus'&&r.origin&&(r.originAr||r.destinationAr)&&<p data-testid="superjet-station-en" dir="ltr" className="text-right text-xs text-slate-400 dark:text-slate-500">{r.origin} ← {r.destination}</p>}
         <p data-testid="route-start-price" className="font-bold text-amber-800 dark:text-amber-200">{routePriceLabel(r)}</p>
       </div>)}
-      {shown.length>limit&&<button type="button" onClick={()=>setLimit(l=>l+PAGE)} className="min-h-11 w-full rounded-xl bg-brand/10 font-bold text-brand">اعرض أكتر ({shown.length-limit})</button>}
+      {shown.length>limit&&<button type="button" onClick={()=>setLimit(l=>l+PAGE)} className="min-h-11 w-full rounded-xl bg-brand/10 font-bold text-brand-ink">اعرض أكتر ({shown.length-limit})</button>}
     </div>}
     <IndependenceBanner compact className="mt-3"/>
   </details>
