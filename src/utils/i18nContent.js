@@ -343,6 +343,7 @@ const EN_UI = {
   'مدارس': 'schools',
   'مدرسة': 'school',
   'المصادر': 'Sources',
+  'خطوط الناس': "People's lines",
   'تاريخ الاطلاع:': 'Date checked:',
   // Visa guide 2
   'مصدر تعديل': 'Edit source',
