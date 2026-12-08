@@ -1,3 +1,5 @@
+import SOURCE_MAP from '../data/serviceSourceMap.js'
+
 // What a service page shows before the reader picks a request case: the documents and steps we
 // already hold, the authority's own conditions text, and - where the authority publishes no step
 // list - the honest sentence instead of an empty section. The website prints the same sentence.
@@ -51,6 +53,17 @@ export function docsNotice(service, variant) {
   if (kind === 'gap') return NO_DOCS_GAP_SENTENCE
   if (kind === 'reference') return String((service && service.noDocsLine) || NO_DOCS_REFERENCE_SENTENCE)
   return DOCS_SENTENCE
+}
+
+// Where the list came from and when it was read. A document list is what a person acts on, so the page and
+// the read date sit under the list once, not on every line and not written into any sentence.
+export function docsReadNote(id) {
+  const entry = (SOURCE_MAP.services || {})[id]
+  const page = entry && entry.page
+  if (!entry || !page || !Array.isArray(entry.kept) || !entry.kept.length) return null
+  const readDate = String(page.readDate || '')
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(readDate)) return null
+  return { title: String(page.title || '').trim(), url: String(page.url || '').trim(), readDate }
 }
 
 // The portal's description-and-conditions block, shown as the authority wrote it. Short notes

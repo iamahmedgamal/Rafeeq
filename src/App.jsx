@@ -74,7 +74,7 @@ import {auth,db,enablePush,ensureAuth,log,onForegroundPush,registerNativePushTok
 import {BUILTIN,EMERGENCY} from './data/services'
 import {serviceSortKey} from './data/serviceOrder'
 import {VARIANTS as BUILTIN_VARIANTS,VARIANTS_NOTE} from './data/variants'
-import {visibleNote,stepsFor,stepsNotice,docsNotice} from './utils/servicePapers'
+import {visibleNote,stepsFor,stepsNotice,docsNotice,docsReadNote} from './utils/servicePapers'
 import {normalizeAppContent,mergeVariantOverrides,mergeEmergencyOverrides} from './utils/appContent'
 import {maskedVariantFields,VARIANT_FIELD_LABELS} from './utils/variantMask'
 import {DEV_NAME,INSTAPAY,PAYPAL,APK_URL,VAPID_KEY} from './config'
@@ -370,6 +370,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
                   </button>
                 </li>)}
               </ul>
+              {(()=>{const n=docsReadNote(cur.id);return n&&<p data-testid="service-docs-read" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{(lang==='en'?'Read from ':'المصدر: ')}{n.title}{lang==='en'?' on ':' · اتقرأ في '}<bdi dir="ltr">{n.readDate}</bdi></p>})()}
               {extra.length>0&&<details data-testid="service-docs-conditional" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">ورقة زيادة لو حالتك كذا ({extra.length})</summary><ul className="mt-2 divide-y divide-slate-100 dark:divide-night-line">{extra.map(r=><li key={r.key} className="flex items-start gap-2 py-1">
                   <button type="button" aria-pressed={r.checked} onClick={()=>{haptic(6);setDocHave(p=>({...p,[r.key]:!p[r.key]}))}} className="flex min-w-0 flex-1 items-start gap-2 text-right">
                     {r.checked

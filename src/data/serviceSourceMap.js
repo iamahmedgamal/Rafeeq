@@ -4527,13 +4527,12 @@ export default {
    "page": {
     "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86",
     "title": "مصر الرقمية - استمارة-تحديث-بيانات-المواطن",
-    "readDate": "2026-12-08"
+    "readDate": "2026-12-09"
    },
    "kept": [
     {
      "n": 1,
-     "text": "بطاقة الرقم القومي للاب",
-     "basis": "docs-section",
+     "text": "بطاقة الرقم القومي للأب",
      "sources": [
       {
        "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86",
@@ -4543,8 +4542,7 @@ export default {
     },
     {
      "n": 2,
-     "text": "بطاقة الرقم القومي للام",
-     "basis": "docs-section",
+     "text": "بطاقة الرقم القومي للأم",
      "sources": [
       {
        "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86",
@@ -4555,7 +4553,6 @@ export default {
     {
      "n": 3,
      "text": "إيصال الكهرباء للوحدة السكنية",
-     "basis": "docs-section",
      "sources": [
       {
        "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86",
@@ -4566,7 +4563,6 @@ export default {
     {
      "n": 4,
      "text": "وثيقة الزواج",
-     "basis": "docs-section",
      "sources": [
       {
        "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86",
@@ -4577,7 +4573,6 @@ export default {
     {
      "n": 5,
      "text": "بطاقة الرقم القومي للأبناء أو شهادة الميلاد",
-     "basis": "docs-section",
      "sources": [
       {
        "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86",
@@ -4588,7 +4583,6 @@ export default {
     {
      "n": 6,
      "text": "مؤهلات الأبناء",
-     "basis": "docs-section",
      "sources": [
       {
        "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86",
@@ -4599,7 +4593,6 @@ export default {
     {
      "n": 7,
      "text": "بطاقة الرقم القومي للمقيمين بخلاف الأبناء والزوجات",
-     "basis": "docs-section",
      "sources": [
       {
        "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86",
@@ -4610,7 +4603,6 @@ export default {
     {
      "n": 8,
      "text": "مؤهلات المقيمين",
-     "basis": "docs-section",
      "sources": [
       {
        "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86",
@@ -4620,8 +4612,7 @@ export default {
     },
     {
      "n": 9,
-     "text": "رقم بطاقة كارت الخدمات المتكاملة في حالة إضافة فردٍ ذي إعاقة",
-     "basis": "docs-section",
+     "text": "رقم بطاقة كارت الخدمات المتكاملة في حالة إضافة فرد ذي إعاقة",
      "sources": [
       {
        "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86",
@@ -4631,19 +4622,7 @@ export default {
     },
     {
      "n": 10,
-     "text": "المؤهل الدراسي لرب الاسرة",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86",
-       "title": "مصر الرقمية - استمارة-تحديث-بيانات-المواطن"
-      }
-     ]
-    },
-    {
-     "n": 11,
-     "text": "بيانات المركبات الخاصة (رقم الشاسيه – رقم الماتور)",
-     "basis": "docs-section",
+     "text": "المؤهل الدراسي لرب الأسرة",
      "sources": [
       {
        "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86",
@@ -4659,13 +4638,12 @@ export default {
    "page": {
     "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
     "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل",
-    "readDate": "2026-12-08"
+    "readDate": "2026-12-09"
    },
    "kept": [
     {
      "n": 1,
-     "text": "لإثبات العلاقة الإيجارية بين المالك والمستأجر.",
-     "basis": "docs-section",
+     "text": "عقد الإيجار القديم مثبت التاريخ أو موثق وفقا لأحكام القانون",
      "sources": [
       {
        "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
@@ -4675,8 +4653,7 @@ export default {
     },
     {
      "n": 2,
-     "text": "2. متابعة حالة الطلب في كافة مراحله إلكترونيًا حتى صدور قرار القبول أو الرفض.",
-     "basis": "docs-section",
+     "text": "إعلان الوراثة لمن امتد إليه العقد",
      "sources": [
       {
        "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
@@ -4686,8 +4663,7 @@ export default {
     },
     {
      "n": 3,
-     "text": "3. تقديم التظلم إلكترونيًا في حالة رفض الطلب خلال المدة المحددة قانونًا.",
-     "basis": "docs-section",
+     "text": "بطاقة الرقم القومي للمستأجر الأصلي",
      "sources": [
       {
        "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
@@ -4697,8 +4673,7 @@ export default {
     },
     {
      "n": 4,
-     "text": "تُدار هذه الخدمة لضمان الشفافية والمساواة بين جميع المتقدمين، وتُعدّ خطوة أساسية لتمكين المستأجرين من الانتقال إلى وحدات بديلة بطريقة منظمة قبل انتهاء المدة الانتقالية المقررة بالقانون. وحرصًا على التيسير،",
-     "basis": "docs-section",
+     "text": "بطاقات الرقم القومي للمتقدم وزوجه وأبنائه والمقيمين",
      "sources": [
       {
        "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
@@ -4708,547 +4683,7 @@ export default {
     },
     {
      "n": 5,
-     "text": "يمكن أيضًا تقديم الطلب عن طريق برنامج الوكيل بمكاتب البريد في مختلف المحافظات، خاصة للفئات التي قد تواجه صعوبة في استخدام الخدمات الإلكترونية مثل كبار السن أو ذوي الإعاقة.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 6,
-     "text": "شروط و أحكام الخدمة",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 7,
-     "text": "يجب أن يكون مقدم الطلب مستأجراً أصلياً لوحدة سكنية أو غير سكنية، أو من امتد إليه عقد الإيجار وفقاً لأحكام القانونين رقمى 49 لسنة 1977 و136 لسنة 1981.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 8,
-     "text": "يشترط أن يكون مقدم الطلب مقيمًا فعليًا بالوحدة المؤجرة وألا تكون مغلقة لمدة تزيد على سنة قبل التقديم.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 9,
-     "text": "ألا يكون مقدم الطلب أو زوجه مالكًا لوحدة سكنية أو غير سكنية تصلح للاستخدام في ذات الغرض داخل جمهورية مصر العربية وقت تقديم الطلب.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 10,
-     "text": "يجب أن تكون الوحدة المطلوب تخصيصها في نفس المحافظة التي تقع بها الوحدة الأصلية المطلوب إخلاؤها، وبنفس الغرض (سكني / غير سكني).",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 11,
-     "text": "استحقاق الوحدة البديلة بوحدة واحدة فقط حتى وإن تعدد من تعاقد أو امتد إليهم عقد الإيجار.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 12,
-     "text": "يخضع فحص الطلبات لمراجعة دقيقة من الصندوق، ويحق له رفض الطلب في أي مرحلة في حالة تقديم بيانات غير صحيحة.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 13,
-     "text": "يطبق في المراحل اللاحقة",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 14,
-     "text": "أولاً: معايير المفاضلة بين المتقدمين",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 15,
-     "text": "قائمة للمستأجرين الأصليين،",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 16,
-     "text": "وقائمة لمن امتدت إليهم عقود الإيجار.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 17,
-     "text": "الفئة الأولى بالرعاية.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 18,
-     "text": "فئة محدودي الدخل.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 19,
-     "text": "فئة متوسطي الدخل.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 20,
-     "text": "فئة فوق متوسطي الدخل.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 21,
-     "text": "متزوج ويعول.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 22,
-     "text": "أرمل أو مطلق ويعول.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 23,
-     "text": "متزوج ولا يعول.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 24,
-     "text": "أعزب (يشمل المطلق أو الأرمل غير العائل).",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 25,
-     "text": "وفي حالة التساوي تكون الأولوية للأسرة الأكبر عددًا.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 26,
-     "text": "تعطى الأولوية للأكبر سنًا، وفي حالة التساوي يُعاد الترتيب وفقًا للمعيارين السابقين.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 27,
-     "text": "ثانياً: نظام تخصيص الوحدات",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 28,
-     "text": "الإيجار.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 29,
-     "text": "الإيجار المنتهي بالتملك.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 30,
-     "text": "التمليك عن طريق التمويل العقاري.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 31,
-     "text": "التمليك بنظام السداد النقدي أو بالتقسيط وفقًا لشروط الإعلانات الصادرة عن الصندوق.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 32,
-     "text": "ثالثاً: التزامات المتقدم",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 33,
-     "text": "يلتزم المتقدم بإخلاء وتسليم العين المؤجرة فور صدور قرار التخصيص واستلام الوحدة البديلة.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 34,
-     "text": "يلتزم المتقدم بتقديم إخطار بالإخلاء موثقًا بالشهر العقاري عند تخصيص وحدة بديلة كشرط أساسي لإتمام التخصيص والتسليم.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 35,
-     "text": "يقر المتقدم بصحة جميع البيانات والمستندات المقدمة، ويتحمل المسؤولية القانونية الكاملة في حال ثبوت خلاف ذلك.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 36,
-     "text": "للصندوق الحق في إلغاء التخصيص واسترداد الوحدة دون إنذار أو حكم قضائي إذا ثبت تقديم بيانات غير صحيحة.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 37,
-     "text": "رابعاً: التظلمات",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 38,
-     "text": "يحق للمتقدم الذي تم رفض طلبه تقديم تظلم إلكتروني عبر المنصة خلال خمسة عشر (15) يومًا من تاريخ الإخطار بالرفض.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 39,
-     "text": "ويتم فحص التظلم والبت فيه خلال شهر من تاريخ تقديمه من خلال لجنة مختصة تابعة للصندوق.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 40,
-     "text": "خامساً: المسؤولية القانونية",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 41,
-     "text": "يُحال كل من يقدّم بيانات أو مستندات غير صحيحة إلى النيابة العامة طبقًا لأحكام المادة (215) من قانون العقوبات المصري،",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 42,
-     "text": "ويُلغى التخصيص فورًا دون أي تعويض للمخالف.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 43,
-     "text": "سادساً: أحكام ختامية",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 44,
-     "text": "جميع الطلبات والمستندات التي ستقدم للصندوق تعتبر بيانات رسمية يُعتدّ بها قانونيًا.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 45,
-     "text": "هذه الشروط والأحكام تسري على جميع المتقدمين للحصول على وحدات سكنية أو غير سكنية بديلة سواء تم التقديم إلكترونيًا عن طريق منصة مصر الرقمية أو عن طريق برنامج الوكيل بمكاتب البريد",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 46,
-     "text": "يحتفظ صندوق الإسكان الاجتماعي ودعم التمويل العقاري بالحق في تعديل أو تحديث هذه الشروط متى اقتضت الضرورة، أو عند صدور أي قواعد تكميلية من مجلس الوزراء على أن يعلن ذلك رسميًا عبر منصة مصر الرقمية.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 47,
-     "text": "يتعين ملئ الاستمارة من خلال الاستعانة بالبيانات الموجودة بالمستندات الأصلية على أن يتم إرفاق المستندات الأصلية بالمرحلة التالية التي سيتم الإعلان عنها لاحقاً.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 48,
-     "text": "عقد الإيجار القديم مثبت التاريخ أو موثق وفقًا لأحكام القانون.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 49,
-     "text": "إعلان الوراثة لمن امتد إليه العقد.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 50,
-     "text": "بطاقة الرقم القومي للمستأجر الأصلي",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 51,
-     "text": "بطاقات الرقم القومي للمتقدم وزوجه/زوجته وابنائه والمقيمين.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 52,
-     "text": "مستند يُثبت الإقامة الفعلية بالوحدة المؤجرة (كود المشترك من إيصال/ فاتورة الكهرباء أو كود السداد الالكتروني مسبق الدفع او كارت).",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 53,
-     "text": "بطاقة الخدمات المتكاملة في حالة ذوي الإعاقة",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
-       "title": "مصر الرقمية - استمارة-تقديم-على-السكن-البديل"
-      }
-     ]
-    },
-    {
-     "n": 54,
-     "text": "إيصال مياه أو غاز إن وجد",
-     "basis": "docs-section",
+     "text": "مستند يثبت الإقامة الفعلية بالوحدة المؤجرة (كود المشترك من إيصال الكهرباء أو كود السداد الإلكتروني مسبق الدفع أو كارت)",
      "sources": [
       {
        "url": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B3%D9%83%D9%86-%D8%A7%D9%84%D8%A8%D8%AF%D9%8A%D9%84",
@@ -5277,13 +4712,12 @@ export default {
    "page": {
     "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9-%D9%81%D8%AD%D8%B5-%D8%A3%D9%85%D9%86%D9%8A",
     "title": "مصر الرقمية - طلب-موافقة-فحص-أمني",
-    "readDate": "2026-12-08"
+    "readDate": "2026-12-09"
    },
    "kept": [
     {
      "n": 1,
-     "text": "بجب سريان بطاقة الرقم القومى.",
-     "basis": "page-no-documents",
+     "text": "مفيش مستندات مطلوبة للخدمة دي؛ اللي بتشترطه الصفحة إن بطاقة الرقم القومي تكون سارية.",
      "sources": [
       {
        "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9-%D9%81%D8%AD%D8%B5-%D8%A3%D9%85%D9%86%D9%8A",
@@ -5400,13 +4834,12 @@ export default {
    "page": {
     "url": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9-%D9%81%D9%86%D9%8A%D8%A9-%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AB%D8%B1%D9%88%D8%A9-%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D9%8A%D8%A9",
     "title": "مصر الرقمية - إستخراج-موافقة-فنية-لمشروع-ثروة-حيوانية",
-    "readDate": "2026-12-08"
+    "readDate": "2026-12-09"
    },
    "kept": [
     {
      "n": 1,
-     "text": "1. سند ملكية",
-     "basis": "docs-section",
+     "text": "سند ملكية",
      "sources": [
       {
        "url": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9-%D9%81%D9%86%D9%8A%D8%A9-%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AB%D8%B1%D9%88%D8%A9-%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D9%8A%D8%A9",
@@ -5416,8 +4849,7 @@ export default {
     },
     {
      "n": 2,
-     "text": "3. رسم هندسي للمشروع المقترح",
-     "basis": "docs-section",
+     "text": "رسم هندسي للمشروع المقترح",
      "sources": [
       {
        "url": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9-%D9%81%D9%86%D9%8A%D8%A9-%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AB%D8%B1%D9%88%D8%A9-%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D9%8A%D8%A9",
@@ -5427,107 +4859,7 @@ export default {
     },
     {
      "n": 3,
-     "text": "4. دراسة جدوي للمشروع المقترح طبقا للقرار الوزاري 615 لسنة 2016م",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9-%D9%81%D9%86%D9%8A%D8%A9-%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AB%D8%B1%D9%88%D8%A9-%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D9%8A%D8%A9",
-       "title": "مصر الرقمية - إستخراج-موافقة-فنية-لمشروع-ثروة-حيوانية"
-      }
-     ]
-    },
-    {
-     "n": 4,
-     "text": "لا يوجد أي رسوم لاستخراج الموافقة الفنية",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9-%D9%81%D9%86%D9%8A%D8%A9-%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AB%D8%B1%D9%88%D8%A9-%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D9%8A%D8%A9",
-       "title": "مصر الرقمية - إستخراج-موافقة-فنية-لمشروع-ثروة-حيوانية"
-      }
-     ]
-    },
-    {
-     "n": 5,
-     "text": "السماح بإقامة مشروعات الانتاج الحيواني على الأراضي الصحراوية والمستصلحة حديثاً خارج الزمام الزراعي والبعيدة عن الكتلة السكنية ، بمسافة لا تقل عن 30 متر (للقرية) و 500 متر (للمدينة).",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9-%D9%81%D9%86%D9%8A%D8%A9-%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AB%D8%B1%D9%88%D8%A9-%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D9%8A%D8%A9",
-       "title": "مصر الرقمية - إستخراج-موافقة-فنية-لمشروع-ثروة-حيوانية"
-      }
-     ]
-    },
-    {
-     "n": 6,
-     "text": "خلال عشرين يوم من تاريخ تقديم الطلب مستوفياً كافة المستندات المطلوبة من مديرية الزراعة التابعة لها الأرض محل الأقامة .",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9-%D9%81%D9%86%D9%8A%D8%A9-%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AB%D8%B1%D9%88%D8%A9-%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D9%8A%D8%A9",
-       "title": "مصر الرقمية - إستخراج-موافقة-فنية-لمشروع-ثروة-حيوانية"
-      }
-     ]
-    },
-    {
-     "n": 7,
-     "text": "1. القرار الوزارى رقم 773 لسنة 2017 .",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9-%D9%81%D9%86%D9%8A%D8%A9-%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AB%D8%B1%D9%88%D8%A9-%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D9%8A%D8%A9",
-       "title": "مصر الرقمية - إستخراج-موافقة-فنية-لمشروع-ثروة-حيوانية"
-      }
-     ]
-    },
-    {
-     "n": 8,
-     "text": "2. القرار رقم 435 لسنة 2017 الصادر من وزارة الاسكان والمرافق والمجتمعات العمرانية.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9-%D9%81%D9%86%D9%8A%D8%A9-%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AB%D8%B1%D9%88%D8%A9-%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D9%8A%D8%A9",
-       "title": "مصر الرقمية - إستخراج-موافقة-فنية-لمشروع-ثروة-حيوانية"
-      }
-     ]
-    },
-    {
-     "n": 9,
-     "text": "بعد تقديم الطلب الالكترونى و قبوله يتم تحديد موعد للمعاينة الفنية للنشاط و بعد استيفاء المعاينه يتم استيفاء باقى اجراءات استخراج الترخيص.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9-%D9%81%D9%86%D9%8A%D8%A9-%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AB%D8%B1%D9%88%D8%A9-%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D9%8A%D8%A9",
-       "title": "مصر الرقمية - إستخراج-موافقة-فنية-لمشروع-ثروة-حيوانية"
-      }
-     ]
-    },
-    {
-     "n": 10,
-     "text": "سند الملكية .",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9-%D9%81%D9%86%D9%8A%D8%A9-%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AB%D8%B1%D9%88%D8%A9-%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D9%8A%D8%A9",
-       "title": "مصر الرقمية - إستخراج-موافقة-فنية-لمشروع-ثروة-حيوانية"
-      }
-     ]
-    },
-    {
-     "n": 11,
-     "text": "رسم هندسي للمشروع المقترح",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9-%D9%81%D9%86%D9%8A%D8%A9-%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AB%D8%B1%D9%88%D8%A9-%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D9%8A%D8%A9",
-       "title": "مصر الرقمية - إستخراج-موافقة-فنية-لمشروع-ثروة-حيوانية"
-      }
-     ]
-    },
-    {
-     "n": 12,
-     "text": "دراسة جدوي للمشروع المقترح .",
-     "basis": "docs-section",
+     "text": "دراسة جدوى للمشروع المقترح طبقا للقرار الوزاري 615 لسنة 2016",
      "sources": [
       {
        "url": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9-%D9%81%D9%86%D9%8A%D8%A9-%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AB%D8%B1%D9%88%D8%A9-%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D9%8A%D8%A9",
@@ -6322,13 +5654,12 @@ export default {
    "page": {
     "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
     "title": "مصر الرقمية - طلب-تراخيص-المحال-العامة",
-    "readDate": "2026-12-08"
+    "readDate": "2026-12-09"
    },
    "kept": [
     {
      "n": 1,
-     "text": "كاملة بعد مراجعة مركز التراخيص المختص قبل استلام التراخيص.",
-     "basis": "docs-section",
+     "text": "الهوية الشخصية",
      "sources": [
       {
        "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
@@ -6338,242 +5669,13 @@ export default {
     },
     {
      "n": 2,
-     "text": "٣ -يجب أن يتضمن طلب الترخيص جميع البيانات المتعلقة بنوع النشاط واسم المرخص له والمساحه المرخص بها داخل حدود المحل العام.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - طلب-تراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 3,
-     "text": "٤- الالتزام بسداد الرسوم المقررة قانونًا من خلال وسائل الدفع الإلكتروني المتاحة علي المنصة. الرسوم المدفوعة غير قابلة للاسترداد.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - طلب-تراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 4,
-     "text": "٥- الالتزام بالرد على أي ملاحظات أو استيفاءات تطلبها الجهات المختصة او استكمال المستندات في المواعيد المحددة لذلك حتي لا يتم رفض الطلب.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - طلب-تراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 5,
-     "text": "٦- الالتزام بكافة القوانين واللوائح المنظمة لتراخيص المحال العامة.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - طلب-تراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 6,
-     "text": "٧- لا يعد تقديم الطلب عبر المنصه ترخيصا ولايجوز تشغيل المحل العام بدون الحصول علي الترخيص وموافقة الجهات المعنية.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - طلب-تراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 7,
-     "text": "٨- الالتزام بجميع الاشتراطات العامة التي يجب توافرها للمحال المراد ترخيصها والصادرة من اللجنة العليا التراخيص.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - طلب-تراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 8,
-     "text": "٩- الالتزام بالاشتراطات الخاصة علي حسب طبيعة النشاط المراد ترخيصها والصادرة من اللجنة العليا التراخيص.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - طلب-تراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 9,
-     "text": "١٠ - الالتزام ما قد تطلبه مزولة أنشطة بعينها من وجوب استصدار موافقات بموجب قوانين اخري.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - طلب-تراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 10,
-     "text": "١- لايجوز تشغيل محل او تغير غرضه وتغيير مكانه الا بترخيص من المركز المختص التابع له المحل العام.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - طلب-تراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 11,
-     "text": "٢ - الالتزام بمواعيد مزاولة النشاط وفقا لقرار الفتح والغلق الصادر من اللجنة العليا التراخيص.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - طلب-تراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 12,
-     "text": "٣ - في حالة وفاة المرخص له يجب علي الورثة اتخاذ إجراءات نقل الرخصة بمركز اصدار التراخيص التابع له المحل العام .",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - طلب-تراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 13,
-     "text": "٤ - لا يجوز للمحال العامة المعدة لبيع أو تقديم المأكولات أو المشروبات بقصد تناولها داخل المحال تحصيل حد أدنى لمقابل تقديم الخدمات لرواد تلك المحال بدون ترخيص بذلك من المركز المختص.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - طلب-تراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 14,
-     "text": "٥ - لا يجوز للمحال العامة المعدة لبيع أو تقديم المأكولات أو المشروبات أو لإقامة أو استقبال الجمهور تقديم النارجيلة (الشيشة) وغيرها من أدوات التدخين إلا بعد الحصول على ترخيص بذلك من المركز المختص، وفقا للاشتراطات الخاصة والضوابط التي تحددها اللجنة.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - طلب-تراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 15,
-     "text": "الهوية الشخصية",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - طلب-تراخيص-المحال-العامة"
-      }
-     ],
-     "notADocument": true
-    },
-    {
-     "n": 16,
      "text": "السجل التجاري",
-     "basis": "docs-section",
      "sources": [
       {
        "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
        "title": "مصر الرقمية - طلب-تراخيص-المحال-العامة"
       }
-     ],
-     "notADocument": true
-    },
-    {
-     "n": 17,
-     "text": "اشتراطات السلامة",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - طلب-تراخيص-المحال-العامة"
-      }
-     ],
-     "notADocument": true
-    },
-    {
-     "n": 18,
-     "text": "التراخيص الصحية",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - طلب-تراخيص-المحال-العامة"
-      }
-     ],
-     "notADocument": true
-    },
-    {
-     "n": 19,
-     "text": "إلغاء الترخيص",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - طلب-تراخيص-المحال-العامة"
-      }
-     ],
-     "notADocument": true
-    },
-    {
-     "n": 20,
-     "text": "مخالفة الشروط",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - طلب-تراخيص-المحال-العامة"
-      }
-     ],
-     "notADocument": true
-    },
-    {
-     "n": 21,
-     "text": "اللوائح التنظيمية",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - طلب-تراخيص-المحال-العامة"
-      }
-     ],
-     "notADocument": true
-    },
-    {
-     "n": 22,
-     "text": "القوانين المعمول بها",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - طلب-تراخيص-المحال-العامة"
-      }
-     ],
-     "notADocument": true
+     ]
     }
    ],
    "removed": [],
@@ -6618,13 +5720,12 @@ export default {
    "page": {
     "url": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
     "title": "مصر الرقمية - سداد-الرسوم-النهائية-لتراخيص-المحال-العامة",
-    "readDate": "2026-12-08"
+    "readDate": "2026-12-09"
    },
    "kept": [
     {
      "n": 1,
-     "text": "كاملة بعد مراجعة مركز التراخيص المختص قبل استلام التراخيص.",
-     "basis": "docs-section",
+     "text": "الهوية الشخصية",
      "sources": [
       {
        "url": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
@@ -6634,242 +5735,13 @@ export default {
     },
     {
      "n": 2,
-     "text": "٣ -يجب أن يتضمن طلب الترخيص جميع البيانات المتعلقة بنوع النشاط واسم المرخص له والمساحه المرخص بها داخل حدود المحل العام.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - سداد-الرسوم-النهائية-لتراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 3,
-     "text": "٤- الالتزام بسداد الرسوم المقررة قانونًا من خلال وسائل الدفع الإلكتروني المتاحة علي المنصة. الرسوم المدفوعة غير قابلة للاسترداد.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - سداد-الرسوم-النهائية-لتراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 4,
-     "text": "٥- الالتزام بالرد على أي ملاحظات أو استيفاءات تطلبها الجهات المختصة او استكمال المستندات في المواعيد المحددة لذلك حتي لا يتم رفض الطلب.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - سداد-الرسوم-النهائية-لتراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 5,
-     "text": "٦- الالتزام بكافة القوانين واللوائح المنظمة لتراخيص المحال العامة.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - سداد-الرسوم-النهائية-لتراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 6,
-     "text": "٧- لا يعد تقديم الطلب عبر المنصه ترخيصا ولايجوز تشغيل المحل العام بدون الحصول علي الترخيص وموافقة الجهات المعنية.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - سداد-الرسوم-النهائية-لتراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 7,
-     "text": "٨- الالتزام بجميع الاشتراطات العامة التي يجب توافرها للمحال المراد ترخيصها والصادرة من اللجنة العليا التراخيص.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - سداد-الرسوم-النهائية-لتراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 8,
-     "text": "٩- الالتزام بالاشتراطات الخاصة علي حسب طبيعة النشاط المراد ترخيصها والصادرة من اللجنة العليا التراخيص.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - سداد-الرسوم-النهائية-لتراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 9,
-     "text": "١٠ - الالتزام ما قد تطلبه مزولة أنشطة بعينها من وجوب استصدار موافقات بموجب قوانين اخري.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - سداد-الرسوم-النهائية-لتراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 10,
-     "text": "١- لايجوز تشغيل محل او تغير غرضه وتغيير مكانه الا بترخيص من المركز المختص التابع له المحل العام.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - سداد-الرسوم-النهائية-لتراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 11,
-     "text": "٢ - الالتزام بمواعيد مزاولة النشاط وفقا لقرار الفتح والغلق الصادر من اللجنة العليا التراخيص.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - سداد-الرسوم-النهائية-لتراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 12,
-     "text": "٣ - في حالة وفاة المرخص له يجب علي الورثة اتخاذ إجراءات نقل الرخصة بمركز اصدار التراخيص التابع له المحل العام .",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - سداد-الرسوم-النهائية-لتراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 13,
-     "text": "٤ - لا يجوز للمحال العامة المعدة لبيع أو تقديم المأكولات أو المشروبات بقصد تناولها داخل المحال تحصيل حد أدنى لمقابل تقديم الخدمات لرواد تلك المحال بدون ترخيص بذلك من المركز المختص.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - سداد-الرسوم-النهائية-لتراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 14,
-     "text": "٥ - لا يجوز للمحال العامة المعدة لبيع أو تقديم المأكولات أو المشروبات أو لإقامة أو استقبال الجمهور تقديم النارجيلة (الشيشة) وغيرها من أدوات التدخين إلا بعد الحصول على ترخيص بذلك من المركز المختص، وفقا للاشتراطات الخاصة والضوابط التي تحددها اللجنة.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - سداد-الرسوم-النهائية-لتراخيص-المحال-العامة"
-      }
-     ]
-    },
-    {
-     "n": 15,
-     "text": "الهوية الشخصية",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - سداد-الرسوم-النهائية-لتراخيص-المحال-العامة"
-      }
-     ],
-     "notADocument": true
-    },
-    {
-     "n": 16,
      "text": "السجل التجاري",
-     "basis": "docs-section",
      "sources": [
       {
        "url": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
        "title": "مصر الرقمية - سداد-الرسوم-النهائية-لتراخيص-المحال-العامة"
       }
-     ],
-     "notADocument": true
-    },
-    {
-     "n": 17,
-     "text": "اشتراطات السلامة",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - سداد-الرسوم-النهائية-لتراخيص-المحال-العامة"
-      }
-     ],
-     "notADocument": true
-    },
-    {
-     "n": 18,
-     "text": "التراخيص الصحية",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - سداد-الرسوم-النهائية-لتراخيص-المحال-العامة"
-      }
-     ],
-     "notADocument": true
-    },
-    {
-     "n": 19,
-     "text": "إلغاء الترخيص",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - سداد-الرسوم-النهائية-لتراخيص-المحال-العامة"
-      }
-     ],
-     "notADocument": true
-    },
-    {
-     "n": 20,
-     "text": "مخالفة الشروط",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - سداد-الرسوم-النهائية-لتراخيص-المحال-العامة"
-      }
-     ],
-     "notADocument": true
-    },
-    {
-     "n": 21,
-     "text": "اللوائح التنظيمية",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - سداد-الرسوم-النهائية-لتراخيص-المحال-العامة"
-      }
-     ],
-     "notADocument": true
-    },
-    {
-     "n": 22,
-     "text": "القوانين المعمول بها",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9",
-       "title": "مصر الرقمية - سداد-الرسوم-النهائية-لتراخيص-المحال-العامة"
-      }
-     ],
-     "notADocument": true
+     ]
     }
    ],
    "removed": [],
