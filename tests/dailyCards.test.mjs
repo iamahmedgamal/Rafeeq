@@ -141,6 +141,7 @@ test('every fee card carries the figure and the read date of one data row, never
       if (option.feeState !== 'official' || !(option.feeEgp > 0)) continue
       rows.push({
         fee: String(option.feeEgp).replace(/\.0+$/, ''),
+        parts: Array.isArray(option.feeParts) && option.feeParts.length > 1 ? option.feeParts.map(part => String(part.amount).replace(/\.0+$/, '')) : null,
         source: option.source || service.sourceUrl,
         readOn: service.feesReadAt || option.checkedAt
       })
@@ -149,13 +150,24 @@ test('every fee card carries the figure and the read date of one data row, never
   const fees = DAILY_CARD_DECK.filter(card => card.id.startsWith('fee-'))
   assert.ok(fees.length >= 20, `the deck carries ${fees.length} official fees, not the whole fee table`)
   const dataFees = new Set(rows.map(row => row.fee))
+  const publishedParts = new Set(rows.flatMap(row => row.parts || []))
   for (const card of fees) {
-    const row = rows.find(row => row.source === card.source && row.readOn === card.verifiedOn && card.body.includes(row.fee))
+    // الرقم اللي البطاقة بتقوله هو اللي بعد «=» في حالة الجمع، وأول رقم في حالة الرقم الواحد.
+    const shown = card.body.includes('=') ? (card.body.match(/=\s*(\d+(?:\.\d+)?)/) || [])[1] : (card.body.match(/\d+(?:\.\d+)?/) || [])[0]
+    const row = rows.find(row => row.source === card.source && row.readOn === card.verifiedOn && row.fee === shown)
     assert.ok(row, `${card.id} publishes a figure or a read date that no data row carries`)
     assert.ok(card.attribution.includes(`قراءة ${row.readOn}`), `${card.id} does not say when the page was read`)
-    assert.doesNotMatch(card.body, /\+/, `${card.id} adds two rows up instead of quoting one`)
+    // الرقم يا إما صف واحد منشور، يا إما جمع مكتوب بعناصره. الجمع ما ينفعش يتنكر في شكل «المعلن على صفحة الجهة».
+    if (card.body.includes('+')) {
+      assert.ok(row.parts, `${card.id} adds figures that the data does not carry as published parts`)
+      for (const part of row.parts) assert.ok(card.body.includes(part), `${card.id} leaves out the part ${part}`)
+      assert.match(card.body, new RegExp(`=\\s*${row.fee.replace('.', '\\.')}\\s*جنيه`), `${card.id} does not show the total after its parts`)
+      assert.doesNotMatch(card.body, /الرسم المعلن على صفحة الجهة/, `${card.id} calls a sum a published figure`)
+    } else {
+      assert.equal(row.parts, null, `${card.id} hides a sum behind a single published figure`)
+    }
     for (const figure of card.body.match(/\d+(?:\.\d+)?/g) || []) {
-      assert.ok(dataFees.has(figure), `${card.id} shows ${figure}, which is not a fee in the data`)
+      assert.ok(dataFees.has(figure) || publishedParts.has(figure), `${card.id} shows ${figure}, which is not a fee in the data`)
     }
   }
 })

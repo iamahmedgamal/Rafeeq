@@ -45,7 +45,10 @@ for (const [serviceId, rows] of Object.entries(SERVICE_RESEARCH)) {
       const key = [clean(row.type), label, feeText(option.feeEgp)].join('|')
       if (seenFees.has(key)) continue
       seenFees.add(key)
-      feeRows.push({ serviceId, service, type: clean(row.type), label, fee: feeText(option.feeEgp), source, readOn })
+      const parts = Array.isArray(option.feeParts)
+        ? option.feeParts.map(part => ({ amount: Number(part?.amount), label: clean(part?.label || '') })).filter(part => part.amount > 0)
+        : null
+      feeRows.push({ serviceId, service, type: clean(row.type), label, fee: feeText(option.feeEgp), parts: parts && parts.length > 1 ? parts : null, source, readOn })
     }
   }
 }
@@ -65,9 +68,13 @@ const feeCards = feeRows.map((row, position) => {
   return {
     id: `fee-${row.serviceId}-${position + 1}`,
     title,
-    body: addOn
-      ? `زيادة اختيارية على الرسم: ${row.fee} جنيه مصري.`
-      : `الرسم المعلن على صفحة الجهة: ${row.fee} جنيه مصري.`,
+    // الرقم اللي على الصفحة بيتكتب لوحده. ولو الرقم مجموع (رسم + خدمة اختيارية)، بنكتب الجمع بعناصره
+    // على البطاقة، لأن «المعلن على صفحة الجهة» ما ينفعش يبقى حاصل جمع احنا حسبناه.
+    body: row.parts
+      ? `${row.parts.map(part => `${feeText(part.amount)}${part.label ? ' ' + part.label : ' جنيه'}`).join(' + ')} = ${row.fee} جنيه مصري.`
+      : addOn
+        ? `زيادة اختيارية على الرسم: ${row.fee} جنيه مصري.`
+        : `الرسم المعلن على صفحة الجهة: ${row.fee} جنيه مصري.`,
     kind: 'information',
     source: row.source,
     sourceName: authority(row.service),

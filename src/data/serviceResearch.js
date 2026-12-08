@@ -2542,6 +2542,7 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عاجل (يوم العمل التالي)",
      "feeEgp": 805,
+     "feeParts": [{"amount": 705}, {"amount": 100, "label": "خدمة عاجلة اختيارية"}],
      "feeState": "official",
      "feeRangeEgp": null,
      "duration": "1 يوم عمل",
@@ -2553,6 +2554,7 @@ export const SERVICE_RESEARCH = {
     {
      "label": "مميز (نفس اليوم)",
      "feeEgp": 1205,
+     "feeParts": [{"amount": 705}, {"amount": 500, "label": "خدمة مميزة اختيارية"}],
      "feeState": "official",
      "feeRangeEgp": null,
      "duration": "نفس اليوم",
@@ -2615,6 +2617,7 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عاجل (يوم العمل التالي)",
      "feeEgp": 805,
+     "feeParts": [{"amount": 705}, {"amount": 100, "label": "خدمة عاجلة اختيارية"}],
      "feeState": "official",
      "feeRangeEgp": null,
      "duration": "1 يوم عمل",
@@ -2626,6 +2629,7 @@ export const SERVICE_RESEARCH = {
     {
      "label": "مميز (نفس اليوم)",
      "feeEgp": 1205,
+     "feeParts": [{"amount": 705}, {"amount": 500, "label": "خدمة مميزة اختيارية"}],
      "feeState": "official",
      "feeRangeEgp": null,
      "duration": "نفس اليوم",
@@ -2687,6 +2691,7 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عاجل (يوم العمل التالي)",
      "feeEgp": 1255,
+     "feeParts": [{"amount": 1155}, {"amount": 100, "label": "خدمة عاجلة اختيارية"}],
      "feeState": "official",
      "feeRangeEgp": null,
      "duration": "1 يوم عمل",
@@ -2698,6 +2703,7 @@ export const SERVICE_RESEARCH = {
     {
      "label": "مميز (نفس اليوم)",
      "feeEgp": 1655,
+     "feeParts": [{"amount": 1155}, {"amount": 500, "label": "خدمة مميزة اختيارية"}],
      "feeState": "official",
      "feeRangeEgp": null,
      "duration": "نفس اليوم",
@@ -2759,6 +2765,7 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عاجل (يوم العمل التالي)",
      "feeEgp": 805,
+     "feeParts": [{"amount": 705}, {"amount": 100, "label": "خدمة عاجلة اختيارية"}],
      "feeState": "official",
      "feeRangeEgp": null,
      "duration": "1 يوم عمل",
@@ -2770,6 +2777,7 @@ export const SERVICE_RESEARCH = {
     {
      "label": "مميز (نفس اليوم)",
      "feeEgp": 1205,
+     "feeParts": [{"amount": 705}, {"amount": 500, "label": "خدمة مميزة اختيارية"}],
      "feeState": "official",
      "feeRangeEgp": null,
      "duration": "نفس اليوم",
@@ -5987,6 +5995,7 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عاجل (يوم العمل التالي)",
      "feeEgp": 805,
+     "feeParts": [{"amount": 705}, {"amount": 100, "label": "خدمة عاجلة اختيارية"}],
      "feeState": "official",
      "feeRangeEgp": null,
      "duration": "1 يوم عمل",
@@ -5998,6 +6007,7 @@ export const SERVICE_RESEARCH = {
     {
      "label": "مميز (نفس اليوم)",
      "feeEgp": 1205,
+     "feeParts": [{"amount": 705}, {"amount": 500, "label": "خدمة مميزة اختيارية"}],
      "feeState": "official",
      "feeRangeEgp": null,
      "duration": "نفس اليوم",
