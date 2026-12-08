@@ -598,16 +598,15 @@ function AdminSession({s}){
   const openCount=d.tickets.filter(x=>x.status==='open').length
   const answeredCount=d.tickets.filter(x=>x.status==='answered').length
   // Navigation: [key, label, group]. Every page from earlier versions is still here.
+  // Six sections, one purpose each: what happened (overview), who is here (users), what the app shows
+  // (content), what people are telling us (messages & tickets), what they pay for (Pro & subscriptions),
+  // and how the console itself is set up. Every earlier screen still exists inside its section.
   const NAV=[
-    ['home','نظرة عامة','today',true],
+    ['home','نظرة عامة','overview',true],
     ['users','المستخدمون','people',can(s,'outbound')||can(s,'tickets')],
     ['referrals','الدعوات','people',can(s,'analytics')||can(s,'settings')],
     ['staff','المشرفون والصلاحيات','people',top],
-    ['community','المجتمع','community',canUseCommunityAdmin(s)],
-    ['tickets',`الدعم الفني`,'community',can(s,'tickets'),openCount],
-    ['msgs','الإشعارات والحملات','community',can(s,'outbound')],
-    ['notifs','نصوص الرسائل','community',can(s,'settings')],
-    ['ai','المساعد الذكي','community',can(s,'ai')||can(s,'settings')],
+    ['community','المجتمع','people',canUseCommunityAdmin(s)],
     ['services','الخدمات الحكومية','content',true],
     ['prices','أسعار الخدمات','content',can(s,'services')],
     ['radar','الرادار والبيانات','content',can(s,'services')],
@@ -618,25 +617,29 @@ function AdminSession({s}){
     ['schools','المدارس','content',can(s,'catalog')||can(s,'services')],
     ['family','الأسرة والخزنة','content',can(s,'catalog')],
     ['brands','قائمة المقاطعة','content',can(s,'settings')],
-    ['live','التحكم المباشر','product',can(s,'settings')],
-    ['releases','الإصدارات','product',can(s,'settings')],
-    ['website','الموقع','product',can(s,'settings')],
-    ['social','بطاقات السوشيال','product',can(s,'settings')],
-    ['siteContent','محتوى الموقع والقطارات','product',can(s,'settings')],
-    ['appContent','محتوى الخدمات والأسرة والسفر','product',can(s,'settings')],
-    ['cards','بطاقات رفيق','product',can(s,'settings')],
-    ['profileAssets','أصول البروفايل','product',can(s,'settings')],
-    ['audio','الأذان والنغمات','product',can(s,'settings')],
-    ['packs','نشر الباكدجات','product',can(s,'settings')||can(s,'catalog')],
+    ['appContent','محتوى الخدمات والأسرة والسفر','content',can(s,'settings')],
+    ['siteContent','محتوى الموقع والقطارات','content',can(s,'settings')],
+    ['cards','بطاقات رفيق','content',can(s,'settings')],
+    ['profileAssets','أصول البروفايل','content',can(s,'settings')],
+    ['audio','الأذان والنغمات','content',can(s,'settings')],
+    ['packs','نشر الباكدجات','content',can(s,'settings')||can(s,'catalog')],
+    ['tickets',`الدعم الفني`,'support',can(s,'tickets'),openCount],
+    ['msgs','الإشعارات والحملات','support',can(s,'outbound')],
+    ['notifs','نصوص الرسائل','support',can(s,'settings')],
+    ['ai','المساعد الذكي','support',can(s,'ai')||can(s,'settings')],
     ['promos','الاشتراكات والمدفوعات','revenue',can(s,'settings')||can(s,'payments')],
     ['rewards','متجر المكافآت','revenue',role==='owner'],
     ['entitlements','حدود \u2066Free\u2069 و\u2066Pro\u2069','revenue',can(s,'settings')],
+    ['live','التحكم المباشر','system',can(s,'settings')],
+    ['releases','الإصدارات','system',can(s,'settings')],
+    ['website','الموقع','system',can(s,'settings')],
+    ['social','بطاقات السوشيال','system',can(s,'settings')],
     ['health','التكاملات وسجل التدقيق','system',top],
     ['export','تصدير بيانات العملاء','system',role==='owner'],
     ['hijri','بداية الشهر الهجري','system',can(s,'settings')],
     ['set','الإعدادات العامة','system',can(s,'settings')]
   ].filter(x=>x[3])
-  const NAV_GROUPS=[['today','النهارده'],['people','الناس'],['community','المجتمع والدعم'],['content','المحتوى'],['product','المنتج والموقع'],['revenue','الإيرادات'],['system','النظام']]
+  const NAV_GROUPS=[['overview','نظرة عامة'],['people','المستخدمون'],['content','المحتوى'],['support','الرسائل والتذاكر'],['revenue','البرو والاشتراكات'],['system','الإعدادات']]
   const tabs=NAV.map(([k,l])=>[k,l])
   const TAB_ICONS={hijri:CalendarDays,export:Download,packs:Package,users:UserRound,ai:Bot,referrals:Share2,releases:Rocket,home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,automation:Activity,tickets:LifeBuoy,community:Users,msgs:Bell,notifs:MessageSquareText,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,social:Share2,audio:Volume2,set:Settings}
   const groups=[
@@ -738,21 +741,21 @@ function AdminSession({s}){
     <aside className={'rf-admin-sidebar fixed inset-y-0 z-40 hidden bg-nile lg:block '+(sidebarCollapsed?'w-[72px]':'w-[248px]')} style={{insetInlineStart:0}}>{sidebar}</aside>
     {mobileNavVisible&&<div className="fixed inset-0 z-50 lg:hidden" ref={mobileNavRef} role="dialog" aria-modal="true" aria-label="أقسام لوحة التحكم"><div className="absolute inset-0 bg-night/60" onClick={()=>setMobileNavOpen(false)}/><aside className="absolute inset-y-0 w-[min(320px,88vw)] bg-nile" style={{insetInlineStart:0}}><button type="button" onClick={()=>setMobileNavOpen(false)} className="absolute end-3 top-3 z-10 rounded-full bg-white/10 p-2 text-white" aria-label="إغلاق القائمة"><XIcon size={18}/></button>{sidebar}</aside></div>}
     <div className={sidebarCollapsed?'lg:ps-[72px]':'lg:ps-[248px]'}>
-      <header className="sticky top-0 z-30 flex min-h-16 items-center gap-3 py-2 border-b border-line bg-white/90 px-4 backdrop-blur dark:border-night-line dark:bg-night-2/90 lg:px-6">
+      <header className="sticky top-0 z-30 flex min-h-14 items-center gap-3 border-b border-line bg-white/85 px-4 py-1.5 backdrop-blur dark:border-night-line dark:bg-night/85 lg:px-6">
         <button type="button" onClick={()=>setMobileNavOpen(true)} className="rounded-lg p-2 hover:bg-paper lg:hidden dark:hover:bg-night" aria-label="القائمة"><Menu size={19}/></button>
         <button type="button" onClick={()=>setSidebarCollapsed(c=>!c)} className="hidden rounded-lg p-2 text-slate-500 hover:bg-paper lg:inline-flex dark:hover:bg-night" aria-label="طي القائمة">{sidebarCollapsed?<PanelRightOpen size={18}/>:<PanelRightClose size={18}/>}</button>
-        <div className="min-w-0 flex-1" aria-label={curNav[1]}><p className="hidden text-xs text-slate-500 dark:text-slate-400 lg:block">{curGroup}</p><p className="block text-[15px] font-bold leading-snug">{curNav[1]}</p></div>
+        <div className="min-w-0 flex-1" aria-label={curNav[1]}><p className="hidden text-[11px] text-slate-500 dark:text-slate-400 lg:block">{curGroup}</p><p className="block text-[15px] font-semibold leading-snug">{curNav[1]}</p></div>
         <button type="button" onClick={()=>setCmdOpen(true)} className="hidden h-9 w-64 items-center gap-2 rounded-xl border border-line bg-paper px-3 text-[13px] text-slate-500 hover:border-brand/40 md:flex dark:border-night-line dark:bg-night"><Search size={15}/><span className="flex-1 text-start">بحث وأوامر</span><kbd className="rounded border border-line bg-white px-1.5 text-xs font-semibold dark:border-night-line dark:bg-night-2" dir="ltr">Ctrl K</kbd></button>
         <button type="button" onClick={()=>setCmdOpen(true)} className="rounded-lg p-2 hover:bg-paper md:hidden dark:hover:bg-night" aria-label="بحث"><Search size={18}/></button>
         <button type="button" onClick={()=>setLivePreviewOpen(v=>!v)} aria-pressed={livePreviewOpen} className={'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-bold '+(livePreviewOpen?'bg-mint-wash text-brand dark:bg-brand/20':'hover:bg-paper dark:hover:bg-night')} title="معاينة التطبيق" aria-label="معاينة التطبيق"><ChevronsUpDown size={16} className="rotate-90"/><span className="hidden sm:inline">معاينة التطبيق</span></button>
         <button type="button" onClick={()=>setAdminDark(v=>!v)} className="rounded-lg p-2 hover:bg-paper dark:hover:bg-night" aria-label="الوضع الليلي">{adminDark?<Sun size={18}/>:<Moon size={18}/>}</button>
       </header>
-      <main id="admin-main" tabIndex={-1} className="rf-admin-main mx-auto min-w-0 max-w-[1400px] space-y-4 px-4 py-6 lg:px-8">
-        {!['home','tickets','promos'].includes(tab)&&(openCount>0||pendingPays>0)&&<div data-testid="admin-attention-bar" className="flex items-center justify-between gap-2 rounded-2xl border border-brass/50 bg-brass/15 px-3 py-1.5 text-xs font-bold text-nile dark:text-brass">
-          <span className="min-w-0 truncate">{openCount>0?`${openCount} تذكرة مفتوحة`:''}{openCount>0&&pendingPays>0?' · ':''}{pendingPays>0?`${pendingPays} دفع معلّق من آخر ${SOURCE_LIMITS.payments} طلب`:''}</span>
+      <main id="admin-main" tabIndex={-1} className="rf-admin-main mx-auto min-w-0 max-w-[1320px] space-y-5 px-4 py-6 lg:px-8">
+        {!['home','tickets','promos'].includes(tab)&&(openCount>0||pendingPays>0)&&<div data-testid="admin-attention-bar" className="flex items-center justify-between gap-2 rounded-xl border border-line bg-paper px-3 py-2 text-xs font-semibold text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-200">
+          <span className="flex min-w-0 items-center gap-2 truncate"><span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />{openCount>0?`${openCount} تذكرة مفتوحة`:''}{openCount>0&&pendingPays>0?' · ':''}{pendingPays>0?`${pendingPays} دفع معلّق من آخر ${SOURCE_LIMITS.payments} طلب`:''}</span>
           <div className="flex shrink-0 gap-1.5">
-            {openCount>0&&<button type="button" onClick={()=>go('tickets')} className="rounded-xl bg-nile px-2.5 py-1 text-xs text-white">التذاكر</button>}
-            {pendingPays>0&&<button type="button" onClick={()=>go('promos')} className="rounded-xl bg-brand px-2.5 py-1 text-xs text-white">الدفع</button>}
+            {openCount>0&&<button type="button" onClick={()=>go('tickets')} className="rounded-md px-2 py-1 text-xs font-semibold text-brand-light hover:bg-white/5">التذاكر</button>}
+            {pendingPays>0&&<button type="button" onClick={()=>go('promos')} className="rounded-md px-2 py-1 text-xs font-semibold text-brand-light hover:bg-white/5">الدفع</button>}
           </div>
         </div>}
         {msg&&<div role="status" className="flex items-start justify-between gap-3 rounded-xl border border-brand/25 bg-mint-wash px-4 py-2.5 text-[13px] font-medium text-nile dark:border-brand/30 dark:bg-brand/15 dark:text-white"><span>{msg}</span><button type="button" onClick={()=>setMsg('')} className="shrink-0 text-slate-500 hover:text-nile dark:hover:text-white" aria-label="إغلاق"><XIcon size={15}/></button></div>}

@@ -1000,3 +1000,94 @@ html.dark .rf-admin-shell .rf-admin-main table thead th { background: rgb(10 16 
 .rfa .rfa-m-glow{transform-origin:50% 100%;animation:rfa-glow 5.2s ease-in-out infinite}
 @keyframes rfa-glow{0%,100%{filter:drop-shadow(0 0 1px rgba(253,230,138,.35))}50%{filter:drop-shadow(0 0 4px rgba(253,230,138,.85))}}
 @media (prefers-reduced-motion:reduce){.rf-frame-ember,.rfa .rfa-halo,.rfa .rfa-crown,.rfa .rfa-flower,.rfa .rfa-headset,.rfa .rfa-m-aura,.rfa .rfa-m-glow{animation:none!important}}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Dashboard v2 (Dec 8 2026) — calm console
+   The dashboard runs on its own neutral surfaces so the app's teal themes and
+   the app's dark mode are untouched: these are the same --c-* variables the
+   app reads, redefined only inside .rf-admin-shell. Nothing outside the shell
+   changes. Layer order matters: this block is last, so it wins the ties left
+   by the earlier polish passes.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.rf-admin-shell.dark {
+  --c-night: 11 14 19;        /* #0B0E13 page */
+  --c-night-2: 18 22 28;      /* #12161C card surface */
+  --c-night-line: 34 41 51;   /* #222933 hairline */
+  --c-nile: 13 17 22;         /* #0D1116 sidebar and dark fills */
+  --c-paper: 22 27 34;        /* #161B22 raised row */
+  --c-line: 34 41 51;
+  --c-brand: 18 125 116;      /* #127D74 one accent, used only where something acts */
+  --c-brand-light: 126 214 197;
+  --c-mint-wash: 23 34 34;
+  color-scheme: dark;
+}
+.rf-admin-shell.dark {
+  background: rgb(var(--c-night)) !important;
+}
+/* Sidebar: one flat surface, no gradient, no glow. The active item is a quiet
+   fill plus a single accent hairline, so the eye lands on the section, not the chrome. */
+.rf-admin-shell.dark .rf-admin-sidebar {
+  background: rgb(var(--c-nile)) !important;
+  box-shadow: none !important;
+  border-inline-end: 1px solid rgb(var(--c-night-line));
+  border-color: rgb(var(--c-night-line)) !important;
+}
+.rf-admin-shell.dark .rf-admin-sidebar button[aria-current="page"],
+.rf-admin-shell.dark .rf-admin-sidebar button[data-active="true"] {
+  background: rgb(255 255 255 / .055) !important;
+  color: #fff !important;
+  box-shadow: inset -2px 0 0 0 rgb(var(--c-brand-light)) !important;
+}
+[dir="ltr"] .rf-admin-shell.dark .rf-admin-sidebar button[aria-current="page"],
+[dir="ltr"] .rf-admin-shell.dark .rf-admin-sidebar button[data-active="true"] {
+  box-shadow: inset 2px 0 0 0 rgb(var(--c-brand-light)) !important;
+}
+.rf-admin-shell.dark .rf-admin-sidebar button { color: rgb(226 232 240 / .78) !important; }
+.rf-admin-shell.dark .rf-admin-sidebar button:hover { background: rgb(255 255 255 / .04) !important; }
+.rf-admin-shell.dark .rf-admin-sidebar p[class*="text-white/45"] {
+  color: rgb(148 163 184 / .85) !important;
+  letter-spacing: .04em;
+  font-weight: 500;
+  font-size: 11px;
+}
+/* Top bar: a plain hairline strip that content slides under. */
+.rf-admin-shell header.sticky {
+  box-shadow: none !important;
+  background: rgb(var(--c-night) / .86) !important;
+  border-color: rgb(var(--c-night-line)) !important;
+  backdrop-filter: blur(12px);
+}
+/* Page header: a title and one line of context. The tinted banner is gone. */
+.rf-admin-page-header {
+  padding: 0 !important;
+  margin-bottom: 20px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+}
+html.dark .rf-admin-shell .rf-admin-page-header { background: none !important; border: 0 !important; }
+/* Cards: one radius, one hairline, no drop shadow. */
+.rf-admin-shell .rf-admin-card,
+.rf-admin-shell .rf-a-card {
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+.rf-admin-shell .rf-a-card { background: rgb(var(--c-night-2)); }
+button.rf-a-card:hover,
+.dark button.rf-a-card:hover { transform: none !important; box-shadow: none !important; border-color: rgb(var(--c-brand) / .45) !important; }
+.rf-admin-shell .rf-a-card > header { padding: 13px 16px !important; }
+/* Tables: quiet header, roomy rows, no zebra. */
+.rf-admin-main table thead th,
+html.dark .rf-admin-shell .rf-admin-main table thead th {
+  background: transparent !important;
+  color: rgb(148 163 184) !important;
+  font-weight: 500 !important;
+  font-size: 12px !important;
+  letter-spacing: 0;
+}
+.rf-admin-main th, .rf-admin-main td { padding: 11px 16px !important; }
+.rf-admin-shell.dark tbody tr:nth-child(even) td { background: transparent !important; }
+@media (hover:hover) { .dark .rf-admin-shell .rf-admin-main tbody tr:hover td { background: rgb(255 255 255 / .025) !important; } }
+/* Buttons keep a single, small radius and never jump. */
+.rf-admin-shell button { transition: background-color .14s ease, border-color .14s ease, color .14s ease; }
+.rf-admin-shell button:active { transform: none !important; }

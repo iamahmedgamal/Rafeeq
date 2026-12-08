@@ -9,7 +9,7 @@ export function PageHeader({ title, subtitle, actions, equalActions = false }) {
   return (
     <div className="rf-admin-page-header mb-5 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
-        <h1 className="hidden text-[clamp(21px,3vw,28px)] font-bold leading-snug text-nile dark:text-white md:block">{title}</h1>
+        <h1 className="hidden text-[19px] font-semibold leading-snug text-nile dark:text-white md:block">{title}</h1>
         {subtitle && <p className="mt-1 max-w-2xl text-[13px] leading-6 text-slate-500 dark:text-slate-400">{subtitle}</p>}
       </div>
       {actions && <div className={cx('flex flex-wrap items-center gap-2', equalActions && 'w-full max-sm:grid max-sm:grid-cols-2 max-sm:[&>button]:w-full max-sm:[&>button]:whitespace-normal sm:w-auto')}>{actions}</div>}
@@ -19,11 +19,11 @@ export function PageHeader({ title, subtitle, actions, equalActions = false }) {
 
 export function Card({ title, subtitle, actions, children, className = '', pad = true }) {
   return (
-    <section className={cx('rf-a-card rounded-2xl border border-line bg-white dark:border-night-line dark:bg-night-2', className)}>
+    <section className={cx('rf-a-card rounded-xl border border-line bg-white dark:border-night-line dark:bg-night-2', className)}>
       {(title || actions) && (
-        <header className="flex flex-wrap items-start justify-between gap-2 border-b border-line px-5 py-3.5 dark:border-night-line">
+        <header className="flex flex-wrap items-start justify-between gap-2 border-b border-line px-4 py-3 dark:border-night-line">
           <div className="min-w-0">
-            {title && <h2 className="text-sm font-bold text-nile dark:text-white">{title}</h2>}
+            {title && <h2 className="text-[13px] font-semibold text-nile dark:text-white">{title}</h2>}
             {subtitle && <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{subtitle}</p>}
           </div>
           {actions && <div className="flex min-w-0 max-w-full flex-wrap items-center gap-1.5">{actions}</div>}
@@ -43,7 +43,7 @@ export function Button({ variant = 'secondary', size = 'md', className = '', ...
     danger: 'border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300'
   }[variant]
   const s = size === 'sm' ? 'min-h-11 px-3 py-2 text-xs sm:min-h-8 sm:py-1' : 'min-h-11 px-3.5 py-2 text-[13px] sm:min-h-9 sm:py-1.5'
-  return <button type="button" className={cx('inline-flex items-center justify-center gap-1.5 rounded-xl font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50', v, s, className)} {...p} />
+  return <button type="button" className={cx('inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50', v, s, className)} {...p} />
 }
 
 const TONES = {
@@ -55,7 +55,7 @@ const TONES = {
   pro: 'bg-brass/15 text-brass-deep dark:text-brass'
 }
 export function Badge({ tone = 'neutral', children, className = '' }) {
-  return <span className={cx('inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold', TONES[tone], className)}>{children}</span>
+  return <span className={cx('inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[11px] font-semibold', TONES[tone], className)}>{children}</span>
 }
 
 const nf = new Intl.NumberFormat('en-US')
@@ -71,8 +71,8 @@ export function Stat({ label, value, delta, deltaLabel, foot, icon: Icon, tone =
   return (
     <Tag onClick={onClick} className={cx(unread && 'rf-a-stat-empty border-dashed', 'rf-a-card rf-a-stat flex h-full min-h-[112px] flex-col justify-between rounded-2xl border border-line bg-white p-4 text-start dark:border-night-line dark:bg-night-2', onClick && 'transition-colors hover:border-brand/40')}>
       <div className="flex items-start justify-between gap-2">
-        <p className="text-[13px] font-medium text-slate-500 dark:text-slate-400">{label}</p>
-        {Icon && <span className={cx('grid h-8 w-8 shrink-0 place-items-center rounded-lg', tone === 'warn' ? 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300' : tone === 'bad' ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300' : 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-brand-light')}><Icon size={16} /></span>}
+        <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{label}</p>
+        {Icon && <span className={cx('grid h-7 w-7 shrink-0 place-items-center rounded-md', tone === 'warn' ? 'bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300' : tone === 'bad' ? 'bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300' : 'bg-mint-wash text-brand dark:bg-white/5 dark:text-brand-light')}><Icon size={14} /></span>}
       </div>
       <div>
         {/* A number gets the big type; a word gets one that fits on one line in the same cell. A state word broken
@@ -256,9 +256,9 @@ export function Toggle({ checked, onChange, label, hint }) {
 
 export function Segmented({ value, onChange, options }) {
   return (
-    <div className="inline-flex rounded-xl border border-line bg-paper p-0.5 dark:border-night-line dark:bg-night" role="tablist">
+    <div className="inline-flex rounded-lg border border-line bg-paper p-0.5 dark:border-night-line dark:bg-night" role="tablist">
       {options.map(([k, l]) => (
-        <button key={k} type="button" role="tab" aria-selected={value === k} onClick={() => onChange(k)} className={cx('rounded-[10px] px-3 py-1.5 text-xs font-semibold transition', value === k ? 'bg-white text-nile shadow-sm dark:bg-night-2 dark:text-white' : 'text-slate-500 hover:text-nile dark:text-slate-400')}>{l}</button>
+        <button key={k} type="button" role="tab" aria-selected={value === k} onClick={() => onChange(k)} className={cx('rounded-md px-3 py-1.5 text-xs font-semibold transition', value === k ? 'bg-white text-nile shadow-sm dark:bg-white/10 dark:text-white' : 'text-slate-500 hover:text-nile dark:text-slate-400')}>{l}</button>
       ))}
     </div>
   )
