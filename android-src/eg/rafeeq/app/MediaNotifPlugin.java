@@ -196,7 +196,7 @@ public class MediaNotifPlugin extends Plugin {
           if (alt != null && alt.startsWith("https://") && !alt.equals(itemUrl)) alts.add(alt);
         }
       }
-      queue.add(new RafeeqAudioService.QueueItem(itemUrl, item.optString("title", ""), alts));
+      queue.add(new RafeeqAudioService.QueueItem(itemUrl, item.optString("title", ""), alts, item.optString("meta", "")));
     }
     return queue;
   }

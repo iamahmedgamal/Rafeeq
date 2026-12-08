@@ -130,7 +130,7 @@ export async function playRecitation({ url, alternatives = [], title = '', artis
   if (!url) return false
   const raw = Array.isArray(queue) && queue.length ? queue : [{ url, title, alternatives }]
   const list = raw
-    .map(item => ({ url: item?.url || '', title: item?.title || '', alternatives: Array.isArray(item?.alternatives) ? item.alternatives : [] }))
+    .map(item => ({ url: item?.url || '', title: item?.title || '', alternatives: Array.isArray(item?.alternatives) ? item.alternatives : [], meta: item?.meta || '' }))
     .filter(item => item.url)
   if (!list.length) return false
   // Reopening the app while the service is still on this track must not cut it: take over the state it reports
@@ -221,7 +221,7 @@ export function pauseRecitation() {
 export function appendRecitationQueue(items) {
   if (!Array.isArray(items) || !items.length) return
   const list = items
-    .map(item => ({ url: item?.url || '', title: item?.title || '', alternatives: Array.isArray(item?.alternatives) ? item.alternatives : [] }))
+    .map(item => ({ url: item?.url || '', title: item?.title || '', alternatives: Array.isArray(item?.alternatives) ? item.alternatives : [], meta: item?.meta || '' }))
     .filter(item => item.url)
   if (!list.length) return
   current = { ...current, queue: [...current.queue, ...list] }
@@ -263,6 +263,12 @@ export async function syncWithService() {
   }
   emit()
   return live
+}
+
+// After a reload the player has no page callbacks, so the page that adopts a playing recitation puts its own back:
+// this is what keeps the reader following the entries the service starts on its own.
+export function setRecitationHandlers({ onEnded = null, onTrack = null } = {}) {
+  current = { ...current, onEnded, onTrack }
 }
 
 export function isRecitationPlaying() { return playing }

@@ -171,7 +171,8 @@ test('reopening the app shows the recitation that never stopped instead of start
   assert.match(service, /instance = this;/)
   assert.match(service, /instance = null;/)
   assert.match(player, /export async function syncWithService\(\)/)
-  assert.match(worship, /useEffect\(\(\) => \{ syncWithService\(\) \}, \[\]\)/)
+  // Worship reads it on mount too, and uses the queue it gets back to put the reader where the recitation is.
+  assert.match(worship, /syncWithService\(\)\.then\(st =>/)
   // A play request for the track the service is already on adopts that state instead of restarting the queue.
   assert.match(player, /live\.url === list\[0\]\.url/)
 })
@@ -184,4 +185,22 @@ test('the app reads the playing recitation at startup, not only inside Worship',
   assert.match(app, /import \{ syncWithService \} from '\.\/utils\/quranPlayer'/)
   assert.match(app, /useEffect\(\(\)=>\{syncWithService\(\)\},\[\]\)/)
   assert.match(player, /visibilitychange[\s\S]{0,140}syncWithService\(\)/)
+})
+
+test('the reader puts the ayah highlight back when the app is reopened', () => {
+  // The service used to hand back only a title and an index, so after a reload the mushaf stood still while the
+  // sound went on from the notification. Every queue entry now carries the page and ayah it was queued for, the
+  // service returns the whole queue, and the reader rebuilds its map from it.
+  assert.match(service, /public final String meta;/)
+  assert.match(service, /out\.put\("queue", entries\);/)
+  assert.match(service, /\.putExtra\("meta", currentMeta\(\)\)/)
+  assert.match(plugin, /new RafeeqAudioService\.QueueItem\(itemUrl, item\.optString\("title", ""\), alts, item\.optString\("meta", ""\)\)/)
+  assert.match(worship, /meta: JSON\.stringify\(\{ page, idx: start \+ i \}\)/)
+  assert.match(worship, /meta: JSON\.stringify\(\{ page: pNum, idx: i \}\)/)
+  assert.match(worship, /readerQueueMapRef\.current = map/)
+  assert.match(worship, /setPage\(map\[at\]\.page\)/)
+  assert.match(worship, /setRecitationHandlers\(\{/)
+  assert.match(player, /export function setRecitationHandlers/)
+  // A surah queue carries no page identity, so the reader is left alone rather than pointed at the wrong ayah.
+  assert.match(worship, /if \(!map\.length \|\| map\.some\(entry => !entry\)\) return/)
 })

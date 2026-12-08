@@ -89,10 +89,14 @@ public class RafeeqAudioService extends Service {
     public final String url;
     public final String title;
     public final ArrayList<String> alts;
-    QueueItem(String url, String title, ArrayList<String> alts) {
+    // What this entry is on the page that queued it, such as {"page":12,"idx":3} for an ayah. The service only
+    // carries it and hands it back, so a page that reopens can put the reader back on the ayah being recited.
+    public final String meta;
+    QueueItem(String url, String title, ArrayList<String> alts, String meta) {
       this.url = url;
       this.title = title == null ? "" : title;
       this.alts = alts == null ? new ArrayList<>() : alts;
+      this.meta = meta == null ? "" : meta;
     }
   }
   private ArrayList<QueueItem> queue = new ArrayList<>();
@@ -723,6 +727,12 @@ public class RafeeqAudioService extends Service {
     stopSelf();
   }
 
+  private String currentMeta() {
+    if (queue.isEmpty() || queueIndex < 0 || queueIndex >= queue.size()) return "";
+    QueueItem item = queue.get(queueIndex);
+    return item == null || item.meta == null ? "" : item.meta;
+  }
+
   private void publishPlayback(String state) {
     try {
       // The page mirrors this: the title it shows, the ayah it highlights and which queue entry is playing.
@@ -731,7 +741,8 @@ public class RafeeqAudioService extends Service {
         .putExtra("title", curTitle)
         .putExtra("url", curUrl)
         .putExtra("index", queue.isEmpty() ? -1 : queueIndex)
-        .putExtra("source", curSource == null ? "" : curSource));
+        .putExtra("source", curSource == null ? "" : curSource)
+        .putExtra("meta", currentMeta()));
     } catch (Exception ignored) {}
   }
 
@@ -747,6 +758,18 @@ public class RafeeqAudioService extends Service {
       out.put("index", queue.isEmpty() ? -1 : queueIndex);
       out.put("queueLength", queue.size());
       out.put("source", curSource == null ? "" : curSource);
+      // The whole queue travels back, with each entry's page identity, so a page that reopens can rebuild the
+      // map from a queue index to the page and ayah it queued the entry for.
+      org.json.JSONArray entries = new org.json.JSONArray();
+      for (QueueItem item : queue) {
+        org.json.JSONObject entry = new org.json.JSONObject();
+        entry.put("url", item.url == null ? "" : item.url);
+        entry.put("title", item.title == null ? "" : item.title);
+        entry.put("meta", item.meta == null ? "" : item.meta);
+        entries.put(entry);
+      }
+      out.put("queue", entries);
+      out.put("meta", currentMeta());
     } catch (Exception ignored) {}
   }
 

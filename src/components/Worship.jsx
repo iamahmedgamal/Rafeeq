@@ -38,7 +38,7 @@ import { isNativeApp, openAppSettings, openNotificationSettings } from '../utils
 import { registerNativePushToken } from '../firebase'
 import { haptic } from '../utils/haptics'
 import { markWirdRead, readWirdResume, saveAudioResume, wirdResumeLabel } from '../utils/wirdResume'
-import { appendRecitationQueue, playRecitation, stopRecitation, playerState, subscribePlayer, syncWithService } from '../utils/quranPlayer'
+import { appendRecitationQueue, playRecitation, setRecitationHandlers, stopRecitation, playerState, subscribePlayer, syncWithService } from '../utils/quranPlayer'
 import { apiUrl } from '../utils/apiBase'
 
 
@@ -439,7 +439,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     return list.slice(start).map((a, i) => {
       const urls = buildEveryAyahUrls(reciter, a.sura || surahForPage(page), a.n || 1)
       if (map) map.push({ page, idx: start + i })
-      return { url: urls[0], title: `${a.surah || curSurahName} — آية ${a.n}`, alternatives: urls.slice(1) }
+      // The entry carries where it came from, so the service can hand it back after the app is reopened.
+      return { url: urls[0], title: `${a.surah || curSurahName} — آية ${a.n}`, alternatives: urls.slice(1), meta: JSON.stringify({ page, idx: start + i }) }
     })
   }
   const pageQueueItems = (pNum, meta) => {
@@ -447,7 +448,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     const entries = []
     ;(meta?.ayahs || []).forEach((a, i) => {
       const urls = buildEveryAyahUrls(reciter, a.sura || surahForPage(pNum), a.n || 1)
-      items.push({ url: urls[0], title: `${a.surah || curSurahName} — آية ${a.n}`, alternatives: urls.slice(1) })
+      items.push({ url: urls[0], title: `${a.surah || curSurahName} — آية ${a.n}`, alternatives: urls.slice(1), meta: JSON.stringify({ page: pNum, idx: i }) })
       entries.push({ page: pNum, idx: i })
     })
     return { items, entries }
@@ -543,8 +544,40 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   }), [])
 
   // The service keeps playing after the page is gone. Reading its state on mount is what stops the app from
-  // showing a recitation as stopped and starting a fresh queue over the one that never stopped.
-  useEffect(() => { syncWithService() }, [])
+  // showing a recitation as stopped and starting a fresh queue over the one that never stopped, and the queue it
+  // hands back is what puts the reader on the ayah being recited instead of leaving the mushaf standing still.
+  useEffect(() => {
+    let cancelled = false
+    syncWithService().then(st => {
+      if (cancelled || !st || st.source !== 'reader') return
+      const items = Array.isArray(st.queue) ? st.queue : []
+      const map = items.map(item => {
+        try {
+          const m = JSON.parse(item?.meta || 'null')
+          return m && Number.isFinite(m.page) && Number.isFinite(m.idx) ? { page: Number(m.page), idx: Number(m.idx) } : null
+        } catch { return null }
+      })
+      // A surah queue carries no page identity: there is no ayah to highlight, so the reader stays as it is.
+      if (!map.length || map.some(entry => !entry)) return
+      const at = Math.max(0, Math.min(map.length - 1, Number(st.index) || 0))
+      readerQueueMapRef.current = map
+      readerBasePageRef.current = map[0].page
+      readerTopPageRef.current = map[map.length - 1].page
+      setPage(map[at].page)
+      setActiveAyahIdx(map[at].idx)
+      playingModeRef.current = 'page'
+      setPlayingAudio(true)
+      setRecitationHandlers({
+        onEnded: () => endedRef.current?.(),
+        onTrack: ({ index }) => {
+          const entry = readerQueueMapRef.current[index]
+          if (entry) { setPage(entry.page); setActiveAyahIdx(entry.idx) }
+          topUpReaderQueue().catch(() => {})
+        }
+      })
+    }).catch(() => {})
+    return () => { cancelled = true }
+  }, [])
 
   useEffect(() => {
     const mn = typeof window !== 'undefined' ? window.Capacitor?.Plugins?.MediaNotif : null
