@@ -20,13 +20,23 @@ test('no service note carries a hand-written read date', () => {
   assert.deepEqual(offenders, [], 'notes with a hand-written read date: ' + offenders.join(', '))
 })
 
-test('a case note carries no hand-written read date when the case has pages of its own', () => {
+test('no case note carries a hand-written read date, and the case that stated one keeps the day on the record', () => {
+  // The same rule as the service notes, and it now covers every case, not only the ones with pages of their own.
+  // A case note prints inside the sources block on the service screen, so a date written there is the app telling
+  // the person when the page was read - and it goes stale the moment the page is read again.
   const offenders = []
   for (const [sid, list] of Object.entries(VARIANTS)) {
     list.forEach((v, i) => {
-      const ownPages = Array.isArray(v.sources) && v.sources.length > 0
-      if (ownPages && HAND_WRITTEN.test(String(v.note || ''))) offenders.push(`${sid}/${i}`)
+      if (HAND_WRITTEN.test(String(v.note || ''))) offenders.push(`${sid}/${i}`)
     })
   }
-  assert.deepEqual(offenders, [], 'case notes that still date their own pages: ' + offenders.join(', '))
+  assert.deepEqual(offenders, [], 'case notes that still write their own read date: ' + offenders.join(', '))
+  const workOnline = (VARIANTS['criminal-record'] || []).find(v => v.id === 'work-online')
+  assert.ok(workOnline, 'the online case is still in the catalogue')
+  // The day lives on the case as readAt, not checkedAt. checkedAt is the field the sources block dates the case's
+  // papers from, so using it here would print 26 Nov beside the Interior Ministry page on the strength of a reading
+  // of the digital.gov.eg page. readAt states the reading and moves no date the person sees.
+  assert.equal(workOnline.readAt, '2026-11-26', 'the day that note used to carry now lives on the case record')
+  assert.equal(workOnline.checkedAt, undefined, 'and it is not the field the screen dates the papers from')
+  assert.ok(!/26 نوفمبر 2026/.test(String(workOnline.note)), 'and the note no longer repeats it')
 })
