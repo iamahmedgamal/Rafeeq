@@ -1091,3 +1091,24 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
 /* Buttons keep a single, small radius and never jump. */
 .rf-admin-shell button { transition: background-color .14s ease, border-color .14s ease, color .14s ease; }
 .rf-admin-shell button:active { transform: none !important; }
+
+/* Tickets tab (Dec 8 2026): the two columns must read as two columns. The gap was 12px, so
+   the empty conversation line sat at the same height as the filter chips and the identity
+   card and read as one line running across the page into them. The empty state is now its
+   own card at its own width, the list column gets 20px more room, and the stack inside it
+   breathes. Scoped to the one fieldset that declares md:grid-cols-[…]; no other screen. */
+.rf-admin-shell .rf-admin-main fieldset[class*="md:grid-cols-["] { gap: 24px !important; }
+@media (min-width: 768px) {
+  .rf-admin-shell .rf-admin-main fieldset[class*="md:grid-cols-["] { grid-template-columns: minmax(0, 340px) minmax(0, 1fr) !important; }
+}
+.rf-admin-shell .rf-admin-main fieldset[class*="md:grid-cols-["] > div:first-child > * + * { margin-top: 12px !important; }
+.rf-admin-shell .rf-admin-main fieldset[class*="md:grid-cols-["] > div:nth-child(2) > p:first-child {
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid rgb(var(--c-line));
+  border-radius: 14px;
+}
+.rf-admin-shell.dark .rf-admin-main fieldset[class*="md:grid-cols-["] > div:nth-child(2) > p:first-child {
+  border-color: rgb(var(--c-night-line));
+  background: rgb(var(--c-night-2));
+}
