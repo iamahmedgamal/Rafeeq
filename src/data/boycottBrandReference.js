@@ -6224,9 +6224,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Makita',
     company: 'Makita Corporation (Japan)',
     tier: 'not-boycotted-verified',
-    source: 'https://www.makita.co.jp/',
-    checkedAt: '2026-12-07',
-    note: 'Tier correction (BX338-CORR). The BX332 pass pulled the string \'israeli-registered-subsidiary\' out of this row\'s own basis line and stored it as the tier, so a NO row carried a boycott tier and would have rendered as مقاطعة - the opposite of its basis. Verdict unchanged (NO); only the tier string is corrected to not-boycotted-verified. Original note: Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
+    source: 'https://www.makita.co.jp/ir/upload_file/m005-m005_03/S100W2Z1.pdf',
+    checkedAt: '2026-12-08',
+    note: 'Quote is the cover block of the securities report in its own Japanese; the bracketed fields read: company name Makita Corporation, representative, and location of head office. The filing authority (Kanto Local Finance Bureau) is the jurisdiction evidence, not the address on its own.',
     tierSource: 'transcript'
   },
   {
@@ -7456,9 +7456,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'ECCO',
     company: 'ECCO Sko A/S (Denmark)',
     tier: 'not-boycotted-verified',
-    source: 'https://www.ecco.com/',
-    checkedAt: '2026-12-07',
-    note: 'Tier correction (BX338-CORR). The BX332 pass pulled the string \'israeli-registered-subsidiary\' out of this row\'s own basis line and stored it as the tier, so a NO row carried a boycott tier and would have rendered as مقاطعة - the opposite of its basis. Verdict unchanged (NO); only the tier string is corrected to not-boycotted-verified. Original note: Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
+    source: 'https://media.ecco.com/GroupCommunication/ecco_annual_report_2025/?page=9',
+    checkedAt: '2026-12-08',
+    note: 'Register named: Det Centrale Virksomhedsregister (CVR). The report prints the company block as separate lines; they are joined here.',
     tierSource: 'transcript'
   },
   {
@@ -8630,11 +8630,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'BX249-002',
     brand: 'Paw Patrol',
-    company: 'Spin Master Corp. (Canada)',
+    company: 'Spin Master Corp. (Canada, Ontario)',
     tier: 'not-boycotted-verified',
-    source: 'https://www.spinmaster.com/en-us/brands/paw-patrol/',
-    checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry.',
+    source: 'https://assets.ctfassets.net/r3qu44etwf9a/6u47Kiryq9MHZs2oX0xU7t/ea551f33cd75450924010a7fb181a3c3/TOY_2025_Annual_Information_Form.pdf',
+    checkedAt: '2026-12-08',
+    note: 'Brand leg: the AIF\'s toy section lists \'its brands Cool Maker, Hatchimals, Kinetic Sand, Rubik\'s, PAW Patrol, Rubble & Crew\'.',
     tierSource: 'transcript'
   },
   {

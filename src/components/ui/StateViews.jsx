@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { AlertCircle, Inbox, Loader2, WifiOff } from 'lucide-react'
 
 const TONE_CLS = {
@@ -42,8 +43,46 @@ export function SectionCard({ children, className = '' }) {
 // Every screen that scrolls chips uses this one string, so the fix lands once.
 export const CHIP_ROW_CLS = 'flex gap-1.5 overflow-x-auto px-1 pb-0.5 scroll-px-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,transparent,black_24px,black_calc(100%-24px),transparent)] '
 
+
+// A chip row that scrolls past the edge used to fade both ends for ever, so the last chip stayed dim even when the row
+// had nothing left to show. The fade now follows the scroll position: only the side with more content is faded.
+function useScrollEdgeFade(enabled) {
+  const ref = useRef(null)
+  const [fade, setFade] = useState({ left: false, right: false })
+  useEffect(() => {
+    if (!enabled) return
+    const el = ref.current
+    if (!el) return
+    const update = () => {
+      const max = el.scrollWidth - el.clientWidth
+      if (max <= 2) { setFade(f => (f.left || f.right ? { left: false, right: false } : f)); return }
+      const pos = Math.abs(el.scrollLeft)
+      const rtl = getComputedStyle(el).direction === 'rtl'
+      const more = max - pos > 2
+      const back = pos > 2
+      const next = rtl ? { left: more, right: back } : { left: back, right: more }
+      setFade(f => (f.left === next.left && f.right === next.right ? f : next))
+    }
+    update()
+    el.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null
+    ro?.observe(el)
+    return () => {
+      el.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+      ro?.disconnect()
+    }
+  }, [enabled])
+  const style = fade.left || fade.right
+    ? { maskImage: `linear-gradient(to right, ${fade.left ? 'transparent' : 'black'}, black 24px, black calc(100% - 24px), ${fade.right ? 'transparent' : 'black'})`, WebkitMaskImage: `linear-gradient(to right, ${fade.left ? 'transparent' : 'black'}, black 24px, black calc(100% - 24px), ${fade.right ? 'transparent' : 'black'})` }
+    : undefined
+  return [ref, style]
+}
+
 export function SectionSwitch({ label, value, onChange, options, grid = false, scroll = false, compact = false, wrap = false }) {
-  return <div role="group" aria-label={label} className={(wrap ? "flex flex-wrap gap-1.5 px-1 " : compact ? "flex gap-1 overflow-x-auto px-1.5 pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden " : scroll ? CHIP_ROW_CLS : grid ? "grid auto-rows-fr grid-cols-2 gap-1.5 " : "grid auto-rows-fr grid-cols-[repeat(auto-fit,minmax(5.5rem,1fr))] gap-1.5 ") + "rounded-2xl border border-line bg-paper p-1.5 dark:border-night-line dark:bg-night"}>
+  const [rowRef, rowStyle] = useScrollEdgeFade(scroll)
+  return <div ref={scroll ? rowRef : undefined} style={scroll ? rowStyle : undefined} role="group" aria-label={label} className={(wrap ? "flex flex-wrap gap-1.5 px-1 " : compact ? "flex gap-1 overflow-x-auto px-1.5 pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden " : scroll ? CHIP_ROW_CLS : grid ? "grid auto-rows-fr grid-cols-2 gap-1.5 " : "grid auto-rows-fr grid-cols-[repeat(auto-fit,minmax(5.5rem,1fr))] gap-1.5 ") + "rounded-2xl border border-line bg-paper p-1.5 dark:border-night-line dark:bg-night"}>
     {options.map(([key, name, Icon]) => {
       const selected = key === value
       return <button type="button" key={key} aria-pressed={selected} onClick={() => onChange(key)}

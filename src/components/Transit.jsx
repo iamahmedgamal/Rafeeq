@@ -749,7 +749,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
             <span>{s.name}</span>
             <span className="flex gap-1">{s.lines.map(l=><span key={l} className={'h-2.5 w-2.5 rounded-full '+(LINE_STYLE[l]?.dot||'bg-slate-400')}/>)}</span>
           </button>)}
-          {!pickerStations.length&&<p className="py-4 text-center text-xs text-slate-500">لا توجد محطة بهذا الاسم.</p>}
+          {!pickerStations.length&&<p role="status" className="py-4 text-center text-xs font-semibold text-slate-500 dark:text-slate-400">{stQ.trim()?'مفيش محطة بالاسم ده. جرّب حروف أقل.':'مفيش محطات على الخط ده. اختار «الكل».'}</p>}
         </div>
       </div>
     </div>}
@@ -793,6 +793,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           </div>
           {froms.some(f=>f!==ALL&&IC_FROM_KIND[f])&&<p data-testid="intercity-cairo-entrances" className="text-xs leading-5 text-slate-500 dark:text-slate-400">الكلمة اللي بعد اسم المدخل بتقول نوع المكان: موقف (موقف أتوبيسات) · محطة (محطة مترو أو سكة حديد) · ميدان. المدخل اللي من غير كلمة هو نقطة القيام اللي الشركة كتبتها من غير تحديد مدخل، فاتأكد منه قبل التحرك.</p>}
         </div>
+        {!filtered.length&&<p role="status" data-testid="intercity-empty" className="rounded-3xl bg-white p-4 text-center text-xs font-semibold text-slate-500 shadow-sm dark:bg-night-2 dark:text-slate-400">مفيش خط بالسكة دي. جرّب تمسح البحث أو ترجّع الفلاتر على «الكل».</p>}
         <details className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
           <summary className="cursor-pointer text-xs font-bold text-nile dark:text-mint">عينة مواعيد من القاهرة ليوم 22/11/2026</summary>
           <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})>'2026-11-22'?'التاريخ ده عدّى، فالعينة للمرجعية بس. ':''}سوبر جيت، موقع الحجز الرسمي: دي عينة من نتيجة بحث يوم واحد في موقع الحجز الرسمي (تم الاستعلام 21/11/2026 حوالي 8:15 م)، اتجاه واحد بس: من القاهرة. الأسعار بالجنيه المصري. مش بيانات مباشرة ولا جدول دائم ولا أسعار حالية ولا مقاعد متاحة، ومش كل خطوط سوبر جيت. اتأكد من الموعد والسعر الحالي من موقع الحجز الرسمي قبل السفر.</p>

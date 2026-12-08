@@ -6,9 +6,11 @@ import { readFileSync } from 'node:fs'
 // shows a line only when that line has real data behind it.
 const src = readFileSync(new URL('../src/components/Family.jsx', import.meta.url), 'utf8')
 
-test('a single member is the name alone, with no avatar and no chip', () => {
-  assert.match(src, /\{members\.length===1\s*\n\s*\? <p className="text-sm font-extrabold/)
-  assert.match(src, /\{members\[0\]\.name\}/)
+test('a single member keeps no avatar and shows the relation instead of an empty space', () => {
+  const one = src.slice(src.indexOf('members.length===1'), src.indexOf('members.length===1') + 900)
+  assert.match(one, /\{members\[0\]\.name\}/)
+  assert.match(one, /\{members\[0\]\.relation&&<span className="rounded-full bg-slate-100/)
+  assert.ok(!/<AvatarSvg|<img/.test(one), 'a single-member card carries no avatar')
 })
 
 test('more than one member keeps the full name in a chip', () => {

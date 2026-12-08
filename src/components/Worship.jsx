@@ -1430,6 +1430,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                     ))}
                   </optgroup>
                 </select>
+                {countryQ.trim() && PRAYER_COUNTRIES.filter(c => c.code !== 'EG' && wordsMatch(c.name, countryQ)).length === 0 && (
+                  <p role="status" className="mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">مفيش دولة بالاسم ده. جرّب حروف أقل.</p>
+                )}
                 {shownCountry && shownCountry !== 'EG' && prayerCountryCities(shownCountry).length > 0 && (
                   <>
                     <label htmlFor="rfq-prayer-country-city" className="text-[13px] font-bold text-slate-500 dark:text-slate-400">المدينة</label>

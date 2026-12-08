@@ -17300,14 +17300,13 @@
    "owner": "Makita Corporation (Japan)",
    "action": "correct",
    "sources": [
-    "https://www.makita.co.jp/",
-    "https://www.makita.biz/company/about/data/"
+    "https://www.makita.co.jp/ir/upload_file/m005-m005_03/S100W2Z1.pdf"
    ],
    "price_source": null,
    "tier": "not-boycotted-verified",
-   "tier_basis": "Makita's own profile names Makita Corporation with its head office in Anjo, Aichi, Japan. A Japanese company: no US parent, no Israeli registration and no boycotted stake on the record, so the row is a no.",
-   "checkedAt": "2026-12-07",
-   "note": "Tier correction (BX338-CORR). The BX332 pass pulled the string 'israeli-registered-subsidiary' out of this row's own basis line and stored it as the tier, so a NO row carried a boycott tier and would have rendered as مقاطعة - the opposite of its basis. Verdict unchanged (NO); only the tier string is corrected to not-boycotted-verified. Original note: Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
+   "tier_basis": "NO. The parent is Japanese, not American: Makita's statutory securities report, filed under the Financial Instruments and Exchange Act with the Kanto Local Finance Bureau, names 株式会社マキタ (Makita Corporation) and gives its head office in Anjo, Aichi, Japan. The registered name carries the mark, so the brand tie is eponymous. No US parent, no Israeli registration and no boycotted stake appears.",
+   "checkedAt": "2026-12-08",
+   "note": "Quote is the cover block of the securities report in its own Japanese; the bracketed fields read: company name Makita Corporation, representative, and location of head office. The filing authority (Kanto Local Finance Bureau) is the jurisdiction evidence, not the address on its own.",
    "tierSource": "transcript",
    "display": "Makita",
    "sourceGrade": "company-own-page",
@@ -20192,14 +20191,13 @@
    "owner": "ECCO Sko A/S (Denmark)",
    "action": "correct",
    "sources": [
-    "https://www.ecco.com/",
-    "https://group.ecco.com/en/about-us"
+    "https://media.ecco.com/GroupCommunication/ecco_annual_report_2025/?page=9"
    ],
    "price_source": null,
    "tier": "not-boycotted-verified",
-   "tier_basis": "ECCO's own group site places the company's founding move and its home in Bredebro, southwest Denmark. A Danish company: no US parent, no Israeli registration and no boycotted stake on the record, so the row is a no.",
-   "checkedAt": "2026-12-07",
-   "note": "Tier correction (BX338-CORR). The BX332 pass pulled the string 'israeli-registered-subsidiary' out of this row's own basis line and stored it as the tier, so a NO row carried a boycott tier and would have rendered as مقاطعة - the opposite of its basis. Verdict unchanged (NO); only the tier string is corrected to not-boycotted-verified. Original note: Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
+   "tier_basis": "NO. The parent is Danish, not American: ECCO's own annual report gives the company as ECCO Sko A/S with its seat at Bredebro, Denmark, and its Danish CVR number 45 34 99 18. The registered name carries the mark, so the brand tie is eponymous. No US parent, no Israeli registration and no boycotted stake appears.",
+   "checkedAt": "2026-12-08",
+   "note": "Register named: Det Centrale Virksomhedsregister (CVR). The report prints the company block as separate lines; they are joined here.",
    "tierSource": "transcript",
    "display": "ECCO",
    "sourceGrade": "company-own-page",
@@ -26069,17 +26067,16 @@
     "باو باترول"
    ],
    "bo": "no",
-   "owner": "Spin Master Corp. (Canada)",
+   "owner": "Spin Master Corp. (Canada, Ontario)",
    "action": "correct",
    "sources": [
-    "https://www.spinmaster.com/en-us/brands/paw-patrol/",
-    "https://www.jumia.com.eg/spin-master-paw-patrol-rescue-mission-6047061-135125205.html"
+    "https://assets.ctfassets.net/r3qu44etwf9a/6u47Kiryq9MHZs2oX0xU7t/ea551f33cd75450924010a7fb181a3c3/TOY_2025_Annual_Information_Form.pdf"
    ],
    "price_source": null,
    "tier": "not-boycotted-verified",
-   "tier_basis": "No leg of Ahmed's criteria is met: the brand belongs to Spin Master, a Canadian company, and no Israeli parent, stake or registered entity is claimed on the row.",
-   "checkedAt": "2026-12-07",
-   "note": "Basis line rewritten (BX367-BASIS-REPAIR-7, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry.",
+   "tier_basis": "NO. The parent is Canadian, not American: Spin Master's own Annual Information Form says the company was formed under the Business Corporations Act (Ontario) and gives its registered office in Toronto, Ontario. The same filing names PAW Patrol among its brands. No US parent, no Israeli registration and no boycotted stake appears in the filing.",
+   "checkedAt": "2026-12-08",
+   "note": "Brand leg: the AIF's toy section lists 'its brands Cool Maker, Hatchimals, Kinetic Sand, Rubik's, PAW Patrol, Rubble & Crew'.",
    "tierSource": "transcript",
    "display": "Paw Patrol",
    "ruling_quote": "Page title \"PAW Patrol | Spin Master\"; the brand page sits in Spin Master's own brands section.",
