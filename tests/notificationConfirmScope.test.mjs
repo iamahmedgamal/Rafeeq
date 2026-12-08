@@ -11,7 +11,7 @@ test('the confirmation names the sending account', () => {
 })
 
 test('the confirmation carries a recipient count for both audiences', () => {
-  assert.ok(/محمّل \$\{confirmation\.loaded\|\|0\} سجل جمهور/.test(confirmBlock), 'an all-users send says how many records it read')
+  assert.ok(/العدد اللي الشاشة تعرفه: \{confirmation\.loaded\|\|0\} سجل جمهور محمّل في العينة/.test(confirmBlock), 'an all-users send says how many records it read, and that it is a sample')
   assert.ok(/مجموعة من \$\{confirmation\.count\|\|confirmation\.uids\.length\} مستخدم/.test(confirmBlock), 'a selected send says how many people')
 })
 

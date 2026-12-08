@@ -26,7 +26,7 @@ export default function AdminAudience({ canReadTickets }){
   const [q,setQ]=useState(''),[authFlt,setAuthFlt]=useState('all'),[open,setOpen]=useState(null),[mode,setMode]=useState('all'),[picked,setPicked]=useState([])
   const [flt,setFlt]=useState({auth:'any',push:'any',platform:'any',active:'any',installed:'any'})
   const [m,setM]=useState({kind:'inbox',category:'general',targetTab:'home',scheduledFor:'',title:'',body:'',push:true}),[st,setSt]=useState('')
-  const [sources,setSources]=useState({}),[sending,setSending]=useState(false),[confirmation,setConfirmation]=useState(null)
+  const [sources,setSources]=useState({}),[sending,setSending]=useState(false),[confirmation,setConfirmation]=useState(null),[typedCount,setTypedCount]=useState('')
   const sendLock=useRef(false),mounted=useRef(true)
   const [sendError,setSendError]=useState('')
   useAdminDraftProtection(!!m.title||!!m.body,sending)
@@ -79,9 +79,7 @@ export default function AdminAudience({ canReadTickets }){
     if(mode!=='all'&&(sources.users!=='ready'||!targets.length||(mode==='filter'&&flt.push!=='any'&&sources.tokens!=='ready'))){setSt('حمّل البيانات واختار مستلمين قبل الإرسال.');return}
     const reach=m.push?pushCount:(mode==='all'?users.length:targets.length)
     if(!reach){setSt(m.push?'مفيش سجل ربط إشعارات مربوط، فمفيش جهاز هيوصله Push. اختار «صامت في صندوق الوارد» أو مستلمين عندهم سجل إشعارات.':(mode==='all'?'مفيش سجلات جمهور محمّلة، فمش هنقدر نأكد إن فيه مستلم واحد. حمّل الجمهور الأول.':'مفيش مستلمين في المجموعة.'));return}
-    const scheduledForMs=m.scheduledFor?Date.parse(m.scheduledFor):0
-    if(m.scheduledFor&&(!Number.isFinite(scheduledForMs)||scheduledForMs<=Date.now()+30000)){setSt('اختار موعد في المستقبل.');return}
-    setSendError('');setConfirmation({ ...m, all:mode==='all', pushCount, reach, uids:targets.map(row=>row.id), scheduledForMs,id:doc(collection(db,'messages')).id,accountUid:auth.currentUser?.uid,by:auth.currentUser?.email,count:targets.length,loaded:users.length })
+    setSendError('');setTypedCount('');setConfirmation({ ...m, all:mode==='all', pushCount, reach, uids:targets.map(row=>row.id), scheduledForMs:0,id:doc(collection(db,'messages')).id,accountUid:auth.currentUser?.uid,by:auth.currentUser?.email,count:targets.length,loaded:users.length,matched:matches.length,leftOut:Math.max(0,matches.length-targets.length) })
   }
 
   const send=async plan=>{
@@ -90,13 +88,12 @@ export default function AdminAudience({ canReadTickets }){
     let inboxSaved=false
     try{
       if(!plan?.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.')
-      if(plan.scheduledForMs&&plan.scheduledForMs<=Date.now())throw Error('موعد الجدولة عدى. راجع الموعد من جديد.')
-      const d={title:plan.title.trim()||'رفيق',body:plan.body.trim(),kind:plan.kind,category:plan.category,targetTab:plan.targetTab,scheduledFor:plan.scheduledFor,scheduledForMs:plan.scheduledForMs,from:plan.by,ts:serverTimestamp()}
+      const d={title:plan.title.trim()||'رفيق',body:plan.body.trim(),kind:plan.kind,category:plan.category,targetTab:plan.targetTab,from:plan.by,ts:serverTimestamp()}
       if(plan.all)d.to='all';else{d.to='group';d.toUids=plan.uids}
       const batch=writeBatch(db);batch.set(doc(db,'messages',plan.id),d);batch.set(doc(db,'auditLog',plan.id),{by:plan.by,action:'إرسال رسالة',detail:plan.all?'للجميع':`مجموعة (${plan.uids.length})`,messageId:plan.id,ts:serverTimestamp()});await batch.commit();inboxSaved=true
       if(!mounted.current||auth.currentUser?.uid!==plan.accountUid)return
-      let result=plan.scheduledForMs?'تم حفظ الجدولة داخل التطبيق.':'تم حفظ الرسالة داخل التطبيق.'
-      if(plan.push&&!plan.scheduledForMs){
+      let result='تم حفظ الرسالة داخل التطبيق.'
+      if(plan.push){
         const batches=campaignPushBatches(plan.all,plan.uids)
         let sent=0
         let incomplete=false
@@ -111,7 +108,7 @@ export default function AdminAudience({ canReadTickets }){
       }
       if(!mounted.current||auth.currentUser?.uid!==plan.accountUid)return
       setConfirmation(null);setSt(result)
-      setM(previous=>({...previous,title:'',body:'',scheduledFor:''}))
+      setM(previous=>({...previous,title:'',body:''}))
       await load()
     }catch{if(mounted.current){const text=inboxSaved?'الرسالة اتحفظت في صندوق الوارد، لكن نتيجة إشعار الموبايل غير مؤكدة. متعيدش إرسال الرسالة.':'تعذر تأكيد حفظ الرسالة. ممكن تكون اتحفظت قبل انقطاع الرد. راجع السجل بالهوية قبل أي إعادة: '+plan.id;setSt(text);setSendError(text)}}
     finally{sendLock.current=false;if(mounted.current)setSending(false)}
@@ -120,8 +117,8 @@ export default function AdminAudience({ canReadTickets }){
   const oT=o?tickets.filter(t=>t.uid===o.uid):[]
   return <div className="space-y-3">
     <PageHeader title="الحملات والرسائل" subtitle="اختار الجمهور وراجع نطاق الإرسال قبل التأكيد."/>
-    <ConfirmModal open={!!confirmation} title="مراجعة الحملة" message={confirmation?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{confirmation.title.trim()||'رفيق'}</b><span className="block whitespace-pre-wrap">{confirmation.body.trim()}</span><span className="block">الجمهور: {confirmation.all?`كل مستخدمي التطبيق (محمّل ${confirmation.loaded||0} سجل جمهور)`:`مجموعة من ${confirmation.count||confirmation.uids.length} مستخدم`}</span><span className="block">القناة: {confirmation.push?`Push عبر FCM + صندوق الوارد · سجلات إشعارات مربوطة: ${confirmation.pushCount||0}`:confirmation.kind==='popup'?'تنبيه شاشة داخل التطبيق':'صامت في صندوق الوارد'}</span><span className="block">الحساب المرسل: <bdi dir="ltr" className="break-all">{confirmation.by||confirmation.accountUid||'غير معروف'}</bdi></span>{!confirmation.all&&<details><summary>هويات المستلمين الملتقطة</summary><span dir="ltr" className="block break-all">{confirmation.uids.join(', ')}</span></details>}<span className="block">النوع: {confirmation.kind} · التصنيف: {confirmation.category} · الوجهة: {confirmation.targetTab}</span><span className="block">{confirmation.scheduledForMs?'موعد صندوق الوارد: '+dmyTime(new Date(confirmation.scheduledForMs))+' · '+Intl.DateTimeFormat().resolvedOptions().timeZone:'إرسال فوري'}</span><span className="block">{confirmation.push&&!confirmation.scheduledForMs?'طلب Push منفصل، مش ضمان وصول.':'بدون إرسال Push. الجدولة تخص صندوق الوارد داخل التطبيق فقط.'}</span><span className="block">هوية العملية: {confirmation.id}</span></span>:''}
-      cancelDisabled={sending} confirmDisabled={sending||!!sendError||!confirmation?.reach} error={sendError} cancelText="إلغاء المراجعة" confirmText="تأكيد الإرسال" onCancel={()=>{if(!sending){setConfirmation(null);setSendError('')}}} onConfirm={()=>send(confirmation)}/>
+    <ConfirmModal open={!!confirmation} title="مراجعة الحملة" message={confirmation?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{confirmation.title.trim()||'رفيق'}</b><span className="block whitespace-pre-wrap">{confirmation.body.trim()}</span><span className="block">الجمهور: {confirmation.all?'كل مستخدمي التطبيق':`مجموعة من ${confirmation.count||confirmation.uids.length} مستخدم`}</span>{confirmation.all&&<span className="block">العدد اللي الشاشة تعرفه: {confirmation.loaded||0} سجل جمهور محمّل في العينة، و{confirmation.pushCount||0} سجل ربط إشعارات. ده مش إجمالي المستخدمين ولا عدد أجهزة ولا تأكيد وصول.</span>}{confirmation.leftOut>0&&<span className="block">المجموعة اتقصت عند الحد: {confirmation.matched} مطابق، و{confirmation.leftOut} مش هيوصلهم حاجة من الحملة دي.</span>}{confirmation.all&&<span className="block">الإرسال لكل المستخدمين محتاج تأكيد مكتوب: اكتب عدد سجلات الجمهور المحمّلة ({confirmation.loaded||0}) تحت.</span>}{confirmation.all&&<input aria-label="اكتب عدد سجلات الجمهور للتأكيد" dir="ltr" inputMode="numeric" className={inp} value={typedCount} onChange={e=>setTypedCount(e.target.value)} />}<span className="block">القناة: {confirmation.push?`Push عبر FCM + صندوق الوارد · سجلات إشعارات مربوطة: ${confirmation.pushCount||0}`:confirmation.kind==='popup'?'تنبيه شاشة داخل التطبيق':'صامت في صندوق الوارد'}</span><span className="block">الحساب المرسل: <bdi dir="ltr" className="break-all">{confirmation.by||confirmation.accountUid||'غير معروف'}</bdi></span>{!confirmation.all&&<details><summary>هويات المستلمين الملتقطة</summary><span dir="ltr" className="block break-all">{confirmation.uids.join(', ')}</span></details>}<span className="block">النوع: {confirmation.kind} · التصنيف: {confirmation.category} · الوجهة: {confirmation.targetTab}</span><span className="block">إرسال فوري. مفيش جدولة على الشاشة دي، ومفيش جدولة على السيرفر.</span><span className="block">{confirmation.push&&!confirmation.scheduledForMs?'طلب Push منفصل، مش ضمان وصول.':'بدون إرسال Push. الجدولة تخص صندوق الوارد داخل التطبيق فقط.'}</span><span className="block">هوية العملية: {confirmation.id}</span></span>:''}
+      cancelDisabled={sending} confirmDisabled={sending||!!sendError||!confirmation?.reach||(confirmation?.all&&typedCount.trim()!==String(confirmation?.loaded||0))} error={sendError} cancelText="إلغاء المراجعة" confirmText="تأكيد الإرسال" onCancel={()=>{if(!sending){setConfirmation(null);setSendError('');setTypedCount('')}}} onConfirm={()=>send(confirmation)}/>
     <fieldset disabled={sending||!!confirmation} className="space-y-3">
     <div className={card+' space-y-2'}>
       <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="min-w-0 font-bold">سجلات المستخدمين المحمّلة ({sources.users==='ready'?users.length:(sources.users==='error'?'القراءة فشلت':'لسه ما اتقرأتش')})</h2><button className="shrink-0 whitespace-nowrap text-xs underline" disabled={audienceBusy} onClick={load}>تحديث</button></div>
@@ -155,7 +152,7 @@ export default function AdminAudience({ canReadTickets }){
         <Sel v={flt.active} set={v=>setFlt({...flt,active:v})} opts={[['any','النشاط: أي وقت'],['1','آخر يوم'],['7','آخر 7 أيام'],['30','آخر 30 يوم']]}/>
         <Sel v={flt.installed} set={v=>setFlt({...flt,installed:v})} opts={[['any','التثبيت: الكل'],['yes','مثبّت كتطبيق']]}/></div>}
       {mode==='selected'&&<p className="text-xs text-slate-500 dark:text-slate-400">اختار عملاء من القائمة فوق بزرار "ضيفه لمجموعة الإرسال". {picked.length>0&&<button className="underline" onClick={()=>setPicked([])}>مسح الكل</button>}</p>}
-      <p className="rounded-xl bg-emerald/10 px-3 py-2 text-xs font-semibold">الجمهور: {mode==='all'?'كل المستخدمين':(sources.users==='ready'?`${targets.length} من العينة`:'العينة لسه ما اتقرأتش')} · سجلات ربط إشعارات، مش إذن أو وصول مؤكد: {sources.tokens==='ready'?pushCount:(sources.tokens==='error'?'القراءة فشلت':'لسه ما اتقرأتش')}{matches.length>CAMPAIGN_GROUP_LIMIT?` · الحد الأقصى للمجموعة ${CAMPAIGN_GROUP_LIMIT}.`:''}</p>
+      <p className="rounded-xl bg-emerald/10 px-3 py-2 text-xs font-semibold">الجمهور: {mode==='all'?'كل المستخدمين (الشاشة مش عارفة إجمالي المستخدمين)':(sources.users==='ready'?`${targets.length} من العينة`:'العينة لسه ما اتقرأتش')}{mode!=='all'&&sources.users==='ready'&&matches.length>targets.length?` · الحد ${CAMPAIGN_GROUP_LIMIT}: ${matches.length} مطابق، ${matches.length-targets.length} مش هيوصلهم حاجة`:''} · سجلات ربط إشعارات، مش إذن أو وصول مؤكد: {sources.tokens==='ready'?pushCount:(sources.tokens==='error'?'القراءة فشلت':'لسه ما اتقرأتش')}{matches.length>CAMPAIGN_GROUP_LIMIT?` · الحد الأقصى للمجموعة ${CAMPAIGN_GROUP_LIMIT}.`:''}</p>
       <p className="text-xs text-slate-500 dark:text-slate-400">علامة التثبيت بتتسجل وقت الزيارة لما تكون من تطبيق مثبّت، مش كشف حالي بكل التطبيقات المثبتة. وعداد الربط بيعدّ سجلات ربط الإشعارات، مش أجهزة فريدة ولا توكنات صالحة.</p>
       <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3">
         {[['push','Push عبر FCM للمتصفحات المدعومة','inbox',true],['popup','تنبيه شاشة داخل التطبيق','popup',false],['silent','صامت في صندوق الوارد','inbox',false]].map(([id,lbl,kd,ps])=>{
@@ -166,13 +163,10 @@ export default function AdminAudience({ canReadTickets }){
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
         <Sel v={m.category} set={v=>setM({...m,category:v})} opts={[['general','التصنيف: إشعار عام'],['religious','ديني / أذكار / صيام'],['parenting','تربوي وصحة الأسرة'],['services','خدمات حكومية وفواتير'],['update','تحديث ومميزات التطبيق']]}/>
         <Sel v={m.targetTab} set={v=>setM({...m,targetTab:v})} opts={[['home','عند الضغط يفتح: الرئيسية'],['worship','صلاتك والأذكار'],['family','بيتك وولادك'],['services','ورقك والمصالح'],['transit','المواصلات'],['bills','فواتيرك'],['vault','الخزنة'],['community','المجتمع']]}/>
-        <div>
-          <DateTimeInput className={inp} value={m.scheduledFor} onChange={e=>setM({...m,scheduledFor:e.target.value})} title="موعد الجدولة (اتركه فارغاً للإرسال الفوري)"/>
-        </div>
       </div>
       <input aria-label="عنوان الرسالة" className={inp} placeholder="العنوان" value={m.title} onChange={e=>setM({...m,title:e.target.value})}/>
       <textarea aria-label="نص الحملة" className={inp} rows={3} placeholder="نص الرسالة" value={m.body} onChange={e=>setM({...m,body:e.target.value})}/>
-      <Button variant="primary" disabled={sending||!m.body.trim()} onClick={planSend}>{sending?'جاري الحفظ…':m.scheduledFor?'جدولة رسالة داخل التطبيق':'مراجعة الإرسال'}</Button>
+      <Button variant="primary" disabled={sending||!m.body.trim()} onClick={planSend}>{sending?'جاري الحفظ…':'مراجعة الإرسال'}</Button>
       {st&&<p role="status" className="text-xs font-semibold">{st}</p>}
     </div>
     </fieldset>

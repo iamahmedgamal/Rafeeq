@@ -16,7 +16,8 @@ import { loadPrayerSchedule, prayerCityPreference, prayerCountryCityPreference, 
 import { clearObsoleteGpsPrayerNotifications, scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { syncAllWidgets } from '../utils/widgets'
 import { expensesWidgetData } from '../utils/expensesStore'
-import { readWirdResume, wirdResumeLabel } from '../utils/wirdResume'
+import { readWirdResume, wirdSurahLabel } from '../utils/wirdResume'
+import HomeSectionsHeader from './HomeSectionsHeader'
 import { arCount, MEMBERS_FORMS } from '../utils/arPlural'
 import { FAMILY_VACCINES } from '../data/family'
 import { nextVaccineStage, isVerifiedVaccine } from '../utils/familyDates'
@@ -120,8 +121,11 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
     dragState.current=null;setDrag(null);setGhost(null)
   }
 
+  // Press and hold a section card to arrange the grid. With no arrange pill on the browsing screen, the hold is
+  // the way in: the same gesture the reorder hint already describes, and the card you held comes up in your hand
+  // instead of the grid just switching modes. A tap still opens the section, because the hold marks itself.
+  const holdEntry=useRef(false)
   const onCardPointerDown=(c,items,e)=>{
-    if(!editOrder)return
     if(e.target.closest&&e.target.closest('[data-rf-arrow]'))return
     pressRef.current={id:c.id,x:e.clientX,y:e.clientY,lastY:e.clientY,moved:false}
     clearTimeout(pressTimer.current)
@@ -135,6 +139,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       setGhost(r?{x:r.left,y:r.top,w:r.width,h:r.height,dx:p.x-r.left,dy:p.y-r.top}:null)
       setDrag({id:c.id,to:ids.indexOf(c.id),card:c})
       haptic(12)
+      if(!editOrder){holdEntry.current=true;setEditOrder(true)}
     },220)
   }
 
@@ -248,12 +253,13 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       <SearchComponent openPortal={openPortal} openService={openService} sections={searchSections} t={t} lang={lang} remoteCfg={remoteCfg} live={live}/>
     </section>
 
-    {/* The prayer card, 7 Dec: a 134dp body with the 28dp strip fused to its bottom edge, then the trip as a
-        bare 34dp row 8dp under it. Nothing else lives on this block: the two pills are gone, and the weather
-        condition left the home with them (the temperature stayed, in the strip). 8 Dec: the dollar rate left the
-        strip too and became its own bare row under the trip, so the card carries the place and the temperature only. */}
+    {/* The prayer card, 7 Dec: a 134dp body with a strip fused to its bottom edge, then the trip as a bare 34dp
+        row 8dp under it. 8 Dec, from Ahmed's critique of the home screen: the card looked empty underneath and
+        ended on a bare band, so the strip is now a drawn surface (horizon wash and a low skyline) instead of a flat
+        fill, and the dollar rate moved back onto that line, beside the place and the temperature, rather than
+        sitting alone as its own row under the card. */}
     <div className="space-y-2">
-      {sectionActive('worship')&&<section aria-label="النهارده" className={'rf-prayer-card'+(showStrip?'':' rf-no-strip')}>
+      {worshipActive&&<section aria-label="النهارده" className={'rf-prayer-card'+(showStrip||homeRate?'':' rf-no-strip')}>
         <button onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className={'rf-prayer-body rf-tap '+TAP+' '+align}>
           <div className="flex items-center gap-2 text-[14px] font-normal leading-[18px]">
             <span aria-hidden="true" className="rf-prayer-dot shrink-0"/>
@@ -273,26 +279,30 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
             <div className="h-full rounded-full" style={{width:`${100-prayerProgress.pct}%`,background:'var(--rf-card-amber)'}}/>
           </div>}
         </button>
-        {showStrip&&<div data-testid="home-prayer-strip" className="rf-prayer-strip">
+          {(showStrip||homeRate)&&<div data-testid="home-prayer-strip" className="rf-prayer-strip">
           {stripPlace&&<span className="rf-prayer-strip-end"><MapPin size={12} className="shrink-0" aria-hidden="true"/><span>{weather?.temp!=null?`${stripPlace} ${LRI}${weather.temp}°${PDI}`:stripPlace}</span></span>}
+          {homeRate&&<button type="button" data-testid="home-rate-row" onClick={()=>openPortal('abroad',{section:'currency'})} className={'rf-prayer-strip-end rf-prayer-strip-rate rf-tap '+TAP}>
+            <span className="rf-strip-rate-label">دولار</span>
+            <span className="rf-num">= {LRI}{homeRate}{PDI} ج.م</span>
+          </button>}
         </div>}
       </section>}
+      {!worshipActive&&homeRate&&<button type="button" data-testid="home-rate-row" onClick={()=>openPortal('abroad',{section:'currency'})} className={'rf-trip-row rf-tap '+TAP}>
+        <span className="shrink-0 text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-card-ink)'}}>دولار</span>
+        <span className="min-w-0 truncate text-[12.5px] font-normal leading-4 rf-num" style={{color:'var(--rf-card-2nd-ink)'}}>= {LRI}{homeRate}{PDI} ج.م</span>
+        <Chev size={16} className="ms-auto shrink-0" style={{color:'var(--rf-card-2nd-ink)'}} aria-hidden="true"/>
+      </button>}
       {nextTrip&&<button type="button" data-testid="home-trip-row" onClick={()=>openPortal('services')} className={'rf-trip-row rf-tap '+TAP}>
         <FileText size={16} className="shrink-0" style={{color:'var(--rf-card-2nd-ink)'}} aria-hidden="true"/>
         <span className="shrink-0 text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-card-ink)'}}>مشوار قادم</span>
         {nextTrip.name&&<span className="min-w-0 truncate text-[12.5px] font-normal leading-4" style={{color:'var(--rf-card-2nd-ink)'}}>· {nextTrip.name}</span>}
         <Chev size={16} className="ms-auto shrink-0" style={{color:'var(--rf-card-2nd-ink)'}} aria-hidden="true"/>
       </button>}
-      {homeRate&&<button type="button" data-testid="home-rate-row" onClick={()=>openPortal('abroad',{section:'currency'})} className={'rf-trip-row rf-tap '+TAP}>
-        <span className="shrink-0 text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-card-ink)'}}>دولار</span>
-        <span className="min-w-0 truncate text-[12.5px] font-normal leading-4 rf-num" style={{color:'var(--rf-card-2nd-ink)'}}>= {LRI}{homeRate}{PDI} ج.م</span>
-        <Chev size={16} className="ms-auto shrink-0" style={{color:'var(--rf-card-2nd-ink)'}} aria-hidden="true"/>
-      </button>}
     </div>
 
     {wird&&!editOrder&&<button type="button" data-testid="wird-resume" onClick={()=>openPortal('worship',{sub:'quran',page:wird.page})} className={'rf-tap '+TAP+' flex w-full items-center gap-3 rounded-[20px] border border-line bg-white px-3 py-2.5 text-start dark:border-night-line dark:bg-night-2'}>
       <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint"><span className="rf-num text-[19px] font-bold leading-none">{wird.page}</span></span>
-      <span className="min-w-0 flex-1"><span className="block text-[15px] font-bold leading-tight text-nile dark:text-white">كمّل وردك</span><span className="mt-0.5 block truncate text-[12px] leading-tight text-slate-500 dark:text-slate-400">{wirdResumeLabel(wird)}{wird.audio&&wird.audio.page===wird.page?` · آخر تلاوة آية ${wird.audio.ayah}`:''}</span></span>
+      <span className="min-w-0 flex-1"><span className="block text-[15px] font-bold leading-tight text-nile dark:text-white">كمّل وردك</span><span className="mt-0.5 block truncate text-[12px] leading-tight text-slate-500 dark:text-slate-400">{wirdSurahLabel(wird)}{wird.audio&&wird.audio.page===wird.page?` · آخر تلاوة آية ${wird.audio.ayah}`:''}</span></span>
     </button>}
 
     {(lang==='en'?live?.banner?.textEn:live?.banner?.text)&&<div className="flex">
@@ -312,15 +322,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       </div>
     </>}
     <section className="space-y-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
-        <h2 className="text-[14px] font-bold text-nile dark:text-white">{t('mainSections')}</h2>
-        <span className="flex items-center gap-2">
-          {userOrder&&!editOrder&&<button type="button" onClick={()=>{saveOrder(null);setEditOrder(false)}} className="inline-flex min-h-9 items-center gap-1 rounded-full border border-line px-3 text-xs font-bold text-slate-600 dark:border-night-line dark:text-slate-300"><RotateCcw size={12}/>{lang==='en'?'Reset order':'رجّع الترتيب الأصلي'}</button>}
-          <button type="button" onClick={()=>{haptic(8);setEditOrder(v=>!v)}} className="inline-flex min-h-9 items-center rounded-full bg-mint-wash px-3 text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint">{editOrder?(lang==='en'?'Done':'تم'):(lang==='en'?'Arrange':'ترتيب الأقسام')}</button>
-          {editOrder&&<button type="button" onClick={()=>saveOrder(null)} disabled={!userOrder} className="inline-flex min-h-9 items-center rounded-full border border-line px-3 text-xs font-bold text-slate-600 disabled:opacity-40 dark:border-night-line dark:text-slate-300">{lang==='en'?'Reset to default':'رجّع الترتيب الأصلي'}</button>}
-        </span>
-      </div>
-      {editOrder&&<p className="rf-page-enter px-0.5 pb-0.5 text-xs font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?'Press and hold a card, then drag it where you want.':'اضغط مطوّل على أي قسم واسحبه للمكان اللي تحبه.'}</p>}
+      <HomeSectionsHeader title={t('mainSections')} lang={lang} editOrder={editOrder} hasUserOrder={Boolean(userOrder)} onDone={()=>{haptic(8);setEditOrder(false)}} onReset={()=>saveOrder(null)}/>
       {(userOrder?[{title:lang==='en'?'My order':'ترتيبي',ids:userOrder}]:live?.cards?.length?[{title:lang==='en'?'Explore Rafeeq':'أقسام رفيق',ids:LIVE_CARD_IDS}]:[
         { title: '', ids: ['expenses','products','community','bills','cards','services','transit','worship','family','vault','schools','goals','emergency','abroad'] }
       ]).map(grp=>{
@@ -337,16 +339,10 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
             const byId=id=>items.find(c=>c.id===id)
             const card=(id)=>byId(id)
             const ex=card('expenses'),day=card('cards'),prod=card('products'),ask=card('community'),billCard=card('bills')
+            const ProdIcon=prod&&prod.I
             const shell='rounded-[18px] border border-line p-3 text-start dark:border-night-line'
             return <>
               <div data-testid="home-lead-cards" className="grid grid-cols-2 gap-3">
-                {day&&<div className={'flex min-h-[116px] flex-col justify-between bg-amber-50 dark:bg-amber-500/10 '+shell}>
-                  <button type="button" onClick={()=>openPortal('cards')} className={'rf-tap '+TAP+' block w-full text-start'}>
-                    <span className="block text-[13px] font-bold text-amber-900 dark:text-amber-200">{day.liveTitle||cardTitle(day)}</span>
-                    <span className="mt-1 block text-xs leading-4 text-amber-900/80 dark:text-amber-200/80">{cardDesc(day)}</span>
-                  </button>
-                  <button type="button" onClick={()=>openPortal('cards')} className="rf-tap mt-2 inline-flex min-h-9 w-full items-center justify-center rounded-xl bg-amber-500/20 px-2 text-[12px] font-bold text-amber-900 dark:text-amber-200">شوف البطاقة</button>
-                </div>}
                 {ex&&<div data-testid="home-expenses-row" className={'col-span-1 flex min-h-[116px] flex-col justify-between bg-mint-wash dark:bg-brand/15 '+shell}>
                   <button type="button" onClick={()=>openPortal('expenses')} className={'rf-tap '+TAP+' block w-full text-start'}>
                     <span className="block text-[13px] font-bold text-nile dark:text-mint">{ex.liveTitle||cardTitle(ex)}</span>
@@ -355,16 +351,13 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                   </button>
                   <button type="button" onClick={onAddExpense} className="rf-tap mt-2 inline-flex min-h-9 w-full items-center justify-center rounded-xl bg-brand px-2 text-[12px] font-bold text-white">سجّل مصروف</button>
                 </div>}
-                {ask&&<div className={'flex min-h-[94px] flex-col justify-between bg-violet-50 dark:bg-violet-500/10 '+shell}>
-                  <button type="button" onClick={()=>openPortal('community')} className={'rf-tap '+TAP+' block w-full text-start'}>
-                    <span className="block text-[13px] font-bold text-violet-900 dark:text-violet-200">{ask.liveTitle||cardTitle(ask)}</span>
-                    <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{ask.liveDescription||cardDesc(ask)}</span>
-                  </button>
-                </div>}
-                {prod&&<div className={'flex min-h-[94px] flex-col justify-between '+shell}>
+                {prod&&<div data-testid="home-products-card" className={'flex min-h-[116px] flex-col justify-between '+shell}>
                   <button type="button" onClick={()=>openPortal('products')} className={'rf-tap '+TAP+' block w-full text-start'}>
-                    <span className="block text-[13px] font-bold text-nile dark:text-white">{prod.liveTitle||cardTitle(prod)}</span>
-                    <span className="mt-0.5 block text-[12px] text-slate-500 dark:text-slate-400">امسح باركود أو اكتب الاسم</span>
+                    <span className="flex items-center gap-2">
+                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><ProdIcon size={17}/></span>
+                      <span className="block min-w-0 text-[13px] font-bold text-nile dark:text-white">{prod.liveTitle||cardTitle(prod)}</span>
+                    </span>
+                    <span className="mt-1 block text-[12px] leading-4 text-slate-500 dark:text-slate-400">امسح باركود أو اكتب الاسم</span>
                   </button>
                 </div>}
               </div>
@@ -376,6 +369,21 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                 <span className="grid h-9 w-9 place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><Icon size={20}/></span>
                 <span className="text-[12px] font-bold leading-tight text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
               </button>})}</div>})()}
+              {(day||ask)&&<div data-testid="home-more-cards" className="grid grid-cols-2 gap-3">
+                {day&&<div className={'flex min-h-[104px] flex-col justify-between bg-amber-50 dark:bg-amber-500/10 '+shell}>
+                  <button type="button" onClick={()=>openPortal('cards')} className={'rf-tap '+TAP+' block w-full text-start'}>
+                    <span className="block text-[13px] font-bold text-amber-900 dark:text-amber-200">{day.liveTitle||cardTitle(day)}</span>
+                    <span className="mt-1 block text-xs leading-4 text-amber-900/80 dark:text-amber-200/80">{cardDesc(day)}</span>
+                  </button>
+                  <button type="button" onClick={()=>openPortal('cards')} className="rf-tap mt-2 inline-flex min-h-9 w-full items-center justify-center rounded-xl bg-amber-500/20 px-2 text-[12px] font-bold text-amber-900 dark:text-amber-200">شوف البطاقة</button>
+                </div>}
+                {ask&&<div data-testid="home-ask-card" className={'flex min-h-[104px] flex-col justify-between bg-violet-50 dark:bg-violet-500/10 '+shell}>
+                  <button type="button" onClick={()=>openPortal('community')} className={'rf-tap '+TAP+' block w-full text-start'}>
+                    <span className="block text-[13px] font-bold text-violet-900 dark:text-violet-200">{ask.liveTitle||cardTitle(ask)}</span>
+                    <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{ask.liveDescription||cardDesc(ask)}</span>
+                  </button>
+                </div>}
+              </div>}
               {showFamily&&<section aria-label="بيتك" className="rounded-[18px] border border-line bg-white p-3.5 dark:border-night-line dark:bg-night-2">
                 <div className="flex items-baseline justify-between gap-2">
                   <h2 className="text-[15px] font-bold text-nile dark:text-white">بيتك</h2>
@@ -399,7 +407,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
               const tone='bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint'
               const isDragged=drag&&drag.id===c.id
               const isTarget=drag&&drag.to===cardIdx&&drag.id!==c.id
-              return <button key={c.id} ref={el=>{cardRefs.current[c.id]=el}} onPointerDown={e=>onCardPointerDown(c,items,e)} onClick={()=>{if(!editOrder)openPortal(c.id)}} onKeyDown={e=>{if(editOrder&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();moveCard(c.id,e.key==='ArrowUp'?-1:1)}}} className={'rf-service-card rf-tap flex min-w-0 rounded-[18px] border border-line bg-white dark:border-night-line dark:bg-night-2 '+(big?'min-h-[96px] flex-col gap-2.5 p-3 ':'min-h-[56px] flex-row items-center gap-2.5 p-2.5 ')+align+(editOrder?' select-none border-brand ring-1 ring-brand/50 ':'')+(isDragged?' opacity-40 ':'')+(isTarget?' ring-2 ring-brand ring-offset-2 dark:ring-offset-night ':'')} style={editOrder?{touchAction:'none'}:undefined}>
+              return <button key={c.id} ref={el=>{cardRefs.current[c.id]=el}} onPointerDown={e=>onCardPointerDown(c,items,e)} onClick={()=>{if(holdEntry.current){holdEntry.current=false;return}if(!editOrder)openPortal(c.id)}} onKeyDown={e=>{if(editOrder&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();moveCard(c.id,e.key==='ArrowUp'?-1:1)}}} className={'rf-service-card rf-tap flex min-w-0 rounded-[18px] border border-line bg-white dark:border-night-line dark:bg-night-2 '+(big?'min-h-[96px] flex-col gap-2.5 p-3 ':'min-h-[56px] flex-row items-center gap-2.5 p-2.5 ')+align+(editOrder?' select-none border-brand ring-1 ring-brand/50 ':'')+(isDragged?' opacity-40 ':'')+(isTarget?' ring-2 ring-brand ring-offset-2 dark:ring-offset-night ':'')} style={editOrder?{touchAction:'none'}:undefined}>
                 <span className={(big?'w-full ':'shrink-0 ')+'flex items-start justify-between'}>
                   <span className={(big?'h-11 w-11 ':'h-8 w-8 ')+'grid place-items-center rounded-xl '+tone}><Icon size={big?28:15}/></span>
                   {editOrder&&<span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-full bg-brand text-white"><Check size={16}/></span>}

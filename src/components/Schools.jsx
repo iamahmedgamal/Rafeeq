@@ -476,7 +476,7 @@ function FeeBlock({ f, lang = 'ar' }) {
 const FIELD_AR = lang => ({ area: trEn('المنطقة', lang), address: trEn('العنوان', lang), phone: trEn('التليفون', lang), coordinates: trEn('الموقع على الخريطة', lang), languages: trEn('اللغات', lang), stages: trEn('المراحل', lang), fees: trEn('المصروفات', lang) })
 function SourceLine({ s, lang = 'ar' }) {
   const en = lang === 'en'
-  const date = /^\d{4}-\d{2}-\d{2}$/.test(s.sourceUpdatedAt || '') ? s.sourceUpdatedAt : ''
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(s.sourceUpdatedAt || '') ? dmy(s.sourceUpdatedAt) : ''
   const open = (Array.isArray(s.unconfirmed) ? s.unconfirmed : []).filter(k => k !== 'fees' || !s.feeInfo).map(k => FIELD_AR(lang)[k]).filter(Boolean)
   return (
     <div data-testid="school-source" className="mb-2 space-y-1 text-xs leading-5 text-slate-500 dark:text-slate-400">

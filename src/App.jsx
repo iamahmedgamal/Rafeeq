@@ -299,13 +299,17 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
                 // دون تاريخ تعريفة واضح، فلا نعرضه كسعر حالي أو إجمالي ولا ننقل حسابًا أو كود دفع», so its base
                 // rows (50 and 110) must not appear as a price column. tax-card-extract's «بدون رسوم» is scoped in
                 // its own label to الإصدار لأول مرة, so it is not the fee for تجديد أو بدل فاقد أو تالف and stays out.
+                // 8 Dec (Ahmed): «منقول من تقرير» was printed on every priced line, and it does not need to be shown
+                // there at all: a line that carries a number shows the number only, and where the number came from
+                // lives in the «المصادر» fold, which lists every fee row with its state, its sentence and its page. A
+                // row with no number keeps its statement, because there the state is the whole of what the row says.
                 const priceOf=o=>/^\s*[+]?\d[\d.,]*\s*(جنيه|جنيهًا|جنيهات)/.test(o.fee)&&!o.fee.includes('%')
                 const rawFees=feesOf(cur,null)
                 const tariff=['integrated-card.renew'].includes(`${cur.id}.${v?.id||''}`)?[]:normalizeOptions({...cur,options:null},null,rawFees).map(o=>{const raw=rawFees[o.idx]||{};return {...o,label:String(raw.label||o.label),state:raw.state,source:raw.source,sourceUrl:raw.sourceUrl,sourceDate:raw.sourceDate,sourceDateKind:raw.sourceDateKind,sourceReachable:raw.sourceReachable}}).filter(o=>priceOf(o)||(o.state&&!o.fee))
                 if(tariff.length)return <div data-testid="service-options-tariff" className="space-y-2">
                   <p className="text-xs font-bold text-nile dark:text-white">التعريفة الرسمية للخدمة</p>
                   {(()=>{
-                    return <div data-testid="service-tariff-chips" className="flex flex-wrap gap-1.5">{tariff.map(o=>{const on=(feePick[cur.id]||0)===o.idx;const two=(()=>{const w=String(o.label||'').split(/[–—-]/)[0].trim().split(/\s+/);const t=w.length>3?w[0]+' '+w[1]:w.join(' ');return t.length>24?t.substring(0,24):t})();return <button key={o.idx} type="button" aria-pressed={on} onClick={()=>setFeePick(p=>({...p,[cur.id]:o.idx}))} className={'flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 text-start text-xs '+(on?'border-brand bg-brand/10 text-nile shadow-sm dark:text-white':'border-slate-200 bg-white text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300')}><span className="font-extrabold">{two}</span>{o.fee&&<span className="font-bold text-brand rf-num dark:text-mint">{o.fee}</span>}{(o.state&&o.state!=='current')||!o.fee?<span data-testid="service-tariff-state" className="rounded-md bg-gold/20 px-1 text-xs font-bold text-amber-700 dark:text-gold">{((feeStateOf(o)||{}).badge)||'غير مؤكد'}</span>:null}</button>})}</div>
+                    return <div data-testid="service-tariff-chips" className="flex flex-wrap gap-1.5">{tariff.map(o=>{const on=(feePick[cur.id]||0)===o.idx;const two=(()=>{const w=String(o.label||'').split(/[–—-]/)[0].trim().split(/\s+/);const t=w.length>3?w[0]+' '+w[1]:w.join(' ');return t.length>24?t.substring(0,24):t})();return <button key={o.idx} type="button" aria-pressed={on} onClick={()=>setFeePick(p=>({...p,[cur.id]:o.idx}))} className={'flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 text-start text-xs '+(on?'border-brand bg-brand/10 text-nile shadow-sm dark:text-white':'border-slate-200 bg-white text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300')}><span className="font-extrabold">{two}</span>{o.fee&&<span className="font-bold text-brand rf-num dark:text-mint">{o.fee}</span>}{!o.fee&&<span data-testid="service-tariff-state" className="rounded-md bg-gold/20 px-1 text-xs font-bold text-amber-700 dark:text-gold">{((feeStateOf(o)||{}).badge)||'غير مؤكد'}</span>}</button>})}</div>
                   })()}
 
 
@@ -399,7 +403,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
             {v&&v.contentSource&&<p data-testid="variant-content-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">محتوى معدّل من فريق رفيق. المصدر: <a href={v.contentSource.url} target="_blank" rel="noreferrer" className="underline">{v.contentSource.url}</a> (تاريخ {v.contentSource.date})</p>}
                   <p className="text-slate-500 dark:text-slate-400">{lang==='en'?'Rafeeq is independent and not affiliated with any government body. Confirm fees with the authority before you pay.':'رفيق تطبيق مصري مستقل ومش تابع لأي جهة حكومية. اتأكد من الرسوم مع الجهة قبل ما تدفع.'}</p>
                 {docCites.length>0&&<div data-testid="service-docs-sources" className="space-y-1 border-t border-line pt-2 dark:border-night-line"><p className="font-bold">مصادر الأوراق ({docCites.length})</p><ul className="space-y-1">{docCites.map(r=><li key={r.key}><span className="font-bold text-slate-600 dark:text-slate-300">{r.nm}</span>{' — '}{r.cit}</li>)}</ul></div>}
-                  {(()=>{const rows=(fs||[]).map((f,i)=>({f,i})).filter(({f})=>feeSourceHref(f)||/^\d{4}-\d{2}-\d{2}$/.test(String(f&&f.sourceDate||'')))
+                  {(()=>{const rows=(fs||[]).map((f,i)=>({f,i})).filter(({f})=>feeSourceHref(f)||/^\d{4}-\d{2}-\d{2}$/.test(String(f&&f.sourceDate||''))||Boolean(feeStateOf(f)))
         if(!rows.length)return null
         return <div data-testid="service-sources-panel" data-sources-hub="account" className="space-y-1.5 border-t border-line pt-2 dark:border-night-line">
           <ul className="mt-2 space-y-1.5 leading-5 text-slate-600 dark:text-slate-300">{rows.map(({f,i})=>{const href=feeSourceHref(f)||'',dt=/^\d{4}-\d{2}-\d{2}$/.test(String(f&&f.sourceDate||''))?f.sourceDate:'';const shared=feeStateOf(f);return <li key={i}><span className="font-bold">{String(f.label||'رسم')}</span>{href&&<> · <a href={href} target="_blank" rel="noreferrer" className="font-bold underline"><bdi dir="ltr">{sourceLabel(cur,href)}</bdi></a></>}{dt&&<> · مُراجع <bdi dir="ltr">{dmyOf(Date.parse(dt))}</bdi></>}{shared&&<span className="mt-0.5 block text-slate-500 dark:text-slate-400">{shared.badge}{' — '}{shared.line}</span>}</li>})}</ul>
@@ -1018,7 +1022,8 @@ function useInbox(){
       setM(filterMessagesForUser(merged.filter(msg=>!msg.scheduledForMs||Number(msg.scheduledForMs)<=Date.now()),firstSeenMs))
     }
     const sub=(k,q)=>onSnapshot(q,s=>{parts[k]=s.docs.map(d=>({...d.data(),id:d.id}));sync()},()=>{})
-    const subs=[sub('a',query(collection(db,'messages'),where('to','==','all'),limit(60)))]
+    // Sixty was a silent ceiling: once sixty newer messages existed, a real announcement fell out of every inbox.
+    const subs=[sub('a',query(collection(db,'messages'),where('to','==','all'),limit(200)))]
     if(u?.email)subs.push(sub('b',query(collection(db,'messages'),where('to','==',u.email.toLowerCase()))))
     if(u?.uid)subs.push(sub('c',query(collection(db,'messages'),where('toUids','array-contains',u.uid))))
     return()=>subs.forEach(f=>f())

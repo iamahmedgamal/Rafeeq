@@ -2,9 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
-// The home prayer card, 7 Dec. Ahmed rejected the two pills under it and drew the shape himself: one thin light
-// strip fused to the card's bottom edge, the place and the temperature at its right end, and the trip as a bare
-// row under it. 8 Dec: the dollar rate left the strip and became its own bare row under the trip.
+// The home prayer card, 7 Dec. Ahmed rejected the two pills under it and drew the shape himself: one light strip
+// fused to the card's bottom edge, the place and the temperature at one end. 8 Dec: he said the card looked empty
+// underneath, so the strip is now a drawn surface (horizon wash + skyline) and the dollar rate sits on that same
+// line, beside the place, instead of alone in a bare row under the card.
 // These assertions hold the numbers and the two runs that cannot be left to a stylesheet: the isolate around
 // «13°» and around «54.12», and the currency label never separating from its number.
 const home = readFileSync(new URL('../src/components/HomeHub.jsx', import.meta.url), 'utf8')
@@ -16,16 +17,11 @@ const PDI = '\u2069'
 const srgb = c => { const v = c / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }
 const lum = rgb => 0.2126 * srgb(rgb[0]) + 0.7152 * srgb(rgb[1]) + 0.0722 * srgb(rgb[2])
 const contrast = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05) }
-const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))
-const token = name => (css.match(new RegExp('--' + name + ':\\s*(#[0-9A-Fa-f]{6})')) || [])[1]
 
-// The three fills the card body actually composites to: rgb(var(--c-mint-wash) / .30) over each mode's page.
-const BODY = { light: [229, 237, 233], dark: [75, 93, 94], black: [68, 73, 71] }
-
-test('the card is one object: 134dp of body, 28dp of strip, then a bare 34dp trip row', () => {
+test('the card is one object: 134dp of body, a 34dp strip, then a bare 34dp trip row', () => {
   assert.ok(/\.rf-prayer-body\s*\{[^}]*height:\s*134px/.test(css), 'card body is 134dp')
   assert.ok(/\.rf-prayer-body\s*\{[^}]*border-radius:\s*20px 20px 0 0/.test(css), 'card keeps its top corners')
-  assert.ok(/\.rf-prayer-strip\s*\{[^}]*height:\s*28px/.test(css), 'strip is 28dp')
+  assert.ok(/\.rf-prayer-strip\s*\{[^}]*height:\s*34px/.test(css), 'strip is 34dp, tall enough for both ends on one line')
   assert.ok(/\.rf-prayer-strip\s*\{[^}]*border-radius:\s*0 0 20px 20px/.test(css), 'strip squares the join and rounds the bottom')
   assert.ok(/\.rf-prayer-strip\s*\{[^}]*padding:\s*0 15px/.test(css), 'strip side padding is 15dp')
   assert.ok(/\.rf-prayer-strip\s*\{[^}]*font-size:\s*13px/.test(css), 'location text on the strip is at least 13px')
@@ -34,10 +30,14 @@ test('the card is one object: 134dp of body, 28dp of strip, then a bare 34dp tri
   assert.equal(/\.rf-trip-row\s*\{[^}]*background/.test(css), false, 'the trip row carries no fill')
 })
 
-test('the prayer card and strip use the identity surface with white text', () => {
-  assert.ok(/\.rf-prayer-body\s*\{[^}]*background:\s*rgb\(var\(--c-nile\)\);\s*color:\s*#fff/.test(css))
-  assert.ok(/\.rf-prayer-strip\s*\{[^}]*background:\s*rgb\(var\(--c-nile\)\);\s*color:\s*#fff/.test(css))
-  assert.ok(/\.rf-prayer-body\s*\*,\s*\.rf-prayer-strip\s*\*\s*\{[^}]*color:\s*#fff\s*!important/.test(css), 'local text colors cannot darken descendants')
+test('the strip is a drawn surface, not a bare band', () => {
+  assert.ok(/\.rf-prayer-strip\s*\{[^}]*background-color:\s*rgb\(var\(--c-nile\)\)/.test(css), 'the strip keeps the identity fill')
+  assert.ok(/\.rf-prayer-strip\s*\{[^}]*background-image:\s*url\("data:image\/svg\+xml,/.test(css), 'the strip carries a drawn skyline')
+  assert.ok(/\.rf-prayer-strip\s*\{[^}]*background-repeat:\s*repeat-x,\s*no-repeat/.test(css), 'the skyline tiles along the strip, the wash does not')
+  assert.ok(/\.rf-prayer-strip\s*\{[^}]*background-size:\s*160px 34px/.test(css), 'the skyline tile is the strip height, so it never stretches')
+  assert.ok(/\.rf-prayer-strip\s*\{[^}]*linear-gradient\(180deg/.test(css), 'a horizon wash gives the strip a top and a foot')
+  assert.ok(/\.rf-prayer-strip\s*\{[^}]*box-shadow:\s*inset 0 1px 0/.test(css), 'the join to the body is a hairline, not a gap')
+  assert.ok(/\.rf-prayer-strip\s*\{[^}]*color:\s*#fff/.test(css))
 })
 
 test('white prayer-card text clears AA contrast against every Nile token in every theme', () => {
@@ -55,19 +55,28 @@ test('the two runs are isolated and the currency label cannot separate from its 
   assert.ok(home.includes('const LRI=\'\\u2066\', PDI=\'\\u2069\''), 'the isolate pair is written as escapes, not invisible characters')
   assert.ok(home.includes('`${stripPlace} ${LRI}${weather.temp}°${PDI}`'), 'the temperature is isolated, degree sign U+00B0')
   assert.ok(home.includes('= {LRI}{homeRate}{PDI} ج.م'), 'the rate is isolated and stays one unit')
-  assert.ok(home.includes('data-testid="home-rate-row"'), 'the rate is its own tap target, in its own row')
-  assert.ok(/home-rate-row[\s\S]{0,200}openPortal\('abroad',\{section:'currency'\}\)/.test(home), 'and it opens العملات')
   assert.ok(/\.rf-prayer-strip-end\s*\{[^}]*white-space:\s*nowrap/.test(css), 'neither end may wrap mid-number')
+  assert.ok(/\.rf-prayer-strip-rate\s*\{[^}]*border-inline-start:\s*1px solid rgb\(255 255 255 \/ \.18\)/.test(css), 'the two ends are separated by a hairline')
 })
 
-test('the pills are gone, the weather condition left the home, and the trip is a row of its own', () => {
+test('the dollar rate is on the strip, on the same line as the place, and is its own tap target', () => {
+  assert.ok(home.includes('data-testid="home-prayer-strip"'))
+  assert.ok(home.indexOf('data-testid="home-trip-row"') > home.indexOf('data-testid="home-prayer-strip"'), 'the trip row comes after the card')
+  const strip = home.slice(home.indexOf('data-testid="home-prayer-strip"'), home.indexOf('data-testid="home-trip-row"'))
+  assert.ok(strip.includes('home-rate-row'), 'the rate renders inside the strip')
+  assert.ok(strip.includes('rf-prayer-strip-rate'), 'and on the strip it is the second stop, not a caption')
+  assert.ok(strip.indexOf('stripPlace') < strip.indexOf('home-rate-row'), 'the place comes first, the rate second, both on the strip')
+  assert.ok(/home-rate-row[\s\S]{0,200}openPortal\('abroad',\{section:'currency'\}\)/.test(home), 'and it opens العملات')
+  assert.equal(/data-testid="home-rate-row"[^>]*rf-trip-row/.test(home), false, 'the rate is no longer a bare row under the card')
   assert.equal(home.includes('home-fx-original'), false, 'the dollar pill is gone')
   assert.equal(home.includes('الدولار يساوي'), false, 'the pill wording is gone')
   assert.equal(home.includes('غائم'), false, 'the weather condition left the home')
   assert.equal(home.includes('rf-today'), false, 'the navy card is gone')
-  assert.ok(home.includes('data-testid="home-prayer-strip"'))
-  assert.ok(home.indexOf('data-testid="home-trip-row"') > home.indexOf('data-testid="home-prayer-strip"'), 'the trip row comes after the card')
-  const strip = home.slice(home.indexOf('data-testid="home-prayer-strip"'), home.indexOf('data-testid="home-trip-row"'))
-  assert.equal(strip.includes('home-rate-row'), false, 'the currency line is no longer inside the card strip')
-  assert.ok(home.indexOf('data-testid="home-rate-row"') > home.indexOf('data-testid="home-trip-row"'), 'the rate row sits under the card, after the trip row')
+})
+
+test('a known rate never creates an empty prayer card when worship is off', () => {
+  assert.ok(/\{worshipActive&&<section aria-label="النهارده"/.test(home), 'the prayer card is gated on the worship section')
+  assert.ok(home.includes("{!worshipActive&&homeRate&&<button type=\"button\" data-testid=\"home-rate-row\""), 'without worship, the rate uses a standalone row')
+  assert.ok(home.includes("className={'rf-trip-row rf-tap '+TAP}"), 'the rate-only row has no prayer-card surface or countdown area')
+  assert.equal(/\{\(worshipActive\|\|homeRate\)&&<section aria-label="النهارده"/.test(home), false, 'a rate alone never renders the prayer card')
 })

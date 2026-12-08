@@ -154,9 +154,17 @@ function stripSurahPrefix(name) {
   return text
 }
 
-// Short label used on the home card, e.g. «صفحة 42 · سورة البقرة».
+// Short label used where the page number is not already on screen, e.g. «صفحة 42 · سورة البقرة».
 export function wirdResumeLabel(resume) {
   if (!resume?.page) return ''
   const surah = stripSurahPrefix(cleanText(resume.surahName, 40))
   return surah ? `صفحة ${resume.page} · سورة ${surah}` : `صفحة ${resume.page}`
+}
+// The home shortcut prints the page in its own badge, so the line under the title carries the surah alone: one
+// number, once. Ahmed, 8 Dec: the card showed 294 as a badge and «صفحة 294» under it. With no surah name the line
+// says what the card is for instead of repeating the number a second time.
+export function wirdSurahLabel(resume) {
+  if (!resume?.page) return ''
+  const surah = stripSurahPrefix(cleanText(resume.surahName, 40))
+  return surah ? `سورة ${surah}` : 'تابع من حيث وقفت'
 }
