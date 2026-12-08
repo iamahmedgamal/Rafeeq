@@ -309,7 +309,43 @@ const SERVICE_REDIRECTS = new Map([
 
 const ASSET_EXTENSION = /\.[a-zA-Z0-9]{1,8}$/;
 
+// The generated pages are static HTML with no motion of their own. One shared stylesheet and one small script give
+// them the reveal-on-scroll the app already has, and they are added here rather than in 130 committed files, so a page
+// regenerated next month gets them too. The tags go in before the first body element and nothing else in the document
+// is touched: the body is the same byte for byte. Every failure path returns the page the way the origin sent it.
+const SITE_MOTION_TAGS = '<link rel="stylesheet" href="/site-motion.css"><script src="/site-motion.js" defer></script>';
+
+async function withSiteMotion(response) {
+  try {
+    if (!response || !response.ok) return response;
+    const type = response.headers.get("content-type") || "";
+    if (!/^text\/html\b/i.test(type)) return response;
+    if (response.headers.get("content-encoding")) return response;
+    const copy = response.clone();
+    const html = await copy.text();
+    if (html.includes("/site-motion.css")) return response;
+    // The app shell has its own motion and mounts into #root; the static layer must never touch it.
+    if (/id=["']root["']/.test(html)) return response;
+    const at = html.search(/<\/head\s*>/i) >= 0
+      ? html.search(/<\/head\s*>/i)
+      : (html.search(/<body[\s>]/i) >= 0 ? html.search(/<body[\s>]/i) : html.search(/<main[\s>]/i));
+    if (at < 0) return response;
+    const out = html.slice(0, at) + SITE_MOTION_TAGS + html.slice(at);
+    const headers = new Headers(response.headers);
+    headers.delete("content-length");
+    headers.delete("etag");
+    return new Response(out, { status: response.status, statusText: response.statusText, headers });
+  } catch {
+    return response;
+  }
+}
+
 export async function onRequest(context) {
+  if (context.request.method !== "GET") return handle(context);
+  return withSiteMotion(await handle(context));
+}
+
+async function handle(context) {
   const { request, next } = context;
 
   if (request.method !== "GET" && request.method !== "HEAD") {
