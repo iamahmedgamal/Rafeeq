@@ -67,15 +67,28 @@ const BY_KEY = new Map(ENR_STATIONS.flatMap(station => [
   [normalise(station.en), station], // the sample rows and the route keys carry ENR's English names
 ]))
 
+// Whole-word runs only: a name carries a station when the station's own words appear side by side in it.
+const wordsOf = value => String(value ?? '').split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+const carriesWords = (words, key) => {
+  const wanted = wordsOf(key)
+  if (!wanted.length) return false
+  for (let start = 0; start + wanted.length <= words.length; start += 1) {
+    if (wanted.every((word, index) => words[start + index] === word)) return true
+  }
+  return false
+}
+
 export function enrStationId(name) {
   const cleaned = normalise(String(name ?? '').replace(PARENTHETICAL, ' '))
   if (!cleaned) return null
   const direct = BY_KEY.get(cleaned) || BY_KEY.get(ALIASES[cleaned] || '')
   if (direct) return direct
-  // «القاهره رمسيس» or «الاسكندريه سيدى جابر»: fall back to the longest known station the name contains.
+  // «القاهره رمسيس» or «الاسكندريه سيدى جابر»: fall back to the longest known station the name carries as a run
+  // of whole words. «شبين القناطر» is not «قنا», so a key that only shows up inside a longer word is no match.
+  const words = wordsOf(cleaned)
   let best = null
   for (const [key, station] of BY_KEY) {
-    if (cleaned.includes(key) && (!best || key.length > best.key.length)) best = { key, station }
+    if (carriesWords(words, key) && (!best || key.length > best.key.length)) best = { key, station }
   }
   return best ? best.station : null
 }

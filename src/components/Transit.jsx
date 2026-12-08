@@ -1,11 +1,23 @@
 import {isValidHttpsUrl} from '../utils/dataValidation'
 import { TRIP_LOG_LIMIT, appendTripLog, tripLogTotal } from '../utils/tripLog'
 import EnrDatedSamples from './EnrDatedSamples'
+import {ENR_DATED_READS} from '../data/enrDatedReads'
 import RailJourneyFinder from './RailJourneyFinder'
 import EnrDayBoard from './EnrDayBoard'
 import {LINE_INK,focusPan,routeOnMap} from '../utils/metroMapDraw'
 import {METRO_MAP_SIZE} from '../data/metroMapPixels'
 import TransportPrices from './TransportPrices'
+// The recorded reads are a fixed sample, and the trains tab says which days it holds instead of
+// calling them «earlier days»: a read from 22–24 November is not today's timetable.
+const ENR_SAMPLE_MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
+const enrSampleDays=()=>{
+  const days=Object.keys(ENR_DATED_READS?.dates||{}).sort()
+  if(!days.length)return ''
+  const dayOf=iso=>Number(String(iso).slice(8,10))
+  const months=[...new Set(days.map(iso=>String(iso).slice(5,7)))]
+  if(months.length!==1)return ''
+  return `${Math.min(...days.map(dayOf))}–${Math.max(...days.map(dayOf))} ${ENR_SAMPLE_MONTHS[Number(months[0])-1]||''}`.trim()
+}
 import { mergeBusCatalog } from '../utils/busCatalog'
 import { mergeById } from '../utils/refMerge'
 import { rowPasses } from '../utils/packValidation'
@@ -702,16 +714,14 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       </div>
     </div>}
     {sub==='trains'&&<div className="w-full min-w-0 space-y-3">
-      {/* The finder comes first: someone who opens the trains tab is looking for a train, and the recorded
-          sample list below is what they read after they have one. */}
-      {/* The day board answers the first question someone has about a train: what runs on the date I
-          want to travel, with how many seats and what each class costs, from the railway's own booking
-          engine. The finder below reads the recorded catalogue, and the samples stay for reference. */}
+      {/* The tab opens on the railway's own day board for today: every train on the route, its seats in
+          each class, its fares, and its stops with their times. The recorded reads of 22–24 November are
+          folded under it and say which days they hold, so nobody reads an old read as today's timetable. */}
       <EnrDayBoard lang={lang} focusStation={trainFocusQ}/>
-      <RailJourneyFinder lang={lang}/>
       <details className="rounded-2xl border border-line bg-white p-3 dark:border-night-line dark:bg-night-2">
-        <summary className="cursor-pointer text-sm font-extrabold text-nile dark:text-white">{trEn('القراءات المسجّلة من الموقع الرسمي (أيام سابقة)', lang)}</summary>
+        <summary className="cursor-pointer text-sm font-extrabold text-nile dark:text-white">{trEn('القراءات المسجّلة من الموقع الرسمي', lang)}{enrSampleDays()?` (${enrSampleDays()})`:''}</summary>
         <div className="mt-3 space-y-3">
+      <RailJourneyFinder lang={lang}/>
       <div className="flex flex-wrap gap-1.5">
         {[['all','الكل'],['dawn','فجراً'],['morning','صباحاً'],['afternoon','بعد الظهر'],['night','مساءً']].map(([pk,pl])=>(
           <button key={pk} type="button" onClick={()=>setTrainPeriod(pk)} className={'whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold '+(trainPeriod===pk?'bg-brand text-white':'bg-white border border-line text-slate-600 dark:bg-night-2 dark:border-night-line dark:text-slate-300')}>{pl}</button>

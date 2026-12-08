@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { enrClassAr, enrSeatsLabel, parseEnrDay } from '../src/utils/enrDay.js'
-import { ENR_STATIONS } from '../src/data/enrStations.js'
+import { boardCanShowRows, cairoReadStamp, cairoStamp, enrClassAr, enrSeatsLabel, focusBlocksBoard, matchTripStops, parseEnrDay, parseTimetable, tripStopTimes } from '../src/utils/enrDay.js'
+import { ENR_STATIONS, enrStationId } from '../src/data/enrStations.js'
 import { parseEnrSeats } from '../src/utils/enrSeats.js'
 
 // Shapes below are trimmed from a real answer of the railway's own search
@@ -141,4 +141,91 @@ test('day-board rejects rounded station numbers when their double collides', () 
   const alex = ENR_STATIONS.find(station => station.en === 'ALEXANDRIA').id
   const unique = [route({ no: '903', fromId: JSON.parse(cairo), toId: JSON.parse(alex), availableSeats: 4, coaches: [coach('AC 2', '1210001', 4, 30000)] })]
   assert.equal(parseEnrDay(unique, { ...expect, fromEn: 'CAIRO', toEn: 'ALEXANDRIA' }).state, 'ok', 'unique station doubles remain a safe fallback')
+})
+
+// ── Stop times ───────────────────────────────────────────────────────────────────────────────────
+// Trimmed from the railway's own day timetable
+// (obs.enr.gov.eg/api/v1/trainWorkOrders/timeTable, from=2026-12-08&to=2026-12-09). Train 2025 leaves
+// CAIRO at 08:00, stands 9 minutes in SIDI GABER and reaches ALEXANDRIA at 10:30 — the same two times
+// the booking answer prints for it, which is what the matcher checks against.
+const SIDI_GABER = '606535383991189602'
+const TRIP_2025 = { name: '2025', startDate: '2026-12-09T08:00:00.000+02:00', points: [
+  { id: CAIRO, dist: 0, t: 0, st: 0 },
+  { id: SIDI_GABER, dist: 203065, t: 134, st: 9 },
+  { id: ALEX, dist: 4826, t: 7, st: 0 },
+] }
+const booked = (no, depart, arrive) => ({ no, departIso: depart, arriveIso: arrive })
+const BOOKED_2025 = booked('2025', '2026-12-09T08:00:00.000+02:00', '2026-12-09T10:30:00.000+02:00')
+
+test('a timetable answer becomes trips, and a point without readable minutes drops the trip', () => {
+  const good = parseTimetable([TRIP_2025])
+  assert.equal(good.length, 1)
+  assert.deepEqual(good[0].points[1], { id: SIDI_GABER, run: 134, stand: 9 })
+  // The same work order is listed twice in a real answer.
+  assert.equal(parseTimetable([TRIP_2025, TRIP_2025]).length, 1)
+  const broken = { ...TRIP_2025, points: [...TRIP_2025.points.slice(0, 2), { id: ALEX, t: 'x', st: 0 }] }
+  assert.equal(parseTimetable([broken]).length, 0)
+  assert.equal(parseTimetable('not an array').length, 0)
+})
+
+test('a stop gets its arrival from the run and its departure from its own standing time', () => {
+  const times = tripStopTimes(parseTimetable([TRIP_2025])[0])
+  assert.equal(times.length, 3)
+  assert.equal(cairoStamp(times[0].departIso), '2026-12-09T08:00')
+  assert.equal(cairoStamp(times[1].arriveIso), '2026-12-09T10:14')
+  assert.equal(cairoStamp(times[1].departIso), '2026-12-09T10:23')
+  assert.equal(cairoStamp(times[2].arriveIso), '2026-12-09T10:30')
+})
+
+test('the stops are printed only for the trip whose times match the booking answer', () => {
+  const trips = parseTimetable([TRIP_2025])
+  const stops = matchTripStops(trips, BOOKED_2025, CAIRO, ALEX)
+  assert.equal(stops.length, 3)
+  assert.deepEqual(stops.map(stop => stop.id), [CAIRO, SIDI_GABER, ALEX])
+  // A different arrival time is a different trip, and nothing is printed for it.
+  assert.equal(matchTripStops(trips, booked('2025', '2026-12-09T08:00:00.000+02:00', '2026-12-09T10:35:00.000+02:00'), CAIRO, ALEX), null)
+  // The window holds two days; the same train number on the next day must not answer for this one.
+  const nextDay = { ...TRIP_2025, startDate: '2026-12-10T08:00:00.000+02:00' }
+  assert.equal(matchTripStops(parseTimetable([nextDay]), BOOKED_2025, CAIRO, ALEX), null)
+  // Two trips that both fit mean we cannot say which one this is.
+  assert.equal(matchTripStops(parseTimetable([TRIP_2025, TRIP_2025]), BOOKED_2025, CAIRO, ALEX).length, 3)
+  // Asking for a station the trip never calls at is not a stop list.
+  assert.equal(matchTripStops(trips, BOOKED_2025, CAIRO, ASWAN), null)
+})
+
+test('a station the booking engine does not know never leaves rows on the board', () => {
+  // The app-wide search can send any name. When it is not one of the booking stations, the board must
+  // say so and keep the route it had — a list of another route's trains under his station is a wrong
+  // answer wearing the right label.
+  assert.equal(focusBlocksBoard('محطة مش موجودة خالص'), true)
+  assert.equal(focusBlocksBoard('محطة وهمية'), true)
+  assert.equal(focusBlocksBoard('القاهره'), false)
+  assert.equal(focusBlocksBoard('CAIRO'), false)
+  assert.equal(focusBlocksBoard(''), false)
+  // And the results list obeys it, whatever the answer says.
+  assert.equal(boardCanShowRows({ focusStation: 'محطة وهمية', state: 'ok' }), false)
+  assert.equal(boardCanShowRows({ focusStation: 'محطة وهمية', state: 'empty' }), false)
+  assert.equal(boardCanShowRows({ focusStation: 'القاهره', state: 'ok' }), true)
+  assert.equal(boardCanShowRows({ focusStation: 'القاهره', state: 'error' }), false)
+  assert.equal(boardCanShowRows({ state: 'ok' }), true)
+})
+
+test('a station name is matched on whole words, so another place cannot answer for it', () => {
+  // «شبين القناطر» is a real railway station that is not one of the 38 the booking engine knows, and
+  // «القناطر» carries «قنا» inside it: a substring match handed Qena's trains to a Shibin El-Qanater search.
+  assert.equal(enrStationId('شبين القناطر'), null)
+  assert.equal(enrStationId('القناطر الخيريه'), null)
+  assert.equal(enrStationId('القاهره رمسيس')?.en, 'CAIRO')
+  assert.equal(enrStationId('الاسكندريه سيدى جابر')?.en, 'ALEXANDRIA')
+  assert.equal(enrStationId('محطة قطار المنصورة')?.en, 'EL-MNSOURA')
+  assert.equal(enrStationId('EL-GIZA')?.en, 'EL-GIZA')
+  assert.equal(enrStationId('EL GIZA')?.en, 'EL-GIZA')
+  assert.equal(focusBlocksBoard('شبين القناطر'), true, 'the board is told it cannot ask instead of being handed another line')
+  assert.equal(focusBlocksBoard('القاهره'), false)
+})
+
+test('a read time carries its date, not a clock on its own', () => {
+  assert.equal(cairoReadStamp('2026-12-09T21:14:00+02:00'), '09/12/2026 · 21:14')
+  assert.equal(cairoReadStamp(new Date('2026-12-09T19:05:00Z')), '09/12/2026 · 21:05')
+  assert.equal(cairoReadStamp(''), '')
 })

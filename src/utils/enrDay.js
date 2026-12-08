@@ -130,6 +130,20 @@ function readTrain(route, expect) {
   }
 }
 
+// A station name arriving from the app-wide search either resolves to a station the booking engine
+// knows or it does not. When it does not, the board must not answer for a different route: a row of
+// trains under a station he did not ask about is a wrong answer wearing the right label, which is worse
+// than no answer at all.
+export function focusBlocksBoard(focusStation) {
+  const name = String(focusStation ?? '').trim()
+  return Boolean(name) && !enrStationId(name)
+}
+// The one rule the results list obeys. Kept pure and exported so a test can fail if an unresolved
+// station ever reaches a board with rows on it.
+export function boardCanShowRows({ focusStation = '', state = '' } = {}) {
+  return !focusBlocksBoard(focusStation) && state === 'ok'
+}
+
 // Pure: turn one day answer into what the screen can show.
 // expect = { fromId, toId, date } — the answer must be the journey that was asked for.
 export function parseEnrDay(routes, expect = {}) {
@@ -178,4 +192,181 @@ export async function fetchEnrDay({ from, to, date }) {
   } finally {
     clearTimeout(timer)
   }
+}
+
+// ── Stop times: the railway's own day timetable ────────────────────────────────────────────────
+//
+// GET /api/v1/trainWorkOrders/timeTable?from=YYYY-MM-DD&to=YYYY-MM-DD is public — no session, no key —
+// and answers every trip the railway runs inside that window, each with its ordered points. A point
+// carries `t` (minutes from the previous point) and `st` (minutes the train stands there). Verified
+// 2026-12-08 against the booking answer for the 29 CAIRO->ALEXANDRIA trains of 09/12: the departure
+// and arrival computed from the points matched the official times on all 29, to the minute.
+// The window's `to` is inclusive (09..10 returned 798 trips for each day), so one day is one window.
+// The answer is ~220 KB gzipped per day, so it is fetched once per date, only when someone opens a
+// train's stops, and kept in memory for the rest of the session.
+const TIMETABLE_URL = 'https://obs.enr.gov.eg/api/v1/trainWorkOrders/timeTable'
+const STATIONS_URL = 'https://obs.enr.gov.eg/api/v1/serviceTripPoints/obsStations'
+const STOPS_TIMEOUT_MS = 45000
+
+// ENR spells some station names its own way (a final ه where the app writes ة). The screen writes the
+// standard spelling; the source keeps its own.
+const PLACE_AR = {
+  'القاهره': 'القاهرة', 'الاسكندريه': 'الإسكندرية', 'المنصوره': 'المنصورة', 'الجيزه': 'الجيزة',
+  'المراغه': 'المراغة', 'كلابشه': 'كلابشة', 'اسوان': 'أسوان', 'اسيوط': 'أسيوط', 'الاقصر': 'الأقصر',
+  'بنها': 'بنها', 'طنطا': 'طنطا', 'سوهاج': 'سوهاج', 'قنا': 'قنا', 'المنيا': 'المنيا',
+}
+export const enrPlaceAr = name => PLACE_AR[name] || name
+
+const CAIRO_STAMP = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false,
+})
+// «YYYY-MM-DDTHH:MM» in the railway's own clock — the only shape two readings are compared in.
+export const cairoStamp = value => {
+  const ms = typeof value === 'number' ? value : Date.parse(String(value ?? ''))
+  if (!Number.isFinite(ms)) return ''
+  const parts = CAIRO_STAMP.formatToParts(new Date(ms)).reduce((out, part) => ({ ...out, [part.type]: part.value }), {})
+  const hour = parts.hour === '24' ? '00' : parts.hour
+  return `${parts.year}-${parts.month}-${parts.day}T${hour}:${parts.minute}`
+}
+
+// A read time on the screen is a date and a time, never a clock on its own: a board can sit on a phone for
+// days, and «آخر قراءة 21:14» beside a train that left last week reads as today's read.
+export const cairoReadStamp = value => {
+  const stamp = cairoStamp(value instanceof Date ? value.getTime() : value)
+  if (!stamp) return ''
+  const [day, clock] = stamp.split('T')
+  return `${day.split('-').reverse().join('/')} · ${clock}`
+}
+
+// Pure: one timetable answer into trips we can match. A trip is kept only when every point carries an
+// id and two readable minute counts; anything else is dropped rather than guessed at.
+export function parseTimetable(raw) {
+  if (!Array.isArray(raw)) return []
+  const seen = new Set()
+  const trips = []
+  for (const row of raw) {
+    const no = String(row?.name ?? '').trim()
+    const startIso = String(row?.startDate ?? '')
+    const points = Array.isArray(row?.points) ? row.points : []
+    if (!/^\d{1,5}$/.test(no) || !Number.isFinite(Date.parse(startIso)) || points.length < 2) continue
+    const key = `${no}|${startIso}`
+    if (seen.has(key)) continue
+    seen.add(key)
+    const clean = []
+    let readable = true
+    for (const point of points) {
+      const id = String(point?.id ?? '')
+      const run = digits(point?.t)
+      const stand = digits(point?.st)
+      if (!id || !nonNegativeInteger(run) || !nonNegativeInteger(stand)) { readable = false; break }
+      clean.push({ id, run, stand })
+    }
+    if (readable) trips.push({ no, startIso, points: clean })
+  }
+  return trips
+}
+
+// Arrival and departure at every point, from the trip's own start. `run` is the run between two points
+// and `stand` is the standing time at the point that carries it, so a point's departure is its arrival
+// plus its own `stand`. This is the only place a stop time is computed.
+export function tripStopTimes(trip) {
+  const start = Date.parse(String(trip?.startIso ?? ''))
+  if (!Number.isFinite(start)) return []
+  let cursor = start
+  return (trip?.points || []).map((point, index) => {
+    if (index > 0) cursor += point.run * 60000
+    const arriveIso = new Date(cursor).toISOString()
+    cursor += point.stand * 60000
+    return { id: point.id, arriveIso, departIso: new Date(cursor).toISOString() }
+  })
+}
+
+// The stops between two stations on the train we already read from the booking answer, or null.
+// The timetable holds every trip of the day, so the trip is accepted only when its boarding departure
+// and its alighting arrival both equal the times the booking answer printed for this train. A second
+// trip that fits just as well means we cannot say which one this is, and then we say nothing.
+export function matchTripStops(trips, train, fromId, toId) {
+  if (!Array.isArray(trips) || !train) return null
+  const wantDepart = cairoStamp(train.departIso)
+  const wantArrive = cairoStamp(train.arriveIso)
+  if (!wantDepart || !wantArrive) return null
+  const found = []
+  for (const trip of trips) {
+    if (trip.no !== String(train.no)) continue
+    const ids = trip.points.map(point => point.id)
+    const start = ids.indexOf(String(fromId))
+    const end = ids.indexOf(String(toId))
+    if (start === -1 || end === -1 || end <= start) continue
+    const times = tripStopTimes(trip)
+    if (cairoStamp(times[start].departIso) !== wantDepart) continue
+    if (cairoStamp(times[end].arriveIso) !== wantArrive) continue
+    found.push(times.slice(start, end + 1))
+  }
+  return found.length === 1 ? found[0] : null
+}
+
+const dayBefore = date => {
+  const at = new Date(`${date}T00:00:00Z`)
+  if (!Number.isFinite(at.getTime())) return ''
+  at.setUTCDate(at.getUTCDate() - 1)
+  return at.toISOString().slice(0, 10)
+}
+
+const timetableJobs = new Map()
+// The day's timetable, once per date per session. A train that left before midnight and is boarded
+// after it belongs to the previous day's answer, so the window starts the day before.
+export function fetchEnrTimetable(date) {
+  if (!validIso(date)) return Promise.resolve({ state: 'invalid', trips: [], readAt: new Date() })
+  if (timetableJobs.has(date)) return timetableJobs.get(date)
+  const from = dayBefore(date)
+  const query = new URLSearchParams({ from, to: date })
+  const job = (async () => {
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), STOPS_TIMEOUT_MS)
+    try {
+      const response = await fetch(`${TIMETABLE_URL}?${query.toString()}`, { signal: controller.signal, headers: { Accept: 'application/json' } })
+      if (!response.ok) return { state: 'error', reason: `HTTP ${response.status}`, trips: [], readAt: new Date() }
+      const trips = parseTimetable(await response.json())
+      if (!trips.length) return { state: 'error', reason: 'unreadable answer', trips: [], readAt: new Date() }
+      return { state: 'ok', trips, readAt: new Date() }
+    } catch (error) {
+      return { state: 'error', reason: String(error?.name || error), trips: [], readAt: new Date() }
+    } finally {
+      clearTimeout(timer)
+    }
+  })()
+  timetableJobs.set(date, job)
+  job.then(answer => { if (answer.state !== 'ok') timetableJobs.delete(date) }).catch(() => timetableJobs.delete(date))
+  return job
+}
+
+let stationJob
+// id -> {ar, en, code} for every station the railway knows, read once per session. The stop lists
+// carry ids only; without names a stop list would be a column of numbers, so this is fetched the first
+// time a stop list is opened and kept for the rest of the session.
+export function loadEnrStationNames() {
+  if (stationJob) return stationJob
+  stationJob = (async () => {
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), STOPS_TIMEOUT_MS)
+    try {
+      const response = await fetch(STATIONS_URL, { signal: controller.signal, headers: { Accept: 'application/json' } })
+      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+      const raw = await response.json()
+      const names = new Map()
+      for (const row of Array.isArray(raw) ? raw : []) {
+        const id = String(row?.id ?? '')
+        if (!id) continue
+        const ar = String(row?.localizationMap?.ar ?? '').trim()
+        const en = String(row?.name ?? '').trim()
+        const code = String(row?.description ?? '').trim()
+        if (ar || en) names.set(id, { ar, en, code })
+      }
+      return names
+    } finally {
+      clearTimeout(timer)
+    }
+  })()
+  stationJob.catch(() => { stationJob = undefined })
+  return stationJob
 }
