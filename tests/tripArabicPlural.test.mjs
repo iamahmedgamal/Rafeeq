@@ -1,8 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { arCount } from '../src/utils/arPlural.js'
-const fees = { one: 'مشوار واحد رسومه مش معلنة', two: 'مشوارين رسومهم مش معلنة', few: 'مشاوير رسومها مش معلنة', many: 'مشوار رسومها مش معلنة' }
-const required = { one: 'مشوار واحد', two: 'مشوارين', few: 'مشاوير', many: 'مشوار' }
+import { countForms } from '../src/utils/arabicCount.js'
+const fees = countForms({ one: 'مشوار واحد رسومه مش معلنة', two: 'مشوارين رسومهم مش معلنة', few: 'مشاوير رسومها مش معلنة', many: 'مشوار رسومها مش معلنة' })
+const required = countForms({ one: 'مشوار واحد', two: 'مشوارين', few: 'مشاوير', many: 'مشوار' })
 test('trip fee counts use Arabic singular, dual, few and many forms', () => {
   assert.equal(arCount(1, fees), 'مشوار واحد رسومه مش معلنة')
   assert.equal(arCount(2, fees), 'مشوارين رسومهم مش معلنة')

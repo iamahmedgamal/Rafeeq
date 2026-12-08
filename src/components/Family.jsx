@@ -3,6 +3,7 @@ import {refreshedOverrides} from '../utils/referenceRefresh'
 import VaccineEvidence from './VaccineEvidence'
 import EmergencyCard from './EmergencyCard'
 import { arCount, MEMBERS_FORMS } from '../utils/arPlural'
+import { arabicCount, REMINDER_COUNT, DOSE_COUNT, DAY_COUNT, HOUR_COUNT, CHILD_COUNT } from '../utils/arabicCount'
 import VitalsLog from './VitalsLog'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { mergeById } from '../utils/refMerge'
@@ -57,7 +58,7 @@ function calcAge(birthStr){
   const parts=[]
   if(y>0)parts.push(`${y} سنة`)
   if(m>0)parts.push(`${m} شهر`)
-  if(y<2&&(d>0||parts.length===0))parts.push(`${d} يوم`)
+  if(y<2&&(d>0||parts.length===0))parts.push(arabicCount(d, DAY_COUNT, { dropDigitForOneTwo: true }))
   return {months:y*12+m,label:parts.join(' و ')}
 }
 
@@ -174,9 +175,9 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
       ls.set('rfq_med_grace_end',end);setLegacyGrace(end)
     }
     const items=reminderEntitlements({items:buildFamilyItems(members,meds,fevers,showNames,vaccines),members,meds,selected:freeChildren,pro:famPro,expiresAt,graceEndsAt:end,policy})
-    syncGroup('fam',remOn?items:[]).then(n=>{setRemCount(n);setRemMsg(remOn?(n>0?`تمت جدولة ${n} تذكير على الجهاز.`:'مفيش مواعيد مسجلة للتذكير. أضف موعد دواء أو تطعيم.'):'')}).catch(e=>{setRemMsg(e.message||'تعذر جدولة التذكيرات. راجع إعدادات الإشعارات.')})
+    syncGroup('fam',remOn?items:[]).then(n=>{setRemCount(n);setRemMsg(remOn?(n>0?`تمت جدولة ${arabicCount(n, REMINDER_COUNT, { dropDigitForOneTwo: true })} على الجهاز.`:'مفيش مواعيد مسجلة للتذكير. أضف موعد دواء أو تطعيم.'):'')}).catch(e=>{setRemMsg(e.message||'تعذر جدولة التذكيرات. راجع إعدادات الإشعارات.')})
   },[members,meds,fevers,remOn,showNames,freeChildren,famPro,expiresAt,loading,policy,legacyGrace])
-  useEffect(()=>{const m=takeMissed('fam');if(m.length)setNotice(`فاتك ${m.length} تذكير والتطبيق كان مقفول. راجع الأدوية والتطعيمات.`)},[])
+  useEffect(()=>{const m=takeMissed('fam');if(m.length)setNotice(`فاتك ${arabicCount(m.length, REMINDER_COUNT, { dropDigitForOneTwo: true })} والتطبيق كان مقفول. راجع الأدوية والتطعيمات.`)},[])
   const toggleRem=async()=>{if(remOn){setRemOn(false);setRemMsg('التذكيرات اتوقفت.');return}const r=await ensurePermission();setRemMsg(r.msg);if(r.ok)setRemOn(true)}
 
   const active=members.find(m=>m.id===selId)||members[0]
@@ -509,7 +510,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
         now. The one warning that must not be missed - this device is not saving - keeps its place at the
         top, because that one is about losing the records, not about the plan. */}
     {!famPro&&children.length>policy.freeChildren&&<div className="rounded-2xl bg-paper p-4 text-sm dark:bg-night">
-      <p>اختار {policy.freeChildren===1?'الطفل النشط في الباقة المجانية':`لحد ${policy.freeChildren} أطفال نشطين`}. باقي الملفات محفوظة للقراءة والتصدير والحذف.</p>
+      <p>اختار {policy.freeChildren===1?'الطفل النشط في الباقة المجانية':`لحد ${arabicCount(policy.freeChildren, CHILD_COUNT, { dropDigitForOneTwo: true })}`}. باقي الملفات محفوظة للقراءة والتصدير والحذف.</p>
       <div className="mt-2 flex flex-wrap gap-2">{children.map(child=><button type="button" key={child.id} aria-pressed={activeFree.includes(child.id)} onClick={()=>chooseFree(child.id)} className="rounded-lg border border-line px-3 py-2">{child.name}{activeFree.includes(child.id)?' ✓':''}</button>)}</div>
       <button type="button" data-pro-locked="family-members" onClick={()=>openProLocked('ملفات أسرة أكتر')} className="mt-2 rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white">شوف رفيق برو · أفراد أكتر</button>
     </div>}
@@ -544,7 +545,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
               <span>موعد التطعيم الجاي · {active?.name}</span>
               <span>{nextStage.label}</span>
             </div>
-            <p className="mt-1 text-2xl font-extrabold tabular-nums">{nx.overdue?`متأخر ${daysLeft} يوم`:daysLeft===0?'اليوم!':`باقي ${daysLeft} يوم`}</p>
+            <p className="mt-1 text-2xl font-extrabold tabular-nums">{nx.overdue?`متأخر ${arabicCount(daysLeft, DAY_COUNT, { dropDigitForOneTwo: true })}`:daysLeft===0?'اليوم!':`باقي ${arabicCount(daysLeft, DAY_COUNT, { dropDigitForOneTwo: true })}`}</p>
             {!nx.overdue&&nx.missedStage&&<p className="mt-1 text-xs font-bold">فاتك تطعيم {nx.missedStage.label} من {nx.missed} يوم</p>}
           </div>}
           <div className="flex items-center justify-between rounded-2xl bg-white p-3 text-xs dark:bg-night-2">
@@ -681,7 +682,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
               </div>
               <button onClick={()=>{setMeds(meds.filter(x=>x.id!==m.id));import('../utils/syncDeletion.js').then(s=>s.tombstoneNow('meds',[m],'rfq_fam_meds')).catch(()=>{})}} className="text-slate-400 hover:text-red-600"><Trash2 size={15}/></button>
             </div>
-            <p className="text-slate-500">{m.ongoing?`كل ${m.hrs} ساعة · تم أخذ ${m.taken} جرعة`:`كل ${m.hrs} ساعات لمدة ${m.days} أيام (${m.taken} من ${m.total} جرعة)`}</p>
+            <p className="text-slate-500">{m.ongoing?`كل ${arabicCount(m.hrs, HOUR_COUNT, { dropDigitForOneTwo: true })} · تم أخذ ${arabicCount(m.taken, DOSE_COUNT, { dropDigitForOneTwo: true })}`:`كل ${arabicCount(m.hrs, HOUR_COUNT, { dropDigitForOneTwo: true })} لمدة ${arabicCount(m.days, DAY_COUNT, { dropDigitForOneTwo: true })} (${arabicCount(m.taken, DOSE_COUNT, { dropDigitForOneTwo: true })} من ${arabicCount(m.total, DOSE_COUNT, { dropDigitForOneTwo: true })})`}</p>
             {nextDoseOf(m)&&<p className="font-bold text-brand dark:text-mint">الجرعة الجاية: {hm(nextDoseOf(m))}</p>}
             {!!m.doseHistory?.length&&<p className="text-xs text-slate-500 dark:text-slate-400">آخر جرعة اتاخدت: {dmyTime(m.doseHistory[m.doseHistory.length-1],{year:false})}</p>}
             {(()=>{const perDay=Math.max(1,Math.round(24/(Number(m.hrs)||8)));const curDay=m.ongoing?(Math.floor((m.taken||0)/perDay)+1):Math.min(Number(m.days)||1,Math.floor((m.taken||0)/perDay)+1);const dayTaken=(m.taken||0)%perDay;return <div className="flex items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 dark:bg-night">

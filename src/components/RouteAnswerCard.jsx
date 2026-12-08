@@ -2,6 +2,7 @@
 // جملة واحدة بالعامية، وتحتها الأضلاع، والمجموع، والبديل، والافتراض، واللي مش عارفينه.
 import { Bus, Footprints, MapPin, Train } from 'lucide-react'
 import { METRO_LINE_STYLE } from '../utils/metroPresentation'
+import { arabicCount, MINUTE_COUNT } from '../utils/arabicCount'
 
 const MODE_ICON = { metro: Train, brt: Bus, lrt: Train, monorail: Train, train: Train, bus: Bus, microbus: Bus, walk: Footprints }
 
@@ -18,10 +19,7 @@ const lineColor = leg => (leg.mode === 'metro' ? METRO_LINE_STYLE[leg.line]?.col
 const minutesText = minutes => {
   if (!Number.isFinite(minutes)) return 'مش معروف'
   const n = Math.max(1, Math.round(minutes))
-  if (n === 1) return 'دقيقة'
-  if (n === 2) return 'دقيقتين'
-  if (n <= 10) return `${n} دقايق`
-  return `${n} دقيقة`
+  return arabicCount(n, MINUTE_COUNT)
 }
 
 // نفس صيغة العملة اللي التطبيق بيستخدمها في باقي الشاشات: «ج.م».

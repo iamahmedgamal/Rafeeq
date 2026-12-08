@@ -2,6 +2,7 @@ import { useId, useState } from 'react'
 import { ArrowDown, ArrowLeft, Bookmark, ChevronDown, ChevronUp, Clock, Image, MapPin, Plus, Ticket, Train } from 'lucide-react'
 import { METRO_LINE_STYLE, metroRouteLegs } from '../utils/metroPresentation'
 import { arabicCount, BETWEEN_COUNT } from '../utils/arabicCount'
+import { INTERCHANGE_COUNT } from '../utils/arabicCount'
 
 export default function MetroRouteSummary({ route, tier, stations = [], onShare, onSave, onExpense }) {
   const [expanded, setExpanded] = useState(false)
@@ -13,7 +14,7 @@ export default function MetroRouteSummary({ route, tier, stations = [], onShare,
     <header className="space-y-4 bg-nile p-4 text-white sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="flex items-center gap-2 text-xs font-bold text-white/75"><Train size={15}/>ملخص مشوارك</p>
-        <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold">{route.interchanges.length ? `${route.interchanges.length} تبديل` : 'مباشر بدون تبديل'}</span>
+        <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold">{route.interchanges.length ? arabicCount(route.interchanges.length, INTERCHANGE_COUNT) : 'مباشر بدون تبديل'}</span>
       </div>
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
         <div className="min-w-0"><p className="mb-1 text-xs text-white/65">من محطة</p><h3 className="break-words text-base font-extrabold leading-7">{route.from}</h3></div>

@@ -4,6 +4,7 @@ import { adhkarPeriodFor } from '../utils/adhkarPeriod'
 import { orderAdhkarSections } from '../utils/adhkarOrder'
 import { completeDhikr, dhikrRemaining, isSetComplete, resetDhikr, setProgress, stepDhikr } from '../utils/dhikrProgress'
 import { motion } from '../motion/motion.js'
+import { arabicCount, PAGE_COUNT } from '../utils/arabicCount'
 import { SectionSwitch } from './ui/StateViews'
 import { useModal } from '../utils/useModal'
 import { deviceTimeZone, formatPrayerTime, localDateKey, prayerMethodLabel } from '../utils/prayerCalendar'
@@ -1401,7 +1402,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               <div>
                 <p className="text-xs text-slate-500">{cachedCount === 0 && !dlState.busy ? 'المصحف كامل، أوفلاين بعد أول تحميل' : 'استكمال القراءة والتدبر'}</p>
                 <p className="text-sm font-bold">{readResume ? `كمّل من ${wirdResumeLabel(readResume)}` : 'هتبدأ من الفاتحة'}</p>
-                <p className="mt-0.5 text-xs text-slate-400">{cachedCount > 0 ? `${cachedCount} صفحة محفوظة أوفلاين` : 'حمّل جزءاً للقراءة بدون إنترنت'}</p>
+                <p className="mt-0.5 text-xs text-slate-400">{cachedCount > 0 ? `${arabicCount(cachedCount, PAGE_COUNT, { dropDigitForOneTwo: true })} أوفلاين` : 'حمّل جزءاً للقراءة بدون إنترنت'}</p>
               </div>
               <div className="flex flex-wrap gap-2">
                 <button onClick={() => { setPage(lastPage); setTafsirOpen(true) }} className="inline-flex items-center gap-1.5 rounded-2xl border border-brand/30 bg-brand/10 px-3 py-2 text-xs font-extrabold text-brand-ink dark:text-mint"><BookOpen size={14} aria-hidden="true"/> التفسير الميسر</button>

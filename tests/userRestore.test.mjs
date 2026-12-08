@@ -272,7 +272,7 @@ test('a device with no writable storage loses nothing and crashes nothing', () =
 test('the quiet line counts records in Egyptian Arabic with Western digits', () => {
   assert.equal(
     restoreLine({ meds: 12, expenses: 40 }),
-    'رجّعنا بياناتك من حسابك: 12 دوا، 40 مصروف.',
+    'رجّعنا بياناتك من حسابك: 12 دواء، 40 مصروف.',
   )
   assert.equal(restoreLine({ meds: 0, expenses: 0 }), null)
   assert.equal(restoreLine({}), null)
@@ -304,7 +304,7 @@ test('signing in restores first and uploads second, so nothing comes back up twi
   assert.equal(storage.value('rfq_expenses_v1').length, 2, 'the account expense joined the offline one')
   assert.equal(result.restoredByCollection.meds, 1)
   assert.equal(result.restoredByCollection.expenses, 1)
-  assert.equal(result.line, 'رجّعنا بياناتك من حسابك: دوا واحد، مصروف واحد.')
+  assert.equal(result.line, 'رجّعنا بياناتك من حسابك: دواء واحد، مصروف واحد.')
 
   const uploaded = commits.filter((commit) => commit.data.date === '2026-12-02')
   assert.equal(uploaded.length, 0, 'the record that just came down is not uploaded again')
@@ -355,7 +355,7 @@ test('the runner hands the restore line to the screen that shows it', async () =
     assert.equal(storage.getItem(SYNC_RUN_KEY), String(at), 'the day is marked after the restore')
     const detail = events[0].detail
     assert.equal(events[0].type, SYNC_EVENT)
-    assert.equal(detail.line, 'رجّعنا بياناتك من حسابك: دوا واحد.')
+    assert.equal(detail.line, 'رجّعنا بياناتك من حسابك: دواء واحد.')
     assert.equal(detail.restored.meds, 1)
   } finally {
     delete globalThis.window
@@ -393,7 +393,7 @@ test('the store-facing helper hands back the counts and the one line together', 
   assert.deepEqual(result.restoredKeys, ['rfq_fam_meds'])
   assert.equal(result.applied, 1)
   assert.deepEqual(result.failedKeys, [])
-  assert.equal(result.line, 'رجّعنا بياناتك من حسابك: دوا واحد.')
+  assert.equal(result.line, 'رجّعنا بياناتك من حسابك: دواء واحد.')
 })
 
 test('a real expense keeps its own createdAt, a number, not the sync layer string', () => {

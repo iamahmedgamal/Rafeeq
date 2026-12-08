@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { BookOpen, CalendarClock, ChevronLeft, FileWarning, Pill, Sparkles, Syringe, Train, X, Mic, Lock } from 'lucide-react'
 import { FAMILY_VACCINES } from '../data/family'
+import { arabicCount, DAY_COUNT, SCHEDULE_COUNT } from '../utils/arabicCount'
 import { METRO_STATIONS } from '../data/transit'
 import { getCurrentCoords } from '../utils/location'
 import { useModal } from '../utils/useModal'
@@ -88,7 +89,7 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
             id: 'vault-' + d.id,
             type: 'vault',
             title: d.title || 'مستند في الخزنة',
-            sub: days < 0 ? 'منتهي الصلاحية — يُنصح بالتجديد' : `متبقي ${days} يوم على الانتهاء`,
+            sub: days < 0 ? 'منتهي الصلاحية — يُنصح بالتجديد' : `متبقي ${arabicCount(days, DAY_COUNT, { dropDigitForOneTwo: true })} على الانتهاء`,
             urgent: days <= 14,
             target: 'vault'
           })
@@ -101,7 +102,7 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
       list.push({
         id: 'meds-active',
         type: 'med',
-        title: `${activeMeds.length} جدول دواء نشط`,
+        title: arabicCount(activeMeds.length, SCHEDULE_COUNT, { dropDigitForOneTwo: true }),
         sub: 'متابعة الجرعات والمواعيد',
         urgent: false,
         target: 'family'

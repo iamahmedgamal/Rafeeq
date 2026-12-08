@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { BUILTIN } from '../src/data/services.js'
 import { SCHOOLS } from '../src/data/schools.js'
 import { arCount } from '../src/utils/arPlural.js'
+import { countForms } from '../src/utils/arabicCount.js'
 import { verifiedGuideFees } from '../src/site/settings.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
 import { SITE_ORIGIN } from '../src/site/siteOrigin.js'
@@ -200,7 +201,7 @@ const GOV_SLUG = {
   'الوادي الجديد': 'new-valley',
   'شمال سيناء': 'north-sinai', 'البحر الأحمر': 'red-sea',
 }
-const SCHOOL_FORMS = { one: 'مدرسة واحدة', two: 'مدرستان', few: 'مدارس', many: 'مدرسة' }
+const SCHOOL_FORMS = countForms({ one: 'مدرسة واحدة', two: 'مدرستان', few: 'مدارس', many: 'مدرسة' })
 // A governorate written short in the data folds into the page that already exists for it.
 const GOV_ALIAS = { 'مطروح': 'مرسى مطروح' }
 const GOV_NAMES = Object.keys(GOV_SLUG).sort((a, b) => b.length - a.length)

@@ -17,7 +17,7 @@
 // Nothing here talks to a network and nothing here draws anything: storage is passed in, so the
 // tests run in node against a plain object and the same code runs on every device.
 
-import { arCount } from './arPlural.js'
+import { arabicCount, MED_COUNT, EXPENSE_COUNT, FAMILY_RECORD_COUNT, KHATMA_DAY_COUNT } from './arabicCount.js'
 import {
   LOCAL_SOURCES, LAST_WRITE_WINS_KINDS, DOCUMENT_FIELDS, fingerprintFor,
   sourcesForCollection, sourceForDocument,
@@ -264,14 +264,15 @@ export function applyRestore(plan, storage) {
 }
 
 // The nouns the quiet line uses, in the forms Arabic counts them: 1 and 2 have their own words, 3 to
-// 10 take the plural and 11 and up the singular accusative. arCount owns that rule, so the number and
-// the noun cannot drift apart here or on any other screen. Settings and budgets are deliberately
-// absent: they are not records the user counts, and "3 إعداد" in a restore message reads like a bug.
+// 10 take the plural and 11 and up the singular accusative. The tables come from arabicCount.js, so the
+// number and the noun cannot drift apart here or on any other screen. The medication forms are the app's
+// own words — the family screen says «إضافة دواء أو مكمل», «اسم الدواء كما في الروشتة» and «جرعة دواء»,
+// and its export row says «دواء» — so «دوا» would be a second dialect on the same screen.
 export const RESTORE_LABELS = Object.freeze({
-  meds: { one: 'دوا واحد', two: 'دوايتين', few: 'أدوية', many: 'دوا' },
-  expenses: { one: 'مصروف واحد', two: 'مصروفين', few: 'مصروفات', many: 'مصروف' },
-  family: { one: 'سجل عيلي واحد', two: 'سجلين عيليين', few: 'سجلات عيلية', many: 'سجل عيلي' },
-  khatma: { one: 'يوم ختمة واحد', two: 'يومين ختمة', few: 'أيام ختمة', many: 'يوم ختمة' },
+  meds: MED_COUNT,
+  expenses: EXPENSE_COUNT,
+  family: FAMILY_RECORD_COUNT,
+  khatma: KHATMA_DAY_COUNT,
 })
 
 // The same nouns in the English UI, so a notice is not the only Arabic sentence on an English screen.
@@ -287,7 +288,7 @@ const countLabel = (collection, count, lang) => {
     const [one, many] = RESTORE_LABELS_EN[collection]
     return `${count} ${count === 1 ? one : many}`
   }
-  return arCount(count, RESTORE_LABELS[collection])
+  return arabicCount(count, RESTORE_LABELS[collection], { dropDigitForOneTwo: true })
 }
 
 const countParts = (byCollection, lang) => Object.keys(RESTORE_LABELS)

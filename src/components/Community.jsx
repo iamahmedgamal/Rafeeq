@@ -1,6 +1,7 @@
 import { COMMENT_PAGE_SIZE, commentPage, commentThreads } from '../utils/communityComments.js'
 import { HEALTH_FEATURES } from '../utils/features.js'
 import { dmyTime } from '../utils/dateFormat.js'
+import { arabicCount, COMMENT_COUNT } from '../utils/arabicCount.js'
 import { postEditAllowed } from '../utils/postEditWindow'
 import { SAVED_PAGE_SIZE, readSavedPostPage, mergeSavedPosts } from '../utils/communitySaved.js'
 import { withRequestDeadline } from '../utils/requestDeadline'
@@ -945,7 +946,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                   </button>
                   </span>
                   <button onClick={() => toggleComments(p.id)} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-paper px-3.5 font-bold text-nile dark:bg-night dark:text-white">
-                    <MessageSquare size={13} />{(p.commentsCount || 0) > 0 ? `${p.commentsCount} تعليق` : 'اكتب أول تعليق'}
+                    <MessageSquare size={13} />{(p.commentsCount || 0) > 0 ? arabicCount(p.commentsCount, COMMENT_COUNT) : 'اكتب أول تعليق'}
                   </button>
                   {p.acceptedCommentId && <span className="inline-flex items-center gap-1 rounded-full bg-emerald/15 px-2.5 py-1 text-xs font-bold text-brand-ink"><Award size={12} />محلولة ✓</span>}
                 </div>
