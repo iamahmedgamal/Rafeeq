@@ -79,6 +79,10 @@ export default function NotificationHealth() {
       const r = await requestAllNotificationPermissions()
       // same Android permission covers server pushes: link this device right away instead of on the next launch
       if (r.ok && native) await registerNativePushToken(false).catch(() => {})
+      // Item 64: the adhan lands on the minute only with exact alarms, and Android grants those from
+      // its own screen. Asking here, the moment notifications were just granted, is the same request
+      // the first-run screen makes - the profile row stays for whoever backs out of it.
+      if (r.ok && native && info && info.sdk >= 31 && info.exactAlarms === false) await openExactAlarmSettings()
       if (!r.ok && native && r.state === 'denied') await openNotificationSettings()
       if (r.ok && info && info.sdk < 33) return { ok: true, msg: 'نسخة أندرويد بتاعتك بتفعّل الإشعارات تلقائي من غير ما تسأل، وهي شغالة دلوقتي ✓' }
       return r

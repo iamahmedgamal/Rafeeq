@@ -5,10 +5,10 @@
 import { useEffect, useState } from 'react'
 import { useModal } from '../utils/useModal'
 import { onAuthStateChanged } from 'firebase/auth'
-import { BatteryCharging, BellRing, CheckCircle2, Loader2, MapPin, User } from 'lucide-react'
+import { AlarmClock, BatteryCharging, BellRing, CheckCircle2, Loader2, MapPin, User } from 'lucide-react'
 import { getCurrentCoords, getLocationPermissionState } from '../utils/location'
 import { getNotificationPermissionState, requestAllNotificationPermissions } from '../utils/notificationPrefs'
-import { getDeviceNotificationInfo, isNativeApp, openAppSettings, openNotificationSettings } from '../utils/nativeSystem'
+import { getDeviceNotificationInfo, isNativeApp, openAppSettings, openExactAlarmSettings, openNotificationSettings } from '../utils/nativeSystem'
 import { googleErrorText, signInWithGoogle } from '../utils/googleAuth'
 import { auth, registerNativePushToken } from '../firebase'
 
@@ -34,6 +34,12 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
   const [loc, setLoc] = useState('checking')
   const [notif, setNotif] = useState('checking')
   const [battery, setBattery] = useState('unknown') // 'ok' | 'restricted' | 'unknown' (native only)
+  // Exact alarms are what make the adhan land on the minute instead of whenever Android next wakes the
+  // app. They cannot be granted from inside the app - Android only grants them from its own settings
+  // screen - so the honest reading of "on by default with the notifications" is: asked in the same
+  // breath as the notification permission, once, instead of waiting to be discovered in the profile.
+  const [exact, setExact] = useState('unknown') // 'ok' | 'off' | 'unknown' (native only)
+  const [sdk, setSdk] = useState(0)
   const [busy, setBusy] = useState('')
   // 'guest' | 'signed' — an anonymous session is a guest, not an account: it syncs nothing.
   // Seeded from the session that already exists so the row is never buttonless while auth settles.
@@ -45,7 +51,11 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
     let live = true
     getLocationPermissionState().then(s => { if (live) setLoc(s) }).catch(() => { if (live) setLoc('unknown') })
     getNotificationPermissionState().then(s => { if (live) setNotif(s) }).catch(() => { if (live) setNotif('unknown') })
-    if (native) getDeviceNotificationInfo().then(i => { if (live) setBattery(i?.batteryUnrestricted === true ? 'ok' : 'restricted') }).catch(() => { if (live) setBattery('unknown') })
+    if (native) getDeviceNotificationInfo().then(i => { if (!live) return
+      setBattery(i?.batteryUnrestricted === true ? 'ok' : 'restricted')
+      setExact(i?.exactAlarms === false ? 'off' : 'ok')
+      setSdk(Number(i?.sdk) || 0)
+    }).catch(() => { if (live) { setBattery('unknown'); setExact('unknown') } })
     return () => { live = false }
   }, [])
 
@@ -65,7 +75,11 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
       if (document.visibilityState === 'hidden') return
       getLocationPermissionState().then(setLoc).catch(() => {})
       getNotificationPermissionState().then(setNotif).catch(() => {})
-      if (native) getDeviceNotificationInfo().then(i => setBattery(i?.batteryUnrestricted === true ? 'ok' : 'restricted')).catch(() => setBattery('unknown'))
+      if (native) getDeviceNotificationInfo().then(i => {
+        setBattery(i?.batteryUnrestricted === true ? 'ok' : 'restricted')
+        setExact(i?.exactAlarms === false ? 'off' : 'ok')
+        setSdk(Number(i?.sdk) || 0)
+      }).catch(() => setBattery('unknown'))
     }
     window.addEventListener('focus', onBack)
     document.addEventListener('visibilitychange', onBack)
@@ -92,6 +106,14 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
     } catch (e) { setAcctErr(googleErrorText(e)) } finally { setBusy('') }
   }
 
+  const askExactAlarms = async () => {
+    setBusy('exact')
+    try {
+      await openExactAlarmSettings()
+      try { localStorage.setItem('rfq_exact_alarm_asked', '1') } catch {}
+    } finally { setBusy('') }
+  }
+
   const askNotifications = async () => {
     setBusy('notif')
     try {
@@ -101,6 +123,10 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
         setNotif('granted')
         // same Android permission covers server pushes: link this device right away
         if (native) registerNativePushToken(false).catch(() => {})
+        // The notification grant is the moment to ask for exact alarms too, not the profile card a
+        // week later. Android grants this only from its own screen, so the app takes the person there
+        // once, right here, and the row below stays for anyone who backs out.
+        if (native && sdk >= 31 && exact === 'off') await askExactAlarms()
       } else setNotif(r?.state || 'denied')
     } finally { setBusy('') }
   }
@@ -112,6 +138,7 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
         <p className="mb-2 mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{en ? 'A quick setup so the important services work properly. You can skip it now and come back any time from «Account».' : 'شوية ظبط سريع عشان الخدمات المهمة تشتغل صح. تقدر تتخطى دلوقتي وترجع لهم في أي وقت من «حسابي».'}</p>
         <ul className="divide-y divide-line dark:divide-night-line">
           <Row icon={MapPin} title={en ? 'Location (GPS)' : 'الموقع (GPS)'} note={en ? 'So prayer times and the weather match your exact place.' : 'عشان مواقيت الصلاة والطقس يتظبطوا على مكانك بالظبط.'} state={loc} busy={busy === 'loc'} actionLabel={native && loc === 'denied' ? (en ? 'Open settings' : 'افتح الإعدادات') : (en ? 'Allow location' : 'اسمح بالموقع')} onAction={askLocation} />
+          {native && sdk >= 31 && exact === 'off' && <Row icon={AlarmClock} title={en ? 'Alarms and reminders' : 'المنبهات والتذكيرات'} note={en ? 'Without it Android can delay the adhan and your reminders by minutes. It is asked together with the notifications, and you can change it any time from Account.' : 'من غيرها أندرويد ممكن يأخر الأذان وتذكيراتك دقايق. بنطلبها مع الإشعارات في نفس الخطوة، وتقدر تغيّرها في أي وقت من «حسابك».'} state={exact === 'ok' ? 'granted' : 'unknown'} busy={busy === 'exact'} actionLabel={en ? 'Allow exact alarms' : 'اسمح بالمنبهات الدقيقة'} onAction={askExactAlarms} />}
           <Row icon={BellRing} title={en ? 'Notifications' : 'الإشعارات'} note={en ? 'So the adhan alert and your important reminders arrive on time.' : 'عشان يوصلك تنبيه الأذان وتنبيهاتك المهمة في ميعادها.'} state={notif} busy={busy === 'notif'} actionLabel={native && notif === 'denied' ? (en ? 'Open settings' : 'افتح الإعدادات') : (en ? 'Allow notifications' : 'اسمح بالإشعارات')} onAction={askNotifications} />
           <Row icon={User} title={acct === 'signed' ? (en ? 'Your account' : 'حسابك') : (en ? 'Sign in' : 'سجّل دخولك')} note={acct === 'signed' ? <span dir="ltr">{acctEmail}</span> : (en ? 'The app works without an account. If you sign in with Google, our replies and your messages reach you on any device, and you get an invite code and points.' : 'التطبيق شغال من غير حساب. لو سجّلت بجوجل هتوصلك ردودنا ورسائلك على أي جهاز، وتاخد كود دعوة ونقاط.')} state={acct === 'signed' ? 'granted' : acct} busy={busy === 'acct'} actionLabel={en ? 'Continue with Google' : 'المتابعة بجوجل'} onAction={askAccount} />
           {native && (

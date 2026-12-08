@@ -417,7 +417,6 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
             </>
           })()}
       </div>
-      
       {(()=>{const ol=serviceOfficialLinks(cur),en=lang==='en',cls='inline-flex min-h-9 items-center justify-center gap-1 rounded-lg px-2 py-1 text-xs font-bold text-brand underline dark:text-mint';return <div data-testid="service-official-links" className="mt-4 space-y-2">
         {!ol.authority&&!ol.portal&&<p className="text-xs leading-6 text-amber-800 dark:text-amber-200">المصدر الحكومي المباشر غير متاح أو غير مصنف. راجع الجهة المختصة قبل الاعتماد على البيانات.</p>}
         {(ol.authority||ol.portal||ol.other)&&<div className="flex flex-wrap gap-2">
@@ -671,7 +670,10 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   return <div className="rf-profile mx-auto max-w-2xl">
     {showPush&&<section id="pf-account" aria-label="حسابك وبروفايلك" className="mb-5 scroll-mt-20">
       {au?.email?<div className="overflow-hidden rounded-[24px] border border-line bg-white dark:border-night-line dark:bg-night-2">
-        <div className="relative bg-nile px-4 pb-4 pt-5 text-white">
+        {/* With no background of their own this card was one flat green rectangle, which is what read as «كارت
+            فاضي» beside the home card (Ahmed, 8 Dec, 19:22). The app's own gradient fills it instead, and a
+            member's own background still wins whenever they have one. */}
+        <div className={'relative px-4 pb-4 pt-5 text-white '+(studioBackground?'bg-nile':'bg-gradient-to-br from-nile to-emerald')}>
           {studioBackground&&<img src={studioBackground.image} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"/>}
           <div className="relative flex items-center gap-3.5">
             <div className="shrink-0"><AvatarSvg avatarId={shownAvatar} frameId={shownFrame} studioAvatar={studioAvatar} studioFrame={studioFrame} isPro={profIsPro} size="md" bareFrame={shownFrame==='default'&&!studioFrame}/></div>
@@ -1836,7 +1838,6 @@ export default function SuperApp({theme,setTheme}){
       {tab==='cards'&&<CardsGallery key={cardId} initialId={cardId} lang={lang} title={section.title}/>}
       {tab==='products'&&<ProductsDirectory lang={lang} title={section.title} initialQuery={productQuery} onConsumeInitialQuery={()=>setProductQuery('')}/>}
       {tab==='schools'&&<Schools onOpenService={id=>openPortal('services',{service:id})} lang={lang} initialQuery={schoolQuery} onConsumeInitialQuery={()=>setSchoolQuery('')}/>}
-      
       {tab==='abroad'&&<Abroad lang={lang} initialSection={abroadSection} initialCountry={visaCountry} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined}/>}
       {['services','transit','schools','abroad'].includes(tab)&&<IndependenceBanner lang={lang} className="mt-6"/>}
       {tab==='goals'&&<Goals lang={lang}/>}

@@ -93,6 +93,8 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
   const famPro=isPro
   const [freeChildren,setFreeChildren]=useState(()=>ls.get('rfq_free_children',[]))
   const [cardOptions,setCardOptions]=useState(false)
+  // «المزيد» on the member card: one place for the actions that are not the reason you opened the card.
+  const [moreOpen,setMoreOpen]=useState(false)
   const [includeVaccines,setIncludeVaccines]=useState(false)
   const [cardWorking,setCardWorking]=useState(false)
   const [legacyGrace,setLegacyGrace]=useState(()=>ls.get('rfq_med_grace_end',0))
@@ -464,24 +466,34 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
         {onOpenExpenses&&<button type="button" onClick={onOpenExpenses} className="ms-auto shrink-0 whitespace-nowrap font-bold text-brand dark:text-mint">{tx('family-expenses-link')}</button>}
       </div>}
 
-      {active&&<div className="flex flex-wrap gap-2 text-xs">
-        <button type="button" aria-expanded={cardOptions} onClick={()=>{setIncludeVaccines(false);setCardOptions(value=>!value)}} className="whitespace-nowrap rounded-xl border border-line bg-transparent text-slate-700 dark:border-night-line dark:text-slate-200 px-3 py-1.5 font-bold">{tx('family-card-menu')}</button>
-        {cardOptions&&<div className="flex flex-wrap items-center gap-2">
-          {!isAdultMem(active)&&<label className="flex items-center gap-1"><input type="checkbox" checked={includeVaccines} onChange={event=>setIncludeVaccines(event.target.checked)}/> {tx('family-include-vaccines')}</label>}
-          <button type="button" disabled={cardWorking} onClick={shareHealthCard} className="rounded-xl border border-line px-3 py-1.5 font-bold disabled:opacity-60">{cardWorking?tx('family-card-busy'):tx('family-card-preview')}</button>
-          <button type="button" disabled={!mMeds.length} onClick={exportMedsXlsx} className="rounded-xl border border-line px-3 py-1.5 font-bold text-slate-600 disabled:opacity-60 dark:text-slate-300">ملف Excel (اختياري)</button>
-          <p className="basis-full text-xs leading-5 text-slate-600 dark:text-slate-400">ملف Excel فيه أدوية <bdi className="font-bold">{active.name}</bdi> بس (مش كل الأسرة) زي ما اتسجلت، وبيتحفظ على جهازك من غير مشاركة. ده بيانات صحية حساسة، فاحفظه في مكان آمن.</p>
-        </div>}
-        <button disabled={locked} onClick={startEdit} className="whitespace-nowrap rounded-xl border border-line bg-transparent text-slate-700 dark:border-night-line dark:text-slate-200 px-3 py-1.5 font-bold disabled:opacity-50">{(active.id==='self'||active.relation==='شخصي')?'تعديل بياناتي':`تعديل بيانات ${active.name}`}</button>
-        {active.id!=='self'&&active.relation!=='شخصي'&&<button onClick={delMember} className="whitespace-nowrap rounded-xl bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">حذف</button>}
-      </div>}
-
-      <details className="text-xs">
-        <summary className="cursor-pointer select-none font-bold text-slate-500 dark:text-slate-400">صفتك في الأسرة: <span className="text-nile dark:text-white">{selfRole}</span> (تغيير)</summary>
-        <div className="mt-2 flex flex-wrap items-center gap-1.5">
-        {['شخصي','الزوج','الزوجة','أب','أم'].map(r=><button key={r} type="button" onClick={()=>setSelfRole(r)} className={'min-h-11 shrink-0 whitespace-nowrap rounded-full px-3 py-2 font-bold transition-colors '+(selfRole===r?'bg-brand text-white shadow-sm':'bg-paper text-nile dark:bg-night dark:text-slate-300')}>{r}</button>)}
+      {active&&<div className="space-y-2 text-xs">
+        {/* One card, two controls. Who you are looking at, and the one thing you came here to do. Sharing the
+            card, the Excel file, deleting a member and the role you hold in the family used to sit in the same
+            row at the same weight, which is what made the card read as a wall of buttons rather than a place
+            (Ahmed, 8 Dec: «حاسس إن في حاجات محتاجة تنظيم»). They live one tap deeper now, and nothing was removed. */}
+        <div className="flex flex-wrap items-center gap-2">
+          <button disabled={locked} onClick={startEdit} className="inline-flex min-h-11 items-center whitespace-nowrap rounded-xl bg-brand px-4 py-2 font-bold text-white shadow-sm disabled:opacity-50">{(active.id==='self'||active.relation==='شخصي')?'تعديل بياناتي':`تعديل بيانات ${active.name}`}</button>
+          <button type="button" aria-expanded={moreOpen} aria-controls="family-member-more" onClick={()=>{if(moreOpen)setCardOptions(false);setMoreOpen(value=>!value)}} className="inline-flex min-h-11 items-center gap-1 whitespace-nowrap rounded-xl border border-line px-3 font-bold text-slate-700 dark:border-night-line dark:text-slate-200">{moreOpen?'أقل':'المزيد'}<ChevronDown size={14} aria-hidden="true" className={'transition-transform '+(moreOpen?'rotate-180':'')}/></button>
         </div>
-      </details>
+        {moreOpen&&<div id="family-member-more" className="space-y-2 rounded-2xl bg-paper p-3 dark:bg-night">
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" aria-expanded={cardOptions} onClick={()=>{setIncludeVaccines(false);setCardOptions(value=>!value)}} className="inline-flex min-h-11 items-center whitespace-nowrap rounded-xl border border-line bg-white px-3 font-bold text-slate-700 dark:border-night-line dark:bg-night-2 dark:text-slate-200">{tx('family-card-menu')}</button>
+            {active.id!=='self'&&active.relation!=='شخصي'&&<button onClick={delMember} className="inline-flex min-h-11 items-center whitespace-nowrap rounded-xl bg-red-50 px-3 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">حذف</button>}
+          </div>
+          {cardOptions&&<div className="flex flex-wrap items-center gap-2">
+            {!isAdultMem(active)&&<label className="flex items-center gap-1"><input type="checkbox" checked={includeVaccines} onChange={event=>setIncludeVaccines(event.target.checked)}/> {tx('family-include-vaccines')}</label>}
+            <button type="button" disabled={cardWorking} onClick={shareHealthCard} className="rounded-xl border border-line px-3 py-1.5 font-bold disabled:opacity-60">{cardWorking?tx('family-card-busy'):tx('family-card-preview')}</button>
+            <button type="button" disabled={!mMeds.length} onClick={exportMedsXlsx} className="rounded-xl border border-line px-3 py-1.5 font-bold text-slate-600 disabled:opacity-60 dark:text-slate-300">ملف Excel (اختياري)</button>
+            <p className="basis-full text-xs leading-5 text-slate-600 dark:text-slate-400">ملف Excel فيه أدوية <bdi className="font-bold">{active.name}</bdi> بس (مش كل الأسرة) زي ما اتسجلت، وبيتحفظ على جهازك من غير مشاركة. ده بيانات صحية حساسة، فاحفظه في مكان آمن.</p>
+          </div>}
+          <details className="text-xs">
+            <summary className="cursor-pointer select-none font-bold text-slate-500 dark:text-slate-400">صفتك في الأسرة: <span className="text-nile dark:text-white">{selfRole}</span> (تغيير)</summary>
+            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            {['شخصي','الزوج','الزوجة','أب','أم'].map(r=><button key={r} type="button" onClick={()=>setSelfRole(r)} className={'min-h-11 shrink-0 whitespace-nowrap rounded-full px-3 py-2 font-bold transition-colors '+(selfRole===r?'bg-brand text-white shadow-sm':'bg-paper text-nile dark:bg-night dark:text-slate-300')}>{r}</button>)}
+            </div>
+          </details>
+        </div>}
+      </div>}
 
       {showAddMem&&<form onSubmit={addMember} className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-slate-200 dark:border-night-line">
         <input type="text" value={mName} onChange={e=>setMName(e.target.value)} placeholder={tx('family-nickname-placeholder')} className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
