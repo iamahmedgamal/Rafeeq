@@ -28,3 +28,7 @@ test('the controls a person reaches for stay outside it',()=>{
 test('it starts closed',()=>{
   assert.doesNotMatch(block.slice(0,200),/<details[^>]*open/)
 })
+
+test('the primary button on the card is 44px too',()=>{
+  assert.match(src,/className="inline-flex min-h-11 items-center gap-1 rounded-2xl bg-brand px-3\.5 py-2 text-xs font-bold text-white"><Plus size=\{15\}\/>/,'adding a document is the primary action and meets the same floor')
+})

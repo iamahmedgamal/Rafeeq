@@ -12,15 +12,22 @@ const clockCairo = value => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', 
 // Nothing here is cached and nothing is polled. Every state says «التوافر مش متأكد» unless a count
 // actually came back for this train, this date and these two stations, and every state carries the
 // time of the read that produced it.
-export default function EnrSeatCheck({ train, from, to, lang = 'ar' }) {
-  const [date, setDate] = useState(todayCairo)
+export default function EnrSeatCheck({ train, from, to, cardDate, lang = 'ar' }) {
+  // The card this sits in is a recorded trip with a date of its own, and the check belongs to that date:
+  // a seat count for today printed under a fare from 23/11 describes a different trip. When the card's day
+  // has gone there is nothing left to ask, so the check is hidden and the official link stays, pointed at
+  // today: a booking page for a dead date has nothing to sell.
+  const today = todayCairo()
+  const earliest = cardDate || today
+  const cardDatePassed = Boolean(cardDate) && cardDate < today
+  const [date, setDate] = useState(earliest)
   // The caller may pass a route key in ENR's English («CAIRO»); the dropdown speaks the app's Arabic.
   const [fromName, setFromName] = useState(() => enrStationId(from)?.ar || '')
   const [toName, setToName] = useState(() => enrStationId(to)?.ar || '')
   const [busy, setBusy] = useState(false)
   const [result, setResult] = useState(null)
   const number = enrTrainNumber(train?.no ?? train)
-  const canAsk = Boolean(date && date >= todayCairo() && fromName && toName && fromName !== toName)
+  const canAsk = Boolean(date && date >= earliest && fromName && toName && fromName !== toName)
   const link = useMemo(() => enrRouteLink({ from: fromName, to: toName, date }), [fromName, toName, date])
 
   const ask = async () => {
@@ -33,6 +40,11 @@ export default function EnrSeatCheck({ train, from, to, lang = 'ar' }) {
   }
 
   if (!number) return null
+  if (cardDatePassed) return (
+    <div data-testid="enr-seat-check-past" className="space-y-2 rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
+      <a href={enrRouteLink({ from: enrStationId(from)?.ar || '', to: enrStationId(to)?.ar || '', date: today })} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-bold text-brand dark:text-mint">{trEn('الحجز الرسمي للخط والتاريخ ده', lang)} <ExternalLink size={12} aria-hidden="true"/></a>
+    </div>
+  )
 
   return (
     <div data-testid="enr-seat-check" className="space-y-2 rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
@@ -49,7 +61,7 @@ export default function EnrSeatCheck({ train, from, to, lang = 'ar' }) {
           </select>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <DateInput aria-label={trEn('تاريخ السفر للمقاعد', lang)} value={date} min={todayCairo()} onChange={event => { setDate(event.target.value); setResult(null) }} className="rounded-lg border border-line bg-white px-2 py-1.5 text-xs dark:border-night-line dark:bg-night-2"/>
+          <DateInput aria-label={trEn('تاريخ السفر للمقاعد', lang)} value={date} min={earliest} onChange={event => { setDate(event.target.value); setResult(null) }} className="rounded-lg border border-line bg-white px-2 py-1.5 text-xs dark:border-night-line dark:bg-night-2"/>
           <button type="button" onClick={ask} disabled={busy || !canAsk} className="rounded-lg bg-nile px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50 dark:bg-brand">
             {busy ? trEn('بنسأل الحجز الرسمي…', lang) : trEn('اعرف المقاعد المتاحة', lang)}
           </button>
