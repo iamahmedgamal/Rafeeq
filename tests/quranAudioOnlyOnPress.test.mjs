@@ -85,9 +85,16 @@ test('the reader shows what the service reported, not "playing" by default', () 
 
 test('the phone refuses a resume that has nothing loaded behind it', () => {
   const service = readFileSync(new URL('../android-src/eg/rafeeq/app/RafeeqAudioService.java', import.meta.url), 'utf8')
-  const resume = service.slice(service.indexOf('private void resumePlayback()'), service.indexOf('private void stopPlayer()'))
-  const guard = resume.indexOf('if (queue.isEmpty() && (curUrl == null || curUrl.isEmpty())) return;')
+  const resume = service.slice(service.indexOf('private void resumePlayback(PlaybackStart.Origin origin)'), service.indexOf('private void stopPlayer()'))
+  const guard = resume.indexOf('if (!PlaybackStart.mayResume(kind, loaded, origin)) return;')
   assert.ok(guard > -1, 'the guard is there')
+  // "Nothing loaded" is still the queue and the url the service remembers, computed before the rule is asked.
+  assert.ok(resume.indexOf('boolean somethingLoaded = !queue.isEmpty() || (curUrl != null && !curUrl.isEmpty())') > -1,
+    'something loaded means a queue or a remembered url')
+  assert.ok(resume.indexOf('PlaybackStart.StreamKind kind = liveStream ? PlaybackStart.StreamKind.LIVE : PlaybackStart.StreamKind.RECORDED') > -1,
+    'the stream kind is named, not a bare boolean')
+  assert.ok(resume.indexOf('PlaybackStart.LoadedState loaded = somethingLoaded ? PlaybackStart.LoadedState.LOADED : PlaybackStart.LoadedState.NOTHING_LOADED') > -1,
+    'the loaded state is named, not a bare boolean')
   assert.ok(guard < resume.indexOf('startUrl(curUrl)'), 'the guard runs before anything is started')
   assert.ok(guard < resume.indexOf('player.start()'), 'the guard runs before the player is started')
 })

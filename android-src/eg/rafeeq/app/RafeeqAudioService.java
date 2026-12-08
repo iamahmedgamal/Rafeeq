@@ -181,7 +181,7 @@ public class RafeeqAudioService extends Service {
       try { if (exo != null) exo.setVolume(0.25f); else player.setVolume(0.25f, 0.25f); } catch (Exception ignored) {}
     } else if (focusChange == AudioManager.AUDIOFOCUS_GAIN) {
       try { if (exo != null) exo.setVolume(1.0f); else if (player != null) player.setVolume(1.0f, 1.0f); } catch (Exception ignored) {}
-      if (pausedByFocusLoss) { pausedByFocusLoss = false; resumePlayback(); }
+      if (pausedByFocusLoss) { pausedByFocusLoss = false; resumePlayback(PlaybackStart.Origin.AUDIO_FOCUS); }
     }
   };
 
@@ -199,7 +199,7 @@ public class RafeeqAudioService extends Service {
     }
     mediaSession = new MediaSession(this, "RafeeqMediaSession");
     mediaSession.setCallback(new MediaSession.Callback() {
-      @Override public void onPlay() { resumePlayback(); }
+      @Override public void onPlay() { resumePlayback(PlaybackStart.Origin.MEDIA_SESSION); }
       @Override public void onPause() { pausedByFocusLoss = false; pausePlayback(); }
       @Override public void onStop() { handler.post(() -> { pausedByFocusLoss = false; if (isPlaying || preparing) pausePlayback(); }); }
       @Override public void onSkipToNext() { handler.post(() -> skipTo(1)); }
@@ -240,12 +240,12 @@ public class RafeeqAudioService extends Service {
     if (ACT_PAUSE.equals(action)) {
       pausedByFocusLoss = false;
       if (isPlaying || preparing) pausePlayback();
-      else resumePlayback();
+      else resumePlayback(PlaybackStart.Origin.NOTIFICATION);
       return START_STICKY;
     }
     if (ACT_RESUME.equals(action)) {
       pausedByFocusLoss = false;
-      resumePlayback();
+      resumePlayback(PlaybackStart.Origin.NOTIFICATION);
       return START_STICKY;
     }
     int skip = PlaybackSkip.deltaForAction(action, ACT_NEXT, ACT_PREV);
@@ -293,7 +293,7 @@ public class RafeeqAudioService extends Service {
         showNotification();
         startUrl(curUrl);
       } else {
-        resumePlayback();
+        resumePlayback(PlaybackStart.Origin.APP);
       }
       if (!liveStream) publishPlayback("playing");
       updateSessionState();
@@ -730,13 +730,22 @@ public class RafeeqAudioService extends Service {
     persistResume();
   }
 
-  private void resumePlayback() {
+  // origin says who asked for sound to start. The rule itself lives in PlaybackStart, which carries no Android types
+  // so the build can compile and run it: a recitation comes back from any origin, a live radio stream only from a
+  // press in the app or its notification. Restarting a live stream by itself is the sound that embarrasses a user in
+  // a public place, and a live stream has nothing to resume anyway.
+  private void resumePlayback(PlaybackStart.Origin origin) {
     if (preparing || exo != null) return;
     // Nothing is loaded, so nothing may be resumed. A play request that does not come from the app — a media button,
     // a headset, a car, the system's media card, audio focus coming back — must never invent a recitation out of the
     // URL this service still remembers from earlier in the session. Only a queue the page handed over, or a
     // recitation the system restored after killing the app, can be picked up here.
-    if (queue.isEmpty() && (curUrl == null || curUrl.isEmpty())) return;
+    boolean somethingLoaded = !queue.isEmpty() || (curUrl != null && !curUrl.isEmpty());
+    // Named states rather than two booleans: two same-typed arguments side by side compile when they are swapped, and
+    // a swapped pair here means a live stream starting by itself and a recitation refusing to come back.
+    PlaybackStart.StreamKind kind = liveStream ? PlaybackStart.StreamKind.LIVE : PlaybackStart.StreamKind.RECORDED;
+    PlaybackStart.LoadedState loaded = somethingLoaded ? PlaybackStart.LoadedState.LOADED : PlaybackStart.LoadedState.NOTHING_LOADED;
+    if (!PlaybackStart.mayResume(kind, loaded, origin)) return;
     if (player != null) {
       if (requestFocus()) {
         try { player.start(); isPlaying = true; if (liveStream) { holdWifi(); lastPos = -1; frozenChecks = 0; handler.postDelayed(progressWatchdog, 4000); } } catch (Exception ignored) {}

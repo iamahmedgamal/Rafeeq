@@ -1,0 +1,89 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { jdk } from './helpers/jdk.mjs'
+
+// These tests run the rule the audio service asks before it starts anything, instead of reading the line that asks
+// it. The case that matters is a live radio stream: it has nothing to resume, so any play request that did not come
+// from a person pressing play would be a fresh start nobody asked for, which is a phone playing the Quran in a
+// pocket. A recitation is the opposite case - after a call it should come back - and that has to keep working.
+//
+// PlaybackStart has no Android types on purpose, so this is the shipped class, compiled and run by javac.
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+
+function run() {
+  const tools = jdk()
+  if (!tools) return null
+  const out = mkdtempSync(join(tmpdir(), 'rafeeq-start-'))
+  try {
+    execFileSync(tools.javac, [
+      '-encoding', 'UTF-8',
+      '-d', out,
+      join(ROOT, 'android-src/eg/rafeeq/app/PlaybackStart.java'),
+      join(ROOT, 'tests/java/PlaybackStartCheck.java')
+    ], { stdio: 'pipe' })
+    const printed = execFileSync(tools.java, ['-Dfile.encoding=UTF-8', '-cp', out, 'PlaybackStartCheck'], { encoding: 'utf8' })
+    return Object.fromEntries(printed.trim().split('\n').map(line => {
+      const at = line.indexOf('=')
+      return [line.slice(0, at), line.slice(at + 1)]
+    }))
+  } finally {
+    rmSync(out, { recursive: true, force: true })
+  }
+}
+
+test('a live stream starts only from a press in the app or its notification', (t) => {
+  const got = run()
+  if (!got) { t.skip('no JDK on this machine: the rule is a Java class, and it runs where one exists'); return }
+  assert.equal(got.live_app, '1', 'the page play button starts the radio')
+  assert.equal(got.live_notification, '1', 'the notification play button starts the radio')
+  assert.equal(got.live_media_session, '0', 'a car or a headset does not start the radio')
+  assert.equal(got.live_audio_focus, '0', 'focus coming back after a call does not start the radio')
+  assert.equal(got.live_system_restart, '0', 'the system restarting the service does not start the radio')
+  assert.equal(got.live_null, '0', 'an origin that is not there is not a person')
+})
+
+test('a recitation still comes back from anything that asks for it', (t) => {
+  const got = run()
+  if (!got) { t.skip('no JDK on this machine: the rule is a Java class, and it runs where one exists'); return }
+  assert.equal(got.recitation_app, '1')
+  assert.equal(got.recitation_notification, '1')
+  assert.equal(got.recitation_media_session, '1', 'a car play button gives the recitation back')
+  assert.equal(got.recitation_audio_focus, '1', 'a call that ended gives the recitation back')
+  assert.equal(got.recitation_system_restart, '1')
+})
+
+test('nothing loaded starts nothing, whoever asked', (t) => {
+  const got = run()
+  if (!got) { t.skip('no JDK on this machine: the rule is a Java class, and it runs where one exists'); return }
+  assert.equal(got.nothing_loaded_live_app, '0')
+  assert.equal(got.nothing_loaded_live_notification, '0')
+  assert.equal(got.nothing_loaded_recitation_app, '0')
+  assert.equal(got.nothing_loaded_recitation_audio_focus, '0')
+  assert.equal(got.loaded_live_app, '1')
+  assert.equal(got.loaded_live_media_session, '0')
+  assert.equal(got.null_loaded, '0', 'a state that is not there is nothing loaded')
+  assert.equal(got.null_loaded_recitation, '0')
+  assert.equal(got.null_kind, '0')
+})
+
+// The rule above is only as good as its signature: two same-typed arguments next to each other compile when they are
+// swapped, and a swap here turns the whole rule inside out. The enums are what makes that swap a compile error, so
+// the signature itself is pinned - a boolean or a repeated type in either decision method fails this test even if the
+// JDK check is skipped.
+test('the decision takes named types, never two of the same', () => {
+  const src = readFileSync(new URL('../android-src/eg/rafeeq/app/PlaybackStart.java', import.meta.url), 'utf8')
+  assert.match(src, /public enum StreamKind \{ LIVE, RECORDED \}/)
+  assert.match(src, /public enum LoadedState \{ LOADED, NOTHING_LOADED \}/)
+  assert.match(src, /public enum Origin \{/)
+  assert.match(src, /public static boolean mayStart\(StreamKind kind, Origin origin\)/)
+  assert.match(src, /public static boolean mayResume\(StreamKind kind, LoadedState loaded, Origin origin\)/)
+  const decision = src.slice(src.indexOf('public static boolean mayStart'))
+  assert.doesNotMatch(decision, /\bboolean\s+(live|loaded|somethingLoaded)\b/, 'no boolean in place of a named state')
+  assert.doesNotMatch(decision, /\((?:[^)]*,\s*)?(StreamKind|LoadedState|Origin)\s+\w+\s*,\s*\1\s/, 'no two adjacent parameters of the same type')
+})
