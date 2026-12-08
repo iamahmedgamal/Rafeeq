@@ -23,12 +23,14 @@ export function mergeById(bundled = [], remote = [], { validate } = {}) {
     if (!match) { merged.push(row); continue }
     claimed.add(row.id)
     const candidate = { ...row, ...match }
-    merged.push(!validate || validate(candidate) ? candidate : row)
+    // The cloud row is handed to the rule as well as the merged result: a rule that asks where a field came from
+    // cannot answer that from a row that already carries the bundled value.
+    merged.push(!validate || validate(candidate, match) ? candidate : row)
   }
   for (const row of remote) {
     if (!row) continue
     if (typeof row.id === 'string' && row.id && claimed.has(row.id)) continue
-    if (validate && !validate(row)) continue
+    if (validate && !validate(row, row)) continue
     merged.push(row)
   }
   return merged

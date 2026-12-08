@@ -13,6 +13,7 @@ import TrainsFilters from './TrainsFilters'
 import { mergeBusCatalog } from '../utils/busCatalog'
 import { mergeById } from '../utils/refMerge'
 import { rowPasses } from '../utils/packValidation'
+import { intercityFarePasses } from '../utils/intercityFareRule'
 import { gizaBusRows } from '../utils/gizaLines'
 import { groupBusRuns } from '../utils/provenance.js'
 import { BusFare, BusFareDetails, BusRouteDetail, BusDocument, BusProvenanceGroup, BusProvenanceNote, BusBadge, BusOperator, BusPrintedRoute, BusSourceStatus } from './BusRowParts'
@@ -779,7 +780,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     </div>}
 
     {sub==='intercity'&&(()=>{
-      const allIc=mergeById(INTERCITY_BUSES,remoteIntercity,{validate:row=>rowPasses('intercityData',row)})
+      const allIc=mergeById(INTERCITY_BUSES,remoteIntercity,{validate:(row,cloud)=>rowPasses('intercityData',row)&&intercityFarePasses(cloud||row)})
       const companies=[ALL,...Array.from(new Set(allIc.map(x=>x.company).filter(Boolean)))]
       const froms=[ALL,...Array.from(new Set(allIc.map(x=>x.from).filter(Boolean)))]
       const tos=[ALL,...Array.from(new Set(allIc.map(x=>x.to).filter(Boolean)))]
