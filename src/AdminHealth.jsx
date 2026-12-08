@@ -1,4 +1,5 @@
 import {requireMetricCount} from './admin/metricCounts'
+import { withDeadline } from './admin/queueState'
 import { dmyTime } from './utils/dateFormat.js'
 import {toDate} from './admin/analytics'
 import { apiUrl } from './utils/apiBase'
@@ -57,7 +58,9 @@ export default function AdminHealth(){
     if(logLock.current)return
     logLock.current=true;logRetry.current={append,scope};const revision=++logRevision.current;setLogState('loading');setLogError('')
     try{
-      const snap=await getDocsFromServer(query(collection(db,'auditLog'),...(scope==='all'?[orderBy(documentId())]:[orderBy('ts','desc'),orderBy(documentId(),'desc')]),...(append&&logCursor?[startAfter(logCursor)]:[]),limit(51)))
+      const snap=await withDeadline(getDocsFromServer(query(collection(db,'auditLog'),...(scope==='all'?[orderBy(documentId())]:[orderBy('ts','desc'),orderBy(documentId(),'desc')]),...(append&&logCursor?[startAfter(logCursor)]:[]),limit(51))))
+      // A read that never settles has to reach the failed state this card can name, not sit on «جاري التحميل».
+      if(snap?.timedOut)throw new Error('timeout')
       if(revision!==logRevision.current)return
       const page=snap.docs.slice(0,50),rows=page.map(d=>({...d.data(),id:d.id,date:auditDate(d.data().ts)}))
       setLog(previous=>append?[...new Map([...previous,...rows].map(row=>[row.id,row])).values()]:rows);setLogCursor(page.at(-1)||null);setLogMore(snap.docs.length>50)

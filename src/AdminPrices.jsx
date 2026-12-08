@@ -28,7 +28,7 @@ export default function AdminPrices(){
   const abandon=()=>!saving&&(!dirty||window.confirm('عندك أسعار أو مصدر في مسودة غير محفوظة. تسيب المسودة؟'))
   const load=async()=>{
     setLoadState('loading')
-    try{const o={};(await getDocsFromServer(collection(db,'services'))).docs.forEach(d=>{o[d.id]=d.data()});setOver(o);setLoadState('ready')}catch{setLoadState('error')}
+    try{const o={};const snap=await withDeadline(getDocsFromServer(collection(db,'services')));if(snap?.timedOut)throw new Error('timeout');snap.docs.forEach(d=>{o[d.id]=d.data()});setOver(o);setLoadState('ready')}catch{setLoadState('error')}
     await loadHistory(false)
   }
   const loadHistory=async(append=false,scope=historyScopeRef.current)=>{
