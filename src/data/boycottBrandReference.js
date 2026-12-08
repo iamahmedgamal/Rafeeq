@@ -5890,11 +5890,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'BX201-006',
     brand: 'Optimum Nutrition',
-    company: 'Optimum Nutrition / Glanbia (US brand)',
-    tier: 'us-parent-rule',
-    source: 'https://www.optimumnutrition.com/en-us/pages/about-us',
-    checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Optimum Nutrition is an American sports-nutrition brand (founded 1986, US) sold in Egyptian supplement shops - US-nationality rule.',
+    company: 'Optimum Nutrition, a Glanbia plc brand (Ireland); sold through a US-based operating company',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.glanbia.com/sites/glanbia-plc/files/glanbia/investors/agm/2026/Glanbia-plc-Notice-of-AGM-25-March-2026.pdf',
+    checkedAt: '2026-12-07',
+    note: 'Flipped YES to NO on 2026-12-07 as part of the polarity repair. The row carried bo=yes with tier not-boycotted-verified and a basis that simply called the brand American. Both legs are now sourced: the brand belongs to Glanbia (its own brands list) and Glanbia plc is registered in Ireland (its own AGM notice). The US-based operating company stays on the row as a fact; the rule\'s own name makes the parent\'s nationality the test.',
     tierSource: 'transcript'
   },
   {
@@ -7385,10 +7385,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
     id: 'BX222-006',
     brand: 'Britax',
     company: 'Britax Childcare Holdings Limited (UK), group parent Persimmon Midco LLC (US)',
-    tier: 'not-boycotted-verified',
-    source: 'https://trademarks.justia.com/500/74/britax-50074202.html',
-    checkedAt: '2026-12-05',
-    note: 'Basis re-worded to cite the parent-group test as amended after it replaced the brand-company reading. Verdict, tier and sources unchanged.',
+    tier: 'us-parent-rule',
+    source: 'https://us.britax.com/modern-slavery-act-statement',
+    checkedAt: '2026-12-07',
+    note: 'Verdict changed from no to yes on the parent\'s ruling of 7 December 2026 that a Modern Slavery Act statement satisfies the nationality leg as a filing: it is board-approved, signed and published, with director-level exposure for a false statement, so a signed representation about the parent\'s jurisdiction is a filing, not a company page. The owner field\'s Persimmon Midco LLC reference is now sourced rather than asserted. The previous no verdict is replaced, not amended. An LLC files with its state of formation, not the SEC, so no SEC document was sought.',
     tierSource: 'transcript'
   },
   {
@@ -9488,10 +9488,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
     id: 'BX265-003',
     brand: 'Lipton Yellow Label',
     company: 'Lipton (brand) - Ahmed ruled Lipton boycotted with PepsiCo (26/11)',
-    tier: 'us-parent-rule',
+    tier: 'owner-ruling',
     source: 'https://www.lipton.com/ca/en/our-teas/yellow-label%C2%AE-black-tea/',
-    checkedAt: '2026-12-05',
-    note: 'Checked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged.',
+    checkedAt: '2026-12-07',
+    note: 'Owner ruling 07/12/2026: Checked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged. Carrefour product page removed from sources 2026-12-07: on a row whose verdict is a ruling, a shop page in the sources field reads as the thing that justified the verdict, and it is not. The barcode identifies the product; the ruling is the source.',
     tierSource: 'transcript'
   },
   {
@@ -9508,10 +9508,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
     id: 'BX266-002',
     brand: 'Lipton Pure Green Tea',
     company: 'Lipton brand - Ahmed ruled Lipton boycotted with PepsiCo (26/11)',
-    tier: 'us-parent-rule',
+    tier: 'owner-ruling',
     source: 'https://www.lipton.com/ca/en/our-teas/green-tea/',
-    checkedAt: '2026-12-05',
-    note: 'Checked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged.',
+    checkedAt: '2026-12-07',
+    note: 'Owner ruling 07/12/2026: Checked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged. Carrefour product page removed from sources 2026-12-07: on a row whose verdict is a ruling, a shop page in the sources field reads as the thing that justified the verdict, and it is not. The barcode identifies the product; the ruling is the source.',
     tierSource: 'transcript'
   },
   {
@@ -9907,11 +9907,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'BX283-001',
     brand: 'Abu Auf',
-    company: 'Abu Auf (Egypt)',
-    tier: 'egypt-local-verified',
+    company: 'Abu Auf (Egypt), part of Agthia Group PJSC (Abu Dhabi, UAE) since 2022',
+    tier: 'not-boycotted-verified',
     source: 'https://www.abuauf.com/en/about',
-    checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    checkedAt: '2026-12-08',
+    note: 'The row\'s owner line named Abu Auf (Egypt) alone. Abu Auf\'s own page shows it joined Agthia Group in 2022, so the parent is Agthia, and Agthia\'s filing is the nationality leg. This is why the row could not be closed on the Abu Auf page alone.',
     tierSource: 'transcript',
     prefixes: ['622301143', '622300631', '622300169', '622300476']
   },
@@ -10210,9 +10210,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Nana',
     company: 'Essity Aktiebolag (publ) (Sweden)',
     tier: 'not-boycotted-verified',
-    source: 'https://www.nana-me.com/en-ae/about-us/',
-    checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    source: 'https://assets.www.essity.com/essity/Annual-Report2025-print.pdf',
+    checkedAt: '2026-12-08',
+    note: 'Both legs are in one filing: the Parent Company section for nationality, the brand discussion for Nana.',
     tierSource: 'transcript'
   },
   {

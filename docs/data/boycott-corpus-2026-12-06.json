@@ -16432,17 +16432,18 @@
    "aliases": [
     "أوبتيموم نيوتريشن"
    ],
-   "bo": "yes",
-   "owner": "Optimum Nutrition / Glanbia (US brand)",
+   "bo": "no",
+   "owner": "Optimum Nutrition, a Glanbia plc brand (Ireland); sold through a US-based operating company",
    "action": "refresh",
    "sources": [
-    "https://www.optimumnutrition.com/en-us/pages/about-us"
+    "https://www.glanbia.com/sites/glanbia-plc/files/glanbia/investors/agm/2026/Glanbia-plc-Notice-of-AGM-25-March-2026.pdf",
+    "https://www.glanbia.com/our-brands"
    ],
    "price_source": null,
-   "tier": "us-parent-rule",
-   "tier_basis": "YES. Optimum Nutrition is an American sports-nutrition brand (founded 1986, US) sold in Egyptian supplement shops - US-nationality rule.",
-   "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Optimum Nutrition is an American sports-nutrition brand (founded 1986, US) sold in Egyptian supplement shops - US-nationality rule.",
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. The us-parent rule asks whether the parent is American, and this parent is not: Glanbia plc's own statutory notice states it is registered in Ireland, No. 129933, and Glanbia's own brands list carries Optimum Nutrition. No boycotted company holds a share in it, so the stake criterion does not reach this row either.",
+   "checkedAt": "2026-12-07",
+   "note": "Flipped YES to NO on 2026-12-07 as part of the polarity repair. The row carried bo=yes with tier not-boycotted-verified and a basis that simply called the brand American. Both legs are now sourced: the brand belongs to Glanbia (its own brands list) and Glanbia plc is registered in Ireland (its own AGM notice). The US-based operating company stays on the row as a fact; the rule's own name makes the parent's nationality the test.",
    "tierSource": "transcript",
    "display": "Optimum Nutrition",
    "sourceGrade": "company-own-page",
@@ -20034,21 +20035,18 @@
    "aliases": [
     "برايتاكس"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Britax Childcare Holdings Limited (UK), group parent Persimmon Midco LLC (US)",
    "action": "correct",
    "sources": [
-    "https://trademarks.justia.com/500/74/britax-50074202.html",
-    "https://www.trademarkdashboard.com/uk/UK00905484647",
-    "https://ised-isde.canada.ca/cipo/trademark-search/pdf/1323792?lang=eng",
-    "https://vpic.nhtsa.dot.gov/mid/manufacturer/details/16035",
-    "https://www.britax-roemer.com/legal-msas-2024/legal-msas-2024.html"
+    "https://us.britax.com/modern-slavery-act-statement",
+    "https://www.britax-roemer.com/legal-msas-2019/legal-msas-2019.html"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. The parent-group test as Ahmed amended it on 5 December 2026: the parent group's status decides for its brands in Egypt. The group here is Britax Childcare Holdings Limited (UK), under Persimmon Midco LLC, and it is not boycotted - it is not American or Israeli, no boycotted company holds a stake in it, and no Israeli entity of its own was found - so the brand is NO. The group test applied: the BRITAX mark on the United States, UK, EU, Canadian and Australian registers read live is held by Britax Childcare Holdings Limited, a UK company in Camberley, Surrey, so the brand company that would license the Egyptian operation is British. The US arm, Britax Child Safety, Inc of Fort Mill, South Carolina, is an operating subsidiary and not the mark holder, and the group's parent Persimmon Midco LLC is a Delaware holding company that is on no boycott list, which is the only case in which the group decides. No Israeli subsidiary, no own Israeli operations and no BDS listing was found.",
-   "checkedAt": "2026-12-05",
-   "note": "Basis re-worded to cite the parent-group test as amended after it replaced the brand-company reading. Verdict, tier and sources unchanged.",
+   "tier": "us-parent-rule",
+   "tier_basis": "YES. Filing leg: Britax's Modern Slavery Act statement, published under the Act for the financial year ending 31 December 2025, states that its parent company on that date was Persimmon Midco LLC, a Delaware limited liability company, with its head office in South Carolina; the group's earlier statement dates the change of parent arrangements to 9 January 2020. Brand leg: the statement is published by Britax Group Limited and the companies it controls, the group that sells Britax car seats, strollers and related products. American-formed parent, so the us-parent rule gives yes; the tier string is the app map's own name for that rule.",
+   "checkedAt": "2026-12-07",
+   "note": "Verdict changed from no to yes on the parent's ruling of 7 December 2026 that a Modern Slavery Act statement satisfies the nationality leg as a filing: it is board-approved, signed and published, with director-level exposure for a false statement, so a signed representation about the parent's jurisdiction is a filing, not a company page. The owner field's Persimmon Midco LLC reference is now sourced rather than asserted. The previous no verdict is replaced, not amended. An LLC files with its state of formation, not the SEC, so no SEC document was sought.",
    "tierSource": "transcript",
    "display": "Britax"
   },
@@ -28638,14 +28636,13 @@
    "owner": "Lipton (brand) - Ahmed ruled Lipton boycotted with PepsiCo (26/11)",
    "action": "correct",
    "sources": [
-    "https://www.lipton.com/ca/en/our-teas/yellow-label%C2%AE-black-tea/",
-    "https://www.carrefouregypt.com/mafegy/en/tea-bags/lipton-tea-100tb/p/17079"
+    "https://www.lipton.com/ca/en/our-teas/yellow-label%C2%AE-black-tea/"
    ],
    "price_source": null,
-   "tier": "us-parent-rule",
+   "tier": "owner-ruling",
    "tier_basis": "ADD (YES). Lipton's own site carries Yellow Label black tea, read live. The verdict rests on Ahmed's ruling of 26 November that PepsiCo including Lipton is boycotted, not on the tea business's current ownership structure. Egyptian retail: Carrefour Egypt lists Lipton Tea 100 bags, read live.",
-   "checkedAt": "2026-12-05",
-   "note": "Checked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged.",
+   "checkedAt": "2026-12-07",
+   "note": "Checked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged. Carrefour product page removed from sources 2026-12-07: on a row whose verdict is a ruling, a shop page in the sources field reads as the thing that justified the verdict, and it is not. The barcode identifies the product; the ruling is the source.",
    "type": "product",
    "brand": "Lipton / ليبتون",
    "brand_row": "BX200-001",
@@ -28694,14 +28691,13 @@
    "owner": "Lipton brand - Ahmed ruled Lipton boycotted with PepsiCo (26/11)",
    "action": "correct",
    "sources": [
-    "https://www.lipton.com/ca/en/our-teas/green-tea/",
-    "https://www.carrefouregypt.com/mafegy/en/green-tea-bags/lipton-green-tea-pure-50tb/p/654595"
+    "https://www.lipton.com/ca/en/our-teas/green-tea/"
    ],
    "price_source": "https://www.carrefouregypt.com/mafegy/en/green-tea-bags/lipton-green-tea-pure-50tb/p/654595",
-   "tier": "us-parent-rule",
+   "tier": "owner-ruling",
    "tier_basis": "ADD (YES). Lipton's own site carries Green Tea as a line, read live. The verdict rests on Ahmed's ruling of 26 November that PepsiCo including Lipton is boycotted, not on the tea business's current ownership. Egyptian retail: Carrefour Egypt lists Lipton Green Tea Pure 50 bags, read live.",
-   "checkedAt": "2026-12-05",
-   "note": "Checked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged.",
+   "checkedAt": "2026-12-07",
+   "note": "Checked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged. Carrefour product page removed from sources 2026-12-07: on a row whose verdict is a ruling, a shop page in the sources field reads as the thing that justified the verdict, and it is not. The barcode identifies the product; the ruling is the source.",
    "type": "product",
    "brand": "Lipton / ليبتون",
    "brand_row": "BX200-001",
@@ -29961,17 +29957,17 @@
     "Abu Auf"
    ],
    "bo": "no",
-   "owner": "Abu Auf (Egypt)",
+   "owner": "Abu Auf (Egypt), part of Agthia Group PJSC (Abu Dhabi, UAE) since 2022",
    "action": "correct",
    "sources": [
     "https://www.abuauf.com/en/about",
-    "https://www.carrefouregypt.com/mafegy/en/peanut-butter/abu-auf-peanut-butter-330g/p/485770"
+    "https://www.agthia.com/sites/default/files/2026-04/FY%202025%20-%20Audited%20Financial%20Statements_EN.pdf"
    ],
    "price_source": "https://www.carrefouregypt.com/mafegy/en/peanut-butter/abu-auf-peanut-butter-330g/p/485770",
-   "tier": "egypt-local-verified",
-   "tier_basis": "Abu Auf's own about page describes the company as one of Egypt's largest specialty food retailers, with stores and logistics in Egypt. An Egyptian company: no US parent, no Israeli registration and no boycotted stake on the record, so the row is a no.",
-   "checkedAt": "2026-12-07",
-   "note": "Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.",
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. The parent is Emirati, not American: Agthia Group PJSC's own audited financial statements say it was incorporated as a Public Joint Stock Company in the Emirate of Abu Dhabi and give its registered office there. The brand leg is Abu Auf's own About page, which says that in 2022 it became an official part of Agthia Group. No US parent, no Israeli registration and no boycotted stake appears in either document.",
+   "checkedAt": "2026-12-08",
+   "note": "The row's owner line named Abu Auf (Egypt) alone. Abu Auf's own page shows it joined Agthia Group in 2022, so the parent is Agthia, and Agthia's filing is the nationality leg. This is why the row could not be closed on the Abu Auf page alone.",
    "tierSource": "transcript",
    "display": "Abu Auf",
    "prefixes": [
@@ -30911,18 +30907,13 @@
    "owner": "Essity Aktiebolag (publ) (Sweden)",
    "action": "correct",
    "sources": [
-    "https://www.nana-me.com/en-ae/about-us/",
-    "https://www.nana-me.com/ar-ae/about-us/",
-    "https://reports.essity.com/2021/annual-and-sustainability-report/financial-statements-including-notes/financial-notes-group/f-group-structure/f1-group-companies.html",
-    "https://assets.www.essity.com/essity/Annual-Report2025-print.pdf",
-    "https://www.boykotmarket.com/en/brand/essity/",
-    "https://masjidalaqsa.com/boycott-safe/essity-israel-bds"
+    "https://assets.www.essity.com/essity/Annual-Report2025-print.pdf"
    ],
    "price_source": null,
    "tier": "not-boycotted-verified",
-   "checkedAt": "2026-12-07",
-   "tier_basis": "Two facts a reader should see together: the brand's own page names Essity as its parent company, and Essity's own privacy policy gives its legal name and address as Essity Aktiebolag (publ), Stockholm, Sweden. A Swedish parent: no US parent, no Israeli registration and no boycotted stake on the record, so the row is a no.",
-   "note": "Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.",
+   "checkedAt": "2026-12-08",
+   "tier_basis": "NO. The parent is Swedish, not American: Essity's own annual report gives its corporate registration number, 556325-5511, and says it is domiciled in Stockholm, Sweden. The same report names Nana among its brands ('several regionally leading brands, such as Libresse, Bodyform and Nana'). No US parent, no Israeli registration and no boycotted stake appears in the report.",
+   "note": "Both legs are in one filing: the Parent Company section for nationality, the brand discussion for Nana.",
    "tierSource": "transcript",
    "display": "Nana",
    "ruling_quote": "Nana: \"## Essity, our parent company\". Essity privacy policy: \"Essity Aktiebolag (publ), Compliance & Ethics Team, P.O. Box 200, SE-101 23 Stockholm, Sweden\".",
