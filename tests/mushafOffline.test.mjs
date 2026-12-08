@@ -283,7 +283,11 @@ test('the download card renders that sentence and it is silent when the type is 
   assert.ok(w.includes("subscribeConnection(info => setLinkKnown(info.tells))"), 'and it follows the connection')
   const note = fs.readFileSync(new URL('../src/components/MushafLinkNote.jsx', import.meta.url), 'utf8')
   assert.ok(note.includes('if (!show) return null'), 'renders nothing unless it is shown')
-  assert.ok(note.includes('زرار التحميل'), 'points at the download control without naming a technical thing')
+  assert.ok(note.includes('تحميل المصحف كاملاً'), 'names the download control by the label on the button')
+  assert.ok(note.includes('هتقرأ بعدها من غير نت'), 'says what happens after the download')
+  assert.ok(!note.includes('السبب'), 'no separate reason line under it')
+  assert.ok(w.includes(": 'هتبدأ من الفاتحة'"), 'with no bookmark the card says where reading starts')
+  assert.ok(w.includes('كمّل من ${wirdResumeLabel(readResume)}'), 'with a bookmark it says to carry on from that page')
   for (const word of ['connection.type', 'navigator', 'WebView', 'Wi-Fi API']) {
     assert.ok(!note.includes(word), `the sentence stays free of ${word}`)
   }
