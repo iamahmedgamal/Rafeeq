@@ -47,5 +47,5 @@ test('the card carries no delivery or collection row, because the ministry page 
   assert.ok(!/توصيل/.test(labels), 'no postal delivery row on the card')
   assert.ok(!/تحصيل/.test(labels), 'no collection commission row on the card')
   assert.match(card.fieldProvenance['current-tariff'], /توصيل بريدي ولا عمولة تحصيل/, 'the provenance records why the two rows left')
-  assert.match(card.note, /مقروءة 9\/12\/2026/, 'the note carries the day the page was read')
+  assert.doesNotMatch(card.note, /(?:مقروءة|قراءة)\s+[\d٠-٩][\d٠-٩\/\-]*/, 'the note carries no hand-written read date: the sources list is the one place a page and its reading are stated')
 })
