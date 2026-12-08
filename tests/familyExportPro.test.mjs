@@ -22,7 +22,7 @@ test('the export offers CSV, Excel and PDF', () => {
 })
 
 test('a free member is sent to the Pro upsell instead of a file', () => {
-  assert.match(family, /if\(!famPro\)\{openProUpsell\(\);return\}/)
+  assert.match(family, /if\(!famPro\)\{openProLocked\('تصدير بيانات الأسرة'\);return\}/)
   assert.match(family, /تصدير بيانات الأسرة للبرو/)
 })
 

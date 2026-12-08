@@ -32,7 +32,6 @@ import { generateFamilyHealthCardPng } from '../utils/familyHealthCard'
 import {useSubscription} from '../utils/pro'
 import {proLimitMessage} from '../utils/proCopy'
 import ProLimitCard from './ProLimitCard'
-import { openProUpsell } from './ProUpsell'
 import {familyReportHtml} from '../utils/familyReport'
 import {mergedTemps,mergedGrowth,newFever,newGrowth} from '../utils/healthMerge'
 import {initialFamilyTab} from '../utils/familyTab'
@@ -418,6 +417,11 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
       <div className="mt-2 flex flex-wrap gap-2">{children.map(child=><button type="button" key={child.id} aria-pressed={activeFree.includes(child.id)} onClick={()=>chooseFree(child.id)} className="rounded-lg border border-line px-3 py-2">{child.name}{activeFree.includes(child.id)?' ✓':''}</button>)}</div>
       <button type="button" data-pro-locked="family-members" onClick={()=>openProLocked('ملفات أسرة أكتر')} className="mt-2 rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white">شوف رفيق برو · أفراد أكتر</button>
     </div>}
+    {!famPro&&paidDeadline>0&&<section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-white p-3.5 dark:border-night-line dark:bg-night-2">
+      <p className="min-w-0 flex-1 basis-52 text-xs leading-6 text-slate-700 dark:text-slate-300">
+        {Date.now()<paidDeadline?<>التذكيرات الإضافية هتتوقف في <bdi className="font-bold">{dmyTime(paidDeadline)}</bdi>. صدّر جدول الجرعات وراجع بديل قبل الموعد.</>:'الفترة الانتقالية خلصت. التذكيرات الإضافية متوقفة والجداول محفوظة.'}
+      </p>
+    </section>}
     {storeWarn&&<div role="alert" className="rounded-2xl border border-amber-400/60 bg-amber-50 p-3 text-xs leading-6 text-amber-950 dark:border-amber-500/40 dark:bg-night-2 dark:text-amber-200">
       <b>مقدرناش نحفظ آخر تغيير على الموبايل.</b> مساحة التطبيق اتملّت، والتغييرات الجديدة مش محفوظة وممكن تضيع لو قفلت التطبيق. صدّر بيانات الأسرة دلوقتي، وبعدها امسح صور تحاليل قديمة عشان الحفظ يرجع.
       <button type="button" onClick={exportHealth} className="mt-2 block rounded-xl bg-brand px-3 py-2 font-bold text-white">صدّر بيانات الأسرة دلوقتي</button>
@@ -867,7 +871,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
         ['csv','CSV','ملف CSV لكل الأسرة',exportFamilyCsv],
         ['xlsx','Excel','ملف Excel لكل الأسرة',exportHealth],
         ['pdf','PDF','تقرير PDF للتطعيمات والنمو',printReport]
-      ].map(([id,label,desc,run])=><button key={id} type="button" data-family-export-format={id} aria-disabled={!famPro} onClick={()=>{if(!famPro){openProUpsell();return}run()}} className={'min-h-10 rounded-xl px-3 py-2 text-start text-xs font-bold '+(famPro?'bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint':'bg-paper text-slate-500 dark:bg-night dark:text-slate-400')}>{label}<span className="mt-0.5 block text-xs font-normal opacity-80">{desc}</span></button>)}</div>
+      ].map(([id,label,desc,run])=><button key={id} type="button" data-family-export-format={id} aria-disabled={!famPro} onClick={()=>{if(!famPro){openProLocked('تصدير بيانات الأسرة');return}run()}} className={'min-h-10 rounded-xl px-3 py-2 text-start text-xs font-bold '+(famPro?'bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint':'bg-paper text-slate-500 dark:bg-night dark:text-slate-400')}>{label}<span className="mt-0.5 block text-xs font-normal opacity-80">{desc}</span></button>)}</div>
       {!famPro&&<p className="mt-2 text-xs font-bold text-brand dark:text-mint">تصدير بيانات الأسرة للبرو — دوس على أي صيغة تشوف المزايا.</p>}
     </section>
   </div>

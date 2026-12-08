@@ -291,7 +291,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
 
       <details className="rounded-2xl bg-paper px-3 py-2 text-xs leading-5 text-slate-600 dark:bg-night dark:text-slate-300">
         <summary className="cursor-pointer select-none font-bold">إزاي بتشتغل؟</summary>
-        <p className="mt-1">1. اضغط إنشاء كود دعوة وابعته لشريكك — 2. شريكك يفتح «بيتك» ويدخل الكود — 3. اشتراك Pro لصاحب الأسرة بيفتح مزايا البرو للعائلة كلها تلقائياً.</p>
+        <p className="mt-1">1. اضغط «إنشاء أسرة مشتركة»، وبعدها «إنشاء كود دعوة (24 ساعة)» وابعته لشريكك — 2. شريكك يفتح «بيتك» ويدخل الكود — 3. اشتراك Pro لصاحب الأسرة بيفتح مزايا البرو للعائلة كلها تلقائياً.</p>
       </details>
 
       {!hasFamilyPro&&family&&<p role="status" className="rounded-xl bg-paper p-3 text-xs dark:bg-night">الأسرة المشتركة محفوظة للقراءة. تسجيل الجرعات المشتركة والدعوات يحتاجوا اشتراك صاحب الأسرة.</p>}
