@@ -338,28 +338,30 @@ if(opts.length===1&&known.length){const o=opts[0],rawFee=fs[o.idx]||{},feeSrc=fe
 
       <div className="empty:hidden rounded-3xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2 space-y-4 text-sm leading-7">
         {!tplHas&&(()=>{const ov=v&&v.online!==undefined?v.online:null,t=ov!==null?ov:(cur.online?pickLang(cur,'online',lang):'');const longT=t&&(String(t).length>140||/قُرئت|مقروءة|غير مؤرخة|نوفمبر 2026|مش اعتماد|لم نثبت/.test(String(t)));return t?<p className="rounded-2xl bg-paper p-3 text-xs font-medium text-nile dark:bg-night dark:text-mint">{longT?'التقديم: في المكتب. الأونلاين غير مؤكد.':t}</p>:null})()}
-          {!!ds.length&&<div>
-            <div className="mb-2.5 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2"><span className="grid h-7 w-7 place-items-center rounded-xl bg-brand/15 text-brand-ink"><FileText size={15}/></span><h3 className="text-sm font-extrabold text-nile dark:text-white">راجع المستندات</h3></div>
-              <span className="rounded-full bg-paper px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-night rf-num">{doneDocs} من {ds.length}</span>
-            </div>
-            <div className="divide-y divide-slate-100 rounded-2xl border border-slate-200/70 dark:divide-night-line dark:border-night-line">
-              {ds.map((d,i)=>{const key=dk(cur,v,i),checked=!!docHave[key],dep=findDep(d,cur.id)
-                if(/^لم نثبت/.test(String(d)))return null
-                return <div key={key} className="flex items-center justify-between gap-2 px-3 py-2.5">
-                  <button type="button" onClick={()=>{haptic(6);setDocHave(p=>({...p,[key]:!p[key]}))}} className="flex flex-1 items-center justify-between gap-2 text-right">
-                    {(()=>{const str=String(d),m=str.length>60?str.match(/^(.{10,}?)\s*([(،].*)$/):null,a=m?m[1]:str,b=m?m[2].replace(/^،\s*/,''):''
-                      return <span className={'min-w-0 text-xs font-bold '+(checked?'text-slate-400 line-through':'text-nile dark:text-slate-100')}>{a}{b&&<span className="mt-0.5 block text-[12px] font-medium text-slate-500 dark:text-slate-400">{b}</span>}{docCondition(docsRaw(cur,v)[i])&&<span className="ms-1.5 rounded-full bg-paper px-2 py-0.5 text-[12px] font-medium text-slate-500 dark:bg-night dark:text-slate-400">{docCondition(docsRaw(cur,v)[i])}</span>}</span>})()}
-                    {checked
-                      ?<span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand px-2.5 py-0.5 text-xs font-extrabold text-white"><CheckCircle2 size={11}/>معايا</span>
-                      :<span className="h-4 w-4 shrink-0 rounded-full border-2 border-slate-300 dark:border-slate-600"/>}
+          {!!ds.length&&(()=>{const rows=ds.map((d,i)=>{const str=String(d),m=str.length>60?str.match(/^(.{10,}?)\s*([(،].*)$/):null
+              return {d,i,key:dk(cur,v,i),checked:!!docHave[dk(cur,v,i)],dep:findDep(d,cur.id),nm:m?m[1]:str,cit:m?m[2].replace(/^،\s*/,'').replace(/^\(/,'').replace(/\)$/,''):''}}).filter(r=>!/^لم نثبت/.test(String(r.d)))
+            if(!rows.length)return null
+            const srcs=rows.filter(r=>r.cit)
+            return <section data-testid="service-docs" aria-label="الورق المطلوب" className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-sm font-extrabold text-nile dark:text-white">الورق المطلوب</h3>
+                <span className="rounded-full bg-paper px-2 py-0.5 text-xs font-bold text-brand dark:bg-night rf-num">{doneDocs} من {ds.length}</span>
+              </div>
+              <ul className="divide-y divide-slate-100 dark:divide-night-line">
+                {rows.map(r=><li key={r.key} className="flex items-center gap-2 py-2">
+                  <button type="button" aria-pressed={r.checked} onClick={()=>{haptic(6);setDocHave(p=>({...p,[r.key]:!p[r.key]}))}} className="flex min-w-0 flex-1 items-center gap-2 text-right">
+                    {r.checked
+                      ?<span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand text-white"><CheckCircle2 size={13}/></span>
+                      :<span className="h-5 w-5 shrink-0 rounded-full border-2 border-slate-300 dark:border-slate-600/>}
+                    <span className={'min-w-0 text-xs font-bold leading-5 '+(r.checked?'text-slate-400 line-through':'text-nile dark:text-slate-100')}>{r.nm}{docCondition(docsRaw(cur,v)[r.i])&&<span className="ms-1.5 rounded-full bg-paper px-1.5 py-0.5 text-xs font-medium text-slate-500 dark:bg-night dark:text-slate-400">{docCondition(docsRaw(cur,v)[r.i])}</span>}</span>
                   </button>
-                  {dep&&!checked&&<button type="button" onClick={()=>goSvc(dep.id)} className="shrink-0 rounded-lg bg-brand/10 px-2 py-1 text-xs font-bold text-brand-ink">إزاي أطلعها؟</button>}
-                </div>})}
-            </div>
-          </div>}
+                  {r.dep&&!r.checked&&<button type="button" onClick={()=>goSvc(r.dep.id)} className="shrink-0 rounded-lg bg-brand/10 px-2 py-1 text-xs font-bold text-brand-ink dark:text-mint">إزاي أطلعها؟</button>}
+                </li>)}
+              </ul>
+              {srcs.length>0&&<details data-testid="service-docs-sources" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-slate-500 dark:text-slate-400">مصادر الأوراق ({srcs.length})</summary><ul className="mt-2 space-y-1.5 leading-5 text-slate-500 dark:text-slate-400">{srcs.map(r=><li key={r.key}><span className="font-bold text-slate-600 dark:text-slate-300">{r.nm}</span>{' — '}{r.cit}</li>)}</ul></details>}
+            </section>})()}
 
-          {<div><h3 className="mb-1 text-xs font-extrabold text-nile dark:text-white">الخطوات</h3>{st.length?<ol className="list-decimal pr-5 text-xs leading-6 text-slate-600 dark:text-slate-300">{stepsFor(cur,v).map((d,i)=><li key={i}>{d}</li>)}</ol>:<p data-testid="steps-not-published" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{stepsNotice(cur,v)}</p>}</div>}
+          {<section aria-label="الخطوات" className="space-y-1.5"><h3 className="text-[13px] font-extrabold text-nile dark:text-white">الخطوات</h3>{st.length?<ol className="space-y-1.5">{stepsFor(cur,v).map((d,i)=><li key={i} className="flex items-start gap-2 text-xs leading-5 text-slate-600 dark:text-slate-300"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-paper text-xs font-extrabold text-brand rf-num dark:bg-night dark:text-mint">{i+1}</span><span className="min-w-0">{d}</span></li>)}</ol>:<p data-testid="steps-not-published" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{stepsNotice(cur,v)}</p>}</section>}
         {visibleNote(cur)&&<div data-testid="service-conditions"><h3 className="mb-1 text-xs font-extrabold text-nile dark:text-white">الشروط والتفاصيل من الجهة</h3><p className="rounded-2xl bg-paper p-3 text-xs leading-6 text-nile dark:bg-night dark:text-mint"><ClampText text={visibleNote(cur)}/></p></div>}
 
 

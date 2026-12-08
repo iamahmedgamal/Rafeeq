@@ -1,0 +1,27 @@
+// The papers screen is a checklist, not a wall of citations. Each row is the document itself, and the
+// citation it came from sits in one collapsed block under the list instead of repeating in every row.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+
+const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
+const docs = app.slice(app.indexOf('data-testid="service-docs"'), app.indexOf('data-testid="service-docs-sources"'))
+
+test('the checklist row shows the document, not the source it came from', () => {
+  assert.ok(docs.includes('{r.nm}'), 'the row renders the document name')
+  assert.ok(!docs.includes('{r.cit}'), 'the citation stays out of the row')
+  assert.ok(docs.includes('aria-pressed={r.checked}'), 'the row is a real toggle')
+})
+
+test('every citation is still in the app, one tap away', () => {
+  const srcs = app.slice(app.indexOf('data-testid="service-docs-sources"'))
+  assert.ok(srcs.includes('<details'), 'the sources are a disclosure, not a second wall')
+  assert.ok(srcs.includes('{r.cit}'), 'the citation is rendered')
+  assert.ok(srcs.includes('مصادر الأوراق'), 'the block names itself')
+})
+
+test('the steps read as numbered rows, not a paragraph list', () => {
+  const steps = app.slice(app.indexOf('aria-label="الخطوات"'))
+  assert.ok(steps.includes('{i+1}'), 'each step carries its number')
+  assert.ok(steps.includes('list-none') || steps.includes('space-y-1.5'), 'the steps are compact rows')
+})
