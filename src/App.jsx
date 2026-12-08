@@ -1766,7 +1766,6 @@ export default function SuperApp({theme,setTheme}){
         {tabs.map(([k,l,I])=>{
           const active=tab===k
           return <button key={k} data-tab={k} onClick={()=>openPortal(k)} aria-current={active?'page':undefined} className={'rf-press relative flex min-h-12 min-w-0 flex-1 flex-col items-center justify-start gap-1 px-0.5 pb-2 pt-2.5 text-center text-xs leading-tight '+(active?'font-bold text-brand':'font-medium text-slate-500 dark:text-slate-400')}>
-            <span className={'absolute top-0 h-[3px] w-7 rounded-b-full transition-colors '+(active?'bg-brand':'bg-transparent')}/>
             <I size={19} aria-hidden="true"/><span className="whitespace-nowrap">{l}</span>
           </button>
         })}
