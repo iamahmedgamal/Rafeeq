@@ -333,11 +333,8 @@ export async function clearMushafCache() {
 
 
 export function mushafDirectImageCandidates(page) {
-  const p3 = pad3(page)
-  return [
-    // cdn.islamic.network images answer 403 for every page (checked 07/12/2026); lead with a mirror that serves PNGs.
-    `https://raw.githubusercontent.com/govarjabbar/Quran-PNG/master/${p3}.png`,
-    mushafSvgUrl(page),
-    mushafSvgFallbackUrl(page)
-  ]
+  // Exactly the two URLs fetchAndCacheMushafPage reads, in the same order: the page a reader sees is the page a
+  // download stores. The third-party PNG mirror that used to lead this list is gone (Ahmed, 8 Dec) — it came
+  // from someone else's repository and it was never the page the cache held.
+  return [mushafSvgFallbackUrl(page), mushafSvgUrl(page)]
 }

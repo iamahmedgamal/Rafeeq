@@ -80,7 +80,7 @@ import OfflineModeNotice from './components/OfflineModeNotice'
 import MushafOfflineBar from './components/MushafOfflineBar'
 import {startMushafAutoWatch} from './utils/mushafOffline'
 import NearestOffice from './components/NearestOffice'
-import {foldSearchText} from './utils/globalSearch'
+import {searchWords, wordsHit} from './utils/searchWords'
 import {getServiceGovernance} from './data/governance'
 import { isStoredUsername } from './utils/usernames'
 import {canReplyToTicket,getTicketStatusMeta,getTicketReceiptKey} from './utils/tickets'
@@ -189,8 +189,11 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const items=useMemo(()=>overlayServices(itemsBase,VARIANTS0,research,cloudFields).filter(row=>serviceVisible(row,HEALTH_FEATURES)),[itemsBase,VARIANTS0,research,cloudFields])
   const byId=id=>items.find(x=>x.id===id)
   const sorted=[...items].sort((a,b)=>serviceSortKey(a.id)-serviceSortKey(b.id))
-  const nq=searchKey(q)
-  const filtered=sorted.filter(s=>(nq||!SVC_GROUPED.has(s.id))&&(cat==='الكل'||SVC_CATS[cat]?.includes(s.id)||(SVC_GROUPS[s.id]||[]).some(id=>SVC_CATS[cat]?.includes(id)))&&(!nq||(searchKey(s.name).includes(nq)||searchKey(pickLang(s,'name',lang)).includes(nq))||(VARIANTS[s.id]||[]).some(v=>searchKey(v.name).includes(nq))))
+  const qWords=searchWords(q)
+  const nq=qWords.length>0
+  const rowSearchWords=s=>searchWords([s.name,pickLang(s,'name',lang),...(VARIANTS[s.id]||[]).map(v=>v.name)].filter(Boolean).join(' '))
+  const rowHit=s=>wordsHit(rowSearchWords(s),qWords)
+  const filtered=sorted.filter(s=>(nq||!SVC_GROUPED.has(s.id))&&(cat==='الكل'||SVC_CATS[cat]?.includes(s.id)||(SVC_GROUPS[s.id]||[]).some(id=>SVC_CATS[cat]?.includes(id)))&&(!qWords.length||rowHit(s)))
   const findDep=(t,cur)=>{const m=DOC_DEPS.find(([kw,tid])=>tid!==cur&&t.includes(kw));return m?byId(m[1]):null}
   const goSvc=id=>{setStack(s=>[...s,openId]);setOpenId(id);setView('list')}
   const back=()=>{if(stack.length){setOpenId(stack[stack.length-1]);setStack(s=>s.slice(0,-1))}else setOpenId(null)}
@@ -422,6 +425,16 @@ if(opts.length===1&&known.length){const o=opts[0],rawFee=fs[o.idx]||{},feeSrc=fe
       <button onClick={e=>toggleFav(e,s.id)} aria-label="تثبيت في المفضلة" className={'rounded-lg p-2.5 '+(isFav?'text-gold':'text-slate-500 dark:text-slate-400')}><Star size={16} fill={isFav?'currentColor':'none'}/></button>
       <span aria-hidden="true" className="rounded-xl bg-emerald/15 px-3 py-1 text-xs text-nile dark:text-mint">افتح</span>
     </div>}
+      // 32: an empty result used to render nothing at all, so the screen read as if the services had gone. It now
+      // says so and offers the closest rows to the query instead of a blank page.
+      if(!filtered.length){
+        const near=[...sorted].filter(s=>qWords.some(w=>rowSearchWords(s).some(x=>x.includes(w)))).slice(0,4)
+        return <div data-testid="services-no-results" className={cardCls+' space-y-2'}>
+          <p className="text-sm font-bold text-nile dark:text-white">{nq?`مفيش نتائج لـ«${q.trim()}»`:'مفيش خدمات في القسم ده'}</p>
+          <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">{nq?'جرّب كلمة واحدة زي «جواز» أو «بطاقة»، أو اختار قسم من فوق.':'اختار قسم تاني من فوق.'}</p>
+          {near.length>0&&<><p className="pt-1 text-xs font-extrabold text-slate-500 dark:text-slate-400">أقرب خدمات:</p>{near.map(renderRow)}</>}
+        </div>
+      }
       const favFirst=a=>(favs.includes(a.id)?0:1)
       if(nq||cat!=='الكل')return [...filtered].sort((a,b)=>favFirst(a)-favFirst(b)).map(renderRow)
       const favRows=filtered.filter(x=>favs.includes(x.id)),seen=new Set(favRows.map(x=>x.id)),secs=[...(favRows.length?[{name:'المفضلة',rows:favRows}]:[]),...Object.keys(SVC_CATS).map(name=>{const ids=SVC_CATS[name];const rows=ids.map(id=>filtered.find(x=>x.id===id)).filter(x=>x&&!seen.has(x.id));rows.forEach(x=>seen.add(x.id));return {name,rows}})]
@@ -1141,7 +1154,6 @@ const HOME_CARDS=[
 ]
 const DEFAULT_ORDER=HOME_CARDS.map(c=>c.id)
 
-const searchKey=value=>foldSearchText(value)
 
 export default function SuperApp({theme,setTheme}){
   const [themeIntro,setThemeIntro]=useState(()=>{try{return localStorage.getItem('rfq_theme_intro_pending')==='1'}catch{return false}})

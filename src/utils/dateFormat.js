@@ -28,6 +28,19 @@ export function dmyToIso(text) {
   return `${String(y).padStart(4, '0')}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`
 }
 
+// What a date field should say about what is typed in it (8 Dec, Ahmed): nothing while the text is still being
+// typed or is a real day inside the caller's range, otherwise a short sentence the field shows under itself. The
+// mask used to let 99/99/9999 sit in the box looking accepted.
+export function dateFieldError(text, { min, max } = {}) {
+  const typed = String(text || '')
+  if (typed.length < 10) return ''
+  const iso = dmyToIso(typed)
+  if (!iso) return 'تاريخ غير صحيح — اكتب يوم/شهر/سنة'
+  if (min && iso < min) return `التاريخ لازم يكون من ${isoToDmy(min)} أو بعده`
+  if (max && iso > max) return `التاريخ لازم يكون حتى ${isoToDmy(max)}`
+  return ''
+}
+
 // Live masking while typing: digits only, slashes added after day and month.
 export function maskDmy(raw) {
   const digits = String(raw || '').replace(/\D/g, '').slice(0, 8)

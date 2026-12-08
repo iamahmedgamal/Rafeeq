@@ -21,6 +21,17 @@ test('typed dd/mm/yyyy parses to ISO and rejects impossible days', () => {
   assert.equal(maskDmy('0503'), '05/03')
 })
 
+test('a date that cannot exist is named on the field, not silently kept', async () => {
+  const { dateFieldError } = await import('../src/utils/dateFormat.js')
+  assert.equal(dateFieldError(''), '')
+  assert.equal(dateFieldError('05/03'), '', 'still being typed')
+  assert.equal(dateFieldError('05/03/2026'), '')
+  assert.match(dateFieldError('31/02/2026'), /غير صحيح/)
+  assert.match(dateFieldError('99/99/9999'), /غير صحيح/)
+  assert.match(dateFieldError('05/03/2030', { max: '2026-12-08' }), /حتى 08\/12\/2026/)
+  assert.match(dateFieldError('05/03/2020', { min: '2026-12-08' }), /من 08\/12\/2026/)
+})
+
 test('no native date input is left in src (it follows the phone locale)', () => {
   const hits = []
   const walk = dir => { for (const name of readdirSync(dir)) { const p = join(dir, name); if (statSync(p).isDirectory()) walk(p); else if (/\.jsx$/.test(name) && /type="date"/.test(readFileSync(p, 'utf8'))) hits.push(p) } }

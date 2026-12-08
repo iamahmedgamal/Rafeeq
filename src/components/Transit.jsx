@@ -22,6 +22,7 @@ import { getCurrentCoords, getLocationPermissionState } from '../utils/location'
 import { isNativeApp, openAppSettings } from '../utils/nativeSystem'
 import { nearestAcross, distanceLabel } from '../utils/nearest'
 import { catalogSearchKey, hasCatalogCoordinates, trainDeparturePeriod, trainLeg } from '../utils/catalogBrowse'
+import { wordsMatch } from '../utils/searchWords'
 import {enrSampleFor,enrSampleNote,enrRecordFlag,enrSampleDateLine,enrSampleSetSpan} from '../utils/enrSample'
 import {ENR_SAMPLE} from '../data/enrSampleFares'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
@@ -234,7 +235,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   const visibleStations=allMetro.filter(station=>routedStations.has(station.name))
   const pickerStations=visibleStations.filter(s=>{
     if(stLine!=='all'&&!s.lines.includes(stLine))return false
-    if(!catalogSearchKey(s.name).includes(catalogSearchKey(stQ)))return false
+    if(!wordsMatch(s.name,stQ))return false
     return true
   })
   const tier=route?ticketTier(route.count):null
@@ -270,14 +271,13 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     setNearAllBusy(false)
   }
   const filteredTrains=allTrains.flatMap(train=>{
-    const q=catalogSearchKey(trainQ)
-    if(![train.no,train.type,train.line,...train.stops].some(value=>catalogSearchKey(value).includes(q)))return []
+    if(!wordsMatch([train.no,train.type,train.line,...train.stops].filter(Boolean).join(' '),trainQ))return []
     if(trainClass!=='all'&&!String(train.type||'').includes(trainClass))return []
     const leg=trainLeg(train,trainFrom,trainTo)
     if(!leg||(trainPeriod!=='all'&&trainDeparturePeriod(leg.dep)!==trainPeriod))return []
     return [{...train,leg}]
   })
-  const filteredBrt=BRT_ROUTE.stations.filter(s=>!brtQ.trim()||s.includes(brtQ.trim()))
+  const filteredBrt=BRT_ROUTE.stations.filter(s=>wordsMatch(s,brtQ))
   const totalLoggedSpend=tripLogs.reduce((s,x)=>s+(Number(x.cost)||0),0)
 
   return <div className="space-y-4">
@@ -763,8 +763,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         if(icCompany!==ALL&&x.company!==icCompany)return false
         if(icFrom!==ALL&&x.from!==icFrom)return false
         if(icTo!==ALL&&x.to!==icTo)return false
-        const q=icQ.trim().toLowerCase()
-        return !q||String(x.company||'').toLowerCase().includes(q)||String(x.route||'').toLowerCase().includes(q)||String(x.to||'').toLowerCase().includes(q)
+        return wordsMatch([x.company,x.route,x.to,x.from].filter(Boolean).join(' '),icQ)
       })
       const icNarrowed=!!icQ.trim()||icFrom!==ALL||icTo!==ALL||icCompany!==ALL
       const icGroups=IC_REGION_ORDER.map(name=>({name,rows:filtered.filter(x=>icRegionOf(x.to)===name)})).filter(g=>g.rows.length)

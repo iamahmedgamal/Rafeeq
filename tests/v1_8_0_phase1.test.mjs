@@ -143,11 +143,12 @@ test('V1.8.0 Full Suite: Automation Center (8 jobs), Controlled Radar Workflow, 
 
 test('V1.8.0 Polish: Mushaf Direct Image Candidates & Long-Press, Say Expense Parser, APK versionCode 201, SuperJet & EgyptSchools', () => {
   const cands = mushafDirectImageCandidates(1)
-  // cdn.islamic.network's image path answers 403 for every page (checked 07/12/2026), so the chain now
-  // leads with the mirror that actually serves PNGs and the two SVG sources close it: three, not four.
-  assert.equal(cands.length, 3)
-  assert.ok(cands[0].includes('001.png') && !cands[0].includes('page001.png'))
-  assert.ok(cands[1].includes('001.svg') && cands[2].includes('001.svg'))
+  // 8 Dec: the third-party PNG mirror that used to lead this chain is gone. The chain is now the same two
+  // URLs the downloader reads, in the same order — our own fork's SVG, raw first and jsDelivr second.
+  assert.equal(cands.length, 2)
+  assert.ok(cands[0].includes('001.svg') && cands[1].includes('001.svg'))
+  assert.ok(cands[0].includes('raw.githubusercontent.com') && cands[1].includes('cdn.jsdelivr.net'))
+  assert.equal(cands.some(u => u.includes('govarjabbar')), false, 'no third-party account in the reader path')
 
   const worshipSrc = fs.readFileSync(new URL('../src/components/Worship.jsx', import.meta.url), 'utf8')
   assert.ok(worshipSrc.includes('startLongPressAyah') && worshipSrc.includes('mushafDirectImageCandidates'))
