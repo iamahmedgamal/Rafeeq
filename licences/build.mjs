@@ -90,6 +90,7 @@ function renderHtml(data) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>التراخيص والنسب — ${esc(data.app.nameAr || data.app.name)}</title>
+<link rel="stylesheet" href="/site-motion.css">
 <style>
 :root{--ink:#123F46;--mint:#BDE5D9;--paper:#F7F8F4;--line:#E2E6E4}
 *{box-sizing:border-box}
@@ -158,6 +159,7 @@ ${files}
   // build above are the ones this page was actually generated against.
   if (stamp) p.push(`<p class="foot">${stamp}</p>
 </div>
+<script src="/site-motion.js" defer></script>
 </body>
 </html>
 `)

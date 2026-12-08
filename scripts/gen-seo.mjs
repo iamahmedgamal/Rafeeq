@@ -43,12 +43,12 @@ function page({ path, title, desc, body, push }) {
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} | رفيق</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:locale" content="ar_EG"><meta property="og:image" content="${ORIGIN}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ORIGIN}/og.jpg">
-<link rel="icon" href="/icon.svg"><style>${css}</style><script type="application/ld+json">${ld}</script></head><body><main>
+<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/site-motion.css"><style>${css}</style><script type="application/ld+json">${ld}</script></head><body><main>
 <nav><a href="/">رفيق</a><a href="/services/">الخدمات الحكومية</a><a href="/transit/">المواصلات</a><a href="/schools/">المدارس</a><a href="/help/">مساعدة</a><a href="/about/">عن رفيق</a></nav>
 ${body}
 <p class="note">رفيق تطبيق مصري مستقل وغير رسمي ولا يمثل أي جهة حكومية. راجع المصدر الرسمي دائماً قبل أي إجراء.</p>
 ${push === null ? '' : (push || installPush(PUSH_SERVICE))}
-</main></body></html>`
+</main><script src="/site-motion.js" defer></script></body></html>`
 }
 
 function write(path, html) {
