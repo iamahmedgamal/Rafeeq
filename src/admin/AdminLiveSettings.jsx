@@ -99,8 +99,20 @@ export default function AdminLiveSettings({ kind }) {
     {!loading&&version===null&&<p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-800 dark:bg-rose-950/40 dark:text-rose-200">الإعدادات المنشورة ما اتقرتش، فالقيم تحت مش القيم الحالية في التطبيق. الخانات مقفولة. اضغط «تحديث من السيرفر».</p>}
     <fieldset disabled={busy||loading||version===null||!!review} className="min-w-0 space-y-4">
     <Card title="مسودة على الجهاز">
-      {kind==='entitlements'?<div className="grid gap-3 sm:grid-cols-2">
-        {Object.entries(ENTITLEMENT_BOUNDS).map(([key,[min,max]])=><label key={key} className="grid gap-1 text-sm">{fields[key]}<input className={inputCls} type="number" min={min} max={max} value={draft[key]} onChange={e=>setDraft(old=>({...old,[key]:Number(e.target.value)}))}/></label>)}
+      {kind==='entitlements'?<div className="space-y-2">
+        <div className="flex flex-wrap items-center gap-2"><h3 className="text-sm font-bold">حدود Free و Pro</h3><span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">مسودة</span></div>
+        <p className="text-xs text-slate-500 dark:text-slate-400">التغييرات هنا مش واصلة للمستخدمين لحد النشر. العمود «الحيّ» هو اللي شغال دلوقتي، ومقفول للقراءة.</p>
+        <table className="w-full text-sm">
+          <thead><tr className="text-xs text-slate-500 dark:text-slate-400"><th className="p-1 text-start">الحد</th><th className="p-1 text-start">الحيّ (شغال للمستخدمين)</th><th className="p-1 text-start">المسودة</th></tr></thead>
+          <tbody>{Object.entries(ENTITLEMENT_BOUNDS).map(([key,[min,max]])=>{
+            const live=shownLimit(baseline[key]), next=shownLimit(draft[key]), changed=live!==next
+            return <tr key={key} className="border-t border-line align-top dark:border-night-line">
+              <th scope="row" className="p-1 text-start font-bold">{fields[key]}</th>
+              <td className="p-1"><bdi className="block text-slate-600 dark:text-slate-300">{live??'—'}</bdi></td>
+              <td className="p-1"><label className="grid gap-1"><span className="sr-only">{fields[key]}</span><input className={inputCls+' tabular-nums [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none'} type="number" min={min} max={max} value={draft[key]} onChange={e=>setDraft(old=>({...old,[key]:Number(e.target.value)}))}/></label>{changed&&<bdi className="mt-1 block text-xs font-bold text-amber-700 dark:text-amber-200">{`${live??'—'} → ${next??'—'}`}</bdi>}</td>
+            </tr>})}</tbody>
+        </table>
+        <p className="text-xs text-slate-500 dark:text-slate-400">{`آخر نشر: ${history[0]?versionPublishedAt(history[0].publishedAt):'مفيش نسخة منشورة مقروءة لسه'}`}</p>
       </div>:<div className="space-y-3">
         <div className="grid gap-2 sm:grid-cols-2">
           <label className="grid gap-1 text-sm">البنر بالعربي<input className={inputCls} value={draft.banner.text||''} maxLength={180} onChange={e=>setDraft(old=>({...old,banner:{...old.banner,text:e.target.value}}))}/></label>

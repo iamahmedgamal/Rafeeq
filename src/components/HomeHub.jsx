@@ -343,6 +343,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                 {day&&<div className={'flex min-h-[116px] flex-col justify-between bg-amber-50 dark:bg-amber-500/10 '+shell}>
                   <button type="button" onClick={()=>openPortal('cards')} className={'rf-tap '+TAP+' block w-full text-start'}>
                     <span className="block text-[13px] font-bold text-amber-900 dark:text-amber-200">{day.liveTitle||cardTitle(day)}</span>
+                    <span className="mt-1 block text-xs leading-4 text-amber-900/80 dark:text-amber-200/80">{cardDesc(day)}</span>
                   </button>
                   <button type="button" onClick={()=>openPortal('cards')} className="rf-tap mt-2 inline-flex min-h-9 w-full items-center justify-center rounded-xl bg-amber-500/20 px-2 text-[12px] font-bold text-amber-900 dark:text-amber-200">شوف البطاقة</button>
                 </div>}

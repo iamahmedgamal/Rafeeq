@@ -101,7 +101,10 @@ test('FX display keeps the source time explicit and only rounds at presentation'
   // The staleness warning keys off OUR last fetch (fetchedAt), never the provider timestamp.
   assert.ok(ui.includes('2 * 3600000'))
   assert.ok(ui.includes('rates.sourceUrl'))
-  assert.ok(ui.includes('سعر بيع البنك المركزي'))
+  // The rate-source sentence moved out of the screen and into the snapshot-driven note, so assert the wiring
+  // and the wording where it now lives.
+  assert.ok(ui.includes('rateSourceNote(rates)'))
+  assert.ok(fs.readFileSync('src/utils/rateSourceNote.js', 'utf8').includes('سعر بيع البنك المركزي'))
   assert.ok(ui.includes('convertExchangeAmount(egpInput'))
   assert.ok(!ui.includes('egpInput * rates.rates'))
 })

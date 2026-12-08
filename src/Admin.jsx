@@ -294,6 +294,24 @@ function AdminSession({s}){
   const [newTplWeekday,setNewTplWeekday]=useState('0')
   const [newTplTab,setNewTplTab]=useState('worship')
   const [socialPostTitle,setSocialPostTitle]=useState('تحديث جديد في تطبيق رفيق')
+  const [socialPreview,setSocialPreview]=useState({url:'',error:''})
+
+  // The card is drawn before anyone downloads it: the same generator that builds the file builds the preview,
+  // so what the panel shows is what the button produces. Debounced, so typing does not redraw on every key.
+  useEffect(()=>{
+    const title=socialPostTitle.trim(), body=socialPostBody.trim()
+    if(!title&&!body){setSocialPreview({url:'',error:''});return}
+    let alive=true
+    const timer=setTimeout(async()=>{
+      try{
+        const blob=await generateSocialPostCardPng({tag:socialPostTag,title:socialPostTitle,body:socialPostBody})
+        if(!alive)return
+        const url=URL.createObjectURL(blob)
+        setSocialPreview(prev=>{if(prev.url)URL.revokeObjectURL(prev.url);return {url,error:''}})
+      }catch{if(alive)setSocialPreview({url:'',error:'تعذر رسم المعاينة. زرار التحميل لسه بيولّد البطاقة.'})}
+    },400)
+    return()=>{alive=false;clearTimeout(timer)}
+  },[socialPostTag,socialPostTitle,socialPostBody])
   const [socialPostBody,setSocialPostBody]=useState('اعرف الأوراق والرسوم الرسمية، خطوط المترو والترددي، وتابع صحة أسرتك ومصحفك أوفلاين بعد أول تحميل في تطبيق واحد.')
   const [socialPostTag,setSocialPostTag]=useState('رفيق · دليلك اليومي في مصر')
 
@@ -1028,6 +1046,9 @@ function AdminSession({s}){
                 <input className={inp} value={socialPostTag} onChange={e=>setSocialPostTag(e.target.value)} placeholder="الشارة العلوية"/>
                 <textarea rows={2} className={inp+' sm:col-span-2'} value={socialPostBody} onChange={e=>setSocialPostBody(e.target.value)} placeholder="نص البوست التفصيلي..."/>
               </div>
+              {socialPreview.url&&<img data-testid="social-card-preview" src={socialPreview.url} alt="معاينة بطاقة البوست قبل التحميل" className="mx-auto block w-full max-w-[240px] rounded-xl border border-line dark:border-night-line"/>}
+              {socialPreview.error&&<p role="alert" className="text-xs text-rose-600">{socialPreview.error}</p>}
+              <p className="text-xs text-slate-500">المعاينة دي هي نفس البطاقة اللي الزرار بينزّلها.</p>
               <button type="button" onClick={async()=>{
                 if(!socialPostTitle.trim()&&!socialPostBody.trim()){setMsg('اكتب عنوان أو نص للبوست الأول. البطاقة الفاضية مش هتتولّد.');return}
                 try{

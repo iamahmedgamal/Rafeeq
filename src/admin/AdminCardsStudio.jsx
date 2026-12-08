@@ -3,6 +3,7 @@ import {readSettingsVersionPage} from './settingsVersionPages'
 import { useEffect, useRef, useState } from 'react'
 import { doc, getDocFromServer } from 'firebase/firestore'
 import { db } from '../firebase'
+import { versionName, versionWhen } from '../utils/versionHistory'
 import { CARD_KINDS, CARD_PALETTES, cardsStudio, STARTER_CARDS } from '../utils/cardsStudio'
 import { CardPreview } from '../components/CardsGallery'
 import { adminApi } from './api'
@@ -80,7 +81,7 @@ export default function AdminCardsStudio(){
       const result=await adminApi('/api/account',{action:'publish_settings',kind:'cardTemplates',baseVersion:approved.baseVersion,...(approved.restore?{version:approved.restore,expectedRestoreValue:approved.restoreValue}:{value:approved.value})})
       if(result.ok){
         if(!approved.onlyDaily){setDraft(empty);setEditing('');setPreview(null)}
-        setReview(null);await refresh();setMessage(result.version?`تم حفظ نسخة جديدة. معرّف النسخة: ${result.version}.`:'تم حفظ نسخة جديدة.')
+        setReview(null);await refresh();setMessage(result.version?`تم حفظ نسخة جديدة. ${versionName({ id: result.version })}.`:'تم حفظ نسخة جديدة.')
       }else setReviewError(result.error||'تعذر الحفظ. ألغِ المراجعة وحدّث المصدر قبل المحاولة.')
     }finally{lock.current=false;setBusy(false)}
   }
@@ -122,7 +123,7 @@ export default function AdminCardsStudio(){
       {message&&<p role="status" className="mt-3 text-sm">{message}</p>}
     </Card>
     <Card title="إصدارات الاستوديو">{historyState==='ready'&&!history.length&&<p className="mb-2 rounded-xl bg-paper p-2 text-xs font-bold dark:bg-night">مفيش إصدارات محفوظة لسه · الاستوديو شغال بالبطاقات الأساسية. أول حفظ هيظهر هنا.</p>}{(historyState==='ready'||history.length>0)&&<p className="text-xs" title="15 في الدفعة. ترتيب تاريخ النشر والهوية. السجل بدون تاريخ نشر مش ضمن القراءة، والدفعات مش لقطة ثابتة. تحميل التاريخ مش بيستبدل المسودة.">محمّل {history.length} إصدار.</p>}<div className="my-2 flex flex-wrap gap-2"><Button disabled={historyState==='loading'} onClick={()=>loadHistory(false)}>تحديث سجل الإصدارات</Button>{historyMore&&<Button disabled={historyState==='loading'} onClick={()=>loadHistory(true)}>تحميل 15 إصدار إضافي</Button>}</div>{historyState==='loading'&&<p role="status">لسه ما اتقرأش: تاريخ الإصدارات.</p>}{historyState==='error'&&<p role="alert">التاريخ ما اتحمّلش. النتائج السابقة والمؤشر محفوظين، جرّب تاني.</p>}
-      {history.map(row=><div key={row.id} className="flex flex-wrap items-center gap-2 py-1 text-sm"><span className="min-w-0"><bdi className="block">{row.publishedAt}</bdi><bdi className="block break-all text-xs">{row.id}</bdi>{row.id===version&&<bdi className="block text-xs font-bold">· الحالية</bdi>}</span><Button disabled={busy||version===row.id||version===null} onClick={()=>propose(row.id)}>استرجاع</Button></div>)}
+      {history.map(row=><div key={row.id} className="flex flex-wrap items-center gap-2 py-1 text-sm"><div className="min-w-0"><bdi className="block">{versionWhen(row.publishedAt)}</bdi><bdi className="block text-xs font-bold">{versionName(row)}</bdi>{row.id===version&&<bdi className="block text-xs font-bold">· الحالية</bdi>}<details className="text-xs text-slate-500 dark:text-slate-400"><summary className="cursor-pointer select-none">المعرّف الخام</summary><bdi className="block break-all">{row.id}</bdi></details></div><Button disabled={busy||version===row.id||version===null} onClick={()=>propose(row.id)}>استرجاع</Button></div>)}
     </Card>
     </fieldset>
     {loading&&<p role="status">جاري تحميل الاستوديو من الخادم…</p>}

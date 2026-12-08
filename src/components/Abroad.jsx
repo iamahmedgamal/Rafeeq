@@ -6,6 +6,7 @@ import { addDoc, collection, serverTimestamp } from 'firebase/firestore'
 import { db, ensureAuth } from '../firebase'
 import { APP_VERSION, APP_BUILD } from '../utils/updater'
 import { orderedRates } from '../utils/fxLabels'
+import { rateSourceNote } from '../utils/rateSourceNote'
 import { embassyDetailsFor, embassyMapAllowed } from '../utils/embassyDetails'
 import EmbassySelector from './EmbassySelector'
 import { telHref } from '../utils/telHref'
@@ -33,6 +34,8 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
   useEffect(() => { setSection(['visas','embassies','currency'].includes(initialSection) ? initialSection : 'currency') }, [initialSection])
   const [prayer, setPrayer] = useState(null)
   const { snapshot: rates, loading: ratesLoading, refresh: refreshRates } = useExchangeRates()
+  // The sentence under the prices describes whichever source the snapshot came from.
+  const rateNote=rateSourceNote(rates)
   const [egpInput, setEgpInput] = useState(100)
   const [convCur, setConvCur] = useState('USD')
   const [egpToForeign, setEgpToForeign] = useState(false)
@@ -75,7 +78,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
             <h3 className="flex items-center gap-2 text-sm font-bold text-nile dark:text-white"><Coins size={16} className="text-brass" />{trEn('أسعار الصرف مقابل الجنيه المصري', lang)}</h3>
             <button type="button" onClick={refreshRates} disabled={ratesLoading} className="inline-flex min-h-11 items-center rounded-lg border border-softgray px-3 text-xs font-bold text-brand disabled:opacity-50">{ratesLoading ? trEn('جارٍ التحقق…', lang) : trEn('تحديث', lang)}</button>
           </div>
-          <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{trEn('سعر بيع البنك المركزي للاستعلام، مش سعر تنفيذ في البنك.', lang)}</p>
+                    {rateNote&&<p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{trEn(rateNote.template, lang).replace('{delay}', String(rateNote.delayMinutes)).replace('{time}', exchangeUpdatedLabel(rates.fetchedAt))}</p>}
           <p className="text-xs leading-5 text-slate-500">{trEn('آخر تغيير في السعر:', lang)} {exchangeUpdatedLabel(rates.effectiveAt?.[convCur] || rates.updatedAt)}<br />{trEn('آخر فحص:', lang)} {exchangeUpdatedLabel(rates.fetchedAt)} · المصدر: <a href={rates.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-brand underline">{trEn('جنيه', lang)}{sourceHost(rates.sourceUrl)?<> · <bdi dir="ltr">{sourceHost(rates.sourceUrl)}</bdi></>:null}</a> {trEn('· مراجعة كل ساعة', lang)}</p>
           {rates.fetchedAt && Date.now() - Date.parse(rates.fetchedAt) > 2 * 3600000 && <p role="status" className="rounded-xl bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-900 dark:bg-amber-500/15 dark:text-amber-200">{trEn('الأسعار ممكن تكون قديمة، بنحاول نحدّث. المعروض آخر سعر محفوظ.', lang)}</p>}
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 text-xs">

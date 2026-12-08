@@ -1,4 +1,5 @@
 import {isValidHttpsUrl} from '../utils/dataValidation'
+import { TRIP_LOG_LIMIT, appendTripLog, tripLogTotal } from '../utils/tripLog'
 import EnrDatedSamples from './EnrDatedSamples'
 import TransportPrices from './TransportPrices'
 import { mergeBusCatalog } from '../utils/busCatalog'
@@ -187,13 +188,17 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   const [saved,setSaved]=useState(()=>{try{const v=JSON.parse(localStorage.getItem('rfq_metro_saved')||'[]');return Array.isArray(v)?v:[]}catch{return []}})
   const [recentRoutes,setRecentRoutes]=useState(()=>{try{const v=JSON.parse(localStorage.getItem('rfq_metro_recent')||'[]');return Array.isArray(v)?v:[]}catch{return []}})
   const [tripLogs,setTripLogs]=useState(()=>{try{const v=JSON.parse(localStorage.getItem('rfq_transit_expense_log')||'[]');return Array.isArray(v)?v:[]}catch{return []}})
+  const [tripLogArchive,setTripLogArchive]=useState(()=>{try{const v=JSON.parse(localStorage.getItem('rfq_transit_expense_log_archive')||'null');return v&&typeof v==='object'?{cost:Number(v.cost)||0,count:Number(v.count)||0}:{cost:0,count:0}}catch{return {cost:0,count:0}}})
 
   const logTripExpense=(label,cost)=>{
     const amount=typeof cost==='number'?cost:typeof cost==='string'&&cost.trim()?Number(cost):NaN
     if(!Number.isFinite(amount)||amount<0)return false
     haptic(10)
     const entry={id:'tr_'+Date.now(),label,cost:amount,at:new Date().toISOString()}
-    setTripLogs(prev=>{const next=[entry,...prev];try{localStorage.setItem('rfq_transit_expense_log',JSON.stringify(next))}catch{};return next})
+    const {logs:next,dropped}=appendTripLog(tripLogs,entry)
+    setTripLogs(next)
+    try{localStorage.setItem('rfq_transit_expense_log',JSON.stringify(next))}catch{}
+    if(dropped.length){const add=dropped.reduce((sum,row)=>sum+(Number(row.cost)||0),0);const archive={cost:Number((tripLogArchive.cost+add).toFixed(2)),count:tripLogArchive.count+dropped.length};setTripLogArchive(archive);try{localStorage.setItem('rfq_transit_expense_log_archive',JSON.stringify(archive))}catch{}}
     return true
   }
 
@@ -280,7 +285,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     return [{...train,leg}]
   })
   const filteredBrt=BRT_ROUTE.stations.filter(s=>wordsMatch(s,brtQ))
-  const totalLoggedSpend=tripLogs.reduce((s,x)=>s+(Number(x.cost)||0),0)
+  const totalLoggedSpend=tripLogTotal(tripLogs,tripLogArchive)
 
   return <div className="space-y-4">
     <RefStatus compact lang={lang} names={['transitData','intercityData']} onRefreshed={out=>{if(out[0]?.ok)setRemoteTransit(out[0].docs||[]);if(out[1]?.ok)setRemoteIntercity(out[1].docs||[])}}/>
@@ -442,6 +447,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           <span className="font-extrabold text-nile dark:text-mint"><BookText size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> سجل مصاريف مشاويري ({tripLogs.length} رحلة)</span>
           <span className="rounded-full bg-brand/10 px-2.5 py-0.5 font-extrabold text-brand-ink">الإجمالي: {totalLoggedSpend} ج.م</span>
         </div>
+        {tripLogArchive.count>0&&<p className="text-xs text-slate-500 dark:text-slate-400">آخر {TRIP_LOG_LIMIT} رحلة محفوظة بالتفصيل؛ {tripLogArchive.count} رحلة أقدم محسوبة في الإجمالي.</p>}
         <div className="max-h-36 overflow-y-auto space-y-1">
           {tripLogs.map(lg=>(
             <div key={lg.id} className="flex items-center justify-between rounded-xl bg-paper px-3 py-1.5 dark:bg-night">

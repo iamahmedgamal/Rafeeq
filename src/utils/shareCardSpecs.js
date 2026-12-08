@@ -1,5 +1,7 @@
 // Pure builders for shareable info cards. No DOM, no personal data: only public values passed in.
 // A spec is { tag, title, subtitle, rows:[{label,value,hint?}], footnote }.
+import { rateSourceNote } from './rateSourceNote.js'
+
 export const MAX_ROWS = 9
 const clean = v => String(v ?? '').replace(/\s+/g, ' ').trim()
 const TIME = /^(\d{1,2}):(\d{2})$/
@@ -100,7 +102,12 @@ export function appPricesCardSpec({ rates = null, gold = null, goldStale = false
   const oldest = stamps.length ? new Date(Math.min(...stamps)).toISOString() : ''
   const hasFx = rows.length > goldCount
   const note = []
-  if (hasFx) note.push('الدولار واليورو: سعر بيع البنك المركزي.')
+  // The FX line says what the numbers actually are: the snapshot's own source decides the wording, and a source
+  // this app does not know gets no claim at all rather than the central-bank sentence.
+  const fxNote = hasFx ? rateSourceNote(rates) : null
+  if (fxNote) note.push(fxNote.template.replace('{delay}', String(fxNote.delayMinutes)).replace('{time}', cairoStamp(rates?.updatedAt || oldest)))
+  // A snapshot with no recognisable source still gets a line, but one that claims nothing about where it came from.
+  else if (hasFx) note.push('الدولار واليورو: أسعار استرشادية.')
   if (goldCount) note.push('الدهب: بيع استرشادي، ما يشملش المصنعية والدمغة.')
   return {
     tag: 'الأسعار',

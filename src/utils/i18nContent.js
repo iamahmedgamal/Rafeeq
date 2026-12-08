@@ -435,6 +435,9 @@ const EN_UI = {
   'إعادة المحاولة': 'Try again',
   'أسعار الصرف مقابل الجنيه المصري': 'Exchange rates against the Egyptian pound',
   'سعر بيع البنك المركزي للاستعلام، مش سعر تنفيذ في البنك.': 'Central bank selling rate for reference, not the rate a bank executes at.',
+
+  'سعر بيع البنك المركزي كما ينشره جنيه، متأخر لحد ساعة. للاستعلام، مش سعر تنفيذ في البنك.': 'The central-bank selling rate as published by Geneh, up to an hour behind. For reference only, not the rate a bank executes.',
+  'سعر استرشادي من exchangerate.dev، متأخر {delay} دقيقة، ومش سعر البنك المركزي. وقت المصدر: {time}.': 'Indicative rate from exchangerate.dev, {delay} minutes behind, and not the central-bank rate. Source time: {time}.',
   'جنيه': 'Geneh',
   '· مراجعة كل ساعة': '· reviewed hourly',
   'الأسعار ممكن تكون قديمة، بنحاول نحدّث. المعروض آخر سعر محفوظ.': 'Prices may be out of date; we try to refresh. What you see is the last saved price.',

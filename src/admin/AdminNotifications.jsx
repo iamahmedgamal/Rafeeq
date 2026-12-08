@@ -97,7 +97,10 @@ export default function AdminNotifications() {
               const preview = renderNotification(key, tpl.params, { [key]: value })
               return (
                 <div key={key} className="rounded-xl border border-line p-3 dark:border-night-line">
-                  <p className="text-xs text-slate-500 dark:text-slate-400">{tpl.label}</p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">{tpl.label}</p>
+                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">مثال</span>
+                  </div>
                   <p className="mt-1 font-semibold">{preview.title}</p>
                   <p className="text-sm">{preview.body}</p>
                 </div>
@@ -132,9 +135,13 @@ export default function AdminNotifications() {
               </Field>
             </div>
             <div className="mt-3 rounded-xl border border-line p-3 text-sm dark:border-night-line">
-              <p className="text-xs text-slate-500 dark:text-slate-400">{isCustom ? 'هيوصل كده (نص مخصص):' : 'هيوصل كده (نص الكود):'}</p>
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-xs text-slate-500 dark:text-slate-400">{isCustom ? 'هيوصل كده (نص مخصص):' : 'هيوصل كده (نص الكود):'}</p>
+                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">مثال</span>
+              </div>
               <p className="mt-1 font-semibold">{preview.title}</p>
               <p>{preview.body}</p>
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">القيم اللي جوه الأقواس مثال للتوضيح، مش بيانات مستخدم حقيقي.</p>
             </div>
             <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
               {`المتغيرات المتاحة: ${Object.keys(tpl.params).map(name => `{${name}}`).join(' ')} · لازم يفضل فيها ${tpl.required.map(name => `{${name}}`).join(' ')}`}
