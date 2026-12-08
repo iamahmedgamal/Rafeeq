@@ -27,6 +27,19 @@ function fareProblem(text,company,sourceUrl){
  if(!operator)throw Error(`تعديل سعر أو رسم محتاج مصدر رسمي من الشركة نفسها. «${String(company??'').trim()}» مش في قائمة الشركات اللي ليها مصدر رسمي: ${OFFICIAL_OPERATORS.map(row=>row.label).join('، ')}.`)
  if(!cited||cited.id!==operator.id)throw Error(`تعديل سعر أو رسم محتاج رابط HTTPS من موقع الشركة نفسها: ${operator.domain}. الخبر أو الموقع التاني مش مصدر لسعر.`)
 }
+// A fare is evidence for one line, not for the company's prices in general: 31 of the bundled fare texts cite the
+// line page or the route search response they were read from, and the one reverse-direction pair in the data is
+// priced differently in each direction. So a save that moves from or to cannot leave the old fare marked reviewed.
+// The fare text itself belongs to the person, so it is kept as they left it; what goes is the stamp and the link that
+// answered for the old pair, and the record keeps the pair the fare was read for.
+const fareHasNumber=row=>/\d/.test(String(row?.fare??'').trim())
+export function intercityFarePairNotice(form,before){
+ const fare=String(form?.fare??'').trim()
+ if(!fareHasNumber(before)||fare!==String(before?.fare??'').trim())return ''
+ const moved=[String(form?.from??'').trim()!==String(before?.from??''),String(form?.to??'').trim()!==String(before?.to??'')]
+ if(!moved.includes(true))return ''
+ return `الأجرة دي اتقريت لخط ${before.from} ← ${before.to}. لو المسار اتغيّر، مش موثقة للخط الجديد: اقرأها من صفحة الخط الجديد واكتب مصدرها وتاريخها، أو سيبها زي ما هي وهتتحفظ غير موثقة.`
+}
 export function intercityDraft(form,before,today=new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})){
  if(before&&Object.keys(INTERCITY_EDIT_FIELDS).some(k=>before[k]!=null&&typeof before[k]!=='string'))throw Error('السجل فيه بيانات غير مدعومة للتحرير النصي. مفيش حاجة اتغيّرت.')
  const patch=Object.fromEntries(Object.keys(INTERCITY_EDIT_FIELDS).map(k=>[k,String(form[k]??'').trim()]))
@@ -47,7 +60,9 @@ export function intercityDraft(form,before,today=new Date().toLocaleDateString('
  if(changed.includes('schedule')||changed.includes('duration'))delete after.scheduleVerifiedAt
  if(fareChanged){after.fare=fareText;after.fareVerifiedAt=form.sourceDate;after.fareSourceUrl=form.sourceUrl}
  if(currencyChanged){if(currency)after.currency=currency;else delete after.currency}
- return{...after,contentEdit:{sourceUrl:form.sourceUrl,sourceDate:form.sourceDate,fields:[...changed,...(fareChanged?['fare']:[]),...(currencyChanged?['currency']:[])],verification:'unconfirmed'}}
+ const farePairMoved=changed.includes('from')||changed.includes('to')?!fareChanged&&fareHasNumber(before)?{from:String(before?.from??''),to:String(before?.to??'')}:null:null
+ if(farePairMoved){delete after.fareVerifiedAt;delete after.fareSourceUrl}
+ return{...after,contentEdit:{sourceUrl:form.sourceUrl,sourceDate:form.sourceDate,fields:[...changed,...(fareChanged?['fare']:[]),...(currencyChanged?['currency']:[])],verification:'unconfirmed',...(farePairMoved?{farePairMoved}:{})}}
 }
 export async function commitIntercityEdit({transaction,ref,auditRef,expected,after,actor,timestamp}){
  const fresh=await transaction.get(ref)
