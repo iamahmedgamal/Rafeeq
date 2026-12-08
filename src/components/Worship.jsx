@@ -1216,7 +1216,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           // each side, which puts the text at 90% of the width - big, but not touching the edge («زوّد شوية وسيب
           // هوامش»). Pages whose column is taller than the screen scroll vertically instead of shrinking.
           ref={readerScrollRef}
-          className={'flex h-full w-full flex-1 flex-col items-center overflow-y-auto overflow-x-hidden select-none touch-pan-y transition-all px-[5%] ' + (readerControls ? 'py-11' : 'py-0') + ' ' + bgClass}
+          className={'flex h-full w-full flex-1 flex-col items-center overflow-y-auto overflow-x-hidden select-none touch-pan-y transition-all px-[5%] ' + (readerControls ? 'pt-11 pb-36' : 'py-0') + ' ' + bgClass}
         >
           {loadingPage && !activeImgSrc ? (
             <div className="text-center space-y-2">
@@ -1228,7 +1228,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               // No border, no radius, no padding: the column runs to both edges of the screen, and the page's own
               // shape decides the height. A card that fitted the screen height letterboxed the page, and the bands
               // of card colour above and below it were the empty patches Ahmed was pointing at.
-              className={'w-full ' + (night ? 'bg-[#0D2226]' : dim ? 'bg-[#E7DCC4]' : sepia ? 'bg-[#FBF3E4]' : 'bg-[#FFFDF9]')}
+              // my-auto, not justify-center: auto margins centre the page in the space above the controls when it
+              // fits, and collapse to nothing when it does not, so a page taller than the screen still scrolls from
+              // its first line instead of hiding the top.
+              className={'my-auto w-full ' + (night ? 'bg-[#0D2226]' : dim ? 'bg-[#E7DCC4]' : sepia ? 'bg-[#FBF3E4]' : 'bg-[#FFFDF9]')}
             >
               <div className="relative w-full">
                 <img
