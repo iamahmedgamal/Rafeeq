@@ -3,7 +3,7 @@ import CatalogExactLookup from './CatalogExactLookup'
 import {TRAIN_EDIT_FIELDS,trainForm,trainDraft} from './trainEditor'
 import TransportHistory from './TransportHistory.jsx'
 import {commitTransportChange} from './transportHistory.js'
-import {validBoundBus,NEW_HUB_FIELDS,NEW_BUS_FIELDS,independentTransitDraft,BUS_EDIT_FIELDS,busForm,busDraft,HUB_EDIT_FIELDS,hubForm,hubDraft} from './hubEditor'
+import {validBoundBus,NEW_HUB_FIELDS,NEW_BUS_FIELDS,independentTransitDraft,BUS_EDIT_FIELDS,busForm,busDraft,HUB_EDIT_FIELDS,HUB_FARE_FIELDS,hubForm,hubDraft} from './hubEditor'
 import {INTERCITY_EDIT_FIELDS,INTERCITY_FARE_FIELDS,intercityForm,intercityDraft} from './intercityEditor'
 import {invalidateRefCache} from '../utils/refCache'
 import {unfilledFareRows} from '../utils/microbusFareRows'
@@ -31,7 +31,7 @@ function TransitCollectionEditor({canEdit,collectionName,label,bundled,published
  const isHub=collectionName==='transitData'
  const isTrain=isHub&&editing?.data?.type==='train'
  const isBus=isHub&&(editing?.data?.type==='bus'||editing?.createType==='bus')
- const editFields=isHub?(isTrain?TRAIN_EDIT_FIELDS:isBus?(editing?.createType?NEW_BUS_FIELDS:BUS_EDIT_FIELDS):(editing?.createType?NEW_HUB_FIELDS:HUB_EDIT_FIELDS)):INTERCITY_EDIT_FIELDS, makeForm=row=>isHub?(row?.type==='train'?trainForm(row):row?.type==='bus'?busForm(row):hubForm(row)):intercityForm(row), makeDraft=isHub?(isTrain?trainDraft:isBus?busDraft:hubDraft):intercityDraft
+ const editFields=isHub?(isTrain?TRAIN_EDIT_FIELDS:isBus?(editing?.createType?NEW_BUS_FIELDS:BUS_EDIT_FIELDS):(editing?.createType?NEW_HUB_FIELDS:{...HUB_EDIT_FIELDS,...HUB_FARE_FIELDS})):INTERCITY_EDIT_FIELDS, makeForm=row=>isHub?(row?.type==='train'?trainForm(row):row?.type==='bus'?busForm(row):hubForm(row)):intercityForm(row), makeDraft=isHub?(isTrain?trainDraft:isBus?busDraft:hubDraft):intercityDraft
  const dirty=!!editing&&JSON.stringify(form)!==JSON.stringify(makeForm(editing.data))
  useAdminDraftProtection(dirty||historyReview,busy||state==='loading')
  const abandon=()=>!lock.current&&!busy&&state!=='loading'&&(!dirty||window.confirm('فيه مسودة رحلة غير محفوظة. تتجاهلها؟'))

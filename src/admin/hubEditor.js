@@ -1,9 +1,12 @@
 import {PUBLIC_BUSES} from '../data/transit.js'
 import {isValidHttpsUrl,isValidIsoDate} from '../utils/dataValidation.js'
 import {sameService} from './serviceEditor.js'
+import {hubHasPricedFare} from '../utils/microbusFareRows.js'
 export const BUS_EDIT_FIELDS={route:'نص مسار الأتوبيس',note:'ملاحظة الخط'}
 export const HUB_EDIT_FIELDS={routes:'الوجهات والخطوط، سطر لكل وجهة',note:'ملاحظة الموقف'}
-export function hubForm(row){return{routes:(Array.isArray(row?.routes)?row.routes:Array.isArray(row?.lines)?row.lines:[]).join('\n'),note:row?.note||'',sourceUrl:row?.contentEdit?.sourceUrl||'',sourceDate:row?.contentEdit?.sourceDate||''}}
+// An empty fare is a legitimate state: it says the row has no price yet. A fare that is written has to be a real one.
+export const HUB_FARE_FIELDS={fare:'أجرة الموقف',currency:'العملة'}
+export function hubForm(row){return{routes:(Array.isArray(row?.routes)?row.routes:Array.isArray(row?.lines)?row.lines:[]).join('\n'),note:row?.note||'',fare:row?.fare==null?'':String(row.fare),currency:row?.currency||'',sourceUrl:row?.contentEdit?.sourceUrl||row?.fareSourceUrl||'',sourceDate:row?.contentEdit?.sourceDate||''}}
 export function hubDraft(form,before,today=new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})){
  const routeKey=Array.isArray(before?.routes)?'routes':'lines'
  if(before?.type!=='hub'||typeof before.hub!=='string'||!Array.isArray(before[routeKey])||before[routeKey].some(v=>typeof v!=='string')||before.note!=null&&typeof before.note!=='string')throw Error('التحرير متاح لخطوط وملاحظات موقف موجود ببيانات نصية سليمة فقط.')
@@ -12,10 +15,23 @@ export function hubDraft(form,before,today=new Date().toLocaleDateString('en-CA'
  if(new Set(routes).size!==routes.length)throw Error('فيه وجهات مكررة في المسودة. راجعها قبل الحفظ.')
  if(before.note&&!note)throw Error('الملاحظة المنشورة ما تتمسحش ضمنيًا.')
  if(!isValidHttpsUrl(form.sourceUrl)||!isValidIsoDate(form.sourceDate)||form.sourceDate>today)throw Error('اكتب مصدر HTTPS وتاريخ قراءة صحيح غير مستقبلي.')
+ const fareText=String(form.fare??'').trim(),currency=String(form.currency??'').trim().toUpperCase()
+ const fareChanged=fareText!==String(before?.fare??'').trim(),currencyChanged=currency!==String(before?.currency??'').trim().toUpperCase()
+ if(currency&&!/^[A-Za-z]{3}$/.test(currency))throw Error('العملة اختيارية، ولو مكتوبة لازم تبقى ثلاث حروف لاتينية، زي EGP.')
+ if(currencyChanged&&!fareText)throw Error('العملة معناها مبلغ مكتوب. اكتب الأجرة الأول، أو سيب العملة فاضية.')
+ // A fare is money: it needs a number a person can pay, and the page and day it was read from. «حسب التعريفة» is not a
+ // price, so the editor refuses it here rather than letting a placeholder look finished.
+ if(fareChanged&&!fareText)throw Error('الأجرة المنشورة ما تتمسحش ضمنويًا. لو مش متأكد منها سيبها زي ما هي.')
+ if(fareChanged&&!hubHasPricedFare(fareText))throw Error('الأجرة لازم يكون فيها رقم حقيقي، زي 8 أو 8.5. «حسب التعريفة» مش سعر.')
  const fields=[];if(!sameService(routes,before[routeKey]))fields.push(routeKey);if(note!==String(before.note??''))fields.push('note')
- if(!fields.length)throw Error('مفيش تغيير في خطوط أو ملاحظات الموقف.')
+ if(fareChanged)fields.push('fare');if(currencyChanged)fields.push('currency')
+ if(!fields.length)throw Error('مفيش تغيير في خطوط أو ملاحظات الموقف أو الأجرة.')
  const after={...before,[routeKey]:routes,note,contentEdit:{sourceUrl:form.sourceUrl,sourceDate:form.sourceDate,fields,verification:'unconfirmed'}}
- delete after.fareVerifiedAt;delete after.scheduleVerifiedAt
+ if(fareChanged){after.fare=fareText;if(currency)after.currency=currency;else delete after.currency
+  // The fare now carries the read it came from; the routes' own stamp is untouched by a fare save.
+  after.fareVerifiedAt=form.sourceDate;after.fareSourceUrl=form.sourceUrl}
+ // Only the stamp whose own field moved is dropped: a save that did not touch the route list does not un-verify it.
+ if(fields.includes(routeKey))delete after.scheduleVerifiedAt
  return after
 }
 export async function commitHubEdit({transaction,ref,auditRef,expected,after,actor,timestamp}){
