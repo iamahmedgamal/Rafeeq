@@ -97,6 +97,9 @@ export default function EnrSeatCheck({ train, from, to, cardDate, lang = 'ar' })
         <p data-testid="enr-seat-error" className="leading-5 text-amber-800 dark:text-amber-200"><b>{trEn('التوافر مش متأكد', lang)}</b> ({trEn('آخر قراءة', lang)} <bdi dir="ltr">{clockCairo(result.readAt)}</bdi>) — {trEn('معرفناش نقرا المقاعد من الحجز الرسمي دلوقتي، أو الرد جه بشكل مش متوقع. مفيش رقم بنعرضه.', lang)}</p>
       )}
 
+      <p data-testid="enr-seat-nationality" className="leading-5 text-slate-600 dark:text-slate-300">
+        {trEn('الحجز الرسمي للمصريين بس: الموقع نفسه بيقول إن حجز الجنسيات التانية لسه تحت التنفيذ، والأسعار اللي فوق مش شاملة أي خدمات إضافية.', lang)}
+      </p>
       <a href={result?.link || link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-bold text-brand dark:text-mint">{trEn('الحجز الرسمي للخط والتاريخ ده', lang)} <ExternalLink size={12} aria-hidden="true"/></a>
     </div>
   )
