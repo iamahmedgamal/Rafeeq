@@ -447,10 +447,12 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
       <div role="group" aria-label="تصنيف الخدمات" className={CHIP_ROW_CLS}>{['الكل',...Object.keys(SVC_CATS).filter(c=>HEALTH_FEATURES?true:c!=='صحة')].map(c=><button key={c} type="button" aria-pressed={cat===c} onClick={()=>setCat(c)} className={'rf-tap min-h-10 shrink-0 whitespace-nowrap rounded-2xl px-4 py-2 text-center text-xs font-bold leading-4 '+(cat===c?'bg-brand text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>
     </div>
     {(()=>{
-      const renderRow=s=>{const isFav=favs.includes(s.id);return <div key={s.id} onClick={()=>{setStack([]);setOpenId(s.id)}} className={cardCls+' rf-tap flex w-full cursor-pointer items-center justify-between gap-2 text-right font-bold'}>
+      const renderRow=s=>{const isFav=favs.includes(s.id);return <div key={s.id} onClick={()=>{setStack([]);setOpenId(s.id)}} className={cardCls+' rf-tap flex w-full cursor-pointer flex-col items-stretch gap-1 text-right font-bold'}>
       <button type="button" onClick={e=>{e.stopPropagation();setStack([]);setOpenId(s.id)}} className="flex min-h-11 flex-1 items-center text-right font-bold">{s.name}{varsOf(s).length>0&&<span className="block text-xs font-normal text-slate-500">{arCount(varsOf(s).length,REQUEST_TYPES_FORMS)}</span>}</button>
+      <div className="flex items-center justify-between gap-1">
       <button onClick={e=>toggleFav(e,s.id)} aria-label={isFav?`شيل ${s.name} من المفضلة`:`ثبّت ${s.name} في المفضلة`} aria-pressed={isFav} className={'grid h-11 w-11 shrink-0 place-items-center rounded-lg '+(isFav?'text-gold':'text-slate-500 dark:text-slate-400')}><Star size={16} fill={isFav?'currentColor':'none'}/></button>
       <span aria-hidden="true" className="rounded-xl bg-emerald/15 px-3 py-1 text-xs text-nile dark:text-mint">افتح</span>
+      </div>
     </div>}
       // 32: an empty result used to render nothing at all, so the screen read as if the services had gone. It now
       // says so and offers the closest rows to the query instead of a blank page.
@@ -459,18 +461,18 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
         return <div data-testid="services-no-results" className={cardCls+' space-y-2'}>
           <p className="text-sm font-bold text-nile dark:text-white">{nq?`مفيش نتائج لـ«${q.trim()}»`:'مفيش خدمات في القسم ده'}</p>
           <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">{nq?'جرّب كلمة واحدة زي «جواز» أو «بطاقة»، أو اختار قسم من فوق.':'اختار قسم تاني من فوق.'}</p>
-          {near.length>0&&<><p className="pt-1 text-xs font-extrabold text-slate-500 dark:text-slate-400">أقرب خدمات:</p>{near.map(renderRow)}</>}
+          {near.length>0&&<><p className="pt-1 text-xs font-extrabold text-slate-500 dark:text-slate-400">أقرب خدمات:</p><div data-testid="svc-grid" className="grid grid-cols-2 gap-2">{near.map(renderRow)}</div></>}
         </div>
       }
       const favFirst=a=>(favs.includes(a.id)?0:1)
-      if(nq||cat!=='الكل')return [...filtered].sort((a,b)=>favFirst(a)-favFirst(b)).map(renderRow)
+      if(nq||cat!=='الكل')return <div data-testid="svc-grid" className="grid grid-cols-2 gap-2">{[...filtered].sort((a,b)=>favFirst(a)-favFirst(b)).map(renderRow)}</div>
       const favRows=filtered.filter(x=>favs.includes(x.id)),seen=new Set(favRows.map(x=>x.id)),secs=[...(favRows.length?[{name:'المفضلة',rows:favRows}]:[]),...Object.keys(SVC_CATS).map(name=>{const ids=SVC_CATS[name];const rows=ids.map(id=>filtered.find(x=>x.id===id)).filter(x=>x&&!seen.has(x.id));rows.forEach(x=>seen.add(x.id));return {name,rows}})]
       const other=filtered.filter(x=>!seen.has(x.id))
       if(other.length)secs.push({name:'أخرى',rows:other})
-      return secs.filter(g=>g.rows.length).map(g=><section key={g.name} data-testid="svc-family" aria-label={g.name} className="space-y-2"><h2 className="px-1 pt-1 text-xs font-extrabold text-slate-500 dark:text-slate-400">{g.name}</h2>{g.rows.map(renderRow)}</section>)
+      return secs.filter(g=>g.rows.length).map(g=><section key={g.name} data-testid="svc-family" aria-label={g.name} className="space-y-2"><h2 className="px-1 pt-1 text-xs font-extrabold text-slate-500 dark:text-slate-400">{g.name}</h2><div data-testid="svc-grid" className="grid grid-cols-2 gap-2">{g.rows.map(renderRow)}</div></section>)
     })()}
-    <HolidaysCard lang={lang}/>
     <div data-testid="services-ref-status"><RefStatus compact names={['services']} onRefreshed={out=>{const fs=out[0]&&out[0].docs;const merged=mergeServiceCatalog(BUILTIN,fs);if(merged){setItems(merged);setCloudFields(remoteServiceFields(fs))}}}/></div>
+    <div data-testid="services-holidays-block" className="mt-2 border-t border-line pt-3 dark:border-night-line"><HolidaysCard lang={lang}/></div>
   </div>
 }
 

@@ -3,6 +3,7 @@
 // will look. The duplicate "source or review date unconfirmed" label is suppressed wherever that line is present.
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {tagOf} from './helpers/jsxTag.mjs'
 import { readFileSync } from 'node:fs'
 
 const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
@@ -25,6 +26,11 @@ test('the qualifier and the date are still shown, one disclosure below', () => {
 })
 
 test('the duplicate hedge is suppressed exactly where that line is shown', () => {
-  assert.match(app, /<CatalogEvidence record=\{cur\} lang=\{lang\} suppressUnknown=\{cur\.contentEdit\?\.verification==='unconfirmed'\}\/>/)
+  const evidenceTag = tagOf(app, 'CatalogEvidence')
+  assert.ok(evidenceTag, 'the evidence component is still rendered')
+  for (const frag of ['record={cur}', 'lang={lang}', "suppressUnknown={cur.contentEdit?.verification==='unconfirmed'}"]) {
+    assert.ok(evidenceTag.includes(frag), 'the evidence component lost ' + frag)
+  }
+  assert.ok(evidenceTag.trim().endsWith('/>'), 'the evidence component still closes itself')
   assert.match(evidence, /if \(suppressUnknown && state === 'unknown'\) return null/)
 })

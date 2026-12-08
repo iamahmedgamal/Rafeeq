@@ -21,19 +21,29 @@ export default function HolidaysCard({ lang = 'ar' }) {
   const next = upcoming[0]
   const left = Math.round((utc(next.date) - utc(today)) / 86400000)
   const dayName = iso => DAYS[en ? 'en' : 'ar'][new Date(utc(iso)).getUTCDay()]
+  // The badge is about the day off, which a cabinet decree still has to set. Standing bare next to a fixed date it read as "the date is wrong".
+  const closesLabel = h => h.closes === 'confirmed'
+    ? (en ? 'Holiday confirmed by decree' : 'الإجازة مؤكدة بقرار')
+    : (en ? 'Holiday not confirmed by decree' : 'الإجازة لسه مش مؤكدة بقرار')
   const when = left === 0 ? (en ? 'Today' : 'النهارده') : left === 1 ? (en ? 'Tomorrow' : 'بكرة')
     : en ? `In ${left} days` : left === 2 ? 'بعد يومين' : left <= 10 ? `بعد ${left} أيام` : `بعد ${left} يوم`
   return <div className="rounded-2xl border border-line bg-white px-3 py-1 shadow-sm dark:border-night-line dark:bg-night-2" data-testid="holidays-card">
-    <button type="button" aria-expanded={open} onClick={() => setOpen(v => !v)} className="flex min-h-11 w-full items-center gap-2 text-right">
-      <CalendarDays size={18} aria-hidden="true" className="shrink-0 text-brand dark:text-mint" />
-      <span className="min-w-0 flex-1 line-clamp-2 text-xs font-bold leading-5 text-nile dark:text-white">{next.name} · {next.closes==='confirmed'?(en?'Confirmed by decree':'مؤكد بقرار'):(en?'Not confirmed':'غير مؤكد')}</span>
-      <span className="rf-num shrink-0 whitespace-nowrap text-xs font-semibold text-slate-600 dark:text-slate-300">· {isoToDmy(next.date)}<span className="hidden min-[360px]:inline"> · {when}</span></span>
-      <ChevronDown size={16} aria-hidden="true" className={'shrink-0 text-slate-400 transition-transform ' + (open ? 'rotate-180' : '')} />
+    <button type="button" aria-expanded={open} onClick={() => setOpen(v => !v)} className="flex min-h-11 w-full items-start gap-2 py-1 text-right">
+      <CalendarDays size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-brand dark:text-mint" />
+      <span className="min-w-0 flex-1">
+        <span className="flex items-baseline justify-between gap-2">
+          <span className="truncate text-xs font-bold leading-5 text-nile dark:text-white">{next.name}</span>
+          <span className="rf-num shrink-0 whitespace-nowrap text-xs font-semibold leading-5 text-slate-600 dark:text-slate-300">{isoToDmy(next.date)}<span className="hidden min-[360px]:inline"> · {when}</span></span>
+        </span>
+        <span className="block text-xs leading-5 text-slate-500 dark:text-slate-400">{closesLabel(next)}</span>
+      </span>
+      <ChevronDown size={16} aria-hidden="true" className={'mt-0.5 shrink-0 text-slate-400 transition-transform ' + (open ? 'rotate-180' : '')} />
     </button>
+    <p data-testid="holidays-why" className="pb-2 ps-7 text-xs leading-5 text-slate-500 dark:text-slate-400">{en?'The offices where these papers are filed close on public holidays.':'المكاتب اللي بتخلّص فيها الورق بتقفل في الإجازات الرسمية.'}</p>
     {open && <div className="mt-3 space-y-2 border-t border-line pt-3 dark:border-night-line">
       <ul className="space-y-1.5">
         {upcoming.map(h => <li key={h.date} className="flex items-start justify-between gap-2 text-xs">
-          <span className="min-w-0 font-bold text-nile dark:text-slate-100">{h.name} · {h.closes==='confirmed'?(en?'Confirmed by decree':'مؤكد بقرار'):(en?'Not confirmed':'غير مؤكد')}{h.note && <span className="block text-xs font-normal text-slate-500 dark:text-slate-400">{h.note}</span>}{h.contentSource&&<a href={h.contentSource.url} target="_blank" rel="noreferrer" className="block font-normal text-brand underline">مصدر التعديل · <bdi>{isoToDmy(h.contentSource.date)}</bdi></a>}</span>
+          <span className="min-w-0 font-bold text-nile dark:text-slate-100">{h.name} · {closesLabel(h)}{h.note && <span className="block text-xs font-normal text-slate-500 dark:text-slate-400">{h.note}</span>}{h.contentSource&&<a href={h.contentSource.url} target="_blank" rel="noreferrer" className="block font-normal text-brand underline">مصدر التعديل · <bdi>{isoToDmy(h.contentSource.date)}</bdi></a>}</span>
           <span className="rf-num shrink-0 font-semibold text-slate-600 dark:text-slate-300">{dayName(h.date)} {isoToDmy(h.date)}</span>
         </li>)}
       </ul>

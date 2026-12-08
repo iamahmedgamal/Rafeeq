@@ -25,7 +25,7 @@ test('a version is named, and the name is stable for the same id', () => {
 test('the history list no longer prints the raw stamp or the raw id as its label', () => {
   assert.ok(studio.includes('versionWhen(row.publishedAt)'))
   assert.ok(studio.includes('versionName(row)'))
-  assert.ok(!studio.includes('<bdi className="block">{row.publishedAt}</bdi>'), 'raw stamp must not be the label')
+  assert.ok(!/>\{row\.publishedAt\}</.test(studio), 'the raw stamp is printed as a label again, whatever its tag or class')
   assert.ok(/<details[\s\S]{0,200}\{row\.id\}<\/bdi>/.test(studio), 'the raw id moves into a folded line')
   assert.ok(!/معرّف النسخة: \$\{result\.version\}/.test(studio), 'the save message must not print the raw id')
 })

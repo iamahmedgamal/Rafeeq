@@ -1,6 +1,7 @@
 import test from 'node:test'
 import { REL, SW_CACHE } from './_release.mjs'
 import assert from 'node:assert/strict'
+import {tagOf} from './helpers/jsxTag.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -38,7 +39,9 @@ test('public landing page and Admin console are wired to the refined responsive 
   const admin = read('src/Admin.jsx')
   const css = read('src/index.css')
   const site = read('src/site/SiteLanding.jsx')
-  assert.match(app, /<SiteLanding \{\.\.\.props\}\/>/)
+  const landing = tagOf(app, 'SiteLanding')
+  assert.ok(landing.includes('{...props}'), 'the landing still receives its props')
+  assert.ok(landing.trim().endsWith('/>'), 'the landing still closes itself')
   assert.match(site, /className="rs-site"/)
   assert.match(site, /className="rs-nav"/)
   assert.match(site, /className="rs-hero"/)

@@ -12,9 +12,21 @@ import { OFFICE_CATS_BY_SERVICE, HIDDEN_OFFICE_CATS } from '../src/utils/officeC
 
 const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
 
+// An element is found by what it is, not by the order of the attributes inside its tag: adding an id used to
+// break this file and push someone into rearranging real code to keep the assertion happy.
+const tagAt = testid => {
+  const at = app.indexOf(`data-testid="${testid}"`)
+  assert.ok(at > 0, `no element carries data-testid="${testid}"`)
+  const open = app.lastIndexOf('<details', at)
+  assert.ok(open > 0 && app.slice(open, at).indexOf('>') < 0, `${testid} is the opening tag of a details element`)
+  return {at, open, tag: app.slice(open, app.indexOf('>', at))}
+}
+const guardBefore = (open, re, message) => assert.match(app.slice(Math.max(0, open - 90), open), re, message)
+
 test('the conditions and the offices fold, and stay in the app', () => {
-  assert.match(app, /<details data-testid="service-conditions"/)
-  assert.match(app, /\{hasNearbyBlock\(cur\.id,appContent\.items\)&&<details data-testid="service-places-fold"/, 'the offices fold is rendered only when one of the two blocks inside it has something to draw')
+  tagAt('service-conditions')
+  const offices = tagAt('service-places-fold')
+  guardBefore(offices.open, /hasNearbyBlock\(cur\.id,appContent\.items\)\s*&&\s*$/, 'the offices fold is rendered only when one of the two blocks inside it has something to draw')
   assert.ok(app.includes('id="svc-places"'), 'the offices block still renders')
   assert.ok(app.includes('<Places id={cur.id} lang={lang}/>') && app.includes('<OfficesDirectory id={cur.id} lang={lang}/>'))
   assert.ok(app.includes('الشروط والتفاصيل من الجهة') && app.includes('المكاتب والخدمات القريبة'))

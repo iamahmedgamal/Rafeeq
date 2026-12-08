@@ -15,7 +15,7 @@ import { ROUTE_STATUSES, REPORT_REASONS, REPORT_STATUSES, canApplyReport, fareEv
 export const loadedCount=(page,rows)=>page.state==='ready'||(page.state==='error'&&rows>0)?`${rows} محمّل`:page.state==='error'?'ما اتقرتش':'بتتقرا'
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 
-export default function AdminTransit({go}) {
+export default function AdminTransit({go,publishedBuild}) {
   const [routes, setRoutes] = useState([])
   const [reports, setReports] = useState([])
   const [fareEvidence, setFareEvidence] = useState({})
@@ -125,7 +125,7 @@ export default function AdminTransit({go}) {
         <Button onClick={()=>go('data')}>فتح استيراد ومراجعة الدليل</Button>
       </div>
       <AdminTransitRecords canEdit bundled collectionName="transitData" label="سجلات المواصلات الداخلية"/>
-      <AdminTransitRecords canEdit bundled collectionName="intercityData" label="سجلات السفر وسوبر جيت"/>
+      <AdminTransitRecords canEdit bundled collectionName="intercityData" label="سجلات السفر وسوبر جيت" publishedBuild={publishedBuild}/>
       <div className={card + ' space-y-2'}>
         <h2 className="font-bold" title="ترتيب ثابت بالهوية، مش بالأحدث. 50 سجل في الدفعة، البحث في المحمّل فقط. يشمل السجلات القديمة من غير تاريخ.">اقتراحات الخطوط ({loadedCount(pages.routes,routes.length)})</h2>
         <label className="grid gap-1 text-xs">بحث الاقتراحات المحمّلة<input aria-label="بحث الاقتراحات المحمّلة" className="rounded-xl border p-2 dark:bg-night" value={routeSearch} onChange={e=>setRouteSearch(e.target.value)}/></label>

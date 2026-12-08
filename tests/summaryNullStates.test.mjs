@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {tagAround} from './helpers/jsxTag.mjs'
 import fs from 'node:fs'
 import { nullState, readCount, readLine, reasonText, windowLine } from '../src/admin/summaryModel.js'
 
@@ -57,7 +58,11 @@ test('a cell says its state once, and an incomplete strip does not claim every n
   assert.ok(!strip.includes('{counts.complete && <span>{live ?'), 'the age line is not gated on a complete read')
   assert.ok(strip.includes("{live ? 'آخر تحديث ' + ageLabel(summary)"), 'the age renders in both states, which is when it matters')
   assert.ok(strip.includes('{!counts.complete && <p className="mt-1 text-xs'), 'the read line is its own block, not a span in the age row')
-  assert.ok(!strip.includes('<span>{readLine(counts)}</span>'), 'the read line is no longer a span inside the age row')
+  const readAt = strip.indexOf('{readLine(counts)}')
+  assert.ok(readAt > 0, 'the read line is gone')
+  const holder = tagAround(strip, readAt)
+  assert.equal(holder.name, 'p', 'the read line sits in its own paragraph, not inside the age row')
+  assert.ok(strip.slice(Math.max(0, holder.open - 40), holder.open).includes('!counts.complete'), 'and it is drawn only when the read is partial')
   assert.ok(strip.includes('{readLine(counts)}'), 'when the read is partial the foot says how many came back')
   assert.ok(strip.includes('onRetry') && strip.includes('حاول تاني'), 'a partial read offers a retry instead of leaving the reader stuck')
 })

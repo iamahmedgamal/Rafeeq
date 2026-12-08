@@ -11,7 +11,7 @@ const social = readFileSync(new URL('../src/components/SocialLinks.jsx', import.
 const policy = { freeChildren: 1, proMembers: 12, freeDocuments: 1, proDocuments: 40, freeReminders: 2, proReminders: 30, reminderGraceDays: 7 }
 
 test('the two column heads are Arabic', () => {
-  assert.ok(!card.includes('<th className="p-2 text-start">Free</th>'), 'the free column head is still English')
+  assert.ok(!/>Free</.test(card), 'a hard-coded English «Free» is back in the table, whatever its tag or class')
   assert.match(card, /\{lang==='en'\?'Free':'المجاني'\}/)
   assert.match(card, /\{lang==='en'\?'Pro':'برو'\}/)
 })
@@ -33,6 +33,6 @@ test('the assistant row carries no number and points at the settings', () => {
 })
 
 test('the X card draws one mark, not the mark and the letter', () => {
-  assert.ok(!social.includes('<span className="text-xs font-semibold">{name}</span></a>'), 'every card still prints its name under the icon')
+  assert.ok(!/\{name\}<\/(span|b|i|strong)><\/a>/.test(social), 'a card prints its name under the icon again, whatever the tag or class')
   assert.match(social, /\{!\/\^x\$|\^twitter\$\/i\.test\(name\)&&<span className="text-xs font-semibold">\{name\}<\/span>\}/)
 })

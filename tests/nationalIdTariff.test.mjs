@@ -7,7 +7,7 @@ const priced = card.fees.filter(f => /[0-9\u0660-\u0669]/.test(f.price))
 
 test('the national ID card carries the ministry tariff, not a "no published tariff" line', () => {
   assert.ok(!card.fees.some(f => /مفيش تعريفة/.test(f.verdictText || '')), 'the old no-tariff verdict is gone')
-  assert.ok(priced.length >= 5, 'the published rows are there')
+  assert.ok(priced.length >= 4, 'the four published form rows are there')
   for (const f of priced) {
     assert.equal(f.state, 'current', f.label + ': a published ministry figure is current')
     assert.equal(f.source, 'https://cso.moi.gov.eg/about', f.label + ': the row opens the ministry page')
@@ -30,9 +30,6 @@ test('the four form prices and their delivery times are the ministry numbers, un
     assert.equal(row.price, price)
     assert.ok(row.label.includes(eta), kind + ': the delivery time is missing from the row')
   }
-  const mail = byLabel('توصيل بالبريد')
-  assert.equal(mail.price, '50 ج.م')
-  assert.ok(mail.label.includes('خمس وثائق'))
 })
 
 test('the VIP and express numbers that the ministry does not publish are not in the card', () => {
@@ -40,10 +37,13 @@ test('the VIP and express numbers that the ministry does not publish are not in 
   assert.ok(!/515|800/.test(all), 'an unpublished VIP figure must not appear as a card fee')
 })
 
-test('the row for the electronic collection fee states the absence instead of inventing a number', () => {
-  const row = card.fees.find(f => f.label.includes('عمولة التحصيل'))
-  assert.ok(row, 'the fee is named')
-  assert.equal(row.price, '')
-  assert.equal(row.state, 'not_published')
-  assert.ok(/\.$/.test(row.verdictText), 'a row with no figure ends its verdict as a sentence')
+// The card used to carry two more rows: postal delivery (50 EGP per five documents) and an electronic collection
+// commission. Both pointed at the ministry fees page, and that page carries neither: read twice on 8 Dec 2026, it lists
+// four form prices for an in-person request and a separate online price list paid by card or Fawaz, with no delivery and
+// no commission anywhere. A price with no readable source comes off, so the rows are gone and the note says why.
+test('the card carries no delivery or collection row, because the ministry page states neither', () => {
+  const labels = card.fees.map(f => f.label).join(' | ')
+  assert.ok(!/توصيل/.test(labels), 'no postal delivery row on the card')
+  assert.ok(!/تحصيل/.test(labels), 'no collection commission row on the card')
+  assert.match(card.note, /مفيهاش أي توصيل ولا أي عمولة/, 'the note records why the two rows left')
 })

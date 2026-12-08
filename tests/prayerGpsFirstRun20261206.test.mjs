@@ -3,6 +3,7 @@
 // is refused the prayer screen keeps offering «حسب موقعي» instead of dead-ending on a fallback.
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {tagAround} from './helpers/jsxTag.mjs'
 import fs from 'node:fs'
 
 const read = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8')
@@ -65,8 +66,13 @@ test('a hard denial routes the offer to app settings, and the button says so', (
 test('dismissing the offer hides the card only — the option in the select stays', () => {
   assert.ok(worship.includes("ls.get('rafeeq_prayer_gps_prompt_off') === '1'"))
   assert.ok(worship.includes("ls.set('rafeeq_prayer_gps_prompt_off', '1')"))
-  const opt = worship.split('\n').find(l => l.includes('<option value="">{usingFallbackLocation'))
-  assert.ok(opt && !opt.includes('gpsPromptOff'))
+  const fallbackAt = worship.indexOf('{usingFallbackLocation(')
+  assert.ok(fallbackAt > 0, 'the fallback option is gone')
+  const option = tagAround(worship, fallbackAt)
+  assert.equal(option.name, 'option', 'the fallback label still sits in an option')
+  assert.match(option.tag, /value=""/, 'the option still stands for "no choice yet"')
+  const optionLine = worship.slice(option.open, worship.indexOf('\n', option.open) > 0 ? worship.indexOf('\n', option.open) : worship.length)
+  assert.ok(!optionLine.includes('gpsPromptOff'), 'dismissing the offer must not hide the option')
 })
 
 test('prayer times are never gated behind location: the timings block has no permission condition', () => {
