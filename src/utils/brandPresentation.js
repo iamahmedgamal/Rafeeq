@@ -82,7 +82,22 @@ export function brandPresentation(row) {
   const key = canonicalBrandKey(row.brand)
   const checkedAt = row.checkedAt
   if (key === 'microsoft' && row.tier === 'bds-priority') return { ar: 'ضغط ومقاطعة عند توفر بديل', en: 'Pressure; boycott where alternatives exist', tone: 'pressure', checkedAt, reason: reasons.microsoft }
-  if(row.tier==='rafeeq-verified-family-policy'&&row.relationship)return {ar:'مقاطعة حسب سياسة رفيق',en:'Boycott under Rafeeq policy',tone:'boycott',checkedAt:row.checkedAt,reason:['سياسة رفيق بتربط الشركة الأم وعلاماتها لما تبعية الشركة وثبوت استهداف أحد أطرافها متحققين. المصدر الحَملي يستهدف '+row.campaignTarget+'، مش ادعاء إنه سمّى كل منتج هنا.', 'Rafeeq applies the verified parent/brand policy. The campaign names '+row.campaignTarget+', not necessarily this product.']}
+  // The chain record is evidence for the verdict, not the verdict itself: a product row inherits this
+  // tier from its brand row, and a row whose chain record is missing still carries the verdict. The
+  // campaign target is read from the relationship table when the row does not carry it, so the
+  // sentence never prints an empty target.
+  if (row.tier === 'rafeeq-verified-family-policy') {
+    const chainTarget = row.campaignTarget || BRAND_POLICY_RELATIONSHIPS.find(rel => canonicalBrandKey(rel.brand) === key)?.target || ''
+    const arLead = 'سياسة رفيق بتربط الشركة الأم وعلاماتها لما تبعية الشركة وثبوت استهداف أحد أطرافها متحققين.'
+    const enLead = 'Rafeeq applies the verified parent/brand policy.'
+    return {
+      ar: 'مقاطعة حسب سياسة رفيق', en: 'Boycott under Rafeeq policy', tone: 'boycott', checkedAt: row.checkedAt,
+      reason: [
+        chainTarget ? arLead + ' المصدر الحَملي يستهدف ' + chainTarget + '، مش ادعاء إنه سمّى كل منتج هنا.' : arLead,
+        chainTarget ? enLead + ' The campaign names ' + chainTarget + ', not necessarily this product.' : enLead,
+      ],
+    }
+  }
   if (row.tier === 'egypt-boycott-americana') return { ar: 'مقاطعة', en: 'Boycott', tone: 'boycott', checkedAt: row.checkedAt, reason: ['شركة أمريكانا (مشغّل كنتاكي وبيتزا هت وكريسبي كريم وهارديز في مصر) هي المتضرر الأكبر من المقاطعة في مصر وفق تقرير الجزيرة نت (سبتمبر 2025). بيتزا هت من أهداف حملات المقاطعة اللي بتدعمها BDS.', 'Americana, the Egypt operator of KFC, Pizza Hut, Krispy Kreme and Hardee\'s, is the main target of the boycott in Egypt per Al Jazeera (Sept 2025). Pizza Hut is a boycott target supported by BDS.'] }
   if (row.tier === 'owner-ruling') return { ar: 'مقاطعة', en: 'Boycott', tone: 'boycott', checkedAt: row.checkedAt, reason: ['العلامة أو الشركة الأم بتاعتها مدرجة كمقاطعة في التصنيف المعتمد. افتح المصدر للتفاصيل.', "The brand, or the company that owns it, is listed as boycotted under the adopted classification. Open the source for details."] }
   if (row.tier === 'albadeel-boycott-list') return { ar: 'مقاطعة', en: 'Boycott', tone: 'boycott', checkedAt: row.checkedAt, reason: ['العلامة مدرجة كمقاطعة في دليل البدائل (albadeel.org). افتح المصدر للتفاصيل.', 'The brand is listed as boycotted in the albadeel.org alternatives guide. Open the source for details.'] }

@@ -14772,12 +14772,12 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     id: 'BX540-1528',
-    brand: 'flamin\'hot أشكيف',
+    brand: 'Flamin\' Hot أشكيف',
     company: 'PepsiCo (US - boycotted; basis: PepsiCo\'s own 10-K, BX89)',
     tier: 'us-parent-rule',
     source: 'https://world.openfoodfacts.org/product/6221333000732',
     checkedAt: '2026-12-07',
-    note: 'Barcode 6221333000732 passes the check digit. Open Food Facts carries this record with no brand string, so the brand is derived from the product name "Doritos flamin\'hot أشكيف", which begins with the brand name "doritos"; that name matches live brand row BX119-003 exactly, and the product is in that row\'s range. Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed, not the brand. The brand row carries no evidence class, so this row carries none either.',
+    note: 'Barcode 6221333000732 passes the check digit. Open Food Facts carries this record with no brand string, so the brand is derived from the product name "Doritos flamin\'hot أشكيف", which begins with the brand name "doritos"; that name matches live brand row BX119-003 exactly, and the product is in that row\'s range. Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed, not the brand. The brand row carries no evidence class, so this row carries none either. Display corrected 2026-12-08: the display read "flamin\'hot أشكيف", with no space after the apostrophe and lower case. It now reads "Flamin\' Hot أشكيف", and the corpus name carries the same spacing so the alias derived from it is not the no-space form either. Verdict and tier unchanged (YES).',
     tierSource: 'inferred-from-note'
   },
   {
@@ -14972,13 +14972,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     id: 'BX540-1548',
-    brand: 'Lays stax',
+    brand: 'ليز ستاكس',
     company: 'PepsiCo (US - boycotted; basis: PepsiCo\'s own 10-K, BX89)',
     tier: 'rafeeq-verified-family-policy',
     source: 'https://world.openfoodfacts.org/product/8850718804573',
     checkedAt: '2026-12-07',
-    note: 'Barcode 8850718804573 passes the check digit. Open Food Facts records it under the brand string "lay-s", which differs from live brand row BX119-005\'s name only by separators or case, so the two are the same brand and the join is the corpus\'s, not a guess. Product name "Lays stax". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. The brand row carries no evidence class, so this row carries none either.',
-    tierSource: 'inferred-from-note'
+    note: 'Barcode 8850718804573 passes the check digit. Open Food Facts records it under the brand string "lay-s", which differs from live brand row BX119-005\'s name only by separators or case, so the two are the same brand and the join is the corpus\'s, not a guess. Product name "Lays stax". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. The brand row carries no evidence class, so this row carries none either. Display corrected 2026-12-08: it read "Lays stax"; it now reads "ليز ستاكس", with the Latin forms kept as aliases so a Latin search still lands here. The row carried the family-policy tier without the ownership chain, so its card fell through to "not ruled" while the brand row it inherits from rendered a boycott; it now carries the same chain record BX119-005 carries (PepsiCo\'s own 10-K, read 2026-11-23). Verdict unchanged (YES, inherited from BX119-005).',
+    tierSource: 'inferred-from-note',
+    relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-23' }
   },
   {
     id: 'BX540-1549',
