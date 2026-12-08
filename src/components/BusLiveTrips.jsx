@@ -2,9 +2,15 @@ import { useEffect, useMemo, useState } from 'react'
 import { Clock, Coins, ExternalLink, Search } from 'lucide-react'
 import DateInput from './ui/DateInput'
 import { trEn } from '../utils/i18nContent'
-import { BUS_HANDOFFS, BUS_LIVE_OPERATORS, busClasses, busRouteStops, fareLine, fetchBusPlaces, fetchBusTrips, seatsLine } from '../utils/liveBusTrips'
+import { BUS_FARE_COVERAGE } from '../data/busFareCoverage'
+import CairoTerminalsCard from './CairoTerminalsCard'
+import { BUS_HANDOFFS, BUS_LIVE_OPERATORS, busClasses, busRouteStops, fareLine, fetchBusPlaces, fetchBusSeats, fetchBusTrips, seatCountsLine, seatsLine } from '../utils/liveBusTrips'
 
 const todayCairo = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
+const clockLabel = value => {
+  const when = new Date(value)
+  return Number.isNaN(when.getTime()) ? '' : new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' }).format(when)
+}
 const clockOf = value => (typeof value === 'string' && value.length >= 16 ? value.slice(11, 16) : '')
 const dayOf = value => (typeof value === 'string' ? value.slice(0, 10) : '')
 const durationLine = minutes => {
@@ -83,10 +89,23 @@ export default function BusLiveTrips({ lang = 'ar' }) {
   const [busy, setBusy] = useState(false)
   const [answer, setAnswer] = useState(null)
   const [openStops, setOpenStops] = useState('')
+  const [seatOpen, setSeatOpen] = useState('')
+  const [seatAnswer, setSeatAnswer] = useState(null)
+  const [seatBusy, setSeatBusy] = useState('')
+
+  // A seat map is asked for when the person taps, never on mount and never on a timer: it is true for
+  // the moment it was read, and a count nobody asked for is a count that is already old.
+  const askSeats = async trip => {
+    if (seatOpen === trip.id) { setSeatOpen(''); setSeatAnswer(null); return }
+    setSeatOpen(trip.id); setSeatAnswer(null); setSeatBusy(trip.id)
+    const result = await fetchBusSeats({ operator: trip.operator, tripDataId: trip.tripDataId, tripSubDataId: trip.tripSubDataId }).catch(() => ({ state: 'error' }))
+    setSeatBusy('')
+    setSeatAnswer({ tripId: trip.id, ...result })
+  }
 
   useEffect(() => {
     let live = true
-    setNetwork(null); setNetworkFailed(false); setFrom(''); setTo(''); setAnswer(null); setOpenStops('')
+    setNetwork(null); setNetworkFailed(false); setFrom(''); setTo(''); setAnswer(null); setOpenStops(''); setSeatOpen(''); setSeatAnswer(null); setSeatBusy('')
     fetchBusPlaces(operator).then(result => {
       if (!live) return
       if (result.state === 'ok') setNetwork(result)
@@ -190,12 +209,28 @@ export default function BusLiveTrips({ lang = 'ar' }) {
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <a href={answer.bookUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-1.5 text-xs font-bold text-brand-ink">{trEn('احجز في موقع الشركة', lang)} <ExternalLink size={12} aria-hidden="true" /></a>
+                  {trip.operator === 'gobus' && trip.tripDataId && trip.tripSubDataId && (
+                    <button type="button" data-testid="bus-seat-ask" onClick={() => askSeats(trip)} disabled={seatBusy === trip.id} className="rounded-xl bg-paper px-3 py-1.5 text-xs font-bold text-brand disabled:opacity-60 dark:bg-night">
+                      {seatBusy === trip.id ? 'بنقرأ المقاعد...' : seatOpen === trip.id ? 'اقفل المقاعد' : 'اعرض المقاعد'}
+                    </button>
+                  )}
                   {stops.length > 0 && (
                     <button type="button" onClick={() => setOpenStops(openStops === trip.id ? '' : trip.id)} className="rounded-xl bg-paper px-3 py-1.5 text-xs font-bold text-brand dark:bg-night">
                       {openStops === trip.id ? 'اقفل المحطات' : 'عرض المحطات'}
                     </button>
                   )}
                 </div>
+                {seatOpen === trip.id && seatAnswer?.tripId === trip.id && (
+                  <div data-testid="bus-seat-map" className="space-y-1 rounded-xl bg-white p-2 text-xs dark:bg-night-2">
+                    <p className="font-bold">{seatAnswer.state === 'ok' ? seatCountsLine(seatAnswer.counts) : 'التوافر مش متأكد'}</p>
+                    <p className="text-slate-500 dark:text-slate-400">
+                      {seatAnswer.state === 'ok' && seatAnswer.readAt
+                        ? `اتقرأ ${clockLabel(seatAnswer.readAt)} — المقاعد بتتغير، اسأل تاني قبل ما تنزل. `
+                        : 'مقدرناش نقرا المقاعد دلوقتي، واللي فوق مش بديل عن السؤال. '}
+                      {seatAnswer.state === 'ok' && seatAnswer.source && <a href={seatAnswer.source} target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">مصدر القراءة</a>}
+                    </p>
+                  </div>
+                )}
                 {openStops === trip.id && stops.length > 0 && (
                   <ol data-testid="bus-live-stops" className="space-y-1 rounded-xl bg-white p-2 text-xs dark:bg-night-2">
                     {stops.map((stop, index) => (
@@ -214,6 +249,9 @@ export default function BusLiveTrips({ lang = 'ar' }) {
         </div>
       )}
 
+      <p data-testid="bus-fare-coverage" className="rounded-3xl bg-white p-3 text-xs leading-6 text-slate-500 shadow-sm dark:bg-night-2 dark:text-slate-400">
+        أسعار {BUS_FARE_COVERAGE.operatorAr} المتوثقة عندنا بتغطي {BUS_FARE_COVERAGE.pairsCovered} خط من {BUS_FARE_COVERAGE.pairsPossible} خط ممكن على شبكتهم ({BUS_FARE_COVERAGE.stationsSellable} محطة بتتبيع أونلاين من {BUS_FARE_COVERAGE.stationsListed})، اتقرت من موقعهم يوم {BUS_FARE_COVERAGE.readAt.split('-').reverse().join('/')} لرحلات {BUS_FARE_COVERAGE.travelDate.split('-').reverse().join('/')}. اللي مش مغطى بنقوله مش مغطى، ومش بنحط له رقم.
+      </p>
       <div data-testid="bus-handoffs" className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2">
         <h4 className="text-xs font-extrabold text-nile dark:text-mint">شركات مفيش قراءة مباشرة لمصدرها</h4>
         {BUS_HANDOFFS.map(item => (
@@ -224,6 +262,8 @@ export default function BusLiveTrips({ lang = 'ar' }) {
           </div>
         ))}
       </div>
+
+      <CairoTerminalsCard lang={lang} />
     </div>
   )
 }

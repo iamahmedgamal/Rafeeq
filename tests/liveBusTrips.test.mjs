@@ -4,12 +4,14 @@ import fs from 'node:fs'
 import {
   BUS_OPERATORS,
   normalizeGoBusPlaces,
+  normalizeGoBusSeats,
   normalizeGoBusTrips,
   normalizeHighJetNetwork,
   normalizeHighJetTrips,
+  readBusSeats,
   readBusTrips
 } from '../server/_liveBus.js'
-import { busClasses, busRouteStops, fareLine, seatsLine } from '../src/utils/liveBusTrips.js'
+import { busClasses, busRouteStops, fareLine, fetchBusSeats, seatCountsLine, seatsLine } from '../src/utils/liveBusTrips.js'
 
 const gobusRow = (over = {}) => ({
   TripData_Id: 3470540,
@@ -141,4 +143,79 @@ test('the bus screen reads through the relay and has one uncertain word for ever
   assert.match(util, /Distribusion/)
   assert.match(util, /5900/)
   assert.ok(busClasses([{ className: 'Super Go D' }, { className: 'Royal' }, { className: 'Super Go D' }, { className: null }]).join('|') === 'Super Go D|Royal')
+})
+
+test('a GoBus seat is taken only when the answer carries a reservation for it, free only when it carries none', () => {
+  const map = normalizeGoBusSeats([
+    { SeatNo: 1, ResID: 104210363, Status: 2, SeatPrice: 825, row: 1, col: 4 },
+    { SeatNo: 2, ResID: 0, Status: 0, SeatPrice: 750, row: 2, col: 1 },
+    { SeatNo: 3, ResID: 0, Status: 7, SeatPrice: 750, row: 2, col: 2 },
+    { SeatNo: 4, ResID: 0, Status: 0, SeatPrice: null, row: 2, col: 3 }
+  ])
+  assert.deepEqual(map.counts, { total: 4, free: 2, taken: 1, unknown: 1 })
+  assert.equal(map.seats[0].taken, true)
+  assert.equal(map.seats[2].taken, null, 'a status the operator never explained is not called free')
+  assert.equal(map.seats[3].priceEgp, null, 'a missing price is nothing, not zero')
+})
+
+test('the driver row the operator sends is not counted as a passenger seat', () => {
+  // The real shape: 50 rows, SeatNo 0 at row 0 col 0, while the operator's own TotalChairs is 49.
+  const rows = [{ SeatNo: 0, ResID: 0, Status: 0, SeatPrice: 550, row: 0, col: 0 }]
+  for (let no = 1; no <= 49; no += 1) rows.push({ SeatNo: no, ResID: 0, Status: 0, SeatPrice: 550, row: Math.ceil(no / 4), col: no % 4 })
+  const map = normalizeGoBusSeats(rows)
+  assert.equal(map.counts.total, 49)
+  assert.equal(map.counts.free, 49)
+  assert.ok(!map.seats.some(seat => seat.no === 0))
+})
+
+test('an empty or unreadable seat answer is a failure, not an empty bus', () => {
+  assert.equal(normalizeGoBusSeats([]), null)
+  assert.equal(normalizeGoBusSeats(null), null)
+  assert.equal(normalizeGoBusSeats([{ Status: 0 }]), null, 'a row with no seat number cannot be placed')
+})
+
+test('the seat line never turns an unclear seat into a free one, and only a real zero says the bus is full', () => {
+  assert.equal(seatCountsLine({}), 'التوافر مش متأكد')
+  assert.equal(seatCountsLine({ free: 0, taken: 13, unknown: 0, total: 13 }), 'نفدت المقاعد')
+  assert.notEqual(seatCountsLine({ free: 0, taken: 10, unknown: 3, total: 13 }), 'نفدت المقاعد')
+  assert.match(seatCountsLine({ free: 5, taken: 8, unknown: 0, total: 13 }), /فاضل 5 مقعد/)
+  assert.match(seatCountsLine({ free: 1, taken: 0, unknown: 0, total: 1 }), /فاضل مقعد واحد/)
+  assert.match(seatCountsLine({ free: 4, taken: 6, unknown: 2, total: 12 }), /حالتهم مش واضحة/)
+})
+
+test('the seat call refuses anything it cannot address, before it reaches the relay', async () => {
+  assert.equal((await fetchBusSeats({ operator: 'highjet', tripDataId: 1, tripSubDataId: 2 })).reason, 'bad_request')
+  assert.equal((await fetchBusSeats({ operator: 'gobus', tripDataId: 'abc', tripSubDataId: 2 })).reason, 'bad_request')
+  assert.equal((await fetchBusSeats({ operator: 'nobody', tripDataId: 1, tripSubDataId: 2 })).reason, 'bad_request')
+})
+
+test('the seat read is its own op on the relay, sitting before the unknown-request fallback', () => {
+  const server = fs.readFileSync(new URL('../server/_liveBus.js', import.meta.url), 'utf8')
+  const api = fs.readFileSync(new URL('../api/transit.js', import.meta.url), 'utf8')
+  assert.match(server, /export async function readBusSeats/)
+  assert.match(server, /getSeats\?TripData_Id=/)
+  assert.match(api, /readBusSeats/)
+  assert.ok(api.indexOf("op === 'bus_seats'") < api.indexOf("'طلب غير معروف'"), 'the branch must come before the 400 fallback or the fallback swallows it')
+  assert.match(api, /cache-control', 'no-store'/)
+})
+
+test('no third-party retailer id is written into our code', () => {
+  // Code and docs only. The pushed 2026-12-07 bus rows carry the number inside their own sourceUrl
+  // strings; that is another lane's data and is reported, not silently rewritten here.
+  const roots = ['src/components', 'src/utils', 'server', 'api', 'docs', 'tests']
+  const hits = []
+  const walk = dir => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === 'node_modules' || entry.name === '.git' || entry.name.startsWith('dist')) continue
+      if (entry.name === 'liveBusTrips.test.mjs') continue
+      const full = dir + '/' + entry.name
+      if (entry.isDirectory()) walk(full)
+      else if (/\.(js|jsx|mjs|md)$/.test(entry.name)) {
+        const body = fs.readFileSync(full, 'utf8')
+        if (/755737|928648/.test(body)) hits.push(full)
+      }
+    }
+  }
+  for (const root of roots) walk(root)
+  assert.deepEqual(hits, [], 'retailer ids belong to the carriers, not to us: ' + hits.join(', '))
 })
