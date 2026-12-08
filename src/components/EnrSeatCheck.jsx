@@ -3,6 +3,7 @@ import { ExternalLink, Ticket } from 'lucide-react'
 import DateInput from './ui/DateInput'
 import { ENR_STATIONS, enrStationId } from '../data/enrStations.js'
 import { trEn } from '../utils/i18nContent'
+import { isoToDmy } from '../utils/dateFormat'
 import { enrRouteLink, enrTrainNumber, fetchEnrSeats } from '../utils/enrSeats.js'
 
 const todayCairo = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
@@ -15,8 +16,9 @@ const clockCairo = value => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', 
 export default function EnrSeatCheck({ train, from, to, cardDate, lang = 'ar' }) {
   // The card this sits in is a recorded trip with a date of its own, and the check belongs to that date:
   // a seat count for today printed under a fare from 23/11 describes a different trip. When the card's day
-  // has gone there is nothing left to ask, so the check is hidden and the official link stays, pointed at
-  // today: a booking page for a dead date has nothing to sell.
+  // has gone there is nothing left to ask, so the check is hidden. The card says so in words, with the date
+  // that passed, and the link that stays is labelled as today's booking and points at today: a booking page
+  // for a dead date has nothing to sell, so the label must not claim the dead date.
   const today = todayCairo()
   const earliest = cardDate || today
   const cardDatePassed = Boolean(cardDate) && cardDate < today
@@ -42,7 +44,10 @@ export default function EnrSeatCheck({ train, from, to, cardDate, lang = 'ar' })
   if (!number) return null
   if (cardDatePassed) return (
     <div data-testid="enr-seat-check-past" className="space-y-2 rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
-      <a href={enrRouteLink({ from: enrStationId(from)?.ar || '', to: enrStationId(to)?.ar || '', date: today })} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-bold text-brand dark:text-mint">{trEn('الحجز الرسمي للخط والتاريخ ده', lang)} <ExternalLink size={12} aria-hidden="true"/></a>
+      <p data-testid="enr-seat-past-warning" className="leading-5 text-amber-800 dark:text-amber-200">
+        {trEn('تاريخ الكارت ده فات:', lang)} <bdi dir="ltr">{isoToDmy(cardDate)}</bdi>{trEn('، فمفيش مقاعد تتقرا له: الحجز الرسمي بيسأل عن الأيام اللي لسه بتتباع. عشان كده الفحص اتشال من الكارت، واللينك اللي تحت بيفتح حجز نفس الخط بتاريخ النهارده.', lang)}
+      </p>
+      <a href={enrRouteLink({ from: enrStationId(from)?.ar || '', to: enrStationId(to)?.ar || '', date: today })} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-bold text-brand dark:text-mint">{trEn('الحجز الرسمي لليوم', lang)} <ExternalLink size={12} aria-hidden="true"/></a>
     </div>
   )
 
