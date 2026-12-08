@@ -1,4 +1,4 @@
-import {isoToDmy} from '../utils/dateFormat'
+import {isoToDmy,todayIso} from '../utils/dateFormat'
 import {dmyAge} from '../utils/readAge'
 import {useEffect,useMemo,useRef,useState} from 'react'
 import {ENR_DATED_READS as evidence} from '../data/enrDatedReads'
@@ -22,7 +22,10 @@ const sampleLabel=list=>{
   if(!parts.length)return ''
   const days=parts.map(m=>Number(m[3])).join(' و')
   const months=[...new Set(parts.map(m=>MONTHS_AR[Number(m[2])-1]))].join(' و')
-  return `من ${days} ${months}`
+  // The year goes with it: a day and a month on their own read as this month's, which is how a read from
+  // last month went on looking like a timetable.
+  const years=[...new Set(parts.map(m=>m[1]))].join(' و')
+  return `من ${days} ${months} ${years}`
 }
 const typeByNo=new Map(ENR_SAMPLE_FARES.map(row=>[row[2],row[4]]))
 // The class chips are written in the app's words, the read carries ENR's codes. Each chip is matched to the
@@ -38,7 +41,8 @@ const CLASS_FILTERS={
 }
 const BOOKING_URL='https://obs.enr.gov.eg/o-city/obs/enr/railway/en/booktickets'
 
-export default function EnrDatedSamples({period='all',klass='all',focusStation=''}={}){
+// `today` pins the day the split is made on so a test can hold it still; the screen always uses the phone's day.
+export default function EnrDatedSamples({period='all',klass='all',focusStation='',today}={}){
   const dates=Object.keys(evidence.dates)
   const pairs=useMemo(()=>dates.flatMap(d=>Object.keys(evidence.dates[d])),[dates])
   const stationName=s=>placeAr(evidence.stations[s]||s)
@@ -58,13 +62,35 @@ export default function EnrDatedSamples({period='all',klass='all',focusStation='
   const routeKey=`${fromKey}->${to}`
   const all=useMemo(()=>dates.flatMap(d=>(evidence.dates[d][routeKey]||[]).map(row=>({row,date:d}))),[dates,routeKey])
   const minFare=row=>Math.min(...row.fares.map(([,fare])=>Number(fare)))
-  const rows=useMemo(()=>{
+  const filtered=useMemo(()=>{
     const classOk=CLASS_FILTERS[klass]||(()=>true)
     const kept=all.filter(({row})=>(period==='all'||trainDeparturePeriod(row.dep.slice(11,16))===period)&&classOk(row)&&(!search||catalogSearchKey([row.no,...row.fares.map(f=>f[0])].join(' ')).includes(catalogSearchKey(search))))
     // Cheapest first is the order a passenger uses when the price is the question; otherwise the list stays
     // in the order the trips leave, which is the order the read returned them in.
     return sortBy==='cheap'?[...kept].sort((a,b)=>minFare(a.row)-minFare(b.row)):kept
   },[all,search,period,klass,sortBy])
+  // A trip whose day has gone cannot be taken, so it is not offered as one: the list leads with the trips
+  // ahead, and the past readings are kept whole and folded into a closed block at the end of the section.
+  const day=today||todayIso()
+  const aheadAll=useMemo(()=>all.filter(r=>r.date>=day),[all,day])
+  const goneAll=useMemo(()=>all.filter(r=>r.date<day),[all,day])
+  // `rows` is what the section lists: the filtered trips still ahead of the day. The filtered past ones are
+  // kept in `rowsGone` and shown closed at the end.
+  const rows=filtered.filter(r=>r.date>=day)
+  const rowsGone=filtered.filter(r=>r.date<day)
+  // One card for both lists: a trip still ahead of the day, and a past reading shown for review. The only
+  // difference is the heading colour, so the two can never drift apart in what they print.
+  const renderCard=({row},keyPrefix='')=>{
+      const candidate=evidence.stopLists23[`${row.no}|${routeKey}`]
+      const stops=candidate?.fromDate===row.dep?candidate:null
+      return <article key={keyPrefix+routeKey+row.no+row.dep} className="space-y-2 rounded-2xl border border-line bg-paper p-3 leading-6 dark:border-night-line dark:bg-night">
+        <h4 className="font-extrabold text-brand dark:text-mint">قطار <bdi>{row.no}</bdi>{typeByNo.get(row.no)?` · ${TRAIN_TYPE_AR[typeByNo.get(row.no)]||typeByNo.get(row.no)}`:''} · {stationName(fromKey)} ← {stationName(to)}{stops?` · ${arabicCount(stops.route.length,STATION_COUNT)}`:""}</h4>
+        <p>قيام <bdi>{row.dep.slice(11,16)}</bdi> يوم <bdi>{isoToDmy(row.dep.slice(0,10))}</bdi><br/>وصول <bdi>{row.arr.slice(11,16)}</bdi> يوم <bdi>{isoToDmy(row.arr.slice(0,10))}</bdi></p>
+        <p className="font-bold">{row.fares.map(([label,fare],i)=><span key={label}>{i>0&&' · '}<bdi>{CLASS_AR[label]||label}: {Number(fare).toLocaleString('en-US')}</bdi> ج.م</span>)}</p>
+        {stops&&<details className="rounded-xl border border-line p-2 dark:border-night-line"><summary className="cursor-pointer font-bold">محطات القطار في القراءة دي</summary><p className="mt-2 break-words" dir="ltr">{stops.route.join(' → ')}</p><p className="mt-2 text-slate-500 dark:text-slate-400">الأسماء زي المصدر. مفيش مواعيد وصول وقيام لكل محطة في القراءة دي. «UPPER EGYPT» اسم مصدر، ومش هنحوّله لموقع تخميني.</p></details>}
+        <EnrSeatCheck train={{no:row.no}} from={fromKey} to={to} cardDate={row.dep.slice(0,10)}/>
+      </article>  }
+
   const pickFrom=k=>{const ds=destsFor(k);setFromKey(k);if(!ds.includes(to))setToKey(ds[0]);setVisible(15);setSheet(null)}
   const pickTo=k=>{setToKey(k);setVisible(15);setSheet(null)}
   // A station picked in the global search arrives as a name. It becomes the boarding station when the read has
@@ -101,20 +127,16 @@ export default function EnrDatedSamples({period='all',klass='all',focusStation='
       )}
     </div>
     <input type="search" aria-label="رقم القطار أو كود الدرجة" value={search} onChange={e=>{setSearch(e.target.value);setVisible(15)}} placeholder="رقم القطار أو كود الدرجة، مثل 965 أو تكييف درجة تانية" className="w-full rounded-xl border border-line bg-paper p-2.5 dark:border-night-line dark:bg-night"/>
+    {goneAll.length>0&&<p role="note" className="rounded-xl bg-amber-50 p-3 leading-6 text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">في القراءة دي <bdi>{goneAll.length}</bdi> رحلة عدّى ميعادها، وشيلناها من القايمة ومقفولة تحت في آخر القسم. القايمة اللي فوق للرحلات اللي لسه جاية بس.</p>}
     <p role="status" className="leading-5 text-slate-500 dark:text-slate-400">عرض {Math.min(visible,rows.length)} من {rows.length} رحلة مسجلة لهذا الاتجاه. الدرجات مكتوبة بالعربي زي ما الراكب بيشوفها في الحجز.</p>
-    {!rows.length&&<p className="rounded-xl bg-amber-50 p-3 leading-6 text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">مفيش رحلات مطابقة للفلاتر دي في القراءة. جرّب فلتر تاني أو محطة تانية، أو راجع الحجز لتاريخ سفرك.</p>}
-    {rows.slice(0,visible).map(({row})=>{
-      const candidate=evidence.stopLists23[`${row.no}|${routeKey}`]
-      const stops=candidate?.fromDate===row.dep?candidate:null
-      return <article key={routeKey+row.no+row.dep} className="space-y-2 rounded-2xl border border-line bg-paper p-3 leading-6 dark:border-night-line dark:bg-night">
-        <h4 className="font-extrabold text-brand dark:text-mint">قطار <bdi>{row.no}</bdi>{typeByNo.get(row.no)?` · ${TRAIN_TYPE_AR[typeByNo.get(row.no)]||typeByNo.get(row.no)}`:''} · {stationName(fromKey)} ← {stationName(to)}{stops?` · ${arabicCount(stops.route.length,STATION_COUNT)}`:""}</h4>
-        <p>قيام <bdi>{row.dep.slice(11,16)}</bdi> يوم <bdi>{isoToDmy(row.dep.slice(0,10))}</bdi><br/>وصول <bdi>{row.arr.slice(11,16)}</bdi> يوم <bdi>{isoToDmy(row.arr.slice(0,10))}</bdi></p>
-        <p className="font-bold">{row.fares.map(([label,fare],i)=><span key={label}>{i>0&&' · '}<bdi>{CLASS_AR[label]||label}: {Number(fare).toLocaleString('en-US')}</bdi> ج.م</span>)}</p>
-        {stops&&<details className="rounded-xl border border-line p-2 dark:border-night-line"><summary className="cursor-pointer font-bold">محطات القطار في القراءة دي</summary><p className="mt-2 break-words" dir="ltr">{stops.route.join(' → ')}</p><p className="mt-2 text-slate-500 dark:text-slate-400">الأسماء زي المصدر. مفيش مواعيد وصول وقيام لكل محطة في القراءة دي. «UPPER EGYPT» اسم مصدر، ومش هنحوّله لموقع تخميني.</p></details>}
-        <EnrSeatCheck train={{no:row.no}} from={fromKey} to={to} cardDate={row.dep.slice(0,10)}/>
-      </article>
-    })}
+    {!rows.length&&aheadAll.length>0&&<p className="rounded-xl bg-amber-50 p-3 leading-6 text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">مفيش رحلات مطابقة للفلاتر دي في القراءة. جرّب فلتر تاني أو محطة تانية، أو راجع الحجز لتاريخ سفرك.</p>}
+    {rows.slice(0,visible).map(r=>renderCard(r))}
     {visible<rows.length&&<button type="button" onClick={()=>setVisible(v=>v+15)} className="min-h-10 w-full rounded-xl bg-brand px-3 py-2 font-bold text-white">عرض رحلات أكتر ({rows.length-visible})</button>}
+    {!aheadAll.length&&<p role="note" className="rounded-xl bg-amber-50 p-3 leading-6 text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">مفيش رحلات لسه جاية في القراءة دي، كل اللي فيها أيامه عدّت. الحجز اللي تحت بيوديك على الموقع نفسه تحجز منه لتاريخ سفرك.</p>}
+    {rowsGone.length>0&&<details className="rounded-xl border border-line p-2 dark:border-night-line"><summary className="cursor-pointer font-bold text-slate-600 dark:text-slate-300">رحلات فاتت في القراءة دي ({rowsGone.length})</summary>
+      <p className="mt-1 leading-5 text-slate-500 dark:text-slate-400">دي مواعيد أيام عدّت، مكتوبة زي ما القراءة سجلتها. مش رحلات تقدر تحجزها، وبنعرضها للمراجعة بس.</p>
+      <div className="mt-2 space-y-2">{rowsGone.map(r=>renderCard(r,'gone'))}</div>
+    </details>}
     <p className="text-center leading-6 text-amber-800 dark:text-amber-200">مفيش جدول حالي هنا. <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">افتح حجز السكة الحديد</a></p>
   </section>
   {sheet&&<div onClick={()=>setSheet(null)} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">

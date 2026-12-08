@@ -66,7 +66,7 @@ test('the sample block takes its dates from the recorded days, not from a datase
   const samples = readFileSync('src/components/EnrDatedSamples.jsx', 'utf8')
   assert.ok(/const dates=Object\.keys\(evidence\.dates\)/.test(samples), 'the days come from the recorded read itself')
   assert.ok(/أسعار قطارات من موقع الحجز \{sampleLabel\(dates\)\}/.test(samples), 'the title dates come from those days')
-  assert.ok(/return `من \$\{days\} \$\{months\}`/.test(samples), 'the label is built from the days themselves, not typed')
+  assert.ok(/return `من \$\{days\} \$\{months\} \$\{years\}`/.test(samples), 'the label is built from the days themselves, not typed, and carries the year so a past month cannot read as this one')
   assert.ok(samples.includes('{dmyAge(evidence.readOn)}'), 'the read date is printed with its age')
   assert.ok(samples.includes('بدون الخدمات الإضافية'), 'the fares still say they exclude extra services')
   const comp = readFileSync('src/components/Transit.jsx', 'utf8')

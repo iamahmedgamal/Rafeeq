@@ -13,6 +13,12 @@ export function dmy(value) {
   return value.replace(ISO_DATE, '$3/$2/$1')
 }
 
+// The calendar day where the phone is, as yyyy-mm-dd. Used for questions like "has this day gone?" that must
+// answer in the reader's own day, not in UTC.
+export function todayIso(now = new Date(), timeZone = defaultZone()) {
+  try { return now.toLocaleDateString('en-CA', timeZone ? { timeZone } : undefined) } catch { return now.toLocaleDateString('en-CA') }
+}
+
 export function isoToDmy(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''))
   return m ? `${m[3]}/${m[2]}/${m[1]}` : ''

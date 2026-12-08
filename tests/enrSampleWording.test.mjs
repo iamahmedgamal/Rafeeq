@@ -6,7 +6,7 @@ const src = fs.readFileSync(new URL('../src/components/EnrDatedSamples.jsx', imp
 
 test('the dated train sample says what it is and where to book now', () => {
   assert.match(src, /أسعار قطارات من موقع الحجز \{sampleLabel\(dates\)\}/, 'the title names the sample and its dates')
-  assert.match(src, /return `من \$\{days\} \$\{months\}`/, 'both days share one month name')
+  assert.match(src, /return `من \$\{days\} \$\{months\} \$\{years\}`/, 'both days share one month name, and the year is printed with it')
   assert.match(src, /مفيش جدول حالي هنا\. <a href=\{BOOKING_URL\}/, 'the booking line is one line carrying its link')
   assert.match(src, /BOOKING_URL='https:\/\/obs\.enr\.gov\.eg\/o-city\/obs\/enr\/railway\/en\/booktickets'/)
   assert.match(src, /href=\{BOOKING_URL\}/, 'the button goes to the official booking page')
