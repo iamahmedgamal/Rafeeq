@@ -896,7 +896,10 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                         </div>
                         <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-400">
                           {p.authorUsername && <span dir="ltr" className="max-w-full break-all font-semibold">@{p.authorUsername}</span>}
-                          {!p.isOfficialRafeeq && <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full font-bold ${badgeCls} ${tr.bg} ${tr.text}`}><RankInsignia rankId={tr.id} size={18} still/>{tr.label} · {formatPoints(p.authorPoints || 0)} نقطة</span>}
+                          {/* A new member has no points, and printing «0 نقطة» beside the medal both tells them
+                              they are a beginner and costs a whole line of header. The medal alone carries the rank
+                              (its tooltip names it); the count appears once there is a count. Ahmed, 9 Dec. */}
+                          {!p.isOfficialRafeeq && <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full font-bold ${badgeCls} ${tr.bg} ${tr.text}`}><RankInsignia rankId={tr.id} size={18} still/>{p.authorPoints > 0 && <span>{formatPoints(p.authorPoints)} نقطة</span>}</span>}
                           {p.pinned && <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-900"><Pin size={9} />مثبت</span>}
                           {p.locked && <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full bg-slate-200 px-1.5 py-0.5 text-xs font-bold text-slate-700"><Lock size={9} />مغلق</span>}
                           <CommunityTime row={p} lang={lang}/>
