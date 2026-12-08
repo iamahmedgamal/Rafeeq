@@ -615,21 +615,28 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           </div>
         })()}
         {lrtSolved&&(
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper p-2.5 dark:bg-night">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-brand px-3 py-1 font-extrabold text-white">{lrtSolved.fare===null?'التعريفة غير معلنة':'التذكرة: '+lrtSolved.fare+' ج.م'}</span>
-              <span className="font-bold">{arabicCount(lrtSolved.count,STATION_COUNT)} · ~{lrtSolved.minutes} دقيقة</span>
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper p-2.5 dark:bg-night">
+              <div className="flex flex-wrap items-center gap-2">
+                {lrtSolved.fare===null
+                  ?<span className="rounded-full bg-slate-200 px-3 py-1 font-extrabold text-slate-600 dark:bg-night dark:text-slate-300">تعريفة {lrtSolved.operatorLabel} مش معلنة على صفحة رسمية</span>
+                  :<span className="rounded-full bg-brand px-3 py-1 font-extrabold text-white">تذكرة {lrtSolved.operatorLabel}: {lrtSolved.fare} ج.م</span>}
+                <span className="font-bold">{arabicCount(lrtSolved.count,STATION_COUNT)} · ~{lrtSolved.minutes} دقيقة</span>
+              </div>
+              {lrtSolved.fare!==null&&<button type="button" onClick={()=>logTripExpense(`${lrtSolved.from} ← ${lrtSolved.to}`,lrtSolved.fare)} className="rounded-lg bg-brand/10 px-2.5 py-1 text-xs font-bold text-brand-ink">+ سجل التكلفة</button>}
             </div>
-            {lrtSolved.fare!==null&&<button type="button" onClick={()=>logTripExpense(`${lrtSolved.from} ← ${lrtSolved.to}`,lrtSolved.fare)} className="rounded-lg bg-brand/10 px-2.5 py-1 text-xs font-bold text-brand-ink">+ سجل التكلفة</button>}
+            {lrtSolved.otherFareUnpublished&&<p data-testid="lrt-interchange-note" className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{lrtSolved.interchangeStations.join('، ')} تبادلية مع المونوريل، وتعريفة المونوريل مش معلنة على صفحة رسمية — السعر فوق تذكرة {lrtSolved.operatorLabel} لوحده، ولو كملت بالمونوريل دي تذكرة تانية.</p>}
           </div>
         )}
       </div>
       {LRT_AND_MONORAIL.map(n=><div key={n.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5 text-xs">
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint">{n.name}</h3>
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="min-w-0 text-base font-extrabold leading-6 text-nile dark:text-white">{n.name}</h3>
           <span className="shrink-0 whitespace-nowrap rounded-full bg-mint-wash px-3 py-1 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{arabicCount(n.stations.length,STATION_COUNT)}</span>
         </div>
-        <p className="text-brand font-bold">{n.fares}</p>
+        {n.fares&&<p className="text-brand font-bold">{n.fares}</p>}
+        {n.faresUnannounced&&<p data-testid="lrt-fare-unannounced" className="font-bold text-ink/80 dark:text-white/80">التعريفة مش معلنة على صفحة رسمية.</p>}
+        {n.faresPageUrl&&<p data-testid="lrt-fare-page" className="text-xs leading-5 text-slate-500 dark:text-slate-400">آخر صفحة رسمية اتقرأت: <a href={n.faresPageUrl} target="_blank" rel="noreferrer" className="underline">صفحة المونوريل على بوابة محافظة القاهرة</a>، <bdi dir="ltr">{dmy(n.faresPageReadAt)}</bdi> — بتنشر المحطات ومش بتنشر التعريفة.</p>}
         {n.faresSourceUrl&&<p data-testid="lrt-fare-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">التعريفة من <a href={n.faresSourceUrl} target="_blank" rel="noreferrer" className="underline">صفحة محافظة القاهرة</a>{n.faresCheckedAt?<>، اتقرأت <bdi dir="ltr">{dmy(n.faresCheckedAt)}</bdi></>:null}.</p>}
         {n.hours&&<p className="text-ink/80 dark:text-white/80">{n.hours}</p>}
         <div className="flex flex-wrap gap-1.5">{n.stations.map((s,i)=>{const hasXY=hasCatalogCoordinates(s);const Tag=hasXY?'a':'span';return <Tag key={i} {...(hasXY?{href:`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`,target:'_blank',rel:'noreferrer'}:{})} title={s.hub||s.name} className="inline-flex items-center gap-1 rounded-xl bg-paper border border-slate-200 px-2.5 py-1.5 font-semibold dark:bg-night dark:border-night-line"><MapPin size={12} className="text-brand"/><span>{s.name}</span>{s.hub&&<span className="rounded bg-amber-100 px-1 text-xs font-bold text-amber-800">تبادلية</span>}</Tag>})}</div>

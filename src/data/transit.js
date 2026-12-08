@@ -164,9 +164,10 @@ export const LRT_AND_MONORAIL=[
   },
   {
     id:'monorail_east',name:'مونوريل شرق النيل (الاستاد - مدينة نصر - التجمع - العاصمة الإدارية)',
-    fares:'منطقة (حتى 5 محطات): 20 ج · منطقتان (حتى 10): 40 ج · ثلاث (حتى 15): 55 ج · الخط كامل (22 محطة): 80 ج · نصف تذكرة (فوق 60 سنة وذوو الاحتياجات الخاصة): 10 / 20 / 30 / 40 ج',
+    fares:null,faresUnannounced:true,
+    faresPageUrl:'https://cairo.gov.eg/ar/governorate-services/transportation-services/monorail/',faresPageReadAt:'2026-12-09',
     hours:'أول قطار 6:00 صباحًا من محطة استاد القاهرة ومن محطة مدينة العدالة، وآخر قطار 19:50 مساءً من المحطتين (جدول التوقيت الشتوي للهيئة القومية للأنفاق، ساري من 29/10/2026).',
-    note:'16 محطة (المشير طنطاوي إلى مدينة العدالة) فُتحت 06/05/2026، والست محطات الباقية (استاد القاهرة إلى جيهان السادات) فُتحت 27/06/2026. اشتراكات: أسبوعي 140 / 280 / 385 / 560 ج · شهري 600 / 1200 / 1650 / 2400 ج · ربع سنوي 1800 / 3600 / 4950 / 7200 ج (حسب عدد المناطق).',
+    note:'16 محطة (المشير طنطاوي إلى مدينة العدالة) فُتحت 06/05/2026، والست محطات الباقية (استاد القاهرة إلى جيهان السادات) فُتحت 27/06/2026. الاشتراكات: مفيش تعريفة اشتراكات معلنة على صفحة رسمية (اتراجع 09/12/2026)، فمفيش أرقام هنا.',
     stations:[
       {name:'استاد القاهرة',lat:30.0716,lng:31.3176,hub:'تبادلية مع الخط الثالث للمترو'},
       {name:'هشام بركات',lat:30.0635,lng:31.3218},
@@ -194,7 +195,8 @@ export const LRT_AND_MONORAIL=[
   },
   {
     id:'monorail_west',name:'مونوريل غرب النيل (وادي النيل - بشتيل - الشيخ زايد - 6 أكتوبر)',
-    fares:'مفيش تعريفة معلنة لسه — رئيس الهيئة القومية للأنفاق قال إن لجان متخصصة هتحددها (الوطن 26/11/2026). المتوقع إنها تقرب من مونوريل شرق النيل (20 ج حتى 5 محطات، 40 ج حتى 10) لكن ده توقع مش تعريفة معتمدة.',
+    fares:null,faresUnannounced:true,
+    faresPageUrl:'https://cairo.gov.eg/ar/governorate-services/transportation-services/monorail/',faresPageReadAt:'2026-12-09',
     unconfirmed:true,planned:true,
     note:'الخط لسه ما اتفتحش: 43.8 كم و13 محطة من أكتوبر الجديدة لوادي النيل، والأسماء هنا رسمية من الهيئة القومية للأنفاق (الوطن 26/11/2026؛ إيجي إن 25/10/2026). أول 8 محطات من ناحية أكتوبر الجديدة هي اللي داخلة التشغيل التجريبي، والموعد النهائي للتشغيل الربع الثاني 2027. المحطات اللي من غير إحداثيات متعرضش على الخريطة لحد ما تتأكد.',
     stations:[
@@ -359,10 +361,9 @@ export const PRM_ACCESSIBILITY={
 }
 
 // شرائح القطار الكهربائي الخفيف (10 / 15 / 20) من صفحة تذاكر المشغّل نفسها https://www.mobilitycairo.com/en/tickets/choose-your-ticket (اتراجعت 2026-12-06): حتى 3 محطات 10 ج، حتى 7 محطات 15 ج، أكثر من 7 محطات 20 ج، وهي مطابقة لسلّم الكود تحت بالحرف.
-// مونوريل شرق النيل (20 / 40 / 55 / 80) لسه من جدول تعريفة الشبكة، ومش من الصفحة دي لأن المونوريل مشغّل تاني. مونوريل غرب النيل من غير تعريفة معلنة (null).
+// مونوريل شرق النيل وغرب النيل: مفيش صفحة رسمية بتنشر تعريفة المونوريل. صفحة المونوريل على بوابة محافظة القاهرة (https://cairo.gov.eg/ar/governorate-services/transportation-services/monorail/) اتراجعت 2026-12-09 وبتنشر المحطات بس من غير أي سعر، وموقع وزارة النقل mot.gov.eg مالوش صفحة تعريفة للمونوريل. فالسعرين بقوا null ومفيش رقم على الشاشة لحد ما صفحة رسمية تنشر التعريفة.
 export function lrtOrMonorailFare(networkId,count){
   if(networkId==='lrt')return count<=3?10:count<=7?15:20
-  if(networkId==='monorail_east')return count<=5?20:count<=10?40:count<=15?55:80
   return null
 }
 
@@ -394,7 +395,15 @@ export function solveLrtOrMonorailRoute(networkId,from,to){
   const count=steps.length
   const fare=lrtOrMonorailFare(networkId,count)
   const perStop=networkId==='lrt'?5:3
-  return {networkName:net.name,from,to,count,fare,fareConfirmed:fare!==null,minutes:Math.max(5,(count-1)*perStop),steps}
+  // A station name that also exists in another network is an interchange, not a shared ticket. The trip
+  // stays on this network and its fare buys this operator's ride only; carrying on with the other operator
+  // is a second ticket, and that operator's fare can be unpublished. Naming the operator on the price and
+  // saying so at the interchange is what stops one number reading as the price of a whole journey.
+  const others=LRT_AND_MONORAIL.filter(n=>n.id!==networkId)
+  const interchangeStations=path.filter(name=>others.some(o=>o.stations.some(s=>s.name===name)))
+  const otherFareUnpublished=others.some(o=>o.fares==null&&o.stations.some(s=>interchangeStations.includes(s.name)))
+  const operatorLabel=networkId==='lrt'?'القطار الكهربائي':'المونوريل'
+  return {networkName:net.name,operatorLabel,from,to,count,fare,fareConfirmed:fare!==null,minutes:Math.max(5,(count-1)*perStop),steps,interchangeStations,otherFareUnpublished}
 }
 
 export const TRAIN_STATIONS=[
