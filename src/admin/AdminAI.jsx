@@ -20,6 +20,9 @@ const REASON_LABELS = { daily_limit: 'وصل للحد اليومي', no_key: 'م
 export function summarizeConversation(c) {
   return { ...c, ...storedConversationMetrics(c) }
 }
+// One page of conversations for every read path: the server call, the direct fallback, a single user's history
+// and a search. The list grows with the person's own «شوف المزيد», never by loading a hundred rows up front.
+export const CONV_PAGE = 20
 export function matchesConversation(c, q) {
   const n = String(q || '').toLowerCase()
   if (!n) return true
@@ -112,22 +115,22 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
   // Direct Firestore read (rules allow staff with the AI permission). Used when /api/ai is unreachable.
   const loadDirect = async ({ more, uid, search }) => {
     const base = collection(db, 'aiConversations')
-    const qy = uid ? query(base, where('uid', '==', uid), limit(200))
-      : more && next ? query(base, orderBy('updatedAt', 'desc'), startAfter(next), limit(search ? 500 : 150))
-      : query(base, orderBy('updatedAt', 'desc'), limit(search ? 500 : 150))
+    const qy = uid ? query(base, where('uid', '==', uid), limit(CONV_PAGE))
+      : more && next ? query(base, orderBy('updatedAt', 'desc'), startAfter(next), limit(CONV_PAGE))
+      : query(base, orderBy('updatedAt', 'desc'), limit(CONV_PAGE))
     const rows = (await getDocsFromServer(qy)).docs.map(x => summarizeConversation({ ...x.data(), docId: x.id }))
       .filter(c => matchesConversation(c, search))
       .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))
-    return { rows, nextBefore: !uid && !search && rows.length >= 150 ? rows[rows.length - 1].updatedAt : '' }
+    return { rows, nextBefore: !uid && !search && rows.length >= CONV_PAGE ? rows[rows.length - 1].updatedAt : '' }
   }
   const loadConvs = async ({ more = false, uid = forUid, search = activeQ, retry = false, scope=convScopeRef.current } = {}) => {
     if(convReadLock.current)return
     convRetry.current={more,uid,search,retry,scope}
-    if(scope==='all'){convReadLock.current=true;setBusy(true);setConvErr('');const revision=++convReadRevision.current;try{const snapshot=await getDocsFromServer(query(collection(db,'aiConversations'),...(uid?[where('uid','==',uid)]:[]),orderBy(documentId()),...(more&&allCursor?[startAfter(allCursor)]:[]),limit(151))),page=snapshot.docs.slice(0,150);if(revision!==convReadRevision.current)return;setConvs(previous=>[...new Map([...(more?previous||[]:[]),...page.map(row=>summarizeConversation({...row.data(),docId:row.id}))].map(row=>[row.docId,row])).values()]);setAllCursor(page.at(-1)||null);setAllMore(snapshot.size>150);setNext('');setDirect(true);setForUid(uid);setOpened(null);convScopeRef.current=scope;setConvScope(scope)}catch(error){setConvErr('دفعة المحادثات ما اتأكدتش. النطاق والنتائج والمؤشر السابق محفوظين. '+(error?.code||''))}finally{convReadLock.current=false;setBusy(false)}return}
+    if(scope==='all'){convReadLock.current=true;setBusy(true);setConvErr('');const revision=++convReadRevision.current;try{const snapshot=await getDocsFromServer(query(collection(db,'aiConversations'),...(uid?[where('uid','==',uid)]:[]),orderBy(documentId()),...(more&&allCursor?[startAfter(allCursor)]:[]),limit(CONV_PAGE+1))),page=snapshot.docs.slice(0,CONV_PAGE);if(revision!==convReadRevision.current)return;setConvs(previous=>[...new Map([...(more?previous||[]:[]),...page.map(row=>summarizeConversation({...row.data(),docId:row.id}))].map(row=>[row.docId,row])).values()]);setAllCursor(page.at(-1)||null);setAllMore(snapshot.size>CONV_PAGE);setNext('');setDirect(true);setForUid(uid);setOpened(null);convScopeRef.current=scope;setConvScope(scope)}catch(error){setConvErr('دفعة المحادثات ما اتأكدتش. النطاق والنتائج والمؤشر السابق محفوظين. '+(error?.code||''))}finally{convReadLock.current=false;setBusy(false)}return}
     convReadLock.current=true;const revision=++convReadRevision.current;setBusy(true); setConvErr('')
     try{
     let rows, nextBefore
-    const r = direct && !retry && convScopeRef.current==='recent' ? { ok: false } : await adminApi('/api/ai', { action: 'admin_list_conversations', limit: 150, uid, q: search, before: more ? next : '' }, 30000)
+    const r = direct && !retry && convScopeRef.current==='recent' ? { ok: false } : await adminApi('/api/ai', { action: 'admin_list_conversations', limit: CONV_PAGE, uid, q: search, before: more ? next : '' }, 30000)
     if (r.ok && Array.isArray(r.conversations)) { rows = r.conversations; nextBefore = r.nextBefore || ''; setDirect(false) }
     else {
       try { ({ rows, nextBefore } = await loadDirect({ more, uid, search })); setDirect(true) }
@@ -211,7 +214,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
           <Stat label="رسائل مستخدم محفوظة" value={convCount('questions')} icon={Bot} foot={conversationCounts?.unknownQuestions ? `مجموع المتاح؛ ${conversationCounts.unknownQuestions} محادثة من غير عدّاد مؤكد` : 'من نافذة الرسائل المحفوظة، من غير تقدير'} />
           <Stat label="محادثات باحتياطي مسجّل" value={convCount('fallbackConversations')} tone="warn" foot={conversationCounts?.unknownFallbacks ? `${conversationCounts.unknownFallbacks} محادثة من غير عدّاد مؤكد` : 'السبب مش مؤكد من العدّاد وحده'} />
         </div>
-        <p className="mt-3 rounded-xl border border-line p-3 text-xs leading-6" role="status" title={`${convScope==='all'?'نطاق كل السجلات بالهوية، يشمل اللي بدون تاريخ تحديث. 150 في الدفعة. البحث في المحمّل فقط، مش بحث شامل. تصفية المعرّف ليها دفعات مستقلة.':'القائمة العادية بترجع حتى 150 محادثة في الصفحة. البحث بيفحص حتى 500 محادثة حديثة، أو 200 للمعرّف.'} كل محادثة بتحتفظ بآخر 60 رسالة فقط، مش كل تاريخها.`}>{convs === null ? 'المصدر غير مؤكد؛ الأرقام مش صفر.' : convScope==='all'?'المصدر: قراءة مؤكدة مباشرة من قاعدة البيانات.':direct ? 'المصدر: قراءة مؤكدة من قاعدة البيانات بعد تعذر الخادم.' : 'المصدر: استجابة الخادم.'} {conversationCounts?.unknownIdentity > 0 ? `${conversationCounts.unknownIdentity} محادثة نوع الحساب فيها غير معروف، ومش محسوبة كمسجلين أو زوار.` : ''}</p>
+        <p className="mt-3 rounded-xl border border-line p-3 text-xs leading-6" role="status" title={`${convScope==='all'?'نطاق كل السجلات بالهوية، يشمل اللي بدون تاريخ تحديث. 20 في الدفعة. البحث في المحمّل فقط لما الخادم مش متاح. تصفية المعرّف ليها دفعات مستقلة.':'القائمة بترجع 20 محادثة في الصفحة. البحث الشامل على الخادم؛ في القراءة المباشرة بيفحص 20 محادثة كل دفعة.'} كل محادثة بتحتفظ بآخر 60 رسالة فقط، مش كل تاريخها.`}>{convs === null ? 'المصدر غير مؤكد؛ الأرقام مش صفر.' : convScope==='all'?'المصدر: قراءة مؤكدة مباشرة من قاعدة البيانات.':direct ? 'المصدر: قراءة مؤكدة من قاعدة البيانات بعد تعذر الخادم.' : 'المصدر: استجابة الخادم.'} {conversationCounts?.unknownIdentity > 0 ? `${conversationCounts.unknownIdentity} محادثة نوع الحساب فيها غير معروف، ومش محسوبة كمسجلين أو زوار.` : ''}</p>
         {convErr && <p className="mt-2 rounded-xl border border-amber-300 p-3 text-xs" role="alert">تعذر تأكيد آخر قراءة: {convErr}. أي أرقام باقية هي من العينة المحمّلة قبل المحاولة.<button type="button" disabled={busy} onClick={()=>convRetry.current&&loadConvs(convRetry.current)} className="ms-2 underline">إعادة محاولة المحادثات</button></p>}
         <Card className="mt-4 overflow-hidden" pad={false}>
           <div className="flex flex-wrap items-center gap-2 border-b border-line p-3 dark:border-night-line">
@@ -245,7 +248,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
                         </span>
                       </button>
                     </li>) })}
-                  {convScope==='all'&&allMore&&<li className="p-3"><Button className="w-full" disabled={busy} onClick={()=>loadConvs({more:true})}>تحميل 150 محادثة إضافية</Button></li>}
+                  {convScope==='all'&&allMore&&<li className="p-3"><Button className="w-full" disabled={busy} onClick={()=>loadConvs({more:true})}>شوف المزيد</Button></li>}
                   {convScope==='recent'&&next && !activeQ && !forUid && <li className="p-3"><Button className="w-full" disabled={busy} onClick={() => loadConvs({ more: true })}>{busy ? 'جاري التحميل…' : 'تحميل محادثات أقدم'}</Button></li>}
                 </ul>}
             </div>
@@ -253,7 +256,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
               <Thread conv={opened} who={whoOf(opened)} onClose={() => setOpened(null)} onUser={() => openUser360(opened?.uid)} onAllForUser={() => filterUser(opened?.uid)} />
             </div>
           </div>
-          {convScope==='all'&&allMore&&!shown.length&&<Button disabled={busy} onClick={()=>loadConvs({more:true})}>تحميل 150 محادثة إضافية</Button>}
+          {convScope==='all'&&allMore&&!shown.length&&<Button disabled={busy} onClick={()=>loadConvs({more:true})}>شوف المزيد</Button>}
         </Card>
         <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-400"><ShieldCheck size={12} />فتح أي محادثة بيتسجل في سجل التدقيق باسمك. المستخدمين متبلّغين في سياسة الخصوصية وجوه المساعد إن المحادثات بتتحفظ.</p>
       </>}
