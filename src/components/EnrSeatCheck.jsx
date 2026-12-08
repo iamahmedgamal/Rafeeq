@@ -78,10 +78,10 @@ export default function EnrSeatCheck({ train, from, to, cardDate, lang = 'ar' })
         <div data-testid="enr-seat-ok" className="space-y-1">
           {result.classes.map(row => (
             <p key={row.name} className="leading-5">
-              <bdi dir="ltr">{row.name}</bdi>: {row.price === null ? trEn('السعر على الموقع', lang) : <><bdi dir="ltr">{row.price.toLocaleString('en-US')}</bdi> {trEn('ج', lang)}</>} · {row.seats === 0 ? <b className="text-red-700 dark:text-red-300">{trEn('التذاكر نفدت', lang)}</b> : <><bdi dir="ltr">{row.seats}</bdi> {trEn('مقعد', lang)}</>}
+              <bdi dir="ltr">{row.name}</bdi>: {row.price === null ? trEn('السعر على الموقع', lang) : <><bdi dir="ltr">{row.price.toLocaleString('en-US')}</bdi> {trEn('ج', lang)}</>} · {!Number.isSafeInteger(row.seats) || row.seats < 0 ? trEn('عدد المقاعد مش معروف', lang) : row.seats === 0 ? <b className="text-red-700 dark:text-red-300">{trEn('التذاكر نفدت', lang)}</b> : <><bdi dir="ltr">{row.seats}</bdi> {trEn('مقعد على الجزء اللي انت مسافر فيه', lang)}</>}
             </p>
           ))}
-          <p data-testid="enr-seat-attribution" className="leading-5 text-slate-600 dark:text-slate-300">{trEn('عدد المقاعد من موقع السكة الحديد الرسمي، آخر قراءة الساعة', lang)} <bdi dir="ltr">{clockCairo(result.readAt)}</bdi>. {trEn('المقاعد ممكن تتغيّر بعد القراءة، فاتأكد على الموقع وقت الحجز.', lang)}</p>
+          <p data-testid="enr-seat-attribution" className="leading-5 text-slate-600 dark:text-slate-300">{trEn('الأرقام دي على الجزء اللي انت مسافر فيه من', lang)} {fromName} {trEn('لـ', lang)} {toName}، {trEn('في يوم', lang)} <bdi dir="ltr">{isoToDmy(date)}</bdi>. {trEn('عدد المقاعد من موقع السكة الحديد الرسمي، آخر قراءة الساعة', lang)} <bdi dir="ltr">{clockCairo(result.readAt)}</bdi>. {trEn('المقاعد ممكن تتغيّر بعد القراءة، فاتأكد على الموقع وقت الحجز.', lang)}</p>
         </div>
       )}
 
