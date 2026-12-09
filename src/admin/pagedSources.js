@@ -22,9 +22,11 @@ export const PAGE_SEARCH_NOTE = 'البحث في المحمّل بس'
 // named. A total the server has not answered yet prints as unknown, never as zero.
 export function pageFootText({ loaded, total, hasMore, done } = {}) {
   const have = Number.isFinite(loaded) ? loaded : 0
-  const all = Number.isFinite(total) ? String(total) : 'مش معروف'
   const tail = hasMore && !done ? ' · فيه المزيد' : done ? ' · خلص' : ''
-  return `محمّل ${have} من أصل ${all}${tail}`
+  // «من أصل مش معروف» is a sentence where a number should be, and reads as a number that is nothing. When the
+  // counter has not answered, the loaded count stands alone and the missing total is named as missing.
+  if (!Number.isFinite(total)) return `محمّل ${have} · الإجمالي مش متاح دلوقتي${tail}`
+  return `محمّل ${have} من أصل ${total}${tail}`
 }
 
 // A count aggregation that comes back smaller than the rows already on screen is a contradiction, not a rounding.

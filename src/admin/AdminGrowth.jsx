@@ -1,5 +1,5 @@
 import {REFERRAL_PAGE,referralPage,mergeReferrals} from './referralPages'
-import {isFresh,lastReadText,pageFootText} from './pagedSources'
+import {PAGE_SIZE,isFresh,lastReadText,pageFootText} from './pagedSources'
 import { apiUrl } from '../utils/apiBase'
 import { dmyTime } from '../utils/dateFormat.js'
 import {releaseSnapshot,releaseDraft,commitReleaseSettings} from './releaseEditor'
@@ -86,7 +86,7 @@ export function AdminReferrals({ d, openUser360, pageInfo, onLoadMore, paging })
   return (
     <div>
       <ConfirmModal open={!!awardReview} title="مراجعة نقاط الدعوة الجديدة" confirmText="تأكيد حفظ نقاط الدعوة" confirmDisabled={awardSaving||!!awardError} cancelDisabled={awardSaving} error={awardError} onCancel={()=>{if(!awardSaving){setAwardReview(null);setAwardError('')}}} onConfirm={saveRefSettings} message={<span className="block space-y-2"><span className="block">الداعي الحالي: {awardReview?.baseline.referralInviter||'غير مسجل'}، المقترح: {awardReview?.form.referralInviter}</span><span className="block">المدعو الحالي: {awardReview?.baseline.referralInvitee||'غير مسجل'}، المقترح: {awardReview?.form.referralInvitee}</span><span className="block">القيم للتسجيلات الجديدة فقط. مفيش إعادة حساب أو سحب لمكافآت قديمة. الإعدادات وسجل المراجعة يتحفظوا مع بعض أو مفيش تغيير. الإلغاء يحتفظ بالمسودة.</span></span>}/>
-      <PageHeader title="الدعوات" subtitle="الدعوات المحمّلة وملفات المجتمع المحمّلة. اقرأ دفعات أقدم لاستكمال السجل؛ الأرقام تخص المحمّل فقط." actions={<Button disabled={ledgerState==='loading'} onClick={()=>loadLedger(false)}>تحديث سجل الدعوات</Button>} />
+      <PageHeader title="الدعوات" subtitle="الدعوات المحمّلة وملفات المجتمع المحمّلة. الأرقام تخص المحمّل فقط." actions={<Button disabled={ledgerState==='loading'} onClick={()=>loadLedger(false)}>تحديث سجل الدعوات</Button>} />
       <label className="mb-3 block text-xs">نطاق سجل الدعوات<select aria-label="نطاق سجل الدعوات" className={inputCls} value={ledgerScope} disabled={ledgerState==='loading'} onChange={e=>{if(ledgerLock.current)return;const scope=e.target.value;setLedgerScope(scope);loadLedger(false,scope)}}><option value="dated">سجلات مؤرخة، الأحدث أولاً</option><option value="all">كل السجلات، بترتيب الهوية</option></select></label>
       {ledger!==null&&<p className="mb-2 text-xs" title={`${fmtNum(REFERRAL_PAGE)} في الدفعة. ${ledgerScope==='dated'?'ترتيب بتاريخ التسجيل والهوية، والسجلات بدون تاريخ مش ضمن القراءة.':'ترتيب الهوية مش زمني، ويشمل السجلات بدون تاريخ.'} الدفعات مش لقطة ثابتة.`}>محمّل {fmtNum(ledger.length)} سجل دعوة</p>}
       {ledgerMore&&<Button disabled={ledgerState==='loading'} onClick={()=>loadLedger(true)}>{ledgerScope==='dated'?'تحميل 100 دعوة أقدم':'تحميل 100 دعوة تالية'}</Button>}
@@ -126,7 +126,7 @@ export function AdminReferrals({ d, openUser360, pageInfo, onLoadMore, paging })
         <DataTable
           rows={filteredCodeHolders}
           empty={<Empty title={!d.profilesLoaded?"ملفات أصحاب الأكواد غير متاحة، مش نتيجة فاضية":ledger===null?"سجل الدعوات غير متاح، عدادات الملفات منفصلة":"مفيش أكواد مطابقة في العينة المحمّلة"} body="النتيجة تخص المصادر والعينة الموضحة، مش كل الأعضاء أو تاريخ الدعوات." />}
-          initialSort={{ key: 'count', dir: 'desc' }}
+          initialSort={{ key: 'count', dir: 'desc' }} pageSize={PAGE_SIZE}
           columns={[
             { key: 'name', label: 'العضو (صاحب الكود)', render: r => <button className="font-semibold text-brand hover:underline" onClick={e => { e.stopPropagation(); openUser360(r.uid) }}>{r.name} <span className="text-xs text-slate-400" dir="ltr">{r.username !== '—' ? `(${r.username})` : ''}</span></button> },
             { key: 'code', label: 'كود الدعوة', render: r => r.code === '—' ? <span className="text-xs text-slate-500">مفيش كود</span> : <span className="rounded-lg bg-paper px-2.5 py-1 font-mono text-xs font-bold text-nile dark:bg-night dark:text-mint" dir="ltr">{r.code}</span> },

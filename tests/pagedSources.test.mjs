@@ -13,7 +13,8 @@ test('a page is 50 rows', () => {
 test('the foot names what is loaded and what the server counted', () => {
   assert.equal(pageFootText({ loaded: 50, total: 426, hasMore: true }), 'محمّل 50 من أصل 426 · فيه المزيد')
   assert.equal(pageFootText({ loaded: 426, total: 426, hasMore: false, done: true }), 'محمّل 426 من أصل 426 · خلص')
-  assert.equal(pageFootText({ loaded: 12, total: null, hasMore: false }), 'محمّل 12 من أصل مش معروف')
+  assert.equal(pageFootText({ loaded: 12, total: null, hasMore: false }), 'محمّل 12 · الإجمالي مش متاح دلوقتي')
+  assert.equal(pageFootText({ loaded: 50, total: null, hasMore: true }), 'محمّل 50 · الإجمالي مش متاح دلوقتي · فيه المزيد')
 })
 
 // A count aggregation smaller than the rows already on screen is a contradiction to say out loud, not a number to

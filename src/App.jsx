@@ -19,7 +19,7 @@ import {serviceVisible} from './utils/playContent.js'
 import {mergeServiceCatalog,remoteServiceFields} from './utils/serviceCatalog'
 import {dynamicDuration} from './utils/feeDuration'
 import {normalizeOptions,channelBadge,docText,docIf,docCondition,docCitation,docCitationUrl,docSources,sourceLabelWithDomain,channelLinkLabel,overlayVariants,overlayServices} from './utils/serviceTemplate'
-import {submissionChannel,serviceChannel,UNSETTLED_LINE} from './utils/submissionChannel'
+import {submissionChannel,serviceChannel,UNSETTLED_LINE,feeCaveat,feeAskLine,papersFootnote} from './utils/submissionChannel'
 import {catalogEvidence} from './utils/catalogEvidence'
 import {feeStateOf,feeSourceHref,feeRowsForReader} from './utils/feeState'
 import { profileAssets, visibleProfileAsset } from './utils/profileAssets'
@@ -290,6 +290,9 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     const vs=varsOf(cur),v=curVarOf(cur)
     const ds=docsRaw(cur,v),fs=feesOf(cur,v),st=stepsOf(cur,v),pf=fs[feePick[cur.id]||0]||fs[0]
     const tplHas=normalizeOptions(cur,v,fs).some(o=>o.fee||o.duration)
+    // One channel answer for the badge, the fee lines and the papers footnote, so the screen cannot say
+    // «حضوري» in one place and «أونلاين» in another.
+    const chAll=serviceChannel(cur,v,vs)
     const doneDocs=ds.filter((d,i)=>!docIf(d)&&docHave[dk(cur,v,i)]).length
     const durChecked=!cur.checkedAt||(cur.checkedFields||[]).some(f=>/delivery-time|duration/.test(f))
     const estDuration=(v&&v.duration)||(durChecked?cur.duration:null)||(cur.checkedAt&&cur.duration?'مش متحققة':null)||'اسأل المكتب'
@@ -302,7 +305,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
         <div className="w-full text-center">
           <h2 className="text-lg font-extrabold text-nile dark:text-white">{lang==='en'?'Prepare your papers':'جهّز ورقك'}</h2>
           <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?pickLang(cur,'name',lang):cur.name}</p>
-          {(()=>{const ch=serviceChannel(cur,v,vs);if(!ch.online&&!ch.office&&!ds.length&&!st.length)return null;const href=(v&&v.link)||cur.link||'';return <div data-testid="service-channel" className="mt-1 flex flex-wrap items-center justify-center gap-1.5">
+          {(()=>{const ch=chAll;if(!ch.online&&!ch.office&&!ds.length&&!st.length)return null;const href=(v&&v.link)||cur.link||'';return <div data-testid="service-channel" className="mt-1 flex flex-wrap items-center justify-center gap-1.5">
             <span data-testid="service-channel-badge" className={'rounded-full px-2 py-0.5 text-xs font-bold '+(ch.online?'bg-emerald/15 text-brand-ink dark:text-mint':'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white')}>{ch.online?'أونلاين':'حضوري'}</span>
             {ch.online&&/^https:\/\//.test(href)&&<a data-testid="service-channel-link" href={href} target="_blank" rel="noreferrer" className="rounded-lg bg-brand px-2.5 py-1 text-xs font-bold text-white">{lang==='en'?'Open the service page':channelLinkLabel(href)}</a>}
           </div>})()}
@@ -357,13 +360,13 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
 
 
 
-                  <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">الرسوم النهائية بتختلف حسب حالتك، فاسأل المكتب قبل ما تدفع.{where&&(' · المكان: '+where)}</p>
+                  <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">{feeCaveat(chAll.online)}{where&&(' · المكان: '+where)}</p>
                 </div>
                 // A request type a service publishes without a price is still a real choice: id-card's عادي، مستعجل،
                 // خاصة (24 ساعة)، VIP، فوري are exactly what a person is choosing between, and «اسأل المكتب» alone
                 // says none of it. A label that is itself a fee statement (رسم البطاقة، الرسوم مش منشورة…) adds nothing
                 // to the caveat and stays out, so those cases keep today's line.
-                const askLine=[channelBadge(chan)&&(channelBadge(chan)+(chanNote?': '+chanNote:'')),'الرسوم والمدة: اسأل المكتب',where&&('المكان: '+where)].filter(Boolean).join(' · ')
+                const askLine=[channelBadge(chan)&&(channelBadge(chan)+(chanNote?': '+chanNote:'')),feeAskLine(chAll.online),where&&('المكان: '+where)].filter(Boolean).join(' · ')
                 const labels=opts.filter(o=>o.label)
                 if(labels.length>1)return <div data-testid="service-options-labels" className="flex flex-wrap gap-1.5">{labels.map(o=>{const on=(feePick[cur.id]||0)===o.idx;return <button key={o.idx} type="button" aria-pressed={on} onClick={()=>setFeePick(p=>({...p,[cur.id]:o.idx}))} className={'flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 text-start text-xs '+(on?'border-brand bg-brand/10 text-nile shadow-sm dark:text-white':'border-slate-200 bg-white text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300')}><span className="font-extrabold">{o.label}</span>{o.fee&&<span className="font-bold text-brand rf-num dark:text-mint">{o.fee}</span>}</button>})}</div>
 
@@ -442,10 +445,10 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
             const short=(cur.id==='driving'||cur.id==='driving-renew')?'الرسوم والتفاصيل تختلف من مرور لمرور، اتأكد من وحدتك.':passportFee?(/فاقد|ضائع|تالف|مسروق/.test(vname)?'ابلّغ عن الفقد في قسم الشرطة وجهّز صور البطاقة، واسأل الجوازات عن الرسم.':`الرسوم المنشورة: ${passportSummary}. راجع الجوازات قبل الدفع.`):''
             const g=getServiceGovernance(cur.id)
             return <>
-              <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">{String((v&&v.warning)||cur.warning||'').slice(0,80)||'الأوراق والرسوم للحالات الشائعة، واتأكد من المكتب. رفيق مش جهة حكومية.'}</p>
+              <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">{String((v&&v.warning)||cur.warning||'').slice(0,80)||papersFootnote(chAll.online)}</p>
               <details data-testid="service-source-row" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">المصادر</summary>
                 <div className="mt-2 space-y-2 leading-5 text-slate-600 dark:text-slate-300">
-                  {(()=>{const ch=serviceChannel(cur,v,vs);return !ch.online&&ch.unsettled?<p data-testid="service-channel-unsettled" className="font-bold text-nile dark:text-white">{UNSETTLED_LINE}</p>:null})()}
+                  {(()=>{const ch=chAll;return !ch.online&&ch.unsettled?<p data-testid="service-channel-unsettled" className="font-bold text-nile dark:text-white">{UNSETTLED_LINE}</p>:null})()}
                   {(()=>{const rows=[]
                     // One place for sources: every page this screen stands on, once, with the day it was read. The
                     // same page reached from a record line and from a paper line is one row, and a page read twice

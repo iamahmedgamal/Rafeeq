@@ -62,3 +62,13 @@ export function serviceChannel(service, variant, variants = []) {
   const route = variants.map(x => submissionChannel(service, x)).find(c => c.online)
   return route ? { ...own, online: true, unsettled: false } : own
 }
+
+// A service that runs online has no office to ask, and a service that runs in person has no portal to check.
+// The fee lines used to tell everyone to ask the office, which the online-only papers screens contradicted.
+export const feeCaveat = online => online
+  ? 'الرسوم النهائية بتختلف حسب حالتك، فاتأكد من الرقم على صفحة الخدمة قبل ما تدفع.'
+  : 'الرسوم النهائية بتختلف حسب حالتك، فاسأل المكتب قبل ما تدفع.'
+export const feeAskLine = online => (online ? 'الرسوم والمدة: بتظهر على صفحة الخدمة' : 'الرسوم والمدة: اسأل المكتب')
+export const papersFootnote = online => (online
+  ? 'الأوراق والرسوم للحالات الشائعة، واتأكد من صفحة الخدمة. رفيق مش جهة حكومية.'
+  : 'الأوراق والرسوم للحالات الشائعة، واتأكد من المكتب. رفيق مش جهة حكومية.')

@@ -1,6 +1,6 @@
 import {sourceHasData, sourceMessage} from './sourceStatus'
 import { loadedShareFoot, totalFoot } from './userStatsFoot.js'
-import {dmyTime} from '../utils/dateFormat.js'
+import {arDate, arTime, dmyTime} from '../utils/dateFormat.js'
 import {computeSubscriptionStatus} from '../utils/proLogic.js'
 import UserDirectory from './UserDirectory.jsx'
 import { USER_EXPORT_HEADERS, publicUserRow } from './reportExport'
@@ -13,7 +13,7 @@ import { useAdminSummary } from './useAdminSummary.js'
 import { isStale } from './summaryModel.js'
 import { PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, providerOf, toDate, userActivitySegment } from './analytics'
 import { accountLabel, shownOr } from './userRowLabel'
-import { PAGE_SEARCH_NOTE, countContradiction, isFresh, lastReadText, pageFootText } from './pagedSources'
+import { PAGE_SEARCH_NOTE, PAGE_SIZE, countContradiction, isFresh, lastReadText, pageFootText } from './pagedSources'
 
 const rel = v => {
   const d = toDate(v); if (!d) return '—'
@@ -27,6 +27,14 @@ const rel = v => {
   if (h < 24) return h === 1 ? 'من ساعة' : h === 2 ? 'من ساعتين' : `من ${h} ${h <= 10 ? 'ساعات' : 'ساعة'}`
   const dd = Math.round(h / 24)
   return dd < 60 ? (dd === 1 ? 'من يوم' : dd === 2 ? 'من يومين' : `من ${dd} ${dd <= 10 ? 'أيام' : 'يوم'}`) : dmyTime(d, { time: false })
+}
+
+// «9 ديسمبر 2026، 8:02 ص». A numeric 09/12/2026 is read as September by half the people who see it.
+const longStamp = value => {
+  const d = toDate(value)
+  if (!d) return 'مفيش وقت مسجل'
+  const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+  return `${arDate(iso)}، ${arTime(d)}`
 }
 
 export default function AdminUsers({ d, loading, reload, openUser360, exportCsv, isOwner = false, pageInfo, onLoadMore, paging }) {
@@ -85,13 +93,13 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
         actions={<><Button onClick={reload} disabled={loading}>تحديث البيانات</Button><details className="relative"><summary className="cursor-pointer rounded-xl border border-line px-3 py-2 text-xs font-bold dark:border-night-line">المزيد</summary><div className="absolute end-0 z-20 min-w-48 rounded-xl border border-line bg-white p-2 shadow-lg dark:border-night-line dark:bg-night-2"><Button disabled={proFilterUnavailable} onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, USER_EXPORT_HEADERS, filtered.map(publicUserRow))}><Download size={14} />تصدير الملخص (CSV)</Button></div></details></>} />
       <Card className="mt-4" pad={false}>
         {summary && <p className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2 text-xs text-slate-600 dark:border-night-line dark:text-slate-300" role="status">
-          <span>{summary.live ? 'الملخص العام: قراءة حالية من الخادم' : 'الملخص العام: أرقام محفوظة من قراءة سابقة'} · آخر تحديث {dmyTime(new Date(summary.asOf))}{!summary.live && isStale(summary) ? ' · قديم' : ''}</span>
+          <span>{summary.live ? 'الملخص العام: قراءة حالية من الخادم' : 'الملخص العام: أرقام محفوظة من قراءة سابقة'} · آخر تحديث {longStamp(summary.asOf)}{!summary.live && isStale(summary) ? ' · قديم' : ''}</span>
           {!summary.live && <button type="button" onClick={reloadSummary} disabled={summaryState === 'loading'} className="font-bold text-brand underline disabled:opacity-50 dark:text-mint">{summaryState === 'loading' ? 'بيتحمّل…' : 'حدّث الملخص'}</button>}
         </p>}
         {!summary && summaryState === 'offline' && <p className="border-b border-line px-3 py-2 text-xs text-amber-700 dark:border-night-line dark:text-amber-300" role="status">حالة تحديث الملخص العام غير متاحة حالياً؛ الأرقام أسفل من المصادر المحددة بجانب كل رقم.</p>}
         <p className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2 text-xs text-slate-600 dark:border-night-line dark:text-slate-300" role="status">
           <span>{lastReadText(usersPage.at)}{isFresh(usersPage.at) ? ' · من الكاش' : ''} · {pageFootText({ loaded: loadedUsers, total: d.st?.usersTotal, hasMore: !usersPage.done, done: usersPage.done })}</span>
-          <button type="button" onClick={reload} disabled={loading} className="font-bold text-brand underline disabled:opacity-50 dark:text-mint">{loading ? 'بيتحمّل…' : 'تحديث'}</button>
+          <Button variant="ghost" onClick={reload} disabled={loading}>{loading ? 'بيتحمّل…' : 'تحديث'}</Button>
         </p>
         <div className="flex flex-wrap items-center gap-2 border-b border-line p-3 dark:border-night-line">
           <div className="relative w-full flex-1 basis-56">
@@ -116,7 +124,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
               <Badge tone={r.provider === 'anonymous' ? 'neutral' : 'brand'}>{PROVIDER_LABELS[r.provider] || r.provider}</Badge>
               {r.pro.isPro && <Badge tone="pro">Pro</Badge>}
             </div>
-          </div>)} initialSort={{ key: 'lastAt', dir: 'desc' }} />}
+          </div>)} initialSort={{ key: 'lastAt', dir: 'desc' }} pageSize={PAGE_SIZE} />}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line p-3 text-xs dark:border-night-line">
           <span role="status">{pageFootText({ loaded: loadedUsers, total: d.st?.usersTotal, hasMore: !usersPage.done, done: usersPage.done })}</span>
           <Button onClick={() => onLoadMore && onLoadMore('users')} disabled={!onLoadMore || !!paging || usersPage.done || !usersPage.cursor}>{paging === 'users' ? 'بيتحمّل…' : 'حمّل 50 كمان'}</Button>
