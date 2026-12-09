@@ -7,8 +7,8 @@ import {STAFF_PRESETS,STAFF_PERMS,staffEmail,staffDraft,commitStaffChange} from 
 import ConfirmModal from '../components/ui/ConfirmModal'
 import {Button,Card,Field,inputCls} from './ui'
 const empty={role:'admin',perms:{}}
-const ROLE_LABEL={owner:'المالك',superadmin:'مدير عام',admin:'مشرف',moderator:'مراقب',community_mod:'مشرف مجتمع'}
-const roleLabel=r=>ROLE_LABEL[r]||r
+const ROLE_LABEL={owner:'المالك',superadmin:'مدير عام',admin:'مشرف',moderator:'مراقب',community_mod:'مشرف مجتمع',support:'دعم فني',reviewer:'مراجع',viewer:'قراءة فقط'}
+const roleLabel=r=>ROLE_LABEL[r]||'صلاحية غير معروفة'
 export default function AdminStaff({actorRole}){
  const [email,setEmail]=useState(''),[target,setTarget]=useState(null),[form,setForm]=useState(empty),[rows,setRows]=useState([]),[state,setState]=useState('idle'),[busy,setBusy]=useState(false),[review,setReview]=useState(null),[error,setError]=useState(''),[message,setMessage]=useState(''),[paging,setPaging]=useState({cursor:null,more:false})
  const lock=useRef(false),actor={email:auth.currentUser?.email||'',role:actorRole}
