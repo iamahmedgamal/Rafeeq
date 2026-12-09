@@ -321,6 +321,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
   const [keptCopy,setKeptCopy]=useState(null)
   const [cloudOn,setCloudOn]=useState(()=>cloudEnabled(scope))
   const [cloudConflicts,setCloudConflicts]=useState(0)
+  const [staleDocs,setStaleDocs]=useState(false)
   const [cloudNotice,setCloudNotice]=useState('')
   const [importedLock,setImportedLock]=useState(false)
   const [cloudBusy,setCloudBusy]=useState(false)
@@ -355,6 +356,22 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     return()=>window.removeEventListener('storage',changed)
   },[])
   const loadDocs=k=>runVaultOperation(()=>loadDocsBody(k))
+  // A reload that lands while another vault operation is running is refused by the busy guard. Dropping
+  // that refusal leaves the list showing the vault as it was before a merge that had just added documents:
+  // the person sees a sync that worked and none of its result. So it is retried, three attempts and two
+  // seconds at most, and when even that fails the screen says the list may be out of date and offers the
+  // refresh, instead of a quiet lie.
+  const reloadDocsWhenFree=async k=>{
+    const started=Date.now()
+    for(let attempt=0;attempt<3;attempt+=1){
+      try{await loadDocs(k);setStaleDocs(false);return true}
+      catch{
+        if(Date.now()-started>2000)break
+        await new Promise(resolve=>setTimeout(resolve,250))
+      }
+    }
+    setStaleDocs(true);return false
+  }
   // Loads all docs; with a key, decrypts them and seals any still-plain ones (migration).
   const loadDocsBody=async (k,migrate=true)=>{
     const epoch=sessionEpoch.current
@@ -419,7 +436,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       }
       if(!upgraded)assertVaultIdentity()
       if(epoch!==sessionEpoch.current)return
-      if(k){finishUnlock(k);void flushCloudQueue({uid:cloudUidFor(scope),scope}).then(r=>{if(r?.reason==='denied')setCloudNotice(FLUSH_DENIED_NOTICE);else if(r?.reason==='not-signed-in'&&r.left>0)setCloudNotice(cloudRefusalNotice('not-signed-in'))});void mergeCloudIntoVault({uid:cloudUidFor(scope),scope}).then(r=>{if(!r?.ok){if(r?.reason==='denied')setErr(en?'The server refused the cloud copy for this account. Your documents on this phone are untouched.':'السيرفر رفض النسخة السحابية للحساب ده. مستنداتك على التليفون زي ما هي.');return}if(r.conflicts)setCloudConflicts(r.conflicts);if(r.added||r.replaced)loadDocs(k).catch(()=>{})})}
+      if(k){finishUnlock(k);void flushCloudQueue({uid:cloudUidFor(scope),scope}).then(r=>{if(r?.reason==='denied')setCloudNotice(FLUSH_DENIED_NOTICE);else if(r?.reason==='not-signed-in'&&r.left>0)setCloudNotice(cloudRefusalNotice('not-signed-in'))});void mergeCloudIntoVault({uid:cloudUidFor(scope),scope}).then(r=>{if(!r?.ok){if(r?.reason==='denied')setErr(en?'The server refused the cloud copy for this account. Your documents on this phone are untouched.':'السيرفر رفض النسخة السحابية للحساب ده. مستنداتك على التليفون زي ما هي.');return}if(r.conflicts)setCloudConflicts(r.conflicts);if(r.added||r.replaced)void reloadDocsWhenFree(k)})}
       else{
         localStorage.setItem(ATTEMPTS_KEY,JSON.stringify({fails:Number(st.fails||0)+1,lastFail:Date.now()}))
         setErr('الرقم السري غير صحيح')
@@ -716,7 +733,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
   }
   const disableCloudCopy=()=>{
     if(!window.confirm(en?'Stop uploading to the cloud? The copy already there stays until it is deleted.':'توقف الرفع للسحابة؟ النسخة اللي هناك هتفضل لحد ما تتمسح.'))return
-    setCloudEnabled(scope,false);setCloudOn(false);setCloudConflicts(0);setCloudNotice('')
+    setCloudEnabled(scope,false);setCloudOn(false);setCloudConflicts(0);setCloudNotice('');setStaleDocs(false)
   }
   if(!restoreReady||!scopeReady)return <div role="status" className="rounded-3xl bg-white p-5 text-sm dark:bg-night-2">{err||'بنراجع حالة استعادة الخزنة…'}</div>
 
@@ -779,6 +796,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       <button type="button" onClick={async()=>{if(!window.confirm(en?'Delete the older copy now?':'تمسح النسخة القديمة دلوقتي؟'))return;await dropLegacyCopy(scope);setKeptCopy(null)}} className="mt-2 inline-flex min-h-11 items-center gap-1 rounded-xl border border-line px-3 py-1.5 font-bold text-red-600 dark:border-night-line"><Trash2 size={14}/>{en?'Delete the older copy':'امسح النسخة القديمة'}</button>
     </div>}
     {cloudNotice&&<div role="status" className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-start text-xs leading-6 text-amber-900 dark:border-amber-700 dark:bg-night-2 dark:text-amber-200">{cloudNotice}</div>}
+    {staleDocs&&<div role="status" className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-start text-xs leading-6 text-amber-900 dark:border-amber-700 dark:bg-night-2 dark:text-amber-200">{en?'The list may be out of date after the last sync.':'القايمة ممكن تكون مش محدّثة بعد آخر سينك.'}<button type="button" onClick={()=>{if(key)void reloadDocsWhenFree(key)}} className="mt-2 inline-flex min-h-11 items-center gap-1 rounded-xl border border-line px-3 py-1.5 font-bold dark:border-night-line">{en?'Refresh the list':'حدّث القايمة'}</button></div>}
     {cloudConflicts>0&&<div role="status" className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-start text-xs leading-6 text-amber-900 dark:border-amber-700 dark:bg-night-2 dark:text-amber-200">{en?`${cloudConflicts} document(s) were changed on another device. This phone keeps its own copy; nothing was overwritten.`:`${cloudConflicts} مستند اتغيّروا على جهاز تاني. التليفون ده محتفظ بنسخته، ومفيش حاجة اتكتب عليها.`}</div>}
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">

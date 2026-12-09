@@ -111,5 +111,5 @@ test('the save writes the time on the sealed row, before it reaches the store', 
     'the sealed row carries the moment it was saved')
   assert.ok(save.indexOf('updatedAt:new Date().toISOString()') < save.indexOf('await saveManagedDocument'),
     'and it is set before the local write')
-  assert.match(source, /if\(r\.added\|\|r\.replaced\)loadDocs/, 'a replaced document refreshes the list too')
+  assert.match(source, /if\(r\.added\|\|r\.replaced\)void reloadDocsWhenFree\(k\)/, 'a replaced document refreshes the list too, through the retry that survives a busy vault')
 })
