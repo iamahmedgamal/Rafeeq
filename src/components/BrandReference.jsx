@@ -7,6 +7,10 @@ import BrandMark from './BrandMark'
 import { arDate } from '../utils/dateFormat.js'
 
 const link = 'break-words font-bold text-brand underline dark:text-mint'
+// A source is a link only when it is a real https address. Anything else (empty, null, a bare domain,
+// a dead path) renders as plain text, so no row can print an anchor that goes nowhere.
+export const officialHref = value => { const v = typeof value === 'string' ? value.trim() : ''; return /^https:\/\/\S+$/i.test(v) ? v : '' }
+const noSource = (tr) => tr('مفيش صفحة رسمية منشورة','No official page published')
 export const BRAND_STATUS_TONES = {
   boycott: 'border border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-400/40 dark:bg-rose-950/40 dark:text-rose-200',
   pressure: 'bg-orange-100 text-orange-950',
@@ -20,9 +24,9 @@ export function BrandSourceDetails({ row, tr }) {
     <p className="font-bold">{tr('ليه الحالة دي؟', 'Why this status?')}</p><p className="font-semibold">{tr(status.ar,status.en)}</p>
     <p>{tr(...status.reason)}</p>
     {status.tone==='pressure'&&<p className="rounded-lg border border-line p-2">{tr('رفيق بيعرضها «مقاطعة» حسب سياسة الدليل، من غير تصنيف جزئي. المصدر نفسه بيفرّق بين أهداف الضغط ودعوة المقاطعة الكاملة، وبيذكر المقاطعة عند وجود بدائل معقولة. ده شرح نطاق المصدر، مش تصنيف نص نص.','Rafeeq labels this Boycott under its directory policy, without a partial label. The source distinguishes pressure targets from complete boycott calls and mentions boycotts where reasonable alternatives exist. This preserves the source scope.')}</p>}
-    {row?.relationship&&<p className="rounded-lg border border-line p-2">{row.relationship.relationship ? row.relationship.relationship + ' ' : ''}<a className={link} href={row.relationship.source} target="_blank" rel="noreferrer">{tr('مصدر التبعية والملكية','Ownership source')}</a> · <bdi>{arDate(row.relationship.checkedAt)}</bdi></p>}
+    {row?.relationship&&<p className="rounded-lg border border-line p-2">{row.relationship.relationship ? row.relationship.relationship + ' ' : ''}{officialHref(row.relationship.source)?<a className={link} href={officialHref(row.relationship.source)} target="_blank" rel="noreferrer">{tr('مصدر التبعية والملكية','Ownership source')}</a>:<span>{noSource(tr)}</span>} · <bdi>{arDate(row.relationship.checkedAt)}</bdi></p>}
     {row?.identityNoteAr && <p>{tr(row.identityNoteAr, row.identityNoteEn)}</p>}
-    {row && <><p>{tr('الشركة أو العلامة في المصدر:', 'Company or brand in the source:')} <bdi>{row.company}</bdi></p><p>{tr('آخر مراجعة للمصدر:', 'Source checked:')} <bdi className="whitespace-nowrap">{arDate(status.checkedAt)}</bdi></p><a className={link} href={row.source} target="_blank" rel="noreferrer">{tr('افتح المصدر واقرأ التفاصيل', 'Open the source and read more')}</a>{logo && <p className="pt-1"><a className={link} href={logo.source} target="_blank" rel="noreferrer">{tr('مصدر الشعار', 'Logo source')}</a></p>}{logo?.provenance === 'first-party' && <p className="text-xs text-slate-500">{tr('من مصدر الشركة للتعريف بها. المصدر مش ترخيص إعادة استخدام مستقل، وحقوق العلامة لأصحابها.', 'From a company source for identification. Provenance is not a separate reuse license; trademark rights remain with the owner.')}</p>}</>}
+    {row && <><p>{tr('الشركة أو العلامة في المصدر:', 'Company or brand in the source:')} <bdi>{row.company}</bdi></p><p>{tr('آخر مراجعة للمصدر:', 'Source checked:')} <bdi className="whitespace-nowrap">{arDate(status.checkedAt)}</bdi></p>{officialHref(row.source)?<a className={link} href={officialHref(row.source)} target="_blank" rel="noreferrer">{tr('افتح المصدر واقرأ التفاصيل', 'Open the source and read more')}</a>:<span>{noSource(tr)}</span>}{logo && <p className="pt-1">{officialHref(logo.source)?<a className={link} href={officialHref(logo.source)} target="_blank" rel="noreferrer">{tr('مصدر الشعار', 'Logo source')}</a>:<span>{noSource(tr)}</span>}</p>}{logo?.provenance === 'first-party' && <p className="text-xs text-slate-500">{tr('من مصدر الشركة للتعريف بها. المصدر مش ترخيص إعادة استخدام مستقل، وحقوق العلامة لأصحابها.', 'From a company source for identification. Provenance is not a separate reuse license; trademark rights remain with the owner.')}</p>}</>}
   </div>
 }
 
