@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { restorePlayPurchase, buyPlayPlan, loadPlayPlans, shouldRecheckPlay, recheckPlaySubscription, playProductIds, isAndroidApp, PLAY_PLAN_IDS } from '../src/utils/playBilling.js'
+import { restorePlayPurchase, buyPlayPlan, verifyWithServer, loadPlayPlans, shouldRecheckPlay, recheckPlaySubscription, playProductIds, isAndroidApp, PLAY_PLAN_IDS } from '../src/utils/playBilling.js'
 import { entitlementFromSubscriptionV2, mergedExpiry, cleanPlayToken, playTokenId, allowedPlayProducts } from '../server/_playVerify.js'
 
 const mem = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)) } }
@@ -68,4 +68,41 @@ test('restore: Android plugin returns no data, so the stored device token is re-
   let sent
   const out = await restorePlayPurchase({ plugin, store, getIdToken: async () => 'i', fetchImpl: async (u, o) => { sent = JSON.parse(o.body); return { ok: true, json: async () => ({ ok: true, expiresAt: '2027-01-09T00:00:00.000Z' }) } } })
   assert.equal(sent.purchaseToken, TOKEN); assert.equal(out.ok, true)
+})
+
+// A 200 is the transport's answer, not the activation's. The screen prints «تم التفعيل حتى …» from this reply,
+// so a reply that carries no activation, or an activation with no usable expiry, has to fail here instead of
+// reaching the screen. These four pin the refusal so a later patch cannot delete it and stay green.
+test('a 200 that is not an activation is refused', async () => {
+  await assert.rejects(
+    () => verifyWithServer(TOKEN, async () => 'i', async () => ({ ok: true, json: async () => ({ ok: false, error: 'الشراء مش متأكد' }) })),
+    /الشراء مش متأكد/,
+  )
+  await assert.rejects(
+    () => verifyWithServer(TOKEN, async () => 'i', async () => ({ ok: true, json: async () => ({}) })),
+    /ما اتأكدش/,
+  )
+})
+test('an activation with no usable expiry date is refused', async () => {
+  for (const expiresAt of [undefined, '', 'x', '2026-13-45', null]) {
+    await assert.rejects(
+      () => verifyWithServer(TOKEN, async () => 'i', async () => ({ ok: true, json: async () => ({ ok: true, expiresAt }) })),
+      /تاريخ صلاحية/,
+      'expiresAt=' + String(expiresAt),
+    )
+  }
+})
+test('an activation that carries its expiry passes through untouched', async () => {
+  const out = await verifyWithServer(TOKEN, async () => 'i', async () => ({ ok: true, json: async () => ({ ok: true, expiresAt: '2027-01-09T00:00:00.000Z' }) }))
+  assert.equal(out.ok, true)
+  assert.equal(out.expiresAt, '2027-01-09T00:00:00.000Z')
+})
+test('a refused activation does not count as a completed check', async () => {
+  const store = mem()
+  const plugin = { purchaseProduct: async () => ({ transactionId: TOKEN }) }
+  await assert.rejects(
+    () => buyPlayPlan(PLAY_PLAN_IDS.monthly, { plugin, store, getIdToken: async () => 'i', fetchImpl: async () => ({ ok: true, json: async () => ({ ok: true, expiresAt: 'x' }) }) }),
+    /تاريخ صلاحية/,
+  )
+  assert.equal(store.getItem('rfq_play_checked'), null, 'the daily re-check must not be stamped on a refusal')
 })
