@@ -148,7 +148,12 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
       const items = j.items || []
       setRss({ loading: false, items, checkedAt: j.checkedAt || '' })
       const staged = await stageItemsToQueue(items, section)
-      if (!items.length) {
+      // An empty result from a source that never answered is not «مفيش جديد». The scan says which happened.
+      if (j.sourceFailed) {
+        setMsg('المصدر ما ردّش المرة دي، فده مش «مفيش جديد» — جرّب تاني بعد شوية.')
+      } else if (j.failedTopics) {
+        setMsg(`الفحص رجّع ${items.length} نتيجة، بس ${j.failedTopics} مصدر ما ردّش المرة دي، فالنتيجة ناقصة. جرّب تاني.`)
+      } else if (!items.length) {
         setMsg('الفحص ما رجّعش نتايج في المرة دي، فمفيش حاجة اتضافت للطابور.')
       } else if (staged.added) {
         setMsg(`الفحص رجّع ${items.length} نتيجة، ودخل ${staged.added} منهم طابور المراجعة${staged.duplicates ? `، و${staged.duplicates} كانوا موجودين قبل كده` : ''}.${staged.leftOut ? ` ${staged.leftOut} مش مدخلين: الدفعة بتاخد ${staged.cap} نتيجة كحد أقصى، افحص تاني بعد ما تراجع دول.` : ''}`)

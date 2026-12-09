@@ -279,6 +279,9 @@ export default async function handler(req, res) {
   }
 
   if (mode === 'schools') {
+    // A source that did not answer is not a source with nothing new. The screen reads this flag instead of
+    // showing an empty result as «the scan found nothing».
+    let sourceFailed = false
     try {
       const ctrl = new AbortController()
       const t = setTimeout(() => ctrl.abort(), 6000)
@@ -287,6 +290,7 @@ export default async function handler(req, res) {
       if (!r.ok) r = await fetch('https://egyptschools.info/wp-json/wp/v2/school?per_page=12&_fields=title,link,date', { signal: ctrl.signal, headers: hdrs })
       if (!r.ok) r = await fetch('https://egyptschools.info/wp-json/wp/v2/posts?per_page=12&_fields=title,link,date', { signal: ctrl.signal, headers: hdrs })
       clearTimeout(t)
+      if (!r.ok) sourceFailed = true
       if (r.ok) {
         const list = await r.json()
         for (const s of (Array.isArray(list) ? list : [])) {
@@ -295,11 +299,13 @@ export default async function handler(req, res) {
           items.push({ mode: 'schools', cat: 'schools', catAr: 'دليل المدارس', source: 'EgyptSchools', isVerifiedSource: false, sourceType: 'third_party', workflowStage: 'needs_verification', verificationStatus: 'needs_manual_review', title, link: s.link || 'https://egyptschools.info', pubDate: s.date || '' })
         }
       }
-    } catch {}
-    return res.status(200).json({ items, verifiedSources: VERIFIED_SOURCES, checkedAt: new Date().toISOString(), mode, topicCount: items.length })
+    } catch { sourceFailed = true }
+    return res.status(200).json({ items, verifiedSources: VERIFIED_SOURCES, checkedAt: new Date().toISOString(), mode, topicCount: items.length, sourceFailed })
   }
 
   const activeTopics = TOPICS
+  // One topic that did not answer leaves the scan incomplete, and the screen has to be able to say so.
+  let failedTopics = 0
   await Promise.all(
     activeTopics.map(async t => {
       const ctrl = new AbortController()
@@ -310,6 +316,7 @@ export default async function handler(req, res) {
           { signal: ctrl.signal }
         )
         clearTimeout(timer)
+        if (!r.ok) { failedTopics += 1; return }
         const xml = await r.text()
         xml
           .split('<item>')
@@ -338,6 +345,7 @@ export default async function handler(req, res) {
           })
       } catch {
         clearTimeout(timer)
+        failedTopics += 1
       }
     })
   )
@@ -345,7 +353,7 @@ export default async function handler(req, res) {
   res.status(200).json({
     items,
     verifiedSources: VERIFIED_SOURCES,
-    checkedAt: new Date().toISOString(),
+    checkedAt: new Date().toISOString(), failedTopics,
     mode,
     topicCount: activeTopics.length
   })
