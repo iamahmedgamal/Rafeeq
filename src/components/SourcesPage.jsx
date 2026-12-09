@@ -25,9 +25,12 @@ const SOURCE_KINDS = { official: { ar: 'مصدر رسمي', en: 'official source
 // host: the row still names the site first.
 const urlTail = url => {
   try {
-    const path = decodeURIComponent(new URL(url).pathname).replace(/^\/+|\/+$/g, '')
-    if (!path) return ''
-    return path.length > 34 ? path.slice(0, 33) + '…' : path
+    const u = new URL(url)
+    // The query is part of the address: two pages on one host and one path can still be different pages, and the
+    // embassy cross-checks differ only in their EmID. The tail keeps the end of the address, where the id sits.
+    const full = decodeURIComponent(u.pathname).replace(/^\/+|\/+$/g, '') + (u.search || '')
+    if (!full) return ''
+    return full.length > 34 ? '…' + full.slice(-33) : full
   } catch { return '' }
 }
 
@@ -227,11 +230,12 @@ export default function SourcesPage({ lang = 'ar' }) {
             <span className="block text-xs text-slate-500 dark:text-slate-400">
               {r.url && r.text ? r.text + ' · ' : ''}
               {r.url ? <a href={r.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(r.url)}</bdi></a> : (r.text || (en ? 'no page' : 'مفيش صفحة'))}
+              {r.url && urlTail(r.url) && <bdi dir="ltr" className="break-all text-xs text-slate-400 dark:text-slate-500">{' · ' + urlTail(r.url)}</bdi>}
               {r.none ? '' : ' · ' + (r.read ? (en ? 'read ' : 'اتقرأت ') + arDate(r.read) : (en ? 'no read date' : 'مفيش تاريخ قراءة'))}
             </span>
             {r.check && <span className="block text-xs text-slate-500 dark:text-slate-400">
               {r.check.supported ? (en ? 'covers: ' : 'بيغطي: ') + r.check.supported : ''}{r.check.supported && r.check.status ? ' · ' : ''}{r.check.status}
-              {r.check.url && r.check.url !== r.url ? <>{' · '}<a href={r.check.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(r.check.url)}</bdi></a></> : null}
+              {r.check.url && r.check.url !== r.url ? <>{' · '}<a href={r.check.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(r.check.url)}</bdi></a>{urlTail(r.check.url) && <bdi dir="ltr" className="break-all text-xs text-slate-400 dark:text-slate-500">{urlTail(r.check.url)}</bdi>}</> : null}
             </span>}
           </li>)}
         </ul>
