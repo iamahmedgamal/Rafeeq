@@ -338,7 +338,10 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
               </div>
             )}
             <div className="shrink-0 border-t border-line bg-white px-3 pb-[calc(env(safe-area-inset-bottom,0px)+10px)] pt-2.5 dark:border-night-line dark:bg-night-2">
-              <p className="mb-1.5 px-1 text-xs leading-4 text-slate-500 dark:text-slate-400">{isEn ? 'Smart answers are AI-generated guidance and can be wrong. They do not replace a doctor or a lawyer.' : 'إجابات المساعد الذكي مولّدة بالذكاء الاصطناعي، للإرشاد فقط وقد تكون غير دقيقة. مش بديل عن طبيب أو محامي.'}</p>
+              {/* Main, 10 Dec (item 2): the line took more space than it was worth, so it says less rather than
+                  getting smaller: 12px is the floor here, and a shorter sentence in the same size reads lighter.
+                  Both warnings stay (it can be wrong, and it is not a doctor or a lawyer). */}
+              <p className="mb-1.5 px-1 text-xs leading-4 text-slate-500 dark:text-slate-400">{isEn ? 'AI answers can be wrong. Not a substitute for a doctor or a lawyer.' : 'ردود الذكاء الاصطناعي ممكن تغلط ومش بديل عن طبيب أو محامي.'}</p>
               <form onSubmit={e => { e.preventDefault(); if (view !== 'chat') setView('chat'); ask() }} className="flex items-end gap-2">
                 <textarea ref={inputRef} rows={1} value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask() } }}
                   placeholder={isEn ? 'Message Rafeeq' : tx('ai-input-placeholder')} maxLength={400}
