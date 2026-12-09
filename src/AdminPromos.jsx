@@ -383,7 +383,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
           <div key={rq.id} className="rounded-xl border border-slate-200 p-3 text-xs space-y-2 dark:border-night-line dark:bg-night">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span className="font-extrabold text-brand" dir="ltr">{rq.requestId || rq.id}</span>
+                <span className="font-extrabold text-brand" dir="rtl">طلب {rq.requestId || rq.id}</span>
                 {' · '}
                 <span className="font-bold">{rq.displayName || 'مستخدم'}</span>
                 {rq.username && <span className="mr-1 text-slate-400" dir="ltr">@{rq.username}</span>}
