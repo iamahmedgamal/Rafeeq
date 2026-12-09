@@ -29,7 +29,6 @@ import { isChildMember } from '../utils/entitlements'
 import { mergedTemps } from '../utils/healthMerge'
 import { BUILTIN } from '../data/services'
 import { upcomingTrip } from '../utils/tripBasket'
-import { usePageVisible } from '../utils/usePageVisible'
 // Every service id the app can open. overlayServices only enriches the rows it is given, it never adds an
 // id, so this set is the whole catalog and a row outside it can never be opened.
 const SERVICE_IDS = new Set(BUILTIN.map((row) => row.id))
@@ -230,7 +229,6 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
 
   const calendar=schedule.calendar
   const {next:np,progress:prayerProgress}=getDatedPrayerState(pt,calendar)
-  const docVisible=usePageVisible()
   const prayerPlace=pt?.locationIsGps
     ? (weather?.isGps&&weather.coordTag===pt.coordTag&&weather.city!=='موقعك الحالي'?weather.city:
         pt.gov&&!/GPS|موقعك الحالي/.test(pt.gov)?pt.gov:'حسب موقع الجهاز')
@@ -241,7 +239,6 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const npDay=np?.dateKey?prayerDayLabel(np.dateKey,todayKey,lang):''
   const hrs=np?Math.floor(np.minsLeft/60):0
   const mins=np?np.minsLeft%60:0
-  const remainingText=remainingAr((hrs||0)*60+mins)
   const welcomeTitle=(lang==='ar'&&remoteCfg?.welcomeTitle?.trim())||(lang==='en'?'What would you like to get done today?':'إيه اللي محتاج تخلصه النهارده؟')
   // The tour card is for someone who has not taken the tour. App marks tour_done when it closes, whether the
   // person finished it or skipped it, so the card does not come back to a person who has already been through it.
@@ -315,16 +312,14 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
             ?<div className="mt-2 flex items-end justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-[18px] font-bold leading-[22px]">{np.label}{npDay?<span className="ms-1 text-[12px] font-normal" style={{color:'var(--rf-card-2nd-ink)'}}>{npDay}</span>:null}</p>
-                {/* The countdown flips once a minute. On a phone that stays open all day the flip must not run in
-                    a tab nobody is looking at, so it is keyed on the text only while the document is visible. */}
-                <p key={docVisible?remainingText:'still'} className={'mt-0.5 truncate text-[12px] font-normal leading-4'+(docVisible?' rf-tick':'')} style={{color:'var(--rf-card-2nd-ink)'}}>{remainingText}</p>
+                <p className="mt-0.5 truncate text-[12px] font-normal leading-4" style={{color:'var(--rf-card-2nd-ink)'}}>{remainingAr((hrs||0)*60+mins)}</p>
               </div>
               <p className="rf-num shrink-0 whitespace-nowrap text-[34px] font-bold leading-[34px]">{prayerClock}{prayerPeriod?<span className="ms-[3px] text-[16px] font-semibold leading-none">{prayerPeriod}</span>:null}</p>
             </div>
             :<><p className="mt-2 text-[18px] font-bold leading-[22px]">{t('tapForPrayer')}</p>{locDenied&&<p data-testid="home-location-denied" className="mt-1 text-[12px] font-normal leading-4" style={{color:'var(--rf-card-2nd-ink)'}}>{LOCATION_DENIED_HINT}</p>}</>}
           {fr&&<p data-testid="home-fasting-reminder" className="mt-2 text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-fasting-ink)',textWrap:'balance'}}>{fr.title} · {fr.detail}</p>}
           {np&&prayerProgress&&<div role="progressbar" aria-label={`الوقت الباقي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={100-prayerProgress.pct} className="mt-auto h-1 w-full overflow-hidden rounded-full" style={{background:'var(--rf-card-amber-track)'}}>
-            <div className="rf-prayer-fill h-full rounded-full" style={{width:`${100-prayerProgress.pct}%`,background:'var(--rf-card-amber)'}}/>
+            <div className="h-full rounded-full" style={{width:`${100-prayerProgress.pct}%`,background:'var(--rf-card-amber)'}}/>
           </div>}
         </button>
           {/* 8 Dec: the ward card was its own 66dp card under the prayer card. It is one line inside the card now,
@@ -420,7 +415,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
               </div>
               {ask&&<div data-testid="home-more-cards" className="grid grid-cols-1 gap-3">
 
-              {(()=>{const tiles=homeTilesWithDayCard(rest,day,{showFamily});return tiles.length>0&&<div data-testid="home-small-tiles" className="grid grid-cols-3 gap-2.5">{tiles.map((c,i)=>{const Icon=c.I;return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} style={{animationDelay:`${i*20}ms`}} className="rf-service-card rf-tile-in rf-tap flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-[18px] border border-line bg-white px-1.5 py-2.5 text-center dark:border-night-line dark:bg-night-2">
+              {(()=>{const tiles=homeTilesWithDayCard(rest,day,{showFamily});return tiles.length>0&&<div data-testid="home-small-tiles" className="grid grid-cols-3 gap-2.5">{tiles.map(c=>{const Icon=c.I;return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} className="rf-service-card rf-tap flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-[18px] border border-line bg-white px-1.5 py-2.5 text-center dark:border-night-line dark:bg-night-2">
                 <span className="grid h-9 w-9 place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><Icon size={20}/></span>
                 <span className="text-[12px] font-bold leading-tight text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
               </button>})}</div>})()}
