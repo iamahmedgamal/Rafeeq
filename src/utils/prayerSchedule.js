@@ -43,20 +43,23 @@ export function inferredPlace(zone = deviceTimeZone()) {
   return { code, city: match ? match.ar : '' }
 }
 
-export function prayerLocation(city, pos, country = '', countryCity = '') {
+export function prayerLocation(city, pos, country = '', countryCity = '', methodOverride = '') {
   // A country chosen from the picker wins over both: it brings its own coordinates and the method
   // the provider applies there, so the screen shows the method actually used and the user can change it.
   const row = country ? prayerCountry(country) : null
+  // A method the user picked on the screen wins over the country's default. It is part of the cache
+  // key (the city tag) so a cached snapshot from another method is never shown for this one.
+  const picked = Number(methodOverride) || null
   if (row) {
     // A city picked under that country keeps the country's method and only moves the coordinates,
     // so a user in Riyadh or Makkah is not limited to the row's own city.
     const pick = countryCity ? prayerCountryCities(row.code).find(entry => entry.ar === countryCity) : null
     if (pick) {
-      return { latitude: pick.lat, longitude: pick.lng, method: row.method, city: `country:${row.code}:${pick.ar}`,
+      return { latitude: pick.lat, longitude: pick.lng, method: picked || row.method, city: `country:${row.code}:${pick.ar}${picked ? `#m${picked}` : ''}`,
         countryName: row.name, cityName: pick.ar, coordTag: `${pick.lat.toFixed(2)},${pick.lng.toFixed(2)}`,
         qiblaCoordTag: `${pick.lat.toFixed(2)},${pick.lng.toFixed(2)}` }
     }
-    return { latitude: row.lat, longitude: row.lng, method: row.method, city: `country:${row.code}`,
+    return { latitude: row.lat, longitude: row.lng, method: picked || row.method, city: `country:${row.code}${picked ? `#m${picked}` : ''}`,
       countryName: row.name, cityName: row.city || '',
       coordTag: `${row.lat.toFixed(2)},${row.lng.toFixed(2)}`,
       qiblaCoordTag: `${row.lat.toFixed(2)},${row.lng.toFixed(2)}` }
@@ -69,7 +72,7 @@ export function prayerLocation(city, pos, country = '', countryCity = '') {
   // fix, and it decides the calculation method, the timezone check, the device label and the reverse geocode.
   const cityCoords = PRAYER_CITY_COORDS[city || 'Cairo']
   const qiblaCoordTag = coordTag || (cityCoords ? `${cityCoords[0].toFixed(2)},${cityCoords[1].toFixed(2)}` : '')
-  return { ...coords, city: city || 'Cairo', coordTag, qiblaCoordTag }
+  return { ...coords, ...(picked ? { method: picked } : {}), city: city || 'Cairo', coordTag, qiblaCoordTag }
 }
 
 // The fields a prayer snapshot carries about where it was computed. One place, so the two snapshot paths cannot

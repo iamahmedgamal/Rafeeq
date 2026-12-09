@@ -57,7 +57,10 @@ test('prayer screen shows the visible method line, not a verified claim', () => 
   const src = fs.readFileSync('src/components/Worship.jsx', 'utf8')
   // One source of truth for the method: both the method line and the sources block read methodPhrase,
   // which names the provider's method for the person's place and only falls back to the Egyptian authority.
-  assert.match(src, /const methodPhrase = prayerMethodLabel\(prayers\?\.method\) \|\| \(prayers\?\.locationIsGps \? '[^']*' : 'الهيئة المصرية العامة للمساحة'\)/)
+  // A method is printed as the country's only when a published body names that country for it;
+  // otherwise the line says it is a default. Same single phrase feeds the line and the sources block.
+  assert.match(src, /const methodPublished = Boolean\(methodCountry\) && isPublishedForCountry\(methodCountry, shownMethodId\)/)
+  assert.match(src, /const methodPhrase = methodPublished \? prayerMethodLabel\(prayers\?\.method\) : 'افتراضية \(مفيش جهة منشورة لبلدك\)'/)
   assert.match(src, /prayer-method-line[\s\S]{0,200}\{methodPhrase\}/)
   assert.equal((src.match(/\{methodPhrase\}/g) || []).length, 2, 'method line and sources block read one phrase')
   assert.doesNotMatch(src, /تم التحقق من المواقيت/)

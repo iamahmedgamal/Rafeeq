@@ -10,6 +10,7 @@ import { useModal } from '../utils/useModal'
 import { deviceTimeZone, formatPrayerTime, localDateKey, prayerMethodLabel } from '../utils/prayerCalendar'
 import { inferredPlace, loadPrayerSchedule, readCachedPrayerSchedule, prayerCityPreference, prayerCountryCityPreference, prayerCountryPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
 import { PRAYER_COUNTRIES, prayerCityNameNote } from '../data/prayerCountries'
+import { isPublishedForCountry, methodScope, methodsForCountry } from '../data/prayerMethodScope'
 import { wordsMatch } from '../utils/searchWords'
 import { prayerCountryCities } from '../data/prayerCountryCities'
 import { syncAllWidgets } from '../utils/widgets'
@@ -241,6 +242,11 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [countryCity, setCountryCity] = useState(prayerCountryCityPreference)
   // 44: the country list ran to every country in the world with no way to look one up.
   const [countryQ, setCountryQ] = useState('')
+  // A calculation method the person picked for themselves. Empty means the country's default. It is
+  // offered only for methods a published body names for that country, plus the two worldwide ones,
+  // so no other country's authority ever appears on this screen.
+  const [methodOverride, setMethodOverride] = useState(() => String(ls.get('rafeeq_prayer_method') || ''))
+  const [methodOpen, setMethodOpen] = useState(false)
   // A saved value is either a governorate key (the original 27) or a town key that hangs under one.
   const cityGov = prayerTownGov(city) || city
   const cityTowns = prayerTownsFor(cityGov)
@@ -276,7 +282,20 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const zoneHint = !country && zoneCountry ? ' حسب توقيت الموبايل' : ''
   // One source of truth for "which method is this": the provider's own method for the person's place,
   // named when we know it. The Egyptian authority is only right for a manually chosen Egyptian city.
-  const methodPhrase = prayerMethodLabel(prayers?.method) || (prayers?.locationIsGps ? 'الحساب المعتمد في منطقتك' : 'الهيئة المصرية العامة للمساحة')
+  // Which country the method is being judged against. A pick names it; a fix does not, so the time
+  // zone the provider answered with names it instead. Cairo is the app's own fallback and the
+  // Egyptian authority is Egypt's, so the zone that means Egypt names EG here even though the place
+  // inference deliberately leaves Egypt to the city path.
+  const zoneMethodCountry = prayers?.timezone === 'Africa/Cairo' ? 'EG' : inferredPlace(prayers?.timezone || '').code
+  const methodCountry = shownCountry || zoneMethodCountry
+  const shownMethodId = Number(prayers?.method?.id)
+  const methodPublished = Boolean(methodCountry) && isPublishedForCountry(methodCountry, shownMethodId)
+  // The line reads «المواقيت حسب طريقة …», so the default fills the same slot the authority would:
+  // it says the method is a default and that no published body names this country, in one sentence.
+  const methodPhrase = methodPublished ? prayerMethodLabel(prayers?.method) : 'افتراضية (مفيش جهة منشورة لبلدك)'
+  // The methods the panel may offer: the ones a published body names for this country, then the
+  // worldwide ones. A country we cannot name falls back to the worldwide pair alone.
+  const methodChoices = methodsForCountry(methodCountry)
   const [loadingPrayers, setLoadingPrayers] = useState(false)
   const [prayerLog, setPrayerLog] = useState(() => { const p = ls.get('rfq_prayer_log'); return p && typeof p === 'object' && !Array.isArray(p) ? p : {} })
 
@@ -804,7 +823,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       if (!cancelled) { setZoneCountry(inferred.code); setZoneCity(inferred.city) }
       const place = country || inferred.code
       const placeCity = country ? (country !== 'EG' ? countryCity : '') : inferred.city
-      const location=prayerLocation(city,pos,place==='EG'?'':place,placeCity)
+      const location=prayerLocation(city,pos,place==='EG'?'':place,placeCity,methodOverride)
       if(!cancelled)setQiblaTag(location.qiblaCoordTag||'')
       const cache=readPrayerSchedule(location)
       apply(cache)
@@ -818,7 +837,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       }
     }).catch(()=>{if(!cancelled)setPrayerError(true)}).finally(()=>{if(!cancelled)setLoadingPrayers(false)})
     return ()=>{cancelled=true}
-  }, [sub, city, country, prayerDateKey, prayerResume])
+  }, [sub, city, country, prayerDateKey, prayerResume, methodOverride])
 
   // Deny-state awareness for the prayers screen: re-read both permission states on open and on
   // returning from Android settings, so the grant cards below flip themselves without a reload.
@@ -1612,7 +1631,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               </div>
               <div className="flex min-w-0 flex-col gap-1">
                 <label htmlFor="rfq-prayer-country" className="text-[13px] font-bold text-slate-500 dark:text-slate-400">الدولة</label>
-                <input type="search" value={countryQ} onChange={e=>setCountryQ(e.target.value)} placeholder="دوّر على الدولة" aria-label="بحث في الدول" className="w-full min-w-0 rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-600 dark:border-night-line dark:bg-night dark:text-white dark:placeholder:text-slate-300" />
+                <input type="search" value={countryQ} onChange={e=>setCountryQ(e.target.value)} placeholder="دوّر على الدولة" aria-label="بحث في الدول" className="w-full min-w-0 rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-700 dark:border-night-line dark:bg-night dark:text-white dark:placeholder:text-slate-300" />
                 <select id="rfq-prayer-country" aria-label="دولة مواقيت الصلاة" value={shownCountry} onChange={e => {
                   const value = e.target.value
                   setCountry(value)
@@ -1670,12 +1689,26 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               </div>
             )}
             <p data-testid="prayer-method-line" className="mb-2 text-xs text-slate-600 dark:text-slate-300">المواقيت حسب طريقة {methodPhrase}</p>
+            <div className="mb-2 flex flex-wrap items-center gap-2">
+              <button type="button" data-testid="prayer-method-change" aria-expanded={methodOpen} onClick={()=>setMethodOpen(v=>!v)} className="min-h-11 rounded-lg border border-softgray px-3 text-xs font-bold text-brand dark:border-night-line dark:text-mint">غيّر الطريقة</button>
+            </div>
+            {methodOpen && (
+              <div data-testid="prayer-method-panel" className="mb-2 rounded-xl border border-softgray bg-paper p-2 dark:border-night-line dark:bg-night">
+                {methodChoices.map(id => (
+                  <label key={id} className="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-xs">
+                    <span className="flex min-w-0 items-center gap-2"><input type="radio" name="rfq-prayer-method" checked={shownMethodId===id} onChange={()=>{setMethodOverride(String(id));ls.set('rafeeq_prayer_method',String(id));setMethodOpen(false)}} />{prayerMethodLabel({id})||'طريقة'}</span>
+                    <span className="shrink-0 text-slate-500 dark:text-slate-400">{methodScope(id)?.angles||''}</span>
+                  </label>
+                ))}
+                <button type="button" onClick={()=>{setMethodOverride('');ls.set('rafeeq_prayer_method','')}} className="mt-1 text-xs font-bold text-brand underline dark:text-mint">رجّع الافتراضي</button>
+              </div>
+            )}
             {/* A refusal is the only case that is a warning: it says what we fall back to and how to change it. */}
             {city===''&&prayers&&!prayers.locationIsGps&&locPerm==='denied'&&<div data-testid="prayer-gps-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-start text-xs leading-5 text-amber-800 dark:text-amber-200">صلاحية الموقع مقفولة، فبنعرض مواقيت {fallbackPlace}{zoneHint}. تقدر تغيّرها في أي وقت.</p><button type="button" onClick={grantLocation} className="mt-2 min-h-11 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الموقع':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-start text-xs leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالموقع، وبعدين اضغط الزرار ده تاني.</p>}</div>}
             {/* Before the app has asked there is no permission to report and nothing went wrong: a new user was shown
                 «صلاحية الموقع مش متاحة» in an amber box as the first thing on the screen, and the app had never asked.
                 The default city is stated plainly, with the one tap that would use the device's place. */}
-            {city===''&&prayers&&!prayers.locationIsGps&&locPerm!=='denied'&&locPerm!=='granted'&&<div data-testid="prayer-gps-fallback" className="mb-2 rounded-xl border border-softgray bg-cream px-3 py-2.5 dark:border-night-line dark:bg-night"><p className="text-start text-xs leading-5 text-slate-600 dark:text-slate-300">المواقيت على {fallbackPlace}{zoneHint}.</p><button type="button" onClick={useMyLocation} className="mt-2 min-h-11 rounded-xl border border-brand/40 bg-brand/10 px-4 text-xs font-extrabold text-brand-ink dark:border-mint/30 dark:bg-mint/10 dark:text-mint">استخدم موقعي</button></div>}
+            {city===''&&prayers&&!prayers.locationIsGps&&locPerm!=='denied'&&locPerm!=='granted'&&<div data-testid="prayer-gps-fallback" className="mb-2 flex flex-wrap items-center gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 dark:border-night-line dark:bg-night"><p className="min-w-0 flex-1 text-start text-xs leading-5 text-slate-600 dark:text-slate-300">المواقيت على {fallbackPlace}{zoneHint}.</p><button type="button" onClick={useMyLocation} className="min-h-11 shrink-0 rounded-xl border border-brand/40 bg-brand/10 px-4 text-xs font-extrabold text-brand-ink dark:border-mint/30 dark:bg-mint/10 dark:text-mint">استخدم موقعي</button></div>}
             {city!==''&&prayers&&!prayers.locationIsGps&&locPerm!=='granted'&&!gpsPromptOff&&<div data-testid="prayer-switch-to-gps" className="mb-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 dark:border-amber-800 dark:bg-amber-950/40"><div className="flex items-start justify-between gap-2"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">المواقيت على {prayers.gov||prayerCityLabel(city)||countryCity}. تحب تخلّيها حسب موقعك؟</p><button type="button" aria-label="إغلاق" onClick={dismissGpsPrompt} className="shrink-0 rounded-full p-1 text-amber-700 dark:text-amber-300"><X size={15}/></button></div><button type="button" onClick={switchToGps} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()&&locPerm==='denied'?'افتح الإعدادات وفعّل الموقع':'حسب موقعي'}</button></div>}
             {notifPerm==='denied'&&<div data-testid="prayer-notif-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">الإشعارات مقفولة، فتنبيه الأذان ومواقيت الصلاة مش هيوصلك.</p><button type="button" onClick={grantNotifications} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الإشعارات':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-xs leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالإشعارات، وبعدين اضغط الزرار ده تاني.</p>}</div>}
             {gpsEnableError&&<p role="alert" className="mb-2 text-xs text-red-700">{gpsEnableError}</p>}

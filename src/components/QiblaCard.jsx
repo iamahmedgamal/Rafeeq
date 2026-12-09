@@ -33,14 +33,20 @@ function dialMarks() {
   return marks
 }
 
+// The numbers sit outside the ring, in the margin, on their own rotating layer: the needle sweeps the
+// inside of the dial at every bearing, so a number inside the ring is a number the needle will cross.
+// The four cardinals stay inside, where they are read as words against the ticks.
+const NUM_C = 124
+const NUM_R = 118
+
 function dialNumbers() {
   const out = []
   for (let d = 0; d < 360; d += 30) {
     if (d % 90 === 0) continue // the four cardinals stand there instead
     const a = (d * Math.PI) / 180
-    const r = R - 24
-    const x = C + r * Math.sin(a)
-    const y = C - r * Math.cos(a)
+    const r = NUM_R
+    const x = NUM_C + r * Math.sin(a)
+    const y = NUM_C - r * Math.cos(a)
     // printed radially, like a real compass rose: each number's top points at the centre and the card's
     // rotation carries them. Flipping the bottom half would make numbers jump as the card turns past them.
     const turn = d
@@ -264,11 +270,17 @@ export default function QiblaCard({ coordTag = '', city = '', country = '', lang
       {/* the mark that stays still: where the phone is pointing */}
       <span aria-hidden="true" className={'absolute left-1/2 top-0 z-10 -ml-[7px] h-0 w-0 border-x-[7px] border-t-[10px] border-x-transparent ' + (aligned ? 'border-t-mint' : 'border-t-nile dark:border-t-white')} />
       <div className={'absolute inset-0 rounded-full border ' + ring + (aligned ? ' shadow-[0_0_0_6px_rgba(94,234,212,0.16)]' : '')} />
+      {/* the numbers ride in the margin outside the ring, turning with the rose and never under the needle */}
+      <div data-testid="qibla-dial-numbers" aria-hidden="true" className={'absolute -inset-3 ' + dialInk}
+        style={{ transform: `rotate(${shown}deg)`, transition: 'transform 160ms linear' }}>
+        <svg viewBox="0 0 248 248" className="h-full w-full">
+          {dialNumbers()}
+        </svg>
+      </div>
       <div data-testid="qibla-dial" className={'absolute inset-0 ' + dialInk + (calibrating ? ' opacity-45' : '')}
         style={{ transform: `rotate(${shown}deg)`, transition: 'transform 160ms linear', willChange: 'transform' }}>
         <svg viewBox="0 0 200 200" className="h-full w-full" aria-hidden="true">
           {dialMarks()}
-          {dialNumbers()}
           {dialCardinals(shown)}
           {/* the Kaaba sits just inside the rim at the qibla bearing, so turning the phone walks it round to
               the top mark; inside the rim because the mark above it would otherwise cover it at the moment it
