@@ -40,7 +40,8 @@ export const frames={n:render(<N/>),v:render(<V itemId="v_r1"/>),h:render(<H/>),
   assert.match(frames.h,/TEST HOLIDAY/)
   assert.match(frames.h,/الإجازة مؤكدة بقرار/)
   assert.match(frames.h,/https:\/\/cabinet.gov.eg\/test-proof/)
-  assert.match(frames.h,/01\/12\/2026/)
+  // The holiday card source-edit day reads in words like every other day on a screen, not 01/12/2026. Ahmed, 9 Dec.
+  assert.match(frames.h,/1 ديسمبر 2026/)
   assert.match(frames.i,/TEST INDEPENDENCE/)
   assert.match(frames.s,/https:\/\/example.test\/profile-proof/)
   assert.match(frames.o,/TEST PORTAL/)

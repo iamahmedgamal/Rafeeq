@@ -12,12 +12,12 @@ test('current-tariff is settled as «no amount published», and the rest stay op
   // recorded with its page and date in fieldProvenance, not left waiting for a number that no page carries. The
   // fields whose thing the pages still do not publish stay open.
   assert.ok(!svc.unresolvedFields.includes('current-tariff'),'current-tariff is settled by the «not published» answer')
-  assert.match(svc.fieldProvenance['current-tariff'],/9\/12\/2026/,'and carries the day it was read')
+  assert.match(svc.fieldProvenance['current-tariff'],/9 ديسمبر 2026/,'and carries the day it was read')
   // Closed on the 9 Dec 2026 reading of the two appeal pages and the two vehicle pages. Each one is asserted with the
   // sentence or the absence it rests on, so a later edit that changes the answer fails here instead of passing quietly.
   for (const key of ['grievance-result','grievance-fee-and-deadline','payment-workflow','vehicle-payment-route']) {
     assert.ok(svc.checkedFields.includes(key),key+' is recorded as checked')
-    assert.match(svc.fieldProvenance[key],/9\/12\/2026/,key+' carries the day it was read')
+    assert.match(svc.fieldProvenance[key],/9 ديسمبر 2026/,key+' carries the day it was read')
     assert.match(svc.fieldProvenance[key],/https:\/\/digital\.gov\.eg\/categories\/terms\//,key+' names the page by URL')
   }
   assert.match(svc.fieldProvenance['grievance-result'],/يتم الإعفاء من مقابل خدمة التظلم/,"the appeal result is the page's own clause")
@@ -27,14 +27,14 @@ test('current-tariff is settled as «no amount published», and the rest stay op
   // ppo-route closed on 9 Dec 2026: بوابة النيابة العامة publishes «مخالفات رخص القيادة» with a request number,
   // national ID or licence number, so the public-prosecution route is no longer an open question.
   assert.ok(!svc.unresolvedFields.includes('ppo-route'))
-  assert.match(svc.fieldProvenance['ppo-route'],/9\/12\/2026/)
+  assert.match(svc.fieldProvenance['ppo-route'],/9 ديسمبر 2026/)
 })
 
 test('each fact that closed carries the page reading that closed it',()=>{
   const p=svc.fieldProvenance
   for (const key of ['certificate-delivery-three-days','grievance-conditions-published','grievance-fee-not-published','payment-for-another-owner','sign-in-required']) {
     assert.ok(p[key],`${key} has its provenance`)
-    assert.match(p[key],/9\/12\/2026/,`${key} says when it was read`)
+    assert.match(p[key],/9 ديسمبر 2026/,`${key} says when it was read`)
     assert.match(p[key],/https:\/\/digital\.gov\.eg\//,`${key} names the page by URL`)
   }
   assert.match(p['grievance-conditions-published'],/72/, 'the appeal is reviewed in 72 business hours')
@@ -59,6 +59,6 @@ test('every field on the fines record names the page it was read from',()=>{
   // new entry cannot arrive without the link that backs it.
   for (const [key,text] of Object.entries(svc.fieldProvenance)) {
     assert.match(String(text),/https:\/\/[a-z0-9.-]+\//i,`${key} carries the full URL of its page`)
-    assert.match(String(text),/9\/12\/2026|8\/12\/2026/,`${key} carries the day it was read`)
+    assert.match(String(text),/9 ديسمبر 2026|8 ديسمبر 2026/,`${key} carries the day it was read`)
   }
 })

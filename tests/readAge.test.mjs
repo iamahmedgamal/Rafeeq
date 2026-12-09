@@ -13,7 +13,7 @@ test('a read date says how old it is, in words that come from the date itself', 
   assert.equal(readAgeAr('2026-12-01', now), 'قبل 7 أيام')
   assert.equal(readAgeAr('2026-10-08', now), 'قبل شهرين')
   assert.equal(readAgeAr('2026-12-08', now), 'النهارده')
-  assert.equal(dmyAge('2026-11-22', now), '22/11/2026، قبل 16 يوم')
+  assert.equal(dmyAge('2026-11-22', now), '22 نوفمبر 2026، قبل 16 يوم')
 })
 
 test('counts on the transit screen take their own noun', () => {

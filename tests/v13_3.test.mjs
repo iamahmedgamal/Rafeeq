@@ -45,7 +45,7 @@ test('V13.3 removes Qibla compass from Worship.jsx & adds Radio server switcher'
 // Re-pinned after the Dec 2 2026 tone prune: three entries now (default + tone1 + tone6).
 test('V13.3 Prayer voice styles, App tones (default only) & 5s test notification helpers', () => {
   assert.equal(Object.keys(PRAYER_VOICES).length, 5)
-  assert.equal(APP_TONES.length, 1) // custom tones removed 05/12/2026
+  assert.equal(APP_TONES.length, 1) // custom tones removed 5 ديسمبر 2026
   assert.equal(APP_TONES[0].id, 'default')
   assert.equal(ADHAN_STYLES.length, 2)
   assert.equal(typeof previewAdhanSound, 'function')
@@ -86,7 +86,7 @@ test('V13.3 Payment logos, hidden-by-default Pro plans, mailto proof & paymentRe
 })
 
 test('V13.3 Final Overhaul: Local Adhan MP3s, Radio rotation, CSS Theme Overrides, Mandatory @username, Mentions & Dashboard/Radar', () => {
-  // Ahmed, 05/12/2026: no adhan ships, so the three local adhan files must be gone.
+  // Ahmed, 5 ديسمبر 2026: no adhan ships, so the three local adhan files must be gone.
   for (const f of ['public/audio/adhan_cairo.mp3', 'public/audio/adhan_makkah.mp3', 'public/audio/adhan_husary.mp3']) {
     assert.ok(!fs.existsSync(f), `${f} must not ship`)
   }
@@ -95,7 +95,7 @@ test('V13.3 Final Overhaul: Local Adhan MP3s, Radio rotation, CSS Theme Override
     const ymlFiles = fs.readdirSync(wfDir).filter(f => f.endsWith('.yml') || f.endsWith('.yaml'))
     if (ymlFiles.includes('android-apk.yml')) {
       const yml = fs.readFileSync(wfDir + '/android-apk.yml', 'utf8')
-      assert.ok(yml.includes('/raw') && !yml.includes('adhan.mp3') && yml.includes('prayer_*.mp3')) // no adhan ships (05/12/2026)
+      assert.ok(yml.includes('/raw') && !yml.includes('adhan.mp3') && yml.includes('prayer_*.mp3')) // no adhan ships (5 ديسمبر 2026)
     }
   }
   const w = fs.readFileSync('src/components/Worship.jsx', 'utf8')

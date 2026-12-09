@@ -5,7 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { createRequire } from 'node:module'
 import { build } from 'esbuild'
-import { todayIso, isoToDmy } from '../src/utils/dateFormat.js'
+import { todayIso, arDate } from '../src/utils/dateFormat.js'
 import { ENR_DATED_READS as evidence } from '../src/data/enrDatedReads.js'
 const require = createRequire(import.meta.url)
 const root = path.resolve(new URL('..', import.meta.url).pathname)
@@ -53,7 +53,7 @@ test('a day that has gone moves out of the list and into a closed block', () => 
   assert.ok(cut > 0, 'the past block is there once a day has gone')
   const before = frames.mid.slice(0, frames.mid.lastIndexOf('<details', cut))
   const after = frames.mid.slice(cut)
-  const goneDay = isoToDmy(allAhead)
+  const goneDay = arDate(allAhead)
   assert.doesNotMatch(before, new RegExp(goneDay), 'no past trip is offered in the open list')
   assert.match(after, new RegExp(goneDay), 'the past trip is kept, whole, in the block')
   assert.match(frames.mid, /عدّى ميعادها/, 'and the screen says so above the list')
@@ -69,5 +69,10 @@ test('when nothing is left ahead, the screen says so and points at today', () =>
   assert.match(frames.old, /https:\/\/obs\.enr\.gov\.eg\//)
   const cut = frames.old.indexOf('رحلات فاتت في القراءة دي')
   const open = frames.old.slice(0, frames.old.lastIndexOf('<details', cut))
-  for (const d of days) assert.doesNotMatch(open, new RegExp(isoToDmy(d)), 'no past trip is in the open list')
+  // The day is words now, and the section heading summarises the whole read («من 23 و24 نوفمبر 2026»), so a plain
+  // substring search finds the day inside a range label rather than inside a trip. The check is about the trips, so
+  // it reads the rows only: a day may appear in the heading, never as a row of the open list. Ahmed, 9 Dec.
+  const rows = open.slice(open.search(/<(ol|table)\b/))
+  const dayPattern = d => new RegExp(arDate(d).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+  for (const d of days) assert.doesNotMatch(rows, dayPattern(d), 'no past trip is in the open list')
 })

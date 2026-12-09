@@ -8,7 +8,7 @@ const src = readFileSync(new URL('../src/components/RailJourneyFinder.jsx', impo
 
 test('each result names the day its times were read for', () => {
   assert.ok(src.includes('المواعيد من قراءة يوم'))
-  assert.ok(src.includes('isoToDmy(journey.priceTravelDate)'))
+  assert.ok(src.includes('arDate(journey.priceTravelDate)'))
 })
 
 test('a read day that has gone is named as a past reading, not passed off as today', () => {
@@ -21,6 +21,6 @@ test('the date field says it does not filter the catalogue', () => {
 })
 
 test('the day is compared with the one the date field already uses, in the phone zone', () => {
-  assert.match(src, /import \{isoToDmy\} from '\.\.\/utils\/dateFormat'/)
+  assert.match(src, /import \{ arDate \} from '\.\.\/utils\/dateFormat'/)
   assert.match(src, /const today = CAIRO_DAY\.format\(new Date\(\)\)/)
 })

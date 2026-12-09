@@ -1,3 +1,4 @@
+import { arDate } from './dateFormat.js'
 // Every train that runs one route on one day, read from the railway's own booking engine
 // (obs.enr.gov.eg) at the moment the person asks. No cache, no polling, no background sweep.
 //
@@ -238,6 +239,15 @@ export const cairoReadStamp = value => {
   return `${day.split('-').reverse().join('/')} · ${clock}`
 }
 
+// The same read stamp with the day in words: a date a person reads is words, and the clock stays digits.
+// One place formats it, so every read stamp on a screen reads the same way.
+export const cairoReadWords = value => {
+  const stamp = cairoStamp(value instanceof Date ? value.getTime() : value)
+  if (!stamp) return ''
+  const [day, time] = stamp.split('T')
+  return `${arDate(day)} · ${time}`
+}
+
 // Pure: one timetable answer into trips we can match. A trip is kept only when every point carries an
 // id and two readable minute counts; anything else is dropped rather than guessed at.
 export function parseTimetable(raw) {
@@ -279,6 +289,30 @@ export function tripStopTimes(trip) {
     cursor += point.stand * 60000
     return { id: point.id, arriveIso, departIso: new Date(cursor).toISOString() }
   })
+}
+
+// Every trip the railway runs between two stations on one day, taken from its own day timetable, with
+// the times at both ends. The booking answer stops listing a train once it is no longer on sale, so on
+// the day itself it can carry a third of the day's trips; this is how the screen shows the whole day
+// without inventing a price for the ones it cannot sell.
+export function timetableRouteTrips(trips, fromId, toId) {
+  if (!Array.isArray(trips) || !fromId || !toId) return []
+  const out = []
+  for (const trip of trips) {
+    const ids = trip.points.map(point => point.id)
+    const start = ids.indexOf(String(fromId))
+    const end = ids.indexOf(String(toId))
+    if (start === -1 || end === -1 || end <= start) continue
+    const times = tripStopTimes(trip)
+    const board = times[start]
+    const alight = times[end]
+    if (!board || !alight) continue
+    const departMs = Date.parse(board.departIso)
+    const arriveMs = Date.parse(alight.arriveIso)
+    if (!Number.isFinite(departMs) || !Number.isFinite(arriveMs) || arriveMs <= departMs) continue
+    out.push({ no: trip.no, departIso: board.departIso, arriveIso: alight.arriveIso, durationMin: Math.round((arriveMs - departMs) / 60000) })
+  }
+  return out
 }
 
 // The stops between two stations on the train we already read from the booking answer, or null.

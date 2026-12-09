@@ -13,6 +13,7 @@ import { useAdminSummary } from './useAdminSummary.js'
 import { isStale } from './summaryModel.js'
 import { PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, providerOf, toDate, userActivitySegment } from './analytics'
 import { accountLabel, shownOr } from './userRowLabel'
+import { PAGE_SEARCH_NOTE, countContradiction, isFresh, lastReadText, pageFootText } from './pagedSources'
 
 const rel = v => {
   const d = toDate(v); if (!d) return '—'
@@ -28,7 +29,7 @@ const rel = v => {
   return dd < 60 ? (dd === 1 ? 'من يوم' : dd === 2 ? 'من يومين' : `من ${dd} ${dd <= 10 ? 'أيام' : 'يوم'}`) : dmyTime(d, { time: false })
 }
 
-export default function AdminUsers({ d, loading, reload, openUser360, exportCsv, isOwner = false }) {
+export default function AdminUsers({ d, loading, reload, openUser360, exportCsv, isOwner = false, pageInfo, onLoadMore, paging }) {
   const metricNow = useMetricClock()
   const [q, setQ] = useState('')
   // Opens on everyone. A provider filter that starts applied makes six Google accounts read as the whole population
@@ -45,6 +46,8 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
     return { ...u, id: u.uid, displayName: cp.displayName || u.name || '', username: cp.username || '', sub: subs.get(u.uid) || null, pro: computeSubscriptionStatus(subs.get(u.uid)), points: Number(cp.points || 0), referrals: Number(cp.referralsCount || 0), provider: providerOf(u), firstAt: toDate(u.firstSeen)?.getTime() || 0, lastAt: toDate(u.lastSeen || u.firstSeen)?.getTime() || 0 }
   }), [d.users, profiles, subs])
 
+  const usersPage = (pageInfo && pageInfo('users')) || {}
+  const loadedUsers = (d.users || []).length
   const needle = catalogSearchKey(q)
   const filtered = rows.filter(r => {
     if (prov !== 'all' && r.provider !== prov) return false
@@ -86,6 +89,10 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
           {!summary.live && <button type="button" onClick={reloadSummary} disabled={summaryState === 'loading'} className="font-bold text-brand underline disabled:opacity-50 dark:text-mint">{summaryState === 'loading' ? 'بيتحمّل…' : 'حدّث الملخص'}</button>}
         </p>}
         {!summary && summaryState === 'offline' && <p className="border-b border-line px-3 py-2 text-xs text-amber-700 dark:border-night-line dark:text-amber-300" role="status">حالة تحديث الملخص العام غير متاحة حالياً؛ الأرقام أسفل من المصادر المحددة بجانب كل رقم.</p>}
+        <p className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2 text-xs text-slate-600 dark:border-night-line dark:text-slate-300" role="status">
+          <span>{lastReadText(usersPage.at)}{isFresh(usersPage.at) ? ' · من الكاش' : ''} · {pageFootText({ loaded: loadedUsers, total: d.st?.usersTotal, hasMore: !usersPage.done, done: usersPage.done })}</span>
+          <button type="button" onClick={reload} disabled={loading} className="font-bold text-brand underline disabled:opacity-50 dark:text-mint">{loading ? 'بيتحمّل…' : 'تحديث'}</button>
+        </p>
         <div className="flex flex-wrap items-center gap-2 border-b border-line p-3 dark:border-night-line">
           <div className="relative w-full flex-1 basis-56">
             <Search size={15} className="pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-400 [inset-inline-start:12px]" />
@@ -97,6 +104,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
           </select>
           <Segmented value={seg} onChange={setSeg} options={[['all', 'الكل'], ['active', 'نشط'], ['dormant', 'خامل'], ['pro', 'Pro']]} />
         </div>
+        <p className="border-b border-line px-3 py-1.5 text-xs text-slate-500 dark:border-night-line dark:text-slate-400">{PAGE_SEARCH_NOTE} · الفلاتر كمان على المحمّل</p>
         {proFilterUnavailable ? <p role="alert" className="p-4 text-sm text-rose-700 dark:text-rose-300">ملفات المجتمع ما اتحمّلتش؛ فلتر Pro مش متاح دلوقتي. حدّث البيانات أو اختار فلتر تاني.</p> : <DataTable label="جدول المستخدمين" columns={columns} rows={filtered} onRowClick={r => openUser360(r.uid)} cardRender={r => (
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
@@ -109,8 +117,13 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
               {r.pro.isPro && <Badge tone="pro">Pro</Badge>}
             </div>
           </div>)} initialSort={{ key: 'lastAt', dir: 'desc' }} />}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line p-3 text-xs dark:border-night-line">
+          <span role="status">{pageFootText({ loaded: loadedUsers, total: d.st?.usersTotal, hasMore: !usersPage.done, done: usersPage.done })}</span>
+          <Button onClick={() => onLoadMore && onLoadMore('users')} disabled={!onLoadMore || !!paging || usersPage.done || !usersPage.cursor}>{paging === 'users' ? 'بيتحمّل…' : 'حمّل 50 كمان'}</Button>
+        </div>
+        {countContradiction({ loaded: loadedUsers, total: d.st?.usersTotal }) && <p role="alert" className="border-t border-line px-3 py-2 text-xs leading-6 text-amber-700 dark:border-night-line dark:text-amber-300">العدّاد رجع {fmtNum(d.st?.usersTotal)} والصفوف المحمّلة {fmtNum(loadedUsers)}: العدّاد أقل من المحمّل، وده تناقض مش رقم بيتعرض كأنه صح.</p>}
       </Card>
-      <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="cursor-pointer font-bold">عن الأرقام وحدودها</summary><p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">أحدث 1000 سجل بأول ظهور بعد تاريخ الإطلاق؛ السجلات الأقدم من الإطلاق مش في الجدول. الطريقة المحفوظة مش كل طرق حسابات الدخول. اضغط على أي صف لعرض ملفه.</p></details>
+      <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="cursor-pointer font-bold">عن الأرقام وحدودها</summary><p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">بيتحمّل 50 سجل في المرة بأول ظهور بعد تاريخ الإطلاق؛ «حمّل 50 كمان» بيجيب اللي بعده. السجلات الأقدم من الإطلاق مش في الجدول. الطريقة المحفوظة مش كل طرق حسابات الدخول. اضغط على أي صف لعرض ملفه.</p></details>
       <div className="mt-4">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="سجلات محمّلة" value={fmtNum(rows.length)} foot={totalFoot(sourceHasData(d.sources?.usersTotal), d.st?.usersTotal, fmtNum)} />

@@ -18,7 +18,7 @@ test('the line under the rows names both stations, the day searched and the minu
   assert.match(ok, /data-testid="enr-seat-attribution"/)
   assert.match(ok, /\{fromName\}/)
   assert.match(ok, /\{toName\}/)
-  assert.match(ok, /isoToDmy\(date\)/, 'the day that was searched, in d/m/yyyy')
+  assert.match(ok, /arDate\(date\)/, 'the day that was searched, in words')
   assert.match(ok, /clockCairo\(result\.readAt\)/, 'the minute of the read')
   assert.match(ok, /الجزء اللي انت مسافر فيه/)
 })

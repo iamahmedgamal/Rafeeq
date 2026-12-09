@@ -14,7 +14,7 @@ test('a route row with a starting price must carry a travel date and a fetch dat
 test('the label shows both dates and says the price is not fixed; no label without dates', () => {
   const ok = { startFrom: 280, priceTravelDate: '2026-12-05', priceFetchedAt: '2026-11-30', priceClass: 'سوبر جو' }
   const l = routePriceLabel(ok)
-  assert.match(l, /من 280 ج/); assert.match(l, /05\/12\/2026/); assert.match(l, /30\/11\/2026/); assert.match(l, /مش سعر ثابت/)
+  assert.match(l, /من 280 ج/); assert.match(l, /5 ديسمبر 2026/); assert.match(l, /30 نوفمبر 2026/); assert.match(l, /مش سعر ثابت/)
   assert.equal(routePriceLabel({ startFrom: 280 }), '')
   assert.equal(routePriceLabel({ startFrom: 280, priceTravelDate: '2026-12-05' }), '')
   assert.equal(routePriceLabel({ startFrom: 0, priceTravelDate: '2026-12-05', priceFetchedAt: '2026-11-30' }), '')

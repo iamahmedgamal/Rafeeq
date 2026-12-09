@@ -22,10 +22,7 @@ function walk(dir, out = []) {
 //   - the few sentences below that talk about a journey or a read day the reader picked.
 // Adding a file here is a decision, not a shortcut: say why in the entry.
 const ALLOWED = new Map([
-  ['src/utils/dateFormat.js', 'the formatters themselves'],
-  ['src/utils/readAge.js', 'a read day that travels with its age: «09/12/2026، قبل يومين»'],
-  ['src/utils/routePrice.js', 'a fare sentence about the journey day the reader picked'],
-  ['src/utils/enrSample.js', 'train sample sentences about the journey and read days they quote']
+  ['src/utils/dateFormat.js', 'the formatters themselves']
 ])
 
 // A comment never reaches the reader, so the scan reads the code without them.
@@ -36,15 +33,48 @@ const withoutComments = src => src.split('\n').filter(line => {
 
 const isAdmin = file => /(^|\/)admin\//.test(file) || /(^|\/)Admin[A-Za-z]*\.(jsx|js)$/.test(file)
 
+// A day printed as numbers can arrive two ways: the formatter called, dmy(x), or the formatter handed over as a
+// value, map(dmy), => dmy, = dmy, ? dmy : dmy. The second way slipped through a scan that only looked for the call
+// and left a whole branch of the trains screen printing 23/11/2026. Both ways fail here, and the message names the
+// file, the line and the line's text so the fix takes a minute.
+const DAY_PRINTING = [
+  /(?<![A-Za-z])(?:dmy|isoToDmy)\s*\(/,
+  /\.map\(\s*(?:dmy|isoToDmy)\s*\)/,
+  /=>\s*(?:dmy|isoToDmy)\b(?!\s*\()/,
+  /=\s*(?:dmy|isoToDmy)\b(?!\s*\()/,
+  /[?:,]\s*(?:dmy|isoToDmy)\b(?!\s*\()/,
+  // A day assembled by hand out of the ISO parts prints numbers just as surely as a formatter call does:
+  // checkedAt.split('-').reverse().join('/') on the bill calculator printed 09/12/2026 with no formatter in sight.
+  // Ahmed, 9 Dec.
+  /\.split\(\s*['"`]-['"`]\s*\)\s*\.reverse\(\)\s*\.join\(\s*['"`][/.\-]['"`]\s*\)/
+]
+
+// The day-assembly form is new, so the screens that still do it are named here with the reason and the owner,
+// the same way the isoToDmy backlog is named. A file that stops printing numbers must leave this map, so the
+// backlog cannot go stale and cannot quietly hold a clean file.
+const DAY_ASSEMBLY_BACKLOG = new Map([
+  ['src/utils/enrDay.js', 'cairoReadStamp still builds dd/mm/yyyy · HH:MM; the trains patch moved the board to cairoReadWords, so this stamp is unused and goes with the trains work']
+])
+
 test('no screen prints a day as numbers', () => {
-  const offenders = []
+  const hits = []
   for (const file of walk('src')) {
     if (isAdmin(file)) continue
     if (ALLOWED.has(file)) continue
     const src = fs.readFileSync(path.join(ROOT, file), 'utf8')
-    if (/(?<![A-Za-z])dmy\(/.test(src)) offenders.push(file)
+    src.split('\n').forEach((rawLine, i) => {
+      const start = rawLine.trimStart()
+      if (start.startsWith('//') || start.startsWith('import ')) return
+      // dmyToIso(isoToDmy(x)) === x is a round-trip check, never a day on a screen.
+      const line = rawLine.replace(/dmyToIso\(isoToDmy\(/g, ' ')
+      if (DAY_PRINTING.some(re => re.test(line))) hits.push({ file, at: file + ':' + (i + 1) + '  ' + rawLine.trim().slice(0, 120) })
+    })
   }
-  assert.deepEqual(offenders, [], 'these files print a day as numbers instead of words: ' + offenders.join(', '))
+  const offenders = hits.filter(hit => !DAY_ASSEMBLY_BACKLOG.has(hit.file)).map(hit => hit.at)
+  assert.deepEqual(offenders, [], 'these lines print a day as numbers instead of words:\n  ' + offenders.join('\n  '))
+  for (const [file, reason] of DAY_ASSEMBLY_BACKLOG) {
+    assert.ok(hits.some(hit => hit.file === file), `${file} no longer prints a day as numbers, so drop it from the backlog (${reason})`)
+  }
 })
 
 test('every exception is still an exception, so the list cannot go stale', () => {
@@ -70,7 +100,6 @@ test('the copy that fills the embassy and school screens holds no day as numbers
 // one. Every file below is a batch still to come, named with the reason it is still numeric; a file that becomes
 // clean must leave this list, so the backlog cannot go stale. Ahmed, 9 Dec: one patch per group.
 const DATA_BACKLOG = new Map([
-  ['src/data/services.js', 'service verdicts and notes still print days as numbers'],
   ['src/data/boycottBrandReference.js', 'owner-ruling notes still print days as numbers'],
   ['src/data/transportPrices/bus/*.json', 'bus price rows still print days as numbers'],
 ])

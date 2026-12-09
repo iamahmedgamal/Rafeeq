@@ -77,7 +77,9 @@ test('ENR 24 Nov time conflicts become dated notes and never change the recorded
   assert.match(enrSampleNote({ no: '986', dep: '02:00 م', arr: '07:15 م', line: 'x', stops: [] }), /زي الدليل/)
   const train = { no: '915', dep: '03:35 م', line: 'القاهرة ← الإسكندرية', stops: ['القاهرة (رمسيس)', 'الإسكندرية'] }
   const note = enrSampleNote(train)
-  assert.match(note, /24\/11\/2026/)
+  // The conflict note names its days in words like every other screen, not 24/11/2026. Ahmed, 9 Dec.
+  assert.match(note, /24 نوفمبر 2026/)
+  assert.match(note, /22 نوفمبر 2026/)
   assert.match(note, /15:10/)
   assert.match(note, /يوم واحد/)
   assert.equal(train.dep, '03:35 م')

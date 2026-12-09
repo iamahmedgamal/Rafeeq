@@ -26,8 +26,8 @@ test('the saved-reads label always names its days', () => {
   assert.equal(enrSampleDays({ '2026-11-22': 1, '2026-11-24': 1 }), '22–24 نوفمبر 2026')
   assert.equal(enrSampleDays({ '2026-11-22': 1 }), '22 نوفمبر 2026')
   // A span across a month or a year has no single month name; it still says both ends and their years.
-  assert.equal(enrSampleDays({ '2026-11-22': 1, '2026-12-03': 1 }), '22/11/2026 – 03/12/2026')
-  assert.equal(enrSampleDays({ '2026-12-28': 1, '2027-12-03': 1 }), '28/12/2026 – 03/12/2027')
+  assert.equal(enrSampleDays({ '2026-11-22': 1, '2026-12-03': 1 }), '22 نوفمبر 2026 – 3 ديسمبر 2026')
+  assert.equal(enrSampleDays({ '2026-12-28': 1, '2027-12-03': 1 }), '28 ديسمبر 2026 – 3 ديسمبر 2027')
   assert.equal(enrSampleDays({}), '')
   // The summary never falls back to a label with no date at all.
   assert.match(src, /enrSampleDays\(\)\?` \(\$\{enrSampleDays\(\)\}\)`:' \(أيام سابقة\)'/)

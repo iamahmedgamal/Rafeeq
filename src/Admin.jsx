@@ -120,6 +120,8 @@ export {can,useAuthRole} from './adminAuth'
 import {can,useAuthRole} from './adminAuth'
 import DateInput from './components/ui/DateInput.jsx'
 
+import { PAGE_SIZE, isFresh, lastReadText, mergePage } from './admin/pagedSources'
+
 const col=n=>collection(db,n)
 const cnt=async q=>requireMetricCount((await getCountFromServer(q)).data().count)
 const rows=async (ref, map)=>(await getDocsFromServer(ref)).docs.map(map)
@@ -148,9 +150,52 @@ function AdminSession({s}){
   const [selectedTab,setTab]=useState(()=>window.history.state?.rafeeqAdminTab||'home'),[setSub,setSetSub]=useState('app'),[msg,setMsg]=useState('')
   const acceptedNavigation=useRef({ ...window.history.state, rafeeqAdminTab:selectedTab, rfqAdminIndex:adminHistoryIndex(window.history.state) })
   const rollingBackNavigation=useRef(false)
-  const [d,setD]=useState({services:[],tickets:[],msgs:[],staff:[],users:[],events:[],redemptions:[],st:{},apk:'',notice:'',onlineCount:null,tokensCount:null,usersLoaded:false,paymentsLoaded:false,profilesLoaded:false,ticketsLoaded:false})
+  const [d,setD]=useState({services:[],tickets:[],msgs:[],users:[],events:[],redemptions:[],st:{},apk:'',notice:'',onlineCount:null,tokensCount:null,usersLoaded:false,paymentsLoaded:false,profilesLoaded:false,ticketsLoaded:false})
   const [staticLoading,setStaticLoading]=useState(true)
   const loadRevision=useRef(0),dataSnapshot=useRef(d),activeLoad=useRef(false),queuedLoad=useRef([])
+  // Paging per source: where the last page ended, whether the source is exhausted, and when it was last read.
+  // The panel used to read 1,000 users, 300 profiles and 300 subscriptions to draw one table.
+  const pageRef=useRef({})
+  const [paging,setPaging]=useState('')
+  const [pageTick,setPageTick]=useState(0)
+  const pageInfo=key=>pageRef.current[key]||{}
+  // One page, plus the cursor that continues it. What the screen shows is what gets read. A page read in the last
+  // five minutes is served from memory: switching tabs used to re-read every source every time. «تحديث» passes force.
+  const readPage=async(key,ref,map,force)=>{
+    const cached=pageRef.current[key]
+    if(!force&&cached&&cached.rows&&isFresh(cached.at))return cached.rows
+    const snap=await getDocsFromServer(ref)
+    const docs=snap.docs
+    const page=docs.map(map)
+    pageRef.current={...pageRef.current,[key]:{cursor:docs.length?docs[docs.length-1]:null,done:docs.length<PAGE_SIZE,at:Date.now(),rows:page}}
+    setPageTick(t=>t+1)
+    return page
+  }
+  // «حمّل 50 كمان» starts where the last page stopped, so nothing already on screen is read a second time.
+  const appendPage=async key=>{
+    const state=pageInfo(key)
+    if(paging||!state.cursor||state.done)return
+    const field={users:'users',profiles:'cProfs',subs:'subs',ai:'ai',payments:'payReqs'}[key]
+    const map={users:x=>({...x.data(),uid:x.id}),profiles:x=>({uid:x.id,...x.data()}),subs:x=>({uid:x.id,...x.data()}),ai:x=>x.data(),payments:x=>({id:x.id,...x.data()})}[key]
+    const build={
+      users:()=>query(col('users'),where('firstSeen','>=',LAUNCH_CUTOFF_ISO),orderBy('firstSeen','desc'),startAfter(state.cursor),limit(PAGE_SIZE)),
+      profiles:()=>query(col('communityProfiles'),startAfter(state.cursor),limit(PAGE_SIZE)),
+      subs:()=>query(col('subscriptions'),startAfter(state.cursor),limit(PAGE_SIZE)),
+      ai:()=>query(col('aiUsageLogs'),orderBy('ts','desc'),startAfter(state.cursor),limit(PAGE_SIZE)),
+      payments:()=>query(col('paymentRequests'),orderBy('createdAt','desc'),startAfter(state.cursor),limit(PAGE_SIZE))
+    }[key]
+    if(!build)return
+    setPaging(key)
+    try{
+      const snap=await getDocsFromServer(build())
+      const docs=snap.docs
+      pageRef.current={...pageRef.current,[key]:{cursor:docs.length?docs[docs.length-1]:null,done:docs.length<PAGE_SIZE,at:Date.now()}}
+      const merged=mergePage(dataSnapshot.current[field]||[],docs.map(map))
+      dataSnapshot.current={...dataSnapshot.current,[field]:merged}
+      setD(dataSnapshot.current)
+    }catch(e){ setMsg('تعذّر تحميل الدفعة التالية: '+(e?.message||e)) }
+    finally{ setPaging(''); setPageTick(t=>t+1) }
+  }
   dataSnapshot.current=d
   const [settingsReady,setSettingsReady]=useState(false)
   const settingsRaw=useRef(null),settingsForm=useRef(null),settingsCapture=useRef(false)
@@ -459,10 +504,12 @@ function AdminSession({s}){
       eventsTotal:()=>cnt(query(col('events'),where('ts','>=',LAUNCH_CUTOFF_DATE))),
       installs:()=>cnt(query(col('events'),where('p','==','install'),where('ts','>=',LAUNCH_CUTOFF_DATE))),
       usersTotal:canReadUsers?()=>cnt(query(col('users'),where('firstSeen','>=',LAUNCH_CUTOFF_ISO))):null,
-      staff:role==='owner'||role==='superadmin'?()=>rows(col('admins'),x=>({...x.data(),email:x.id})):null,
+      // staff used to be read here (the admins collection) and no screen ever consumed d.staff: the staff tab renders
+      // AdminStaff from Auth, not from this. Third dead reader in this file; the reachability test now has no exceptions.
       // Every record registered since launch is read directly (no top-400 sample), so figures computed from
-      // it (active in 30 days, platform, guests) are exact. Cap 1000 (SOURCE_LIMITS.users): the page says so if hit.
-      users:canReadUsers?async()=>(await rows(query(col('users'),where('firstSeen','>=',LAUNCH_CUTOFF_ISO),orderBy('firstSeen','desc'),limit(1000)),x=>({...x.data(),uid:x.id}))).filter(u=>sinceLaunch(u.firstSeen)):null,
+      // it (active in 30 days, platform, guests) are exact. One page of 50 is read; «حمّل 50 كمان» continues it with a
+      // cursor, and the foot names how many of how many are loaded.
+      users:canReadUsers?async()=>(await readPage('users',query(col('users'),where('firstSeen','>=',LAUNCH_CUTOFF_ISO),orderBy('firstSeen','desc'),limit(PAGE_SIZE)),x=>({...x.data(),uid:x.id}),force)).filter(u=>sinceLaunch(u.firstSeen)):null,
       // Exact whole-collection numbers by server-side count aggregation (about 1 read per 1000 entries).
       // TYPES MATTER: users.firstSeen is an ISO STRING but users.lastSeen is a Firestore TIMESTAMP. A string filter on
       // lastSeen returns a silent 0, so lastSeen is filtered with Timestamp only. Launch AND active-30 together would
@@ -485,13 +532,15 @@ function AdminSession({s}){
         const webCounted=await Promise.all(names.map(async v=>({v,n:await cnt(query(col('users'),where('native','==',false),where('appVersion','==',v)))})))
         return {all,active30,withVer,native,versions:counted.filter(r=>r.n>0).sort((a,b)=>b.n-a.n),nativeVersions:nativeCounted.filter(r=>r.n>0).sort((a,b)=>b.n-a.n),webVersions:webCounted.filter(r=>r.n>0).sort((a,b)=>b.n-a.n)}
       }:null,
-      events:()=>rows(query(col('events'),where('ts','>=',LAUNCH_CUTOFF_DATE),orderBy('ts','desc'),limit(200)),x=>x.data()),
-      redemptions:can(s,'settings')?()=>rows(query(col('promoRedemptions'),limit(100)),x=>x.data()):null,
-      payments:canReadPayments?()=>rows(query(col('paymentRequests'),orderBy('createdAt','desc'),limit(SOURCE_LIMITS.payments)),x=>({id:x.id,...x.data()})):null,
-      profiles:()=>rows(query(col('communityProfiles'),limit(300)),x=>({uid:x.id,...x.data()})),
+      // events used to be read here (200 rows) and nothing ever requested it: the overview reads events with its own
+      // reader and cache, and the events family lists no sources. A reader nothing asks for is a trap for the next tab.
+      // redemptions used to be read here (100 rows) and nothing ever rendered it: AdminRewards fetches redemptions
+      // through its own API. Deleted with events; a test asserts every reader is reachable from a tab or a family.
+      payments:canReadPayments?()=>readPage('payments',query(col('paymentRequests'),orderBy('createdAt','desc'),limit(PAGE_SIZE)),x=>({id:x.id,...x.data()}),force):null,
+      profiles:()=>readPage('profiles',query(col('communityProfiles'),limit(PAGE_SIZE)),x=>({uid:x.id,...x.data()}),force),
       // Pro lives on the subscription record, not on the profile. Read as a sample, and every screen says so.
-      subs:()=>rows(query(col('subscriptions'),limit(300)),x=>({uid:x.id,...x.data()})),
-      ai:canReadAi?()=>rows(query(col('aiUsageLogs'),orderBy('ts','desc'),limit(100)),x=>x.data()):null,
+      subs:()=>readPage('subs',query(col('subscriptions'),limit(PAGE_SIZE)),x=>({uid:x.id,...x.data()}),force),
+      ai:canReadAi?()=>readPage('ai',query(col('aiUsageLogs'),orderBy('ts','desc'),limit(PAGE_SIZE)),x=>x.data(),force):null,
       tokens:can(s,'outbound')?()=>cnt(col('fcmTokens')):null
     }
     const sources=selectAdminReaders(availableSources,selectedTab,[...requested])
@@ -504,7 +553,7 @@ function AdminSession({s}){
     const result=Object.fromEntries(await Promise.all(Object.entries(sources).map(async ([key,read])=>[key,await readAdminSource(read)])))
     if(revision!==loadRevision.current){activeLoad.current=false;return}
     const previous=dataSnapshot.current,retained=(key,value)=>result[key]||{state:previous.sources?.[key]||'not_requested',value}
-    const settings=retained('settings',settingsRaw.current),eventsTotal=retained('eventsTotal',previous.st?.events),installs=retained('installs',previous.st?.installs),usersTotal=retained('usersTotal',previous.st?.usersTotal),staff=retained('staff',previous.staff),users=retained('users',previous.users),events=retained('events',previous.events),redemptions=retained('redemptions',previous.redemptions),payments=retained('payments',previous.payReqs),profiles=retained('profiles',previous.cProfs),subs=retained('subs',previous.subs),ai=retained('ai',null),tokens=retained('tokens',previous.tokensCount),userCounts=retained('userCounts',previous.st?.userCounts)
+    const settings=retained('settings',settingsRaw.current),eventsTotal=retained('eventsTotal',previous.st?.events),installs=retained('installs',previous.st?.installs),usersTotal=retained('usersTotal',previous.st?.usersTotal),users=retained('users',previous.users),events=retained('events',previous.events),redemptions=retained('redemptions',previous.redemptions),payments=retained('payments',previous.payReqs),profiles=retained('profiles',previous.cProfs),subs=retained('subs',previous.subs),ai=retained('ai',null),tokens=retained('tokens',previous.tokensCount),userCounts=retained('userCounts',previous.st?.userCounts)
     const apd=settings.value||{}
     const apkUrl=apd.apkUrl||'',appNotice=apd.notice||''
     if(Object.hasOwn(result,'settings')&&sourceHasData(settings.state)){
@@ -518,7 +567,7 @@ function AdminSession({s}){
     const prev=dataSnapshot.current
     const nextData={...prev,
       st:{events:eventsTotal.value,installs:installs.value,usersTotal:usersTotal.value,userCounts:userCounts.value},
-      staff:staff.value||[],users:users.value||[],events:events.value||[],redemptions:redemptions.value||[],
+      users:users.value||[],events:events.value||[],redemptions:redemptions.value||[],
       payReqs:payments.value||[],cProfs:profiles.value||[],subs:subs.value||[],subsLoaded:sourceHasData(subs.state),apk:sourceHasData(settings.state)?apkUrl:prev.apk,
       notice:sourceHasData(settings.state)?appNotice:prev.notice,tokensCount:tokens.value,
       usersLoaded:sourceHasData(users.state),paymentsLoaded:sourceHasData(payments.state),profilesLoaded:sourceHasData(profiles.state),
@@ -1000,9 +1049,9 @@ function AdminSession({s}){
           {tab==='tickets'&&can(s,'tickets')&&<AdminDesk onOpenUser={uid=>{const u=d.users.find(x=>x.uid===uid)||{uid,email:'',name:''};openUser360(u.uid||uid)}}/>}
           {tab==='community'&&canUseCommunityAdmin(s)&&<AdminCommunity onInspectUser={openUser360}/>}
           {tab==='msgs'&&can(s,'outbound')&&<div className="space-y-4"><NotifyTools setMsg={setMsg}/><AdminAudience canReadTickets={can(s,'tickets')}/></div>}
-          {tab==='users'&&<AdminUsers d={d} loading={staticLoading} reload={()=>loadStatic(false,['users','profiles','usersTotal'])} openUser360={openUser360} exportCsv={exportCsv} isOwner={role==='owner'}/>}
-          {tab==='ai'&&<AdminAI users={d.users||[]} profiles={d.cProfs||[]} openUser360={openUser360} exportCsv={exportCsv} settingsReady={settingsReady} reloadSettings={()=>loadStatic(false,['settings'],true)} aiOn={aiOn} setAiOn={setAiOn} aiFreeLim={aiFreeLim} setAiFreeLim={setAiFreeLim} aiProLim={aiProLim} setAiProLim={setAiProLim} onSave={()=>saveAllSettings('المساعد الذكي')} aiDiag={aiDiag} runDiagnostic={async()=>{setAiDiag('جاري الفحص…');const r=await adminApi('/api/ai',{action:'ask',question:'اختبار سريع: ما عاصمة مصر؟'},30000);setAiDiag(r.ok&&r.answer?`يعمل — ${r.model||'Gemini'}`:`لا يعمل — ${r.reason||r.error||'سبب غير معروف'}${r.reason==='no_key'?' (أضف GEMINI_API_KEY في Vercel)':''}`)}}/>}
-          {tab==='referrals'&&<AdminReferrals d={d} openUser360={openUser360}/>}
+          {tab==='users'&&<AdminUsers d={d} loading={staticLoading} reload={()=>loadStatic(false,['users','profiles','subs','usersTotal'])} openUser360={openUser360} exportCsv={exportCsv} isOwner={role==='owner'} pageInfo={pageInfo} onLoadMore={appendPage} paging={paging} pageTick={pageTick}/>}
+          {tab==='ai'&&<AdminAI users={d.users||[]} profiles={d.cProfs||[]} openUser360={openUser360} exportCsv={exportCsv} settingsReady={settingsReady} reloadSettings={()=>loadStatic(false,['settings'],true)} aiOn={aiOn} setAiOn={setAiOn} aiFreeLim={aiFreeLim} setAiFreeLim={setAiFreeLim} aiProLim={aiProLim} setAiProLim={setAiProLim} onSave={()=>saveAllSettings('المساعد الذكي')} aiDiag={aiDiag} aiLogs={d.ai} aiLogsState={d.sources?.ai} aiPage={pageInfo('ai')} onLoadMore={appendPage} paging={paging} runDiagnostic={async()=>{setAiDiag('جاري الفحص…');const r=await adminApi('/api/ai',{action:'ask',question:'اختبار سريع: ما عاصمة مصر؟'},30000);setAiDiag(r.ok&&r.answer?`يعمل — ${r.model||'Gemini'}`:`لا يعمل — ${r.reason||r.error||'سبب غير معروف'}${r.reason==='no_key'?' (أضف GEMINI_API_KEY في Vercel)':''}`)}}/>}
+          {tab==='referrals'&&<AdminReferrals d={d} openUser360={openUser360} pageInfo={pageInfo} onLoadMore={appendPage} paging={paging}/>}
           {tab==='releases'&&<AdminReleases d={d} setMsg={setMsg}/>}
           {tab==='prices'&&can(s,'services')&&<AdminPrices/>}
           {tab==='export'&&role==='owner'&&<AdminCustomerExport/>}

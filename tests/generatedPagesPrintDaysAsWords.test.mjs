@@ -71,7 +71,6 @@ test('the sitemap keeps ISO days, because that is what the format is', () => {
 // are still to move. Deliberately not listed: scripts/generate-brand-reference.mjs writes the English
 // owner-ruling notes in src/data/boycottBrandReference.js, which Ahmed decided on 9 Dec stay English as they are.
 const SCRIPT_BACKLOG = new Map([
-  ['scripts/gen-seo.mjs', 'the SEO page generator still prints review days as numbers'],
   ['scripts/build-visa-merge.mjs', 'the visa research importer writes a read day into the copy as numbers']
 ])
 
@@ -96,14 +95,15 @@ test('no generator prints a day as numbers outside the named backlog', () => {
 // are the ones still doing it; each has to move to arDate() (and its <bdi dir="ltr"> to dir="auto") and leave the
 // list. Ahmed, 9 Dec.
 const ISO_TO_DMY_BACKLOG = new Map([
-  ['src/components/EnrSeatCheck.jsx', 'seat check still prints its read day as numbers'],
-  ['src/components/HolidaysCard.jsx', 'holiday cards still print their read day as numbers'],
-  ['src/components/EnrDatedSamples.jsx', 'dated train samples still print the read day as numbers'],
-  ['src/components/RailJourneyFinder.jsx', 'the journey card still prints its price-read day as numbers'],
-  ['src/utils/enrSeats.js', 'seat sentences still print the read day as numbers'],
-  ['src/utils/enrDay.js', 'cairoReadStamp builds dd/mm/yyyy · HH:MM for the train screen'],
-  ['src/utils/enrSampleDays.js', 'sample-day copy still prints the read day as numbers']
 ])
+
+// Not display, and not excused by file name either: a round-trip check (dmyToIso(isoToDmy(value)) === value) never
+// reaches a reader, so that exact expression is stripped before the scan. Any other call to isoToDmy in the same
+// file still fails, which is the point: the exception is the expression, not the file it happens to live in.
+const ISO_TO_DMY_ROUND_TRIP = /dmyToIso\(isoToDmy\(/g
+
+// The formatter is defined next to its own name, so the file that defines it is not a caller.
+const ISO_TO_DMY_DEFINITION = 'src/utils/dateFormat.js'
 
 function walkSrc(dir, out = []) {
   for (const entry of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
@@ -116,8 +116,9 @@ function walkSrc(dir, out = []) {
 
 test('no screen builds a numeric day through isoToDmy outside the named backlog', () => {
   const files = walkSrc('src').filter(file => !/(^|\/)admin\//.test(file) && !/(^|\/)Admin[A-Za-z]*\.(jsx|js)$/.test(file))
-  const offenders = files.filter(file => /(?<![A-Za-z])isoToDmy\(/.test(withoutComments(fs.readFileSync(path.join(ROOT, file), 'utf8'))))
-  const unlisted = offenders.filter(file => !ISO_TO_DMY_BACKLOG.has(file) && file !== 'src/utils/dateFormat.js')
+  const reads = file => withoutComments(fs.readFileSync(path.join(ROOT, file), 'utf8'))
+  const offenders = files.filter(file => /(?<![A-Za-z])isoToDmy\(/.test(reads(file).replace(ISO_TO_DMY_ROUND_TRIP, ' ')))
+  const unlisted = offenders.filter(file => !ISO_TO_DMY_BACKLOG.has(file) && file !== ISO_TO_DMY_DEFINITION)
   assert.deepEqual(unlisted, [], 'these files print a day as numbers through isoToDmy and are not in the backlog: ' + unlisted.join(', '))
   for (const [file, reason] of ISO_TO_DMY_BACKLOG) {
     assert.ok(offenders.includes(file), `${file} no longer prints a day as numbers, so drop it from the backlog (${reason})`)

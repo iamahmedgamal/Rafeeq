@@ -21,7 +21,8 @@ test('every service either prints a fee with its page, or says no page publishes
         assert.ok(String(f.verdictText || '').trim() !== '', `${s.id}: a stated absence says so in verdictText`)
         assert.match(String(f.source || ''), /^https:\/\//, `${s.id}: the no-fee row names the page it read`)
         const readDay = String(s.feesReadAt || '') + ' ' + String(f.note || '') + ' ' + String(f.verdictText || '') + ' ' + JSON.stringify(s.fieldProvenance || {})
-        assert.match(readDay, /(\d{4}-\d{2}-\d{2})|(\d{1,2}\/\d{1,2}\/\d{4})/, `${s.id}: the service carries the day its fee page was read`)
+        // 09/12/2026: the day a reader sees is written in words, so the words form counts as the read day too.
+    assert.match(readDay, /(\d{4}-\d{2}-\d{2})|(\d{1,2}\/\d{1,2}\/\d{4})|(\d{1,2} [^ ]+ 20\d{2})/, `${s.id}: the service carries the day its fee page was read`)
         continue
       }
       if (price) {
@@ -41,7 +42,7 @@ test('a fee field is not left flagged once the page has been read', () => {
   assert.deepEqual(flagged.map(s => s.id), [], 'a service that prints a figure never keeps its fee field flagged as unresolved')
 })
 
-test('the passport numbers stand on the ministry page, read on 9/12/2026', () => {
+test('the passport numbers stand on the ministry page, read on 9 ديسمبر 2026', () => {
   for (const id of ['passport', 'passport-renew']) {
     const s = BUILTIN.find(x => x.id === id)
     assert.ok(s, id)

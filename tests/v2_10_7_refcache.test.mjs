@@ -256,7 +256,7 @@ test('id-lost, death copy and driving lost/damaged variants are scoped, separate
   const dtx = d => (typeof d === 'string' ? d : String((d && d.text) || ''))
   assert.ok(dl.find(x => x.id === 'damaged').docs.some(d => /الرخصة التالفة/.test(dtx(d))))
   assert.ok(!dl.find(x => x.id === 'lost').docs.some(d => /التالفة/.test(dtx(d))))
-  // 09/12/2026: the bare lines on both cases now carry the ministry page each one was read on. The old shape (a line
+  // 9 ديسمبر 2026: the bare lines on both cases now carry the ministry page each one was read on. The old shape (a line
   // with no source at all) is what the reader could not check, so it is guarded against rather than kept.
   for (const v of dl) for (const d of v.docs) {
     assert.ok(d && typeof d === 'object', `driving ${v.id}: a paper line is back to a bare string with no source`)

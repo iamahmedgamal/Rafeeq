@@ -4,6 +4,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { PUBLIC_BUSES, INTERCITY_BUSES, MICROBUS_HUBS, GIZA_YARDS, CTA_FARE_SECTION_NOTE, CTA_ROUTE_DOCUMENT_EDITION } from '../src/data/transit.js'
+import { arDate } from '../src/utils/dateFormat.js'
 
 // The date this snapshot was exported from the bundle. Fixed, not the build clock: check-generated
 // re-runs every generator and diffs the output, so a moving date would fail the build every day.
@@ -26,6 +27,19 @@ const UNCONFIRMED = 'غير مؤكد — راجع الجهة الرسمية قب
 
 const STYLE = 'article{border-top:1px solid #dce6e3;padding:1rem 0;overflow-wrap:anywhere}li{margin:.5rem 0}h2{font-size:1rem}h3{font-size:.92rem;margin:1rem 0 .3rem;color:#0f3a3f}.src-host{margin:.1rem 0 .2rem;font-size:.85rem;color:#5b6b6e}.src-note{color:#5b6b6e}.count{font-weight:700}.flag{color:#8a4b00}.route{margin:.3rem 0;color:#33474a}bdi{white-space:nowrap}.snap{margin:1rem 0;padding:.75rem 1rem;background:#f3f7f6;border:1px solid #dce6e3;border-radius:.5rem;font-size:.92rem}'
 
+// A day the reader sees is written in words; a day a machine reads stays ISO. The two patterns refuse a match
+// inside a longer word or URL path, so links and sitemap entries keep their shape.
+const DAY_DMY = /(?<![\d/])(\d{1,2})\/(\d{1,2})\/((?:19|20)\d{2})(?![\d/])/g
+const DAY_ISO = /(?<![\w/.-])((?:19|20)\d{2})-(\d{2})-(\d{2})(?![\w/.-])/g
+function datesInWords(html) {
+  const scripts = []
+  const held = html.replace(/<script[\s\S]*?<\/script>/gi, m => { scripts.push(m); return '\u0000' + (scripts.length - 1) + '\u0000' })
+  const words = held.replace(/>([^<]+)</g, (m, text) => '>' + text
+    .replace(DAY_DMY, (d, a, b, y) => arDate(y + '-' + b.padStart(2, '0') + '-' + a.padStart(2, '0')))
+    .replace(DAY_ISO, d => arDate(d)) + '<')
+  return words.replace(/\u0000(\d+)\u0000/g, (m, i) => scripts[+i])
+}
+
 function page({ title, dir, body, up = '/transit' }) {
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} | رفيق</title><link rel="stylesheet" href="/privacy-style.css"><style>${STYLE}</style></head><body><main><nav><a href="/">رفيق</a><a href="/privacy.html">الخصوصية</a><a href="${up}">فهرس المواصلات</a></nav><h1>${esc(title)}</h1><p class="identity">رفيق تطبيق مستقل وغير حكومي، ولا يمثل أي جهة حكومية ولا ينفذ المعاملات نيابة عن المستخدم. المعلومات استرشادية.</p>
 <p class="snap">دي نسخة مصدّرة بتاريخ <bdi dir="ltr">${EXPORTED_AT}</bdi> من البيانات المدمجة جوه تطبيق رفيق. التطبيق هو المصدر الحيّ؛ لو اتغيّر خط أو تعريفة بعد التاريخ ده، اللي في التطبيق هو الأصح. التغطية والمواعيد والأسعار مش كلها متحققة أو لحظية؛ راجع المشغل قبل السفر.</p>
@@ -35,7 +49,7 @@ ${body}</main></body></html>`
 const write = (rel, html) => {
   const p = path.join(OUT, rel, 'index.html')
   fs.mkdirSync(path.dirname(p), { recursive: true })
-  fs.writeFileSync(p, html)
+  fs.writeFileSync(p, datesInWords(html))
 }
 
 // ---------- buses ----------

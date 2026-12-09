@@ -8,6 +8,7 @@ import {Zap,Droplets,Flame,ExternalLink,Info} from 'lucide-react'
 import {calcElectricityBill,calcKodiMeterBill,KODI_METER_RATE,calcWaterBill,calcGasBill,DEFAULT_ELECTRICITY_SLABS,DEFAULT_WATER_SLABS,EXPENSE_CATEGORIES,parseSmartExpenseText} from '../utils/billCalc'
 import {haptic} from '../utils/haptics'
 import {budgetPeriod, monthBudget, parseAmount} from '../utils/budgetTotals'
+import {arDate} from '../utils/dateFormat'
 
 const slabEn=(l,en)=>en?String(l||'').replace('الشريحة','Tier').replace('ك.و.س','kWh').replace('م³','m³').replace('جنيه','EGP').replace('سعر موحد','Flat'):l
 export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang==='en'
@@ -138,7 +139,7 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
         {UTILITY_RATES.map(r=><div key={r.id}>
           <p className="font-bold">{r.title}{r.state==='estimate'&&<span className="mr-1 rounded-md bg-amber-100 px-1.5 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">{trEn('تقدير', lang)}</span>}</p>
           <ul className="list-disc pr-4">{r.lines.map((l,i)=><li key={i}>{l}</li>)}</ul>
-          <p className="text-slate-500 dark:text-slate-400">{r.note} {trEn('آخر مراجعة', lang)} <bdi dir="ltr">{r.checkedAt.split('-').reverse().join('/')}</bdi>.{r.source&&<> <a href={r.source} target="_blank" rel="noreferrer" className="underline">{trEn('المصدر', lang)}</a></>}</p>
+          <p className="text-slate-500 dark:text-slate-400">{r.note} {trEn('آخر مراجعة', lang)} <bdi dir="auto">{arDate(r.checkedAt)}</bdi>.{r.source&&<> <a href={r.source} target="_blank" rel="noreferrer" className="underline">{trEn('المصدر', lang)}</a></>}</p>
         </div>)}
       </div>
     </details>

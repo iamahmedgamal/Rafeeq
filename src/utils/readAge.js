@@ -1,4 +1,4 @@
-import { dmy } from './dateFormat.js'
+import { arDate } from './dateFormat.js'
 
 // A read date on its own tells a reader when something was read, not whether that is recent. Every place
 // the screen prints a read date also says how old it is, worked out from today at render time so the words
@@ -25,5 +25,5 @@ export function readAgeAr(iso, now = Date.now()) {
 
 export const dmyAge = (iso, now = Date.now()) => {
   const age = readAgeAr(iso, now)
-  return age ? `${dmy(iso)}، ${age}` : dmy(iso)
+  return age ? `${arDate(iso)}، ${age}` : arDate(iso)
 }

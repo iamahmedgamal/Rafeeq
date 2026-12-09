@@ -8,6 +8,7 @@ import { BUILTIN } from '../src/data/services.js'
 import { serviceVisible } from '../src/utils/playContent.js'
 import { hostOf, serviceOfficialLinks } from '../src/utils/officialLinks.js'
 import { REMOVED_SERVICES } from '../src/data/servicesRemoved.js'
+import { arDate } from '../src/utils/dateFormat.js'
 const esc = v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 // A merged page keeps its reader. When a service page was folded into a curated record, its id no longer
 // has a page of its own - functions/_middleware.js 301s the old address to the record that carries the
@@ -94,6 +95,19 @@ const playNote=`<p>بعض المواقع الرسمية المصرية لا تف
 // 200 with the title "Request Rejected" outside Egypt, www.ewra.gov.eg root is 404, and the moj press release renders
 // client-side so it reads empty (replaced by the ministry root, which renders without JavaScript). The app's own rows and the full site page keep them; only this reviewer page drops them.
 const playPageOmits=u=>hostOf(u)==='tagned.mod.gov.eg'||u==='https://www.ewra.gov.eg/'
+// A day the reader sees is written in words; a day a machine reads stays ISO. The two patterns refuse a match
+// inside a longer word or URL path, so links and sitemap entries keep their shape.
+const DAY_DMY = /(?<![\d/])(\d{1,2})\/(\d{1,2})\/((?:19|20)\d{2})(?![\d/])/g
+const DAY_ISO = /(?<![\w/.-])((?:19|20)\d{2})-(\d{2})-(\d{2})(?![\w/.-])/g
+function datesInWords(html) {
+  const scripts = []
+  const held = html.replace(/<script[\s\S]*?<\/script>/gi, m => { scripts.push(m); return '\u0000' + (scripts.length - 1) + '\u0000' })
+  const words = held.replace(/>([^<]+)</g, (m, text) => '>' + text
+    .replace(DAY_DMY, (d, a, b, y) => arDate(y + '-' + b.padStart(2, '0') + '-' + a.padStart(2, '0')))
+    .replace(DAY_ISO, d => arDate(d)) + '<')
+  return words.replace(/\u0000(\d+)\u0000/g, (m, i) => scripts[+i])
+}
+
 function render(play){
   const rows=sourceRows(BUILTIN.filter(row=>serviceVisible(row,!play))).map(row=>play?{...row,urls:[...new Set(row.urls.filter(u=>!playPageOmits(u)).map(u=>u.startsWith('https://moj.gov.eg/press-release/')?'https://moj.gov.eg/':u))]}:row)
   // One line per document: the parent's own sources stay as they are, then every merged document with the
@@ -166,4 +180,4 @@ function render(play){
   const govSection=`<h2 class="sec">المعاملات والخدمات الحكومية</h2><p>بوابات مرجعية: <a href="https://digital.gov.eg/">مصر الرقمية</a> · <a href="https://psm.gov.eg/">دليل الخدمات العامة</a> · <a href="https://moi.gov.eg/">وزارة الداخلية</a></p>${sharedSection}${article}`
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | رفيق</title><link rel="stylesheet" href="/privacy-style.css"><link rel="stylesheet" href="/site-motion.css"><style>article{border-top:1px solid #dce6e3;padding:1rem 0;overflow-wrap:anywhere}li{margin:.5rem 0}h2{font-size:1rem}h3{font-size:.92rem;margin:1rem 0 .3rem;color:#0f3a3f}.src-host{margin:.1rem 0 .2rem;font-size:.85rem;color:#5b6b6e}.src-note{color:#5b6b6e}${play?'h2.sec{font-size:1.15rem;margin:2rem 0 .5rem}':''}</style></head><body><main><nav><a href="/">رفيق</a><a href="/${play?'privacy-play':'privacy'}.html">الخصوصية</a></nav><h1>${title}</h1><p class="identity">رفيق تطبيق مستقل وغير حكومي، ولا يمثل أي جهة حكومية ولا ينفذ المعاملات نيابة عن المستخدم. المعلومات استرشادية.</p>${play?playNote:''}<p>${intro}</p>${play?govSection+playFeatureSections:`<p>بوابات مرجعية: <a href="https://digital.gov.eg/">مصر الرقمية</a> · <a href="https://psm.gov.eg/">دليل الخدمات العامة</a> · <a href="https://moi.gov.eg/">وزارة الداخلية</a></p>${sharedSection}${article}`}</main><script src="/site-motion.js" defer></script></body></html>`
 }
-for(const play of [false,true])fs.writeFileSync(`public/official-sources${play?'-play':''}.html`,render(play))
+for(const play of [false,true])fs.writeFileSync(`public/official-sources${play?'-play':''}.html`,datesInWords(render(play)))

@@ -1,6 +1,6 @@
 import {useEffect, useMemo, useRef, useState} from 'react'
 import {trEn} from '../utils/i18nContent'
-import {isoToDmy} from '../utils/dateFormat'
+import { arDate } from '../utils/dateFormat'
 import {railKey, searchRailJourneys} from '../utils/railJourneySearch'
 
 // Finds a recorded train by station pair or by number in the saved catalogue and books nothing: the button goes
@@ -138,7 +138,7 @@ export default function RailJourneyFinder({lang = 'ar', from = '', to = '', date
           <p>{journey.originAr || journey.origin} ← {journey.destinationAr || journey.destination}</p>
           {journey.segmentOnly && <p className="text-xs text-slate-600 dark:text-slate-300">{trEn('القطار بيعدّي على المحطتين في المسار المسجّل. اتأكد من الميعاد والسعر في الحجز الرسمي.', lang)}</p>}
           {/* The times were read for the catalogue's own day, not for the day typed in the field. */}
-          {journey.priceTravelDate && <p className="text-xs text-slate-600 dark:text-slate-300">{trEn('المواعيد من قراءة يوم', lang)} <bdi>{isoToDmy(journey.priceTravelDate)}</bdi>{journey.priceTravelDate < today ? ` — ${trEn('اليوم ده عدّى، فدي مواعيد مسجلة مش مواعيد النهارده', lang)}` : ''}</p>}
+          {journey.priceTravelDate && <p className="text-xs text-slate-600 dark:text-slate-300">{trEn('المواعيد من قراءة يوم', lang)} <bdi>{arDate(journey.priceTravelDate)}</bdi>{journey.priceTravelDate < today ? ` — ${trEn('اليوم ده عدّى، فدي مواعيد مسجلة مش مواعيد النهارده', lang)}` : ''}</p>}
           {journey.departAr && journey.arriveAr && <p>{trEn('قيام', lang)} <bdi>{journey.departAr}</bdi> · {trEn('وصول', lang)} <bdi>{journey.arriveAr}</bdi></p>}
           <details open={numberOnly || undefined} className="rounded-xl border border-line px-3 py-2 dark:border-night-line">
             <summary className="cursor-pointer font-bold">{trEn('محطات المسار المسجّل', lang)} ({stops.length})</summary>

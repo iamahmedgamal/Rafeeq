@@ -5,7 +5,7 @@ import {BUILTIN} from '../src/data/services.js'
 // The traffic records' open fields close one way only: the official page is read, the sentence that answers the
 // field is recorded with the day it was read, and the field leaves unresolvedFields. Where the page publishes no
 // number or no duration, «not published» is the answer, with the same evidence behind it - never a guess.
-const READ='9/12/2026'
+const READ='9 ديسمبر 2026'
 const closed={
   'vehicle-first-license':['current-tariff','unit-implementation','one-window-changes','online-route','duration'],
   'vehicle-ownership-transfer':['current-tariff','unit-implementation','online-route','duration','transfer-deadline'],
@@ -29,7 +29,7 @@ test('every field closed on the 9 Dec reading carries the page and the day it wa
     }
     assert.equal(svc.checkedAt,'2026-12-09',`${id} carries the day of the reading`)
     // The reading is stated once, in checkedAt and in each field's provenance. A note that repeats the day goes
-    // stale the moment the page is read again, so it must not carry one - this line used to require «9/12/2026».
+    // stale the moment the page is read again, so it must not carry one - this line used to require «9 ديسمبر 2026».
     assert.doesNotMatch(svc.note,/(?:مقروءة|قراءة)\s+[٠-٩\d]/,`${id}: the note carries no hand-written read date`)
   }
 })

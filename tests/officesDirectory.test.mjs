@@ -48,7 +48,7 @@ test('offices directory: every shown non-official row has two sources, both date
 // Hosts that cannot serve https, with the reason recorded once rather than per row.
 const HTTP_ONLY_HOSTS = [
   /^http:\/\/(www\.)?ewra\.gov\.eg\//, // water companies register, http only, expired certificate
-  /^http:\/\/(www\.)?gcsdc\.com\.eg\//, // Cairo drainage, no https listener (checked 06/12/2026)
+  /^http:\/\/(www\.)?gcsdc\.com\.eg\//, // Cairo drainage, no https listener (checked 6 ديسمبر 2026)
 ]
 
 test('offices directory 2026-12-01 batches: qadaya courts retired; new official cats present with unique renumbered ids', () => {
@@ -67,7 +67,7 @@ test('offices directory 2026-12-01 batches: qadaya courts retired; new official 
     for (const r of arr) {
       assert.ok(r.lat >= 21 && r.lat <= 32 && r.lng >= 24 && r.lng <= 37, r.id)
       // The exception is the host, not a row, and each host is listed with the reason it cannot be https.
-      // Checked 06/12/2026: ewra.gov.eg (the water companies register) publishes over http only and its
+      // Checked 6 ديسمبر 2026: ewra.gov.eg (the water companies register) publishes over http only and its
       // https certificate has expired; www.gcsdc.com.eg (Cairo drainage) has no https listener at all.
       // Every other host must be https, so a ninth row on either register passes without an edit and a new
       // http host still fails.

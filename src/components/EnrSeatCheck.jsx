@@ -3,7 +3,7 @@ import { ExternalLink, Ticket } from 'lucide-react'
 import DateInput from './ui/DateInput'
 import { ENR_STATIONS, enrStationId } from '../data/enrStations.js'
 import { trEn } from '../utils/i18nContent'
-import { isoToDmy } from '../utils/dateFormat'
+import { arDate } from '../utils/dateFormat'
 import { enrRouteLink, enrTrainNumber, fetchEnrSeats } from '../utils/enrSeats.js'
 
 const todayCairo = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
@@ -45,7 +45,7 @@ export default function EnrSeatCheck({ train, from, to, cardDate, lang = 'ar' })
   if (cardDatePassed) return (
     <div data-testid="enr-seat-check-past" className="space-y-2 rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
       <p data-testid="enr-seat-past-warning" className="leading-5 text-amber-800 dark:text-amber-200">
-        {trEn('تاريخ الكارت ده فات:', lang)} <bdi dir="ltr">{isoToDmy(cardDate)}</bdi>{trEn('، فمفيش مقاعد تتقرا له: الحجز الرسمي بيسأل عن الأيام اللي لسه بتتباع. عشان كده الفحص اتشال من الكارت، واللينك اللي تحت بيفتح حجز نفس الخط بتاريخ النهارده.', lang)}
+        {trEn('تاريخ الكارت ده فات:', lang)} <bdi dir="auto">{arDate(cardDate)}</bdi>{trEn('، فمفيش مقاعد تتقرا له: الحجز الرسمي بيسأل عن الأيام اللي لسه بتتباع. عشان كده الفحص اتشال من الكارت، واللينك اللي تحت بيفتح حجز نفس الخط بتاريخ النهارده.', lang)}
       </p>
       <a href={enrRouteLink({ from: enrStationId(from)?.ar || '', to: enrStationId(to)?.ar || '', date: today })} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-bold text-brand dark:text-mint">{trEn('الحجز الرسمي لليوم', lang)} <ExternalLink size={12} aria-hidden="true"/></a>
     </div>
@@ -81,7 +81,7 @@ export default function EnrSeatCheck({ train, from, to, cardDate, lang = 'ar' })
               <bdi dir="ltr">{row.name}</bdi>: {row.price === null ? trEn('السعر على الموقع', lang) : <><bdi dir="ltr">{row.price.toLocaleString('en-US')}</bdi> {trEn('ج', lang)}</>} · {!Number.isSafeInteger(row.seats) || row.seats < 0 ? trEn('عدد المقاعد مش معروف', lang) : row.seats === 0 ? <b className="text-red-700 dark:text-red-300">{trEn('التذاكر نفدت', lang)}</b> : <><bdi dir="ltr">{row.seats}</bdi> {trEn('مقعد على الجزء اللي انت مسافر فيه', lang)}</>}
             </p>
           ))}
-          <p data-testid="enr-seat-attribution" className="leading-5 text-slate-600 dark:text-slate-300">{trEn('الأرقام دي على الجزء اللي انت مسافر فيه من', lang)} {fromName} {trEn('لـ', lang)} {toName}، {trEn('في يوم', lang)} <bdi dir="ltr">{isoToDmy(date)}</bdi>. {trEn('عدد المقاعد من موقع السكة الحديد الرسمي، آخر قراءة الساعة', lang)} <bdi dir="ltr">{clockCairo(result.readAt)}</bdi>. {trEn('المقاعد ممكن تتغيّر بعد القراءة، فاتأكد على الموقع وقت الحجز.', lang)}</p>
+          <p data-testid="enr-seat-attribution" className="leading-5 text-slate-600 dark:text-slate-300">{trEn('الأرقام دي على الجزء اللي انت مسافر فيه من', lang)} {fromName} {trEn('لـ', lang)} {toName}، {trEn('في يوم', lang)} <bdi dir="auto">{arDate(date)}</bdi>. {trEn('عدد المقاعد من موقع السكة الحديد الرسمي، آخر قراءة الساعة', lang)} <bdi dir="ltr">{clockCairo(result.readAt)}</bdi>. {trEn('المقاعد ممكن تتغيّر بعد القراءة، فاتأكد على الموقع وقت الحجز.', lang)}</p>
         </div>
       )}
 

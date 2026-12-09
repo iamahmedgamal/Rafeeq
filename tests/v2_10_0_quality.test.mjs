@@ -135,7 +135,9 @@ test('privacy page keeps free-tier Gemini and limited staff review disclosures a
   const html = fs.readFileSync('public/privacy.html', 'utf8')
   assert.ok(html.includes('في الفئة المجانية، جوجل قد تستخدم المحتوى لتحسين منتجاتها. ما تبعتش معلومات حساسة.'))
   assert.ok(html.includes('فريق رفيق قد يراجع المحادثات بصلاحيات محددة وتسجيل للمراجعة'))
-  assert.ok(html.includes('04/12/2026'))
+  // Re-pinned 09/12/2026: a day the reader sees is written in words, so the privacy page carries
+  // «4 ديسمبر 2026» on its update line instead of 04/12/2026.
+  assert.ok(html.includes('4 ديسمبر 2026'))
   assert.ok(html.includes('تسجيل الدخول بيكون بحساب جوجل عن طريق Firebase Authentication'))
   assert.ok(html.includes('وكل الاتصال بين التطبيق أو الموقع وخوادمنا مشفّر (HTTPS). ومش بنبيع بياناتك لجهات إعلانية.'))
 })

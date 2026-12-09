@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { CalendarDays, ChevronDown } from 'lucide-react'
-import { isoToDmy } from '../utils/dateFormat'
+import { arDate } from '../utils/dateFormat'
 import {usePublishedHolidays} from '../utils/publishedAreas'
 
 const DAYS = {
@@ -35,7 +35,7 @@ export default function HolidaysCard({ lang = 'ar' }) {
             next line with nothing tying it to the holiday. The name now gets the full width and the date, with how
             far off it is, sits directly under it. */}
         <span className="block text-xs font-bold leading-5 text-nile dark:text-white">{next.name}</span>
-        <span className="rf-num block text-xs font-semibold leading-5 text-slate-600 dark:text-slate-300">{isoToDmy(next.date)} · {when}</span>
+        <span className="rf-num block text-xs font-semibold leading-5 text-slate-600 dark:text-slate-300">{arDate(next.date)} · {when}</span>
         <span className="block text-xs leading-5 text-slate-500 dark:text-slate-400">{closesLabel(next)}</span>
       </span>
       <ChevronDown size={16} aria-hidden="true" className={'mt-0.5 shrink-0 text-slate-400 transition-transform ' + (open ? 'rotate-180' : '')} />
@@ -44,8 +44,8 @@ export default function HolidaysCard({ lang = 'ar' }) {
     {open && <div className="mt-3 space-y-2 border-t border-line pt-3 dark:border-night-line">
       <ul className="space-y-1.5">
         {upcoming.map(h => <li key={h.date} className="flex items-start justify-between gap-2 text-xs">
-          <span className="min-w-0 font-bold text-nile dark:text-slate-100">{h.name} · {closesLabel(h)}{h.note && <span className="block text-xs font-normal text-slate-500 dark:text-slate-400">{h.note}</span>}{h.contentSource&&<a href={h.contentSource.url} target="_blank" rel="noreferrer" className="block font-normal text-brand underline">مصدر التعديل · <bdi>{isoToDmy(h.contentSource.date)}</bdi></a>}</span>
-          <span className="rf-num shrink-0 font-semibold text-slate-600 dark:text-slate-300">{dayName(h.date)} {isoToDmy(h.date)}</span>
+          <span className="min-w-0 font-bold text-nile dark:text-slate-100">{h.name} · {closesLabel(h)}{h.note && <span className="block text-xs font-normal text-slate-500 dark:text-slate-400">{h.note}</span>}{h.contentSource&&<a href={h.contentSource.url} target="_blank" rel="noreferrer" className="block font-normal text-brand underline">مصدر التعديل · <bdi>{arDate(h.contentSource.date)}</bdi></a>}</span>
+          <span className="rf-num shrink-0 font-semibold text-slate-600 dark:text-slate-300">{dayName(h.date)} {arDate(h.date)}</span>
         </li>)}
       </ul>
       {!!holidaysLeftOut.length && <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{en?'Not announced yet: ':'تاريخها لسه ما اتعلنش: '}{holidaysLeftOut.join(en?', ':'، ')}.</p>}

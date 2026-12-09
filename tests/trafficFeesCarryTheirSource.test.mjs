@@ -31,6 +31,7 @@ test('the five rows that said "not published" with nothing behind them now name 
     assert.equal(fee.state,'not_published',`${id} is not claiming a price`)
     assert.equal(fee.price,'',`${id} prints no amount`)
     assert.ok(fee.source.includes(page),`${id} names the page it was read from`)
-    assert.match(fee.note||'',/\d{1,2}\/\d{1,2}\/2026/,`${id} says when that page was read`)
+    // Re-pinned 09/12/2026: the day a reader sees is written in words («8 ديسمبر 2026»), not as digits.
+    assert.match(fee.note||'',/\d{1,2} [^ ]+ 2026/,`${id} says when that page was read`)
   }
 })

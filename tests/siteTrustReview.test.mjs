@@ -26,13 +26,16 @@ test('all generated service guides print only published figures and keep referen
     assert.ok(html.includes('مرجع أولي، مش تأكيد حالي'),service.id)
     // A page-level review date is shown, and it never claims to be a per-field check: the recorded
     // reference date keeps its own line, and a page with no date says so instead of going without.
-    assert.match(html,/<p class="note">آخر مراجعة: (مش مسجلة على الصفحة دي|\d{2}\/\d{2}\/\d{4})<\/p>/,service.id)
+    // Re-pinned 9 ديسمبر 2026: a date the reader sees is written in words («9 ديسمبر 2026»), not as digits, so the
+    // line is matched as a day written out, and the month names below turn it back into an ISO day for comparison.
+    assert.match(html,/<p class="note">آخر مراجعة: (مش مسجلة على الصفحة دي|\d{1,2} [^<]+ \d{4})<\/p>/,service.id)
     const line=String(service.feesLine||'').trim()
     const published=(service.fees||[]).filter(f=>f&&(f.state==='current'||f.state==='undated')&&String(f.price||'').trim())
     // The committed page is regenerated during the build, so a page written before the service was last read cannot
     // be compared with today's rows: its fee labels and figures belong to the older data. The fee slot is compared
     // for every page at or after the service's read date, which is every page the build has caught up with.
-    const pageDate=(html.match(/آخر مراجعة: (\d{2})\/(\d{2})\/(\d{4})/)||[]).slice(1).reverse().join('-')
+    const AR_MONTHS='يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر'.split(' ')
+    const pageDate=(()=>{const m=html.match(/آخر مراجعة: (\d{1,2}) ([^<]+) (\d{4})/);if(!m)return '';const mi=AR_MONTHS.indexOf(m[2]);if(mi<0)return '';return `${m[3]}-${String(mi+1).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`})()
     const pageAheadOfData=!!(pageDate&&service.checkedAt&&pageDate<String(service.checkedAt))
     if(!pageAheadOfData){
           // The fees slot prints figures only where a published reference names them, and otherwise says it has none.

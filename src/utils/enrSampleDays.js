@@ -1,5 +1,5 @@
 import { ENR_DATED_READS } from '../data/enrDatedReads.js'
-import { isoToDmy } from './dateFormat.js'
+import { arDate } from './dateFormat.js'
 
 // The recorded reads are a fixed sample, and the trains tab says which days it holds instead of
 // calling them «earlier days»: a read from 22–24 November is not today's timetable.
@@ -16,6 +16,6 @@ export const enrSampleDays = (dates = ENR_DATED_READS?.dates) => {
   const years = [...new Set(days.map(iso => String(iso).slice(0, 4)))]
   const first = days[0], last = days[days.length - 1]
   const month = ENR_SAMPLE_MONTHS[Number(months[0]) - 1]
-  if (months.length !== 1 || years.length !== 1 || !month) return `${isoToDmy(first)} – ${isoToDmy(last)}`
+  if (months.length !== 1 || years.length !== 1 || !month) return `${arDate(first)} – ${arDate(last)}`
   return `${dayOf(first)}${dayOf(first) === dayOf(last) ? '' : `–${dayOf(last)}`} ${month} ${years[0]}`
 }

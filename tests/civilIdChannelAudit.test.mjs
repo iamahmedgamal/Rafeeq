@@ -27,12 +27,12 @@ test('civil ID lists are the sector page lists, one per case, split into what ev
   assert(v('id-card','damaged').docs.map(dtx).some(t=>t.includes('بدل تالف')));
   assert.equal(r0.checkedAt,r0.feesReadAt,'the read date is the day the page was read');assert.equal(r0.checkedAt,'2026-12-09');});
 test('civil ID: no price carries a number without an openable source, and a news number is labelled غير رسمي',()=>{for(const id of['id-card','id-lost']){const r=row(id);r.fees.forEach(f=>{assert(typeof f.price==='string');assert(f.price.trim()!==''||(f.state==='not_published'&&/\./.test(f.verdictText||'')),id+': a row with no published figure carries no price and states the absence in verdictText');if(/[0-9\u0660-\u0669\u06F0-\u06F9]/.test(f.price)){assert(/^https:\/\//.test(f.source||''),id+': a price with a number carries an openable source: '+f.price);assert(['official','news'].includes(f.sourceKind),id+': a price with a number says what kind of source it has');if(f.sourceKind==='news'){assert.equal(f.state,'reported',id+': a news number carries the state the screen draws a badge for');assert(/\d{4}-\d{2}-\d{2}/.test(f.sourceDate||''),id+': a news number carries its date');}}});if(id==='id-card'){const stepText=r.steps.join(' ');for(const d of ['15 يوم','72 ساعة','24 ساعة','نفس اليوم'])assert(stepText.includes(d)||r.fees.some(f=>f.label.includes(d)),id+': a duration the page publishes is stated on the card: '+d);assert(!/48 ساعة/.test(stepText),id+': a duration the page does not publish is not on the card');}if(id==='id-lost'){assert(r.unresolvedFields.includes('current-delivery-time'));}else{assert(!r.unresolvedFields.includes('current-delivery-time'),'the ministry page publishes the delivery times now');assert(!r.unresolvedFields.includes('current-tariff'),'and the tariff table');}}assert(row('id-card').note.includes('2009'));assert(v('id-card','renew').note.includes('يخص بدل الفاقد والتالف'));});
-test('lost documents come from the published centre list, its own contradiction is stated, and the police report is labelled غير رسمي',()=>{const r=row('id-lost');assert(r.docs.map(dtx)[0].includes('مركز خدمات مصر'));// Re-pinned 08/12/2026 (approved id-lost replacement): the old row stated the centre page's own contradiction; the row now says both Digital Egypt services print «لا يوجد» and the request is online, so this measures that row, and the «مش إثبات أن المسار معفى» guarantee is asserted with it.
-assert(r.docs.map(dtx)[1].includes('قسم المستندات في الخدمتين مكتوب فيه لا يوجد')&&r.docs.map(dtx).some(t=>t.includes('مش إثبات أن المسار معفى من المستندات')));assert(r.docs.map(dtx).some(t=>t.includes('للفاقد أونلاين')&&t.includes('لا تسرد مستندات')));const stolen=r.steps.find(t=>t.includes('حرّر محضر'));assert(stolen&&stolen.includes('غير رسمي')&&/14\/8\/2026/.test(stolen));assert(r.unresolvedFields.includes('police-report-by-channel'));assert(r.fieldProvenance['stolen-procedure'].includes('مفيش نص رسمي'));assert(v('id-lost','stolen').note.includes('لم نتحقق'));assert(!v('id-lost','stolen').docs.some(t=>t==='محضر سرقة من القسم'));});
+test('lost documents come from the published centre list, its own contradiction is stated, and the police report is labelled غير رسمي',()=>{const r=row('id-lost');assert(r.docs.map(dtx)[0].includes('مركز خدمات مصر'));// Re-pinned 8 ديسمبر 2026 (approved id-lost replacement): the old row stated the centre page's own contradiction; the row now says both Digital Egypt services print «لا يوجد» and the request is online, so this measures that row, and the «مش إثبات أن المسار معفى» guarantee is asserted with it.
+assert(r.docs.map(dtx)[1].includes('قسم المستندات في الخدمتين مكتوب فيه لا يوجد')&&r.docs.map(dtx).some(t=>t.includes('مش إثبات أن المسار معفى من المستندات')));assert(r.docs.map(dtx).some(t=>t.includes('للفاقد أونلاين')&&t.includes('لا تسرد مستندات')));const stolen=r.steps.find(t=>t.includes('حرّر محضر'));assert(stolen&&stolen.includes('غير رسمي')&&/14 أغسطس 2026/.test(stolen));assert(r.unresolvedFields.includes('police-report-by-channel'));assert(r.fieldProvenance['stolen-procedure'].includes('مفيش نص رسمي'));assert(v('id-lost','stolen').note.includes('لم نتحقق'));assert(!v('id-lost','stolen').docs.some(t=>t==='محضر سرقة من القسم'));});
 test('both damaged views keep their own page: the sector form for the card, the centre list for id-lost',()=>{const a=v('id-card','damaged'),b=v('id-lost','damaged');assert(a.docs.map(dtx).some(t=>t.includes('بدل تالف')),'the card view carries the sector page line: the form with the damaged box ticked');assert.equal(a.docs[0].citationUrl,'https://cso.moi.gov.eg/about','and names the page it was read on');assert(b.docs.map(dtx).some(t=>t.includes('مركز خدمات مصر')),'the id-lost view keeps the centre list it was researched from');assert(b.sources.some(s=>s.url==='https://www.khadamatmisr.gov.eg/node/64'));});
 test('passport fee numbers carry the ministry page they were read from, and the online gap is recorded',()=>{for(const id of['passport','passport-renew']){const r=row(id);assert(Array.isArray(r.fees)&&r.fees.length,id+': the ministry fee rows are gone');for(const f of r.fees){assert(/[0-9\u0660-\u0669]/.test(f.price),id+': fee row without a number');assert(/^https:\/\//.test(f.source||''),id+': a fee number must carry an openable source: '+f.price);assert.equal(f.sourceKind,'official',id+': the ministry page is the source kind');}assert(r.fieldProvenance&&r.fieldProvenance['current-tariff'],id+': the tariff provenance is not recorded');assert(r.fieldProvenance['online-application-workflow'],id+': the online gap is not recorded');assert(/مصر الرقمية/.test(r.online),id+': the portal check is not on the page');}});
-test('birth certificate figures are labelled by the kind of source they came from, and every one opens the sector page that prints it',()=>{const r=row('birth-cert');// Re-pinned 09/12/2026: the sector page publishes the birth-certificate tariff (45 and 25 at the counter, 80 and 65 online), so four rows are priced, each opens that page, and none of them invents a figure.
-const priced=r.fees.filter(f=>/[0-9\u0660-\u0669]/.test(f.price));assert.equal(priced.length,4,'the four published birth-certificate figures are on the screen');for(const f of priced){assert(/^https:\/\//.test(f.source||''),'a birth-cert figure needs an openable source: '+f.price);assert.equal(f.sourceKind,'official','the sector page is the source kind: '+f.price);assert.equal(f.state,'current','the sector page is the authority own tariff: '+f.price);assert(/\d{4}-\d{2}-\d{2}/.test(f.sourceDate||''),'a birth-cert figure carries its read date: '+f.price);}assert(!r.unresolvedFields.includes('current-tariff'),'the tariff is published now, so the field is closed');assert(/9\/12\/2026/.test(r.fieldProvenance['current-tariff']),'the tariff provenance carries the read date');});
+test('birth certificate figures are labelled by the kind of source they came from, and every one opens the sector page that prints it',()=>{const r=row('birth-cert');// Re-pinned 9 ديسمبر 2026: the sector page publishes the birth-certificate tariff (45 and 25 at the counter, 80 and 65 online), so four rows are priced, each opens that page, and none of them invents a figure.
+const priced=r.fees.filter(f=>/[0-9\u0660-\u0669]/.test(f.price));assert.equal(priced.length,4,'the four published birth-certificate figures are on the screen');for(const f of priced){assert(/^https:\/\//.test(f.source||''),'a birth-cert figure needs an openable source: '+f.price);assert.equal(f.sourceKind,'official','the sector page is the source kind: '+f.price);assert.equal(f.state,'current','the sector page is the authority own tariff: '+f.price);assert(/\d{4}-\d{2}-\d{2}/.test(f.sourceDate||''),'a birth-cert figure carries its read date: '+f.price);}assert(!r.unresolvedFields.includes('current-tariff'),'the tariff is published now, so the field is closed');assert(/9 ديسمبر 2026/.test(r.fieldProvenance['current-tariff']),'the tariff provenance carries the read date');});
 test('family record keeps the official no-tariff row sourced and labels the news figure',()=>{const r=row('family-record');const priced=r.fees.filter(f=>/[0-9\u0660-\u0669]/.test(f.price));assert(!r.fees.some(f=>f.sourceKind==='news'),'a press figure is not a source: the family-record fee rows carry official pages only');for(const f of priced){assert(/^https:\/\//.test(f.source||''),'a family-record figure needs an openable source: '+f.price);assert.equal(f.sourceKind,'official','a family-record figure stands on an official page');assert(/\d{4}-\d{2}-\d{2}/.test(f.sourceDate||''));}const noTariff=r.fees.find(f=>f.state==='not_published');assert(noTariff&&/^https:\/\//.test(noTariff.source||''),'the no-tariff row must name the page that publishes none');assert.equal(String(noTariff.price||'').trim(),'');assert(/\./.test(noTariff.verdictText||''));assert(/cso\.moi\.gov\.eg/.test(r.fieldProvenance['smart-kiosk-support']),'the kiosk check is not recorded');assert(r.unresolvedFields.includes('current-tariff'));});
 test('death certificate carries no priced row: the kiosk figure lives in the note, not in the fee lines',()=>{const r=row('death-cert');const priced=r.fees.filter(f=>/[0-9\u0660-\u0669]/.test(f.price));assert.equal(priced.length,0,'a death-cert price came back without a page that publishes it');const noTariff=r.fees.find(f=>f.state==='not_published');assert(noTariff&&/^https:\/\//.test(noTariff.source||''),'the no-tariff row must name the page that publishes none');assert.equal(String(noTariff.price||'').trim(),'');assert(/\./.test(noTariff.verdictText||''));assert(/cso\.moi\.gov\.eg/.test(r.fieldProvenance['smart-kiosk-support']));assert(r.unresolvedFields.includes('current-tariff'));assert(/50 جنيه/.test(r.note)&&/مقر ديوان القطاع/.test(r.note),'the note does not say what the machine charges and where it is');assert(/مش تعريفة رسمية/.test(r.note),'the note does not say the figure is not an official tariff');})
 test('driving licence figures are labelled by source kind, the no-tariff row names the official entry point, and the 2025 press breakdown is not a fee row',()=>{for(const id of['driving','driving-renew']){const r=row(id);const priced=r.fees.filter(f=>/[0-9\u0660-\u0669]/.test(f.price));for(const f of priced){assert(/^https:\/\//.test(f.source||''),id+': a driving figure needs an openable source: '+f.price);assert(['official','news'].includes(f.sourceKind),id+': the source kind is missing');if(f.sourceKind==='news'){assert.equal(f.state,'reported',id+': a news figure carries the state the screen draws a badge for');assert(/مصدر صحفي غير رسمي/.test(f.label),id+': the label itself says غير رسمي, because the badge alone does not say it');assert(/\d{4}-\d{2}-\d{2}/.test(f.sourceDate||''),id+': a news figure carries its date');}}const noTariff=r.fees.find(f=>f.state==='not_published');assert(noTariff&&/^https:\/\//.test(noTariff.source||''),id+': the no-tariff row must name the page that publishes none');assert.equal(String(noTariff.price||'').trim(),'',id+': a row with no published figure carries no price, the sentence goes in verdictText');assert(/\./.test(noTariff.verdictText||''),id+': the no-tariff row states the absence in words');assert(r.fieldProvenance&&r.fieldProvenance['current-tariff'],id+': the tariff provenance is not recorded');}const renew=row('driving-renew');assert.equal(renew.fees.filter(f=>f.sourceKind==='news').length,0,'a press figure is not a renewal fee row: the 2025 breakdown is evidence in the note, not a tariff');assert.equal(renew.fees.filter(f=>f.state==='reported').length,0,'no reported figure stands as a renewal fee row');const renewNoTariff=renew.fees.find(f=>f.state==='not_published');assert(renewNoTariff&&/^https:\/\/psm\.gov\.eg\//.test(renewNoTariff.source||''),'the renewal no-tariff row names the official entry point');assert.equal(String(renewNoTariff.price||'').trim(),'','the renewal no-tariff row carries no price');assert(/2025/.test(renew.note)&&/الأهرام/.test(renew.note),'the 2025 press breakdown stays in the note with its source and its date');assert(/2,210/.test(renew.fieldProvenance['renewal-fee-components']),'the component total is not recorded');});
@@ -102,9 +102,9 @@ test('the traffic-fine certificate row says no fee is published and names the pa
   assert(/^https:\/\/digital\.gov\.eg\//.test(f.source||''),'the row does not open the official page it was checked against')
   assert(/شهادة/.test(f.verdictText||'')&&/تظلم/.test(f.verdictText||''),'the sentence does not cover both the certificate and the grievance')
   // Re-pinned 9 Dec 2026: the tariff provenance now carries the day the payment and appeal pages were read again in
-  // the browser, «قراءة 9/12/2026 لصفحتي السداد ... وصفحتي التظلم»، with each page's full URL. The old line pinned the
+  // the browser, «قراءة 9 ديسمبر 2026 لصفحتي السداد ... وصفحتي التظلم»، with each page's full URL. The old line pinned the
   // 7 Dec reading, which that pass replaced.
-  assert(/9\/12\/2026/.test(r.fieldProvenance['current-tariff']||''),'the read date is not recorded in the tariff provenance')
+  assert(/9 ديسمبر 2026/.test(r.fieldProvenance['current-tariff']||''),'the read date is not recorded in the tariff provenance')
   assert(/https:\/\/digital\.gov\.eg\/categories\/terms\//.test(r.fieldProvenance['current-tariff']||''),'the tariff provenance does not name its pages by URL')
   assert(r.fieldProvenance['payment-title-description'],'the conflict between the payment page title and its description is not recorded')
 })
@@ -117,7 +117,10 @@ test('the notary family states no published fee, names the page it read, and car
     assert.equal(f.state,'not_published',id+': the fee is not recorded as unpublished')
     assert(/^https:\/\/digital\.gov\.eg\//.test(f.source||''),id+': the row does not open the page it was checked against')
     assert((f.verdictText||'').length>40&&!/غير مؤكد/.test(f.verdictText||''),id+': the row does not say what the page actually holds')
-    assert(/7\/12\/2026/.test(r.fieldProvenance['current-tariff']||''),id+': the read date is not recorded')
+    // Re-pinned 9 ديسمبر 2026: the four notary pages were opened again today and still print no fee, so their
+    // read date moves to today. The booking page was not part of that pass, so it keeps 7 December.
+    const readOn={'notary':'9 ديسمبر 2026','legal-aid-notary':'9 ديسمبر 2026','car-poa':'9 ديسمبر 2026','marital-affairs-poa':'9 ديسمبر 2026','notary-appointment-booking':'7 ديسمبر 2026'}
+    assert(r.fieldProvenance['current-tariff'].includes(readOn[id]),id+': the read date is not recorded')
   }
 })
 test('the real-estate-tax rates open the ministry article that publishes them, and the date is the read date',()=>{
@@ -146,7 +149,7 @@ test('the criminal-record fee table opens the ministry page it was read from, an
     assert.equal(f.sourceKind,'official','the ministry page is the source kind')
     assert(/طابع الشهيد/.test(f.price),'the stamp fee is part of the published figure and stays in the text')
   }
-  assert(/9\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
+  assert(/9 ديسمبر 2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
   assert.equal(r.feesReadAt,'2026-12-09','the read date must stay on the record field the page prints')
   assert.doesNotMatch(r.note,/7 ديسمبر 2026/,'the note restates the read date by hand instead of leaving it to the field')
 })
@@ -160,9 +163,9 @@ test('travel-movements figures open the passports page they were read from, and 
     assert.equal(f.sourceKind,'official','the passports page is the source kind')
   }
   assert(priced.some(f=>/55\.50/.test(f.price))&&priced.some(f=>/58\.50/.test(f.price)),'the half-pound figures are rounded away')
-  // Re-pinned 09/12/2026: the passports certificate page was opened again and the six bands held, so the
+  // Re-pinned 9 ديسمبر 2026: the passports certificate page was opened again and the six bands held, so the
   // read date moves to today; it still lives on the record's own field, which is what the page prints.
-  assert(/9\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
+  assert(/9 ديسمبر 2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
   assert.equal(r.feesReadAt,'2026-12-09','the read date must stay on the record field the page prints')
   assert.doesNotMatch(r.note,/7 ديسمبر 2026/,'the note restates the read date by hand instead of leaving it to the field')
 })
@@ -177,7 +180,7 @@ test('social-insurance limits carry the dated official announcement, not a bare 
   }
   assert(/2700/.test(r.fees[0].price)&&/2300/.test(r.fees[0].price),'the previous value is part of what the page states')
   // 9 Dec 2026: the announcement was opened again and all four limits held, so the read date moves to today.
-  assert(/9\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
+  assert(/9 ديسمبر 2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
   assert.equal(r.feesReadAt,'2026-12-09','the read date must stay on the record field the page prints')
   assert.doesNotMatch(r.note,/7 ديسمبر 2026/,'the note restates the read date by hand instead of leaving it to the field')
 })
@@ -190,7 +193,7 @@ test('electricity rows carry the regulator page and are undated, and the dead Ar
     assert.equal(f.sourceKind,'official','the regulator page is the source kind')
   }
   assert(!(r.extraSources||[]).some(u=>/\/ar\/TarrifApril2026\.aspx/.test(u)),'a dead Arabic path is still listed as a source')
-  assert(/7\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
+  assert(/7 ديسمبر 2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
   assert(/الشرائح دي هي الأسعار الرسمية لكل كيلووات/.test(r.note),'the note does not say the tiers are the official rates')
   assert(/404/.test(r.fieldProvenance['current-fees']||''),'the dead Arabic path is not recorded')
 })
@@ -202,7 +205,7 @@ test('water rows carry the regulator calculator, are undated, and the record say
     assert(/sys\.ewra\.gov\.eg\/bill-calc/.test(f.source||''),'the row does not open the calculator: '+f.price)
     assert.equal(f.sourceKind,'official','the regulator calculator is the source kind')
   }
-  assert(/7\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
+  assert(/7 ديسمبر 2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
   assert(/مش بيحسب فاتورة/.test(r.note),'the note does not say the app computes no bill')
   assert.equal(r.checkedAt,'2026-12-07','the record still carries an older read date')
 })
@@ -214,7 +217,7 @@ test('income-tax rows open the Gazette law, carry a read date, and the collapse 
     assert(/law_no\.7-2024\.pdf/.test(f.source||''),'the row does not open the Gazette law: '+f.price)
     assert.equal(f.sourceKind,'official','the Gazette is the source kind')
   }
-  assert(/7\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
+  assert(/7 ديسمبر 2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
   assert(/١٥١ لسنة ٢٠٢٦/.test(r.note),'the note does not record the later amendment check')
   assert(/من ٩٠٠ ألف لمليون و٢٠٠ ألف/.test(r.note),'the collapse bands are not stated')
   assert(!(r.unresolvedFields||[]).includes('bracket-collapse-boundaries-600k-to-1.2m'),'the collapse field is still listed as unresolved')
@@ -237,7 +240,7 @@ test('fuel rows open the ministry page or statement, with a read date, and keros
     if(/الكيروسين/.test(f.label)){assert.equal(f.state,'undated','kerosene has no dated statement');assert(/HomePage/.test(f.source),'kerosene should open the homepage table')}
     else assert.equal(f.state,'current','the dated statement makes the row current')
   }
-  assert(/7\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
+  assert(/7 ديسمبر 2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
   assert.equal(r.checkedAt,'2026-12-07','the record still carries an older read date')
 })
 test('gafi rows open the 2026 guide, stay undated, and carry today read date',()=>{
@@ -248,7 +251,7 @@ test('gafi rows open the 2026 guide, stay undated, and carry today read date',()
     assert(/ISC%20Guide%20Gafi%202026\.pdf/.test(f.source||''),'the row does not open the guide: '+f.price)
     assert.equal(f.sourceKind,'official','the authority guide is the source kind')
   }
-  assert(/7\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
+  assert(/7 ديسمبر 2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
   assert(/٢٦١/.test(r.fieldProvenance['current-fees']||''),'the branch fee is not in the provenance')
   assert.equal(r.checkedAt,'2026-12-07','the record still carries an older read date')
 })
@@ -260,7 +263,7 @@ test('universal-health rows open the contribution page, stay undated, and the no
     assert(/uhia\.gov\.eg/.test(f.source||''),'the row does not open the authority page: '+f.price)
     assert.equal(f.sourceKind,'official')
   }
-  assert(/7\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
+  assert(/7 ديسمبر 2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
   for(const line of ['• الموظف والعامل المنتظم: ١٪','• الزوجة غير العاملة: ٣٪','• كل معال أو ابن: ١٪','• أصحاب الأعمال والمهن الحرة: ٥٪','• العمالة غير المنتظمة: ٥٪'])
     assert(r.note.includes(line),'the note is missing the ladder line: '+line)
   assert(/مش بيحسب المبلغ/.test(r.note),'the note does not say the app shows the rate and does not compute the amount')

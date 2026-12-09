@@ -31,7 +31,7 @@ test('vehicle licence delivery has three exclusions without conflating delivery 
  // delivery to it («لا يجوز توصيل الرخصة فى حالة وجوب الفحص الفني»). The field now carries that page and day.
  assert(!row.unresolvedFields.includes('inspection-requirements'));
  assert(row.checkedFields.includes('inspection-requirements'));
- assert.match(row.fieldProvenance['inspection-requirements'],/9\/12\/2026/);
+ assert.match(row.fieldProvenance['inspection-requirements'],/9 ديسمبر 2026/);
  // A fee row either carries a figure with its own source, or states the absence in its own
  // sentence. It never carries an empty amount and no words.
  assert(row.fees.some(item=>item.state==='not_published'&&item.price===''&&item.verdictText));

@@ -16,7 +16,7 @@ test('each licence service adds the law table as a second, undated row that prin
     assert.equal(law[0].price,'',`${id} prints no figure from the table`)
     assert.equal(law[0].state,'not_published')
     assert.match(law[0].verdictText,/المبلغ المحصل بيظهر في الوحدة/)
-    assert.match(law[0].verdictText,/8\/12\/2026/)
+    assert.match(law[0].verdictText,/8 ديسمبر 2026/)
     assert.ok(rows.some(f=>f.state==='not_published'),`${id} keeps the row that says the service page publishes no tariff`)
   }
 })
@@ -24,7 +24,7 @@ test('each licence service adds the law table as a second, undated row that prin
 test('the vehicle licence the record keeps as one row carries the table in its note',()=>{
   const row=BUILTIN.find(s=>s.id==='vehicle-license-lost').fees[0]
   assert.match(row.note,/Fees-tax-table/,'the table is cited')
-  assert.match(row.note,/8\/12\/2026/,'with the day it was read')
+  assert.match(row.note,/8 ديسمبر 2026/,'with the day it was read')
   assert.match(row.note,/400/,'and the figure the schedule prints, in the note only')
   assert.equal(row.price,'','the row itself still prints no amount')
 })

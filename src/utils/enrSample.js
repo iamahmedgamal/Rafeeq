@@ -1,4 +1,4 @@
-import {dmy} from './dateFormat.js'
+import {arDate} from './dateFormat.js'
 import {ENR_SAMPLE, ENR_SAMPLE_FARES, ENR_SAMPLE_FARES_SOURCED} from '../data/enrSampleFares.js'
 import {ENR_TIME_CONFLICTS_1124,ENR_CONFLICT_DATES} from '../data/enrTimeConflicts.js'
 
@@ -62,11 +62,11 @@ export function enrSampleDatePairs(rows){
 export function enrSampleDateLine(legs){
   const pairs=enrSampleDatePairs(legs)
   if(!pairs.length)return ''
-  const join=arr=>arr.map(dmy).join(' و ')
+  const join=arr=>arr.map(arDate).join(' و ')
   const trips=[...new Set(pairs.map(p=>p.tripDate))]
   const reads=[...new Set(pairs.map(p=>p.observedOn))]
   return pairs.length===1
-    ? `رحلة ${dmy(trips[0])}، اتراجعت ${dmy(reads[0])}.`
+    ? `رحلة ${arDate(trips[0])}، اتراجعت ${arDate(reads[0])}.`
     : `رحلات ${join(trips)}، اتراجعت ${join(reads)}.`
 }
 
@@ -75,7 +75,7 @@ export function enrSampleDateLine(legs){
 export function enrSampleSetSpan(rows){
   const pairs=enrSampleDatePairs(rows||ENR_SAMPLE_FARES_SOURCED.map(r=>({tripDate:r.tripDate,observedOn:r.datasetReadOn})))
   if(!pairs.length)return ''
-  const span=p=>`يوم ${dmy(p.observedOn)} لرحلة ${dmy(p.tripDate)}`
+  const span=p=>`يوم ${arDate(p.observedOn)} لرحلة ${arDate(p.tripDate)}`
   return pairs.length===1?span(pairs[0]):pairs.map(span).join('، و')
 }
 
@@ -103,7 +103,7 @@ export function enrSampleNote(train){
     const fares=classes.length?`، والسعر ${classes.map(([label,fare])=>`\u2066${label}: ${fare}\u2069 ج`).join(' · ')}`:''
     const sameDep=toMinutes(dep)===toMinutes(train?.dep)
     const times=sameDep?`القيام ${dep} زي الدليل، والوصول ${arr} (الدليل ${String(train?.arr||'').trim()})`:`القيام ${dep} والوصول ${arr}`
-    return `موعد مختلف في موقع الحجز الرسمي لرحلة ${dmy(ENR_CONFLICT_DATES.tripDate)} (اتراجع ${dmy(ENR_CONFLICT_DATES.readOn)}): ${times}${fares}. ده يوم واحد بس ومش بيلغي موعد الدليل، فراجع الحجز لتاريخ رحلتك.`
+    return `موعد مختلف في موقع الحجز الرسمي لرحلة ${arDate(ENR_CONFLICT_DATES.tripDate)} (اتراجع ${arDate(ENR_CONFLICT_DATES.readOn)}): ${times}${fares}. ده يوم واحد بس ومش بيلغي موعد الدليل، فراجع الحجز لتاريخ رحلتك.`
   }
   return SAMPLE_NOTES[no]||''
 }

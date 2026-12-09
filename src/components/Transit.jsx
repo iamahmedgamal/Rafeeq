@@ -388,7 +388,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     <SectionSwitch label={trEn('نوع المواصلة',lang)} value={sub} grid
       onChange={key=>{haptic(8);setSub(key);try{localStorage.setItem('rfq_transit_sub',key)}catch{};if(key==='lrt')setLrtNet('lrt');if(key==='monorail')setLrtNet('monorail_east')}}
       options={ [['metro',trEn('المترو',lang),Navigation],['trains',trEn('القطارات',lang),Search],['intercity',trEn('أتوبيسات السفر',lang),Bus],['community',trEn('خطوط ومواقف',lang),MapPin],['buses',trEn('النقل العام',lang),Bus],['brt',trEn('الأتوبيس الترددي',lang),Bus],['lrt',trEn('قطار العاصمة والمونوريل',lang),Train]] } />
-    <GovTariffCard lang={lang}/>
+    {/* The governorate microbus/taxi tariff is the transport tab's home block. On the trains screen it pushed the
+        train search below the fold (695px at 390, 829px at 320), so the tab read as the transport home instead of
+        the trains screen. It stays on every other screen. */}
+    {sub!=='trains'&&<GovTariffCard lang={lang}/>}
     {(sub==='community'||sub==='buses')&&<p data-testid="tab-scope-line" className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{sub==='community'?'خطوط مقترحة من الناس ونصايح تحويل، وأتوبيس النيل، ودليل المواقف الكبرى والميكروباصات.':'خطوط النقل العام والخطوط المغذية المسجّلة في القاهرة والجيزة.'}</p>}
     <div className="space-y-2 px-1">
       <div data-testid="transit-mini-actions" className="flex flex-wrap items-center gap-1.5">
@@ -790,6 +793,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       <EnrDayBoard lang={lang} fromName={trainRoute.from} toName={trainRoute.to} date={trainRoute.date}
         klass={trainFilters.boardKlass} availableOnly={trainFilters.availableOnly} searchTick={trainSearchTick}
         onClasses={setBoardClasses}
+        onKlass={name=>setTrainFilters(cur=>({...cur,boardKlass:name}))}
         onClearFilters={()=>setTrainFilters(cur=>({...cur,boardKlass:'',availableOnly:false}))}
         onDateChange={next=>setTrainRoute(cur=>({...cur,date:next}))}/>
       <RailJourneyFinder lang={lang} from={trainRoute.from} to={trainRoute.to} date={trainRoute.date} searchTick={trainSearchTick}/>

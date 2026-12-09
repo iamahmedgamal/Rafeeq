@@ -13,7 +13,7 @@ test('a past-dated card says the date has passed, with the date, and why the che
   assert.ok(past.length > 0, 'the past-dated branch is there')
   assert.match(past, /data-testid="enr-seat-past-warning"/)
   assert.match(past, /تاريخ الكارت ده فات/)
-  assert.match(past, /isoToDmy\(cardDate\)/, 'the warning names the date that passed')
+  assert.match(past, /arDate\(cardDate\)/, 'the warning names the date that passed')
   assert.match(past, /مفيش مقاعد تتقرا له/)
   assert.match(past, /الفحص اتشال من الكارت/)
 })
@@ -25,7 +25,9 @@ test('the link on a past-dated card is labelled as today and points at today', (
   assert.doesNotMatch(past, /date: cardDate/, 'nothing in the past branch asks for the dead date')
 })
 
-test('the card date is printed in d/m/yyyy, never in ISO', () => {
-  assert.match(src, /import \{ isoToDmy \} from '\.\.\/utils\/dateFormat'/)
+// Changed 9 Dec 2026: the card date reads as words («9 ديسمبر 2026»), so the test asks for arDate, not the
+// numeric formatter it used to pin.
+test('the card date is printed in words, never in ISO or d/m/yyyy', () => {
+  assert.match(src, /import \{ arDate \} from '\.\.\/utils\/dateFormat'/)
   assert.doesNotMatch(past, /\{cardDate\}/, 'the raw ISO date is never printed')
 })

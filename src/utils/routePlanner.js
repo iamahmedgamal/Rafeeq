@@ -4,6 +4,7 @@
 // المبدأ: مفيش اختراع. كل ضلع في المسار لازم يكون طالع من بيانات موجودة (محطات مترو،
 // محطات BRT، LRT، مونوريل، مواقف ميكروباص، خطوط نقل عام، نصائح تنقل مجتمعية). اللي
 // البيانات ما بتقولوش يطلع في unknowns، مش في رقم مخترع.
+import { arDate } from './dateFormat.js'
 import {
   METRO_LINES, METRO_STATIONS, BRT_ROUTE, LRT_AND_MONORAIL,
   MICROBUS_HUBS, GIZA_YARDS, PUBLIC_BUSES, TRAIN_STATIONS, METRO_FARE_SOURCE, metroFareForStations
@@ -751,7 +752,7 @@ function fareSentence(fares, legs) {
     parts.push(`التذاكر حوالي ${total} ج.م`)
     // الرقم من صفحة، والصفحة بتقول تاريخ تحديثها — الاتنين مع بعض، لأن رقم من غير صفحة وراه مرفوض.
     if (known.some(f => f.network === 'metro')) {
-      const readOn = METRO_FARE_SOURCE.checkedAt.split('-').reverse().join('/')
+      const readOn = arDate(METRO_FARE_SOURCE.checkedAt)
       parts.push(`شرائح المترو من صفحة تذاكر المترو على بوابة محافظة القاهرة (آخر تحديث على الصفحة: ${METRO_FARE_SOURCE.sourceStamp}، اتقرأت ${readOn})`)
     }
   }

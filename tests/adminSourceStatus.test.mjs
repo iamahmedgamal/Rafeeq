@@ -57,7 +57,7 @@ test('Users exposes its guarded shared refresh action after successful loading t
   assert.ok(src.includes('actions={<><Button onClick={reload} disabled={loading}>'))
   assert.ok(src.indexOf('if (!d.usersLoaded)')<src.indexOf('actions={<><Button'))
   const parent=fs.readFileSync(new URL('../src/Admin.jsx',import.meta.url),'utf8')
-  assert.ok(parent.includes("loading={staticLoading} reload={()=>loadStatic(false,['users','profiles','usersTotal'])}"))
+  assert.ok(parent.includes("loading={staticLoading} reload={()=>loadStatic(false,['users','profiles','subs','usersTotal'])}"))
 })
 
 test('Users Pro filtering and export require the matching profile source, not only user rows',()=>{

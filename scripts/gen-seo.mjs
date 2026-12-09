@@ -7,7 +7,7 @@ import { countForms } from '../src/utils/arabicCount.js'
 import { verifiedGuideFees } from '../src/site/settings.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
 import { SITE_ORIGIN } from '../src/site/siteOrigin.js'
-import { dmy } from '../src/utils/dateFormat.js'
+import { arDate } from '../src/utils/dateFormat.js'
 import { INSTAPAY, PAYPAL } from '../src/config.js'
 
 // Canonical origin for every generated page, the sitemap and robots.txt.
@@ -60,10 +60,25 @@ ${push === null ? '' : (push || installPush(PUSH_SERVICE))}
 </main><script src="/site-motion.js" defer></script></body></html>`
 }
 
+// A day the reader sees is written in words: «9 ديسمبر 2026», not 09/12/2026 and not 2026-12-09. The machine
+// shapes stay where a machine reads them: JSON-LD, attributes (href, content, datetime) and the sitemap keep their
+// ISO form. A date that is part of a URL path («…/Pages/2025-11-30.aspx») is not a day the reader reads either, so
+// the two patterns refuse a match that sits inside a longer word or path.
+const DAY_DMY = /(?<![\d/])(\d{1,2})\/(\d{1,2})\/((?:19|20)\d{2})(?![\d/])/g
+const DAY_ISO = /(?<![\w/.-])((?:19|20)\d{2})-(\d{2})-(\d{2})(?![\w/.-])/g
+function datesInWords(html) {
+  const scripts = []
+  const held = html.replace(/<script[\s\S]*?<\/script>/gi, m => { scripts.push(m); return `\u0000${scripts.length - 1}\u0000` })
+  const words = held.replace(/>([^<]+)</g, (m, text) => '>' + text
+    .replace(DAY_DMY, (d, a, b, y) => arDate(`${y}-${b.padStart(2, '0')}-${a.padStart(2, '0')}`))
+    .replace(DAY_ISO, d => arDate(d)) + '<')
+  return words.replace(/\u0000(\d+)\u0000/g, (m, i) => scripts[+i])
+}
+
 function write(path, html) {
   const dir = `public${path}`
   mkdirSync(dir, { recursive: true })
-  writeFileSync(`${dir}index.html`, html)
+  writeFileSync(`${dir}index.html`, datesInWords(html))
 }
 
 const urls = ['/']
@@ -75,10 +90,10 @@ const reviewDate = s => s.checkedAt || s.verifiedAt || s.legacyVerifiedAt || ''
 // It gets its own line so it cannot drift from a field, and so the prose does not have to carry it.
 const dateFacts = s => {
   const parts = [
-    s.sourceDate ? `البيان الرسمي صادر في ${esc(dmy(s.sourceDate))}` : '',
-    s.effectiveFrom ? `ساري من ${esc(dmy(s.effectiveFrom))}` : '',
-    s.ratesAsOf ? `نسب الاشتراك دي قرأناها في ${esc(dmy(s.ratesAsOf))}` : '',
-    s.stepsAsOf ? `خطوات التسجيل دي قرأناها في ${esc(dmy(s.stepsAsOf))}` : ''
+    s.sourceDate ? `البيان الرسمي صادر في ${esc(arDate(s.sourceDate))}` : '',
+    s.effectiveFrom ? `ساري من ${esc(arDate(s.effectiveFrom))}` : '',
+    s.ratesAsOf ? `نسب الاشتراك دي قرأناها في ${esc(arDate(s.ratesAsOf))}` : '',
+    s.stepsAsOf ? `خطوات التسجيل دي قرأناها في ${esc(arDate(s.stepsAsOf))}` : ''
   ].filter(Boolean)
   return parts.length ? `\n<p class="note">${parts.join(' · ')}</p>` : ''
 }
@@ -110,7 +125,7 @@ function feesSection(s) {
   const press = all.filter(f => f && String(f.price || '').trim() && (f.state === 'reported' || f.state === 'unofficial' || f.sourceKind === 'news'))
   if (!rows.length && press.length) {
     const dates = [...new Set(press.map(f => String(f.sourceDate || '').trim()).filter(Boolean))].sort()
-    const when = dates.length ? ` بتاريخ ${dates.map(dmy).join(' و')}` : ''
+    const when = dates.length ? ` بتاريخ ${dates.map(d=>arDate(d)).join(' و')}` : ''
     return `<h2>الرسوم</h2><p>مفيش أرقام رسمية منشورة على صفحة الجهة. اللي في التطبيق أرقام من تقرير صحفي${when}، ومكتوب عليها إنها غير رسمية، ومش بنعرضها هنا كتعريفة. راجع الجهة الرسمية قبل الدفع.</p>`
   }
   if (!rows.length) return '<h2>الرسوم</h2><p>مفيش تعريفة رسمية منشورة على صفحة الجهة، وملناش نعرض أرقام المرجع القديم كأنها أسعار حالية؛ راجع الجهة الرسمية قبل الدفع.</p>'
@@ -123,7 +138,7 @@ function feesSection(s) {
   // The source line closes the list instead of opening it: a citation placed above the claim has nothing
   // to attach to, and in the small grey note style it reads as a condition on the section. It also says
   // «قرأناه في», not «مسجلة في»: a reader hears the second as "the page was saved that day".
-  const readOn = date ? `، قرأناه في ${esc(dmy(date))}` : ''
+  const readOn = date ? `، قرأناه في ${esc(arDate(date))}` : ''
   const basisText = String(s.feesBasis || '').trim()
   const authority = String(s.source || '').split(':')[0].trim() || String(s.source || '').trim()
   const feeHost = (() => { try { return feeSource ? ` (${new URL(feeSource).host})` : '' } catch { return '' } })()
@@ -143,7 +158,7 @@ for (const s of list) {
   const p = `/services/${slug(s)}/`
   const feesHasSource = feesSectionStatesSource(s)
   const body = `<h1>${esc(s.name)}</h1>
-<p class="note">آخر مراجعة: ${reviewDate(s) ? esc(dmy(reviewDate(s))) : 'مش مسجلة على الصفحة دي'}</p>${dateFacts(s)}
+<p class="note">آخر مراجعة: ${reviewDate(s) ? esc(arDate(reviewDate(s))) : 'مش مسجلة على الصفحة دي'}</p>${dateFacts(s)}
 <p class="card"><strong>مرجع أولي، مش تأكيد حالي:</strong> بعض الأوراق والخطوات من بيانات قديمة أو جزئية. تأكد من الجهة المختصة قبل تجهيز الأوراق أو دفع أي مبلغ. تاريخ إنشاء الصفحة مش تاريخ تحقق جديد من كل بند.</p>
 ${s.online ? `<p>${esc(s.online)}</p>` : ''}
 ${(s.docs || []).length ? `<h2>الأوراق المطلوبة</h2><ul>${(s.docs || []).map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : `<p>لم تُدرج الجهة الأوراق المطلوبة في صفحتها العامة، راجع الخدمة على مصر الرقمية.</p>`}
@@ -251,7 +266,7 @@ const schoolRow = s => {
     + (s.address ? `<p>${esc(s.address)}</p>` : '')
     + (s.fees ? `<p>${esc(s.fees)}</p>` : '')
     + (s.phone ? `<p class="note">الهاتف: <bdi dir="ltr">${esc(s.phone)}</bdi></p>` : '')
-    + `<p class="note">المصدر: ${src}${s.checkedAt ? ' · آخر مراجعة: ' + esc(dmy(s.checkedAt)) : ' · تاريخ المراجعة مش مسجل'}</p></article>`
+    + `<p class="note">المصدر: ${src}${s.checkedAt ? ' · آخر مراجعة: ' + esc(arDate(s.checkedAt)) : ' · تاريخ المراجعة مش مسجل'}</p></article>`
 }
 
 const simple = [
@@ -304,7 +319,7 @@ for (const [gov, rows] of govGroups) {
     desc: `دليل مدارس ${gov}: ${arCount(rows.length, SCHOOL_FORMS)}، بالنوع والعنوان ومصدر كل صف وتاريخ مراجعته.`,
     body: `<h1>مدارس ${esc(gov)}</h1>`
       + `<p>${esc(arCount(rows.length, SCHOOL_FORMS))} في دليل رفيق. كل صف بيقول مصدره وتاريخ آخر مراجعة ليه، واللي لسه محتاج تأكيد مكتوب إنه كده.</p>`
-      + (newest ? `<p class="note">أحدث مراجعة على الصفحة دي: ${esc(dmy(newest))}</p>` : '')
+      + (newest ? `<p class="note">أحدث مراجعة على الصفحة دي: ${esc(arDate(newest))}</p>` : '')
       + '<p class="note">دي نسخة من الدليل المدمج جوه تطبيق رفيق. الدليل مش سجل رسمي شامل، وبعض الشروط بتتغير كل سنة، فاتأكد من المدرسة أو من البوابة الرسمية قبل التقديم.</p>'
       + rows.map(schoolRow).join('')
       + '<p><a href="/schools/">كل المحافظات</a> · <a href="/official-sources">المصادر وتواريخ المراجعة</a></p>'

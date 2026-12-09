@@ -8,6 +8,7 @@ import { BarList, Badge, Button, Card, ColumnChart, Empty, Field, PageHeader, Se
 import { dailySeries, pct, providerOf, toDate } from './analytics'
 import { summarizeAiWindow, validAiUsageSummary } from './aiUsageMetrics'
 import { readAdminSource, sourceMessage } from './sourceStatus'
+import { PAGE_SIZE, isFresh, lastReadText, pageFootText } from './pagedSources'
 import { useMetricClock } from './useMetricClock'
 import { adminApi } from './api'
 import { ASSISTANT_MODELS, ASSISTANT_MODEL_NOTES } from '../data/assistantInfo'
@@ -78,14 +79,16 @@ function Thread({ conv, who, onClose, onUser, onAllForUser }) {
   )
 }
 
-export default function AdminAI({ users = [], profiles = [], openUser360 = () => {}, exportCsv, aiOn, setAiOn, aiFreeLim, setAiFreeLim, aiProLim, setAiProLim, onSave, runDiagnostic, aiDiag, settingsReady = false, reloadSettings = () => {} }) {
+export default function AdminAI({ users = [], profiles = [], openUser360 = () => {}, exportCsv, aiOn, setAiOn, aiFreeLim, setAiFreeLim, aiProLim, setAiProLim, onSave, runDiagnostic, aiDiag, settingsReady = false, reloadSettings = () => {}, aiLogs = null, aiLogsState = 'loading', aiPage = {}, onLoadMore, paging }) {
   const metricNow = useMetricClock()
   const statsRevision = useRef(0)
   const [statsState, setStatsState] = useState('loading')
-  const [logsState, setLogsState] = useState('loading')
   const [view, setView] = useState('chats')
   const [stats, setStats] = useState(null)
-  const [logs, setLogs] = useState(null)
+  // The usage log is a paged source owned by the panel, not a private 1,000-row read inside this screen: one page,
+  // one cache, one «محمّل N من أصل M» line.
+  const logs = aiLogs
+  const logsState = aiLogsState
   const [convs, setConvs] = useState(null)
   const [convErr, setConvErr] = useState('')
   const [next, setNext] = useState('')
@@ -148,20 +151,16 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
   }
   const loadStats = () => {
     const revision = ++statsRevision.current
-    setStats(null); setLogs(null); setStatsState('loading'); setLogsState('loading')
+    setStats(null); setStatsState('loading')
     readAdminSource(async () => {
       const result = await adminApi('/api/ai', { action: 'admin_ai_stats' })
       if (!result.ok) throw result
       if (!validAiUsageSummary(result)) throw { code: 'invalid-response' }
       return result
     }).then(result => { if (revision === statsRevision.current) { setStats(result.value); setStatsState(result.state) } })
-    readAdminSource(async () => {
-      const snapshot = await getDocsFromServer(query(collection(db, 'aiUsageLogs'), orderBy('ts', 'desc'), limit(1000)))
-      return snapshot.docs.map(row => row.data())
-    }).then(result => { if (revision === statsRevision.current) { setLogs(result.value); setLogsState(result.state) } })
   }
   const retryStats = async () => {
-    setStats(null);setLogs(null);setStatsState('loading'); setLogsState('loading')
+    setStats(null);setStatsState('loading')
     loadStats()
   }
   useEffect(() => { loadConvs(); loadStats();return()=>{convReadRevision.current++;statsRevision.current++} }, []) // eslint-disable-line react-hooks/exhaustive-deps
@@ -191,14 +190,14 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
   // or names the cell that has no confirmed counter.
   const convCount = field => conversationCounts == null ? 'لسه ما اتقرأش' : conversationCounts[field] == null ? 'مفيش عدّاد مؤكد' : fmtNum(conversationCounts[field])
 
-  const usage = useMemo(() => stats || (logs ? { ...summarizeAiWindow(logs, metricNow), source: 'browser-sample', sampleLimit: 1000, partial: logs.length >= 1000 } : null), [stats, logs, metricNow])
+  const usage = useMemo(() => stats || (logs ? { ...summarizeAiWindow(logs, metricNow), source: 'browser-sample', sampleLimit: PAGE_SIZE, partial: logs.length >= PAGE_SIZE } : null), [stats, logs, metricNow])
   const perDay = useMemo(() => dailySeries(logs || [], row => row.ts, 14, metricNow), [logs, metricNow])
   // Three different states used to print the same dash: the stats never arrived, the window has no requests at all,
   // and a real percentage. Each one now says which it is.
   const usageRate = count => usage == null ? 'مش مقروء' : !(usage.total > 0) ? 'مفيش طلبات في الفترة' : `${pct(count, usage.total)}%`
   const latencyValue = usage == null ? 'مش مقروء' : usage.avgMs == null ? 'مفيش قياس صالح' : `${fmtNum(usage.avgMs)}ms`
   const usageLoading = statsState === 'loading' || logsState === 'loading'
-  const usageSource = stats ? `سجلات الخادم بصيغة ISO، بحد أقصى ${stats.sampleLimit} سجل` : statsState === 'loading' ? 'عينة المتصفح حتى 1000 سجل؛ إحصائيات الخادم لسه بتتحمّل' : `عينة المتصفح حتى 1000 سجل؛ إحصائيات الخادم مش متاحة: ${sourceMessage(statsState) || 'غير مؤكدة'}`
+  const usageSource = stats ? `سجلات الخادم بصيغة ISO، بحد أقصى ${stats.sampleLimit} سجل` : statsState === 'loading' ? `عينة المتصفح ${pageFootText({ loaded: (logs || []).length, total: null, hasMore: !aiPage.done })}؛ إحصاءات الخادم لسه بتتحمّل` : `عينة المتصفح ${pageFootText({ loaded: (logs || []).length, total: null, hasMore: !aiPage.done })}؛ إحصائيات الخادم مش متاحة: ${sourceMessage(statsState) || 'غير مؤكدة'}`
 
   const exportList = () => exportCsv?.(`rafeeq-ai-usage-${new Date().toISOString().slice(0, 10)}.csv`, ['زائر', 'عدد الرسائل', 'عدد الردود الاحتياطية'],
     shown.map(c => [c.anonymous ? 'نعم' : 'لا', Number.isSafeInteger(c.messageCount) ? c.messageCount : '', Number.isSafeInteger(c.fallbacks) ? c.fallbacks : '']))
@@ -274,7 +273,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
           <Stat label="متوسط زمن مسجّل صالح" value={latencyValue} foot={usage == null ? 'القياس والكاش لسه ما اتقرأوش' : `${fmtNum(usage.latencySamples)} قياس صالح · ${fmtNum(usage.cache)} من الكاش`} />
         </div>
         <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
-          <Card className="xl:col-span-2" title="طلبات مسجلة يومياً" subtitle="آخر 14 يوم بتوقيت القاهرة، من أحدث 1000 سجل محمّل">{logs === null ? <Empty title={sourceMessage(logsState)} /> : <ColumnChart data={perDay} label="طلبات مسجلة يومياً" valueLabel="طلب مسجّل" />}</Card>
+          <Card className="xl:col-span-2" title="طلبات مسجلة يومياً" subtitle="آخر 14 يوم بتوقيت القاهرة، من السجلات المحمّلة بس">{logs === null ? <Empty title={sourceMessage(logsState)} /> : <><ColumnChart data={perDay} label="طلبات مسجلة يومياً" valueLabel="طلب مسجّل" /><div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2 text-xs dark:border-night-line"><span role="status">{lastReadText(aiPage.at)}{isFresh(aiPage.at) ? ' · من الكاش' : ''} · {pageFootText({ loaded: (logs || []).length, total: null, hasMore: !aiPage.done, done: aiPage.done })}</span><Button onClick={() => onLoadMore && onLoadMore('ai')} disabled={!onLoadMore || !!paging || aiPage.done || !aiPage.cursor}>{paging === 'ai' ? 'بيتحمّل…' : 'حمّل 50 كمان'}</Button></div></>}</Card>
           <Card title="أسباب الردود الاحتياطية المسجلة">{usage ? <BarList items={Object.entries(usage.reasons).map(([key, value]) => ({ label: REASON_LABELS[key] || key, value }))} emptyText="مفيش أسباب احتياطية مسجلة في العينة" /> : <Empty title="مصدر الإحصائيات غير متاح" />}</Card>
         </div>
       </>}

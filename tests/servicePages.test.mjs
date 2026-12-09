@@ -26,7 +26,9 @@ test('the electricity page states the published tariff instead of saying it show
   assert.doesNotMatch(html, new RegExp(NO_NUMBERS), 'the fees slot still claims it shows no figures')
   assert.match(html, /تعريفة أبريل 2026/)
   assert.match(html, /68 قرشًا للك\.و\.س/, 'the first residential tier is missing')
-  assert.match(html, /قرأناه في \d{2}\/\d{2}\/\d{4}/, 'the fees slot does not carry the read date')
+    // Re-pinned 9 ديسمبر 2026: a date the reader sees is written in words («9 ديسمبر 2026»), so the read date is
+  // matched as a day written out rather than as digits.
+  assert.match(html, /قرأناه في \d{1,2} [^<]+ \d{4}/, 'the fees slot does not carry the read date')
   assert.match(html, /egyptera\.org/, 'the fees slot does not link its source')
   // The page states the tariff now; what it must still say is that the source page itself carries no date.
   assert.match(html, /الصفحة نفسها مش مؤرخة/, 'the fees slot no longer says the source page is undated')
@@ -51,7 +53,7 @@ test('the passport page prints the ministry fee rows with the page they were rea
   assert.match(html, /<li>رسم استخراج جواز السفر المميكن: 705 جنيه<\/li>/, 'the machine-readable passport row is missing')
   assert.match(html, /<li>بدل فاقد أو تالف: 1,155 جنيه<\/li>/, 'the lost or damaged row is missing')
   assert.match(html, /moi\.gov\.eg\/passports\/home\/getpassport\/1/, 'the fees slot does not link the ministry page')
-  assert.match(html, /قرأناه في \d{2}\/\d{2}\/\d{4}/, 'the source line does not carry the read date')
+    assert.match(html, /قرأناه في \d{1,2} [^<]+ \d{4}/, 'the source line does not carry the read date')
   assert.match(html, /الصفحة نفسها مش مؤرخة/, 'the undated-source caveat is missing')
   // A row that carries its own provenance must not be replaced by one sentence with nothing to open.
   assert.ok(!fs.readFileSync(path.join(repo, 'src/data/services.js'), 'utf8').includes('الرسم المنشور 705 جنيه'), 'the one-line summary is back in the data and would suppress the rows')
@@ -92,7 +94,7 @@ test('the footer names the source and says the read date is not the date of the 
     if (publishable || String(s.feesLine || '').trim()) continue
     const html = page(slug(s))
     assert.match(html, /<p class="note">المصدر: /, s.id + ': the footer no longer names the source')
-    assert.doesNotMatch(html, /المرجع ده اتقرأ في \d{2}\/\d{2}\/\d{4}/, s.id + ': the source footer repeats the review date')
+      assert.doesNotMatch(html, /المرجع ده اتقرأ في \d{1,2} [^<]+ \d{4}/, s.id + ': the source footer repeats the review date')
     assert.match(html, /الأرقام اللي جوه المرجع ممكن تكون أقدم من تاريخ المراجعة اللي فوق/, s.id + ': the footer does not say the figures may predate the review date')
     assert.doesNotMatch(html, /المصدر المسجل|تاريخ مسجل/, s.id + ': the footer still says «مسجل», which reads as the page being saved')
   }

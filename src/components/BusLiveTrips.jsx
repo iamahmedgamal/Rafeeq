@@ -189,7 +189,7 @@ export default function BusLiveTrips({ lang = 'ar' }) {
       {answer?.state === 'ok' && (
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-bold text-slate-600 dark:text-slate-300">{shown.length} رحلة يوم {date.split('-').reverse().join('/')}</p>
+            <p className="text-xs font-bold text-slate-600 dark:text-slate-300">{shown.length} رحلة يوم <bdi dir="auto">{arDate(date)}</bdi></p>
             {readLine(answer.readAt) && <p className="text-xs text-slate-500 dark:text-slate-400">اتقرأ من موقع الشركة {readLine(answer.readAt)}</p>}
           </div>
           {!shown.length && <p role="status" data-testid="bus-live-empty" className="rounded-2xl bg-paper p-3 text-xs font-semibold leading-6 text-slate-600 dark:bg-night dark:text-slate-300">مفيش رحلات ظاهرة بالشكل ده. ده مش دليل إن الخط موقوف — يمكن اليوم ده مفيش رحلة أو الحجز لسه مفتحش. راجع موقع الشركة للتأكيد.</p>}

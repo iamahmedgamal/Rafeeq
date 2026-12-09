@@ -1,4 +1,5 @@
 import {REFERRAL_PAGE,referralPage,mergeReferrals} from './referralPages'
+import {isFresh,lastReadText,pageFootText} from './pagedSources'
 import { apiUrl } from '../utils/apiBase'
 import { dmyTime } from '../utils/dateFormat.js'
 import {releaseSnapshot,releaseDraft,commitReleaseSettings} from './releaseEditor'
@@ -23,7 +24,9 @@ import { adminApi } from './api'
 import { notificationAcceptance, releaseFormError, releaseSample, validReleaseManifest, validReleaseSettings, validReleaseSha } from './releaseMetrics'
 import { RELEASE_MODE_LABELS, publishedOf, releaseSaveState } from './releaseReadiness'
 
-export function AdminReferrals({ d, openUser360 }) {
+export function AdminReferrals({ d, openUser360, pageInfo, onLoadMore, paging }) {
+  // Community profiles are a paged source: the table below shows one page, and the line under it says how many.
+  const profilesPage = (pageInfo && pageInfo('profiles')) || {}
   const metricNow = useMetricClock()
   const [ledger, setLedger] = useState(null)
   const [ledgerState, setLedgerState] = useState('loading')
@@ -134,6 +137,10 @@ export function AdminReferrals({ d, openUser360 }) {
           ]}
         />
       </Card>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span role="status">{lastReadText(profilesPage.at)}{isFresh(profilesPage.at) ? ' · من الكاش' : ''} · {pageFootText({ loaded: (d.cProfs || []).length, total: null, hasMore: !profilesPage.done, done: profilesPage.done })}</span>
+        <Button onClick={() => onLoadMore && onLoadMore('profiles')} disabled={!onLoadMore || !!paging || profilesPage.done || !profilesPage.cursor}>{paging === 'profiles' ? 'بيتحمّل…' : 'حمّل 50 كمان'}</Button>
+      </div>
       <Card className="mt-4" title="سجل الدعوات التفصيلي" subtitle="السجل المحمّل. كل حالة معروضة زي ما اتسجلت، ومش كل الحالات دعوات ناجحة" pad={false}>
         {ledger === null ? <div className="p-5 text-sm text-slate-500">{sourceMessage(ledgerState)}</div> :
           <DataTable rows={ledger} empty={<Empty title="مفيش دعوات مسجلة لسه" body="كل كود دعوة يتستخدم من دلوقتي هيظهر هنا." />} initialSort={{ key: 'ts', dir: 'desc' }}
@@ -235,7 +242,7 @@ export function AdminReleases({ d, setMsg }) {
   const saveState = releaseSaveState({ settingsState, manifestState, manifest, latestBuild: r.latestBuild })
   const formError = releaseFormError(r, settingsState === 'ready' ? { state: manifestState, build: publishedRelease, apkSha256: publishedSha } : null)
   const sourceLabel = sourceMessage(sample.state)
-  const sampleFoot = sample.state === 'ready' ? `من ${sample.count} سجل محمّل، حتى 1000. بناء معروف: ${sample.knownBuilds}؛ بناء غير معروف: ${sample.missingBuilds}. مش إجمالي المستخدمين أو الأجهزة.` : sourceLabel
+  const sampleFoot = sample.state === 'ready' ? `من ${sample.count} سجل محمّل، حتى 50. بناء معروف: ${sample.knownBuilds}؛ بناء غير معروف: ${sample.missingBuilds}. مش إجمالي المستخدمين أو الأجهزة.` : sourceLabel
   const previewState = releasePreview({ latestBuild: r.latestBuild, minSupportedBuild: r.minSupportedBuild, updateMode: r.updateMode, previewBuild })
   const preview = previewState.result, previewCurrentBuild = previewState.currentBuild, previewMinBuild = previewState.minSupportedBuild
   const releaseDirty=!!releaseInitial&&JSON.stringify(r)!==JSON.stringify(releaseInitial)
