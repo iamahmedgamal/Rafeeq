@@ -10,8 +10,9 @@ import { jdk } from './helpers/jdk.mjs'
 // These tests run the rule the audio service asks before it starts anything, instead of reading the line that asks
 // it. The case that matters is sound nobody asked for: a car, a headset, the media card, audio focus coming back and
 // the system restarting the service all ask the service to play, and every one of them has played the Quran in a
-// quiet room. Only the page's play command and the notification's play button are a person, and the rule refuses the
-// rest for a recitation exactly as it does for a live stream.
+// quiet room. Only the page's play command and the notification's play button are a person. The one exception is a
+// recitation coming back when a call that took the audio focus ends: the listener was playing it, and the phone is
+// handing back what it took. That is a separate decision, mayComeBackAfterFocus, and it knows why the sound stopped.
 //
 // PlaybackStart has no Android types on purpose, so this is the shipped class, compiled and run by javac.
 
@@ -55,8 +56,20 @@ test('a recitation starts only from a press, like everything else', (t) => {
   assert.equal(got.recitation_app, '1')
   assert.equal(got.recitation_notification, '1')
   assert.equal(got.recitation_media_session, '0', 'a car or a headset does not start the recitation')
-  assert.equal(got.recitation_audio_focus, '0', 'a call that ended does not start it back by itself')
+  assert.equal(got.recitation_audio_focus, '1', 'a call that ended hands the recitation back')
   assert.equal(got.recitation_system_restart, '0', 'a service the system restarted does not start it back')
+})
+
+test('a recitation comes back after a call, and after nothing else', (t) => {
+  const got = run()
+  if (!got) { t.skip('no JDK on this machine: the rule is a Java class, and it runs where one exists'); return }
+  assert.equal(got.comeback_recitation_focus_loss, '1', 'the phone took the audio for a call and gave it back')
+  assert.equal(got.comeback_recitation_user, '0', 'the person pressed pause: it stays paused')
+  assert.equal(got.comeback_recitation_screen_lock, '0', 'a locked screen is not a call')
+  assert.equal(got.comeback_recitation_left_screen, '0', 'leaving the screen is a decision to stop')
+  assert.equal(got.comeback_live_focus_loss, '0', 'a live stream has nothing to give back')
+  assert.equal(got.comeback_null_cause, '0')
+  assert.equal(got.comeback_null_kind, '0')
 })
 
 test('nothing loaded starts nothing, whoever asked', (t) => {

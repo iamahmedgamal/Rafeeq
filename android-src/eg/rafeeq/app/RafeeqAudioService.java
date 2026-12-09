@@ -181,7 +181,14 @@ public class RafeeqAudioService extends Service {
       try { if (exo != null) exo.setVolume(0.25f); else player.setVolume(0.25f, 0.25f); } catch (Exception ignored) {}
     } else if (focusChange == AudioManager.AUDIOFOCUS_GAIN) {
       try { if (exo != null) exo.setVolume(1.0f); else if (player != null) player.setVolume(1.0f, 1.0f); } catch (Exception ignored) {}
-      if (pausedByFocusLoss) { pausedByFocusLoss = false; resumePlayback(PlaybackStart.Origin.AUDIO_FOCUS); }
+      if (pausedByFocusLoss) {
+        pausedByFocusLoss = false;
+        // Only a call that ended hands the recitation back. A pause the person pressed, a locked screen and a screen
+        // they left all clear this flag where they happen, so they are never a focus loss by the time we get here.
+        if (PlaybackStart.mayComeBackAfterFocus(PlaybackStart.StreamKind.RECORDED, PlaybackStart.PauseCause.FOCUS_LOSS)) {
+          resumePlayback(PlaybackStart.Origin.AUDIO_FOCUS);
+        }
+      }
     }
   };
 

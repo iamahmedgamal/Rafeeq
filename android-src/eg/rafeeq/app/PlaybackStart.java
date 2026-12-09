@@ -44,13 +44,36 @@ public final class PlaybackStart {
     return origin == Origin.APP || origin == Origin.NOTIFICATION;
   }
 
-  // Whether a stream of this kind may be started by a request from this origin. Nothing starts sound unless a person
-  // pressed play in this app or on its notification: a car, a headset, the media card and audio focus coming back are
-  // requests the phone makes on its own. StreamKind stays in the signature because a live stream has nothing to resume
-  // and a caller that cannot say which it holds is a caller that has not decided what it is playing.
+  // Whether a stream of this kind may be started by a request from this origin. A person pressing play is always
+  // enough. Audio focus coming back is the one other case, and only for a recitation: a call ended and the listener
+  // was in the middle of the Quran, which is not the phone inventing sound, it is the phone handing back what it took.
+  // A live stream is never given back - the stream has moved on and nobody asked for the new one - and the media card
+  // and a service the system restarted are the phone asking, which is what played the Quran in a quiet room.
   public static boolean mayStart(StreamKind kind, Origin origin) {
     if (kind == null) return false;
-    return isUserInitiated(origin);
+    if (isUserInitiated(origin)) return true;
+    return origin == Origin.AUDIO_FOCUS && kind == StreamKind.RECORDED;
+  }
+
+  // Why the sound stopped. Only one of these is the phone interrupting the listener; the rest are the listener, or the
+  // screen, and a recitation that comes back after those is sound nobody asked for.
+  public enum PauseCause {
+    // A call, or another app taking the audio focus, and the focus came back.
+    FOCUS_LOSS,
+    // The person pressed pause in the app or on the notification.
+    USER,
+    // The screen locked.
+    SCREEN_LOCK,
+    // The person left the reader or the listening screen.
+    LEFT_SCREEN
+  }
+
+  // Whether a stream that stopped may start itself again because the audio focus came back. A recitation may, because
+  // the listener was playing it and a call took it away. A live stream may not. Nothing else counts as the phone
+  // interrupting: a pause the person pressed, a locked screen and a screen they left are all decisions to stop.
+  public static boolean mayComeBackAfterFocus(StreamKind kind, PauseCause cause) {
+    if (kind == null || cause == null) return false;
+    return kind == StreamKind.RECORDED && cause == PauseCause.FOCUS_LOSS;
   }
 
   // The whole decision the service makes before it touches a player: there has to be something to play at all, and

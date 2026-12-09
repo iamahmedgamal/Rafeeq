@@ -25,6 +25,13 @@ public class PlaybackStartCheck {
       print("loaded_live_" + key, PlaybackStart.mayResume(StreamKind.LIVE, LoadedState.LOADED, origin));
       print("loaded_recitation_" + key, PlaybackStart.mayResume(StreamKind.RECORDED, LoadedState.LOADED, origin));
     }
+    for (PlaybackStart.PauseCause cause : PlaybackStart.PauseCause.values()) {
+      String key = cause.name().toLowerCase(Locale.ROOT);
+      print("comeback_recitation_" + key, PlaybackStart.mayComeBackAfterFocus(StreamKind.RECORDED, cause));
+      print("comeback_live_" + key, PlaybackStart.mayComeBackAfterFocus(StreamKind.LIVE, cause));
+    }
+    print("comeback_null_cause", PlaybackStart.mayComeBackAfterFocus(StreamKind.RECORDED, null));
+    print("comeback_null_kind", PlaybackStart.mayComeBackAfterFocus(null, PlaybackStart.PauseCause.FOCUS_LOSS));
     // A null origin is not a person, and a null state is nothing loaded.
     print("live_null", PlaybackStart.mayStart(StreamKind.LIVE, null));
     print("recitation_null", PlaybackStart.mayStart(StreamKind.RECORDED, null));
