@@ -53,18 +53,28 @@ export function fareAmountChunks(amount) {
 // When a row's fare came from its own document (fareSource different from source), that document's
 // date is fareSourceDocumentDate. The row never borrows sourceDocumentDate, which is the date of the
 // document the ROUTE came from: borrowing it is how a fare ends up printed beside the wrong date.
-export function fareDocumentDate(row) {
+// The day comes out with the kind of day it is, and the kind is decided here, where the day is chosen:
+// a day read from readAt is the day we opened the page, and it stays a read day even though it travels
+// in the same field a document date travels in. A caller cannot tell the two apart by looking at the
+// date, so the row would print a read day as the document's own day.
+export function fareDate(row) {
   const ownDate = clean(row?.fareSourceDocumentDate)
   const fareSource = clean(row?.fareSource)
   const routeSource = clean(row?.source)
   const fareHasOwnDocument = !!fareSource && !!routeSource && fareSource !== routeSource
-  if (fareHasOwnDocument) return isValidIsoDate(ownDate) ? ownDate : ''
+  if (fareHasOwnDocument) return { date: isValidIsoDate(ownDate) ? ownDate : '', kind: 'document' }
   const routeDocumentDate = clean(row?.sourceDocumentDate)
-  if (isValidIsoDate(routeDocumentDate)) return routeDocumentDate
+  if (isValidIsoDate(routeDocumentDate)) return { date: routeDocumentDate, kind: 'document' }
   // A fare the dashboard published carries the day it was read, not a document date: the document it was read
   // from printed no date we know. The fare still prints a day, and the row says which day it is.
   const readAt = clean(row?.readAt)
-  return isValidIsoDate(readAt) ? readAt : ''
+  if (isValidIsoDate(readAt)) return { date: readAt, kind: 'read' }
+  return { date: '', kind: '' }
+}
+
+// The day alone, for the callers that only ask whether a date exists.
+export function fareDocumentDate(row) {
+  return fareDate(row).date
 }
 
 // A fare prints only with the document and the date it came from, on the row itself:
@@ -79,7 +89,7 @@ export function fareDisplay(row, { showDatedSourceFares = SHOW_DATED_SOURCE_FARE
   const label = clean(row?.fareSourceLabel)
   const sourceUrl = clean(row?.fareSource || row?.source)
   const reviewedAt = clean(row?.fareVerifiedAt)
-  const date = fareDocumentDate(row)
+  const { date, kind: dateKind } = fareDate(row)
   const fareSource = clean(row?.fareSource)
   const routeSource = clean(row?.source)
   const fareHasOwnDocument = !!fareSource && !!routeSource && fareSource !== routeSource
@@ -87,14 +97,14 @@ export function fareDisplay(row, { showDatedSourceFares = SHOW_DATED_SOURCE_FARE
   // A bare number gets the unit the printed rows beside it carry. A fare that carries its own note is left exactly
   // as the document printed it: the note says what the document says, and adding a unit would rewrite it.
   const amount = note ? printedAmount : withCurrency(printedAmount)
-  const hidden = { fare: '', amount: '', note: '', date: '', dateMissing: false, label, source: '', documentStamp: '' }
+  const hidden = { fare: '', amount: '', note: '', date: '', dateKind: '', dateMissing: false, label, source: '', documentStamp: '' }
   // The document's own update day, when the document prints one. It travels with the fare, never instead of
   // the day we read it: the two answer different questions.
   const documentStamp = busDocumentStamp(sourceUrl)
   if (!fare) return { state: 'unpublished', text: 'السعر غير منشور', ...hidden }
   if (NOT_AN_AMOUNT.test(fare) || !/\d/.test(fare)) return { state: 'unverified', text: 'الأجرة غير موثقة حالياً', ...hidden }
   if (reviewedAt) {
-    return { state: 'reviewed', text: fare, fare, amount, note, date: reviewedAt, dateMissing: false, label, source: sourceUrl, documentStamp }
+    return { state: 'reviewed', text: fare, fare, amount, note, date: reviewedAt, dateKind: 'review', dateMissing: false, label, source: sourceUrl, documentStamp }
   }
   if (!showDatedSourceFares) return { state: 'unverified', text: 'الأجرة غير موثقة حالياً', ...hidden }
   // A row read from a document on a recorded day, with no staff review and no document date. The day it
@@ -102,13 +112,13 @@ export function fareDisplay(row, { showDatedSourceFares = SHOW_DATED_SOURCE_FARE
   // never dressed up as the document's own date: a date under a number belongs to that number's source.
   const readAt = clean(row?.reviewedAt)
   if (isValidIsoDate(readAt) && isValidHttpsUrl(sourceUrl)) {
-    return { state: 'reviewed', text: fare, fare, amount, note, date: readAt, dateMissing: false, label, source: sourceUrl, documentStamp }
+    return { state: 'reviewed', text: fare, fare, amount, note, date: readAt, dateKind: 'read', dateMissing: false, label, source: sourceUrl, documentStamp }
   }
   if (fareHasOwnDocument && isValidHttpsUrl(sourceUrl)) {
-    return { state: 'sourced', text: fare, fare, amount, note, date, dateMissing: !date, label, source: sourceUrl, documentStamp }
+    return { state: 'sourced', text: fare, fare, amount, note, date, dateKind, dateMissing: !date, label, source: sourceUrl, documentStamp }
   }
   if (date && isValidHttpsUrl(sourceUrl)) {
-    return { state: 'sourced', text: fare, fare, amount, note, date, dateMissing: false, label, source: sourceUrl, documentStamp }
+    return { state: 'sourced', text: fare, fare, amount, note, date, dateKind, dateMissing: false, label, source: sourceUrl, documentStamp }
   }
   return { state: 'unverified', text: 'الأجرة غير موثقة حالياً', ...hidden }
 }

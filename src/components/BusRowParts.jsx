@@ -8,6 +8,12 @@ import { dmy } from '../utils/dateFormat'
 // as «13 - 25» in an RTL line. An amount with words in it keeps the paragraph's own direction.
 const NUMERIC_ONLY = /^[\d\s.\-–—/×:]+$/u
 
+// Which day a date under a price is. fareDisplay says the kind, and the label follows the kind alone.
+const FARE_DATE_LABEL = { document: 'الوثيقة بتاريخ ', read: 'اتقرأت ', review: 'مراجعة ' }
+
+// A document date is printed unless the document's own stamp already printed that same day.
+const showFareDate = fare => !!fare.date && !(fare.dateKind === 'document' && fare.documentStamp)
+
 // The fare cell for one bus row. The document and its date print on the row itself, never behind a
 // tap, and a fare never prints without them. A reviewed fare carries its review date instead.
 // The amount is pinned so a fare pair never breaks across two lines: a split price reads as two prices.
@@ -36,10 +42,15 @@ export function BusFare({ row }) {
           {' '}
           <span data-testid="bus-fare-source" className="ms-1 font-normal text-slate-500 dark:text-slate-400">
             {fare.label ? <>{fare.label}{' '}</> : null}
-            {/* The document's own day, then the day we read it. Two days with one unlabelled reads as one
-                day, so the read day says «اتقرأت» whenever the document's stamp is beside it. */}
+            {/* The document's own day, then the day the fare itself was read or reviewed. Every day says which
+                day it is, and the words come from the kind of day, never from whatever sits beside it: a read day
+                printed bare under a price is read as the document's own day, which is a claim about the document
+                that nobody made. When the document's stamp already says the document's day, the document date is
+                not printed a second time in another shape. */}
             {fare.documentStamp ? <span data-testid="bus-fare-document-date" className="whitespace-nowrap">الوثيقة آخر تحديث {fare.documentStamp}{' '}</span> : null}
-            {fare.date ? <>{fare.documentStamp ? <span className="whitespace-nowrap">اتقرأت </span> : null}<bdi dir="ltr" className="whitespace-nowrap">{dmy(fare.date)}</bdi>{' '}</> : null}
+            {showFareDate(fare)
+              ? <>{FARE_DATE_LABEL[fare.dateKind] ? <span className="whitespace-nowrap">{FARE_DATE_LABEL[fare.dateKind]}</span> : null}<bdi dir="ltr" className="whitespace-nowrap">{dmy(fare.date)}</bdi>{' '}</>
+              : null}
             {fare.source ? <a href={fare.source} target="_blank" rel="noreferrer" className="whitespace-nowrap underline">المصدر</a> : null}
           </span>
         </>
