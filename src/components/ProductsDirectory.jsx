@@ -463,9 +463,9 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
         <button type="button" aria-pressed={filters.classification==='listed'} className="rf-tap rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-sm font-bold text-rose-900 aria-pressed:bg-rose-600 aria-pressed:text-white dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-200" onClick={()=>setFilters({classification:'listed'})}>{tr('مقاطعة','Boycott')}</button>
         <button type="button" aria-pressed={filters.alternatives==='yes'} className="rf-tap rounded-xl border border-line px-3 py-1.5 text-sm font-bold aria-pressed:bg-brand aria-pressed:text-white dark:border-night-line" onClick={()=>setFilters({alternatives:'yes'})}>{tr(tx('products-with-alternatives'),'With alternatives')}</button>
       </div>
-      <div className="flex gap-1.5 overflow-x-auto px-1 pe-14 pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label={tr(tx('products-categories'),'Categories')}>
+      <div className="flex flex-wrap gap-1.5 px-1 pb-0.5" aria-label={tr(tx('products-categories'),'Categories')}>
         {[['',tr(tx('products-all-sections'),'All categories')],...Object.entries(PRODUCT_CATEGORIES).map(([key,name])=>[key,name[en?1:0]])].map(([key,name])=>
-          <button key={key} type="button" aria-pressed={(filters.category||'')===key} className="rf-tap shrink-0 whitespace-nowrap rounded-full border border-line px-3 py-1 text-xs font-bold aria-pressed:bg-brand aria-pressed:text-white dark:border-night-line" onClick={()=>setFilters(current=>({...current,category:key}))}>{name}</button>)}
+          <button key={key} type="button" aria-pressed={(filters.category||'')===key} className="rf-tap rounded-full border border-line px-3 py-1 text-xs font-bold aria-pressed:bg-brand aria-pressed:text-white dark:border-night-line" onClick={()=>setFilters(current=>({...current,category:key}))}>{name}</button>)}
       </div>
       <details>
         <summary className="cursor-pointer text-sm font-bold">{tr(tx('products-filter-heading'),'Filter records')}</summary>

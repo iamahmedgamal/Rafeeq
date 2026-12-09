@@ -236,7 +236,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
             <h3 className="flex items-center gap-2 text-sm font-bold"><HelpCircle size={16} className="text-emerald" />{trEn('اختار حالتك:', lang)}</h3>
             <div className="flex flex-wrap gap-1.5">
               {flows.map(f => (
-                <button key={f.id} onClick={() => setFlowId(f.id)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold ' + (flowId === f.id ? 'bg-brand text-white' : 'border border-slate-200 bg-white text-slate-700 dark:border-night-line dark:bg-night-2 dark:text-slate-200')}>
+                <button key={f.id} onClick={() => setFlowId(f.id)} className={'rounded-2xl border px-3 py-1.5 text-xs font-bold ' + (flowId === f.id ? 'border-brand bg-brand text-white' : 'border-slate-200 bg-white text-slate-700 dark:border-night-line dark:bg-night-2 dark:text-slate-200')}>
                   {f.label}
                 </button>
               ))}
