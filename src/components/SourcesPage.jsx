@@ -5,6 +5,8 @@ import MAP from '../data/serviceSourceMap.js'
 import { arDate } from '../utils/dateFormat.js'
 import { hostOf, catalogueName } from '../utils/officialLinks.js'
 import { feeSourceHref, feeStateOf } from '../utils/feeState.js'
+import PRICES from '../data/transportPrices.index.json'
+import { transitSourceRows } from '../utils/transitSourceList.js'
 import { NEW_VISA_RECORDS } from '../data/visaGuidesNov30.js'
 import { SCHOOLS } from '../data/schools.js'
 
@@ -124,6 +126,8 @@ export default function SourcesPage({ lang = 'ar' }) {
     return { id: String(sc.id || sc.name), name: String(sc.name || ''), area: String(sc.area || ''), url: own || dir, own: !!own, read: isDate(sc.checkedAt) ? String(sc.checkedAt) : '' }
   }), [])
   const schoolShown = term ? schoolRows.filter(r => [r.name, r.area, r.url ? hostOf(r.url) : ''].join(' ').toLowerCase().includes(term)) : schoolRows
+  const transitRows = useMemo(() => transitSourceRows(PRICES), [])
+  const transitShown = term ? transitRows.filter(r => [r.covers, r.text, r.url ? hostOf(r.url) : ''].join(' ').toLowerCase().includes(term)) : transitRows
   const visaCount = visaShown.reduce((n, group) => n + group.sources.length, 0)
   const isCataloguePage = r => !!(r.page && catalogueName(hostOf(r.page.url)))
   const totals = rows.reduce((a, r) => ({ lines: a.lines + r.lines.length, fees: a.fees + r.fees.length, bodyPages: a.bodyPages + (r.page && !isCataloguePage(r) ? 1 : 0), cataloguePages: a.cataloguePages + (isCataloguePage(r) ? 1 : 0) }), { lines: 0, fees: 0, bodyPages: 0, cataloguePages: 0 })
@@ -179,6 +183,24 @@ export default function SourcesPage({ lang = 'ar' }) {
               {r.url ? <a href={r.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(r.url)}</bdi></a> : (en ? 'no page' : 'مفيش صفحة')}
               {!r.own && r.url ? (en ? ' · directory' : ' · دليل') : ''}
               {' · '}{r.read ? arDate(r.read) : (en ? 'no date' : 'مفيش تاريخ')}
+            </span>
+          </li>)}
+        </ul>
+      </details>
+    </section>
+    <section data-testid="sources-transit">
+      <details className="rounded-xl border border-line dark:border-night-line">
+        <summary className="min-h-12 cursor-pointer p-3 font-bold text-nile dark:text-white">
+          {en ? 'Transport' : 'المواصلات'}{' '}
+          <span data-testid="sources-transit-count" className="text-xs font-normal text-slate-500 dark:text-slate-400">({transitShown.length} {en ? 'sources' : 'مصدر'})</span>
+        </summary>
+        <ul className="space-y-2 p-3">
+          {transitShown.map(r => <li key={r.id} data-testid="sources-transit-row">
+            <span className="block font-bold text-nile dark:text-white">{r.covers}</span>
+            <span className="block text-xs text-slate-500 dark:text-slate-400">
+              {r.url ? <a href={r.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(r.url)}</bdi></a> : r.text}
+              {' · '}{r.read ? (en ? 'read ' : 'اتقرأت ') + arDate(r.read) + (r.readTo ? ' – ' + arDate(r.readTo) : '') : (en ? 'no read date' : 'مفيش تاريخ قراءة')}
+              {r.stamp ? ' · ' + (en ? 'dated: ' : 'مكتوب: ') + r.stamp : ''}
             </span>
           </li>)}
         </ul>
@@ -244,6 +266,6 @@ export default function SourcesPage({ lang = 'ar' }) {
         </details>
       </li>)}
     </ul>
-    {shown.length === 0 && visaShown.length === 0 && schoolShown.length === 0 && <p data-testid="sources-empty">{en ? 'Nothing matches that search.' : 'مفيش حاجة بالبحث ده.'}</p>}
+    {shown.length === 0 && visaShown.length === 0 && schoolShown.length === 0 && transitShown.length === 0 && <p data-testid="sources-empty">{en ? 'Nothing matches that search.' : 'مفيش حاجة بالبحث ده.'}</p>}
   </div>
 }
