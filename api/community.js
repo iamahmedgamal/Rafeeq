@@ -3,6 +3,7 @@ import {profilePatchMatches} from '../src/admin/userProfilePatch.js'
 import {validBestAnswerPolicy} from '../src/utils/bestAnswerPolicy.js'
 import {planBestAnswerReward,bestAnswerDeletionWrites} from '../server/_bestAnswerRewards.js'
 import { adminPointsLedgerWrite, memberPointsLedgerWrite } from '../server/_pointsLedger.js'
+import { personalActivityWrites } from '../server/_personaActivity.js'
 import { profileCounterPatch, withdrawalPatch } from '../server/_profileCounters.js'
 import {displayNameValue,hasProfileIdentity} from '../src/utils/profileIdentity.js'
 import { prepareOwnPostEdit } from '../server/_postEdits.js'
@@ -657,11 +658,12 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const postDelta = nextPoints - (Number(curProf.points) || 0)
       const writes = [
         { update: { name: `projects/${sa.project_id}/databases/(default)/documents/rateLimits/${postRlId}`, fields: toFsDoc({ uid: user.uid, lastAttemptMs: now, updatedAt: nowIso }) } },
-        { currentDocument: { exists: false }, update: { name: `projects/${sa.project_id}/databases/(default)/documents/communityPosts/${postId}`, fields: Object.fromEntries(Object.entries(postFields).map(([k, v]) => [k, toFsValue(v)])) } },
-        ownProfileWrite(profFields)
+        { currentDocument: { exists: false }, update: { name: `projects/${sa.project_id}/databases/(default)/documents/communityPosts/${postId}`, fields: Object.fromEntries(Object.entries(postFields).map(([k, v]) => [k, toFsValue(v)])) } }
       ]
+      // A persona post is not personal activity: no postsCount, no badges, no points. The ledger stays a full record of
+      // every award, which is exactly why a persona write must not create one.
       const postLedger = memberPointsLedgerWrite({ root: `projects/${sa.project_id}/databases/(default)/documents`, uid: user.uid, delta: postDelta, category: 'interaction', reason: 'نشر مشاركة في المجتمع', refId: postId, actor: user.uid, at: nowIso })
-      if (postLedger) writes.push(postLedger)
+      writes.push(...personalActivityWrites(official, { profileWrite: ownProfileWrite, profileFields: profFields, ledger: postLedger }))
       const r = await fetch(`${base}:commit`, {
         method: 'POST',
         headers: fsHeaders,
@@ -773,11 +775,12 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const writes = [
         { update: { name: `projects/${sa.project_id}/databases/(default)/documents/rateLimits/${rlId}`, fields: { uid: toFsValue(user.uid), lastAttemptMs: toFsValue(now) } } },
         { currentDocument: { exists: false }, update: { name: `projects/${sa.project_id}/databases/(default)/documents/communityPosts/${postId}/comments/${commentId}`, fields: Object.fromEntries(Object.entries(cFields).map(([k, v]) => [k, toFsValue(v)])) } },
-        partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/communityPosts/${postId}`, { commentsCount: (Number(post.commentsCount) || 0) + 1, updatedAt: nowIso }, { updateTime: postDoc.updateTime }),
-        ownProfileWrite(profFields)
+        partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/communityPosts/${postId}`, { commentsCount: (Number(post.commentsCount) || 0) + 1, updatedAt: nowIso }, { updateTime: postDoc.updateTime })
       ]
+      // Same rule as a persona post: the member's uid stays for the audit trail, and their own commentsCount, badges
+      // and points stay out of it.
       const commentLedger = memberPointsLedgerWrite({ root: `projects/${sa.project_id}/databases/(default)/documents`, uid: user.uid, delta: commentDelta, category: 'interaction', reason: 'إضافة تعليق في المجتمع', refId: commentId, actor: user.uid, at: nowIso })
-      if (commentLedger) writes.push(commentLedger)
+      writes.push(...personalActivityWrites(official, { profileWrite: ownProfileWrite, profileFields: profFields, ledger: commentLedger }))
       const r = await fetch(`${base}:commit`, {
         method: 'POST',
         headers: fsHeaders,
