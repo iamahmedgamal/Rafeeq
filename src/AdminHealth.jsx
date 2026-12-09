@@ -1,4 +1,5 @@
 import {requireMetricCount} from './admin/metricCounts'
+import {auditActionLabel} from './utils/auditLabels.js'
 import { withDeadline } from './admin/queueState'
 import { dmyTime } from './utils/dateFormat.js'
 import {toDate} from './admin/analytics'
@@ -146,7 +147,7 @@ export default function AdminHealth(){
       {logMore&&<Button disabled={logState==='loading'} onClick={()=>loadLog(true)}>تحميل 50 عملية إضافية</Button>}
       {(logState==='ready'||log.length>0)&&(!log.length?<p className="text-sm text-slate-500 dark:text-slate-400">مفيش عمليات متسجلة لسه. أول إجراء من اللوحة (حفظ أو نشر أو حذف) بيظهر هنا لوحده، بسجل مين عمله ووقت إيه.</p>:<ul className="space-y-2">
         {visibleLog.map(row=><li key={row.id} className="break-words rounded-xl bg-paper p-3 text-xs dark:bg-night">
-          <p className="font-bold" dir="auto">{row.action}</p>
+          <p className="font-bold" dir="auto">{auditActionLabel(row.action)}</p>
           <p className="mt-1 text-slate-600 dark:text-slate-300" dir="auto">{row.detail}</p>
           <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-slate-500 dark:text-slate-400">
             <bdi>{row.by||row.actor||'المنفّذ غير مسجل'}</bdi>
