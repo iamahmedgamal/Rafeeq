@@ -8,7 +8,7 @@ import { trEn } from '../utils/i18nContent'
 const PERIODS = [['all', 'الكل'], ['dawn', 'فجراً'], ['morning', 'صباحاً'], ['afternoon', 'بعد الضهر'], ['night', 'مساءً']]
 const SORTS = [['time', 'حسب القيام'], ['cheap', 'الأرخص أولاً']]
 
-const chip = on => `min-h-11 whitespace-nowrap rounded-full px-3 text-xs font-bold ${on ? 'bg-brand text-white' : 'border border-line bg-paper text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300'}`
+const chip = on => `min-h-11 whitespace-nowrap rounded-full border px-3 text-xs font-bold ${on ? 'border-brand bg-brand text-white' : 'border border-line bg-paper text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300'}`
 
 function Group({ title, hint, children }) {
   return <div className="space-y-1.5">
