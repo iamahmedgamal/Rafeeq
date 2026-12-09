@@ -1,0 +1,99 @@
+package eg.rafeeq.app;
+
+import android.util.Log;
+import android.webkit.WebView;
+import androidx.test.core.app.ActivityScenario;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
+import static org.junit.Assert.*;
+
+/**
+ * Drives the PageRange plugin through the real Capacitor bridge in a real app process:
+ * window.Capacitor.Plugins.PageRange.getRange(...) from the app's own WebView.
+ * Proves registration, a real ranged read from the archive host, and both refusals.
+ */
+@RunWith(AndroidJUnit4.class)
+public class PageRangePluginInstrumentedTest {
+  private static final String TAG = "QFA";
+  private static final String DIR = "https://files.quran.app/hafs/madani/zips/images_1280.zip";
+
+  private String eval(ActivityScenario<MainActivity> sc, String expr, long waitMs) throws Exception {
+    final CountDownLatch latch = new CountDownLatch(1);
+    final AtomicReference<String> out = new AtomicReference<>();
+    final AtomicReference<WebView> wv = new AtomicReference<>();
+    sc.onActivity(a -> wv.set(a.getBridge().getWebView()));
+    assertNotNull("bridge has no WebView", wv.get());
+    wv.get().post(() -> wv.get().evaluateJavascript(expr, v -> { out.set(v); latch.countDown(); }));
+    assertTrue("evaluateJavascript timed out", latch.await(waitMs, TimeUnit.MILLISECONDS));
+    return new JSONArray("[" + out.get() + "]").getString(0);
+  }
+
+  private JSONObject call(ActivityScenario<MainActivity> sc, String args) throws Exception {
+    String expr = "window.Capacitor.Plugins.PageRange.getRange(" + args + ")"
+      + ".then(r=>JSON.stringify({ok:1,bytes:r.bytes,status:r.status,cr:r.contentRange,b64:(r.base64||'').length}))"
+      + ".catch(e=>JSON.stringify({ok:0,err:(e&&(e.message||e.code))||String(e)}))";
+    long t0 = System.currentTimeMillis();
+    String raw = eval(sc, expr, 90000);
+    long ms = System.currentTimeMillis() - t0;
+    Log.i(TAG, "args=" + args + " ms=" + ms + " result=" + raw);
+    JSONObject o = new JSONObject(raw);
+    o.put("ms", ms);
+    return o;
+  }
+
+  private void awaitPlugin(ActivityScenario<MainActivity> sc) throws Exception {
+    for (int i = 0; i < 30; i++) {
+      String ready = eval(sc, "(function(){try{return (window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.PageRange)?'yes':'no'}catch(e){return 'err'}})()", 10000);
+      if ("yes".equals(ready)) { Log.i(TAG, "plugin visible in WebView after " + i + " polls"); return; }
+      Thread.sleep(1000);
+    }
+    fail("window.Capacitor.Plugins.PageRange never appeared in the WebView");
+  }
+
+  @Test
+  public void directoryTailAndPageHeaderAreRealRanges() throws Exception {
+    try (ActivityScenario<MainActivity> sc = ActivityScenario.launch(MainActivity.class)) {
+      awaitPlugin(sc);
+      JSONObject tail = call(sc, "{url:'" + DIR + "',suffix:65536}");
+      Log.i(TAG, "QFA_DIRECTORY " + tail);
+      assertEquals("suffix read rejected: " + tail, 1, tail.getInt("ok"));
+      assertEquals(206, tail.getInt("status"));
+      assertEquals(65536, tail.getInt("bytes"));
+      assertTrue("no Content-Range: " + tail, tail.getString("cr").startsWith("bytes "));
+
+      JSONObject head = call(sc, "{url:'" + DIR + "',start:0,end:1023}");
+      Log.i(TAG, "QFA_PAGE_HEADER " + head);
+      assertEquals("range read rejected: " + head, 1, head.getInt("ok"));
+      assertEquals(206, head.getInt("status"));
+      assertEquals(1024, head.getInt("bytes"));
+    }
+  }
+
+  @Test
+  public void foreignHostIsRefused() throws Exception {
+    try (ActivityScenario<MainActivity> sc = ActivityScenario.launch(MainActivity.class)) {
+      awaitPlugin(sc);
+      JSONObject o = call(sc, "{url:'https://example.com/hafs/x.zip',start:0,end:10}");
+      Log.i(TAG, "QFA_FOREIGN " + o);
+      assertEquals(0, o.getInt("ok"));
+      assertTrue("expected HOST_NOT_ALLOWED, got " + o, o.getString("err").contains("HOST_NOT_ALLOWED"));
+    }
+  }
+
+  @Test
+  public void non206IsRefused() throws Exception {
+    try (ActivityScenario<MainActivity> sc = ActivityScenario.launch(MainActivity.class)) {
+      awaitPlugin(sc);
+      JSONObject o = call(sc, "{url:'https://files.quran.app/hafs/madani/zips/does-not-exist.zip',start:0,end:10}");
+      Log.i(TAG, "QFA_NON206 " + o);
+      assertEquals(0, o.getInt("ok"));
+      assertTrue("expected HTTP_<code>, got " + o, o.getString("err").startsWith("HTTP_"));
+    }
+  }
+}

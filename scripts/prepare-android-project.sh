@@ -71,6 +71,8 @@ mkdir -p $R/xml android/app/src/main/java/eg/rafeeq/app
 cp -R android-src/res/. "$R/"
 cp public/icon-192.png "$R/drawable/ic_notification_rafeeq_large.png"
 cp android-src/eg/rafeeq/app/*.java android/app/src/main/java/eg/rafeeq/app/
+mkdir -p android/app/src/androidTest/java/eg/rafeeq/app
+cp android-src/androidTest/eg/rafeeq/app/*.java android/app/src/androidTest/java/eg/rafeeq/app/
 echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHBhdGhzPjxleHRlcm5hbC1maWxlcy1wYXRoIG5hbWU9ImFwa19kb3dubG9hZHMiIHBhdGg9IkRvd25sb2FkLyIgLz48Y2FjaGUtcGF0aCBuYW1lPSJhcGtfY2FjaGUiIHBhdGg9Ii4iIC8+PC9wYXRocz4K" | base64 -d > $R/xml/file_paths.xml
 cp android-src/eg/rafeeq/app/ApkInstallerPlugin.java android/app/src/main/java/eg/rafeeq/app/ApkInstallerPlugin.java
 python3 - << 'PYEOF'
