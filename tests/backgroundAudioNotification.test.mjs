@@ -149,13 +149,22 @@ test('a queue entry that cannot be played is skipped, not the whole recitation',
   assert.match(failure, /retryCount\+\+ >= \(liveStream \? 8 : 2\)/)
 })
 
-test('every surah in the queue carries a second host, like the ayah queue', () => {
+test('every reciter with a whole-surah set yields a surah URL, and the mp3quran mirrors stay', async () => {
   // The ayah queue had two sources per ayah; the surah queue had none, so one failing host ended a whole surah.
+  // The list grew on 9 Dec 2026 from 8 reciters to 39, and only the eight mp3quran carries have a second host:
+  // quranicaudio serves the other surah sets from one address, so this holds the contract the data can keep -
+  // every reciter that has a surah set yields a playable URL, and every mirror names a reciter that exists.
+  const { RECITERS, RECITER_URLS, RECITER_MIRRORS, surahAudioUrls } = await import('../src/data/worship.js')
+  const withSurah = RECITERS.filter(r => RECITER_URLS[r.id])
+  assert.ok(withSurah.length >= 8, 'the reciter list is read')
+  for (const r of withSurah) {
+    const urls = surahAudioUrls(r.id, 1)
+    assert.ok(urls.length >= 1, `${r.id} has a surah URL`)
+    assert.ok(urls.every(u => u.startsWith('https://')), `${r.id} surah URLs are absolute`)
+  }
+  assert.ok(Object.keys(RECITER_MIRRORS).length >= 8, 'the mp3quran mirrors survive')
+  for (const id of Object.keys(RECITER_MIRRORS)) assert.ok(RECITER_URLS[id], `mirror for unknown reciter ${id}`)
   const worshipData = read('src/data/worship.js')
-  const reciters = [...worshipData.matchAll(/'ar\.[a-z]+': 'https:\/\/server/g)].length
-  const mirrors = [...worshipData.matchAll(/'ar\.[a-z]+': 'https:\/\/cdn\.mp3quran\.net/g)].length
-  assert.ok(reciters >= 8, 'the reciter list is read')
-  assert.equal(mirrors, reciters, `every reciter needs a mirror host (${mirrors}/${reciters})`)
   assert.match(worshipData, /export function surahAudioUrls\(reciterId, surahNum\)/)
   assert.match(worship, /const \[url, \.\.\.alternatives\] = surahAudioUrls\(reciterId, n\)/)
   assert.doesNotMatch(worship, /title: `سورة \$\{name\}`, alternatives: \[\] \}/)

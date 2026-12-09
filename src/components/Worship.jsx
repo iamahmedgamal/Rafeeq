@@ -22,7 +22,7 @@ import { getCoordsIfAllowed, getCurrentCoords, getLocationPermissionState } from
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, Square, ArrowRight, Radio, Sparkles, CheckCircle2, Circle, X, Camera, ChevronDown, Sun, Moon, SunMedium } from 'lucide-react'
-import { ADHKAR, ADHKAR_CATS, buildEveryAyahUrls, RECITERS, SURAH_START_PAGES, SURAHS, TAFSIR_EDITIONS, WORSHIP_META, surahAudioUrls } from '../data/worship'
+import { ADHKAR, ADHKAR_CATS, buildEveryAyahUrls, RECITERS, reciterHasAyahs, reciterHasSurah, SURAH_START_PAGES, SURAHS, TAFSIR_EDITIONS, WORSHIP_META, surahAudioUrls } from '../data/worship'
 import {
   clearMushafCache,
   countCachedMushafPages,
@@ -88,6 +88,8 @@ function surahQueue(startNum, reciterId) {
     const n = ((Math.max(1, Number(startNum) || 1) - 1 + i) % 114) + 1
     const name = (SURAHS.find(x => x[0] === n) || [n, 'سورة'])[1]
     const [url, ...alternatives] = surahAudioUrls(reciterId, n)
+    // A reciter with no whole-surah file contributes nothing to the queue rather than somebody else's voice.
+    if (!url) continue
     list.push({ url, title: `سورة ${name}`, alternatives })
   }
   return list
@@ -766,6 +768,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     // Fallback or explicit 'surah' mode: play the Surah of the current page
     const sNum = topSurah || (pageMeta?.page === page ? pageMeta?.surahNum : 0) || surahForPage(page) || 1
     const [surahUrl, ...surahAlts] = surahAudioUrls(reciter, sNum)
+    if (!surahUrl) {
+      setAudioErr('هذا القارئ متاح آية آية فقط. اختر قارئاً آخر لتلاوة السورة كاملة.')
+      return
+    }
     readerQueueMapRef.current = []
     const ok = await playRecitation({
       url: surahUrl,
@@ -1282,6 +1288,11 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     const activeImgSrc = blobUrl || (rawPage ? (directCandidates[imgCandidateIdx] || directCandidates[0]) : null)
 
     const startLongPressAyah = (a, idx) => {
+      // A reciter with no per-ayah set says so instead of reciting the ayah in another voice.
+      if (!reciterHasAyahs(reciter)) {
+        setAudioErr('هذا القارئ متاح للسورة كاملة فقط. اختر قارئاً آخر لتلاوة آية واحدة.')
+        return
+      }
       if (longPressTimerRef.current) clearTimeout(longPressTimerRef.current)
       longPressTimerRef.current = setTimeout(() => {
         haptic(20)
