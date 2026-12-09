@@ -1,12 +1,18 @@
 name: deploy-firestore
 
-# Deploys the Firestore rules and the message indexes at the commit this runs on, and proves the
-# rules are live: it prints the sha256 of firestore.rules in the commit and the sha256 of the ruleset
-# the cloud.firestore release points at after the deploy. Equal hashes mean the rules serving the
+# Deploys the Firestore rules and the indexes at the commit this runs on, and proves the rules are
+# live: it prints the sha256 of firestore.rules in the commit and the sha256 of the ruleset the
+# cloud.firestore release points at after the deploy. Equal hashes mean the rules serving the
 # project are this commit's rules.
 #
-# Dispatch only. It does not build the app, does not install app dependencies, and does not touch
-# data. The indexes step is the existing add-only script; it never removes an index.
+# The rules run first and on their own, because they are what a build depends on. The index steps
+# come after and are marked continue-on-error: an index problem is reported in the log and still
+# fails nothing that matters, while the rules deploy and RULES_MATCH are never skipped because of it.
+#
+# The indexes are read from firestore.indexes.json, the one source of truth, and only ever added.
+# The live list is printed before and after so the project's indexes are evidence, not a guess.
+#
+# Dispatch only. It does not build the app, does not install app dependencies, and does not touch data.
 on:
   workflow_dispatch:
     inputs:
@@ -32,14 +38,30 @@ jobs:
           echo "commit=$GITHUB_SHA"
           sha256sum firestore.rules
 
-      - name: Add the message indexes (add-only, never removes)
-        env:
-          FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
-          FIRESTORE_PROJECT: rafeeq-22196
-        run: node scripts/create-firestore-indexes.mjs
-
       - name: Deploy the rules and prove the live ruleset matches this commit
         env:
           FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
           FIRESTORE_PROJECT: rafeeq-22196
         run: node scripts/deploy-firestore-rules.mjs
+
+      - name: Live indexes before
+        continue-on-error: true
+        env:
+          FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
+          FIRESTORE_PROJECT: rafeeq-22196
+        run: node scripts/create-firestore-indexes.mjs --list
+
+      - name: Add the indexes firestore.indexes.json declares (add-only)
+        continue-on-error: true
+        env:
+          FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
+          FIRESTORE_PROJECT: rafeeq-22196
+        run: node scripts/create-firestore-indexes.mjs
+
+      - name: Live indexes after
+        if: always()
+        continue-on-error: true
+        env:
+          FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
+          FIRESTORE_PROJECT: rafeeq-22196
+        run: node scripts/create-firestore-indexes.mjs --list
