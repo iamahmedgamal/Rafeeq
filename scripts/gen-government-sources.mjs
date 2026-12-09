@@ -99,6 +99,19 @@ const playPageOmits=u=>hostOf(u)==='tagned.mod.gov.eg'||u==='https://www.ewra.go
 // inside a longer word or URL path, so links and sitemap entries keep their shape.
 const DAY_DMY = /(?<![\d/])(\d{1,2})\/(\d{1,2})\/((?:19|20)\d{2})(?![\d/])/g
 const DAY_ISO = /(?<![\w/.-])((?:19|20)\d{2})-(\d{2})-(\d{2})(?![\w/.-])/g
+// A URL printed as visible text is a Latin run inside an Arabic sentence, and a dotted host reads right-to-left: the
+// dots and the path can land in the wrong place. So a printed URL is wrapped in bdi dir="ltr", the same treatment a
+// coordinate pair gets. Narrow on purpose, the same rule the generated-pages test uses to mask URLs: a token with a
+// scheme and a host, or a path ending in a real file extension. A bare word is not touched. Script blocks and URLs
+// already inside a bdi are masked first, so nothing is wrapped twice and no JSON-LD is broken.
+const URL_TEXT = /(?<![\w/.-])(?:[a-z][a-z0-9+.-]*:\/\/[^\s<>"'،؛]+|[^\s<>"'،؛]*\/[^\s<>"'،؛]*\.(?:html?|aspx?|php\d?|jsp|pdf|json|xml|txt|shtml))(?![\w/-])/gi
+function urlsInBdi(html) {
+  const held = []
+  const masked = html.replace(/<script[\s\S]*?<\/script>|<bdi dir="ltr">[\s\S]*?<\/bdi>/g, m => { held.push(m); return '\u0000' + (held.length - 1) + '\u0000' })
+  const wrapped = masked.replace(/>([^<]+)</g, (m, text) => '>' + text.replace(URL_TEXT, u => '<bdi dir="ltr">' + u + '</bdi>') + '<')
+  return wrapped.replace(/\u0000(\d+)\u0000/g, (m, i) => held[+i])
+}
+
 function datesInWords(html) {
   const scripts = []
   const held = html.replace(/<script[\s\S]*?<\/script>/gi, m => { scripts.push(m); return '\u0000' + (scripts.length - 1) + '\u0000' })
@@ -180,4 +193,4 @@ function render(play){
   const govSection=`<h2 class="sec">المعاملات والخدمات الحكومية</h2><p>بوابات مرجعية: <a href="https://digital.gov.eg/">مصر الرقمية</a> · <a href="https://psm.gov.eg/">دليل الخدمات العامة</a> · <a href="https://moi.gov.eg/">وزارة الداخلية</a></p>${sharedSection}${article}`
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | رفيق</title><link rel="stylesheet" href="/privacy-style.css"><link rel="stylesheet" href="/site-motion.css"><style>article{border-top:1px solid #dce6e3;padding:1rem 0;overflow-wrap:anywhere}li{margin:.5rem 0}h2{font-size:1rem}h3{font-size:.92rem;margin:1rem 0 .3rem;color:#0f3a3f}.src-host{margin:.1rem 0 .2rem;font-size:.85rem;color:#5b6b6e}.src-note{color:#5b6b6e}${play?'h2.sec{font-size:1.15rem;margin:2rem 0 .5rem}':''}</style></head><body><main><nav><a href="/">رفيق</a><a href="/${play?'privacy-play':'privacy'}.html">الخصوصية</a></nav><h1>${title}</h1><p class="identity">رفيق تطبيق مستقل وغير حكومي، ولا يمثل أي جهة حكومية ولا ينفذ المعاملات نيابة عن المستخدم. المعلومات استرشادية.</p>${play?playNote:''}<p>${intro}</p>${play?govSection+playFeatureSections:`<p>بوابات مرجعية: <a href="https://digital.gov.eg/">مصر الرقمية</a> · <a href="https://psm.gov.eg/">دليل الخدمات العامة</a> · <a href="https://moi.gov.eg/">وزارة الداخلية</a></p>${sharedSection}${article}`}</main><script src="/site-motion.js" defer></script></body></html>`
 }
-for(const play of [false,true])fs.writeFileSync(`public/official-sources${play?'-play':''}.html`,datesInWords(render(play)))
+for(const play of [false,true])fs.writeFileSync(`public/official-sources${play?'-play':''}.html`,urlsInBdi(datesInWords(render(play))))

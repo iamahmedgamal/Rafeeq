@@ -66,6 +66,19 @@ ${push === null ? '' : (push || installPush(PUSH_SERVICE))}
 // the two patterns refuse a match that sits inside a longer word or path.
 const DAY_DMY = /(?<![\d/])(\d{1,2})\/(\d{1,2})\/((?:19|20)\d{2})(?![\d/])/g
 const DAY_ISO = /(?<![\w/.-])((?:19|20)\d{2})-(\d{2})-(\d{2})(?![\w/.-])/g
+// A URL printed as visible text is a Latin run inside an Arabic sentence, and a dotted host reads right-to-left: the
+// dots and the path can land in the wrong place. So a printed URL is wrapped in bdi dir="ltr", the same treatment a
+// coordinate pair gets. Narrow on purpose, the same rule the generated-pages test uses to mask URLs: a token with a
+// scheme and a host, or a path ending in a real file extension. A bare word is not touched. Script blocks and URLs
+// already inside a bdi are masked first, so nothing is wrapped twice and no JSON-LD is broken.
+const URL_TEXT = /(?<![\w/.-])(?:[a-z][a-z0-9+.-]*:\/\/[^\s<>"'،؛]+|[^\s<>"'،؛]*\/[^\s<>"'،؛]*\.(?:html?|aspx?|php\d?|jsp|pdf|json|xml|txt|shtml))(?![\w/-])/gi
+function urlsInBdi(html) {
+  const held = []
+  const masked = html.replace(/<script[\s\S]*?<\/script>|<bdi dir="ltr">[\s\S]*?<\/bdi>/g, m => { held.push(m); return '\u0000' + (held.length - 1) + '\u0000' })
+  const wrapped = masked.replace(/>([^<]+)</g, (m, text) => '>' + text.replace(URL_TEXT, u => '<bdi dir="ltr">' + u + '</bdi>') + '<')
+  return wrapped.replace(/\u0000(\d+)\u0000/g, (m, i) => held[+i])
+}
+
 function datesInWords(html) {
   const scripts = []
   const held = html.replace(/<script[\s\S]*?<\/script>/gi, m => { scripts.push(m); return `\u0000${scripts.length - 1}\u0000` })
@@ -78,7 +91,7 @@ function datesInWords(html) {
 function write(path, html) {
   const dir = `public${path}`
   mkdirSync(dir, { recursive: true })
-  writeFileSync(`${dir}index.html`, datesInWords(html))
+  writeFileSync(`${dir}index.html`, urlsInBdi(datesInWords(html)))
 }
 
 const urls = ['/']
@@ -275,7 +288,7 @@ function phoneInWords(value) {
 const schoolRow = s => {
   const meta = [s.type, s.area].filter(Boolean).map(esc).join(' · ')
   const src = isValidHttpsUrl(s.sourceUrl)
-    ? `<a href="${esc(s.sourceUrl)}" rel="nofollow noopener">${esc(hostOf(s.sourceUrl))}</a>`
+    ? `<a href="${esc(s.sourceUrl)}" rel="nofollow noopener"><bdi dir="ltr">${esc(hostOf(s.sourceUrl))}</bdi></a>`
     : 'مصدر مش منشور'
   return `<article><h2>${esc(s.name)}</h2>`
     + (meta ? `<p class="note">${meta}</p>` : '')
