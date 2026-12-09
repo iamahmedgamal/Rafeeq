@@ -33,8 +33,13 @@ test('the card is one object: 134dp of body, a 34dp strip, then a bare 34dp trip
 test('the strip is a drawn surface, not a bare band', () => {
   assert.ok(/\.rf-prayer-strip\s*\{[^}]*background-color:\s*rgb\(var\(--c-nile\)\)/.test(css), 'the strip keeps the identity fill')
   assert.ok(/\.rf-prayer-strip\s*\{[^}]*background-image:\s*url\("data:image\/svg\+xml,/.test(css), 'the strip carries a drawn skyline')
-  assert.ok(/\.rf-prayer-strip\s*\{[^}]*background-repeat:\s*repeat-x,\s*no-repeat/.test(css), 'the skyline tiles along the strip, the wash does not')
-  assert.ok(/\.rf-prayer-strip\s*\{[^}]*background-size:\s*160px 34px/.test(css), 'the skyline tile is the strip height, so it never stretches')
+  // 9 Dec: the requirement changed. The skyline was a 160dp tile repeated along the strip; on a 358dp strip that is
+  // 2.24 repeats, so the third one was sliced through a dome at the card's right edge and the shapes ran under the
+  // place label. It is now one drawing authored at the card's width, drawn once, with a flat end above the ground
+  // line on both sides so the place and the rate each sit on plain nile.
+  assert.ok(/\.rf-prayer-strip\s*\{[^}]*background-repeat:\s*no-repeat,\s*no-repeat/.test(css), 'the skyline is one drawing: nothing repeats, so no dome is sliced at the card edge')
+  assert.ok(/\.rf-prayer-strip\s*\{[^}]*background-size:\s*100% 34px/.test(css), 'the drawing is the card width and the strip height')
+  assert.ok(/viewBox='0 0 358 34'/.test(css), 'the skyline is authored at the card width, not tiled from a narrow strip')
   assert.ok(/\.rf-prayer-strip\s*\{[^}]*linear-gradient\(180deg/.test(css), 'a horizon wash gives the strip a top and a foot')
   assert.ok(/\.rf-prayer-strip\s*\{[^}]*box-shadow:\s*inset 0 1px 0/.test(css), 'the join to the body is a hairline, not a gap')
   assert.ok(/\.rf-prayer-strip\s*\{[^}]*color:\s*#fff/.test(css))
