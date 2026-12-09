@@ -610,7 +610,7 @@ function PfRow({icon:I,label,hint,onClick,href,danger,badge,end}){
     <span className={'grid h-9 w-9 shrink-0 place-items-center rounded-xl '+(danger?'bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-300':'bg-mint-wash text-brand dark:bg-brand/15 dark:text-brand-light')}><I size={17}/></span>
     <span className="min-w-0 flex-1 text-start">
       <span className={'block text-[14px] font-semibold '+(danger?'text-rose-700 dark:text-rose-300':'text-nile dark:text-white')}>{label}</span>
-      {hint&&<span className="block truncate text-xs text-slate-500 dark:text-slate-400">{hint}</span>}
+      {hint&&<span className="block text-xs leading-5 text-slate-500 dark:text-slate-400">{hint}</span>}
     </span>
     {badge>0&&<span className="rounded-full bg-brand px-2 py-0.5 text-xs font-bold text-white">{badge}</span>}
     {end===undefined?<ChevronLeft size={17} className="shrink-0 text-slate-300 ltr:rotate-180 dark:text-slate-500"/>:end}
