@@ -8,28 +8,29 @@ import path from 'node:path'
 // pages, not only src. scripts/check-generated.mjs regenerates every generator into a temp directory and compares
 // it with public/, so the scan cannot be fooled by stale output.
 //
-// Three places keep a machine date, and each is removed before the scan, not excused after it:
+// Four places keep a machine date, and each is removed before the scan, not excused after it:
 //   - a link target (href="…"), where the date is part of a URL a server answers;
+//   - a URL printed as visible text, the <bdi> that repeats the same link: removed by URL_TEXT below, which masks
+//     only a token carrying a scheme and a host or ending in a real file extension, never a bare domain and never
+//     something that merely contains digits;
 //   - a JSON-LD block, which search engines read, not people;
 //   - <meta content="…">, the same machine metadata for social previews.
 // sitemap.xml keeps ISO days for the same reason and has its own check below.
 //
-// EXACT SINCE 9 Dec 2026, NO LONGER A CEILING. The SEO page generator (scripts/gen-seo.mjs) that printed 313 days
-// as numbers and 458 ISO days across 156 of the 166 generated pages now prints them in words, and the last
-// dd/mm/yyyy a reader could still see («بتتجدد 12/01/2027», three times in public/preview/screens/index.html) went
-// to words in the same patch. What is left is the three pages in PAGE_BACKLOG below, and these three numbers are
-// their exact sum: 3 pages, no dd/mm/yyyy at all, 3 ISO days. They are asserted with === so a drop fails too, and
-// the map has to follow the backlog down. Ahmed, 9 Dec.
-const CEILING = { pages: 3, dmy: 0, iso: 3 }
+// ZERO SINCE 9 Dec 2026. The SEO page generator (scripts/gen-seo.mjs), which printed 313 days as numbers and 458
+// ISO days across 156 of the 166 generated pages, prints them in words. The last dd/mm/yyyy a reader could still
+// see («بتتجدد 12/01/2027», three times in public/preview/screens/index.html) went to words. The transit hub's day
+// went to words in scripts/gen-transit-pages.mjs. The last two ISO days were the same address printed as <bdi> link
+// text, which URL_TEXT below removes as a URL rather than a day. So these three numbers are exactly zero, asserted
+// with ===: a page that prints a day, or one that stops printing one, has to move the map below with it.
+// Ahmed, 9 Dec.
+const CEILING = { pages: 0, dmy: 0, iso: 0 }
 
-// Every generated page that still prints a day as numbers, with the exact count it is allowed and why it is still
-// there. Membership, not totals: with totals alone one page could leave the backlog while another joined and the
-// test stayed green, which is the hole this map closes. An entry has to match its count exactly, so a page that is
-// fixed fails here until its line is dropped, and a page that is not listed has to print no day at all.
+// Empty on purpose, and it stays. Membership is the guard, not the totals: any generated page that prints a day as
+// numbers lands here and fails with its name in the message, and a line that no longer matches its count fails until
+// it is dropped. An empty map with the loop still running is what catches the next page that regresses, and it is
+// what a page cannot slip past by leaving while another joins.
 const PAGE_BACKLOG = new Map([
-  ['public/official-sources.html', { dmy: 0, iso: 1, why: 'the ISO day sits inside the nosi.gov.eg news URL printed as the link text in <bdi>, not a day a reader reads' }],
-  ['public/official-sources-play.html', { dmy: 0, iso: 1, why: 'the same nosi.gov.eg URL text on the Play copy' }],
-  ['public/transit/hubs/greater-cairo/index.html', { dmy: 0, iso: 1, why: 'scripts/gen-transit-pages.mjs writes «في 2026-11-28» into the fare row note; the generator has to write it in words' }]
 ])
 
 const ROOT = new URL('..', import.meta.url).pathname
@@ -45,6 +46,13 @@ function walkHtml(dir, out = []) {
   return out
 }
 
+// A URL printed as visible text is the same machine string the href mask removes: the <bdi> under a link repeats
+// the address, and a day inside it is part of what a server answers, not a day a reader reads. Narrow on purpose:
+// a token is masked only when it carries a scheme and a host (https://…) or is a path that ends in a real file
+// extension (.aspx, .pdf, .html). A bare domain is not masked, and neither is anything that merely contains digits,
+// so «نوسي.gov.eg» sitting next to a day, or a day in prose, is still scanned.
+const URL_TEXT = /(?<![\w/.-])(?:[a-z][a-z0-9+.-]*:\/\/[^\s<>"'،؛]+|[^\s<>"'،؛]*\/[^\s<>"'،؛]*\.(?:html?|aspx?|php\d?|jsp|pdf|json|xml|txt|shtml))(?![\w/-])/gi
+
 // What a reader can see on a page: the markup minus the machine-only places named above.
 function readerText(html) {
   return html
@@ -52,6 +60,7 @@ function readerText(html) {
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/\shref="[^"]*"/gi, ' ')
     .replace(/<meta[^>]*>/gi, ' ')
+    .replace(URL_TEXT, ' ')
 }
 
 test('no generated page prints a day as numbers outside the named backlog', () => {

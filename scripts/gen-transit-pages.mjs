@@ -29,8 +29,12 @@ const STYLE = 'article{border-top:1px solid #dce6e3;padding:1rem 0;overflow-wrap
 
 // A day the reader sees is written in words; a day a machine reads stays ISO. The two patterns refuse a match
 // inside a longer word or URL path, so links and sitemap entries keep their shape.
+// The ISO one also has to let a full stop end the sentence: «… في 2026-11-28. باقي التلاتة …» is a day a reader
+// reads, and the old lookahead refused it because the next character was a dot, the same guard that keeps
+// «…/Pages/2025-11-30.aspx» intact. So a dot only refuses the match when a letter or digit follows it, which is
+// what a file extension looks like. The hub note on السيدة عائشة was printing the day as numbers for that reason.
 const DAY_DMY = /(?<![\d/])(\d{1,2})\/(\d{1,2})\/((?:19|20)\d{2})(?![\d/])/g
-const DAY_ISO = /(?<![\w/.-])((?:19|20)\d{2})-(\d{2})-(\d{2})(?![\w/.-])/g
+const DAY_ISO = /(?<![\w/.-])((?:19|20)\d{2})-(\d{2})-(\d{2})(?![\w/-]|\.[\w])/g
 function datesInWords(html) {
   const scripts = []
   const held = html.replace(/<script[\s\S]*?<\/script>/gi, m => { scripts.push(m); return '\u0000' + (scripts.length - 1) + '\u0000' })
