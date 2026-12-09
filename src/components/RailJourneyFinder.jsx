@@ -39,7 +39,6 @@ export default function RailJourneyFinder({lang = 'ar', from = '', to = '', date
   const [type, setType] = useState('')
   const [fareClass, setFareClass] = useState('')
 
-  const [limit, setLimit] = useState(12)
   const run = useRef(0)
   const alive = useRef(true)
   useEffect(() => {
@@ -67,7 +66,7 @@ export default function RailJourneyFinder({lang = 'ar', from = '', to = '', date
   async function runSearch(next = {}) {
     const wanted = {from, to, number, ...next}
     const mine = ++run.current
-    setType(''); setFareClass(''); setLimit(12)
+    setType(''); setFareClass('')
     setSearch({from: railKey(wanted.from), to: railKey(wanted.to), number: railKey(wanted.number), date: wanted.date || travelDay})
     setRows([]); setPending(true)
     const origins = index?.trains?.origins || []
@@ -102,8 +101,8 @@ export default function RailJourneyFinder({lang = 'ar', from = '', to = '', date
     {/* 8 Dec, designer pass: three explanatory paragraphs sat between the fields and the button, and the
         sample note sat under it, so most of a screen went on caveats before the first result. Not a word is
         deleted - they live in one fold that opens in place, and the official booking link stays visible. */}
-    <details data-testid="rail-notes-fold" className="rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
-      <summary className="flex min-h-11 cursor-pointer items-center text-xs font-bold text-nile dark:text-white">{trEn('مصدر البيانات والملاحظات', lang)}</summary>
+    <details data-testid="rail-notes-fold" className="text-xs">
+      <summary className="inline-flex min-h-11 cursor-pointer items-center gap-1 font-bold text-nile underline decoration-dotted underline-offset-4 dark:text-white"><span aria-hidden="true">▾</span>{trEn('مصدر البيانات والملاحظات', lang)}</summary>
       <div className="mt-1.5 space-y-1.5 text-xs leading-6 text-slate-600 dark:text-slate-300">
         <p>{trEn('التاريخ ده للحجز بس: النتايج من الدليل المحفوظ ومش بتتفلتر بالتاريخ، وكل نتيجة بتقول متقراة ليوم كام.', lang)}</p>
         <p>{trEn('القايمة فيها المحطات اللي اتسجلت في العينة بس، مش كل محطات الشبكة.', lang)}</p>
@@ -126,12 +125,13 @@ export default function RailJourneyFinder({lang = 'ar', from = '', to = '', date
       </div>}
       {pending && <p role="status" className="text-xs text-slate-500 dark:text-slate-400">{trEn('بندور كمان في بقية العينة…', lang)}</p>}
       {matches.length > 0 && <div className="grid grid-cols-2 gap-2">
-        <select className={field} aria-label={trEn('نوع القطار', lang)} value={type} onChange={event => { setType(event.target.value); setLimit(12) }}><option value="">{trEn('كل الأنواع', lang)}</option>{types.map(value => <option key={value}>{value}</option>)}</select>
-        <select className={field} aria-label={trEn('الدرجة', lang)} value={fareClass} onChange={event => { setFareClass(event.target.value); setLimit(12) }}><option value="">{trEn('كل الدرجات', lang)}</option>{classes.map(value => <option key={value}>{value}</option>)}</select>
+        <select className={field} aria-label={trEn('نوع القطار', lang)} value={type} onChange={event => { setType(event.target.value) }}><option value="">{trEn('كل الأنواع', lang)}</option>{types.map(value => <option key={value}>{value}</option>)}</select>
+        <select className={field} aria-label={trEn('الدرجة', lang)} value={fareClass} onChange={event => { setFareClass(event.target.value) }}><option value="">{trEn('كل الدرجات', lang)}</option>{classes.map(value => <option key={value}>{value}</option>)}</select>
 
       </div>}
       {!results.length && !pending && <p className="text-sm">{trEn('مفيش نتائج مطابقة في الدليل المحفوظ للبحث ده. امسح البحث أو رجّع الفلاتر على «الكل» وهتشوف كل اللي في الدليل.', lang)}</p>}
-      {results.slice(0, limit).map(journey => {
+      {results.length > 0 && <p data-testid="rail-result-count" className="text-xs font-bold text-slate-600 dark:text-slate-300"><bdi>{results.length}</bdi> {lang === 'en' ? 'journeys' : 'رحلة'}</p>}
+      {results.map(journey => {
         const stops = journey.stopsAr?.length > 1 ? journey.stopsAr : [journey.originAr || journey.origin, journey.destinationAr || journey.destination]
         return <article key={journey.key} className="space-y-2 border-t border-line pt-3 text-sm dark:border-night-line">
           <h4 className="font-extrabold">{trEn('قطار', lang)} <bdi>{journey.trainNumber}</bdi>{journey.trainTypeAr && ` · ${journey.trainTypeAr}`}</h4>
@@ -146,7 +146,6 @@ export default function RailJourneyFinder({lang = 'ar', from = '', to = '', date
           </details>
         </article>
       })}
-      {results.length > limit && <button className="min-h-11 font-bold underline" type="button" onClick={() => setLimit(value => value + 12)}>{trEn('اعرض نتائج أكتر', lang)}</button>}
     </>}
   </section>
 }
