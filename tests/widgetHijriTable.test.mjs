@@ -46,7 +46,12 @@ test('an unpublished month end is not guessed, in the app or in the widget', asy
   const only = [{ hy: 1448, hm: 7, start: '2026-12-10', sourceKind: 'manual', source: '', confirmedBy: 'admin@rafeeq.app', confirmedAt: '2026-12-10T21:00:00Z' }]
   assert.equal(egyptHijri('2026-12-12', only).resolved, true, 'day 3 is settled')
   assert.equal(egyptHijri('2027-01-07', only).resolved, true, 'day 29 is the last day the app will name with no next row')
-  assert.equal(egyptHijri('2027-01-08', only), null, 'day 30 with no next row is not claimed at all')
+  // كان بيرجع null (اليوم مش بيتقال خالص). بقى بيرجع تاريخ معلّم تقدير: التاريخ ما يختفيش من الشاشة،
+  // لكنه مش بيتعامل كبيان — resolved:false يعني مفيش مناسبة بتتقال عليه.
+  const after = egyptHijri('2027-01-08', only)
+  assert.ok(after, 'day 30 with no next row still returns a date')
+  assert.equal(after.estimated, true, 'and the date says it is an estimate')
+  assert.equal(after.resolved, false, 'and it is not claimed as an announcement')
 
   const widget = readFileSync(new URL('../android-src/eg/rafeeq/app/PrayerWidgetProvider.java', import.meta.url), 'utf8')
   assert.match(widget, /int lastKnownDay = length > 0 \? length - 1 : 28;/, 'the widget uses the same last-known-day rule')

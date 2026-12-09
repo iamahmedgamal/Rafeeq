@@ -114,6 +114,26 @@ export function widgetHijriRows() {
   return egyptStartRows().map(row => ({ hy: row.hy, hm: row.hm, start: row.start }))
 }
 
+// A day the announced table does not cover still gets a date: the calculated Umm al-Qura calendar, marked
+// estimated. A marked estimate beats a date that vanishes from the screen, and it is the same calendar the
+// home-screen widget already falls back to when the table stops, so the two cannot disagree.
+function estimateAt(t) {
+  const p = hijriPartsAt(t)
+  return p
+    ? { day: p.day, month: p.month, year: p.year, resolved: false, estimated: true, source: '', sourceKind: 'estimated' }
+    : null
+}
+
+// The Hijri words the home header prints. An estimated day says so on the same line, in the same words the
+// widget and the daily card use, so a calculated day is never shown as the authority's statement. A day with
+// no words keeps the row with «—» instead of collapsing it and shifting the layout under it.
+export const HIJRI_ESTIMATE_MARK = '(تقدير)'
+export function hijriHomeLabel(words, estimated) {
+  const text = String(words == null ? '' : words).trim()
+  if (!text) return '—'
+  return estimated === true ? `${text} ${HIJRI_ESTIMATE_MARK}` : text
+}
+
 export function egyptHijri(dateKey, rows = egyptStartRows()) {
   const t = utcOf(dateKey)
   if (t === null) return null
@@ -145,12 +165,14 @@ export function egyptHijri(dateKey, rows = egyptStartRows()) {
   if (eve) {
     const prev = prevMonthOf(Number(eve.hy), Number(eve.hm))
     const prevRow = list.find(r => r.hy === prev.hy && r.hm === prev.hm)
-    if (!prevRow) return { resolved: false, source: eve.source || '' }
+    if (!prevRow) return { ...estimateAt(t), source: eve.source || '' }
     const length = Math.round((utcOf(eve.start) - utcOf(prevRow.start)) / DAY)
-    if (length < 29 || length > 31) return { resolved: false, source: eve.source || '' }
+    if (length < 29 || length > 31) return { ...estimateAt(t), source: eve.source || '' }
     return { day: length, month: prev.hm, year: prev.hy, resolved: true, lastDayOfMonth: true, source: eve.source || '' }
   }
-  return null
+  // الجدول خلص: مفيش صف بيغطي اليوم. التاريخ ما يختفيش — بنعرض التقويم الحسابي وبنعلّمه إنه تقدير،
+  // عشان محدش يفتكر إن ده بيان دار الإفتاء.
+  return estimateAt(t)
 }
 
 // The Hijri string in the app's own "DD-MM-YYYY" shape, Egypt first and the provider as the fallback.

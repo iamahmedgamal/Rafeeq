@@ -1,5 +1,6 @@
 import { prayerCityLabel, PRAYER_CITY_COORDS } from '../utils/prayerCities'
 import { homeTilesWithDayCard } from '../utils/homeTiles'
+import { egyptHijri, hijriHomeLabel, isEgyptPlace } from '../utils/hijriEgypt'
 import { dmyTime, hijriApiToWords, hijriWords, weekdayAr, remainingAr, arDate, todayIso } from '../utils/dateFormat'
 import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useRef, useState } from 'react'
@@ -256,6 +257,10 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   // first-run case only, before any schedule has ever loaded.
   const todayHijri=calendar?.find?.(d=>d?.dateKey===todayKey)?.hijri||(pt?.dateKey===todayKey?pt?.hijri:'')
   const hijriToday=todayHijri?hijriApiToWords(todayHijri):hijriWords(new Date(),homeZone)
+  // The announced month table can run out before the next month is published. The date still shows, and the
+  // line says which kind of date it is: «(تقدير)» is a calculated day, not Dar al-Ifta's statement.
+  const hijriEstimated=Boolean(pt)&&isEgyptPlace(pt)&&egyptHijri(todayKey)?.estimated===true
+  const hijriTodayText=hijriHomeLabel(hijriToday,hijriEstimated)
   // The strip's two ends, and whether there is a strip at all: with neither value the card keeps its own
   // bottom corners instead of ending on an empty band.
   const stripPlace=worshipActive?prayerPlace:''
@@ -279,7 +284,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
           <p className="text-[12px] font-medium text-slate-600 dark:text-slate-400">{todayStr}</p>
           <div className="flex min-w-0 items-center gap-2">
             {/* 9 Dec, at 320: 126dp of date in a 115dp box, cut mid-word. It wraps to two lines; the badge and the words are unchanged. */}
-            {hijriToday&&<p data-testid="home-hijri-date" className="text-[12px] font-medium text-slate-600 dark:text-slate-400">{hijriToday}</p>}
+            <p data-testid="home-hijri-date" className="min-h-[18px] text-[12px] font-medium text-slate-600 dark:text-slate-400">{hijriTodayText}</p>
             {/* The tour's way in, 8 Dec: it was a whole card under the prayer card. It is now a «؟» sitting with
                 the greeting it explains, so the screen stops spending a block on it while the way in stays. */}
             {tourPending&&<button type="button" data-testid="home-tour-card" onClick={openTour} aria-label={t('tourTitle')} title={t('tourTitle')} className={'rf-home-tour-q rf-tap '+TAP+' grid h-6 w-6 shrink-0 place-items-center rounded-full border border-line text-brand dark:border-night-line dark:text-mint'}><HelpCircle size={14} aria-hidden="true"/></button>}
