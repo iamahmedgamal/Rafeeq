@@ -38,6 +38,18 @@ export const PRAYER_OVERRIDES = {
   },
 }
 
+// Measured on 09/12/2026 and deliberately left without a row: Kazakhstan.
+//
+// The body's own monthly table (https://www.muftyat.kz/kk/namaz_times/, Astana 09/12/2026) puts Asr
+// at 14:26 where the provider's Shafi computation puts it at 13:50: the Kazakh body counts Asr with
+// the Hanafi shadow (twice the object's shadow). The rest of its row is not reproducible from angles
+// either: the best fit over five published days leaves 3.3 minutes unexplained, and the same body's
+// own prayer site (namaz.muftyat.kz) answers 06:03/08:05/12:06/13:50/16:07/18:03 for the same city
+// and day, which is the plain provider computation, not the published table. Two official surfaces
+// 36 minutes apart are a school difference, not an astronomy one, and this screen computes one
+// method for all five prayers with no school setting (Ahmed's ruling, 05/12/2026). A row here would
+// be half a table, so the 36-minute Asr gap stays written down instead of guessed at.
+
 export const PRAYER_OVERRIDE_AR = {
   Fajr: 'الفجر', Sunrise: 'الشروق', Dhuhr: 'الظهر', Asr: 'العصر', Maghrib: 'المغرب', Isha: 'العشاء',
 }
