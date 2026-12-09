@@ -486,7 +486,7 @@ export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = 
       style={{ backgroundColor: av.bg }}
       title={av.label}
     >
-      <div className="h-full w-full overflow-hidden rounded-full">
+      <div className={'h-full w-full overflow-hidden rounded-full'+(still||av.proOnly?'':' rf-av-free-pulse')}>
         <svg viewBox="0 0 40 40" className="h-full w-full" aria-hidden="true">
           {ANIMATED_SHAPES.includes(av.shape)?<AnimatedGlyph shape={av.shape} fg={av.fg} accent={av.accent} still={still||!av.proOnly}/>:OBJECT_MOTION[av.shape]?<g className={`rfa ${OBJECT_MOTION[av.shape]}${still||!av.proOnly?' rfa-still':''}`}><ShapeGlyph shape={av.shape} fg={av.fg} accent={av.accent} /></g>:av.vipOnly?<g className={`rfa rfa-vip-${avatarId.replace('av_vip_','')}${still||!av.proOnly?' rfa-still':''}`}><ShapeGlyph shape={av.shape} fg={av.fg} accent={av.accent}/></g>:<g className={`rfa${still||!av.proOnly?' rfa-still':''}`}><ShapeGlyph shape={av.shape} fg={av.fg} accent={av.accent}/></g>}
         </svg>

@@ -890,6 +890,12 @@ html.amoled .rf-sheet-surface { background-color: rgb(var(--c-night-2)); }
    own. This reaches the wrapper ring, an illustrated frame's embers and whatever a future frame adds,
    not only the character (AvatarSvg, Ahmed 9 Dec: a post avatar that «بتتحرك كاني انزل البوست»). */
 .rf-av-still,.rf-av-still *{animation:none!important}
+/* 9 Dec: a free avatar was completely still while a Pro one looped, which is the video's «حاجات أفاتارات موجودة،
+   ولكن هي ما فيهاش حركة». This is the cheap loop the free one gets: one element, one keyframe, transform only,
+   4.4s - one compositor animation per avatar and no repaint. A Pro loop runs three to five keyframes inside the
+   glyph and some of them animate filter, so the paid one still looks different. */
+@keyframes rf-av-free-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.rf-av-free-pulse{animation:rf-av-free-pulse 4.4s ease-in-out infinite}
 
 [data-avatar-card]:hover{outline:2px solid rgb(var(--c-brand) / .35);outline-offset:1px}
 [data-avatar-card]:active{transform:scale(.96)}
