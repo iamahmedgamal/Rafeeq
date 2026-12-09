@@ -168,7 +168,7 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <span className="font-extrabold text-brand">{ex.kind==='income'?'+':'−'}{ex.amount} {en?'EGP':'ج.م'}</span>
-                    <button type="button" aria-label={`${en?'Delete transaction':'حذف الحركة'}: ${ex.note}`} onClick={()=>{persistExpenses(expenses.filter(i=>i.id!==ex.id))}} className="text-rose-500 font-bold">✕</button>
+                    <button type="button" aria-label={`${en?'Delete transaction':'حذف الحركة'}: ${ex.note}`} onClick={()=>{persistExpenses(expenses.filter(i=>i.id!==ex.id));import('../utils/syncDeletion.js').then(m=>m.tombstoneNow('expenses',[ex])).catch(()=>{})}} className="text-rose-500 font-bold">✕</button>
                   </div>
                 </div>
               ))}

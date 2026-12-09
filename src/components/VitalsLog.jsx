@@ -90,7 +90,7 @@ export default function VitalsLog({ member, adult, ageMonths = null, vitals, set
           </div>
           <div className="flex shrink-0 items-center gap-2">
             {v.label && <span className={'rounded-full px-2 py-0.5 text-xs font-bold ' + tone.chip}>{v.label}</span>}
-            {!readOnly && <button type="button" aria-label="حذف القراءة" onClick={() => { if (confirmId === r.id) { setVitals(vitals.filter(x => x.id !== r.id)); setConfirmId('') } else setConfirmId(r.id) }} className={'rounded-lg p-1.5 ' + (confirmId === r.id ? 'bg-red-600 text-white' : 'text-slate-400 hover:text-red-600')}>{confirmId === r.id ? <span className="px-1 text-xs font-bold">تأكيد الحذف</span> : <Trash2 size={15}/>}</button>}
+            {!readOnly && <button type="button" aria-label="حذف القراءة" onClick={() => { if (confirmId === r.id) { setVitals(vitals.filter(x => x.id !== r.id)); setConfirmId(''); import('../utils/syncDeletion.js').then(m => m.tombstoneNow('family', [r], 'rfq_fam_vitals')).catch(() => {}) } else setConfirmId(r.id) }} className={'rounded-lg p-1.5 ' + (confirmId === r.id ? 'bg-red-600 text-white' : 'text-slate-400 hover:text-red-600')}>{confirmId === r.id ? <span className="px-1 text-xs font-bold">تأكيد الحذف</span> : <Trash2 size={15}/>}</button>}
           </div>
         </div> })}
       {rows.length > READINGS_PAGE && <button type="button" onClick={() => setShowAll(v => !v)} className="w-full rounded-xl border border-line bg-white py-2.5 text-xs font-bold text-brand dark:border-night-line dark:bg-night-2">{showAll ? `اعرض آخر ${READINGS_PAGE} بس` : `عرض كل القراءات (${rows.length})`}</button>}

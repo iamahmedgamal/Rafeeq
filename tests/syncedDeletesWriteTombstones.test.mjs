@@ -40,6 +40,9 @@ const relative = (path) => path.slice(path.indexOf('/src/') + 1)
 const COVERAGE = {
   rfq_expenses_v1: { collection: 'expenses', sites: [
     { file: 'src/components/Expenses.jsx', call: "m.tombstoneNow('expenses',gone)" },
+    // The budget panel removes a transaction through the store's persister rather than a setter, so
+    // the scan below cannot see it. It is declared here so that it cannot quietly lose its tombstone.
+    { file: 'src/components/BudgetPanel.jsx', call: "m.tombstoneNow('expenses',[ex])" },
   ] },
   rfq_household_budget_history: { collection: 'expenses', sites: [
     { file: 'src/components/BudgetPanel.jsx', call: "m.tombstoneNow('expenses',dropped,'rfq_household_budget_history')" },
@@ -73,6 +76,9 @@ const COVERAGE = {
   rfq_fam_vitals: { collection: 'family', sites: [
     { file: 'src/components/Family.jsx', call: "m.tombstoneNow('family',dropVitals,'rfq_fam_vitals')" },
     { file: 'src/components/Family.jsx', call: "m.tombstoneNow('family',goneV,'rfq_fam_vitals')" },
+    // The vitals log removes a reading through a setVitals prop, and a prop is not a useState binding
+    // in that file, so the scan below is blind to it. Declared here for the same reason.
+    { file: 'src/components/VitalsLog.jsx', call: "m.tombstoneNow('family', [r], 'rfq_fam_vitals')" },
   ] },
   rfq_fam_meds: { collection: 'meds', sites: [
     { file: 'src/components/Family.jsx', call: "m.tombstoneNow('meds',dropMeds,'rfq_fam_meds')" },
