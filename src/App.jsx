@@ -458,7 +458,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
 
           {hasNearbyBlock(cur.id,appContent.items)&&<button type="button" data-testid="service-nearest-office" onClick={()=>{haptic(6);setNearAsk(k=>k+1)}} className="inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white">أقرب مكتب ليا</button>}
           {hasNearbyBlock(cur.id,appContent.items)&&<NearestOffice lang={lang} single hideButton ask={nearAsk}/>}
-          {hasNearbyBlock(cur.id,appContent.items)&&<details data-testid="service-places-fold" id="svc-places-fold" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">المكاتب والخدمات القريبة</summary><div id="svc-places" className="mt-2"><Places id={cur.id} lang={lang}/><OfficesDirectory id={cur.id} lang={lang}/><div className="mt-2">{tripBtn}</div></div></details>}
+          {hasNearbyBlock(cur.id,appContent.items)&&<details data-testid="service-places-fold" id="svc-places-fold" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">المكاتب والخدمات القريبة</summary><div id="svc-places" className="mt-2"><Places id={cur.id} lang={lang} autoLocate={placesAsk}/><OfficesDirectory id={cur.id} lang={lang}/><div className="mt-2">{tripBtn}</div></div></details>}
           {!hasNearbyBlock(cur.id,appContent.items)&&tripBtn}
           {tripToastEl}
           {(()=>{
