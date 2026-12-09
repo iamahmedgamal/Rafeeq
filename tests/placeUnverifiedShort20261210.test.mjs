@@ -21,7 +21,11 @@ test('a phone number becomes a button, and only when there is one', () => {
   assert.match(src, /اتصل بالمكتب/)
 })
 
-test('a verified pin keeps its own note and gains nothing new', () => {
-  assert.match(src, /placePinVerified\(sheet\)\s*\n?\s*\?<p data-testid="place-coordinate-note"/, 'the verified branch is untouched')
-  assert.ok(!/placePinVerified\(sheet\)[\s\S]{0,80}place-coordinate-unverified/.test(src), 'the short line never shows on a verified pin')
+// Main, 10 Dec: the verified branch used to print the office's sourcing note as a paragraph. He ruled it the same
+// problem as item 2 (a long disclaimer), so it now says the source and the review date in one line and the note
+// moves under «ليه؟». The branch still never shows the unverified short line.
+test('a verified pin gets the source and date in one line, and the note one tap away', () => {
+  assert.match(src, /placePinVerified\(sheet\)\s*\n?\s*\?<div className="space-y-1\.5">[\s\S]{0,200}data-testid="place-coordinate-note"/, 'the verified branch opens with the short line')
+  assert.match(src, /data-testid="place-coordinate-why-verified"[\s\S]{0,200}coordinateNote/, 'its own note sits under «ليه؟»')
+  assert.ok(!/placePinVerified\(sheet\)[\s\S]{0,400}place-coordinate-unverified/.test(src), 'the short line never shows on a verified pin')
 })

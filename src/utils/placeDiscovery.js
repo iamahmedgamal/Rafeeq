@@ -4,6 +4,14 @@ export function placePinVerified(place,now=Date.now()){
  const date=place?.coordinateVerifiedAt
  return place?.coordinatesVerified===true&&hasCatalogCoordinates(place)&&isValidHttpsUrl(place.coordinateSourceUrl)&&isValidIsoDate(date)&&Date.parse(date)<=now&&now-Date.parse(date)<=180*86400000
 }
+// Main, 10 Dec (item 14): a verified pin already carries the address of its source, and the sheet used to spend a
+// paragraph saying so. The short line names the source by its host and dates the review; the full link stays in the
+// evidence row above, and the office's own note moves under «ليه؟».
+export function placePinSourceLabel(place){
+ const url=place?.coordinateSourceUrl
+ if(!isValidHttpsUrl(url))return ''
+ try{return new URL(url).hostname.replace(/^www\./,'')}catch{return ''}
+}
 export function placeMapUrl(place){
  if(placePinVerified(place))return `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`
  return null
