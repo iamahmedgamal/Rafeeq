@@ -51,3 +51,34 @@ test('the numbers explanation is not two sentences run together', () => {
   assert.ok(!/اختياره\.80/.test(src), 'the missing space is gone')
   assert.match(src, /اختياره\. والبلاغات: 80 بلاغ/, 'the sentence names what the 80 counts')
 })
+
+// Six places on this screen threw unsaved work away behind the browser's own dialog, which cannot say what is lost.
+// Every one of them asks in the panel's dialog now, and the safe answer is the one focused.
+test('no browser confirm is left, and every discard says what it loses', () => {
+  assert.ok(!/window\.confirm/.test(src), 'no window.confirm anywhere on the screen')
+  assert.match(src, /const \[discardAsk,setDiscardAsk\]=useState\(null\)/, 'one ask state')
+  assert.match(src, /<ConfirmModal open=\{!!discardAsk\}/, 'the ask is a ConfirmModal')
+  assert.match(src, /cancelText="رجّعني للمسودة"/, 'the safe answer is named and focused')
+  for (const kind of ['lists', 'member', 'memberReload', 'dm']) {
+    assert.ok(src.includes(`kind:'${kind}'`), `the ${kind} discard opens the ask`)
+  }
+  assert.match(src, /lists:'فيه مسودة قوائم مراجعة غير محفوظة/, 'the lists ask names the moderation lists')
+  assert.match(src, /member:'التعديلات على ملف العضو ما اتحفظتش وهتضيع/, 'the member ask says the edits are lost')
+  assert.match(src, /dm:'نص الرسالة اللي كتبته هيتشال/, 'the message ask says the text is lost')
+})
+
+// Closing a panel with Escape is the same discard as the cancel button, and it used to be a browser dialog too.
+test('escape and the backdrop ask the same question as the cancel button', () => {
+  assert.match(src, /useModal\(!!editUser,\(\)=>\{if\(profileSaving\|\|profileReview\)return;if\(!memberDraftKeys\(\)\.length\)\{setEditUser\(null\);return\}setDiscardAsk\(\{kind:'member'/, 'member editor close asks only when there is a draft')
+  assert.match(src, /useModal\(!!dmTarget,\(\)=>\{if\(dmSaving\|\|dmReview\)return;/, 'message composer close asks')
+})
+
+// An admin who opens the member editor and changes nothing has nothing to lose, so closing it must not ask. The
+// measure is the same patch the save path already trusts, not a second opinion about what counts as a change.
+test('an untouched member editor closes without a question', () => {
+  assert.match(src, /function memberDraftKeys\(\)\{/, 'the dirty measure exists')
+  assert.match(src, /const after=\{\.\.\.profileForm\(editUser\),points,customTag:editUser\.customTag\?\.label\?editUser\.customTag:null\}/, 'it builds the same after the save path builds')
+  assert.match(src, /return Object\.keys\(profilePatch\(editUser\.baseline,after,editUser\.profile\)\.after\)/, 'it measures with the save path\'s own patch')
+  const silent = (src.match(/if\(!memberDraftKeys\(\)\.length\)\{setEditUser\(null\);return\}/g) || []).length
+  assert.equal(silent, 2, 'escape/backdrop and the cancel button both close silently when nothing changed')
+})

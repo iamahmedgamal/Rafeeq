@@ -36,6 +36,8 @@ export default function AdminCommunity({ onInspectUser }) {
   const [controlReview,setControlReview]=useState(null),[controlSaving,setControlSaving]=useState(false),[controlError,setControlError]=useState('')
   const [awardReview,setAwardReview]=useState(null),[awardSaving,setAwardSaving]=useState(false),[awardError,setAwardError]=useState('')
   const [reportAwardReview,setReportAwardReview]=useState(null),[reportAwardSaving,setReportAwardSaving]=useState(false),[reportAwardError,setReportAwardError]=useState('')
+  // Every discard asks in the panel's own dialog, says what is lost, and defaults to keeping the draft.
+  const [discardAsk,setDiscardAsk]=useState(null)
   const controlLock=useRef(false)
   const [purgeReview,setPurgeReview]=useState(null),[purgeReason,setPurgeReason]=useState(''),[purgeSaving,setPurgeSaving]=useState(false),[purgeError,setPurgeError]=useState('')
   const purgeLock=useRef(false)
@@ -92,6 +94,12 @@ export default function AdminCommunity({ onInspectUser }) {
   const [editUser, setEditUser] = useState(null) // { uid, displayName, username, avatarId, points, manualBadges, customTag, nameColor }
   const [profileReview,setProfileReview]=useState(null),[profileSaving,setProfileSaving]=useState(false),[profileError,setProfileError]=useState('')
   const profileLock=useRef(false),profileOpenLock=useRef(false)
+  function memberDraftKeys(){
+    if(!editUser?.baseline)return []
+    const points=Number(editUser.points)
+    const after={...profileForm(editUser),points,customTag:editUser.customTag?.label?editUser.customTag:null}
+    return Object.keys(profilePatch(editUser.baseline,after,editUser.profile).after)
+  }
   const profileForm=profile=>({displayName:profile.displayName||'',username:profile.username||'',avatarId:profile.avatarId||'av_1',points:profile.points??0,manualBadges:profile.manualBadges||[],customTag:profile.customTag||null,nameColor:profile.nameColor||''})
   const openMemberEditor=async uid=>{if(profileOpenLock.current)return;profileOpenLock.current=true;try{const accountUid=auth.currentUser?.uid,snapshot=await getDoc(doc(db,'communityProfiles',uid));if(!snapshot.exists()||accountUid!==auth.currentUser?.uid)throw Error();const profile=snapshot.data(),form=profileForm(profile);setEditUser({...form,uid,profile,baseline:form,accountUid});setProfileError('')}catch{setMsg('ملف العضو ما اتأكدش من الخادم. مفيش مسودة قديمة اتفتحت.')}finally{profileOpenLock.current=false}}
   const [dmReview,setDmReview]=useState(null),[dmSaving,setDmSaving]=useState(false),[dmError,setDmError]=useState('')
@@ -152,7 +160,7 @@ export default function AdminCommunity({ onInspectUser }) {
   const retryAll=async()=>{
     if(refreshLock.current||postReadLock.current||profileReadLock.current||reviewReadLock.current)return
     if(editId||editComment){setMsg('اقفل مسودة النص أو احفظها قبل تحديث المجتمع.');return}
-    if(listsDirtyRef.current&&!window.confirm('تحديث المجتمع هيستبدل مسودة قوائم المراجعة غير المحفوظة. تكمل؟'))return
+    if(listsDirtyRef.current){setDiscardAsk({kind:'lists',run:()=>{listsDirtyRef.current=false;retryAll()}});return}
     refreshLock.current=true;setDataLoading(true)
     try{await disableNetwork(db);await enableNetwork(db);return await loadAll(true)}
     catch{setDataError('تعذر تجديد الاتصال. آخر بيانات اتحمّلت لسه محفوظة، جرّب تاني لما الاتصال يرجع.');setDataLoading(false);return false}
@@ -195,8 +203,8 @@ export default function AdminCommunity({ onInspectUser }) {
     }catch{setCommentHistory(old=>({...old,[postId]:{...old[postId],busy:false,error:'سجل التعليقات ما اتحمّلش. جرّب تاني.'}}))}finally{commentReadLocks.current.delete(postId)}
   }
 
-  const editUserRef=useModal(!!editUser,()=>{if(!profileSaving&&!profileReview&&window.confirm('تجاهل مسودة العضو؟'))setEditUser(null)})
-  const dmRef=useModal(!!dmTarget,()=>{if(!dmSaving&&!dmReview&&(!dmTarget?.body?.trim()||window.confirm('تجاهل مسودة الرسالة؟')))setDmTarget(null)})
+  const editUserRef=useModal(!!editUser,()=>{if(profileSaving||profileReview)return;if(!memberDraftKeys().length){setEditUser(null);return}setDiscardAsk({kind:'member',run:()=>setEditUser(null)})})
+  const dmRef=useModal(!!dmTarget,()=>{if(dmSaving||dmReview)return;if(!dmTarget?.body?.trim()){setDmTarget(null);return}setDiscardAsk({kind:'dm',run:()=>setDmTarget(null)})})
   useEffect(() => { loadAll();return()=>{dataRevision.current++} }, [])
 
   const callAdmin = async payload => {
@@ -613,7 +621,7 @@ export default function AdminCommunity({ onInspectUser }) {
       {editUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-navy/60 p-4">
           <div ref={editUserRef} role="dialog" aria-modal="true" aria-label="تعديل عضو المجتمع" className="rf-dialog-panel w-full max-w-lg rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3 text-xs">
-            <h3 className="text-sm font-bold">تحكم كامل في العضو ({editUser.displayName || editUser.uid})</h3><button disabled={profileSaving} onClick={()=>{if(window.confirm("إعادة القراءة تستبدل المسودة الحالية. تكمل؟"))openMemberEditor(editUser.uid)}} className="min-h-11 sm:min-h-9 rounded-xl border p-2">إعادة قراءة ملف العضو</button>
+            <h3 className="text-sm font-bold">تحكم كامل في العضو ({editUser.displayName || editUser.uid})</h3><button disabled={profileSaving} onClick={()=>setDiscardAsk({kind:'memberReload',run:()=>openMemberEditor(editUser.uid)})} className="min-h-11 sm:min-h-9 rounded-xl border p-2">إعادة قراءة ملف العضو</button>
             <div className="grid grid-cols-2 gap-2">
               <div><label className="mb-1 block font-bold">الاسم الظاهر</label><input className={inp} value={editUser.displayName} onChange={e => setEditUser(x => ({ ...x, displayName: e.target.value }))} /></div>
               <div><label className="mb-1 block font-bold">اليوزرنيم (@username)</label><input className={inp} dir="ltr" value={editUser.username} onChange={e => setEditUser(x => ({ ...x, username: e.target.value }))} /></div>
@@ -677,7 +685,7 @@ export default function AdminCommunity({ onInspectUser }) {
 
             <div className="flex gap-2 pt-2">
               <button disabled={profileSaving} onClick={saveUserEdit} className="min-h-11 sm:min-h-9 flex-1 rounded-xl bg-brand py-2 font-bold text-white">حفظ التعديلات</button>
-              <button disabled={profileSaving} onClick={() => {if(window.confirm('تجاهل مسودة العضو؟'))setEditUser(null)}} className="min-h-11 sm:min-h-9 flex-1 rounded-xl bg-slate-200 py-2 font-bold dark:bg-slate-700">إلغاء</button>
+              <button disabled={profileSaving} onClick={() => {if(!memberDraftKeys().length){setEditUser(null);return}setDiscardAsk({kind:'member',run:()=>setEditUser(null)})}} className="min-h-11 sm:min-h-9 flex-1 rounded-xl bg-slate-200 py-2 font-bold dark:bg-slate-700">إلغاء</button>
             </div>
           </div>
         </div>
@@ -690,11 +698,12 @@ export default function AdminCommunity({ onInspectUser }) {
             <textarea rows={4} className={inp} placeholder="اكتب رسالتك (هتوصله في تذاكر الدعم ويقدر يرد عليك)..." value={dmTarget.body} onChange={e => setDmTarget(d => ({ ...d, body: e.target.value }))} />
             <div className="flex gap-2">
               <button disabled={dmSaving} onClick={sendDirectDm} className="min-h-11 sm:min-h-9 flex-1 rounded-xl bg-brand py-2 font-bold text-white">إرسال</button>
-              <button disabled={dmSaving} onClick={() => {if(!dmTarget.body?.trim()||window.confirm('تجاهل مسودة الرسالة؟'))setDmTarget(null)}} className="min-h-11 sm:min-h-9 flex-1 rounded-xl bg-slate-200 py-2 font-bold dark:bg-slate-700">إلغاء</button>
+              <button disabled={dmSaving} onClick={() => {if(!dmTarget.body?.trim()){setDmTarget(null);return}setDiscardAsk({kind:'dm',run:()=>setDmTarget(null)})}} className="min-h-11 sm:min-h-9 flex-1 rounded-xl bg-slate-200 py-2 font-bold dark:bg-slate-700">إلغاء</button>
             </div>
           </div>
         </div>
       )}
+      <ConfirmModal open={!!discardAsk} title={{lists:'تحديث المجتمع؟',member:'تسييب مسودة العضو؟',memberReload:'إعادة قراءة العضو؟',dm:'تسييب مسودة الرسالة؟'}[discardAsk?.kind]||'تسييب المسودة؟'} confirmText={{lists:'حدّث واستبدل المسودة',member:'سيب المسودة واقفل',memberReload:'اقرا واستبدل المسودة',dm:'سيب المسودة واقفل'}[discardAsk?.kind]||'كمّل'} cancelText="رجّعني للمسودة" onCancel={()=>setDiscardAsk(null)} onConfirm={()=>{const ask=discardAsk;setDiscardAsk(null);ask?.run?.()}} message={<span className="block">{{lists:'فيه مسودة قوائم مراجعة غير محفوظة. التحديث هيستبدلها بالنسخة المحفوظة على الخادم.',member:'التعديلات على ملف العضو ما اتحفظتش وهتضيع. بيانات العضو على الخادم مش هتتغير.',memberReload:'القراءة الجديدة هتستبدل المسودة الحالية بالقيم المحفوظة على الخادم.',dm:'نص الرسالة اللي كتبته هيتشال. مفيش رسالة هتتبعت.'}[discardAsk?.kind]||'المسودة غير المحفوظة هتضيع.'}</span>}/>
     </div>
   )
 }
