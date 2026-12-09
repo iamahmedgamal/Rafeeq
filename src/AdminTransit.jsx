@@ -11,6 +11,7 @@ import { useEffect, useState,useRef } from 'react'
 import { collection, doc, getDocsFromServer, limit, orderBy, query, serverTimestamp, startAfter, updateDoc } from 'firebase/firestore'
 import { db } from './firebase'
 import { ROUTE_STATUSES, REPORT_REASONS, REPORT_STATUSES, canApplyReport, fareEvidenceValid, proposalValue, promoteBlockedReason } from './utils/transitModeration'
+import { failureText } from './utils/failureText'
 
 // A count in a heading is a claim about a read. Before the read lands, or after it fails, the heading says so
 // instead of printing a zero nobody fetched. A failed refresh keeps the rows it already had, so those still count.
@@ -58,7 +59,7 @@ export default function AdminTransit({go,publishedBuild}) {
       if (!result.ok) throw new Error(result.error)
       setReviewMsg(clear ? 'اتشالت مراجعة الأجرة.' : 'اتسجلت مراجعة الأجرة بتاريخها ومصدرها.')
       setProposal(null);await load()
-    } catch (error) { setReviewError(error.message || 'تعذر حفظ مراجعة الأجرة.') }
+    } catch (error) { setReviewError(failureText(error, 'ar', 'تعذر حفظ مراجعة الأجرة.')) }
     finally { setReviewing('');reviewLock.current=false }
   }
 
@@ -71,7 +72,7 @@ export default function AdminTransit({go,publishedBuild}) {
       if(!result.ok)throw new Error(result.error)
       setReviewMsg(result.rewardedPts?`تم تحديث حالة الخط وإضافة ${result.rewardedPts} نقطة.`:'تم تحديث حالة الخط.')
       setProposal(null);await load()
-    } catch(error) { setReviewError(error.message||'تعذر تحديث حالة الخط.') }
+    } catch(error) { setReviewError(failureText(error, 'ar', 'تعذر تحديث حالة الخط.')) }
     finally { setReviewing('');reviewLock.current=false }
   }
 
@@ -86,7 +87,7 @@ export default function AdminTransit({go,publishedBuild}) {
       if(!result.ok)throw new Error(result.error)
       setReviewMsg(`اتنشر الخط في البيانات المعروضة كسجل ${result.rowId}. سجل الاقتراح والنقاط الممنوحة مش بيتغيّروا.`)
       setPromoteDecision(null);await load()
-    } catch(error) { setReviewError(error.message||'تعذر نشر الخط في البيانات المعروضة.') }
+    } catch(error) { setReviewError(failureText(error, 'ar', 'تعذر نشر الخط في البيانات المعروضة.')) }
     finally { setReviewing('');reviewLock.current=false }
   }
 
@@ -105,7 +106,7 @@ export default function AdminTransit({go,publishedBuild}) {
       if (savedStop?.status !== status) throw new Error('قرار اقتراح الموقف ما اتأكدش على السيرفر. جرّب تاني.')
       setReviewMsg(status === 'reviewed' ? 'اتقفل اقتراح الموقف بعد المراجعة. نص الراكب زي ما هو.' : 'اترفض اقتراح الموقف من غير أي تغيير في البيانات المعروضة.')
       await load()
-    } catch (error) { setReviewError(error.message || 'تعذر حفظ قرار اقتراح الموقف.') }
+    } catch (error) { setReviewError(failureText(error, 'ar', 'تعذر حفظ قرار اقتراح الموقف.')) }
     finally { setReviewing(''); reviewLock.current = false }
   }
 
@@ -125,7 +126,7 @@ export default function AdminTransit({go,publishedBuild}) {
       if(!result.ok)throw new Error(result.error)
       setReviewMsg(decision.kind==='apply'?'اتطبق التصحيح بعد المراجعة، والبلاغ اتقفل.':'اترفض البلاغ من غير تغيير بيانات الخط.')
       setReportDecision(null);await load()
-    }catch(error){setReportError(error.message||'تعذر حفظ قرار البلاغ.')}
+    }catch(error){setReportError(failureText(error, 'ar', 'تعذر حفظ قرار البلاغ.'))}
     finally{setReviewing('');reviewLock.current=false}
   }
 

@@ -6,6 +6,7 @@ import { getProPlans, PLAN_PRICES } from '../utils/planPricing'
 import { trEn } from '../utils/i18nContent'
 import { apiUrl } from '../utils/apiBase'
 import { submitPaymentReply } from '../utils/paymentReply.js'
+import { failureText } from '../utils/failureText'
 import { useEffect, useRef, useState } from 'react'
 import { onAuthStateChanged } from 'firebase/auth'
 import { collection, doc, getDocFromServer, getDocsFromServer, limit, onSnapshot, orderBy, query, where } from 'firebase/firestore'
@@ -102,7 +103,7 @@ function PaymentReply({ payment, lang }) {
       const attachment=file?await readReceipt(file, lang):''
       await submitPaymentReply({url:apiUrl('/api/promo'),token:await user.getIdToken(),requestId:payment.id,round:payment.infoRequestId||'legacy',text,attachment})
       setStatus(en?'Reply sent.':'تم إرسال الاستكمال.')
-    }catch(error){setStatus(error.message)}
+    }catch(error){setStatus(failureText(error, lang, en?'The reply was not sent. Try again.':'الرد ما اتبعتش. جرّب تاني.'))}
     finally{lock.current=false;setBusy(false)}
   }
   return <form onSubmit={submit} className="mt-2 space-y-2">
@@ -178,7 +179,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     try {
       const r = await buyPlayPlan(plan.productId, { getIdToken })
       setPlayMsg(`تم تفعيل رفيق برو بنجاح${untilOf(r?.expiresAt)}`)
-    } catch (e) { setPlayMsg(e?.message || 'العملية اتلغت أو ما اكتملتش') } finally { setPlayBusy(false) }
+    } catch (e) { setPlayMsg(failureText(e, lang, lang==='en'?'The purchase did not complete.':'العملية اتلغت أو ما اكتملتش')) } finally { setPlayBusy(false) }
   }
   const playRestore = async () => {
     if (playBusy) return
@@ -186,7 +187,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     try {
       const r = await restorePlayPurchase({ getIdToken })
       setPlayMsg(r ? `تم استرجاع اشتراكك${untilOf(r?.expiresAt)}` : 'مش لاقيين اشتراك نربطه من الموبايل ده. لو اشتركت بحساب رفيق تاني، سجّل الدخول بيه وهيظهر اشتراكك تلقائي.')
-    } catch (e) { setPlayMsg(e?.message || 'تعذر استرجاع الاشتراك') } finally { setPlayBusy(false) }
+    } catch (e) { setPlayMsg(failureText(e, lang, lang==='en'?'The subscription could not be restored.':'تعذر استرجاع الاشتراك')) } finally { setPlayBusy(false) }
   }
   useEffect(() => {
     if (!expanded || !showPayment || !LEGACY_MANUAL_PAYMENT) return
@@ -250,7 +251,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
       const familyNote = r?.familySynced === false ? ' صلاحية الأسرة ما اتزامنتش مع الحساب ده — هنحاول تاني لما تفتح صفحة «الأسرة»، ولو فضلت المشكلة كلّمنا من «تواصل معانا».' : ''
       setMsg({ type: 'ok', text: `تم تفعيل باقة ${r.packageName || 'Pro'} بنجاح${untilOf(r?.expiresAt)}${familyNote}` })
     } catch (err) {
-      setMsg({ type: 'err', text: err.message || 'تعذر تفعيل الكود' })
+      setMsg({ type: 'err', text: failureText(err, lang, lang==='en'?'The code was not activated. Try again.':'الكود ما اتفعّلش. جرّب تاني.') })
     } finally {
       setBusy(false)
     }
@@ -295,7 +296,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     try {
       const data=await readReceipt(f, lang)
       setReceiptData(data);setMsg({type:'',text:''})
-    } catch (error) { setMsg({type:'err',text:error.message}) }
+    } catch (error) { setMsg({type:'err',text:failureText(error, lang, lang==='en'?'The receipt could not be read.':'الإيصال ما اتقراش. جرّب صورة تانية أو PDF.')}) }
   }
 
   const submitDirectProof = async () => {
@@ -346,7 +347,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
       setReceiptData('')
       setMsg({ type: 'ok', text: j.duplicate ? `الطلب (${j.requestId}) متسجل بالفعل. تابع حالته من طلباتي.` : `اتسجل طلب الدفع (${j.requestId}) للمراجعة. المراجعة يدوية، وهنبعتلك أول ما تخلص. إيميل الدعم: ${recipients}` })
     } catch (err) {
-      setMsg({ type: 'err', text: err.message || 'تعذر تسجيل الطلب' })
+      setMsg({ type: 'err', text: failureText(err, lang, lang==='en'?'The payment request was not saved. Try again.':'طلب الدفع ما اتسجلش. جرّب تاني.') })
     } finally {
       proofLock.current = false
       setProofBusy(false)

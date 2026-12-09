@@ -11,6 +11,7 @@ import { useModal } from './utils/useModal'
 import { apiUrl } from './utils/apiBase'
 import { useEffect, useRef, useState } from 'react'
 import { collection, documentId, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
+import { failureText } from './utils/failureText'
 import { auth, db } from './firebase'
 import { audit } from './audit'
 import { adminApi } from './admin/api'
@@ -233,7 +234,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
       const data=await res.json().catch(()=>({}))
       if(!res.ok)throw Error(data.error||'تعذر حفظ إعدادات الأسعار.')
       setPricingReview(null);setMsg('تم حفظ إعدادات الأسعار وطرق الاستلام وسجل التدقيق معًا.');await load()
-    }catch(err){setPricingError(err.message||'تعذر حفظ إعدادات الأسعار.')}
+    }catch(err){setPricingError(failureText(err,'ar','تعذر حفظ إعدادات الأسعار. جرّب تاني.'))}
     finally{pricingLock.current=false;setPricingSaving(false)}
   }
 
@@ -254,7 +255,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
       if(data.graceUntil)setMsg('مهلة التجديد اتسجلت لحد '+data.graceUntil.slice(0,10)+'.')
       else setMsg({ activated: 'تم تفعيل رفيق برو.', code_sent: 'تم إرسال كود التفعيل عبر الدعم.', rejected: 'تم رفض الطلب.' }[data.status])
     } catch (err) {
-      setMsg(err.message)
+      setMsg(failureText(err,'ar','قرار المراجعة ما اتسجلش. جرّب تاني.'))
     } finally {
       refreshPayments()
       reviewLock.current = false
@@ -313,7 +314,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
     try{
       const list=Number(count)===1&&customCode.trim()?[customCode.trim()]:Array.from({length:Math.min(50,Math.max(1,Number(count)||1))},()=>randCode('RFQ'))
       setPromoError('');setPromoReview(promoCreateReview({codes:list,packageName:pkg,durationDays:days,maxUses,expiresAt}));setMsg('')
-    }catch(err){setMsg(err.message)}
+    }catch(err){setMsg(failureText(err,'ar','العملية ما تمتش. جرّب تاني.'))}
   }
   const confirmPromo=async()=>{
     if(promoLock.current||!promoReview||promoError)return
@@ -325,7 +326,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
       setPromoReview(null)
       if(approved.action==='admin_create'){setCustomCode('');setMsg(`تم إنشاء ${result.created} كود بنجاح.`);await load(true)}
       else{setExtendUid('');setMsg(`تم تمديد الاشتراك حتى ${dmy(result.expiresAt.slice(0,10))}`)}
-    }catch(err){setPromoError((err.message||'تعذر تأكيد النتيجة.')+' لو الاتصال انقطع، راجع الأكواد أو اشتراك المستخدم قبل إعادة العملية لتجنب التكرار.')}
+    }catch(err){setPromoError(failureText(err,'ar','تعذر تأكيد النتيجة.')+' لو الاتصال انقطع، راجع الأكواد أو اشتراك المستخدم قبل إعادة العملية لتجنب التكرار.')}
     finally{promoLock.current=false;setPromoBusy(false)}
   }
 
@@ -341,14 +342,14 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
       const result=await adminApi('/api/promo',{action:'admin_update_code_status',code:approved.code,field:approved.field,value:approved.value,expectedFlags:approved.expectedFlags})
       if(!result.ok)throw Error(result.error||'تعذر تعديل الكود.')
       setCodes(rows=>rows.map(row=>row.id===approved.code?{...row,[approved.field]:approved.value}:row));setFlagReview(null);setMsg('تم تحديث حالة كود الخصم.')
-    }catch(err){setFlagError((err.message||'تعذر تأكيد النتيجة.')+' راجع الحالة الحالية قبل إعادة العملية.')}
+    }catch(err){setFlagError(failureText(err,'ar','تعذر تأكيد النتيجة.')+' راجع الحالة الحالية قبل إعادة العملية.')}
     finally{flagLock.current=false;setUpdatingCode(false)}
   }
 
   const extendSub=e=>{
     e.preventDefault()
     if(promoLock.current||promoReview)return
-    try{setPromoError('');setPromoReview(promoExtendReview(extendUid,extendDays));setMsg('')}catch(err){setMsg(err.message)}
+    try{setPromoError('');setPromoReview(promoExtendReview(extendUid,extendDays));setMsg('')}catch(err){setMsg(failureText(err,'ar','العملية ما تمتش. جرّب تاني.'))}
   }
 
   const nq = searchQ.trim().toLowerCase()

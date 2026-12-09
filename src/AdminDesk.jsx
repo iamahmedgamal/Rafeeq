@@ -13,6 +13,7 @@ import { Button, Card, Empty, PageHeader } from './admin/ui'
 import {useEffect,useRef,useState} from 'react'
 import {collection,doc,documentId,getDocFromServer,getDocsFromServer,limit,onSnapshot,orderBy,query,runTransaction,serverTimestamp,startAfter} from 'firebase/firestore'
 import {auth,db} from './firebase'
+import { failureText } from './utils/failureText'
 
 const slaBadge=t=>{if(!t?.ts?.seconds)return 'تاريخ الإنشاء مش متاح، مفيش تقييم SLA';const hrs=(Date.now()/1000-t.ts.seconds)/3600;return hrs>48?'تأخير +48س':hrs>24?'تنبيه +24س':'SLA ممتاز'}
 const when=t=>{const s=t?.seconds;if(!s)return '';const d=Date.now()/1000-s;if(d<60)return 'دلوقتي';if(d<3600)return Math.floor(d/60)+' د';if(d<86400)return Math.floor(d/3600)+' س';return arDateTime(new Date(s*1000),{time:false})}
@@ -121,7 +122,7 @@ export default function AdminDesk({onOpenUser}){
     const approved=replyReview
     if(!approved||replyError||approved.ticketId!==cur?.id)return
     change(async()=>{
-      try{await runTransaction(db,transaction=>commitTicketReply({transaction,ticketRef:doc(db,'tickets',approved.ticketId),messageRef:doc(collection(db,'tickets',approved.ticketId,'thread')),auditRef:doc(collection(db,'auditLog')),review:approved,actor:auth.currentUser?.email||'',timestamp:serverTimestamp()}))}catch(e){setReplyError(e.message||'تعذر حفظ الرد. ألغِ المراجعة وحدّث المصدر.');return 'الرد ما اتحفظش. المسودة لسه موجودة.'}
+      try{await runTransaction(db,transaction=>commitTicketReply({transaction,ticketRef:doc(db,'tickets',approved.ticketId),messageRef:doc(collection(db,'tickets',approved.ticketId,'thread')),auditRef:doc(collection(db,'auditLog')),review:approved,actor:auth.currentUser?.email||'',timestamp:serverTimestamp()}))}catch(e){setReplyError(failureText(e, 'ar', 'تعذر حفظ الرد. ألغِ المراجعة وحدّث المصدر.'));return 'الرد ما اتحفظش. المسودة لسه موجودة.'}
       setDraft('');setReplyReview(null)
       if(!approved.uid)return 'تم حفظ الرد في المحادثة.'
       const notification=await adminApi('/api/notify',{uids:[approved.uid],title:'رد جديد من فريق رفيق',body:'افتح الدعم الفني لقراءة الرد.',targetTab:'support'})
@@ -143,7 +144,7 @@ export default function AdminDesk({onOpenUser}){
     if(lock.current||!stateReview||stateError||stateReview.id!==cur?.id)return
     lock.current=true;setBusy(true)
     try{const approved=stateReview;await runTransaction(db,transaction=>commitTicketState({transaction,ref:doc(db,'tickets',approved.id),auditRef:doc(collection(db,'auditLog')),field:approved.field,expected:approved.expected,after:approved.after,actor:auth.currentUser?.email||'',timestamp:serverTimestamp()}));setRawRows(previous=>previous.map(row=>row.id===approved.id?{...row,[approved.field]:approved.after}:row));setStateReview(null);setMsg('اتحفظت حالة التذكرة مع التدقيق. الرد غير المرسل لسه موجود.')}
-    catch(e){setStateError(e.message||'تعذر تغيير الحالة. مفيش تغيير مؤكد.')}
+    catch(e){setStateError(failureText(e, 'ar', 'تعذر تغيير الحالة. مفيش تغيير مؤكد.'))}
     finally{lock.current=false;setBusy(false)}
   }
   const setStatus=status=>proposeState('status',status)

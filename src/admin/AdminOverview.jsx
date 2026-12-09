@@ -27,6 +27,7 @@ import { validAndroidRelease } from './releaseMetrics'
 import { ENV_STAMPED_FROM } from './SummaryStrip.jsx'
 import { usersScope, scopeFoot } from './usersScope.js'
 import { apiUrl } from '../utils/apiBase'
+import { failureText } from '../utils/failureText'
 
 const QUEUES = [
   { tab: 'tickets', collection: 'tickets', status: 'open', label: 'تذاكر دعم مفتوحة' },
@@ -301,7 +302,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
           <div className="absolute z-20 mt-1 flex w-64 flex-col gap-2 rounded-xl border border-line bg-white p-3 shadow-lg dark:border-night-line dark:bg-night-2" style={{insetInlineStart:0}}>
         <Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.events?.state==='loading'} onClick={async()=>{if(!guard('events'))return;await loadFamily('events');if(mounted.current&&gate.current.events?.quotaAt===0)setEventsCap(EVENTS_SAMPLE_LARGE)}}>{largeSampleLabel()}</Button>
         {canReadAuthStats&&<Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.auth?.state==='loading'} onClick={()=>loadFamily('auth')}>طرق الدخول من Auth</Button>}
-        <Button size="sm" disabled={autoBusy.current||sourceBusy} onClick={async()=>{if(!window.confirm('حذف الإشعارات اللي بوستاتها اتمسحت فقط؟ (للمالك)'))return;try{const r=await adminApi('/api/community',{action:'admin_cleanup_orphan_notifications'});window.alert(r.ok?('اتفحص '+r.scanned+' · يتيم '+r.orphans+' · اتمسح '+r.removed+(r.more?' · فيه كمان، شغّلها تاني':'')):(r.error||'تعذر التنظيف'))}catch(e){window.alert(e?.message||'تعذر التنظيف')}}}>تنظيف إشعارات البوستات المحذوفة</Button>
+        <Button size="sm" disabled={autoBusy.current||sourceBusy} onClick={async()=>{if(!window.confirm('حذف الإشعارات اللي بوستاتها اتمسحت فقط؟ (للمالك)'))return;try{const r=await adminApi('/api/community',{action:'admin_cleanup_orphan_notifications'});window.alert(r.ok?('اتفحص '+r.scanned+' · يتيم '+r.orphans+' · اتمسح '+r.removed+(r.more?' · فيه كمان، شغّلها تاني':'')):(r.error||'تعذر التنظيف'))}catch(e){window.alert(failureText(e, 'ar', 'تعذر التنظيف'))}}}>تنظيف إشعارات البوستات المحذوفة</Button>
           </div>
         </details>
         {lastRefresh&&<span className="text-slate-400">آخر تحديث: <time dateTime={new Date(lastRefresh).toISOString()}>{arDateTime(new Date(lastRefresh))}</time></span>}

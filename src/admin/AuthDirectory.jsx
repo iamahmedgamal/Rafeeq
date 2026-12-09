@@ -5,6 +5,7 @@ import {adminApi} from './api'
 import {catalogSearchKey} from '../utils/catalogBrowse'
 import {createExportSession} from './exportSession'
 import {Button,Card,inputCls} from './ui'
+import { failureText } from '../utils/failureText'
 export default function AuthDirectory({onOpen}){
  const [rows,setRows]=useState([]),[cursor,setCursor]=useState(null),[started,setStarted]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[term,setTerm]=useState(''),[uid,setUid]=useState(''),[ready,setReady]=useState(false),[visible,setVisible]=useState(50)
  const session=useRef(createExportSession()),lock=useRef(false)
@@ -21,7 +22,7 @@ export default function AuthDirectory({onOpen}){
    if(!Array.isArray(result.rows)||result.rows.some(row=>!row?.uid))throw Error('استجابة غير صالحة.')
    if(!append)setVisible(50)
    setRows(previous=>append?[...new Map([...previous,...result.rows].map(row=>[row.uid,row])).values()]:result.rows);setCursor(result.cursor);setStarted(true)
-  }catch(e){if(valid(stamp))setError(e.message)}finally{lock.current=false;if(valid(stamp))setBusy(false)}
+  }catch(e){if(valid(stamp))setError(failureText(e, 'ar'))}finally{lock.current=false;if(valid(stamp))setBusy(false)}
  }
  const needle=catalogSearchKey(term),filtered=rows.filter(row=>!needle||[row.uid,row.email,row.displayName,...(row.providers||[])].some(value=>catalogSearchKey(value).includes(needle)))
  return <Card title="حسابات تسجيل الدخول، بما فيها بلا ملف تطبيق" className="mb-4"><div data-testid="auth-directory" className="space-y-3">

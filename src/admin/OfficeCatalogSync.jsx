@@ -2,6 +2,7 @@ import {useState} from 'react'
 import {adminApi} from './api'
 import {Button,Card} from './ui'
 import ConfirmModal from '../components/ui/ConfirmModal'
+import { failureText } from '../utils/failureText'
 
 // One button that moves the 4444-row offices directory out of the app bundle and into the database. The same shape
 // as the school catalog sync: it writes and updates rows and never removes one, so it is safe to press twice - the
@@ -17,7 +18,7 @@ export default function OfficeCatalogSync({canEdit}){
       if(!result.ok)throw new Error(result.error||'حالة دليل المكاتب ما اتقرأتش.')
       setState('ready')
       setReview({count:Number(result.count)||0,docsInCollection:result.docsInCollection,syncedAt:result.syncedAt||''})
-    }catch(e){setState('error');setError(e.message||'حالة دليل المكاتب ما اتقرأتش. جرّب تاني.')}
+    }catch(e){setState('error');setError(failureText(e, 'ar', 'حالة دليل المكاتب ما اتقرأتش. جرّب تاني.'))}
     finally{setBusy(false)}
   }
   const run=async()=>{
@@ -28,7 +29,7 @@ export default function OfficeCatalogSync({canEdit}){
       if(!result.ok)throw new Error(result.error||'المزامنة ما اتأكدتش.')
       setReview(null)
       setMessage(`دليل المكاتب: ${result.count} مكتب. جديد ${result.created||0} · اتحدّث ${result.updated||0} · من غير تغيير ${result.unchanged||0} · في السحابة ومش في النسخة ${result.staleNotDeleted||0} (مش هيتشالوا).`)
-    }catch(e){setConfirmError(e.message||'المزامنة ما اتأكدتش.')}
+    }catch(e){setConfirmError(failureText(e, 'ar', 'المزامنة ما اتأكدتش.'))}
     finally{setBusy(false)}
   }
   const countText=state==='ready'&&review?(Number.isFinite(review.docsInCollection)?`${review.docsInCollection} مستند في المجموعة · العدد المسجّل ${review.count}`:`العدد المسجّل ${review.count}`):(state==='loading'?'بيتقرأ…':'لسه ما اتقرأش عدد المكاتب على الخادم')

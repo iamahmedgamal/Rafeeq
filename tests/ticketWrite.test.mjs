@@ -109,7 +109,7 @@ test('every ticket screen waits for the server before it says «تم»', () => {
   assert.equal((app.match(/await writeTicketReply\(/g) || []).length, 1, 'the reply inside a ticket')
   assert.equal(app.includes("await addDoc(collection(db,'tickets')"), false, 'no ticket path may keep its own unchecked write')
   assert.equal(app.includes("await setDoc(doc(db,'tickets'"), false, 'including the anonymous one')
-  assert.ok(app.includes('e?.message||'), 'and the form shows what went wrong instead of a generic line')
+  assert.ok(app.includes("failureText(e, 'ar'"), 'and the form shows what went wrong, in Arabic, instead of a generic line or the browser text')
 
   const abroad = read('../src/components/Abroad.jsx')
   assert.ok(abroad.includes('await writeTicket('), 'the rate report goes through the same door')

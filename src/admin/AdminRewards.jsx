@@ -8,6 +8,7 @@ import { Button, Card, inputCls, PageHeader } from './ui'
 import LastRead, { useReadState } from './LastReadLine'
 import DateInput from '../components/ui/DateInput.jsx'
 import { rewardTitleFor, redemptionCost, redemptionAt } from './rewardRowText'
+import { failureText } from '../utils/failureText'
 
 const empty={title:'',titleEn:'',kind:'theme',target:'royal_gold',cost:20,days:7,stock:0,perUser:1,minXp:0,enabled:false}
 const fields={cost:'تكلفة النقاط',days:'مدة التفعيل بالأيام',stock:'الكمية الكلية (صفر بدون حد)',perUser:'حد مرات الاستبدال لكل حساب',minXp:'الحد الأدنى للسمعة'}
@@ -29,7 +30,7 @@ export default function AdminRewards(){
       if(!mounted.current)return
       if(!data.ok||!Array.isArray(data.rows)||!Array.isArray(data.redemptions))throw Error(data.error||'تعذر تحميل المكافآت.')
       setRows(data.rows);setRedemptions(data.redemptions);setSource('ready')
-    }catch(error){if(mounted.current){setSource('error');setStatus(error.message)}}finally{lock.current=false}
+    }catch(error){if(mounted.current){setSource('error');setStatus(failureText(error, 'ar'))}}finally{lock.current=false}
   }
   useEffect(()=>{mounted.current=true;load();return()=>{mounted.current=false}},[])
   const choose=row=>{if(busy||review||source!=='ready')return;if(dirty&&!window.confirm('تسيب المسودة غير المحفوظة؟'))return;const next=row||empty;baseline.current=next;setId(row?.id||'');setDraft(next);setStatus('')}

@@ -15,6 +15,7 @@ import { adminApi } from './api'
 import { ASSISTANT_MODELS, ASSISTANT_MODEL_NOTES } from '../data/assistantInfo'
 import linksReport from '../data/sourceLinksReport.json'
 import { dmy } from '../utils/dateFormat'
+import { failureText } from '../utils/failureText'
 
 const REASON_LABELS = { daily_limit: 'وصل للحد اليومي', no_key: 'مفتاح Gemini غير مضبوط', deadline: 'تجاوز المهلة', api_error: 'خطأ من Gemini', cache: 'من الكاش' }
 
@@ -138,7 +139,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
     if (r.ok && Array.isArray(r.conversations)) { rows = r.conversations; nextBefore = r.nextBefore || ''; setDirect(false) }
     else {
       try { ({ rows, nextBefore } = await loadDirect({ more, uid, search })); setDirect(true) }
-      catch (e) { if(revision!==convReadRevision.current)return;setConvErr(r.error || e?.message || 'تعذر التحميل'); return }
+      catch (e) { if(revision!==convReadRevision.current)return;setConvErr(r.error || failureText(e, 'ar', 'تعذر التحميل')); return }
     }
     if(revision!==convReadRevision.current)return
     setForUid(uid);setOpened(null);setConvs(prev => mergeConversationPages(more ? prev : [], rows))

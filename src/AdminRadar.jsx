@@ -20,6 +20,7 @@ import { auth, db } from './firebase'
 import { BUILTIN } from './data/services'
 import { buildRadarChangeRecord, RADAR_CATEGORIES, RADAR_REVIEW_STATUSES } from './data/radarSchema'
 import { audit } from './audit'
+import { failureText } from './utils/failureText'
 
 // A scan stages at most this many results, so every message after it has to say what was left out.
 const RADAR_STAGE_CAP = 8
@@ -197,7 +198,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
         : 'المصدر ما رجّعش عناصر مهيكلة، فمفيش حاجة اتضافت للطابور.')
       if (staged.added) loadAll()
     } catch (err) {
-      setMsg('تعذر الاستخراج من الرابط: ' + (err?.message || ''))
+      setMsg('تعذر الاستخراج من الرابط: ' + (failureText(err, 'ar', '')))
     } finally {
       setExtractBusy(false)
     }
@@ -248,8 +249,8 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
       return true
     } catch (error) {
       if(silent)return false
-      setQueueReviewError(error.message||'تعذر النشر. النتيجة ما اتغيرتش.');
-      setMsg('تعذر النشر: ' + error.message)
+      setQueueReviewError(failureText(error, 'ar', 'تعذر النشر. النتيجة ما اتغيرتش.'));
+      setMsg('تعذر النشر: ' + failureText(error, 'ar'))
       return false
     }
   }
@@ -278,7 +279,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
       }
       setConfirmRemove(null);setRemoveError('');setMsg('تم حذف العنصر من طابور المراجعة. سجل التدقيق محفوظ.')
       await loadPage('radarQueue')
-    }catch(e){setRemoveError(e.message||'تعذر إزالة النتيجة.')}
+    }catch(e){setRemoveError(failureText(e, 'ar', 'تعذر إزالة النتيجة.'))}
   }
 
   const stageChange = e => {
@@ -314,7 +315,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
         radarServiceAfter(effectiveService,expectedChange,id,auth.currentUser?.email||'')
       }
       setDecisionReview({id,status,expectedChange,expectedService,effectiveService})
-    }catch(e){setMsg(e.message||'تعذر تحميل الخدمة للمراجعة.')}
+    }catch(e){setMsg(failureText(e, 'ar', 'تعذر تحميل الخدمة للمراجعة.'))}
   }
   const decide=async()=>{
     const approved=decisionReview;if(!approved)return
@@ -322,7 +323,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
       await runTransaction(db,transaction=>commitRadarDecision({transaction,changeRef:doc(db,'radarChanges',approved.id),serviceRef:approved.status==='approved'?doc(db,'services',approved.expectedChange.serviceId):null,versionRef:doc(collection(db,'serviceVersions')),auditRef:doc(collection(db,'auditLog')),...approved,actor:auth.currentUser?.email||'',timestamp:serverTimestamp(),at:new Date().toISOString()}))
       invalidateRefCache('services');setDecisionReview(null);setMsg('اتحفظ القرار. اعتماد التحديث هنا ينشر ملاحظة مصدرية، مش استبدال الرسوم والأوراق أو توثيق الخدمة كلها.')
       await Promise.all(Object.keys(RADAR_LISTS).map(name=>loadPage(name)))
-    }catch(e){setDecisionError(e.message||'تعذر حفظ القرار.')}
+    }catch(e){setDecisionError(failureText(e, 'ar', 'تعذر حفظ القرار.'))}
   }
 
   const openRollback=async snapshot=>{
@@ -333,14 +334,14 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
       const [service,change]=await Promise.all([getDocFromServer(doc(db,'services',snapshot.serviceId)),getDocFromServer(doc(db,'radarChanges',snapshot.radarChangeId))])
       if(!service.exists()||!change.exists())throw Error('الخدمة أو قرار التحديث مش متاح.')
       setRollbackReview({id,expectedVersion,expectedService:service.data(),expectedChange:change.data()})
-    }catch(e){setMsg(e.message||'تعذر تحميل مراجعة الاسترجاع.')}
+    }catch(e){setMsg(failureText(e, 'ar', 'تعذر تحميل مراجعة الاسترجاع.'))}
   }
   const rollbackSnapshot=async()=>{
     const captured=rollbackReview;if(!captured)return
     try{
       await runTransaction(db,transaction=>commitRadarRollback({transaction,serviceRef:doc(db,'services',captured.expectedVersion.serviceId),changeRef:doc(db,'radarChanges',captured.expectedVersion.radarChangeId),versionRef:doc(db,'serviceVersions',captured.id),auditRef:doc(collection(db,'auditLog')),...captured,actor:auth.currentUser?.email||'',timestamp:serverTimestamp()}))
       invalidateRefCache('services');setRollbackReview(null);setMsg('اترجعت النسخة السابقة مع سجل تدقيق.');await loadAll()
-    }catch(e){setRollbackError(e.message||'تعذر الاسترجاع.')}
+    }catch(e){setRollbackError(failureText(e, 'ar', 'تعذر الاسترجاع.'))}
   }
 
   const visibleQueue = queue.filter(q => q.mode === section && !['published','rejected'].includes(q.status))
@@ -445,7 +446,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
                 <p className="text-xs text-slate-500">{item.ageGroup ? `الفئة: ${item.ageGroup} · ` : ''}{item.sourceName} · {item.isVerifiedSource ? '✓ مصدر رسمي موثق' : 'يحتاج تحقق المشرف'}</p>
               </div>
               <div className="flex min-w-0 max-w-full flex-wrap gap-1.5">
-                <button disabled={reviewBusy||pageState.radarQueue?.state!=='ready'||(item.mode==='family'&&!canPublishFamily)||(item.mode==='tips'&&!canPublishTips)} onClick={() => {if(item.knowledgeCandidate)review(()=>approveQueueItem(item));else{setQueueReview(item);try{radarQueuePayload(item,{reviewer:'',timestamp:null});setQueueReviewError('')}catch(e){setQueueReviewError(e.message)}}}} className="min-h-11 sm:min-h-9 rounded-lg bg-brand px-3 py-1.5 font-bold text-white">اعتماد وإضافة للتطبيق</button>
+                <button disabled={reviewBusy||pageState.radarQueue?.state!=='ready'||(item.mode==='family'&&!canPublishFamily)||(item.mode==='tips'&&!canPublishTips)} onClick={() => {if(item.knowledgeCandidate)review(()=>approveQueueItem(item));else{setQueueReview(item);try{radarQueuePayload(item,{reviewer:'',timestamp:null});setQueueReviewError('')}catch(e){setQueueReviewError(failureText(e, 'ar'))}}}} className="min-h-11 sm:min-h-9 rounded-lg bg-brand px-3 py-1.5 font-bold text-white">اعتماد وإضافة للتطبيق</button>
                 {item.mode==='family'&&!canPublishFamily&&<p className="w-full text-xs text-slate-500">النشر لده محتاج صلاحية «المدارس والمواصلات» أو «إعدادات التطبيق».</p>}
                 {item.mode==='tips'&&!canPublishTips&&<p className="w-full text-xs text-slate-500">النشر لصندوق الرسائل محتاج صلاحية «الرسائل والإشعارات».</p>}
                 {section === 'gov' && <button onClick={() => setForm(f => ({ ...f, newInfo: item.title || f.newInfo, officialSourceUrl: item.sourceUrl || f.officialSourceUrl, sourceAuthority: item.sourceName || f.sourceAuthority }))} className="min-h-11 sm:min-h-9 rounded-lg bg-slate-100 px-2.5 py-1.5 font-bold text-nile dark:bg-night dark:text-slate-200">مقارنة قبل/بعد</button>}

@@ -42,6 +42,7 @@ import { normalizeAppContent } from '../utils/appContent'
 import { uiTextMap } from '../utils/uiText'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { arDate } from '../utils/dateFormat.js'
+import { failureText } from '../utils/failureText'
 
 const input = 'min-w-0 w-full rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night'
 const action = 'rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white disabled:opacity-50'
@@ -445,7 +446,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       const result = await response.json()
       if (!response.ok) throw new Error(result.error)
       cancelSuggestImage();setShowSuggest(false);setSuggestTarget(null);setSuggestDirty(false); setSuggestImg(''); setStatus(tr('الاقتراح وصل لرادار للمراجعة.', 'Suggestion sent to Radar for review.'))
-    } catch (error) { setStatus(error.message || tr(tx('products-suggestion-failed'), 'Could not send the suggestion.')) }
+    } catch (error) { setStatus(failureText(error, 'ar') || tr(tx('products-suggestion-failed'), 'Could not send the suggestion.')) }
     finally { suggestLock.current=false;setBusy(false) }
   }
 

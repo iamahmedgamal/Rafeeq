@@ -13,6 +13,7 @@ import { withDeadline } from './queueState'
 import LastRead, { useReadState } from './LastReadLine'
 import {sectionText,auditField} from './exportAuditText'
 import DateInput from '../components/ui/DateInput.jsx'
+import { failureText } from '../utils/failureText'
 
 const SECTIONS = [['all','كل الأقسام'],['accounts','الحسابات والملفات الشخصية'],['payments','الاشتراكات والمدفوعات'],['support','تذاكر الدعم ورسائلها'],['community','المجتمع والبلاغات'],['rewards','الإحالات والنقاط'],['activity','النشاط والمواصلات'],['notifications','الإشعارات والأتمتة']]
 const exclusions = [
@@ -156,7 +157,7 @@ export default function AdminCustomerExport() {
         }catch(reason){
           check()
           if(!writer)throw reason
-          interrupted=reason?.message||'دفعة التصدير ما اتحمّلتش.'
+          interrupted=failureText(reason, 'ar', 'دفعة التصدير ما اتحمّلتش.')
           break
         }
         progress.metadata ||= { id: result.id, readTime: result.readTime, scope: result.scope, exclusions: result.exclusions }
@@ -185,7 +186,7 @@ export default function AdminCustomerExport() {
       try { await output?.abort() } catch { /* ignore an already closed destination */ }
       if(!session.current.valid(stamp,auth.currentUser?.uid))return
       if (reason?.name === 'AbortError') setStatus('تم إلغاء اختيار الملف.')
-      else { setStatus('');setError(reason?.message || 'التصدير ما اكتملش.') }
+      else { setStatus('');setError(failureText(reason, 'ar', 'التصدير ما اكتملش.')) }
     } finally {
       lock.current = false
       setBusy(false)

@@ -20,6 +20,7 @@ import {ATTEMPTS_KEY,checkKey,createVaultMeta,escapeHtml,legacyPinHash,lockoutRe
 import {fitForCloud,FIT_NOTICE,FLUSH_DENIED_NOTICE,cloudRefusalNotice} from '../utils/vaultDocFit'
 import DateInput from './ui/DateInput.jsx'
 import { arDate } from '../utils/dateFormat'
+import { failureText } from '../utils/failureText'
 
 const CATS=[
   'بطاقة الرقم القومي (وجه وظهر)',
@@ -288,7 +289,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       setDocs(restoredDocs)
       setRestoreFile(null);setRestorePin('');setAdding(false);setEditDoc(null)
       setErr(en?'Backup restored on this device.':'تم استيراد كل مستندات النسخة على الجهاز.')
-    }catch(error){setErr(error.message||'تعذر استيراد النسخة. احتفظ بالملف وأعد فتح الخزنة قبل المحاولة من جديد.');if(localStorage.getItem(VK.journal))setRestoreReady(false)}
+    }catch(error){setErr(failureText(error, 'ar', 'تعذر استيراد النسخة. احتفظ بالملف وأعد فتح الخزنة قبل المحاولة من جديد.'));if(localStorage.getItem(VK.journal))setRestoreReady(false)}
     finally{restoreLock.current=false;setRestoreBusy(false)}
   }
 
@@ -386,7 +387,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     }
     assertVaultIdentity();if(epoch!==sessionEpoch.current)return;setDocs(out)
   }
-  useEffect(()=>{if(restoreReady&&unlocked)loadDocs(key).catch(error=>setErr(error.message||'تعذر قراءة الخزنة.'))},[unlocked,key,restoreReady])
+  useEffect(()=>{if(restoreReady&&unlocked)loadDocs(key).catch(error=>setErr(failureText(error, 'ar', 'تعذر قراءة الخزنة.')))},[unlocked,key,restoreReady])
   // A document with an expiry and no reminder is the same silent gap as a refused permission: the person is
   // never told the alert will not come. This state carries that answer to the card.
   const [remBlocked,setRemBlocked]=useState(false)
@@ -640,7 +641,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       if(fit.ok)void pushVaultDoc({uid:cloudUidFor(scope),row:raw,scope}).then(r=>{if(r?.reason==='conflict')setCloudConflicts(n=>n+1);else if(r&&r.ok===false){const line=cloudRefusalNotice(r.reason);if(line)setCloudNotice(line)}})
       assertVaultIdentity();setDocs(old=>editDoc?old.map(row=>row.id===saved.id?saved:row):[saved,...old])
       setAdding(false);setEditDoc(null);setTitle('');setExpiry('');setImgs([])
-    }catch(error){setErr(error.message||'تعذر الحفظ على الجهاز.')}
+    }catch(error){setErr(failureText(error, 'ar', 'تعذر الحفظ على الجهاز.'))}
     finally{setSaving(false)}
   }
 
@@ -661,10 +662,10 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
 
   const guarded = operation => async () => {
     if(restoreLock.current)return
-    try { await runVaultOperation(operation) } catch(error){setErr(error.message||'تعذر تنفيذ العملية بأمان. أعد فتح الخزنة.')} 
+    try { await runVaultOperation(operation) } catch(error){setErr(failureText(error, 'ar', 'تعذر تنفيذ العملية بأمان. أعد فتح الخزنة.'))} 
   }
   const unlockPin=guarded(unlockPinBody),saveNewPin=guarded(saveNewPinBody),removePin=guarded(removePinBody),registerBio=guarded(registerBioBody),unlockBio=guarded(unlockBioBody),saveDoc=guarded(saveDocBody)
-  const deleteDoc=id=>runVaultOperation(()=>dbDel(id)).then(()=>{setDocs(rows=>rows.filter(row=>row.id!==id));void deleteVaultDoc({uid:cloudUidFor(scope),id,deletedAt:new Date().toISOString(),scope}).then(r=>{if(r&&r.ok===false){const line=cloudRefusalNotice(r.reason);if(line)setCloudNotice(line)}})}).catch(error=>setErr(error.message||'تعذر الحذف.'))
+  const deleteDoc=id=>runVaultOperation(()=>dbDel(id)).then(()=>{setDocs(rows=>rows.filter(row=>row.id!==id));void deleteVaultDoc({uid:cloudUidFor(scope),id,deletedAt:new Date().toISOString(),scope}).then(r=>{if(r&&r.ok===false){const line=cloudRefusalNotice(r.reason);if(line)setCloudNotice(line)}})}).catch(error=>setErr(failureText(error, 'ar', 'تعذر الحذف.')))
 
   // The cloud copy is opt-in, and the switch says what it costs before it is turned on: the PIN is the
   // only key, so losing it loses the cloud copy too. Turning it on uploads what is already in the vault
@@ -783,7 +784,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     try{localStorage.setItem(VK.active,JSON.stringify(next))}catch{}
     setFreeDocs(next)
   }
-  const chooseActive=id=>runVaultOperation(()=>chooseActiveBody(id)).catch(error=>setErr(error.message))
+  const chooseActive=id=>runVaultOperation(()=>chooseActiveBody(id)).catch(error=>setErr(failureText(error, 'ar')))
   const expiring=docs.filter(d=>d.expiry&&((new Date(d.expiry)-new Date())/86400000)<=60)
 
   // One export path for both places the button appears: the visible row below and the folded pair.

@@ -260,6 +260,7 @@ function installFetch(script) {
   globalThis.fetch = async (url, options = {}) => {
     calls.push({ url: String(url), body: options.body ? JSON.parse(options.body) : null, headers: options.headers || {} })
     const next = script.shift() || { ok: true, json: { ok: true } }
+    if (next.throws) throw new TypeError('Failed to fetch')
     return {
       ok: next.ok !== false,
       status: next.status || (next.ok === false ? 400 : 200),
@@ -303,7 +304,8 @@ test('the member form: a phone photo is shrunk and sent, an unreadable one says 
   const calls = installFetch([
     { ok: true, json: { ok: true, requestId: 'REQ-1' } },
     { ok: true, json: { ok: true, requestId: 'REQ-1', duplicate: true } },
-    { ok: false, status: 409, json: { error: 'تغيّر سعر الباقة. حدّث الصفحة.' } }
+    { ok: false, status: 409, json: { error: 'تغيّر سعر الباقة. حدّث الصفحة.' } },
+    { throws: true }
   ])
   const liveTimers = new Set()
   const realSetInterval = globalThis.setInterval
@@ -381,6 +383,16 @@ test('the member form: a phone photo is shrunk and sent, an unreadable one says 
     click(buttonWith('تأكيد إرسال إثبات الدفع'))
     await waitFor(() => /تغيّر سعر الباقة/.test(text()), 'the server refusal shown to the member')
     assert.equal(buttonWith('تأكيد إرسال إثبات الدفع').disabled, false, 'the member can try again')
+
+    // 9. The server cannot be reached at all. The member gets an Arabic line, never the browser's English.
+    chooseFile(fileInput, new w.File([new Uint8Array(200000)], 'receipt.jpg', { type: 'image/jpeg' }))
+    await waitFor(() => /الإيصال مرفق/.test(text()), 'the receipt to be attached a fourth time')
+    setValue(payer, 'payer@instapay')
+    await settle(20)
+    click(buttonWith('تأكيد إرسال إثبات الدفع'))
+    await waitFor(() => /ما قدرناش نوصل بالسيرفر/.test(text()), 'the offline line')
+    assert.doesNotMatch(text(), /Failed to fetch|NetworkError|Load failed/, 'no browser text reaches the member')
+    assert.match(text(), /مفيش حاجة اتسجلت/, 'and it says nothing was saved')
   } finally {
     try { reactRoot.unmount() } catch {}
     for (const id of liveTimers) clearInterval(id)

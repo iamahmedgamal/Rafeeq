@@ -143,3 +143,29 @@ test('two payments, one refunded: the other payment keeps its days', async () =>
   assert.equal(Math.round((Date.parse(sub.expiresAt) - start) / DAY), 30, 'exactly the refunded payment\'s days came off the end')
   assert.equal(store.get('communityProfiles/owner-uid').isPro, true)
 })
+
+test('a refund that was undone cannot be replayed, and its reference stays spent', async () => {
+  const start = Date.now()
+  const expiresAt = new Date(start + 300 * DAY).toISOString()
+  const { createHash } = await import('node:crypto')
+  const referenceKey = createHash('sha256').update(JSON.stringify(['InstaPay (EGP)', 'REF1001'])).digest('hex')
+  const { store, fetcher } = firestore({
+    'paymentRequests/PAY-R': {
+      uid: 'ownerUid', days: 365, status: 'activated', delivered: true, method: 'InstaPay (EGP)', currency: 'EGP',
+      amount: 299.99, txRef: 'REF-1001', refundPrevExpiresAt: expiresAt, refundExpiresAt: new Date(start - DAY).toISOString(),
+      refundRevokedDays: 300, refundUndoneAt: new Date(start).toISOString()
+    },
+    'subscriptions/ownerUid': { uid: 'ownerUid', tier: 'pro', status: 'active', startsAt: new Date(start - DAY).toISOString(), expiresAt },
+    'communityProfiles/ownerUid': { isPro: true, proAppearanceUntil: expiresAt },
+    ['confirmedPaymentReferences/' + referenceKey]: { requestId: 'PAY-R', matchedAt: new Date(start).toISOString() }
+  })
+  const replay = await call(fetcher, { action: 'admin_review_payment', requestId: 'PAY-R', decision: 'activate', confirmedTransfer: true, verifiedReference: 'REF-1001' })
+  assert.equal(replay.code, 200, JSON.stringify(replay))
+  assert.equal(Date.parse(store.get('subscriptions/ownerUid').expiresAt), Date.parse(expiresAt), 'the term did not move')
+  store.set('paymentRequests/PAY-R2', { uid: 'ownerUid', days: 30, status: 'pending', delivered: false, method: 'InstaPay (EGP)', currency: 'EGP', amount: 34.99, txRef: 'REF-1001' })
+  const reused = await call(fetcher, { action: 'admin_review_payment', requestId: 'PAY-R2', decision: 'activate', confirmedTransfer: true, verifiedReference: 'REF-1001' })
+  assert.equal(reused.code, 409, JSON.stringify(reused))
+  assert.match(String(reused.error || ''), /اتعمد قبل كده/)
+  assert.equal(store.get('paymentRequests/PAY-R2').status, 'pending', 'the second request is untouched')
+  assert.equal(Date.parse(store.get('subscriptions/ownerUid').expiresAt), Date.parse(expiresAt), 'and no days were added')
+})

@@ -14,6 +14,7 @@ import { auth, db } from './firebase'
 import { AVATAR_FRAMES, AVATARS, BADGE_DEFS, canGrantBadgeManually, getTierForPoints, PRO_NAME_COLORS, SPECIAL_EMOTES, STAFF_TAG_SUGGESTIONS } from './utils/communityProfile'
 import { DEFAULT_BLOCKED_WORDS, REVIEW_WORD_ADDITIONS } from './utils/profanityFilter'
 import AvatarSvg from './components/AvatarSvg'
+import { failureText } from './utils/failureText'
 
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const inp = 'min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-navy dark:border-night-line dark:bg-night dark:text-line'
@@ -84,7 +85,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
   const commentSaving=editSaving
   const editLock=useRef(false)
   const planEdit=(target,body,title)=>{const text=String(body||'').trim(),heading=title===undefined?undefined:String(title||'').trim();if(text.length<2||text.length>(target.type==='comment'?1000:1500)||heading?.length>120){setMsg('راجع النص: من 2 إلى'+(target.type==='comment'?'1000':'1500')+' حرف، والعنوان حتى 120 ، من غير قص تلقائي.');return}setEditError('');setEditReview({...target,body:text,...(heading!==undefined?{title:heading}:{}),accountUid:auth.currentUser?.uid})}
-  const commitEdit=async()=>{if(editLock.current||!editReview||editError)return;editLock.current=true;setEditSaving(true);try{const review=editReview;if(auth.currentUser?.uid!==review.accountUid)throw Error('جلسة الإدارة اتغيّرت.');const ok=await callAdmin({action:'admin_edit',targetType:review.type,postId:review.postId,...(review.commentId?{commentId:review.commentId}:{}),body:review.body,...(review.title!==undefined?{title:review.title}:{}),expectedBody:review.expectedBody,...(review.expectedTitle!==undefined?{expectedTitle:review.expectedTitle}:{})});if(!ok)throw Error('الحفظ ما اتأكدش. المسودة محفوظة. اقفل المراجعة وحدّث المحتوى قبل محاولة جديدة.');if(review.type==='comment'){await loadCommentHistory(review.postId);setEditComment(null)}else setEditId(null);setEditReview(null);setMsg('النص وسجل المراجعة اتحفظوا مع بعض. وسم التعديل بيظهر للناس.')}catch(error){setEditError(error.message)}finally{editLock.current=false;setEditSaving(false)}}
+  const commitEdit=async()=>{if(editLock.current||!editReview||editError)return;editLock.current=true;setEditSaving(true);try{const review=editReview;if(auth.currentUser?.uid!==review.accountUid)throw Error('جلسة الإدارة اتغيّرت.');const ok=await callAdmin({action:'admin_edit',targetType:review.type,postId:review.postId,...(review.commentId?{commentId:review.commentId}:{}),body:review.body,...(review.title!==undefined?{title:review.title}:{}),expectedBody:review.expectedBody,...(review.expectedTitle!==undefined?{expectedTitle:review.expectedTitle}:{})});if(!ok)throw Error('الحفظ ما اتأكدش. المسودة محفوظة. اقفل المراجعة وحدّث المحتوى قبل محاولة جديدة.');if(review.type==='comment'){await loadCommentHistory(review.postId);setEditComment(null)}else setEditId(null);setEditReview(null);setMsg('النص وسجل المراجعة اتحفظوا مع بعض. وسم التعديل بيظهر للناس.')}catch(error){setEditError(failureText(error, 'ar'))}finally{editLock.current=false;setEditSaving(false)}}
   const [editExpected,setEditExpected]=useState(null)
   const [editId, setEditId] = useState(null)
   const [editTitle, setEditTitle] = useState('')
@@ -107,9 +108,9 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
   const [grantReview,setGrantReview]=useState(null),[grantSaving,setGrantSaving]=useState(false),[grantError,setGrantError]=useState('')
   const grantLock=useRef(false)
   const planGrant=async uid=>{if(grantLock.current)return;grantLock.current=true;setGrantSaving(true);setGrantError('');try{const accountUid=auth.currentUser?.uid,[p,s]=await Promise.all([getDoc(doc(db,'communityProfiles',uid)),getDoc(doc(db,'subscriptions',uid))]);if(!p.exists()||accountUid!==auth.currentUser?.uid)throw Error();setGrantReview({uid,name:p.data().displayName||'',accountUid,subscription:s.exists()?s.data():null})}catch{setMsg('العضو والاشتراك ما اتأكدوش من الخادم. مفيش منحة اتبعتت.')}finally{grantLock.current=false;setGrantSaving(false)}}
-  const commitReportAward=async()=>{if(!reportAwardReview||reportAwardSaving)return;setReportAwardSaving(true);setReportAwardError('');try{const report=reportAwardReview.report;const ok=await callAdmin({action:'points_report_award',reference:report.id});if(!ok)throw Error('الاعتماد ما اتأكدش. اقفل النافذة وحدّث البلاغات قبل محاولة جديدة.');setReportAwardReview(null);setMsg('البلاغ اتعتمد كبلاغ صحيح، والنقاط وسجل المراجعة اتحفظوا مع بعض.')}catch(error){setReportAwardError(error.message)}finally{setReportAwardSaving(false)}}
-  const commitAward=async()=>{if(!awardReview||awardSaving)return;setAwardSaving(true);setAwardError('');try{const post=awardReview.post;const ok=await callAdmin({action:'points_post_award',reference:post.id});if(!ok)throw Error('الاعتماد ما اتأكدش. اقفل النافذة وحدّث المحتوى قبل محاولة جديدة.');setAwardReview(null);setMsg('المساهمة اتعتمدت، والنقاط وسجل المراجعة اتحفظوا مع بعض.')}catch(error){setAwardError(error.message)}finally{setAwardSaving(false)}}
-  const commitGrant=async()=>{if(grantLock.current||!grantReview||grantError)return;grantLock.current=true;setGrantSaving(true);try{const review=grantReview;if(auth.currentUser?.uid!==review.accountUid)throw Error('جلسة الإدارة اتغيّرت.');if(!await callAdmin({action:'admin_grant_pro',targetUid:review.uid,days:30,expectedSubscription:review.subscription}))throw Error('المنحة ما اتأكدتش. اقفل المراجعة وأعد القراءة.');setGrantReview(null);setMsg('منحة 30 يوم وسجل المراجعة اتحفظوا مع بعض.')}catch(error){setGrantError(error.message)}finally{grantLock.current=false;setGrantSaving(false)}}
+  const commitReportAward=async()=>{if(!reportAwardReview||reportAwardSaving)return;setReportAwardSaving(true);setReportAwardError('');try{const report=reportAwardReview.report;const ok=await callAdmin({action:'points_report_award',reference:report.id});if(!ok)throw Error('الاعتماد ما اتأكدش. اقفل النافذة وحدّث البلاغات قبل محاولة جديدة.');setReportAwardReview(null);setMsg('البلاغ اتعتمد كبلاغ صحيح، والنقاط وسجل المراجعة اتحفظوا مع بعض.')}catch(error){setReportAwardError(failureText(error, 'ar'))}finally{setReportAwardSaving(false)}}
+  const commitAward=async()=>{if(!awardReview||awardSaving)return;setAwardSaving(true);setAwardError('');try{const post=awardReview.post;const ok=await callAdmin({action:'points_post_award',reference:post.id});if(!ok)throw Error('الاعتماد ما اتأكدش. اقفل النافذة وحدّث المحتوى قبل محاولة جديدة.');setAwardReview(null);setMsg('المساهمة اتعتمدت، والنقاط وسجل المراجعة اتحفظوا مع بعض.')}catch(error){setAwardError(failureText(error, 'ar'))}finally{setAwardSaving(false)}}
+  const commitGrant=async()=>{if(grantLock.current||!grantReview||grantError)return;grantLock.current=true;setGrantSaving(true);try{const review=grantReview;if(auth.currentUser?.uid!==review.accountUid)throw Error('جلسة الإدارة اتغيّرت.');if(!await callAdmin({action:'admin_grant_pro',targetUid:review.uid,days:30,expectedSubscription:review.subscription}))throw Error('المنحة ما اتأكدتش. اقفل المراجعة وأعد القراءة.');setGrantReview(null);setMsg('منحة 30 يوم وسجل المراجعة اتحفظوا مع بعض.')}catch(error){setGrantError(failureText(error, 'ar'))}finally{grantLock.current=false;setGrantSaving(false)}}
   const [dmTarget, setDmTarget] = useState(null) // { uid, email, name, body }
   const [msg, setMsg] = useState('')
   listsDirtyRef.current=!!listsLoadedText&&(blockedText!==listsLoadedText.blocked||whitelistText!==listsLoadedText.white||reservedText!==listsLoadedText.reserved)
@@ -247,7 +248,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
       await loadCounts();await openSub(sub,true)
       return true
     } catch (e) {
-      setMsg(e.message)
+      setMsg(failureText(e, 'ar'))
       return false
     }
   }
@@ -263,7 +264,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
       const j=await r.json().catch(()=>({}))
       if(!r.ok||!j.ok)throw Error(j.error||'مراجعة الحذف ما رجعتش من الخادم.')
       setPurgeReview({kind,id,plan:j.plan||null,accountUid:auth.currentUser?.uid})
-    }catch(error){setPurgeError(error.message);setMsg('مراجعة الحذف ما اكتملتش من الخادم. مفيش إجراء اتبعت.')}
+    }catch(error){setPurgeError(failureText(error, 'ar'));setMsg('مراجعة الحذف ما اكتملتش من الخادم. مفيش إجراء اتبعت.')}
     finally{purgeLock.current=false;setPurgeSaving(false)}
   }
   const commitPurge=async()=>{
@@ -271,7 +272,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
     if(purgeReview.plan?.blockers?.length)return
     purgeLock.current=true;setPurgeSaving(true)
     try{const plan=purgeReview;if(!plan.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.');const ok=await callAdmin({action:'admin_purge_community_row',kind:plan.kind,id:plan.id,reason:purgeReason.trim()});if(!ok)throw Error('الحذف ما اتأكدش. حدّث وراجع قبل محاولة جديدة.');setPurgeReview(null);setMsg('السجل اتحذف نهائي وسجل التدقيق اتحفظ معه.')}
-    catch(error){setPurgeError(error.message)}finally{purgeLock.current=false;setPurgeSaving(false)}
+    catch(error){setPurgeError(failureText(error, 'ar'))}finally{purgeLock.current=false;setPurgeSaving(false)}
   }
   // The counter correction repairs a counter that no longer matches the rows. It reads the stored counters and the
   // rows behind them from the server, and the confirm stays locked until a preview of the exact numbers it would
@@ -293,7 +294,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
       if(!r.ok)throw Error(r.error||'تعذّرت قراءة العدّادات من الخادم.')
       const cur=r.current||{}
       setCounterFix({uid,current:cur,recount:r.recount||null,posts:String(cur.postsCount??0),comments:String(cur.commentsCount??0),reason:'',preview:null,previewKey:'',loading:false})
-    }catch(error){setCounterFix(x=>x?{...x,loading:false}:null);setCounterError(error.message)}
+    }catch(error){setCounterFix(x=>x?{...x,loading:false}:null);setCounterError(failureText(error, 'ar'))}
     finally{counterLock.current=false}
   }
   const previewCounterFix=async()=>{
@@ -305,7 +306,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
       if(!r.ok)throw Error(r.error||'المعاينة ما رجعتش من الخادم.')
       if(!r.patch)throw Error(r.patchError||'مفيش تغيير في العدّادات. عدّل رقم الأول.')
       setCounterFix({...fix,preview:r.patch,previewKey:key})
-    }catch(error){setCounterError(error.message)}
+    }catch(error){setCounterError(failureText(error, 'ar'))}
     finally{counterLock.current=false;setCounterSaving(false)}
   }
   const commitCounterFix=async()=>{
@@ -317,43 +318,43 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
       if(!r.ok)throw Error(counterRefusal(r))
       setCounterFix(null);setMsg('العدّادات اتصححت والشارات اتحسبت من جديد، وسجل التدقيق اتحفظ مع السبب.')
       await openMemberEditor(fix.uid).catch(()=>{})
-    }catch(error){setCounterError(error.message)}
+    }catch(error){setCounterError(failureText(error, 'ar'))}
     finally{counterLock.current=false;setCounterSaving(false)}
   }
   const saveControlReview=async()=>{
     if(controlLock.current||!controlReview||controlError)return
     controlLock.current=true;setControlSaving(true)
     try{const plan=controlReview;if(!plan.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.');const ok=await callAdmin({action:'admin_pin_lock',postId:plan.post.id,[plan.key]:plan.value,expectedPostControl:Object.fromEntries(['pinned','locked','status','title'].map(key=>[key,plan.post[key]??null]))});if(!ok)throw Error('تعذر تأكيد الإعداد. حدّث وراجع قبل محاولة جديدة.');setControlReview(null);setMsg('إعداد المنشور وسجل المراجعة اتحفظوا مع بعض.')}
-    catch(error){setControlError(error.message)}finally{controlLock.current=false;setControlSaving(false)}
+    catch(error){setControlError(failureText(error, 'ar'))}finally{controlLock.current=false;setControlSaving(false)}
   }
   const saveMemberReview=async()=>{
     if(memberLock.current||!memberReview||memberError)return
     memberLock.current=true;setMemberSaving(true)
     try{const plan=memberReview;if(!plan.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.');const ok=await callAdmin({action:'admin_ban',targetUid:plan.uid,mode:plan.mode,reason:plan.reason,expectedModeration:{banned:plan.profile.banned??null,mutedUntil:plan.profile.mutedUntil??null}});if(!ok)throw Error('تعذر تأكيد إجراء العضو. حدّث وراجع قبل محاولة جديدة.');setMemberReview(null);setMsg('حالة العضو وسجل المراجعة اتحفظوا مع بعض. السبب وتفاصيل المشرف للإدارة فقط.')}
-    catch(error){setMemberError(error.message)}finally{memberLock.current=false;setMemberSaving(false)}
+    catch(error){setMemberError(failureText(error, 'ar'))}finally{memberLock.current=false;setMemberSaving(false)}
   }
   const saveContentReview=async()=>{
     if(contentSaveLock.current||!contentReview||contentSaveError)return
     contentSaveLock.current=true;setContentSaving(true)
     try{const plan=contentReview;if(!plan.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.');const ok=await callAdmin({action:'admin_moderate',targetType:'post',postId:plan.post.id,status:plan.status,expectedContent:{status:plan.post.status??null,title:plan.post.title??null,body:plan.post.body??null,uid:plan.post.uid??null}});if(!ok)throw Error('تعذر تأكيد القرار. حدّث المنشور وراجع قبل محاولة جديدة.');setContentReview(null);setMsg('قرار المنشور وسجل المراجعة اتحفظوا مع بعض.')}
-    catch(error){setContentSaveError(error.message)}finally{contentSaveLock.current=false;setContentSaving(false)}
+    catch(error){setContentSaveError(failureText(error, 'ar'))}finally{contentSaveLock.current=false;setContentSaving(false)}
   }
   const saveReportReview=async()=>{
     if(reportSaveLock.current||!reportReview||reportSaveError)return
     reportSaveLock.current=true;setReportSaving(true)
     try{const plan=reportReview;if(!plan.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.');const ok=await callAdmin({action:'admin_moderate',targetType:plan.report.targetType,postId:plan.report.postId,commentId:plan.report.commentId,status:plan.status,reportId:plan.report.id,expectedReport:plan.report});if(!ok)throw Error('تعذر تأكيد القرار. حدّث السجل وراجع قبل محاولة جديدة.');setReportReview(null);setMsg('قرار المحتوى وإغلاق البلاغ وسجل المراجعة اتحفظوا مع بعض.')}
-    catch(error){setReportSaveError(error.message)}finally{reportSaveLock.current=false;setReportSaving(false)}
+    catch(error){setReportSaveError(failureText(error, 'ar'))}finally{reportSaveLock.current=false;setReportSaving(false)}
   }
   const saveCommentEdit=()=>{if(!editComment)return;planEdit({type:'comment',postId:editComment.postId,commentId:editComment.id,expectedBody:editComment.expectedBody},editComment.body)}
   const planFilterReview=(review,decision)=>{setFilterDecisionError('');setFilterDecision({review:{...review},decision,accountUid:auth.currentUser?.uid})}
-  const saveFilterReview=async()=>{if(reviewSaveLock.current||!filterDecision||filterDecisionError)return;reviewSaveLock.current=true;setReviewSaving(true);try{const plan=filterDecision;if(!plan.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.');if(!await callAdmin({action:'admin_review_filtered',reviewId:plan.review.id,decision:plan.decision,expectedReview:filterReviewSnapshot(plan.review)}))throw Error('القرار ما اتأكدش. اقفل المراجعة وحدّث السجل قبل محاولة جديدة.');setFilterDecision(null);setMsg(plan.decision==='approve'?'الموافقة اتحفظت والمحتوى اتحدّث. مفيش نقاط أو عقوبات تلقائية.':'طلب المراجعة اتقفل من غير نشر النص المقترح. النص محفوظ ومفيش حظر تلقائي.')}catch(error){setFilterDecisionError(error.message)}finally{reviewSaveLock.current=false;setReviewSaving(false)}}
+  const saveFilterReview=async()=>{if(reviewSaveLock.current||!filterDecision||filterDecisionError)return;reviewSaveLock.current=true;setReviewSaving(true);try{const plan=filterDecision;if(!plan.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.');if(!await callAdmin({action:'admin_review_filtered',reviewId:plan.review.id,decision:plan.decision,expectedReview:filterReviewSnapshot(plan.review)}))throw Error('القرار ما اتأكدش. اقفل المراجعة وحدّث السجل قبل محاولة جديدة.');setFilterDecision(null);setMsg(plan.decision==='approve'?'الموافقة اتحفظت والمحتوى اتحدّث. مفيش نقاط أو عقوبات تلقائية.':'طلب المراجعة اتقفل من غير نشر النص المقترح. النص محفوظ ومفيش حظر تلقائي.')}catch(error){setFilterDecisionError(failureText(error, 'ar'))}finally{reviewSaveLock.current=false;setReviewSaving(false)}}
   const splitList=text=>text.split(/[,\n،]+/).map(x=>x.trim()).filter(Boolean)
-  const planModerationWords=()=>{if(!listsBaseline||listsSaving)return;try{const draft=moderationSettingsDraft({blockedWords:splitList(blockedText),whitelistWords:splitList(whitelistText),reservedUsernames:splitList(reservedText)});setListsError('');setListsReview({draft,baseline:listsBaseline,accountUid:auth.currentUser?.uid})}catch(error){setMsg(error.message)}}
+  const planModerationWords=()=>{if(!listsBaseline||listsSaving)return;try{const draft=moderationSettingsDraft({blockedWords:splitList(blockedText),whitelistWords:splitList(whitelistText),reservedUsernames:splitList(reservedText)});setListsError('');setListsReview({draft,baseline:listsBaseline,accountUid:auth.currentUser?.uid})}catch(error){setMsg(failureText(error, 'ar'))}}
   const saveModerationWords=async()=>{
     if(listsLock.current||!listsReview||listsError)return
     listsLock.current=true;setListsSaving(true)
     try{const plan=listsReview;if(!plan.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.');const ok=await callAdmin({action:'admin_update_moderation',...plan.draft,expectedSettings:plan.baseline});if(!ok)throw Error('تعذر تأكيد حفظ القوائم. المسودة محفوظة، حدّث وراجع قبل محاولة جديدة.');setListsBaseline(moderationSettingsSnapshot(plan.draft));setListsLoadedText({blocked:plan.draft.blockedWords.join(', '),white:plan.draft.whitelistWords.join(', '),reserved:plan.draft.reservedUsernames.join(', ')});setBlockedText(plan.draft.blockedWords.join(', '));setWhitelistText(plan.draft.whitelistWords.join(', '));setReservedText(plan.draft.reservedUsernames.join(', '));setListsReview(null);setMsg('القوائم وسجل المراجعة اتحفظوا مع بعض.')}
-    catch(error){setListsError(error.message)}finally{listsLock.current=false;setListsSaving(false)}
+    catch(error){setListsError(failureText(error, 'ar'))}finally{listsLock.current=false;setListsSaving(false)}
   }
 
   const saveUserEdit = () => {
@@ -369,7 +370,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
     if(profileLock.current||!profileReview||profileError)return
     profileLock.current=true;setProfileSaving(true)
     try{const review=profileReview;if(!review.accountUid||auth.currentUser?.uid!==review.accountUid)throw Error('جلسة الإدارة اتغيّرت.');const ok=await callAdmin({action:'admin_update_user',targetUid:review.uid,...review.patch.after,expectedProfile:review.patch.expected,pointsReason:'تعديل إداري من مراجعة ملف عضو المجتمع'});if(!ok)throw Error('الحفظ ما اتأكدش. المسودة محفوظة. اقفل المراجعة وأعد قراءة الملف قبل محاولة جديدة.');setProfileReview(null);setEditUser(null);setMsg('اتحفظت الحقول المعدلة وسجل المراجعة مع بعض.')}
-    catch(error){setProfileError(error.message)}finally{profileLock.current=false;setProfileSaving(false)}
+    catch(error){setProfileError(failureText(error, 'ar'))}finally{profileLock.current=false;setProfileSaving(false)}
   }
 
   const sendDirectDm = () => {
@@ -377,7 +378,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
     if(dmTarget.body.trim().length>1000){setMsg('الرسالة حدها 1000 حرف، من غير قص تلقائي.');return}
     setDmError('');setDmReview({...dmTarget,body:dmTarget.body.trim(),accountUid:auth.currentUser?.uid})
   }
-  const commitDirectDm=async()=>{if(dmLock.current||!dmReview||dmError)return;dmLock.current=true;setDmSaving(true);try{const review=dmReview;if(auth.currentUser?.uid!==review.accountUid)throw Error('جلسة الإدارة اتغيّرت.');if(!await callAdmin({action:'admin_dm_user',targetUid:review.uid,targetEmail:review.email,targetName:review.name,body:review.body}))throw Error('الإرسال ما اتأكدش. المسودة محفوظة، راجع التذاكر قبل إعادة المحاولة عشان ما تتكررش.');setDmReview(null);setDmTarget(null);setMsg('الرسالة وتذكرة الرد وسجل المراجعة اتحفظوا مع بعض.')}catch(error){setDmError(error.message)}finally{dmLock.current=false;setDmSaving(false)}}
+  const commitDirectDm=async()=>{if(dmLock.current||!dmReview||dmError)return;dmLock.current=true;setDmSaving(true);try{const review=dmReview;if(auth.currentUser?.uid!==review.accountUid)throw Error('جلسة الإدارة اتغيّرت.');if(!await callAdmin({action:'admin_dm_user',targetUid:review.uid,targetEmail:review.email,targetName:review.name,body:review.body}))throw Error('الإرسال ما اتأكدش. المسودة محفوظة، راجع التذاكر قبل إعادة المحاولة عشان ما تتكررش.');setDmReview(null);setDmTarget(null);setMsg('الرسالة وتذكرة الرد وسجل المراجعة اتحفظوا مع بعض.')}catch(error){setDmError(failureText(error, 'ar'))}finally{dmLock.current=false;setDmSaving(false)}}
 
   const nq = q.trim().toLowerCase()
   const filteredPosts = posts.filter(p =>
