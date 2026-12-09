@@ -6,6 +6,7 @@ import path from 'node:path'
 import { createRequire } from 'node:module'
 import { build } from 'esbuild'
 import { fareDisplay, fareDocumentDate, fareDate } from '../src/utils/fareDisplay.js'
+import { PUBLIC_BUSES } from '../src/data/transit.js'
 const require = createRequire(import.meta.url)
 const root = path.resolve(new URL('..', import.meta.url).pathname)
 
@@ -84,4 +85,22 @@ test('the same document day is not printed twice, once as the stamp and once as 
   assert.match(stampDoc, /الوثيقة آخر تحديث/)
   assert.ok(!/12\/03\/2026/.test(stampDoc), 'the stamp already carries the document day')
   assert.ok(!/اتقرأت/.test(stampDoc), 'the document day is never labelled as a read day')
+})
+
+// The renderer prints a label from the table above and then the day. A day whose kind is not in that table prints
+// bare under the price, which is the one thing this whole file exists to stop. No current path produces one, so
+// this pins the shape rather than a bug: every printed day carries a kind the renderer can name.
+test('a printed day always carries a kind the renderer can name', () => {
+  const parts = fs.readFileSync(new URL('../src/components/BusRowParts.jsx', import.meta.url), 'utf8')
+  const at = parts.indexOf('FARE_DATE_LABEL = {')
+  assert.ok(at > 0, 'the label table is still in the row component')
+  const table = parts.slice(at, parts.indexOf('}', at))
+  const labels = [...table.matchAll(/([A-Za-z_]+)\s*:/g)].map(m => m[1])
+  assert.ok(labels.length >= 3, 'the label table still names document, read and review: ' + labels)
+  const rows = [...PUBLIC_BUSES, readRow, documentRow, reviewedRow, { ...base, sourceDocumentDate: '', readAt: '', fareVerifiedAt: '' }]
+  for (const row of rows) {
+    const fare = fareDisplay(row)
+    if (!fare.date) continue
+    assert.ok(labels.includes(fare.dateKind), `${row.no || row.fare}: a day with no label reads as the document's own date (kind=${JSON.stringify(fare.dateKind)})`)
+  }
 })
