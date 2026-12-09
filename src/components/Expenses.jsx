@@ -197,8 +197,11 @@ export default function Expenses({ focusAdd = false, lang = 'ar' }){
       <label className="block">
         <span className="mb-1 block text-[12px] font-semibold text-slate-600 dark:text-slate-300">{trEn('صرفت كام؟', lang)}</span>
         <div className="rf-field flex items-center gap-2 rounded-2xl border border-line bg-paper px-3 dark:border-night-line dark:bg-night">
-          <input ref={amountRef} value={amount} onChange={e=>{setAmount(e.target.value);setError('')}} inputMode="decimal" autoComplete="off" placeholder="0" dir="ltr" aria-label={trEn('المبلغ بالجنيه', lang)} className="min-w-0 flex-1 bg-transparent py-2.5 text-right text-[20px] font-extrabold text-ink outline-none placeholder:text-slate-400 dark:text-white rf-num"/>
-          <span className="shrink-0 text-[13px] font-bold text-slate-500">{trEn('ج.م', lang)}</span>
+          {/* 9 Dec, Ahmed: an empty box used to show a bold «0» with a bold «ج.م» beside it, so it read as a
+              recorded zero in an app where zero is a real amount. The hint is an example in a light weight, and
+              the currency only appears once there is a number to put in front of it. */}
+          <input ref={amountRef} value={amount} onChange={e=>{setAmount(e.target.value);setError('')}} inputMode="decimal" autoComplete="off" placeholder={trEn('مثال: 150', lang)} dir="ltr" aria-label={trEn('المبلغ بالجنيه', lang)} className="min-w-0 flex-1 bg-transparent py-2.5 text-right text-[20px] font-extrabold text-ink outline-none placeholder:font-normal placeholder:text-slate-300 dark:text-white dark:placeholder:text-slate-600 rf-num"/>
+          {amount!==''&&<span className="shrink-0 text-[13px] font-medium text-slate-400">{trEn('ج.م', lang)}</span>}
         </div>
       </label>
       <label className="mt-3 block">
