@@ -20,7 +20,7 @@ import { tripPricesFor } from '../utils/intercityTripPrice'
 import intercityTripPrices from '../data/intercityTripPrices.json'
 import { gizaBusRows } from '../utils/gizaLines'
 import { groupBusRuns } from '../utils/provenance.js'
-import { BusFare, BusFareDetails, BusRouteDetail, BusDocument, BusProvenanceGroup, BusProvenanceNote, BusBadge, BusOperator, BusPrintedRoute, BusSourceStatus, CompactBusRow } from './BusRowParts'
+import { BusFare, BusRouteDetail, BusDocument, BusProvenanceGroup, BusProvenanceNote, BusBadge, BusOperator, BusPrintedRoute, BusSourceStatus, CompactBusRow } from './BusRowParts'
 import { METRO_LINE_STYLE as LINE_STYLE } from '../utils/metroPresentation'
 import MetroRouteSummary from './MetroRouteSummary'
 import { normalizeTransitHub, hubMatchesCity, hubMatchesSearch, hubLabelCollisions, hubLabelKey, placeAddsNothing } from '../utils/transitHubs'
@@ -73,26 +73,6 @@ const siteLabel = name => {
   return `موقع ${short || 'الشركة'}`
 }
 
-// The line under the page names the sources of what is actually on screen. The tunnels authority runs the
-// metro, the LRT and the monorail, the railways run the trains, and the intercity fares come from the bus
-// companies' own booking sites. One line crediting the tunnels authority under the bus prices credits the
-// wrong body for every number above it, so the line follows the tab.
-const SOURCE_LINE_BY_TAB={
-  metro:'الهيئة القومية للأنفاق (nat.gov.eg) لعدد المحطات، وصفحة تذاكر المترو على بوابة محافظة القاهرة (cairo.gov.eg) لأسعار التذاكر',
-  brt:'بوابة محافظة القاهرة (cairo.gov.eg) لأسعار التذاكر ومواعيد التشغيل',
-  lrt:'الهيئة القومية للأنفاق',
-  trains:'الهيئة القومية لسكك حديد مصر (obs.enr.gov.eg)',
-  intercity:'مواقع شركات الأتوبيس نفسها (سوبر جيت، جو باص وغيرهم)',
-  buses:'المصادر الرسمية للخطوط',
-  community:'المصادر المكتوبة على كل سجل',
-}
-// A tab whose sources were read on different days says each date beside what it belongs to, instead of
-// stamping the whole tab with one date. The metro is the case: the fares come from the governorate's ticket
-// page (which stamps itself June 2026 and was read on 2026-12-09) and the station count from the tunnels
-// authority, read in November 2026.
-const SOURCE_DATE_BY_TAB={
-  metro:'أسعار التذاكر: صفحة تذاكر المترو على بوابة محافظة القاهرة (آخر تحديث على الصفحة: يونيو 2026)، اتقرأت 9 ديسمبر 2026 · عدد المحطات: الهيئة القومية للأنفاق (آخر تحديث مكتوب عندها: نوفمبر 2026).',
-}
 
 function distKm(lat1,lng1,lat2,lng2){
   const r=d=>(d*Math.PI)/180,dLat=r(lat2-lat1),dLng=r(lng2-lng1)
@@ -143,7 +123,7 @@ const icRegionOf=to=>IC_REGION_BY_CITY[icCity(to)]||IC_REGION_OTHER
 // stop. The word describes the place the operator names, not a verified pickup bay.
 const IC_FROM_KIND={'عدلي منصور (القاهرة)':'محطة','القاهرة (عبد المنعم رياض / التحرير)':'ميدان','القاهرة (رمسيس الجديد)':'موقف'}
 const icFromLabel=from=>IC_FROM_KIND[from]?`${from} · ${IC_FROM_KIND[from]}`:from
-export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=null,onConsumeFocus}){
+export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang='ar',focus=null,onConsumeFocus}){
   const siteContent=usePublishedConfig('siteContent',normalizeSiteContent)
   const appContent=usePublishedConfig('appContent',normalizeAppContent)
   const metroLinesView=mergeMetroLineOverrides(METRO_LINES,appContent?.items)
@@ -620,7 +600,6 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         <div className="flex flex-wrap gap-1.5">
           {BRT_ROUTE.fares.map(f=><span key={f.label} className="rounded-xl bg-paper px-2.5 py-1 text-xs font-bold dark:bg-night">{f.label}: <span className="text-brand">{f.price}</span></span>)}
           {BRT_ROUTE.faresNote&&<span className="text-xs text-slate-500 dark:text-slate-400">{BRT_ROUTE.faresNote}</span>}
-          {BRT_ROUTE.faresSource&&<p data-testid="brt-fare-source" className="w-full text-xs leading-5 text-slate-500 dark:text-slate-400">التعريفة من <a href={BRT_ROUTE.faresSourceUrl} target="_blank" rel="noreferrer" className="underline">صفحة محافظة القاهرة للأتوبيس الترددي</a>{BRT_ROUTE.faresCheckedAt?<>، اتقرأت <bdi dir="auto">{arDate(BRT_ROUTE.faresCheckedAt)}</bdi></>:null}.</p>}
         </div>
         <input value={brtQ} onChange={e=>setBrtQ(e.target.value)} placeholder="ابحث باسم محطة الأتوبيس الترددي (مثال: عدلي منصور، المعادي، المريوطية)..." className="min-h-11 w-full rounded-xl border border-softgray bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
       </div>
@@ -679,7 +658,6 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         {n.fares&&<p className="text-brand font-bold">{n.fares}</p>}
         {n.faresUnannounced&&<p data-testid="lrt-fare-unannounced" className="font-bold text-ink/80 dark:text-white/80">التعريفة مش معلنة على صفحة رسمية.</p>}
         {n.faresPageUrl&&<p data-testid="lrt-fare-page" className="text-xs leading-5 text-slate-500 dark:text-slate-400">آخر صفحة رسمية اتقرأت: <a href={n.faresPageUrl} target="_blank" rel="noreferrer" className="underline">صفحة المونوريل على بوابة محافظة القاهرة</a>، <bdi dir="auto">{arDate(n.faresPageReadAt)}</bdi> — بتنشر المحطات ومش بتنشر التعريفة.</p>}
-        {n.faresSourceUrl&&<p data-testid="lrt-fare-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">التعريفة من <a href={n.faresSourceUrl} target="_blank" rel="noreferrer" className="underline">صفحة محافظة القاهرة</a>{n.faresCheckedAt?<>، اتقرأت <bdi dir="auto">{arDate(n.faresCheckedAt)}</bdi></>:null}.</p>}
         {n.hours&&<p className="text-ink/80 dark:text-white/80">{n.hours}</p>}
         <div className="flex flex-wrap gap-4">{n.stations.map((s,i)=>{const hasXY=hasCatalogCoordinates(s);const Tag=hasXY?'a':'span';return <Tag key={i} {...(hasXY?{href:`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`,target:'_blank',rel:'noreferrer'}:{})} title={s.hub||s.name} className="relative inline-flex items-center gap-1 rounded-xl bg-paper border border-slate-200 px-2.5 py-1.5 font-semibold after:absolute after:inset-x-0 after:-inset-y-[7px] after:content-[''] dark:bg-night dark:border-night-line"><MapPin size={12} className="text-brand"/><span>{s.name}</span>{s.hub&&<span className="rounded bg-amber-100 px-1 text-xs font-bold text-amber-800">تبادلية</span>}</Tag>})}</div>
       </div>)}
@@ -717,7 +695,6 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
             <option value={ALL}>كل المراكز ({centreList.length})</option>
             {centreList.map(c=><option key={c} value={c}>{c}</option>)}
           </select>}
-          {sharedSource&&<p data-testid="hub-group-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">كل المواقف دي من مصدر واحد: {sharedSource.detail} {sharedSource.sourceUrl&&<a href={sharedSource.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">المصدر</a>}</p>}
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {fHubs.map((h,i)=><Fragment key={h.uiKey}>{groupByCentre&&(i===0||fHubs[i-1].centre!==h.centre)&&<div className="sm:col-span-2 mt-2 text-xs font-extrabold text-nile dark:text-white">{(h.centre||'بدون مركز')} · {centreCount[h.centre||'']||1} موقف</div>}<div key={h.uiKey} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1.5 dark:border-night-line dark:bg-night">
               <div className="flex items-center justify-between gap-2">
@@ -770,7 +747,6 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
               <BusRouteDetail row={b}/>
               <BusPrintedRoute row={b}/>
               <BusDocument row={b}/>
-              <BusFareDetails row={b}/>
               {b.note&&<p className="text-xs text-slate-500 dark:text-slate-400">{b.note}</p>}
               {b.contentEdit&&<p data-testid="bus-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · <bdi dir="auto" className="whitespace-nowrap">{arDate(b.contentEdit.sourceDate)}</bdi> · <a href={b.contentEdit.sourceUrl} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المصدر القديم مش تأكيد للمسار الجديد.</p>}
               {b.unconfirmed&&!b.contentEdit&&<p data-testid="bus-unconfirmed" className="text-xs text-amber-800 dark:text-amber-200">بيانات الخط غير مؤكدة رسمياً — اتأكد من التشغيل قبل التحرك.</p>}
@@ -920,7 +896,6 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
                   </details>:null}
                 </div>
               : <strong className="text-brand">السعر الحالي غير موثق — راجع موقع الشركة</strong>})()}
-            {item.fareVerifiedAt&&isValidHttpsUrl(item.sourceUrl)&&<a data-testid="intercity-fare-source" href={item.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-bold text-brand underline dark:text-mint">مصدر السعر <bdi dir="auto">{arDate(item.fareVerifiedAt)}</bdi></a>}
           {(()=>{const tp=tripPricesFor(item,intercityTripPrices);if(!tp)return null
             return <div data-testid="intercity-trip-price" className="w-full rounded-xl border border-line bg-paper p-2 text-xs leading-6 text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300">
               <p className="font-bold text-nile dark:text-mint">سعر الرحلة · يوم <bdi dir="auto">{arDate(tp.travelDate)}</bdi> · اتقرا <bdi dir="auto">{arDate(String(tp.readAt).slice(0,10))}</bdi>{isValidHttpsUrl(tp.source)&&<> · <a href={tp.source} target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">مصدر سعر الرحلة</a></>}</p>
@@ -1016,9 +991,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       {mapRoute&&mapRoute.missing.length>0&&<p data-testid="metro-map-unmarked" className="text-center text-xs leading-5 text-amber-300">الرسمة مش بتحدد كل المحطات، فالمسار مرسوم على المحطات اللي عليها علامة بس.</p>}
       {mapRoute&&mapRoute.line4&&<p data-testid="metro-map-line4" className="text-center text-xs leading-5 text-amber-300">الرسمة دي مش فيها الخط الرابع.</p>}
     </div>,document.body)}
-    <p data-testid="transit-source-line" className="mt-4 text-center text-xs leading-5 text-slate-600 dark:text-slate-400">مصادر البيانات: {SOURCE_LINE_BY_TAB[sub]}. الأسعار والمواعيد قد تتغير، راجع الجهة الرسمية.</p>
-    {(SOURCE_DATE_BY_TAB[sub]||TRANSIT_SOURCES?.[sub]?.verifiedAt)&&<p data-testid="transit-source-date" className="mt-1 text-center text-xs leading-5 text-slate-500 dark:text-slate-400">{SOURCE_DATE_BY_TAB[sub]||('آخر تحديث مكتوب على المصدر: '+TRANSIT_SOURCES[sub].verifiedAt+'.')}</p>}
-    {sub==='trains'&&<details className="mt-2 px-2 text-xs leading-6 text-slate-500 dark:text-slate-400"><summary className="min-h-11 cursor-pointer font-bold">عن المصدر</summary><p className="mt-1">الأسعار والمواعيد في قائمة القطارات دي نتائج بحث مسجلة من موقع حجز السكة الحديد الرسمي، مش جدول دائم ولا سعر حالي ولا تأكيد مقاعد. أما عدد المقاعد فمش مسجل هنا: بيتقرأ من نفس الموقع لحظة ما تطلبه، ومكتوب جنبه وقت القراءة. اختلاف النتائج بين يومين أو غياب رقم مش دليل إن خدمة اتلغت. كل الأسعار بالجنيه، لاتجاه واحد وبدون الخدمات الإضافية.</p></details>}
+    <p className="mt-4 text-center text-xs leading-5 text-slate-600 dark:text-slate-400">الأسعار والمواعيد قد تتغير، راجع الجهة الرسمية.{onOpenSources?<> <button type="button" onClick={onOpenSources} className="font-bold text-brand underline">المصادر</button></>:null}</p>
   </div>
 }
 

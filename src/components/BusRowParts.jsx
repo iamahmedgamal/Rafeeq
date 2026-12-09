@@ -37,24 +37,6 @@ export function BusFare({ row }) {
           ))
         // No amount means no price: the row says which it is, in plain grey, and never a number.
         : <span data-testid="bus-fare-state" className="font-normal text-slate-500 dark:text-slate-400">{fare.text}</span>}
-      {sourced && (
-        <>
-          {' '}
-          <span data-testid="bus-fare-source" className="ms-1 font-normal text-slate-500 dark:text-slate-400">
-            {fare.label ? <>{fare.label}{' '}</> : null}
-            {/* The document's own day, then the day the fare itself was read or reviewed. Every day says which
-                day it is, and the words come from the kind of day, never from whatever sits beside it: a read day
-                printed bare under a price is read as the document's own day, which is a claim about the document
-                that nobody made. When the document's stamp already says the document's day, the document date is
-                not printed a second time in another shape. */}
-            {fare.documentStamp ? <span data-testid="bus-fare-document-date" className="whitespace-nowrap">الوثيقة آخر تحديث {fare.documentStamp}{' '}</span> : null}
-            {showFareDate(fare)
-              ? <>{FARE_DATE_LABEL[fare.dateKind] ? <span className="whitespace-nowrap">{FARE_DATE_LABEL[fare.dateKind]}</span> : null}<bdi dir="auto" className="whitespace-nowrap">{arDate(fare.date)}</bdi>{' '}</>
-              : null}
-            {fare.source ? <a href={fare.source} target="_blank" rel="noreferrer" className="whitespace-nowrap underline">المصدر</a> : null}
-          </span>
-        </>
-      )}
     </span>
   )
 }
@@ -81,11 +63,6 @@ export function BusPrintedRoute({ row }) {
   if (!printed) return null
   return (
     <div data-testid="bus-printed" className="space-y-1 rounded-xl border border-softgray bg-paper px-2 py-1.5 text-xs leading-5 text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300">
-      <p className="font-bold text-slate-500 dark:text-slate-400">
-        كما ورد في المستند{' · '}
-        صفحة <bdi dir="ltr">{printed.page}</bdi>
-        {printed.printedNumberDiffers ? <> {' · '}رقم مطبوع <bdi dir="ltr">{printed.printedNumber}</bdi></> : null}
-      </p>
       {printed.pathDiffersFromCatalog
         ? <p>{printed.path}</p>
         : <p className="text-slate-500 dark:text-slate-400">المسار المطبوع مطابق للمسار أعلاه.</p>}
@@ -110,31 +87,11 @@ export function CompactBusRow({ row }) {
       <details className="mt-1 text-xs">
         <summary className="cursor-pointer font-bold text-slate-600 dark:text-slate-300">التفاصيل</summary>
         <p className="mt-1 leading-5 text-slate-600 dark:text-slate-300">{row.route}</p>
-        <p className="mt-1 leading-5 text-slate-500 dark:text-slate-400">
-          كما ورد في المستند{page ? <> {'· '}صفحة <bdi dir="ltr">{page}</bdi></> : null}
-          {' · '}<a href={row.source} target="_blank" rel="noreferrer" className="underline">المصدر</a>
-          {row.sourceDocumentDate ? <> {'· '}<bdi dir="auto" className="whitespace-nowrap">{arDate(row.sourceDocumentDate)}</bdi></> : null}
-          {row.readAt ? <> {'· '}اتقرأ <bdi dir="auto" className="whitespace-nowrap">{arDate(row.readAt)}</bdi></> : null}
-          {' · '}مسار في وثيقة مؤرخة، مش تأكيد تشغيل حالي.
-        </p>
       </details>
     </div>
   )
 }
 
-export function BusFareDetails({ row }) {
-  const fare = fareDisplay(row)
-  const note = String(fare.note || '').trim()
-  const sourceNote = String(row?.fareSourceNote || '').trim()
-  if (!note && !sourceNote) return null
-  return (
-    <details className="text-xs text-slate-500 dark:text-slate-400">
-      <summary className="min-h-11 cursor-pointer font-bold">عن المصدر</summary>
-      {note && <p data-testid="bus-fare-note" className="mt-1 leading-5">{note}</p>}
-      {sourceNote && <p className="mt-1 leading-5">{sourceNote}</p>}
-    </details>
-  )
-}
 
 // The route as the document gave it: ordered stops where the page had them, the two endpoints where
 // it did not. A row is never given stops it does not have, and never dressed up as a corridor.

@@ -4,12 +4,13 @@ import fs from 'node:fs'
 
 const read = p => fs.readFileSync(new URL(`../src/components/${p}`, import.meta.url), 'utf8')
 
-test('the transport screen keeps one source line, not one per tab', () => {
+test('the transport screen prints no source line: the sources page is the only place a citation lives', () => {
   const t = read('Transit.jsx')
+  assert.equal(t.includes('transit-source-line'), false, 'no source line is printed on the screen')
+  assert.equal(t.includes('transit-source-date'), false, 'no source date is printed on the screen')
+  assert.equal((t.match(/مصادر البيانات:/g) || []).length, 0, 'not one «مصادر البيانات» line is left')
   assert.equal((t.match(/المصدر والتفاصيل/g) || []).length, 0, 'no per-tab «المصدر والتفاصيل» block is left')
-  assert.equal(t.includes('transit-data-date'), false, 'no per-tab data-date line is left')
-  assert.match(t, /data-testid="transit-source-line"/, 'the single source line at the end of the screen stays')
-  assert.equal((t.match(/مصادر البيانات:/g) || []).length, 1, 'exactly one source line renders on the screen')
+  assert.match(t, /onOpenSources/, 'the screen carries the one «المصادر» control that opens the sources page')
 })
 
 test('the trains tab is not one collapsed block with an internal heading', () => {

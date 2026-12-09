@@ -120,8 +120,7 @@ test('a line priced only by the operator search keeps no fare, and its trip pric
 
 test('the proof link is rendered, and every fare row proves itself with a page that shows the fare', () => {
   const ui = readFileSync('src/components/Transit.jsx', 'utf8')
-  assert.match(ui, /data-testid="intercity-fare-source"/)
-  assert.match(ui, /href=\{item\.sourceUrl\}/)
+  assert.doesNotMatch(ui, /data-testid="intercity-fare-source"/, 'the proof link is no longer printed on the row: it lives on the sources page')
   const isSiteRoot = u => /^https?:\/\/[^/]+\/?([a-z]{2}\/?)?$/.test(u)
   const fareRows = rows.filter(r => r.fareVerifiedAt)
   assert.ok(fareRows.length > 0, 'the catalog must still carry documented fares')

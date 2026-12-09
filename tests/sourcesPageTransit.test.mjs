@@ -50,8 +50,13 @@ test('the train date conflict is recorded as data to fix and the row prints no r
 })
 
 test('the tab lines equal what the transit screen prints, and a line with no page or day claims neither', () => {
+  // The screen prints no source line at all now; the tab lines live only on the sources page. A tab name that also
+  // appears in the screen's own prose («الهيئة القومية للأنفاق» names the body the station count came from) is not
+  // a source line, so the check is on the line and its table, not on the words.
+  assert.equal(/transit-source-line|transit-source-date|SOURCE_LINE_BY_TAB|SOURCE_DATE_BY_TAB|مصادر البيانات:/.test(transit), false, 'the screen prints no source line')
   for (const t of TRANSIT_TAB_LINES) {
-    assert.ok(transit.includes(t.text), 'the screen still prints: ' + t.text)
+    assert.ok(row(t.id), 'the sources page carries a row for: ' + t.id)
+    assert.equal(row(t.id).text, t.text, 'the sources page prints the line the screen used to print: ' + t.id)
     const r = row(t.id)
     assert.equal(r.url, '')
     assert.equal(r.read, '')

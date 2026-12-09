@@ -19,8 +19,9 @@ test('the booking line sits under the list, not above it', () => {
   assert.match(s, /مفيش جدول حالي هنا\. <a href=\{BOOKING_URL\}/)
 })
 
-test('the explanation lives in the sources fold at the bottom', () => {
+test('the explanation left the screen and lives on the sources page', () => {
   const t = read('Transit.jsx')
-  assert.match(t, /<summary className="min-h-11 cursor-pointer font-bold">عن المصدر<\/summary>/)
-  assert.match(t, /نتائج بحث مسجلة من موقع حجز السكة الحديد الرسمي، مش جدول دائم ولا سعر حالي ولا تأكيد مقاعد/)
+  assert.doesNotMatch(t, /عن المصدر/, 'no source fold is printed on the screen')
+  const list = fs.readFileSync(new URL('../src/utils/transitSourceList.js', import.meta.url), 'utf8')
+  assert.match(list, /نتائج بحث مسجلة، مش جدول دائم ولا سعر حالي ولا تأكيد مقاعد/, 'the limits moved to the rail row')
 })

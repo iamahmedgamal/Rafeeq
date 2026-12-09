@@ -243,6 +243,7 @@ export default function SourcesPage({ lang = 'ar' }) {
         <ul className="space-y-2 p-3">
           {transitShown.map(r => <li key={r.id} data-testid="sources-transit-row">
             <span className="block font-bold text-nile dark:text-white">{r.covers}</span>
+            {r.note && <span className="mt-0.5 block text-slate-500 dark:text-slate-400">{r.note}</span>}
             <span className="block text-xs text-slate-500 dark:text-slate-400">
               {r.url ? <a href={r.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(r.url)}</bdi></a> : r.text}
               {' · '}{r.read ? (r.earlier ? (en ? 'last read ' : 'آخر قراءة: ') : (en ? 'read ' : 'اتقرأت ')) + arDate(r.read) : (en ? 'no read date' : 'مفيش تاريخ قراءة')}

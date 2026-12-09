@@ -27,7 +27,10 @@ export function transitSourceRows(prices) {
   const metro = (TRANSIT_SOURCES || {}).metro
   if (metro && metro.source) rows.push({ id: 'metro-stations', covers: 'المترو: عدد المحطات', text: String(metro.source), url: '', read: '', stamp: String(metro.verifiedAt || '') })
   const rail = (TRANSIT_SOURCES || {}).rail
-  if (rail && rail.source) rows.push({ id: 'rail', covers: 'القطارات: المواعيد والأسعار', text: String(rail.source), url: '', read: '', stamp: String(rail.verifiedAt || '') })
+  if (rail && rail.source) rows.push({ id: 'rail', covers: 'القطارات: المواعيد والأسعار', text: String(rail.source), url: '', read: '', stamp: String(rail.verifiedAt || ''),
+    // The limits the trains tab used to spell out under «عن المصدر»: they say what the number is and is not, not
+    // where it came from, so they move here with the source instead of leaving the app with the block.
+    note: 'الأسعار والمواعيد في قائمة القطارات نتائج بحث مسجلة، مش جدول دائم ولا سعر حالي ولا تأكيد مقاعد. عدد المقاعد بيتقرأ من نفس الموقع لحظة ما تطلبه، ووقت القراءة مكتوب جنبه. اختلاف النتائج بين يومين أو غياب رقم مش دليل إن خدمة اتلغت. كل الأسعار بالجنيه، لاتجاه واحد وبدون الخدمات الإضافية.' })
   for (const t of TRANSIT_TAB_LINES) rows.push({ id: t.id, covers: t.covers, text: t.text, url: '', read: '', stamp: '' })
   // The bus price sets are one source read on several days. One row, the latest reading first and the earlier ones
   // after it. These are READING days (fetchedFrom, fetchedTo, fetchedAt), never the travel days the prices are for.

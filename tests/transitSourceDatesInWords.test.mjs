@@ -21,9 +21,13 @@ test('the terminals card prints its document dates in words, never as a machine 
   assert.doesNotMatch(src, /\{TFC_FEED_PERIOD\}/, 'no raw machine range reaches the page')
 })
 
-test('the bus row prints its days in words', () => {
+test('the bus row prints no day at all, and the days the data carries are still kept', () => {
   const src = read('src/components/BusRowParts.jsx')
   assert.doesNotMatch(src, /dmy\(/, 'no day is printed as numbers in this row')
-  assert.match(src, /arDate\(row\.sourceDocumentDate\)/)
-  assert.match(src, /arDate\(row\.readAt\)/)
+  // The document date and the read day left the row with the source line (Ahmed, 9 Dec). The data still carries
+  // both fields, and the sources page prints them in words.
+  assert.doesNotMatch(src, /arDate\(row\.sourceDocumentDate\)/, 'the document date is no longer printed on the row')
+  assert.doesNotMatch(src, /arDate\(row\.readAt\)/, 'the read day is no longer printed on the row')
+  const list = read('src/utils/transitSourceList.js')
+  assert.match(list, /read: iso\(/, 'the reading day still travels in the data the sources page reads')
 })

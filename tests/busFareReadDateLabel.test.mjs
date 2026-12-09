@@ -40,19 +40,14 @@ export const htmls=rows.map((r,i)=>render(<BusFare key={i} row={r}/>));`
   return require(out).htmls
 }
 
-test('the same row prints a read day as a read day and a document date as the document date', async () => {
+test('a fare row prints the price and no day or source beside it', async () => {
   const [read, doc] = await renderFares([readRow, documentRow])
-
-  assert.match(read, /اتقرأت/, 'a fare read from a page says its day is the day we read it')
-  // Decision, 9 Dec: every day a reader sees is written in words, the same formatter the hero uses. The day
-  // still says which day it is; only the shape changed, so the test holds the words rather than being dropped.
-  assert.match(read, /8 ديسمبر 2026/, 'the read day prints in words')
-  assert.ok(!/الوثيقة بتاريخ/.test(read), 'a read day never claims to be the document date')
-  assert.ok(!/bus-fare-document-date/.test(read), 'a read day never fills the document-date slot')
-
-  assert.match(doc, /الوثيقة بتاريخ/, 'a document date says it is the document date')
-  assert.match(doc, /12 مارس 2026/, 'the document date prints in words')
-  assert.ok(!/اتقرأت/.test(doc), 'a document date is never labelled as a day we read the page')
+  assert.match(read, /30/, 'the price still prints')
+  assert.ok(!/اتقرأت/.test(read), 'no read day is printed on the row')
+  assert.ok(!/الوثيقة بتاريخ/.test(read), 'no document date is printed on the row')
+  assert.ok(!/bus-fare-document-date/.test(read), 'the document-date slot is gone from the row')
+  assert.ok(!/المصدر/.test(read), 'no source link is printed on the row')
+  assert.ok(!/8 ديسمبر 2026/.test(read) && !/12 مارس 2026/.test(doc), 'no day at all is printed on the row')
 })
 
 test('the kind of day is decided where the day is chosen, not by the field it travels in', () => {
@@ -67,28 +62,22 @@ test('the kind of day is decided where the day is chosen, not by the field it tr
   assert.equal(fareDocumentDate(readRow), '2026-12-08')
 })
 
-test('a reviewed fare prints its review day as a review, never as the document date', async () => {
+test('a reviewed fare prints its price and no review day', async () => {
   const [review] = await renderFares([reviewedRow])
-  assert.match(review, /مراجعة/)
-  assert.match(review, /8 ديسمبر 2026/)
-  assert.ok(!/اتقرأت/.test(review), 'a review is not a read')
-  assert.ok(!/الوثيقة بتاريخ/.test(review), 'a review day is not the document date')
+  assert.match(review, /30/)
+  assert.ok(!/مراجعة/.test(review), 'no review day is printed on the row')
+  assert.ok(!/8 ديسمبر 2026/.test(review), 'no day is printed on the row')
 })
 
-test('when the document prints its own last-update line, the read day still says it is a read day', async () => {
+test('the document stamp is not printed on the row either', async () => {
   const [stampRead] = await renderFares([{ ...base, source: stamped, sourceDocumentDate: '', readAt: '2026-12-08' }])
-  assert.match(stampRead, /bus-fare-document-date/)
-  assert.match(stampRead, /اتقرأت/)
-  assert.match(stampRead, /8 ديسمبر 2026/)
+  assert.ok(!/bus-fare-document-date/.test(stampRead), 'the document stamp is gone from the row')
+  assert.ok(!/الوثيقة آخر تحديث/.test(stampRead), 'no document stamp is printed on the row')
 })
 
-test('the same document day is not printed twice, once as the stamp and once as a bare date', async () => {
+test('the document day is printed nowhere on the row', async () => {
   const [stampDoc] = await renderFares([{ ...base, source: stamped, sourceDocumentDate: '2026-03-12', readAt: '' }])
-  assert.match(stampDoc, /الوثيقة آخر تحديث/)
-  // The day now prints in words on both the stamp and the date slot, so "not printed twice" is counted rather
-  // than matched against one shape: the document day appears exactly once in the row.
-  assert.equal((stampDoc.match(/12 مارس 2026/g) || []).length, 1, 'the stamp already carries the document day')
-  assert.ok(!/اتقرأت/.test(stampDoc), 'the document day is never labelled as a read day')
+  assert.equal((stampDoc.match(/12 مارس 2026/g) || []).length, 0, 'the document day is not printed on the row')
 })
 
 // The renderer prints a label from the table above and then the day. A day whose kind is not in that table prints

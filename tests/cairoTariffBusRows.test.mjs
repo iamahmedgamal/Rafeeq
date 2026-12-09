@@ -82,11 +82,12 @@ test('the 149 lines print as one short line each, not a wall of cards', () => {
   assert.match(transit, /b\.compact\?<CompactBusRow/)
   const parts = readFileSync(new URL('../src/components/BusRowParts.jsx', import.meta.url), 'utf8')
   assert.match(parts, /export function CompactBusRow/)
-  // The full printed route lives behind «التفاصيل», and the document, its date and the warning share one line.
+  // The full printed route still lives behind «التفاصيل». The document line that sat under it is gone: the row
+  // prints no source and no date, and the sources page carries both (Ahmed, 9 Dec: no source line on a screen).
   const compact = parts.slice(parts.indexOf('export function CompactBusRow'))
   assert.match(compact, /<details/)
-  assert.match(compact, /كما ورد في المستند/)
-  assert.match(compact, /مسار في وثيقة مؤرخة، مش تأكيد تشغيل حالي/)
+  assert.doesNotMatch(compact, /كما ورد في المستند/)
+  assert.doesNotMatch(compact, /مسار في وثيقة مؤرخة/)
 })
 
 test('a printed document is read, not reviewed: the row never claims a human review', () => {
@@ -110,5 +111,5 @@ test('a published fare keeps the document date empty and prints the read day as 
   assert.equal(bundled.sourceDocumentDate, CAIRO_BUS_TARIFF_LINES[0].sourceDocumentDate, 'a bundled row keeps its document date')
   const parts = readFileSync(new URL('../src/components/BusRowParts.jsx', import.meta.url), 'utf8')
   const compact = parts.slice(parts.indexOf('export function CompactBusRow'))
-  assert.match(compact, /اتقرأ/, 'the read day prints under its own label, never as the document date')
+  assert.doesNotMatch(compact, /اتقرأ/, 'the read day is no longer printed on the row: it is on the sources page')
 })

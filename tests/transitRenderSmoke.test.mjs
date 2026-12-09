@@ -87,7 +87,9 @@ async function loadScreen({sub='metro'}={}){
 test('the transport screen renders instead of throwing',async()=>{
   const renderScreen=await loadScreen({sub:'trains'})
   const markup=renderScreen({onOpenCommunity:()=>{}})
-  assert.match(markup,/عن المصدر/,'the trains tab is not what rendered')
+  assert.match(markup,/جاري تحميل دليل القطارات|دور على قطار/,'the trains tab is not what rendered')
+  assert.doesNotMatch(markup,/عن المصدر/,'the «عن المصدر» block is gone from the trains tab')
   assert.match(markup,/جاري تحميل دليل القطارات/,'the rail finder did not mount on the trains tab')
-  assert.match(markup,/data-testid="transit-source-line"/,'the screen did not paint its source line')
+  assert.doesNotMatch(markup,/data-testid="transit-source-line"/,'the screen no longer prints a source line')
+  assert.match(markup,/راجع الجهة الرسمية/,'the caution under the screen stays')
 })
