@@ -311,6 +311,13 @@ async function readDocument(base, headers, path) {
 // writing the list back into the meta document answered 200 with a count while nothing the app reads had changed.
 // Every write goes through commitSchoolWrites, which updates those documents and has no delete path.
 
+// The audit line is the record that this ran. If it could not be written the work still happened, so the
+// caller gets false and says so in its response instead of dropping the failure: nobody should read a
+// successful sync and wonder later why there is no trace of it.
+export async function writeAudit(base, headers, data) {
+  try { await addDocument(base, headers, 'auditLog', data); return true } catch { return false }
+}
+
 async function addDocument(base, headers, collectionId, data) {
   const response = await fetch(`${base}/${collectionId}`, { method: 'POST', headers, body: JSON.stringify({ fields: toFsDoc(data) }) })
   if (!response.ok) throw new Error('firestore_write_failed')
@@ -492,8 +499,7 @@ export default async function handler(req, res) {
       return res.status(500).json({ error: 'المدارس اتكتبت، ومستند العدد ما اتكتبش. جرّب الاستعادة تاني عشان يتكتب.', historyId: restoreId, written })
     }
 
-    try {
-      await addDocument(base, fsHeaders, 'auditLog', {
+    const auditFailed = !(await writeAudit(base, fsHeaders, {
         action: 'schools_catalog_restore',
         target: CATALOG_DOC_PATH,
         historyId: restoreId,
@@ -507,11 +513,11 @@ export default async function handler(req, res) {
         changed: updated,
         unchanged: plan.unchanged,
         staleNotDeleted: plan.stale.length
-      })
-    } catch {}
+    }))
 
     return res.status(200).json({
       ok: true,
+      auditFailed,
       count: afterCount,
       created,
       updated,
@@ -611,8 +617,7 @@ export default async function handler(req, res) {
     let docsInCollection = null
     try { docsInCollection = await countSchoolDocs(base, fsHeaders) } catch { docsInCollection = null }
 
-    try {
-      await addDocument(base, fsHeaders, 'auditLog', {
+    const auditFailed = !(await writeAudit(base, fsHeaders, {
         action: 'schools_catalog_sync',
         target: CATALOG_DOC_PATH,
         historyId,
@@ -625,11 +630,11 @@ export default async function handler(req, res) {
         changed: updated,
         unchanged: plan.unchanged,
         staleNotDeleted: plan.stale.length
-      })
-    } catch {}
+    }))
 
     return res.status(200).json({
       ok: true,
+      auditFailed,
       count: rows.length,
       docsInCollection,
       created,
