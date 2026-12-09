@@ -360,6 +360,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   useEffect(() => { if (radioOn) setRadioErr('') }, [radioOn])
   const [radioIdx, setRadioIdx] = useState(0)
   const radioRef = useRef(null)
+  // The web player's servers it has already tried since the last deliberate start. A live stream that drops
+  // walks this list before the radio stops; a fresh start clears it.
+  const radioWebTried = useRef([])
   // Each start gets a token; pressing stop while connecting bumps it so the old start gives up.
   const radioToken = useRef(0)
   const radioDetailRef = useRef('')
@@ -972,6 +975,33 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       return false
     }
   }
+  // A live stream that drops mid-recitation is not the end of the radio. The app already carries the station's
+  // alternates (override, the bundled stream, its fallbacks and the one the station API answers with) and the
+  // Android service walks them before it gives up; the web player stopped on the first error and told the person
+  // to go and find another server himself. It walks the same list now, says it is switching, and only stops when
+  // every server has been tried. rfq_stop_radio is untouched: that one is a deliberate stop, not a failure.
+  const webRadioNextServer = async () => {
+    const a = radioRef.current
+    if (!a) return false
+    const urls = [...new Set([apiUrl('/api/ip?radio=1'), ...(radioUrlsRef.current?.urls || [])])]
+    const tried = radioWebTried.current
+    for (;;) {
+      const current = a.getAttribute('src') || ''
+      if (current && !tried.includes(current)) tried.push(current)
+      const next = urls.find(u => !tried.includes(u))
+      if (!next) return false
+      tried.push(next)
+      setRadioErr(en ? 'Trying another server…' : 'بجرب سيرفر تاني…')
+      try {
+        a.src = next
+        await a.play()
+        setRadioOn(true)
+        setRadioErr('')
+        syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق')
+        return true
+      } catch {}
+    }
+  }
   webRadioCtl.current = { pause: pauseWebRadio, resume: resumeWebRadio }
 
   const toggleRadio = async (forceIdx = null) => {
@@ -1043,6 +1073,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     // The station redirects to plain http, which a https page blocks; the app's own
     // endpoint hands back the same stream over https, so try it first.
     const webUrls = [apiUrl('/api/ip?radio=1'), ...urls]
+    radioWebTried.current = []
     for (const u of webUrls) {
       let timeout
       try {
@@ -1497,11 +1528,15 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       </div>
     )}
     <audio ref={quranAudioRef} preload="none" onEnded={handleAudioEnded} />
-        <audio ref={radioRef} preload="none" onError={() => {
+        <audio ref={radioRef} preload="none" data-testid="radio-audio" onError={() => {
           if (!radioLoading && radioOn) {
-            setRadioOn(false)
-            syncMediaPlaybackNotif(false)
-            setRadioErr(en ? 'The stream stopped. Try another server.' : 'توقف البث. جرّب سيرفر تاني.')
+            // Another server first; the stop below is for the case where the whole list is spent.
+            webRadioNextServer().then(moved => {
+              if (moved) return
+              setRadioOn(false)
+              syncMediaPlaybackNotif(false)
+              setRadioErr(en ? 'The stream stopped. Try another server.' : 'توقف البث. جرّب سيرفر تاني.')
+            })
           }
         }} />
     {readingOpen ? renderReader() : <div className="space-y-4">
@@ -1958,7 +1993,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             {radioLoading ? (en?'Starting… may take a moment · tap to cancel':'جاري التشغيل… قد ياخد لحظات · اضغط للإلغاء') : radioOn ? <><Volume2 size={18} aria-hidden="true" />{en?'Pause radio':'إيقاف مؤقت'}</> : <><VolumeX size={18} aria-hidden="true" />{en?'Play live radio':'تشغيل البث المباشر'}</>}
           </button>
           <button type="button" disabled={radioLoading} onClick={() => { const next = radioIdx + 1; setRadioIdx(next); toggleRadio(next) }} className="rounded-2xl bg-paper px-4 py-2 text-xs font-bold text-nile dark:bg-night dark:text-mint">{en ? 'Switch Server' : 'تبديل السيرفر'}</button>
-          {radioErr && !radioOn && !radioLoading && <p role="status" className="text-xs font-semibold text-rose-600">{radioErr}</p>}
+          {radioErr && !radioLoading && <p role="status" data-testid="radio-status" className="text-xs font-semibold text-rose-600">{radioErr}</p>}
         </div>
       )}
     </div>}
