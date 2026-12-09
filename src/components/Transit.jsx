@@ -388,10 +388,6 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     <SectionSwitch label={trEn('نوع المواصلة',lang)} value={sub} grid
       onChange={key=>{haptic(8);setSub(key);try{localStorage.setItem('rfq_transit_sub',key)}catch{};if(key==='lrt')setLrtNet('lrt');if(key==='monorail')setLrtNet('monorail_east')}}
       options={ [['metro',trEn('المترو',lang),Navigation],['trains',trEn('القطارات',lang),Search],['intercity',trEn('أتوبيسات السفر',lang),Bus],['community',trEn('خطوط ومواقف',lang),MapPin],['buses',trEn('النقل العام',lang),Bus],['brt',trEn('الأتوبيس الترددي',lang),Bus],['lrt',trEn('قطار العاصمة والمونوريل',lang),Train]] } />
-    {/* The governorate microbus/taxi tariff is the transport tab's home block. On the trains screen it pushed the
-        train search below the fold (695px at 390, 829px at 320), so the tab read as the transport home instead of
-        the trains screen. It stays on every other screen. */}
-    {sub!=='trains'&&<GovTariffCard lang={lang}/>}
     {(sub==='community'||sub==='buses')&&<p data-testid="tab-scope-line" className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{sub==='community'?'خطوط مقترحة من الناس ونصايح تحويل، وأتوبيس النيل، ودليل المواقف الكبرى والميكروباصات.':'خطوط النقل العام والخطوط المغذية المسجّلة في القاهرة والجيزة.'}</p>}
     <div className="space-y-2 px-1">
       <div data-testid="transit-mini-actions" className="flex flex-wrap items-center gap-1.5">
@@ -419,6 +415,11 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           row under them, the same treatment «ورقك» got (Ahmed, 9 Dec). */}
       {onOpenCommunity&&<button data-testid="transit-community-exit" onClick={onOpenCommunity} className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-line bg-white px-3 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-mint"><span className="inline-flex items-center gap-1.5"><MessageCircle size={14} aria-hidden="true"/>{trEn('اسأل مجرب',lang)}</span><span className="text-xs font-semibold text-slate-500 dark:text-slate-400">{trEn('خطوط وتجارب الناس',lang)}</span></button>}
     </div>
+
+    {/* The governorate microbus/taxi tariff is the transport tab's home block. On the trains screen it pushed the
+        train search below the fold (695px at 390, 829px at 320), so the tab read as the transport home instead of
+        the trains screen. It stays on every other screen. */}
+    {sub!=='trains'&&<GovTariffCard lang={lang}/>}
 
     {nearest&&nearest.error&&<div className="rf-page-enter rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{nearest.error}</div>}
     {nearest&&nearest.item&&<div data-m-done="" className="rf-page-enter rounded-2xl bg-emerald/10 border border-emerald/30 p-3 text-xs flex items-center justify-between flex-wrap gap-2">

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Bus } from 'lucide-react'
+import { Bus, ChevronDown } from 'lucide-react'
 import { GOVERNORATE_TARIFFS, governorateTariff } from '../data/governorateTariffs'
 import { arDate } from '../utils/dateFormat.js'
 import { trEn } from '../utils/i18nContent.js'
@@ -32,8 +32,16 @@ export default function GovTariffCard({ lang = 'ar' }) {
       <p data-testid="gov-tariff-head" className="text-xs font-bold leading-5 text-ink/80 dark:text-white/80">{rec.pageLabel} — <bdi dir="auto">{arDate(rec.date)}</bdi></p>
       {rec.values && <div className="flex flex-wrap gap-1.5">{rec.values.map(v => <span key={v.label} className="rounded-xl bg-paper px-2 py-1 text-xs font-semibold text-ink/80 dark:bg-night dark:text-slate-300">{v.label}: <b>{v.fare}</b></span>)}</div>}
       {rec.state === 'no-numbers' && <p data-testid="gov-tariff-no-numbers" className="text-xs font-bold leading-5 text-amber-800 dark:text-amber-300">{trEn('القرار منشور من غير جدول أرقام.', lang)}</p>}
-      <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{rec.detail}</p>
-      <p className="text-xs leading-5 text-slate-500 dark:text-slate-400"><a href={rec.pageUrl} target="_blank" rel="noreferrer" className="underline">{rec.pageKind}</a> · {trEn('اتقرأت', lang)} <bdi dir="auto">{arDate(rec.readAt)}</bdi></p>
+      {/* The decree's own text and where it was read sit behind one tap: the screen's job is choosing how to
+          travel, and the paragraph was pushing the modes and the nearest-station actions below the fold. Nothing
+          is dropped — the paragraph, the source link and its reading date are all still here. */}
+      <details data-testid="gov-tariff-more" className="group">
+        <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 text-xs font-bold text-brand dark:text-mint">{trEn('اقرأ القرار', lang)}<ChevronDown size={14} className="transition-transform group-open:rotate-180" aria-hidden="true"/></summary>
+        <div className="space-y-2 pt-1">
+          <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{rec.detail}</p>
+          <p className="text-xs leading-5 text-slate-500 dark:text-slate-400"><a href={rec.pageUrl} target="_blank" rel="noreferrer" className="underline">{rec.pageKind}</a> · {trEn('اتقرأت', lang)} <bdi dir="auto">{arDate(rec.readAt)}</bdi></p>
+        </div>
+      </details>
     </>}
 
     <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{trEn('دي تعريفة المحافظة (قرار المحافظ) — مش سعر موقف معيّن.', lang)}</p>
