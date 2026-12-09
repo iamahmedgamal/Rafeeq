@@ -75,7 +75,7 @@ export default function DailyCardHome({config,lang='ar',openCard,titleHidden=fal
   }
   const label=en?'Open the card':'افتح البطاقة'
   const updateQuiet=next=>{setQuiet(next);saveNotifPrefs({...getNotifPrefs(),quietHours:next})}
-  const wrap = titleHidden ? 'flex flex-wrap items-center justify-end gap-3' : 'rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2'
+  const wrap = titleHidden ? 'flex flex-wrap items-center justify-start gap-3' : 'rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2'
   return <section className={wrap}>
     <h2 dir="auto" className={titleHidden?'sr-only':'mb-2 text-lg font-extrabold'}>{card.title}</h2>
     <div className="flex flex-wrap items-center gap-3">
