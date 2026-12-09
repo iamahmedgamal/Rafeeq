@@ -6,6 +6,8 @@ import { doc, setDoc, getDoc } from 'firebase/firestore'
 import { tombstoneEntry, tombstoneDocument, TOMBSTONE_FIELDS } from '../../src/utils/userSyncStore.js'
 import { documentIdFor } from '../../src/utils/userSync.js'
 
+const [host, port] = (process.env.FIRESTORE_EMULATOR_HOST || '127.0.0.1:8085').split(':')
+
 // A delete has to take the record's fields with it.
 //
 // Written with merge:true the tombstone used to keep the name, the amount, the phone number and the
@@ -23,7 +25,7 @@ const RECORD_FIELDS = ['name', 'dose', 'phone', 'labResult', 'note']
 test('a tombstone replaces the record instead of merging into it, and the merge this replaced keeps it', async () => {
   const env = await initializeTestEnvironment({
     projectId: 'rafeeq-tombstone-shape',
-    firestore: { host: '127.0.0.1', port: 8085, rules: fs.readFileSync('firestore.rules', 'utf8') },
+    firestore: { host, port: Number(port), rules: fs.readFileSync('firestore.rules', 'utf8') },
   })
   try {
     const mine = env.authenticatedContext(UID, { email: `${UID}@example.test`, email_verified: true, firebase: { sign_in_provider: 'google.com' } }).firestore()

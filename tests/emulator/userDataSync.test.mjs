@@ -4,6 +4,11 @@ import fs from 'node:fs'
 import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing'
 import { doc, setDoc, getDoc, deleteDoc } from 'firebase/firestore'
 
+// The emulator port comes from firebase-tools, so a run picks up whatever port it was given instead
+// of assuming the one in firebase.json. A stale emulator on 8085 is then a local nuisance, not a
+// failed test run.
+const [host, port] = (process.env.FIRESTORE_EMULATOR_HOST || '127.0.0.1:8085').split(':')
+
 // The user's own records live at users/{uid}/{collection}/{doc}. These checks pin the four things
 // the sync layer relies on: only the owner reaches them, an anonymous session does not, a document
 // cannot claim another owner, and a delete is a tombstone rather than a removal.
@@ -15,7 +20,7 @@ const entry = (uid, extra = {}) => ({
 test('user data is owner only, anonymous refused, tombstones only', async () => {
   const env = await initializeTestEnvironment({
     projectId: 'rafeeq-userdata-sync',
-    firestore: { host: '127.0.0.1', port: 8085, rules: fs.readFileSync('firestore.rules', 'utf8') },
+    firestore: { host, port: Number(port), rules: fs.readFileSync('firestore.rules', 'utf8') },
   })
   try {
     const mine = env.authenticatedContext('ahmed', { email: 'ahmed@example.test', email_verified: true, firebase: { sign_in_provider: 'google.com' } }).firestore()
