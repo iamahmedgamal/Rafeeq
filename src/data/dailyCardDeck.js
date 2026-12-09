@@ -87,10 +87,17 @@ const feeCards = feeRows.map((row, position) => {
 // بطاقات الأوراق المطلوبة: نص الأوراق زي ما هو في بيانات الخدمة، ومصدر الخدمة وتاريخ قراءتها.
 // البنود اللي بتقول «مفيش قائمة منشورة» مش مستندات، ومش بتتحول لبطاقة.
 const skipDoc = /لا توجد|لا يعرض|غير مدرج|غير متاح|مش منزّل|بدون مستندات|لا تنطبق|لم تظهر|لم نتحقق|لم تتحقق|لم نثبت|لا يوجد في قسم المستندات/
+// A document line is read on a card, so it stops on a complete sentence, or on the last comma of the first
+// sentence when that sentence is long: the old cut at 130 characters ended lines mid-clause ("… 25% في…"),
+// which reads as broken data rather than a summary.
 const docLine = text => {
-  const sentence = clean(text).split(/\.|؛/)[0].trim()
-  const line = sentence.length > 20 ? sentence : clean(text)
-  return line.length <= 130 ? line : `${line.slice(0, 130).replace(/\s+\S*$/, '')}…`
+  const full = clean(text)
+  const sentence = full.split(/\.|؛/)[0].trim()
+  const line = (sentence.length > 20 ? sentence : full).replace(/^\d+\s*[-.)]\s*/, '')
+  if (line.length <= 140) return line
+  const head = line.slice(0, 140)
+  const comma = Math.max(head.lastIndexOf('،'), head.lastIndexOf(','))
+  return `${(comma > 60 ? head.slice(0, comma) : head.replace(/\s+\S*$/, '')).trim()}…`
 }
 const docCards = []
 for (const service of BUILTIN) {
@@ -100,7 +107,9 @@ for (const service of BUILTIN) {
   docCards.push({
     id: `doc-${service.id}`,
     title: `الأوراق المطلوبة: ${serviceName(service)}`,
-    body: `${docs.slice(0, 2).map(docLine).join(' · ')}${docs.length > 2 ? ' · وغيرها على الصفحة.' : ''}`,
+    // One document per line with its own number: joined with «·» the numbers ran inside the sentence and the
+    // two documents read as one long broken line.
+    body: `${docs.slice(0, 2).map((doc, index) => `${index + 1}. ${docLine(doc)}`).join('\n')}${docs.length > 2 ? '\nوغيرها على الصفحة.' : ''}`,
     kind: 'information',
     source: service.sourceUrl,
     sourceName: authority(service),

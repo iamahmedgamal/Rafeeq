@@ -194,11 +194,18 @@ test('every required-papers card quotes the page and the papers the data lists f
     const services = byPage.get(`${card.source}|${card.verifiedOn}`) || []
     assert.ok(services.length, `${card.id} points at a page and a read date the data does not carry`)
     assert.ok(card.attribution.includes(`قراءة ${arDate(card.verifiedOn)}`), `${card.id} does not say when the page was read`)
-    const parts = card.body.split(' · ').filter(part => part !== 'وغيرها على الصفحة.')
+    // 9 ديسمبر 2026: الورقة بتتطبع سطر لوحدها برقمها، والنص بيقف عند آخر جملة أو فاصلة كاملة
+    // («القايمة تبقى سطور مرقّمة حقيقية، والنص مايتقصش في نص جملة»).
+    const parts = card.body.split('\n').filter(part => part !== 'وغيرها على الصفحة.')
     assert.ok(parts.length > 0, `${card.id} lists nothing`)
+    const listed = services.flatMap(service => service.docs.map(doc => latinDigits(doc).replace(/^\d+\s*[-.)]\s*/, '').replace(/\s+/g, ' ').trim()))
     for (const part of parts) {
-      const text = latinDigits(part.replace(/…$/, ''))
-      assert.ok(services.some(service => service.docs.some(doc => latinDigits(doc).replace(/\s+/g, ' ').trim().startsWith(text))), `${card.id} prints "${text}", which the service page does not list`)
+      assert.match(part, /^\d+\. \S/, `${card.id} prints a paper without its own number: "${part}"`)
+      const text = latinDigits(part.replace(/^\d+\.\s*/, '').replace(/…$/, ''))
+      const source = listed.find(doc => doc.startsWith(text))
+      assert.ok(source, `${card.id} prints "${text}", which the service page does not list`)
+      // A cut that lands inside a word is what made the old line read as broken data.
+      if (part.endsWith('…')) assert.ok(/^[\s،,]/.test(source.slice(text.length)), `${card.id} cuts "${text}" inside a word`)
     }
   }
 })
