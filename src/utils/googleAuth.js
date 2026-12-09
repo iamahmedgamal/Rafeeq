@@ -2,6 +2,9 @@ import {GoogleAuthProvider,linkWithCredential,linkWithPopup,signInWithCredential
 import {auth,releaseNativePushToken} from '../firebase'
 import {isNative} from './reminders'
 import {shouldSignInAfterLinkError,isNativeSignInUnavailable} from './authRecovery'
+import {googleErrorText,googleErrorDetail,googleErrorCause} from './googleAuthMessages'
+
+export {googleErrorText,googleErrorDetail,googleErrorCause}
 
 // Turns a Google credential into a Firebase session. If the user is currently
 // anonymous we try to LINK first, so tickets/messages made before sign-in stay theirs.
@@ -18,16 +21,6 @@ const finish=async cred=>{
     }
   }
   return signInWithCredential(auth,cred)
-}
-
-export const googleErrorText=e=>{
-  const m=String(e?.code||'')+' '+String(e?.message||'')
-  if(/cancel|closed-by-user|popup-closed/i.test(m))return ''
-  if(/network/i.test(m))return 'مفيش اتصال بالإنترنت، جرّب تاني.'
-  if(/native-sign-in-unavailable/i.test(m))return 'الدخول بجوجل مش متفعّل في النسخة دي من التطبيق. نزّل آخر تحديث من رفيق وجرّب تاني.'
-  if(/missing-id-token/i.test(m))return 'جوجل رد من غير بيانات دخول. اقفل التطبيق وافتحه وجرّب تاني.'
-  if(/12500|10:|developer|DEVELOPER_ERROR|sha/i.test(m))return 'إعداد الدخول بجوجل في التطبيق لسه ناقص (SHA-1 أو ملف google-services.json). راجع ملف README_GOOGLE_SIGNIN.md.'
-  return 'تعذر تسجيل الدخول بجوجل. حاول مرة أخرى.'
 }
 
 export async function signInWithGoogle(){

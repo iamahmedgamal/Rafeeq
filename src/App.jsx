@@ -54,7 +54,7 @@ const TAB_ORDER=['home','services','transit','worship','family','profile']
 import {createPortal} from 'react-dom'
 import {addDoc,collection,deleteDoc,doc,getDoc,getDocs,onSnapshot,limit,orderBy,query,serverTimestamp,setDoc,updateDoc,where,writeBatch} from 'firebase/firestore'
 import {onAuthStateChanged} from 'firebase/auth'
-import {googleErrorText,signInWithGoogle,signOutEverywhere} from './utils/googleAuth'
+import {googleErrorText,googleErrorDetail,signInWithGoogle,signOutEverywhere} from './utils/googleAuth'
 import {wipeVault} from './utils/vaultCrypto'
 import NotificationHealth from './components/NotificationHealth'
 import {openNotificationSettings,getInstallReferrer} from './utils/nativeSystem'
@@ -626,7 +626,7 @@ function PfSegment({value,onChange,options}){
 function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,unreadSupport=0,remoteCfg={},lang="ar",rewardGrants=[],studioAssets=[],accountTools,onOpenPermissions=()=>{}}){
   const en=lang==='en'
   const [themeMsg,setThemeMsg]=useState('')
-  const [au,setAu]=useState(auth.currentUser),[aerr,setAerr]=useState(''),[gBusy,setGBusy]=useState(false)
+  const [au,setAu]=useState(auth.currentUser),[aerr,setAerr]=useState(''),[aerrCode,setAerrCode]=useState(''),[gBusy,setGBusy]=useState(false)
   const [nprefs,setNprefs]=useState(()=>getNotifPrefs())
   const [hapticLvl,setHapticLvl]=useState(()=>getHapticLevel())
   const {isPro:profIsPro,expiresAt:profProUntil,packageName:profPackage}=useSubscription()
@@ -842,8 +842,9 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         <span className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-mint-wash text-brand dark:bg-brand/15"><User size={26}/></span>
         <h2 className="text-base font-bold text-nile dark:text-white">{en?'Sign in to Rafeeq':'سجّل دخولك'}</h2>
         <p className="mx-auto mb-4 mt-1 max-w-xs text-xs leading-6 text-slate-500 dark:text-slate-400">التطبيق شغال من غير حساب. لو سجّلت بجوجل هتوصلك ردودنا ورسائلك على أي جهاز، وتاخد كود دعوة ونقاط.</p>
-        <GoogleSignInButton busy={gBusy} onClick={async()=>{setAerr('');setGBusy(true);try{await signInWithGoogle()}catch(e){setAerr(googleErrorText(e))}finally{setGBusy(false)}}} label={gBusy?'جاري الدخول...':'المتابعة بجوجل'} className="py-3.5 text-base font-extrabold"/>
+        <GoogleSignInButton busy={gBusy} onClick={async()=>{setAerr('');setAerrCode('');setGBusy(true);try{await signInWithGoogle()}catch(e){setAerr(googleErrorText(e));setAerrCode(googleErrorDetail(e))}finally{setGBusy(false)}}} label={gBusy?'جاري الدخول...':'المتابعة بجوجل'} className="py-3.5 text-base font-extrabold"/>
         {aerr&&<p className="mt-2 text-xs text-red-600">{aerr}</p>}
+        {aerr&&aerrCode&&<p dir="ltr" className="mt-1 text-right text-xs font-medium text-rose-500 dark:text-rose-300">{aerrCode}</p>}
         {cMsg&&<p className="mt-2 text-xs font-bold text-brand">{cMsg}</p>}
       </div>}
     </section>}

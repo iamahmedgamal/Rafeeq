@@ -10,7 +10,7 @@ import { announceLocationPermission, getCurrentCoords, getLocationPermissionStat
 import { requestAllNotificationPermissions } from '../utils/notificationPrefs'
 import { getDeviceNotificationInfo, isNativeApp, openAppSettings, openExactAlarmSettings, openNotificationSettings } from '../utils/nativeSystem'
 import { announceNotificationPermission, readNotificationPermission } from '../utils/permissionTruth'
-import { googleErrorText, signInWithGoogle } from '../utils/googleAuth'
+import { googleErrorText, googleErrorDetail, signInWithGoogle } from '../utils/googleAuth'
 import { auth, registerNativePushToken } from '../firebase'
 import GoogleSignInButton from './GoogleSignInButton'
 
@@ -54,6 +54,7 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
   const [acct, setAcct] = useState(() => (auth.currentUser && !auth.currentUser.isAnonymous && auth.currentUser.email) ? 'signed' : 'guest')
   const [acctEmail, setAcctEmail] = useState(() => (auth.currentUser && !auth.currentUser.isAnonymous && auth.currentUser.email) ? (auth.currentUser.email || '') : '')
   const [acctErr, setAcctErr] = useState('')
+  const [acctCode, setAcctCode] = useState('')
   const [locErr, setLocErr] = useState('')
   const [notifErr, setNotifErr] = useState('')
   // A failure message below the fold is a message that does not exist: bring it into view.
@@ -124,10 +125,11 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
   const askAccount = async () => {
     setBusy('acct')
     setAcctErr('')
+    setAcctCode('')
     try {
       await signInWithGoogle()
       // onAuthStateChanged flips the row; a refused or failed sign-in leaves it exactly where it was
-    } catch (e) { setAcctErr(googleErrorText(e)) } finally { setBusy('') }
+    } catch (e) { setAcctErr(googleErrorText(e)); setAcctCode(googleErrorDetail(e)) } finally { setBusy('') }
   }
 
   const askExactAlarms = async () => {
@@ -198,7 +200,12 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
             </li>
           )}
         </ul>
-        {acctErr && <p ref={acctErrRef} role="alert" className="mt-2 text-xs font-bold text-rose-600">{acctErr}</p>}
+        {acctErr && (
+          <p ref={acctErrRef} role="alert" className="mt-2 text-xs font-bold text-rose-600">
+            {acctErr}
+            {acctCode && <span aria-hidden="true" dir="ltr" className="mt-1 block text-right text-xs font-medium text-rose-500 dark:text-rose-300">{acctCode}</span>}
+          </p>
+        )}
         </div>
         <div className="flex items-center justify-between gap-2 border-t border-line px-6 py-3 dark:border-night-line">
           <button type="button" onClick={() => onClose('skip')} className="inline-flex min-h-11 items-center px-2 text-xs font-semibold text-slate-500">{en ? 'Skip for now, open the app' : 'تخطي دلوقتي، افتح التطبيق'}</button>

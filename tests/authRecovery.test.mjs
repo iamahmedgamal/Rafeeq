@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { googleErrorText } from '../src/utils/googleAuthMessages.js'
 import { readFileSync } from 'node:fs'
 import {
   LINK_REFUSED_CODES, shouldSignInAfterLinkError, isNativeSignInUnavailable,
@@ -31,5 +32,7 @@ test('sign-in uses the recovery rule and says the truth when the plugin is missi
   assert.ok(auth.includes('shouldSignInAfterLinkError(e?.code)'), 'a refused link must fall through to sign-in')
   assert.ok(auth.includes('isNativeSignInUnavailable(error)'), 'a missing plugin must be named as such')
   assert.ok(auth.includes("code:'auth/native-sign-in-unavailable'"), 'the missing plugin must carry its own code')
-  assert.ok(auth.includes('الدخول بجوجل مش متفعّل في النسخة دي'), 'the user must be told to update the app, not to retry')
+  // The sentence moved into the messages module when each cause got its own words; the test
+  // follows the sentence to where it lives now and checks the text the user actually gets.
+  assert.ok(googleErrorText(Object.assign(new Error('x'), { code: 'auth/native-sign-in-unavailable' })).includes('الدخول بجوجل مش متفعّل في النسخة دي'), 'the user must be told to update the app, not to retry')
 })
