@@ -971,7 +971,10 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                       </div>
                     </button>
                     <div className="flex shrink-0 items-center justify-between gap-1 sm:flex-col sm:items-end">
-                      <div className="flex items-center gap-0.5">
+                      {/* The two tools read as one group at the start edge, 8px apart, with the rest of the row
+                          left empty on purpose. Loose in a full-width row they read as stray icons and the empty
+                          row itself read as a gap between the header and the post. Ahmed, 9 Dec. */}
+                      <div className="flex items-center gap-2">
                       <button onClick={() => toggleBookmark(p.id)} disabled={savedLoading} aria-label="حفظ" className={'flex h-11 w-11 min-h-11 min-w-11 items-center justify-center rounded-lg ' + (isSaved ? 'text-brass' : 'text-slate-400 hover:text-brand')}>
                         <Bookmark size={14} fill={isSaved ? 'currentColor' : 'none'} />
                       </button>
