@@ -42,7 +42,7 @@ export function CardPreview({ template, format='square', lang='ar', skin='', isP
   </article>
 }
 
-export default function CardsGallery({ lang='ar', initialId='', title, personal=[] }) {
+export default function CardsGallery({ lang='ar', initialId='', title }) {
   const tx = uiTextMap(usePublishedConfig('appContent', normalizeAppContent))
   const en=lang==='en'
   const {value:config,status}=usePublishedConfig('cardTemplates',publicCardsStudio,true)
@@ -56,7 +56,7 @@ export default function CardsGallery({ lang='ar', initialId='', title, personal=
   const templates=dailyCardLibrary(config)
   const today=cairoDay()
   // بطاقات المستخدم المحسوبة بتيجي الأول، وسطر المصدر بيقول «آخر قراءة» لما القراءة تعدّي ٣٠ يوم.
-  const todayCard=withReadLabel(dailyCardOn(config,today,[...(personal||[]),...readPersonalCards(today)]),today)
+  const todayCard=withReadLabel(dailyCardOn(config,today,readPersonalCards(today)),today)
   // كل يوم البطاقة بتظهر فيه بيتكتب لها صف في السجل، والسجل ده هو اللي بيبني «بطاقات الأيام اللي فاتت».
   useEffect(()=>{if(todayCard)recordDailyCard(today,todayCard)},[today,todayCard?.id])
   const archive=dailyCardHistory(today,{days:7})
