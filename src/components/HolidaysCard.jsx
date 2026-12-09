@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { CalendarDays, ChevronDown } from 'lucide-react'
 import { arDate } from '../utils/dateFormat'
 import {usePublishedHolidays} from '../utils/publishedAreas'
+import { fixHamza } from '../utils/arabicHamza'
 
 const DAYS = {
   ar: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
@@ -44,7 +45,7 @@ export default function HolidaysCard({ lang = 'ar' }) {
     {open && <div className="mt-3 space-y-2 border-t border-line pt-3 dark:border-night-line">
       <ul className="space-y-1.5">
         {upcoming.map(h => <li key={h.date} className="flex items-start justify-between gap-2 text-xs">
-          <span className="min-w-0 font-bold text-nile dark:text-slate-100">{h.name} · {closesLabel(h)}{h.note && <span className="block text-xs font-normal text-slate-500 dark:text-slate-400">{h.note}</span>}{h.contentSource&&<a href={h.contentSource.url} target="_blank" rel="noreferrer" className="block font-normal text-brand underline">مصدر التعديل · <bdi>{arDate(h.contentSource.date)}</bdi></a>}</span>
+          <span className="min-w-0 font-bold text-nile dark:text-slate-100">{fixHamza(h.name)} · {closesLabel(h)}{h.note && <span className="block text-xs font-normal text-slate-500 dark:text-slate-400">{h.note}</span>}{h.contentSource&&<a href={h.contentSource.url} target="_blank" rel="noreferrer" className="block font-normal text-brand underline">مصدر التعديل · <bdi>{arDate(h.contentSource.date)}</bdi></a>}</span>
           <span className="rf-num shrink-0 font-semibold text-slate-600 dark:text-slate-300">{dayName(h.date)} {arDate(h.date)}</span>
         </li>)}
       </ul>

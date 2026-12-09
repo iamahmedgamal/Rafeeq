@@ -7,6 +7,7 @@ import { placeMapUrl } from '../utils/placeDiscovery'
 import { nearestAcross, distanceLabel } from '../utils/nearest'
 import { haptic } from '../utils/haptics'
 import { isNativeApp, openAppSettings } from '../utils/nativeSystem'
+import { fixHamza } from '../utils/arabicHamza'
 import { officesFor } from '../utils/nearestOffices'
 import { normalizeAppContent } from '../utils/appContent'
 import { usePublishedConfig } from '../utils/publishedConfig'
@@ -54,7 +55,7 @@ export default function NearestOffice({ lang = 'ar', inline = false, single = fa
       <p className="text-xs font-extrabold text-nile dark:text-white">{single ? (en ? 'The office closest to you' : 'أقرب مكتب ليك') : (en ? 'Closest offices' : 'أقرب المكاتب')} <span className="font-semibold text-slate-500 dark:text-slate-400">{en ? '(approximate straight-line distance)' : '(مسافة خط مستقيم تقريبية)'}</span></p>
       <ul className="space-y-1.5">{result.hits.map((h,hi) => <li key={h.item.id || h.name} {...(hi===0?{'data-m-done':''}:{})} className={'flex items-center justify-between gap-2 rounded-xl bg-white/80 px-3 dark:bg-night-2/80 ' + (single ? 'py-2.5 text-sm' : 'py-2 text-xs')}>
         <span className="min-w-0">
-          <span className="block break-words font-bold">{h.name}</span>
+          <span className="block break-words font-bold">{fixHamza(h.name)}</span>
           <span className="block text-xs font-semibold text-slate-500 dark:text-slate-400">{SERVICE_NAMES[h.item.serviceId] ? SERVICE_NAMES[h.item.serviceId] + ' · ' : ''}<span dir="ltr">{distanceLabel(h.km, lang)}</span></span>
           {/^https:\/\//i.test(h.item.sourceUrl || h.item.url || '')
             ? <a data-testid="nearest-office-source" href={h.item.sourceUrl || h.item.url} target="_blank" rel="noreferrer" className="block text-xs font-bold text-brand underline dark:text-mint">{en ? 'Source' : 'المصدر'} · <bdi dir="ltr">{hostOf(h.item.sourceUrl || h.item.url)}</bdi></a>

@@ -57,6 +57,7 @@ import CommunityTransit from './CommunityTransit'
 import TransferTips from './TransferTips'
 import NileBusCard from './NileBusCard'
 import {usePublishedConfig} from '../utils/publishedConfig'
+import { fixHamza } from '../utils/arabicHamza'
 import {normalizeAppContent,mergeMetroSubscriptionOverrides,mergeMetroLineOverrides,mergeMetroStationOverrides} from '../utils/appContent'
 import {normalizeSiteContent} from '../utils/siteContent'
 import { arDate, todayIso } from '../utils/dateFormat.js'
@@ -524,7 +525,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
           <div className="max-h-56 overflow-y-auto space-y-1.5 pr-2 border-r-2" style={{ borderColor: tlLine === 'line1' ? '#2563EB' : tlLine === 'line2' ? '#DC2626' : '#0D9488' }}>
             {metroStationsView.filter(s => s.lines.includes(tlLine)).map(s => (
               <div key={s.name} className="flex items-center justify-between text-xs">
-                <span className="font-bold">● {s.name}</span>
+                <span className="font-bold">● {fixHamza(s.name)}</span>
                 {s.lines.length > 1 && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-800">محطة تبادلية</span>}
               </div>
             ))}
@@ -629,10 +630,10 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
           const curNet=LRT_AND_MONORAIL.find(n=>n.id===lrtNet)||LRT_AND_MONORAIL[0]
           return <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <select value={lrtFrom} onChange={e=>setLrtFrom(e.target.value)} className="min-h-11 rounded-xl border border-softgray bg-paper p-2 text-xs font-bold dark:border-night-line dark:bg-night">
-              {curNet.stations.map(s=><option key={s.name} value={s.name}>من: {s.name}</option>)}
+              {curNet.stations.map(s=><option key={s.name} value={s.name}>من: {fixHamza(s.name)}</option>)}
             </select>
             <select value={lrtTo} onChange={e=>setLrtTo(e.target.value)} className="min-h-11 rounded-xl border border-softgray bg-paper p-2 text-xs font-bold dark:border-night-line dark:bg-night">
-              {curNet.stations.map(s=><option key={s.name} value={s.name}>إلى: {s.name}</option>)}
+              {curNet.stations.map(s=><option key={s.name} value={s.name}>إلى: {fixHamza(s.name)}</option>)}
             </select>
           </div>
         })()}
@@ -660,7 +661,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
         {n.faresUnannounced&&<p data-testid="lrt-fare-unannounced" className="font-bold text-ink/80 dark:text-white/80">التعريفة مش معلنة على صفحة رسمية.</p>}
         {n.faresPageUrl&&<p data-testid="lrt-fare-page" className="text-xs leading-5 text-slate-500 dark:text-slate-400">آخر صفحة رسمية اتقرأت: <a href={n.faresPageUrl} target="_blank" rel="noreferrer" className="underline">صفحة المونوريل على بوابة محافظة القاهرة</a>، <bdi dir="auto">{arDate(n.faresPageReadAt)}</bdi> — بتنشر المحطات ومش بتنشر التعريفة.</p>}
         {n.hours&&<p className="text-ink/80 dark:text-white/80">{n.hours}</p>}
-        <div className="flex flex-wrap gap-4">{n.stations.map((s,i)=>{const hasXY=hasCatalogCoordinates(s);const Tag=hasXY?'a':'span';return <Tag key={i} {...(hasXY?{href:`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`,target:'_blank',rel:'noreferrer'}:{})} title={s.hub||s.name} className="relative inline-flex items-center gap-1 rounded-xl bg-paper border border-slate-200 px-2.5 py-1.5 font-semibold after:absolute after:inset-x-0 after:-inset-y-[7px] after:content-[''] dark:bg-night dark:border-night-line"><MapPin size={12} className="text-brand"/><span>{s.name}</span>{s.hub&&<span className="rounded bg-amber-100 px-1 text-xs font-bold text-amber-800">تبادلية</span>}</Tag>})}</div>
+        <div className="flex flex-wrap gap-4">{n.stations.map((s,i)=>{const hasXY=hasCatalogCoordinates(s);const Tag=hasXY?'a':'span';return <Tag key={i} {...(hasXY?{href:`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`,target:'_blank',rel:'noreferrer'}:{})} title={s.hub||s.name} className="relative inline-flex items-center gap-1 rounded-xl bg-paper border border-slate-200 px-2.5 py-1.5 font-semibold after:absolute after:inset-x-0 after:-inset-y-[7px] after:content-[''] dark:bg-night dark:border-night-line"><MapPin size={12} className="text-brand"/><span>{fixHamza(s.name)}</span>{s.hub&&<span className="rounded bg-amber-100 px-1 text-xs font-bold text-amber-800">تبادلية</span>}</Tag>})}</div>
       </div>)}
     </div>}
 
@@ -823,7 +824,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
         </div>
         <div className="flex-1 overflow-y-auto space-y-1">
           {pickerStations.map(s=><button key={s.name} onClick={()=>{haptic(8);if(picker==='from')setFromSt(s.name);else setToSt(s.name);setPicker(null)}} className="min-h-11 flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-start text-xs font-bold hover:bg-paper dark:hover:bg-night">
-            <span>{s.name}</span>
+            <span>{fixHamza(s.name)}</span>
             <span className="flex gap-1">{s.lines.map(l=><span key={l} className={'h-2.5 w-2.5 rounded-full '+(LINE_STYLE[l]?.dot||'bg-slate-400')}/>)}</span>
           </button>)}
           {!pickerStations.length&&<p role="status" className="py-4 text-center text-xs font-semibold text-slate-500 dark:text-slate-400">{stQ.trim()?'مفيش محطة بالاسم ده. جرّب حروف أقل.':'مفيش محطات على الخط ده. اختار «الكل».'}</p>}

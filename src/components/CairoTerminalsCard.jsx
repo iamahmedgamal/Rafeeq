@@ -14,6 +14,7 @@ import {
 } from '../data/cairoTerminals.js'
 import { trEn } from '../utils/i18nContent'
 import { arDate } from '../utils/dateFormat.js'
+import { fixHamza } from '../utils/arabicHamza'
 
 // The data carries machine dates; a reader gets words. A range keeps its «إلى» and each end is a day of its own.
 const wordsRange = text => String(text).split(' إلى ').map(arDate).join(' إلى ')
@@ -45,7 +46,7 @@ export default function CairoTerminalsCard({ lang = 'ar' }) {
       <div className="space-y-1">
         {shown.map(row => (
           <div key={row.id} data-testid="cairo-terminal-row" className="rounded-lg border border-line px-2 py-1.5 text-xs dark:border-night-line">
-            <p className="font-bold">{row.name}</p>
+            <p className="font-bold">{fixHamza(row.name)}</p>
             <p className="leading-5 text-slate-600 dark:text-slate-300">
               {!row.survey
                 ? trEn('مفيش عدد خطوط من المسح', lang)

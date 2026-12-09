@@ -14,6 +14,7 @@ import {isValidHttpsUrl} from '../utils/dataValidation'
 import {placePhoneIsSourced} from '../utils/placesSchema'
 import {telHref} from '../utils/telHref'
 import CatalogEvidence from './ui/CatalogEvidence'
+import { fixHamza } from '../utils/arabicHamza'
 import {MapPin,Phone,ExternalLink,X} from 'lucide-react'
 import {arDate} from '../utils/dateFormat.js'
 import {trEn} from '../utils/i18nContent'
@@ -102,7 +103,7 @@ export default function Places({id,lang='ar',autoLocate=0}){
           return <div key={i} onClick={()=>{haptic(8);setSheet(p)}} className="flex cursor-pointer items-start justify-between gap-3 rounded-2xl border border-softgray bg-white p-2.5 transition-all active:scale-[0.99] dark:border-night-line dark:bg-night-2">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
-                <p className="text-xs font-bold">{p.name}</p>
+                <p className="text-xs font-bold">{fixHamza(p.name)}</p>
                 {st.isEvening&&<span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-nile dark:bg-night dark:text-slate-200">{tx('places-evening-badge')}</span>}
               </div>
               {hasHours&&<p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400"><span className="block truncate">{placeHoursText(p)}</span></p>}

@@ -6,6 +6,7 @@ import {usePublishedConfig} from '../utils/publishedConfig'
 import {normalizeAppContent} from '../utils/appContent'
 import {uiTextMap} from '../utils/uiText'
 import {trEn} from '../utils/i18nContent'
+import { fixHamza } from '../utils/arabicHamza'
 import {collection,doc,getDocFromServer,getDocsFromServer,limit,orderBy,query,startAfter,where} from 'firebase/firestore'
 import {db} from '../firebase'
 import {OFFICE_PAGE_LIMIT,OFFICE_SOURCE_TIMEOUT_MS,mergeOfficeRows,officeSliceFilters,officeSliceText} from '../utils/officeCatalogSource'
@@ -96,7 +97,7 @@ export default function OfficesDirectory({id,lang='ar'}){
       <p className="text-slate-500 dark:text-slate-400"><bdi className="rf-num">{shown.length}</bdi> {trEn('من', lang)} <bdi className="rf-num">{mine.length}</bdi></p>
       <ul className="max-h-[60vh] space-y-2 overflow-y-auto">
         {(showAll?shown:shown.slice(0,60)).map(r=>{const links=(r.sources||[]).filter(s=>s.linkShown!==false&&isValidHttpsUrl(s.url)).slice(0,2);return <li key={r.id} className="rounded-xl border border-slate-200/80 p-2.5 dark:border-night-line">
-          <div className="flex items-start justify-between gap-2"><b className="min-w-0 break-words text-[13px]">{r.name}</b><span className={'shrink-0 rounded-full px-2 py-0.5 text-xs font-bold '+(r.official?'bg-brand/15 text-brand':'bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300')}>{r.official?trEn('مصدر رسمي', lang):trEn('أكتر من مصدر', lang)}</span></div>
+          <div className="flex items-start justify-between gap-2"><b className="min-w-0 break-words text-[13px]">{fixHamza(r.name)}</b><span className={'shrink-0 rounded-full px-2 py-0.5 text-xs font-bold '+(r.official?'bg-brand/15 text-brand':'bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300')}>{r.official?trEn('مصدر رسمي', lang):trEn('أكتر من مصدر', lang)}</span></div>
           {r.group&&<p className="mt-0.5 text-slate-500 dark:text-slate-400">{r.group}</p>}
           {r.address&&<p className="mt-1 break-words">{r.address}</p>}
           {r.hours&&<p className="mt-1">{trEn('المواعيد:', lang)} {r.hours}</p>}

@@ -18,6 +18,7 @@ import { haversineKm } from '../utils/placesSchema'
 import { cachedSchoolPayload, readSchoolSource, schoolBulkPayload, mergeManagedSchoolPage, SCHOOL_MANAGED_LIMIT } from '../utils/schoolSourceRead'
 import { arDate } from '../utils/dateFormat.js'
 import { trEn } from '../utils/i18nContent'
+import { fixHamza } from '../utils/arabicHamza'
 import { schoolPortalLabel } from '../utils/officialGovernmentHost'
 
 const SCHOOLS_CACHE_KEY = 'rfq_schools_sync_cache_v1'
@@ -288,7 +289,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
           <div className="space-y-2">
             {mergeSchoolPortalOverrides(SCHOOL_PORTALS, appContent.items).map((p, i) => (
               <a key={i} href={p.url} target="_blank" rel="noreferrer" className="flex items-center justify-between rounded-2xl bg-slate-50 px-3.5 py-2.5 text-sm font-semibold dark:bg-slate-700/60">
-                <span>{p.name}</span>
+                <span>{fixHamza(p.name)}</span>
                 <ExternalLink size={15} className="shrink-0 text-emerald" />
               </a>
             ))}
@@ -389,7 +390,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
               </div>
               {s.schoolEdit?.verification!=='unconfirmed'&&!Object.keys(schoolFieldEvidence(s)).length && <CatalogEvidence record={s} lang={lang}/>}
               {s.schoolEdit?.verification==='unconfirmed'&&<p data-testid="school-manual-entry" className="text-xs leading-5 text-amber-700 dark:text-amber-300">{trEn('اتعدّلت يدويًا ولسه ما اتأكدتش ·', lang)} <bdi dir="auto" className="whitespace-nowrap">{arDate(s.schoolEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(s.schoolEdit.sourceUrl||'')?s.schoolEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">{trEn('مصدر الإدخال', lang)}</a></p>}
-              {s.address && <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">{s.address}</p>}
+              {s.address && <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">{fixHamza(s.address)}</p>}
               {(schoolStages(s).length > 0 || s.gender) && <p className="mb-2 flex items-start gap-1.5 text-xs text-slate-600 dark:text-slate-300"><Layers size={13} className="mt-0.5 shrink-0" aria-hidden="true" /><span>{[schoolStages(s).join(en?', ':'، '), s.gender].filter(Boolean).join(' · ')}</span></p>}
               {!s.sourceUrl && !s.source && !Object.keys(schoolFieldEvidence(s)).length && (s.address||s.phone||hasCatalogCoordinates(s)) && <p className="mb-2 text-xs text-amber-700 dark:text-amber-300" data-testid="school-contact-unsourced">{trEn('بعض بيانات الدليل قديمة أو غير مؤكدة. أي مراجعة مسجلة تخص حقولها فقط، ومش تأكيد للإحداثيات أو المصروفات. راجع الجهة قبل ما تروح.', lang)}</p>}
               {!!Object.keys(schoolFieldEvidence(s)).length && <div className="mb-2 space-y-1 text-xs leading-5 text-brand dark:text-mint" data-testid="school-field-evidence">

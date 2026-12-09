@@ -12,6 +12,7 @@ import { uiTextMap } from '../utils/uiText'
 import { MICROBUS_HUBS, PUBLIC_BUSES, INTERCITY_BUSES, TRAIN_STATIONS, TRAIN_CLASSES, METRO_STATIONS, BRT_ROUTE, LRT_AND_MONORAIL } from '../data/transit'
 import { arDate } from '../utils/dateFormat'
 import { intercityCompanies, busOperators, egyptCities } from '../utils/transitOptions'
+import { fixHamza } from '../utils/arabicHamza'
 
 const TRANSPORT_MODES = [
   { id: 'microbus', labelAr: 'ميكروباص', labelEn: 'Microbus', prefix: 'ميكروباص' },
@@ -500,7 +501,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
           <div key={r.id} className="space-y-2 rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <h4 className="text-sm font-bold text-ink dark:text-softgray">{r.name}</h4>
+                <h4 className="text-sm font-bold text-ink dark:text-softgray">{fixHamza(r.name)}</h4>
                 <p className="text-xs text-slate-500 dark:text-slate-400">{r.origin} ← {r.destination}</p>
               </div>
               <StatusBadge label={st.label} tone={st.tone} />

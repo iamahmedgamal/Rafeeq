@@ -11,6 +11,7 @@ import { loadProductSourceRows } from '../utils/productSourceList.js'
 import { transitSourceRows, ctaBusLines } from '../utils/transitSourceList.js'
 import { NEW_VISA_RECORDS } from '../data/visaGuidesNov30.js'
 import { SCHOOLS } from '../data/schools.js'
+import { fixHamza } from '../utils/arabicHamza'
 
 // Every source the app holds, in one place. The service screens show the papers, the fees and one link to the
 // authority; where each number and each line came from lives here, so a citation is never printed twice and a
@@ -338,7 +339,7 @@ export default function SourcesPage({ lang = 'ar' }) {
       {shown.map(row => <li key={row.id} className="rounded-xl border border-line dark:border-night-line">
         <details data-testid={'sources-service-' + row.id}>
           <summary className="flex min-h-12 cursor-pointer items-start justify-between gap-2 p-3 font-bold text-nile dark:text-white">
-            <span className="min-w-0">{row.name}</span>
+            <span className="min-w-0">{fixHamza(row.name)}</span>
             <span className="shrink-0 text-end text-xs font-normal text-slate-500 dark:text-slate-400">
               {row.page ? hostOf(row.page.url) : (en ? 'no page' : 'مفيش صفحة')}
               {row.page && <span data-testid="sources-row-date" className="mt-0.5 block">{row.read ? (en ? 'read ' : 'اتقرأت ') + arDate(row.read) : (en ? 'no read date' : 'مفيش تاريخ قراءة')}</span>}

@@ -6,6 +6,7 @@ import { trEn } from '../utils/i18nContent'
 import { BUS_FARE_COVERAGE } from '../data/busFareCoverage'
 import CairoTerminalsCard from './CairoTerminalsCard'
 import { BUS_HANDOFFS, BUS_LIVE_OPERATORS, busClasses, busRouteStops, fareLine, fetchBusPlaces, fetchBusSeats, fetchBusTrips, seatCountsLine, seatsLine } from '../utils/liveBusTrips'
+import { fixHamza } from '../utils/arabicHamza'
 
 const todayCairo = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
 const clockLabel = value => {
@@ -63,7 +64,7 @@ function PlacePicker({ label, value, places, onPick, placeholder, testId }) {
               onClick={() => { onPick(place.id); setOpen(false); setQuery('') }}
               className="min-h-11 flex w-full items-center justify-between gap-2 px-3 py-2 text-start text-xs font-bold hover:bg-paper dark:hover:bg-night"
             >
-              <span>{place.name}</span>
+              <span>{fixHamza(place.name)}</span>
               {place.region && place.region !== place.name && <span className="text-xs font-normal text-slate-500 dark:text-slate-400">{place.region}</span>}
             </button>
           ))}

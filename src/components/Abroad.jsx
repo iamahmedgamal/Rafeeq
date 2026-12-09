@@ -28,6 +28,7 @@ import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent, embassyNoteFor, consularGuideFor, mergeAbroadServiceOverrides } from '../utils/appContent'
 import { arDate } from '../utils/dateFormat.js'
 import { formatPrayerTime } from '../utils/prayerCalendar'
+import { fixHamza } from '../utils/arabicHamza'
 
 // The provider sends its own date for the day the times belong to; the app prints dates dd/mm/yyyy everywhere.
 const apiDateToDmy = value => {
@@ -222,7 +223,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
         <div className="space-y-2">
           {mergeAbroadServiceOverrides(ABROAD_SERVICES, appContent?.items).map((s, i) => (
             <a key={i} href={s.url} target="_blank" rel="noreferrer" className="flex items-center justify-between rounded-2xl bg-paper px-3.5 py-2.5 text-xs font-bold dark:bg-night">
-              <span>{s.name}</span>
+              <span>{fixHamza(s.name)}</span>
               <ExternalLink size={14} className="text-emerald" />
             </a>
           ))}
