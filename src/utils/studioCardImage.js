@@ -162,24 +162,28 @@ export async function generateStudioCardPng(template, format='square', { skin=''
 
   const host=!devotional&&template.source?new URL(template.source).hostname:''
   const source=template.attribution||(host===SITE_HOST?'':host)
+  // The devotional frame runs to 36px from the edge, so the footer as drawn for the other kinds put the logo badge
+  // on top of the frame's bottom line: the badge's lower edge landed 2px below it and the card looked cut at the
+  // corner. Lifting the footer inside the frame keeps the badge clear of the line without touching the frame itself.
+  const footerLift=devotional?26:0
   if(source){
     ctx.fillStyle=surfaceInk
     ctx.direction=textDirection(source)
     ctx.font=`500 22px ${font}`
-    ctx.fillText(toLatinDigits(source),x,devotional?Math.min(h-134,top+height+33):h-134,textWidth)
+    ctx.fillText(toLatinDigits(source),x,devotional?Math.min(h-134-footerLift,top+height+33):h-134,textWidth)
   }
   ctx.strokeStyle=surfaceAccent
   ctx.globalAlpha=.48
   ctx.beginPath()
-  ctx.moveTo(margin,h-105)
-  ctx.lineTo(w-margin,h-105)
+  ctx.moveTo(margin,h-105-footerLift)
+  ctx.lineTo(w-margin,h-105-footerLift)
   ctx.stroke()
   ctx.globalAlpha=1
-  ctx.drawImage(logo,w-margin-42,h-87,42,42)
+  ctx.drawImage(logo,w-margin-42,h-87-footerLift,42,42)
   ctx.textAlign='right'
   ctx.direction='rtl'
   ctx.font=`700 24px ${font}`
-  ctx.fillText('رفيق | Rafeeq',w-margin-55,h-66)
+  ctx.fillText('رفيق | Rafeeq',w-margin-55,h-66-footerLift)
   ctx.textAlign='left'
   ctx.direction='ltr'
   ctx.font=`500 20px ${font}`
