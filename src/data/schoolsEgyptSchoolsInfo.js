@@ -77,7 +77,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d9%87%d8%a7%d8%b1%d9%81%d8%b1%d8%af-%d9%85%d8%b5%d8%b1-harvard-egypt-college-hec/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-09-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c01675d51577",
@@ -144,7 +144,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d9%88%d8%a7%d8%af-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-el-rowad-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-09-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-5048dca6ef61",
@@ -215,7 +215,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d8%a7%d8%b1%d9%85%d8%b1-%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%af%d9%8a-maadi-narmer-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-09-22",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-8ab0fc634d8f",
@@ -280,7 +280,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/genius-american-school-%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ac%d9%8a%d9%86%d9%8a%d8%b3-%d8%a7%d9%84%d8%a7%d9%85%d8%b1%d9%8a%d9%83%d9%8a%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-09-15",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3f5c96712a36",
@@ -340,7 +340,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b5%d8%ad%d8%a7%d8%b1%d8%a7-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-sahara-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-09-09",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e886ffee048a",
@@ -400,7 +400,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%a7%d9%86-%d8%a7%d8%b1%d8%b3%d8%a7%d9%86%d9%8a-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-st-arsany-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-09-09",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area"
   ]
@@ -411,7 +411,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "type": "لغات / خاص",
   "area": "الجيزة · 6 أكتوبر",
   "address": "Giza, Egypt",
-  "phone": "‪010%208095%205539‬",
+  "phone": "01080955539",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 31,250 جنيه، للعام الدراسي 2026/2027، آخر تحديث للصفحة 23 أغسطس 2026). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 31250,
@@ -449,7 +449,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d8%b1%d9%8a%d8%b3%d8%aa%d9%88%d9%86-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-preston-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-08-23",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "stages"
   ]
@@ -497,7 +497,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d8%a3%d9%84%d9%85%d8%a7%d9%86%d9%8a%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-08-10",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area",
    "address",
@@ -566,7 +566,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%8a%d8%ac%d9%84%d8%b2-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-eagles-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-07-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-5f9b2ca5efbe",
@@ -619,7 +619,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%85-%d8%a7%d9%84%d9%85%d8%a4%d9%85%d9%86%d9%8a%d9%86-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa-%d8%b9%d8%b1%d8%a8%d9%89-om-elmomineen-sch/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-07-23",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3b438eb01da7",
@@ -691,7 +691,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/elkodse-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-07-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-73dd68efa71c",
@@ -749,7 +749,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-eis/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-07-15",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f9fe484126de",
@@ -812,7 +812,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/new-qaitbay-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-07-05",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ff778d3a571d",
@@ -876,7 +876,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d9%88%d8%af%d8%b1%d9%86-%d8%b3%d9%83%d9%88%d9%84-%d8%a7%d9%84%d8%a8%d8%b1%d9%8a%d8%b7%d8%a7%d9%86%d9%8a%d8%a9-british-modern-school-bms/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-06-23",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-581aab2c7b82",
@@ -936,7 +936,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%81%d9%8a%d9%88%d8%aa%d8%b4%d8%b1%d8%b2-%d8%aa%d9%83-futures-tech-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-06-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-674764321155",
@@ -987,7 +987,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/egyptian-japanese-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-06-11",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -1052,7 +1052,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d8%a8%d8%a7%d9%84%d9%85%d8%b9%d8%b1%d8%a7%d8%ac-eis-elmarag/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-06-07",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-9257ba4fb8cf",
@@ -1113,7 +1113,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/green-hills-college/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-06-07",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-597d080843ec",
@@ -1171,7 +1171,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%83%d9%88%d9%86%d8%aa%d9%8a%d9%86%d9%86%d8%aa%d8%a7%d9%84-%d8%a8%d8%a7%d9%84%d8%a7%d8%b3-continental-palace-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-06-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-70f9fbafab05",
@@ -1245,7 +1245,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%83%d9%88%d9%86%d8%aa%d9%8a%d9%86%d9%86%d8%aa%d8%a7%d9%84-%d8%a8%d8%a7%d9%84%d8%a7%d8%b3-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-cpis-elsheikh-zayed/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-06-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-994d2fed55dc",
@@ -1296,7 +1296,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/egypt-integrated-language-school-zahraa-nasr-city/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-06-02",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -1366,7 +1366,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d9%8a%d9%84%d9%8a%d9%83%d9%88%d9%86-%d9%81%d8%a7%d9%84%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-silicon-valley-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-05-18",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-4fa00d83eec4",
@@ -1432,7 +1432,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/unity-international-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-05-18",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-03a69baf02c8",
@@ -1496,7 +1496,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%ad%d8%b6%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-civilization-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-05-18",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area"
   ]
@@ -1571,7 +1571,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d8%aa%d8%b1%d8%a8%d9%8a%d8%a9-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-modern-education-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-05-18",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-04fb0a9f2ed3",
@@ -1635,7 +1635,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/mls-west/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-05-10",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-969014c598ed",
@@ -1688,7 +1688,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%aa%d9%88%d9%81%d9%8a%d9%82-%d8%a7%d9%84%d9%82%d8%a8%d8%b7%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-tawfik-coptic-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-30",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-108cc7404249",
@@ -1739,7 +1739,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d9%88%d8%aa%d8%b1%d8%af%d8%a7%d9%85-%d9%87%d9%84%d9%8a%d9%88%d8%a8%d9%88%d9%84%d9%8a%d8%b3-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-notre-dame-school-new-heli/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-30",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a9558a6e4bc0",
@@ -1792,7 +1792,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d9%8a%d8%aa%d9%8a-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-city-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-30",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-62e603904cde",
@@ -1852,7 +1852,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%a7%d9%86-%d9%81%d9%86%d8%b3%d8%a7%d9%86-%d8%af%d9%8a-%d8%a8%d9%88%d9%84-%d8%a7%d9%84%d8%ad%d9%84%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-s/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-30",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-7c05cadfa8b4",
@@ -1906,7 +1906,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%a7%d9%86-%d8%ac%d9%88%d9%86-%d8%a7%d9%84%d8%a7%d9%85%d8%b1%d9%8a%d9%83%d9%8a%d8%a9-st-john-american-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-30",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-696204da8718",
@@ -1965,7 +1965,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d8%a7%d9%87%d8%a8%d8%a7%d8%aa-%d8%b3%d9%8a%d8%af%d8%a9-%d8%a7%d9%84%d9%85%d8%b9%d9%88%d9%86%d8%a9-%d8%a7%d9%84%d8%af%d8%a7%d8%a6%d9%85%d8%a9-%d9%87%d9%84%d9%8a/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-30",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e246b2cbaca1",
@@ -2019,7 +2019,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d9%88%d8%aa%d8%b1%d8%af%d8%a7%d9%85-%d8%af%d9%8a%d8%b2%d8%a7%d8%a8%d9%88%d8%aa%d8%b1-%d9%85%d8%b5%d8%b1-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-notre-dame-de/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-30",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-1036e841ee51",
@@ -2075,7 +2075,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b9%d8%a7%d8%a6%d9%84%d8%a9-%d8%a7%d9%84%d9%85%d9%82%d8%af%d8%b3%d8%a9-%d8%a8%d9%86%d8%a7%d8%aa-%d8%ad%d9%84%d9%88%d8%a7%d9%86-holy-family-school-for-gi/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-30",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d19c285efc04",
@@ -2131,7 +2131,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b9%d8%a7%d8%a6%d9%84%d8%a9-%d8%a7%d9%84%d9%85%d9%82%d8%af%d8%b3%d8%a9-%d8%a8%d9%86%d9%8a%d9%86-%d8%ad%d9%84%d9%88%d8%a7%d9%86-college-de-la-sainte-famill/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-30",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-88d5e030ae41",
@@ -2193,7 +2193,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%83%d8%a7%d9%8a%d8%b1%d9%88-%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d8%a7%d9%86-%d9%83%d9%88%d9%84%d8%af%d8%ac-cairo-american-college/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-95419b1a0f1c",
@@ -2249,7 +2249,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%82%d8%af%d9%8a%d8%b3-%d9%8a%d9%88%d8%b3%d9%81-%d8%a7%d9%84%d8%b8%d9%87%d9%88%d8%b1-college-saint-joseph-de-lapparition/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-9ab4de0d94ba",
@@ -2302,7 +2302,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a8%d8%b7%d8%b1%d9%8a%d8%b1%d9%83%d9%8a%d8%a9-greek-catholic-patriarchal-college/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-de8e3525ac35",
@@ -2311,6 +2311,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "area": "الجيزة · العمرانية",
   "address": "واحد شارع الشعب امام محافظه الجيزه - العمرانية - الجيزة",
   "phone": "0233786084",
+  "phoneNote": "آخر رقم معروف، من قراءة 26 نوفمبر 2026. صفحة الدليل مش بتنشر رقم دلوقتي، فالرقم مش مؤكد إنه شغال",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 22,000 جنيه، للعام الدراسي 2025/2026، آخر تحديث للصفحة 29 أبريل 2026). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 22000,
@@ -2359,7 +2360,10 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%84%d9%8a%d8%b3%d9%8a%d9%87-%d8%a7%d9%84%d9%87%d8%b1%d9%85-lycee-pyramid-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "unconfirmed": [
+   "phone"
+  ],
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-5164643ff71b",
@@ -2417,7 +2421,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b2%d9%85%d8%a7%d9%84%d9%83-%d8%a7%d9%84%d9%82%d9%88%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%b4%d8%aa%d8%b1%d9%83%d8%a9-zamalek-national-mixed-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f23610bc77a8",
@@ -2475,7 +2479,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b7%d9%84%d8%a7%d8%a6%d8%b9-%d8%a7%d9%84%d9%83%d9%85%d8%a7%d9%84-%d8%a7%d9%84%d8%a5%d8%b3%d9%84%d8%a7%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-%d9%84/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b5f9ba028a93",
@@ -2538,7 +2542,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%82%d9%84%d8%a8-%d8%a7%d9%84%d9%85%d9%82%d8%af%d8%b3-%d8%ba%d9%85%d8%b1%d8%a9-college-du-sacre-coeur-le-caire/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-8b889f31f88f",
@@ -2602,7 +2606,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d8%a7%d9%87%d8%a8%d8%a7%d8%aa-%d8%a7%d9%84%d8%b1%d8%a7%d8%b9%d9%8a-%d8%a7%d9%84%d8%b5%d8%a7%d9%84%d8%ad-%d8%a8%d8%b4%d8%a8%d8%b1%d8%a7-college-du-bon-pasteur-ch/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-85ad6da34b40",
@@ -2639,7 +2643,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d8%a7%d9%87%d8%a8%d8%a7%d8%aa-%d8%a7%d9%84%d8%b1%d8%a7%d8%b9%d9%8a-%d8%a7%d9%84%d8%b5%d8%a7%d9%84%d8%ad-%d8%a7%d9%84%d9%85%d9%88%d8%b3%d9%83%d9%8a-good-shepherd/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area",
    "fees"
@@ -2699,7 +2703,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d8%a7%d9%87%d8%a8%d8%a7%d8%aa-%d9%86%d9%88%d8%aa%d8%b1%d8%af%d8%a7%d9%85-%d8%af%d9%8a%d8%b2%d8%a7%d8%a8%d9%88%d8%aa%d8%b1-ecole-notre-dame-des-apotres/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-2708b282e4ba",
@@ -2749,7 +2753,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d9%88%d8%aa%d8%b1%d8%af%d8%a7%d9%85-%d8%af%d9%8a%d8%b2%d8%a7%d8%a8%d9%88%d8%aa%d8%b1-notre-dame-des-apotres-school-ahmed-saeed/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-1f8df53bd540",
@@ -2808,7 +2812,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d9%8a%d8%aa%d9%8a-%d8%a7%d9%84%d8%a7%d9%85%d8%b1%d9%8a%d9%83%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d8%a3%d9%83%d8%aa%d9%88%d8%a8%d8%b1-american/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a39737822892",
@@ -2868,7 +2872,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a8%d9%8a%d9%88%d9%86%d9%8a%d8%b1%d8%b2-%d9%84%d8%ba%d8%a7%d8%aa-pioneers-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-5531569525a9",
@@ -2932,7 +2936,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d9%88%d8%b1%d8%b3%d8%b9%d9%8a%d8%af-%d8%a7%d9%84%d8%a7%d9%85%d8%b1%d9%8a%d9%83%d9%8a%d8%a9-port-said-american-school-psas/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d1cb515e8c40",
@@ -2985,7 +2989,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3-%d8%a7%d9%84%d9%81%d8%b1%d8%b3%d8%a7%d9%86-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-407746f7fc4e",
@@ -3042,7 +3046,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a2%d9%84-%d8%b9%d8%ab%d9%85%d8%a7%d9%86-%d8%a7%d9%84%d9%87%d8%b1%d9%85-al-othman-schools-alharam/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-7a75a6465361",
@@ -3111,7 +3115,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%a7%d9%86%d9%88%d8%b1-%d9%87%d8%a7%d9%88%d8%b3-%d8%a7%d9%84%d8%af%d9%82%d9%8a-manor-house-school-dokki/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-62675870a85b",
@@ -3174,7 +3178,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%88%d9%8a%d9%81%d8%a7%d8%aa-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d8%a3%d9%83%d8%aa%d9%88%d8%a8%d8%b1-the-international-school-of-choueifat/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-4f41e7a79256",
@@ -3221,7 +3225,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/international-public-school-rawdat-elobour/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area",
    "address",
@@ -3282,7 +3286,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/international-public-school-rod-elfarag-ips/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -3342,7 +3346,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/international-public-school-5th-settlement-ips/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-07789254fbe5",
@@ -3399,7 +3403,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d9%82%d8%b7%d9%85-ips-elmokattam/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-7456827c623b",
@@ -3456,7 +3460,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-ips-new-capital/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ecaf9d38cc20",
@@ -3513,7 +3517,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/international-public-school-october-3-ips/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-87034d785ba6",
@@ -3570,7 +3574,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/2%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d8%a7%d9%83%d8%aa%d9%88%d8%a8%d8%b1-ips-october2/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-264c995e4aba",
@@ -3627,7 +3631,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d9%85%d8%b5%d8%b7%d9%81%d9%8a-%d8%a7%d9%84%d9%86%d8%ad%d8%a7%d8%b3-ips/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a74e6324c1ab",
@@ -3688,7 +3692,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%b9%d8%a8%d9%88%d8%b1-international-public-school-ips/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-0512a0693cf0",
@@ -3745,7 +3749,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-ips-zahraa-nacr-city/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-cd2e3d88b968",
@@ -3802,7 +3806,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%b4%d8%b1%d9%88%d9%82-international-public-school-ips/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-8d96fd06659b",
@@ -3859,7 +3863,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d8%a7%d9%83%d8%aa%d9%88%d8%a8%d8%b1-international-public-school-ips/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3e73617fe1a1",
@@ -3933,7 +3937,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d9%82%d8%b7%d9%85-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa-mokatam-language-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-53a2d8c358cf",
@@ -3984,7 +3988,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d9%8a%d8%a7%d8%a8%d8%a7%d9%86%d9%8a%d8%a9-%d8%a7%d9%84%d8%ad%d9%8a-3/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -4041,7 +4045,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d9%8a%d8%a7%d8%a8%d8%a7%d9%86%d9%8a%d8%a9-%d8%a7%d9%83%d8%aa%d9%88%d8%a8%d8%b1-jes-october/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-80d84baaeb13",
@@ -4093,7 +4097,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d9%8a%d8%a7%d8%a8%d8%a7%d9%86%d9%8a%d8%a9-%d8%a8%d8%a7%d9%84%d8%b9%d8%a8%d9%88%d8%b1-egyptian-japan/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -4148,7 +4152,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d9%8a%d8%a7%d8%a8%d8%a7%d9%86%d9%8a%d8%a9-egyptian-japanese-school-ejs/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -4203,7 +4207,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d9%8a%d8%a7%d8%a8%d8%a7%d9%86%d9%8a%d8%a9-%d8%a7%d9%84%d8%b4%d8%b1%d9%88%d9%82-egyptian-japanese-scho/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -4258,7 +4262,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d9%8a%d8%a7%d8%a8%d8%a7%d9%86%d9%8a%d8%a9-%d8%a7%d9%84%d8%b4%d8%b1%d9%88%d9%82-2-egyptian-japanese-ej/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -4313,7 +4317,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d9%8a%d8%a7%d8%a8%d8%a7%d9%86%d9%8a%d8%a9-%d8%a8%d8%a7%d9%84%d8%b4%d8%b1%d9%88%d9%82-3-ejs-elsherouk/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -4372,7 +4376,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/talaee-islamic-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d7037a8d0eff",
@@ -4430,7 +4434,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a3%d9%87%d8%b1%d8%a7%d9%85-%d9%85%d9%88%d8%af%d8%b1%d9%86-%d8%b3%d9%83%d9%88%d9%84-al-ahram-modern-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-82f160d51a10",
@@ -4489,7 +4493,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d9%8a%d8%aa%d8%a7%d8%ac-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-al-retaj-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-af46dba63239",
@@ -4545,7 +4549,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d8%b6%d9%88%d8%a7%d9%86-%d8%a7%d9%84%d8%a5%d8%b3%d9%84%d8%a7%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-9bc50a14b048",
@@ -4596,7 +4600,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%83%d9%84%d9%8a%d9%88%d8%a8%d8%a7%d8%aa%d8%b1%d8%a7-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-67188052c8d9",
@@ -4658,7 +4662,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%ad%d8%b3%d8%a7%d9%85-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-alhossam-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c5b2a38e0d0f",
@@ -4702,7 +4706,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%81%d9%86%d8%a7%d8%b1-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-%d8%ad%d9%84%d9%88%d8%a7%d9%86/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-11da64560f81",
@@ -4739,7 +4743,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b9%d8%b1%d9%88%d8%a8%d8%a9-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-orouba-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -4751,6 +4755,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "area": "القاهرة · حلوان",
   "address": "4 ش حموده متفرع من ش المحطة حلوان - حلوان - القاهرة -",
   "phone": "0223691853",
+  "phoneNote": "آخر رقم معروف، من قراءة 26 نوفمبر 2026. صفحة الدليل مش بتنشر رقم دلوقتي، فالرقم مش مؤكد إنه شغال",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 9,000 جنيه، العام الدراسي غير محدد، آخر تحديث للصفحة 29 أبريل 2026). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 9000,
@@ -4794,7 +4799,10 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a3%d9%86%d9%87%d8%a7%d8%b1-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-29",
-  "checkedAt": "2026-11-26"
+  "unconfirmed": [
+   "phone"
+  ],
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-0e732382b99d",
@@ -4847,7 +4855,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d8%ad%d9%85%d8%af-%d8%a8%d9%87%d8%ac%d8%aa-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-%d9%84%d9%84%d8%ba%d8%a7/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-26",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -4910,7 +4918,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-%d8%a7%d9%84%d8%a7%d8%b3%d9%84%d8%a7%d9%85%d9%8a%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f6e9f227ba43",
@@ -4971,7 +4979,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%b1%d9%88%d8%b2-%d8%b3%d9%83%d9%88%d9%84-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-%d8%b9%d8%b1%d8%a8%d9%89-%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-1a5d08e4187d",
@@ -5031,7 +5039,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%8a%d9%84%d9%8a%d8%aa-%d8%a7%d9%84%d8%a8%d8%b1%d9%8a%d8%b7%d8%a7%d9%86%d9%8a%d8%a9-british-school-of-elite-education-bsee/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-193da136cfc2",
@@ -5095,7 +5103,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%83%d9%84%d9%8a%d8%a9-%d8%b7%d9%8a%d8%a8%d8%a9-%d8%a7%d9%84%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%83%d8%a7%d9%85%d9%84%d8%a9-itacc/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3f11113ab684",
@@ -5152,7 +5160,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d8%a8%d9%86-%d9%84%d9%82%d9%85%d8%a7%d9%86-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-%d8%a8%d8%ad%d9%84%d9%88%d8%a7%d9%86-ibn-loqman/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-20dc08066bb3",
@@ -5206,7 +5214,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%86%d9%8a%d9%84-%d8%a7%d9%84%d9%82%d9%88%d9%85%d9%8a%d8%a9-el-nile-el-qawmia-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-0fbf06e09d1a",
@@ -5266,7 +5274,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%82%d9%88%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d8%b9%d8%ac%d9%88%d8%b2%d8%a9-qawmia-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-7008fe179e82",
@@ -5333,7 +5341,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d9%82%d8%a7%d8%b1%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%a8%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%af%d9%89-sakkara-language-school-maadi/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-1965ff56b72d",
@@ -5396,7 +5404,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%85%d8%ac%d8%a7%d8%af-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-amgad-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-2ab8d9368a7b",
@@ -5452,7 +5460,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%a7%d8%b3-%d8%a7%d9%85%d8%ac%d8%a7%d8%af-%d8%a7%d9%84%d8%b4%d8%b1%d9%88%d9%82-amgad-schools-alshorouk/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-79cd05ee7991",
@@ -5511,7 +5519,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-6-%d8%a3%d9%83%d8%aa%d9%88%d8%a8%d8%b1-%d8%a7%d9%84%d9%82%d9%88%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-8cd71a728f74",
@@ -5562,7 +5570,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%b1%d8%a7%d9%8a-%d8%a7%d9%84%d9%82%d8%a8%d8%a9-%d8%a7%d9%84%d9%82%d9%88%d9%85%d9%8a%d8%a9-saray-el-kobba-elqawmia-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area"
   ]
@@ -5620,7 +5628,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%82%d8%af%d9%8a%d8%b3-%d9%8a%d9%88%d8%b3%d9%81-%d8%a7%d9%84%d8%b2%d9%85%d8%a7%d9%84%d9%83-saint-joseph-language-school-zamalek/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-4810d4104ffe",
@@ -5675,7 +5683,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%82%d8%af%d9%8a%d8%b3-%d9%8a%d9%88%d8%b3%d9%81-%d8%a8%d9%85%d8%b5%d8%b1-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-st-joseph-school-heliopolis/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-fba4e76eac36",
@@ -5721,7 +5729,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%82%d8%af%d9%8a%d8%b3-%d9%84%d9%88%d9%8a%d8%b3-%d8%a7%d9%84%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a%d8%a9-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-saint-l/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area"
   ]
@@ -5733,6 +5741,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "area": "القاهرة · مصر الجديدة",
   "address": "42 ش عمر بن الخطاب - مصر الجديدة - ميدان الاسماعيليه -‏ محافظة القاهرة‏",
   "phone": "0222914667",
+  "phoneNote": "آخر رقم معروف، من قراءة 26 نوفمبر 2026. صفحة الدليل مش بتنشر رقم دلوقتي، فالرقم مش مؤكد إنه شغال",
   "phones": [
    "0222914667",
    "0224147289"
@@ -5776,7 +5785,10 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a8%d8%b7%d8%b1%d9%8a%d8%b1%d9%83%d9%8a%d8%a9-%d8%a7%d9%84%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "unconfirmed": [
+   "phone"
+  ],
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-53321e13f98f",
@@ -5838,7 +5850,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%a7%d9%86%d8%b4%d8%b3%d8%aa%d8%b1-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-manchester-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-4bb9cfda6c8a",
@@ -5898,7 +5910,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/gems-international-school-cairo-gisc/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b0690d7c55f0",
@@ -5966,7 +5978,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%81%d9%8a%d8%b1%d8%ac%d9%8a%d9%86%d9%8a%d8%a7-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-virginia-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-2b087da56502",
@@ -6031,7 +6043,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/stanford-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c359cb0dff27",
@@ -6090,7 +6102,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%81%d8%b1%d8%a7%d9%86%d9%83%d9%88-%d8%b3%d9%8a%d8%aa%d9%8a-%d8%a7%d9%84%d9%81%d8%b1%d9%86%d8%b3%d9%8a%d8%a9-ecole-franco-city/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-6d1cbe12cddf",
@@ -6134,7 +6146,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%b4%d8%a8%d8%b1%d8%a7-%d8%a7%d9%84%d9%82%d9%88%d9%85%d9%8a%d8%a9-shoubra-national-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-8d54ded3e1a1",
@@ -6185,7 +6197,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d8%a7%d9%87%d8%a8%d8%a7%d8%aa-%d8%a7%d9%84%d8%af%d9%84%d9%8a%d9%81%d8%b1%d8%a7%d9%86%d8%af-notre-dame-de-la-delivrande-heliopolis/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-494eaa6674ab",
@@ -6237,7 +6249,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d8%a7%d9%87%d8%a8%d8%a7%d8%aa-%d8%a7%d9%84%d8%af%d9%84%d9%8a%d9%81%d8%b1%d8%a7%d9%86%d8%af-%d8%a7%d9%84%d8%b8%d8%a7%d9%87%d8%b1-notre-dame-de-la-delivrande-da/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-35b594344070",
@@ -6297,7 +6309,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%84%d9%8a%d8%b3%d9%8a%d9%87-%d8%a7%d9%84%d8%ad%d8%b1%d9%8a%d8%a9-%d8%a8%d8%a7%d8%a8-%d8%a7%d9%84%d9%84%d9%88%d9%82-lycee-al-horreya-de-bab-el-louk/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-6a03082b7b68",
@@ -6350,7 +6362,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%82%d8%af%d9%8a%d8%b3-%d8%a8%d9%88%d9%84%d8%b3-%d8%a7%d9%84%d9%81%d8%b1%d9%8a%d8%b1-%d8%b4%d8%a8%d8%b1%d8%a7-college-saint-paul-freres-choubra/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-34d319305d3e",
@@ -6411,7 +6423,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%a7%d9%86%d8%aa-%d8%a7%d9%86%d8%a7-ecole-sainte-anne/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-13cc563266b6",
@@ -6473,7 +6485,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-%d8%a7%d9%84%d8%a8%d8%b1%d9%8a%d8%b7%d8%a7%d9%86%d9%8a%d8%a9-cairo-british-school-cbs/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c268a839d2d3",
@@ -6536,7 +6548,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%8a%d8%b3%d8%aa%d9%84%d8%a7%d9%86%d8%af%d8%b2-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-eastlands-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d9f8855ded6b",
@@ -6603,7 +6615,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%88%d8%a7%d8%ad%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-al-waha-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-445e5d38bd41",
@@ -6666,7 +6678,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%81%d8%b1%d9%8a%d8%b1-%d8%af%d9%89-%d9%84%d8%a7%d8%b3%d8%a7%d9%84-college-de-la-salle-egypte/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-5d9cbb032c03",
@@ -6725,7 +6737,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d9%84%d8%a7%d8%b1%d9%88%d8%b2-%d8%af%d9%89-%d9%84%d9%8a%d8%b2%d9%8a%d9%87-%d9%84%d8%ba%d8%a7%d8%aa-la-rose-de-lisieux-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c0470830e597",
@@ -6788,7 +6800,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b9%d9%84%d8%a7-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-al-ola-modern-school-oms/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3e3c84c5f641",
@@ -6797,6 +6809,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "area": "القاهرة · الظاهر",
   "address": "14 حارة أبن نصرة متفرع من شارع يوسف باشا سليمان - الفجالة - الظاهر - القاهرة",
   "phone": "0225903126",
+  "phoneNote": "آخر رقم معروف، من قراءة 26 نوفمبر 2026. صفحة الدليل مش بتنشر رقم دلوقتي، فالرقم مش مؤكد إنه شغال",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 16,000 جنيه، للعام الدراسي 2025/2026، آخر تحديث للصفحة 21 أبريل 2026). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 16000,
@@ -6834,7 +6847,10 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d8%a7%d8%b9%d9%8a-%d8%a7%d9%84%d8%b5%d8%a7%d9%84%d8%ad-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "unconfirmed": [
+   "phone"
+  ],
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-5ca0453eb925",
@@ -6904,7 +6920,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%8a%d9%84%d9%8a%d8%aa-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-the-international-school-of-elite-education/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-8b9c1bcec8cf",
@@ -6974,7 +6990,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d8%b1%d9%8a%d9%84%d9%8a%d8%a7%d9%86%d8%b3-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-brilliance-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ce03ce289d0c",
@@ -7036,7 +7052,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%aa%d8%b1%d8%a7%d8%ab-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-heritage-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-7610283c77da",
@@ -7095,7 +7111,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d9%8a%d9%81%d8%b1%d9%84%d9%8a-%d9%87%d9%8a%d9%84%d8%b2-%d8%a7%d9%84%d8%a5%d9%86%d8%ac%d9%84%d9%8a%d8%b2%d9%8a%d8%a9-beverly-hills-english-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ab5e67421f2e",
@@ -7160,7 +7176,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d9%8a%d9%81%d8%b1%d9%84%d9%8a-%d9%87%d9%8a%d9%84%d8%b2-%d8%a7%d9%84%d8%a3%d9%84%d9%85%d8%a7%d9%86%d9%8a%d8%a9-deutsche-schule-beverly-hills-kairo/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f33ee8046c66",
@@ -7222,7 +7238,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a7%d8%a8%d8%af%d8%a7%d8%b9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-creative-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b38af0ae5344",
@@ -7284,7 +7300,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/kayan-college/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f54a1ac2d8bc",
@@ -7335,7 +7351,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%b9%d9%87%d8%af-%d8%a7%d9%84%d8%a7%d9%86%d8%af%d9%84%d8%b3-%d8%a7%d9%84%d8%a7%d8%b2%d9%87%d8%b1%d9%89-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5-%d8%a8%d8%a7%d9%84%d9%87%d8%b1%d9%85/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-654cf7870636",
@@ -7387,7 +7403,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a7%d9%88%d8%b1%d9%85%d8%a7%d9%86-%d9%85%d9%88%d8%af%d8%b1%d9%86-%d8%b3%d9%83%d9%88%d9%84-orman-modern-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-7411ac2d0c47",
@@ -7441,7 +7457,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d9%88%d8%b1-%d8%a7%d9%84%d8%a7%d8%b3%d9%84%d8%a7%d9%85-%d8%a7%d9%84%d8%a3%d8%b2%d9%87%d8%b1%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-nour-elislam-azhar-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-58ba7a8f3f36",
@@ -7503,7 +7519,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/liverpool-international-school-lis/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ddbc7a74bca8",
@@ -7563,7 +7579,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d8%a7%d9%87%d8%a8%d8%a7%d8%aa-%d8%a7%d9%84%d9%81%d8%b1%d9%86%d8%b3%d9%8a%d8%b3%d9%83%d8%a7%d9%86%d9%8a%d8%a7%d8%aa-franciscaines-kasr-el-nil/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-9eeefca8a19f",
@@ -7627,7 +7643,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/west-valley-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3072dd5f7bac",
@@ -7681,7 +7697,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%83%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%a8%d9%86%d8%a7%d8%aa-%d8%a7%d9%84%d9%82%d8%a8%d8%b7%d9%8a%d8%a9-coptic-girls-college/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c085d89e41c3",
@@ -7736,7 +7752,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d8%a7%d9%87%d8%a8%d8%a7%d8%aa-%d8%a7%d9%84%d8%a3%d8%b1%d9%85%d9%86-%d8%a7%d9%84%d9%83%d8%a7%d8%ab%d9%88%d9%84%d9%8a%d9%83-armenian-catholic-sisters-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-6168a69d628c",
@@ -7795,7 +7811,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%af%d8%a7%d8%b1-%d9%84%d9%82%d9%85%d8%a7%d9%86-%d8%a7%d9%84%d8%ad%d9%83%d9%8a%d9%85-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-dar-luqman-al-hakeem-international-sc/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-19",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-0738fdbee1b3",
@@ -7870,7 +7886,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d9%83%d9%86%d8%a7%d9%86%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-the-international-schools-of-kenana/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-19",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-459198203bb4",
@@ -7917,7 +7933,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%81%d8%b1%d9%86%d8%b3%d9%8a%d8%a9-%d8%a8%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-lycee-francais-du-caire-lfc/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-19",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ea0c7c603c55",
@@ -7965,7 +7981,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%81%d8%b1%d9%86%d8%b3%d9%8a%d8%a9-%d8%a8%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%af%d9%8a-lycee-francais/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-19",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-87d992275cb2",
@@ -8012,7 +8028,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%81%d8%b1%d9%86%d8%b3%d9%8a%d8%a9-%d8%a8%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-%d8%a7%d9%84%d8%b2%d9%85%d8%a7%d9%84%d9%83-lycee-francais/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-19",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-fded26f140c1",
@@ -8060,7 +8076,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%81%d8%b1%d9%86%d8%b3%d9%8a%d8%a9-%d8%a8%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-%d8%a7%d9%84/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-19",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3f0936ac1b62",
@@ -8120,7 +8136,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d8%b1%d9%8a%d8%aa%d8%b4-%d9%83%d9%88%d9%84%d9%88%d9%85%d8%a8%d9%8a%d8%a7-%d8%a7%d9%84%d9%83%d9%86%d8%af%d9%8a%d8%a9-%d8%a7%d9%83%d8%aa%d9%88%d8%a8%d8%b1%d8%b1-bcc/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-19",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-5330202f049b",
@@ -8191,7 +8207,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d9%82%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d8%b0%d9%83%d9%8a%d8%a9-smart-village-schools-svs-lycee-voltaire/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-19",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f1755b962cf5",
@@ -8249,7 +8265,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d9%86%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-%d8%a3%d8%b3%d8%a7%d8%b3%d9%8a-%d8%a8%d9%86%d8%a7%d8%aa-%d8%b9%d8%b1%d8%a8%d9%8a-%d9%84/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-533692a54a20",
@@ -8313,7 +8329,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%81%d9%8a%d9%88%d8%aa%d8%b4%d8%b1%d8%b2-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-futures-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d2ac5df38ce6",
@@ -8369,7 +8385,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%af%d8%a7%d8%b1-%d8%a7%d9%84%d8%aa%d8%b1%d8%a8%d9%8a%d8%a9-%d8%a8%d8%a7%d9%84%d8%b9%d8%ac%d9%88%d8%b2%d8%a9-dar-el-tarbiah-school-agouza/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3a5fc4de41b4",
@@ -8430,7 +8446,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%b9%d9%87%d8%af-%d9%88%d8%a7%d8%af%d9%8a-%d8%a7%d9%84%d9%86%d9%8a%d9%84-%d8%a7%d9%84%d8%a3%d8%b2%d9%87%d8%b1%d9%8a-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-9e51bd0910b3",
@@ -8486,7 +8502,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%b2%d9%8a%d9%86-%d9%83%d9%88%d9%84%d9%8a%d8%af%d8%ac-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-zein-college-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-59b2280cf0a3",
@@ -8542,7 +8558,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/giza-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-6b1d83f27d19",
@@ -8603,7 +8619,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d9%88%d8%af%d8%b1%d9%86-%d8%b3%d9%83%d9%88%d9%84-%d9%85%d8%b5%d8%b1-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-heliopolis-modern-language-school-hmls/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-9c01f96b7a5e",
@@ -8670,7 +8686,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a8%d9%8a%d9%88%d9%86%d9%8a%d8%b1-%d8%a7%d9%84%d9%85%d8%aa%d9%83%d8%a7%d9%85%d9%84%d8%a9-pioneer-integrated-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-184f35963070",
@@ -8728,7 +8744,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/belvedere-school-cairo/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-63d89e5b1dd4",
@@ -8788,7 +8804,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a8%d8%b4%d8%a7%d9%8a%d8%b1-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-al-bashaer-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-8ac0e9da4540",
@@ -8847,7 +8863,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%8a%d9%88%d8%aa%d9%88%d8%a8%d9%8a%d8%a7-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-utopia-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-7ce613dcd6ca",
@@ -8856,6 +8872,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "area": "القاهرة · مصر الجديدة",
   "address": "48 شارع بغداد، الماظة، ميدان الجامع، مصر الجديدة، القاهرة",
   "phone": "0224187595",
+  "phoneNote": "آخر رقم معروف، من قراءة 26 نوفمبر 2026. صفحة الدليل مش بتنشر رقم دلوقتي، فالرقم مش مؤكد إنه شغال",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 20,000 جنيه، للعام الدراسي 2025/2026، آخر تحديث للصفحة 13 أبريل 2026). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 20000,
@@ -8898,7 +8915,10 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%a7%d8%b1%d9%88%d9%86%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%b4%d8%aa%d8%b1%d9%83%d8%a9-%d9%85%d8%b5%d8%b1-%d8%a7%d9%84%d8%ac%d8%af%d9%8a/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "unconfirmed": [
+   "phone"
+  ],
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-09ebe330173a",
@@ -8945,7 +8965,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b9%d8%a7%d8%a6%d9%84%d8%a9-%d8%a7%d9%84%d9%85%d9%82%d8%af%d8%b3%d8%a9-%d8%a8%d9%86%d9%8a%d9%86-college-de-la-sainte-famille/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-94c8538b96fd",
@@ -9006,7 +9026,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%84%d9%8a%d8%b3%d9%8a%d9%87-%d8%a7%d9%84%d8%ad%d8%b1%d9%8a%d8%a9-%d9%87%d9%84%d9%8a%d9%88%d8%a8%d9%88%d9%84%d9%8a%d8%b3-lycee-el-horreya/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-6953a153e52d",
@@ -9068,7 +9088,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d9%86%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d8%a7%d9%8a%d9%85%d8%a7%d9%86-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-manaret-el-eman-international-school-meis/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ba0ada9713d4",
@@ -9130,7 +9150,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d9%86%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d8%a7%d9%8a%d9%85%d8%a7%d9%86-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-manaret-el-eman-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-36c82178f452",
@@ -9195,7 +9215,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%b5%d9%86-%d8%a3%d9%88%d9%81-%d8%ac%d9%84%d9%88%d8%b1%d9%89-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-sun-of-glory-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c6024f9431fc",
@@ -9255,7 +9275,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d9%86%d8%a7%d8%b1%d8%a9-%d9%85%d9%88%d8%af%d8%b1%d9%86-%d8%b3%d9%83%d9%88%d9%84-manara-modern-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d82a9c97e8c3",
@@ -9316,7 +9336,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%b9%d8%a7%d9%87%d8%af-%d8%a7%d9%84%d9%83%d9%85%d8%a7%d9%84-%d8%a7%d9%84%d8%a7%d8%b2%d9%87%d8%b1%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-al-kamal-azharian-language-institutes/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ddf8ad832c66",
@@ -9384,7 +9404,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%81%d8%a4%d8%a7%d8%af-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-el-fouad-international-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e9d8f1dc7293",
@@ -9444,7 +9464,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%81%d9%8a%d8%b5%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%a7%d8%b3%d9%84%d8%a7%d9%85%d9%8a%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa-%d8%a8%d9%86%d8%a7%d8%aa-al-faisalia-i/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-1a22c24c22bf",
@@ -9488,7 +9508,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d8%af%d8%b1-%d8%aa%d8%a7%d9%8a%d8%ac%d8%b1%d8%b2-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-4ca91f037914",
@@ -9497,6 +9517,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "area": "الجيزة · فيصل",
   "address": "تقاطع شارع العشرين مع شارع فيصل - فيصل أبو رواش - الجيزة",
   "phone": "0235631166",
+  "phoneNote": "آخر رقم معروف، من قراءة 26 نوفمبر 2026. صفحة الدليل مش بتنشر رقم دلوقتي، فالرقم مش مؤكد إنه شغال",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 20,000 جنيه، العام الدراسي غير محدد، آخر تحديث للصفحة 13 أبريل 2026). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 20000,
@@ -9542,7 +9563,10 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ad%d8%b3%d8%a7%d9%85-%d8%a7%d9%84%d8%af%d9%8a%d9%86-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-hossam-el-deen-private-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "unconfirmed": [
+   "phone"
+  ],
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-762e386bf11f",
@@ -9597,7 +9621,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b2%d9%87%d8%b1%d8%a9-%d8%a7%d9%84%d9%85%d8%af%d8%a7%d8%a6%d9%86-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-zahret-el-madain-private-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-9325a9430a98",
@@ -9673,7 +9697,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ac%d9%84%d9%88%d8%b1%d9%8a-%d8%a7%d9%86%d8%aa%d8%ac%d8%b1%d8%a7%d8%aa%d9%8a%d8%af-glory-integrated-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a10b861e65f4",
@@ -9740,7 +9764,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%83%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d9%86%d8%b5%d8%b1-%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%af%d9%8a-victory-college-maadi/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c172323b602f",
@@ -9809,7 +9833,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ac%d8%b1%d9%8a%d9%86-%d9%81%d8%a7%d9%84%d9%8a-green-valley-school-gvs/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a45ca1bdf3d3",
@@ -9866,7 +9890,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d9%86%d8%a7%d8%b1%d8%a9-%d8%b7%d8%a7%d9%87%d8%b1-%d8%a3%d8%a8%d9%88-%d8%b2%d9%8a%d8%af/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b2f0e0f5b985",
@@ -9927,7 +9951,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a3%d9%83%d8%a7%d8%af%d9%8a%d9%85%d9%8a%d8%a9-%d8%ad%d9%8a%d8%a7%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-hayah-international-academy/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e0c6ec48a81f",
@@ -9993,7 +10017,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d8%b1%d8%a4%d9%8a%d8%a9-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-new-vision-international-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f7c4ee3d1cd8",
@@ -10044,7 +10068,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%b1%d9%81-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-el-maaref-el-hadetha-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-90a34cb94a96",
@@ -10093,7 +10117,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d9%88%d8%b6%d8%a9-%d9%85%d8%b5%d8%b1/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-7c0b3e8f8a9f",
@@ -10146,7 +10170,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d8%a7%d8%af%d9%8a-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-bady-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-071d73ba369b",
@@ -10199,7 +10223,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a2%d9%84-%d8%b9%d9%85%d8%b1%d8%a7%d9%86-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b96bb3811d3b",
@@ -10250,7 +10274,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d9%8a%d8%a7%d8%b6-%d8%a7%d9%84%d8%ad%d9%83%d9%85%d8%a9-%d8%a8%d8%ad%d9%84%d9%88%d8%a7%d9%86/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-89731b681f63",
@@ -10304,7 +10328,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d9%88%d8%aa%d8%b1%d8%af%d8%a7%d9%85-%d8%af%d9%8a%d8%b2%d8%a7%d8%a8%d9%88%d8%aa%d8%b1-%d8%b4%d8%a8%d8%b1%d8%a7-notre-dame-des-apotres-school-shoubra/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d20b7470cd87",
@@ -10368,7 +10392,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%b3%d9%8a%d8%aa%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d8%a8%d8%a7%d9%84%d8%b2%d9%85%d8%a7%d9%84%d9%83-city-international-schools-zamalek/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c725a320f126",
@@ -10424,7 +10448,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%88%d9%8a%d8%b2%d9%86%d8%b3-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-wiseness-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d87a29f3915b",
@@ -10489,7 +10513,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%88%d9%86-%d9%87%d9%84%d9%8a%d9%88%d8%a8%d9%88%d9%84%d9%8a%d8%b3-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-own-heliopolis-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b05e6a4a6003",
@@ -10546,7 +10570,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%b9%d9%87%d8%af-%d8%b7%d9%84%d8%a7%d8%a6%d8%b9-%d8%a7%d9%84%d8%a3%d8%b2%d9%87%d8%b1-%d8%a7%d9%84%d8%b4%d8%b1%d9%8a%d9%81-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5-%d8%a7%d9%84%d8%b9%d8%a8%d9%88%d8%b1/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-76f83e232fee",
@@ -10606,7 +10630,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d9%82%d8%a7%d8%b1%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%a7%d9%84%d9%87%d8%b1%d9%85-sakkara-language-school-elharam/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f3b0bba07f71",
@@ -10663,7 +10687,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%84%d9%8a%d8%b3%d9%8a%d9%87-%d8%a7%d9%84%d8%ad%d8%b1%d9%8a%d8%a9-%d8%a8%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%af%d9%8a-lycee-al-horreya-de-meadi/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-997f31216cb3",
@@ -10728,7 +10752,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d9%81%d9%86-%d8%a8%d9%84%d9%8a%d8%b1%d8%b2-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-seven-pillars-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-09",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e4e6eb6e423d",
@@ -10775,7 +10799,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/al-farouk-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-06",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area",
    "address",
@@ -10840,7 +10864,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/sinai-private-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-06",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-09b88deec39f",
@@ -10895,7 +10919,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%af%d9%87%d8%a8-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-dahab-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-06",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "languages"
   ]
@@ -10958,7 +10982,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%85%d9%88%d9%86-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-amon-private-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-06",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "languages"
   ]
@@ -11019,7 +11043,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d8%ad%d9%8a%d8%a7%d8%a9-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-al-hayat-modern-language-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-05",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-8f65d59c044f",
@@ -11070,7 +11094,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%aa%d8%b4%d8%a7%d9%8a%d9%84%d8%af-%d9%87%d9%88%d9%85-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-child-home-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-05",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-78ce09d0af82",
@@ -11121,7 +11145,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d8%a7%d8%b1%d9%85%d8%b1-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%a8%d8%a7%d9%84%d8%af%d9%82%d9%8a-narmer-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-05",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-536b2a0df2ca",
@@ -11177,7 +11201,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ac%d9%8a%d9%84-%d8%ad%d9%88%d8%b1%d8%b3-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-01",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "languages"
   ]
@@ -11242,7 +11266,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%ae%d8%b7%d9%8a%d8%a8-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d9%87-%d8%a7%d9%84%d8%b2%d9%8a%d8%aa%d9%88%d9%86/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-01",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "languages"
   ]
@@ -11297,7 +11321,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b3%d9%84%d8%a7%d9%85-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-%d8%a8%d8%a7%d9%84%d8%b2%d9%8a%d8%aa%d9%88%d9%86/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-04-01",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "languages"
   ]
@@ -11359,7 +11383,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/lycee-francais-international-simone-de-beauvoir/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-572ae6557b01",
@@ -11427,7 +11451,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%88%d8%a7%d8%ad%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-alwaha-schools-wis/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ad12874ec67d",
@@ -11492,7 +11516,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ac%d9%84%d9%88%d8%a8%d8%a7%d9%84-%d8%a8%d8%a7%d8%b1%d8%a7%d8%af%d8%a7%d9%8a%d9%85-%d8%a7%d9%84%d8%a7%d9%86%d8%ac%d9%84%d9%8a%d8%b2%d9%8a%d8%a9-global-paradigm-engl/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-30",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-0ddd3e7c7903",
@@ -11568,7 +11592,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d9%85%d8%a7%d8%ac%d8%b3%d8%aa%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-majesty-international-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-30",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-34ddaa306b8a",
@@ -11633,7 +11657,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ac%d8%b1%d9%8a%d9%86-%d9%84%d8%a7%d9%86%d8%af-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-green-land-international-school-gpis/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-30",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-120d8bb39c23",
@@ -11697,7 +11721,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d8%a7%d9%86-%d8%a8%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-rahn-schulen-kairo/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-28",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-6fb32d7e73ac",
@@ -11758,7 +11782,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/palm-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-28",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area"
   ]
@@ -11818,7 +11842,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d9%87-%d8%a8%d9%84%d9%88-%d8%b3%d9%83%d8%a7%d9%8a-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-blue-sky-school-new-cairo/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-24",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-8958ac709ac4",
@@ -11881,7 +11905,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d9%88%d8%af%d8%b1%d9%86-%d8%b3%d9%83%d9%88%d9%84-%d8%a7%d9%84%d8%b4%d8%b1%d9%88%d9%82-al-shrouk-modern-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-24",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b3abb459f972",
@@ -11941,7 +11965,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d9%85%d8%af%d9%8a%d9%86%d8%a9-%d9%86%d8%b5%d8%b1-cairo-international-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-24",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-cb4c7a3e298f",
@@ -11976,7 +12000,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d9%85%d9%86%d8%a7%d8%b1%d8%a7%d8%aa-%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-%d8%a7%d8%b3%d8%a7%d8%b3%d9%8a-%d8%b9%d8%b1%d8%a8%d9%8a-%d8%a8%d9%86%d9%8a%d9%86-manara/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-24",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -12038,7 +12062,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/asten-college/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-24",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3fc8cef5b825",
@@ -12097,7 +12121,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b2%d9%88%d8%b3%d8%b1-%d8%a8%d8%b1%d9%86%d8%b3%d8%b2-zoser-princes-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-24",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-50eca5dda9ca",
@@ -12160,7 +12184,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%83%d8%a7%d8%b1%d8%af%d9%8a%d9%81-%d9%85%d9%88%d8%af%d8%b1%d9%86-cardiff-modern-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-24",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-265fd0b59ace",
@@ -12218,7 +12242,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%a7%d9%86%d8%aa-%d9%83%d8%a7%d8%aa%d8%b1%d9%8a%d9%86-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-st-catherine-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-24",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-2806a5f59473",
@@ -12276,7 +12300,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d8%a7%d9%87%d8%a8%d8%a7%d8%aa-%d8%a7%d9%84%d8%b1%d8%a7%d8%b9%d9%8a-%d8%a7%d9%84%d8%b5%d8%a7%d9%84%d8%ad-%d8%a7%d9%84%d8%b9%d8%b7%d8%a7%d8%b1-gss-elaatar/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-24",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-0e625485a6c5",
@@ -12336,7 +12360,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b3%d9%8a%d8%af%d8%a9-%d8%ae%d8%af%d9%8a%d8%ac%d8%a9-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-elsayeda-khadiga-school-sks/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-24",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-053b4fb72ee4",
@@ -12403,7 +12427,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d9%8a-%d9%83%d8%b1%d9%86%d9%83-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-b-karnak-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-24",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d6934c0fbb0c",
@@ -12456,7 +12480,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d9%8a%d8%b1-%d8%af%d9%8a-%d8%af%d9%8a%d9%88-%d8%ac%d8%a7%d8%b1%d8%af%d9%86-%d8%b3%d9%8a%d8%aa%d9%8a-le-college-de-la-mere-de-dieu-garden-city/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-24",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area"
   ]
@@ -12525,7 +12549,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d9%85%d8%b3%d9%8a%d8%b3-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%a8%d8%a7%d9%84%d8%af%d9%82%d9%8a-ramsis-language-school-dokki/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-24",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-5ad4666b5456",
@@ -12590,7 +12614,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%81%d8%b1%d9%8a%d8%b1-%d8%a8%d8%a7%d8%a8-%d8%a7%d9%84%d9%84%d9%88%d9%82-freres-bab-ellouk/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-24",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-332988dafb98",
@@ -12646,7 +12670,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b3%d9%84%d8%a7%d9%85-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa-%d8%a7%d9%84%d8%b9%d8%a8%d8%a7%d8%b3%d9%8a%d8%a9-el-salam-language-s/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-24",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-9f15c82b5769",
@@ -12702,7 +12726,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%a7%d9%86%d8%aa-%d9%85%d8%a7%d8%b1%d9%8a-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%ad%d9%84%d9%88%d8%a7%d9%86-saint-mary-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-24",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a0f95c00265d",
@@ -12742,7 +12766,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%b1%d9%88%d8%a7%d8%af-%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d9%82%d8%a8%d9%84-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-future-pioneers-language-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-24",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -12797,7 +12821,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d8%b1%d8%a7%d8%b9%d9%85-%d9%85%d9%88%d8%af%d8%b1%d9%86/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-24",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -12860,7 +12884,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/el-tawfikia-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-24",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-981e1392eac8",
@@ -12924,7 +12948,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%ac%d9%85%d9%87%d9%88%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-gpls/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-24",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a4613fd62dc6",
@@ -12990,7 +13014,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a3%d9%88%d9%84%d8%a7%d8%af-%d8%a7%d9%84%d9%86%d9%8a%d9%84-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-nile-sons-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-5f306cc979df",
@@ -13041,7 +13065,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/al-omran-college-semi-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-17",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "languages"
   ]
@@ -13110,7 +13134,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/heliopolis-international-modern-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a82e9e3cede7",
@@ -13173,7 +13197,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/st-anthony-international-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f5ddfd9a4f0e",
@@ -13235,7 +13259,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%a7%d9%86-%d8%a8%d9%8a%d8%aa%d8%b1-%d8%a7%d9%84%d8%ad%d8%ac%d8%a7%d8%b2-st-peters-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-604862d0ef9f",
@@ -13287,7 +13311,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%ad%d8%b1%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-el-horreya-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c59cd54e7578",
@@ -13346,7 +13370,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b9%d9%82%d9%84-%d8%a7%d9%84%d9%85%d8%a8%d8%af%d8%b9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-creative-mind-language-school-cms/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-5ec40815e0c3",
@@ -13407,7 +13431,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d9%88%d9%8a%d8%a7%d9%84-%d9%87%d8%a7%d9%88%d8%b3-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-royal-house-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-bfb23e133d52",
@@ -13466,7 +13490,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b7%d9%8a%d8%a8%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%83%d8%a7%d9%85%d9%84%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-integrated-thebes-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-20a60e107c94",
@@ -13523,7 +13547,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%b9%d9%87%d8%af-%d8%a7%d9%84%d8%a8%d9%8a%d8%a7%d9%86-%d8%a7%d9%84%d8%a3%d8%b2%d9%87%d8%b1%d9%89-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-5be7fc4956f3",
@@ -13532,6 +13556,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "area": "القاهرة · المعادي",
   "address": "5 شارع 82 المعادي - القاهرة",
   "phone": "0223581980",
+  "phoneNote": "آخر رقم معروف، من قراءة 26 نوفمبر 2026. صفحة الدليل مش بتنشر رقم دلوقتي، فالرقم مش مؤكد إنه شغال",
   "phones": [
    "0223581980",
    "0223584491"
@@ -13571,7 +13596,10 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ad%d8%af%d8%a7%d8%a6%d9%82-%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%af%d9%89-%d8%a7%d9%84%d9%82%d9%88%d9%85%d9%8a%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "unconfirmed": [
+   "phone"
+  ],
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-47b26e9e6d21",
@@ -13618,7 +13646,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d8%b4%d9%8a%d8%af-%d8%a7%d9%84%d9%82%d9%88%d9%85%d9%8a%d8%a9-elrashid-national-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-7e522e4a88ed",
@@ -13675,7 +13703,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b5%d9%81%d9%88%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-safwa-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e46450fc46ad",
@@ -13737,7 +13765,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d9%88%d8%b1-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-noor-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ab94108e6576",
@@ -13790,7 +13818,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%82%d9%88%d9%85%d9%8a%d8%a9-%d9%85%d9%86%d8%b4%d9%8a%d8%a9-%d8%a7%d9%84%d8%a8%d9%83%d8%b1%d9%8a-qawmit-elbakry-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-4e40a9eef9dd",
@@ -13852,7 +13880,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%86%d8%b2%d9%87%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-nozha-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b2d9cf133811",
@@ -13861,6 +13889,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "area": "القاهرة · حلوان",
   "address": "مجاورة 3 - مدينة 15 مايو - حلوان - القاهرة",
   "phone": "0225507610",
+  "phoneNote": "آخر رقم معروف، من قراءة 26 نوفمبر 2026. صفحة الدليل مش بتنشر رقم دلوقتي، فالرقم مش مؤكد إنه شغال",
   "phones": [
    "0225507610",
    "0225510060"
@@ -13906,7 +13935,10 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d8%b1%d8%a7%d8%b9%d9%85-15-%d9%85%d8%a7%d9%8a%d9%88-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "unconfirmed": [
+   "phone"
+  ],
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-fb0eea23b6cc",
@@ -13966,7 +13998,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d9%88%d8%a7%d8%af%d9%89-%d8%a7%d9%84%d9%86%d9%8a%d9%84-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-%d8%a8%d8%a7%d9%84%d9%85%d8%b9%d8%b5%d8%b1%d8%a9-wadi-el-nile-privte-schoo/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-23c3104b9424",
@@ -14030,7 +14062,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%a7%d9%84%d9%81%d9%8a%d8%b1%d9%86-%d9%83%d9%88%d9%84%d8%af%d8%ac-malvern-college-egypt/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ac2bd2f03e8b",
@@ -14091,7 +14123,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d9%86%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d8%b4%d8%b1%d9%88%d9%82-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-manaret-al-shorouk-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-4a007166d8c7",
@@ -14151,7 +14183,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d8%b1%d9%88%d9%81%d8%a7%d9%86%d8%b3-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-provence-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f6466aacc467",
@@ -14212,7 +14244,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%ae%d8%aa%d8%a7%d8%b1-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-al-mokhtar-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b8786b52bfa6",
@@ -14270,7 +14302,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d8%a4%d9%8a%d8%a9-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d9%87-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-modern-vision-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-8a1c8fc605e6",
@@ -14327,7 +14359,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/badr-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-65bb4c95e071",
@@ -14386,7 +14418,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%84%d9%8a%d8%a8%d8%b1%d8%aa%d9%8a-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-liberty-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-4104debf3a6b",
@@ -14443,7 +14475,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d9%88%d9%8a%d8%a7%d9%84%d9%8a%d9%88%d8%b3%d9%81-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-royal-youssef-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-6cd40fd62d17",
@@ -14500,7 +14532,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d9%85%d9%8a%d9%86%d8%a7-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-mena-language-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d99f0c12fdb1",
@@ -14553,7 +14585,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%82%d8%a7%d8%a6%d8%af-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-el-qaed-private-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-333a77860d84",
@@ -14610,7 +14642,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%a7%d9%86-%d8%ac%d9%88%d8%b1%d8%ac-%d9%85%d8%af%d9%8a%d9%86%d8%a9-%d9%86%d8%b5%d8%b1-st-georges-college-nasr-city/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-087b6bd049c6",
@@ -14679,12 +14711,13 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d9%86%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%af%d9%8a-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-manarat-el-maadi-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-16896b6e4770",
   "name": "مدرسة الخلفاء الراشدين الخاصة حدائق المعادي - Elkholafaa Elrashedeen",
   "type": "لغات / خاص",
+  "phone": "01008818546",
   "area": "القاهرة · المعادي",
   "address": "رقم 1 شارع المهندس رضا من شارع عبد الحميد مكي - حدائق المعادي - المعادي - القاهرة",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 28,000 جنيه، العام الدراسي غير محدد، آخر تحديث للصفحة 11 مارس 2026). غير مؤكدة؛ راجع المدرسة",
@@ -14728,7 +14761,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%ae%d9%84%d9%81%d8%a7%d8%a1-%d8%a7%d9%84%d8%b1%d8%a7%d8%b4%d8%af%d9%8a%d9%86-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-%d8%ad%d8%af%d8%a7%d8%a6%d9%82-%d8%a7/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-5748a4ac3d3c",
@@ -14791,7 +14824,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d8%b9%d9%84%d9%8a%d8%a7%d8%a1-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-el-alyaa-private-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-50164f936c67",
@@ -14841,7 +14874,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d8%b1%d9%81%d8%a7-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d9%87-elshorfa-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a2cf1d4237d7",
@@ -14849,7 +14882,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "type": "لغات / خاص",
   "area": "القاهرة · مدينة نصر",
   "address": "شارع تعز من شارع البطراوي القاهرة ،مديننة نصر ، القاهرة، مصر",
-  "phone": "0224020427",
+  "phone": "0224050427",
   "fees": "المصروفات غير مؤكدة؛ راجع المدرسة",
   "lat": 30.06135,
   "lng": 31.32771,
@@ -14877,7 +14910,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%af%d9%8a%d9%86%d8%a9-%d9%86%d8%b5%d8%b1-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-nasr-city-private-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -14928,7 +14961,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%87%d8%a7%d8%a8%d9%8a-%d9%84%d8%a7%d9%86%d8%af-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-happy-land-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area",
    "address",
@@ -14988,7 +15021,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/rowad-almostaqbal-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-177a5aa1e650",
@@ -15045,7 +15078,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d9%84%d9%83%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-queen-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-534819d3ee4b",
@@ -15054,6 +15087,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "area": "القاهرة · المقطم",
   "address": "المقطم - الهضبة الوسطى - الحي الأول - بالقرب من محطة طاقة - القاهرة",
   "phone": "01273339601",
+  "phoneNote": "آخر رقم معروف، من قراءة 26 نوفمبر 2026. صفحة الدليل مش بتنشر رقم دلوقتي، فالرقم مش مؤكد إنه شغال",
   "phones": [
    "01273339601",
    "+201273339602"
@@ -15106,7 +15140,10 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d9%87%d8%a7%d8%b1%d9%88%d8%af%d8%b2-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-harrods-language-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "unconfirmed": [
+   "phone"
+  ],
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-6098b19c746f",
@@ -15167,7 +15204,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/baron-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-99205d3934eb",
@@ -15176,6 +15213,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "area": "القاهرة · حلوان",
   "address": "ش رايل - وسط مساكن مصر العليا - حلوان - القاهرة",
   "phone": "01027399995",
+  "phoneNote": "آخر رقم معروف، من قراءة 26 نوفمبر 2026. صفحة الدليل مش بتنشر رقم دلوقتي، فالرقم مش مؤكد إنه شغال",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 27,466 جنيه، للعام الدراسي 2025/2026، آخر تحديث للصفحة 11 مارس 2026). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 27466,
@@ -15221,7 +15259,10 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d8%b1%d8%a7%d9%8a%d8%aa-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-bright-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "unconfirmed": [
+   "phone"
+  ],
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e19b3db06c44",
@@ -15279,7 +15320,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b2%d9%87%d9%88%d8%b1-%d8%a7%d9%84%d9%8a%d8%a7%d8%b3%d9%85%d9%8a%d9%86-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-zohour-el-yasmeen-school-zys/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e893a816ea3e",
@@ -15342,7 +15383,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/new-smart-el-shorouk-city/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-80e665c3bff2",
@@ -15405,7 +15446,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d9%88%d8%b1-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-noor-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-2a0ce20a9a9a",
@@ -15460,7 +15501,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d8%a7%d8%a6%d8%af-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d9%85%d8%b5%d8%b1-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-pioneer-language-school-heliopolis/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-876e66c8bf28",
@@ -15512,7 +15553,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%83%d9%84%d9%8a%d9%88%d8%a8%d8%a7%d8%aa%d8%b1%d8%a7-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-cleopatra-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a41420675bf4",
@@ -15576,7 +15617,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a8%d9%8a%d8%a7%d9%86-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-al-bayan-modern-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-61ef1409d9c5",
@@ -15634,7 +15675,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/fatma-elzahraa-private-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-84066730f2d2",
@@ -15695,7 +15736,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d8%af%d8%b1-%d8%a7%d9%84%d8%a7%d8%b3%d9%84%d8%a7%d9%85-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-badr-al-islam-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f0dd859829b2",
@@ -15760,7 +15801,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d9%86%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d8%b3%d8%a7%d9%84%d9%85-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-manaret-al-salem-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d5bc6728c2d1",
@@ -15806,7 +15847,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b9%d9%84%d8%a7-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-al-ola-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area",
    "address",
@@ -15851,7 +15892,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a3%d9%87%d8%b1%d8%a7%d9%85-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-al-ahram-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -15897,7 +15938,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84-%d9%8a%d8%a7%d8%b3%d8%b1-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-al-yasser-language-school-yls/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area",
    "address",
@@ -15976,7 +16017,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%ba%d8%b1%d9%8a%d8%a7%d9%86%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-gheriany-international-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-dacdc8e3a80c",
@@ -16040,7 +16081,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%84%d9%8a%d8%b3%d9%8a%d9%87-%d8%a8%d8%a7%d9%84%d8%b2%d8%a7%d9%83-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-lycee-international-balzac/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c11e863dbcdf",
@@ -16107,7 +16148,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%83%d8%b1%d9%85%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-al-karma-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-10f6fec3fb10",
@@ -16175,7 +16216,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/amal-st-michael-college/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-fbad2efd70ad",
@@ -16240,7 +16281,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%83%d9%84%d9%8a%d8%a9-%d8%b1%d9%85%d8%b3%d9%8a%d8%b3-%d9%84%d9%84%d8%a8%d9%86%d8%a7%d8%aa-ramses-college-for-girls/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-590281a57355",
@@ -16304,7 +16345,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d8%b1%d9%8a%d8%aa%d9%8a%d8%b4-%d9%83%d9%88%d9%84%d9%88%d9%85%d8%a8%d9%8a%d8%a7-%d8%a7%d9%84%d9%83%d9%86%d8%af%d9%8a%d8%a9-bccis/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-08",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-22f540d501b9",
@@ -16379,7 +16420,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ac%d8%b1%d9%8a%d9%86-%d8%b3%d9%8a%d8%aa%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-green-city-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-05",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-284be5ea7b8f",
@@ -16436,7 +16477,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/nefertari-deutsche-internationale-schule/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-03",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-526fda957041",
@@ -16499,7 +16540,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/scholars-international-language-school-sils/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-03-03",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-1b599832a0bd",
@@ -16557,7 +16598,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/the-american-school-of-egypt/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-26",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-af9fb82c92b3",
@@ -16618,7 +16659,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/manhattan-elite-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-25",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-96eec21f1bcd",
@@ -16682,7 +16723,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/moon-gardens-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-25",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-cd68d5d4b030",
@@ -16740,7 +16781,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/kings-school-the-crown/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-25",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-313d001c3939",
@@ -16805,7 +16846,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a5%d9%8a%d9%85%d8%b3-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-aims-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-24",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-4805028e4532",
@@ -16813,7 +16854,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "type": "إنترناشونال (أمريكي/بريطاني)",
   "area": "القليوبية · العبور",
   "address": "بجوار مسجد الفتاح ؛ العبور الجديدة ؛ محافظه القاهرة",
-  "phone": "012%200265%209999",
+  "phone": "01202659999",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 38,000 جنيه، للعام الدراسي 2025/2026، آخر تحديث للصفحة 23 فبراير 2026). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 38000,
@@ -16868,7 +16909,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/green-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-23",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-108341f9ca59",
@@ -16930,7 +16971,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a3%d8%a8%d9%88-%d8%a8%d9%83%d8%b1-%d8%a7%d9%84%d8%b5%d8%af%d9%8a%d9%82-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-abo-bakr-official/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-22",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-4e6cab4fd057",
@@ -16990,7 +17031,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%a7%d8%b1%d9%81%d9%84-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-marvel-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-86a8f89dd83d",
@@ -17035,7 +17076,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a8%d8%a7%d8%b1%d8%a7%d8%af%d9%8a%d8%b3-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-paradise-language-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-05a46e194a60",
@@ -17099,7 +17140,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%83%d8%a7%d9%8a%d8%b1%d9%88-%d9%88%d9%8a%d8%b3%d8%aa-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-cairo-west-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-90aeb7df03e6",
@@ -17159,7 +17200,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d9%8a%d9%88-%d8%af%d9%8a%d8%b3%d9%83%d9%81%d8%b1%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-new-discovery-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-eb2ddda47052",
@@ -17215,7 +17256,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d8%b1%d8%a7%d9%8a%d9%85-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-prime-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-391ae7a1aceb",
@@ -17282,7 +17323,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%8a%d9%81%d9%84%d9%88%d8%b4%d9%86-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-evolution-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f5d607424d2d",
@@ -17291,6 +17332,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "area": "الجيزة · صفط اللبن",
   "address": "صفط اللبن ؛ طريق كرداسه ؛ محافظة الجيزه",
   "phone": "010%203293%209544",
+  "phoneNote": "آخر رقم معروف، من قراءة 26 نوفمبر 2026. صفحة الدليل مش بتنشر رقم دلوقتي، فالرقم مش مؤكد إنه شغال",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 35,000 جنيه، للعام الدراسي 2025/2026، آخر تحديث للصفحة 19 فبراير 2026). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 35000,
@@ -17345,7 +17387,10 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/nature-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-19",
-  "checkedAt": "2026-11-26"
+  "unconfirmed": [
+   "phone"
+  ],
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-9b00aaa3a5a4",
@@ -17415,7 +17460,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/future-knights-international-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-19",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ddf17b3cf2a3",
@@ -17423,7 +17468,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "type": "إنترناشونال (أمريكي/بريطاني)",
   "area": "القاهرة · المقطم",
   "address": "طريق اكاديمية الجزيرة العالي ؛ المقطم ؛ محافظه القاهرة",
-  "phone": "012%208226%206668",
+  "phone": "01282266668",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 62,000 جنيه، للعام الدراسي 2025/2026، آخر تحديث للصفحة 19 فبراير 2026). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 62000,
@@ -17477,7 +17522,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/noon-international-college/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-19",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c1b3a7f59b1b",
@@ -17550,7 +17595,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%a7%d9%86%d9%87%d8%a7%d8%aa%d9%86-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-manhattan-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-959ddb5b675e",
@@ -17620,7 +17665,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b4%d9%8a%d8%b1%d8%a7%d8%aa%d9%88%d9%86-%d9%87%d9%84%d9%8a%d9%88%d8%a8%d9%88%d9%84%d9%8a%d8%b3-sheraton-heliopolis-language-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-657d41fa0003",
@@ -17690,7 +17735,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d8%b9%d8%b1%d9%88%d8%a8%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa-%d8%a8%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%af%d9%8a-orouba-language-school-maadi/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-9a6c9b4c0830",
@@ -17699,6 +17744,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "area": "القاهرة · التجمع الخامس",
   "address": "ش 51- المنطقة السادسة- بالقرب من مدرسة الشويفات الدولية - الحى الاول - التجمع الخامس - القاهرة الجديدة - القاهرة",
   "phone": "‪012%208569%205500‬",
+  "phoneNote": "آخر رقم معروف، من قراءة 26 نوفمبر 2026. صفحة الدليل مش بتنشر رقم دلوقتي، فالرقم مش مؤكد إنه شغال",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 44,000 جنيه، للعام الدراسي 2025/2026، آخر تحديث للصفحة 17 فبراير 2026). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 44000,
@@ -17759,7 +17805,10 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d9%85%d8%a7%d9%86%d9%88%d8%b1-%d9%87%d8%a7%d9%88%d8%b3-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-manor-house-international-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-17",
-  "checkedAt": "2026-11-26"
+  "unconfirmed": [
+   "phone"
+  ],
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3b6349300349",
@@ -17829,7 +17878,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b7%d9%8a%d8%a8%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%af%d9%8a-thebes-el-maadi-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f7e1c5560193",
@@ -17902,7 +17951,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d9%83%d9%85%d8%a8%d8%b1%d9%8a%d8%af%d8%ac-%d9%85%d8%b5%d8%b1-%d8%a7%d9%84%d9%85%d8%aa%d9%83%d8%a7%d9%85%d9%84%d8%a9-egypt-integrated-schools-eis/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-47a21bd421cc",
@@ -17965,7 +18014,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/sama-international-college/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-16",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-1022e226f753",
@@ -18033,7 +18082,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ac%d9%84%d9%88%d8%a8%d8%a7%d9%84-%d8%a8%d8%a7%d8%b1%d8%a7%d8%af%d8%a7%d9%8a%d9%85-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d9%87-global-paradigm-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-14",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-54d7534da8c6",
@@ -18094,7 +18143,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%b3%d9%85%d8%a7%d8%b1%d8%aa-%d8%b3%d9%8a%d8%aa%d9%8a-smart-city-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-14",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b503cf818b5f",
@@ -18160,7 +18209,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a3%d9%87%d8%b1%d8%a7%d9%85%d8%a7%d8%aa-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-pyramids-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-14",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-bbf5c0d6e7b4",
@@ -18213,7 +18262,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/new-century-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d9bf2391aa0f",
@@ -18267,7 +18316,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/talae-al-amal-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f6ed3d03d00e",
@@ -18323,7 +18372,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%b5%d8%b1-egypt-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-53b321872700",
@@ -18381,7 +18430,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d9%88%d8%af%d8%b1%d9%86-%d8%b3%d9%83%d9%88%d9%84-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%a7%d8%ad%d9%85%d8%af-%d8%b9%d8%b5%d9%85%d8%aa-modern-school-ahmed-esmat/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-1bb23ee82573",
@@ -18442,7 +18491,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%ae%d9%84%d9%88%d8%af-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-eternity-school-of-egypt/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e415cafd0bb0",
@@ -18509,7 +18558,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-cairo-international-school-giza/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-6dadc4e49d46",
@@ -18571,7 +18620,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d9%82%d8%a8%d9%84-%d8%a7%d9%84%d9%81%d8%b1%d9%86%d8%b3%d9%8a%d8%a9-lecole-de-lavenir/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e1d88775176a",
@@ -18630,7 +18679,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/hayah-international-academy-west/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d8552791ef1d",
@@ -18687,7 +18736,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d8%b1%d8%a7%d8%a6%d8%af%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-egyptian-pioneer-schools-languages/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-42ff109476af",
@@ -18739,7 +18788,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d8%b6%d9%88%d9%89-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-radwa-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f37fcf3382bc",
@@ -18803,7 +18852,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%af%d9%88%d9%85-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-dome-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a748e72e4b90",
@@ -18878,7 +18927,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d9%85%d9%8a%d8%af%d9%84-%d8%a5%d9%8a%d8%b3%d8%aa-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-middle-east-international-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-8165fdf20611",
@@ -18937,7 +18986,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ac%d9%8a%d8%b2%d8%a9-%d9%85%d9%8a%d8%aa%d8%b1%d9%88%d8%a8%d9%88%d9%84%d9%8a%d8%aa%d9%8a%d8%a7%d9%86-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-giza-metropolitan-language-schoo/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a40c74b1354b",
@@ -19003,7 +19052,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%b1%d9%88%d9%8a%d8%a7%d9%84-%d8%a7%d9%86%d8%aa%d8%b1%d9%86%d8%a7%d8%b4%d9%8a%d9%88%d9%86%d8%a7%d9%84-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-royal-international-language-sch/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e5163b53d546",
@@ -19068,7 +19117,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/concord-international-college-cic/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e16a5a1872f4",
@@ -19132,7 +19181,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%83%d8%a7%d8%a8%d9%8a%d8%aa%d8%a7%d9%84-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d8%a3%d9%83%d8%aa%d9%88%d8%a8%d8%b1-capital-international-school-october/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e47abdf95637",
@@ -19194,7 +19243,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b3%d9%84%d9%8a%d9%85%d8%a7%d9%86%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-solaimaneyah-international-school-sis/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b332e89b6565",
@@ -19252,7 +19301,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%a7%d8%b3%d8%aa%d8%b1%d8%b2-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-masters-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-08",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-14758fcae080",
@@ -19316,7 +19365,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%a7%d9%86%d8%aa-%d9%85%d8%a7%d8%b1%d9%8a-%d8%a5%d9%84%d9%8a%d8%a7%d8%b3-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-sme-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-089b5af22a66",
@@ -19376,7 +19425,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/elmahdy-private-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-03",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area"
   ]
@@ -19439,7 +19488,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/new-maadi-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-03",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-190316d524bc",
@@ -19499,7 +19548,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d9%88%d8%a7%d8%b3%d9%8a-%d9%85%d8%b5%d8%b1-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-rawasy-misr-international-school-rmis/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-83dda71e9146",
@@ -19556,7 +19605,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d9%82%d8%a8%d9%84-%d8%a7%d9%84%d9%85%d8%aa%d9%83%d8%a7%d9%85%d9%84%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-future-integrated-language-schoo/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b1d2809a7715",
@@ -19613,7 +19662,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/al-safa-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f93c48e80b18",
@@ -19670,7 +19719,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%88%d9%8a%d9%86%d8%b1%d8%b2-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-winners-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-20d9c53d288d",
@@ -19729,7 +19778,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d8%a3%d9%84%d8%b3%d9%86-%d8%a7%d9%84%d8%a3%d8%b2%d9%87%d8%b1%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-alalson-azhari-language-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-9a5a0c597d49",
@@ -19792,7 +19841,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b9%d9%85%d8%b1%d8%a7%d9%86-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-alomran-language-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-88e8d6c206a8",
@@ -19851,7 +19900,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/knowledge-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-792805c8dafe",
@@ -19883,7 +19932,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d9%85%d8%a7%d8%b1%d8%aa-%d8%ac%d9%8a%d9%86%d9%8a%d8%b1%d9%8a%d8%b4%d9%86-smart-generations-school-sgs/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-02",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -19953,7 +20002,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b5%d9%86-%d8%b1%d8%a7%d9%8a%d8%b2-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d9%85%d8%b5%d8%b1-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-sunrise-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-5587f0de72eb",
@@ -20008,7 +20057,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%a7%d9%86%d8%aa-%d9%81%d8%a7%d8%aa%d9%8a%d9%85%d8%a7-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-st-fatima-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-02-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-21330bb3a321",
@@ -20017,6 +20066,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "area": "القاهرة · مدينة نصر",
   "address": "شارع حسن المأمون - بجوار النادي الاهلي - المنطقة السادسة - مدنية نصر - القاهرة",
   "phone": "010%201643%208087",
+  "phoneNote": "آخر رقم معروف، من قراءة 26 نوفمبر 2026. صفحة الدليل مش بتنشر رقم دلوقتي، فالرقم مش مؤكد إنه شغال",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 2,428 جنيه، للعام الدراسي 2025/2026، آخر تحديث للصفحة 28 يناير 2026). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 2428,
@@ -20065,7 +20115,10 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%af-%d8%b4%d8%b1%d9%8a%d9%81-%d8%a7%d9%84%d8%b3%d8%a8%d8%a7%d8%b9%d9%8a-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d8%ba%d8%a7/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-28",
-  "checkedAt": "2026-11-26"
+  "unconfirmed": [
+   "phone"
+  ],
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-2acfdece1cb1",
@@ -20129,7 +20182,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d9%88%d8%b4%d9%86-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-notion-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-28",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-7da53c06c462",
@@ -20191,7 +20244,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b2%d9%88%d9%8a%d9%84-%d8%b3%d9%85%d8%a7%d8%b1%d8%aa-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-zewail-smart-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-27",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a0ec15992f3a",
@@ -20260,7 +20313,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d9%85%d8%a7%d8%b1%d8%aa-%d9%81%d9%8a%d8%ac%d9%86-smart-vision-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-26",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3a93a26b5470",
@@ -20329,7 +20382,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d9%8a%d9%88-%d9%85%d8%a7%d9%86%d9%88%d8%b1-%d9%87%d8%a7%d9%88%d8%b3-%d8%a7%d9%83%d8%aa%d9%88%d8%a8%d8%b1-new-manor-house-school-october/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-26",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-4a2bf451de9b",
@@ -20403,7 +20456,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d9%85%d8%b5%d8%b1-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-misr-language-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-26",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-bacec8ccfb14",
@@ -20458,7 +20511,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-the-egyptian-international-school-eis/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-26",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-8884cb1856a4",
@@ -20532,7 +20585,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%a7%d9%84%d9%82%d8%b7%d8%a7%d9%85%d9%8a%d8%a9-egyptian-language-school-kattame/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-26",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-4d0394a4d177",
@@ -20583,7 +20636,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/the-egyptian-language-school-elsherouk-els/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-26",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-2cf0f5536755",
@@ -20641,7 +20694,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d9%85%d8%af%d9%8a%d9%86%d8%a9-%d9%86%d8%b5%d8%b1-egyptian-language-school-nacrcity/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-26",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-cc382960022b",
@@ -20699,7 +20752,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/oyoun-masr-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-25",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-8c5c1cb1488c",
@@ -20759,7 +20812,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a3%d9%88%d8%b1%d9%85%d8%a7%d9%86-%d8%a7%d9%8a%d9%84%d9%8a%d8%aa-orman-elite-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-25",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-72e9a0b64634",
@@ -20822,7 +20875,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d9%85%d8%a7%d8%b1%d8%aa-%d9%88%d8%a7%d9%8a-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-smart-way-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-25",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-2ac4d161412c",
@@ -20881,7 +20934,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d9%8a%d9%88-%d9%81%d9%8a%d8%ac%d9%86-%d8%ad%d8%af%d8%a7%d8%a6%d9%82-%d8%a7%d9%84%d8%a7%d9%87%d8%b1%d8%a7%d9%85-new-vision-school-hadayek-alahram/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-25",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-358d32e4b665",
@@ -20929,7 +20982,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d8%b4%d8%a8%d8%a7%d9%86-%d8%a7%d9%84%d9%85%d8%b3%d9%84%d9%85%d9%8a%d9%86-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-25",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-cf90e00060b5",
@@ -20990,7 +21043,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%b9%d8%a7%d9%87%d8%af-%d8%a7%d9%84%d8%a8%d8%ae%d8%a7%d8%b1%d9%8a-%d8%a7%d9%84%d8%a3%d8%b2%d9%87%d8%b1%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-albukhary-azharian-language-institutes/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-25",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-96f17be08e08",
@@ -21051,7 +21104,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d9%87%d8%a7%d8%b1%d8%a7%d8%aa-%d8%b3%d9%88%d8%a8%d8%b1-%d8%ac%d9%84%d9%88%d8%a8%d8%a7%d9%84-maharat-super-global-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-25",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-4f484c7b40ee",
@@ -21101,7 +21154,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%84%d9%8a%d8%b3%d9%8a%d9%87-%d8%a7%d9%84%d8%ad%d8%b1%d9%8a%d8%a9-%d8%a8%d8%a7%d9%84%d8%b2%d9%85%d8%a7%d9%84%d9%83-lycee-al-horreya-de-zamalek/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-25",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-59472bbf8e59",
@@ -21157,7 +21210,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d9%82%d8%a8%d9%84-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-modern-future-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-25",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-38a38c67925a",
@@ -21208,7 +21261,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%86%d9%87%d8%a7%d8%b1-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-25",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-7ad93396e478",
@@ -21271,7 +21324,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a8%d8%af%d8%b1-%d8%aa%d8%a7%d9%8a%d8%ac%d8%b1%d8%b2-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-badr-tigers-modern-language-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-25",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3a3847ff24a8",
@@ -21330,7 +21383,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d8%a3%d9%88%d8%b1%d9%85%d8%a7%d9%86-%d9%83%d9%88%d9%84%d8%af%d8%ac-orman-college/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-25",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-02e880d3081f",
@@ -21393,7 +21446,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%81%d8%a7%d9%84%d9%83%d9%88%d9%86-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-falcon-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-25",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-06cde7b5bd10",
@@ -21454,7 +21507,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%af%d9%8a%d9%86%d8%aa%d9%8a-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-madinaty-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-25",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-2866d8a3db62",
@@ -21510,7 +21563,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%ac%d9%8a%d9%84-2000-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-geel-2000-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-25",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b682f5c23084",
@@ -21571,7 +21624,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%86%d8%ac%d9%84%d9%88-%d8%a7%d9%85%d8%b1%d9%8a%d9%83%d8%a7%d9%86-anglo-american-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-22",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-90c2a6e563e9",
@@ -21631,7 +21684,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/anglo-american-school-new-capital/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-22",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-00db5e0ef366",
@@ -21696,7 +21749,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/wisdom-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-55b3cf6c1d28",
@@ -21762,7 +21815,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%af%d9%88%d9%81%d8%b1-%d8%a7%d9%84%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-dover-american-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-0615002483fb",
@@ -21828,7 +21881,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ad%d9%88%d8%aa%d8%a8-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-hotep-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-dd03885acda1",
@@ -21889,7 +21942,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%81%d9%8a%d9%88%d8%aa%d8%b4%d8%b1%d8%b2-%d8%a7%d9%84%d9%81%d8%b3%d8%b7%d8%a7%d8%b7-futures-language-schools-fustat/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e0a2ded7da07",
@@ -21950,7 +22003,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b9%d8%ab%d9%85%d8%a7%d9%86-%d8%a8%d9%86-%d8%b9%d9%81%d8%a7%d9%86-othman-ibn-afan-school-fls/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-de24dabc280b",
@@ -22012,7 +22065,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%81%d9%8a%d9%88%d8%aa%d8%b4%d8%b1%d8%b2-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%a8%d9%86%d8%a7%d8%aa-futures-language-schools-girls/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-960dbff3eb99",
@@ -22071,7 +22124,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%81%d9%8a%d9%88%d8%aa%d8%b4%d8%b1%d8%b2-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d9%82%d8%b7%d9%85-futures-language-school-moqattam/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-012c2714852f",
@@ -22140,7 +22193,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%a7%d9%86-%d8%b4%d8%a7%d8%b1%d9%84-%d8%a8%d9%88%d8%b1%d9%88%d9%85%d9%89-%d8%a7%d9%84%d8%a7%d9%84%d9%85%d8%a7%d9%86%d9%8a%d8%a9-deutsche-schule-der-borromaerin/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-01a2870c0436",
@@ -22201,7 +22254,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b3%d8%b1%d8%a7%d8%ac-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-el-serag-languages-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-fd6d15c2b81f",
@@ -22258,7 +22311,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d9%88%d9%8a%d8%a7%d9%84-%d8%ac%d8%a7%d8%b1%d8%af%d9%86%d8%b2-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-royal-gardens-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-872a9af5f765",
@@ -22322,7 +22375,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d8%b9%d9%85%d8%b1%d8%a7%d9%86-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-alomran-modern-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-97c8fdce31ad",
@@ -22382,7 +22435,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ac%d9%84%d9%88%d8%b1%d9%8a-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-glory-language-school-gls/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-85c212bf10a9",
@@ -22443,7 +22496,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a8%d8%b7%d8%b1%d8%a7%d9%86-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-batran-language-school-bls/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-0b0cd8cc4071",
@@ -22500,7 +22553,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%ae%d9%84%d9%8a%d9%84-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-el-khalil-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-99910575a61a",
@@ -22557,7 +22610,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a7%d9%86%d8%af%d9%84%d8%b3%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-al-andalusia-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-8824aa95ee89",
@@ -22615,7 +22668,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/saint-joseph-school-%d8%b9%d9%8a%d9%88%d9%86-%d9%85%d8%b5%d8%b1/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-441e0627c95f",
@@ -22670,7 +22723,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%b9%d9%87%d8%af-%d8%a7%d9%84%d9%87%d8%af%d9%89-%d8%a7%d9%84%d8%a3%d8%b2%d9%87%d8%b1%d9%8a-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-al-hoda-azhar-language-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f9b9cb101ebd",
@@ -22726,7 +22779,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b7%d9%84%d8%a7%d8%a6%d8%b9-%d9%85%d9%88%d8%af%d8%b1%d9%86-%d8%b3%d9%83%d9%88%d9%84-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-talaea-modern-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-7d98a247a364",
@@ -22782,7 +22835,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%83%d8%a7%d9%85%d9%84%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%a8%d9%82%d8%a8%d8%a7%d8%a1-el-mass/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-fe9a712be935",
@@ -22790,10 +22843,9 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "type": "إنترناشونال (أمريكي/بريطاني)",
   "area": "غير مؤكد",
   "address": "المجاورة السابعة - اول مدينة العاشر من رمضان",
-  "phone": "010%203228%207370",
+  "phone": "01032287370",
   "phones": [
-   "010%203228%207370",
-   "0554383501"
+   "01032287370"
   ],
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 25,950 جنيه، العام الدراسي غير محدد، آخر تحديث للصفحة 16 يناير 2026). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
@@ -22846,7 +22898,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%83%d8%a7%d9%85%d9%84%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%a7%d9%84%d8%b9%d8%a7%d8%b4%d8%b1/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-16",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area"
   ]
@@ -22906,7 +22958,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%a7%d8%b3%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-el-massa-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-15",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-cfa63e0450a1",
@@ -22970,7 +23022,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%af%d9%8a%d9%86%d8%aa%d9%8a-%d8%a7%d9%84%d9%85%d8%aa%d9%83%d8%a7%d9%85%d9%84%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-madinaty-integrated-language-schools-mils/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-14",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ad90d9dd26b4",
@@ -23026,7 +23078,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%b9%d9%87%d8%af-%d8%a7%d9%84%d8%ba%d8%af-%d8%a7%d9%84%d9%85%d8%b4%d8%b1%d9%82-%d8%a7%d9%84%d8%a3%d8%b2%d9%87%d8%b1%d9%89-alghad-al-moshreq-azharian-institute-gmi/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-13",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "languages"
   ]
@@ -23084,7 +23136,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d8%a8%d8%a7%d9%84%d8%b4%d9%8a%d8%ae-%d8%b2%d8%a7%d9%8a%d8%af-eis-zayed/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a10211246832",
@@ -23143,7 +23195,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%b9%d8%a7%d9%87%d8%af-%d8%aa%d8%a7%d8%ac%d8%a7%d9%86-%d8%a7%d9%84%d8%a3%d8%b2%d9%87%d8%b1%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-tajan-azharian-language-institutes/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ee00a2b95432",
@@ -23205,7 +23257,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/st-michael-american-college/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-84cf1d076ff3",
@@ -23213,7 +23265,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "type": "لغات / خاص",
   "area": "القاهرة · شبرا مصر",
   "address": "12 شارع عبده محمد امام , شارع مسرة شبرا مصر , محافظة القاهرة",
-  "phone": "02%202202%206315",
+  "phone": "02220263150",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 17,600 جنيه، للعام الدراسي 2025/2026، آخر تحديث للصفحة 8 يناير 2026). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 17600,
@@ -23262,7 +23314,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/nile-pioneers-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-08",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-17f52f5c2155",
@@ -23319,7 +23371,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/green-community-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2026-01-06",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ed675a9fa80e",
@@ -23386,7 +23438,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ac%d8%b1%d9%8a%d9%86-%d9%87%d8%a7%d9%8a%d8%aa%d8%b3-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-green-heights-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e3ace98b23fc",
@@ -23427,7 +23479,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ac%d9%8a%d9%84-%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d9%82%d8%a8%d9%84-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-future-generation-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -23489,7 +23541,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ac%d8%b1%d9%8a%d9%86-%d8%b3%d9%8a%d8%aa%d9%89-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-green-city-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-03423c0e0530",
@@ -23548,7 +23600,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d9%87-%d8%ac%d9%84%d9%88%d8%b1%d9%8a%d8%b2-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-glories-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e521536f09f4",
@@ -23606,7 +23658,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%86%d8%b3%d8%a8%d8%a7%d9%8a%d8%b1-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%a7%d9%84%d8%b4%d9%8a%d8%ae-%d8%b2%d8%a7%d9%8a%d8%af-inspire-language-school-zayed/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-598a48a359cc",
@@ -23663,7 +23715,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%b9%d9%87%d8%af-%d8%a7%d8%ac%d9%8a%d8%a7%d8%af-%d8%a7%d9%84%d8%a7%d8%b2%d9%87%d8%b1%d9%89-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-agyad-al-azhari-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b7002b6fe1f6",
@@ -23721,7 +23773,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d9%88%d8%af%d8%b1%d9%86-%d8%b3%d9%83%d9%88%d9%84-%d8%a7%d9%84%d9%85%d8%aa%d9%83%d8%a7%d9%85%d9%84%d8%a9-ims-integrated-modern-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-0d29fa834be8",
@@ -23778,7 +23830,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%ac%d9%88%d9%84%d9%81-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-golf-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-7b91fc11d6f5",
@@ -23847,7 +23899,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d9%88%d8%b1%d9%88%d9%8a%d8%aa%d8%b4-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-norwich-international-college/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e167ebad47af",
@@ -23917,7 +23969,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d9%85%d8%a7-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-sama-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c549e2c2fa73",
@@ -23978,7 +24030,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/wycombe-abbey-cairo-east/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-bbc521d8af39",
@@ -24041,7 +24093,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/brighton-british-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c0ba52b386bf",
@@ -24102,7 +24154,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d9%86%d9%8a%d9%84-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%a8%d8%a7%d9%84%d8%b4%d8%b1%d9%88%d9%82-nile-egyptian-schools-sherouk-branch-nes/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-fd7afc20a6a1",
@@ -24157,7 +24209,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d9%86%d9%8a%d9%84-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d8%b9%d8%a8%d9%88%d8%b1-nile-egyptian-schools-obour/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-4b2b1dada5d8",
@@ -24226,7 +24278,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d9%88%d8%af%d8%b1%d9%86-%d8%b3%d9%83%d9%88%d9%84-%d8%b3%d9%8a%d8%af-%d8%ac%d9%84%d8%a7%d9%84-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-modern-school-sayed-galal/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b9cd7195a992",
@@ -24285,7 +24337,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d9%8a%d9%86%d9%8a%d8%b3%d8%a7%d9%86%d8%b3-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-renaissance-international-school-of-egypt-rise/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c2db5163736a",
@@ -24347,7 +24399,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%a7%d9%86%d8%aa-%d9%81%d8%a7%d8%aa%d9%8a%d9%85%d8%a7-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%a7%d9%84%d8%b9%d8%a8%d8%a7%d8%b3%d9%8a%d8%a9-staint-fatima-laguage-schoo/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-39486e0997bd",
@@ -24407,7 +24459,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a7%d9%81%d8%a7%d9%82-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-al-afak-al-gadeda-international-school-acic/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d3302b768863",
@@ -24473,7 +24525,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d8%b3%d8%a8%d8%a7%d9%8a%d8%b1-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-aspire-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-87b01f0d0de9",
@@ -24534,7 +24586,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a7%d9%86%d8%af%d9%84%d8%b3-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-alandalus-international-school-aais/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-0744995b1127",
@@ -24593,7 +24645,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%af%d8%ac%d9%84%d8%a9-%d9%81%d8%a7%d9%84%d9%8a-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%a8%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%af%d9%8a-degla-valley-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-43ba70e8a050",
@@ -24654,7 +24706,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b5%d9%86-%d8%b1%d8%a7%d9%8a%d8%b2-%d8%b3%d8%aa%d8%a7%d8%b1-sunrise-star-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-db046f026f82",
@@ -24712,7 +24764,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a8%d9%8a%d8%b1%d9%84%d8%b2-%d9%85%d9%88%d8%af%d8%b1%d9%86-%d8%b3%d9%83%d9%88%d9%84-%d8%a7%d9%84%d8%b4%d8%b1%d9%88%d9%82-pearls-of-modern-school-al-sherouk/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-8e78210e24e4",
@@ -24774,7 +24826,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d9%88%d8%af%d8%b1%d9%86-%d8%a3%d9%81%d9%8a%d9%86%d9%8a%d9%88-modern-avenue-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b0831b4be16c",
@@ -24782,7 +24834,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "type": "لغات / خاص",
   "area": "القاهرة · المقطم",
   "address": "الحي السابع - الهضبة الوسطي - المقطم - القاهرة",
-  "phone": "011%202762%202475",
+  "phone": "01127622475",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 38,000 جنيه، للعام الدراسي 2025/2026، آخر تحديث للصفحة 31 ديسمبر 2025). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 38000,
@@ -24829,7 +24881,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%af%d8%ac%d9%84%d8%a9-%d8%b3%d9%85%d8%a7%d8%b1%d8%aa-degla-smart-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-bcfee626cefd",
@@ -24887,7 +24939,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d8%a7%d9%85%d8%aa%d8%a7%d9%86-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-ramatan-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-fc9ca9f22c3a",
@@ -24895,7 +24947,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "type": "لغات / خاص",
   "area": "غير مؤكد",
   "address": "43 كم ، أمام المركز الطبي العالمي ، طريق القاهرة الإسماعيلية الصحراوي ، القاهرة",
-  "phone": "010%206863%209348",
+  "phone": "01068639348",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 27,500 جنيه، العام الدراسي غير محدد، آخر تحديث للصفحة 31 ديسمبر 2025). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 27500,
@@ -24942,7 +24994,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/bardy-language-school-%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d8%b1%d8%af%d9%8a-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area"
   ]
@@ -25010,7 +25062,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ac%d9%8a%d8%aa-%d9%88%d8%a7%d9%89-%d9%85%d9%88%d9%86%d8%aa%d9%8a%d8%b3%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-gateway-international-montessor/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-bb2b6c347fe1",
@@ -25079,7 +25131,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%83%d9%84%d9%8a%d8%a9-%d8%b1%d9%85%d8%b3%d9%8a%d8%b3-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-new-ramses-college-nrc/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-fabe962c2b49",
@@ -25153,7 +25205,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/core-west-college/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b154b57fbcd3",
@@ -25227,7 +25279,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a7%d9%84%d8%b3%d9%86-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-el-alsson-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-31",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area"
   ]
@@ -25292,7 +25344,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/nasr-language-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-30",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-1193e0c692f8",
@@ -25366,7 +25418,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d9%88%d8%aa%d8%b3-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-roots-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-24",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e90b693770be",
@@ -25427,7 +25479,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d9%87-%d9%84%d8%a7%d9%81%d9%86%d8%af%d8%a7-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-lavanda-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-23",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-cfaf2fed69c1",
@@ -25465,7 +25517,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a7%d9%88%d8%b1%d9%85%d8%a7%d9%86-%d8%b3%d9%85%d8%a7%d8%b1%d8%aa-orman-smart-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-23",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -25525,7 +25577,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a7%d9%88%d8%b1%d9%85%d8%a7%d9%86-%d8%b3%d9%85%d8%a7%d8%b1%d8%aa-%d9%85%d8%b5%d8%b1-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-orman-smart-school-heliop/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-23",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-2ef0c8f4f66e",
@@ -25593,7 +25645,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%86%d8%b5%d8%b1-%d9%85%d8%b5%d8%b1-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-el-nasr-school-esc/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-6fb749e0fa39",
@@ -25654,7 +25706,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d8%b4%d8%b1%d8%a7%d9%82%d8%a9-%d8%a7%d9%84%d8%ba%d8%af-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-future-rise-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-8d3454691c13",
@@ -25712,7 +25764,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d8%aa%d9%88%d9%86-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-aton-language-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-15",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-4287eabb95b8",
@@ -25769,7 +25821,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d8%b1%d8%a7%d8%af%d9%8a%d8%b3-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-paradise-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-15",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a2982b203dff",
@@ -25829,7 +25881,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d9%8a%d9%85%d8%a7%d8%b3-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-remas-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-15",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a8604a04add2",
@@ -25887,7 +25939,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d8%b5%d8%b1%d8%ad-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%af%d9%8a-al-sarh-private-schools-maadi/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-15",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3ad1d088fe18",
@@ -25943,7 +25995,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a7%d9%81%d8%a7%d9%82-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-horizon-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-15",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-113c85c6ab22",
@@ -26002,7 +26054,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d9%86%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d8%a8%d9%8a%d8%a7%d9%86-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-manarat-al-bayan-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-15",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-42808fecee9c",
@@ -26060,7 +26112,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a3%d9%84%d9%81%d8%a7-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-alpha-language-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-15",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-6e412306a515",
@@ -26122,7 +26174,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b2%d9%87%d9%88%d8%b1-%d9%85%d8%a7%d9%8a%d9%88-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-%d8%ad%d9%84%d9%88%d8%a7%d9%86/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-15",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-cd3a581db4d3",
@@ -26176,7 +26228,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/alshorouk-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-15",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-605c846327c9",
@@ -26184,7 +26236,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "type": "سيمي انترناشونال",
   "area": "القاهرة · التجمع الخامس",
   "address": "المنطقة الصناعية، قسم ثالث القاهره الجديده، محافظة القاهرة‬",
-  "phone": "010%203495%208320",
+  "phone": "01034958320",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 44,800 جنيه، للعام الدراسي 2026/2027، آخر تحديث للصفحة 11 ديسمبر 2025). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 44800,
@@ -26230,7 +26282,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/dallas-integrated-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-2eed88159695",
@@ -26308,7 +26360,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d8%ae%d9%86%d8%a7%d8%aa%d9%88%d9%86-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-akhnaton-egyptian-language-schools-aels/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-07",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-8aa21515e075",
@@ -26382,7 +26434,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d9%82%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d8%b0%d9%83%d9%8a%d8%a9-kipling-school-smart-village-schools-svs/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-9fd38a44f9b3",
@@ -26448,7 +26500,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a8%d8%b1%d9%8a%d8%b7%d8%a7%d9%86%d9%8a%d8%a9-%d9%81%d9%8a-%d9%85%d8%b5%d8%b1-the-british-school-of-egypt/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-745e93e2e59e",
@@ -26513,7 +26565,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/winchester-british-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-fa4dce0231bf",
@@ -26577,7 +26629,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%84%d9%8a%d8%b3%d9%8a%d9%87-%d8%a3%d9%84%d8%a8%d9%8a%d8%b1-%d9%83%d8%a7%d9%85%d9%88-lycee-albert-camus/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-399922ebbb5d",
@@ -26640,7 +26692,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%87%d8%af%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-alhoda-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-7ced49af95b7",
@@ -26697,7 +26749,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d8%a7%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-alraya-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ac0f41bf6a61",
@@ -26757,7 +26809,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b7%d9%8a%d8%a8%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d9%85%d8%af%d9%8a%d9%86%d8%a9-%d9%86%d8%b5%d8%b1-thebes-language-school-nasr-city/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-411be4b58e2e",
@@ -26821,7 +26873,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d9%8a%d8%aa%d8%a7%d8%ac-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d8%ac%d9%85%d8%b9-%d8%a7%d9%84%d8%ae%d8%a7%d9%85%d8%b3-al-retaj-language-s/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-5ed85e280def",
@@ -26885,7 +26937,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%83%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%a8%d8%b1%d9%8a%d8%b7%d8%a7%d9%86%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d8%a8%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-bicc/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-650db345d528",
@@ -26946,7 +26998,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%83%d9%86%d8%af%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-canadian-international-school-of-egypt/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-329bb00bd2e3",
@@ -27012,7 +27064,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%b5%d8%b1-%d8%a7%d9%84%d8%a8%d8%b1%d9%8a%d8%b7%d8%a7%d9%86%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-egypt-british-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-5fbe8d20d0a8",
@@ -27072,7 +27124,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d9%8a%d8%aa%d8%a7%d8%ac-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-al-retaj-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f132d70f2908",
@@ -27145,7 +27197,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a7%d9%86%d8%ac%d9%84%d9%8a%d8%b2%d9%8a%d8%a9-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-modern-english-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3d7ff1163254",
@@ -27154,6 +27206,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "area": "القاهرة · التجمع الخامس",
   "address": "كومباوند ميفيدا - نهاية شارع التسعين - بجوار الجامعة الامريكية الجديدة - التجمع الخامس - القاهرة الجديدة - القاهرة",
   "phone": "15690",
+  "phoneNote": "آخر رقم معروف، من قراءة 26 نوفمبر 2026. صفحة الدليل مش بتنشر رقم دلوقتي، فالرقم مش مؤكد إنه شغال",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 220,000 جنيه، العام الدراسي غير محدد، آخر تحديث للصفحة 4 ديسمبر 2025). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 220000,
@@ -27199,7 +27252,10 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d9%8a%d8%a8%d8%aa%d9%88%d9%86-%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-repton-cairo-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "unconfirmed": [
+   "phone"
+  ],
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f08b72b78a90",
@@ -27249,7 +27305,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d8%b3%d8%a8%d8%a7%d8%aa%d8%b3-%d9%85%d9%88%d8%af%d8%b1%d9%86-%d8%a3%d9%83%d8%a7%d8%af%d9%8a%d9%85%d9%89-spatiss-modern-academy/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-5816a841d7e0",
@@ -27315,7 +27371,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%83%d9%88%d9%86%d9%83%d9%88%d8%b1%d8%af%d9%8a%d8%a7-%d8%a7%d9%84%d9%81%d8%b1%d9%86%d8%b3%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-concordia-lycee-inte/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-85cd2d773163",
@@ -27380,7 +27436,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d9%88%d9%8a%d8%a7%d9%84-%d9%83%d9%88%d9%84%d9%8a%d8%af%d8%ac-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-royal-college-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e19328fb972e",
@@ -27441,7 +27497,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%ae%d9%84%d9%8a%d8%ac-%d8%a8%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-gulf-english-school-cairo/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-7499755dea76",
@@ -27506,7 +27562,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d9%88%d9%8a%d8%a7%d9%84-%d8%a7%d9%84%d8%a8%d8%b1%d9%8a%d8%b7%d8%a7%d9%86%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-the-royal-british-international/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a478cdddda9b",
@@ -27573,7 +27629,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a3%d9%88%d8%b1%d9%88%d8%a8%d9%8a%d8%a9-%d8%a8%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-europa-schule-kairo/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-6eb2dd28880f",
@@ -27632,7 +27688,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d9%83%d8%a7%d9%8a-%d9%84%d8%a7%d9%8a%d8%aa-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-skylight-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-fc7404ca3a81",
@@ -27701,7 +27757,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d8%ac%d9%8a%d9%84-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-new-generation-international-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-fdc361ae8df7",
@@ -27754,7 +27810,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/royal-kings-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b4d6f6f69645",
@@ -27819,7 +27875,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%83%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d8%a7%d9%85%d8%b1%d9%8a%d9%83%d9%8a%d8%a9-misr-american-college-mac/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3fabed16cea8",
@@ -27884,7 +27940,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a8%d8%b1%d9%8a%d8%b7%d8%a7%d9%86%d9%8a%d8%a9-%d8%a8%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-the-british-school-in-cairo/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ac45ae62f021",
@@ -27956,7 +28012,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%82%d9%85%d9%85-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-summits-international-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-31fccb084804",
@@ -28013,7 +28069,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%8a%d9%81%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-ivy-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-176ea30c87f6",
@@ -28067,7 +28123,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%a7%d9%81%d8%b1%d9%8a%d9%83%d8%b3-%d8%a3%d9%83%d8%aa%d9%88%d8%a8%d8%b1-mavericks-school-october-campus/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-4e1e661351b4",
@@ -28123,7 +28179,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/kaizen-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-2e5f42d6847d",
@@ -28185,7 +28241,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b9%d9%85%d8%b1%d8%a7%d9%86-%d8%a7%d9%84%d8%b0%d9%83%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-alomran-smart-language-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d5fcb6741de6",
@@ -28249,7 +28305,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ac%d8%b1%d9%8a%d9%86-%d9%84%d8%a7%d9%86%d8%af-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%ac%d9%8a%d8%b2%d8%a9-green-land-international-school-gpis/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-04",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area"
   ]
@@ -28315,7 +28371,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%ac%d8%b2%d9%8a%d8%b1%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-al-jazeera-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-426dcb33a362",
@@ -28380,7 +28436,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a3%d9%84%d9%85%d8%a7%d9%86%d9%8a%d8%a9-%d8%a7%d9%84%d8%a5%d9%86%d8%ac%d9%8a%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%ab%d8%a7%d9%86%d9%88%d9%8a-deo/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-01",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-af91e1985865",
@@ -28462,7 +28518,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a7%d9%84%d8%b3%d9%86-el-alsson-school-newgiza/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-01",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-7a5af6428fe2",
@@ -28524,7 +28580,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a8%d8%b1%d9%8a%d8%b7%d8%a7%d9%86%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d8%a8%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-bisc/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-01",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a0f7434efc6c",
@@ -28579,7 +28635,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/maadi-british-international-school-%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%af%d9%89-%d8%a7%d9%84%d8%a8%d8%b1%d9%8a%d8%b7%d8%a7%d9%86%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-01",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f60e9de20d83",
@@ -28642,7 +28698,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d9%85%d8%b3%d9%8a%d8%b3-%d8%a7%d9%84%d8%a8%d8%b1%d9%8a%d8%b7%d8%a7%d9%86%d9%8a%d8%a9-british-ramses-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-12-01",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-08c2b786b9bc",
@@ -28711,7 +28767,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%88%d8%a7%d8%af%d9%8a-%d8%a7%d9%84%d9%85%d8%b9%d8%b1%d9%81%d8%a9-knowledge-valley-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-30",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-0a55301880e0",
@@ -28774,7 +28830,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%8a%d8%ab%d9%88%d8%b3-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-ethos-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-27",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-488d0cc615f7",
@@ -28844,7 +28900,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%af%d8%b1%d9%8a%d9%85-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-dream-international-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-26",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ce4748d4b439",
@@ -28924,7 +28980,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d9%8a%d9%88%d9%83%d8%a7%d8%b3%d9%84-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-newcastle-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-26",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-08cf1c381acd",
@@ -28989,7 +29045,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d9%84%d9%88%d9%85-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-bloom-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-26",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-730579ac9b6a",
@@ -29050,7 +29106,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b5%d9%86-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-sun-language-schools-sls/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-26",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-fe0ed9d283bb",
@@ -29110,7 +29166,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/dar-al-maaref-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-26",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f5412d0dcd6c",
@@ -29192,7 +29248,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d9%83%d9%8a%d9%84%d8%b2-%d8%b3%d8%b9%d8%a7%d8%af-%d9%83%d9%81%d8%a7%d9%81%d9%89-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-skills-suad-kafafi-international/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-26",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-2cd1fb7ab74e",
@@ -29257,7 +29313,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/map-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-26",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a9ea48870339",
@@ -29328,7 +29384,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/westcliff-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-26",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-afe63809eaa7",
@@ -29386,7 +29442,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d9%85%d9%8a%d9%84%d9%8a%d9%86%d9%8a%d9%88%d9%85-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%a7%d9%84%d9%82%d8%b7%d8%a7%d9%85%d9%8a%d8%a9-millennium-language-schools-katameya/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-25",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-92ab573c9dea",
@@ -29444,7 +29500,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d8%b1%d9%8a%d9%84%d9%8a%d8%a7%d9%86%d8%aa-%d9%85%d8%a7%d9%8a%d9%86%d8%af%d8%b2-brilliant-minds-school-bms/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-25",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-08e74cd92a25",
@@ -29518,7 +29574,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/genesis-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-25",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-2ad38563d13d",
@@ -29578,7 +29634,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a5%d9%85%d8%aa%d9%8a%d8%a7%d8%b2-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-privilege-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-24",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-6745ea2c365a",
@@ -29635,7 +29691,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%aa%d8%a7%d8%b1%d8%b2-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-stars-language-school-sls/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-24",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-95468f4fa9e9",
@@ -29700,7 +29756,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%aa%d8%a7%d8%b1%d8%b2-%d8%a7%d9%84%d8%a8%d8%b1%d9%8a%d8%b7%d8%a7%d9%86%d9%8a%d8%a9-stars-british-school-sbs/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-24",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c18070da28be",
@@ -29764,7 +29820,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a7%d9%81%d9%82-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-new-horizon-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-24",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-1c122bc8639b",
@@ -29826,7 +29882,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d9%86%d9%8a%d9%84-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d9%81%d8%b1%d8%b9-%d8%a7%d9%84%d8%a7%d9%86%d8%af%d9%84%d8%b3-nile-egyptian-schools-nes/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-23",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-841eb0c16d09",
@@ -29883,7 +29939,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-31ff6b4cf2ba",
@@ -29936,7 +29992,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%a7%d9%86%d8%aa-%d9%81%d8%a7%d8%aa%d9%8a%d9%85%d8%a7-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%a7%d9%84%d8%ad%d8%ac%d8%a7%d8%b2-sfls/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-28d39dac0ef5",
@@ -29996,7 +30052,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b7%d9%8a%d8%a8%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%82%d8%af%d9%85%d8%a9-thebes-advanced-school-tas/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-4d1868c7f31d",
@@ -30059,7 +30115,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d8%a8-%d8%aa%d8%a7%d9%88%d9%86-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-uptown-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b3ab3a80f125",
@@ -30117,7 +30173,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d9%86%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d9%82%d8%a8%d9%84-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-manarat-el-mostaqbal-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-20cd3e5d8047",
@@ -30175,7 +30231,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d9%86%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d9%82%d8%a8%d9%84-%d8%a7%d9%84%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d9%8a%d8%a9-manarat-el-mostaqbal-american-scho/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-0100cb52136b",
@@ -30236,7 +30292,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/golden-modern-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-72632e317643",
@@ -30291,7 +30347,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d9%8a%d9%88-%d9%83%d8%a7%d8%b3%d9%84-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-new-castle-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ff3c395de0f1",
@@ -30346,12 +30402,13 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%aa%d8%a7%d9%86%d9%81%d9%88%d8%b1%d8%af-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-stanford-integrated-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c8670ddcf3c6",
   "name": "مدرسة جلوبال بارادايم للبكالوريا مدينة المستقبل - Global Paradigm Baccalaureate School Mostakbal City",
   "type": "إنترناشونال",
+  "phone": "01276012219",
   "area": "القاهرة · مدينة المستقبل",
   "address": "ASR2 مدينة المستقبل - القاهرة الجديدة - القاهرة",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 160,000 جنيه، العام الدراسي غير محدد، آخر تحديث للصفحة 20 نوفمبر 2025). غير مؤكدة؛ راجع المدرسة",
@@ -30400,7 +30457,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ac%d9%84%d9%88%d8%a8%d8%a7%d9%84-%d8%a8%d8%a7%d8%b1%d8%a7%d8%af%d8%a7%d9%8a%d9%85-%d9%84%d9%84%d8%a8%d9%83%d8%a7%d9%84%d9%88%d8%b1%d9%8a%d8%a7-gpbs/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-2e0933f8eb85",
@@ -30439,7 +30496,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a8%d8%b1%d9%8a%d8%b7%d8%a7%d9%86%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d8%a8%d9%85%d8%af%d9%8a%d9%86%d8%aa%d9%8a-bims/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-20",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -30502,7 +30559,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/mount-international-school-community-misc/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-9d5f4530a4e9",
@@ -30577,7 +30634,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d9%86%d9%8a%d9%88-%d9%83%d8%a7%d8%a8%d9%8a%d8%aa%d8%a7%d9%84-%d8%a7%d9%84%d8%a7%d9%86%d8%ac%d9%84%d9%8a%d8%b2%d9%8a%d8%a9-new-capital-english-schools-nces/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3b712e43dde7",
@@ -30586,6 +30643,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "area": "القاهرة · التجمع الخامس",
   "address": "7 ش خالد بن الوليد - جنوب اكاديمية الشرطة - التجمع الخامس - القاهرة الجديدة - القاهرة",
   "phone": "16489",
+  "phoneNote": "آخر رقم معروف، من قراءة 26 نوفمبر 2026. صفحة الدليل مش بتنشر رقم دلوقتي، فالرقم مش مؤكد إنه شغال",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 157,000 جنيه، العام الدراسي غير محدد، آخر تحديث للصفحة 20 نوفمبر 2025). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 157000,
@@ -30645,7 +30703,10 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%aa%d8%b1%d9%88%d8%a8%d9%88%d9%84%d9%8a%d8%aa%d8%a7%d9%86-metropolitan-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-20",
-  "checkedAt": "2026-11-26"
+  "unconfirmed": [
+   "phone"
+  ],
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d2a149cd37fc",
@@ -30707,7 +30768,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%84%d9%86%d8%af%d9%86-%d9%83%d9%88%d9%84%d9%8a%d8%af%d8%ac-london-college/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a8e27f5f4c09",
@@ -30774,7 +30835,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d8%af%d8%a7%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-bedayia-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-bd28bb1f1fc2",
@@ -30834,7 +30895,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-the-american-international-school-west-campus/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-dc4e0a7e85e0",
@@ -30905,7 +30966,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%85%d8%a8%d8%b1%d9%8a%d8%a7%d9%84-%d9%83%d9%88%d9%84%d9%8a%d8%af%d8%ac-%d9%85%d8%b5%d8%b1-imperial-college-egypt-ice/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-1055f9e391e0",
@@ -30966,7 +31027,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a7%d9%88%d8%b1%d9%88%d8%a8%d9%8a%d8%a9-%d8%a8%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-europa-sch/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-744ef5d6efde",
@@ -31029,7 +31090,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b5%d8%ad%d8%a7%d8%b1%d8%a7-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-sahara-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-799cc98daa8f",
@@ -31037,7 +31098,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "type": "لغات / خاص",
   "area": "القليوبية · العبور",
   "address": "شارع جابر بن جياد ؛ العبور الجديدة ؛ محافظة القاهره",
-  "phone": "010%202777%208881",
+  "phone": "01027778881",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 46,000 جنيه، للعام الدراسي 2025/2026، آخر تحديث للصفحة 20 نوفمبر 2025). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 46000,
@@ -31088,7 +31149,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/elite-language-school-2/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-2f92dcd737ee",
@@ -31139,7 +31200,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d9%8a%d9%84%d9%8a%d9%86%d9%8a%d9%88%d9%85-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%a8%d8%a7%d9%84%d8%b4%d8%b1%d9%88%d9%82-millennium-language-school-elshorouk/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-18",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-5807476c0a45",
@@ -31200,7 +31261,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d9%86%d8%b2%d9%87%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-nozha-language-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-dd1e61b40a8e",
@@ -31257,7 +31318,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d9%83%d8%a7%d9%8a-%d9%84%d8%a7%d9%8a%d9%86-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-skyline-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-7be40c719e76",
@@ -31266,6 +31327,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "area": "الجيزة · 6 أكتوبر",
   "address": "المجاورة الأولى- الحى الأول - 6 أكتوبر - الجيزة",
   "phone": "01112372271",
+  "phoneNote": "آخر رقم معروف، من قراءة 26 نوفمبر 2026. صفحة الدليل مش بتنشر رقم دلوقتي، فالرقم مش مؤكد إنه شغال",
   "phones": [
    "01112372271",
    "0236985396",
@@ -31310,7 +31372,10 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%b9%d9%87%d8%af-%d8%a7%d9%84%d8%ad%d8%b5%d8%b1%d9%8a-%d8%a7%d9%84%d8%a3%d8%b2%d9%87%d8%b1%d9%8a-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-el-hossary-azhar-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-17",
-  "checkedAt": "2026-11-26"
+  "unconfirmed": [
+   "phone"
+  ],
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-2c1623705280",
@@ -31373,7 +31438,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/seeds-british-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-8546c4a0f086",
@@ -31438,7 +31503,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-the-american-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-7107e2b83739",
@@ -31492,7 +31557,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/mastery-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-cd5b252d7f3c",
@@ -31552,7 +31617,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d8%b3%d8%a7%d9%84%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-al-resala-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-16",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c94ab114fcd5",
@@ -31616,7 +31681,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%83%d8%b3%d9%81%d9%88%d8%b1%d8%af-%d9%85%d9%88%d8%af%d8%b1%d9%86-%d8%b3%d9%83%d9%88%d9%84-oxford-modern-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-16",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ce9650148c1c",
@@ -31677,7 +31742,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b5%d9%84%d8%a7%d8%ad-%d8%a7%d9%84%d8%af%d9%8a%d9%86-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-salahaldin-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-16",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-0d01432704e3",
@@ -31738,7 +31803,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d9%85%d8%b3%d9%8a%d8%b3-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-ramses-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-16",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d9bae9d8c496",
@@ -31799,7 +31864,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/helsinki-semi-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c0943c2a4ece",
@@ -31807,7 +31872,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "type": "إنترناشونال (أمريكي/بريطاني)",
   "area": "القاهرة · مدينة نصر",
   "address": "ش مصطفى النحاس - تقاطع شارع حسن المأمون - مدينة نصر",
-  "phone": "012%202361%200333",
+  "phone": "01223610333",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 75,000 جنيه، للعام الدراسي 2026/2027، آخر تحديث للصفحة 13 نوفمبر 2025). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 75000,
@@ -31855,7 +31920,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/manhal-elite-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-4b9e87c931b2",
@@ -31863,7 +31928,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "type": "إنترناشونال (أمريكي/بريطاني)",
   "area": "القاهرة · المقطم",
   "address": "منطقه الأباجية ؛ المقطم ؛ محافظه القاهر",
-  "phone": "010%205000%207142",
+  "phone": "01050007142",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 95,000 جنيه، للعام الدراسي 2025/2026، آخر تحديث للصفحة 13 نوفمبر 2025). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 95000,
@@ -31922,7 +31987,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-mid-cairo-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-44867e0873d3",
@@ -31984,7 +32049,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%aa%d8%a7%d9%84%d9%86%d8%aa-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-talent-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d4c3e0cbf0dc",
@@ -32039,7 +32104,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/royal-canadian-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b1c67bfdfc75",
@@ -32105,7 +32170,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d8%b1%d9%8a%d9%86%d8%b3%d8%aa%d9%88%d9%86-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-princeton-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-7d5a8c0d4017",
@@ -32160,7 +32225,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%81%d9%8a%d9%88%d8%aa%d8%b4%d8%b1%d8%b2-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%a7%d9%84%d8%b4%d8%b1%d9%88%d9%82-futures-language-schools-elsherouk/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f8d0ec108c7a",
@@ -32221,7 +32286,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d9%86%d9%87%d9%84-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-almanhal-private-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d00907f558d1",
@@ -32274,7 +32339,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%a7%d8%b1%d9%8a%d8%a7-%d8%a7%d9%88%d8%b2%d9%8a%d9%84%d9%8a%d8%a7-%d8%b4%d8%a8%d8%b1%d8%a7-maria-ausilia/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d2fb138d3ec1",
@@ -32335,7 +32400,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/cadmus-international-school-alburouj/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-10",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b8dd7e4e5070",
@@ -32396,7 +32461,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/cadmus-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-10",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-1155c53389ba",
@@ -32461,7 +32526,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d9%8a%d8%b1%d9%8a%d9%84%d8%a7%d9%86%d8%af-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-merryland-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-10",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3811e5322713",
@@ -32541,7 +32606,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d9%86%d8%b1%d9%85%d9%8a%d9%86-%d8%a5%d8%b3%d9%85%d8%a7%d8%b9%d9%8a%d9%84-%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-nis/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-09",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a6b1b3bd72b2",
@@ -32610,7 +32675,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%af-%d9%86%d8%b1%d9%85%d9%8a%d9%86-%d8%a5%d8%b3%d9%85%d8%a7%d8%b9%d9%8a%d9%84-%d9%85%d8%af%d9%8a%d9%86%d8%a9-%d9%86%d8%b5%d8%b1-dr-nermien-ismail-schools-nacr-city/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-09",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-1020b706b178",
@@ -32688,7 +32753,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d9%86%d8%b1%d9%85%d9%8a%d9%86-%d8%a7%d8%b3%d9%85%d8%a7%d8%b9%d9%8a%d9%84-%d8%a7%d9%84%d8%b9%d8%a7%d8%b5%d9%85%d8%a9-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-nis-new-c/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-09",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ffdc27c04b3e",
@@ -32766,7 +32831,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%af-%d9%86%d8%b1%d9%85%d9%8a%d9%86-%d8%a5%d8%b3%d9%85%d8%a7%d8%b9%d9%8a%d9%84-%d8%a7%d9%84%d8%b4%d8%b1%d9%88%d9%82-dr-nermien-ismail-schools-shorouk-city/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-09",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f6f85ba881c3",
@@ -32842,7 +32907,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/dr-nermien-ismail-schools-october-nis/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-09",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-53332f9bc09e",
@@ -32905,7 +32970,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%83%d9%84%d9%8a%d8%a9-%d9%86%d8%a7%d8%b1%d9%85%d8%b1-%d8%a7%d9%84%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d9%8a%d8%a9-narmer-american-college/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-09",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-1d31508dc749",
@@ -32969,7 +33034,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a7%d9%85%d8%b1%d9%8a%d9%83%d9%8a%d8%a9-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-%d8%a8%d9%85%d8%b5%d8%b1-modern-american-school-of-egypt/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-09",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b6331b90a750",
@@ -33038,7 +33103,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%84%d9%8a%d8%af%d8%b1%d8%b2-%d8%a7%d9%86%d8%aa%d8%b1%d9%86%d8%a7%d8%b4%d9%8a%d9%88%d9%86%d8%a7%d9%84-%d9%83%d9%88%d9%84%d9%8a%d8%af%d8%ac-leaders-international-college/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-06",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-aef5756b741b",
@@ -33103,7 +33168,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%b5%d8%b1-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-the-international-school-of-egypt/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-8babf8f25e03",
@@ -33185,7 +33250,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d9%81%d8%b1%d8%aa%d8%a7%d8%b1%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-nefertari-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-03",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-234f01cb8721",
@@ -33266,7 +33331,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/nefertari-international-school-%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d9%81%d8%b1%d8%aa%d8%a7%d8%b1%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-03",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-862f8314d261",
@@ -33323,7 +33388,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%af-%d8%b9%d8%a7%d8%af%d9%84-%d8%b1%d8%ac%d8%a7%d8%a6%d9%8a-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-02",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -33383,7 +33448,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b7%d9%87-%d9%87%d9%85%d8%a7%d9%85-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-8fc740f29cc5",
@@ -33441,7 +33506,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b9%d9%85%d8%b1-%d8%a8%d9%86-%d8%b9%d8%a8%d8%af-%d8%a7%d9%84%d8%b9%d8%b2%d9%8a%d8%b2-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-6032b2cbffd6",
@@ -33493,7 +33558,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%af-%d8%b9%d8%a8%d8%af-%d8%a7%d9%84%d8%ae%d8%a7%d9%84%d9%82-%d9%86%d8%a8%d9%8a%d9%84-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-02",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -33552,7 +33617,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%84%d9%88%d8%a7%d8%a1-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-ellwaa-official-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-036556dcc2b0",
@@ -33603,7 +33668,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%af-%d8%b9%d8%a8%d8%af%d8%a7%d9%84%d8%ad%d9%84%d9%8a%d9%85-%d9%85%d8%ad%d9%85%d9%88%d8%af-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3baaf2418fc0",
@@ -33657,7 +33722,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b7%d9%87-%d8%ad%d8%b3%d9%8a%d9%86-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-106ee072a072",
@@ -33715,7 +33780,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/sfl-%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%af-%d8%b3%d9%85%d9%8a%d8%b1-%d9%81%d9%87%d9%85%d9%8a-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3756a0ce192c",
@@ -33772,7 +33837,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%af-%d9%85%d8%ad%d9%85%d8%af-%d9%88%d8%ad%d9%8a%d8%af-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-02",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -33833,7 +33898,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d8%a8%d9%88-%d8%a8%d9%83%d8%b1-%d8%a7%d9%84%d8%b5%d8%af%d9%8a%d9%82-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-fcb4361ca186",
@@ -33889,7 +33954,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b5%d9%84%d8%a7%d8%ad-%d8%a7%d9%84%d8%af%d9%8a%d9%86-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-salah-eldin-official-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-02",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -33949,7 +34014,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%af-%d8%b7%d9%8a%d8%a7%d8%b1-%d8%ae%d8%b6%d8%b1-%d8%b9%d8%a8%d8%af%d8%a7%d9%84%d9%84%d9%87-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-02",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -34010,7 +34075,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%aa%d9%88%d9%86%d8%b3%d9%8a-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-02",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -34072,7 +34137,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%af-%d8%b3%d8%b9%d9%8a%d8%af-%d8%a7%d9%85%d8%a7%d9%85-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-15c3b12f7716",
@@ -34129,7 +34194,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d9%82%d8%b7%d9%85-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-mokatam-official-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-02",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -34189,7 +34254,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d8%b1%d9%88%d9%82-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-elsherouk-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ee75f56efa16",
@@ -34247,7 +34312,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%81%d8%a7%d8%b7%d9%85%d8%a9-%d8%a7%d9%84%d8%b2%d9%87%d8%b1%d8%a7%d8%a1-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b84fd7e0e46d",
@@ -34305,7 +34370,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-25-%d9%8a%d9%86%d8%a7%d9%8a%d8%b1-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-4e63e6151340",
@@ -34363,7 +34428,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%87%d8%af%d9%8a-%d8%b4%d8%b9%d8%b1%d8%a7%d9%88%d9%89-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d9%87-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-90c02aeb86e3",
@@ -34424,7 +34489,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%82%d8%af%d9%8a%d8%b3-%d9%8a%d9%88%d8%b3%d9%81-%d8%a7%d9%84%d8%ae%d8%b1%d9%86%d9%81%d8%b4-college-saint-joseph-khoronfish/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-11-02",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area"
   ]
@@ -34485,7 +34550,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a8%d8%b4%d8%a7%d9%8a%d8%b1-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-albashaer-national-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-30",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-617465d3e263",
@@ -34555,7 +34620,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%87%d8%a7%d9%8a-%d9%84%d8%a7%d9%86%d8%af-highlands-school-of-egypt/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-0a02d482205c",
@@ -34564,6 +34629,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "area": "الجيزة · 6 أكتوبر",
   "address": "المجاورة الأولى خلف مدرسة الرضوى - الحى السابع - أكتوبر - الجيزة",
   "phone": "0238355159",
+  "phoneNote": "آخر رقم معروف، من قراءة 26 نوفمبر 2026. صفحة الدليل مش بتنشر رقم دلوقتي، فالرقم مش مؤكد إنه شغال",
   "phones": [
    "0238355159",
    "0238351886"
@@ -34610,7 +34676,10 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d9%8a%d8%a7%d8%b6-%d8%a7%d9%84%d8%b5%d8%a7%d9%84%d8%ad%d9%8a%d9%86-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-riyad-al-salheen-private-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-29",
-  "checkedAt": "2026-11-26"
+  "unconfirmed": [
+   "phone"
+  ],
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3c99f01252c8",
@@ -34676,7 +34745,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%83%d8%a7%d9%8a%d8%b1%d9%88-%d8%a7%d9%84%d8%a8%d8%b1%d9%8a%d8%b7%d8%a7%d9%86%d9%8a%d8%a9-cairo-british-collage-cbc/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-655068c886ba",
@@ -34743,7 +34812,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%81%d9%8a%d9%83%d8%aa%d9%88%d8%b1%d9%8a%d8%a7-%d9%83%d9%88%d9%84%d9%8a%d8%af%d8%ac-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-victoria-international-college-vic/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b8614f3433c7",
@@ -34802,7 +34871,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a7%d9%88%d8%b1%d9%85%d8%a7%d9%86-%d8%aa%d8%b1%d8%a7%d8%b3%d8%aa-orman-trust-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-629bbdcb3354",
@@ -34858,7 +34927,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/regent-british-school-west-rbs-west/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ef8b2867337d",
@@ -34929,7 +34998,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%83%d9%88%d9%86%d8%aa%d9%86%d9%86%d8%aa%d8%a7%d9%84-%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-the-continental-school-of-cairo/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-99742c25d64d",
@@ -34989,7 +35058,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%81%d9%8a%d9%88%d8%aa%d8%b4%d8%b1%d8%b2-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%af%d9%8a-futures-language-schools-maadi/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-74c7565e096b",
@@ -35050,7 +35119,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d8%a7%d9%8a%d8%b2%d9%86%d8%ac-%d8%b3%d8%aa%d8%a7%d8%b1%d8%b2-rising-stars-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-27",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-885c3d20e878",
@@ -35107,7 +35176,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%b3%d9%85%d8%a7%d8%b1%d8%aa-%d8%b3%d9%83%d9%88%d9%84-smart-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-27",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c63d095bde17",
@@ -35165,7 +35234,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b5%d9%86-%d8%ac%d9%8a%d8%aa-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-sun-gate-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-27",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-1518ac0d7993",
@@ -35224,7 +35293,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%af%d9%84%d8%aa%d8%a7-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-delta-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-27",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-759359564c39",
@@ -35283,7 +35352,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%81%d9%86%d8%a7%d8%b1%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-fanarah-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-27",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f979c73bc61b",
@@ -35337,7 +35406,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/kent-college-west-cairo/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-27",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a71ea51aad11",
@@ -35400,7 +35469,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/epic-school-egypt/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-27",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3bb33fcefc02",
@@ -35451,7 +35520,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/new-jazeera-school-njs/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-27",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-8d8bcfef18ed",
@@ -35508,7 +35577,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/saxony-international-school-sis/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-27",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-377fcd8107c2",
@@ -35561,7 +35630,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/arkan-future-college-%d8%a3%d8%b1%d9%83%d8%a7%d9%86-%d9%81%d9%8a%d9%88%d8%aa%d8%b4%d8%b1-%d9%83%d9%88%d9%84%d8%af%d8%ac/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-27",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-5574fd553d96",
@@ -35628,7 +35697,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/emerald-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-27",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c777c128fbc9",
@@ -35700,7 +35769,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%88%d8%a7%d9%8a%d8%b2-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-wise-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-26",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-2039299efaf9",
@@ -35762,7 +35831,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%81%d9%8a%d9%88%d8%aa%d8%b4%d8%b1%d8%b2-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%a7%d9%84%d8%b1%d8%ad%d8%a7%d8%a8-futures-language-schools-al-rehab/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-22",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e279486b9cc6",
@@ -35820,7 +35889,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/sahara-international-school-new-capital/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-22",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f1376fbdabb1",
@@ -35889,7 +35958,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d9%85%d9%84%d9%83%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-international-kingdom-college/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e2cd11a6d8e2",
@@ -35949,7 +36018,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d9%88%d8%af%d8%b1%d9%86-%d8%a7%d9%86%d9%81%d9%8a%d9%86%d9%8a%d8%aa%d9%8a-%d8%b3%d9%83%d9%88%d9%84-modern-infinity-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-acf1095ee4bc",
@@ -35988,7 +36057,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d9%86%d8%a7%d8%b1%d8%a9-%d9%87%d9%84%d9%8a%d9%88%d8%a8%d9%88%d9%84%d9%8a%d8%b3-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-manaret-heliopolis-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-19",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -36061,7 +36130,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d9%83%d8%a7%d8%a8%d9%8a%d8%aa%d8%a7%d9%84-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-capital-international-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-16",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-0534b3d2de3a",
@@ -36126,7 +36195,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%b9%d9%84%d9%88%d9%8a-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-elwy-languages-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-16",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-7775931b0314",
@@ -36179,7 +36248,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%af-%d8%a7%d8%ad%d9%85%d8%af-%d8%a7%d9%85%d9%8a%d9%86-%d8%b9%d8%b4%d9%85%d8%a7%d9%88%d9%8a-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-14",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-69bdd0416eae",
@@ -36236,7 +36305,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%af-%d8%b7%d8%a7%d8%b1%d9%82-%d8%a7%d9%84%d9%85%d8%b1%d8%ac%d8%a7%d9%88%d9%89-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-14",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-2579b1d2f35e",
@@ -36293,7 +36362,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%af-%d9%85%d8%ad%d9%85%d8%af-%d9%84%d8%b7%d9%81%d9%89-%d8%a7%d9%84%d8%b9%d8%b4%d8%b1%d9%89-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-14",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-274dc5e40e9b",
@@ -36354,7 +36423,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d9%87-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%af-%d9%85%d8%ad%d9%85%d8%af-%d9%87%d8%a7%d9%86%d9%8a-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-14",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c3b539df05f5",
@@ -36411,7 +36480,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b9%d8%a7%d8%b7%d9%81-%d8%b5%d8%af%d9%82%d9%8a-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-14",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a1cf05b17367",
@@ -36468,7 +36537,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b9%d9%85%d8%b1-%d8%a8%d9%86-%d8%a7%d9%84%d8%ae%d8%b7%d8%a7%d8%a8-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-14",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a7d0d55a49d1",
@@ -36525,7 +36594,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b9%d8%a8%d8%af-%d8%a7%d9%84%d8%b9%d8%b2%d9%8a%d8%b2-%d8%a7%d9%84-%d8%b3%d8%b9%d9%88%d8%af-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-14",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-426cf1ed4d0c",
@@ -36582,7 +36651,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%8a%d8%ad%d9%8a%d9%8a-%d8%a7%d9%84%d8%b1%d8%a7%d9%81%d8%b9%d9%8a-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-14",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-dcfe71c432d9",
@@ -36644,7 +36713,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%af-%d8%a7%d9%84%d9%85%d9%82%d8%af%d9%85-%d9%85%d8%ad%d9%85%d8%af-%d9%81%d9%88%d8%b2%d9%89-%d9%85%d8%ad%d9%85%d8%af-%d8%a7%d9%84%d8%ad/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-14",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-31e0449e0212",
@@ -36700,7 +36769,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b7%d8%a7%d8%b1%d9%82-%d8%a8%d9%86-%d8%b2%d9%8a%d8%a7%d8%af-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-tarek-ibn-ziyad-ols/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-14",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -36761,7 +36830,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d9%87-%d8%a8%d9%86%d8%aa-%d8%a7%d9%84%d8%b5%d8%af%d9%8a%d9%82-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d9%87-%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-14",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -36820,7 +36889,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%8a%d8%ae-%d8%b2%d8%a7%d9%8a%d8%af-%d8%a7%d9%84%d8%ad%d9%8a-%d8%a7%d9%84%d8%a3%d9%88%d9%84-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d8%ba/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-14",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-21a2a8ee7e04",
@@ -36876,7 +36945,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a3%d9%84%d8%b3%d9%86-%d9%84%d8%ba%d8%a7%d8%aa-al-alson-language-school-als/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d2d5dfeec203",
@@ -36884,7 +36953,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "type": "لغات / خاص",
   "area": "القاهرة · طريق مصر الاسماعيلية الصحراوي",
   "address": "امام مدرسة بى بى سى, اول طريق بلبيس, من طريق مصر إسماعلية, محافظة القاهرة‬",
-  "phone": "010%200511%201660",
+  "phone": "01005111660",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 45,000 جنيه، للعام الدراسي 2025/2026، آخر تحديث للصفحة 12 أكتوبر 2025). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 45000,
@@ -36936,7 +37005,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/white-land-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-071759241aef",
@@ -36944,7 +37013,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "type": "لغات / خاص",
   "area": "غير مؤكد",
   "address": "منيل شيحة، أبو النمرس، محافظة الجيزة",
-  "phone": "010%201338%200165",
+  "phone": "01013380165",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 33,500 جنيه، للعام الدراسي 2024/2025، آخر تحديث للصفحة 8 أكتوبر 2025). قديمة وغير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 33500,
@@ -36995,7 +37064,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/egypt-dream-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-08",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area"
   ]
@@ -37007,6 +37076,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "area": "القاهرة · المقطم",
   "address": "شارع 17، الأباجية، المقطم، محافظة القاهرة‬",
   "phone": "19722",
+  "phoneNote": "آخر رقم معروف، من قراءة 26 نوفمبر 2026. صفحة الدليل مش بتنشر رقم دلوقتي، فالرقم مش مؤكد إنه شغال",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 48,000 جنيه، للعام الدراسي 2025/2026، آخر تحديث للصفحة 8 أكتوبر 2025). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 48000,
@@ -37058,7 +37128,10 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/value-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-08",
-  "checkedAt": "2026-11-26"
+  "unconfirmed": [
+   "phone"
+  ],
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d1b46833584a",
@@ -37103,7 +37176,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b3%d9%8a%d8%af%d9%87-%d8%b9%d8%a7%d8%a6%d8%b4%d9%87-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d9%87-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "stages"
   ]
@@ -37147,7 +37220,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%af-%d8%b4%d8%a7%d8%af%d9%8a-%d9%85%d8%ac%d8%af%d9%8a-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone",
    "stages",
@@ -37209,7 +37282,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d8%a8%d9%86-%d8%a7%d9%84%d9%86%d9%81%d9%8a%d8%b3-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d1d9a8354309",
@@ -37263,7 +37336,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b3%d8%a7%d8%af%d8%a7%d8%aa-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -37323,7 +37396,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b9%d8%b2%d9%8a%d8%b2-%d8%a7%d8%a8%d8%a7%d8%b8%d8%a9-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-aziz-abaza/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f69e542aef37",
@@ -37374,7 +37447,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b9%d8%a8%d8%a7%d8%b3-%d8%a7%d9%84%d8%b9%d9%82%d8%a7%d8%af-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "stages"
   ]
@@ -37433,7 +37506,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d8%ad%d9%85%d8%af-%d8%b2%d9%88%d9%8a%d9%84-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa-%d9%85%d8%af%d9%8a%d9%86%d8%a9-%d9%86%d8%b5%d8%b1/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -37484,7 +37557,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d8%aa%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%8a%d8%ae-%d9%85%d8%aa%d9%88%d9%84%d9%8a-%d8%a7%d9%84%d8%b4%d8%b9%d8%b1%d8%a7%d9%88%d9%8a-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "stages"
   ]
@@ -37539,7 +37612,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ad%d8%b3%d8%a7%d9%86-%d8%a8%d9%86-%d8%ab%d8%a7%d8%a8%d8%aa-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-fcffa2a28346",
@@ -37590,7 +37663,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d8%b3%d8%a7%d9%85%d8%a9-%d8%a7%d8%ad%d9%85%d8%af-%d8%a7%d8%b3%d9%85%d8%a7%d8%b9%d9%8a%d9%84-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "stages"
   ]
@@ -37649,7 +37722,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b5%d8%af%d9%8a%d9%82-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area",
    "coordinates"
@@ -37709,7 +37782,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%af-%d8%b3%d8%b1%d9%88%d8%b1-%d8%a3%d8%ad%d9%85%d8%af-%d8%b3%d8%b1%d9%88%d8%b1-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-724e6590b7d1",
@@ -37766,7 +37839,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%8a%d8%ae%d8%a9-%d9%81%d8%a7%d8%b7%d9%85%d8%a9-%d8%a8%d9%86%d8%aa-%d9%85%d8%a8%d8%a7%d8%b1%d9%83-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a74c2212f3fd",
@@ -37821,7 +37894,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%af-%d8%ad%d8%b3%d8%a7%d9%85-%d8%ad%d9%85%d8%b2%d8%a9-%d8%b9%d8%a8%d8%af-%d8%a7%d9%84%d8%b9%d8%b2%d9%8a%d8%b2/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-df385ea3fc27",
@@ -37878,7 +37951,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%87%d8%af%d9%8a-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-alhoda-official-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-97dca3ce59d5",
@@ -37936,7 +38009,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%86%d8%b5%d8%b1-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-alnasr-official-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b9cd67859fc4",
@@ -37994,7 +38067,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%82%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d8%b3%d9%8a%d8%a7%d8%ad%d9%8a%d8%a9-%d8%a7%d9%84%d8%a3%d9%88%d9%84%d9%89-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -38055,7 +38128,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%af-%d9%87%d8%b4%d8%a7%d9%85-%d9%83%d9%85%d8%a7%d9%84-%d8%b7%d8%b9%d9%85%d9%87-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-1ad18eb207e9",
@@ -38112,7 +38185,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%af-%d8%a7%d9%84%d9%84%d9%88%d8%a7%d8%a1-%d9%85%d8%b5%d8%b7%d9%81%d9%89-%d8%a7%d9%84%d8%ae%d8%b7%d9%8a%d8%a8-%d8%a7%d9%84%d8%b1%d8%b3/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -38173,7 +38246,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%ad%d9%8a-%d8%a7%d9%84%d8%b9%d8%a7%d8%b4%d8%b1-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-tenth-district-official-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-acc17488693d",
@@ -38230,7 +38303,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%aa%d8%ad%d8%b1%d9%8a%d8%b1-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-eltahrir-official-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e8c2e6b2bd8b",
@@ -38286,7 +38359,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d8%a4%d9%8a%d8%a9-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-alroaya-official-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -38341,7 +38414,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d8%b1%d8%a7%d8%b9%d9%85-%d9%85%d8%b5%d8%b1-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-baraem-misr-official-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -38399,7 +38472,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b3%d9%84%d8%a7%d9%85-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -38453,7 +38526,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b0%d8%a7%d8%aa-%d8%a7%d9%84%d9%86%d8%b7%d8%a7%d9%82%d9%8a%d9%86-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-06",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone",
    "stages"
@@ -38527,7 +38600,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d9%8a%d9%88%d9%83%d8%a7%d8%b3%d9%84-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%b9%d8%a7%d8%b5%d9%85%d8%a9-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-05",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-9494a834e684",
@@ -38588,7 +38661,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d9%8a%d8%af%d8%b2-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-seeds-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-05",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-19355a949eaa",
@@ -38649,7 +38722,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%86%d9%8a%d9%84-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-nile-international-college-nic/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-05",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-34f090f712e1",
@@ -38707,7 +38780,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%81%d8%a7%d8%b1%d8%a7%d8%a8%d9%89-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-al-farabi-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f840794c6783",
@@ -38765,7 +38838,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/insight-intern-ational-school-%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%86%d8%b3%d8%a7%d9%8a%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-01",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-48f7b405e7b9",
@@ -38828,7 +38901,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%88%d9%8a%d9%86%d8%af%d8%b1%d9%88%d8%b2-%d8%a7%d9%83%d8%a7%d8%af%d9%8a%d9%85%d9%8a-windrose-academy/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-01",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-2908520a1af7",
@@ -38888,7 +38961,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%81%d8%a7%d8%b1%d9%88%d9%82-%d8%a7%d9%84%d8%a7%d8%b3%d9%84%d8%a7%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-alfarouk-islamic-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-01",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-01c2f3d4c1b8",
@@ -38956,7 +39029,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%b1%d8%ac%d8%a7%d9%83-rajac-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-10-01",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "stages"
   ]
@@ -39016,7 +39089,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ac%d8%b1%d9%8a%d9%86-%d9%87%d8%a7%d9%8a%d8%aa%d8%b3-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-green-heights-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-09-30",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c8f4f947842e",
@@ -39024,7 +39097,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "type": "إنترناشونال (أمريكي/بريطاني)",
   "area": "القاهرة · المعادي",
   "address": "التعليمية د، تقاطع شارع 300 مع شارع 292، القسم الرابع، المعادي الجديدة، خلف ميدان فلسطين",
-  "phone": "010%202020%202817",
+  "phone": "01020202817",
   "fees": "آخر مصروفات معروفة (من موقع egyptschools.info، تبدأ من 60,000 جنيه، للعام الدراسي 2025/2026، آخر تحديث للصفحة 29 سبتمبر 2025). غير مؤكدة؛ راجع المدرسة",
   "feeInfo": {
    "from": 60000,
@@ -39089,7 +39162,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/maadi-brighton-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-09-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-94bf64e4e28b",
@@ -39158,7 +39231,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%b5%d8%b1-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-2000-modern-school-egypt-2000/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-09-28",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e76361a1131d",
@@ -39216,7 +39289,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/durham-integrated-school-cgs/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-09-22",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d328326ae46a",
@@ -39265,7 +39338,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/new-capital-semi-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-09-22",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d98615b71030",
@@ -39337,7 +39410,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d9%82%d8%a7%d9%8a%d8%aa%d8%a8%d8%a7%d9%8a-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-qaitbay-private-language-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-09-22",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-4913225af20a",
@@ -39371,7 +39444,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%ac%d8%af%d9%8a-%d8%a8%d9%8a%d8%a8%d9%8a-%d9%87%d9%88%d9%85-magdy-baby-home-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-09-21",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -39414,7 +39487,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%84%d9%8a%d8%af%d8%b1%d8%b2-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-leaders-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-09-21",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -39467,7 +39540,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/futures-tech-october/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-09-10",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-109c18e186e4",
@@ -39533,7 +39606,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/westview-international-language-school-wils/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-09-10",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-58ab74ed9fc7",
@@ -39590,7 +39663,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/oxford-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-09-10",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f6c9d63270b2",
@@ -39653,7 +39726,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d8%ac%d9%8a%d8%a7%d9%84-%d8%a7%d9%84%d8%ba%d8%af-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-09-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-75824f096093",
@@ -39725,7 +39798,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%84%d9%88%d8%aa%d8%b3-%d9%83%d8%a7%d9%85%d8%a8%d8%b3-cis-lotus-campus/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-08-31",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3b30749be96e",
@@ -39775,7 +39848,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d9%88%d8%a8%d9%8a%d9%83%d8%a7-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d9%84%d9%84%d8%aa%d9%83%d9%86%d9%88%d9%84%d9%88%d8%ac%d9%8a%d8%a7-%d8%a7%d9%84%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-08-27",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-842d61132863",
@@ -39825,7 +39898,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d9%86%d9%83-%d9%85%d8%b5%d8%b1-%d9%84%d9%84%d8%aa%d9%83%d9%86%d9%88%d9%84%d9%88%d8%ac%d9%8a%d8%a7-%d8%a7%d9%84%d8%aa%d8%b7%d8%a8%d9%8a%d9%82%d9%8a%d8%a9-%d9%88/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-08-27",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-532c5409075a",
@@ -39875,7 +39948,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d9%87%d8%b6%d8%a9-%d9%85%d8%b5%d8%b1-%d9%84%d9%84%d8%aa%d9%83%d9%86%d9%88%d9%84%d9%88%d8%ac%d9%8a%d8%a7-%d8%a7%d9%84%d8%aa%d8%b7%d8%a8%d9%8a%d9%82%d9%8a%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-08-27",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-641d9855d237",
@@ -39925,7 +39998,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%ad%d8%b1%d9%81-%d8%a7%d9%84%d8%aa%d8%b1%d8%a7%d8%ab%d9%8a%d8%a9-%d9%84%d9%84%d8%aa%d9%83%d9%86%d9%88%d9%84%d9%88%d8%ac%d9%8a%d8%a7-%d8%a7%d9%84%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-08-27",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-01f69b798d4b",
@@ -39975,7 +40048,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d9%86%d9%83-%d9%85%d8%b5%d8%b1-%d9%84%d9%84%d8%aa%d9%83%d9%86%d9%88%d9%84%d9%88%d8%ac%d9%8a%d8%a7-%d8%a7%d9%84%d8%aa%d8%b7%d8%a8%d9%8a%d9%82%d9%8a%d8%a9-%d9%88-2/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-08-27",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b286fb867c22",
@@ -40015,7 +40088,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a8%d9%86%d9%83-%d8%a7%d9%84%d8%a3%d9%87%d9%84%d9%89-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a-%d9%84%d9%84%d8%aa%d9%83%d9%86%d9%88%d9%84%d9%88%d8%ac%d9%8a/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-08-27",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area",
    "address",
@@ -40070,7 +40143,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%81%d9%86%d9%88%d9%86-%d9%84%d9%84%d8%aa%d9%83%d9%86%d9%88%d9%84%d9%88%d8%ac%d9%8a%d8%a7-%d8%a7%d9%84%d8%aa%d8%b7%d8%a8%d9%8a%d9%82%d9%8a%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-08-27",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-79ed2d26557c",
@@ -40120,7 +40193,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/we-%d9%84%d9%84%d8%aa%d9%83%d9%86%d9%88%d9%84%d9%88%d8%ac%d9%8a%d8%a7-%d8%a7%d9%84%d8%aa%d8%b7%d9%8a%d8%a8%d9%82%d9%8a%d8%a9-%d8%a7%d9%84%d8%b4%d9%8a%d8%ae-%d8%b2%d8%a7%d9%8a%d8%af/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-08-27",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-11b68e87c2a6",
@@ -40169,7 +40242,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d9%87-%d8%b5%d9%86%d8%a7%d8%b9-%d8%a7%d9%84%d8%ba%d8%af-%d9%84%d9%84%d8%aa%d9%83%d9%86%d9%88%d9%84%d9%88%d8%ac%d9%8a%d8%a7-%d8%a7%d9%84%d8%aa%d8%b7%d8%a8%d9%8a%d9%82%d9%8a/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-08-26",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -40221,7 +40294,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a3%d8%a8%d9%88-%d8%a8%d9%83%d8%b1-%d9%84%d9%84%d8%aa%d9%83%d9%86%d9%88%d9%84%d9%88%d8%ac%d9%8a%d8%a7-%d8%a7%d9%84%d8%aa%d8%b7%d8%a8%d9%8a%d9%82%d9%8a%d8%a9-%d9%88/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-08-25",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -40272,7 +40345,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ba%d8%a8%d9%88%d8%b1-1-%d9%84%d9%84%d8%aa%d9%83%d9%86%d9%88%d9%84%d9%88%d8%ac%d9%8a%d8%a7-%d8%a7%d9%84%d8%aa%d8%b7%d8%a8%d9%8a%d9%82%d9%8a%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-08-21",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -40324,7 +40397,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-hst-%d9%84%d9%84%d8%aa%d9%83%d9%86%d9%88%d9%84%d9%88%d8%ac%d9%8a%d8%a7-%d8%a7%d9%84%d8%aa%d8%b7%d8%a8%d9%8a%d9%82%d9%8a%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-08-21",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -40375,7 +40448,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d8%b9%d8%b1%d8%a7%d9%88%d9%8a-%d9%84%d9%84%d8%aa%d9%83%d9%86%d9%88%d9%84%d9%88%d8%ac%d9%8a%d8%a7-%d8%a7%d9%84%d8%aa%d8%b7%d8%a8%d9%8a%d9%82%d9%8a/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-08-21",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -40427,7 +40500,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%83%d8%aa%d8%b1%d9%88-%d9%85%d8%b5%d8%b1-%d9%84%d9%84%d8%aa%d9%83%d9%86%d9%88%d9%84%d9%88%d8%ac%d9%8a%d8%a7-%d8%a7%d9%84%d8%aa%d8%b7%d8%a8%d9%8a%d9%82/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-08-21",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -40479,7 +40552,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a7%d9%86%d8%aa%d8%a7%d8%ac-%d8%a7%d9%84%d8%ad%d8%b1%d8%a8%d9%8a-%d9%84%d9%84%d9%83%d9%86%d9%88%d9%84%d9%88%d8%ac%d9%8a%d8%a7-%d8%a7%d9%84%d8%b3%d9%84/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-08-21",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -40531,7 +40604,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%81%d9%88%d9%84%d9%83%d8%b3-%d9%81%d8%a7%d8%ac%d9%86-%d9%84%d9%84%d8%aa%d9%83%d9%86%d9%88%d9%84%d9%88%d8%ac%d9%8a%d8%a7/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-08-21",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -40582,7 +40655,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d9%8a-%d8%aa%d9%83-%d9%84%d9%84%d8%aa%d9%83%d9%86%d9%88%d9%84%d9%88%d8%ac%d9%8a%d8%a7-%d8%a7%d9%84%d8%aa%d8%b7%d8%a8%d9%8a%d9%82%d9%8a%d8%a9-b-tech-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-08-21",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -40634,7 +40707,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%8a-%d8%aa%d9%83-%d9%84%d9%84%d8%aa%d9%83%d9%86%d9%88%d9%84%d9%88%d8%ac%d9%8a%d8%a7-%d8%a7%d9%84%d8%aa%d8%b7%d8%a8%d9%8a%d9%82%d9%8a%d8%a9-itech/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-08-21",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -40686,7 +40759,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a7%d9%86%d8%aa%d8%a7%d8%ac-%d8%a7%d9%84%d8%ad%d8%b1%d8%a8%d9%8a-%d8%a8%d8%ad%d9%84%d9%88%d8%a7%d9%86/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-08-21",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -40740,7 +40813,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a3%d8%ad%d9%85%d8%af-%d8%aa%d8%b9%d9%84%d8%a8-%d8%a7%d9%84%d9%81%d9%86%d8%af%d9%82%d9%8a%d8%a9-%d9%84%d9%84%d8%aa%d9%83%d9%86%d9%88%d9%84%d9%88%d8%ac%d9%8a%d8%a7/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-08-21",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -40792,7 +40865,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-we-%d9%84%d9%84%d8%aa%d9%83%d9%86%d9%88%d9%84%d9%88%d8%ac%d9%8a%d8%a7-%d8%a7%d9%84%d8%aa%d8%b7%d8%a8%d9%8a%d9%82%d9%8a%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-08-21",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -40844,7 +40917,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%aa%d9%83%d9%86%d9%88%d9%84%d9%88%d8%ac%d9%8a%d8%a7-%d8%a7%d9%84%d8%aa%d8%b7%d8%a8%d9%8a%d9%82%d9%8a%d8%a9-%d9%84%d9%84%d9%85%d9%8a%d9%83%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-08-21",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -40886,7 +40959,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a8%d9%86%d9%83-%d8%a7%d9%84%d8%a3%d9%87%d9%84%d9%8a-%d9%84%d9%84%d8%aa%d9%83%d9%86%d9%88%d9%84%d9%88%d8%ac%d9%8a%d8%a7-%d8%a7%d9%84%d8%aa%d8%b7%d8%a8/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-08-20",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area",
    "address",
@@ -40924,7 +40997,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d9%88%d8%af%d8%b1%d9%86-%d8%b3%d9%83%d9%88%d9%84-%d8%a7%d9%84%d8%ad%d9%84%d9%85%d9%8a%d8%a9-modern-school-helmeya/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-07-13",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -40983,7 +41056,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a3%d8%b3%d9%85%d8%a7%d8%a1-%d9%81%d9%87%d9%85%d9%8a-%d8%a7%d9%84%d9%82%d9%88%d9%85%d9%8a%d8%a9-asmaa-fahmy-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-07-07",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-dcc621721397",
@@ -41037,7 +41110,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ac%d9%85%d8%a7%d9%84-%d8%b9%d8%a8%d8%af-%d8%a7%d9%84%d9%86%d8%a7%d8%b5%d8%b1-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-05-27",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a130dd756ebf",
@@ -41090,7 +41163,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b9%d9%85%d8%b1-%d8%a8%d9%86-%d8%a7%d9%84%d8%ae%d8%b7%d8%a7%d8%a8-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-%d9%84/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-05-27",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -41149,7 +41222,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b7%d9%84%d8%a7%d8%a6%d8%b9-%d8%ac%d8%a7%d8%a8%d8%b1-%d8%a7%d9%84%d8%a7%d9%86%d8%b5%d8%a7%d8%b1%d9%8a-talaea-gaber-alansari-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-05-26",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-67874a07d302",
@@ -41208,7 +41281,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%a7%d9%86%d8%aa-%d9%85%d8%a7%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%aa%d9%83%d8%a7%d9%85%d9%84%d8%a9-saint-marys-integrated-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-05-26",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-784a7dc13caa",
@@ -41261,7 +41334,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a7%d8%af%d9%81%d9%86%d8%aa%d8%b3%d8%aa-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-adventist-private-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-05-26",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d1a55e9e8cc3",
@@ -41270,6 +41343,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "area": "القاهرة · القاهرة الجديدة",
   "address": "الحي الأول - خلف محكمة الأسرة - التجمع الخامس - القاهرة الجديدة - القاهرة",
   "phone": "0225429231",
+  "phoneNote": "آخر رقم معروف، من قراءة 26 نوفمبر 2026. صفحة الدليل مش بتنشر رقم دلوقتي، فالرقم مش مؤكد إنه شغال",
   "fees": "المصروفات غير مؤكدة؛ راجع المدرسة",
   "lat": 30.0107,
   "lng": 31.42687,
@@ -41296,8 +41370,9 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a3%d8%ac%d9%8a%d8%a7%d9%84-%d8%a7%d9%84%d9%85%d8%aa%d9%83%d8%a7%d9%85%d9%84%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-agyal-integrated-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-05-26",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
+   "phone",
    "fees"
   ]
  },
@@ -41360,7 +41435,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d9%86%d9%8a%d9%84-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d9%81%d8%b1%d8%b9-%d8%a7%d9%84%d9%8a%d8%a7%d8%b3%d9%85%d9%8a%d9%86-nile-egyptian-schools-jas/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-05-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-6335e0f25578",
@@ -41426,7 +41501,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d9%81%d9%86%d9%83%d8%b3-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-sphinx-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-05-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ee191854769c",
@@ -41464,7 +41539,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%86%d8%b3%d8%a8%d8%a7%d9%8a%d8%b1-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-inspire-new-cairo/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-05-21",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -41528,7 +41603,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d9%88%d9%8a%d8%a7%d9%84-%d8%a8%d9%8a%d8%b1%d8%a7%d9%85%d9%8a%d8%af%d8%b2-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-royal-pyramids-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-05-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b9081193e709",
@@ -41580,7 +41655,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/citadel-international-school-2/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-05-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-5ecfca912913",
@@ -41644,7 +41719,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b4%d9%85%d8%b3-%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%b1%d9%81-%d8%a7%d9%84%d8%a8%d8%b1%d9%8a%d8%b7%d8%a7%d9%86%d9%8a%d8%a9-sbis/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-05-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c362a2340107",
@@ -41709,7 +41784,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a8%d8%b1%d9%8a%d8%b7%d8%a7%d9%86%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-bims/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-05-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f0b985415d36",
@@ -41772,7 +41847,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%88%d8%a7%d8%ad%d8%a9-%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%af%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-ecole-oasis-internationale/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-05-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-03d1a8c2e556",
@@ -41830,7 +41905,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ac%d9%86%d9%89-%d8%af%d8%a7%d9%86-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-jana-dan-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-05-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-23247a6d2947",
@@ -41885,7 +41960,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%a7%d9%81%d8%b1%d9%8a%d9%83%d8%b3-%d8%a7%d9%84%d9%82%d8%b7%d8%a7%d9%85%d9%8a%d8%a9-mavericks-school-kattameya-campus/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-05-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e0f345456b48",
@@ -41928,7 +42003,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d9%88%d8%b1%d8%b3%d8%b9%d9%8a%d8%af-%d8%a7%d9%84%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a%d8%a9-port-said-primary-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-05-12",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -41988,7 +42063,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a8%d8%a7%d9%83%d8%b3%d8%aa%d8%a7%d9%86%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-pisc/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-05-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-41c1d6d1ce67",
@@ -42042,7 +42117,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%a7%d9%86%d8%aa-%d9%85%d8%a7%d8%b1%d9%8a-%d8%b4%d8%a8%d8%b1%d8%a7-st-marys-school-shoubra-sms/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-05-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e44808575e97",
@@ -42095,7 +42170,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%81%d8%b1%d9%8a%d9%82-%d8%b3%d8%b9%d8%af-%d8%a7%d9%84%d8%af%d9%8a%d9%86-%d8%a7%d9%84%d8%b4%d8%a7%d8%b0%d9%84%d9%89-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-05-11",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -42107,6 +42182,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "area": "القاهرة · حلوان",
   "address": "5 ش مصطفى فهمي- خلف الحديقة اليابانية - حلوان - القاهرة",
   "phone": "01274485180",
+  "phoneNote": "آخر رقم معروف، من قراءة 26 نوفمبر 2026. صفحة الدليل مش بتنشر رقم دلوقتي، فالرقم مش مؤكد إنه شغال",
   "phones": [
    "01274485180",
    "01278533209"
@@ -42135,8 +42211,9 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d9%8a%d9%88-%d8%a8%d9%8a%d8%a8%d9%8a-%d8%ac%d8%a7%d8%b1%d8%af%d9%86-%d8%ad%d9%84%d9%88%d8%a7%d9%86-new-baby-garden-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-05-06",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
+   "phone",
    "fees"
   ]
  },
@@ -42199,7 +42276,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b5%d9%81%d9%88%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-safwa-egyptian-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-05-05",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-2452df491fa3",
@@ -42257,7 +42334,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d9%88%d8%a8%d9%84-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-nobel-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-05-05",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-dc28aca6724e",
@@ -42312,7 +42389,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/almaaly-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-05-05",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-dd451f20d04b",
@@ -42374,7 +42451,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%81%d8%b1%d9%86%d8%b3%d9%8a%d8%a9-%d8%a8%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%af%d9%8a-le-college-francais-in-maadi-fls/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-04-23",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-7877bd1c0828",
@@ -42435,7 +42512,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b1%d8%a7%d9%87%d8%a8%d8%a7%d8%aa-%d8%b3%d9%8a%d8%af%d8%a9-%d8%a7%d9%84%d9%85%d8%b9%d9%88%d9%86%d8%a9-our-lady-of-perpetual-succour-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-04-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e8e0d2cc481d",
@@ -42487,7 +42564,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%a7%d9%86%d8%aa-%d9%81%d8%a7%d8%aa%d9%8a%d9%85%d8%a7-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%a7%d8%b9%d8%af%d8%a7%d8%af%d9%8a-%d8%ab%d8%a7%d9%86%d9%88%d9%8a/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-04-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-fbc1cda97d15",
@@ -42552,7 +42629,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%81%d9%8a%d9%88%d8%aa%d8%b4%d8%b1%d8%b2-%d8%a7%d9%84%d8%a8%d8%b1%d9%8a%d8%b7%d8%a7%d9%86%d9%8a%d8%a9-futures-british-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2025-04-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-5b97373d8bf8",
@@ -42603,7 +42680,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/ihss-%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%ab%d8%a7%d9%86%d9%88%d9%8a%d8%a9-%d8%a7%d9%84%d8%a5%d9%8a%d8%b7%d8%a7%d9%84%d9%8a%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2024-11-26",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-80debb100fc3",
@@ -42660,7 +42737,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d9%88%d8%af%d8%b1%d9%86-%d8%b3%d9%83%d9%88%d9%84-%d9%87%d9%84%d9%8a%d9%88%d8%a8%d9%88%d9%84%d9%8a%d8%b3-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-new-heliopolis-modern-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2024-11-06",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-9a00483cc0cf",
@@ -42728,7 +42805,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a8%d8%b1%d9%8a%d8%b7%d8%a7%d9%86%d9%8a%d8%a9-%d8%a7%d9%84%d8%b1%d8%ad%d8%a7%d8%a8-the-british-school-al-rehab/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2024-09-26",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-02e686bd05c5",
@@ -42806,7 +42883,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-egyptian-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2024-09-10",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-56082c3f3c34",
@@ -42815,6 +42892,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "area": "الجيزة · المريوطية",
   "address": "13 شارع الفريق محمد علي فهمي - نزلة البطران - المريوطية - الهرم - الجيزة",
   "phone": "0237532072",
+  "phoneNote": "آخر رقم معروف، من قراءة 26 نوفمبر 2026. صفحة الدليل مش بتنشر رقم دلوقتي، فالرقم مش مؤكد إنه شغال",
   "fees": "المصروفات غير مؤكدة؛ راجع المدرسة",
   "lat": 29.96291,
   "lng": 31.16,
@@ -42841,8 +42919,9 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%88%d8%a7%d8%af%d9%8a-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-valley-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2024-08-19",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
+   "phone",
    "fees"
   ]
  },
@@ -42908,7 +42987,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%82%d8%a7%d8%af%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-el-quadah-language-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2024-08-19",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-6f92e3da3546",
@@ -42970,7 +43049,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/oakland-college-egypt/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2024-08-01",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-5fb8e1857e7a",
@@ -43005,7 +43084,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%82%d9%88%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d8%b9%d8%b1%d8%a8%d9%8a%d8%a9-%d8%a8%d8%a7%d9%84%d8%ae%d9%84%d9%81%d8%a7%d9%88%d9%8a/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2024-07-16",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -43047,7 +43126,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/new-generation-modern-school-semi-international-language-%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d9%8a%d9%88-%d8%ac%d9%8a%d9%86%d9%8a%d8%b1%d9%8a%d8%b4%d9%86-%d9%85%d9%88%d8%af%d8%b1%d9%86-%d8%b3/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2024-07-07",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area",
    "address",
@@ -43093,7 +43172,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ac%d8%b1%d9%8a%d8%aa%d9%86%d8%b3-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-greatness-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2024-06-27",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -43137,7 +43216,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%86%d9%8a%d9%84-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-el-neel-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2024-06-11",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -43190,7 +43269,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b3%d9%8a%d8%af%d8%a9-%d8%b9%d8%a7%d8%a6%d8%b4%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-alsayeda-aisha-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2024-04-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-163f86e98b9f",
@@ -43245,7 +43324,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d9%8a%d9%88%d9%83%d8%a7%d8%b3%d9%84-%d8%a7%d9%84%d9%86%d8%a7%d8%b4%d9%88%d9%86%d8%a7%d9%84-newcastle-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2023-11-16",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d8b3de38d617",
@@ -43294,7 +43373,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/egypt-integrated-language-school-elzaitoun/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2023-11-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c2324b6a3c55",
@@ -43357,7 +43436,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%b7%d9%8a%d8%a8%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d8%a7%d9%83%d8%aa%d9%88%d8%a8%d8%b1-thebes-international-schools-october/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2023-11-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-5222c95e8033",
@@ -43391,7 +43470,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%af%d8%a7%d8%b1-%d8%a7%d9%84%d8%aa%d8%b1%d8%a8%d9%8a%d8%a9-%d8%a8%d8%a7%d9%84%d8%af%d9%82%d9%89-dar-el-tarbiah-schools-doki/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2023-10-26",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees",
    "languages"
@@ -43453,7 +43532,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d9%83%d8%a7%d8%a8%d9%8a%d8%aa%d8%a7%d9%84-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-capital-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2023-10-22",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-60aa8fca9032",
@@ -43477,7 +43556,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a7%d9%8a%d8%b1%d9%84%d9%86%d8%af%d9%8a%d8%a9-%d8%a8%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%af%d9%8a-irish-school-cairo/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2023-10-10",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -43531,7 +43610,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%86%d8%b3-%d8%a8%d9%86-%d9%85%d8%a7%d9%84%d9%83-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2023-08-31",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -43592,7 +43671,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b9%d9%85%d8%a7%d8%b1-%d8%a8%d9%86-%d9%8a%d8%a7%d8%b3%d8%b1-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2023-05-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-fc9f9aa5c8c2",
@@ -43650,7 +43729,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/nordic-school-in-cairo/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2023-04-16",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-5a1197ec4613",
@@ -43711,7 +43790,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%a7%d9%86-%d8%ac%d9%88%d8%b1%d8%ac-%d9%85%d8%b5%d8%b1-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-st-georges-college-heliopolis/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2023-03-28",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-4227e4ad4d5c",
@@ -43772,7 +43851,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/open-sky-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2022-06-22",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-9f82c753500a",
@@ -43825,7 +43904,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%81%d8%a7%d8%b1%d9%88%d9%82-%d8%b9%d9%85%d8%b1-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2022-06-01",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -43881,7 +43960,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b3%d9%8a%d8%af%d8%a9-%d8%b9%d8%a7%d8%a6%d8%b4%d8%a9-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2022-06-01",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -43936,7 +44015,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d9%82%d8%a8%d9%84-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa-4/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2022-06-01",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b33e8833bb52",
@@ -43989,7 +44068,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%af-%d9%85%d8%ac%d8%af%d9%8a-%d9%8a%d8%b9%d9%82%d9%88%d8%a8-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-%d9%84%d8%ba/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2022-06-01",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -44045,7 +44124,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b2%d9%87%d8%b1%d8%a7%d8%a1-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2022-06-01",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -44100,7 +44179,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%ad%d9%85%d8%af-%d8%ba%d9%86%d9%8a%d9%85-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2022-06-01",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -44156,7 +44235,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d8%a4%d9%8a%d8%a9-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2022-06-01",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -44214,7 +44293,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%87%d8%b6%d8%a8%d8%a9-%d8%a7%d9%84%d8%a7%d9%87%d8%b1%d8%a7%d9%85-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2022-06-01",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e900b5d226dd",
@@ -44265,7 +44344,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%82%d9%86%d8%a7%d8%a9-%d8%a8%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%af%d9%8a-maadi-canal-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2022-05-25",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3d5735e4cb9b",
@@ -44317,7 +44396,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%87%d9%84%d8%a7%d9%84-%d8%a7%d9%84%d8%a7%d8%ad%d9%85%d8%b1-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2022-05-05",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d4731235eec3",
@@ -44370,7 +44449,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%81%d8%b1%d9%8a%d8%b1-%d8%a7%d9%84%d8%a8%d8%b7%d8%b1%d9%8a%d8%b1%d9%83%d9%8a%d8%a9-patriarchal-college/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2022-04-29",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-9077cbebd618",
@@ -44427,7 +44506,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d9%87%d8%b6%d8%a9-%d9%85%d8%b5%d8%b1-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2022-04-19",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -44487,7 +44566,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%87%d8%af%d9%8a-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2022-04-19",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -44556,7 +44635,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%af-%d8%a7%d9%8a%d9%87%d8%a7%d8%a8-%d9%85%d8%b1%d8%b3%d9%8a-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2022-04-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-35d0eed12c6c",
@@ -44627,7 +44706,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%af%d9%89-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2022-04-03",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-4fe529473d17",
@@ -44682,7 +44761,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%82%d8%af%d9%8a%d8%b3-%d9%8a%d9%88%d8%b3%d9%81-%d8%a7%d9%84%d9%85%d8%a7%d8%b1%d9%88%d9%86%d9%8a%d8%a9-%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-saint-j/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2022-04-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-72cdaddb7c44",
@@ -44738,7 +44817,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d9%84%d9%88-%d9%86%d8%a7%d9%8a%d9%84-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-blue-nile-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2022-02-12",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-fbdedee9f8e0",
@@ -44786,7 +44865,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%aa%d8%ac%d8%b1%d9%8a%d8%a8%d9%8a%d8%a9-%d8%a7%d9%84%d8%ab%d8%a7%d9%86%d9%88%d9%8a%d8%a9-%d8%a8%d9%86%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2022-02-06",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-a9b017f3493b",
@@ -44840,7 +44919,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%a7%d9%86-%d8%ac%d9%88%d8%b2%d9%8a%d9%81-%d8%a7%d9%84%d8%b9%d8%a8%d9%88%d8%b1-st-josephs-school-obour-city/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2022-01-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-652a22d31e07",
@@ -44898,7 +44977,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d9%86%d9%8a%d9%84-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d8%b4%d9%8a%d8%ae-%d8%b2%d8%a7%d9%8a%d8%af-nile-egyptian-schools-sheikh-zayed-nes/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2022-01-03",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-7dab8fda3334",
@@ -44950,7 +45029,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b3%d9%8a%d8%af%d8%a9-%d8%ae%d8%af%d9%8a%d8%ac%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-15-%d9%85%d8%a7%d9%8a%d9%88/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-06-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-dba0d7793c0c",
@@ -45002,7 +45081,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d9%82%d8%a8%d9%84-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-3/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-06-17",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-629b20aeeeec",
@@ -45053,7 +45132,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b5%d9%81%d8%a7-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-06-17",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -45106,7 +45185,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b3%d9%84%d8%a7%d9%85-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-06-13",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -45161,7 +45240,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%b5%d8%b7%d9%81%d9%8a-%d9%83%d8%a7%d9%85%d9%84-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-06-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3290699464e4",
@@ -45213,7 +45292,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%86%d9%87%d8%b6%d8%a9-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-06-13",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area"
   ]
@@ -45265,7 +45344,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%af-%d9%85%d8%ad%d9%85%d8%af-%d8%a7%d8%a8%d9%88-%d8%b4%d9%82%d8%b1%d8%a9-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-06-07",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone",
    "languages"
@@ -45320,7 +45399,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d9%87-%d8%b1%d8%a7%d9%85%d9%8a-%d9%87%d9%84%d8%a7%d9%84-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-06-02",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -45375,7 +45454,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d9%82/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-06-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-300c3845bb52",
@@ -45427,7 +45506,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%b5%d8%b1-%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d9%82%d8%a8%d9%84-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-06-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-d19f6a1863f3",
@@ -45479,7 +45558,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ad%d9%84%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d8%b2%d9%8a%d8%aa%d9%88%d9%86-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-06-01",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-b0e17c4d7d3a",
@@ -45531,7 +45610,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d9%82%d8%a8%d9%84-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa-8/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-05-30",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ee1436a7117f",
@@ -45578,7 +45657,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d8%ad%d9%85%d8%af-%d8%a7%d9%84%d9%85%d9%86%d8%b3%d9%8a-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-05-30",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -45632,7 +45711,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%ad%d9%85%d8%af-%d9%81%d9%88%d8%b2%d9%8a-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-05-30",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -45687,7 +45766,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%b9%d8%af-%d8%b2%d8%ba%d9%84%d9%88%d9%84-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-05-25",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3c057722f401",
@@ -45720,7 +45799,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b3%d9%8a%d8%af%d8%a9-%d8%ae%d8%af%d9%8a%d8%ac%d8%a9-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-05-24",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "stages",
    "languages"
@@ -45776,7 +45855,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ae%d8%a7%d9%84%d8%af-%d8%a8%d9%86-%d8%a7%d9%84%d9%88%d9%84%d9%8a%d8%af-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-05-24",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area"
   ]
@@ -45830,7 +45909,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b2%d9%87%d8%b1%d8%a7%d8%a1-%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%af%d9%8a-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-05-24",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f5f364e65030",
@@ -45882,7 +45961,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%8a%d9%88%d8%b3%d9%81-%d8%a7%d9%84%d8%b3%d8%a8%d8%a7%d8%b9%d9%8a-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-05-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f9ceb4ddd6e8",
@@ -45934,7 +46013,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d8%b3%d9%84%d8%a7%d9%85-%d9%85%d8%b4%d9%87%d9%88%d8%b1-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-05-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-3993c89fbd11",
@@ -45986,7 +46065,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a9%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ac%d9%85%d8%a7%d9%84-%d8%b9%d8%a8%d8%af-%d8%a7%d9%84%d9%86%d8%a7%d8%b5%d8%b1-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-05-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-8ff82be7e12a",
@@ -46038,7 +46117,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b3%d9%84%d8%ad%d8%af%d8%a7%d8%b1-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-05-20",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-274cb28529ff",
@@ -46090,7 +46169,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%af-%d8%b1%d8%a7%d9%85%d9%8a-%d8%a7%d9%84%d8%ac%d9%86%d8%ac%d9%8a%d9%87%d9%89-%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d9%82%d8%a8%d9%841/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-05-11",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-eb414190c69f",
@@ -46141,7 +46220,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%af-%d9%83%d8%b1%d9%8a%d9%85-%d9%8a%d8%ad%d9%8a%d9%8a-%d9%87%d9%84%d8%a7%d9%84/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-05-10",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -46196,7 +46275,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%ac%d9%85%d8%b9-%d8%a7%d9%84%d9%85%d9%84%d9%83-%d9%81%d9%87%d8%af-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-05-10",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-364d0f68528e",
@@ -46246,7 +46325,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d9%82%d8%a8%d9%84-2-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-05-09",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -46300,7 +46379,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%8a%d8%a7%d8%b3%d8%b1-%d8%ac%d9%86%d9%8a%d9%86%d9%87-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-05-04",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -46355,7 +46434,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%ac%d9%88%d9%84%d9%81-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-05-04",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-8c984cbcfdd3",
@@ -46408,7 +46487,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a7%d8%a8%d8%b7%d8%a7%d9%84-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-05-03",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-79b0b7f58e71",
@@ -46468,7 +46547,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%a7%d9%86%d8%aa-%d9%83%d9%84%d9%8a%d8%b1-saint-clares-college/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-04-30",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e3895aa1fad8",
@@ -46520,7 +46599,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%af-%d9%85%d8%ad%d9%85%d8%af-%d9%85%d8%ad%d9%85%d9%88%d8%af-%d8%a7%d8%a8%d9%88-%d8%b3%d8%b1%d9%8a%d8%b9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-04-27",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-41d4d12c4a9c",
@@ -46574,7 +46653,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a8%d9%86%d8%aa-%d8%a7%d9%84%d8%b4%d8%a7%d8%b7%d8%a6-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-bent-elshatae-official-language-schoo/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-04-21",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-c0f23c5e7b82",
@@ -46626,7 +46705,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d8%ad%d9%85%d8%af-%d8%b2%d9%88%d9%8a%d9%84-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-future21/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-04-20",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -46676,7 +46755,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%af-%d9%85%d8%ac%d8%af%d9%8a-%d9%8a%d8%b9%d9%82%d9%88%d8%a8-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-04-19",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -46730,7 +46809,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b9%d9%85%d8%b1%d9%88-%d8%b9%d8%a8%d8%af%d9%87-%d8%b1%d8%b4%d9%88%d8%a7%d9%86-%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d9%82%d8%a8%d9%84-9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-04-19",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -46785,7 +46864,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/future17-%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%af-%d8%a7%d8%a8%d8%b1%d8%a7%d9%87%d9%8a%d9%85-%d8%a7%d9%84%d8%b1%d9%81%d8%a7%d8%b9%d9%8a-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-04-19",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f4ad2c44f497",
@@ -46836,7 +46915,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%84%d9%88%d8%a7%d8%a1-%d8%b9%d9%85%d8%b1-%d8%b3%d9%84%d9%8a%d9%85%d8%a7%d9%86-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-future20/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-04-19",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-6b3f2f8b7489",
@@ -46888,7 +46967,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d8%b5%d9%8a%d9%86%d9%8a%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-04-15",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f7ebe04c759a",
@@ -46937,7 +47016,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%84%d9%88%d8%a7%d8%a1-%d8%b9%d9%85%d8%b1-%d8%b3%d9%84%d9%8a%d9%85%d8%a7%d9%86-%d8%a7%d9%84%d8%aa%d8%ac%d8%b1%d9%8a%d8%a8%d9%8a%d8%a9-%d8%a7%d9%84%d9%85/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-04-15",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-8fa2f99be40a",
@@ -46989,7 +47068,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%ad%d9%8a-%d8%a7%d9%84%d8%ab%d8%a7%d9%86%d9%8a-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-%d9%84%d8%ba/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-04-15",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-894314c4afec",
@@ -47040,7 +47119,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-6-%d8%a7%d9%83%d8%aa%d9%88%d8%a8%d8%b1-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-04-15",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "phone"
   ]
@@ -47095,7 +47174,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%ad%d9%8a-%d8%a7%d9%84%d8%ae%d8%a7%d9%85%d8%b3-%d8%a7%d9%84%d9%85%d8%aa%d9%85%d9%8a%d8%b2%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-04-15",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-421619f39f72",
@@ -47138,7 +47217,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b9%d8%a7%d8%a6%d9%84%d8%a9-%d8%a7%d9%84%d9%85%d9%82%d8%af%d8%b3%d8%a9-%d8%a7%d9%84%d8%ac%d9%8a%d8%b2%d9%88%d9%8a%d8%aa-college-de-la-sainte-famille-jes/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-03-21",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area"
   ]
@@ -47195,7 +47274,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%82%d9%84%d8%a8-%d8%a7%d9%84%d9%85%d9%82%d8%af%d8%b3-%d9%85%d8%b5%d8%b1-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-sacred-heart-girls-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-02-03",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e28e7aa8cd02",
@@ -47253,7 +47332,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%a7%d9%85-%d8%a8%d9%8a%d9%83%d8%b1-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-sam-baiker-international-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-02-02",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-f070b94b3d4d",
@@ -47262,6 +47341,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "area": "القاهرة · مصر الجديدة",
   "address": "11 شارع مينيس ، الكوربة ، مصر الجديدة ، القاهرة",
   "phone": "0224182952",
+  "phoneNote": "آخر رقم معروف، من قراءة 26 نوفمبر 2026. صفحة الدليل مش بتنشر رقم دلوقتي، فالرقم مش مؤكد إنه شغال",
   "phones": [
    "0224182952",
    "0224182953"
@@ -47301,7 +47381,10 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d9%85%d9%8a%d9%86%d9%8a%d8%b3-%d9%85%d8%b5%d8%b1-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-menese-schools-heliopolis/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-02-01",
-  "checkedAt": "2026-11-26"
+  "unconfirmed": [
+   "phone"
+  ],
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ade35f11db81",
@@ -47359,7 +47442,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b9%d9%84%d9%85-%d8%a7%d9%84%d8%af%d9%8a%d9%86-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-alam-el-deen-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2021-01-27",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "area"
   ]
@@ -47411,7 +47494,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%86%d8%a7%d8%b1%d9%85%d8%b1-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-modern-narmer-language-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2020-12-13",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-5ae254a05bbf",
@@ -47465,7 +47548,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b3%d8%a7%d9%86-%d9%81%d9%86%d8%b3%d8%a7%d9%86-%d8%af%d9%8a-%d8%a8%d9%88%d9%84-%d8%a7%d9%84%d8%b9%d8%a8%d8%a7%d8%b3%d9%8a%d9%87-%d9%84%d8%ba%d8%a7%d8%aa-saint-vincent/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2020-11-09",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-858d2f4019e6",
@@ -47494,7 +47577,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b1%d8%a7%d9%87%d8%a8%d8%a7%d8%aa-%d8%a7%d9%84%d9%81%d8%b1%d9%86%d8%b3%d9%8a%d8%b3%d9%83%d8%a7%d9%86%d9%8a%d8%a7%d8%aa-%d9%83%d9%84%d9%88%d8%aa-%d8%a8/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2020-11-08",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -47534,7 +47617,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d9%82%d8%a8%d9%84-%d8%a7%d9%84%d8%a7%d9%84%d9%85%d8%a7%d9%86%d9%8a%d8%a9-deutsche-schule-futures/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2020-11-03",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -47578,7 +47661,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d8%ab%d9%82%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-trust-international-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2020-10-21",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -47616,7 +47699,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%a7%d9%84%d8%ac%d8%b2%d9%8a%d8%b1%d8%a9-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-gezira-language-schools/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2020-10-15",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -47671,7 +47754,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ad%d8%af%d8%a7%d8%a6%d9%82-%d8%a7%d9%84%d9%82%d8%a8%d8%a9-%d8%a7%d9%84%d9%82%d9%88%d9%85%d9%8a%d8%a9-hadaiq-el-qobba-el-qawmaiya-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2020-10-15",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-ac47df8a3d9c",
@@ -47731,7 +47814,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%82%d9%88%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d8%a7%d9%87%d8%b1%d8%a7%d9%85-national-school-ahram/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2020-10-14",
-  "checkedAt": "2026-11-26"
+  "checkedAt": "2026-12-10"
  },
  {
   "id": "es-e442831fd006",
@@ -47772,7 +47855,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d9%86%d9%8a%d9%84-%d8%a7%d9%84%d9%82%d9%88%d9%85%d9%8a%d8%a9-manial-qawmia-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2020-10-13",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -47784,6 +47867,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "area": "القاهرة · مصر الجديدة",
   "address": "رقم 5 شارع كليوباترا بجوار القصر الجمهوري، مصر الجديدة، روكسي، القاهرة",
   "phone": "0224151054",
+  "phoneNote": "آخر رقم معروف، من قراءة 26 نوفمبر 2026. صفحة الدليل مش بتنشر رقم دلوقتي، فالرقم مش مؤكد إنه شغال",
   "fees": "المصروفات غير مؤكدة؛ راجع المدرسة",
   "lat": 30.08834,
   "lng": 31.32516,
@@ -47805,8 +47889,9 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b9%d8%b1%d9%88%d8%a8%d8%a9-%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9-%d9%85%d8%b5%d8%b1-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2020-09-22",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
+   "phone",
    "fees"
   ]
  },
@@ -47842,7 +47927,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a3%d9%85-%d8%a7%d9%84%d9%85%d8%a4%d9%85%d9%86%d9%8a%d9%86-%d8%a7%d9%84%d8%ab%d8%a7%d9%86%d9%88%d9%8a%d8%a9-%d8%a8%d9%86%d8%a7%d8%aa-%d8%ad%d9%84%d9%88%d8%a7%d9%86/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2020-09-22",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -47876,7 +47961,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%b9%d8%a7%d8%af%d9%8a-%d9%83%d9%88%d9%85%d9%8a%d9%88%d9%86%d9%8a%d8%aa%d9%8a-%d8%b3%d9%83%d9%88%d9%84-maadi-community-school/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2020-09-15",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -47888,6 +47973,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "area": "القاهرة · الشروق",
   "address": "ش الجامعة الفرنسية - مدينة الشروق - القاهرة",
   "phone": "0226870801",
+  "phoneNote": "آخر رقم معروف، من قراءة 26 نوفمبر 2026. صفحة الدليل مش بتنشر رقم دلوقتي، فالرقم مش مؤكد إنه شغال",
   "phones": [
    "0226870801",
    "0220302257",
@@ -47914,8 +48000,9 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%ac%d9%85%d8%b9-%d9%85%d8%af%d8%a7%d8%b1%d8%b3-%d8%b7%d8%a8%d8%b1%d9%89-%d8%a7%d9%84%d8%b4%d8%b1%d9%88%d9%82/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2020-09-15",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
+   "phone",
    "fees"
   ]
  },
@@ -47945,7 +48032,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%af%d9%83%d8%aa%d9%88%d8%b1-%d8%a7%d8%ad%d9%85%d8%af-%d8%a8%d9%87%d8%ac%d8%aa-%d8%a7%d9%84%d8%ab%d8%a7%d9%86%d9%88%d9%8a%d8%a9-%d8%a8%d9%86%d9%8a%d9%86/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2020-08-19",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -47980,7 +48067,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%b3%d9%84%d8%a7%d9%85-%d8%a7%d9%84%d8%ab%d8%a7%d9%86%d9%88%d9%8a%d8%a9-%d9%84%d9%84%d8%a8%d9%86%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2020-08-19",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
@@ -48011,7 +48098,7 @@ export const EGYPTSCHOOLS_INFO_RAW = [
   "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%b9%d8%a7%d8%a8%d8%af%d9%8a%d9%86-%d8%a7%d9%84%d8%ab%d8%a7%d9%86%d9%88%d9%8a%d8%a9-%d8%a8%d9%86%d8%a7%d8%aa/",
   "source": "egyptschools.info",
   "sourceUpdatedAt": "2020-08-10",
-  "checkedAt": "2026-11-26",
+  "checkedAt": "2026-12-10",
   "unconfirmed": [
    "fees"
   ]
