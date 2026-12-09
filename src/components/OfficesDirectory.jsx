@@ -5,7 +5,8 @@ import {usePublishedConfig} from '../utils/publishedConfig'
 import {normalizeAppContent} from '../utils/appContent'
 import {uiTextMap} from '../utils/uiText'
 import {trEn} from '../utils/i18nContent'
-import {collection,db,doc,getDocFromServer,getDocsFromServer,limit,orderBy,query,startAfter,where} from 'firebase/firestore'
+import {collection,doc,getDocFromServer,getDocsFromServer,limit,orderBy,query,startAfter,where} from 'firebase/firestore'
+import {db} from '../firebase'
 import {OFFICE_PAGE_LIMIT,OFFICE_SOURCE_TIMEOUT_MS,mergeOfficeRows,officeSliceFilters,officeSliceText} from '../utils/officeCatalogSource'
 
 const CAT_LABEL={civil:'سجلات مدنية',traffic:'مرور',tax:'مأموريات ضرائب',courts:'محاكم'}

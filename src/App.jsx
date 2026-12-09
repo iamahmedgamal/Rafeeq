@@ -1346,16 +1346,6 @@ export default function SuperApp({theme,setTheme}){
   const cardsActive=liveSection(live,'cards').state==='active'
   useDailyCardNotifications(dailyConfig,cardsActive&&liveStatus==='ready'&&dailyStatus==='ready')
   const [cardId,setCardId]=useState('')
-  // بطاقة «ورق ناقص» بتتحسب هنا، من نفس مفاتيح «مشاويري» على الجهاز وبالكتالوج المحمّل، وبتتسلّم لشاشة
-  // البطاقات كـprop — الشاشة ما تحمّلش الخدمات تاني، عشان ما يبقاش عندنا نسختين من نفس الحقيقة.
-  const cardPersonal=useMemo(()=>{
-    if(tab!=='cards')return []
-    const read=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key)||'null');return v??fallback}catch{return fallback}}
-    const serviceOf=id=>BUILTIN.find(x=>x.id===id)
-    const variantListOf=id=>BUILTIN_VARIANTS[id]||[]
-    const card=tripPapersCard(tripRows(read('rfq_trips',[]),serviceOf,variantListOf),read('rfq_svc_have',{}),cairoDay())
-    return card?[card]:[]
-  },[tab])
   const [remoteCfg,setRemoteCfg]=useState({disabledTabs:[],socialLinks:{}})
   const [appTheme,setAppTheme]=useState(()=>{try{return localStorage.getItem('rfq_app_theme')||'classic'}catch{return 'classic'}})
   const rewardGrants=useRewardGrants()
@@ -1369,6 +1359,16 @@ export default function SuperApp({theme,setTheme}){
   const [worshipSub,setWorshipSub]=useState('prayers')
   const [expenseAdd,setExpenseAdd]=useState(false)
   const [tab,setTab]=useState('home')
+  // بطاقة «ورق ناقص» بتتحسب هنا، من نفس مفاتيح «مشاويري» على الجهاز وبالكتالوج المحمّل، وبتتسلّم لشاشة
+  // البطاقات كـprop — الشاشة ما تحمّلش الخدمات تاني، عشان ما يبقاش عندنا نسختين من نفس الحقيقة.
+  const cardPersonal=useMemo(()=>{
+    if(tab!=='cards')return []
+    const read=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key)||'null');return v??fallback}catch{return fallback}}
+    const serviceOf=id=>BUILTIN.find(x=>x.id===id)
+    const variantListOf=id=>BUILTIN_VARIANTS[id]||[]
+    const card=tripPapersCard(tripRows(read('rfq_trips',[]),serviceOf,variantListOf),read('rfq_svc_have',{}),cairoDay())
+    return card?[card]:[]
+  },[tab])
   // Arrival direction and tab pop are told, not inferred. The ref holds the tab
   // that was on screen during the previous render, so the new pane reads the
   // direction on its very first paint, which is when the animation starts.
