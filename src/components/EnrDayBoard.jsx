@@ -3,6 +3,7 @@ import { arDate } from '../utils/dateFormat'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Clock, ExternalLink, Ticket } from 'lucide-react'
 import { ActiveFiltersChip } from './ui/ActiveFiltersChip'
+import { fetchEnrSeats } from '../utils/enrSeats.js'
 import { enrStationId } from '../data/enrStations.js'
 import { trEn } from '../utils/i18nContent'
 import {
@@ -44,6 +45,9 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
   const [result, setResult] = useState(null)
   const [stops, setStops] = useState({})
   const [stopsTrain, setStopsTrain] = useState(null)
+  // Which sold train has its live seat check open. One at a time: two open checks on one screen are two answers to
+  // the same question, and the brief puts the seat check inside the card it belongs to.
+  const [seats, setSeats] = useState({})
   // The day's own timetable, so the screen can show every train the railway runs today and not only the
   // ones still on sale. Cached per date in enrDay, and it also warms the stop lists.
   const [timetable, setTimetable] = useState(null)
@@ -268,6 +272,23 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
           <button type="button" onClick={() => { stopsFor(train); setStopsTrain(train) }} className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-1 rounded-xl border border-line text-xs font-bold text-brand dark:border-night-line dark:text-mint">
             {trEn('محطات القطار ومواعيدها', lang)}{entry?.state === 'ok' ? ` (${entry.rows.length})` : ''}
           </button>
+          <button type="button" data-testid="enr-day-seatcheck" disabled={seats[key]?.busy} onClick={async () => {
+            if (seats[key]?.busy) return
+            setSeats(cur => ({ ...cur, [key]: { busy: true } }))
+            const answer = await fetchEnrSeats({ from: fromNameValue, to: toNameValue, trainNumber: train.no, date })
+            setSeats(cur => ({ ...cur, [key]: { busy: false, answer } }))
+          }} className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-1 rounded-xl bg-brand/10 text-xs font-bold text-brand-ink dark:bg-mint/10 dark:text-mint">
+            <Ticket size={14} aria-hidden="true"/> {trEn(seats[key]?.busy ? 'بنسأل الموقع الرسمي…' : 'اتأكد من المقاعد دلوقتي', lang)}
+          </button>
+          {seats[key]?.answer && (() => {
+            const answer = seats[key].answer
+            const readAt = answer.readAt ? new Date(answer.readAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : ''
+            if (answer.state !== 'ok') return <p data-testid="enr-day-seats" className="mt-2 rounded-xl bg-amber-50 p-2 text-xs leading-5 text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">{trEn('التوافر مش متأكد', lang)}{readAt ? ` · ${trEn('آخر قراءة', lang)} ${readAt}` : ''} · <a href={answer.link} target="_blank" rel="noreferrer" className="font-bold underline">{trEn('الحجز الرسمي', lang)}</a></p>
+            return <div data-testid="enr-day-seats" className="mt-2 space-y-1 rounded-xl bg-mint-wash p-2 text-xs dark:bg-night">
+              {answer.classes.map(row => <p key={row.name} className="flex items-center justify-between gap-2"><span className="font-bold">{enrClassAr(row.name)}</span><span className="font-extrabold">{seatsText(row.seats)}</span></p>)}
+              <p className="flex items-center justify-between gap-2 pt-1 text-slate-600 dark:text-slate-300"><span>{trEn('آخر قراءة', lang)} <bdi dir="ltr">{readAt}</bdi></span><a href={answer.link} target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">{trEn('الحجز الرسمي', lang)}</a></p>
+            </div>
+          })()}
         </article>
       })(row.booked))}
 
