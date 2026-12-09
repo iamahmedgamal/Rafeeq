@@ -1745,7 +1745,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   {prayerNames.map(([k, label]) => (
                     <div key={k} className={'flex items-center justify-between rounded-2xl px-3 py-2.5 text-xs ' + (nextPrayer?.dateKey === prayerToday.dateKey && nextPrayer?.key === k ? 'border border-brand/40 bg-mint-wash dark:bg-brand/20' : 'bg-cream dark:bg-night')}>
                       <span className="font-bold">{label}</span>
-                      <span className="font-bold text-brand dark:text-mint" dir="ltr">{formatPrayerTime(prayerToday.timings[k],lang)}</span>
+                      <span className="font-bold text-brand-ink dark:text-mint" dir="ltr">{formatPrayerTime(prayerToday.timings[k],lang)}</span>
                     </div>
                   ))}
                 </div>

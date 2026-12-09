@@ -601,7 +601,7 @@ function PfSheet({open,onClose,title,children}){
 }
 function PfGroup({id,title,children,note}){
   return <section id={id} className="mb-5 scroll-mt-20">
-    {title&&<h2 className="mb-2 px-1 text-[12px] font-bold tracking-wide text-slate-500 dark:text-slate-400">{title}</h2>}
+    {title&&<h2 className="mb-2 px-1 text-[12px] font-bold tracking-wide text-slate-600 dark:text-slate-400">{title}</h2>}
     <div className="overflow-hidden rounded-[20px] border border-line bg-white dark:border-night-line dark:bg-night-2">{children}</div>
     {note&&<p className="mt-1.5 px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{note}</p>}
   </section>
@@ -881,7 +881,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     <div className="mb-5 rounded-2xl bg-paper p-3 dark:bg-night-2"><SocialLinks lang={lang}/></div>
     {accountTools&&<div className="mb-5 space-y-3" id="pf-plan">{accountTools}</div>}
     {(!IS_PLAY_BUILD||!!socials.length)&&<section id="pf-support" className="mb-5 scroll-mt-20">
-      <h2 className="mb-2 px-1 text-[12px] font-bold tracking-wide text-slate-500 dark:text-slate-400">{IS_PLAY_BUILD?(en?'Follow Rafeeq':'تابع رفيق'):(en?'Support Rafeeq':'ادعم رفيق')}</h2>
+      <h2 className="mb-2 px-1 text-[12px] font-bold tracking-wide text-slate-600 dark:text-slate-400">{IS_PLAY_BUILD?(en?'Follow Rafeeq':'تابع رفيق'):(en?'Support Rafeeq':'ادعم رفيق')}</h2>
       <div className="rounded-[20px] border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
         {!IS_PLAY_BUILD&&<>
         <p className="mb-3 flex items-start gap-2 text-[13px] leading-6 text-slate-600 dark:text-slate-300"><Heart size={16} className="mt-1 shrink-0 text-rose-500"/>رفيق مجاني ومن غير إعلانات مزعجة. لو فادك، أي دعم بسيط بيفرق، ولو مش قادر فمشاركته مع صحابك كفاية. الدعم هنا تبرع اختياري تمامًا ومبيديش أي مزايا أو شارات أو اشتراك برو.</p>
