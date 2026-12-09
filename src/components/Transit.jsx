@@ -60,6 +60,7 @@ import {usePublishedConfig} from '../utils/publishedConfig'
 import {normalizeAppContent,mergeMetroSubscriptionOverrides,mergeMetroLineOverrides,mergeMetroStationOverrides} from '../utils/appContent'
 import {normalizeSiteContent} from '../utils/siteContent'
 import { arDate, todayIso } from '../utils/dateFormat.js'
+import {brtStationMapUrl} from '../utils/transitLinks'
 
 // «الكل» is the sentinel every filter in this file starts on and compares against: the state seeds, the
 // option lists and the predicates all use it. It is a value, not copy, so it is named once here. The chips
@@ -609,7 +610,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
             <span className="mt-1.5 h-3 w-3 rounded-full bg-brand shrink-0"/>
             {idx<filteredBrt.length-1&&<span className="w-0.5 flex-1 my-0.5 bg-brand/40 min-h-[14px]"/>}
           </div>
-          <div className="flex flex-1 items-center justify-between gap-2 pb-2.5"><div className="min-w-0"><p className="text-xs font-semibold">{idx+1}. {s}{BRT_ROUTE.stationHints?.[s]?` (${BRT_ROUTE.stationHints[s]})`:""}</p>{BRT_ROUTE.stationHints?.[s]&&<p className="mt-0.5 text-xs text-slate-500">{BRT_ROUTE.stationHints[s]}</p>}</div><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("محطة الأتوبيس الترددي " + s + " الدائري القاهرة")}`} target="_blank" rel="noreferrer" className="shrink-0 rounded-lg bg-paper px-2 py-0.5 text-xs font-bold text-brand dark:bg-night">موقعها ↗</a></div>
+          <div className="flex flex-1 items-center justify-between gap-2 pb-2.5"><div className="min-w-0"><p className="text-xs font-semibold">{idx+1}. {s}{BRT_ROUTE.stationHints?.[s]?` (${BRT_ROUTE.stationHints[s]})`:""}</p>{BRT_ROUTE.stationHints?.[s]&&<p className="mt-0.5 text-xs text-slate-500">{BRT_ROUTE.stationHints[s]}</p>}</div>{brtStationMapUrl(s)&&<a href={brtStationMapUrl(s)} target="_blank" rel="noreferrer" className="shrink-0 rounded-lg bg-paper px-2 py-0.5 text-xs font-bold text-brand dark:bg-night">موقعها ↗</a>}</div>
         </div>)}
       </div>
     </div>}
