@@ -312,6 +312,10 @@ function AdminSession({s}){
   const [user360,setUser360]=useState(null)
   const [u360Edit,setU360Edit]=useState(null)
   const [u360SaveStatus,setU360SaveStatus]=useState('')
+  // The 360 read and its failures are reported where the click happened, not in the page banner above the fold:
+  // a row that opens nothing and says nothing reads as a dead screen.
+  const [u360Notice,setU360Notice]=useState('')
+  const [u360Busy,setU360Busy]=useState(false)
   const u360FormBaseline=useRef(null),u360Target=useRef(null),u360OpenEpoch=useRef(0)
   const [userPosts,setUserPosts]=useState(null)
   const selectedUserUid=user360?.u.uid
@@ -771,20 +775,21 @@ function AdminSession({s}){
   const pendingPays=d.paymentsLoaded?paymentSummary.pendingCount:null
   const openUser360=async(uid,fresh)=>{
     if(!uid)return
-    if(user360){setMsg('اقفل ملف المستخدم الحالي بعد مراجعة مسودته قبل فتح حساب آخر.');return}
+    if(user360){setU360Notice('اقفل ملف المستخدم الحالي بعد مراجعة مسودته قبل فتح حساب آخر.');return}
     const epoch=++u360OpenEpoch.current,accountUid=auth.currentUser?.uid
     let u=fresh?.u,cp=fresh?.cp,sub=fresh?.sub
     if(!fresh){
-      setMsg('جاري قراءة حساب المستخدم من الخادم…')
+      setU360Notice('');setU360Busy(true)
       try{
         const [userSnapshot,profileSnapshot,subSnapshot]=await Promise.all(['users','communityProfiles','subscriptions'].map(kind=>getDocFromServer(doc(db,kind,uid))))
         if(epoch!==u360OpenEpoch.current||auth.currentUser?.uid!==accountUid)return
-        if(!userSnapshot.exists()&&!profileSnapshot.exists()){setMsg('الحساب مش موجود في القراءة الحالية. لم يتم فتح بيانات قديمة.');return}
+        if(!userSnapshot.exists()&&!profileSnapshot.exists()){setU360Notice('الحساب مش موجود في القراءة الحالية، فمفيش ملف يتفتح. لم يتم فتح بيانات قديمة.');return}
         u={...(userSnapshot.exists()?userSnapshot.data():{}),uid};cp=profileSnapshot.exists()?profileSnapshot.data():undefined;sub=subSnapshot.exists()?subSnapshot.data():null
-      }catch{if(epoch===u360OpenEpoch.current)setMsg('ملف المستخدم ما اتأكدش من الخادم. حاول فتحه تاني؛ لم يتم فتح نسخة قديمة.');return}
+      }catch{if(epoch===u360OpenEpoch.current)setU360Notice('ملف المستخدم ما اتأكدش من الخادم. حاول فتحه تاني؛ لم يتم فتح نسخة قديمة.');return}
+      finally{if(epoch===u360OpenEpoch.current)setU360Busy(false)}
     }
     if(epoch!==u360OpenEpoch.current||auth.currentUser?.uid!==accountUid)return
-    setMsg('')
+    setU360Notice('')
     if(user360?.u.uid!==uid)setUserPosts(null)
     setU360SaveStatus('')
     u360Target.current=uid
@@ -854,12 +859,14 @@ function AdminSession({s}){
             {pendingPays>0&&<button type="button" onClick={()=>go('promos')} className="min-h-11 sm:min-h-9 rounded-md px-2 py-1 text-xs font-semibold text-brand-light hover:bg-white/5">الدفع</button>}
           </div>
         </div>}
+        {u360Notice&&<div role="alert" className="fixed inset-x-3 top-3 z-[60] flex items-start justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-[13px] font-medium text-rose-800 shadow-lg dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-200"><span>{u360Notice}</span><button type="button" onClick={()=>setU360Notice('')} className="inline-flex min-h-11 shrink-0 items-center rounded-lg px-2 text-xs font-bold">إغلاق</button></div>}
+        {u360Busy&&<div role="status" className="fixed inset-x-3 top-3 z-[60] rounded-xl border border-line bg-white px-4 py-3 text-[13px] font-semibold shadow-lg dark:border-night-line dark:bg-night-2">جاري قراءة ملف المستخدم من الخادم…</div>}
         {msg&&<div role="status" className="flex items-start justify-between gap-3 rounded-xl border border-brand/25 bg-mint-wash px-4 py-2.5 text-[13px] font-medium text-nile dark:border-brand/30 dark:bg-brand/15 dark:text-white"><span>{msg}</span><button type="button" onClick={()=>setMsg('')} className="shrink-0 text-slate-500 hover:text-nile dark:hover:text-white" aria-label="إغلاق"><XIcon size={15}/></button></div>}
 
         {user360&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 p-4" onClick={closeUserPanel}>
       <div ref={userPanelRef} role="dialog" aria-modal="true" aria-label="ملف المستخدم" className="w-full max-w-4xl max-h-[92vh] overflow-y-auto space-y-4 rounded-3xl bg-white p-3 sm:p-5 text-right shadow-2xl dark:bg-night-2" onClick={e=>e.stopPropagation()}>
         <div className="flex items-start justify-between gap-3 border-b border-softgray pb-2 dark:border-night-line">
-          <div className="min-w-0"><h3 className="font-extrabold text-base">ملف المستخدم: {user360.cp?.displayName||user360.u.name||'زائر'}</h3><p className="break-all text-xs text-slate-400" dir="ltr">{user360.u.email||'مفيش إيميل'} · @{user360.cp?.username||'بدون يوزرنيم'} · كود الدعوة: {inviteCodeText(user360.cp)} · مدعو من: {user360.cp?.referredBy||'مباشر'} · دعوات مطابقة في العينة: {matchedInvitesText(d.profilesLoaded,(d.cProfs||[]).filter(x=>x.referredBy&&x.referredBy===user360.cp?.referralCode).length)}</p>
+          <div className="min-w-0"><h3 className="font-extrabold text-base">ملف المستخدم: {user360.cp?.displayName||user360.u.name||'بدون اسم'}</h3><p className="break-all text-xs text-slate-400" dir="ltr">{user360.u.email||'مفيش إيميل'} · @{user360.cp?.username||'بدون يوزرنيم'} · كود الدعوة: {inviteCodeText(user360.cp)} · مدعو من: {user360.cp?(user360.cp.referredBy||'مباشر'):'مش معروف'} · دعوات مطابقة في العينة: {matchedInvitesText(d.profilesLoaded,(d.cProfs||[]).filter(x=>x.referredBy&&x.referredBy===user360.cp?.referralCode).length)}</p>
           <div className="mt-1.5 flex flex-wrap gap-1.5 text-xs font-bold">
             <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-brand">النقاط: {user360.cp?.points??'مش معروفة'}</span>
             <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">المشاركات في العينة: {postsStatus==='ready'?u360Posts.length:'مش مقروءة'}</span>
@@ -874,7 +881,7 @@ function AdminSession({s}){
           <div className="rounded-xl bg-cream p-2 dark:bg-night"><p className="font-extrabold text-brand">{user360Pro.label}</p><p className="text-xs text-slate-500">الاشتراك</p>{user360Pro.detail&&<p className="text-xs text-slate-500">{user360Pro.detail}</p>}</div>
           <div className="rounded-xl bg-cream p-2 dark:bg-night"><p className="font-extrabold">{user360.cp?.points??'مش معروفة'}</p><p className="text-xs text-slate-500">نقاط المجتمع</p></div>
           <div className="rounded-xl bg-cream p-2 dark:bg-night"><p className="font-extrabold" dir="ltr">{user360.u.appVersion?`v${user360.u.appVersion}`:'مش مسجّل'}</p><p className="text-xs text-slate-500">إصدار التطبيق</p></div>
-          <div className="rounded-xl bg-cream p-2 dark:bg-night"><p className="font-extrabold" dir="ltr">{user360.u.lastIp||'مش مسجّل'}</p><p className="text-xs text-slate-500">{user360.u.platform||'web'} · IP</p></div>
+          <div className="rounded-xl bg-cream p-2 dark:bg-night"><p className="font-extrabold" dir="ltr">{user360.u.lastIp||'مش مسجّل'}</p><p className="text-xs text-slate-500">{user360.u.platform||'نظام مش مسجّل'} · IP</p></div>
         </div>
         {user360FlagStale&&<p role="status" className="rounded-xl bg-amber-50 px-2.5 py-1.5 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">علم الملف المخزّن (isPro) مش متطابق مع سجل الاشتراك. المعروض فوق من السجل، والعلم محتاج يتصلّح من إجراء دفع أو سحب.</p>}
         {user360.u.device&&<p className="rounded-xl bg-cream px-2.5 py-1.5 text-xs text-slate-500 dark:bg-night" dir="ltr">{user360.u.device}</p>}
@@ -895,14 +902,14 @@ function AdminSession({s}){
             <div><label className="mb-1 block text-xs font-bold text-slate-500">الاسم الظاهر</label><input className={inp} value={u360Edit.displayName} onChange={e=>setU360Edit({...u360Edit,displayName:e.target.value})} placeholder="الاسم الظاهر"/></div>
             <div><label className="mb-1 block text-xs font-bold text-slate-500">اسم المستخدم (@username)</label><input className={inp} dir="ltr" value={u360Edit.username} maxLength={64} onChange={e=>setU360Edit({...u360Edit,username:e.target.value})} placeholder="username"/><p className="mt-1 text-xs text-slate-500">للإدارة: من 1 إلى 64 حرف إنجليزي أو رقم أو شرطة سفلية. الحجز فريد ومش بيتقص تلقائياً.</p></div>
             <div><label className="mb-1 block text-xs font-bold text-slate-500">لقب مخصص (Tag)</label><input className={inp} value={u360Edit.customTag} onChange={e=>setU360Edit({...u360Edit,customTag:e.target.value})} placeholder="مثال: مؤسس، خبير معتمد" maxLength={30}/></div>
-            <div><label className="mb-1 block text-xs font-bold text-slate-500">نقاط المجتمع</label><input type="number" min="0" className={inp} value={u360Edit.points??0} onChange={e=>setU360Edit({...u360Edit,points:Number(e.target.value)||0})}/></div>
+            <div><label className="mb-1 block text-xs font-bold text-slate-500">نقاط المجتمع</label><input type="number" min="0" className={inp} value={user360.cp?(u360Edit.points??0):''} placeholder={user360.cp?'':'مش معروفة — مفيش ملف مجتمع'} onChange={e=>setU360Edit({...u360Edit,points:Number(e.target.value)||0})}/></div>
             <div className="sm:col-span-2"><label className="mb-1 block text-xs font-bold text-slate-500">إطار الصورة</label><select className={inp} value={u360Edit.frameId||'default'} onChange={e=>setU360Edit({...u360Edit,frameId:e.target.value})}>{AVATAR_FRAMES.map(fr=><option key={fr.id} value={fr.id}>{fr.label}</option>)}</select></div>
           </div>
           <div>
             <label className="mb-1 block text-xs font-bold text-slate-500">اختر الأفاتار (يشمل PRO و VIP):</label>
             <div className="grid max-h-40 grid-cols-6 gap-1.5 overflow-y-auto rounded-xl bg-paper p-2 dark:bg-night">
               <div className="col-span-full flex flex-wrap items-center gap-2 pb-1">
-                <label className="cursor-pointer rounded-xl bg-brand/15 px-2.5 py-1 text-xs font-bold text-brand hover:bg-brand/25">
+                <label className="inline-flex min-h-11 cursor-pointer items-center rounded-xl bg-brand/15 px-2.5 py-1 text-xs font-bold text-brand hover:bg-brand/25 sm:min-h-0">
                   رفع صورة أفاتار مخصصة
                   <input type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={addCustomAvatar}/>
                 </label>
@@ -910,7 +917,7 @@ function AdminSession({s}){
               </div>
               {AVATARS.map(av=><button type="button" key={av.id} title={av.label} onClick={()=>setU360Edit({...u360Edit,avatarId:av.id})} className={'min-h-11 min-w-11 sm:min-h-9 sm:min-w-9 flex flex-col items-center rounded-xl p-1 transition '+(u360Edit.avatarId===av.id?'ring-2 ring-brand bg-white dark:bg-night-2':'opacity-80 hover:opacity-100')}>
                 <AvatarSvg still avatarId={av.id} frameId={u360Edit.frameId||'default'} isPro={av.proOnly} size="sm"/>
-                {av.vipOnly?<span className="mt-0.5 rounded bg-fuchsia-600 px-1 text-xs font-bold text-white">VIP</span>:av.proOnly?<span className="mt-0.5 rounded bg-brand-deep px-1 text-xs font-bold text-brand-gold">PRO</span>:null}
+                {av.vipOnly?<span className="mt-0.5 whitespace-nowrap rounded bg-fuchsia-600 px-1 text-xs font-bold text-white">VIP</span>:av.proOnly?<span className="mt-0.5 whitespace-nowrap rounded bg-brand-deep px-1 text-xs font-bold text-brand-gold">PRO</span>:null}
               </button>)}
             </div>
           </div>
@@ -997,9 +1004,11 @@ function AdminSession({s}){
         <div data-user-section="payments" className="scroll-mt-36"><h4 className="mb-2 text-sm font-extrabold">طلبات الدفع</h4>{!d.paymentsLoaded&&<p className="text-xs">عينة طلبات الدفع غير متاحة، مش معناها مفيش طلبات.</p>}</div>
         {d.paymentsLoaded&&<div><p className="text-xs font-bold mb-1">طلبات الدفع في العينة ({(d.payReqs||[]).filter(r=>r.uid===user360.u.uid).length}):</p>
           {(d.payReqs||[]).filter(r=>r.uid===user360.u.uid).map(r=><div key={r.id} className="flex items-center justify-between gap-2 rounded bg-cream p-1.5 mb-1 text-xs dark:bg-night"><div className="min-w-0"><p className="font-bold">{r.planLabel||r.plan} · {r.amount} {r.currency} · <span className={r.status==='approved'?'text-emerald-600':r.status==='rejected'?'text-rose-600':'text-amber-600'}>{r.status||'pending'}</span></p>{(r.payerAccount||r.txRef)&&<p className="text-xs text-slate-500 truncate">{r.payerAccount||''} {r.txRef?`· ${r.txRef}`:''}</p>}</div>{isReceiptImage(r.receiptData)&&<img src={r.receiptData} alt="إيصال" className="h-10 w-10 shrink-0 rounded-lg border object-cover"/>}</div>)}
+          {!(d.payReqs||[]).some(r=>r.uid===user360.u.uid)&&<p className="text-xs text-slate-500 dark:text-slate-400">مفيش طلبات دفع للحساب ده في العينة المحمّلة (آخر 50 طلب). العينة مش كل المدفوعات.</p>}
         </div>}
         {can(s,'tickets')&&<div data-user-section="tickets" className="scroll-mt-36"><p className="text-xs font-bold mb-1">التذاكر في العينة ({d.ticketsLoaded?(d.tickets||[]).filter(x=>x.uid===user360.u.uid).length:'غير متاحة'}، المعروض لحد 5):</p>
           {(d.tickets||[]).filter(x=>x.uid===user360.u.uid).slice(0,5).map(x=><p key={x.id} className="text-xs rounded bg-cream p-1.5 mb-1 dark:bg-night">[{ticketStatusLabel(x.status)}] {(x.text||'').slice(0,90)}</p>)}
+          {d.ticketsLoaded&&!(d.tickets||[]).some(x=>x.uid===user360.u.uid)&&<p className="text-xs text-slate-500 dark:text-slate-400">مفيش تذاكر للحساب ده في العينة المحمّلة.</p>}
         </div>}
         <div className="pt-2 border-t border-softgray dark:border-night-line">
           <p className="text-xs text-slate-600 dark:text-slate-300">حذف بيانات المستخدم متاح لصاحب الحساب من إعدادات التطبيق.</p>

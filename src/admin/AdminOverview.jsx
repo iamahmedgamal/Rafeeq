@@ -25,6 +25,7 @@ import { readAdminSource, sourceMessage } from './sourceStatus'
 import { REVIEW_STATES } from './paymentMetrics'
 import { validAndroidRelease } from './releaseMetrics'
 import { ENV_STAMPED_FROM } from './SummaryStrip.jsx'
+import { usersScope, scopeFoot } from './usersScope.js'
 import { apiUrl } from '../utils/apiBase'
 
 const QUEUES = [
@@ -182,7 +183,9 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   }, [authStats, users])
   const platforms = useMemo(() => breakdown(users, u => u.platform, PLATFORM_LABELS), [users])
   const uc = d.st?.userCounts
-  const usersCapped = users.length >= 1000
+  // Every figure below that is counted in the browser covers the page this screen loaded, not the collection. The
+  // scope is named in each foot: a 1,000-row cap can never fire on a 50-row page, so it warned nobody.
+  const userScope = usersScope(users.length, d.st?.usersTotal)
   // Per-version split is counted on the server per version (see userCounts in Admin.jsx): top six, then "other" = records with a version minus those six.
   const versions = useMemo(() => {
     if (!uc) return []
@@ -262,7 +265,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
           column and the card sits beside them, so nothing useful waits below the fold. */}
       <div className={'mb-4 grid gap-4 '+(queueShown?'xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]':'')}>
       <div className="order-2 grid grid-cols-2 gap-3 xl:order-1">
-        <Stat label="نشطين آخر 30 يوم (مسجلين من الإطلاق)" value={d.usersLoaded&&Number.isFinite(act.mau)?fmtNum(act.mau):'لسه ما اتقرأش'} icon={Activity} foot={d.usersLoaded?(usersCapped?'وصلنا لحد 1000 سجل، الرقم تقريبي':'عدّ من سجلات المسجلين من الإطلاق مباشرة، مش اتصال حي'):status('users')} />
+        <Stat label={`نشطين آخر 30 يوم (${userScope.complete?'مسجلين من الإطلاق':'من السجلات المحمّلة'})`} value={d.usersLoaded&&Number.isFinite(act.mau)?fmtNum(act.mau):'لسه ما اتقرأش'} icon={Activity} foot={d.usersLoaded?scopeFoot(userScope,'عدّ من كل السجلات المسجلة من الإطلاق، مش اتصال حي','الرقم لكل السجلات في الكارت اللي جنبه'):status('users')} />
         <Stat label="كل سجلات المستخدمين من الإطلاق" value={Number.isFinite(uc?.all)?fmtNum(uc.all):'لسه ما اتقرأش'} icon={Users} foot={uc ? 'عدّ مباشر من الخادم للسجلات المسجّلة من تاريخ الإطلاق، نفس تعريف القايمة اللي تحت، مش حسابات دخول' : status('userCounts')} />
         <Stat label="نشطين آخر 30 يوم (كل السجلات)" value={Number.isFinite(uc?.active30)?fmtNum(uc.active30):'لسه ما اتقرأش'} icon={Activity} foot={uc ? 'عدّ مباشر من الخادم حسب آخر ظهور، مش اتصال حي' : status('userCounts')} />
         <Stat label="أقسام فيها شغل مستني" value={typeof queueCard.value==='number'?fmtNum(queueCard.value):queueCard.value} icon={LifeBuoy} tone={queueNeeds ? 'warn' : 'brand'} foot={queueCard.foot||undefined} />
@@ -294,7 +297,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
         <Button size="sm" disabled={autoBusy.current||sourceBusy} onClick={runAutoLoad}><RefreshCw size={14}/>تحديث</Button>
         <details className="relative" data-testid="overview-tools">
-          <summary className="cursor-pointer select-none rounded-xl border border-line px-3 py-1.5 font-bold dark:border-night-line">أدوات</summary>
+          <summary className="inline-flex min-h-11 cursor-pointer select-none items-center rounded-xl border border-line px-3 py-1.5 font-bold dark:border-night-line sm:min-h-0">أدوات</summary>
           <div className="absolute z-20 mt-1 flex w-64 flex-col gap-2 rounded-xl border border-line bg-white p-3 shadow-lg dark:border-night-line dark:bg-night-2" style={{insetInlineStart:0}}>
         <Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.events?.state==='loading'} onClick={async()=>{if(!guard('events'))return;await loadFamily('events');if(mounted.current&&gate.current.events?.quotaAt===0)setEventsCap(EVENTS_SAMPLE_LARGE)}}>{largeSampleLabel()}</Button>
         {canReadAuthStats&&<Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.auth?.state==='loading'} onClick={()=>loadFamily('auth')}>طرق الدخول من Auth</Button>}
@@ -309,20 +312,20 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         {androidRelease?<>
           <bdi>v{androidRelease.version} · Build {androidRelease.build}</bdi>
           {androidRelease.publishedAt&&<time dateTime={androidRelease.publishedAt}>{arDateTime(new Date(androidRelease.publishedAt))}</time>}
-          <a className="underline" href={androidRelease.apkUrl}>تحميل APK</a>
-          {androidRelease.workflowRunId&&<a className="underline" href={`https://github.com/iamahmedgamal/Rafeeq/actions/runs/${androidRelease.workflowRunId}`}>تشغيل النشر المتحقق</a>}
+          <a className="inline-flex min-h-11 items-center underline sm:min-h-0" href={androidRelease.apkUrl}>تحميل APK</a>
+          {androidRelease.workflowRunId&&<a className="inline-flex min-h-11 items-center underline sm:min-h-0" href={`https://github.com/iamahmedgamal/Rafeeq/actions/runs/${androidRelease.workflowRunId}`}>تشغيل النشر المتحقق</a>}
         </>:<span className="text-slate-500">بيانات النشر المتحقق منها مش متاحة حاليًا.</span>}
       </div>
 
-      <details className="mt-3 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="cursor-pointer font-bold">مؤشرات تانية</summary>
+      <details className="mt-3 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">مؤشرات تانية</summary>
         <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="اشتراكات Pro فعّالة" value={fmtNum(proUsersLoaded?proUsersCount:null)} icon={Crown} foot={`${proUsersLoaded?'رقم من السيرفر: الحسابات المسجّلة pro وحالتها active، من غير مراجعة تاريخ الانتهاء':status('subsCount')} · ${d.paymentsLoaded ? `مدفوعات مؤكدة ضمن آخر 50 طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : status('payments')}`} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
         <Stat label={`تنزيلات APK ${LAUNCH_LABEL}`} value={fmtNum(downloads.value)} icon={Wifi} foot={sourceMessage(downloads.state) || 'إصدارات GitHub المنشورة بعد الإطلاق فقط. التنزيلات اللي حصلت بعد الإطلاق لإصدار أقدم مش محسوبة، والعداد بيشمل تنزيلاتك'} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
         <Stat label="حسابات مسجلة بـ Google" value={fmtNum(googleAccountsCount)} icon={Users} foot={providerFoot} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
         <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} foot={sourceMessage(allowedTabs.includes('tickets') ? queueStateLabel(openTicketState, familyStates.queues?.state) : 'forbidden')} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />
-        <Stat label="زوار بدون حساب" value={fmtNum(guestsCount)} icon={UserPlus} foot={d.usersLoaded?(usersCapped?'وصلنا لحد 1000 سجل، الرقم تقريبي':'من سجلات المسجلين من الإطلاق، كلها مقروءة'):status('users')} />
+        <Stat label="زوار بدون حساب" value={fmtNum(guestsCount)} icon={UserPlus} foot={d.usersLoaded?scopeFoot(userScope,'من كل السجلات المسجلة من الإطلاق','مش كل الزوار'):status('users')} />
         <Stat label="سجلات ربط الإشعارات" value={fmtNum(d.tokensCount)} icon={BellRing} foot={status('tokens') || 'كل سجلات الربط، مش مفلترة بالإطلاق. مش ضمان إذن أو وصول حالي'} onClick={allowedTabs.includes('msgs') ? () => setTab('msgs') : undefined} />
-        <Stat label="المساعد الذكي (آخر 100 سجل)" value={fmtNum(aiStats?.total)} icon={Sparkles} tone={aiFallbackPct > 30 ? 'bad' : 'brand'} foot={aiStats?.total==null?status('ai'):`${aiFallbackPct}% ردود احتياطية · متوسط ${aiStats?.avgMs==null?'—':fmtNum(aiStats.avgMs)+'ms'} من ${fmtNum(aiStats?.latencySamples)} قياس صالح`} onClick={allowedTabs.includes('ai') ? () => setTab('ai') : undefined} />
+        <Stat label="المساعد الذكي (آخر عينة مقروءة)" value={fmtNum(aiStats?.total)} icon={Sparkles} tone={aiFallbackPct > 30 ? 'bad' : 'brand'} foot={aiStats?.total==null?status('ai'):`${aiFallbackPct}% ردود احتياطية · متوسط ${aiStats?.avgMs==null?'—':fmtNum(aiStats.avgMs)+'ms'} من ${fmtNum(aiStats?.latencySamples)} قياس صالح`} onClick={allowedTabs.includes('ai') ? () => setTab('ai') : undefined} />
         </div>
       </details>
 
@@ -341,7 +344,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <Card title="طرق الدخول المسجلة" subtitle={authStats ? 'طرق مرتبطة في Auth. الحساب متعدد الطرق يظهر في أكتر من صف؛ المجموع مش عدد الحسابات.' : 'الطريقة المحفوظة بكل سجل للمسجلين من الإطلاق، مش كل الطرق المرتبطة'}>
+        <Card title="طرق الدخول المسجلة" subtitle={authStats ? 'طرق مرتبطة في Auth. الحساب متعدد الطرق يظهر في أكتر من صف؛ المجموع مش عدد الحسابات.' : `الطريقة المحفوظة بكل سجل، مش كل الطرق المرتبطة · ${userScope.label}`}>
           {authStats || d.usersLoaded ? <BarList items={providers} total={authStats?.total ?? users.length} scaleToTotal /> : <Empty title={status('users')} />}
           {authStats && <p className="mt-3 text-xs leading-6 text-slate-500">{authStats.truncated?'تحميل محدود: ':''}{fmtNum(authStats.total)} حساب محمّل · {fmtNum(authStats.linkedMultiple)} متعدد الطرق. النسب من الحسابات المحمّلة، وممكن مجموعها يعدّي 100%. غياب الطريقة مش دليل إنه زائر.</p>}
           {!authStats && authErr && <p className="mt-3 rounded-lg bg-paper px-3 py-2 text-xs leading-5 text-slate-500 dark:bg-night dark:text-slate-400"><AlertTriangle size={12} className="me-1 inline" />الأرقام الدقيقة من نظام الدخول غير متاحة: {authErr}</p>}
@@ -351,7 +354,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       <div className="mt-4"><ActivityTimeline events={events===undefined?null:events} state={sourceMessage(eventStatus)} /></div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        <Card title="نظام جهاز آخر دخول" subtitle={'مقروء من تعريف المتصفح وقت آخر ظهور، مش من التطبيق المثبّت. مثبّت ولا لأ له كارت لوحده. ' + (usersCapped ? 'المسجلين من الإطلاق، وصلنا لحد 1000 سجل' : 'كل المسجلين من الإطلاق')}>{d.usersLoaded ? <BarList items={platforms} total={users.length} scaleToTotal /> : <Empty title={status('users')} />}</Card>
+        <Card title="نظام جهاز آخر دخول" subtitle={'مقروء من تعريف المتصفح وقت آخر ظهور، مش من التطبيق المثبّت. مثبّت ولا لأ له كارت لوحده. ' + userScope.label}>{d.usersLoaded ? <BarList items={platforms} total={users.length} scaleToTotal /> : <Empty title={status('users')} />}</Card>
         <Card title="التطبيق مثبّت على الجهاز" subtitle={uc ? `من ${fmtNum(uc.all)} سجل، بالحقل native اللي التطبيق بيكتبه بنفسه` : undefined}>{uc ? <BarList sort={false} items={[{ label: 'مثبّت عليه التطبيق', value: uc.native }, { label: 'جلسة ويب أو متصفح', value: Math.max(0, uc.all - uc.native) }]} total={uc.all} scaleToTotal /> : <Empty title={status('userCounts')} />}</Card>
         <Card title="إصدارات التطبيق المستخدمة" subtitle="معدود على الخادم لكل إصدار. الرقم هنا تثبيتات التطبيق، وجلسات الويب ليها رقم لوحدها. «غير ذلك» = الباقي">{uc && outdated && outdated.of > 0 && <p data-testid="outdated-versions" className="mb-2 rounded-xl bg-paper p-2 text-xs font-bold dark:bg-night">{outdated.old} من {outdated.of} على إصدار أقدم من <bdi dir="ltr">v{androidRelease.version}</bdi></p>}{unpublishedVersion && <p data-testid="unpublished-version" className="mb-2 rounded-xl bg-amber-50 p-2 text-xs font-bold leading-6 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200"><bdi dir="ltr">v{unpublishedVersion.v}</bdi> مش إصدار منشور على GitHub، و{fmtNum(unpublishedVersion.n)} سجل بيقولوا إنهم عليه{unpublishedVersion.installs != null ? `، منهم ${fmtNum(unpublishedVersion.installs)} سجل مثبّت عليه التطبيق` : ''}{unpublishedVersion.web ? ` و${fmtNum(unpublishedVersion.web)} جلسة ويب` : ''}. السجل بيقول إصدار مش موجود في الإصدارات، فده محتاج مراجعة مش تفسير.</p>}{versionCompare && <p data-testid="version-compare" className="mb-2 rounded-xl bg-paper p-2 text-xs font-bold leading-6 dark:bg-night">التطبيق على آخر إصدار مقابل اللي قبله: <bdi dir="ltr">{versionCompare.latestCount == null ? '—' : fmtNum(versionCompare.latestCount)} / {versionCompare.previous ? fmtNum(versionCompare.previous.n) : '—'}</bdi> — آخر إصدار <bdi dir="ltr">{versionCompare.latestV ? `v${versionCompare.latestV}${versionCompare.latestCount == null ? ' مش مسجل في العينة' : ''}` : 'مش محمّل'}</bdi> مقابل <bdi dir="ltr">{versionCompare.previous ? `v${versionCompare.previous.v}` : 'إصدار أقدم مش مسجل'}</bdi>. من {versionCompare.installs == null ? 'السجلات المثبّت عليها التطبيق' : fmtNum(versionCompare.installs) + ' سجل مثبّت عليه التطبيق'}{versionCompare.other ? `، منهم ${fmtNum(versionCompare.other)} على إصدارات تانية` : ''}. جلسات الويب (native false) مش محسوبة هنا{versionCompare.webLatest != null ? `: على آخر إصدار ${fmtNum(versionCompare.webLatest)} جلسة` : ''}.</p>}{uc ? <BarList items={versions} total={uc.withVer} scaleToTotal emptyText="لا توجد بيانات إصدار" /> : <Empty title={status('userCounts')} />}</Card>
         <Card title="مؤشرات الاستخدام" subtitle="أرقام منفصلة من سجلات التطبيق ومصادر التحقق">
@@ -367,13 +370,13 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         </Card>
       </div>
       <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line" data-testid="about-numbers">
-        <summary className="cursor-pointer font-bold">عن الأرقام وحدودها</summary>
+        <summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">عن الأرقام وحدودها</summary>
         <p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">المؤشرات بتتحمل تلقائيًا مع فتح الصفحة بقراءات محدودة تحفظ الحصة المجانية. قراءتين ثقيلتين بس يدويتين عند الحاجة: عينة أحداث أكبر وقراءة Auth. الشرطة (—) مش صفر.</p>
       {import.meta.env.VITE_RAFEEQ_WEB_BUILD?.sha&&<p dir="ltr" className="mb-3 text-xs text-slate-500 dark:text-slate-400" title={import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha}>
         نسخة الموقع · {import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha.slice(0,12)}
       </p>}
       <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line">
-        <summary className="cursor-pointer font-bold">حالة مصادر الداشبورد</summary>
+        <summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">حالة مصادر الداشبورد</summary>
         <dl className="mt-2 grid gap-2 sm:grid-cols-2">
           {Object.entries({ settings:'إعدادات التطبيق', users:'المستخدمين', usersTotal:'إجمالي المستخدمين', userCounts:'عدّ السجلات والإصدارات', events:'أحدث الأحداث', eventsTotal:'إجمالي الأحداث', installs:'التثبيتات', profiles:'ملفات المجتمع', payments:'طلبات الدفع', tokens:'الإشعارات', staff:'المشرفين', guides:'دليل الأسرة', ai:'سجل المساعد' }).map(([key,label]) =>
             <div key={key}><dt className="font-semibold">{label}</dt><dd>{status(key) || 'اتحمّل من السيرفر'}</dd></div>
@@ -381,7 +384,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         </dl>
       </details>
       <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line" data-testid="metric-definitions">
-        <summary className="cursor-pointer font-bold">تعريف الأرقام وحدودها</summary>
+        <summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">تعريف الأرقام وحدودها</summary>
         <dl className="mt-3 space-y-4">
           {METRIC_DEFINITIONS.map(([label, definition]) => <div key={label}><dt className="font-bold">{label}</dt><dd className="mt-1 leading-7 text-slate-600 dark:text-slate-300">{definition}</dd></div>)}
         </dl>

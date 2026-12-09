@@ -649,7 +649,7 @@ html.amoled {
   box-shadow: none !important;
 }
 .rf-admin-shell input, .rf-admin-shell select, .rf-admin-shell textarea {
-  min-height: 40px;
+  min-height: 44px;
   border-radius: 12px;
 }
 .rf-admin-shell button { transition: background-color .16s ease, border-color .16s ease, transform .16s ease; }
