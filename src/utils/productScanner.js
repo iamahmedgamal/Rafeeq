@@ -1,7 +1,7 @@
 import { BrowserMultiFormatReader } from '@zxing/browser'
 import { BarcodeFormat, DecodeHintType, MultiFormatReader, BinaryBitmap, HybridBinarizer, RGBLuminanceSource } from '@zxing/library'
 import { codeFromBarcodeDetection } from './products.js'
-import { nextScanHold, scanDelay, SCAN_STEADY_READS } from './scanHold.js'
+import { nextScanHold, scanDelay, distinctScanCodes, SCAN_CONFIRM_MIN_GAP_MS, SCAN_STEADY_READS } from './scanHold.js'
 
 const formats = {
   [BarcodeFormat.EAN_8]:'ean_8', [BarcodeFormat.EAN_13]:'ean_13',
@@ -52,12 +52,37 @@ async function nativeDetector() {
   } catch {return null}
 }
 
+// The confirming read has to come from a frame the loop has not looked at yet. Where the browser can
+// report a presented frame, the loop waits for one; the minimum gap is the guarantee everywhere else
+// (an older WebView has no requestVideoFrameCallback, and the timer still outlasts a frame).
+export function waitForFreshFrame(video, gapMs = SCAN_CONFIRM_MIN_GAP_MS) {
+  const gap = Math.max(0, gapMs)
+  return new Promise(resolve => {
+    let frameSeen = typeof video?.requestVideoFrameCallback !== 'function'
+    let gapDone = false
+    let gapTimer = 0, releaseTimer = 0
+    const settle = () => {
+      if (!(frameSeen && gapDone)) return
+      clearTimeout(gapTimer); clearTimeout(releaseTimer)
+      resolve()
+    }
+    gapTimer = setTimeout(() => { gapDone = true; settle() }, gap)
+    // A hook that never delivers a frame must not hold the scan: the gap alone releases the loop.
+    releaseTimer = setTimeout(() => { frameSeen = true; gapDone = true; settle() }, gap * 2)
+    if (!frameSeen) {
+      try { video.requestVideoFrameCallback(() => { frameSeen = true; settle() }) } catch { frameSeen = true; settle() }
+    }
+  })
+}
+
 // Live scan. Opens the camera at a readable resolution with continuous focus, then reads frames
-// until the same valid product barcode comes back twice (steadyReads). onStatus gets a short state
-// so the screen is never silent; onCandidate reports every read so the screen can show the digits
-// while it waits. The scan resolves only on a steady code, and the screen still asks before it looks
-// the product up: one frame is a guess, two matching frames are what the person actually pointed at.
-export async function scanProductVideo(video, onResult, onStatus=()=>{}, { steadyReads = SCAN_STEADY_READS, onCandidate = ()=>{} } = {}) {
+// until the same valid product barcode comes back on a later frame (steadyReads). onStatus gets a
+// short state so the screen is never silent; onCandidate reports every read so the screen can show
+// the digits while it waits. The scan resolves only on a steady code, and the screen still asks
+// before it looks the product up: one frame is a guess, and the second read comes from a frame that
+// arrived after it. Two different barcodes in the strip are never resolved here - onAmbiguous gets
+// both numbers and the screen lets the person pick.
+export async function scanProductVideo(video, onResult, onStatus=()=>{}, { steadyReads = SCAN_STEADY_READS, onCandidate = ()=>{}, onAmbiguous = ()=>{} } = {}) {
   const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{
     facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},
     advanced:[{focusMode:'continuous'}]
@@ -81,6 +106,14 @@ export async function scanProductVideo(video, onResult, onStatus=()=>{}, { stead
   const detector=await nativeDetector()
   const canvas=document.createElement('canvas')
   const ctx=canvas.getContext('2d',{willReadFrequently:true})
+  // One region of the frame, decoded on its own. The strip and each of its halves go through here, so a
+  // second barcode in the strip is found by decoding it, not by guessing where it would be.
+  const readRegion=(sx,sy,sw,sh)=>{
+    if(!(sw>0&&sh>0))return ''
+    canvas.width=sw;canvas.height=sh
+    ctx.drawImage(video,sx,sy,sw,sh,0,0,sw,sh)
+    return decodeRgbaFrame(sw,sh,ctx.getImageData(0,0,sw,sh).data)
+  }
   let stopped=false,frames=0,timer=0,misread=0,hold=null
   const stop=()=>{stopped=true;clearTimeout(timer);stream.getTracks().forEach(t=>t.stop());video.srcObject=null;video.style.transform='none'}
   const tick=async()=>{
@@ -90,24 +123,39 @@ export async function scanProductVideo(video, onResult, onStatus=()=>{}, { stead
       if(w&&h){
         frames++
         let code=''
+        let strip=null
         if(detector){
           const found=await detector.detect(video).catch(()=>[])
-          for(const f of found){code=codeFromBarcodeDetection({format:f.format,rawValue:f.rawValue});if(code)break;misread++}
+          const read=[]
+          for(const f of found){const c=codeFromBarcodeDetection({format:f.format,rawValue:f.rawValue});if(c)read.push(c);else misread++}
+          // A camera that reports two barcodes in one frame is not offering a scan to guess at.
+          const several=distinctScanCodes(read)
+          if(several.length>1){stop();onAmbiguous(several);return}
+          code=several[0]||''
         }
         if(!code){
           // centre band, full resolution: barcodes are small, shrinking the frame loses the bars
           const cw=Math.min(Math.round(w*(hardwareZoom?0.85:0.6)),1280),ch=Math.round(h*(hardwareZoom?0.45:0.35)),sx=Math.round((w-cw)/2),sy=Math.round((h-ch)/2)
-          canvas.width=cw;canvas.height=ch
-          ctx.drawImage(video,sx,sy,cw,ch,0,0,cw,ch)
-          code=decodeRgbaFrame(cw,ch,ctx.getImageData(0,0,cw,ch).data)
+          strip={cw,ch,sx,sy}
+          code=readRegion(sx,sy,cw,ch)
         }
         if(code){
+          // A second product in the same strip: three overlapping windows decoded on their own, so a
+          // barcode that straddles the middle is still caught whole by one of them. Whichever code the
+          // decoder happened to return first is exactly the scan that slips past the person.
+          if(strip){
+            const windows=[[0,0.5],[0.25,0.75],[0.5,1]]
+            const several=distinctScanCodes([code,...windows.map(([from,to])=>readRegion(strip.sx+Math.round(strip.cw*from),strip.sy,Math.round(strip.cw*(to-from)),strip.ch))])
+            if(several.length>1){stop();onAmbiguous(several);return}
+          }
           hold=nextScanHold(hold,code,{required:steadyReads})
           onCandidate(hold.code,hold.reads)
           if(hold.steady){stop();onResult(hold.code);return}
-          // One read: chase the same code immediately instead of resolving on a single frame or
-          // sitting out the ordinary pause while the barcode is still in front of the camera.
-          timer=setTimeout(tick,scanDelay({native:!!detector,chasing:true}))
+          // One read is a guess. The second one comes from a frame that arrived after this one, never
+          // from this frame read again a millisecond later.
+          await waitForFreshFrame(video)
+          if(stopped)return
+          timer=setTimeout(tick,0)
           return
         }
         if(frames%10===0)onStatus(misread?'قريبنا: قرّب الباركود وثبّت الموبايل.':'بدوّر على الباركود… قرّب وخلّي الخطوط مفرودة.')

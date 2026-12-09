@@ -4,7 +4,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { nextScanHold, scanDelay, SCAN_DELAY_NATIVE, SCAN_DELAY_WASM, SCAN_STEADY_READS } from '../src/utils/scanHold.js'
+import { nextScanHold, scanDelay, SCAN_CONFIRM_MIN_GAP_MS, SCAN_DELAY_NATIVE, SCAN_DELAY_WASM, SCAN_STEADY_READS } from '../src/utils/scanHold.js'
 import { reportBarcodeMiss, readSentMisses } from '../src/utils/barcodeMiss.js'
 import { displayBarcode, gs1CountryHint } from '../src/utils/products.js'
 import * as products from '../src/utils/products.js'
@@ -123,11 +123,12 @@ test('the pack number is only what is shown: lookups and the report still take t
   assert.equal(displayBarcode(codeFromScan('04015400439110')), '4015400439110')
 })
 
-test('the loop chases the second read without the ordinary pause', () => {
+test('the second read waits for a frame that came after the first one', () => {
   assert.equal(scanDelay({ native: true }), SCAN_DELAY_NATIVE)
   assert.equal(scanDelay({ native: false }), SCAN_DELAY_WASM)
-  assert.equal(scanDelay({ native: true, chasing: true }), 0)
-  assert.equal(scanDelay({ chasing: true }), 0)
+  // A camera frame lasts 33ms at 30fps. Anything shorter than that re-reads the frame that is already
+  // on the sensor, which is one look counted twice, not a second look.
+  assert.ok(SCAN_CONFIRM_MIN_GAP_MS > 33)
 })
 
 test('a failed scan keeps the screen in the scan, with two ways back in', () => {

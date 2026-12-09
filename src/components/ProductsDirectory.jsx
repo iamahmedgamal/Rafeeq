@@ -137,6 +137,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
   const [state, setState] = useState('loading')
   const [scanMessage, setScanMessage] = useState('')
   const [scanHold, setScanHold] = useState(null)
+  const [scanChoices, setScanChoices] = useState(null)
   const [reportState, setReportState] = useState('')
   const [reportError, setReportError] = useState('')
   const [camera, setCamera] = useState(false)
@@ -380,7 +381,8 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
         // A steady code is held on screen for the person to confirm; it is never looked up on its own.
         code=>{if(!active)return;held=true;setScanHold(current=>nextScanHold(current,code));setScanMessage('');setCamera(false)},
         message=>{if(active)setScanMessage(message)},
-        {onCandidate:(code,reads)=>{if(!active)return;held=true;setScanHold({code,reads,steady:reads>=2});setScanMessage('')}})
+        {onCandidate:(code,reads)=>{if(!active)return;held=true;setScanChoices(null);setScanHold({code,reads,steady:reads>=2});setScanMessage('')},
+         onAmbiguous:codes=>{if(!active)return;held=true;setScanHold(null);setScanChoices(codes);setScanMessage('');setCamera(false)}})
       if(active)scanner=controls
       else controls.stop()
     })().catch(()=>finish(tx('products-camera-failed')))
@@ -403,7 +405,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
   }
   const acceptScan=code=>{
     if(!code)return
-    setScanHold(null);setScanMessage('');setCamera(false);setSearch(displayBarcode(code))
+    setScanHold(null);setScanChoices(null);setScanMessage('');setCamera(false);setSearch(displayBarcode(code))
   }
   // The report goes by itself on the result screen; this only repeats a send that did not land.
   const reportUnknown=async()=>{
@@ -500,14 +502,20 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       </details>
     </div>}
         <div className="grid grid-cols-2 gap-2">
-      <button className="rf-tap flex min-h-11 w-full items-center justify-center rounded-xl bg-brand px-2 py-2 text-center text-xs font-bold leading-tight text-white" type="button" onClick={()=>{setScanMessage('');setCamera(value=>!value)}} aria-expanded={camera}><span className="min-w-0"><Camera className="me-1 inline align-[-2px]" size={15} aria-hidden="true"/>{camera?tx('products-close-camera'):tx('products-scan-barcode')}</span></button>
+      <button className="rf-tap flex min-h-11 w-full items-center justify-center rounded-xl bg-brand px-2 py-2 text-center text-xs font-bold leading-tight text-white" type="button" onClick={()=>{setScanChoices(null);setScanMessage('');setCamera(value=>!value)}} aria-expanded={camera}><span className="min-w-0"><Camera className="me-1 inline align-[-2px]" size={15} aria-hidden="true"/>{camera?tx('products-close-camera'):tx('products-scan-barcode')}</span></button>
       <input hidden ref={file} type="file" accept="image/*" onChange={scan}/>
       <button className="rf-tap min-h-11 w-full rounded-xl border border-line px-2 py-2 text-center text-xs font-bold leading-tight text-brand dark:border-night-line dark:text-mint" type="button" onClick={()=>{setCamera(false);file.current?.click()}}>اختار صورة باركود</button>
     </div>
+    {scanChoices&&<div className="space-y-2 rounded-2xl border-2 border-amber-300 bg-amber-50 p-3 dark:border-amber-900/50 dark:bg-amber-950/30">
+      <p className="text-xs font-bold text-amber-900 dark:text-amber-100">{tr(tx('products-scan-ambiguous-title'),'More than one product in the frame')}</p>
+      <p className="text-xs leading-5 text-amber-900 dark:text-amber-100">{tr(tx('products-scan-ambiguous-help'),'Move closer to one product and scan again, or pick the number you meant.')}</p>
+      <div className="space-y-2">{scanChoices.map(code=><button key={code} type="button" className={btnSoft} onClick={()=>acceptScan(code)}><bdi dir="ltr" className="text-base font-extrabold tracking-[0.15em]">{displayBarcode(code)}</bdi></button>)}</div>
+      <button type="button" className={btnMain} onClick={()=>{setScanChoices(null);setScanMessage('');setCamera(true)}}>{tr(tx('products-scan-again'),'Scan again')}</button>
+    </div>}
     {scanHold&&<div className="space-y-2 rounded-2xl border-2 border-brand/30 bg-white p-3 dark:border-mint/30 dark:bg-night-2">
       <p className="text-xs font-bold text-slate-600 dark:text-slate-300">{tr(tx('products-scan-hold-title'),'We read this barcode')}</p>
       <p dir="ltr" className="select-all text-center text-2xl font-extrabold tracking-[0.15em] text-nile dark:text-white">{displayBarcode(scanHold.code)}</p>
-      <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{scanHold.reads>1?tr(tx('products-scan-hold-twice'),'It came back twice in a row. Check it is the number on the product.'):tr(tx('products-scan-hold-once'),'It was read once. Continue if it is right, or scan again.')}</p>
+      <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{tr(tx('products-scan-hold-check'),'Check it is the number on the product before you continue.')}</p>
       <div className="grid grid-cols-2 gap-2">
         <button type="button" className={btnMain} onClick={()=>acceptScan(scanHold.code)}>{tr(tx('products-scan-accept'),'Show the product')}</button>
         <button type="button" className={btnSoft} onClick={()=>{setScanHold(null);setScanMessage('');setCamera(true)}}>{tr(tx('products-scan-again'),'Scan again')}</button>
