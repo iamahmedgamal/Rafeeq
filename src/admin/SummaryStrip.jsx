@@ -99,7 +99,7 @@ export default function SummaryStrip({ summary, state, onRetry }) {
       {(!counts.complete || !live) && onRetry && (
         <p className="mt-2">
           <button type="button" onClick={onRetry} disabled={state === 'loading'}
-            className="rounded-lg border border-line px-2.5 py-1 text-xs font-bold text-brand disabled:opacity-50 dark:border-night-line dark:text-mint">
+            className="inline-flex min-h-11 items-center rounded-lg border border-line px-3 py-1 text-xs font-bold text-brand disabled:opacity-50 sm:min-h-9 dark:border-night-line dark:text-mint">
             {state === 'loading' ? 'بيتحمّل…' : 'حاول تاني'}
           </button>
         </p>)}

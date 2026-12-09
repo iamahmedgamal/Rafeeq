@@ -8,7 +8,8 @@ import { BarList, Badge, Button, Card, ColumnChart, Empty, Field, PageHeader, Se
 import { dailySeries, pct, providerOf, toDate } from './analytics'
 import { summarizeAiWindow, validAiUsageSummary } from './aiUsageMetrics'
 import { readAdminSource, sourceMessage } from './sourceStatus'
-import { PAGE_SIZE, isFresh, lastReadText, pageFootText } from './pagedSources'
+import { PAGE_SIZE, pageFootText } from './pagedSources'
+import FootLine from './FootLine'
 import { useMetricClock } from './useMetricClock'
 import { adminApi } from './api'
 import { ASSISTANT_MODELS, ASSISTANT_MODEL_NOTES } from '../data/assistantInfo'
@@ -273,7 +274,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
           <Stat label="متوسط زمن مسجّل صالح" value={latencyValue} foot={usage == null ? 'القياس والكاش لسه ما اتقرأوش' : `${fmtNum(usage.latencySamples)} قياس صالح · ${fmtNum(usage.cache)} من الكاش`} />
         </div>
         <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
-          <Card className="xl:col-span-2" title="طلبات مسجلة يومياً" subtitle="آخر 14 يوم بتوقيت القاهرة، من السجلات المحمّلة بس">{logs === null ? <Empty title={sourceMessage(logsState)} /> : <><ColumnChart data={perDay} label="طلبات مسجلة يومياً" valueLabel="طلب مسجّل" /><div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2 text-xs dark:border-night-line"><span role="status">{lastReadText(aiPage.at)}{isFresh(aiPage.at) ? ' · من الكاش' : ''} · {pageFootText({ loaded: (logs || []).length, total: null, hasMore: !aiPage.done, done: aiPage.done })}</span><Button onClick={() => onLoadMore && onLoadMore('ai')} disabled={!onLoadMore || !!paging || aiPage.done || !aiPage.cursor}>{paging === 'ai' ? 'بيتحمّل…' : 'حمّل 50 كمان'}</Button></div></>}</Card>
+          <Card className="xl:col-span-2" title="طلبات مسجلة يومياً" subtitle="آخر 14 يوم بتوقيت القاهرة، من السجلات المحمّلة بس">{logs === null ? <Empty title={sourceMessage(logsState)} /> : <><ColumnChart data={perDay} label="طلبات مسجلة يومياً" valueLabel="طلب مسجّل" /><div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2 text-xs dark:border-night-line"><FootLine at={aiPage.at} label="سجلات الاستخدام" foot={{ loaded: (logs || []).length, total: null, hasMore: !aiPage.done, done: aiPage.done }} />{!aiPage.done && <Button onClick={() => onLoadMore && onLoadMore('ai')} disabled={!onLoadMore || !!paging || !aiPage.cursor}>{paging === 'ai' ? 'بيتحمّل…' : 'حمّل 50 كمان'}</Button>}</div></>}</Card>
           <Card title="أسباب الردود الاحتياطية المسجلة">{usage ? <BarList items={Object.entries(usage.reasons).map(([key, value]) => ({ label: REASON_LABELS[key] || key, value }))} emptyText="مفيش أسباب احتياطية مسجلة في العينة" /> : <Empty title="مصدر الإحصائيات غير متاح" />}</Card>
         </div>
       </>}

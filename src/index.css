@@ -345,7 +345,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .text-\[9px\], .text-\[10px\] { font-size: 12px !important; line-height: 1.5 !important; }
 .rf-appbar { background: rgb(var(--c-paper)); }
 .dark .rf-appbar { background: rgb(var(--c-night)); }
-.rf-icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; color: rgb(var(--c-nile)); transition: background-color .15s ease; }
+/* The tap floor, not a look: the header's three icon buttons measured 40x40 at 320 and 390 on every screen
+   (9 Dec), under the 44 every other control in the app keeps. One rule, so it holds on every screen. */
+.rf-icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; color: rgb(var(--c-nile)); transition: background-color .15s ease; }
 .rf-icon-btn:hover, .rf-icon-btn:active { background: rgb(var(--c-nile) / .07); }
 .dark .rf-icon-btn { color: #E4ECEA; }
 .dark .rf-icon-btn:hover, .dark .rf-icon-btn:active { background: rgb(255 255 255 / .07); }
@@ -722,7 +724,7 @@ button:disabled { cursor: not-allowed; }
   overflow-wrap: normal;
   word-break: normal;
 }
-.rf-icon-btn { flex-shrink: 0; min-width: 40px; }
+.rf-icon-btn { flex-shrink: 0; min-width: 44px; }
 .rf-home h2 { text-wrap: balance; }
 .rf-service-card { transition: border-color .16s ease, background-color .16s ease, transform .16s ease; }
 .rf-service-card:focus-visible { outline-offset: 3px; }

@@ -1,5 +1,6 @@
 import {REFERRAL_PAGE,referralPage,mergeReferrals} from './referralPages'
-import {PAGE_SIZE,isFresh,lastReadText,pageFootText} from './pagedSources'
+import {PAGE_SIZE,pageFootText} from './pagedSources'
+import FootLine from './FootLine'
 import { apiUrl } from '../utils/apiBase'
 import { arDateTime } from '../utils/dateFormat.js'
 import {releaseSnapshot,releaseDraft,commitReleaseSettings} from './releaseEditor'
@@ -138,8 +139,8 @@ export function AdminReferrals({ d, openUser360, pageInfo, onLoadMore, paging })
         />
       </Card>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span role="status">{lastReadText(profilesPage.at)}{isFresh(profilesPage.at) ? ' · من الكاش' : ''} · {pageFootText({ loaded: (d.cProfs || []).length, total: null, hasMore: !profilesPage.done, done: profilesPage.done })}</span>
-        <Button onClick={() => onLoadMore && onLoadMore('profiles')} disabled={!onLoadMore || !!paging || profilesPage.done || !profilesPage.cursor}>{paging === 'profiles' ? 'بيتحمّل…' : 'حمّل 50 كمان'}</Button>
+        <FootLine at={profilesPage.at} label="ملفات المجتمع" foot={{ loaded: (d.cProfs || []).length, total: null, hasMore: !profilesPage.done, done: profilesPage.done }} />
+        {!profilesPage.done && <Button onClick={() => onLoadMore && onLoadMore('profiles')} disabled={!onLoadMore || !!paging || !profilesPage.cursor}>{paging === 'profiles' ? 'بيتحمّل…' : 'حمّل 50 كمان'}</Button>}
       </div>
       <Card className="mt-4" title="سجل الدعوات التفصيلي" subtitle="السجل المحمّل. كل حالة معروضة زي ما اتسجلت، ومش كل الحالات دعوات ناجحة" pad={false}>
         {ledger === null ? <div className="p-5 text-sm text-slate-500">{sourceMessage(ledgerState)}</div> :

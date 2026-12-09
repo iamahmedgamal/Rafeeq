@@ -20,13 +20,20 @@ export const PAGE_SEARCH_NOTE = 'البحث في المحمّل بس'
 
 // «محمّل 50 من أصل 426 · فيه المزيد». The loaded count and the server total are two different numbers and both are
 // named. A total the server has not answered yet prints as unknown, never as zero.
-export function pageFootText({ loaded, total, hasMore, done } = {}) {
+export function pageFootParts({ loaded, total, hasMore, done } = {}) {
   const have = Number.isFinite(loaded) ? loaded : 0
-  const tail = hasMore && !done ? ' · فيه المزيد' : done ? ' · خلص' : ''
   // «من أصل مش معروف» is a sentence where a number should be, and reads as a number that is nothing. When the
   // counter has not answered, the loaded count stands alone and the missing total is named as missing.
-  if (!Number.isFinite(total)) return `محمّل ${have} · الإجمالي مش متاح دلوقتي${tail}`
-  return `محمّل ${have} من أصل ${total}${tail}`
+  const count = Number.isFinite(total) ? `محمّل ${have} من أصل ${total}` : `محمّل ${have} · الإجمالي مش متاح دلوقتي`
+  const state = hasMore && !done ? 'فيه المزيد' : done ? 'خلص' : ''
+  return { count, state }
+}
+
+// The same line as one string, for tests and for anywhere that cannot lay out parts. On a phone the parts are
+// rendered as separate no-wrap spans, so «خلص» never lands alone on a line of its own.
+export function pageFootText(foot = {}) {
+  const { count, state } = pageFootParts(foot)
+  return state ? `${count} · ${state}` : count
 }
 
 // A count aggregation that comes back smaller than the rows already on screen is a contradiction, not a rounding.

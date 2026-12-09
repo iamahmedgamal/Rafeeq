@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { FRESH_MS, PAGE_SIZE, countContradiction, isFresh, lastReadText, mergePage, pageFootText } from '../src/admin/pagedSources.js'
+import { FRESH_MS, PAGE_SIZE, countContradiction, isFresh, lastReadText, mergePage, pageFootParts, pageFootText } from '../src/admin/pagedSources.js'
 
 // A page is 50 because a screen shows a page. 1,000 users read to draw one table cost 1,000 reads for 50 visible rows.
 test('a page is 50 rows', () => {
@@ -84,4 +84,49 @@ test('every reader is reachable from a tab, a family or an explicit request', ()
   const reachable = new Set([...tabSources, ...familySources, ...explicit])
   assert.ok(!readers.includes('staff'), 'the dead staff reader is gone')
   assert.deepEqual(readers.filter(key => !reachable.has(key)), [], 'a reader nothing requests is a trap: wire it to a tab or delete it')
+})
+
+// The foot is laid out as separate pieces that never break inside themselves, so a phone wraps between them.
+// «خلص» alone on its own line was the wrap bug this split exists to prevent.
+test('the foot splits into a count and a state, and the joined text still reads as one sentence', () => {
+  assert.deepEqual(pageFootParts({ loaded: 50, total: 120, hasMore: true, done: false }), { count: 'محمّل 50 من أصل 120', state: 'فيه المزيد' })
+  assert.deepEqual(pageFootParts({ loaded: 50, total: 120, hasMore: false, done: true }), { count: 'محمّل 50 من أصل 120', state: 'خلص' })
+  assert.deepEqual(pageFootParts({ loaded: 50, total: null, hasMore: false, done: true }), { count: 'محمّل 50 · الإجمالي مش متاح دلوقتي', state: 'خلص' })
+  assert.deepEqual(pageFootParts({ loaded: 0, total: null, hasMore: true, done: false }), { count: 'محمّل 0 · الإجمالي مش متاح دلوقتي', state: 'فيه المزيد' })
+  assert.equal(pageFootText({ loaded: 50, total: null, hasMore: false, done: true }), 'محمّل 50 · الإجمالي مش متاح دلوقتي · خلص')
+  assert.equal(pageFootText({ loaded: 50, total: null, hasMore: true, done: false }), 'محمّل 50 · الإجمالي مش متاح دلوقتي · فيه المزيد')
+})
+
+// The invitations screen carries three counts for three different lists. A count with no owner reads as the number
+// of invitations, which is how one record ended up with three numbers.
+test('every paged foot names the list it counts', () => {
+  const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8')
+  const screens = ['src/admin/AdminUsers.jsx', 'src/admin/AdminAI.jsx', 'src/admin/AdminGrowth.jsx']
+  for (const f of screens) {
+    const src = read(f)
+    assert.match(src, /<FootLine at=\{[a-zA-Z]+Page\.at\} label="/, `${f}: the foot says which list the count belongs to`)
+    assert.match(src, /import FootLine from '\.\/FootLine'/, `${f}: imports the shared foot line`)
+  }
+})
+
+// A disabled control that can never enable is noise on the screen. Once the list is finished the button is gone,
+// not greyed out and waiting for a click that cannot do anything.
+test('the load-more button is not rendered at all once the list is finished', () => {
+  const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8')
+  for (const [f, key] of [['src/admin/AdminUsers.jsx', 'users'], ['src/admin/AdminAI.jsx', 'ai'], ['src/admin/AdminGrowth.jsx', 'profiles']]) {
+    const src = read(f)
+    const line = src.split('\n').find(l => l.includes('حمّل 50 كمان'))
+    assert.ok(line, `${f}: still has the load-more button`)
+    assert.ok(line.includes(`{!${key}Page.done && <Button`), `${f}: the button is behind !${key}Page.done`)
+  }
+})
+
+// Anything a thumb hits is 44 on a phone. These were the last controls under that size on the overview and users tabs.
+test('the overview filters, the retry button and the summary refresh are 44 tall on a phone', () => {
+  const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8')
+  assert.match(read('src/admin/ui.jsx'), /min-h-11 rounded-md px-3 py-1\.5 text-xs font-semibold transition sm:min-h-9/, 'segmented filters')
+  assert.match(read('src/admin/SummaryStrip.jsx'), /inline-flex min-h-11 items-center/, 'summary retry')
+  const users = read('src/admin/AdminUsers.jsx')
+  assert.ok(!/font-bold text-brand underline disabled:opacity-50/.test(users), 'the summary refresh is a Button now, not a text link')
+  assert.match(users, /<Button variant="ghost" onClick=\{reloadSummary\}/, 'summary refresh is a Button')
 })

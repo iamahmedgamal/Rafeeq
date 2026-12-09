@@ -13,7 +13,8 @@ import { useAdminSummary } from './useAdminSummary.js'
 import { isStale } from './summaryModel.js'
 import { PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, providerOf, toDate, userActivitySegment } from './analytics'
 import { accountLabel, shownOr } from './userRowLabel'
-import { PAGE_SEARCH_NOTE, PAGE_SIZE, countContradiction, isFresh, lastReadText, pageFootText } from './pagedSources'
+import { PAGE_SEARCH_NOTE, PAGE_SIZE, countContradiction, pageFootText } from './pagedSources'
+import FootLine from './FootLine'
 
 const rel = v => {
   const d = toDate(v); if (!d) return '—'
@@ -86,11 +87,11 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
       <Card className="mt-4" pad={false}>
         {summary && <p className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2 text-xs text-slate-600 dark:border-night-line dark:text-slate-300" role="status">
           <span>{summary.live ? 'الملخص العام: قراءة حالية من الخادم' : 'الملخص العام: أرقام محفوظة من قراءة سابقة'} · آخر تحديث {arDateTime(summary.asOf) || 'مفيش وقت مسجل'}{!summary.live && isStale(summary) ? ' · قديم' : ''}</span>
-          {!summary.live && <button type="button" onClick={reloadSummary} disabled={summaryState === 'loading'} className="font-bold text-brand underline disabled:opacity-50 dark:text-mint">{summaryState === 'loading' ? 'بيتحمّل…' : 'حدّث الملخص'}</button>}
+          {!summary.live && <Button variant="ghost" onClick={reloadSummary} disabled={summaryState === 'loading'}>{summaryState === 'loading' ? 'بيتحمّل…' : 'حدّث الملخص'}</Button>}
         </p>}
         {!summary && summaryState === 'offline' && <p className="border-b border-line px-3 py-2 text-xs text-amber-700 dark:border-night-line dark:text-amber-300" role="status">حالة تحديث الملخص العام غير متاحة حالياً؛ الأرقام أسفل من المصادر المحددة بجانب كل رقم.</p>}
         <p className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2 text-xs text-slate-600 dark:border-night-line dark:text-slate-300" role="status">
-          <span>{lastReadText(usersPage.at)}{isFresh(usersPage.at) ? ' · من الكاش' : ''} · {pageFootText({ loaded: loadedUsers, total: d.st?.usersTotal, hasMore: !usersPage.done, done: usersPage.done })}</span>
+          <FootLine at={usersPage.at} label="المستخدمون" foot={{ loaded: loadedUsers, total: d.st?.usersTotal, hasMore: !usersPage.done, done: usersPage.done }} />
           <Button variant="ghost" onClick={reload} disabled={loading}>{loading ? 'بيتحمّل…' : 'تحديث'}</Button>
         </p>
         <div className="flex flex-wrap items-center gap-2 border-b border-line p-3 dark:border-night-line">
@@ -119,7 +120,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
           </div>)} initialSort={{ key: 'lastAt', dir: 'desc' }} pageSize={PAGE_SIZE} />}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line p-3 text-xs dark:border-night-line">
           <span role="status">{pageFootText({ loaded: loadedUsers, total: d.st?.usersTotal, hasMore: !usersPage.done, done: usersPage.done })}</span>
-          <Button onClick={() => onLoadMore && onLoadMore('users')} disabled={!onLoadMore || !!paging || usersPage.done || !usersPage.cursor}>{paging === 'users' ? 'بيتحمّل…' : 'حمّل 50 كمان'}</Button>
+          {!usersPage.done && <Button onClick={() => onLoadMore && onLoadMore('users')} disabled={!onLoadMore || !!paging || !usersPage.cursor}>{paging === 'users' ? 'بيتحمّل…' : 'حمّل 50 كمان'}</Button>}
         </div>
         {countContradiction({ loaded: loadedUsers, total: d.st?.usersTotal }) && <p role="alert" className="border-t border-line px-3 py-2 text-xs leading-6 text-amber-700 dark:border-night-line dark:text-amber-300">العدّاد رجع {fmtNum(d.st?.usersTotal)} والصفوف المحمّلة {fmtNum(loadedUsers)}: العدّاد أقل من المحمّل، وده تناقض مش رقم بيتعرض كأنه صح.</p>}
       </Card>

@@ -413,8 +413,11 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           findNearest(pool,r=>{setNearest(r);if(r.item&&sub==='metro')setFromSt(r.item.name)})
         }} className="inline-flex min-h-11 min-w-0 flex-1 basis-[calc(50%-0.375rem)] whitespace-nowrap min-[380px]:basis-0 items-center justify-center gap-1 rounded-full border border-line bg-transparent px-2 text-xs font-bold text-nile dark:border-night-line dark:text-slate-200"><Compass size={15}/>{sub==='community'?'أقرب موقف ليا':'أقرب محطة'}</button>}
         {sub!=='community'&&<button aria-label="اقترح خط مواصلات" onClick={()=>{haptic(8);setSub('community');setSuggestSignal(x=>x+1)}} className="inline-flex min-h-11 min-w-0 flex-1 basis-[calc(50%-0.375rem)] whitespace-nowrap min-[380px]:basis-0 items-center justify-center gap-1 rounded-full border border-line bg-transparent px-2 text-xs font-bold text-nile dark:border-night-line dark:text-slate-200"><Plus size={12}/>اقترح خط</button>}
-        {onOpenCommunity&&<button onClick={onOpenCommunity} className="inline-flex min-h-11 min-w-0 flex-1 basis-[calc(50%-0.375rem)] items-center justify-center gap-1 whitespace-nowrap rounded-full border border-line bg-transparent px-2 text-xs font-bold text-nile dark:border-night-line dark:text-slate-200 min-[380px]:basis-0"><MessageCircle size={12} aria-hidden="true"/> اسأل مجرب</button>}
       </div>
+      {/* The row used to carry three jobs at once: finding the nearest stop, picking a station, suggesting a line,
+          and the community. The community is a way out of the screen, not a fourth transit tool, so it gets its own
+          row under them, the same treatment «ورقك» got (Ahmed, 9 Dec). */}
+      {onOpenCommunity&&<button data-testid="transit-community-exit" onClick={onOpenCommunity} className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-line bg-white px-3 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-mint"><span className="inline-flex items-center gap-1.5"><MessageCircle size={14} aria-hidden="true"/>{trEn('اسأل مجرب',lang)}</span><span className="text-xs font-semibold text-slate-500 dark:text-slate-400">{trEn('خطوط وتجارب الناس',lang)}</span></button>}
     </div>
 
     {nearest&&nearest.error&&<div className="rf-page-enter rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{nearest.error}</div>}
