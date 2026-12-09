@@ -222,15 +222,16 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "عادي",
-     "feeEgp": 31,
-     "feeState": "official",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
-     "durationNote": "الخبر عن التكلفة بس، ومفيش مدة إصدار فيه.",
+     "durationNote": "الصفحة اللي اتقرأت مالهاش مدة إصدار منشورة.",
      "channel": "office",
-     "source": "https://www.cairo.gov.eg/ar/news/2026/8b7c4a89318a41ba89dd98bbfa2b97b6",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.cairo.gov.eg/ar/news/2026/8b7c4a89318a41ba89dd98bbfa2b97b6",
+     "checkedAt": "2026-12-09",
+     "verdictText": "الرسم مش منشور على صفحة الجهة؛ الخبر اللي ذكر رقم مش موضّح الرقم بيخص إيه، فمش بنعرضه."
     }
    ],
    "docs": [
@@ -288,15 +289,16 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "سيارة توثيق تصلك في مكانك",
-     "feeEgp": 500,
-     "feeState": "official",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "durationNote": "الصفحات عن الرسوم، ومفيش مدة توثيق منشورة.",
      "channel": "both",
-     "source": "https://www.cairo.gov.eg/ar/news/2026/8b7c4a89318a41ba89dd98bbfa2b97b6",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.cairo.gov.eg/ar/news/2026/8b7c4a89318a41ba89dd98bbfa2b97b6",
+     "checkedAt": "2026-12-09",
+     "verdictText": "رسم السيارة المتنقلة مش منشور على صفحة الجهة؛ الخبر اللي ذكر رقم للخدمة مش موضّح الرقم بيخص إيه، فمش بنعرضه."
     }
    ],
    "docs": [

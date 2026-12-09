@@ -112,3 +112,21 @@ test('تاريخ الرسم في السجل وفي البروفينانس وعل
     assert.ok(dates.has(card.verifiedOn), `${card.id}: البطاقة بتقول ${card.verifiedOn} والسجل بيقول ${[...dates].join(' / ')}`)
   }
 })
+
+// 9 ديسمبر 2026: قرار أحمد على بند «أسعار وورق مطلوب من المصدر» — الرقم اللي مصدره خبر ومش موضّح بيخص إيه بيتشال
+// من الشاشة، والادعاء «الرسم المعلن على صفحة الجهة» على صفحة مش ناشرة رسوم بيتشال معاه. السعر الناقص أفضل من
+// رقم مخمّن. التغطية اتقلبت مش اتشالت: اللي بقى متثبت هو الغياب، مش الرقم.
+test('التوثيق مالوش رقم منشور: مفيش رقم على السجل، ولا صف بحث official، ولا بطاقة رسم من الخبر', () => {
+  const notary = services.get('notary')
+  assert.equal(notary.publishedFees, undefined, 'رقم رجع على سجل التوثيق من غير صفحة تنشره')
+  for (const row of SERVICE_RESEARCH.notary) {
+    for (const option of row.options || []) {
+      assert.notEqual(option.feeState, 'official', `${row.type}: صف بحث متسجل برقم منشور`)
+      assert.ok(!(option.feeEgp > 0), `${row.type}: رقم لسه مربوط بالصف`)
+    }
+  }
+  const newsUrl = 'https://www.cairo.gov.eg/ar/news/2026/8b7c4a89318a41ba89dd98bbfa2b97b6'
+  const onNews = DAILY_CARD_DECK.filter(card => String(card.source) === newsUrl).map(card => card.id)
+  assert.deepEqual(onNews, [], `بطاقة رسم مصدرها صفحة خبر: ${onNews.join(', ')}`)
+  assert.ok(/مفيش قسم رسوم/.test(notary.fieldProvenance['current-tariff'] || ''), 'البروفينانس مش بيقول إن الصفحة مش ناشرة رسوم')
+})
