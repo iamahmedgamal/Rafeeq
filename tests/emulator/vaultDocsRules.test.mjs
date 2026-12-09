@@ -105,3 +105,26 @@ test('the vault lock: one owner-only document, and it carries no key of its own'
     await denied(setDoc(doc(other, 'users/lock-owner/vaultLock/lock'), lockDoc()), 'a stranger replacing the lock')
   } finally { await env.cleanup() }
 })
+
+// A delete has to reach the other phones. The cloud copy is removed, and a tombstone next door says which
+// document is gone and when: without it every other phone kept a copy the person had been told was gone.
+// It carries no content, and it only moves forward in time, so a late flush from a phone that deleted
+// earlier cannot undo a later delete.
+test('the vault tombstones: a delete reaches the other phones, and only forward in time', async () => {
+  const env = await initializeTestEnvironment({
+    projectId: 'rafeeq-vault-deletes-rules', firestore: { host, port: Number(port), rules: rules() },
+  })
+  try {
+    const mine = google(env, 'del-owner'), other = google(env, 'del-stranger')
+    const stone = (id, deletedAt, extra = {}) => ({ id, deletedAt, ...extra })
+    await assertSucceeds(setDoc(doc(mine, 'users/del-owner/vaultDeletes/v1'), stone('v1', '2026-12-05T10:00:00.000Z')))
+    assert.equal((await assertSucceeds(getDoc(doc(mine, 'users/del-owner/vaultDeletes/v1')))).data().deletedAt, '2026-12-05T10:00:00.000Z')
+    await assertSucceeds(setDoc(doc(mine, 'users/del-owner/vaultDeletes/v1'), stone('v1', '2026-12-06T10:00:00.000Z')))
+    await denied(setDoc(doc(mine, 'users/del-owner/vaultDeletes/v1'), stone('v1', '2026-12-04T10:00:00.000Z')), 'a tombstone moved back in time')
+    await denied(setDoc(doc(mine, 'users/del-owner/vaultDeletes/v2'), stone('v3', '2026-12-05T10:00:00.000Z')), 'a tombstone whose id is not its document id')
+    await denied(setDoc(doc(mine, 'users/del-owner/vaultDeletes/v3'), stone('v3', '2026-12-05T10:00:00.000Z', { title: 'تحليل' })), 'a tombstone carrying a readable field')
+    await denied(setDoc(doc(mine, 'users/del-owner/vaultDeletes/v4'), { id: 'v4' }), 'a tombstone with no time')
+    await denied(getDoc(doc(other, 'users/del-owner/vaultDeletes/v1')), 'a stranger reading a tombstone')
+    await denied(setDoc(doc(other, 'users/del-owner/vaultDeletes/v9'), stone('v9', '2026-12-05T10:00:00.000Z')), 'a stranger writing a tombstone')
+  } finally { await env.cleanup() }
+})

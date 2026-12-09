@@ -234,8 +234,9 @@ service cloud.firestore {
 
       // The encrypted vault backup (opt-in, Spark only). A document here is the sealed row exactly as the
       // phone stored it: an id, a createdAt and one ciphertext box. The PIN never leaves the device and
-      // the server cannot read any of it. A delete here is a real delete: removing a document in the vault
-      // must remove its cloud copy too, so this is the one collection under users/{uid} without tombstones.
+      // the server cannot read any of it. A delete here removes the cloud copy, and the delete itself is
+      // recorded next door in vaultDeletes: a delete that only removed this copy left every other phone
+      // holding a document the person had been told was gone.
       //
       // updatedAt is the document's own time, and a document saved before it existed has none. A write
       // has to be able to say "no time" instead of inventing one: an invented stamp would outrank a real
@@ -256,6 +257,23 @@ service cloud.firestore {
           && request.resource.data.enc.keys().hasOnly(['iv','ct'])
           && request.resource.data.enc.iv is string && request.resource.data.enc.iv.size() <= 64
           && request.resource.data.enc.ct is string && request.resource.data.enc.ct.size() <= 1048000;
+      }
+      // A tombstone: one line per deleted document, an id and the moment it was deleted. No content, no
+      // ciphertext, nothing here can be turned back into a document. It is what carries a delete to the
+      // other phones: the account says the document is gone, so a phone that still holds it removes it.
+      //
+      // A tombstone only moves forward in time, for the same reason a document does: a late flush from a
+      // phone that deleted earlier must not undo a later delete. A copy whose own time is strictly later
+      // than the tombstone is an edit made after the delete, and the merge keeps it.
+      match /vaultDeletes/{docId} {
+        allow read, delete: if signedIn() && request.auth.uid == uid;
+        allow create, update: if signedIn() && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['id','deletedAt'])
+          && request.resource.data.id == docId
+          && str(request.resource.data.deletedAt, 40)
+          && request.resource.data.deletedAt.size() > 0
+          && (!exists(/databases/$(database)/documents/users/$(uid)/vaultDeletes/$(docId))
+              || request.resource.data.deletedAt > resource.data.deletedAt);
       }
       // The vault lock: one document holding the salt, the iteration count and an encrypted verifier. It is
       // what lets a new device derive the same key from the same PIN. It holds no key of its own and can

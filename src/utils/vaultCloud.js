@@ -28,6 +28,11 @@ export const CLOUD_LOCK_ID = 'lock'
 // network with an error nobody can read.
 export const MAX_CLOUD_DOC_BYTES = 700 * 1024
 export const MAX_QUEUE = 60
+// Where a deleted document leaves a line behind. One tombstone per document: an id and the moment it was
+// deleted, no content and nothing the server could turn back into a document. It exists because a delete
+// that only removes the cloud copy leaves every other phone holding a copy nobody will ever remove, and
+// the person who deleted it has no way to know: the screen said it was gone and it was not.
+export const CLOUD_DELETES = 'vaultDeletes'
 
 const loadFirestore = () => import('firebase/firestore')
 // The database the app writes to. A test injects it; the app does not, and before this every call from
@@ -206,16 +211,77 @@ export async function pushVaultDoc({ uid, row, scope = getVaultScope(), api, db 
   }
 }
 
-export async function deleteVaultDoc({ uid, id, scope = getVaultScope(), api, db } = {}) {
+// The newest action wins, the same rule every other vault write follows: a copy whose own time is strictly
+// later than the tombstone is an edit made after the delete, and it survives. Anything else is deleted.
+export function planTombstone(id, deletedAt) {
+  if (typeof id !== 'string' || !id) return { ok: false, reason: 'no-id' }
+  const at = typeof deletedAt === 'string' && deletedAt.length > 0 && deletedAt.length <= 40 ? deletedAt : ''
+  if (!at) return { ok: false, reason: 'no-time' }
+  return { ok: true, doc: { id, deletedAt: at } }
+}
+
+async function writeTombstone({ uid, id, deletedAt, api, db }) {
+  const { fs, db: database } = await connect(api, db)
+  const reference = docRef(fs, database, uid, CLOUD_DELETES, id)
+  return await fs.runTransaction(database, async run => {
+    const snapshot = await run.get(reference)
+    const cloud = snapshot && snapshot.exists?.() ? snapshot.data() : null
+    const theirs = typeof cloud?.deletedAt === 'string' ? cloud.deletedAt : ''
+    // A tombstone is never moved back in time: the later delete is the one that counts, and a late flush
+    // from a phone that deleted earlier must not undo it.
+    if (cloud && theirs && deletedAt <= theirs) return { ok: true, same: true }
+    run.set(reference, { id, deletedAt })
+    return { ok: true }
+  })
+}
+
+export async function pushVaultDelete({ uid, id, deletedAt, scope = getVaultScope(), api, db } = {}) {
+  const account = uid ?? cloudUidFor(scope)
+  if (!account) return { ok: false, reason: 'not-signed-in' }
+  if (!cloudEnabled(scope)) return { ok: false, reason: 'off' }
+  const plan = planTombstone(id, deletedAt)
+  if (!plan.ok) return { ok: false, reason: plan.reason }
+  try {
+    const written = await writeTombstone({ uid: account, id, deletedAt: plan.doc.deletedAt, api, db })
+    return written.ok ? { ok: true, id } : { ok: false, reason: written.reason || 'conflict', id }
+  } catch (error) {
+    enqueue(scope, { kind: 'del', id, deletedAt: plan.doc.deletedAt })
+    return { ok: false, reason: isDenied(error) ? 'denied' : 'queued', error: error?.message || 'delete failed', id }
+  }
+}
+
+export async function pullCloudDeletes({ uid, scope = getVaultScope(), api, db } = {}) {
+  const account = uid ?? cloudUidFor(scope)
+  if (!account) return { ok: false, reason: 'not-signed-in', deletes: [] }
+  if (!cloudEnabled(scope)) return { ok: false, reason: 'off', deletes: [] }
+  try {
+    const { fs, db: database } = await connect(api, db)
+    const snapshot = await fs.getDocs(fs.collection(database, CLOUD_ROOT, account, CLOUD_DELETES))
+    const deletes = snapshot.docs.map(item => item.data())
+      .filter(row => row && typeof row.id === 'string' && row.id.length > 0 && typeof row.deletedAt === 'string' && row.deletedAt.length > 0 && row.deletedAt.length <= 40)
+      .map(row => ({ id: row.id, deletedAt: row.deletedAt }))
+    return { ok: true, deletes }
+  } catch (error) {
+    return { ok: false, reason: isDenied(error) ? 'denied' : 'unreachable', deletes: [], error: error?.message || 'pull failed' }
+  }
+}
+
+export async function deleteVaultDoc({ uid, id, deletedAt, scope = getVaultScope(), api, db } = {}) {
   const account = uid ?? cloudUidFor(scope)
   if (!account) return { ok: false, reason: 'not-signed-in' }
   if (!cloudEnabled(scope)) return { ok: false, reason: 'off' }
   if (typeof id !== 'string' || !id) return { ok: false, reason: 'no-id' }
+  // The tombstone goes first. If it cannot be written the document stays everywhere, which is a delete that
+  // did not happen rather than a delete that half happened: the other phones still have a copy and so does
+  // the account, and the next flush writes the line.
+  const at = planTombstone(id, deletedAt || new Date().toISOString())
+  if (!at.ok) return { ok: false, reason: at.reason }
   try {
+    await writeTombstone({ uid: account, id, deletedAt: at.doc.deletedAt, api, db })
     await removeDoc({ uid: account, id, api, db })
-    return { ok: true, id }
+    return { ok: true, id, deletedAt: at.doc.deletedAt }
   } catch (error) {
-    enqueue(scope, { kind: 'del', id })
+    enqueue(scope, { kind: 'del', id, deletedAt: at.doc.deletedAt })
     return { ok: false, reason: isDenied(error) ? 'denied' : 'queued', error: error?.message || 'delete failed' }
   }
 }
@@ -251,7 +317,10 @@ export async function flushCloudQueue({ uid, scope = getVaultScope(), api, db } 
   const left = []
   for (const entry of list) {
     try {
-      if (entry.kind === 'del') await removeDoc({ uid: account, id: entry.id, api, db })
+      if (entry.kind === 'del') {
+        if (typeof entry.deletedAt === 'string' && entry.deletedAt) await writeTombstone({ uid: account, id: entry.id, deletedAt: entry.deletedAt, api, db })
+        await removeDoc({ uid: account, id: entry.id, api, db })
+      }
       else {
         const written = await writeDoc({ uid: account, collection: entry.kind === 'lock' ? CLOUD_LOCK : CLOUD_DOCS, id: entry.id, doc: entry.doc, api, db })
         // Refused because the cloud copy moved on: it is not kept for another try, and the person hears
@@ -341,14 +410,37 @@ export async function cloudLockState({ uid, api, db } = {}) {
   }
 }
 
-export async function mergeCloudIntoVault({ uid, scope = getVaultScope(), api, db, docs = null } = {}) {
+export async function mergeCloudIntoVault({ uid, scope = getVaultScope(), api, db, docs = null, deletes = null } = {}) {
   const pulled = docs ? { ok: true, docs } : await pullCloudDocs({ uid, scope, api, db })
-  if (!pulled.ok) return { ok: false, reason: pulled.reason, added: 0, same: 0, conflicts: 0 }
+  if (!pulled.ok) return { ok: false, reason: pulled.reason, added: 0, same: 0, replaced: 0, conflicts: 0, deleted: 0, restored: 0 }
+  // The tombstones are read before anything is written, so a document deleted on another phone is never
+  // added back in the same pass. A tombstone that cannot be read does not stop the merge: the documents
+  // come down as they always did, and the delete is applied the next time the account answers.
+  const pulledDeletes = deletes ? { ok: true, deletes } : await pullCloudDeletes({ uid, scope, api, db })
+  const tombs = new Map((pulledDeletes.deletes || []).map(row => [row.id, row.deletedAt]))
   let local = []
   try { local = (await vaultTransaction(VAULT_DOCUMENTS, 'readonly', s => s.getAll(), scope)) || [] } catch { local = [] }
   const byId = new Map(local.map(row => [row.id, row]))
-  let added = 0, same = 0, replaced = 0, conflicts = 0
+  let added = 0, same = 0, replaced = 0, conflicts = 0, deleted = 0, restored = 0
+  // The newest action wins. A copy written strictly after the delete is an edit made later, so it stays and
+  // goes back up; anything else is deleted here, because the person was already told it was gone.
+  for (const [id, at] of tombs) {
+    const mine = byId.get(id)
+    if (!mine) continue
+    if (newerThan(mine.updatedAt, at)) {
+      restored += 1
+      try { await writeDoc({ uid: uid ?? cloudUidFor(scope), collection: CLOUD_DOCS, id, doc: mine, api, db }) } catch {}
+      continue
+    }
+    try {
+      await vaultTransaction(VAULT_DOCUMENTS, 'readwrite', s => s.delete(id), scope)
+      deleted += 1
+    } catch { conflicts += 1 }
+    byId.delete(id)
+  }
   for (const row of pulled.docs) {
+    const tomb = tombs.get(row.id)
+    if (tomb && !newerThan(row.updatedAt, tomb)) continue
     const mine = byId.get(row.id)
     const theirs = { id: row.id, createdAt: row.createdAt, enc: { iv: row.enc.iv, ct: row.enc.ct } }
     if (typeof row.updatedAt === 'string' && row.updatedAt) theirs.updatedAt = row.updatedAt
@@ -368,5 +460,5 @@ export async function mergeCloudIntoVault({ uid, scope = getVaultScope(), api, d
       } catch { conflicts += 1 }
     } else conflicts += 1
   }
-  return { ok: true, added, same, replaced, conflicts }
+  return { ok: true, added, same, replaced, conflicts, deleted, restored }
 }

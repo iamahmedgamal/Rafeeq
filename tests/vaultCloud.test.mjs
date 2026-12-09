@@ -173,15 +173,22 @@ test('a delete reaches the cloud copy, and a failed delete is queued too', async
   const api = fakeApi()
   const done = await deleteVaultDoc({ uid: A, id: 'v_1', scope: A, api })
   assert.equal(done.ok, true)
-  assert.deepEqual(api.calls[0], { op: 'del', path: `users/${A}/vaultDocs/v_1` })
+  // The tombstone goes first: a delete that only removed the cloud copy left every other phone holding a
+  // document the person had been told was gone.
+  assert.deepEqual(api.calls[0], { op: 'set', path: `users/${A}/vaultDeletes/v_1`, data: { id: 'v_1', deletedAt: done.deletedAt }, options: undefined })
+  assert.match(done.deletedAt, /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/, 'the delete was not stamped with when it happened')
+  assert.deepEqual(api.calls[1], { op: 'del', path: `users/${A}/vaultDocs/v_1` })
 
   const broken = fakeApi({ fail: true })
-  const queued = await deleteVaultDoc({ uid: A, id: 'v_9', scope: A, api: broken })
+  const queued = await deleteVaultDoc({ uid: A, id: 'v_9', deletedAt: done.deletedAt, scope: A, api: broken })
   assert.equal(queued.reason, 'queued')
+  assert.equal(queuedCount(A), 1, 'the failed delete was not queued')
   const working = fakeApi()
   const flushed = await flushCloudQueue({ uid: A, scope: A, api: working })
   assert.equal(flushed.sent, 1)
-  assert.deepEqual(working.calls[0], { op: 'del', path: `users/${A}/vaultDocs/v_9` })
+  assert.deepEqual(working.calls[0], { op: 'set', path: `users/${A}/vaultDeletes/v_9`, data: { id: 'v_9', deletedAt: done.deletedAt }, options: undefined },
+    'the flush did not write the tombstone first')
+  assert.deepEqual(working.calls[1], { op: 'del', path: `users/${A}/vaultDocs/v_9` })
 })
 
 test('the lock goes up with the salt, the iterations and the verifier, and nothing else', async () => {

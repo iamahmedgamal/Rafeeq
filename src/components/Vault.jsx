@@ -436,7 +436,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       }
       if(!upgraded)assertVaultIdentity()
       if(epoch!==sessionEpoch.current)return
-      if(k){finishUnlock(k);void flushCloudQueue({uid:cloudUidFor(scope),scope}).then(r=>{if(r?.reason==='denied')setCloudNotice(FLUSH_DENIED_NOTICE);else if(r?.reason==='not-signed-in'&&r.left>0)setCloudNotice(cloudRefusalNotice('not-signed-in'))});void mergeCloudIntoVault({uid:cloudUidFor(scope),scope}).then(r=>{if(!r?.ok){if(r?.reason==='denied')setErr(en?'The server refused the cloud copy for this account. Your documents on this phone are untouched.':'السيرفر رفض النسخة السحابية للحساب ده. مستنداتك على التليفون زي ما هي.');return}if(r.conflicts)setCloudConflicts(r.conflicts);if(r.added||r.replaced)void reloadDocsWhenFree(k)})}
+      if(k){finishUnlock(k);void flushCloudQueue({uid:cloudUidFor(scope),scope}).then(r=>{if(r?.reason==='denied')setCloudNotice(FLUSH_DENIED_NOTICE);else if(r?.reason==='not-signed-in'&&r.left>0)setCloudNotice(cloudRefusalNotice('not-signed-in'))}).then(r=>{if(r?.reason==='denied')setCloudNotice(FLUSH_DENIED_NOTICE);else if(r?.reason==='not-signed-in'&&r.left>0)setCloudNotice(cloudRefusalNotice('not-signed-in'))});void mergeCloudIntoVault({uid:cloudUidFor(scope),scope}).then(r=>{if(r?.deleted)setCloudNotice(`${r.deleted} مستند اتمسح من جهاز تاني، واتشال من هنا كمان`);else if(r?.restored)setCloudNotice('مستند كان اتمسح على جهاز تاني ورجع، لأنه اتعدّل بعد المسح');if(!r?.ok){if(r?.reason==='denied')setErr(en?'The server refused the cloud copy for this account. Your documents on this phone are untouched.':'السيرفر رفض النسخة السحابية للحساب ده. مستنداتك على التليفون زي ما هي.');return}if(r.conflicts)setCloudConflicts(r.conflicts);if(r.added||r.replaced)void reloadDocsWhenFree(k)})}
       else{
         localStorage.setItem(ATTEMPTS_KEY,JSON.stringify({fails:Number(st.fails||0)+1,lastFail:Date.now()}))
         setErr('الرقم السري غير صحيح')
@@ -664,7 +664,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     try { await runVaultOperation(operation) } catch(error){setErr(error.message||'تعذر تنفيذ العملية بأمان. أعد فتح الخزنة.')} 
   }
   const unlockPin=guarded(unlockPinBody),saveNewPin=guarded(saveNewPinBody),removePin=guarded(removePinBody),registerBio=guarded(registerBioBody),unlockBio=guarded(unlockBioBody),saveDoc=guarded(saveDocBody)
-  const deleteDoc=id=>runVaultOperation(()=>dbDel(id)).then(()=>{setDocs(rows=>rows.filter(row=>row.id!==id));void deleteVaultDoc({uid:cloudUidFor(scope),id,scope})}).catch(error=>setErr(error.message||'تعذر الحذف.'))
+  const deleteDoc=id=>runVaultOperation(()=>dbDel(id)).then(()=>{setDocs(rows=>rows.filter(row=>row.id!==id));void deleteVaultDoc({uid:cloudUidFor(scope),id,deletedAt:new Date().toISOString(),scope}).then(r=>{if(r&&r.ok===false){const line=cloudRefusalNotice(r.reason);if(line)setCloudNotice(line)}})}).catch(error=>setErr(error.message||'تعذر الحذف.'))
 
   // The cloud copy is opt-in, and the switch says what it costs before it is turned on: the PIN is the
   // only key, so losing it loses the cloud copy too. Turning it on uploads what is already in the vault
