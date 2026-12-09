@@ -1,5 +1,6 @@
 import { dmyTime } from './utils/dateFormat.js'
 import {uniqueTickets} from './admin/ticketCounts.js'
+import {ticketKindLabel} from './utils/ticketLabels.js'
 import {TICKET_THREAD_PAGE,ticketThreadPage,mergeTicketThread} from './admin/ticketThreadPages'
 import {commitTicketReply} from './admin/ticketReply'
 import {commitTicketState} from './admin/ticketState'
@@ -22,8 +23,7 @@ const ST={open:['تحتاج رد','bg-amber-100 text-amber-900 dark:bg-amber-950
 const CANNED=['شكراً لتواصلك معانا! هنراجع المعلومة ونحدّثها في أقرب وقت.','تم تحديث المعلومة في التطبيق، شكراً على ملاحظتك.','ممكن توضّح أكتر أو تبعتلنا لقطة شاشة عشان نفهم المشكلة؟','اقتراحك وصلنا وضفناه لقائمة التطوير، شكراً لمشاركتك.']
 const inp='w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 // The kind is an internal id. Printing it put the latin word «message» under the customer's name.
-const KIND_LABELS={message:'رسالة',reply:'رد',suggestion:'اقتراح',complaint:'شكوى',report:'بلاغ',support:'استفسار',feedback:'رأي'}
-const subj=x=>x.serviceName&&x.serviceId!=='suggestion'?'بلاغ: '+x.serviceName:(KIND_LABELS[x.kind]||x.serviceName||'رسالة')
+const subj=x=>x.serviceName&&x.serviceId!=='suggestion'?'بلاغ: '+x.serviceName:(x.kind?ticketKindLabel(x.kind):(x.serviceName||'رسالة'))
 
 // Arabic counts: one, two, 3-10, 11+. The desk used to print «محمّل 8 رد» and «محمّل 3 تذكرة».
 const arPlural=(n,one,two,few,many)=>n===1?one:n===2?two:n>=3&&n<=10?`${n} ${few}`:`${n} ${many}`

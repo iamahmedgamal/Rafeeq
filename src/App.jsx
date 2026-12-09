@@ -1,4 +1,5 @@
 import {privacyIdentity,privacySections,deletionAttemptMessage} from './privacyCopy.js'
+import {ticketKindLabel} from './utils/ticketLabels.js'
 import {dmy} from './utils/dateFormat.js'
 import { arCount } from './utils/arPlural'
 import { REQUEST_TYPE_COUNT, UNPUBLISHED_TRIP_COUNT, REQUIRED_TRIP_COUNT } from './utils/arabicCount'
@@ -1127,7 +1128,7 @@ function Support({tickets,listState='loading',retryTickets}){
     }catch{setSt('الرسالة ما اتحفظتش. النص لسه موجود، اتأكد من الاتصال وحاول تاني.')}finally{pending.current=false;setBusy(false)}}
   const box='rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-700 w-full'
   if(cur)return <div className="space-y-3">
-    <div className={cardCls+' flex items-center gap-2'}><button disabled={busy} onClick={()=>{setSel(null);setSt('')}} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">رجوع</button><h2 className="flex-1 truncate text-sm font-bold">{cur.serviceId!=='suggestion'&&cur.serviceName?'بلاغ: '+cur.serviceName:(cur.kind||'رسالة')}</h2><StatusBadge {...getTicketStatusMeta(cur.status)}/></div>
+    <div className={cardCls+' flex items-center gap-2'}><button disabled={busy} onClick={()=>{setSel(null);setSt('')}} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">رجوع</button><h2 className="flex-1 truncate text-sm font-bold">{cur.serviceId!=='suggestion'&&cur.serviceName?'بلاغ: '+cur.serviceName:(cur.kind?ticketKindLabel(cur.kind):'رسالة')}</h2><StatusBadge {...getTicketStatusMeta(cur.status)}/></div>
     <div className={cardCls+' flex flex-col gap-2'}>
       {receiptKey&&receiptErrors.has(receiptKey)&&<p role="status" className="text-xs text-red-600">علامة القراءة ما اتحفظتش، من غير تغيير حالة التذكرة.<button onClick={()=>setReceiptRevision(value=>value+1)} className="ms-2 font-bold underline">إعادة حفظ علامة القراءة</button></p>}
       {threadState==='loading'&&<p role="status" className="text-xs text-slate-500">جاري تحميل الردود…</p>}
@@ -1158,7 +1159,7 @@ function Support({tickets,listState='loading',retryTickets}){
       {st&&<p className="text-xs font-semibold text-red-600">{st}</p>}
     </div>}
     {tickets.map(x=><button key={x.id} disabled={busy} onClick={()=>{setSel(x.id);setSt('')}} className={cardCls+' flex w-full items-start justify-between gap-2 text-right'}>
-      <div className="min-w-0"><p className="text-sm font-bold">{x.serviceId!=='suggestion'&&x.serviceName?'بلاغ: '+x.serviceName:(x.kind||'رسالة')}</p><p className="truncate text-xs text-slate-500">{x.lastBy==='staff'&&x.lastReply?x.lastReply:x.text}</p></div>
+      <div className="min-w-0"><p className="text-sm font-bold">{x.serviceId!=='suggestion'&&x.serviceName?'بلاغ: '+x.serviceName:(x.kind?ticketKindLabel(x.kind):'رسالة')}</p><p className="truncate text-xs text-slate-500">{x.lastBy==='staff'&&x.lastReply?x.lastReply:x.text}</p></div>
       <div className="shrink-0 text-left text-xs text-slate-500">{tAgo(x.updatedAt||x.ts)}{x.unreadUser&&<span className="mr-1 inline-block h-2 w-2 rounded-full bg-red-500"/>}<br/>{x.status==='answered'?'تم الرد':x.status==='closed'?'مقفولة':'قيد المراجعة'}</div>
     </button>)}
     {listState==='loading'&&<p role="status" className={cardCls+' text-sm'}>جاري تحميل سجل المحادثات…</p>}

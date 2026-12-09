@@ -1,4 +1,5 @@
 import AdminAudio from './admin/AdminAudio'
+import {ticketStatusLabel} from './utils/ticketLabels.js'
 import {LAUNCH_CUTOFF_DATE,LAUNCH_CUTOFF_ISO,sinceLaunch} from './admin/launchCutoff.js'
 import { inviteCodeText, matchedInvitesText } from './admin/user360Copy.js'
 import {requireMetricCount} from './admin/metricCounts'
@@ -920,7 +921,7 @@ function AdminSession({s}){
           {(d.payReqs||[]).filter(r=>r.uid===user360.u.uid).map(r=><div key={r.id} className="flex items-center justify-between gap-2 rounded bg-cream p-1.5 mb-1 text-xs dark:bg-night"><div className="min-w-0"><p className="font-bold">{r.planLabel||r.plan} · {r.amount} {r.currency} · <span className={r.status==='approved'?'text-emerald-600':r.status==='rejected'?'text-rose-600':'text-amber-600'}>{r.status||'pending'}</span></p>{(r.payerAccount||r.txRef)&&<p className="text-xs text-slate-500 truncate">{r.payerAccount||''} {r.txRef?`· ${r.txRef}`:''}</p>}</div>{isReceiptImage(r.receiptData)&&<img src={r.receiptData} alt="إيصال" className="h-10 w-10 shrink-0 rounded-lg border object-cover"/>}</div>)}
         </div>}
         {can(s,'tickets')&&<div data-user-section="tickets" className="scroll-mt-36"><p className="text-xs font-bold mb-1">التذاكر في العينة ({d.ticketsLoaded?(d.tickets||[]).filter(x=>x.uid===user360.u.uid).length:'غير متاحة'}، المعروض لحد 5):</p>
-          {(d.tickets||[]).filter(x=>x.uid===user360.u.uid).slice(0,5).map(x=><p key={x.id} className="text-xs rounded bg-cream p-1.5 mb-1 dark:bg-night">[{x.status}] {(x.text||'').slice(0,90)}</p>)}
+          {(d.tickets||[]).filter(x=>x.uid===user360.u.uid).slice(0,5).map(x=><p key={x.id} className="text-xs rounded bg-cream p-1.5 mb-1 dark:bg-night">[{ticketStatusLabel(x.status)}] {(x.text||'').slice(0,90)}</p>)}
         </div>}
         <div className="pt-2 border-t border-softgray dark:border-night-line">
           <p className="text-xs text-slate-600 dark:text-slate-300">حذف بيانات المستخدم متاح لصاحب الحساب من إعدادات التطبيق.</p>
