@@ -76,12 +76,19 @@ export function validatePlacesDataset(placesByService = {}, publicStations = [])
 export function validateSchoolsDataset(schools = [], portals = []) {
   const errors = []
   const warnings = []
+  // Two sources now feed this list: the governorate's licensed tables and the Hadanty directory. Both carry a nursery
+  // called «حضانه الطفل السعيد» or «حضانة صن رايز» in different districts at different addresses, and the governorate's
+  // own tables list one name twice at two addresses. A repeated name is only a defect when it is the same name, in the
+  // same district, at the same address - that is one nursery entered twice.
   const seenNames = new Set()
 
   for (const s of schools) {
     if (!s?.name) errors.push('School entry missing name')
-    else if (seenNames.has(s.name)) errors.push(`Duplicate school name: "${s.name}"`)
-    else seenNames.add(s.name)
+    else {
+      const key = `${s.name} | ${s.area || ''} | ${s.address || ''}`
+      if (seenNames.has(key)) errors.push(`Duplicate school name: "${s.name}"`)
+      else seenNames.add(key)
+    }
 
     const noCoordinates = (s?.lat == null || s.lat === '') && (s?.lng == null || s.lng === '')
     if (noCoordinates && s?.coordinatesUnavailable === true) {
