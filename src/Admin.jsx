@@ -125,8 +125,8 @@ import { PAGE_SIZE, isFresh, lastReadText, mergePage } from './admin/pagedSource
 const col=n=>collection(db,n)
 const cnt=async q=>requireMetricCount((await getCountFromServer(q)).data().count)
 const rows=async (ref, map)=>(await getDocsFromServer(ref)).docs.map(map)
-const inp='w-full rounded-xl border border-softgray bg-cream px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
-const btn='rounded-xl px-4 py-2 text-sm font-semibold'
+const inp='min-h-11 w-full rounded-xl border border-softgray bg-cream px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
+const btn='min-h-11 rounded-xl px-4 py-2 text-sm font-semibold'
 const card='rf-admin-card rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const lines=s=>s.split('\n').map(x=>x.trim()).filter(Boolean)
 const today=()=>new Date().toISOString().slice(0,10)

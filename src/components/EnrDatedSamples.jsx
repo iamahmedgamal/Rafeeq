@@ -121,7 +121,7 @@ export default function EnrDatedSamples({period='all',klass='all',sort='time',fr
     <p role="status" className="leading-5 text-slate-500 dark:text-slate-400">عرض {Math.min(visible,rows.length)} من {rows.length} رحلة مسجلة لهذا الاتجاه. الدرجات مكتوبة بالعربي زي ما الراكب بيشوفها في الحجز.</p>
     {!rows.length&&aheadAll.length>0&&<p className="rounded-xl bg-amber-50 p-3 leading-6 text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">مفيش رحلات مطابقة للفلاتر دي في القراءة. جرّب فلتر تاني أو محطة تانية، أو راجع الحجز لتاريخ سفرك.</p>}
     {rows.slice(0,visible).map(r=>renderCard(r))}
-    {visible<rows.length&&<button type="button" onClick={()=>setVisible(v=>v+15)} className="min-h-10 w-full rounded-xl bg-brand px-3 py-2 font-bold text-white">عرض رحلات أكتر ({rows.length-visible})</button>}
+    {visible<rows.length&&<button type="button" onClick={()=>setVisible(v=>v+15)} className="min-h-11 w-full rounded-xl bg-brand px-3 py-2 font-bold text-white">عرض رحلات أكتر ({rows.length-visible})</button>}
     {!aheadAll.length&&<p role="note" className="rounded-xl bg-amber-50 p-3 leading-6 text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">مفيش رحلات لسه جاية في القراءة دي، كل اللي فيها أيامه عدّت. الحجز اللي تحت بيوديك على الموقع نفسه تحجز منه لتاريخ سفرك.</p>}
     {rowsGone.length>0&&<details className="rounded-xl border border-line p-2 dark:border-night-line"><summary className="cursor-pointer font-bold text-slate-600 dark:text-slate-300">رحلات فاتت في القراءة دي ({rowsGone.length})</summary>
       <p className="mt-1 leading-5 text-slate-500 dark:text-slate-400">دي مواعيد أيام عدّت، مكتوبة زي ما القراءة سجلتها. مش رحلات تقدر تحجزها، وبنعرضها للمراجعة بس.</p>

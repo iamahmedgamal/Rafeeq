@@ -22,7 +22,7 @@ export default function RewardsCenter({ lang='ar' }) {
   const [busy,setBusy]=useState(false)
   const lock=useRef(false)
   const retry=useRef(null)
-  const choice='rf-tap min-h-10 rounded-xl border border-line px-3 py-2 text-sm font-semibold aria-pressed:border-brand aria-pressed:bg-mint-wash aria-pressed:text-brand dark:border-night-line dark:aria-pressed:bg-brand/15 dark:aria-pressed:text-mint'
+  const choice='rf-tap min-h-11 rounded-xl border border-line px-3 py-2 text-sm font-semibold aria-pressed:border-brand aria-pressed:bg-mint-wash aria-pressed:text-brand dark:border-night-line dark:aria-pressed:bg-brand/15 dark:aria-pressed:text-mint'
   useEffect(()=>onAuthStateChanged(auth,user=>{setAuthorized(!!user?.email);setData(null);setBoard(null)}),[])
   useEffect(()=>{
     if(!opened||!authorized)return

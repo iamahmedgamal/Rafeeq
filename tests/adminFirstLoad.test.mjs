@@ -26,7 +26,7 @@ test('a count is never printed before its read has settled', () => {
   assert.match(studio, /title="15 في الدفعة[^"]*">محمّل \{history\.length\} إصدار\./, 'same on the studio screen')
   // The staff count used to hang off the ready branch, so an empty list opened with «محمّل 0 حساب» above the sentence
   // that says there is nothing here. It now rides on the rows themselves: no rows, no count.
-  assert.ok(staff.includes("{rows.length>0&&<p className=\"mt-2 text-xs\""), 'staff count waits for the read')
+  assert.ok(staff.includes("{rows.length>0&&<p className=\"mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs"), 'staff count waits for the read')
   assert.ok(!staff.includes("(state==='ready'||rows.length>0)&&<p className=\"mt-2 text-xs\""), 'an empty staff list prints no zero count')
   assert.match(staff, /محمّل \{rows\.length\} حساب/, 'and once the read lands it is one short count line, not a paragraph')
   assert.ok(!live.includes('</Button><p className="text-xs">محمّل'), 'the live count no longer renders straight after the button, before any read')

@@ -897,7 +897,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
         ['csv','CSV','ملف CSV لكل الأسرة',exportFamilyCsv],
         ['xlsx','Excel','ملف Excel لكل الأسرة',exportHealth],
         ['pdf','PDF','تقرير PDF للتطعيمات والنمو',printReport]
-      ].map(([id,label,desc,run])=><button key={id} type="button" data-family-export-format={id} aria-disabled={!famPro} onClick={()=>{if(!famPro){openProLocked('تصدير بيانات الأسرة');return}run()}} className={'min-h-10 rounded-xl px-3 py-2 text-start text-xs font-bold '+(famPro?'bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint':'bg-paper text-slate-500 dark:bg-night dark:text-slate-400')}>{label}<span className="mt-0.5 block text-xs font-normal opacity-80">{desc}</span></button>)}</div>
+      ].map(([id,label,desc,run])=><button key={id} type="button" data-family-export-format={id} aria-disabled={!famPro} onClick={()=>{if(!famPro){openProLocked('تصدير بيانات الأسرة');return}run()}} className={'min-h-11 rounded-xl px-3 py-2 text-start text-xs font-bold '+(famPro?'bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint':'bg-paper text-slate-500 dark:bg-night dark:text-slate-400')}>{label}<span className="mt-0.5 block text-xs font-normal opacity-80">{desc}</span></button>)}</div>
       {!famPro&&<p className="mt-2 text-xs font-bold text-brand dark:text-mint">تصدير بيانات الأسرة للبرو — دوس على أي صيغة تشوف المزايا.</p>}
     </section>
   </div>

@@ -522,10 +522,10 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
       {(()=>{const cats=['الكل',...Object.keys(SVC_CATS).filter(c=>HEALTH_FEATURES?true:c!=='صحة')]
         return <div role="group" aria-label="تصنيف الخدمات" className="space-y-1.5">
           <div className="sticky top-0 z-10 flex items-center gap-1.5 bg-paper/95 px-1 py-1 backdrop-blur dark:bg-night/95">
-            <span data-testid="service-cat-current" className="min-h-10 whitespace-nowrap rounded-2xl bg-brand px-4 py-2 text-center text-xs font-bold leading-4 text-white">{cat}</span>
-            <button type="button" data-testid="service-cats-toggle" aria-expanded={catOpen} aria-controls="service-cats-panel" onClick={()=>setCatOpen(o=>!o)} className="min-h-10 shrink-0 whitespace-nowrap rounded-2xl bg-slate-100 px-4 py-2 text-center text-xs font-bold leading-4 dark:bg-slate-700">التصنيفات ({cats.length})</button>
+            <span data-testid="service-cat-current" className="min-h-11 whitespace-nowrap rounded-2xl bg-brand px-4 py-2 text-center text-xs font-bold leading-4 text-white">{cat}</span>
+            <button type="button" data-testid="service-cats-toggle" aria-expanded={catOpen} aria-controls="service-cats-panel" onClick={()=>setCatOpen(o=>!o)} className="min-h-11 shrink-0 whitespace-nowrap rounded-2xl bg-slate-100 px-4 py-2 text-center text-xs font-bold leading-4 dark:bg-slate-700">التصنيفات ({cats.length})</button>
           </div>
-          {catOpen&&<div id="service-cats-panel" data-testid="service-cats-panel" className="flex flex-wrap gap-1.5 px-1 pb-0.5">{cats.map(c=><button key={c} type="button" aria-pressed={cat===c} onClick={()=>{setCat(c);setCatOpen(false)}} className={'rf-tap min-h-10 rounded-2xl px-4 py-2 text-center text-xs font-bold leading-4 '+(cat===c?'bg-brand text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>}
+          {catOpen&&<div id="service-cats-panel" data-testid="service-cats-panel" className="flex flex-wrap gap-1.5 px-1 pb-0.5">{cats.map(c=><button key={c} type="button" aria-pressed={cat===c} onClick={()=>{setCat(c);setCatOpen(false)}} className={'rf-tap min-h-11 rounded-2xl px-4 py-2 text-center text-xs font-bold leading-4 '+(cat===c?'bg-brand text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>}
         </div>})()}
     </div>
     {(()=>{

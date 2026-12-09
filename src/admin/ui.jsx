@@ -238,7 +238,7 @@ export function Field({ label, hint, children }) {
   )
 }
 
-export const inputCls = 'h-10 w-full rounded-xl border border-line bg-white px-3 text-[13px] text-nile outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15 dark:border-night-line dark:bg-night dark:text-slate-100'
+export const inputCls = 'h-11 w-full rounded-xl border border-line bg-white px-3 text-[13px] text-nile outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15 dark:border-night-line dark:bg-night dark:text-slate-100'
 export const textareaCls = 'w-full rounded-xl border border-line bg-white px-3 py-2.5 text-[13px] leading-6 text-nile outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15 dark:border-night-line dark:bg-night dark:text-slate-100'
 
 export function Toggle({ checked, onChange, label, hint }) {
