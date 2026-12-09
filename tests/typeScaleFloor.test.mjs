@@ -15,10 +15,15 @@ const FILES = [
 ]
 const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8')
 
+// The floor is 12px. The pattern this test used matched whole numbers only, so a fractional size such as
+// text-[9.5px] sat under the floor and passed. The number is parsed here instead, so a fraction cannot hide:
+// 9.5, 10.5 and 11.5 are below the floor, 12 and 12.5 are not.
+const belowFloor = src => (src.match(/text-\[(\d*\.?\d+)px\]/g) || []).filter(s => Number(s.slice(6, -3)) < 12)
+
 test('no dashboard text is set below the 12px floor', () => {
   for (const f of FILES) {
     const src = read(f)
-    const found = src.match(/text-\[(?:[0-9]|1[01])px\]/g) || []
+    const found = belowFloor(src)
     assert.equal(found.length, 0, f + ' still sets ' + found.join(', '))
   }
 })
@@ -49,7 +54,7 @@ test('no dashboard file anywhere in src still sets type below the floor', () => 
   assert.ok(dashboard.length >= 30, 'expected the dashboard screens, found ' + dashboard.length)
   const bad = []
   for (const f of dashboard) {
-    const found = readFileSync(f, 'utf8').match(/text-\[(?:[0-9]|1[01])px\]/g) || []
+    const found = belowFloor(readFileSync(f, 'utf8'))
     if (found.length) bad.push(f.replace(root, 'src/') + ': ' + found.join(', '))
   }
   assert.deepEqual(bad, [])
@@ -65,7 +70,7 @@ test('the floor holds on the app screens too, not only the dashboard', () => {
   assert.ok(screens.length >= 60, 'expected the app and dashboard screens, found ' + screens.length)
   const bad = []
   for (const f of screens) {
-    const found = readFileSync(f, 'utf8').match(/text-\[(?:[0-9]|1[01])px\]/g) || []
+    const found = belowFloor(readFileSync(f, 'utf8'))
     if (found.length) bad.push(f.replace(root, 'src/') + ': ' + found.join(', '))
   }
   assert.deepEqual(bad, [])
