@@ -60,7 +60,9 @@ export function fastingNotice({ dateKey, tomorrowKey, tomorrowHijri, settled = t
   if (!reminder || reminder.kind === 'boundary') return null
   // That rule also speaks about "tomorrow" on a Sunday and a Wednesday, which would be a day later
   // than the day this notification is about. Only the day's own occasions are kept here.
-  if (reminder.kind === 'sunnah' && reminder.title.startsWith('غداً')) return null
+  // The day-before suggestion belongs on tomorrow's card, not in tonight's notice. It used to be spotted by the
+  // title's first word; the title now says «صيام غدًا …», so the reminder says it itself.
+  if (reminder.kind === 'sunnah' && reminder.tomorrow === true) return null
   return { at, title: reminder.title, body: reminder.detail || '', kind: reminder.kind }
 }
 

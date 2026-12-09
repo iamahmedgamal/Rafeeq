@@ -82,7 +82,9 @@ test('the fasting indicator covers Monday and Thursday, and the card shows it', 
   assert.ok(m.title.includes('الاثنين'))
   assert.equal(t.kind, 'sunnah')
   assert.ok(t.title.includes('الخميس'))
-  assert.ok(getFastingReminder('1448-06-20', sunday, 'Africa/Cairo').title.includes('غداً الاثنين'), 'the day before says so too')
+  // Decision, 9 Dec: the bare weekday alone did not say what the card was about, so the title now names the
+// fast and follows the spelling rule for غدًا. The test holds the new title rather than being dropped.
+  assert.ok(getFastingReminder('1448-06-20', sunday, 'Africa/Cairo').title.includes('صيام غدًا الاثنين'), 'the day before says so too')
   assert.ok(hub.includes('data-testid="home-fasting-reminder"'), 'and the home card renders it')
   assert.ok(/fr&&<p data-testid="home-fasting-reminder"/.test(hub))
 })

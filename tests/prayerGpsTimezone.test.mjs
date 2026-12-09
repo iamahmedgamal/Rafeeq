@@ -57,7 +57,8 @@ test('loadPrayerSchedule carries the provider method into the GPS snapshot',asyn
   assert.equal(out.snapshot.method.id,4);assert.equal(out.snapshot.timezone,'Asia/Riyadh');assert.equal(out.snapshot.gov,'الرياض')
  }finally{globalThis.fetch=real;delete globalThis.localStorage}
 })
-test('fasting weekday uses prayer location rather than device calendar day',async()=>{const{getFastingReminder}=await import('../src/utils/worshipHelpers.js');assert.equal(getFastingReminder('',new Date('2026-11-26T02:00:00Z'),'America/New_York').title,'غداً الخميس');assert.equal(getFastingReminder('',new Date('2026-11-26T02:00:00Z'),'Africa/Cairo').title,'صيام الخميس')})
+test('fasting weekday uses prayer location rather than device calendar day',async()=>{const{getFastingReminder}=await import('../src/utils/worshipHelpers.js');// Decision, 9 Dec: the day-before card now names the fast («صيام غدًا الخميس») instead of the bare weekday.
+assert.equal(getFastingReminder('',new Date('2026-11-26T02:00:00Z'),'America/New_York').title,'صيام غدًا الخميس');assert.equal(getFastingReminder('',new Date('2026-11-26T02:00:00Z'),'Africa/Cairo').title,'صيام الخميس')})
 
 test('provider methods 21-23 (Morocco, Portugal, Jordan) have Arabic labels',()=>{
  assert.equal(prayerMethodLabel({id:21}),'المغرب')
