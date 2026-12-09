@@ -51,6 +51,9 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
   // The day's own timetable, so the screen can show every train the railway runs today and not only the
   // ones still on sale. Cached per date in enrDay, and it also warms the stop lists.
   const [timetable, setTimetable] = useState(null)
+  // A failed timetable is not an empty day: the retry asks the railway again instead of leaving the screen on
+  // the booking answer for good.
+  const [timetableTry, setTimetableTry] = useState(0)
   const run = useRef(0)
 
   const fromStation = enrStationId(fromNameValue)
@@ -68,7 +71,7 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
     let live = true
     fetchEnrTimetable(date).then(answer => { if (live) setTimetable(answer) }).catch(() => { if (live) setTimetable({ state: 'error', trips: [] }) })
     return () => { live = false }
-  }, [date, canAsk])
+  }, [date, canAsk, timetableTry])
 
   const ask = async () => {
     if (!canAsk) return
@@ -111,14 +114,18 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
   // shown with the timetable's own times and say they are not on sale, instead of vanishing from a list that
   // claims to be the day. No price is ever borrowed for them.
   const dayRows = useMemo(() => {
-    if (result?.state !== 'ok' || timetable?.state !== 'ok') return null
+    // The day comes from the railway's timetable, never from the booking answer. An empty or failed answer only
+    // means nothing is on sale right now: the day can still hold 25 trains, and hiding them behind that answer
+    // is the wrong number this screen was showing.
+    if (timetable?.state !== 'ok') return null
+    const onSale = result?.state === 'ok' ? result.trains : []
     const trips = timetableRouteTrips(timetable.trips, fromStation?.id, toStation?.id)
       .filter(trip => cairoStamp(trip.departIso).slice(0, 10) === date)
     if (!trips.length) return null
-    const sold = new Map(result.trains.map(train => [`${train.no}|${cairoStamp(train.departIso)}`, train]))
+    const sold = new Map(onSale.map(train => [`${train.no}|${cairoStamp(train.departIso)}`, train]))
     const merged = trips.map(trip => ({ ...trip, booked: sold.get(`${trip.no}|${cairoStamp(trip.departIso)}`) || null }))
     const seen = new Set(merged.filter(row => row.booked).map(row => row.booked))
-    for (const train of result.trains) if (!seen.has(train)) merged.push({ no: train.no, departIso: train.departIso, arriveIso: train.arriveIso, durationMin: train.durationMin, booked: train })
+    for (const train of onSale) if (!seen.has(train)) merged.push({ no: train.no, departIso: train.departIso, arriveIso: train.arriveIso, durationMin: train.durationMin, booked: train })
     merged.sort((a, b) => Date.parse(a.departIso) - Date.parse(b.departIso) || a.no.localeCompare(b.no))
     return merged
   }, [result, timetable, fromStation, toStation, date])
@@ -207,6 +214,12 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
     </div>
   }
 
+  // The day's timetable is the day. Until it arrives the board must not show the booking answer as if it were
+  // the day: that answer lists only the trains on sale right now, so a 25-train day read as 12 cards.
+  const dayPending = canAsk && timetable?.state !== 'ok' && timetable?.state !== 'error'
+  const dayFailed = canAsk && timetable?.state === 'error'
+  const soldCount = result?.state === 'ok' ? result.trains.length : 0
+
   return <section data-testid="enr-day-board" aria-label={trEn('قطارات يوم من الحجز الرسمي', lang)} className="space-y-3 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h3 className="flex items-center gap-1 text-base font-extrabold text-nile dark:text-white"><Ticket size={16} aria-hidden="true"/> {trEn('قطارات الخط من الحجز الرسمي', lang)}</h3>
@@ -221,7 +234,17 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
 
     {busy && <p role="status" data-testid="enr-day-busy" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{trEn('بنسأل موقع السكة الحديد عن كل قطارات اليوم ده…', lang)}</p>}
 
-    {boardCanShowRows({ state: result?.state }) && <div className="space-y-2">
+    {dayPending && <div data-testid="enr-day-loading" role="status" className="space-y-2">
+      <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{trEn('بنجيب رحلات اليوم من جدول السكة الحديد…', lang)}</p>
+      {[0, 1, 2].map(slot => <div key={slot} className="h-16 animate-pulse rounded-2xl bg-slate-100 dark:bg-night" aria-hidden="true" />)}
+    </div>}
+
+    {dayFailed && <div className="space-y-2">
+      <p role="alert" data-testid="enr-day-timetable-failed" className="text-xs leading-6 text-amber-800 dark:text-amber-200">{trEn('تعذّر جلب رحلات اليوم من جدول السكة الحديد.', lang)}</p>
+      <button type="button" onClick={() => setTimetableTry(tryNo => tryNo + 1)} data-testid="enr-day-timetable-retry" className="min-h-11 rounded-xl border border-line px-3 text-xs font-bold text-slate-600 dark:border-night-line dark:text-slate-300">{trEn('جرّب تاني', lang)}</button>
+    </div>}
+
+    {!dayPending && (dayRows || boardCanShowRows({ state: result?.state })) && <div className="space-y-2">
       {/* The filters Ahmed asked for sit centred at the top, in the booking app's shape: one row of class chips
           under the search box, so narrowing the day is one tap instead of a sheet. The chips are the classes
           this answer actually carries, so none of them can match nothing. The full sheet stays one tap away. */}
@@ -231,12 +254,15 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
       </div>}
       {/* The number says what it counts: the trains the railway answered with, and — once a filter is on —
           how many of them are left. A filtered count labelled as the day's trains is a wrong number. */}
-      <p data-testid="enr-day-count" className="text-sm font-extrabold">{filtersOn ? `${trEn('بيظهر', lang)} ${rows.length} ${trEn('من', lang)} ${result.trains.length} ${trEn('قطار', lang)}` : dayRows && dayRows.length > result.trains.length ? `${dayRows.length} ${trEn('رحلة في جدول اليوم', lang)} · ${result.trains.length} ${trEn('منهم معروضين للبيع', lang)}` : `${result.trains.length} ${trEn('قطار', lang)}`} · <bdi dir="auto">{arDate(date)}</bdi></p>
-      {!rows.length && <div className="space-y-2">
+      <p data-testid="enr-day-count" className="text-sm font-extrabold">{filtersOn ? `${trEn('بيظهر', lang)} ${rows.length} ${trEn('من', lang)} ${soldCount} ${trEn('قطار', lang)}` : dayRows ? (soldCount ? `${dayRows.length} ${trEn('رحلة في جدول اليوم', lang)} · ${soldCount} ${trEn('منهم معروضين للبيع', lang)}` : `${dayRows.length} ${trEn('رحلة في جدول اليوم', lang)}`) : `${soldCount} ${trEn('قطار معروض للبيع دلوقتي', lang)}`} · <bdi dir="auto">{arDate(date)}</bdi></p>
+      {filtersOn > 0 && !rows.length && <div className="space-y-2">
         <p role="status" data-testid="enr-day-filtered-empty" className="text-xs leading-6 text-amber-800 dark:text-amber-200">{trEn('مفيش قطار في اليوم ده بالاختيارات دي. جرّب تشيل الفلتر أو تغيّر الدرجة.', lang)}</p>
         <ActiveFiltersChip count={filtersOn} hasRows={rows.length > 0} onClear={clearFilters} lang={lang}/>
       </div>}
-      {otherRows.length > 0 && soldRows.length > 0 && <p data-testid="enr-day-sold-head" className="text-xs font-extrabold text-slate-500 dark:text-slate-400">{trEn('معروضة للبيع', lang)}</p>}
+      {soldRows.length > 0 && <p data-testid="enr-day-sold-head" className="text-xs font-extrabold text-slate-500 dark:text-slate-400">{dayRows ? trEn('معروضة للبيع', lang) : trEn('المعروض للبيع دلوقتي', lang)}</p>}
+      {/* When nothing is on sale the day is still the day: say why the cards carry no seat rows instead of
+          letting the screen look like it could not reach the railway. */}
+      {dayRows && !soldRows.length && <p data-testid="enr-day-none-on-sale" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{trEn('مفيش رحلات معروضة للبيع دلوقتي على الموقع الرسمي، ودي رحلات اليوم من جدول السكة الحديد.', lang)}</p>}
       {soldRows.map(row => (train => {
         const shown = klass ? train.classes.filter(row => row.name === klass) : train.classes
         const key = `${train.no}|${train.departIso}`
