@@ -29,13 +29,17 @@ test('the profile sheet holds still too, so one avatar never moves in front of a
 })
 
 test('still drops the entrance as well as the loop', () => {
-  assert.match(svg, /const entrance = still \|\| av\.proOnly \? '' : 'rf-av-in'/)
+  // Rewritten 9 Dec: the gate also lets the picker ask for the arrival (`entrance`), a prop the feed never
+  // passes, so every avatar in the feed still holds still.
+  assert.match(svg, /const arrive = entrance \|\| \(!still && !av\.proOnly\) \? 'rf-av-in' : ''/)
   assert.match(svg, /const animCls = still \|\| av\.vipOnly \? '' :/)
 })
 
 test('a frozen avatar carries the class that freezes everything inside it', () => {
-  assert.match(svg, /const stillCls = still \? ' rf-av-still' : ''/)
-  assert.match(svg, /\$\{entrance\}\$\{stillCls\}/)
+  // Rewritten 9 Dec: a card that asks for the arrival (`entrance`, the picker) skips the freeze class, since
+  // `rf-av-still` would cancel the arrival too. Every avatar in the feed still carries it.
+  assert.match(svg, /const stillCls = still && !entrance \? ' rf-av-still' : ''/)
+  assert.match(svg, /\$\{arrive\}\$\{stillCls\}/)
   assert.match(svg, /\$\{stillCls\}`\} style=\{\{backgroundColor:av\.bg\}\}/, 'the studio-avatar branch freezes too')
 })
 

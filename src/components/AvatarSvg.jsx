@@ -437,7 +437,7 @@ function FrameArt({ id, uid }) {
   return null
 }
 
-export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = false, isPro = false, size = 'md', still = false, bareFrame = false, studioAvatar, studioFrame }) {
+export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = false, isPro = false, size = 'md', still = false, entrance = false, bareFrame = false, studioAvatar, studioFrame }) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   if (isOfficial || avatarId === 'official' || avatarId === 'rafeeq_logo') {
     return <img src="/icon-512.png" alt="رفيق الرسمي" className="h-10 w-10 rounded-full object-cover border-2 border-brand shadow-sm shrink-0" />
@@ -456,7 +456,9 @@ export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = 
   // wrapper's own ring motion, an illustrated frame's embers and the entrance kept running: a Pro
   // "flame" frame looped on a post in the feed (Ahmed, 9 Dec: «الصورة ... بتتحرك كاني انزل البوست»).
   const animCls = still || av.vipOnly ? '' : av.anim === 'flame' ? 'rf-av-flame' : av.anim === 'pulse' ? 'rf-av-pulse' : av.anim === 'float' ? 'rf-av-float' : ''
-  const stillCls = still ? ' rf-av-still' : ''
+  // `entrance` is the picker asking for the arrival itself. `rf-av-still` freezes everything inside the
+  // wrapper, the entrance included, so a card that is meant to land skips that one class and nothing else.
+  const stillCls = still && !entrance ? ' rf-av-still' : ''
   const artFrame = av.vipOnly ? null : (ART_FRAMES.has(frameId) ? frameId : null)
   const frameCls = bareFrame ? '' : av.vipOnly
     ? 'ring-2 ring-fuchsia-400'
@@ -479,10 +481,12 @@ export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = 
   // twelve-card budget only ever counts pro cards. What it did not have was any sign of arriving, so a
   // grid of them read as a wall of stickers. One entrance, 260 ms, no loop, opacity and scale only, and
   // reduce-motion drops the scale and keeps the fade.
-  const entrance = still || av.proOnly ? '' : 'rf-av-in'
+  // The picker asks for the arrival on every card it shows, the locked ones included: a grid where only the
+  // free row lands reads as half loaded. The loop stays off there, because that gate is a separate one.
+  const arrive = entrance || (!still && !av.proOnly) ? 'rf-av-in' : ''
   return (
     <div
-      className={`${dim} relative shrink-0 rounded-full ${animCls} ${frameCls} ${entrance}${stillCls}`}
+      className={`${dim} relative shrink-0 rounded-full ${animCls} ${frameCls} ${arrive}${stillCls}`}
       style={{ backgroundColor: av.bg }}
       title={av.label}
     >

@@ -10,8 +10,10 @@ const css=readFileSync(new URL('../src/index.css',import.meta.url),'utf8')
 
 test('a free avatar carries the entrance, a pro avatar does not',()=>{
   // A frozen avatar (a feed) gets no entrance at all; a moving one still gets its single arrival.
-  assert.match(svg,/const entrance = still \|\| av\.proOnly \? '' : 'rf-av-in'/)
-  assert.match(svg,/className=\{`\$\{dim\} relative shrink-0 rounded-full \$\{animCls\} \$\{frameCls\} \$\{entrance\}\$\{stillCls\}`\}/)
+  // The requirement changed on 9 Dec: the picker asks for the arrival itself, so the gate is now
+  // `entrance || (!still && !av.proOnly)`. Still keeps the feed motionless; the picker passes `entrance`.
+  assert.match(svg,/const arrive = entrance \|\| \(!still && !av\.proOnly\) \? 'rf-av-in' : ''/)
+  assert.match(svg,/className=\{`\$\{dim\} relative shrink-0 rounded-full \$\{animCls\} \$\{frameCls\} \$\{arrive\}\$\{stillCls\}`\}/)
 })
 
 test('the entrance runs once and never loops',()=>{
