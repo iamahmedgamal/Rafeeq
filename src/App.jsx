@@ -102,7 +102,6 @@ import {hasNearbyBlock} from './utils/serviceNearby'
 import { isStoredUsername } from './utils/usernames'
 import {canReplyToTicket,getTicketStatusMeta,getTicketReceiptKey} from './utils/tickets'
 import {LoadingState,StatusBadge, EmptyState, ErrorState} from './components/ui/StateViews'
-import LazySection from './components/ui/LazySection'
 import ProGate from './components/ProGate'
 import SubscriptionCard from './components/SubscriptionCard'
 import {ProBanner,ProLockIcon,ProUpsellHost,openProUpsell,requestOpenSubscription,PRO_UPSELL_ENABLED} from './components/ProUpsell'
@@ -2251,7 +2250,7 @@ export default function SuperApp({theme,setTheme}){
       <button type="button" onClick={closeThemeIntro} className="w-full rounded-2xl bg-brand px-4 py-3 text-sm font-bold text-white">تمام</button>
     </PfSheet>
     <main id="app-content" tabIndex={-1}>
-    <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab} className="rf-page-enter" data-m-dir={pageDir}>{activePane&&tab!=='home'&&tab!=='inbox'&&tab!=='suggest'&&tab!=='profile'&&!themeIntro&&<SectionTutorial tab={tab} openSignal={helpSignal}/>}<LazySection text={lang==='en'?'Loading...':'جاري تحميل القسم...'}>
+    <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab} className="rf-page-enter" data-m-dir={pageDir}>{activePane&&tab!=='home'&&tab!=='inbox'&&tab!=='suggest'&&tab!=='profile'&&!themeIntro&&<SectionTutorial tab={tab} openSignal={helpSignal}/>}<Suspense fallback={<LoadingState text={lang==='en'?'Loading...':'جاري تحميل القسم...'}/>}>
       {!activePane&&<section className="space-y-3 rounded-2xl border border-line bg-white p-5 dark:border-night-line dark:bg-night-2" aria-live="polite">
         <h1 className="text-xl font-extrabold">{section.state==='hidden'?(lang==='en'?'Section unavailable':'القسم غير متاح'):(section.title||(lang==='en'?'Under maintenance':'القسم تحت الصيانة'))}</h1>
         {section.state==='maintenance'&&<p>{section.message||(lang==='en'?'Please try again later.':'جرّب تاني بعد شوية.')}</p>}
@@ -2282,7 +2281,7 @@ export default function SuperApp({theme,setTheme}){
           leaving a blank page under it (onClosed on the assistant host above). */}
       <ProUpsellHost policy={policy} lang={lang} goToAccount={()=>{setTab('profile');ls.set('rfq_last_tab','profile')}}/>{tab==='profile'&&<div className="space-y-4"><Profile openSourcesReq={sourcesReq} accountTools={<><ProBanner lang={lang}/><SubscriptionCard lang={lang} policy={policy}/><RewardsCenter lang={lang}/></>} studioAssets={studio?.assets} rewardGrants={rewardGrants} theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenPermissions={()=>setPermsIntro(true)} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang}/></div>}
       </>}
-    </LazySection></div></ErrorBoundary>
+    </Suspense></div></ErrorBoundary>
     </main>
     </div>
 
