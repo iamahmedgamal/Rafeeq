@@ -92,7 +92,11 @@ test('the traffic-fine certificate row says no fee is published and names the pa
   assert.equal(f.state,'not_published','the certificate fee is not recorded as unpublished')
   assert(/^https:\/\/digital\.gov\.eg\//.test(f.source||''),'the row does not open the official page it was checked against')
   assert(/شهادة/.test(f.verdictText||'')&&/تظلم/.test(f.verdictText||''),'the sentence does not cover both the certificate and the grievance')
-  assert(/7\/12\/2026/.test(r.fieldProvenance['current-tariff']||''),'the read date is not recorded in the tariff provenance')
+  // Re-pinned 9 Dec 2026: the tariff provenance now carries the day the payment and appeal pages were read again in
+  // the browser, «قراءة 9/12/2026 لصفحتي السداد ... وصفحتي التظلم»، with each page's full URL. The old line pinned the
+  // 7 Dec reading, which that pass replaced.
+  assert(/9\/12\/2026/.test(r.fieldProvenance['current-tariff']||''),'the read date is not recorded in the tariff provenance')
+  assert(/https:\/\/digital\.gov\.eg\/categories\/terms\//.test(r.fieldProvenance['current-tariff']||''),'the tariff provenance does not name its pages by URL')
   assert(r.fieldProvenance['payment-title-description'],'the conflict between the payment page title and its description is not recorded')
 })
 test('the notary family states no published fee, names the page it read, and carries no invented figure',()=>{
