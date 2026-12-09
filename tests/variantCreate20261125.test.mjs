@@ -24,7 +24,7 @@ test('edited document text does not inherit old checklist ticks and removal rest
  assert.equal(mergeVariantOverrides(VARIANTS,[]),VARIANTS)
  assert.deepEqual(normalizeAppContent({schemaVersion:1,items:[{...row(),kind:'unknownFuture'}]}),doc([]))
 })
-test('removed custom trip cannot silently become parent fees or a complete document checklist',async()=>{const fs=await import('node:fs');const app=fs.readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8');const papers=fs.readFileSync(new URL('../src/utils/tripPapers.js',import.meta.url),'utf8');assert.ok(papers.includes("startsWith('custom-')"),'الحالة المشالة بتتعلّم من مكان واحد');assert.match(papers,/removedVariant:\s*true/);assert.ok(app.includes('لا يعني ذلك اكتمال الأوراق'));assert.ok(app.includes('missingTripDocs(rows,docHave)'),'الشاشة بتقرا من نفس القاعدة')})
+test('removed custom trip cannot silently become parent fees or a complete document checklist',async()=>{const fs=await import('node:fs');const app=fs.readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8');assert.ok(app.includes("r.t.v?.startsWith('custom-')"));assert.ok(app.includes('removedVariant:true'));assert.ok(app.includes('لا يعني ذلك اكتمال الأوراق'))})
 
 test('first custom variant may be added to builtin service without preexisting cases',()=>{const item={...row(),serviceId:'tax-card'};assert.ok(validateEditableAppContent(doc([item])));assert.equal(VARIANTS['tax-card'],undefined);const out=mergeVariantOverrides(VARIANTS,[item]);assert.equal(out['tax-card'][0].id,item.variantId);assert.equal(out['tax-card'][0].fees[0].state,'unconfirmed');assert.equal(VARIANTS['tax-card'],undefined)})
 

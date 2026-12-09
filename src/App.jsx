@@ -76,7 +76,6 @@ import RefStatus from './components/RefStatus'
 import {auth,db,enablePush,ensureAuth,log,onForegroundPush,registerNativePushToken,syncUser} from './firebase'
 import {BUILTIN,EMERGENCY} from './data/services'
 import {tripsWithService,orphanTrips} from './utils/tripBasket'
-import {docKey,missingTripDocs,tripDocs,tripRows} from './utils/tripPapers'
 import {serviceSortKey} from './data/serviceOrder'
 import {VARIANTS as BUILTIN_VARIANTS,VARIANTS_NOTE} from './data/variants'
 import {visibleNote,stepsFor,stepsNotice,docsNotice,docsReadNote} from './utils/servicePapers'
@@ -231,8 +230,8 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const back=()=>{if(stack.length){setOpenId(stack[stack.length-1]);setStack(s=>s.slice(0,-1))}else setOpenId(null)}
   const varsOf=s=>VARIANTS[s.id]||[]
   const curVarOf=s=>varsOf(s).find(v=>v.id===varPick[s.id])
-  const docsRaw=(s,v)=>(v&&v.docs)||s.docs||[],docsOf=tripDocs,stepsOf=(s,v)=>{const rs=s.steps||[],vs=(v&&v.steps)||[];return vs.length>rs.length?vs:rs},feesOf=(s,v)=>feeRowsForReader((v&&v.fees)||s.fees||[])
-  const dk=docKey
+  const docsRaw=(s,v)=>(v&&v.docs)||s.docs||[],docsOf=(s,v)=>docsRaw(s,v).map(docText),stepsOf=(s,v)=>{const rs=s.steps||[],vs=(v&&v.steps)||[];return vs.length>rs.length?vs:rs},feesOf=(s,v)=>feeRowsForReader((v&&v.fees)||s.fees||[])
+  const dk=(s,v,i)=>`${s.id}.${v?v.id:'x'}.${v?.customVariant&&Array.isArray(v.documentKeys)?v.documentKeys[i]:!v&&Array.isArray(s.documentKeys)?s.documentKeys[i]??i:i}`
   const tripKey=(s,v)=>`${s.id}.${v?v.id:'x'}`
   const inTrip=(s,v)=>trips.some(t=>t.k===tripKey(s,v))
   const toggleTrip=(s,v)=>{haptic(10);const added=!inTrip(s,v);const row={k:tripKey(s,v),svc:s.id,name:s.name,v:v?v.id:null,fee:feePick[s.id]||0,feePicked:feePick[s.id]!=null};setTrips(t=>added?[...t,row]:t.filter(x=>x.k!==tripKey(s,v)))
@@ -248,9 +247,9 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     </div>}
 
   if(view==='trips'){
-    // نفس الحساب اللي بقى في utils/tripPapers، اللي بيستخدمه كمان كارت «ورق ناقص» — مكان واحد للقاعدة.
-    const rows=tripRows(liveTrips,byId,varsOf).map(({trip,service,variant})=>({t:trip,s:service,v:variant}))
-    const {missing}=missingTripDocs(rows,docHave)
+    const rows=liveTrips.map(t=>({t,s:byId(t.svc)})).map(r=>({...r,v:varsOf(r.s).find(x=>x.id===r.t.v)||(r.t.v?.startsWith('custom-')?{id:r.t.v,removedVariant:true,name:'حالة إضافية لم تعد متاحة، راجع الخدمة',docs:[],steps:[],fees:[{label:'رسوم الحالة المحذوفة غير معروفة',price:'غير مؤكد',state:'unconfirmed'}]}:undefined)}))
+    const missing={}
+    rows.forEach(({s,v})=>docsOf(s,v).forEach((d,i)=>{const t=docText(d);if(!docHave[dk(s,v,i)]){(missing[t]=missing[t]||[]).push(s)}}))
     const {total,unknown}=tripFeeTotals(rows.map(({t,s,v})=>feesOf(s,v)[t.fee]||feesOf(s,v)[0]),feeNum)
     return <div className="space-y-3">
       <div className={cardCls+' flex items-center justify-between gap-2'}><button onClick={()=>setView('list')} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">رجوع</button><h2 className="flex-1 text-sm font-bold">مشاويري</h2>{!!rows.length&&<button type="button" onClick={async()=>{if(!clearAsk){setClearAsk(true);return}setClearAsk(false);const r=await clearBasketNow();if(r?.ok){setTrips([]);flashTrip('اتفضّت المشاويري')}else flashTrip('مقدرناش نفضّي المشاويري، جرّب تاني')}} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">{clearAsk?'متأكد؟ اضغط تاني':'فضّي المشاويري'}</button>}</div>
