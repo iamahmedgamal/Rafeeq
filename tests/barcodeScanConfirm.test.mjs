@@ -151,3 +151,25 @@ test('a card with no ruling offers the report before anything was sent', () => {
   const src = read('src/components/ProductsDirectory.jsx')
   assert.match(src, /reportState===''&&<button[^>]*onClick=\{reportUnknown\}/, 'the card has no one-tap report')
 })
+
+test('the brand card says when its source was read', () => {
+  const src = read('src/components/ProductsDirectory.jsx')
+  assert.match(src, /brandReviewedAt/, 'the card never shows when the brand row was last reviewed')
+  assert.match(src, /isoToDmy\(brandHit\?\.checkedAt/, 'the review date is not read from the brand row')
+  assert.match(src, /Last reviewed|آخر مراجعة/, 'no label for the review date')
+})
+
+test('the product sheet says when its source was read, the same way the brand card does', () => {
+  const src = read('src/components/ProductSheet.jsx')
+  assert.match(src, /isoToDmy\(row\.verifiedAt\)/, 'the sheet does not print the day the record was verified')
+  assert.match(src, /Last reviewed |آخر مراجعة /, 'no label for the review date on the sheet')
+})
+
+test('the scanned product card says when its source was read', () => {
+  const src = read('src/components/ProductsDirectory.jsx')
+  const at = src.lastIndexOf('{scanView&&<div className="flex flex-wrap items-center')
+  assert.ok(at > 0, 'the scanned card block is not where this test expects it')
+  const block = src.slice(at, at + 1400)
+  assert.match(block, /آخر مراجعة /, 'the scanned card prints a source with no review date')
+  assert.match(block, /dmy\(row\.verifiedAt\)/, 'the review date is not read from the record')
+})

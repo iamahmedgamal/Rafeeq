@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { missReportState, reportBarcodeMiss, validMissCode, readSentMisses, sha256Hex, BARCODE_MISS_MAX_REMEMBERED } from '../src/utils/barcodeMiss.js'
+import { missReportState, silentAutoReportState, reportBarcodeMiss, validMissCode, readSentMisses, sha256Hex, BARCODE_MISS_MAX_REMEMBERED } from '../src/utils/barcodeMiss.js'
 
 const store = () => { const m = new Map(); return { getItem: k => m.has(k) ? m.get(k) : null, setItem: (k, v) => m.set(k, String(v)) } }
 
@@ -98,4 +98,11 @@ test('a report result maps to exactly one card state', () => {
   assert.equal(missReportState('signin'), 'signin')
   assert.equal(missReportState('failed'), 'failed')
   assert.equal(missReportState(''), 'failed')
+})
+
+test('a report nobody asked for never shows its failure or a sign-in prompt', () => {
+  assert.equal(silentAutoReportState('sent'), 'sent')
+  assert.equal(silentAutoReportState('skipped'), 'already')
+  assert.equal(silentAutoReportState('failed'), '')
+  assert.equal(silentAutoReportState('signin'), '')
 })

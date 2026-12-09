@@ -4,7 +4,7 @@ import { alternativesFor, currentProductClassification, isValidProductImage, PRO
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { reportBarcodeMiss } from '../utils/barcodeMiss'
 import { CPA_COMPLAINT_URL, rightsChecklist, changeReportCode, takeChangeReportSlot } from '../utils/productRights'
-import { dmy } from '../utils/dateFormat.js'
+import { dmy, isoToDmy } from '../utils/dateFormat.js'
 
 // Bottom sheet shown when a product is tapped or a barcode is scanned.
 // Same record the directory card uses; everything the record holds is on one screen.
@@ -75,6 +75,10 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
       </div>}
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600 dark:text-slate-300">
         {hasSource && <a className={link} href={row.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr('المصدر', 'Source')}</a>}
+        {/* A source with no date says nothing about how current the record is. The record carries the day
+            it was verified, so the sheet prints it next to the source as its own field, never inside a
+            sentence, in the Egyptian day/month/year order. */}
+        {hasSource && row.verifiedAt && <span className="text-slate-500 dark:text-slate-400">{tr('آخر مراجعة ', 'Last reviewed ')}<bdi dir="ltr">{isoToDmy(row.verifiedAt)}</bdi></span>}
       </div>
       {hasSource && row.verifiedAt && onShare && <button type="button" disabled={Boolean(sharing)} onClick={() => onShare(row, classification)} className="rf-tap mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">
         <Share2 size={15}/>{sharing === row.id ? tr('جاري تجهيز البطاقة…', 'Generating card…') : tr('شارك بطاقة المنتج', 'Share product card')}

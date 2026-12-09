@@ -22,6 +22,14 @@ export async function sha256Hex(text) {
 // code, and the card says 'already' for that. One mapping, so the call sites cannot drift apart.
 export const missReportState = result => result === 'sent' ? 'sent' : result === 'skipped' ? 'already' : result === 'signin' ? 'signin' : 'failed'
 
+// The state for a report the person did not ask for. They pressed nothing, so a failure - or a sign-in
+// prompt - would be noise about something they never started: the screen stays quiet and keeps the
+// one-tap button. Only a send that landed says so, and a failure speaks only after a press the person made.
+export const silentAutoReportState = result => {
+  const next = missReportState(result)
+  return next === 'failed' || next === 'signin' ? '' : next
+}
+
 // Returns 'sent' | 'skipped' | 'signin' | 'failed'. Never throws.
 // 'skipped' means this device already sent this code. 'signin' means the queue only takes a real
 // account, so the screen must ask for sign-in instead of claiming the code went anywhere.
