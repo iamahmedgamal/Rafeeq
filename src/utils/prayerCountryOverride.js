@@ -47,12 +47,15 @@ export function applyCountryOverride(timings, override, { dateKey, latitude, lon
     const value = clockMinutes(minutes, timeSuffix(timings[key]), round)
     if (value) next[key] = value
   }
-  // A time computed from an angle has nothing around it to absorb the fraction of a minute, so it is
-  // rounded up: Fajr and Isha are the two minutes that open a window, and a screen printing 04:53 for
-  // an event at 04:53:56 has printed a minute that has not started. A time carrying the table's own
-  // precaution margin is floored instead, which is both safe (the margin is what keeps it off the
-  // event) and what the published tables print: Sanaa's Dhuhr is 11:47.97 + 10 = 11:57.97 and the
-  // authority prints 11:57.
+  // The rule for every time this file writes, and for every row added after it: a time that opens a
+  // window and carries no precaution margin of its own is written 'up'. Fajr and Isha are the two
+  // today; Asr, and Dhuhr the day a row gives its angle instead of a margin, are the same case and
+  // take 'up' too. Flooring such a time prints a minute that has not started - 04:53 for an event at
+  // 04:53:56 - and a person can pray in that minute.
+  //
+  // A time the table itself carries a margin on is floored instead. The margin is what keeps it off
+  // the event, so flooring it is never early, and it keeps the printed minute on the table's own
+  // minute: Sanaa's Dhuhr is 11:47.97 + 10 = 11:57.97 and the authority prints 11:57.
   if (Number.isFinite(override.fajrAngle)) {
     write('Fajr', sun.timeAtAngle(-override.fajrAngle, false), 'up')
   }
