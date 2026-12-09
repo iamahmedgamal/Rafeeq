@@ -12,6 +12,7 @@ import { usernameClaimWrites } from '../server/_usernameClaims.js'
 import { adminUsername, isReservedUsername, isStoredUsername, profileUsername, RESERVED_USERNAMES, usernameMentions } from '../src/utils/usernames.js'
 import { editSupportReply } from '../server/_supportReplies.js'
 import { purgeAuthorCounterPatch, purgePlan } from '../server/_communityPurge.js'
+import { referralBackfill } from '../server/_referralBackfill.js'
 import { storedNotification } from '../server/_notificationTemplatesStore.js'
 import { isStudioAssetId, profileAssets, visibleProfileAsset } from '../src/utils/profileAssets.js'
 import { liveSection } from '../src/utils/liveControl.js'
@@ -1045,7 +1046,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
 
     // Staff / Admin actions. The community admin tab is shown to staff with the "tickets"
     // permission, so moderation uses it; granting Pro needs "settings".
-    const staffPerm = action === 'admin_grant_pro' || action === 'admin_correct_counters' ? 'settings' : action === 'admin_edit_support_reply' ? 'tickets' : ['tickets', 'settings']
+    const staffPerm = action === 'admin_grant_pro' || action === 'admin_correct_counters' || action === 'admin_referral_backfill' ? 'settings' : action === 'admin_edit_support_reply' ? 'tickets' : ['tickets', 'settings']
     const staff = await requireStaff(req, staffPerm)
     if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
     const docName = p => `projects/${sa.project_id}/databases/(default)/documents/${p}`
@@ -1267,6 +1268,23 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
       if (!r.ok) return res.status(409).json({ error: 'الملف اتغيّر أو الحفظ ما اكتملش. مفيش تغيير جزئي.', code: 'commit_refused' })
       return res.status(200).json({ ok: true, ...patch.fields })
+    }
+
+    // A referral row with no ledger row behind it is the claim rule that never finished. The preview answers with
+    // the same amount and balance the commit would write, and the commit only takes the number the preview showed.
+    if (action === 'admin_referral_backfill') {
+      const result = await referralBackfill({
+        base,
+        headers: fsHeaders,
+        projectId: sa.project_id,
+        actor: staff,
+        uid: req.body?.uid,
+        mode: req.body?.mode === 'commit' ? 'commit' : 'preview',
+        expectedPoints: req.body?.expectedPoints,
+        rate: ptsRules.referralInviter,
+        nowIso
+      })
+      return res.status(result.status).json(result.body)
     }
 
     if (action === 'admin_grant_pro') {
