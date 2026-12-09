@@ -772,7 +772,12 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
 
 
 
-  const activeFree=selectionWithinLimit(docs,freeDocs,policy.freeDocuments)
+  // The active selection lives on this device only, so a phone that just installed the app has none: an
+  // empty selection with documents present would leave every one of them locked, right after a reinstall,
+  // and the screen would read as if they were gone. With no stored choice the newest documents up to the
+  // free limit are active; a stored choice always wins.
+  const chosenFree=selectionWithinLimit(docs,freeDocs,policy.freeDocuments)
+  const activeFree=chosenFree.length||!docs.length?chosenFree:docs.slice(0,policy.freeDocuments).map(d=>d.id)
   const chooseActiveBody=id=>{
     const next=[...freeDocs.filter(chosen=>chosen!==id),id].slice(-policy.freeDocuments)
     try{localStorage.setItem(VK.active,JSON.stringify(next))}catch{}
@@ -884,7 +889,12 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
           <div><p className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint">{d.title}</p><p className="text-xs text-slate-500">{d.cat} · {list.length} صورة{d.expiry?` · ينتهي ${arDate(d.expiry)}`:''}</p></div>
           <button onClick={async()=>{if(await askConfirm({message:'حذف المستند من الجهاز؟',confirmText:'حذف',danger:true}))deleteDoc(d.id)}} className="text-slate-400 hover:text-red-600"><Trash2 size={16}/></button>
         </div>
-        {locked&&<button type="button" onClick={()=>chooseActive(d.id)} className="rounded-lg border border-line px-3 py-2 text-xs">{en?'Keep active on Free':'اختار كمستند نشط'}</button>}
+        {locked&&<div className="space-y-1">
+          <button type="button" onClick={()=>chooseActive(d.id)} className="rounded-lg border border-line px-3 py-2 text-xs">{en?'Keep active on Free':'اختار كمستند نشط'}</button>
+          {/* The document is the person's own: export stays open on every document, and the lock is only
+              about working inside the app. Saying it here keeps it from being a surprise. */}
+          <p className="text-xs text-slate-500 dark:text-slate-400">{en?'Export works on every document. Viewing and editing inside the app needs Rafeeq Pro.':'التصدير متاح لكل المستندات، بس العرض والتعديل جوه التطبيق محتاج رفيق برو.'}</p>
+        </div>}
         {!locked&&<div className="flex gap-2 overflow-x-auto">{list.map((src,i)=><img key={i} src={src} alt={d.title} onClick={()=>setView(d)} className="h-24 w-32 shrink-0 cursor-pointer rounded-xl object-cover border border-slate-200 dark:border-night-line transition-opacity active:opacity-[.88]"/>)}</div>}
         <div className="flex flex-wrap gap-2 text-xs">
           <button type="button" disabled={locked||loading||saving} onClick={()=>{setEditDoc(d);setCat(d.cat);setTitle(d.title);setExpiry(d.expiry||'');setImgs(list);setAdding(true)}} className="rounded-xl border border-line px-3 py-1.5 font-bold">{en?'Edit':'تعديل'}</button>
