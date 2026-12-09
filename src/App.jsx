@@ -106,7 +106,7 @@ import SubscriptionCard from './components/SubscriptionCard'
 import {ProBanner,ProLockIcon,ProUpsellHost,openProUpsell,requestOpenSubscription,PRO_UPSELL_ENABLED} from './components/ProUpsell'
 import {useSubscription} from './utils/pro'
 import {filterMessagesForUser,getOrInitFirstSeenMs,toMillis} from './utils/inboxFilter'
-import {POPUP_PAGE,nextScheduledAt,popupQuery,readAnnouncements,refreshAnnouncements} from './utils/inboxAnnouncements'
+import {nextScheduledAt,popupQuery,readAnnouncements,refreshAnnouncements} from './utils/inboxAnnouncements'
 import {mergeTicketPages,olderPageExhausted} from './utils/ticketPages'
 import {appSettingsState,publishAppSettings,publishAppSettingsFailure,subscribeAppSettings} from './utils/appSettingsSignal'
 import {APP_BUILD,APP_VERSION,IS_PLAY_BUILD,applyOtaOrStoreUpdate,checkForAppUpdate,downloadAndInstallApk,installedAppVersion,openUpdateInBrowser} from './utils/updater'
@@ -1185,7 +1185,7 @@ function useMyTickets(){
     // ten that stay — not the ten Firestore happens to return first, which is what a bare limit would give.
     const ticketsQuery=plainRef.current
       ? query(collection(db,'tickets'),where('uid','==',uid))
-      : query(collection(db,'tickets'),where('uid','==',uid),orderBy('ts','desc'),limit(POPUP_PAGE))
+      : query(collection(db,'tickets'),where('uid','==',uid),orderBy('ts','desc'),limit(MESSAGES_PAGE))
     return onSnapshot(ticketsQuery,{includeMetadataChanges:true},snapshot=>{
       const rows=snapshot.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>secs(b.updatedAt||b.ts)-secs(a.updatedAt||a.ts))
       liveRows.current=rows
@@ -1205,7 +1205,7 @@ function useMyTickets(){
     // `capped` is whether the newest page is the whole list. Without the index the list is the old unordered one:
     // it is neither capped nor pageable, so neither the line nor the button may claim otherwise.
     capped:!plainRef.current,
-    hasOlder:!plainRef.current&&Boolean(u?.uid)&&visible.state!=='loading'&&visible.items.length>=POPUP_PAGE&&!older.done,
+    hasOlder:!plainRef.current&&Boolean(u?.uid)&&visible.state!=='loading'&&visible.items.length>=MESSAGES_PAGE&&!older.done,
     olderBusy:older.busy,olderError:older.error,
     // One page per press, from the oldest ticket on screen. A page that comes back short ends the history.
     loadOlder:async()=>{
@@ -1217,9 +1217,9 @@ function useMyTickets(){
       setOlderTick(value=>value+1)
       try{
         const before=Timestamp.fromDate(new Date(Math.min(...known)*1000))
-        const snap=await getDocs(query(collection(db,'tickets'),where('uid','==',u.uid),where('ts','<',before),orderBy('ts','desc'),limit(POPUP_PAGE)))
+        const snap=await getDocs(query(collection(db,'tickets'),where('uid','==',u.uid),where('ts','<',before),orderBy('ts','desc'),limit(MESSAGES_PAGE)))
         for(const row of snap.docs)state.rows.push({...row.data(),id:row.id})
-        if(olderPageExhausted(snap.size,POPUP_PAGE))state.done=true
+        if(olderPageExhausted(snap.size,MESSAGES_PAGE))state.done=true
       }catch{state.error='مقدرناش نحمّل التذاكر الأقدم. جرّب تاني.'}
       finally{state.busy=false;setOlderTick(value=>value+1)}
     }}
@@ -1326,7 +1326,7 @@ function Support({tickets,listState='loading',retryTickets,capped=true,hasOlder=
   useEffect(()=>{
     setThreadSource({ticketId:sel,state:'loading',items:[]})
     if(!sel)return
-    return onSnapshot(query(collection(db,'tickets',sel,'thread'),orderBy('ts','asc')),{includeMetadataChanges:true},snapshot=>setThreadSource({ticketId:sel,state:snapshot.metadata.fromCache?'cached':'ready',items:snapshot.docs.map(d=>({...d.data(),id:d.id}))}),()=>setThreadSource(previous=>({ticketId:sel,state:'error',items:previous.ticketId===sel?previous.items:[]})))
+    return onSnapshot(query(collection(db,'tickets',sel,'thread'),orderBy('ts','desc'),limit(MESSAGES_PAGE)),{includeMetadataChanges:true},snapshot=>setThreadSource({ticketId:sel,state:snapshot.metadata.fromCache?'cached':'ready',items:snapshot.docs.map(d=>({...d.data(),id:d.id})).reverse()}),()=>setThreadSource(previous=>({ticketId:sel,state:'error',items:previous.ticketId===sel?previous.items:[]})))
   },[sel,threadRevision])
   // One attempt per owner/ticket/reply version. A failed optimistic write must not retry itself.
   useEffect(()=>{
@@ -1363,6 +1363,7 @@ function Support({tickets,listState='loading',retryTickets,capped=true,hasOlder=
       {threadState==='loading'&&<p role="status" className="text-xs text-slate-500">جاري تحميل الردود…</p>}
       {threadState==='cached'&&<p role="status" className="text-xs text-slate-500">الردود من النسخة المحفوظة، ولسه ما اتأكدتش من السيرفر.</p>}
       {threadState==='error'&&<p role="status" className="text-xs text-red-600">الردود ما اتحمّلتش بالكامل.<button onClick={()=>setThreadRevision(value=>value+1)} className="ms-2 font-bold underline">حاول تاني</button></p>}
+      {thread.length>=MESSAGES_PAGE&&<p role="status" className="text-xs leading-5 text-slate-500 dark:text-slate-400">بينعرض آخر {MESSAGES_PAGE} رد بس، والردود الأقدم من كده مش ظاهرة هنا.</p>}
       {[{by:'user',text:cur.text,ts:cur.ts},...(cur.reply?[{by:'staff',text:cur.reply}]:[]),...thread].map((x,i)=><div key={x.id||i} className={'flex max-w-[85%] flex-col gap-0.5 '+(x.by==='staff'?'self-start':'self-end')}>
         <div className={'rounded-2xl px-3 py-2 text-sm leading-6 '+(x.by==='staff'?'bg-slate-100 dark:bg-slate-700':'bg-brand text-white')}>{x.text}</div>
         <span className="px-1 text-xs text-slate-500">{x.by==='staff'?'فريق رفيق':'أنت'} {tAgo(x.ts)}</span></div>)}
@@ -1391,7 +1392,7 @@ function Support({tickets,listState='loading',retryTickets,capped=true,hasOlder=
       <div className="min-w-0"><p className="text-sm font-bold">{x.serviceId!=='suggestion'&&x.serviceName?'بلاغ: '+x.serviceName:(x.kind?ticketKindLabel(x.kind):'رسالة')}</p><p className="truncate text-xs text-slate-500">{x.lastBy==='staff'&&x.lastReply?x.lastReply:x.text}</p></div>
       <div className="shrink-0 text-left text-xs text-slate-500">{tAgo(x.updatedAt||x.ts)}{x.unreadUser&&<span className="mr-1 inline-block h-2 w-2 rounded-full bg-red-500"/>}<br/>{x.status==='answered'?'تم الرد':x.status==='closed'?'مقفولة':'قيد المراجعة'}</div>
     </button>)}
-    {capped&&tickets.length>=POPUP_PAGE&&<p role="status" className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">بينعرض آخر {POPUP_PAGE} تذاكر بس، والأقدم من كده مش ظاهر هنا.</p>}
+    {capped&&hasOlder&&<p role="status" className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">بينعرض آخر {MESSAGES_PAGE} تذاكر بس، والأقدم من كده مش ظاهر هنا.</p>}
     {hasOlder&&<button type="button" disabled={olderBusy} onClick={loadOlder} className={cardCls+' w-full text-center text-xs font-bold text-nile disabled:opacity-60 dark:text-white'}>{olderBusy?'بيتحمّل…':'اعرض التذاكر الأقدم'}</button>}
     {olderError&&<p role="alert" className="px-1 text-xs font-semibold text-red-600">{olderError}</p>}
     {listState==='loading'&&<p role="status" className={cardCls+' text-sm'}>جاري تحميل سجل المحادثات…</p>}

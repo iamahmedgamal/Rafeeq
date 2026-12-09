@@ -1,9 +1,13 @@
 // The ticket list on the phone, and the ticket a payment review writes.
 //
 // A listener on `where('uid','==',uid)` with no order and no limit streams every ticket the person
-// ever wrote, for as long as the app is open. The list is capped now, at the same page the popup
-// listener uses, and ordered by `ts` so the cap keeps the newest tickets instead of whichever ten
+// ever wrote, for as long as the app is open. The list is capped now, at the page the message lists
+// read by, and ordered by `ts` so the cap keeps the newest tickets instead of whichever page
 // Firestore happens to return first.
+//
+// The cap started at the popup's own page, ten, and ten is too small for a support history: a staff
+// reply on a ticket older than the ten newest is then invisible — not in the list, not in the unread
+// badge, not in a notice — so the cap is the page the message lists use instead.
 //
 // Two things have to hold for that to be true, and this file holds both:
 //   1. the query says so, and takes its page size from the shared constant rather than a literal;
@@ -29,20 +33,21 @@ function ticketQuery () {
   return app.slice(start, end)
 }
 
-test('the tickets list is ordered newest first and capped at the popup page', () => {
+test('the tickets list is ordered newest first and capped at the page the lists use', () => {
   const q = ticketQuery()
   assert.match(q, /where\('uid','==',uid\)/, 'the list is still the signed-in person\'s tickets')
   assert.match(q, /orderBy\('ts','desc'\)/, 'ordered by when the ticket was written, newest first')
-  assert.match(q, /limit\(POPUP_PAGE\)/, 'capped at the shared page size')
-  assert.doesNotMatch(q, /limit\(\s*\d+\s*\)/, 'the cap is the shared constant, not a number of its own')
+  assert.match(q, /limit\(MESSAGES_PAGE\)/, 'capped at the page size the message lists use')
+  assert.doesNotMatch(q, /limit\(\s*\d+\s*\)/, 'the cap is a shared constant, not a number of its own')
 })
 
-test('that page size is the same one the popup listener uses', () => {
-  const source = read('../src/utils/inboxAnnouncements.js')
-  assert.match(source, /export const POPUP_PAGE = \d+/, 'POPUP_PAGE is exported with a value')
-  assert.match(source, /limit\(POPUP_PAGE\)/, 'the popup query is the query the constant was written for')
-  assert.match(read('../src/App.jsx'), /import \{[^}]*POPUP_PAGE[^}]*\} from '\.\/utils\/inboxAnnouncements'/,
-    'App.jsx takes the cap from that module instead of copying the number')
+test('the cap is the message page, not the popup page', () => {
+  const app = read('../src/App.jsx')
+  assert.match(app, /export const MESSAGES_PAGE = \d+/, 'MESSAGES_PAGE is the page size the lists read by')
+  assert.match(ticketQuery(), /limit\(MESSAGES_PAGE\)/, 'the ticket list takes that constant')
+  assert.doesNotMatch(ticketQuery(), /POPUP_PAGE/,
+    'not the popup page: ten newest tickets would hide a staff reply on an older one from the list and the badge')
+  assert.doesNotMatch(app, /POPUP_PAGE/, 'and the screen no longer imports it for the tickets list')
 })
 
 test('firestore.indexes.json carries the index the ordered query needs', () => {
@@ -88,7 +93,7 @@ test('an index that is not published yet falls back to the query the app shipped
   const branch = app.slice(plainAt, app.indexOf('return onSnapshot(ticketsQuery', plainAt))
   assert.match(branch, /query\(collection\(db,'tickets'\),where\('uid','==',uid\)\)/,
     'the fallback branch is the old query: same owner, no order, no cap')
-  assert.match(branch, /orderBy\('ts','desc'\),limit\(POPUP_PAGE\)/, 'the ordered branch keeps the cap')
+  assert.match(branch, /orderBy\('ts','desc'\),limit\(MESSAGES_PAGE\)/, 'the ordered branch keeps the cap')
   assert.match(app, /capped:!plainRef\.current/, 'and the screen is told which of the two it is showing')
   assert.match(app, /\},\[u\?\.uid,revision\]\)/, 'the fallback is a retry: the effect has no third reason to re-run')
 })

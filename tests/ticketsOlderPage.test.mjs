@@ -1,6 +1,6 @@
 // Getting back to the tickets the window left out.
 //
-// The live listener holds the newest POPUP_PAGE tickets. The line under the list says so, and a
+// The live listener holds the newest page of tickets. The line under the list says so, and a
 // person with more than that has no way to reach the rest unless the screen offers one: this is the
 // page read behind that offer. It reads one page at a time from the oldest ticket on screen, keeps
 // what it read beside the live page instead of replacing it, and stops offering more when a page
@@ -46,7 +46,7 @@ test('the screen offers the button, and the read behind it is one capped page of
   assert.match(body, /where\('uid','==',u\.uid\)/, 'the same owner as the live query')
   assert.match(body, /where\('ts','<',before\)/, 'it continues from the oldest ticket on screen, not from the top')
   assert.match(body, /orderBy\('ts','desc'\)/, 'in the order the list is kept in')
-  assert.match(body, /limit\(POPUP_PAGE\)/, 'one page, the same size as the live one')
+  assert.match(body, /limit\(MESSAGES_PAGE\)/, 'one page, the same size as the live one')
   assert.doesNotMatch(body, /limit\(\s*\d+\s*\)/, 'no page size of its own')
 
   const screen = app.slice(app.indexOf('function Support('), app.indexOf('listState===\'signed-out\''))
