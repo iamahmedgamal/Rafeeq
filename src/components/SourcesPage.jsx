@@ -6,6 +6,7 @@ import { arDate } from '../utils/dateFormat.js'
 import { hostOf, catalogueName } from '../utils/officialLinks.js'
 import { feeSourceHref, feeStateOf } from '../utils/feeState.js'
 import PRICES from '../data/transportPrices.index.json'
+import { abroadSourceRows } from '../utils/abroadSourceList.js'
 import { loadProductSourceRows } from '../utils/productSourceList.js'
 import { transitSourceRows } from '../utils/transitSourceList.js'
 import { NEW_VISA_RECORDS } from '../data/visaGuidesNov30.js'
@@ -145,6 +146,8 @@ export default function SourcesPage({ lang = 'ar' }) {
   const matchRow = r => !term || [r.name, r.url ? hostOf(r.url) : ''].join(' ').toLowerCase().includes(term)
   const prodProducts = prod ? prod.products.filter(matchRow) : []
   const prodBrands = prod ? prod.brands.filter(matchRow) : []
+  const abroadRows = useMemo(() => abroadSourceRows(), [])
+  const abroadShown = term ? abroadRows.filter(r => [r.covers, r.text, r.url ? hostOf(r.url) : '', r.check ? r.check.supported : ''].join(' ').toLowerCase().includes(term)) : abroadRows
   const transitRows = useMemo(() => transitSourceRows(PRICES), [])
   const transitShown = term ? transitRows.filter(r => [r.covers, r.text, r.url ? hostOf(r.url) : ''].join(' ').toLowerCase().includes(term)) : transitRows
   const visaCount = visaShown.reduce((n, group) => n + group.sources.length, 0)
@@ -203,6 +206,27 @@ export default function SourcesPage({ lang = 'ar' }) {
               {!r.own && r.url ? (en ? ' · directory' : ' · دليل') : ''}
               {' · '}{r.read ? arDate(r.read) : (en ? 'no date' : 'مفيش تاريخ')}
             </span>
+          </li>)}
+        </ul>
+      </details>
+    </section>
+    <section data-testid="sources-abroad">
+      <details className="rounded-xl border border-line dark:border-night-line">
+        <summary className="min-h-12 cursor-pointer p-3 font-bold text-nile dark:text-white">
+          {en ? 'Egyptians abroad' : 'المصريين بالخارج'}{' '}
+          <span className="text-xs font-normal text-slate-500 dark:text-slate-400">({abroadShown.length} {en ? 'sources' : 'مصدر'})</span>
+        </summary>
+        <ul className="space-y-2 p-3">
+          {abroadShown.map(r => <li key={r.id} data-testid="sources-abroad-row">
+            <span className="block font-bold text-nile dark:text-white">{r.covers}</span>
+            <span className="block text-xs text-slate-500 dark:text-slate-400">
+              {r.url ? <a href={r.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(r.url)}</bdi></a> : (r.text || (en ? 'no page' : 'مفيش صفحة'))}
+              {r.none ? '' : ' · ' + (r.read ? (en ? 'read ' : 'اتقرأت ') + arDate(r.read) : (en ? 'no read date' : 'مفيش تاريخ قراءة'))}
+            </span>
+            {r.check && <span className="block text-xs text-slate-500 dark:text-slate-400">
+              {r.check.supported ? (en ? 'covers: ' : 'بيغطي: ') + r.check.supported : ''}{r.check.supported && r.check.status ? ' · ' : ''}{r.check.status}
+              {r.check.url && r.check.url !== r.url ? <>{' · '}<a href={r.check.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(r.check.url)}</bdi></a></> : null}
+            </span>}
           </li>)}
         </ul>
       </details>
@@ -326,6 +350,6 @@ export default function SourcesPage({ lang = 'ar' }) {
         </details>
       </li>)}
     </ul>
-    {shown.length === 0 && visaShown.length === 0 && schoolShown.length === 0 && transitShown.length === 0 && <p data-testid="sources-empty">{en ? 'Nothing matches that search.' : 'مفيش حاجة بالبحث ده.'}</p>}
+    {shown.length === 0 && visaShown.length === 0 && schoolShown.length === 0 && transitShown.length === 0 && abroadShown.length === 0 && <p data-testid="sources-empty">{en ? 'Nothing matches that search.' : 'مفيش حاجة بالبحث ده.'}</p>}
   </div>
 }
