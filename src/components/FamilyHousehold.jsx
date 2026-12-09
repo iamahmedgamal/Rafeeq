@@ -1,5 +1,5 @@
 import { apiUrl } from '../utils/apiBase'
-import { dmyTime } from '../utils/dateFormat.js'
+import { arDateTime } from '../utils/dateFormat.js'
 import { useEffect, useRef, useState } from 'react'
 import { addDoc, arrayRemove, collection, doc, getDocs, limit, onSnapshot, orderBy, query, updateDoc, where } from 'firebase/firestore'
 import { Users, UserPlus, ShieldAlert, Pill, Trash2, Copy, Check, Crown } from 'lucide-react'
@@ -103,7 +103,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
       setSyncErr(!snap.exists()); setFamilyCurrent(snap.exists() && !snap.metadata?.fromCache && !snap.metadata?.hasPendingWrites)
       setFamily(snap.exists() ? { ...snap.data(), id: snap.id } : null)
     }, () => { if (alive) { setFamily(null); setFamilyCurrent(false); setSyncErr(true) } })
-    const u2 = onSnapshot(query(collection(db, 'families', familyId, 'medLogs'), orderBy('administeredAt', 'desc'), limit(100)), { includeMetadataChanges: true }, snap => {
+    const u2 = onSnapshot(query(collection(db, 'families', familyId, 'medLogs'), orderBy('administeredAt', 'desc'), limit(20)), { includeMetadataChanges: true }, snap => {
       if (!alive) return
       const rows = snap.docs.map(d => ({ ...d.data(), id: d.id }))
       const current = !snap.metadata?.fromCache && !snap.metadata?.hasPendingWrites
@@ -392,7 +392,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
               {medLogs.slice(0, 6).map(l => (
                 <div key={l.id} className="rounded-xl border border-slate-200/70 px-3 py-2 dark:border-night-line">
                   <p className="font-bold">{l.childName} — {l.medName} ({l.actualDose || l.prescribedDose})</p>
-                  <p className="text-xs text-slate-500">بواسطة: {l.administeredByRole} · {dmyTime(l.administeredAt)}</p>
+                  <p className="text-xs text-slate-500">بواسطة: {l.administeredByRole} · {arDateTime(l.administeredAt)}</p>
                 </div>
               ))}
             </div>

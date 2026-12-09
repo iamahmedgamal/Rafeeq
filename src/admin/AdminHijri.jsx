@@ -3,7 +3,7 @@ import { doc, getDocFromServer } from 'firebase/firestore'
 import { db } from '../firebase'
 import { adminApi } from './api'
 import { Button, Card, PageHeader, inputCls } from './ui'
-import { dmy, dmyTime, dmyToIso, maskDmy } from '../utils/dateFormat.js'
+import { dmy, arDateTime, dmyToIso, maskDmy } from '../utils/dateFormat.js'
 import { mergeMonthRows, monthRow, HIJRI_MONTHS_DOC } from '../utils/hijriMonths.js'
 import { REVISION_UNREAD, saveBlockedReason } from './hijriSaveGate.js'
 import CardState from './CardState'
@@ -117,7 +117,7 @@ export default function AdminHijri() {
               <>
                 {watch.enabled === false ? 'الفحص الليلي متوقف من هنا، فمفيش بيان بيتقرا.' : 'الفحص الليلي شغال كل عشرين دقيقة في نافذة الليل.'}
                 {' '}
-                {watch.lastRunAt ? `آخر فحص: ${dmyTime(new Date(watch.lastRunAt))}.` : 'لسه مفيش فحص مسجل.'}
+                {watch.lastRunAt ? `آخر فحص: ${arDateTime(new Date(watch.lastRunAt))}.` : 'لسه مفيش فحص مسجل.'}
               </>
             )}
           </p>

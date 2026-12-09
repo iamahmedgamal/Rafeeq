@@ -1,7 +1,7 @@
 import { prayerCityLabel, PRAYER_CITY_COORDS } from '../utils/prayerCities'
 import { homeTilesWithDayCard } from '../utils/homeTiles'
 import { egyptHijri, hijriHomeLabel, isEgyptPlace } from '../utils/hijriEgypt'
-import { dmyTime, hijriApiToWords, hijriWords, weekdayAr, remainingAr, arDate, todayIso } from '../utils/dateFormat'
+import { arDateTime, hijriApiToWords, hijriWords, weekdayAr, remainingAr, arDate, todayIso } from '../utils/dateFormat'
 import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'

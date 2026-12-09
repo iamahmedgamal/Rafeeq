@@ -1,5 +1,5 @@
 import { ensureFontsReady, drawRoundedRect, drawBrandedHeader, drawBrandedFooter, RAFEEQ_FONT_FAMILY } from './familyCard.js'
-import { dmyTime } from './dateFormat.js'
+import { arDateTime } from './dateFormat.js'
 // Full-build only: used by the family hub. Kept out of familyCard.js so the Play bundle carries no health card.
 // 1. Family Health, Medications & Vaccinations Summary Card (قسم أسرتك)
 export async function generateFamilyHealthCardPng({ meds = [], vaccines = [], includeVaccines = false }) {
@@ -72,7 +72,7 @@ export async function generateFamilyHealthCardPng({ meds = [], vaccines = [], in
       const interval = Number(m.hrs)
       const start = Date.parse(m.startAt)
       const next = Number.isFinite(start) && interval > 0 ? start + Number(m.taken||0)*interval*3600000 : NaN
-      const when = Number.isFinite(next) ? dmyTime(next) : 'غير مسجّل'
+      const when = Number.isFinite(next) ? arDateTime(next) : 'غير مسجّل'
       ctx.fillStyle = '#475569'
       ctx.font = `600 15px ${RAFEEQ_FONT_FAMILY}`
       ctx.fillText(`ميعاد الجرعة المسجّل: ${when}`, w - 60, y + 56, w - 134)

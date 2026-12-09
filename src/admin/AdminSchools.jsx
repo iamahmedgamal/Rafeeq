@@ -13,7 +13,7 @@ import {useAdminDraftProtection} from './useAdminDraftProtection'
 import SchoolDirectoryForm from './SchoolDirectoryForm'
 import {Button,Card,DataTable,inputCls} from './ui'
 import {adminApi} from './api'
-import {dmyTime} from '../utils/dateFormat.js'
+import {arDateTime} from '../utils/dateFormat.js'
 import ConfirmModal from '../components/ui/ConfirmModal'
 export default function AdminSchools({canEdit}){
  const[rows,setRows]=useState([]),[state,setState]=useState('idle'),[search,setSearch]=useState(''),[more,setMore]=useState(false),[cursor,setCursor]=useState(null),[picked,setPicked]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState(''),[editing,setEditing]=useState(null),[review,setReview]=useState(null),[builtinId,setBuiltinId]=useState('')
@@ -50,7 +50,7 @@ export default function AdminSchools({canEdit}){
   // A count the record doesn't carry is named, not printed as a dash that reads as zero, and a missing moment is
  // named rather than left as an empty slot or a raw id where a date belongs.
  const countLabel=(label,value)=>`${label}: ${Number.isFinite(value)?value:'مش مسجّل'}`
- const syncAt=entry=>(entry.at&&dmyTime(new Date(entry.at)))||'وقت المزامنة مش مسجّل'
+ const syncAt=entry=>(entry.at&&arDateTime(new Date(entry.at)))||'وقت المزامنة مش مسجّل'
  const syncSummary=entry=>`${countLabel('قبل',entry.beforeCount)} · ${countLabel('بعد',entry.afterCount)} · جديد ${entry.added||0} · اتحدّث ${entry.changed||0} · من غير تغيير ${entry.unchanged||0} · في السحابة ومش في المصدر ${entry.staleNotDeleted||0}`
  return <div className="space-y-3"><Card title="تاريخ مزامنة دليل المدارس" subtitle="المزامنة بتضيف اللي ناقص وتحدّث اللي اتغيّر، ومش بتحذف حاجة. اللي في السحابة ومش في المصدر بيتعدّ ويتساب مكانه." actions={<div className="flex flex-wrap gap-2"><Button disabled={syncBusy} onClick={loadSyncHistory}>{syncHistoryState==='loading'?'بيتقرأ…':'تحديث التاريخ'}</Button>{canEdit&&<Button variant="primary" disabled={syncBusy||!!restoreReview} onClick={openSync}>{syncBusy?'بيتنفّذ…':'مزامنة الآن'}</Button>}</div>}>
  <ConfirmModal open={!!syncRun} title="مزامنة دليل المدارس" confirmText="ابدأ المزامنة" cancelText="إلغاء" confirmDisabled={syncBusy} cancelDisabled={syncBusy} error={syncError} onCancel={()=>{if(!syncBusy){setSyncRun(null);setSyncError('')}}} onConfirm={confirmSync} message={syncRun?<span className="block space-y-2 break-words"><span className="block">هيقرا المصدر والدليل المدمج، ويكتب سجل لكل مدرسة في `schoolsCatalog`: اللي مش موجود بيتضاف، واللي اتغيّر محتواه بيتحدّث، واللي مطابق بيتخطّى.</span><span className="block">حاليًا على الخادم: {Number.isFinite(syncRun.docsInCollection)?`${syncRun.docsInCollection} مستند في المجموعة`:'عدد المستندات مش مسجّل'} · العدد المسجّل في الميتا: {Number.isFinite(syncRun.currentCount)?syncRun.currentCount:'مش مسجّل'}.</span><span className="block">مفيش حذف: أي مدرسة في السحابة ومش في المصدر هتفضل موجودة.</span></span>:''}/>

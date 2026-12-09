@@ -41,7 +41,7 @@ import {initialFamilyTab} from '../utils/familyTab'
 import { haptic } from '../utils/haptics'
 import DateInput from './ui/DateInput.jsx'
 import DateTimeInput from './ui/DateTimeInput.jsx'
-import { arDate, dmyTime } from '../utils/dateFormat.js'
+import { arDate, arDateTime } from '../utils/dateFormat.js'
 
 const ls={
   get:(k,fb)=>{try{const r=localStorage.getItem(k);return r?JSON.parse(r):fb}catch{return fb}},
@@ -516,7 +516,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
     </div>}
     {!famPro&&paidDeadline>0&&<section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-white p-3.5 dark:border-night-line dark:bg-night-2">
       <p className="min-w-0 flex-1 basis-52 text-xs leading-6 text-slate-700 dark:text-slate-300">
-        {Date.now()<paidDeadline?<>التذكيرات الإضافية هتتوقف في <bdi className="font-bold">{dmyTime(paidDeadline)}</bdi>. صدّر جدول الجرعات وراجع بديل قبل الموعد.</>:'الفترة الانتقالية خلصت. التذكيرات الإضافية متوقفة والجداول محفوظة.'}
+        {Date.now()<paidDeadline?<>التذكيرات الإضافية هتتوقف في <bdi className="font-bold">{arDateTime(paidDeadline)}</bdi>. صدّر جدول الجرعات وراجع بديل قبل الموعد.</>:'الفترة الانتقالية خلصت. التذكيرات الإضافية متوقفة والجداول محفوظة.'}
       </p>
     </section>}
     {notice&&limitHit&&<ProLimitCard text={notice}/>}
@@ -684,7 +684,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
             </div>
             <p className="text-slate-500">{m.ongoing?`كل ${arabicCount(m.hrs, HOUR_COUNT, { dropDigitForOneTwo: true })} · تم أخذ ${arabicCount(m.taken, DOSE_COUNT, { dropDigitForOneTwo: true })}`:`كل ${arabicCount(m.hrs, HOUR_COUNT, { dropDigitForOneTwo: true })} لمدة ${arabicCount(m.days, DAY_COUNT, { dropDigitForOneTwo: true })} (${arabicCount(m.taken, DOSE_COUNT, { dropDigitForOneTwo: true })} من ${arabicCount(m.total, DOSE_COUNT, { dropDigitForOneTwo: true })})`}</p>
             {nextDoseOf(m)&&<p className="font-bold text-brand dark:text-mint">الجرعة الجاية: {hm(nextDoseOf(m))}</p>}
-            {!!m.doseHistory?.length&&<p className="text-xs text-slate-500 dark:text-slate-400">آخر جرعة اتاخدت: {dmyTime(m.doseHistory[m.doseHistory.length-1],{year:false})}</p>}
+            {!!m.doseHistory?.length&&<p className="text-xs text-slate-500 dark:text-slate-400">آخر جرعة اتاخدت: {arDateTime(m.doseHistory[m.doseHistory.length-1],{year:false})}</p>}
             {(()=>{const perDay=Math.max(1,Math.round(24/(Number(m.hrs)||8)));const curDay=m.ongoing?(Math.floor((m.taken||0)/perDay)+1):Math.min(Number(m.days)||1,Math.floor((m.taken||0)/perDay)+1);const dayTaken=(m.taken||0)%perDay;return <div className="flex items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 dark:bg-night">
               <span className="text-xs font-bold text-slate-600 dark:text-slate-300">متابعة الجرعات اليومية · {m.ongoing?`اليوم ${curDay}`:`يوم ${curDay} من ${m.days}`}</span>
               <div className="flex items-center gap-1.5">
@@ -745,7 +745,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
                     <span className="font-extrabold">{ev.title}</span>
                   </div>
                   {ev.sub&&<p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">{ev.sub}</p>}
-                  <p className="mt-0.5 text-xs text-slate-400">{dmyTime(ev.at,{year:false})}</p>
+                  <p className="mt-0.5 text-xs text-slate-400">{arDateTime(ev.at,{year:false})}</p>
                 </div>
                 {ev.kind==='fever'&&(
                   <button type="button" onClick={()=>{const goneV=ev.fromVitals?vitals.filter(x=>x.id===ev.id):[],goneF=fevers.filter(x=>ev.fromVitals?x.vitalId===ev.id:x.id===ev.id);if(ev.fromVitals){setVitals(vitals.filter(x=>x.id!==ev.id));setFevers(fevers.filter(x=>x.vitalId!==ev.id))}else setFevers(fevers.filter(x=>x.id!==ev.id));import('../utils/syncDeletion.js').then(m=>{if(goneV.length)m.tombstoneNow('family',goneV,'rfq_fam_vitals');if(goneF.length)m.tombstoneNow('family',goneF,'rfq_fam_fevers')}).catch(()=>{})}} className="text-slate-400 hover:text-rose-600"><Trash2 size={14}/></button>

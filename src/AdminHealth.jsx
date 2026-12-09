@@ -1,7 +1,7 @@
 import {requireMetricCount} from './admin/metricCounts'
 import {auditActionLabel} from './utils/auditLabels.js'
 import { withDeadline } from './admin/queueState'
-import { dmyTime } from './utils/dateFormat.js'
+import { arDateTime } from './utils/dateFormat.js'
 import {toDate} from './admin/analytics'
 import { apiUrl } from './utils/apiBase'
 import {useEffect,useMemo,useRef,useState} from 'react'
@@ -151,7 +151,7 @@ export default function AdminHealth(){
           <p className="mt-1 text-slate-600 dark:text-slate-300" dir="auto">{row.detail}</p>
           <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-slate-500 dark:text-slate-400">
             <bdi>{row.by||row.actor||'المنفّذ غير مسجل'}</bdi>
-            {Number.isFinite(row.date?.getTime())&&<time dateTime={row.date.toISOString()}>{dmyTime(row.date)}</time>}
+            {Number.isFinite(row.date?.getTime())&&<time dateTime={row.date.toISOString()}>{arDateTime(row.date)}</time>}
           </div>
         </li>)}
       </ul>)}

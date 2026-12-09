@@ -1,7 +1,7 @@
 import {REFERRAL_PAGE,referralPage,mergeReferrals} from './referralPages'
 import {PAGE_SIZE,isFresh,lastReadText,pageFootText} from './pagedSources'
 import { apiUrl } from '../utils/apiBase'
-import { dmyTime } from '../utils/dateFormat.js'
+import { arDateTime } from '../utils/dateFormat.js'
 import {releaseSnapshot,releaseDraft,commitReleaseSettings} from './releaseEditor'
 import ConfirmModal from '../components/ui/ConfirmModal'
 import {useAdminDraftProtection} from './useAdminDraftProtection'
@@ -149,7 +149,7 @@ export function AdminReferrals({ d, openUser360, pageInfo, onLoadMore, paging })
               { key: 'inviteeUid', label: 'الحساب الجديد', render: r => <button className="hover:underline" onClick={e => { e.stopPropagation(); openUser360(r.inviteeUid) }}>{accountCell(r.inviteeUid)}</button> },
               { key: 'code', label: 'الكود', render: r => <span className="rf-num" dir="ltr">{r.code}</span> },
               { key: 'status', label: 'الحالة', render: r => r.status === 'registered' ? <Badge tone="good">اتسجّل</Badge> : r.status ? <span className="font-mono text-xs" dir="ltr">{r.status}</span> : <span className="text-xs text-slate-500">مفيش حالة مسجلة</span> },
-              { key: 'ts', label: 'التاريخ', render: r => <span className="text-xs">{dmyTime(toDate(r.ts),{time:false}) || 'مفيش تاريخ مسجل'}</span> }
+              { key: 'ts', label: 'التاريخ', render: r => <span className="text-xs">{arDateTime(toDate(r.ts),{time:false}) || 'مفيش تاريخ مسجل'}</span> }
             ]} />}
       </Card>
     </div>

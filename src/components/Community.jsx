@@ -1,6 +1,6 @@
 import { COMMENT_PAGE_SIZE, commentPage, commentThreads } from '../utils/communityComments.js'
 import { HEALTH_FEATURES } from '../utils/features.js'
-import { dmyTime } from '../utils/dateFormat.js'
+import { arDateTime } from '../utils/dateFormat.js'
 import { arabicCount, COMMENT_COUNT, DAY_COUNT, HOUR_COUNT, MINUTE_COUNT } from '../utils/arabicCount.js'
 import { postEditAllowed } from '../utils/postEditWindow'
 import { SAVED_PAGE_SIZE, readSavedPostPage, mergeSavedPosts } from '../utils/communitySaved.js'
@@ -49,7 +49,7 @@ function renderMentionText(text = '', onMentionClick = null) {
 }
 
 function CommunityTime({ row, lang }) {
-  const format={format:d=>dmyTime(d)}
+  const format={format:d=>arDateTime(d)}
   const render=(value, edited=false)=>{
     const date=value?.toDate?.()||new Date(value||'')
     if(!Number.isFinite(date.getTime()))return false

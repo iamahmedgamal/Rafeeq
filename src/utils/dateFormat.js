@@ -62,19 +62,6 @@ function displayZone(timeZone) {
   try { new Intl.DateTimeFormat('en', { timeZone }).format(0); return timeZone } catch { return undefined }
 }
 
-// Display a specific moment as dd/mm/yyyy in the caller's zone (the phone's zone when none is passed), optionally followed by the time.
-export function dmyTime(value, { time = true, year = true, timeZone = defaultZone() } = {}) {
-  if (value === null || value === undefined || value === '') return ''
-  const d = value instanceof Date ? value : new Date(value)
-  if (!Number.isFinite(d.getTime())) return ''
-  const zone = displayZone(timeZone)
-  const stamp = zone ? { timeZone: zone } : {}
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { ...stamp, day: '2-digit', month: '2-digit', year: 'numeric' }).formatToParts(d).map(p => [p.type, p.value]))
-  const date = `${parts.day}/${parts.month}${year ? '/' + parts.year : ''}`
-  if (!time) return date
-  return `${date} ${d.toLocaleTimeString('ar-EG-u-nu-latn', { ...stamp, hour: 'numeric', minute: '2-digit' })}`
-}
-
 // Weekday name in Arabic for a moment, in the caller's zone (the phone's zone unless passed).
 export function weekdayAr(value = new Date(), timeZone = defaultZone()) {
   const d = value instanceof Date ? value : new Date(value)
@@ -133,6 +120,22 @@ export function arDate(value) {
   if (!p) return value
   const [y, mo, d] = p
   return `${d} ${AR_MONTHS[mo - 1]} ${y}`
+}
+
+// «9 ديسمبر 2026، 8:02 ص» — the same moment dmyTime printed as 09/12/2026 8:02 ص, in words, in the caller's zone.
+// A numeric 09/12/2026 is read as September by half the people who see it, and the panel is Arabic.
+export function arDateTime(value, { time = true, year = true, timeZone = defaultZone() } = {}) {
+  if (value === null || value === undefined || value === '') return ''
+  const d = value instanceof Date ? value : new Date(value)
+  if (!Number.isFinite(d.getTime())) return ''
+  const zone = displayZone(timeZone)
+  const stamp = zone ? { timeZone: zone } : {}
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { ...stamp, day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(d).map(part => [part.type, part.value]))
+  const day = Number(parts.day), month = AR_MONTHS[Number(parts.month) - 1]
+  if (!day || !month) return ''
+  const date = `${day} ${month}${year ? ' ' + parts.year : ''}`
+  if (!time) return date
+  return `${date}، ${d.toLocaleTimeString('ar-EG-u-nu-latn', { ...stamp, hour: 'numeric', minute: '2-digit' })}`
 }
 
 export function arTime(value) {

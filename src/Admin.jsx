@@ -4,7 +4,7 @@ import {LAUNCH_CUTOFF_DATE,LAUNCH_CUTOFF_ISO,sinceLaunch} from './admin/launchCu
 import { inviteCodeText, matchedInvitesText } from './admin/user360Copy.js'
 import {requireMetricCount} from './admin/metricCounts'
 import { readAdminApp } from './admin/adminApps'
-import { dmyTime } from './utils/dateFormat.js'
+import { arDateTime } from './utils/dateFormat.js'
 import WebsiteFaqEditor from './admin/WebsiteFaqEditor'
 import {validateWebsiteFaqs} from './admin/websiteFaqs.js'
 import {SOURCE_LIMITS,adminSourcesForTab,selectAdminReaders} from './admin/readBudget'
@@ -28,7 +28,7 @@ function proStatusOf(sub){
   if(sub===undefined)return {label:'مش مقروء',detail:'سجل الاشتراك ما اتقراش',isPro:false}
   if(sub===null)return {label:'مفيش سجل اشتراك',detail:'مفيش اشتراك مسجّل للحساب ده',isPro:false}
   const status=computeSubscriptionStatus(sub)
-  const until=status.expiresAt?dmyTime(status.expiresAt,{time:false,timeZone:'Africa/Cairo'}):''
+  const until=status.expiresAt?arDateTime(status.expiresAt,{time:false,timeZone:'Africa/Cairo'}):''
   if(status.isPro)return {label:'PRO',detail:until?`ساري لحد ${until}`:'تاريخ الانتهاء مش مسجّل',isPro:true}
   if(status.tier==='expired')return {label:'منتهي',detail:until?`انتهى ${until}`:'الاشتراك منتهي',isPro:false}
   return {label:'مجاني',detail:'سجل الاشتراك مش Pro',isPro:false}
@@ -848,7 +848,7 @@ function AdminSession({s}){
           </div></div>
           <button onClick={closeUserPanel} className="shrink-0 whitespace-nowrap rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-night">إغلاق</button>
         </div>
-        <div className="rounded-2xl border border-brand/25 bg-brand/5 p-3 text-xs leading-6" data-testid="user360-source-status"><p>هوية الحساب: <bdi className="break-all" dir="ltr">{user360.u.uid}</bdi></p><p>قراءة الملف من الخادم: <bdi dir="ltr" className="inline-block">{dmyTime(new Date(user360.readAt))} القاهرة</bdi>. الأرقام المرتبطة أدناه من العينات الموضحة، مش إجماليات الحساب.</p>{!user360.cp&&<p className="text-amber-800 dark:text-amber-200">مفيش ملف مجتمع في القراءة دي. الباقة والنقاط والتوثيق غير معروفين، مش صفر أو مجاني مؤكد.</p>}</div>
+        <div className="rounded-2xl border border-brand/25 bg-brand/5 p-3 text-xs leading-6" data-testid="user360-source-status"><p>هوية الحساب: <bdi className="break-all" dir="ltr">{user360.u.uid}</bdi></p><p>قراءة الملف من الخادم: <bdi dir="ltr" className="inline-block">{arDateTime(new Date(user360.readAt))} القاهرة</bdi>. الأرقام المرتبطة أدناه من العينات الموضحة، مش إجماليات الحساب.</p>{!user360.cp&&<p className="text-amber-800 dark:text-amber-200">مفيش ملف مجتمع في القراءة دي. الباقة والنقاط والتوثيق غير معروفين، مش صفر أو مجاني مؤكد.</p>}</div>
         <nav aria-label="أقسام ملف المستخدم" className="sticky top-0 z-10 grid grid-cols-2 gap-2 rounded-xl bg-white py-2 dark:bg-night-2 sm:flex sm:flex-wrap">{[['profile','التخصيص والإجراءات'],['posts','منشورات المجتمع'],['payments','طلبات الدفع'],...(can(s,'tickets')?[['tickets','التذاكر']]:[])].map(([id,label])=><Button key={id} onClick={()=>userPanelRef.current?.querySelector('[data-user-section="'+id+'"]')?.scrollIntoView({block:'start'})}>{label}</Button>)}</nav>
         <div className="grid grid-cols-2 gap-2 text-center text-xs sm:grid-cols-4">
           <div className="rounded-xl bg-cream p-2 dark:bg-night"><p className="font-extrabold text-brand">{user360Pro.label}</p><p className="text-xs text-slate-500">الاشتراك</p>{user360Pro.detail&&<p className="text-xs text-slate-500">{user360Pro.detail}</p>}</div>

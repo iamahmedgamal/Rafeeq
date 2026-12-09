@@ -1,4 +1,4 @@
-import { dmyTime } from './utils/dateFormat.js'
+import { arDateTime } from './utils/dateFormat.js'
 import {uniqueTickets} from './admin/ticketCounts.js'
 import {ticketKindLabel} from './utils/ticketLabels.js'
 import {TICKET_THREAD_PAGE,ticketThreadPage,mergeTicketThread} from './admin/ticketThreadPages'
@@ -14,7 +14,7 @@ import {collection,doc,documentId,getDocFromServer,getDocsFromServer,limit,onSna
 import {auth,db} from './firebase'
 
 const slaBadge=t=>{if(!t?.ts?.seconds)return 'تاريخ الإنشاء مش متاح، مفيش تقييم SLA';const hrs=(Date.now()/1000-t.ts.seconds)/3600;return hrs>48?'تأخير +48س':hrs>24?'تنبيه +24س':'SLA ممتاز'}
-const when=t=>{const s=t?.seconds;if(!s)return '';const d=Date.now()/1000-s;if(d<60)return 'دلوقتي';if(d<3600)return Math.floor(d/60)+' د';if(d<86400)return Math.floor(d/3600)+' س';return dmyTime(new Date(s*1000),{time:false})}
+const when=t=>{const s=t?.seconds;if(!s)return '';const d=Date.now()/1000-s;if(d<60)return 'دلوقتي';if(d<3600)return Math.floor(d/60)+' د';if(d<86400)return Math.floor(d/3600)+' س';return arDateTime(new Date(s*1000),{time:false})}
 const TICKET_FILTERS=[['open','تحتاج رد'],['answered','تم الرد'],['closed','مغلقة'],['all','الكل']]
 const ticketFilterLabel=f=>(TICKET_FILTERS.find(([k])=>k===f)||['','الكل'])[1]
 const ticketEmptyTitle=(f,q)=>{const term=(q||'').trim();if(term)return `مفيش تذاكر مطابقة لـ«${term}»`;return f==='all'?'مفيش تذاكر في المحمّل':`مفيش تذاكر ${ticketFilterLabel(f)} في المحمّل`}

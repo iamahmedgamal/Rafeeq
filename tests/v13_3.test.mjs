@@ -2,6 +2,7 @@ import test from 'node:test'
 import { REL, SW_CACHE } from './_release.mjs'
 import assert from 'node:assert/strict'
 import { UI_TEXT } from '../src/utils/uiText.js'
+import { ANNOUNCEMENTS_LIMIT, ANNOUNCEMENTS_PAGE } from '../src/utils/inboxAnnouncements.js'
 import fs from 'node:fs'
 import { APP_THEMES, AVATARS, normalizeUsername, PRO_NAME_COLORS, STAFF_TAG_SUGGESTIONS } from '../src/utils/communityProfile.js'
 import { BUILTIN } from '../src/data/services.js'
@@ -141,9 +142,18 @@ test('V1.0.0 P0 Security, Store Pages, Egyptian Naming, Community 2.0 & Admin 2.
   assert.ok(delPage.includes('rafeeqapp.eg@gmail.com') && privPage.includes('rafeeqapp.eg@gmail.com'))
 
   const app = fs.readFileSync('src/App.jsx', 'utf8') + fs.readFileSync('src/components/NotificationHealth.jsx', 'utf8')
-  for (const s of ['الخزنة', 'مدارس ولادك', 'سفر وفلوس', 'النجدة', 'شارك المصلحة على واتساب', 'حذف حسابي وبياناتي', 'توفير البطارية', 'limit(200)']) {
+  for (const s of ['الخزنة', 'مدارس ولادك', 'سفر وفلوس', 'النجدة', 'شارك المصلحة على واتساب', 'حذف حسابي وبياناتي', 'توفير البطارية']) {
     assert.ok(app.includes(s), `Missing in App.jsx: ${s}`)
   }
+
+  // The announcements read is bounded by one named cap that the code and this test both import, instead
+  // of a literal typed into App.jsx: raising the ceiling is then a change in a single place, and the
+  // guard this test has always carried still holds.
+  const inboxRead = fs.readFileSync('src/utils/inboxAnnouncements.js', 'utf8')
+  assert.ok(inboxRead.includes('limit(ANNOUNCEMENTS_PAGE)'), 'the indexed refresh must read one page')
+  assert.ok(inboxRead.includes('limit(ANNOUNCEMENTS_LIMIT)'), 'the unordered fallback must be bounded too')
+  assert.ok(Number.isInteger(ANNOUNCEMENTS_PAGE) && ANNOUNCEMENTS_PAGE > 0 && ANNOUNCEMENTS_PAGE <= ANNOUNCEMENTS_LIMIT, 'a page cannot be larger than the cap')
+  assert.ok(Number.isInteger(ANNOUNCEMENTS_LIMIT) && ANNOUNCEMENTS_LIMIT <= 200, 'the announcements cap must stay at or under the ceiling this test always guarded')
 
   const comm = fs.readFileSync('src/components/Community.jsx', 'utf8')
   const commApi = fs.readFileSync('api/community.js', 'utf8')

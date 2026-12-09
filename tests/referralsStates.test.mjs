@@ -45,7 +45,7 @@ test('no cell in the referral tables renders a bare dash', () => {
   assert.match(table, /r\.code === '—' \? <span className="text-xs text-slate-500">مفيش كود<\/span>/, 'a member with no code says so')
   assert.match(table, /r\.count === null \? <span className="text-xs text-slate-500">مش متاح<\/span>/, 'an unread count says it is unavailable')
   assert.match(table, /d\.profilesLoaded \? 'مفيش عداد مسجل' : 'مش متاح'/, 'the profile counter separates absent from unread')
-  assert.match(referrals, /dmyTime\(toDate\(r\.ts\),\{time:false\}\) \|\| 'مفيش تاريخ مسجل'/, 'an undated referral says it has no date')
+  assert.match(referrals, /arDateTime\(toDate\(r\.ts\),\{time:false\}\) \|\| 'مفيش تاريخ مسجل'/, 'an undated referral says it has no date')
 })
 
 test('no raw field identifier or handle syntax is left in the copy', () => {

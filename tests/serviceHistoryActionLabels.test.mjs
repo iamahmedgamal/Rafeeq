@@ -13,5 +13,5 @@ test('the history row names the action in the language of the screen', () => {
 })
 
 test('a stored date is read whether it is a timestamp or a plain value', () => {
-  assert.ok(src.includes('dmyTime(entry.archivedAt?.toDate?.()??entry.archivedAt)'))
+  assert.ok(src.includes('arDateTime(entry.archivedAt?.toDate?.()??entry.archivedAt)'))
 })

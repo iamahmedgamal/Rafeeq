@@ -1,7 +1,7 @@
 import GovernmentQuality from './GovernmentQuality'
 import ActivityTimeline from './ActivityTimeline'
 import ManualPresence from './ManualPresence'
-import { dmyTime } from '../utils/dateFormat.js'
+import { arDateTime } from '../utils/dateFormat.js'
 import {requireMetricCount,apkDownloadsSince} from './metricCounts'
 import {LAUNCH_CUTOFF_MS,LAUNCH_DOWNLOAD_CUTOFF_MS,LAUNCH_LABEL} from './launchCutoff.js'
 import {overviewFamily} from './overviewFamilies'
@@ -302,14 +302,14 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         <Button size="sm" disabled={autoBusy.current||sourceBusy} onClick={async()=>{if(!window.confirm('حذف الإشعارات اللي بوستاتها اتمسحت فقط؟ (للمالك)'))return;try{const r=await adminApi('/api/community',{action:'admin_cleanup_orphan_notifications'});window.alert(r.ok?('اتفحص '+r.scanned+' · يتيم '+r.orphans+' · اتمسح '+r.removed+(r.more?' · فيه كمان، شغّلها تاني':'')):(r.error||'تعذر التنظيف'))}catch(e){window.alert(e?.message||'تعذر التنظيف')}}}>تنظيف إشعارات البوستات المحذوفة</Button>
           </div>
         </details>
-        {lastRefresh&&<span className="text-slate-400">آخر تحديث: <time dateTime={new Date(lastRefresh).toISOString()}>{dmyTime(new Date(lastRefresh))}</time></span>}
+        {lastRefresh&&<span className="text-slate-400">آخر تحديث: <time dateTime={new Date(lastRefresh).toISOString()}>{arDateTime(new Date(lastRefresh))}</time></span>}
       </div>
       {(gateNote||eventsStale)&&<p role="status" className="mb-3 text-xs text-amber-700 dark:text-amber-300">{gateNote}{eventsStale&&' بيانات الأحداث قديمة (من آخر قراءة ناجحة).'}</p>}
       <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-full border border-line px-3 py-1.5 text-xs text-slate-600 dark:border-night-line dark:text-slate-300">
         <b>آخر Android منشور</b>
         {androidRelease?<>
           <bdi>v{androidRelease.version} · Build {androidRelease.build}</bdi>
-          {androidRelease.publishedAt&&<time dateTime={androidRelease.publishedAt}>{dmyTime(new Date(androidRelease.publishedAt))}</time>}
+          {androidRelease.publishedAt&&<time dateTime={androidRelease.publishedAt}>{arDateTime(new Date(androidRelease.publishedAt))}</time>}
           <a className="underline" href={androidRelease.apkUrl}>تحميل APK</a>
           {androidRelease.workflowRunId&&<a className="underline" href={`https://github.com/iamahmedgamal/Rafeeq/actions/runs/${androidRelease.workflowRunId}`}>تشغيل النشر المتحقق</a>}
         </>:<span className="text-slate-500">بيانات النشر المتحقق منها مش متاحة حاليًا.</span>}
@@ -335,7 +335,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
             <button type="button" aria-pressed={chartView === 'events'} onClick={() => setChartView('events')} className={'rounded-lg px-3 py-1.5 ' + (chartView === 'events' ? 'bg-brand text-white' : 'text-slate-500 dark:text-slate-300')}>الأحداث</button>
           </div>
           {chartView === 'first' ? (serverFirst?<LineChart data={serverFirst} label="أول فتح للتطبيق يومياً" valueLabel="أول فتح" />:d.usersLoaded?<LineChart data={signups} label="أول ظهور في السجلات يومياً" valueLabel="سجل بأول ظهور" />:<Empty title={status('users')} />) : (serverActivity?<LineChart data={serverActivity} label="نشاط التطبيق" valueLabel="حدث" />:events === undefined ? <Skeleton className="h-40 w-full" /> : events===null?<Empty title={sourceMessage(eventStatus)} />:<LineChart data={activity} label="نشاط التطبيق" valueLabel="حدث" />)}
-          {serverRows && <p role="status" className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">{storedSeries?.asOf ? `الرسم من نسخة محفوظة في المتصفح من آخر قراءة ناجحة على الخادم، بتاريخ ${dmyTime(new Date(storedSeries.asOf))}. مش قراءة جديدة؛ زرار تحديث بيجيب أحدث.` : 'الرسم من نسخة محفوظة في المتصفح من قراءة سابقة، من غير تاريخ محفوظ. مش قراءة جديدة؛ زرار تحديث بيجيب أحدث.'}</p>}
+          {serverRows && <p role="status" className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">{storedSeries?.asOf ? `الرسم من نسخة محفوظة في المتصفح من آخر قراءة ناجحة على الخادم، بتاريخ ${arDateTime(new Date(storedSeries.asOf))}. مش قراءة جديدة؛ زرار تحديث بيجيب أحدث.` : 'الرسم من نسخة محفوظة في المتصفح من قراءة سابقة، من غير تاريخ محفوظ. مش قراءة جديدة؛ زرار تحديث بيجيب أحدث.'}</p>}
           {serverRows && !seriesIsProd && <p role="status" className="mt-2 text-xs leading-5 text-amber-700 dark:text-amber-300">الرقم ده مش محدّث: الرسم بيشمل تسجيلات من نسخ تجريبية. العدّ الصح بيتحسب من أول نسخة جديدة.</p>}
         </Card>
       </div>

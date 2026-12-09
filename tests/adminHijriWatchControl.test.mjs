@@ -22,6 +22,6 @@ test('the screen can read the state and flip it', () => {
   assert.match(api, /typeof enabled !== 'boolean'/, 'and refuses a call that does not say which way')
   assert.match(api, /watch: \{ enabled: watch\.state\?\.enabled !== false, lastRunAt: watch\.state\?\.lastRunAt \|\| null/, 'the revision read carries the watcher state')
   assert.match(screen, /action: 'hijri_watch_toggle'/, 'the screen sends the toggle')
-  assert.match(screen, /آخر فحص: \$\{dmyTime\(new Date\(watch\.lastRunAt\)\)\}/, 'and shows the last run')
+  assert.match(screen, /آخر فحص: \$\{arDateTime\(new Date\(watch\.lastRunAt\)\)\}/, 'and shows the last run')
   assert.match(screen, /watch\?\.enabled === false \? 'تشغيل الفحص' : 'إيقاف الفحص'/, 'the button says what it will do')
 })

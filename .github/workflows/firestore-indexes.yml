@@ -1,0 +1,20 @@
+name: firestore-indexes
+
+# Adds the composite indexes the app's message reads need. Dispatch only, and it only adds: an index
+# that already exists is reported and skipped. It never deploys rules and never touches the data.
+on:
+  workflow_dispatch:
+
+jobs:
+  indexes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Create the message indexes
+        env:
+          FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
+          FIRESTORE_PROJECT: rafeeq-22196
+        run: node scripts/create-firestore-indexes.mjs

@@ -9,8 +9,8 @@ const panel = fs.readFileSync(new URL('../src/admin/AdminCatalogImport.jsx', imp
 
 test('the history row shows a readable date, not the stored timestamp', () => {
   assert.ok(!panel.includes('>{row.at}<'), 'the raw ISO timestamp is not a date a person can read')
-  assert.ok(panel.includes('dmyTime(row.at)'), 'the history row formats the batch time')
-  assert.ok(panel.includes("import { dmy, dmyTime } from '../utils/dateFormat.js'"))
+  assert.ok(panel.includes('arDateTime(row.at)'), 'the history row formats the batch time')
+  assert.ok(panel.includes("import { dmy, arDateTime } from '../utils/dateFormat.js'"))
 })
 
 test('the history row names how many rows the batch holds', () => {

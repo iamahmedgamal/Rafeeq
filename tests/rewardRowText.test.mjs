@@ -20,10 +20,10 @@ test('a missing cost is named, never printed as undefined or zero', () => {
 })
 
 test('the redemption time is formatted for Cairo, and a missing time says so', () => {
-  assert.equal(redemptionAt('2026-12-07T12:30:00.000Z'), '07/12/2026 2:30 م')
+  assert.equal(redemptionAt('2026-12-07T12:30:00.000Z'), '7 ديسمبر 2026، 2:30 م')
   assert.equal(redemptionAt(null), 'الوقت مش مسجّل')
   assert.equal(redemptionAt('not a date'), 'الوقت مش مسجّل')
-  assert.equal(redemptionAt({ toDate: () => new Date('2026-12-07T12:30:00.000Z') }), '07/12/2026 2:30 م')
+  assert.equal(redemptionAt({ toDate: () => new Date('2026-12-07T12:30:00.000Z') }), '7 ديسمبر 2026، 2:30 م')
 })
 
 test('the screen uses those three helpers and prints no raw id or timestamp', () => {

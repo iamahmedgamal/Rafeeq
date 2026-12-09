@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs'
 import { versionPublishedAt, versionIdText } from '../src/admin/versionRowText.js'
 
 test('a published version shows a readable Cairo timestamp, or says it has none', () => {
-  assert.equal(versionPublishedAt('2026-12-07T12:30:00.000Z'), '07/12/2026 2:30 م')
-  assert.equal(versionPublishedAt({ toDate: () => new Date('2026-12-07T12:30:00.000Z') }), '07/12/2026 2:30 م')
+  assert.equal(versionPublishedAt('2026-12-07T12:30:00.000Z'), '7 ديسمبر 2026، 2:30 م')
+  assert.equal(versionPublishedAt({ toDate: () => new Date('2026-12-07T12:30:00.000Z') }), '7 ديسمبر 2026، 2:30 م')
   assert.equal(versionPublishedAt(null), 'تاريخ النشر مش مسجّل')
   assert.equal(versionPublishedAt(''), 'تاريخ النشر مش مسجّل')
   assert.equal(versionPublishedAt('nope'), 'تاريخ النشر مش مسجّل')

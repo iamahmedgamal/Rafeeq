@@ -12,7 +12,7 @@ test('the hero date is built with arDate', () => {
 })
 
 test('the hero no longer formats its date numerically', () => {
-  assert.doesNotMatch(hub, /todayStr=`[^`]*dmyTime/)
+  assert.doesNotMatch(hub, /todayStr=`[^`]*arDateTime/)
 })
 
 test('arDate gives the shape the rest of the screen uses', () => {

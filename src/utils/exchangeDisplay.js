@@ -1,8 +1,8 @@
-import { dmyTime } from './dateFormat.js'
+import { arDateTime } from './dateFormat.js'
 export function exchangeUpdatedLabel(value, locale = 'ar-EG-u-nu-latn') {
   const time = typeof value === 'number' ? value : Date.parse(value)
   if (!Number.isFinite(time)) return 'مش مسجل عندنا'
-  return dmyTime(time,{time:false}) + ' ' + new Date(time).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' }) + ' (القاهرة)'
+  return arDateTime(time,{time:false}) + ' ' + new Date(time).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' }) + ' (القاهرة)'
 }
 
 // The rate the screen prints is the rate the calculator multiplies. The stored rate carries four decimals

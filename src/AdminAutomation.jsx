@@ -1,4 +1,4 @@
-import { dmyTime } from './utils/dateFormat.js'
+import { arDateTime } from './utils/dateFormat.js'
 import OsmSourceReview from './admin/OsmSourceReview'
 import { useEffect, useRef, useState } from 'react'
 import { Activity, AlertTriangle, Clock, Play, ShieldCheck, ToggleLeft, ToggleRight } from 'lucide-react'
@@ -13,7 +13,7 @@ import { adminApi } from './admin/api'
 import { Button, Empty, PageHeader } from './admin/ui'
 import {IMPLEMENTED_AUTOMATION_JOBS,MANUAL_ONLY_AUTOMATION_JOBS} from './utils/automationJobs'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
-const formatRunDate=value=>{try{const d=typeof value?.toDate==='function'?value.toDate():typeof value==='object'&&Number.isFinite(value?.seconds)?new Date(value.seconds*1000):new Date(value);return value&&Number.isFinite(d.getTime())?dmyTime(d):''}catch{return ''}}
+const formatRunDate=value=>{try{const d=typeof value?.toDate==='function'?value.toDate():typeof value==='object'&&Number.isFinite(value?.seconds)?new Date(value.seconds*1000):new Date(value);return value&&Number.isFinite(d.getTime())?arDateTime(d):''}catch{return ''}}
 import { AUTOMATION_JOBS, runDeterministicWatchdog, VERIFIED_PORTAL_SOURCES as VERIFIED_SOURCES } from './utils/automationCatalog'
 import { dmy } from './utils/dateFormat.js'
 

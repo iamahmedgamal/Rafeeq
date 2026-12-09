@@ -1,5 +1,5 @@
 import { createPortal } from 'react-dom'
-import { arDate, dmyTime } from '../utils/dateFormat'
+import { arDate, arDateTime } from '../utils/dateFormat'
 import { HEALTH_FEATURES } from '../utils/features'
 import { useEffect, useRef, useState } from 'react'
 import { useModal } from '../utils/useModal'
@@ -304,7 +304,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
               <div className="flex-1 overflow-y-auto overscroll-contain">
                 {notice&&<p role="status" className="mx-4 mt-3 rounded-xl bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{notice}</p>}
                 <div className="flex items-center justify-between px-4 pb-1 pt-4"><p className="text-[13px] font-bold text-nile dark:text-white">{isEn ? 'Your conversations' : tx('ai-your-chats')}</p>{chats.length > 0 && <button onClick={clearHistory} className="inline-flex items-center gap-1 text-xs font-semibold text-rose-600"><Trash2 size={13} />{isEn ? 'Delete all' : 'مسح الكل'}</button>}</div>
-                {chats.length ? <ul className="divide-y divide-line dark:divide-night-line">{chats.map(c => <li key={c.id}><button onClick={() => openChat(c)} className="w-full px-4 py-3 text-start hover:bg-paper dark:hover:bg-night"><p className="truncate text-[13px] font-semibold text-nile dark:text-white">{c.title || (isEn ? 'Conversation' : tx('ai-chat'))}</p><p className="mt-0.5 text-xs text-slate-500">{dmyTime(c.updatedAt)} · {c.messages.length} {isEn ? 'messages' : tx('ai-message')}</p></button></li>)}</ul>
+                {chats.length ? <ul className="divide-y divide-line dark:divide-night-line">{chats.map(c => <li key={c.id}><button onClick={() => openChat(c)} className="w-full px-4 py-3 text-start hover:bg-paper dark:hover:bg-night"><p className="truncate text-[13px] font-semibold text-nile dark:text-white">{c.title || (isEn ? 'Conversation' : tx('ai-chat'))}</p><p className="mt-0.5 text-xs text-slate-500">{arDateTime(c.updatedAt)} · {c.messages.length} {isEn ? 'messages' : tx('ai-message')}</p></button></li>)}</ul>
                   : <div className="flex flex-col items-center gap-2 px-4 py-8 text-center">
                     <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-2xl bg-paper text-brand dark:bg-night dark:text-mint"><History size={20}/></span>
                     <p className="text-[13px] font-bold text-nile dark:text-white">{isEn ? 'No saved conversations yet.' : tx('ai-no-chats')}</p>

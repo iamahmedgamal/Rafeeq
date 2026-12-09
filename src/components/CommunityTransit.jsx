@@ -63,10 +63,16 @@ const EGYPT_CITIES = egyptCities(EXTRA_CITIES)
 
 
 
+// A page of community routes per read. The list is browsed, not audited: the newest thirty are what a
+// rider came for, and "show more" is the only thing that widens the read.
+const ROUTE_LIMIT_FIRST = 30
+const ROUTE_LIMIT_MAX = 100
+
 export default function CommunityTransit({ openSignal = 0, activeMode = 'community', lang = 'ar' }) {
   const tx = uiTextMap(usePublishedConfig('appContent', normalizeAppContent))
   const isEn = lang === 'en'
   const [routes, setRoutes] = useState([])
+  const [routeLimit, setRouteLimit] = useState(ROUTE_LIMIT_FIRST)
   const [showForm, setShowForm] = useState(false)
   const [modeFilter, setModeFilter] = useState('all')
   const [selectedMode, setSelectedMode] = useState('microbus')
@@ -98,8 +104,9 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
   const [stop, setStop] = useState({ name: '', line: '', place: '', note: '' })
 
   useEffect(() => {
-    // Capped at 100 routes and paused while the app is in the background (free-tier reads).
-    const q = query(collection(db, 'transitRoutes'), orderBy('createdAt', 'desc'), limit(100))
+    // One page of routes, not the whole collection: the first screen is what a rider reads, and the rest
+    // is a tap away. Paused while the app is in the background (free-tier reads).
+    const q = query(collection(db, 'transitRoutes'), orderBy('createdAt', 'desc'), limit(routeLimit))
     let stop = null
     const start = () => { if (!stop) stop = onSnapshot(q, snap => setRoutes(snap.docs.map(d => ({ id: d.id, ...d.data() }))), () => {}) }
     const halt = () => { if (stop) { stop(); stop = null } }
@@ -107,7 +114,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
     if (document.visibilityState !== 'hidden') start()
     document.addEventListener('visibilitychange', onVisibility)
     return () => { document.removeEventListener('visibilitychange', onVisibility); halt() }
-  }, [])
+  }, [routeLimit])
 
   // Dynamic places suggestions based on selected transport mode
   const placeSuggestions = useMemo(() => {
@@ -528,6 +535,12 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
           </div>
         )
       })}
+
+      {routes.length >= routeLimit && routeLimit < ROUTE_LIMIT_MAX && (
+        <button type="button" onClick={() => setRouteLimit(n => Math.min(n + ROUTE_LIMIT_FIRST, ROUTE_LIMIT_MAX))} className="min-h-11 w-full rounded-xl border border-softgray bg-white py-2.5 text-xs font-bold text-ink dark:border-night-line dark:bg-night-2 dark:text-softgray">
+          {isEn ? 'Show more routes' : 'اعرض خطوط أكثر'}
+        </button>
+      )}
 
       {!visibleRoutes.length && <EmptyState title={isEn ? 'No community routes added yet' : tx('ct-empty-none')} description={isEn ? 'Be the first to suggest a route to help others.' : tx('ct-empty-first')} action={<button type="button" onClick={() => setShowForm(true)} className="mt-1 min-h-11 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">{isEn ? 'Add a route' : tx('ct-empty-add')}</button>} />}
     </div>

@@ -9,7 +9,7 @@ test('a payment row says when the proof came in and which account decided', () =
   assert.match(src, /تاريخ إرسال الإثبات: <bdi>\{paymentDay\(rq\.createdAt\) \|\| 'مش مسجّل'\}<\/bdi>/)
   assert.match(src, /آخر قرار من: <bdi dir="ltr">\{rq\.handledBy \|\| rq\.reviewedBy\}<\/bdi>/)
   // the day is the Cairo day in Egyptian order, not a UTC slice
-  assert.match(src, /dmyTime\(date, \{ time: false, timeZone: 'Africa\/Cairo' \}\)/)
+  assert.match(src, /arDateTime\(date, \{ time: false, timeZone: 'Africa\/Cairo' \}\)/)
   assert.match(src, /تاريخ الطلب: <bdi>\{paymentDay\(decision\?\.item\?\.createdAt\)/)
 })
 

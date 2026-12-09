@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { dmyTime } from '../utils/dateFormat.js'
+import { arDateTime } from '../utils/dateFormat.js'
 import { getRefStatus, refreshRefCollection, subscribeRefStatus } from '../utils/refCache'
 
 // Visible freshness line for public reference data (prices, transit, guides) with a deliberate refresh.
@@ -13,7 +13,7 @@ export default function RefStatus({ names, onRefreshed, lang = 'ar', compact = f
   const times = sts.map(s => s.at).filter(Boolean)
   const oldest = times.length === sts.length ? Math.min(...times) : null
   const failed = sts.some(s => s.failed)
-  const when = oldest ? dmyTime(oldest) : ''
+  const when = oldest ? arDateTime(oldest) : ''
   const stale = sts.some(s => s.state === 'stale')
   let text
   if (!oldest) text = ar ? 'بنعرض بيانات التطبيق المدمجة. لسه مفيش تحديثات اتجلبت من السيرفر على الجهاز ده.' : 'Showing built-in app data. No server update has been fetched on this device yet.'

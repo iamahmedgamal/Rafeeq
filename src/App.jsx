@@ -52,7 +52,7 @@ import { motion } from './motion/motion.js'
 // entering against the one it left, instead of sniffing the tab bar's classes.
 const TAB_ORDER=['home','services','transit','worship','family','profile']
 import {createPortal} from 'react-dom'
-import {addDoc,collection,deleteDoc,doc,getDoc,getDocs,onSnapshot,limit,orderBy,query,serverTimestamp,setDoc,updateDoc,where,writeBatch} from 'firebase/firestore'
+import {addDoc,collection,deleteDoc,doc,getDoc,getDocs,onSnapshot,orderBy,limit,query,serverTimestamp,setDoc,updateDoc,where,writeBatch} from 'firebase/firestore'
 import {onAuthStateChanged} from 'firebase/auth'
 import {googleErrorText,logGoogleSignInFailure,signInWithGoogle,signOutEverywhere} from './utils/googleAuth'
 import {wipeVault} from './utils/vaultCrypto'
@@ -107,6 +107,8 @@ import SubscriptionCard from './components/SubscriptionCard'
 import {ProBanner,ProLockIcon,ProUpsellHost,openProUpsell,requestOpenSubscription,PRO_UPSELL_ENABLED} from './components/ProUpsell'
 import {useSubscription} from './utils/pro'
 import {filterMessagesForUser,getOrInitFirstSeenMs,toMillis} from './utils/inboxFilter'
+import {nextScheduledAt,readAnnouncements,refreshAnnouncements} from './utils/inboxAnnouncements'
+import {appSettingsState,publishAppSettings,publishAppSettingsFailure,subscribeAppSettings} from './utils/appSettingsSignal'
 import {APP_BUILD,APP_VERSION,IS_PLAY_BUILD,applyOtaOrStoreUpdate,checkForAppUpdate,downloadAndInstallApk,installedAppVersion,openUpdateInBrowser} from './utils/updater'
 import {WIDGET_DEFS,buildWidgetSnapshot,syncAllWidgets} from './utils/widgets'
 const BillCalculator=lazy(()=>import('./components/BillCalculator'))
@@ -1129,24 +1131,45 @@ function useMyTickets(){
 function useInbox(){
   const [u,setU]=useState(auth.currentUser),[m,setM]=useState([])
   const [firstSeenMs]=useState(()=>getOrInitFirstSeenMs())
-  const pageVisible=usePageVisible(),partsRef=useRef({a:[],b:[],c:[]}),inboxUid=useRef(null)
+  const [signal,setSignal]=useState(()=>appSettingsState())
+  const pageVisible=usePageVisible(),partsRef=useRef({a:[],b:[],c:[],p:[]}),inboxUid=useRef(null)
   useEffect(()=>onAuthStateChanged(auth,setU),[])
+  // The owner's signal rides the settings/app document the shell already reads, so asking whether
+  // anything was published costs no read of its own.
+  useEffect(()=>subscribeAppSettings(setSignal),[])
   useEffect(()=>{
-    // A hidden page drops its three listeners and keeps the list it last showed; becoming visible re-attaches them.
+    // A hidden page keeps the list it last showed and drops its listeners; becoming visible re-attaches them.
     // Nothing else changes: each listener still replaces its own rows, and a different account starts from empty.
     if(!pageVisible)return
-    if(inboxUid.current!==(u?.uid||'')){inboxUid.current=u?.uid||'';partsRef.current={a:[],b:[],c:[]}}
+    if(inboxUid.current!==(u?.uid||'')){inboxUid.current=u?.uid||'';partsRef.current={a:[],b:[],c:[],p:[]}}
     const parts=partsRef.current;const sync=()=>{
-      const merged=[...parts.a,...parts.b,...parts.c].sort((x,y)=>toMillis(y.ts)-toMillis(x.ts))
+      const byId=new Map()
+      for(const row of [...parts.p,...parts.a,...parts.b,...parts.c])if(row?.id&&!byId.has(row.id))byId.set(row.id,row)
+      const merged=[...byId.values()].sort((x,y)=>toMillis(y.ts)-toMillis(x.ts))
       setM(filterMessagesForUser(merged.filter(msg=>!msg.scheduledForMs||Number(msg.scheduledForMs)<=Date.now()),firstSeenMs))
     }
     const sub=(k,q)=>onSnapshot(q,s=>{parts[k]=s.docs.map(d=>({...d.data(),id:d.id}));sync()},()=>{})
-    // Sixty was a silent ceiling: once sixty newer messages existed, a real announcement fell out of every inbox.
-    const subs=[sub('a',query(collection(db,'messages'),where('to','==','all'),limit(200)))]
+    // Announcements used to be a listener on the whole `messages` collection, which is the read that put
+    // the project over its daily free tier. The copy on the device is shown at once and read again only
+    // when the owner's signal moved; the two personal queries below stay live because they are tiny.
+    parts.a=readAnnouncements(u?.uid)?.rows||[]
+    sync()
+    let alive=true,timer=0
+    const armScheduled=()=>{
+      clearTimeout(timer)
+      const at=nextScheduledAt(parts.a)
+      if(at>0)timer=setTimeout(()=>{sync();armScheduled()},Math.min(Math.max(at-Date.now()+500,1000),30*60e3))
+    }
+    if(u?.uid)refreshAnnouncements({uid:u.uid,signal}).then(copy=>{if(!alive||!copy)return;parts.a=copy.rows;sync();armScheduled()})
+    const subs=[]
+    // A popup is the one announcement that cannot wait for the owner's signal: it covers the screen and
+    // is meant to be read now. Its own query is bounded to a page, and it rides the composite index
+    // messages(to, kind). Until that index answers, the popup still arrives with the cached list.
+    subs.push(sub('p',query(collection(db,'messages'),where('to','==','all'),where('kind','==','popup'),limit(10))))
     if(u?.email)subs.push(sub('b',query(collection(db,'messages'),where('to','==',u.email.toLowerCase()))))
     if(u?.uid)subs.push(sub('c',query(collection(db,'messages'),where('toUids','array-contains',u.uid))))
-    return()=>subs.forEach(f=>f())
-  },[u?.uid,u?.email,pageVisible])
+    return()=>{alive=false;clearTimeout(timer);subs.forEach(f=>f())}
+  },[u?.uid,u?.email,pageVisible,signal])
   return m
 }
 
@@ -1649,7 +1672,23 @@ export default function SuperApp({theme,setTheme}){
       }
     }catch{}
   },[remoteCfg?.feedbackEnabled,remoteCfg?.feedbackIntervalDays])
-  useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{cfgLoaded.current=true;if(d.exists()){const x=d.data();if(x.notice)setNotice(x.notice);setRemoteCfg(x);syncRemoteAudioConfig(x);if(Array.isArray(x.smartNotificationTemplates)&&x.smartNotificationTemplates.length){try{localStorage.setItem('rfq_smart_templates',JSON.stringify(x.smartNotificationTemplates))}catch{}if(isNative())scheduleSmartNotifications(x.smartNotificationTemplates).catch(()=>{})}try{document.documentElement.style.fontSize=x.uiScale==='compact'?'14.5px':x.uiScale==='large'?'17.5px':'16px'}catch{}}}).catch(()=>{cfgLoaded.current=true})},[])
+  useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{cfgLoaded.current=true;const cfg=d.exists()?d.data():null;publishAppSettings(cfg);if(cfg){const x=cfg;if(x.notice)setNotice(x.notice);setRemoteCfg(x);syncRemoteAudioConfig(x);if(Array.isArray(x.smartNotificationTemplates)&&x.smartNotificationTemplates.length){try{localStorage.setItem('rfq_smart_templates',JSON.stringify(x.smartNotificationTemplates))}catch{}if(isNative())scheduleSmartNotifications(x.smartNotificationTemplates).catch(()=>{})}try{document.documentElement.style.fontSize=x.uiScale==='compact'?'14.5px':x.uiScale==='large'?'17.5px':'16px'}catch{}}}).catch(()=>{cfgLoaded.current=true;publishAppSettingsFailure()})},[])
+  // A session that stays open still learns that something was published: the same settings document is
+  // re-read when the app comes back to the foreground and, while it stays open, once every five minutes.
+  // That is the whole freshness cost of the inbox now, and the document carries every signal the shell
+  // uses, not only the inbox one.
+  useEffect(()=>{
+    let last=Date.now()
+    const check=()=>{
+      try{if(document.visibilityState==='hidden')return}catch{}
+      if(Date.now()-last<5*60e3)return
+      last=Date.now()
+      getDoc(doc(db,'settings','app')).then(d=>publishAppSettings(d.exists()?d.data():null)).catch(()=>publishAppSettingsFailure())
+    }
+    const timer=setInterval(check,60e3)
+    document.addEventListener('visibilitychange',check)
+    return()=>{clearInterval(timer);document.removeEventListener('visibilitychange',check)}
+  },[])
   useEffect(()=>{
     let unsub=()=>{}
     onForegroundPush(p=>{

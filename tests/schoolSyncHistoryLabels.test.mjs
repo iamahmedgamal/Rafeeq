@@ -18,8 +18,8 @@ test('the sync summary names a count the record does not carry', () => {
 })
 
 test('a missing sync moment is named instead of printed as an id or left blank', () => {
-  assert.ok(screen.includes("const syncAt=entry=>(entry.at&&dmyTime(new Date(entry.at)))||'وقت المزامنة مش مسجّل'"))
-  assert.ok(!screen.includes('{entry.at?dmyTime(new Date(entry.at)):entry.id}'))
+  assert.ok(screen.includes("const syncAt=entry=>(entry.at&&arDateTime(new Date(entry.at)))||'وقت المزامنة مش مسجّل'"))
+  assert.ok(!screen.includes('{entry.at?arDateTime(new Date(entry.at)):entry.id}'))
 })
 
 test('the restore confirmation states both counts before the admin confirms', () => {

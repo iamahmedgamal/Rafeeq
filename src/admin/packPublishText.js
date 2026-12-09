@@ -1,4 +1,4 @@
-import { dmyTime } from '../utils/dateFormat.js'
+import { arDateTime } from '../utils/dateFormat.js'
 import { PACK_CLASSES } from '../utils/packManifest.js'
 
 // The publishing door has one job: say what is live, what a publish would change, and who published last. The names
@@ -20,7 +20,7 @@ export const packVersionText = version =>
 
 export const publishedAtText = value => {
   const date = typeof value?.toDate === 'function' ? value.toDate() : value ? new Date(value) : null
-  return date && Number.isFinite(date.getTime()) ? dmyTime(date, { time: true, timeZone: 'Africa/Cairo' }) : 'وقت النشر مش مسجّل'
+  return date && Number.isFinite(date.getTime()) ? arDateTime(date, { time: true, timeZone: 'Africa/Cairo' }) : 'وقت النشر مش مسجّل'
 }
 
 export const publisherText = value => (typeof value === 'string' && value ? value : 'الناشر مش مسجّل')

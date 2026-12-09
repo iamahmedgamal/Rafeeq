@@ -1,5 +1,5 @@
 import {CAMPAIGN_HISTORY_PAGE,campaignHistoryPage,mergeCampaignHistory} from './admin/campaignHistory'
-import { dmyTime } from './utils/dateFormat.js'
+import { arDateTime } from './utils/dateFormat.js'
 import DateTimeInput from './components/ui/DateTimeInput.jsx'
 import { toDate, providerOf, DAY } from './admin/analytics'
 import { useMetricClock } from './admin/useMetricClock'
@@ -10,6 +10,7 @@ import { Button, PageHeader } from './admin/ui'
 import { catalogSearchKey } from './utils/catalogBrowse'
 import {useEffect,useRef,useState} from 'react'
 import {doc,writeBatch,collection,getDocsFromServer,documentId,limit,orderBy,query,startAfter,serverTimestamp} from 'firebase/firestore'
+import {markAnnouncementPublished} from './utils/inboxSignalWrite'
 import {auth,db} from './firebase'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 
@@ -92,7 +93,7 @@ export default function AdminAudience({ canReadTickets }){
       if(!plan?.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.')
       const d={title:plan.title.trim()||'رفيق',body:plan.body.trim(),kind:plan.kind,category:plan.category,targetTab:plan.targetTab,from:plan.by,ts:serverTimestamp()}
       if(plan.all)d.to='all';else{d.to='group';d.toUids=plan.uids}
-      const batch=writeBatch(db);batch.set(doc(db,'messages',plan.id),d);batch.set(doc(db,'auditLog',plan.id),{by:plan.by,action:'إرسال رسالة',detail:plan.all?'للجميع':`مجموعة (${plan.uids.length})`,messageId:plan.id,ts:serverTimestamp()});await batch.commit();inboxSaved=true
+      const batch=writeBatch(db);batch.set(doc(db,'messages',plan.id),d);batch.set(doc(db,'auditLog',plan.id),{by:plan.by,action:'إرسال رسالة',detail:plan.all?'للجميع':`مجموعة (${plan.uids.length})`,messageId:plan.id,ts:serverTimestamp()});await batch.commit();inboxSaved=true;if(plan.all)markAnnouncementPublished(db)
       if(!mounted.current||auth.currentUser?.uid!==plan.accountUid)return
       let result='تم حفظ الرسالة داخل التطبيق.'
       if(plan.push){
@@ -139,7 +140,7 @@ export default function AdminAudience({ canReadTickets }){
         {sources.users==='ready'&&!shown.length&&<p className="text-xs text-slate-500 dark:text-slate-400">مفيش مستخدمين مطابقين للبحث.</p>}</div>
       {o&&<div className="space-y-1.5 rounded-xl bg-slate-50 dark:bg-night p-3 text-xs">
         <p className="text-sm font-bold">{o.name||'زائر'}</p>
-        <p dir="ltr" className="text-slate-600">{o.email||'غير مسجل'} · {o.platform} · أول زيارة {dmyTime(toDate(o.firstSeen),{time:false})||'مش مسجلة'} · آخر ظهور {ago(o.lastSeen)}</p>
+        <p dir="ltr" className="text-slate-600">{o.email||'غير مسجل'} · {o.platform} · أول زيارة {arDateTime(toDate(o.firstSeen),{time:false})||'مش مسجلة'} · آخر ظهور {ago(o.lastSeen)}</p>
         {sources.tickets==='ready'&&<p className="font-bold">تاريخ الدعم في العينة ({oT.length})</p>}
         {oT.map(t=><p key={t.id} className="rounded-lg bg-white p-2">{(t.status||'open')==='open'?'[مفتوحة] ':(t.status==='answered'?'[تم الرد] ':'[مغلقة] ')}{(t.text||'').slice(0,120)}</p>)}
         <button className="rounded-lg bg-emerald/15 px-3 py-1.5 font-bold text-brand" onClick={()=>{setMode('selected');setPicked(p=>p.includes(o.id)?p:[...p,o.id])}}>ضيفه لمجموعة الإرسال</button></div>}

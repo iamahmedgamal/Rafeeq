@@ -1,4 +1,4 @@
-import { dmyTime } from '../utils/dateFormat.js'
+import { arDateTime } from '../utils/dateFormat.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { addDoc, collection, getDocsFromServer, documentId, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { auth, db } from '../firebase'
@@ -37,7 +37,7 @@ const ago = v => {
   if (m < 60) return `${Math.round(m)} د`
   if (m < 1440) return `${Math.round(m / 60)} س`
   if (m < 10080) return `${Math.round(m / 1440)} يوم`
-  return dmyTime(d,{time:false})
+  return arDateTime(d,{time:false})
 }
 
 function Thread({ conv, who, onClose, onUser, onAllForUser }) {
@@ -61,7 +61,7 @@ function Thread({ conv, who, onClose, onUser, onAllForUser }) {
         <Button size="sm" variant="ghost" onClick={download} aria-label="تحميل"><Download size={13} /></Button>
       </header>
       <div ref={endRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain bg-paper p-4 dark:bg-night">
-        <p className="text-center text-xs text-slate-400">{dmyTime(toDate(conv.createdAt)) || ''} · {(conv.messages || []).length} رسالة</p>
+        <p className="text-center text-xs text-slate-400">{arDateTime(toDate(conv.createdAt)) || ''} · {(conv.messages || []).length} رسالة</p>
         {(conv.messages || []).map((m, i) => {
           const fb = String(m.model || '').startsWith('fallback')
           return (
@@ -263,7 +263,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
 
       {view === 'usage' && <>
         <div className="mb-3 rounded-xl border border-line p-3 text-xs leading-6" role={usage || usageLoading ? 'status' : 'alert'}>
-          <p>{usage ? <>{usageSource}. {usage.partial?'عينة محدودة، مش إجمالي كل الطلبات. ':''}الفترة: 7 × 24 ساعة حتى {dmyTime(new Date(usage.asOf))} بتوقيت القاهرة. غير مصنف: {fmtNum(usage.unknownOutcome)} سجل.</> : <>{usageLoading?'جاري التحقق من المصادر، مش أرقام صفر.':'الأرقام غير متاحة، مش صفر.'} الخادم: {sourceMessage(statsState)}. سجل المتصفح: {sourceMessage(logsState)}.</>}</p>
+          <p>{usage ? <>{usageSource}. {usage.partial?'عينة محدودة، مش إجمالي كل الطلبات. ':''}الفترة: 7 × 24 ساعة حتى {arDateTime(new Date(usage.asOf))} بتوقيت القاهرة. غير مصنف: {fmtNum(usage.unknownOutcome)} سجل.</> : <>{usageLoading?'جاري التحقق من المصادر، مش أرقام صفر.':'الأرقام غير متاحة، مش صفر.'} الخادم: {sourceMessage(statsState)}. سجل المتصفح: {sourceMessage(logsState)}.</>}</p>
           <div className="mt-2"><Button disabled={usageLoading} onClick={retryStats}>تحديث إحصائيات المساعد</Button></div>
         </div>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">

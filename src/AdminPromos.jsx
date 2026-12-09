@@ -21,7 +21,7 @@ import { REVIEW_STATES } from './admin/paymentMetrics'
 import {promoInventoryPage,appendPromoInventory} from './admin/promoInventoryPage'
 import {readPromoSource} from './admin/promoSourceRead'
 import DateInput from './components/ui/DateInput.jsx'
-import { dmyTime, dmy } from './utils/dateFormat.js'
+import { arDateTime, dmy } from './utils/dateFormat.js'
 import { paymentDestination } from './utils/paymentLinks.js'
 import { INSTAPAY, PAYPAL } from './config'
 
@@ -29,7 +29,7 @@ import { INSTAPAY, PAYPAL } from './config'
 // row used to show the user, the plan and the amount without ever showing when it came in.
 const paymentDay = value => {
   const date = typeof value?.toDate === 'function' ? value.toDate() : value ? new Date(value) : null
-  return date && Number.isFinite(date.getTime()) ? dmyTime(date, { time: false, timeZone: 'Africa/Cairo' }) : ''
+  return date && Number.isFinite(date.getTime()) ? arDateTime(date, { time: false, timeZone: 'Africa/Cairo' }) : ''
 }
 // One formatter for every date on this screen: an ISO timestamp with milliseconds next to a human date reads as the
 // database leaking into the page.

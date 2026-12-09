@@ -1,6 +1,6 @@
 import {sourceHasData, sourceMessage} from './sourceStatus'
 import { loadedShareFoot, totalFoot } from './userStatsFoot.js'
-import {arDate, arTime, dmyTime} from '../utils/dateFormat.js'
+import {arDateTime} from '../utils/dateFormat.js'
 import {computeSubscriptionStatus} from '../utils/proLogic.js'
 import UserDirectory from './UserDirectory.jsx'
 import { USER_EXPORT_HEADERS, publicUserRow } from './reportExport'
@@ -26,15 +26,7 @@ const rel = v => {
   const h = Math.floor(mins / 60)
   if (h < 24) return h === 1 ? 'من ساعة' : h === 2 ? 'من ساعتين' : `من ${h} ${h <= 10 ? 'ساعات' : 'ساعة'}`
   const dd = Math.round(h / 24)
-  return dd < 60 ? (dd === 1 ? 'من يوم' : dd === 2 ? 'من يومين' : `من ${dd} ${dd <= 10 ? 'أيام' : 'يوم'}`) : dmyTime(d, { time: false })
-}
-
-// «9 ديسمبر 2026، 8:02 ص». A numeric 09/12/2026 is read as September by half the people who see it.
-const longStamp = value => {
-  const d = toDate(value)
-  if (!d) return 'مفيش وقت مسجل'
-  const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-  return `${arDate(iso)}، ${arTime(d)}`
+  return dd < 60 ? (dd === 1 ? 'من يوم' : dd === 2 ? 'من يومين' : `من ${dd} ${dd <= 10 ? 'أيام' : 'يوم'}`) : arDateTime(d, { time: false })
 }
 
 export default function AdminUsers({ d, loading, reload, openUser360, exportCsv, isOwner = false, pageInfo, onLoadMore, paging }) {
@@ -76,7 +68,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
       </div>) } },
     { key: 'provider', label: 'طريقة محفوظة', render: r => <Badge tone={r.provider === 'anonymous' ? 'neutral' : 'brand'}>{PROVIDER_LABELS[r.provider] || r.provider}</Badge> },
     { key: 'platform', label: 'نظام جهاز آخر دخول', render: r => <span className="text-sm">{shownOr(PLATFORM_LABELS[r.platform] || r.platform)}{shownOr(r.appVersion, '') && <span className="ms-1 text-slate-400 rf-num" dir="ltr">v{shownOr(r.appVersion, '')}</span>}</span> },
-    { key: 'isPro', label: 'الباقة', sort: r => (r.pro.isPro ? 1 : 0), render: r => (r.pro.isPro ? <Badge tone="pro">Pro</Badge> : <span className="text-sm text-slate-600 dark:text-slate-400">{d.subsLoaded ? (r.sub ? (r.pro.tier === 'expired' ? `منتهي${r.pro.expiresAt ? ' ' + dmyTime(r.pro.expiresAt, { time: false, timeZone: 'Africa/Cairo' }) : ''}` : 'مجاني') : 'مفيش سجل اشتراك') : 'مش مقروء'}</span>) },
+    { key: 'isPro', label: 'الباقة', sort: r => (r.pro.isPro ? 1 : 0), render: r => (r.pro.isPro ? <Badge tone="pro">Pro</Badge> : <span className="text-sm text-slate-600 dark:text-slate-400">{d.subsLoaded ? (r.sub ? (r.pro.tier === 'expired' ? `منتهي${r.pro.expiresAt ? ' ' + arDateTime(r.pro.expiresAt, { time: false, timeZone: 'Africa/Cairo' }) : ''}` : 'مجاني') : 'مفيش سجل اشتراك') : 'مش مقروء'}</span>) },
     { key: 'points', label: 'النقاط', align: 'end', render: r => <span className="rf-num">{fmtNum(profiles.has(r.uid)?r.points:null)}</span> },
     { key: 'firstAt', label: 'أول دخول', render: r => <span className="text-sm text-slate-500">{rel(r.firstSeen)}</span> },
     { key: 'lastAt', label: 'آخر ظهور', render: r => <span className="text-sm">{rel(r.lastSeen || r.firstSeen)}</span> }
@@ -93,7 +85,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
         actions={<><Button onClick={reload} disabled={loading}>تحديث البيانات</Button><details className="relative"><summary className="cursor-pointer rounded-xl border border-line px-3 py-2 text-xs font-bold dark:border-night-line">المزيد</summary><div className="absolute end-0 z-20 min-w-48 rounded-xl border border-line bg-white p-2 shadow-lg dark:border-night-line dark:bg-night-2"><Button disabled={proFilterUnavailable} onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, USER_EXPORT_HEADERS, filtered.map(publicUserRow))}><Download size={14} />تصدير الملخص (CSV)</Button></div></details></>} />
       <Card className="mt-4" pad={false}>
         {summary && <p className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2 text-xs text-slate-600 dark:border-night-line dark:text-slate-300" role="status">
-          <span>{summary.live ? 'الملخص العام: قراءة حالية من الخادم' : 'الملخص العام: أرقام محفوظة من قراءة سابقة'} · آخر تحديث {longStamp(summary.asOf)}{!summary.live && isStale(summary) ? ' · قديم' : ''}</span>
+          <span>{summary.live ? 'الملخص العام: قراءة حالية من الخادم' : 'الملخص العام: أرقام محفوظة من قراءة سابقة'} · آخر تحديث {arDateTime(summary.asOf) || 'مفيش وقت مسجل'}{!summary.live && isStale(summary) ? ' · قديم' : ''}</span>
           {!summary.live && <button type="button" onClick={reloadSummary} disabled={summaryState === 'loading'} className="font-bold text-brand underline disabled:opacity-50 dark:text-mint">{summaryState === 'loading' ? 'بيتحمّل…' : 'حدّث الملخص'}</button>}
         </p>}
         {!summary && summaryState === 'offline' && <p className="border-b border-line px-3 py-2 text-xs text-amber-700 dark:border-night-line dark:text-amber-300" role="status">حالة تحديث الملخص العام غير متاحة حالياً؛ الأرقام أسفل من المصادر المحددة بجانب كل رقم.</p>}

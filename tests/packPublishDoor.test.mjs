@@ -23,7 +23,7 @@ test('a published version reads as a short hash, an unpublished one says so', ()
 })
 
 test('the publish record names its time and its publisher, or says which is missing', () => {
-  assert.equal(publishedAtText('2026-12-07T12:30:00.000Z'), '07/12/2026 2:30 م')
+  assert.equal(publishedAtText('2026-12-07T12:30:00.000Z'), '7 ديسمبر 2026، 2:30 م')
   assert.equal(publishedAtText(null), 'وقت النشر مش مسجّل')
   assert.equal(publisherText('owner@rafeeq.example'), 'owner@rafeeq.example')
   assert.equal(publisherText(''), 'الناشر مش مسجّل')

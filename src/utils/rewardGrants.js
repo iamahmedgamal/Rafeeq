@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { onAuthStateChanged } from 'firebase/auth'
-import { collection, onSnapshot } from 'firebase/firestore'
+import { collection, limit, onSnapshot, query } from 'firebase/firestore'
 import { auth, db } from '../firebase'
 
 export function useRewardGrants() {
@@ -10,7 +10,7 @@ export function useRewardGrants() {
     let stop=()=>{}
     const detach=onAuthStateChanged(auth,user=>{
       stop();setItems([])
-      if(user)stop=onSnapshot(collection(db,'rewardGrants',user.uid,'items'),snap=>setItems(snap.docs.map(item=>item.data())),()=>{})
+      if(user)stop=onSnapshot(query(collection(db,'rewardGrants',user.uid,'items'),limit(50)),snap=>setItems(snap.docs.map(item=>item.data())),()=>{})
     })
     const timer=setInterval(()=>setNow(Date.now()),30000)
     return()=>{clearInterval(timer);stop();detach()}

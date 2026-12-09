@@ -1,6 +1,6 @@
 import { Download, Eye, Globe, Smartphone, Activity } from 'lucide-react'
 import { Card, Empty } from './ui'
-import { dmyTime } from '../utils/dateFormat.js'
+import { arDateTime } from '../utils/dateFormat.js'
 import { toDate } from './analytics'
 import { LAUNCH_LABEL, sinceLaunch } from './launchCutoff.js'
 import { isDownloadClick } from './eventKinds.js'
@@ -29,7 +29,7 @@ export default function ActivityTimeline({ events, state, max = 50 }) {
                 <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-paper text-brand dark:bg-night dark:text-mint"><Icon size={14} aria-hidden="true" /></span>
                 <span className="min-w-0 flex-1 font-semibold">{label || <bdi dir="ltr">{String(e.p || 'غير معروف')}</bdi>}</span>
                 {shortId(e.u) && <bdi dir="ltr" className="text-slate-400">{shortId(e.u)}</bdi>}
-                <time className="shrink-0 text-slate-500 dark:text-slate-400" dateTime={d.toISOString()}>{dmyTime(d)}</time>
+                <time className="shrink-0 text-slate-500 dark:text-slate-400" dateTime={d.toISOString()}>{arDateTime(d)}</time>
               </li>
             )
           })}
