@@ -20,27 +20,19 @@ import { walkDataFiles, scanText, PROVENANCE_KEYS } from '../scripts/dataDays.mj
 //
 // Written 9 Dec 2026 (Ahmed), after the boycott brand notes were spelled out.
 const VISIBLE_BACKLOG = new Map([
-  ['src/data/assistantInfo.js', 1, 'days in reader text are still numbers'],
-  ['src/data/cairoPrintedStopKinds.js', 1, 'days in reader text are still numbers'],
-  ['src/data/cairoTerminalCoverage.js', 1, 'days in reader text are still numbers'],
-  ['src/data/cairoTerminals.js', 2, 'days in reader text are still numbers'],
-  ['src/data/enrDatedReads.js', 2, 'days in reader text are still numbers'],
-  ['src/data/gizaLines.js', 2, 'days in reader text are still numbers'],
-  ['src/data/hijriEgyptStarts.js', 4, 'days in reader text are still numbers'],
-  ['src/data/transit.js', 23, 'days in reader text are still numbers'],
-  ['src/data/vaccineEvidence.js', 1, 'days in reader text are still numbers'],
-  ['src/data/variants.js', 1, 'days in reader text are still numbers'],
-  ['src/data/visaGuides.js', 3, 'days in reader text are still numbers'],
+
 ])
 
 const MACHINE = new Map([
   ['src/data/abroad.js', 11],
-  ['src/data/assistantInfo.js', 1],
+  ['src/data/assistantInfo.js', 2],
   ['src/data/boycottBrandReference.js', 1685],
   ['src/data/brandPolicyRelationships.js', 15],
   ['src/data/busFareCoverage.js', 2],
   ['src/data/cairoBusTariffLines.js', 298],
   ['src/data/cairoCtaRoutes.js', 69],
+  ['src/data/cairoPrintedStopKinds.js', 1],
+  ['src/data/cairoTerminalCoverage.js', 1],
   ['src/data/cairoTerminals.js', 1],
   ['src/data/cairoTerminalStations.js', 134],
   ['src/data/companyIdentityReference.js', 1],
@@ -48,13 +40,14 @@ const MACHINE = new Map([
   ['src/data/dailyCardDeck.js', 1],
   ['src/data/egyptHolidays.js', 8],
   ['src/data/embassyChecks.js', 1],
-  ['src/data/enrDatedReads.js', 1],
+  ['src/data/enrDatedReads.js', 3],
   ['src/data/enrSampleFares.js', 8],
   ['src/data/enrTimeConflicts.js', 2],
   ['src/data/family.js', 20],
-  ['src/data/gizaLines.js', 641],
+  ['src/data/gizaLines.js', 642],
   ['src/data/governance.js', 46],
   ['src/data/governorateTariffs.js', 36],
+  ['src/data/hijriEgyptStarts.js', 4],
   ['src/data/nileBus.js', 1],
   ['src/data/officesDirectory.js', 3646],
   ['src/data/places.js', 13],
@@ -70,18 +63,19 @@ const MACHINE = new Map([
   ['src/data/superjetSample.js', 1],
   ['src/data/superjetSample24.js', 2],
   ['src/data/transferTips.js', 36],
-  ['src/data/transit.js', 2151],
+  ['src/data/transit.js', 2164],
   ['src/data/utilityRates.js', 7],
+  ['src/data/vaccineEvidence.js', 1],
   ['src/data/variants.js', 38],
-  ['src/data/visaGuides.js', 61],
+  ['src/data/visaGuides.js', 64],
   ['src/data/visaGuidesNov30.js', 8],
   ['src/data/worship.js', 1],
 ])
 
-// PROVENANCE is a day the data keeps and nothing reads: no file under src, api, server or scripts mentions the key,
-// so it is neither text a person sees nor a machine date the code compares. Like MACHINE this is a register, not a
-// ceiling: each file's count is recorded, growth and drop both fail until the number is updated, and a key that
-// gains a reader moves to MACHINE_KEYS in the same patch with that reader named.
+// PROVENANCE is a day the data keeps and nothing reads: no file under src, api, server or scripts reaches the field
+// (x.key or x['key']), so it is neither text a person sees nor a machine date the code compares. Like MACHINE this is a
+// register, not a ceiling: each file's count is recorded, growth and drop both fail until the number is updated, and a
+// key that gains a reader moves to MACHINE_KEYS in the same patch with that reader named.
 const PROVENANCE = new Map([
   ['src/data/brandLogosBatch2.js', 25],
   ['src/data/brandLogosCommons.js', 40],
@@ -119,7 +113,7 @@ test('a day in text a person reads is spelled, so the visible backlog only shrin
   const stale = [...VISIBLE_BACKLOG.keys()].filter(f => !found.has(f))
   assert.deepEqual(stale, [], 'these files hold no numeric day in reader text any more, so drop them from the backlog: ' + stale.join(', '))
   const total = [...found.values()].reduce((a, list) => a + list.length, 0)
-  assert.ok(total <= 41, `reader-text days went up: ${total} > 41`)
+  assert.ok(total <= 0, `reader-text days went up: ${total} > 0`)
 })
 
 test('the machine dates in src/data are registered and written as days', () => {
@@ -169,10 +163,13 @@ test('a provenance date is a day nothing reads, and its register cannot grow', (
     .map(f => [f, fs.readFileSync(f, 'utf8')])
   const read = []
   for (const key of PROVENANCE_KEYS) {
-    const pattern = new RegExp('\\b' + key + '\\b')
-    for (const [file, text] of source) if (pattern.test(text)) read.push(`${key} read in ${file}`)
+    // A reader is a field access on an object - x.key or x['key'] - not the word itself: 'start' and 'effective' are
+    // ordinary English words that appear in a hundred files without anyone reading this field. Changed 9 Dec 2026
+    // (Ahmed: a word match is not the measure; the field access is).
+    const patterns = [new RegExp('\\.' + key + '\\b'), new RegExp('\\[\\s*[\'"]' + key + '[\'"]\\s*\\]')]
+    for (const [file, text] of source) if (patterns.some(p => p.test(text))) read.push(`${key} read in ${file}`)
   }
-  assert.deepEqual(read, [], 'a provenance key must have no reader under src/api/server/scripts, so move it to MACHINE_KEYS and name its reader: ' + read.join(', '))
+  assert.deepEqual(read, [], 'a provenance key must have no field access under src/api/server/scripts, so move it to MACHINE_KEYS and name its reader: ' + read.join(', '))
 
   const unlisted = []
   const stale = []

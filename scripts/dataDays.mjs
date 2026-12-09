@@ -42,6 +42,13 @@ export const MACHINE_KEYS = new Set([
   'sourcePublishedAt',  // src/utils/gizaLines.js:43 - becomes documentDate, a machine date
   'EMBASSY_CHECKED_AT',  // src/components/Abroad.jsx:177 - arDate(EMBASSY_CHECKED_AT)
   'CTA_TERMINALS_PRINTED', // src/components/CairoTerminalsCard.jsx:34 - arDate(CTA_TERMINALS_PRINTED)
+  'addressCheckedAt',   // src/components/VisaGuide.jsx:140 - arDate(m.addressCheckedAt)
+  'builtAt',            // src/components/CairoTerminalsCard.jsx:43 - arDate(coverage.builtAt)
+  'faresCheckedAt',     // src/components/Transit.jsx:623 - arDate(BRT_ROUTE.faresCheckedAt)
+  'scheduleVerifiedAt', // src/components/Transit.jsx:945 - the presence gate for the schedule line
+  'VACCINE_EVIDENCE_CHECKED_AT', // src/utils/publishedAreas.js:17 - the review date the vaccine panel prints
+  'start',              // src/utils/hijriEgypt.js:44 - utcOf(row.start) and the gap between months
+  'retires',            // src/admin/AdminAI.jsx:297 - ASSISTANT_MODEL_NOTES.retires[m], printed on the model row
 ])
 
 // A provenance date is a day the data keeps and nothing reads: no file under src, api, server or scripts mentions
@@ -95,6 +102,9 @@ export function scanText(text) {
     for (const token of tokens) {
       const at = token.index
       if (urls.some(([a, b]) => a <= at && at < b)) { machine += 1; machineList.push({ line: i + 1, token: token[0], key: 'url' }); continue }
+      // A day used as an object key ("2026-11-23": ...) is data the code looks up, not a day a person reads, and it
+      // cannot be written in words without breaking the lookup. Added 9 Dec 2026 (Ahmed).
+      if (line[at - 1] === '"' && /^"\s*:/.test(line.slice(at + token[0].length))) { machine += 1; machineList.push({ line: i + 1, token: token[0], key: '(object key)' }); continue }
       const owner = keys.filter(k => k.at < at).pop()
       if (owner && MACHINE_KEYS.has(owner.key)) { machine += 1; machineList.push({ line: i + 1, token: token[0], key: owner.key }) }
       else if (owner && PROVENANCE_KEYS.has(owner.key)) provenanceList.push({ line: i + 1, token: token[0], key: owner.key })
