@@ -50,10 +50,6 @@ service cloud.firestore {
     match /services/{id} { allow read: if true; allow write: if can('services'); }
     match /schoolVersions/{id} { allow read, write: if can('catalog') || can('services'); }
     match /schoolsCatalog/{id} { allow read: if true; allow write: if can('catalog') || can('services'); }
-    // The offices directory moved out of the app bundle: 4444 rows only a release could change. The app reads it
-    // without signing in, exactly like the services and school catalogs.
-    match /officesDirectory/{id} { allow read: if true; allow write: if can('catalog') || can('services'); }
-    match /officesCatalogSyncHistory/{id} { allow read, write: if can('catalog') || can('services'); }
 
     match /intercityData/{id} { allow read: if true; allow write: if can('catalog') || can('services'); }
     function sectionActive(id) {

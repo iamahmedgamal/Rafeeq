@@ -108,7 +108,6 @@ export const AUDIT_ACTION_LABELS = {
   submit_payment_proof: 'إرسال إثبات دفع',
   support_reply: 'رد دعم',
   sync: 'مزامنة',
-  offices_catalog_sync: 'مزامنة دليل المكاتب',
   sync_pro: 'مزامنة اشتراك Pro',
   update_profile: 'تحديث الملف',
   user_direct_message: 'رسالة لمستخدم',
