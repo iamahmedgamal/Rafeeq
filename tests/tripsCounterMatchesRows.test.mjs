@@ -62,7 +62,7 @@ test('App.jsx counts, draws and previews from the one list', () => {
   assert.ok(app.includes('const liveTrips=tripsWithService(trips,byId)'), 'one list for the basket')
   assert.ok(app.includes('{liveTrips.length?`مشاويري (${liveTrips.length})`'), 'the button counts that list')
   assert.equal(app.includes('{trips.length?`مشاويري (${trips.length})`'), false, 'and no longer the raw array length')
-  assert.ok(app.includes('const rows=liveTrips.map(t=>({t,s:byId(t.svc)})).map('), 'the panel draws that list')
+  assert.ok(app.includes('tripRows(liveTrips,'), 'the panel draws that list')
   assert.equal(app.includes('nextTripRow'), false, 'the card is picked in HomeHub from the same helper, not here')
   assert.ok(app.includes("tombstoneNow('expenses',gone,'rfq_trips')"), 'a removed row is tombstoned on the account')
   assert.ok(app.includes('const gone=orphanTrips(trips,catalogHas)'), 'and the removal reads the catalog, not the screen')
