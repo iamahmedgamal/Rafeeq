@@ -46,7 +46,8 @@ public class PageRangePluginInstrumentedTest {
     String raw = null;
     for (int i = 0; i < 120; i++) {
       raw = eval(sc, "JSON.stringify(window.__qfa)", 20000);
-      if (raw != null && !raw.contains("pending")) break;
+      // "null" (the global not set yet) must not end the wait: only a settled state does.
+      if (raw != null && (raw.contains("\"state\":\"ok\"") || raw.contains("\"state\":\"err\""))) break;
       Thread.sleep(500);
     }
     long ms = System.currentTimeMillis() - t0;
