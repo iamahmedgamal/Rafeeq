@@ -11,7 +11,7 @@ import { exchangeRateLabel } from '../utils/exchangeDisplay'
 import { createHoldTimer } from '../utils/pressHold'
 import { getDatedPrayerState, getFastingReminder, prayerDayLabel } from '../utils/worshipHelpers'
 import { HEALTH_FEATURES } from '../utils/features'
-import { getCoordsIfAllowed } from '../utils/location'
+import { getCoordsIfAllowed, getLocationPermissionState, LOCATION_DENIED_HINT, onLocationPermission } from '../utils/location'
 import { haptic } from '../utils/haptics'
 import { formatPrayerTime, localDateKey } from '../utils/prayerCalendar'
 import { loadPrayerSchedule, prayerCityPreference, prayerCountryCityPreference, prayerCountryPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
@@ -41,6 +41,20 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const [,setTick]=useState(0)
   const [resume,setResume]=useState(0)
   const [prayerMigrationError,setPrayerMigrationError]=useState(false)
+  // No times and a refused location look identical on the card until it says why. This is that why.
+  const [locDenied,setLocDenied]=useState(false)
+  // Read on mount, again whenever the answer changes somewhere in the app, and again on the way back
+  // from Android settings. Mount alone is not enough: this card is already mounted behind the setup
+  // sheet when the person refuses location there.
+  useEffect(()=>{
+    let live=true
+    const read=()=>getLocationPermissionState().then(v=>{if(live)setLocDenied(v==='denied')}).catch(()=>{})
+    read()
+    const off=onLocationPermission(read)
+    const onBack=()=>{ if(document.visibilityState!=='hidden') read() }
+    window.addEventListener('focus',onBack); document.addEventListener('visibilitychange',onBack)
+    return()=>{live=false;off();window.removeEventListener('focus',onBack);document.removeEventListener('visibilitychange',onBack)}
+  },[])
   const [schedule,setSchedule]=useState({snapshot:null,calendar:[]})
   const pt=schedule.snapshot
   const todayKey=localDateKey(new Date(),pt?.timezone||'Africa/Cairo')
@@ -289,7 +303,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
               </div>
               <p className="rf-num shrink-0 whitespace-nowrap text-[34px] font-bold leading-[34px]">{prayerClock}{prayerPeriod?<span className="ms-[3px] text-[16px] font-semibold leading-none">{prayerPeriod}</span>:null}</p>
             </div>
-            :<p className="mt-2 text-[18px] font-bold leading-[22px]">{t('tapForPrayer')}</p>}
+            :<><p className="mt-2 text-[18px] font-bold leading-[22px]">{t('tapForPrayer')}</p>{locDenied&&<p data-testid="home-location-denied" className="mt-1 text-[12px] font-normal leading-4" style={{color:'var(--rf-card-2nd-ink)'}}>{LOCATION_DENIED_HINT}</p>}</>}
           {fr&&<p data-testid="home-fasting-reminder" className="mt-2 text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-fasting-ink)',textWrap:'balance'}}>{fr.title} · {fr.detail}</p>}
           {np&&prayerProgress&&<div role="progressbar" aria-label={`الوقت الباقي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={100-prayerProgress.pct} className="mt-auto h-1 w-full overflow-hidden rounded-full" style={{background:'var(--rf-card-amber-track)'}}>
             <div className="h-full rounded-full" style={{width:`${100-prayerProgress.pct}%`,background:'var(--rf-card-amber)'}}/>

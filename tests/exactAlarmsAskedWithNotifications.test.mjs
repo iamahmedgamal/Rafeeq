@@ -20,7 +20,10 @@ test('the first-run screen asks for exact alarms in the notification step',()=>{
 
 test('it is a visible row too, so backing out of the system screen is not a dead end',()=>{
   assert.match(first,/<Row icon=\{AlarmClock\} title=\{en \? 'Alarms and reminders' : 'المنبهات والتذكيرات'\}/)
-  assert.match(first,/onAction=\{askExactAlarms\}/)
+  // 9 Dec: when the notifications are refused, this same row goes to the notification settings instead
+  // of offering an ask Android will not show again. Both branches are the row's action, so the dead end
+  // this test guards stays closed either way.
+  assert.match(first,/onAction=\{notifBlocked \? openNotificationSettings : askExactAlarms\}/)
 })
 
 test('granting notifications from the profile asks in the same breath',()=>{

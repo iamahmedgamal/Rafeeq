@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useModal } from '../utils/useModal'
 import { onAuthStateChanged } from 'firebase/auth'
 import { AlarmClock, BatteryCharging, BellRing, CheckCircle2, Loader2, MapPin, User } from 'lucide-react'
-import { getCurrentCoords, getLocationPermissionState } from '../utils/location'
+import { announceLocationPermission, getCurrentCoords, getLocationPermissionState } from '../utils/location'
 import { requestAllNotificationPermissions } from '../utils/notificationPrefs'
 import { getDeviceNotificationInfo, isNativeApp, openAppSettings, openExactAlarmSettings, openNotificationSettings } from '../utils/nativeSystem'
 import { announceNotificationPermission, readNotificationPermission } from '../utils/permissionTruth'
@@ -17,7 +17,7 @@ import GoogleSignInButton from './GoogleSignInButton'
 // The icon tile and the action button are the app's own brand tokens, not slate greys: on the dark
 // theme a slate tile is a near-black hole in a teal card, and on the light theme a slate button reads
 // as disabled. (Ahmed, 9 Dec: «الالوان بتاعتها مش مظبوطة».)
-function Row({ icon: I, title, note, state, busy, actionLabel, onAction, action }) {
+function Row({ icon: I, title, note, state, busy, actionLabel, onAction, action, error }) {
   const granted = state === 'granted'
   return (
     <li className="flex items-start gap-3 py-3">
@@ -26,6 +26,9 @@ function Row({ icon: I, title, note, state, busy, actionLabel, onAction, action 
         <p className="text-[14px] font-bold text-nile dark:text-white">{title}</p>
         <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{note}</p>
         {!granted && state !== 'checking' && (action || <button type="button" disabled={busy} aria-busy={busy || undefined} onClick={onAction} className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-brand/30 bg-mint-wash px-4 text-xs font-bold text-brand-ink transition active:scale-[0.99] disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400 dark:border-brand/40 dark:bg-brand/15 dark:text-brand-light">{busy ? <><Loader2 size={14} className="motion-safe:animate-spin" aria-hidden="true" />{actionLabel}</> : actionLabel}</button>)}
+        {/* The reason a permission was refused belongs in the row it happened in, where the person is
+            looking, not in a toast that leaves before they have read it. */}
+        {error && <p role="alert" className="mt-1.5 text-xs font-bold leading-5 text-rose-600 dark:text-rose-400">{error}</p>}
       </div>
       {granted && <CheckCircle2 size={18} className="mt-2 shrink-0 text-brand dark:text-brand-light" />}
     </li>
@@ -51,6 +54,8 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
   const [acct, setAcct] = useState(() => (auth.currentUser && !auth.currentUser.isAnonymous && auth.currentUser.email) ? 'signed' : 'guest')
   const [acctEmail, setAcctEmail] = useState(() => (auth.currentUser && !auth.currentUser.isAnonymous && auth.currentUser.email) ? (auth.currentUser.email || '') : '')
   const [acctErr, setAcctErr] = useState('')
+  const [locErr, setLocErr] = useState('')
+  const [notifErr, setNotifErr] = useState('')
   // A failure message below the fold is a message that does not exist: bring it into view.
   const acctErrRef = useRef(null)
   useEffect(() => { if (acctErr) acctErrRef.current?.scrollIntoView({ block: 'nearest' }) }, [acctErr])
@@ -102,12 +107,17 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
 
   const askLocation = async () => {
     setBusy('loc')
+    setLocErr('')
     try {
       // Android shows its dialog only while the permission was never refused; after that, settings is the only way
       if (native && loc === 'denied') { await openAppSettings(); return }
       const res = await getCurrentCoords()
       if (res?.ok) { setLoc('granted'); return }
+      // getCurrentCoords already says why it failed and where to fix it. That sentence is the message.
+      setLocErr(res?.error || '')
       setLoc(await getLocationPermissionState().catch(() => 'unknown'))
+      // The prayer card on the home screen shows the same refusal, and it is mounted behind this sheet.
+      announceLocationPermission()
     } finally { setBusy('') }
   }
 
@@ -130,6 +140,7 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
 
   const askNotifications = async () => {
     setBusy('notif')
+    setNotifErr('')
     try {
       if (native && notif === 'denied') { await openNotificationSettings(); return }
       const r = await requestAllNotificationPermissions()
@@ -147,9 +158,21 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
         // week later. Android grants this only from its own screen, so the app takes the person there
         // once, right here, and the row below stays for anyone who backs out.
         if (native && sdk >= 31 && exact === 'off') await askExactAlarms()
-      } else setNotif(r?.state === 'denied' ? 'denied' : 'unknown')
+      } else {
+        setNotif(r?.state === 'denied' ? 'denied' : 'unknown')
+        // requestAllNotificationPermissions already writes the sentence that explains the refusal.
+        setNotifErr(r?.msg || '')
+      }
     } finally { setBusy('') }
   }
+
+  // A refused notification permission is also the end of the exact-alarm ask: Android only grants that
+  // one from its own screen, and the flow reaches it from the notification grant. Saying so is the
+  // honest version of leaving a button there that cannot work.
+  const notifBlocked = notif === 'denied'
+  const exactBlockedNote = en
+    ? 'Notifications are refused, so an exact alarm cannot be set until you allow them.'
+    : 'الإشعارات مرفوضة، فمش هنقدر نظبط منبه دقيق غير لما تسمح بيها.'
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-5" role="dialog" aria-modal="true" aria-label={en ? 'App permissions' : 'صلاحيات التطبيق'}>
@@ -158,9 +181,9 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
         <h3 className="text-lg font-bold text-nile dark:text-white">{en ? 'Let us set Rafeeq up on your phone' : 'خلينا نظبط رفيق على موبايلك'}</h3>
         <p className="mb-2 mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{en ? 'A quick setup so the important services work properly. You can skip it now and come back any time from «Account».' : 'شوية ظبط سريع عشان الخدمات المهمة تشتغل صح. تقدر تتخطى دلوقتي وترجع لهم في أي وقت من «حسابي».'}</p>
         <ul className="divide-y divide-line dark:divide-night-line">
-          <Row icon={MapPin} title={en ? 'Location (GPS)' : 'الموقع (GPS)'} note={en ? 'So prayer times and the weather match your exact place.' : 'عشان مواقيت الصلاة والطقس يتظبطوا على مكانك بالظبط.'} state={loc} busy={busy === 'loc'} actionLabel={native && loc === 'denied' ? (en ? 'Open settings' : 'افتح الإعدادات') : (en ? 'Allow location' : 'اسمح بالموقع')} onAction={askLocation} />
-          {native && sdk >= 31 && exact === 'off' && <Row icon={AlarmClock} title={en ? 'Alarms and reminders' : 'المنبهات والتذكيرات'} note={en ? 'Without it Android can delay the adhan and your reminders by minutes. It is asked together with the notifications, and you can change it any time from Account.' : 'من غيرها أندرويد ممكن يأخر الأذان وتذكيراتك دقايق. بنطلبها مع الإشعارات في نفس الخطوة، وتقدر تغيّرها في أي وقت من «حسابك».'} state={exact === 'ok' ? 'granted' : 'unknown'} busy={busy === 'exact'} actionLabel={en ? 'Allow exact alarms' : 'اسمح بالمنبهات الدقيقة'} onAction={askExactAlarms} />}
-          <Row icon={BellRing} title={en ? 'Notifications' : 'الإشعارات'} note={en ? 'So the adhan alert and your important reminders arrive on time.' : 'عشان يوصلك تنبيه الأذان وتنبيهاتك المهمة في ميعادها.'} state={notif} busy={busy === 'notif'} actionLabel={native && notif === 'denied' ? (en ? 'Open settings' : 'افتح الإعدادات') : (en ? 'Allow notifications' : 'اسمح بالإشعارات')} onAction={askNotifications} />
+          <Row icon={MapPin} title={en ? 'Location (GPS)' : 'الموقع (GPS)'} note={en ? 'So prayer times and the weather match your exact place.' : 'عشان مواقيت الصلاة والطقس يتظبطوا على مكانك بالظبط.'} state={loc} busy={busy === 'loc'} actionLabel={native && loc === 'denied' ? (en ? 'Open settings' : 'افتح الإعدادات') : (en ? 'Allow location' : 'اسمح بالموقع')} onAction={askLocation} error={locErr} />
+          {native && sdk >= 31 && exact === 'off' && <Row icon={AlarmClock} title={en ? 'Alarms and reminders' : 'المنبهات والتذكيرات'} note={en ? 'Without it Android can delay the adhan and your reminders by minutes. It is asked together with the notifications, and you can change it any time from Account.' : 'من غيرها أندرويد ممكن يأخر الأذان وتذكيراتك دقايق. بنطلبها مع الإشعارات في نفس الخطوة، وتقدر تغيّرها في أي وقت من «حسابك».'} state={exact === 'ok' ? 'granted' : 'unknown'} busy={busy === 'exact'} actionLabel={notifBlocked ? (en ? 'Open settings' : 'افتح الإعدادات') : (en ? 'Allow exact alarms' : 'اسمح بالمنبهات الدقيقة')} onAction={notifBlocked ? openNotificationSettings : askExactAlarms} error={notifBlocked ? exactBlockedNote : ''} />}
+          <Row icon={BellRing} title={en ? 'Notifications' : 'الإشعارات'} note={en ? 'So the adhan alert and your important reminders arrive on time.' : 'عشان يوصلك تنبيه الأذان وتنبيهاتك المهمة في ميعادها.'} state={notif} busy={busy === 'notif'} actionLabel={native && notif === 'denied' ? (en ? 'Open settings' : 'افتح الإعدادات') : (en ? 'Allow notifications' : 'اسمح بالإشعارات')} onAction={askNotifications} error={notifErr} />
           <Row icon={User} title={acct === 'signed' ? (en ? 'Your account' : 'حسابك') : (en ? 'Sign in' : 'سجّل دخولك')} note={acct === 'signed' ? <span dir="ltr">{acctEmail}</span> : (en ? 'The app works without an account. If you sign in with Google, our replies and your messages reach you on any device, and you get an invite code and points.' : 'التطبيق شغال من غير حساب. لو سجّلت بجوجل هتوصلك ردودنا ورسائلك على أي جهاز، وتاخد كود دعوة ونقاط.')} state={acct === 'signed' ? 'granted' : acct} busy={busy === 'acct'} actionLabel={en ? 'Continue with Google' : 'المتابعة بجوجل'} onAction={askAccount} action={acct === 'signed' ? null : <div className="mt-2"><GoogleSignInButton busy={busy === 'acct'} onClick={askAccount} lang={en ? 'en' : 'ar'} label={en ? 'Continue with Google' : 'المتابعة بجوجل'} /><p className="mt-1.5 text-center text-[12px] leading-5 text-slate-500 dark:text-slate-400">{en ? 'Signing in is optional: «Let\'s start» works without an account.' : 'مش لازم تسجّل دلوقتي — تقدر تكمّل من غير حساب وتفتح التطبيق.'}</p></div>} />
           {native && (
             <li className="flex items-start gap-3 py-3">

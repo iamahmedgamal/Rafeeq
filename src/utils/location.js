@@ -1,5 +1,19 @@
 import { isNative } from './reminders'
 
+// The sentence the app says when location is refused, in one place: the setup row and the prayer card
+// both show it, and neither invents its own wording.
+export const LOCATION_DENIED_HINT = 'اسمح للتطبيق بصلاحية الموقع (GPS) من الإعدادات لتحديد أقرب مكان ليك.'
+
+// The same announcement the notification permission uses: whoever changes the answer says so, and the
+// screens that show a line about it re-read it instead of trusting what they saw at mount.
+const LOCATION_PERMISSION_EVENT = 'rfq:location-permission'
+export function announceLocationPermission() { try { window.dispatchEvent(new Event(LOCATION_PERMISSION_EVENT)) } catch {} }
+export function onLocationPermission(fn) {
+  if (typeof window === 'undefined') return () => {}
+  window.addEventListener(LOCATION_PERMISSION_EVENT, fn)
+  return () => window.removeEventListener(LOCATION_PERMISSION_EVENT, fn)
+}
+
 // Requests native Android/iOS GPS permission via Capacitor Geolocation when running as APK,
 // falling back to browser navigator.geolocation on web.
 export async function getCurrentCoords() {
@@ -10,7 +24,7 @@ export async function getCurrentCoords() {
       if (perm.location !== 'granted' && perm.coarseLocation !== 'granted') {
         const req = await Geolocation.requestPermissions()
         if (req.location !== 'granted' && req.coarseLocation !== 'granted') {
-          return { ok: false, error: 'اسمح للتطبيق بصلاحية الموقع (GPS) من الإعدادات لتحديد أقرب مكان ليك.' }
+          return { ok: false, error: LOCATION_DENIED_HINT }
         }
       }
       const pos = await Geolocation.getCurrentPosition({ enableHighAccuracy: true, timeout: 10000 })
