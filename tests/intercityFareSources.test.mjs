@@ -83,6 +83,7 @@ test('the allowance to prove a row with its own link is closed, and still earns 
     assert.ok(row, `${id} is in SAME_PAGE_PROOF_ALLOWED but the catalog no longer has that row`)
     assert.ok(row.fareVerifiedAt && row.sourceUrl, `${id} is allowed to prove itself but lost its fare or its proof`)
     assert.ok(!isRoot(row.url), `${id} proves itself with a site root, not a page that shows the fare`)
+    assert.ok(new URL(row.url).pathname.split('/').filter(Boolean).length >= 2, `${id} proves itself with something that is not a line page: ${row.url}`)
     assert.equal(
       row.sourceUrl,
       row.url,
