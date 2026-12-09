@@ -59,7 +59,10 @@ test('Cairo Mall civil registry branch has the official MOI address source and n
 
 test('unverified intercity and train fares are not presented as current confirmed prices', () => {
   const source = read('src/components/Transit.jsx')
-  assert.ok(source.includes("item.fareVerifiedAt ? item.fare : 'السعر الحالي غير موثق"), 'an unverified intercity fare says so')
+  // The gate moved from a one-line ternary to a branch when the amount and its note were split onto two
+  // lines; the rule is the same and still fails if a price can print without its date.
+  assert.match(source, /item\.fareVerifiedAt\s*\?\s*<div data-testid="intercity-fare"/, 'the amount prints only with the fare date')
+  assert.ok(source.includes('السعر الحالي غير موثق — راجع موقع الشركة'), 'an unverified intercity fare says so')
   // The train card that could print «السعر المنشور» is gone: the trains tab shows recorded portal trips only,
   // so a price that is not in the read is not printed at all rather than printed as a current price.
   assert.ok(!source.includes('السعر المنشور'), 'no train price is labelled as a published price')

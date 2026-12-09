@@ -27,6 +27,9 @@ test('no undated price anywhere: shown fares carry a date; undated intercity num
   // Intercity rows with a number in fare but no fareVerifiedAt exist in the data; the card must not print them.
   const { readFileSync } = await import('node:fs')
   const ui = readFileSync('src/components/Transit.jsx', 'utf8')
-  assert.ok(ui.includes("item.fareVerifiedAt ? item.fare :"), 'card prints fare only when fareVerifiedAt is set')
+  // The amount and its note print on two lines now: the amount sits inside the date-gated branch, and the
+  // other branch prints no number. Removing the date from a row still fails here.
+  assert.match(ui, /item\.fareVerifiedAt\s*\?\s*<div data-testid="intercity-fare"/, 'card prints fare only when fareVerifiedAt is set')
+  assert.ok(ui.includes('السعر الحالي غير موثق — راجع موقع الشركة'), 'the unverified branch still says so')
   assert.ok(ui.includes('price:item.fareVerifiedAt?item.fare:undefined'), 'share card prints fare only when fareVerifiedAt is set')
 })

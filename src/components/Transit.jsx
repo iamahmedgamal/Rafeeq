@@ -48,6 +48,7 @@ import {haptic} from '../utils/haptics'
 import { arabicCount, LINE_COUNT, STATION_COUNT, RECORD_COUNT, TRIP_COUNT } from '../utils/arabicCount'
 import { dmyAge } from '../utils/readAge'
 import { orderBusesByFare, busHasDocumentedFare } from '../utils/busFareOrder'
+import { splitPrintedFare } from '../utils/fareDisplay'
 import { scheduleLine } from '../utils/intercitySchedule'
 import CommunityTransit from './CommunityTransit'
 import TransferTips from './TransferTips'
@@ -61,6 +62,13 @@ import { dmy, todayIso } from '../utils/dateFormat.js'
 // option lists and the predicates all use it. It is a value, not copy, so it is named once here. The chips
 // and options that display it render this constant, so the filter and the label cannot drift apart.
 const ALL = 'الكل'
+
+// A link to the operator's own site names the operator. «موقع الشركة المذكور» tells a person nothing the card
+// has not already said, and the company name is what they look for on a booking page.
+const siteLabel = name => {
+  const short = String(name || '').split(' (')[0].trim()
+  return `موقع ${short || 'الشركة'}`
+}
 
 // The line under the page names the sources of what is actually on screen. The tunnels authority runs the
 // metro, the LRT and the monorail, the railways run the trains, and the intercity fares come from the bus
@@ -879,7 +887,21 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           </div>
           <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{item.route}</p>{item.contentEdit?.verification==='unconfirmed'?<p data-testid="intercity-manual-entry" className="text-xs leading-6 text-amber-800 dark:text-amber-200">اتعدّلت يدويًا ولسه ما اتأكدتش · <bdi>{dmy(item.contentEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(item.contentEdit.sourceUrl||'')?item.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. مش تأكيد سعر أو مقاعد أو جدول دائم.</p>:null}{item.catalogBatch&&<p className="text-xs text-amber-800 dark:text-amber-200">نص مسار من استيراد إداري مراجع، مش تأكيد جدول دائم أو سعر أو مقاعد.</p>}
           <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
-            <span><Coins size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> <strong className="text-brand">{item.fareVerifiedAt ? item.fare : 'السعر الحالي غير موثق — راجع موقع الشركة'}</strong></span>
+            {/* The number leads and its provenance sits under it in grey: a person reads «كام» first, then
+                where the number came from. The note prints on the card, never behind a tap. */}
+            {(()=>{const fd=splitPrintedFare(item.fare);return item.fareVerifiedAt
+              ? <div data-testid="intercity-fare" className="w-full min-w-0">
+                  <p data-testid="intercity-fare-amount" className="text-lg font-extrabold leading-7 text-nile dark:text-mint"><Coins size={15} className="ml-1 inline-block align-[-2px] text-brand" aria-hidden="true"/>{fd.amount}</p>
+                  {/* The note prints without its parentheses: a wrapped parenthetical in an RTL line puts the
+                      opening bracket at one edge and the closing one at the other, which reads as broken text.
+                      A short qualifier and the day it priced need no brackets. */}
+                  <p data-testid="intercity-fare-note" className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{fd.note.replace(/^\(|\)$/g,'')}{isValidHttpsUrl(item.sourceUrl)?null:<>{' '}· اتقرأت <bdi dir="ltr">{dmy(item.fareVerifiedAt)}</bdi></>}</p>
+                  {item.fareDetail?<details className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                    <summary className="min-h-11 cursor-pointer font-bold">تفاصيل الدرجات</summary>
+                    <p data-testid="intercity-fare-detail" className="mt-1 leading-5">{item.fareDetail}</p>
+                  </details>:null}
+                </div>
+              : <strong className="text-brand">السعر الحالي غير موثق — راجع موقع الشركة</strong>})()}
             {item.fareVerifiedAt&&isValidHttpsUrl(item.sourceUrl)&&<a data-testid="intercity-fare-source" href={item.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-bold text-brand underline dark:text-mint">مصدر السعر <bdi dir="ltr">{dmy(item.fareVerifiedAt)}</bdi></a>}
             <span data-testid="intercity-schedule">{scheduleLine(item)}</span>
             {routePriceLabel(item)&&<span data-testid="route-start-price" className="w-full font-bold text-amber-800 dark:text-amber-200">{routePriceLabel(item)}</span>}
@@ -893,7 +915,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
               :`المدينة دي مش مسجلة كمدينة رئيسية في موقع الحجز الرسمي وقت القراءة (${dmyAge(m.observedOn)})، فمفيش سعر مؤكد من هناك.`
             return <p data-testid="superjet-app-note" className="rounded-xl bg-paper p-2 text-xs leading-relaxed text-slate-600 dark:bg-night dark:text-slate-300">{txt}</p>})()}
           <div className="flex flex-wrap items-center gap-2 pt-0.5">
-            {isValidHttpsUrl(item.url)&&<a href={item.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-paper px-3 py-1.5 text-xs font-bold text-brand hover:bg-brand/10 dark:bg-night"><ExternalLink size={12}/>موقع الشركة المذكور</a>}
+            {isValidHttpsUrl(item.url)&&<a href={item.url} target="_blank" rel="noreferrer" className="min-h-11 inline-flex items-center gap-1 rounded-xl bg-paper px-3 py-2 text-xs font-bold text-brand hover:bg-brand/10 dark:bg-night"><ExternalLink size={12}/>{siteLabel(item.company)}</a>}
             <button type="button" onClick={()=>shareTripCard({title:item.company,from:item.from,to:item.to,price:item.fareVerifiedAt?item.fare:undefined,duration:item.duration,schedule:item.scheduleVerifiedAt?item.schedule:'راجع موقع الشركة',note:item.route,modeLabel:'رحلات الأتوبيس'},`rafeeq-bus-${item.id||'route'}.png`,`${item.company} — رفيق`)} className="min-h-11 inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-2 text-xs font-bold text-brand-ink">معاينة البطاقة</button>
           </div>
         </div>)}
