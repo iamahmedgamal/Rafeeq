@@ -1,4 +1,5 @@
 import { PRAYER_CITY_COORDS } from './prayerCities.js'
+import { applyCountryOverride, countryOverride } from './prayerCountryOverride.js'
 export const PRAYER_KEYS = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha']
 
 export function localDateKey(now = new Date(), timezone) {
@@ -43,7 +44,10 @@ export function upcomingPrayerDays(days, now = new Date(), limit = 7) {
   }).sort((a,b)=>a.dateKey.localeCompare(b.dateKey)).slice(0,keep)
 }
 
-export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo', method = null }, now = new Date(), signal) {
+export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo', method = null, countryCode = '' }, now = new Date(), signal) {
+  // A country with its own published table sets the times, not the provider's computation: the
+  // person follows the adhan of their own country (data/prayerCountryOverrides.js).
+  const override = countryOverride(countryCode)
   const byGps = Number.isFinite(latitude) && Number.isFinite(longitude)
   if (!byGps && PRAYER_CITY_COORDS[city]) {
     ;[latitude, longitude] = PRAYER_CITY_COORDS[city]
@@ -74,7 +78,9 @@ export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo',
       try { if (!timezone) throw new Error('missing'); new Intl.DateTimeFormat('en', {timeZone:timezone}).format(now) } catch { throw new Error('Invalid prayer calendar timezone') }
       const methodId = Number(day.meta?.method?.id)
       const method = Number.isFinite(methodId) ? { id: methodId, name: String(day.meta?.method?.name || '') } : null
-      return { dateKey:`${y}-${m}-${d}`, timezone, timings:day.timings, hijri:day.date?.hijri?.date || '', date:day.date?.readable || '', method }
+      const dateKey = `${y}-${m}-${d}`
+      const timings = applyCountryOverride(day.timings, override, { dateKey, latitude, longitude, timezone })
+      return { dateKey, timezone, timings, hijri:day.date?.hijri?.date || '', date:day.date?.readable || '', method, ...(override ? { countryTable: countryCode.toUpperCase() } : {}) }
     }).filter(day => /^\d{4}-\d{2}-\d{2}$/.test(day.dateKey))
   }
   const days = (await Promise.all(months.map(fetchMonth))).flat()

@@ -55,11 +55,11 @@ export function prayerLocation(city, pos, country = '', countryCity = '', method
     // so a user in Riyadh or Makkah is not limited to the row's own city.
     const pick = countryCity ? prayerCountryCities(row.code).find(entry => entry.ar === countryCity) : null
     if (pick) {
-      return { latitude: pick.lat, longitude: pick.lng, method: picked || row.method, city: `country:${row.code}:${pick.ar}${picked ? `#m${picked}` : ''}`,
+      return { latitude: pick.lat, longitude: pick.lng, method: picked || row.method, countryCode: row.code, city: `country:${row.code}:${pick.ar}${picked ? `#m${picked}` : ''}`,
         countryName: row.name, cityName: pick.ar, coordTag: `${pick.lat.toFixed(2)},${pick.lng.toFixed(2)}`,
         qiblaCoordTag: `${pick.lat.toFixed(2)},${pick.lng.toFixed(2)}` }
     }
-    return { latitude: row.lat, longitude: row.lng, method: picked || row.method, city: `country:${row.code}${picked ? `#m${picked}` : ''}`,
+    return { latitude: row.lat, longitude: row.lng, method: picked || row.method, countryCode: row.code, city: `country:${row.code}${picked ? `#m${picked}` : ''}`,
       countryName: row.name, cityName: row.city || '',
       coordTag: `${row.lat.toFixed(2)},${row.lng.toFixed(2)}`,
       qiblaCoordTag: `${row.lat.toFixed(2)},${row.lng.toFixed(2)}` }

@@ -11,6 +11,7 @@ import { deviceTimeZone, formatPrayerTime, localDateKey, prayerMethodLabel } fro
 import { inferredPlace, loadPrayerSchedule, readCachedPrayerSchedule, prayerCityPreference, prayerCountryCityPreference, prayerCountryPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
 import { PRAYER_COUNTRIES, prayerCityNameNote } from '../data/prayerCountries'
 import { isPublishedForCountry, methodScope, methodsForCountry } from '../data/prayerMethodScope'
+import { countryOverride, overrideDetail } from '../utils/prayerCountryOverride'
 import { wordsMatch } from '../utils/searchWords'
 import { prayerCountryCities } from '../data/prayerCountryCities'
 import { syncAllWidgets } from '../utils/widgets'
@@ -303,6 +304,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   // Egypt's authority publishes its own daily table, so a place in Egypt gets the link to compare
   // against: our numbers are within a minute of it and the difference belongs to the reader.
   const esaTableUrl = methodCountry === 'EG' ? 'https://www.esa.gov.eg/praytimes.aspx' : ''
+  // A country with its own published table: the snapshot says so only when those times are the ones
+  // on the screen, so the line never claims a table that was not applied.
+  const countryTable = countryOverride(prayers?.countryTable)
+  const countryTableLine = countryTable ? `المواقيت على طريقة ${countryTable.bodyPhrase} (${overrideDetail(countryTable)}).` : ''
   // The methods the panel may offer: the ones a published body names for this country, then the
   // worldwide ones. A country we cannot name falls back to the worldwide pair alone.
   const methodChoices = methodsForCountry(methodCountry)
@@ -1705,7 +1710,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 </select>
               </div>
             )}
-            <p data-testid="prayer-method-line" className="mb-2 text-xs text-slate-600 dark:text-slate-300">المواقيت محسوبة عبر AlAdhan {methodPublished?`بزوايا ${methodPhrase}`:`على طريقة ${methodPhrase}`}{methodAngles?` (${methodAngles})`:''}.{esaTableUrl&&<> <a href={esaTableUrl} target="_blank" rel="noreferrer" className="font-bold underline">قارن بجدول الهيئة</a></>}</p>
+            <p data-testid="prayer-method-line" className="mb-2 text-xs text-slate-600 dark:text-slate-300">{countryTable?countryTableLine:`المواقيت محسوبة عبر AlAdhan ${methodPublished?`بزوايا ${methodPhrase}`:`على طريقة ${methodPhrase}`}${methodAngles?` (${methodAngles})`:''}.`}{esaTableUrl&&<> <a href={esaTableUrl} target="_blank" rel="noreferrer" className="font-bold underline">قارن بجدول الهيئة</a></>}{countryTable&&<> <a href={countryTable.source} target="_blank" rel="noreferrer" className="font-bold underline">جدولها المنشور</a></>}</p>
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <button type="button" data-testid="prayer-method-change" aria-expanded={methodOpen} onClick={()=>setMethodOpen(v=>!v)} className="min-h-11 rounded-lg border border-softgray px-3 text-xs font-bold text-brand dark:border-night-line dark:text-mint">غيّر الطريقة</button>
             </div>
@@ -1750,7 +1755,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               <p>المواقيت دي محسوبة على: {usingFallbackLocation(prayers,country,city)&&`${prayers?.gov||prayerCityLabel(city)||'موقعك'} · `}{prayers?.timezone?(prayers.timezone==='Africa/Cairo'?'توقيت مصر (Africa/Cairo)':prayers.timezone):deviceTimeZone()}. {zoneCountry&&!country?'المدينة دي جاية من توقيت الموبايل مش من موقعك. لو مش مكانك، اسمح بصلاحية الموقع أو اختار مدينتك من القايمة فوق.':'لو انت مش في مصر، اختار «حسب موقعي» من القايمة فوق واسمح بصلاحية الموقع، والمواقيت هتتظبط على مكانك الحالي حسب طريقة البلد اللي انت فيها.'}</p>
               <a href="https://www.dar-alifta.org/ar/articles/details/4085/" target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">إرشادات دار الإفتاء للصلاة في السفر</a>
             </details>
-            <details className="mt-3 text-xs text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">مصدر المواقيت</summary><p className="mt-2">المواقيت دي {methodBody}، مش منشورة من جهة رسمية.{esaTableUrl?' ممكن تفرق دقيقة عن جدول الهيئة.':''} قارن المواقيت بأذان مسجدك المحلي.</p>{esaTableUrl&&<p className="mt-2"><a href={esaTableUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">جدول الهيئة المصرية العامة للمساحة</a></p>}<p className="mt-2" data-testid="prayer-single-method">كل المواقيت الخمسة محسوبة بطريقة واحدة للبلد اللي انت فيه، والعصر مش محسوب بطريقة مختلفة عن الفجر والظهر والمغرب والعشاء.</p>{prayerCityNameNote(country)&&<p className="mt-2" data-testid="prayer-city-name-note">{prayerCityNameNote(country)}</p>}</details>
+            <details className="mt-3 text-xs text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">مصدر المواقيت</summary><p className="mt-2">{countryTable?`المواقيت دي على جدول ${countryTable.bodyPhrase} المنشور (قُرئ في ${countryTable.readAt})، وفيه ${overrideDetail(countryTable)}. ${countryTable.note||''}`:`المواقيت دي ${methodBody}، مش منشورة من جهة رسمية.${esaTableUrl?' ممكن تفرق دقيقة عن جدول الهيئة.':''}`} قارن المواقيت بأذان مسجدك المحلي.</p>{esaTableUrl&&<p className="mt-2"><a href={esaTableUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">جدول الهيئة المصرية العامة للمساحة</a></p>}<p className="mt-2" data-testid="prayer-single-method">كل المواقيت الخمسة محسوبة بطريقة واحدة للبلد اللي انت فيه، والعصر مش محسوب بطريقة مختلفة عن الفجر والظهر والمغرب والعشاء.</p>{prayerCityNameNote(country)&&<p className="mt-2" data-testid="prayer-city-name-note">{prayerCityNameNote(country)}</p>}</details>
           </div>
           {fasting && (
             <div className="rounded-3xl border border-amber-300/60 bg-amber-50 p-4 text-xs dark:border-amber-700/50 dark:bg-amber-950/30">
