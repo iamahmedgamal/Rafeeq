@@ -317,7 +317,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
 
       <details className="mt-3 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="cursor-pointer font-bold">مؤشرات تانية</summary>
         <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="اشتراكات Pro سارية في العينة" value={fmtNum(proUsersLoaded?proUsersCount:null)} icon={Crown} foot={`${proUsersLoaded?'من سجلات الاشتراكات المحمّلة، حتى 50 سجل':status('subs')} · ${d.paymentsLoaded ? `مدفوعات مؤكدة ضمن آخر 50 طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : status('payments')}`} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
+        <Stat label="اشتراكات Pro فعّالة" value={fmtNum(proUsersLoaded?proUsersCount:null)} icon={Crown} foot={`${proUsersLoaded?'رقم من السيرفر: الحسابات المسجّلة pro وحالتها active، من غير مراجعة تاريخ الانتهاء':status('subsCount')} · ${d.paymentsLoaded ? `مدفوعات مؤكدة ضمن آخر 50 طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : status('payments')}`} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
         <Stat label={`تنزيلات APK ${LAUNCH_LABEL}`} value={fmtNum(downloads.value)} icon={Wifi} foot={sourceMessage(downloads.state) || 'إصدارات GitHub المنشورة بعد الإطلاق فقط. التنزيلات اللي حصلت بعد الإطلاق لإصدار أقدم مش محسوبة، والعداد بيشمل تنزيلاتك'} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
         <Stat label="حسابات مسجلة بـ Google" value={fmtNum(googleAccountsCount)} icon={Users} foot={providerFoot} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
         <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} foot={sourceMessage(allowedTabs.includes('tickets') ? queueStateLabel(openTicketState, familyStates.queues?.state) : 'forbidden')} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />
@@ -361,7 +361,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
             { label: `سجلات المستخدمين ${LAUNCH_LABEL}`, value: total },
             { label: 'الطريقة المسجلة Google', value: googleAccountsCount },
             { label: 'سجلات ربط إشعارات (الكل، مش مفلترة بالإطلاق)', value: d.tokensCount },
-            { label: 'اشتراكات Pro سارية ضمن عينة الاشتراكات', value: proUsersLoaded?proUsersCount:null }
+            { label: 'اشتراكات Pro فعّالة (رقم من السيرفر: الحسابات المسجّلة pro وحالتها active، من غير مراجعة تاريخ الانتهاء)', value: proUsersLoaded?proUsersCount:null }
           ].map(item => <div key={item.label} className="flex items-start justify-between gap-3 py-2 text-xs"><dt className="leading-6">{item.label}</dt><dd className="shrink-0 pt-1 font-bold rf-num">{item.text || (item.value == null ? 'مش متاح' : fmtNum(item.value))}</dd></div>)}</dl>
           <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400" data-testid="download-click-note">{DOWNLOAD_CLICK_NOTE}</p>
         </Card>

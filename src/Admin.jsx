@@ -7,7 +7,7 @@ import { readAdminApp } from './admin/adminApps'
 import { arDateTime } from './utils/dateFormat.js'
 import WebsiteFaqEditor from './admin/WebsiteFaqEditor'
 import {validateWebsiteFaqs} from './admin/websiteFaqs.js'
-import {SOURCE_LIMITS,adminSourcesForTab,selectAdminReaders} from './admin/readBudget'
+import {adminSourcesForTab,selectAdminReaders} from './admin/readBudget'
 import {captureSubscriptionAction,subscriptionActionReview} from './admin/userSubscriptionReview'
 import {computeSubscriptionStatus} from './utils/proLogic.js'
 import {captureDirectMessage,directMessageReview,writeDirectMessage,deliverDirectMessage} from './admin/userDirectMessage'
@@ -540,6 +540,11 @@ function AdminSession({s}){
       profiles:()=>readPage('profiles',query(col('communityProfiles'),limit(PAGE_SIZE)),x=>({uid:x.id,...x.data()}),force),
       // Pro lives on the subscription record, not on the profile. Read as a sample, and every screen says so.
       subs:()=>readPage('subs',query(col('subscriptions'),limit(PAGE_SIZE)),x=>({uid:x.id,...x.data()}),force),
+      // The overview needs the number, not fifty records. It used to filter a 50-record sample on screen and print the
+      // result as «اشتراكات Pro سارية في العينة» - 50 reads for a number that was never the total. One aggregation is
+      // one read. Expiry is not in the filter (equality filters only: a range would need a composite index), so the
+      // label says exactly what is counted instead of implying more.
+      subsCount:()=>cnt(query(col('subscriptions'),where('tier','==','pro'),where('status','==','active'))),
       ai:canReadAi?()=>readPage('ai',query(col('aiUsageLogs'),orderBy('ts','desc'),limit(PAGE_SIZE)),x=>x.data(),force):null,
       tokens:can(s,'outbound')?()=>cnt(col('fcmTokens')):null
     }
@@ -553,7 +558,7 @@ function AdminSession({s}){
     const result=Object.fromEntries(await Promise.all(Object.entries(sources).map(async ([key,read])=>[key,await readAdminSource(read)])))
     if(revision!==loadRevision.current){activeLoad.current=false;return}
     const previous=dataSnapshot.current,retained=(key,value)=>result[key]||{state:previous.sources?.[key]||'not_requested',value}
-    const settings=retained('settings',settingsRaw.current),eventsTotal=retained('eventsTotal',previous.st?.events),installs=retained('installs',previous.st?.installs),usersTotal=retained('usersTotal',previous.st?.usersTotal),users=retained('users',previous.users),events=retained('events',previous.events),redemptions=retained('redemptions',previous.redemptions),payments=retained('payments',previous.payReqs),profiles=retained('profiles',previous.cProfs),subs=retained('subs',previous.subs),ai=retained('ai',null),tokens=retained('tokens',previous.tokensCount),userCounts=retained('userCounts',previous.st?.userCounts)
+    const settings=retained('settings',settingsRaw.current),eventsTotal=retained('eventsTotal',previous.st?.events),installs=retained('installs',previous.st?.installs),usersTotal=retained('usersTotal',previous.st?.usersTotal),users=retained('users',previous.users),events=retained('events',previous.events),redemptions=retained('redemptions',previous.redemptions),payments=retained('payments',previous.payReqs),profiles=retained('profiles',previous.cProfs),subs=retained('subs',previous.subs),ai=retained('ai',null),tokens=retained('tokens',previous.tokensCount),userCounts=retained('userCounts',previous.st?.userCounts),subsCount=retained('subsCount',previous.st?.subsCount)
     const apd=settings.value||{}
     const apkUrl=apd.apkUrl||'',appNotice=apd.notice||''
     if(Object.hasOwn(result,'settings')&&sourceHasData(settings.state)){
@@ -566,7 +571,7 @@ function AdminSession({s}){
     if(Object.hasOwn(result,'ai'))setAiStats(summarizeAiUsage(ai.value))
     const prev=dataSnapshot.current
     const nextData={...prev,
-      st:{events:eventsTotal.value,installs:installs.value,usersTotal:usersTotal.value,userCounts:userCounts.value},
+      st:{events:eventsTotal.value,installs:installs.value,usersTotal:usersTotal.value,userCounts:userCounts.value,subsCount:subsCount.value},
       users:users.value||[],events:events.value||[],redemptions:redemptions.value||[],
       payReqs:payments.value||[],cProfs:profiles.value||[],subs:subs.value||[],subsLoaded:sourceHasData(subs.state),apk:sourceHasData(settings.state)?apkUrl:prev.apk,
       notice:sourceHasData(settings.state)?appNotice:prev.notice,tokensCount:tokens.value,
@@ -739,8 +744,9 @@ function AdminSession({s}){
     const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'})
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`rafeeq-dashboard-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
   }
-  // Counted from subscriptions, the way the app decides Pro, and labelled as a sample of that collection.
-  const proUsersCount=(d.subs||[]).filter(s=>computeSubscriptionStatus(s).isPro).length
+  // The server counts it: subscriptions with tier pro and status active, one read. The old number filtered the 50-record
+  // sample on screen, which is a page, not the collection, and the label now says which filter produced the number.
+  const proUsersCount=Number.isFinite(d.st?.subsCount)?d.st.subsCount:null
   const user360Pro=user360?proStatusOf(user360.sub):null
   const user360FlagStale=Boolean(user360&&user360.cp&&user360.sub!==undefined&&(user360.cp.isPro===true)!==Boolean(user360Pro&&user360Pro.isPro))
   const paymentSummary=summarizePayments(d.payReqs||[])
@@ -832,7 +838,7 @@ function AdminSession({s}){
       </header>
       <main id="admin-main" tabIndex={-1} className="rf-admin-main mx-auto min-w-0 max-w-[1320px] space-y-5 px-4 py-6 lg:px-8">
         {!['home','tickets','promos'].includes(tab)&&(openCount>0||pendingPays>0)&&<div data-testid="admin-attention-bar" className="flex items-center justify-between gap-2 rounded-xl border border-line bg-paper px-3 py-2 text-xs font-semibold text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-200">
-          <span className="flex min-w-0 items-center gap-2 truncate"><span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />{openCount>0?`${openCount} تذكرة مفتوحة`:''}{openCount>0&&pendingPays>0?' · ':''}{pendingPays>0?`${pendingPays} دفع معلّق من آخر ${SOURCE_LIMITS.payments} طلب`:''}</span>
+          <span className="flex min-w-0 items-center gap-2 truncate"><span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />{openCount>0?`${openCount} تذكرة مفتوحة`:''}{openCount>0&&pendingPays>0?' · ':''}{pendingPays>0?`${pendingPays} دفع معلّق من آخر ${PAGE_SIZE} طلب`:''}</span>
           <div className="flex shrink-0 gap-1.5">
             {openCount>0&&<button type="button" onClick={()=>go('tickets')} className="rounded-md px-2 py-1 text-xs font-semibold text-brand-light hover:bg-white/5">التذاكر</button>}
             {pendingPays>0&&<button type="button" onClick={()=>go('promos')} className="rounded-md px-2 py-1 text-xs font-semibold text-brand-light hover:bg-white/5">الدفع</button>}
@@ -1028,7 +1034,7 @@ function AdminSession({s}){
         <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>go('home')}>
           <Suspense fallback={<div role="status" className="rounded-2xl border border-line bg-white p-8 text-center text-sm dark:border-night-line dark:bg-night-2">جاري تحميل القسم…</div>}>
           {tab==='home'&&<div className="space-y-4">
-            <AdminOverview allowedTabs={NAV.map(([key])=>key)} d={d} canReadAuthStats={can(s,'analytics')||can(s,'settings')} proUsersCount={proUsersCount} proUsersLoaded={!!d.subsLoaded} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} setTab={go} sourceBusy={staticLoading} onRefresh={sources=>loadStatic(false,sources)} lang={lang}/>
+            <AdminOverview allowedTabs={NAV.map(([key])=>key)} d={d} canReadAuthStats={can(s,'analytics')||can(s,'settings')} proUsersCount={proUsersCount} proUsersLoaded={Number.isFinite(d.st?.subsCount)} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} setTab={go} sourceBusy={staticLoading} onRefresh={sources=>loadStatic(false,sources)} lang={lang}/>
             <HomeSummary/>
             <div className={card}>
               <button type="button" onClick={()=>setOpenSet(o=>({...o,dashTools:!o.dashTools}))} className="flex w-full items-center justify-between text-sm font-extrabold text-nile dark:text-mint">

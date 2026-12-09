@@ -54,7 +54,7 @@ export async function readAdminSource(read, timeout = 12000) {
 export function pendingAdminSources(previous, readers) {
   const next={...previous,st:{...previous.st},sources:{...previous.sources}}
   const flags={users:'usersLoaded',payments:'paymentsLoaded',profiles:'profilesLoaded'}
-  const counters={eventsTotal:'events',installs:'installs',usersTotal:'usersTotal'}
+  const counters={eventsTotal:'events',installs:'installs',usersTotal:'usersTotal',subsCount:'subsCount'}
   for(const [key,read] of Object.entries(readers)){
     next.sources[key]=read?'loading':'forbidden'
     if(flags[key])next[flags[key]]=false

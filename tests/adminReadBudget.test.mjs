@@ -1,13 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {adminSourcesForTab,selectAdminReaders,SOURCE_LIMITS} from '../src/admin/readBudget.js'
+import {adminSourcesForTab,selectAdminReaders} from '../src/admin/readBudget.js'
+import {PAGE_SIZE} from '../src/admin/pagedSources.js'
 import {pendingAdminSources,sourceHasData} from '../src/admin/sourceStatus.js'
 test('cold non-metric tab requests only settings; users avoids events/payment/AI',()=>{
  const readers=Object.fromEntries(['settings','users','profiles','events','payments','redemptions','ai','staff','tokens','eventsTotal','installs','usersTotal'].map(k=>[k,()=>{}]))
  assert.deepEqual(Object.keys(selectAdminReaders(readers,'website')),['settings'])
  assert.deepEqual(new Set(Object.keys(selectAdminReaders(readers,'users'))),new Set(['settings','users','profiles','usersTotal']))
- assert.equal(SOURCE_LIMITS.users+SOURCE_LIMITS.profiles+SOURCE_LIMITS.settings,101)
- assert.deepEqual(adminSourcesForTab('home'),['settings','subs'])
+ assert.equal(1+PAGE_SIZE+PAGE_SIZE,101,'a users-tab open is settings plus two pages')
+ assert.deepEqual(adminSourcesForTab('home'),['settings','subsCount'],'the overview asks for a count, not the subscription page')
 })
 test('targeted refresh preserves independent source freshness and quota failure is never zero',()=>{
  const previous={sources:{settings:'ready',users:'quota',profiles:'ready'},usersLoaded:false,profilesLoaded:true,paymentsLoaded:true,st:{events:12,installs:4,usersTotal:99},tokensCount:9}
@@ -23,3 +24,14 @@ test('AI identities use shared caches but its own log reader owns usage logs',()
 })
 
 test('cold Releases requests its actual shared release sample dependencies',()=>{assert.deepEqual(adminSourcesForTab('releases'),['settings','users','usersTotal'])})
+
+// A limit constant nothing reads is a claim, not a bound. The page bound is PAGE_SIZE, and the one label that used to
+// print the old table now prints it.
+test('readBudget carries no decorative limit and the overview label prints the real page size',async()=>{
+ const rb=await import('node:fs').then(fs=>fs.readFileSync('src/admin/readBudget.js','utf8'))
+ const admin=await import('node:fs').then(fs=>fs.readFileSync('src/Admin.jsx','utf8'))
+ assert.ok(!/export const SOURCE_LIMITS/.test(rb),'the unenforced limit table is gone')
+ assert.ok(!/SOURCE_LIMITS/.test(admin),'and nothing imports it')
+ assert.ok(admin.includes('${pendingPays} دفع معلّق من آخر ${PAGE_SIZE} طلب'),'the pending-payment label names the page it counted')
+ assert.ok(admin.includes("subsCount:()=>cnt(query(col('subscriptions'),where('tier','==','pro'),where('status','==','active')))"),'the Pro number is one server count')
+})
