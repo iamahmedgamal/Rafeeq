@@ -4,10 +4,10 @@ import {adminSourcesForTab,selectAdminReaders} from '../src/admin/readBudget.js'
 import {PAGE_SIZE} from '../src/admin/pagedSources.js'
 import {pendingAdminSources,sourceHasData} from '../src/admin/sourceStatus.js'
 test('cold non-metric tab requests only settings; users avoids events/payment/AI',()=>{
- const readers=Object.fromEntries(['settings','users','profiles','events','payments','redemptions','ai','staff','tokens','eventsTotal','installs','usersTotal'].map(k=>[k,()=>{}]))
+ const readers=Object.fromEntries(['settings','users','profiles','subs','events','payments','redemptions','ai','staff','tokens','eventsTotal','installs','usersTotal','subsCount'].map(k=>[k,()=>{}]))
  assert.deepEqual(Object.keys(selectAdminReaders(readers,'website')),['settings'])
- assert.deepEqual(new Set(Object.keys(selectAdminReaders(readers,'users'))),new Set(['settings','users','profiles','usersTotal']))
- assert.equal(1+PAGE_SIZE+PAGE_SIZE,101,'a users-tab open is settings plus two pages')
+ assert.deepEqual(new Set(Object.keys(selectAdminReaders(readers,'users'))),new Set(['settings','users','usersTotal','subsCount']))
+ assert.equal(1+PAGE_SIZE+2,53,'a users-tab open is settings, one users page and the two counts; the records of those 50 people are looked up by id afterwards, not by reading two more 50-document pages')
  assert.deepEqual(adminSourcesForTab('home'),['settings','subsCount'],'the overview asks for a count, not the subscription page')
 })
 test('targeted refresh preserves independent source freshness and quota failure is never zero',()=>{

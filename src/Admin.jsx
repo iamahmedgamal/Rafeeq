@@ -49,7 +49,7 @@ import { canUseCommunityAdmin } from './utils/communityAdminAccess'
 import { normalizeCommunityTags } from './utils/communityTags'
 import AdminNavigation from './admin/AdminNavigation'
 import { summarizePayments } from './admin/paymentMetrics'
-import { pendingAdminSources, readAdminSource, sourceHasData } from './admin/sourceStatus'
+import { pendingAdminSources, readAdminSource, sourceFailure, sourceHasData } from './admin/sourceStatus'
 import { useModal } from './utils/useModal'
 import { generateSocialPostCardPng, shareOrDownloadPngBlob } from './utils/familyCard'
 import { apiUrl } from './utils/apiBase'
@@ -196,7 +196,35 @@ function AdminSession({s}){
     }catch(e){ setMsg('تعذّر تحميل الدفعة التالية: '+(e?.message||e)) }
     finally{ setPaging(''); setPageTick(t=>t+1) }
   }
+  // The users table shows 50 people, so the profile and subscription records it needs are the records of those 50
+  // people, looked up by id. They used to be the first 50 documents of each collection, which are not the people on
+  // the screen: a user whose subscription sat outside that page was printed as «مفيش سجل اشتراك». A uid is only marked
+  // as read after its records came back, so «no record» means the server answered and there is none.
+  const recordBusy=useRef(false)
+  const readUserRecords=async()=>{
+    if(recordBusy.current)return
+    const known=new Set(dataSnapshot.current.recordUids||[])
+    const need=[...new Set((dataSnapshot.current.users||[]).map(u=>u.uid).filter(uid=>uid&&!known.has(uid)))]
+    if(!need.length)return
+    recordBusy.current=true
+    try{
+      for(let i=0;i<need.length;i+=30){
+        const chunk=need.slice(i,i+30)
+        const [p,s]=await Promise.all([getDocsFromServer(query(col('communityProfiles'),where(documentId(),'in',chunk))),getDocsFromServer(query(col('subscriptions'),where(documentId(),'in',chunk)))])
+        const byUid=(rows,fresh)=>[...new Map([...(rows||[]),...fresh].map(row=>[row.uid,row])).values()]
+        const prev=dataSnapshot.current
+        dataSnapshot.current={...prev,cProfs:byUid(prev.cProfs,p.docs.map(x=>({uid:x.id,...x.data()}))),subs:byUid(prev.subs,s.docs.map(x=>({uid:x.id,...x.data()}))),recordUids:[...new Set([...(prev.recordUids||[]),...chunk])],recordsError:''}
+        setD(dataSnapshot.current)
+      }
+    }catch(e){
+      dataSnapshot.current={...dataSnapshot.current,recordsError:sourceFailure(e)}
+      setD(dataSnapshot.current)
+    }finally{recordBusy.current=false}
+  }
   dataSnapshot.current=d
+  useEffect(()=>{if(selectedTab==='users'&&d.usersLoaded)void readUserRecords()},[selectedTab,d.users,d.usersLoaded]) // eslint-disable-line react-hooks/exhaustive-deps
+  // «تحديث» re-reads the people and then their records, so the records are marked unread first.
+  const reloadUsers=()=>{dataSnapshot.current={...dataSnapshot.current,recordUids:[],recordsError:''};return loadStatic(false,['users','usersTotal','subsCount'])}
   const [settingsReady,setSettingsReady]=useState(false)
   const settingsRaw=useRef(null),settingsForm=useRef(null),settingsCapture=useRef(false)
   const [settingsReview,setSettingsReview]=useState(null),[settingsError,setSettingsError]=useState('')
@@ -1059,7 +1087,7 @@ function AdminSession({s}){
           {tab==='tickets'&&can(s,'tickets')&&<AdminDesk onOpenUser={uid=>{const u=d.users.find(x=>x.uid===uid)||{uid,email:'',name:''};openUser360(u.uid||uid)}}/>}
           {tab==='community'&&canUseCommunityAdmin(s)&&<AdminCommunity onInspectUser={openUser360} canGrantPro={role==='owner'}/>}
           {tab==='msgs'&&can(s,'outbound')&&<div className="space-y-4"><NotifyTools setMsg={setMsg}/><AdminAudience canReadTickets={can(s,'tickets')}/></div>}
-          {tab==='users'&&<AdminUsers d={d} loading={staticLoading} reload={()=>loadStatic(false,['users','profiles','subs','usersTotal'])} openUser360={openUser360} exportCsv={exportCsv} isOwner={role==='owner'} pageInfo={pageInfo} onLoadMore={appendPage} paging={paging} pageTick={pageTick}/>}
+          {tab==='users'&&<AdminUsers d={d} loading={staticLoading} reload={reloadUsers} openUser360={openUser360} exportCsv={exportCsv} isOwner={role==='owner'} pageInfo={pageInfo} onLoadMore={appendPage} paging={paging} pageTick={pageTick}/>}
           {tab==='ai'&&<AdminAI users={d.users||[]} profiles={d.cProfs||[]} openUser360={openUser360} exportCsv={exportCsv} settingsReady={settingsReady} reloadSettings={()=>loadStatic(false,['settings'],true)} aiOn={aiOn} setAiOn={setAiOn} aiFreeLim={aiFreeLim} setAiFreeLim={setAiFreeLim} aiProLim={aiProLim} setAiProLim={setAiProLim} onSave={()=>saveAllSettings('المساعد الذكي')} aiDiag={aiDiag} aiLogs={d.ai} aiLogsState={d.sources?.ai} aiPage={pageInfo('ai')} onLoadMore={appendPage} paging={paging} runDiagnostic={async()=>{setAiDiag('جاري الفحص…');const r=await adminApi('/api/ai',{action:'ask',question:'اختبار سريع: ما عاصمة مصر؟'},30000);setAiDiag(r.ok&&r.answer?`يعمل — ${r.model||'Gemini'}`:`لا يعمل — ${r.reason||r.error||'سبب غير معروف'}${r.reason==='no_key'?' (أضف GEMINI_API_KEY في Vercel)':''}`)}}/>}
           {tab==='referrals'&&<AdminReferrals d={d} openUser360={openUser360} pageInfo={pageInfo} onLoadMore={appendPage} paging={paging}/>}
           {tab==='releases'&&<AdminReleases d={d} setMsg={setMsg}/>}

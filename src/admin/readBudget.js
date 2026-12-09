@@ -1,4 +1,4 @@
-export const TAB_SOURCES={home:['settings','subsCount'],users:['users','profiles','usersTotal','subs'],ai:['settings','users','profiles'],referrals:['users','profiles'],releases:['settings','users','usersTotal'],website:['settings'],audio:['settings'],set:['settings']}
+export const TAB_SOURCES={home:['settings','subsCount'],users:['users','usersTotal','subsCount'],ai:['settings','users','profiles'],referrals:['users','profiles'],releases:['settings','users','usersTotal'],website:['settings'],audio:['settings'],set:['settings']}
 export const adminSourcesForTab=tab=>[...new Set(['settings',...(TAB_SOURCES[tab]||[])])]
 // There used to be a SOURCE_LIMITS table here claiming settings 1, users 50, profiles 50, subs 50, payments 50, ai 50.
 // No query read it: the only place it appeared was a label in Admin.jsx, so it described a bound nothing enforced. The

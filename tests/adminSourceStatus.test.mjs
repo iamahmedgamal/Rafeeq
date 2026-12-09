@@ -57,13 +57,15 @@ test('Users exposes its guarded shared refresh action after successful loading t
   assert.ok(src.includes('actions={<><Button onClick={reload} disabled={loading}>'))
   assert.ok(src.indexOf('if (!d.usersLoaded)')<src.indexOf('actions={<><Button'))
   const parent=fs.readFileSync(new URL('../src/Admin.jsx',import.meta.url),'utf8')
-  assert.ok(parent.includes("loading={staticLoading} reload={()=>loadStatic(false,['users','profiles','subs','usersTotal'])}"))
+  assert.ok(parent.includes("loading={staticLoading} reload={reloadUsers}"),'the users refresh goes through reloadUsers, which marks the records unread before re-reading them')
+  assert.ok(parent.includes("dataSnapshot.current={...dataSnapshot.current,recordUids:[],recordsError:''}"),'a refresh must not keep the previous answer for a uid')
 })
 
 test('Users Pro filtering and export require the matching profile source, not only user rows',()=>{
   const src=fs.readFileSync(new URL('../src/admin/AdminUsers.jsx',import.meta.url),'utf8')
   // Pro is derived from the subscription now, so the filter needs the subscription source, not the profile source.
-  assert.ok(src.includes("const proFilterUnavailable = seg === 'pro' && !d.subsLoaded"))
+  assert.ok(src.includes('const unreadRecords = rows.filter(r => !r.recordsRead).length'))
+  assert.ok(src.includes("const proFilterUnavailable = seg === 'pro' && unreadRecords > 0"),'the Pro filter is unavailable while any shown row still has an unread record, not merely when a page source failed')
   assert.ok(src.includes('<Button disabled={proFilterUnavailable} onClick={() => exportCsv('))
   assert.ok(src.includes('{proFilterUnavailable ? <p role="alert"'))
   assert.ok(src.includes(': <DataTable label="جدول المستخدمين"'))

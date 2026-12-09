@@ -42,10 +42,13 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
   // Pro comes from the subscription record. The profile's isPro flag is written on grant and never cleared on
   // expiry, so counting it would show lapsed accounts as Pro.
   const subs = useMemo(() => new Map((d.subs || []).map(s => [s.uid, s])), [d.subs])
+  // A person's records are looked up by id for the people on screen. Until that lookup answered for a row, the row
+  // says unread; «no record» is printed only when the server answered and there is none.
+  const recordsRead = useMemo(() => new Set(d.recordUids || []), [d.recordUids])
   const rows = useMemo(() => (d.users || []).map(u => {
     const cp = profiles.get(u.uid) || {}
-    return { ...u, id: u.uid, displayName: cp.displayName || u.name || '', username: cp.username || '', sub: subs.get(u.uid) || null, pro: computeSubscriptionStatus(subs.get(u.uid)), points: Number(cp.points || 0), referrals: Number(cp.referralsCount || 0), provider: providerOf(u), firstAt: toDate(u.firstSeen)?.getTime() || 0, lastAt: toDate(u.lastSeen || u.firstSeen)?.getTime() || 0 }
-  }), [d.users, profiles, subs])
+    return { ...u, id: u.uid, displayName: cp.displayName || u.name || '', username: cp.username || '', sub: subs.get(u.uid) || null, recordsRead: recordsRead.has(u.uid), pro: computeSubscriptionStatus(subs.get(u.uid)), points: Number(cp.points || 0), referrals: Number(cp.referralsCount || 0), provider: providerOf(u), firstAt: toDate(u.firstSeen)?.getTime() || 0, lastAt: toDate(u.lastSeen || u.firstSeen)?.getTime() || 0 }
+  }), [d.users, profiles, subs, recordsRead])
 
   const usersPage = (pageInfo && pageInfo('users')) || {}
   const loadedUsers = (d.users || []).length
@@ -57,7 +60,8 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
     if (!needle) return true
     return [r.displayName, r.username, r.email, r.uid, r.device].some(x => catalogSearchKey(x).includes(needle))
   })
-  const proFilterUnavailable = seg === 'pro' && !d.subsLoaded
+  const unreadRecords = rows.filter(r => !r.recordsRead).length
+  const proFilterUnavailable = seg === 'pro' && unreadRecords > 0
   const act = activeUsers(d.users || [], metricNow)
   const google = rows.filter(r => r.provider === 'google.com').length
 
@@ -69,7 +73,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
       </div>) } },
     { key: 'provider', label: 'طريقة محفوظة', render: r => <Badge tone={r.provider === 'anonymous' ? 'neutral' : 'brand'}>{PROVIDER_LABELS[r.provider] || r.provider}</Badge> },
     { key: 'platform', label: 'نظام جهاز آخر دخول', render: r => <span className="text-sm">{shownOr(PLATFORM_LABELS[r.platform] || r.platform)}{shownOr(r.appVersion, '') && <span className="ms-1 text-slate-400 rf-num" dir="ltr">v{shownOr(r.appVersion, '')}</span>}</span> },
-    { key: 'isPro', label: 'الباقة', sort: r => (r.pro.isPro ? 1 : 0), render: r => (r.pro.isPro ? <Badge tone="pro">Pro</Badge> : <span className="text-sm text-slate-600 dark:text-slate-400">{d.subsLoaded ? (r.sub ? (r.pro.tier === 'expired' ? `منتهي${r.pro.expiresAt ? ' ' + arDateTime(r.pro.expiresAt, { time: false, timeZone: 'Africa/Cairo' }) : ''}` : 'مجاني') : 'مفيش سجل اشتراك') : 'مش مقروء'}</span>) },
+    { key: 'isPro', label: 'الباقة', sort: r => (r.pro.isPro ? 1 : 0), render: r => (r.pro.isPro ? <Badge tone="pro">Pro</Badge> : <span className="text-sm text-slate-600 dark:text-slate-400">{r.recordsRead ? (r.sub ? (r.pro.tier === 'expired' ? `منتهي${r.pro.expiresAt ? ' ' + arDateTime(r.pro.expiresAt, { time: false, timeZone: 'Africa/Cairo' }) : ''}` : 'مجاني') : 'مفيش سجل اشتراك') : <span title="سجل الاشتراك لسه ما اتقراش">لسه ما اتقراش</span>}</span>) },
     { key: 'points', label: 'النقاط', align: 'end', render: r => <span className="rf-num">{fmtNum(profiles.has(r.uid)?r.points:null)}</span> },
     { key: 'firstAt', label: 'أول دخول', render: r => <span className="text-sm text-slate-500">{rel(r.firstSeen)}</span> },
     { key: 'lastAt', label: 'آخر ظهور', render: r => <span className="text-sm">{rel(r.lastSeen || r.firstSeen)}</span> }
@@ -106,6 +110,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
           <Segmented value={seg} onChange={setSeg} options={[['all', 'الكل'], ['active', 'نشط'], ['dormant', 'خامل'], ['pro', 'Pro']]} />
         </div>
         <p className="border-b border-line px-3 py-1.5 text-xs text-slate-500 dark:border-night-line dark:text-slate-400">{PAGE_SEARCH_NOTE} · الفلاتر كمان على المحمّل</p>
+        {d.recordsError&&<p role="alert" className="border-b border-line px-3 py-2 text-xs leading-6 text-amber-700 dark:border-night-line dark:text-amber-300">{sourceMessage(d.recordsError)}</p>}
         {proFilterUnavailable ? <p role="alert" className="p-4 text-sm text-rose-700 dark:text-rose-300">ملفات المجتمع ما اتحمّلتش؛ فلتر Pro مش متاح دلوقتي. حدّث البيانات أو اختار فلتر تاني.</p> : <DataTable label="جدول المستخدمين" columns={columns} rows={filtered} onRowClick={r => openUser360(r.uid)} cardRender={r => (
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
@@ -130,7 +135,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
         <Stat label="سجلات محمّلة" value={fmtNum(rows.length)} foot={totalFoot(sourceHasData(d.sources?.usersTotal), d.st?.usersTotal, fmtNum)} />
         <Stat label="Google في السجلات المحمّلة" value={fmtNum(google)} foot={loadedShareFoot(rows.length, google, fmtNum)} />
         <Stat label="نشطين 30 يوم" value={fmtNum(act.mau)} foot={`يومي ${fmtNum(act.dau)} · آخر ظهور مسجل في العينة`} />
-        <Stat label="Pro" value={fmtNum(d.subsLoaded ? rows.filter(r => r.pro.isPro).length : null)} foot={d.subsLoaded ? 'من سجلات الاشتراكات المطابقة، مش من علم الملف' : 'سجلات الاشتراكات مش مقروءة'} />
+        <Stat label="اشتراكات Pro فعّالة" value={fmtNum(Number.isFinite(d.st?.subsCount) ? d.st.subsCount : null)} foot={Number.isFinite(d.st?.subsCount) ? 'رقم من السيرفر: الحسابات المسجّلة pro وحالتها active، من غير مراجعة تاريخ الانتهاء' : sourceMessage(d.sources?.subsCount) || 'لسه ما اتقرأتش'} />
       </div>
       </div>
       {isOwner&&<details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line" data-testid="users-advanced"><summary className="cursor-pointer font-bold">أدوات متقدمة</summary><div className="mt-3"><UserDirectory onOpen={openUser360}/></div></details>}

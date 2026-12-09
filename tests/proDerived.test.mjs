@@ -17,7 +17,9 @@ test('no dashboard screen decides Pro from the stored profile flag', () => {
   // the users table, its Pro filter and its Pro count all read the subscription
   assert.match(users, /pro: computeSubscriptionStatus\(subs\.get\(u\.uid\)\)/)
   assert.match(users, /seg === 'pro' && !r\.pro\.isPro/)
-  assert.match(users, /d\.subsLoaded \? rows\.filter\(r => r\.pro\.isPro\)\.length : null/)
+  assert.match(users, /اشتراكات Pro فعّالة/)
+  assert.match(users, /Number\.isFinite\(d\.st\?\.subsCount\) \? d\.st\.subsCount : null/,'the users tab prints the same server count as the overview, not a count of the page')
+  assert.ok(!/rows\.filter\(r => r\.pro\.isPro\)\.length/.test(users),'a page count is no longer printed as the Pro number')
   assert.ok(!/\br\.isPro\b/.test(users))
   // the overview's Pro stat is a server count of tier pro and status active, and its label says exactly that
   assert.match(overview, /proUsersLoaded\?proUsersCount:null/)
@@ -30,9 +32,9 @@ test('the Pro count cannot print before the subscription read lands', () => {
   const admin = read('src/Admin.jsx')
   const budget = read('src/admin/readBudget.js')
   assert.match(budget, /home:\['settings','subsCount'\]/)
-  assert.match(budget, /users:\['users','profiles','usersTotal','subs'\]/)
+  assert.match(budget, /users:\['users','usersTotal','subsCount'\]/,'the users tab no longer reads the first page of profiles and subscriptions')
   assert.match(admin, /subs:\(\)=>readPage\('subs',query\(col\('subscriptions'\),limit\(PAGE_SIZE\)\)/)
-  assert.match(admin, /subs:subs\.value\|\|\[\],subsLoaded:sourceHasData\(subs\.state\)/)
+  assert.match(admin, /subs:subs\.value\|\|\[\]/)
   assert.match(admin, /subsCount:\(\)=>cnt\(query\(col\('subscriptions'\),where\('tier','==','pro'\),where\('status','==','active'\)\)\)/)
   assert.match(admin, /proUsersLoaded=\{Number\.isFinite\(d\.st\?\.subsCount\)\}/)
 })
@@ -43,4 +45,25 @@ test('grant and revoke move the subscription record, not only the profile flag',
   assert.match(admin, /loadStatic\(false,\['profiles','payments','subs'\]\)/)
   // the panel reads the subscription doc alongside the user and profile docs
   assert.match(admin, /\['users','communityProfiles','subscriptions'\]\.map\(kind=>getDocFromServer/)
+})
+
+// The users table shows 50 people; their records are looked up by id. Reading the first 50 documents of a collection
+// and matching them against the page is what printed «مفيش سجل اشتراك» for people whose record sat outside that page.
+test('the users tab reads the records of the people on the page, by id', () => {
+  const admin = read('src/Admin.jsx')
+  const users = read('src/admin/AdminUsers.jsx')
+  assert.match(admin, /where\(documentId\(\),'in',chunk\)/)
+  assert.match(admin, /for\(let i=0;i<need\.length;i\+=30\)/, 'the id lookup stays inside the 30-value in-clause limit')
+  assert.match(admin, /const known=new Set\(dataSnapshot\.current\.recordUids\|\|\[\]\)/)
+  assert.match(admin, /recordUids:\[\.\.\.new Set\(\[\.\.\.\(prev\.recordUids\|\|\[\]\),\.\.\.chunk\]\)\]/, 'a uid is marked read only after its records came back')
+  assert.match(admin, /if\(selectedTab==='users'&&d\.usersLoaded\)void readUserRecords\(\)/)
+  assert.match(users, /recordsRead: recordsRead\.has\(u\.uid\)/)
+  // three states, not two: unread, read and empty, read and present
+  assert.match(users, /\{r\.recordsRead \? \(r\.sub \?/)
+  assert.match(users, /'مفيش سجل اشتراك'/)
+  assert.match(users, />لسه ما اتقراش<\/span>/)
+  assert.match(users, /title="سجل الاشتراك لسه ما اتقراش"/, 'the unread cell says what is unread on hover')
+  assert.ok(!/مش مقروء/.test(users), 'unread-as-a-message wording is gone from this cell')
+  // a failed lookup says so instead of passing for empty
+  assert.match(users, /\{d\.recordsError&&<p role="alert"/)
 })
