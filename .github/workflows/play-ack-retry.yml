@@ -1,0 +1,29 @@
+# Hourly retry for Google Play purchases whose acknowledgement failed. The grant is already on the account and Google
+# refunds an unacknowledged purchase after three days, so this runs every hour until Google takes the ack. The endpoint
+# reads the pending subscriptions itself: this job sends the secret and nothing else, and no user data passes through it.
+name: Play ack retry
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: play-ack-retry
+  cancel-in-progress: false
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Ask the server to retry the pending acknowledgements
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          ENDPOINT: ${{ vars.PLAY_ACK_ENDPOINT || 'https://rafeeq-eg.pages.dev/api/promo' }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then echo "CRON_SECRET is not set on this repository"; exit 1; fi
+          code=$(curl -sS -o /tmp/ack.json -w '%{http_code}' -X POST "$ENDPOINT" \
+            -H "Authorization: Bearer $CRON_SECRET" -H 'Content-Type: application/json' \
+            -d '{"action":"play_ack_retry"}')
+          cat /tmp/ack.json
+          if [ "$code" != "200" ]; then echo "server answered $code"; exit 1; fi

@@ -144,10 +144,89 @@ export default async function handler(req, res) {
     const accessToken = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
     const fsHeaders = { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' }
 
+    // The ack retry job. An unacknowledged Play purchase is refunded by Google after three days and the grant is
+    // already on the account, so this branch answers to CRON_SECRET instead of an identity: it is the one caller
+    // here that is not a person. Every hour it asks Google to acknowledge; after three days of that failing it asks
+    // Google what happened to the money, and only a refund that Google confirms takes the term away. Silence from
+    // Google never does: the retry missing is our failure, not the payer's.
+    if (action === 'play_ack_retry') {
+      const cronSecret = process.env.CRON_SECRET
+      if (!cronSecret || req.headers.authorization !== `Bearer ${cronSecret}`) return res.status(401).json({ error: 'auth' })
+      const playSa = process.env.PLAY_SERVICE_ACCOUNT_JSON ? JSON.parse(process.env.PLAY_SERVICE_ACCOUNT_JSON) : sa
+      const playAccess = await getGoogleAccessToken(playSa, [PLAY_SCOPE])
+      const docRoot = `projects/${sa.project_id}/databases/(default)/documents`
+      const pending = await fetch(`${base}:runQuery`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ structuredQuery: {
+        from: [{ collectionId: 'subscriptions' }],
+        where: { fieldFilter: { field: { fieldPath: 'ackPending' }, op: 'EQUAL', value: { booleanValue: true } } },
+        limit: 50
+      } }) })
+      if (!pending.ok) return res.status(503).json({ error: 'تعذر قراءة الاشتراكات المعلقة.' })
+      const rows = await pending.json()
+      const nowMs = Date.now(), nowIso = new Date(nowMs).toISOString(), THREE_DAYS = 3 * 864e5
+      let acked = 0, revoked = 0, kept = 0, needsOwnerReview = 0, commitFailed = 0
+      for (const row of Array.isArray(rows) ? rows : []) {
+        const doc = row?.document
+        if (!doc?.name) continue
+        const sub = fromFsDoc(doc)
+        // The document id is the uid, so a record written before this field existed still resolves to its owner.
+        const uid = String(sub.uid || doc.name.split('/').pop() || '').trim()
+        if (!isSafeId(uid)) continue
+        const failedAt = Date.parse(sub.ackFailedAt || '') || 0
+        const overThreeDays = failedAt > 0 && nowMs - failedAt >= THREE_DAYS
+        const tokenId = String(sub.playTokenId || '').trim()
+        const purchaseRes = tokenId ? await fetch(`${base}/playPurchases/${encodeURIComponent(tokenId)}`, { headers: fsHeaders }).catch(() => null) : null
+        const purchase = purchaseRes && purchaseRes.ok ? fromFsDoc(await purchaseRes.json()) : null
+        const token = String(purchase?.purchaseToken || '')
+        if (!token) {
+          // There is nothing here to acknowledge with, so no retry can ever succeed. After three days that is the
+          // owner's to see, not a row that quietly counts as "kept" every hour.
+          if (!overThreeDays) { kept++; continue }
+          needsOwnerReview++
+          const flagged = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: [
+            partialUpdateWrite(doc.name, { needsOwnerReview: true, needsOwnerReviewAt: nowIso }, { updateTime: doc.updateTime })
+          ] }) }).catch(() => null)
+          if (!(flagged && flagged.ok)) commitFailed++
+          continue
+        }
+        const ok = await acknowledgePlaySubscription(String(sub.playProductId || purchase?.productId || ''), token, playAccess).catch(() => false)
+        if (ok) {
+          acked++
+          const cleared = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: [
+            partialUpdateWrite(doc.name, { ackPending: false, ackedAt: nowIso, needsOwnerReview: false }, { updateTime: doc.updateTime })
+          ] }) }).catch(() => null)
+          if (!(cleared && cleared.ok)) commitFailed++
+          continue
+        }
+        if (!overThreeDays) { kept++; continue }
+        const got = await fetchPlaySubscription(token, playAccess).catch(() => ({ error: 'network' }))
+        if (got.error) {
+          needsOwnerReview++
+          const flagged = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: [
+            partialUpdateWrite(doc.name, { needsOwnerReview: true, needsOwnerReviewAt: nowIso }, { updateTime: doc.updateTime })
+          ] }) }).catch(() => null)
+          if (!(flagged && flagged.ok)) commitFailed++
+          continue
+        }
+        const ent = entitlementFromSubscriptionV2(got.data, allowedPlayProducts())
+        if (ent.ok) { kept++; continue }
+        revoked++
+        const auditId = `play_ack_${uid}_${nowMs}`
+        const pulled = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: [
+          partialUpdateWrite(doc.name, { tier: 'free', status: 'refunded', expiresAt: nowIso, ackPending: false, revokedAt: nowIso, revokedReason: ent.reason || 'not_active' }, { updateTime: doc.updateTime }),
+          partialUpdateWrite(`${docRoot}/communityProfiles/${uid}`, { isPro: false, proAppearanceUntil: '' }),
+          partialUpdateWrite(`${docRoot}/proAuditLogs/${auditId}`, { action: 'play_ack_revoke', uid, reason: ent.reason || 'not_active', state: ent.state || '', at: nowIso }, { exists: false })
+        ] }) }).catch(() => null)
+        if (!(pulled && pulled.ok)) commitFailed++
+      }
+      // A refused write means the hour did nothing, and a green run would hide that. The next run retries the same
+      // records, so this answers a failure without losing anything.
+      return res.status(commitFailed ? 500 : 200).json({ ok: commitFailed === 0, acked, revoked, kept, needsOwnerReview, commitFailed })
+    }
+
     if (action === 'play_verify') {
       const user = await verifyUserToken(req)
       if (!user) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
-      if (user.isAnonymous || !user.email) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل الأول', code: 'login_required' })
+      if (user.isAnonymous || !user.email || !user.emailVerified) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل الأول', code: 'login_required' })
       const purchaseToken = cleanPlayToken(req.body.purchaseToken)
       if (!purchaseToken) return res.status(400).json({ error: 'بيانات الشراء غير صحيحة' })
       const playSa = process.env.PLAY_SERVICE_ACCOUNT_JSON ? JSON.parse(process.env.PLAY_SERVICE_ACCOUNT_JSON) : sa
@@ -169,13 +248,22 @@ export default async function handler(req, res) {
       const startsAt = (curSub?.tier === 'pro' && curSub.startsAt) || ent.startsAt || nowIso
       const docBase = `projects/${sa.project_id}/databases/(default)/documents`
       const commit = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: [
-        { currentDocument: tokDoc ? { updateTime: tokDoc.updateTime } : { exists: false }, update: { name: `${docBase}/playPurchases/${tokId}`, fields: toFsDoc({ uid: user.uid, productId: ent.productId, lastVerifiedAt: nowIso, state: ent.state }) } },
-        { currentDocument: subDoc ? { updateTime: subDoc.updateTime } : { exists: false }, update: { name: `${docBase}/subscriptions/${user.uid}`, fields: { uid: toFsValue(user.uid), email: toFsValue(user.email), tier: toFsValue('pro'), packageName: toFsValue('Pro'), status: toFsValue('active'), startsAt: toFsValue(startsAt), expiresAt: toFsValue(expiresAt), source: toFsValue('google_play'), playProductId: toFsValue(ent.productId), updatedAt: toFsValue(nowIso) } } },
+        { currentDocument: tokDoc ? { updateTime: tokDoc.updateTime } : { exists: false }, update: { name: `${docBase}/playPurchases/${tokId}`, fields: toFsDoc({ uid: user.uid, productId: ent.productId, lastVerifiedAt: nowIso, state: ent.state, test: Boolean(ent.test), purchaseToken }) } },
+        { currentDocument: subDoc ? { updateTime: subDoc.updateTime } : { exists: false }, update: { name: `${docBase}/subscriptions/${user.uid}`, fields: { uid: toFsValue(user.uid), email: toFsValue(user.email), tier: toFsValue('pro'), packageName: toFsValue('Pro'), status: toFsValue('active'), startsAt: toFsValue(startsAt), expiresAt: toFsValue(expiresAt), source: toFsValue('google_play'), playProductId: toFsValue(ent.productId), playTest: toFsValue(Boolean(ent.test)), playTokenId: toFsValue(tokId), ackPending: toFsValue(Boolean(ent.needsAck)), updatedAt: toFsValue(nowIso) } } },
         partialUpdateWrite(`${docBase}/communityProfiles/${user.uid}`, { isPro: true, proAppearanceUntil: expiresAt })
       ] }) })
       if (!commit.ok) return res.status(409).json({ error: 'تعذر تفعيل الاشتراك، حاول مرة أخرى' })
-      if (ent.needsAck) await acknowledgePlaySubscription(ent.productId, purchaseToken, playAccess).catch(() => false)
-      return res.status(200).json({ ok: true, tier: 'pro', packageName: 'Pro', startsAt, expiresAt, source: 'google_play' })
+      // The grant above is committed already. Google refunds an unacknowledged purchase after three days, so the
+      // outcome is written down instead of thrown away and the hourly job in this file picks it up.
+      const acked = ent.needsAck ? await acknowledgePlaySubscription(ent.productId, purchaseToken, playAccess).catch(() => false) : true
+      let ackMarked = acked
+      if (!acked) {
+        const marked = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: [
+          partialUpdateWrite(`${docBase}/subscriptions/${user.uid}`, { ackPending: true, ackFailedAt: nowIso })
+        ] }) }).catch(() => null)
+        ackMarked = Boolean(marked && marked.ok)
+      }
+      return res.status(200).json({ ok: true, tier: 'pro', packageName: 'Pro', startsAt, expiresAt, source: 'google_play', test: Boolean(ent.test), ackPending: !acked, ackMarked })
     }
 
     if (action === 'redeem') {

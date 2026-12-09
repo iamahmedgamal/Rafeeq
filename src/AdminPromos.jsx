@@ -20,6 +20,7 @@ import { REVIEW_STATES } from './admin/paymentMetrics'
 import {promoInventoryPage,appendPromoInventory} from './admin/promoInventoryPage'
 import {readPromoSource} from './admin/promoSourceRead'
 import DateInput from './components/ui/DateInput.jsx'
+import PlayPurchasesSection from './admin/PlayPurchasesSection'
 import { arDateTime, dmy } from './utils/dateFormat.js'
 import { paymentDestination } from './utils/paymentLinks.js'
 import { INSTAPAY, PAYPAL } from './config'
@@ -555,6 +556,8 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
         <p className="text-xs text-slate-500">السجل المحمّل مش عدد كل التفعيلات. {inventoryScope==='dated'?'السجلات بلا تاريخ تفعيل لا تظهر في الترتيب ده.':'الترتيب بالهوية يشمل اللي بدون تاريخ تفعيل.'}</p>
         {redemptionsLoad==='ready'&&!redemptions.length && <p className="text-xs text-slate-500 dark:text-slate-400">لا توجد تفعيلات مسجلة بعد.</p>}
       </div>
+
+      <PlayPurchasesSection />
 
       </>}
 

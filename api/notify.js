@@ -52,9 +52,11 @@ export default async function handler(req, res) {
   if (!canSend(perms, !!all)) return res.status(403).json({ error: 'الإرسال لكل المستخدمين يحتاج صلاحية الرسائل' })
 
   const sa = getServiceAccount()
-  if (!sa) return res.status(200).json({ sent: 0, skipped: true, reason: 'FIREBASE_SERVICE_ACCOUNT not set on Vercel' })
+  // Nothing was sent, so nothing may answer 200: the sender has to see that the server is not configured.
+  if (!sa) return res.status(503).json({ ok: false, sent: 0, reason: 'service_account_missing', error: 'الإرسال متوقف: إعدادات الإشعارات ناقصة على السيرفر.' })
   try {
-    if (!body || (!all && (!Array.isArray(uids) || !uids.length))) return res.status(200).json({ sent: 0, skipped: true })
+    if (!body) return res.status(400).json({ ok: false, sent: 0, reason: 'empty_body', error: 'نص الإشعار فاضي.' })
+    if (!all && (!Array.isArray(uids) || !uids.length)) return res.status(400).json({ ok: false, sent: 0, reason: 'no_targets', error: 'مفيش مستخدمين محددين.' })
 
     const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`
     const dsToken = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
@@ -74,7 +76,22 @@ export default async function handler(req, res) {
         pageToken = j.nextPageToken || ''
       } while (pageToken && tokens.size < MAX_BROADCAST_TOKENS)
     } else {
-      const uniqueUids = [...new Set(uids.map(String).filter(isSafeId))].slice(0, 100)
+      // A tickets-only staffer may notify the owner of a ticket they are working, and nobody else. "Open" is taken
+      // as "not closed", not as a list of the three statuses that exist today: a status added tomorrow is still a
+      // live conversation, and an allow-list would quietly stop support from answering it.
+      let uniqueUids = [...new Set(uids.map(String).filter(isSafeId))].slice(0, 100)
+      if (!perms.outbound) {
+        uniqueUids = uniqueUids.slice(0, 20)
+        for (const targetUid of uniqueUids) {
+          const qr = await fetch(`${base}:runQuery`, { method: 'POST', headers: { Authorization: `Bearer ${dsToken}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'tickets' }], where: { fieldFilter: { field: { fieldPath: 'uid' }, op: 'EQUAL', value: { stringValue: targetUid } } }, limit: 5 } }) }).catch(() => null)
+          const rows = qr && qr.ok ? await qr.json().catch(() => []) : []
+          const hasOpen = Array.isArray(rows) && rows.some(row => {
+            const status = row?.document?.fields?.status?.stringValue
+            return typeof status === 'string' && status !== 'closed'
+          })
+          if (!hasOpen) return res.status(403).json({ error: 'صلاحية التذاكر تبعت لصاحب تذكرة مفتوحة بس. الإرسال لغيره محتاج صلاحية الرسائل.' })
+        }
+      }
       await Promise.all(uniqueUids.map(async uid => {
         try {
           const r = await fetch(`${base}/fcmTokens/${encodeURIComponent(uid)}`, { headers: { Authorization: `Bearer ${dsToken}` } })
@@ -86,7 +103,7 @@ export default async function handler(req, res) {
       }))
     }
 
-    if (!tokens.size) return res.status(200).json({ sent: 0, skipped: true })
+    if (!tokens.size) return res.status(200).json({ ok: true, sent: 0, reason: 'no_devices' })
     const accessToken = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/firebase.messaging'])
     const { sent, dead } = await sendBatch([...tokens.entries()].slice(0, MAX_BROADCAST_TOKENS), sa.project_id, accessToken, title, body, targetTab ? { targetTab } : {})
     // keep the device list clean: uninstalled apps and expired tokens are removed after a failed send
