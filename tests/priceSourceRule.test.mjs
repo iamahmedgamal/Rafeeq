@@ -30,7 +30,9 @@ test('the screen refuses the bare name before it opens the review, and says why'
 test('the log count waits for the read and its sentence is whole', () => {
   assert.ok(!source.includes('محمّل {log.length} تغيير،30في الدفعة'), 'the broken count sentence is gone')
   assert.match(source, /\{historyState==='ready'&&<p className="text-xs" title=/, 'a read log counts what it holds')
-  assert.match(source, /محمّل \{log\.length\} تغيير/, 'and the count is the whole visible line')
+  // Changed 2026-12-09: the sentence carried a fixed «تغيير» for every count, so two changes read «محمّل 2 تغيير».
+  // It now counts the word too. The guard keeps its meaning: the count waits for the read and is the whole visible line.
+  assert.match(source, /محمّل \{changeWord\(log\.length\)\}/, 'and the count is the whole visible line')
 })
 
 test('a list cut to six rows says it is cut', () => {
