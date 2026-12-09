@@ -2,8 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
-  ANNOUNCEMENTS_LIMIT, ANNOUNCEMENTS_PAGE, ANNOUNCEMENTS_TTL_MS, ANNOUNCEMENTS_NO_SIGNAL_TTL_MS, ANNOUNCEMENTS_BACKOFF_MS,
-  POPUP_PAGE, announcementsNeedRefresh, clearAnnouncements, mergeAnnouncementRows, nextScheduledAt, popupQuery,
+  ANNOUNCEMENTS_LIMIT, ANNOUNCEMENTS_PAGE, ANNOUNCEMENTS_FILL_PAGES, ANNOUNCEMENTS_TTL_MS, ANNOUNCEMENTS_NO_SIGNAL_TTL_MS, ANNOUNCEMENTS_BACKOFF_MS,
+  POPUP_PAGE, announcementCursorOf, announcementsNeedRefresh, announcementsUnsettled, clearAnnouncements, mergeAnnouncementRows, nextScheduledAt, popupQuery,
   readAnnouncements, refreshAnnouncements, walkAnnouncementPages, writeAnnouncements,
   __resetAnnouncementsForTests,
 } from '../src/utils/inboxAnnouncements.js'
@@ -107,7 +107,9 @@ test('a failed read keeps the copy it had and is not retried on the next launch'
   assert.equal(loads, 1, 'inside the backoff window nothing is asked again')
   const later = await refreshAnnouncements({ uid: 'u1', signal: ready(500), load: async () => { loads += 1; return [] }, nowMs: 2000 + ANNOUNCEMENTS_BACKOFF_MS + 1 })
   assert.equal(loads, 2)
-  assert.deepEqual(later.rows, [])
+  // A read that comes back empty does not empty the copy: nothing in the app deletes a message document,
+  // so a row the device holds and the read did not mention is still there.
+  assert.deepEqual(later.rows.map(row => row.id), ['kept'])
 })
 
 test('a scheduled announcement already on the device is revealed when its time comes', () => {
@@ -198,11 +200,36 @@ test('the popup query is ordered by ts, so a newer popup cannot sit outside the 
 
 test('a refresh reads the newest page when the index answers, and the whole collection when it does not', () => {
   const src = read('../src/utils/inboxAnnouncements.js')
-  assert.ok(src.includes("orderBy('ts', 'desc'), limit(ANNOUNCEMENTS_PAGE)"), 'the indexed read is a page')
+  assert.ok(src.includes('limit(ANNOUNCEMENTS_PAGE)'), 'the indexed read is a page')
   assert.ok(src.includes("limit(ANNOUNCEMENTS_LIMIT)"), 'the fallback is the read the app always made')
   assert.ok(src.includes("!== 'failed-precondition') throw error"), 'only a missing index falls back, nothing else')
-  const load = src.split('async function defaultLoad(')[1]
+  const load = src.split('export function announcementsLoader(')[1]
   assert.ok(load.indexOf("orderBy('ts', 'desc')") < load.indexOf('limit(ANNOUNCEMENTS_LIMIT)'), 'the ordered read is tried first')
+})
+
+test('the ordered read continues after the ts and the document id, on the index that is already declared', () => {
+  const src = read('../src/utils/inboxAnnouncements.js')
+  const builder = src.split('const orderedPage = point =>')[1].split('return query(base, ...parts)')[0]
+  assert.ok(builder.includes("orderBy('ts', 'desc')"), 'the ts orders the set')
+  assert.ok(builder.indexOf("orderBy('ts', 'desc')") < builder.indexOf("orderBy(documentId(), 'desc')"), 'the document id breaks a tie on the ts')
+  assert.ok(builder.includes('startAfter(value, String(point.id))'), 'the cursor is the ts plus the id, so documents sharing an instant are neither repeated nor skipped')
+  assert.ok(src.includes('Timestamp.fromJSON'), 'a timestamp rebuilt from the copy is the same instant, so a launch resumes exactly where the last one stopped')
+  const indexes = JSON.parse(read('../firestore.indexes.json'))
+  const messages = indexes.indexes.filter(index => index.collectionGroup === 'messages')
+  assert.deepEqual(messages.map(index => index.fields.map(field => `${field.fieldPath}:${field.order || field.arrayConfig}`)), [
+    ['to:ASCENDING', 'ts:DESCENDING'],
+    ['to:ASCENDING', 'kind:ASCENDING', 'ts:DESCENDING'],
+  ], 'no new index: the declared one already sorts __name__ in the direction of its last field')
+})
+
+test('a cursor keeps the exact instant of the document it stopped after', async () => {
+  const { Timestamp } = await import('firebase/firestore')
+  const at = Timestamp.fromMillis(1_700_000_000_123)
+  const cursor = announcementCursorOf({ id: 'doc-a', ts: at })
+  assert.equal(cursor.id, 'doc-a')
+  assert.equal(cursor.ms, 1_700_000_000_123, 'the millisecond form keeps the instant the app sorts on')
+  assert.ok(Timestamp.fromJSON(JSON.parse(JSON.stringify(cursor)).tsJSON).isEqual(at), 'and the timestamp survives a copy on the device exactly')
+  assert.equal(announcementCursorOf({ id: 'doc-b', ts: 1_700_000_000_123 }).tsJSON, null, 'a plain number has no timestamp form, and the millisecond fallback is what is left')
 })
 
 // A fake ordered read over a fixed set of rows: the newest page first, then the next page, exactly as the
@@ -283,7 +310,7 @@ test('a copy from before this build is read in full once, so an announcement the
     asked = options
     return { rows: [announcement(1, 10), announcement(61, 1)], complete: true }
   } })
-  assert.deepEqual(asked, { held: [announcement(1, 10)], full: true }, 'the first read after the upgrade asks for the whole set')
+  assert.deepEqual(asked, { held: [announcement(1, 10)], full: true, cursor: null, safety: false }, 'the first read after the upgrade asks for the whole set, and for the one unordered read')
   assert.deepEqual(read.rows.map(row => row.id), ['m1', 'm61'], 'the announcement that fell past the old page is back')
   assert.equal(read.complete, true)
   await refreshAnnouncements({ uid: 'u1', signal: ready(900), nowMs: 3000, load: async options => { asked = options; return { rows: [], complete: false } } })
@@ -305,4 +332,104 @@ test('community routes read one page, and the family log reads a recent window',
   assert.ok(family.includes("orderBy('administeredAt', 'desc'), limit(20))"))
   const grants = read('../src/utils/rewardGrants.js')
   assert.ok(grants.includes('limit(50)'))
+})
+
+// A paged read that honours the document it is told to continue after, the way the index does: the fixture
+// holds the rows in the order the query returns them, and resuming after a document starts at the row that
+// follows it.
+function resumableRows(rows) {
+  const reads = []
+  const fetchPage = async cursor => {
+    const start = cursor && cursor.id ? rows.findIndex(row => row.id === cursor.id) + 1 : 0
+    const page = rows.slice(start, start + ANNOUNCEMENTS_PAGE)
+    reads.push(page.map(row => row.id))
+    return { rows: page, cursor: page.length ? announcementCursorOf(page[page.length - 1]) : null }
+  }
+  return { fetchPage, reads }
+}
+
+test('a cold start reads a bounded part of the set per launch, and the next launch continues where it stopped', async () => {
+  const rows = Array.from({ length: 300 }, (_, i) => announcement(300 - i, 1_700_000_000_000 + (300 - i)))
+  const { fetchPage, reads } = resumableRows(rows)
+  const first = await walkAnnouncementPages({ fetchPage, stopAtHeld: false, maxPages: ANNOUNCEMENTS_FILL_PAGES })
+  assert.equal(reads.length, ANNOUNCEMENTS_FILL_PAGES, 'one launch reads its budget of pages, not the collection')
+  assert.equal(first.rows.length, ANNOUNCEMENTS_FILL_PAGES * ANNOUNCEMENTS_PAGE, '180 documents of the 300, so the launch stays bounded')
+  assert.equal(first.complete, false, 'the copy says the set is not fully read')
+  assert.equal(first.cursor.id, rows[first.rows.length - 1].id, 'the copy remembers the document it stopped after')
+  const second = await walkAnnouncementPages({ fetchPage, stopAtHeld: false, maxPages: ANNOUNCEMENTS_FILL_PAGES, startCursor: first.cursor })
+  assert.equal(second.complete, true, 'the next launch reaches the end')
+  const all = [...first.rows, ...second.rows].map(row => row.id)
+  assert.deepEqual(all, rows.map(row => row.id), 'every document once, in order, with no gap at the boundary')
+  assert.equal(new Set(all).size, 300, 'and nothing read twice')
+})
+
+test('documents that share one instant are neither repeated nor skipped when a launch resumes', async () => {
+  const rows = Array.from({ length: 130 }, (_, i) => ({ id: `m${i + 1}`, to: 'all', ts: 1_700_000_000_000 }))
+  const { fetchPage } = resumableRows(rows)
+  let cursor = null
+  const seen = []
+  for (let launch = 0; launch < 5; launch += 1) {
+    const read = await walkAnnouncementPages({ fetchPage, stopAtHeld: false, maxPages: 1, startCursor: cursor })
+    seen.push(...read.rows.map(row => row.id))
+    cursor = read.cursor
+    if (read.complete) break
+  }
+  assert.deepEqual(seen, rows.map(row => row.id), 'sixty documents share the ts, and the id carries the walk past them exactly once')
+  assert.equal(new Set(seen).size, 130)
+})
+
+test('an unfinished fill continues on the next launch whatever the signal says', async () => {
+  withStorage(fakeStorage()); __resetAnnouncementsForTests()
+  const asked = []
+  const load = async options => {
+    asked.push(options)
+    if (asked.length === 1) return { rows: [announcement(1, 100), announcement(2, 90)], complete: false, cursor: announcementCursorOf({ id: 'm2', ts: 90 }), safety: true }
+    return { rows: [announcement(3, 80)], complete: true, cursor: null, safety: true }
+  }
+  const first = await refreshAnnouncements({ uid: 'u1', signal: ready(500), load, nowMs: 1000 })
+  assert.equal(first.complete, false, 'the copy is not settled yet')
+  assert.equal(first.cursor.id, 'm2', 'and it holds the document to continue after')
+  const second = await refreshAnnouncements({ uid: 'u1', signal: ready(500), load, nowMs: 2000 })
+  assert.equal(asked.length, 2, 'the same signal still continues the fill: an unfinished walk is not a settled copy')
+  assert.equal(asked[1].full, true, 'the next launch is still asking for the whole set')
+  assert.equal(asked[1].cursor.id, 'm2', 'from where the last one stopped')
+  assert.deepEqual(second.rows.map(row => row.id), ['m1', 'm2', 'm3'])
+  assert.equal(second.complete, true)
+  assert.equal(second.cursor, undefined, 'a finished fill keeps no cursor')
+  assert.equal(announcementsUnsettled(second), false)
+  await refreshAnnouncements({ uid: 'u1', signal: ready(500), load, nowMs: 3000 })
+  assert.equal(asked.length, 2, 'and once it is settled the same signal costs nothing again')
+})
+
+test('the one unordered read is written off only after it answers, and what it brings in stays', async () => {
+  withStorage(fakeStorage()); __resetAnnouncementsForTests()
+  const untimed = { id: 's1', to: 'all', sticky: true }
+  const first = await refreshAnnouncements({
+    uid: 'u1', signal: ready(500), nowMs: 1000,
+    load: async () => ({ rows: [announcement(1, 100)], complete: true, cursor: null, safety: false }),
+  })
+  assert.equal(first.safety, false, 'a safety read that did not answer is not written off')
+  assert.equal(announcementsUnsettled(first), true, 'so the next launch tries it again')
+  const second = await refreshAnnouncements({
+    uid: 'u1', signal: ready(500), nowMs: 2000,
+    load: async () => ({ rows: [announcement(1, 100), untimed], complete: true, cursor: null, safety: true }),
+  })
+  assert.equal(second.safety, true)
+  assert.equal(announcementsUnsettled(second), false)
+  assert.ok(second.rows.some(row => row.id === 's1'), 'the message with no ts is on the device')
+  const third = await refreshAnnouncements({
+    uid: 'u1', signal: ready(900), nowMs: 3000,
+    load: async () => ({ rows: [], complete: false, safety: true }),
+  })
+  assert.ok(third.rows.some(row => row.id === 's1'), 'and a later read that cannot return it does not drop it')
+})
+
+test('the message the ordered read cannot return is read by its own field, and only once the read answers', () => {
+  const src = read('../src/utils/inboxAnnouncements.js')
+  const safety = src.split('let safetyRows = []')[1].split('const collect =')[0]
+  assert.ok(safety.includes("where('sticky', '==', true)"), 'the read is aimed at the field that marks the message, not at a page of the collection')
+  assert.ok(safety.includes('walkAnnouncementPages'), 'and it walks on while a page comes back full, so it has no fixed ceiling either')
+  assert.ok(safety.includes('safetyDone = true'), 'the flag is set at all')
+  assert.ok(safety.indexOf('safetyDone = true') > safety.indexOf('walkAnnouncementPages'), 'and only after the read has answered, so a failed attempt is tried again')
+  assert.ok(safety.includes('catch { safetyDone = false'), 'a failed read leaves the flag owed')
 })
