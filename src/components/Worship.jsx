@@ -361,6 +361,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   useEffect(() => { if (radioOn) setRadioErr('') }, [radioOn])
   const [radioIdx, setRadioIdx] = useState(0)
   const radioRef = useRef(null)
+  const radioDropTimer = useRef(null)
   // The web player's servers it has already tried since the last deliberate start. A live stream that drops
   // walks this list before the radio stops; a fresh start clears it.
   const radioWebTried = useRef([])
@@ -372,7 +373,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     // stream is replaced inside it and the one notification is updated in place instead of blinking.
     const stopRadio = () => { radioRef.current?.pause(); radioWebPaused.current = false; setRadioOn(false) }
     window.addEventListener('rfq_stop_radio', stopRadio)
-    return () => window.removeEventListener('rfq_stop_radio', stopRadio)
+    return () => { window.removeEventListener('rfq_stop_radio', stopRadio); clearTimeout(radioDropTimer.current) }
   }, [])
 
   useEffect(() => { countCachedMushafPages().then(setCachedCount) }, [dlState.busy])
@@ -1003,6 +1004,25 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       } catch {}
     }
   }
+  // A stream can end without an error: a server that closes the connection cleanly fires `ended`, and a silent
+  // stall fires `stalled`. With the handler on `error` alone the audio stopped and the button stayed green, with no
+  // server tried and no sentence said. All three events go through the same walk. A stall waits a few seconds first,
+  // because a stream that recovers on its own must not lose the server it was on.
+  const radioDropped = () => {
+    if (radioLoading || !radioOn) return
+    webRadioNextServer().then(moved => {
+      if (moved) return
+      setRadioOn(false)
+      syncMediaPlaybackNotif(false)
+      setRadioErr(en ? 'The stream stopped. Try another server.' : 'توقف البث. جرّب سيرفر تاني.')
+    })
+  }
+  const radioStalled = () => {
+    clearTimeout(radioDropTimer.current)
+    radioDropTimer.current = setTimeout(radioDropped, 5000)
+  }
+  const radioRecovered = () => { clearTimeout(radioDropTimer.current); radioDropTimer.current = null }
+
   webRadioCtl.current = { pause: pauseWebRadio, resume: resumeWebRadio }
 
   const toggleRadio = async (forceIdx = null) => {
@@ -1529,17 +1549,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       </div>
     )}
     <audio ref={quranAudioRef} preload="none" onEnded={handleAudioEnded} />
-        <audio ref={radioRef} preload="none" data-testid="radio-audio" onError={() => {
-          if (!radioLoading && radioOn) {
-            // Another server first; the stop below is for the case where the whole list is spent.
-            webRadioNextServer().then(moved => {
-              if (moved) return
-              setRadioOn(false)
-              syncMediaPlaybackNotif(false)
-              setRadioErr(en ? 'The stream stopped. Try another server.' : 'توقف البث. جرّب سيرفر تاني.')
-            })
-          }
-        }} />
+        {/* An error, a clean end and a stall are the same fact to the person: the sound stopped. Another server
+            first; the stop inside radioDropped is for the case where the whole list is spent. */}
+        <audio ref={radioRef} preload="none" data-testid="radio-audio" onError={radioDropped} onEnded={radioDropped} onStalled={radioStalled} onPlaying={radioRecovered} />
     {readingOpen ? renderReader() : <div className="space-y-4">
       <SectionSwitch scroll compact label={en?'Worship sections':'أقسام العبادات'} value={sub} onChange={key=>{haptic(6);setSub(key)}}
         options={ [['prayers','المواقيت'],['quran','المصحف'],['adhkar',en?'Adhkar':'الأذكار'],['radio','الاستماع'],['tasbih','المسبحة']] } />
