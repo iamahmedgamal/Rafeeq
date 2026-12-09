@@ -24,7 +24,7 @@ export default function MetroRouteSummary({ route, tier, stations = [], onShare,
     </header>
     <div className="space-y-4 p-4 sm:p-5">
       <dl className="grid grid-cols-3 divide-x divide-x-reverse divide-line rounded-2xl bg-paper py-3 text-center dark:divide-night-line dark:bg-night">
-        {[{ label: 'التذكرة المسجلة', value: `${route.fare} ج.م`, Icon: Ticket }, { label: 'مدة تقديرية', value: `${route.minutes} د`, Icon: Clock }, { label: 'محطات المسار', value: route.count, Icon: Train }].map(({ label, value, Icon }) => <div key={label} className="min-w-0 px-1"><dt className="flex items-center justify-center gap-1 text-xs leading-5 text-slate-600 dark:text-slate-400"><Icon size={12}/>{label}</dt><dd className="mt-1 text-base font-extrabold tabular-nums text-nile dark:text-white">{value}</dd></div>)}
+        {[{ label: 'التذكرة المسجلة', value: route.fare==null ? 'مش معلنة على صفحة رسمية' : `${route.fare} ج.م`, Icon: Ticket }, { label: 'مدة تقديرية', value: `${route.minutes} د`, Icon: Clock }, { label: 'محطات المسار', value: route.count, Icon: Train }].map(({ label, value, Icon }) => <div key={label} className="min-w-0 px-1"><dt className="flex items-center justify-center gap-1 text-xs leading-5 text-slate-600 dark:text-slate-400"><Icon size={12}/>{label}</dt><dd className="mt-1 text-base font-extrabold tabular-nums text-nile dark:text-white">{value}</dd></div>)}
       </dl>
       {tier && <p className={'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ' + tier.cls}><Ticket size={12}/>{tier.name}</p>}
       <p className="text-xs leading-6 text-slate-600 dark:text-slate-400">التكلفة حسب التعريفة المسجلة بالتطبيق، راجع التعريفة المعلنة بالمحطة. المدة تقريبية ولا تشمل الانتظار. العدد يشمل محطتي الركوب والنزول.</p>

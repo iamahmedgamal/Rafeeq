@@ -6,9 +6,12 @@
 // البيانات ما بتقولوش يطلع في unknowns، مش في رقم مخترع.
 import {
   METRO_LINES, METRO_STATIONS, BRT_ROUTE, LRT_AND_MONORAIL,
-  MICROBUS_HUBS, GIZA_YARDS, PUBLIC_BUSES, TRAIN_STATIONS
+  MICROBUS_HUBS, GIZA_YARDS, PUBLIC_BUSES, TRAIN_STATIONS, METRO_FARE_SOURCE, metroFareForStations
 } from '../data/transit.js'
 import { TRANSFER_TIPS } from '../data/transferTips.js'
+
+// السلم نفسه في data/transit.js (مبني على الشرائح المنشورة)؛ معاد تصديره هنا لأن المسار هو اللي بيسعّر.
+export { metroFareForStations }
 
 // ---------------------------------------------------------------------------
 // نصوص وأرقام
@@ -103,12 +106,10 @@ const METRO_PACE = { line1: 2.32, line2: 2.0, line3: 2.15, line4: 2.2 }
 const BRT_MINUTES_PER_STATION = 3
 const RAIL_ESTIMATE_KMH = 45 // تقدير لـ LRT والمونوريل: البيانات فيها مسافات ومحطات، مش أزمنة.
 
-function metroFare(stations) {
-  if (stations <= 9) return 10
-  if (stations <= 16) return 12
-  if (stations <= 23) return 15
-  return 20
-}
+// شرائح المترو من صفحة تذاكر المترو على بوابة محافظة القاهرة (METRO_FARE_SOURCE في data/transit.js):
+// 9 محطات 10 ج، 16 محطة 12، 23 محطة 15، 39 محطة 20. فوق 39 محطة مفيش تذكرة منشورة، فمفيش سعر —
+// قبل كده كان أي عدد فوق 23 بيرجع 20، فكان بيسعّر رحلة أطول من أطول تذكرة معلنة.
+
 
 function brtFare(stations) {
   if (stations <= 4) return 5
@@ -135,7 +136,7 @@ const MODE_LABEL = {
 }
 
 const NETWORK_FARE = {
-  metro: { fare: metroFare, label: 'المترو' },
+  metro: { fare: metroFareForStations, label: 'المترو' },
   brt: { fare: brtFare, label: 'الأتوبيس الترددي' },
   lrt: { fare: lrtFare, label: 'القطار الكهربائي' },
   monorail_east: { fare: monorailFare, label: 'مونوريل شرق النيل' }
@@ -748,6 +749,11 @@ function fareSentence(fares, legs) {
   if (known.length) {
     const total = known.reduce((sum, f) => sum + f.price, 0)
     parts.push(`التذاكر حوالي ${total} ج.م`)
+    // الرقم من صفحة، والصفحة بتقول تاريخ تحديثها — الاتنين مع بعض، لأن رقم من غير صفحة وراه مرفوض.
+    if (known.some(f => f.network === 'metro')) {
+      const readOn = METRO_FARE_SOURCE.checkedAt.split('-').reverse().join('/')
+      parts.push(`شرائح المترو من صفحة تذاكر المترو على بوابة محافظة القاهرة (آخر تحديث على الصفحة: ${METRO_FARE_SOURCE.sourceStamp}، اتقرأت ${readOn})`)
+    }
   }
   for (const f of unknown) parts.push(`أجرة ${f.label} مش منشورة`)
   const busLegs = legs.filter(l => l.mode === 'microbus' || l.mode === 'bus')

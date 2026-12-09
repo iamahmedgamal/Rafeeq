@@ -114,7 +114,7 @@ export function solveMetroRoute(from,to,includeLine4=false){
   // المصدر: صفحة تذاكر المشغّل (RATP Dev Mobility Cairo) https://www.mobilitycairo.com/en/tickets/choose-your-ticket، اتراجعت 2026-12-06.
   // حدود المصدر: الصفحة بتنشر الشرائح دي للخط الثالث (Green Line 3) والقطار الخفيف بس، لأن المشغّل مش بيشغّل الخطوط 1 و2 و4.
   // يعني الشرائح متأكدة للخط الثالث، والخطوط 1 و2 و4 لسه من غير مستند من المشغّل: الأرقام هنا متسقة مع الشرائح المنشورة، ومش تأكيد منهم على خط مش بيشغلوه.
-  const fare=count<=9?10:count<=16?12:count<=23?15:20
+  const fare=metroFareForStations(count)
   let run=0
   for(let i=1;i<steps.length;i++)run+=pace[steps[i].line]||2.2
   const minutes=Math.max(4,Math.round(run)+interchanges.length*5)
@@ -218,12 +218,19 @@ export const LRT_AND_MONORAIL=[
 ]
 
 // شرائح تعريفة المترو المنشورة، ونطاق اللي بتأكده. الأرقام نفسها في solveMetroRoute تحت.
+// سلم واحد لتعريفة المترو، مبني على الشرائح المنشورة في METRO_FARE_SOURCE تحت: 9/16/23/39 محطة.
+// فوق 39 محطة مفيش تذكرة منشورة، فبيرجع null بدل ما يخترع سعر.
+export function metroFareForStations(stations) {
+  const tier = METRO_FARE_SOURCE.tiers.find(t => stations <= t.stations)
+  return tier ? tier.price : null
+}
+
 export const METRO_FARE_SOURCE={
-  url:'https://www.mobilitycairo.com/en/tickets/choose-your-ticket',
-  checkedAt:'2026-12-08',
-  confirmedFor:'line3',
-  unsourcedLines:['line1','line2','line4'],
-  note:'الصفحة بتنشر شرائح 9/16/23/39 محطة للخط الثالث والقطار الخفيف. الخطوط 1 و2 و4 مشغّلها مش RATP، ومفيش عندنا مستند منهم، فالأرقام عليها متسقة مع المنشور ومش متأكدة من المشغّل.'
+  url:'https://www.cairo.gov.eg/ar/governorate-services/transportation-services/metro/metro-tickets/',
+  checkedAt:'2026-12-09',
+  sourceStamp:'يونيو 2026',
+  tiers:[{stations:9,price:10},{stations:16,price:12},{stations:23,price:15},{stations:39,price:20}],
+  note:'شرائح 9/16/23/39 محطة بـ 10/12/15/20 ج، والصفحة نفسها مكتوب عليها «تاريخ التحديث: يونيو 2026». فوق 39 محطة مفيش تذكرة منشورة، فمفيش سعر. صفحة مشغّل الخط الثالث (mobilitycairo.com) بتنشر نفس الأرقام، فالرقم وراه صفحتين رسميتين.'
 }
 
 // أسماء المدينة أو الحي اللي المشغّل بيكتبها تحت كل محطة على خريطة الخط بتاعته، بالحرف وبالإنجليزية.

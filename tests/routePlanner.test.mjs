@@ -3,8 +3,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  answerRouteQuery, parseRouteQuery, resolvePlace, foldRouteText, latinDigits, placeKey, routeNetworkStats
-} from '../src/utils/routePlanner.js'
+  answerRouteQuery, parseRouteQuery, resolvePlace, foldRouteText, latinDigits, placeKey, routeNetworkStats, metroFareForStations} from '../src/utils/routePlanner.js'
 // The hub count is not a number anyone types: the planner counts the micobus hub table it reads,
 // so the test asks that same table. A literal here went stale the moment the transit data grew.
 import { MICROBUS_HUBS } from '../src/data/transit.js'
@@ -235,4 +234,23 @@ test('سؤال عن وسيلة من غير مكان نعرفه ما بيرجّع
   assert.match(answerRouteQuery('مواصلات').sentence, /محتاج أعرف المكان/)
   // «أرخص طريقة» لسه بترجّع مقارنة الأرخص، مش سؤال عن المكان.
   assert.equal(answerRouteQuery('أرخص طريقة').status, 'cheapest-overview')
+})
+
+test('metro tiers are the four the governorate page publishes, and nothing above 39 stations', () => {
+  assert.equal(metroFareForStations(1), 10)
+  assert.equal(metroFareForStations(9), 10)
+  assert.equal(metroFareForStations(10), 12)
+  assert.equal(metroFareForStations(23), 15)
+  assert.equal(metroFareForStations(24), 20)
+  assert.equal(metroFareForStations(39), 20)
+  assert.equal(metroFareForStations(40), null, 'no ticket above 39 stations is published, so there is no price')
+})
+
+test('a metro price names the page it came from and the day it was read', () => {
+  const answer = answerRouteQuery('من الجيزة للمعادي')
+  assert.equal(answer.status, 'ok')
+  assert.match(answer.sentence, /التذاكر حوالي \d+ ج\.م/)
+  assert.match(answer.sentence, /بوابة محافظة القاهرة/)
+  assert.match(answer.sentence, /آخر تحديث على الصفحة: يونيو 2026/)
+  assert.match(answer.sentence, /اتقرأت 09\/12\/2026/)
 })

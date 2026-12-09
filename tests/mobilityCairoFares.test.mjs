@@ -26,13 +26,15 @@ test('شرائح القطار الكهربائي الخفيف مطابقة لش�
   assert.equal(lrtOrMonorailFare('lrt',20),20)
 })
 
-test('مصدر تعريفة المترو مذكور ونطاقه محدود بالخط الثالث',()=>{
-  assert.match(METRO_FARE_SOURCE.url,/^https:\/\/www\.mobilitycairo\.com\/en\/tickets\/choose-your-ticket$/)
-  assert.equal(METRO_FARE_SOURCE.confirmedFor,'line3')
-  assert.deepEqual(METRO_FARE_SOURCE.unsourcedLines,['line1','line2','line4'])
-  assert.match(METRO_FARE_SOURCE.note,/مش متأكدة من المشغّل|مش تأكيد/)
-  assert.match(source,/mobilitycairo\.com\/en\/tickets\/choose-your-ticket/)
-  assert.match(source,/الخطوط 1 و2 و4/)
+test('مصدر تعريفة المترو صفحة رسمية بتنشر الشرائح الأربعة بتاريخ تحديث',()=>{
+  // الصفحة دي على بوابة محافظة القاهرة، وبتنشر شرائح المترو كلها مش شرائح خط واحد،
+  // فبقت هي المصدر بدل صفحة مشغّل الخط الثالث اللي كانت محدودة بخط واحد.
+  assert.match(METRO_FARE_SOURCE.url,/^https:\/\/www\.cairo\.gov\.eg\/ar\/governorate-services\/transportation-services\/metro\/metro-tickets\/$/)
+  assert.equal(METRO_FARE_SOURCE.checkedAt,'2026-12-09')
+  assert.equal(METRO_FARE_SOURCE.sourceStamp,'يونيو 2026')
+  assert.deepEqual(METRO_FARE_SOURCE.tiers.map(t=>[t.stations,t.price]),[[9,10],[16,12],[23,15],[39,20]])
+  assert.match(METRO_FARE_SOURCE.note,/يونيو 2026/)
+  assert.match(source,/cairo\.gov\.eg\/ar\/governorate-services\/transportation-services\/metro\/metro-tickets/)
 })
 
 test('علامات إتاحة الوصول تغطي محطات المشغّل بالظبط',()=>{
