@@ -4,6 +4,7 @@ import { handleCatalogImport } from '../server/_catalogImport.js'
 import { handlePublishedSettings } from '../server/_publishedSettings.js'
 import { handleAuthDirectory } from '../server/_authDirectory.js'
 import { handleCustomerExport } from '../server/_customerExport.js'
+import { handleOfficeCatalog } from '../server/_officesCatalog.js'
 import { applyCors } from '../server/_cors.js'
 import { handleAuthStats } from '../server/_adminStats.js'
 import { handleStatsSnapshot, handleStatsSummary } from '../server/_statsSnapshot.js'
@@ -137,6 +138,7 @@ return async function handler(req, res) {
   if (req.method === 'GET' && typeof req.query?.action === 'string' && req.query.action.startsWith('hijri_')) return handleHijriMonths(req, res)
   if (typeof req.query?.action === 'string' && req.query.action.startsWith('notification_templates_')) return handleNotificationTemplates(req, res)
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
+  if (typeof req.body?.action === 'string' && req.body.action.startsWith('offices_catalog_')) return handleOfficeCatalog(req, res)
   if (typeof req.body?.action === 'string' && req.body.action.startsWith('catalog_')) return handleCatalogImport(req,res)
   if (typeof req.body?.action === 'string' && req.body.action.startsWith('product_')) return handleProducts(req, res)
   if (typeof req.body?.action === 'string' && req.body.action.startsWith('hijri_')) return handleHijriMonths(req, res)
