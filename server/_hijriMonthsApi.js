@@ -100,6 +100,8 @@ async function revisionOf(req, res) {
   return res.status(200).json({
     ok: true,
     revision: months.revision || null,
+    // The document not existing yet is a state the screen must be able to tell apart from a failed read.
+    firstWrite: !months.revision,
     watch: { enabled: watch.state?.enabled !== false, lastRunAt: watch.state?.lastRunAt || null, missed: watch.state?.missed || null }
   })
 }
@@ -116,16 +118,17 @@ async function byHand(req, res) {
     if (!reverted.changed) return res.status(404).json({ error: 'الشهر ده مش محدد يدويًا.' })
     const saved = await saveMonthRows(reverted.rows, months.revision, { by: staff.email, action: 'hijri_month_reverted' })
     if (!saved.ok) return res.status(409).json({ error: 'الحفظ ما اتأكدش. حدّث الصفحة وحاول تاني.' })
-    if (saved.auditFailed) return res.status(500).json({ error: 'الشهر اتحفظ، وسطر التدقيق ما اتكتبش. شغّل الحفظ تاني عشان يتكتب.', rows: saved.rows })
-    return res.status(200).json({ ok: true, rows: saved.rows })
+    if (saved.auditFailed) return res.status(500).json({ error: 'الشهر اتحفظ، وسطر التدقيق ما اتكتبش. شغّل الحفظ تاني عشان يتكتب.', rows: saved.rows, revision: saved.revision || null })
+    return res.status(200).json({ ok: true, rows: saved.rows, revision: saved.revision || null })
   }
   const row = normalizeMonthRow({ hy, hm, start, sourceKind: 'manual', source, confirmedBy: staff.email, confirmedAt: new Date().toISOString() })
   if (!row) return res.status(400).json({ error: 'راجع الشهر وأول يوم واللينك قبل الحفظ.' })
   if (months.rows.length >= MAX_ROWS) return res.status(400).json({ error: 'الشهور المحفوظة كتير. راجع الصفوف القديمة.' })
   const saved = await saveMonthRows(withManualRow(months.rows, row), months.revision, { by: staff.email, action: 'hijri_month_by_hand' })
   if (!saved.ok) return res.status(409).json({ error: 'الحفظ ما اتأكدش. حدّث الصفحة وحاول تاني.' })
-  if (saved.auditFailed) return res.status(500).json({ error: 'الشهر اتحفظ، وسطر التدقيق ما اتكتبش. شغّل الحفظ تاني عشان يتكتب.', rows: saved.rows })
-  return res.status(200).json({ ok: true, rows: saved.rows })
+  if (saved.auditFailed) return res.status(500).json({ error: 'الشهر اتحفظ، وسطر التدقيق ما اتكتبش. شغّل الحفظ تاني عشان يتكتب.', rows: saved.rows, revision: saved.revision || null })
+  // A first write leaves the store with a revision; the answer carries it so the screen is not blind afterwards.
+  return res.status(200).json({ ok: true, rows: saved.rows, revision: saved.revision || null })
 }
 
 // The public read is cached for one minute and revalidated after that. One minute keeps a month set by hand at
