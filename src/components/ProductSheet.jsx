@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { ExternalLink, Flag, Share2, X } from 'lucide-react'
 import { alternativesFor, currentProductClassification, isValidProductImage, nameLineExtras, PRODUCT_CATEGORIES, productBrandFallback } from '../utils/products'
 import { brandCardPresentation } from '../utils/brandPresentation.js'
@@ -56,7 +57,10 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
   const barcodeText = String(row.gtin || '').replace(/^0(?=\d{13}$)/, '')
   const hasSource = isValidHttpsUrl(row.source)
   const hasCampaignSource = isValidHttpsUrl(row.campaignSource)
-  return <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50" role="presentation" onClick={onClose}>
+  // Portaled to the body like the trains sheets: a position:fixed box inside the tab's transformed page container
+  // (rf-page-enter carries a transform) is laid out against that box, not the screen, so this sheet was opening
+  // 1,767px down the page and the person saw nothing when they tapped a product.
+  const sheet = <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50" role="presentation" onClick={onClose}>
     <div role="dialog" aria-modal="true" aria-labelledby="product-sheet-title" onClick={event => event.stopPropagation()}
       className="w-full max-w-lg max-h-[88vh] overflow-y-auto rounded-t-3xl border-t border-line bg-white px-4 pb-7 pt-2.5 shadow-[0_-12px_40px_rgba(0,0,0,0.22)] dark:border-night-line dark:bg-night-2">
       <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-line dark:bg-night-line" aria-hidden="true"/>
@@ -120,4 +124,7 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
       </div>}
     </div>
   </div>
+  // The sheet goes through a portal in the browser so the transformed tab container cannot trap it; a render with
+  // no DOM (the server-side markup tests) keeps the plain tree.
+  return typeof document === 'undefined' ? sheet : createPortal(sheet, document.body)
 }
