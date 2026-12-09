@@ -4,6 +4,7 @@
 // a template nobody touched, or one whose stored row stops validating, still goes out with the text in the repo.
 import { useEffect, useState } from 'react'
 import { adminApi } from './api'
+import { templatesReadText } from './templatesReadText'
 import { Button, Card, Field, PageHeader, inputCls, textareaCls } from './ui'
 import {
   NOTIFICATION_TEMPLATES, NOTIFICATION_TEMPLATE_LIMITS, notificationEditorState, renderNotification, validNotificationTemplate
@@ -72,6 +73,7 @@ export function NotificationsView({
           ? <Button variant="primary" disabled={busy} onClick={onReview}>{`راجع وأكّد الحفظ (${changed.length})`}</Button>
           : null}
       />
+      <p role="status" className="text-xs font-bold text-slate-600 dark:text-slate-300">{templatesReadText({ state: loadState, stored, total: NOTIFICATION_TEMPLATES.length })}</p>
       {loadState === 'loading' && <p role="status" className="text-sm text-slate-500 dark:text-slate-400">لسه ما اتقرأش: نصوص الرسائل.</p>}
       {loadState === 'error' && (
         <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
