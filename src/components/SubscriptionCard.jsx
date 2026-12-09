@@ -5,6 +5,7 @@ import { isValidHttpsUrl } from '../utils/dataValidation'
 import { getProPlans, PLAN_PRICES } from '../utils/planPricing'
 import { trEn } from '../utils/i18nContent'
 import { apiUrl } from '../utils/apiBase'
+import { submitPaymentReply } from '../utils/paymentReply.js'
 import { useEffect, useRef, useState } from 'react'
 import { onAuthStateChanged } from 'firebase/auth'
 import { collection, doc, getDocFromServer, getDocsFromServer, limit, onSnapshot, orderBy, query, where } from 'firebase/firestore'
@@ -30,6 +31,9 @@ const fmtDate = iso => {
     return iso
   }
 }
+
+// The date is part of the good news, so it is only said when the server sent one.
+const untilOf = iso => (Number.isFinite(Date.parse(String(iso || ''))) ? ` حتى ${fmtDate(iso)}` : '')
 
 function compressReceiptImage(file) {
   return new Promise((resolve) => {
@@ -86,11 +90,7 @@ function PaymentReply({ payment, lang }) {
       const user=auth.currentUser
       if(!user?.emailVerified)throw new Error(en?'Sign in with a verified email.':'سجّل الدخول ببريد مؤكد.')
       const attachment=file?await readReceipt(file, lang):''
-      const response=await fetch(apiUrl('/api/promo'),{method:'POST',headers:{
-        'Content-Type':'application/json',Authorization:'Bearer '+await user.getIdToken()
-      },body:JSON.stringify({action:'reply_payment_request',requestId:payment.id,round:payment.infoRequestId||'legacy',text,attachment})})
-      const result=await response.json()
-      if(!response.ok)throw new Error(result.error)
+      await submitPaymentReply({url:apiUrl('/api/promo'),token:await user.getIdToken(),requestId:payment.id,round:payment.infoRequestId||'legacy',text,attachment})
       setStatus(en?'Reply sent.':'تم إرسال الاستكمال.')
     }catch(error){setStatus(error.message)}
     finally{lock.current=false;setBusy(false)}
@@ -167,7 +167,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     setPlayBusy(true); setPlayMsg('')
     try {
       const r = await buyPlayPlan(plan.productId, { getIdToken })
-      setPlayMsg(`تم تفعيل رفيق برو بنجاح حتى ${fmtDate(r.expiresAt)}`)
+      setPlayMsg(`تم تفعيل رفيق برو بنجاح${untilOf(r?.expiresAt)}`)
     } catch (e) { setPlayMsg(e?.message || 'العملية اتلغت أو ما اكتملتش') } finally { setPlayBusy(false) }
   }
   const playRestore = async () => {
@@ -175,7 +175,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     setPlayBusy(true); setPlayMsg('')
     try {
       const r = await restorePlayPurchase({ getIdToken })
-      setPlayMsg(r ? `تم استرجاع اشتراكك حتى ${fmtDate(r.expiresAt)}` : 'مش لاقيين اشتراك نربطه من الموبايل ده. لو اشتركت بحساب رفيق تاني، سجّل الدخول بيه وهيظهر اشتراكك تلقائي.')
+      setPlayMsg(r ? `تم استرجاع اشتراكك${untilOf(r?.expiresAt)}` : 'مش لاقيين اشتراك نربطه من الموبايل ده. لو اشتركت بحساب رفيق تاني، سجّل الدخول بيه وهيظهر اشتراكك تلقائي.')
     } catch (e) { setPlayMsg(e?.message || 'تعذر استرجاع الاشتراك') } finally { setPlayBusy(false) }
   }
   useEffect(() => {
@@ -236,7 +236,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     try {
       const r = await redeemPromoCode(code)
       setCode('')
-      setMsg({ type: 'ok', text: `تم تفعيل باقة ${r.packageName || 'Pro'} بنجاح حتى ${fmtDate(r.expiresAt)}` })
+      setMsg({ type: 'ok', text: `تم تفعيل باقة ${r.packageName || 'Pro'} بنجاح${untilOf(r?.expiresAt)}` })
     } catch (err) {
       setMsg({ type: 'err', text: err.message || 'تعذر تفعيل الكود' })
     } finally {

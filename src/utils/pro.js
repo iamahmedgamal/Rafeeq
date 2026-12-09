@@ -4,6 +4,7 @@ import { doc, getDocFromServer, onSnapshot } from 'firebase/firestore'
 import { onAuthStateChanged } from 'firebase/auth'
 import { auth, db, ensureAuth } from '../firebase'
 import { computeSubscriptionStatus } from './proLogic.js'
+import { assertPromoActivation } from './promoActivation.js'
 import { HEALTH_FEATURES } from './features.js'
 
 export { computeSubscriptionStatus }
@@ -138,8 +139,9 @@ export async function redeemPromoCode(code) {
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
     body: JSON.stringify({ action: 'redeem', code })
   })
-  const data = await res.json()
+  const data = await res.json().catch(() => ({}))
   if (!res.ok) throw new Error(data.error || 'تعذر تفعيل الكود')
+  assertPromoActivation(data)
   const fid = readFamilyId()
   if (fid) {
     fetch(apiUrl('/api/family'), {

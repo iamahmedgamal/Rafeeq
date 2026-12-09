@@ -40,6 +40,11 @@ export async function verifyWithServer(purchaseToken, getIdToken, fetchImpl = fe
   })
   const data = await res.json().catch(() => ({}))
   if (!res.ok) throw Object.assign(new Error(data.error || 'تعذر تفعيل الاشتراك'), { status: res.status })
+  // A 200 is the transport's answer, not the activation's. The server answers ok:true together with
+  // the expiry it actually wrote; anything else is a failure even when the status says 200, because
+  // the screen would otherwise tell him his subscription is active while nothing was activated.
+  if (data?.ok !== true) throw new Error(data?.error || 'التفعيل ما اتأكدش من السيرفر. جرّب تاني.')
+  if (!Number.isFinite(Date.parse(String(data?.expiresAt || '')))) throw new Error('التفعيل ما اتأكدش من السيرفر (مفيش تاريخ صلاحية). جرّب «استعادة الاشتراك» بعد شوية.')
   return data
 }
 export async function buyPlayPlan(productId, { getIdToken, plugin, store = globalThis.localStorage, fetchImpl } = {}) {

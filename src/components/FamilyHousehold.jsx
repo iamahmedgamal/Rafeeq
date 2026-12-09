@@ -5,6 +5,7 @@ import { addDoc, arrayRemove, collection, doc, getDocs, limit, onSnapshot, order
 import { Users, UserPlus, ShieldAlert, Pill, Trash2, Copy, Check, Crown } from 'lucide-react'
 import { db, ensureAuth } from '../firebase'
 import { canManageFamily, checkDuplicateAdministration, FAMILY_ROLES } from '../utils/familySafety'
+import { revokeFamilyMember } from '../utils/familyRevoke.js'
 import { openProLocked } from './ProUpsell'
 import { usePageVisible } from '../utils/usePageVisible'
 
@@ -224,14 +225,13 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
 
   const revokeMember = async uid => {
     if (!isAdmin || uid === family?.ownerUid) return
+    // The owner is told the member is out only after the server's own copy says so: a queued write
+    // resolves on this device while the member still has access (familyRevoke.js explains why).
     try {
-      await updateDoc(doc(db, 'families', familyId), {
-        memberUids: arrayRemove(uid)
-      })
-      await addDoc(collection(db, 'families', familyId, 'audit'), { action: 'member_revoked', targetUid: uid, by: myUid, ts: new Date().toISOString() })
+      await revokeFamilyMember({ db, familyId, uid, myUid })
       onNotice?.('تم إلغاء صلاحية العضو.')
-    } catch {
-      onNotice?.('تعذر إزالة العضو.')
+    } catch (error) {
+      onNotice?.(error?.message || 'تعذر إزالة العضو.')
     }
   }
 

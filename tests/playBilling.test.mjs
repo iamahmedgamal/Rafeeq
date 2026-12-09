@@ -19,10 +19,12 @@ test('plans are read from Play products and priced by Play', async () => {
   assert.deepEqual(plans.map(p => [p.id, p.priceString]), [['yearly', 'EGP 299']])
   assert.deepEqual(await loadPlayPlans(PLAY_PLAN_IDS, { isBillingSupported: async () => ({ isBillingSupported: false }) }), [])
 })
+// التعاقد اتغير: رد التفعيل لازم يحمل تاريخ صلاحية حقيقي - السيرفر بيرجّعه دايماً بعد ما يقفل الـcommit،
+// والشاشة بقت ترفض تعرض «تم التفعيل حتى …» على رد مفيهوش تاريخ صالح.
 test('purchase sends the Play token to the server and stores it', async () => {
   const store = mem(); let sent
   const plugin = { purchaseProduct: async o => { assert.equal(o.productType, 'subs'); assert.equal(o.planIdentifier, PLAY_PLAN_IDS.monthly); return { transactionId: TOKEN } } }
-  const out = await buyPlayPlan(PLAY_PLAN_IDS.monthly, { plugin, store, getIdToken: async () => 'id', fetchImpl: async (u, o) => { sent = JSON.parse(o.body); return { ok: true, json: async () => ({ ok: true, expiresAt: 'x' }) } } })
+  const out = await buyPlayPlan(PLAY_PLAN_IDS.monthly, { plugin, store, getIdToken: async () => 'id', fetchImpl: async (u, o) => { sent = JSON.parse(o.body); return { ok: true, json: async () => ({ ok: true, expiresAt: '2027-01-09T00:00:00.000Z' }) } } })
   assert.equal(sent.action, 'play_verify'); assert.equal(sent.purchaseToken, TOKEN); assert.equal(out.ok, true)
   assert.equal(store.getItem('rfq_play_token'), TOKEN)
 })
@@ -61,9 +63,9 @@ test('promo api exposes play_verify and never trusts a client-sent expiry', () =
 })
 test('restore: Android plugin returns no data, so the stored device token is re-verified; none means null', async () => {
   const plugin = { restorePurchases: async () => undefined }
-  assert.equal(await restorePlayPurchase({ plugin, store: mem(), getIdToken: async () => 'i', fetchImpl: okFetch({ ok: true }) }), null)
+  assert.equal(await restorePlayPurchase({ plugin, store: mem(), getIdToken: async () => 'i', fetchImpl: okFetch({ ok: true, expiresAt: '2027-01-09T00:00:00.000Z' }) }), null)
   const store = mem(); store.setItem('rfq_play_token', TOKEN)
   let sent
-  const out = await restorePlayPurchase({ plugin, store, getIdToken: async () => 'i', fetchImpl: async (u, o) => { sent = JSON.parse(o.body); return { ok: true, json: async () => ({ ok: true }) } } })
+  const out = await restorePlayPurchase({ plugin, store, getIdToken: async () => 'i', fetchImpl: async (u, o) => { sent = JSON.parse(o.body); return { ok: true, json: async () => ({ ok: true, expiresAt: '2027-01-09T00:00:00.000Z' }) } } })
   assert.equal(sent.purchaseToken, TOKEN); assert.equal(out.ok, true)
 })
