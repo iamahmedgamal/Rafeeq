@@ -13,8 +13,8 @@ import { doc, setDoc, getDoc, deleteDoc, collection, getDocs } from 'firebase/fi
 // can anybody else, and does a refused write come back as permission-denied rather than as some
 // quieter failure that leaves the client believing it wrote.
 //
-// Vault files are not here on purpose: the vault is an encrypted IndexedDB store on the device and has
-// no Firestore collection at all, so there is no rule to test. See docs/RULES_TESTS.md.
+// The vault's own store is encrypted IndexedDB on the device, so it is not here. Its opt-in cloud copy
+// (users/{uid}/vaultDocs and vaultLock) is covered in vaultDocsRules.test.mjs.
 
 const [host, port] = (process.env.FIRESTORE_EMULATOR_HOST || '127.0.0.1:8085').split(':')
 

@@ -1,0 +1,92 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { initializeTestEnvironment, assertSucceeds } from '@firebase/rules-unit-testing'
+import { doc, setDoc, getDoc, deleteDoc } from 'firebase/firestore'
+
+// The encrypted vault backup, collection by collection.
+//
+// The vault itself is an encrypted IndexedDB store on the device and stays there. This file covers the
+// opt-in copy in the cloud: users/{uid}/vaultDocs, one document per vault entry, and
+// users/{uid}/vaultLock, the single document that says how the key was derived. Both hold ciphertext
+// only. The PIN never leaves the phone, so no document here carries a key, a title or any readable
+// field, and the rule refuses a write that tries to add one.
+//
+// Why a block is needed at all: the {syncCollection} wildcard already lets the owner read anything
+// under their own users/{uid}, so a sealed document would be readable through it even with no block.
+// The block is what refuses the write shapes the app never sends (a readable field, a wrong id, a
+// ciphertext over the ceiling) and what pins the lock to its one document id. Read comes from the
+// wildcard; the block narrows nothing for a stranger, who is refused either way.
+
+const [host, port] = (process.env.FIRESTORE_EMULATOR_HOST || '127.0.0.1:8085').split(':')
+
+// A refused write has to be refused for the right reason. permission-denied is the rule saying no; a
+// different code means the request died somewhere else and the door was never actually tested.
+async function denied(promise, what) {
+  let failed = false
+  try { await promise } catch (error) {
+    failed = true
+    const code = String(error?.code || '')
+    assert.equal(code, 'permission-denied', `${what}: refused, but with ${code || error?.message} instead of permission-denied`)
+  }
+  assert.ok(failed, `${what}: the request was allowed`)
+}
+
+const google = (env, uid) => env.authenticatedContext(uid, {
+  email: `${uid}@example.test`, email_verified: true, firebase: { sign_in_provider: 'google.com' },
+}).firestore()
+
+const rules = () => fs.readFileSync('firestore.rules', 'utf8')
+
+// A row exactly as the phone stores it: an id, a createdAt, an updatedAt and one ciphertext box.
+const sealedRow = (id, extra = {}) => ({
+  id, createdAt: 1_700_000_000_000, updatedAt: '2026-12-05T10:00:00.000Z',
+  enc: { iv: 'AAAAAAAAAAAAAAAA', ct: 'BBBBBBBBBBBBBBBBBBBBBBBB' }, ...extra,
+})
+
+// The lock: how the key was derived, plus a verifier the phone can check a PIN against. No key.
+const lockDoc = (extra = {}) => ({
+  salt: 'c2FsdA==', iterations: 310000, verifier: { iv: 'AAAAAAAAAAAAAAAA', ct: 'BBBBBBBBBBBBBBBBBBBBBBBB' }, ...extra,
+})
+
+test('the vault backup: the owner stores sealed rows, and nobody else reads or writes them', async () => {
+  const env = await initializeTestEnvironment({
+    projectId: 'rafeeq-vault-rules', firestore: { host, port: Number(port), rules: rules() },
+  })
+  try {
+    const mine = google(env, 'vault-owner'), other = google(env, 'vault-stranger')
+    await assertSucceeds(setDoc(doc(mine, 'users/vault-owner/vaultDocs/v1'), sealedRow('v1')))
+    assert.equal((await assertSucceeds(getDoc(doc(mine, 'users/vault-owner/vaultDocs/v1')))).data().enc.ct, 'BBBBBBBBBBBBBBBBBBBBBBBB')
+
+    await denied(getDoc(doc(other, 'users/vault-owner/vaultDocs/v1')), 'a stranger reading a sealed document')
+    await denied(setDoc(doc(other, 'users/vault-owner/vaultDocs/v1'), sealedRow('v1')), 'a stranger writing one')
+    const anon = env.unauthenticatedContext().firestore()
+    await denied(setDoc(doc(anon, 'users/vault-owner/vaultDocs/v1'), sealedRow('v1')), 'an anonymous session writing one')
+
+    // A readable field would put a title in the clear, so the shape rule refuses the whole write.
+    await denied(setDoc(doc(mine, 'users/vault-owner/vaultDocs/v2'), sealedRow('v2', { title: 'جوازي' })), 'a sealed document carrying a readable title')
+    await denied(setDoc(doc(mine, 'users/vault-owner/vaultDocs/v3'), sealedRow('v3', { enc: { iv: 'AAAAAAAAAAAAAAAA', ct: 'x'.repeat(1048001) } })), 'a ciphertext over the document ceiling')
+    await denied(setDoc(doc(mine, 'users/vault-owner/vaultDocs/v4'), sealedRow('v4', { id: 'some-other-id' })), 'an id that does not match its path')
+
+    // Deleting an entry in the vault has to reach the cloud copy, or a deleted document comes back on
+    // the next device that restores.
+    await assertSucceeds(deleteDoc(doc(mine, 'users/vault-owner/vaultDocs/v1')))
+    assert.equal((await assertSucceeds(getDoc(doc(mine, 'users/vault-owner/vaultDocs/v1')))).exists(), false, 'deleting in the vault deletes the cloud copy')
+  } finally { await env.cleanup() }
+})
+
+test('the vault lock: one owner-only document, and it carries no key of its own', async () => {
+  const env = await initializeTestEnvironment({
+    projectId: 'rafeeq-vault-lock-rules', firestore: { host, port: Number(port), rules: rules() },
+  })
+  try {
+    const mine = google(env, 'lock-owner'), other = google(env, 'lock-stranger')
+    await assertSucceeds(setDoc(doc(mine, 'users/lock-owner/vaultLock/lock'), lockDoc()))
+    assert.equal((await assertSucceeds(getDoc(doc(mine, 'users/lock-owner/vaultLock/lock')))).data().iterations, 310000)
+
+    await denied(setDoc(doc(mine, 'users/lock-owner/vaultLock/other'), lockDoc()), 'a lock under any id but "lock"')
+    await denied(setDoc(doc(mine, 'users/lock-owner/vaultLock/lock'), lockDoc({ pin: '482913' })), 'a lock that stores the PIN itself')
+    await denied(getDoc(doc(other, 'users/lock-owner/vaultLock/lock')), 'a stranger reading the lock')
+    await denied(setDoc(doc(other, 'users/lock-owner/vaultLock/lock'), lockDoc()), 'a stranger replacing the lock')
+  } finally { await env.cleanup() }
+})

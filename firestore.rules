@@ -193,6 +193,43 @@ service cloud.firestore {
           && request.resource.data.keys().size() <= 40;
         allow delete: if false;
       }
+
+      // The encrypted vault backup (opt-in, Spark only). A document here is the sealed row exactly as the
+      // phone stored it: an id, a createdAt and one ciphertext box. The PIN never leaves the device and
+      // the server cannot read any of it. A delete here is a real delete: removing a document in the vault
+      // must remove its cloud copy too, so this is the one collection under users/{uid} without tombstones.
+      //
+      // Read is the owner's, and it comes from the wildcard above as well as from this block: Firestore
+      // rules are OR'd, so this block does not by itself close reads for anyone, and it does not need to
+      // (the wildcard is already owner-only). What it closes is writing.
+      match /vaultDocs/{docId} {
+        allow read, delete: if signedIn() && request.auth.uid == uid;
+        allow create, update: if signedIn() && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['id','createdAt','enc','updatedAt','v'])
+          && request.resource.data.id == docId
+          && request.resource.data.createdAt is number
+          && str(request.resource.data.updatedAt, 40)
+          && request.resource.data.enc is map
+          && request.resource.data.enc.keys().hasOnly(['iv','ct'])
+          && request.resource.data.enc.iv is string && request.resource.data.enc.iv.size() <= 64
+          && request.resource.data.enc.ct is string && request.resource.data.enc.ct.size() <= 1048000;
+      }
+      // The vault lock: one document holding the salt, the iteration count and an encrypted verifier. It is
+      // what lets a new device derive the same key from the same PIN. It holds no key of its own and can
+      // decrypt nothing on its own.
+      match /vaultLock/{docId} {
+        allow read, delete: if signedIn() && request.auth.uid == uid;
+        allow create, update: if signedIn() && request.auth.uid == uid
+          && docId == 'lock'
+          && request.resource.data.keys().hasOnly(['salt','iterations','verifier'])
+          && request.resource.data.salt is string && request.resource.data.salt.size() <= 64
+          && request.resource.data.iterations is int
+          && request.resource.data.iterations >= 1000 && request.resource.data.iterations <= 1000000
+          && request.resource.data.verifier is map
+          && request.resource.data.verifier.keys().hasOnly(['iv','ct'])
+          && request.resource.data.verifier.iv is string && request.resource.data.verifier.iv.size() <= 64
+          && request.resource.data.verifier.ct is string && request.resource.data.verifier.ct.size() <= 1024;
+      }
     }
     match /auditLog/{id} {
       allow create: if isStaff() && request.resource.data.by == email();
