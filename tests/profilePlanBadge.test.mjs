@@ -8,7 +8,9 @@ const header = app.slice(app.indexOf('aria-label="حسابك وبروفايلك"
 
 test('the profile header carries the plan above the name', () => {
   const badge = header.indexOf('data-pro-badge=')
-  const name = header.indexOf('truncate text-lg font-extrabold')
+  // 9 Dec: the name used to be truncated and lost its tail at 320 («Ahmed Gamal», 130 in 122). It wraps now, so the
+  // locator follows the class it actually carries. What this test guards is unchanged: the plan sits above the name.
+  const name = header.indexOf('break-words text-lg font-extrabold')
   assert.ok(badge > -1, 'the header has a plan badge')
   assert.ok(name > badge, 'the badge comes before the name and the username')
 })

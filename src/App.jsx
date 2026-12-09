@@ -785,7 +785,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
               <div className="mb-1 flex">{profIsPro
                 ? <span data-pro-badge="pro" className="inline-flex items-center gap-1 rounded-full bg-brass px-2 py-0.5 text-xs font-extrabold text-nile"><Crown size={11} aria-hidden="true"/>رفيق برو</span>
                 : (PRO_UPSELL_ENABLED && <button type="button" data-pro-badge="free" onClick={()=>requestOpenSubscription()} className="inline-flex items-center gap-1 rounded-full bg-white/12 px-2 py-0.5 text-xs font-extrabold text-brass ring-1 ring-brass/40"><Crown size={11} aria-hidden="true"/>اشترك في رفيق برو · شوف المزايا</button>)}</div>
-              <p className={'truncate text-lg font-extrabold '+(profIsPro&&cColor?'rf-glow-name':'')} title={cName||au.displayName||''} style={{color:profIsPro&&cColor?(NAME_ON_DARK[cColor.toUpperCase()]||liftForDark(cColor,nileHex())):'#fff'}}>{cName||au.displayName||'ملفك الشخصي'}</p>
+              <p className={'break-words text-lg font-extrabold '+(profIsPro&&cColor?'rf-glow-name':'')} title={cName||au.displayName||''} style={{color:profIsPro&&cColor?(NAME_ON_DARK[cColor.toUpperCase()]||liftForDark(cColor,nileHex())):'#fff'}}>{cName||au.displayName||'ملفك الشخصي'}</p>
               {cUsername&&<p className="truncate text-[12px] font-semibold text-mint" dir="ltr" title={'@'+cUsername} style={{textAlign:'start'}}>@{cUsername}</p>}
               <p className="break-all text-xs leading-5 text-white/60" dir="ltr" title={au.email} style={{textAlign:'start'}}>{au.email}</p>
             </div>
