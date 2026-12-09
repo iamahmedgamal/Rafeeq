@@ -40,6 +40,8 @@ export const MACHINE_KEYS = new Set([
   'observedOn',         // src/components/Transit.jsx:938 - dmyAge(m.observedOn)
   'travelDate',         // src/components/Transit.jsx:926 - arDate(tp.travelDate)
   'sourcePublishedAt',  // src/utils/gizaLines.js:43 - becomes documentDate, a machine date
+  'EMBASSY_CHECKED_AT',  // src/components/Abroad.jsx:177 - arDate(EMBASSY_CHECKED_AT)
+  'CTA_TERMINALS_PRINTED', // src/components/CairoTerminalsCard.jsx:34 - arDate(CTA_TERMINALS_PRINTED)
 ])
 
 // A provenance date is a day the data keeps and nothing reads: no file under src, api, server or scripts mentions
@@ -60,9 +62,15 @@ export const PROVENANCE_KEYS = new Set([
   'lastUpdated',           // no reader
   'queriedAt',             // no reader
   'settledAt',             // no reader
+  'QURAN_READ_ON',         // no reader
+  'TFC_FEED_UPDATED',      // no reader
 ])
 
 const KEY = /([A-Za-z_][A-Za-z0-9_]*|"[a-zA-Z]+")\s*:/g
+// A constant that holds a day owns it the same way a field does: `export const CHECKED_AT = '2026-12-09'` is the
+// key CHECKED_AT. Without this the day looked ownerless and counted as reader text, which forced a conversion of a
+// value the app formats. Added 9 Dec 2026 (Ahmed).
+const CONST_KEY = /\b(?:export\s+)?const\s+([A-Za-z_][A-Za-z0-9_]*)\s*=/g
 const URL = /https?:\/\/\S+/g
 
 // One line at a time. A field usually sits on its own line, and the key that owns a day is the nearest one before
@@ -79,7 +87,10 @@ export function scanText(text) {
     ISO.lastIndex = 0; DMY.lastIndex = 0; DMYD.lastIndex = 0
     const tokens = [...line.matchAll(ISO), ...line.matchAll(DMY), ...line.matchAll(DMYD)]
     if (!tokens.length) continue
-    const keys = [...line.matchAll(KEY)].map(m => ({ at: m.index, key: m[1].replace(/"/g, '') }))
+    const keys = [
+      ...line.matchAll(KEY).map(m => ({ at: m.index, key: m[1].replace(/"/g, '') })),
+      ...line.matchAll(CONST_KEY).map(m => ({ at: m.index + m[0].indexOf(m[1]), key: m[1] })),
+    ].sort((x, y) => x.at - y.at)
     const urls = [...line.matchAll(URL)].map(m => [m.index, m.index + m[0].length])
     for (const token of tokens) {
       const at = token.index

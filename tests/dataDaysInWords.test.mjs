@@ -23,9 +23,7 @@ const VISIBLE_BACKLOG = new Map([
   ['src/data/assistantInfo.js', 1, 'days in reader text are still numbers'],
   ['src/data/cairoPrintedStopKinds.js', 1, 'days in reader text are still numbers'],
   ['src/data/cairoTerminalCoverage.js', 1, 'days in reader text are still numbers'],
-  ['src/data/cairoTerminals.js', 4, 'days in reader text are still numbers'],
-  ['src/data/dailyCardDeck.js', 1, 'days in reader text are still numbers'],
-  ['src/data/embassyChecks.js', 1, 'days in reader text are still numbers'],
+  ['src/data/cairoTerminals.js', 2, 'days in reader text are still numbers'],
   ['src/data/enrDatedReads.js', 2, 'days in reader text are still numbers'],
   ['src/data/gizaLines.js', 2, 'days in reader text are still numbers'],
   ['src/data/hijriEgyptStarts.js', 4, 'days in reader text are still numbers'],
@@ -43,11 +41,13 @@ const MACHINE = new Map([
   ['src/data/busFareCoverage.js', 2],
   ['src/data/cairoBusTariffLines.js', 298],
   ['src/data/cairoCtaRoutes.js', 69],
+  ['src/data/cairoTerminals.js', 1],
   ['src/data/cairoTerminalStations.js', 134],
   ['src/data/companyIdentityReference.js', 1],
   ['src/data/ctaPrintedRoutes.js', 1],
   ['src/data/dailyCardDeck.js', 1],
   ['src/data/egyptHolidays.js', 8],
+  ['src/data/embassyChecks.js', 1],
   ['src/data/enrDatedReads.js', 1],
   ['src/data/enrSampleFares.js', 8],
   ['src/data/enrTimeConflicts.js', 2],
@@ -87,7 +87,9 @@ const PROVENANCE = new Map([
   ['src/data/brandLogosCommons.js', 40],
   ['src/data/brandLogosCompanies.js', 12],
   ['src/data/brandLogosFirstParty.js', 24],
+  ['src/data/cairoTerminals.js', 1],
   ['src/data/ctaPrintedRoutes.js', 1],
+  ['src/data/dailyCardDeck.js', 1],
   ['src/data/datasets.js', 4],
   ['src/data/gizaLines.js', 1],
   ['src/data/governance.js', 6],
@@ -117,7 +119,7 @@ test('a day in text a person reads is spelled, so the visible backlog only shrin
   const stale = [...VISIBLE_BACKLOG.keys()].filter(f => !found.has(f))
   assert.deepEqual(stale, [], 'these files hold no numeric day in reader text any more, so drop them from the backlog: ' + stale.join(', '))
   const total = [...found.values()].reduce((a, list) => a + list.length, 0)
-  assert.ok(total <= 45, `reader-text days went up: ${total} > 45`)
+  assert.ok(total <= 41, `reader-text days went up: ${total} > 41`)
 })
 
 test('the machine dates in src/data are registered and written as days', () => {
@@ -191,4 +193,9 @@ test('a provenance date is a day nothing reads, and its register cannot grow', (
   assert.deepEqual(stale, [], 'these files hold no provenance date any more, so drop them from the register: ' + stale.join(', '))
   assert.deepEqual(drifted, [], 'these files changed their provenance-date count, so set the register to the new number: ' + drifted.join(', '))
   console.log(`provenance dates in src/data: ${total} across ${seen.size} files (report only, no ceiling)`)
+})
+
+test('a constant that holds a day is owned by its name, so the day is not mistaken for reader text', () => {
+  assert.equal(scanText("export const checkedAt = '2026-12-09'\n").machine, 1, 'a const named like a machine key holds a machine day')
+  assert.equal(scanText("export const PROBE_CHECKED_AT = '2026-12-09'\n").visible.length, 1, 'a const with any other name still counts as a reader-text day, so the backlog above catches it')
 })
