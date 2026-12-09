@@ -222,19 +222,32 @@ async function listSchoolHashes(base, headers) {
   return out
 }
 
+// The aggregation body the Firestore REST API actually accepts: `aggregations` sits beside `structuredQuery`, not
+// inside it, and the result is read from the aggregation's alias. The first version put it inside and read a field
+// called `count`, so every call came back 400 and the screen said the document count had not been read.
+export function countQueryBody(collectionId) {
+  return { structuredAggregationQuery: { structuredQuery: { from: [{ collectionId }] }, aggregations: [{ count: {}, alias: 'total' }] } }
+}
+
+// A count the response did not carry is null, never zero.
+export function readCountResponse(rows) {
+  const value = Array.isArray(rows) ? rows[0]?.result?.aggregateFields?.total : null
+  if (!value) return null
+  const counted = Number(fromFsValue(value))
+  return Number.isFinite(counted) ? counted : null
+}
+
 async function countSchoolDocs(base, headers) {
   const response = await fetch(`${base}:runAggregationQuery`, {
     method: 'POST',
     headers,
-    body: JSON.stringify({ structuredAggregationQuery: { structuredQuery: { from: [{ collectionId: CATALOG_COLLECTION }], aggregations: [{ count: {} }] } } })
+    body: JSON.stringify(countQueryBody(CATALOG_COLLECTION))
   })
   if (!response.ok) return null
-  const rows = await response.json()
-  const value = Array.isArray(rows) ? rows[0]?.result?.aggregateFields?.count : null
-  if (!value) return null
-  const counted = Number(fromFsValue(value))
+  const counted = readCountResponse(await response.json())
+  if (counted === null) return null
   // The count document is in the collection too, and it is not a school.
-  return Number.isFinite(counted) ? Math.max(0, counted - 1) : null
+  return Math.max(0, counted - 1)
 }
 
 async function commitSchoolWrites(base, headers, writes) {

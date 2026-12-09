@@ -78,17 +78,24 @@ async function listHashes(base, headers) {
   return out
 }
 
+// Same shape as the school count, and the same mistake is fixed here: `aggregations` belongs beside `structuredQuery`,
+// and the count is read from the alias. Put inside, the API answers 400 and the count reads as unread forever.
+function countQueryBody(collectionId) {
+  return { structuredAggregationQuery: { structuredQuery: { from: [{ collectionId }] }, aggregations: [{ count: {}, alias: 'total' }] } }
+}
+
 async function countDocs(base, headers) {
   const response = await fetch(`${base}:runAggregationQuery`, {
     method: 'POST',
     headers,
-    body: JSON.stringify({ structuredAggregationQuery: { structuredQuery: { from: [{ collectionId: COLLECTION }], aggregations: [{ count: {} }] } } })
+    body: JSON.stringify(countQueryBody(COLLECTION))
   })
   if (!response.ok) return null
   const rows = await response.json()
-  const value = Array.isArray(rows) ? rows[0]?.result?.aggregateFields?.count : null
+  const value = Array.isArray(rows) ? rows[0]?.result?.aggregateFields?.total : null
   if (!value) return null
   const counted = Number(fromFsValue(value))
+  // The count document lives in the collection and is not an office.
   return Number.isFinite(counted) ? Math.max(0, counted - 1) : null
 }
 

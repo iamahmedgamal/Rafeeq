@@ -1,7 +1,7 @@
 import test from 'node:test'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-import { buildSeedRows, planSchoolSeed, schoolContentHash, stableStringify } from '../api/sync-schools.js'
+import { buildSeedRows, planSchoolSeed, schoolContentHash, stableStringify, countQueryBody, readCountResponse } from '../api/sync-schools.js'
 import { schoolBulkPayload } from '../src/utils/schoolSourceRead.js'
 import { schoolCatalogCountText } from '../src/admin/schoolCatalogText.js'
 
@@ -135,4 +135,26 @@ test('a restore writes one document per school and never the whole list into the
   assert.doesNotMatch(block, /items: restoredItems/)
   assert.match(block, /extraNotDeleted/, 'a school the snapshot does not list is reported, not deleted')
   assert.doesNotMatch(block, /method:\s*'DELETE'|deleteDocument/)
+})
+
+// The document count never arrived: the aggregation was nested inside the query and its result field was read under a
+// name the API does not use, so every call answered 400 and the screen said the count had not been read. These pin
+// the request shape the API accepts and the alias the answer comes back under.
+test('the count query is shaped the way the API accepts, and an answer without it reads as unread', () => {
+  const body = countQueryBody('schoolsCatalog')
+  assert.deepEqual(Object.keys(body.structuredAggregationQuery).sort(), ['aggregations', 'structuredQuery'])
+  assert.equal(body.structuredAggregationQuery.structuredQuery.aggregations, undefined, 'aggregations is not nested in the query')
+  assert.equal(body.structuredAggregationQuery.aggregations[0].alias, 'total')
+  assert.equal(readCountResponse([{ result: { aggregateFields: { total: { integerValue: '955' } } } }]), 955)
+  assert.equal(readCountResponse([{ result: { aggregateFields: { field_1: { integerValue: '955' } } } }]), null)
+  assert.equal(readCountResponse([{ error: { code: 400 } }]), null)
+  assert.equal(readCountResponse([]), null)
+})
+
+// The offices sync carries its own copy of the same query, so it gets the same guard.
+test('the offices count uses the same accepted shape', () => {
+  const src = fs.readFileSync(new URL('../server/_officesCatalog.js', import.meta.url), 'utf8')
+  assert.match(src, /structuredQuery: \{ from: \[\{ collectionId \}\] \}, aggregations: \[\{ count: \{\}, alias: 'total' \}\]/)
+  assert.doesNotMatch(src, /structuredQuery: \{[^}]*aggregations:/)
+  assert.match(src, /aggregateFields\?\.total/)
 })
