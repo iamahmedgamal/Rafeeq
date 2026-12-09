@@ -12212,7 +12212,6 @@ const GIZA_ENDPOINT_ALREADY_PARKING_HUB = [
 ]
 
 // Neither Cairo's own places nor another governorate's cities become place records here.
-const GIZA_ENDPOINT_NOT_GIZA = new Set([...GIZA_ENDPOINT_OUTSIDE_GREATER_CAIRO, ...GIZA_ENDPOINT_CAIRO_SIDE])
 
 // Every name the eight route documents print as a from or a to, with the row and side it was printed on.
 // The fare table is excluded: it repeats endpoints and is not a route document.

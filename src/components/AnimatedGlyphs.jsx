@@ -143,7 +143,6 @@ const ANIMALS = {
 function Human({ skin = 'tan', body = '#168B78', hair = INK, style = 'short', glasses = false, beard = false, mustache = false, scarf, bow, m = 'nod', eyes = 'stare', lid = 'blink', extra, crown, tiara, halo, turban, headset, bowtie, flower, robe, brooch }) {
   const s = SK[skin] || skin
   const sc = scarf || '#7C3AED'
-  const faceId = `h-${style}`
   // The head motion wraps the whole figure, the way the animals already do it (rfa-m-pop around the
   // face and the body together). It used to sit on the head group alone, so any motion with a
   // translate lifted the head off the shoulders, which is what the owner saw on his own avatar

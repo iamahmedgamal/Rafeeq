@@ -295,7 +295,6 @@ function AdminSession({s}){
   const [disabledTones,setDisabledTones]=useState([])
   const [shareMsg,setShareMsg]=useState('')
   const [shareUrl,setShareUrl]=useState('')
-  const [famJson,setFamJson]=useState('')
   const [proThemes,setProThemes]=useState(APP_THEMES.filter(t=>t.proOnly).map(t=>t.id))
   const [sidebarCollapsed,setSidebarCollapsed]=useState(false)
   const [mobileNavOpen,setMobileNavOpen]=useState(false)
@@ -662,7 +661,6 @@ function AdminSession({s}){
     catch(e){console.warn('admin op failed:',e?.code||e);setMsg('مش عرفنا نكمّل العملية، جرّب تاني')}
     finally{pendingAction.current=false;setSaving(false)}
   }
-  const confirmDelete=(title,message,remove)=>setConfirmDlg({title,message,danger:true,onConfirm:()=>run(remove)})
   const moderateUser=(action,patch,success)=>run(async()=>{
     const targetUid=user360.u.uid,accountUid=auth.currentUser?.uid
     const snapshot=await getDocFromServer(doc(db,'communityProfiles',targetUid))

@@ -301,7 +301,6 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     const estDuration=(v&&v.duration)||(durChecked?cur.duration:null)||(cur.checkedAt&&cur.duration?'مش متحققة':null)||'اسأل المكتب'
     const office=(v&&v.office)||cur.office||(cur.checkedAt?'راجع أقرب مكتب في الدليل':cur.source)||'راجع أقرب مكتب في الدليل'
     // Every citation the papers carry lives in the one «المصادر» fold, so no paper row shows a source of its own.
-    const docCites=ds.map((d,i)=>({key:dk(cur,v,i),nm:docText(d),srcs:docSources(d,cur.id)})).filter(r=>r.srcs.length)
     const tripBtn=<button type="button" onClick={()=>toggleTrip(cur,v)} className={'rounded-xl px-4 py-2 text-xs font-bold '+(inTrip(cur,v)?'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white':'border border-brand/40 bg-brand/10 text-brand')}>{inTrip(cur,v)?'شيل من مشاويري ✓':'ضيف لمشاويري'}</button>
     return <div className="space-y-2.5">
       <div className="flex items-center justify-between gap-2">
@@ -1406,7 +1405,6 @@ const HOME_CARDS=[
   {id:'goals',t:'أهدافك',d:'أهدافك وتقدّمك وإنجازاتك',I:IcGoals,core:false},
   {id:'abroad',t:'سفر وفلوس',d:'عملات ودهب وتأشيرات وسفارات',I:IcAbroad,core:false}
 ]
-const DEFAULT_ORDER=HOME_CARDS.map(c=>c.id)
 
 
 export default function SuperApp({theme,setTheme}){

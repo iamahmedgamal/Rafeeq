@@ -181,7 +181,6 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   const [showNew, setShowNew] = useState(false)
   const [newTitle, setNewTitle] = useState('')
   const [commSearch, setCommSearch] = useState('')
-  const [commGovFilter, setCommGovFilter] = useState('all')
   const [helperLoc, setHelperLoc] = useState('')
   const [helperType, setHelperType] = useState('')
   const [helperWait, setHelperWait] = useState('')

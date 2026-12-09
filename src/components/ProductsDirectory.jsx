@@ -334,7 +334,6 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
     setSheetRow(current=>current&&current.id===match.id?current:match)
   }, [exact,match])
   const [showUnconfirmed,setShowUnconfirmed]=useState(false)
-  const [miss,setMiss]=useState('')
   const defaultBrowse=browsing&&!filters.classification&&!filters.alternatives&&!filters.category&&!filters.origin&&!filters.company&&!filters.campaign
   const confirmedRows=useMemo(()=>records.filter(row=>currentProductClassification(row,criteria)!=='unknown'),[records,criteria])
   const hiddenCount=defaultBrowse&&!showUnconfirmed&&confirmedRows.length>0?records.length-confirmedRows.length:0

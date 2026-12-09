@@ -11,8 +11,6 @@
 // a state line is not drawn without one, and the miss is reported to the console rather than to the reader.
 export const CARD_STATES = ['idle', 'loading', 'error', 'ready']
 
-const MUTED = 'py-2 text-sm leading-6 text-slate-500 dark:text-slate-400'
-const ALARM = 'py-2 text-sm font-bold leading-6 text-amber-800 dark:text-amber-200'
 
 const DEFAULTS = {
   idle: 'لسه ما اتحمّلش.',
