@@ -88,3 +88,11 @@ test('the fasting indicator covers Monday and Thursday, and the card shows it', 
   assert.ok(hub.includes('data-testid="home-fasting-reminder"'), 'and the home card renders it')
   assert.ok(/fr&&<p data-testid="home-fasting-reminder"/.test(hub))
 })
+
+test('the ask card hugs its content instead of leaving a dead band under the text', () => {
+  // 9 Dec: min-h-[104px] plus justify-between put 40dp of empty card under a 51dp button.
+  const hub = fs.readFileSync(new URL('../src/components/HomeHub.jsx', import.meta.url), 'utf8')
+  const card = hub.slice(hub.indexOf('data-testid="home-ask-card"'), hub.indexOf('data-testid="home-ask-card"') + 160)
+  assert.ok(!card.includes('min-h-[104px]'), 'the ask card is pinned to 104px again')
+  assert.ok(!card.includes('justify-between'), 'the ask card spreads its content again')
+})

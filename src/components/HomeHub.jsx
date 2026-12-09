@@ -399,7 +399,11 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
               {/* 8 Dec: «مصروفاتك», «بدّل منتجك» and «فواتيرك بكام؟» were three surfaces stacked in the same
                   column. They are one card now: the spend keeps its number and its filled button, and the other
                   two are compact rows inside the same card, each with its own tap. */}
-              {ask&&<div data-testid="home-ask-card" className={'flex min-h-[104px] flex-col justify-between bg-mint-wash dark:bg-brand/15 '+shell}>
+              {/* 9 Dec: the card carried min-h-[104px] with one child, so justify-between dumped the whole
+                  surplus under the text: measured at 390 and 320, the button was 51dp tall inside a 104dp card
+                  with 40dp of dead space under it and 13dp above. The card hugs its content now (77dp), and
+                  nothing inside it changed. */}
+              {ask&&<div data-testid="home-ask-card" className={'flex flex-col bg-mint-wash dark:bg-brand/15 '+shell}>
                   <button type="button" onClick={()=>openPortal('community')} className={'rf-tap '+TAP+' block w-full text-start'}>
                     <span className="flex items-center gap-2"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/70 text-nile dark:bg-brand/25 dark:text-mint"><AskIcon size={17}/></span><span className="block min-w-0 text-[13px] font-bold text-nile dark:text-mint">{ask.liveTitle||cardTitle(ask)}</span></span>
                     <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{ask.liveDescription||cardDesc(ask)}</span>
