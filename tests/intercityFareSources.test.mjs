@@ -35,14 +35,22 @@ test('a row with no fare date prints no price and says so', () => {
   for (const row of noFare) assert.ok(/غير مؤكد|مش مؤكد|مش معروض للبيع|السعر بيفرق|السعر يختلف|بيتحدد عند الحجز|حسب الشركة/.test(String(row.fare || '')), row.id)
 })
 
-test('the proof link is rendered, and the row keeps a page a person can use', () => {
+// The rule here used to be «the page and the proof are two different links». That is wrong where the operator
+// publishes the fare on the line page itself: that page IS where the number was read, so demanding a second link
+// either invents one or leaves a checkable fare with no proof at all. What the rule protects is that a person can
+// open the link and see the fare, so what it demands now is a deep page that carries the fare, never a site root:
+// https://go-bus.com/en is a front door and still fails, while a Blue Bus line page with the fare passes whether
+// or not it is also the visible link.
+test('the proof link is rendered, and the proof is a deep page that carries the fare', () => {
   const ui = readFileSync('src/components/Transit.jsx', 'utf8')
   assert.match(ui, /data-testid="intercity-fare-source"/)
   assert.match(ui, /href=\{item\.sourceUrl\}/)
   const withProof = rows.filter(r => r.fareVerifiedAt && r.sourceUrl)
   assert.ok(withProof.length > 0, 'the second link must be in use, not just supported')
+  const isSiteRoot = u => /^https?:\/\/[^/]+\/?([a-z]{2}\/?)?$/.test(u)
+  assert.ok(withProof.some(r => r.sourceUrl !== r.url), 'at least one row still carries a separate proof link')
   for (const row of withProof) {
     assert.ok(/^https:\/\//.test(row.url), `${row.id}: the visible link must stay the operator page`)
-    assert.notEqual(row.url, row.sourceUrl, `${row.id}: the page and the proof are two different links`)
+    assert.ok(!isSiteRoot(row.sourceUrl), `${row.id}: the proof must be a page that carries the fare, not a site root`)
   }
 })
