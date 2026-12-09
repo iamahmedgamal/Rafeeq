@@ -6,8 +6,10 @@ import fs from 'node:fs'
 import {placePinSourceLabel,placePinVerified} from '../src/utils/placeDiscovery.js'
 const src=fs.readFileSync(new URL('../src/components/Places.jsx',import.meta.url),'utf8')
 
-test('the source is named by its host, not by a paragraph', () => {
-  assert.equal(placePinSourceLabel({coordinateSourceUrl:'https://www.openstreetmap.org/node/14320230654'}),'openstreetmap.org')
+// Main, 10 Dec: the source is named by the body behind the host where that was checked, and by the host otherwise
+// (office-0017). The line itself stays one line either way.
+test('the source is named, not described in a paragraph', () => {
+  assert.equal(placePinSourceLabel({coordinateSourceUrl:'https://www.openstreetmap.org/node/14320230654'}),'OpenStreetMap')
   assert.equal(placePinSourceLabel({coordinateSourceUrl:'http://insecure.example/x'}),'')
   assert.equal(placePinSourceLabel({}),'')
 })

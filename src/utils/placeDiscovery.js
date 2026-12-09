@@ -7,10 +7,29 @@ export function placePinVerified(place,now=Date.now()){
 // Main, 10 Dec (item 14): a verified pin already carries the address of its source, and the sheet used to spend a
 // paragraph saying so. The short line names the source by its host and dates the review; the full link stays in the
 // evidence row above, and the office's own note moves under «ليه؟».
-export function placePinSourceLabel(place){
- const url=place?.coordinateSourceUrl
+// A host under a government office is a machine address; the body behind it is the source's name. These are the
+// hosts whose owner was checked against the page itself (title or about page), and a row can override any of them
+// with its own coordinateSourceName. A host that is not here keeps its host: inventing an Arabic name for a domain
+// nobody checked is worse than showing the domain.
+const SOURCE_NAMES={
+ 'traffic.moi.gov.eg':'بوابة المرور — وزارة الداخلية',
+ 'moi.gov.eg':'وزارة الداخلية',
+ 'nosi.gov.eg':'الهيئة القومية للتأمين الاجتماعي',
+ 'eta.gov.eg':'مصلحة الضرائب المصرية',
+ 'portal.gafi.gov.eg':'بوابة هيئة الاستثمار (GAFI)',
+ 'openstreetmap.org':'OpenStreetMap'
+}
+export function placeSourceName(url){
  if(!isValidHttpsUrl(url))return ''
- try{return new URL(url).hostname.replace(/^www\./,'')}catch{return ''}
+ try{
+  const host=new URL(url).hostname.replace(/^www\./,'')
+  return SOURCE_NAMES[host]||host
+ }catch{return ''}
+}
+export function placePinSourceLabel(place){
+ const own=place?.coordinateSourceName
+ if(typeof own==='string'&&own.trim())return own.trim()
+ return placeSourceName(place?.coordinateSourceUrl)
 }
 export function placeMapUrl(place){
  if(placePinVerified(place))return `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`
