@@ -59,6 +59,8 @@ const SAME_PAGE_PROOF_ALLOWED = new Set([
   'ic_bluebus_qena',
   'ic_bluebus_qus',
   'ic_bluebus_alex_cairo',
+  'ic_bluebus_alex',
+  'ic_bluebus_dahab',
 ])
 
 // A fare can also be priced from a dated search when the operator publishes no page for the line: Go Bus
