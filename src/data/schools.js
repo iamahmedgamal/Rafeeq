@@ -39,7 +39,10 @@ export const SCHOOL_PORTALS = [
   }
 ]
 
-export const SCHOOLS_RAW = [
+// الحضانات (من دليل حضانتي) بتتجمع مع المدارس في نفس الدليل، وبتظهر بفلتر المرحلة «الحضانة».
+import { NURSERIES_GIZA_RAW } from './nurseriesGiza.js'
+
+const SCHOOLS_BASE_ROWS = [
   {
     "id": "rfq-school-76e2c91d18e685bd",
     "name": "المدرسة المصرية اليابانية بزهراء مدينة نصر (EJS Nasr City)",
@@ -66,6 +69,7 @@ export const SCHOOLS_RAW = [
     "url": "https://egyptschools.info/",
     "generalMinistryHotline": "19126",
     "phone": "+201221342732",
+    "unconfirmed": ["phone"],
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
     "checkedAt": "2026-12-06"
   },
@@ -163,11 +167,11 @@ export const SCHOOLS_RAW = [
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-28"
+        "checkedAt": "2026-12-09"
       },
       "phone": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-28"
+        "checkedAt": "2026-12-09"
       }
     },
     "phones": [
@@ -188,11 +192,11 @@ export const SCHOOLS_RAW = [
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-28"
+        "checkedAt": "2026-12-09"
       },
       "phone": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-28"
+        "checkedAt": "2026-12-09"
       }
     },
     "phones": [
@@ -236,6 +240,7 @@ export const SCHOOLS_RAW = [
     "area": "الجيزة · حدائق أكتوبر",
     "address": "شارع بابا عز، حدائق أكتوبر، الجيزة",
     "phone": "+201155233731",
+    "unconfirmed": ["phone"],
     "lat": 29.88581,
     "lng": 31.06744,
     "url": "https://ejs4students.moe.gov.eg/",
@@ -268,6 +273,12 @@ export const SCHOOLS_RAW = [
     "lng": 30.8825492,
     "url": "https://ejs4students.moe.gov.eg/",
     "coordinatesNote": "صُححت 27 نوفمبر 2026: العنوان من بوابة المدارس المصرية اليابانية الرسمية (الحي 11 - الشماليات - المنطقة الصناعية). الإحداثيات من دبوس خرائط جوجل للمدرسة (OPERATIONAL) وكانت القديمة أبعد جنوبًا بحوالي 5.5 كم.",
+    "fieldSources": {
+      "phone": {
+        "url": "https://egyptschools.info/school/%d8%a7%d9%84%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%a7%d9%84%d9%8a%d8%a7%d8%a8%d8%a7%d9%86%d9%8a%d8%a9-%d8%a7%d9%83%d8%aa%d9%88%d8%a8%d8%b1-jes-october/",
+        "checkedAt": "2026-12-09"
+      }
+    },
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/"
   },
   {
@@ -422,7 +433,14 @@ export const SCHOOLS_RAW = [
     "type": "إنترناشونال (أمريكي/بريطاني)",
     "area": "الجيزة · الهرم",
     "address": "منطقة خدمات (ك) قطعة 16/3، البوابة الثانية، حدائق الأهرام، الجيزة (الموقع غير مؤكد)",
-    "phone": "+201085549687",
+    "phone": "01127962299",
+    "phones": ["01127962299", "01025810808", "01010355401"],
+    "fieldSources": {
+      "phone": {
+        "url": "https://cis-giza.com/",
+        "checkedAt": "2026-12-09"
+      }
+    },
     "lat": null,
     "lng": null,
     "url": "https://egyptschools.info/",
@@ -505,11 +523,15 @@ export const SCHOOLS_RAW = [
     "type": "إنترناشونال (أمريكي/بريطاني)",
     "area": "الجيزة · الشيخ زايد",
     "address": "بيفرلي هيلز، الشيخ زايد، الجيزة",
-    "phone": "",
+    "phone": "+201000050431",
     "lat": 30.0568,
     "lng": 30.9465,
     "url": "https://asbhc.edupage.org/",
     "fieldSources": {
+      "phone": {
+        "url": "https://asbhc.edupage.org/",
+        "checkedAt": "2026-12-09"
+      },
       "url": {
         "url": "https://asbhc.edupage.org/",
         "checkedAt": "2026-11-22"
@@ -1451,7 +1473,13 @@ export const SCHOOLS_RAW = [
     "url": "https://fadlprivate.com/",
     "source": "الموقع الرسمي fadlprivate.com + خرائط جوجل (Google Maps place ChIJ61AeYGVGWBQREWcqh4xY_No)",
     "sourceUpdatedAt": null,
-    "checkedAt": "2026-11-27",
+    "fieldSources": {
+      "phone": {
+        "url": "https://fadlprivate.com/",
+        "checkedAt": "2026-12-09"
+      }
+    },
+    "checkedAt": "2026-12-09",
     "unconfirmed": [
       "المصروفات الحالية",
       "بنين/بنات/مختلط",
@@ -2328,6 +2356,8 @@ export const EDUCATION_GUIDE = [
     url: 'https://moe.gov.eg/'
   }
 ]
+
+export const SCHOOLS_RAW = [...SCHOOLS_BASE_ROWS, ...NURSERIES_GIZA_RAW]
 
 // Duplicate entries of the same school were removed (v2.8.2). Remaining records still need field verification.
 const DUPLICATE_SCHOOL_NAMES = new Set(['المدرسة المصرية اليابانية — الشيخ زايد', 'المدرسة المصرية اليابانية بالشيخ زايد', 'المدرسة المصرية اليابانية (الشيخ زايد)', 'مدرسة المتفوقين للعلوم والتكنولوجيا (STEM) بالمعادي', 'مدرسة المتفوقين للعلوم والتكنولوجيا (STEM المعادي للبنات)', 'مدرسة المتفوقين للعلوم والتكنولوجيا (STEM) بالسادس من أكتوبر', 'مدرسة المتفوقين للعلوم والتكنولوجيا (STEM 6 أكتوبر)', 'مدرسة WE للتكنولوجيا التطبيقية (مدينة نصر)', 'مدرسة وي (WE) للتكنولوجيا التطبيقية — مدينة نصر', 'المدرسة المصرية اليابانية — زهراء مدينة نصر', 'مدرسة النيل المصرية الدولية (الشروق)', 'مدرسة النيل المصرية الدولية — فرع الشيخ زايد', 'مدرسة أورمان سمارت للغات — المعادي', 'مدرسة ويست كليف الدولية — المريوطية الهرم', 'مدرسة منارة الفاروق الإسلامية للغات — القاهرة الجديدة'])
