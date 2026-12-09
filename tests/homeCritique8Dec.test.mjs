@@ -26,7 +26,19 @@ test('«بدّل منتجك» carries an icon like the cards around it', () => {
   assert.ok(hub.includes('const ProdIcon=prod&&prod.I'), 'the card gets the icon the card table already gives it')
   const card = hub.slice(hub.indexOf('data-testid="home-products-card"'), hub.indexOf('data-testid="home-small-tiles"'))
   assert.ok(card.includes('<ProdIcon size={17}/>'), 'and draws it')
-  assert.ok(card.includes('grid h-8 w-8 shrink-0 place-items-center rounded-lg'), 'in the same badge shape the tiles use')
+  // The badge is the tiles' badge, not a smaller one with a different corner. This line used to assert the literal
+  // `h-8 w-8 rounded-lg` while its own message claimed the tiles' shape, so it held a mismatch in place. It reads
+  // both badges out of the source and requires the same size and the same radius. The day card is the one tile that
+  // draws a step smaller on purpose, so the row badge is compared with the tiles' normal badge, not the day card's.
+  const tilesBlock = hub.slice(hub.indexOf('data-testid="home-small-tiles"'), hub.indexOf('data-testid="home-small-tiles"') + 1600)
+  const tileBadgeLine = tilesBlock.split('\n').find(l => l.includes('grid place-items-center rounded-')) || ''
+  const tileNormal = (/'([hw]-\d+ [hw]-\d+)'\)/.exec(tileBadgeLine) || [])[1]
+  const tileRadius = (/grid place-items-center rounded-([a-z0-9]+)/.exec(tileBadgeLine) || [])[1]
+  assert.ok(tileNormal && tileRadius, 'the tiles still draw a sized, rounded badge')
+  const badge = /<span className="grid ([hw]-\d+ [hw]-\d+)[^"]*?rounded-([a-z0-9]+)/.exec(card)
+  assert.ok(badge, 'the product icon sits in a sized, rounded badge')
+  assert.equal(badge[1], tileNormal, 'the product badge is the tiles size')
+  assert.equal(badge[2], tileRadius, 'and the tiles radius')
 })
 
 test('«بطاقة اليوم» sits with سفر وفلوس as a tile, and «اسأل مجرب» sits above the tiles', () => {
