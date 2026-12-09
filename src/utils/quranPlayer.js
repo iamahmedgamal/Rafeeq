@@ -1,3 +1,4 @@
+import { surahAyahQueue } from '../data/worship.js'
 // One recitation player for the whole app.
 //
 // Before this file there were two: the listening screen owned an <audio> element and the mushaf
@@ -149,6 +150,26 @@ function setWebMediaSession(title, artist) {
     navigator.mediaSession.setActionHandler('pause', () => pauseRecitation())
     navigator.mediaSession.setActionHandler('stop', () => stopRecitation())
   } catch {}
+}
+
+// A surah whose only host refuses is not the end of the recitation. The same reciter's ayah set is a second source
+// on a different host, so the surah continues ayah by ayah from its first ayah instead of stopping; the caller is
+// told it happened so the screen can say so. Returns false when this reciter has no ayah set to fall back to.
+export async function playSurahByAyahs({ surahNum, reciterId, artist = '', source = '', onEnded = null, onTrack = null } = {}) {
+  const queue = surahAyahQueue(surahNum, reciterId)
+  if (!queue.length) return false
+  const [first, ...rest] = queue
+  return playRecitation({
+    url: first.url,
+    alternatives: first.alternatives,
+    title: first.title,
+    artist,
+    source,
+    meta: { surah: Number(surahNum) || 1, reciter: reciterId, byAyahs: true },
+    queue: rest,
+    onEnded,
+    onTrack
+  })
 }
 
 // queue: the tracks the service may continue through, the one passed as `url` first. Each entry is
