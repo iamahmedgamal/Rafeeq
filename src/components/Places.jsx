@@ -94,7 +94,7 @@ export default function Places({id,lang='ar',autoLocate=0}){
       {list.length>1&&<div className="flex flex-wrap gap-1.5">
         {govs.map(g=><button key={g} onClick={()=>{haptic(6);setGov(g);setShowAll(true)}} className={'inline-flex min-h-11 items-center rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(gov===g?'bg-nile text-white dark:bg-brand':'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{g}</button>)}
         <button onClick={()=>{haptic(6);setEveOnly(v=>!v);setShowAll(true)}} className={'inline-flex min-h-11 items-center rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(eveOnly?'bg-nile text-white dark:bg-brand':'bg-slate-100 text-slate-700 dark:bg-night-2 dark:text-slate-300')}>{tx('places-evening-filter')}</button>
-        <button onClick={()=>{haptic(6);setFavOnly(v=>!v);setShowAll(true)}} className={'inline-flex min-h-11 items-center rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(favOnly?'bg-brand text-white':'bg-mint-wash text-brand dark:bg-night-2 dark:text-mint')}>{trEn('⭐ المفضلة', lang)} ({favCount})</button>
+        <button onClick={()=>{haptic(6);setFavOnly(v=>!v);setShowAll(true)}} className={'inline-flex min-h-11 items-center rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(favOnly?'bg-brand text-white':'bg-mint-wash text-brand dark:bg-night-2 dark:text-mint')}>{trEn('المفضلة', lang)} ({favCount})</button>
       </div>}
       <div className="space-y-1.5">
         {(showAll?filteredList:filteredList.slice(0,1)).map((p,i)=>{
@@ -132,7 +132,7 @@ export default function Places({id,lang='ar',autoLocate=0}){
         <p className="text-xs text-slate-600 dark:text-slate-300">{placeHoursDetailText(sheet)}</p>
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 text-xs dark:bg-night">
           <div><CatalogEvidence record={sheet}/></div>
-          <button type="button" onClick={e=>toggleFavPlace(e,sheet)} className="font-extrabold text-amber-600 dark:text-brass">{placeIsFavorite(sheet)?tx('places-fav-on'):tx('places-fav-off')}</button>
+          <button type="button" onClick={e=>toggleFavPlace(e,sheet)} className="font-bold text-brand dark:text-mint">{placeIsFavorite(sheet)?tx('places-fav-on'):tx('places-fav-off')}</button>
         </div>
         <div className="flex flex-wrap gap-2 pt-1">
           {/* Main, 10 Dec: one phone affordance per sheet. A verified pin keeps the plain number chip; an unverified one
