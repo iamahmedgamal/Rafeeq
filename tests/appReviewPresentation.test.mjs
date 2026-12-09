@@ -21,7 +21,9 @@ test('assistant entry is its own pulsing mark at the bottom, and the app bar car
  assert.match(css,/\.rf-ask-entry-btn\s*\{[^}]*width:\s*52px/, 'the entry is a 52dp round mark')
  assert.match(css,/\.rf-ask-entry-btn\s*\{[^}]*border-radius:\s*50%/)
  assert.match(css,/@media \(prefers-reduced-motion: reduce\) \{ \.rf-ask-entry-pulse \{ animation: none/, 'the pulse has no reduced-motion rule')
- assert.match(read('App.jsx'),/<AskEntry onOpen=\{\(\)=>openPortal\('ask'\)\}\/>/)
+ // 10 Dec (shell): the mark is drawn inside its own shelf now, so it renders inline. Same assertion: the app draws
+ // it, with the same handler.
+ assert.match(read('App.jsx'),/<AskEntry inline onOpen=\{\(\)=>openPortal\('ask'\)\}\/>/)
  assert.match(read('App.jsx'),/data-testid="home-logo-home"/, 'the app bar no longer carries the logo home')
  assert.equal(UI_TEXT['ai-ask'], 'اسأل رفيق')
 })

@@ -67,7 +67,9 @@ test('assistant is a visible named floating button with a real tap target and co
   assert.doesNotMatch(fab, /marginInlineStart:\s*-/)
   // Ahmed, 9 Dec (17:11 video): the entry is the assistant's own mark at the bottom of the screen now, and it is
   // still a real tap target: 52dp of button, drawn in the stylesheet, with no negative margin anywhere.
-  assert.match(fab, /export function AskEntry\(\{ onOpen, mark = 30 \}\)/)
+  // 10 Dec (shell): the mark also renders inline inside its shelf, so the signature carries that flag. It is still
+  // the assistant's own mark, still a real tap target.
+  assert.match(fab, /export function AskEntry\(\{ onOpen, mark = 30, inline = false \}\)/)
   assert.match(fab, /className="rf-ask-entry-btn rf-tap"/)
   const sheetCss = read('src/index.css')
   assert.match(sheetCss, /\.rf-ask-entry-btn \{[^}]*width: 52px; height: 52px/, 'the entry is 52dp, over the 44dp minimum')

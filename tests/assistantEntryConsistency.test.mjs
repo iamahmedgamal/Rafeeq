@@ -14,7 +14,11 @@ const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
 test('the bottom entry is only withheld on the assistant screen and over a keyboard', () => {
   assert.match(app, /tab!=='emergency'&&\['active','maintenance'\]\.includes\(liveSection\(live,'ask'\)\.state\)/)
   assert.match(app, /const askEntryShown=liveSection\(live,'ask'\)\.state==='active'&&tab!=='ask'/)
-  assert.ok(app.includes("{askEntryShown&&!keyboardOpen&&!(permsIntro&&ok&&!themeIntro)&&<AskEntry onOpen={()=>openPortal('ask')}/>}"), 'the entry is drawn without the keyboard and first-run gates')
+  // 10 Dec (shell): the mark lives in its own shelf under the scroller now, so the literal carries a shelf and the
+  // inline variant. The gating is unchanged: drawn only when the assistant is active, not on its own screen, and not
+  // over a keyboard.
+  assert.ok(app.includes("{askEntryShown&&!keyboardOpen&&!(permsIntro&&ok&&!themeIntro)&&<div data-testid=\"ask-shelf\""), 'the entry is drawn in its shelf, with the same gates')
+  assert.match(app, /<AskEntry inline onOpen=\{\(\)=>openPortal\('ask'\)\}\/>/, 'and it is the inline mark, laid out rather than floating')
 })
 
 test('the assistant does not hide itself by tab any more', () => {
@@ -27,11 +31,16 @@ test('the assistant does not hide itself by tab any more', () => {
   assert.match(ai, /data-testid="assistant-bottom-entry"/)
 })
 
-test('the scroll container ends above the mark, so no card sits under it', () => {
-  // 9 Dec, validator: the fixed mark covered «بذل منتجك» at 390 and the row under it at 320. The container's
-  // bottom padding is the tab bar's 138dp plus the mark's 52dp and 16dp of air whenever the mark is drawn.
-  assert.match(app, /askEntryShown\?'pb-\[calc\(env\(safe-area-inset-bottom,0px\)\+206px\)\]':'pb-\[calc\(env\(safe-area-inset-bottom,0px\)\+138px\)\]'/)
-  assert.match(app, /const askEntryShown=liveSection\(live,'ask'\)\.state==='active'&&tab!=='ask'/, 'the padding follows the mark, not the keyboard')
+test('nothing can scroll under the mark or the tab bar', () => {
+  // 9 Dec, validator: the fixed mark covered «بذل منتجك» at 390 and the row under it at 320. Padding on the content
+  // only protected the end of the page, so on 10 Dec the layout changed instead: a fixed viewport with one scroller
+  // inside it, and the mark's shelf and the tab bar laid out under that scroller. A card can no longer pass under
+  // either of them at any scroll position, which is the requirement this test now states.
+  assert.match(app, /flex h-\[100dvh\] w-full max-w-xl flex-col overflow-hidden/, 'the app is a fixed viewport')
+  assert.match(app, /data-testid="app-scroller" className="min-h-0 flex-1 overflow-y-auto/, 'with one scroller inside it')
+  assert.match(app, /data-testid="ask-shelf" className="shrink-0 border-t/, 'the mark sits in a laid-out shelf')
+  assert.ok(!/rf-tabbar fixed inset-x-0 bottom-0/.test(app), 'the tab bar is laid out, not floating over the content')
+  assert.match(app, /const askEntryShown=liveSection\(live,'ask'\)\.state==='active'&&tab!=='ask'/, 'the shelf follows the mark')
 })
 
 test('the app bar carries the logo again, and the logo goes home', () => {

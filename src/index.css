@@ -332,6 +332,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @keyframes rf-ask-pulse { 0% { transform: scale(1); opacity: .55; } 70%, 100% { transform: scale(1.45); opacity: 0; } }
 .rf-ask-entry-pulse { position: absolute; inset: -1px; border-radius: 50%; border: 2px solid rgb(var(--c-brand) / .55);
   opacity: 0; pointer-events: none; animation: rf-ask-pulse 2.6s cubic-bezier(.2,.7,.3,1) infinite; }
+/* Inside the shelf the mark is laid out, not floating: static position, and the hint sits beside it on the start
+   side instead of above it, where the shelf has no room and the card above must stay clear. */
+.rf-ask-entry-inline { position: static; inset: auto; display: flex; align-items: center; gap: 8px; }
+.rf-ask-entry-inline .rf-ask-entry-hint { position: static; inset-inline-end: auto; bottom: auto; order: -1; box-shadow: none; }
 .rf-ask-entry-hint { position: absolute; inset-inline-end: 0; bottom: calc(100% + 8px); width: max-content; max-width: 10rem;
   border-radius: 12px; background: rgb(var(--c-nile)); color: #fff; padding: 6px 10px; font-size: 12px; font-weight: 700;
   line-height: 18px; box-shadow: 0 6px 16px rgb(18 63 70 / .25); pointer-events: none; }

@@ -1572,6 +1572,9 @@ export default function SuperApp({theme,setTheme}){
     if(b)motion.pop(b)
   },[tab])
   const keyboardOpen=useKeyboardOpen()
+  // The shell's scroller (10 Dec). Declared with the other hooks, not beside the JSX that uses it: the tab-change
+  // effect above reads it, and a value used before its declaration is a ReferenceError at render.
+  const shellScrollRef=useRef(null)
   const section=liveSection(live,tab,lang)
   const visible=id=>liveSection(live,id).state!=='hidden'
   const activePane=section.state==='active'
@@ -1923,7 +1926,7 @@ export default function SuperApp({theme,setTheme}){
     }
     return()=>{removeEventListener('popstate',onPop);capHandle?.remove?.()}
   },[])
-  useEffect(()=>{window.scrollTo(0,0)},[tab])
+  useEffect(()=>{window.scrollTo(0,0);if(shellScrollRef.current)shellScrollRef.current.scrollTop=0},[tab])
   const [abroadSection,setAbroadSection]=useState('currency')
   useEffect(()=>{const h=()=>openPortal('profile');window.addEventListener('rfq_open_pro',h);return()=>window.removeEventListener('rfq_open_pro',h)})
   const openPortal=(id,worshipIntent,opts)=>{if(!VALID_TABS.includes(id))return;haptic(6);if(id==='expenses')setExpenseAdd(false);if(id!==tab){try{if(opts?.replace)history.replaceState({rfqTab:id},'');else history.pushState({rfqTab:id},'')}catch{}}
@@ -2047,7 +2050,13 @@ export default function SuperApp({theme,setTheme}){
   // keyboard - the mark leaves when the keyboard opens, and a page that shortens under a typing thumb is worse
   // than 68dp of air.
   const askEntryShown=liveSection(live,'ask').state==='active'&&tab!=='ask'
-  return <div className={"mx-auto max-w-xl "+(askEntryShown?'pb-[calc(env(safe-area-inset-bottom,0px)+206px)]':'pb-[calc(env(safe-area-inset-bottom,0px)+138px)]')+" "+(tab==='products'?'px-2':'px-4')} lang={lang} dir={lang==='en'?'ltr':'rtl'}>
+  // The shell (10 Dec, Ahmed): the document used to scroll while the tab bar and the assistant's mark were `fixed`,
+  // so any card slid under them mid-scroll - the reminders text vanished behind the bar at 320 and the mark ate a
+  // corner of whatever sat beneath it. Bottom padding could only protect the end of the page, never the middle. The
+  // app is a fixed viewport now with one scroller inside it, and the mark's shelf and the tab bar are laid out under
+  // that scroller instead of floating over it, so nothing can pass under either of them. Only the scroller scrolls.
+  return <div className={"mx-auto flex h-[100dvh] w-full max-w-xl flex-col overflow-hidden "+(tab==='products'?'px-2':'px-4')} lang={lang} dir={lang==='en'?'ltr':'rtl'}>
+    <div ref={shellScrollRef} data-testid="app-scroller" className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
     <a href="#app-content" onClick={e=>{e.preventDefault();document.getElementById('app-content')?.focus()}} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 dark:focus:bg-night-2">{lang==='en'?'Skip to content':'انتقل إلى المحتوى'}</a>
     {topToast&&<div className="rf-toast-down fixed inset-x-4 top-3 z-50 mx-auto flex max-w-md items-center gap-1 rounded-2xl border border-brand/30 bg-nile text-white shadow-xl">
       <button type="button" onClick={()=>{const pid=topToast.postId||'';const cid=topToast.commentId||'';const isComm=topToast.from==='community_mention'||topToast.from==='community_reply'||topToast.from==='community_like'||!!pid;setTopToast(null);if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}))}openPortal(isComm?'community':'inbox')}} className="flex min-w-0 flex-1 items-center gap-3 px-3 py-3 text-start">
@@ -2096,7 +2105,7 @@ export default function SuperApp({theme,setTheme}){
         {/* Ahmed, 9 Dec (17:11 video): ««اسأل رفيق» لوجو تحت بينبض يفتح المساعد». The entry sits at the bottom of
             every screen but the assistant's own, above the tab bar and clear of it, and it leaves with the bar when
             the keyboard is up so it never sits on top of a field. */}
-        {askEntryShown&&!keyboardOpen&&!(permsIntro&&ok&&!themeIntro)&&<AskEntry onOpen={()=>openPortal('ask')}/>}
+        {/* The mark is not drawn here any more: it has its own shelf under the scroller (10 Dec). */}
         {liveSection(live,'ask').state==='maintenance'&&tab!=='ask'&&<button type="button" onClick={()=>openPortal('ask')}  className="mb-3 min-h-[44px] rounded-full bg-nile px-2.5 py-1.5 text-[12px] font-bold text-white">{lang==='en'?'Ask Rafeeq':'اسأل رفيق'}</button>}
       </div>}
 
@@ -2258,10 +2267,14 @@ export default function SuperApp({theme,setTheme}){
       </>}
     </Suspense></div></ErrorBoundary>
     </main>
+    </div>
 
     {exitToast&&<div className="fixed inset-x-0 bottom-20 z-50 flex justify-center px-4 pointer-events-none"><div className="rounded-full bg-nile/95 px-4 py-2 text-xs font-bold text-white shadow-xl ring-1 ring-white/15">اضغط رجوع مرة تانية لإغلاق التطبيق</div></div>}
     <ConfirmHost/>
-    <nav className={'rf-tabbar fixed inset-x-0 bottom-0 z-30 transition-transform duration-200 md:inset-x-auto md:left-1/2 md:w-[36rem] md:-translate-x-1/2 md:rounded-t-2xl md:border-x border-t border-line bg-white pb-[max(env(safe-area-inset-bottom,0px),24px)] dark:border-night-line dark:bg-night-2 '+(keyboardOpen?'translate-y-full opacity-0 pointer-events-none':'')+(permsIntro&&ok&&!themeIntro?' invisible pointer-events-none':'')} aria-label={lang==='en'?'Main':'التنقل الرئيسي'} aria-hidden={(keyboardOpen||(permsIntro&&ok&&!themeIntro))||undefined}>
+    {/* The mark's shelf: an opaque strip the scroller ends above, so the mark has a place of its own instead of
+        sitting on top of a card. Drawn only when the mark is, and it leaves with the mark while a keyboard is up. */}
+    {askEntryShown&&!keyboardOpen&&!(permsIntro&&ok&&!themeIntro)&&<div data-testid="ask-shelf" className="shrink-0 border-t border-line bg-white px-4 py-2 dark:border-night-line dark:bg-night-2"><div className="flex items-center justify-end"><AskEntry inline onOpen={()=>openPortal('ask')}/></div></div>}
+    <nav className={'rf-tabbar relative z-30 shrink-0 transition-transform duration-200 border-t border-line bg-white pb-[max(env(safe-area-inset-bottom,0px),24px)] dark:border-night-line dark:bg-night-2 '+(keyboardOpen?'translate-y-full opacity-0 pointer-events-none':'')+(permsIntro&&ok&&!themeIntro?' invisible pointer-events-none':'')} aria-label={lang==='en'?'Main':'التنقل الرئيسي'} aria-hidden={(keyboardOpen||(permsIntro&&ok&&!themeIntro))||undefined}>
       <div className="mx-auto flex max-w-xl">
         {tabs.map(([k,l,I])=>{
           const active=tab===k

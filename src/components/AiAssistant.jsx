@@ -86,7 +86,7 @@ export const ASK_HINT_KEY = 'rfq_ask_hint_done'
 // Read once, at module load, before onboarding can write it: a device that was already onboarded is an existing
 // user and never sees the hint, however long the app has been open.
 const HAD_SESSION = (() => { try { return !!localStorage.getItem('rfq_perms_done') } catch { return true } })()
-export function AskEntry({ onOpen, mark = 30 }) {
+export function AskEntry({ onOpen, mark = 30, inline = false }) {
   const tx = uiTextMap(usePublishedConfig('appContent', normalizeAppContent))
   // Ahmed, 9 Dec: a new user has to find this button, once. The hint never blocks a tap and leaves on the first
   // tap anywhere, on a screen change, or after nine seconds - whichever comes first. It waits for onboarding to
@@ -111,7 +111,10 @@ export function AskEntry({ onOpen, mark = 30 }) {
   // The hint is drawn above this button and anchored to it, not to a header row: the entry is fixed at the bottom
   // of the screen now, and the only free space it owns is the space above itself. It is still one line of text in
   // a pointer-events-none pill, so it can never take the tap it is pointing at.
-  return <span className="rf-ask-entry">
+  // Two places, one button (10 Dec): fixed above the tab bar on screens that have no shelf, and inline inside the
+  // shelf where the layout reserves its space. The hint is a pill above it when it floats, and sits beside it when
+  // the shelf holds it, because above it there is only the card the shelf exists to keep clear.
+  return <span className={'rf-ask-entry'+(inline?' rf-ask-entry-inline':'')}>
     <button type="button" onClick={onOpen} aria-label={tx('ai-ask')} data-testid="assistant-bottom-entry" className="rf-ask-entry-btn rf-tap">
       <span aria-hidden="true" className="rf-ask-entry-pulse"/>
       <img src="/icon.svg" alt="" width={mark} height={mark} className="rounded-[28%]"/>

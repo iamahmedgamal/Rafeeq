@@ -36,7 +36,8 @@ test('Ask Rafeeq has one named, pulsing entry at the bottom on every tab but its
   assert.match(entry, /rf-ask-entry-btn/)
   assert.ok(!entry.includes("tab!=='home'"), 'the entry is withheld on home')
   const app = fs.readFileSync('src/App.jsx', 'utf8')
-  assert.equal((app.match(/<AskEntry onOpen=\{\(\)=>openPortal\('ask'\)\}\/>/g) || []).length, 1, 'one entry, in the assistant host')
+  // 10 Dec (shell): one entry still, drawn inline inside the shelf the scroller ends above.
+  assert.equal((app.match(/<AskEntry inline onOpen=\{\(\)=>openPortal\('ask'\)\}\/>/g) || []).length, 1, 'one entry, in the shelf the scroller ends above')
   // Ahmed, 9 Dec: the mark's bottom padding follows the mark, so the render condition moved behind askEntryShown.
   // The intent is unchanged: the entry is not drawn over the assistant, nor over a keyboard.
   assert.match(app, /const askEntryShown=liveSection\(live,'ask'\)\.state==='active'&&tab!=='ask'/, 'the entry is not withheld from the assistant tab')

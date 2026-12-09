@@ -26,7 +26,9 @@ const files = walk(SRC.pathname)
 
 test('the tab bar names itself, so a sheet can measure where it ends', () => {
   const app = read('App.jsx')
-  assert.match(app, /className=\{[^}]*'rf-tabbar fixed inset-x-0 bottom-0/, 'the bottom nav carries the rf-tabbar class')
+  // 10 Dec (shell): the bar is a laid-out row under the scroller instead of a fixed overlay. It still carries the
+  // class, because the section guide and the app itself measure it by that name.
+  assert.match(app, /className=\{[^}]*'rf-tabbar relative z-30 shrink-0/, 'the bottom nav carries the rf-tabbar class')
   assert.match(app, /document\.querySelector\('\.rf-tabbar button\[data-tab=/, 'the app itself addresses the bar by that class')
 })
 

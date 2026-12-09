@@ -56,8 +56,12 @@ test('v1.3.0 fixes Worship SURAH_START_PAGES import, currency-isolated Subscript
   assert.match(w, /import \{[^}]*\bSURAH_START_PAGES\b[^}]*\} from '\.\.\/data\/worship'/)
   // the two currencies keep their own destination; both links now resolve through one shared helper
   assert.ok(sub.includes('instapayUrlFor(pricing)') && sub.includes('paypalUrlFor(pricing)') && sub.includes("selMethod === 'paypal'"))
-  // Home bottom padding intentionally changed from pb-40 to clear the nav bar plus assistant button with safe-area inset.
-  assert.match(app, /pb-\[calc\(env\(safe-area-inset-bottom,0px\)\+138px\)\]/)
+  // 10 Dec (shell): the content no longer carries bottom padding at all. The app is a fixed viewport with one
+  // scroller, and the mark's shelf and the tab bar are laid out under it, so clearance is structural instead of a
+  // number that has to be kept in step with the bars. The intent - content never sits under the nav or the mark - is
+  // what the assertions below check.
+  assert.match(app, /flex h-\[100dvh\] w-full max-w-xl flex-col overflow-hidden/)
+  assert.match(app, /data-testid="app-scroller" className="min-h-0 flex-1 overflow-y-auto/)
   assert.ok(!app.includes('dark:bg-[#111C21]/92') && app.includes('playNotificationChime'))
   assert.ok(prm.includes('admin_revoke_sub'))
   assert.ok(rad.includes('OFF_TOPIC_RE'))
