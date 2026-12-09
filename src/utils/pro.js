@@ -143,12 +143,30 @@ export async function redeemPromoCode(code) {
   if (!res.ok) throw new Error(data.error || 'تعذر تفعيل الكود')
   assertPromoActivation(data)
   const fid = readFamilyId()
+  let familySynced = true
   if (fid) {
-    fetch(apiUrl('/api/family'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ action: 'sync_pro', familyId: fid })
-    }).catch(() => {})
+    // Awaited, retried once, and reported. This used to be fire-and-forget with .catch(() => {}):
+    // api/family.js answers 409 when its commit is refused, and the screen said «تم تفعيل الباقة»
+    // while the family kept its old expiry and nobody knew.
+    try {
+      await syncFamilyPro(fid, { token })
+    } catch {
+      try { await syncFamilyPro(fid, { token }) } catch { familySynced = false }
+    }
   }
-  return data
+  return { ...data, familySynced }
+}
+
+// The owner's Pro reaching the family document. Throws when the server did not save it, so a caller
+// can say so instead of assuming it worked.
+export async function syncFamilyPro(familyId, { token } = {}) {
+  const authToken = token || await (await ensureAuth()).getIdToken()
+  const res = await fetch(apiUrl('/api/family'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${authToken}` },
+    body: JSON.stringify({ action: 'sync_pro', familyId })
+  })
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(data.error || 'تعذر مزامنة صلاحية الأسرة')
+  return { ok: true }
 }

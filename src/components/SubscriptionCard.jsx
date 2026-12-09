@@ -239,7 +239,9 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     try {
       const r = await redeemPromoCode(code)
       setCode('')
-      setMsg({ type: 'ok', text: `تم تفعيل باقة ${r.packageName || 'Pro'} بنجاح${untilOf(r?.expiresAt)}` })
+      // The code is active on his account; the family copy is a second write that can fail on its own.
+      const familyNote = r?.familySynced === false ? ' صلاحية الأسرة ما اتزامنتش مع الحساب ده — هنحاول تاني لما تفتح صفحة «الأسرة»، ولو فضلت المشكلة كلّمنا من «تواصل معانا».' : ''
+      setMsg({ type: 'ok', text: `تم تفعيل باقة ${r.packageName || 'Pro'} بنجاح${untilOf(r?.expiresAt)}${familyNote}` })
     } catch (err) {
       setMsg({ type: 'err', text: err.message || 'تعذر تفعيل الكود' })
     } finally {

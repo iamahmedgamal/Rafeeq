@@ -181,7 +181,7 @@ export default async function handler(req, res) {
       const currentMembers = Array.isArray(fam.memberUids) ? fam.memberUids : []
       if (!currentMembers.includes(user.uid)) return res.status(403).json({ error: 'لست عضواً في هذه الأسرة' })
       const proExpiresAt = await resolveFamilyProExpiry(base, fsHeaders, fam.ownerUid, now)
-      await fetch(`${base}:commit`, {
+      const proCommit = await fetch(`${base}:commit`, {
         method: 'POST',
         headers: fsHeaders,
         body: JSON.stringify({
@@ -190,6 +190,9 @@ export default async function handler(req, res) {
           ]
         })
       })
+      // A refused commit is not a saved expiry: without this the family was told Pro was set and the
+      // server still held the old value. This was the one place in api/ that answered 200 unchecked.
+      if (!proCommit.ok) return res.status(409).json({ error: 'تعذر تحديث صلاحية الأسرة، حاول مرة أخرى' })
       return res.status(200).json({ ok: true, proExpiresAt })
     }
 

@@ -59,7 +59,11 @@ export function evaluatePromoRateLimit(record, nowMs = Date.now()) {
   }
 }
 
+// Propagating the owner's Pro to the family document. Every commit is checked and counted: the callers
+// answer the user about his own subscription, and a family that did not get the expiry must not be
+// reported as if it had.
 async function syncUserFamiliesPro(base, fsHeaders, uid, newExpIso, expectedPrevious='') {
+  let failed = 0
   try {
     const fq = await fetch(`${base}:runQuery`, {
       method: 'POST',
@@ -72,7 +76,7 @@ async function syncUserFamiliesPro(base, fsHeaders, uid, newExpIso, expectedPrev
         }
       })
     })
-    if (!fq.ok) return
+    if (!fq.ok) return { ok: false, failed: 1 }
     const rows = await fq.json()
     for (const row of rows) {
       if (!row?.document?.name) continue
@@ -83,9 +87,11 @@ async function syncUserFamiliesPro(base, fsHeaders, uid, newExpIso, expectedPrev
         proExpiresAt: newExpIso,
         proUpdatedAt: new Date().toISOString()
       }, { updateTime: row.document.updateTime })
-      await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: [write] }) }).catch(() => {})
+      const written = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: [write] }) }).catch(() => null)
+      if (!written || !written.ok) failed += 1
     }
-  } catch {}
+  } catch { failed += 1 }
+  return { ok: failed === 0, failed }
 }
 
 export default async function handler(req, res) {
@@ -299,8 +305,8 @@ export default async function handler(req, res) {
       const staff=await requireStaff(req,['payments','settings'])
       if(!staff.ok)return res.status(staff.status).json({error:staff.error})
       const result=await grantRenewalGrace({base,root:`projects/${sa.project_id}/databases/(default)/documents`,headers:fsHeaders,staff,body:req.body})
-      if(result.graceUntil)await syncUserFamiliesPro(base,fsHeaders,result.uid,result.graceUntil)
-      return res.status(result.status).json(result.error?{error:result.error}:{ok:true,graceUntil:result.graceUntil})
+      const familySync=result.graceUntil?await syncUserFamiliesPro(base,fsHeaders,result.uid,result.graceUntil):{ok:true,failed:0}
+      return res.status(result.status).json(result.error?{error:result.error}:{ok:true,graceUntil:result.graceUntil,familySynced:familySync.ok})
     }
 
     if (action === 'admin_review_payment') {
@@ -309,11 +315,13 @@ export default async function handler(req, res) {
       const { requestId, decision, confirmedTransfer, verifiedReference } = req.body || {}
       const reviewed = await reviewPayment({ base, projectId: sa.project_id, headers: fsHeaders, staff, requestId, decision, confirmedTransfer, verifiedReference })
       if (reviewed.error) return res.status(reviewed.status).json({ error: reviewed.error })
-      if(reviewed.clearedGrace)await syncUserFamiliesPro(base,fsHeaders,reviewed.uid,reviewed.clearedGrace.expiresAt,reviewed.clearedGrace.was)
+      let familySynced=true
+      if(reviewed.clearedGrace){const cleared=await syncUserFamiliesPro(base,fsHeaders,reviewed.uid,reviewed.clearedGrace.expiresAt,reviewed.clearedGrace.was);familySynced=familySynced&&cleared.ok}
       if (reviewed.result.expiresAt) {
-        await syncUserFamiliesPro(base, fsHeaders, reviewed.uid, reviewed.result.expiresAt)
+        const renewed=await syncUserFamiliesPro(base, fsHeaders, reviewed.uid, reviewed.result.expiresAt)
+        familySynced=familySynced&&renewed.ok
       }
-      return res.status(reviewed.status).json(reviewed.result)
+      return res.status(reviewed.status).json({...reviewed.result,familySynced})
     }
 
     // Staff actions

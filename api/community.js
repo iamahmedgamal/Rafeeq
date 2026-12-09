@@ -233,7 +233,11 @@ function isUserBlocked(profile, nowMs = Date.now()) {
   return { blocked: false }
 }
 
+// Copies the author's profile fields onto their posts and comments. Batched, and every batch's answer
+// is counted: a batch the server refused used to be dropped by .catch(() => {}) and nobody knew the
+// author's name had been updated in one place and not the other.
 async function cascadeAuthorUpdates(base, sa, fsHeaders, uid, fields) {
+  let failed = 0
   try {
     const writes = []
     const qRes = await fetch(`${base}:runQuery`, {
@@ -277,9 +281,11 @@ async function cascadeAuthorUpdates(base, sa, fsHeaders, uid, fields) {
       }
     }
     for (let i = 0; i < writes.length; i += 200) {
-      await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: writes.slice(i, i + 200) }) }).catch(() => {})
+      const written = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: writes.slice(i, i + 200) }) }).catch(() => null)
+      if (!written || !written.ok) failed += 1
     }
-  } catch {}
+  } catch { failed += 1 }
+  return { ok: failed === 0, failed }
 }
 
 

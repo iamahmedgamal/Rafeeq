@@ -5,6 +5,7 @@ import { addDoc, arrayRemove, collection, doc, getDocs, limit, onSnapshot, order
 import { Users, UserPlus, ShieldAlert, Pill, Trash2, Copy, Check, Crown } from 'lucide-react'
 import { db, ensureAuth } from '../firebase'
 import { canManageFamily, checkDuplicateAdministration, FAMILY_ROLES } from '../utils/familySafety'
+import { syncFamilyPro } from '../utils/pro'
 import { revokeFamilyMember } from '../utils/familyRevoke.js'
 import { openProLocked } from './ProUpsell'
 import { usePageVisible } from '../utils/usePageVisible'
@@ -38,6 +39,15 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
   const [dupWarning, setDupWarning] = useState(null)
   const [logsState, setLogsState] = useState('loading')
   const [familyCurrent, setFamilyCurrent] = useState(false)
+  // The owner's Pro reaches the family through a server call that can fail (api/family.js sync_pro).
+  // A failed one is retried once per visit, which is what makes the promo screen's sentence true:
+  // «هنحاول تاني لما تفتح صفحة الأسرة».
+  const proSyncedOnce = useRef(false)
+  useEffect(() => {
+    if (!familyId || !family || proSyncedOnce.current) return
+    proSyncedOnce.current = true
+    syncFamilyPro(familyId).catch(() => {})
+  }, [familyId, family])
   const [logsRetry, setLogsRetry] = useState(0)
   const [doseBusy, setDoseBusy] = useState(false)
   const doseLock = useRef(false)
