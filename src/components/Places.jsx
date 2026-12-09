@@ -9,7 +9,7 @@ import {getCurrentCoords} from '../utils/location'
 import {getPlaceStatus,placeGovernorate} from '../utils/placeStatus'
 import {placeHoursPublished,placeHoursText,placeHoursDetailText} from '../utils/placeHours'
 import {haptic} from '../utils/haptics'
-import {placeMapUrl,placePinVerified,placePinSourceLabel,nearestPlace,officesToggleLabel} from '../utils/placeDiscovery'
+import {placeMapUrl,placePinVerified,placePinSourceLabel,placePinHasSource,nearestPlace,officesToggleLabel} from '../utils/placeDiscovery'
 import {isValidHttpsUrl} from '../utils/dataValidation'
 import {placePhoneIsSourced} from '../utils/placesSchema'
 import {telHref} from '../utils/telHref'
@@ -131,7 +131,7 @@ export default function Places({id,lang='ar',autoLocate=0}){
         {sheet.address&&<p className="text-xs">{trEn('العنوان:', lang)} {sheet.address}</p>}
         <p className="text-xs text-slate-600 dark:text-slate-300">{placeHoursDetailText(sheet)}</p>
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 text-xs dark:bg-night">
-          <div><CatalogEvidence record={sheet}/></div>
+          <div><CatalogEvidence record={sheet} suppressUnknown={placePinHasSource(sheet)}/></div>
           <button type="button" onClick={e=>toggleFavPlace(e,sheet)} className="font-bold text-brand dark:text-mint">{placeIsFavorite(sheet)?tx('places-fav-on'):tx('places-fav-off')}</button>
         </div>
         <div className="flex flex-wrap gap-2 pt-1">

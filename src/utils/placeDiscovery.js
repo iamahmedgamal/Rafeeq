@@ -19,6 +19,11 @@ const SOURCE_NAMES={
  'portal.gafi.gov.eg':'بوابة هيئة الاستثمار (GAFI)',
  'openstreetmap.org':'OpenStreetMap'
 }
+// Main, 10 Dec: the sheet printed «المصدر أو تاريخ المراجعة غير مؤكد» directly above a line that names both, so the
+// reader had two sentences saying opposite things. The caveat only belongs on a pin that has no source or no date.
+export function placePinHasSource(place){
+ return isValidHttpsUrl(place?.coordinateSourceUrl)&&isValidIsoDate(place?.coordinateVerifiedAt)
+}
 export function placeSourceName(url){
  if(!isValidHttpsUrl(url))return ''
  try{
