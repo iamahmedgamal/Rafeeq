@@ -32,7 +32,7 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                 {Object.entries(PRAYER_VOICES).map(([pk,pv])=><div key={pk} className="flex flex-wrap items-center gap-2 text-xs">
                   <span className="w-14 font-bold">{pv.label}</span>
                   <input className={inp+' flex-1'} dir="ltr" value={prayerAudioOverrides[pk]||''} onChange={e=>setPrayerAudioOverrides(p=>({...p,[pk]:e.target.value}))} placeholder={`افتراضي مدمج: ${pv.url}`}/>
-                  <button type="button" onClick={()=>previewAdhanSound('cairo_abdulbasit','voice',undefined,pk,prayerAudioOverrides[pk])} className="rounded-xl bg-brand/10 px-2.5 py-1.5 font-bold text-brand">استماع 🔊</button>
+                  <button type="button" onClick={()=>previewAdhanSound('cairo_abdulbasit','voice',undefined,pk,prayerAudioOverrides[pk])} className="min-h-11 sm:min-h-9 rounded-xl bg-brand/10 px-2.5 py-1.5 font-bold text-brand">استماع 🔊</button>
                 </div>)}
               </div>
               <div className="space-y-2 rounded-2xl bg-paper p-3 dark:bg-night">
@@ -43,7 +43,7 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                     const off=disabledTones.includes(t.id)
                     return <div key={t.id} className="flex items-center gap-1 rounded-xl border border-softgray bg-white px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night-2">
                       <button type="button" onClick={()=>previewRafeeqChime(t.id)} className="font-bold text-nile dark:text-mint">{t.label} 🔊</button>
-                      <button type="button" onClick={()=>setDisabledTones(p=>off?p.filter(x=>x!==t.id):[...p,t.id])} className={'rounded-lg px-2 py-0.5 text-xs font-bold '+(off?'bg-rose-100 text-rose-700':'bg-emerald-100 text-emerald-700')}>{off?'معطل':'مفعل'}</button>
+                      <button type="button" onClick={()=>setDisabledTones(p=>off?p.filter(x=>x!==t.id):[...p,t.id])} className={'min-h-11 sm:min-h-9 rounded-lg px-2 py-0.5 text-xs font-bold '+(off?'bg-rose-100 text-rose-700':'bg-emerald-100 text-emerald-700')}>{off?'معطل':'مفعل'}</button>
                     </div>
                   })}
                 </div>

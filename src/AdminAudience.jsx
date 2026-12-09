@@ -136,7 +136,7 @@ export default function AdminAudience({ canReadTickets }){
       <p className="text-xs">{sources.users==='ready'?`محمّل ${users.length} سجل جمهور. `:(sources.users==='error'?'قراءة الجمهور فشلت، فمفيش عدد. ':'عدد سجلات الجمهور لسه ما اتقرأش. ')}أقصى حجم للمجموعة {CAMPAIGN_GROUP_LIMIT}، والهويات بتتراجع قبل الإرسال.</p>
       {audienceError&&<p role="alert" className="text-xs text-rose-600">{audienceError}<button type="button" disabled={audienceBusy} onClick={()=>loadAudience(audienceRetry.current.scope,audienceRetry.current.append)} className="ms-2 underline">إعادة محاولة الجمهور</button></p>}
       {audienceMore&&<button type="button" disabled={audienceBusy} onClick={()=>loadAudience(audienceScope,true)} className="rounded-xl border border-line p-2 text-xs">تحميل{audienceScope==='all'?100:1000} سجل جمهور إضافي</button>}
-      <div className="flex flex-wrap gap-1.5">{[['all','الكل'],['google','مسجلين بجوجل'],['guest','زوار']].map(([k,l])=><button type="button" key={k} onClick={()=>setAuthFlt(k)} className={'rounded-xl px-2.5 py-1 text-xs font-bold '+(authFlt===k?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{l}</button>)}</div>
+      <div className="flex flex-wrap gap-1.5">{[['all','الكل'],['google','مسجلين بجوجل'],['guest','زوار']].map(([k,l])=><button type="button" key={k} onClick={()=>setAuthFlt(k)} className={'min-h-11 sm:min-h-9 rounded-xl px-2.5 py-1 text-xs font-bold '+(authFlt===k?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{l}</button>)}</div>
       <input className={inp} placeholder="ابحث بالاسم أو البريد أو الجهاز..." value={q} onChange={e=>setQ(e.target.value)}/>
       <div className="max-h-64 space-y-1.5 overflow-y-auto">{shown.map(u=><button key={u.id} onClick={()=>setOpen(u.id===open?null:u.id)} className={'w-full rounded-xl border p-2.5 text-right text-xs '+(open===u.id?'border-brand bg-emerald/10':'border-slate-200 dark:border-night-line')}>
         <div className="flex justify-between gap-2"><span className="font-bold">{u.name||'زائر'} <span className="font-normal text-slate-500 dark:text-slate-400" dir="ltr">{u.email}</span></span><span className="text-slate-500 dark:text-slate-400">{ago(u.lastSeen)}</span></div>
@@ -153,7 +153,7 @@ export default function AdminAudience({ canReadTickets }){
     </div>
     <div className={card+' space-y-2'}>
       <h2 className="font-bold">إرسال رسالة أو إشعار</h2>
-      <div className="flex flex-wrap gap-1.5">{[['all','كل المستخدمين'],['filter','بفلاتر'],['selected',`مختارين (${picked.length})`]].map(([k,l])=><button key={k} onClick={()=>setMode(k)} className={'rounded-xl px-3 py-1.5 text-xs font-bold '+(mode===k?'bg-navy text-white':'bg-slate-100 dark:bg-night dark:text-line')}>{l}</button>)}</div>
+      <div className="flex flex-wrap gap-1.5">{[['all','كل المستخدمين'],['filter','بفلاتر'],['selected',`مختارين (${picked.length})`]].map(([k,l])=><button key={k} onClick={()=>setMode(k)} className={'min-h-11 sm:min-h-9 rounded-xl px-3 py-1.5 text-xs font-bold '+(mode===k?'bg-navy text-white':'bg-slate-100 dark:bg-night dark:text-line')}>{l}</button>)}</div>
       {mode==='filter'&&<div className="grid grid-cols-2 gap-2">
         <Sel v={flt.auth} set={v=>setFlt({...flt,auth:v})} opts={[['any','الحساب: الكل'],['yes','مسجل بجوجل'],['no','زائر']]}/>
         <Sel v={flt.push} set={v=>setFlt({...flt,push:v})} opts={[['any','Push: الكل'],['on','سجل ربط إشعارات موجود']]}/>

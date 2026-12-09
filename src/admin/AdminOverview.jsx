@@ -285,7 +285,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
               })}
             </ul>
           ) : (
-            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5"><p className="text-[13px] text-slate-500 dark:text-slate-400">مفيش حاجة محتاجة انتباهك دلوقتي.</p>{allowedTabs.includes('tickets')&&<button type="button" onClick={()=>setTab('tickets')} className="shrink-0 rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white">افتح قائمة المراجعة</button>}</div>
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5"><p className="text-[13px] text-slate-500 dark:text-slate-400">مفيش حاجة محتاجة انتباهك دلوقتي.</p>{allowedTabs.includes('tickets')&&<button type="button" onClick={()=>setTab('tickets')} className="min-h-11 sm:min-h-9 shrink-0 rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white">افتح قائمة المراجعة</button>}</div>
           )}
         </Card>
       </div>}

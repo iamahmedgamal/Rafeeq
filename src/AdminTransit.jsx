@@ -163,21 +163,21 @@ export default function AdminTransit({go,publishedBuild}) {
             </div>
             <p className="text-slate-500 dark:text-slate-400">تأكيدات: {r.confirmCount || 0} · إبلاغات: {r.reportCount || 0}</p>
             <div className="flex flex-wrap gap-1.5">
-              <button disabled={!!reviewing||pages.routes.state!=='ready'} onClick={() => prepare(r,'status','verified')} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">توثيق المسار</button>
-              <button disabled={!!reviewing||pages.routes.state!=='ready'} onClick={() => prepare(r,'status','community_confirmed')} className="rounded-lg bg-slate-100 dark:bg-night dark:text-line px-2.5 py-1 font-bold">مؤكد مجتمعياً</button>
-              <button disabled={!!reviewing||pages.routes.state!=='ready'} onClick={() => prepare(r,'status','stale')} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">قديم</button>
-              <button disabled={!!reviewing||pages.routes.state!=='ready'} onClick={() => prepare(r,'status','rejected')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700">رفض</button>
+              <button disabled={!!reviewing||pages.routes.state!=='ready'} onClick={() => prepare(r,'status','verified')} className="min-h-11 sm:min-h-9 rounded-lg bg-brand px-2.5 py-1 font-bold text-white">توثيق المسار</button>
+              <button disabled={!!reviewing||pages.routes.state!=='ready'} onClick={() => prepare(r,'status','community_confirmed')} className="min-h-11 sm:min-h-9 rounded-lg bg-slate-100 dark:bg-night dark:text-line px-2.5 py-1 font-bold">مؤكد مجتمعياً</button>
+              <button disabled={!!reviewing||pages.routes.state!=='ready'} onClick={() => prepare(r,'status','stale')} className="min-h-11 sm:min-h-9 rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">قديم</button>
+              <button disabled={!!reviewing||pages.routes.state!=='ready'} onClick={() => prepare(r,'status','rejected')} className="min-h-11 sm:min-h-9 rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700">رفض</button>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
-              <button disabled={!!reviewing||pages.routes.state!=='ready'||!!promoteBlockedReason(r.status)} onClick={() => {setReviewError('');setPromoteDecision({route:r,expected:transitReviewBinding(r)})}} className="rounded-lg bg-emerald-700 px-2.5 py-1 font-bold text-white disabled:cursor-not-allowed disabled:opacity-40">نشر في البيانات المعروضة</button>
+              <button disabled={!!reviewing||pages.routes.state!=='ready'||!!promoteBlockedReason(r.status)} onClick={() => {setReviewError('');setPromoteDecision({route:r,expected:transitReviewBinding(r)})}} className="min-h-11 sm:min-h-9 rounded-lg bg-emerald-700 px-2.5 py-1 font-bold text-white disabled:cursor-not-allowed disabled:opacity-40">نشر في البيانات المعروضة</button>
               {promoteBlockedReason(r.status)&&<span className="text-slate-500 dark:text-slate-400">{promoteBlockedReason(r.status)}</span>}
             </div>
             {r.fare && <div className="space-y-1.5 rounded-xl bg-slate-50 p-2 dark:bg-night">
               <p className="font-semibold">الأجرة المقترحة: {r.fare} · {r.fareReview?.verifiedAt && r.fareReview.fare === String(r.fare).trim() ? `اتراجعت ${String(r.fareReview.verifiedAt).slice(0,10)} (${r.fareReview.evidence})` : 'غير مراجعة (مش بتظهر للمستخدمين)'}</p>
               <input aria-label="مصدر مراجعة الأجرة" className="w-full rounded-lg border border-slate-300 bg-white px-2 py-1 dark:border-night-line dark:bg-night-2" placeholder="مصدر مراجعة الأجرة وتاريخه" value={fareEvidence[r.id] || ''} onChange={e => setFareEvidence({ ...fareEvidence, [r.id]: e.target.value })} />
               <div className="flex flex-wrap gap-1.5">
-                <button disabled={!!reviewing||pages.routes.state!=='ready'} onClick={() => prepare(r,'fare',false)} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">تسجيل مراجعة الأجرة</button>
-                {r.fareReview && <button disabled={!!reviewing||pages.routes.state!=='ready'} onClick={() => prepare(r,'fare',true)} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night-2">شيل مراجعة الأجرة</button>}
+                <button disabled={!!reviewing||pages.routes.state!=='ready'} onClick={() => prepare(r,'fare',false)} className="min-h-11 sm:min-h-9 rounded-lg bg-brand px-2.5 py-1 font-bold text-white">تسجيل مراجعة الأجرة</button>
+                {r.fareReview && <button disabled={!!reviewing||pages.routes.state!=='ready'} onClick={() => prepare(r,'fare',true)} className="min-h-11 sm:min-h-9 rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night-2">شيل مراجعة الأجرة</button>}
               </div>
             </div>}
           </div>
@@ -202,8 +202,8 @@ export default function AdminTransit({go,publishedBuild}) {
             {row.note&&<p className="text-slate-600 dark:text-slate-300">{row.note}</p>}
             <p className="text-slate-500 dark:text-slate-400">{row.mode||''}{row.createdAt?.seconds?` · ${new Date(row.createdAt.seconds*1000).toISOString().slice(0,10)}`:''}</p>
             {(row.status||'unconfirmed')==='unconfirmed'&&<div className="flex flex-wrap gap-1.5">
-              <button disabled={!!reviewing||pages.stops.state!=='ready'} onClick={()=>decideStop(row,'reviewed')} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">اتراجع واتقفل</button>
-              <button disabled={!!reviewing||pages.stops.state!=='ready'} onClick={()=>decideStop(row,'rejected')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700">مرفوض</button>
+              <button disabled={!!reviewing||pages.stops.state!=='ready'} onClick={()=>decideStop(row,'reviewed')} className="min-h-11 sm:min-h-9 rounded-lg bg-brand px-2.5 py-1 font-bold text-white">اتراجع واتقفل</button>
+              <button disabled={!!reviewing||pages.stops.state!=='ready'} onClick={()=>decideStop(row,'rejected')} className="min-h-11 sm:min-h-9 rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700">مرفوض</button>
             </div>}
           </div>
         ))}
@@ -238,8 +238,8 @@ export default function AdminTransit({go,publishedBuild}) {
               {!check.ok && <p className="text-slate-500 dark:text-slate-400">مينفعش يتطبق: {check.reason}</p>}
               {check.ok && <p className="text-slate-600">هيتغيّر: {check.field==='fare'?`الأجرة من «${route?.fare||'بدون'}» إلى «${check.value}»`:`المحطات من «${(route?.stops||[]).join(' · ')||'بدون'}» إلى «${check.value.join(' · ')}»`}</p>}
               <div className="flex flex-wrap gap-1.5">
-                <button disabled={!!reviewing||!check.ok||pages.reports.state!=='ready'||(check.field==='fare'&&!fareEvidenceValid(reportEvidence[p.id]))} onClick={() => { setReportError(''); setReportDecision({ report: p, kind: 'apply', field: check.field, value: proposed }) }} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">تطبيق التصحيح بعد المراجعة</button>
-                <button disabled={!!reviewing||pages.reports.state!=='ready'} onClick={() => { setReportError(''); setReportDecision({ report: p, kind: 'dismiss', note: '' }) }} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700">رفض البلاغ</button>
+                <button disabled={!!reviewing||!check.ok||pages.reports.state!=='ready'||(check.field==='fare'&&!fareEvidenceValid(reportEvidence[p.id]))} onClick={() => { setReportError(''); setReportDecision({ report: p, kind: 'apply', field: check.field, value: proposed }) }} className="min-h-11 sm:min-h-9 rounded-lg bg-brand px-2.5 py-1 font-bold text-white">تطبيق التصحيح بعد المراجعة</button>
+                <button disabled={!!reviewing||pages.reports.state!=='ready'} onClick={() => { setReportError(''); setReportDecision({ report: p, kind: 'dismiss', note: '' }) }} className="min-h-11 sm:min-h-9 rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700">رفض البلاغ</button>
               </div>
             </>}
           </div>

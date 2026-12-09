@@ -109,11 +109,11 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
   useEffect(() => { loadAll() }, [])
 
   const stageItemsToQueue = async (items, modeOverride = section) => {
-    let added = 0, duplicates = 0
+    let added = 0, duplicates = 0, unconfirmed = 0
     for (const item of items.slice(0, RADAR_STAGE_CAP)) {
       if (readState!=='ready'||pageState.radarQueue?.state!=='ready'||readErrors.includes('طابور المراجعة')) throw new Error('حدّث طابور المراجعة قبل إضافة نتائج جديدة.')
       if (queue.some(q => q.title === item.title && q.mode === (item.mode || modeOverride))) { duplicates++; continue }
-      await addDoc(collection(db, 'radarQueue'), {
+      const created = await addDoc(collection(db, 'radarQueue'), {
         mode: item.mode || modeOverride,
         title: item.title || '',
         summary: item.summary || item.description || '',
@@ -132,9 +132,14 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
         status: 'pending',
         createdAt: serverTimestamp()
       })
+      // addDoc resolves when the write is queued on this device (persistentLocalCache), not when the server
+      // has it. The count this screen prints is a number an admin decides on, so a row only counts once the
+      // server's own copy exists; anything else is reported as not confirmed instead of as staged.
+      const savedRow = await getDocFromServer(doc(db, 'radarQueue', created.id))
+      if (!savedRow.exists()) { unconfirmed++; continue }
       added++
     }
-    return { added, duplicates, found: items.length, cap: RADAR_STAGE_CAP, leftOut: Math.max(0, items.length - RADAR_STAGE_CAP) }
+    return { added, duplicates, unconfirmed, found: items.length, cap: RADAR_STAGE_CAP, leftOut: Math.max(0, items.length - RADAR_STAGE_CAP) }
   }
 
   const scanOnline = async () => {
@@ -155,8 +160,10 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
         setMsg(`الفحص رجّع ${items.length} نتيجة، بس ${j.failedTopics} مصدر ما ردّش المرة دي، فالنتيجة ناقصة. جرّب تاني.`)
       } else if (!items.length) {
         setMsg('الفحص ما رجّعش نتايج في المرة دي، فمفيش حاجة اتضافت للطابور.')
+      } else if (staged.unconfirmed && !staged.added) {
+        setMsg(`الفحص رجّع ${items.length} نتيجة، بس مفيش ولا واحدة اتأكدت في طابور المراجعة على السيرفر. جرّب تاني.`)
       } else if (staged.added) {
-        setMsg(`الفحص رجّع ${items.length} نتيجة، ودخل ${staged.added} منهم طابور المراجعة${staged.duplicates ? `، و${staged.duplicates} كانوا موجودين قبل كده` : ''}.${staged.leftOut ? ` ${staged.leftOut} مش مدخلين: الدفعة بتاخد ${staged.cap} نتيجة كحد أقصى، افحص تاني بعد ما تراجع دول.` : ''}`)
+        setMsg(`الفحص رجّع ${items.length} نتيجة، ودخل ${staged.added} منهم طابور المراجعة${staged.duplicates ? `، و${staged.duplicates} كانوا موجودين قبل كده` : ''}${staged.unconfirmed ? `، و${staged.unconfirmed} ما اتأكدوش على السيرفر` : ''}.${staged.leftOut ? ` ${staged.leftOut} مش مدخلين: الدفعة بتاخد ${staged.cap} نتيجة كحد أقصى، افحص تاني بعد ما تراجع دول.` : ''}`)
         loadAll()
       } else {
         setMsg(`الفحص رجّع ${items.length} نتيجة، وكلهم موجودين قبل كده في طابور المراجعة (منع التكرار تلقائياً).`)
@@ -423,7 +430,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
 
         <div className="space-y-2">
           <h3 className="text-xs font-bold text-slate-500">قائمة الانتظار للمراجعة والاعتماد {(()=>{const st=pageReadState(pageState.radarQueue);return st==='counted'?`(${visibleQueue.length} من ${queue.length} محمّل في القسم ده)`:st==='loading'?'(جاري قراءة القائمة، فمفيش عدد)':'(القائمة لسه ما اتقرتش، فمفيش عدد)'})()}</h3>
-          {(()=>{const groups=sharedTopics(visibleQueue);if(!groups.length)return null;return <div className="rounded-xl border border-brand/30 bg-mint-wash/40 p-2 dark:bg-night"><p className="text-xs font-bold">مواضيع فيها أكتر من مصدر: قرار واحد لكل موضوع</p>{groups.map(group=><div key={group.key} className="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs"><span className="min-w-0 break-words">{group.label} · {group.items.length} مصدر</span><button disabled={reviewBusy||pageState.radarQueue?.state!=='ready'} onClick={()=>setTopicReview(group)} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">اعتماد الموضوع كله</button></div>)}</div>})()}
+          {(()=>{const groups=sharedTopics(visibleQueue);if(!groups.length)return null;return <div className="rounded-xl border border-brand/30 bg-mint-wash/40 p-2 dark:bg-night"><p className="text-xs font-bold">مواضيع فيها أكتر من مصدر: قرار واحد لكل موضوع</p>{groups.map(group=><div key={group.key} className="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs"><span className="min-w-0 break-words">{group.label} · {group.items.length} مصدر</span><button disabled={reviewBusy||pageState.radarQueue?.state!=='ready'} onClick={()=>setTopicReview(group)} className="min-h-11 sm:min-h-9 rounded-lg bg-brand px-2.5 py-1 font-bold text-white">اعتماد الموضوع كله</button></div>)}</div>})()}
           {pageControls('radarQueue')}{visibleQueue.map(item => (
             <div key={item.id} className="flex flex-wrap items-start justify-between gap-2 rounded-xl border border-slate-200 p-3 text-xs dark:border-night-line">
               <div className="min-w-0 flex-1 space-y-1">
@@ -438,11 +445,11 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
                 <p className="text-xs text-slate-500">{item.ageGroup ? `الفئة: ${item.ageGroup} · ` : ''}{item.sourceName} · {item.isVerifiedSource ? '✓ مصدر رسمي موثق' : 'يحتاج تحقق المشرف'}</p>
               </div>
               <div className="flex min-w-0 max-w-full flex-wrap gap-1.5">
-                <button disabled={reviewBusy||pageState.radarQueue?.state!=='ready'||(item.mode==='family'&&!canPublishFamily)||(item.mode==='tips'&&!canPublishTips)} onClick={() => {if(item.knowledgeCandidate)review(()=>approveQueueItem(item));else{setQueueReview(item);try{radarQueuePayload(item,{reviewer:'',timestamp:null});setQueueReviewError('')}catch(e){setQueueReviewError(e.message)}}}} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">اعتماد وإضافة للتطبيق</button>
+                <button disabled={reviewBusy||pageState.radarQueue?.state!=='ready'||(item.mode==='family'&&!canPublishFamily)||(item.mode==='tips'&&!canPublishTips)} onClick={() => {if(item.knowledgeCandidate)review(()=>approveQueueItem(item));else{setQueueReview(item);try{radarQueuePayload(item,{reviewer:'',timestamp:null});setQueueReviewError('')}catch(e){setQueueReviewError(e.message)}}}} className="min-h-11 sm:min-h-9 rounded-lg bg-brand px-3 py-1.5 font-bold text-white">اعتماد وإضافة للتطبيق</button>
                 {item.mode==='family'&&!canPublishFamily&&<p className="w-full text-xs text-slate-500">النشر لده محتاج صلاحية «المدارس والمواصلات» أو «إعدادات التطبيق».</p>}
                 {item.mode==='tips'&&!canPublishTips&&<p className="w-full text-xs text-slate-500">النشر لصندوق الرسائل محتاج صلاحية «الرسائل والإشعارات».</p>}
-                {section === 'gov' && <button onClick={() => setForm(f => ({ ...f, newInfo: item.title || f.newInfo, officialSourceUrl: item.sourceUrl || f.officialSourceUrl, sourceAuthority: item.sourceName || f.sourceAuthority }))} className="rounded-lg bg-slate-100 px-2.5 py-1.5 font-bold text-nile dark:bg-night dark:text-slate-200">مقارنة قبل/بعد</button>}
-                <button disabled={reviewBusy||pageState.radarQueue?.state!=='ready'} onClick={() => {setConfirmRemove(item);setRemoveError('')}} className="rounded-lg bg-rose-50 px-2.5 py-1.5 font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">تجاهل</button>
+                {section === 'gov' && <button onClick={() => setForm(f => ({ ...f, newInfo: item.title || f.newInfo, officialSourceUrl: item.sourceUrl || f.officialSourceUrl, sourceAuthority: item.sourceName || f.sourceAuthority }))} className="min-h-11 sm:min-h-9 rounded-lg bg-slate-100 px-2.5 py-1.5 font-bold text-nile dark:bg-night dark:text-slate-200">مقارنة قبل/بعد</button>}
+                <button disabled={reviewBusy||pageState.radarQueue?.state!=='ready'} onClick={() => {setConfirmRemove(item);setRemoveError('')}} className="min-h-11 sm:min-h-9 rounded-lg bg-rose-50 px-2.5 py-1.5 font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">تجاهل</button>
               </div>
             </div>
           ))}
@@ -502,9 +509,9 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
                   <p className="text-xs text-slate-400">آخر مراجع: {item.reviewerEmail}{item.lastVerified ? ' · ' + item.lastVerified : ''}</p>
                 )}
                 <div className="flex flex-wrap gap-1.5 pt-1">
-                  <button disabled={reviewBusy||pageState.radarChanges?.state!=='ready'} onClick={() => review(()=>openDecision(item, 'needs_verification'))} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">طلب تحقق</button>
-                  <button disabled={reviewBusy||pageState.radarChanges?.state!=='ready'} onClick={() => review(()=>openDecision(item, 'approved'))} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">اعتماد ونشر</button>
-                  <button disabled={reviewBusy||pageState.radarChanges?.state!=='ready'} onClick={() => review(()=>openDecision(item, 'rejected'))} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700">رفض</button>
+                  <button disabled={reviewBusy||pageState.radarChanges?.state!=='ready'} onClick={() => review(()=>openDecision(item, 'needs_verification'))} className="min-h-11 sm:min-h-9 rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">طلب تحقق</button>
+                  <button disabled={reviewBusy||pageState.radarChanges?.state!=='ready'} onClick={() => review(()=>openDecision(item, 'approved'))} className="min-h-11 sm:min-h-9 rounded-lg bg-brand px-2.5 py-1 font-bold text-white">اعتماد ونشر</button>
+                  <button disabled={reviewBusy||pageState.radarChanges?.state!=='ready'} onClick={() => review(()=>openDecision(item, 'rejected'))} className="min-h-11 sm:min-h-9 rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700">رفض</button>
                 </div>
               </div>
             ))}
@@ -523,7 +530,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
                 <button
                   type="button"
                   disabled={reviewBusy||pageState.serviceVersions?.state!=='ready'} onClick={() => review(()=>openRollback(s))}
-                  className="rounded-lg border border-brand px-3 py-1 font-bold text-brand hover:bg-brand hover:text-white transition"
+                  className="min-h-11 sm:min-h-9 rounded-lg border border-brand px-3 py-1 font-bold text-brand hover:bg-brand hover:text-white transition"
                 >
                   استعادة هذه النسخة
                 </button>

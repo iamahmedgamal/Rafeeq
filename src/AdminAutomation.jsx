@@ -211,7 +211,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
                     type="button"
                     disabled={!!busyJob||denied||!known||!IMPLEMENTED_AUTOMATION_JOBS.has(job.id)}
                     onClick={() => toggleJob(job.id)}
-                    className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                    className={`min-h-11 sm:min-h-9 inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold ${
                       known && enabled ? 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-mint' : 'bg-slate-200 text-slate-600 dark:bg-night dark:text-slate-400'
                     }`}
                   >

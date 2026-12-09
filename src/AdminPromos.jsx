@@ -374,7 +374,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
           <h2 className="font-bold">طلبات الدفع والتفعيل</h2>
           <div className="flex flex-wrap gap-1">
             {PAYMENT_TABS.map(([k, l]) => (
-              <button key={k} type="button" onClick={() => { if(k!==reqFilter){setPaymentLoad('loading');setCursors([]);setReqFilter(k)} }} aria-pressed={reqFilter === k} className={'rounded-lg px-2.5 py-1 text-xs font-bold ' + (reqFilter === k ? 'bg-nile text-white dark:bg-brand' : 'bg-slate-100 dark:bg-night')}>{l}</button>
+              <button key={k} type="button" onClick={() => { if(k!==reqFilter){setPaymentLoad('loading');setCursors([]);setReqFilter(k)} }} aria-pressed={reqFilter === k} className={'min-h-11 sm:min-h-9 rounded-lg px-2.5 py-1 text-xs font-bold ' + (reqFilter === k ? 'bg-nile text-white dark:bg-brand' : 'bg-slate-100 dark:bg-night')}>{l}</button>
             ))}
           </div>
         </div>
@@ -421,17 +421,17 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
             </div>)}
             <div className="flex flex-wrap gap-1.5">
               {!rq.delivered && REVIEW_STATES.includes(rq.status || 'pending') && <>
-              <button type="button" disabled={!!reviewing || rq.isTest || !canApprove || rq.status==='needs_info' || !requestHasReceipt(rq)} title={requestHasReceipt(rq)?undefined:'الطلب من غير إيصال — التفعيل مقفول لحد ما يوصل'} onClick={() => {setReviewReference('');setDecision({ item: rq, value: 'activate' })}} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">تفعيل Pro مباشرة</button>
-              <button type="button" disabled={!!reviewing || rq.isTest || !canApprove || rq.status==='needs_info' || !requestHasReceipt(rq)} title={requestHasReceipt(rq)?undefined:'الطلب من غير إيصال — التفعيل مقفول لحد ما يوصل'} onClick={() => {setReviewReference('');setDecision({ item: rq, value: 'send_code' })}} className="rounded-lg bg-nile px-3 py-1.5 font-bold text-brass">توليد وإرسال كود</button>
-              <button type="button" disabled={!!reviewing} onClick={() => setDecision({ item: rq, value: 'reject' })} className="rounded-lg bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">رفض</button>
+              <button type="button" disabled={!!reviewing || rq.isTest || !canApprove || rq.status==='needs_info' || !requestHasReceipt(rq)} title={requestHasReceipt(rq)?undefined:'الطلب من غير إيصال — التفعيل مقفول لحد ما يوصل'} onClick={() => {setReviewReference('');setDecision({ item: rq, value: 'activate' })}} className="min-h-11 sm:min-h-9 rounded-lg bg-brand px-3 py-1.5 font-bold text-white">تفعيل Pro مباشرة</button>
+              <button type="button" disabled={!!reviewing || rq.isTest || !canApprove || rq.status==='needs_info' || !requestHasReceipt(rq)} title={requestHasReceipt(rq)?undefined:'الطلب من غير إيصال — التفعيل مقفول لحد ما يوصل'} onClick={() => {setReviewReference('');setDecision({ item: rq, value: 'send_code' })}} className="min-h-11 sm:min-h-9 rounded-lg bg-nile px-3 py-1.5 font-bold text-brass">توليد وإرسال كود</button>
+              <button type="button" disabled={!!reviewing} onClick={() => setDecision({ item: rq, value: 'reject' })} className="min-h-11 sm:min-h-9 rounded-lg bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">رفض</button>
               {canApprove&&!rq.isTest&&!rq.renewalGraceUntil&&<Button disabled={!!reviewing} onClick={()=>{setReviewReference('');setDecision({item:rq,value:'grace'})}}>منح مهلة تجديد بعد مراجعة التحويل</Button>}
               {rq.status==='pending'&&<Button onClick={()=>updatePaymentStatus(rq,{status:'processing'})}>بدء المراجعة</Button>}
               {rq.status!=='needs_info'&&<Button onClick={()=>updatePaymentStatus(rq,{status:'needs_info'})}>اطلب استكمال</Button>}
               {rq.status==='needs_info'&&<Button onClick={()=>updatePaymentStatus(rq,{status:'processing'})}>رجّع للمراجعة</Button>}
               </>}
-                    {rq.status !== 'refunded' && <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { status: 'refunded' })} className="rounded-xl bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-900">سجّل إن المبلغ اترجع</button>}
-                    {rq.status === 'refunded' && rq.refundRevokedDays !== undefined && <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { status: 'activated', undoRefund: true })} className="rounded-xl bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">تراجع عن الاسترداد</button>}
-                    <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { isTest: !rq.isTest })} className="rounded-xl bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">{rq.isTest ? 'تحويل لحقيقي' : 'تمييز كتجريبي'}</button>
+                    {rq.status !== 'refunded' && <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { status: 'refunded' })} className="min-h-11 sm:min-h-9 rounded-xl bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-900">سجّل إن المبلغ اترجع</button>}
+                    {rq.status === 'refunded' && rq.refundRevokedDays !== undefined && <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { status: 'activated', undoRefund: true })} className="min-h-11 sm:min-h-9 rounded-xl bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">تراجع عن الاسترداد</button>}
+                    <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { isTest: !rq.isTest })} className="min-h-11 sm:min-h-9 rounded-xl bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">{rq.isTest ? 'تحويل لحقيقي' : 'تمييز كتجريبي'}</button>
             </div>
           </div>
         ))}
@@ -529,8 +529,8 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
             </div>
             <div className="flex gap-1.5">
               {/* One state, one action: a cancelled code can only be reversed, so it does not also offer pause. */}
-              {!c.revoked&&<button type="button" disabled={inventoryScopeBusy || updatingCode || codesMore==='loading'} onClick={() => toggleFlag(c, 'paused')} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold disabled:opacity-50 dark:bg-night-2 dark:text-line">{c.paused ? 'تشغيل' : 'إيقاف مؤقت'}</button>}
-              <button type="button" disabled={inventoryScopeBusy || updatingCode || codesMore==='loading'} onClick={() => toggleFlag(c, 'revoked')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700 disabled:opacity-50 dark:bg-red-950/40 dark:text-red-300">{c.revoked ? 'التراجع عن إلغاء الكود' : 'إلغاء الكود'}</button>
+              {!c.revoked&&<button type="button" disabled={inventoryScopeBusy || updatingCode || codesMore==='loading'} onClick={() => toggleFlag(c, 'paused')} className="min-h-11 sm:min-h-9 rounded-lg bg-slate-100 px-2.5 py-1 font-bold disabled:opacity-50 dark:bg-night-2 dark:text-line">{c.paused ? 'تشغيل' : 'إيقاف مؤقت'}</button>}
+              <button type="button" disabled={inventoryScopeBusy || updatingCode || codesMore==='loading'} onClick={() => toggleFlag(c, 'revoked')} className="min-h-11 sm:min-h-9 rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700 disabled:opacity-50 dark:bg-red-950/40 dark:text-red-300">{c.revoked ? 'التراجع عن إلغاء الكود' : 'إلغاء الكود'}</button>
             </div>
           </div>
         ))}
@@ -566,10 +566,10 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
           <div onClick={e => e.stopPropagation()} className="flex items-center justify-between pb-3 text-white">
             <span className="text-xs font-bold">معاينة إيصال التحويل</span>
             <div className="flex items-center gap-2">
-              <button type="button" aria-label="صغّر صورة الإيصال" onClick={() => setRcZoom(z => Math.max(0.5, Number((z - 0.25).toFixed(2))))} className="rounded-lg bg-white/15 px-3 py-1 text-xs font-bold">-</button>
-              <button type="button" onClick={() => setRcZoom(1)} className="rounded-lg bg-white/15 px-3 py-1 text-xs font-bold">100%</button>
-              <button type="button" aria-label="كبّر صورة الإيصال" onClick={() => setRcZoom(z => Math.min(3.5, Number((z + 0.25).toFixed(2))))} className="rounded-lg bg-white/15 px-3 py-1 text-xs font-bold">+</button>
-              <button type="button" onClick={() => setReceiptModal(null)} className="rounded-lg bg-rose-600 px-3 py-1 text-xs font-bold">إغلاق</button>
+              <button type="button" aria-label="صغّر صورة الإيصال" onClick={() => setRcZoom(z => Math.max(0.5, Number((z - 0.25).toFixed(2))))} className="min-h-11 sm:min-h-9 rounded-lg bg-white/15 px-3 py-1 text-xs font-bold">-</button>
+              <button type="button" onClick={() => setRcZoom(1)} className="min-h-11 sm:min-h-9 rounded-lg bg-white/15 px-3 py-1 text-xs font-bold">100%</button>
+              <button type="button" aria-label="كبّر صورة الإيصال" onClick={() => setRcZoom(z => Math.min(3.5, Number((z + 0.25).toFixed(2))))} className="min-h-11 sm:min-h-9 rounded-lg bg-white/15 px-3 py-1 text-xs font-bold">+</button>
+              <button type="button" onClick={() => setReceiptModal(null)} className="min-h-11 sm:min-h-9 rounded-lg bg-rose-600 px-3 py-1 text-xs font-bold">إغلاق</button>
             </div>
           </div>
           <div onClick={e => e.stopPropagation()} className="flex-1 overflow-auto flex items-center justify-center rounded-2xl bg-black/40 p-3">

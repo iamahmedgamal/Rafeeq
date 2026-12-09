@@ -14,7 +14,7 @@ test('the staging cap is named in one place and used by the loop', () => {
 })
 
 test('staging reports what it found, what it added and what it left out', () => {
-  assert.match(panel, /return \{ added, duplicates, found: items\.length, cap: RADAR_STAGE_CAP, leftOut: Math\.max\(0, items\.length - RADAR_STAGE_CAP\) \}/)
+  assert.match(panel, /return \{ added, duplicates, unconfirmed, found: items\.length, cap: RADAR_STAGE_CAP, leftOut: Math\.max\(0, items\.length - RADAR_STAGE_CAP\) \}/)
 })
 
 test('a scan that found results names the source count and the ones left out', () => {
