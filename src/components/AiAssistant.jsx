@@ -338,11 +338,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
               </div>
             )}
             <div className="shrink-0 border-t border-line bg-white px-3 pb-[calc(env(safe-area-inset-bottom,0px)+10px)] pt-2.5 dark:border-night-line dark:bg-night-2">
-              {/* Ahmed, 9 Dec, item 2: «الديسكليمرز تتصغّر». One step down and grey, on the reading line rather than a
-                  block: 11px, 15px leading, muted in both themes. It stays legible (slate-500 on white is 4.7:1,
-                  slate-400 on the night surface passes too) and it is not a money, safety or appointment warning,
-                  so nothing above it changes size. */}
-              <p data-testid="assistant-ai-disclaimer" className="mb-1.5 px-1 text-[11px] leading-[15px] text-slate-500 dark:text-slate-400">{isEn ? 'Smart answers are AI-generated guidance and can be wrong. They do not replace a doctor or a lawyer.' : 'إجابات المساعد الذكي مولّدة بالذكاء الاصطناعي، للإرشاد فقط وقد تكون غير دقيقة. مش بديل عن طبيب أو محامي.'}</p>
+              <p className="mb-1.5 px-1 text-xs leading-4 text-slate-500 dark:text-slate-400">{isEn ? 'Smart answers are AI-generated guidance and can be wrong. They do not replace a doctor or a lawyer.' : 'إجابات المساعد الذكي مولّدة بالذكاء الاصطناعي، للإرشاد فقط وقد تكون غير دقيقة. مش بديل عن طبيب أو محامي.'}</p>
               <form onSubmit={e => { e.preventDefault(); if (view !== 'chat') setView('chat'); ask() }} className="flex items-end gap-2">
                 <textarea ref={inputRef} rows={1} value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask() } }}
                   placeholder={isEn ? 'Message Rafeeq' : tx('ai-input-placeholder')} maxLength={400}
