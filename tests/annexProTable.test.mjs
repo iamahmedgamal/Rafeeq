@@ -34,5 +34,8 @@ test('the assistant row carries no number and points at the settings', () => {
 
 test('the X card draws one mark, not the mark and the letter', () => {
   assert.ok(!/\{name\}<\/(span|b|i|strong)><\/a>/.test(social), 'a card prints its name under the icon again, whatever the tag or class')
-  assert.match(social, /\{!\/\^x\$|\^twitter\$\/i\.test\(name\)&&<span className="text-xs font-semibold">\{name\}<\/span>\}/)
+  // 9 Dec: the label comes from the display map instead of the raw name, and the responsive 10px step-down is gone
+  // (it broke the type floor: 10px on a phone is unreadable). The rule this guards is unchanged: X draws its mark
+  // alone, the other three draw word plus mark.
+  assert.match(social, /\{!markIsName\(name\)&&<span className="text-xs font-semibold">\{labelOf\(name\)\}<\/span>\}/)
 })
