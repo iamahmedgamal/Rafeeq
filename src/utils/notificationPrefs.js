@@ -138,7 +138,11 @@ export const DEFAULT_SMART_TEMPLATES=[
   {id:'fasting_mon',cat:'smartFasting',enabled:true,hour:20,minute:30,weekday:1,title:'🌿 تذكير بصيام غدٍ الاثنين',body:'غداً الاثنين يوم تُعرض فيه الأعمال على الله، هنيئاً للصائمين.',targetTab:'worship',worshipIntent:{sub:'prayers'}},
   {id:'fasting_thu',cat:'smartFasting',enabled:true,hour:20,minute:30,weekday:4,title:'🌿 تذكير بصيام غدٍ الخميس',body:'غداً الخميس سنة نبوية مباركة في الصيام، نذكّرك بنيّة الصيام والسحور.',targetTab:'worship',worshipIntent:{sub:'prayers'}},
   {id:'friday_kahf',cat:'smartAdhkar',enabled:true,hour:9,minute:30,weekday:6,title:'📖 جمعة مباركة — نور سورة الكهف',body:'من قرأ سورة الكهف يوم الجمعة أضاء له من النور ما بين الجمعتين (اضغط لفتح ص 293).',targetTab:'worship',worshipIntent:{sub:'quran',page:293}},
-  {id:'friday_salawat',cat:'smartGeneral',enabled:true,hour:15,minute:30,weekday:6,title:'✨ ساعة استجابة يوم الجمعة',body:'أكثروا من الصلاة على النبي ﷺ والدعاء في آخر ساعة من عصر الجمعة.',targetTab:'worship',worshipIntent:{sub:'adhkar',cat:'الاستخارة وأدعية الحاجة والفرج'}},
+  // No adhkar category here: ADHKAR_CATS has no salawat set, and the press must not land on a
+  // category the notice never names (it opened «الاستخارة وأدعية الحاجة والفرج» while the words say
+  // salawat and du'a). With no intent the press opens the worship section itself, and the notice's
+  // own words stay exactly as they are (Ahmed's call, 09/12/2026: no new religious content).
+  {id:'friday_salawat',cat:'smartGeneral',enabled:true,hour:15,minute:30,weekday:6,title:'✨ ساعة استجابة يوم الجمعة',body:'أكثروا من الصلاة على النبي ﷺ والدعاء في آخر ساعة من عصر الجمعة.',targetTab:'worship'},
   ...(HEALTH_FEATURES?[{id:'family_daily_tip',cat:'smartFamily',enabled:true,hour:13,minute:0,weekday:0,title:'👨‍👩‍👧 نصيحة رفيق التربوية والصحية',body:'متابعة جدول تطعيمات ونمو طفلك وشرب الماء بانتظام يحميه ويقوّي مناعته.',targetTab:'family'}]:[]),
   {id:'services_tip',cat:'smartServices',enabled:true,hour:18,minute:0,weekday:0,title:'📋 خدماتك وفواتيرك بدون طوابير',body:'راجع خطوات وأوراق المصالح الحكومية أو احسب فاتورة الكهرباء والمياه من رفيق.',targetTab:'services'}
 ]

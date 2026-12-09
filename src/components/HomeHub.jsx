@@ -47,6 +47,10 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const {snapshot:fx}=useExchangeRates(abroadActive)
   const [,setTick]=useState(0)
   const [resume,setResume]=useState(0)
+  // 9 Dec: coming back to the app is not the same as opening it. A person returns to it twenty times a day, and every
+  // return was reading GPS and making two network calls. A return now refreshes at most once every five minutes; a
+  // change of the Cairo day refreshes regardless, so the prayer times never sit on yesterday's.
+  const lastSync=useRef({at:0,day:''})
   const [prayerMigrationError,setPrayerMigrationError]=useState(false)
   // No times and a refused location look identical on the card until it says why. This is that why.
   const [locDenied,setLocDenied]=useState(false)
@@ -67,8 +71,12 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const todayKey=localDateKey(new Date(),pt?.timezone||'Africa/Cairo')
 
   useEffect(()=>{
+    // 9 Dec: the minute clock re-rendered the whole home for the countdown, and it did it in a hidden tab too - the
+    // browser throttles background timers to about a minute anyway, so it bought nothing and cost a reconcile a
+    // minute on a phone that stays open all day. The clock reads visibility now. The handler below still ticks the
+    // moment the app comes back, so the countdown is never stale on return.
     const tick=()=>{if(!document.hidden){setTick(x=>x+1);setResume(x=>x+1)}}
-    const iv=setInterval(()=>setTick(x=>x+1),60000)
+    const iv=setInterval(()=>{if(!document.hidden)setTick(x=>x+1)},60000)
     document.addEventListener('visibilitychange',tick)
     return()=>{clearInterval(iv);document.removeEventListener('visibilitychange',tick)}
   },[])
@@ -109,6 +117,12 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
         }
       }catch{}
     }
+    // A return within five minutes on the same day keeps what is on screen. The first run after a fresh open has
+    // at=0, so it always syncs; so does any change of day.
+    const now=Date.now()
+    const due=todayKey!==lastSync.current.day||now-lastSync.current.at>=5*60*1000
+    if(lastSync.current.at&&!due)return()=>{live=false}
+    lastSync.current={at:now,day:todayKey}
     syncLocationData()
     return()=>{live=false}
   },[todayKey,worshipActive,abroadActive,resume])

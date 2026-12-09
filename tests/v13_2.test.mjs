@@ -59,7 +59,10 @@ test('V13.2 SectionTutorial covers all core sections', () => {
   }
   assert.ok(!appSrc.includes('<LandingMockups'))
   assert.ok(appSrc.includes('<SectionTutorial tab={tab} openSignal={helpSignal}/>'))
-  assert.ok(fs.readFileSync('src/components/HomeHub.jsx','utf8').includes('setInterval(()=>setTick(x=>x+1),60000)'))
+  // 9 Dec: the minute clock stays, but it now reads visibility first, so a hidden tab stops reconciling the home
+  // every minute. The requirement this line guards is the clock's existence and its gate, not the ungated call that
+  // used to sit here.
+  assert.ok(fs.readFileSync('src/components/HomeHub.jsx','utf8').includes('setInterval(()=>{if(!document.hidden)setTick(x=>x+1)},60000)'))
 })
 
 import { fetchRatesToEgp, fetchExchangeRates } from '../src/utils/freeApis.js'

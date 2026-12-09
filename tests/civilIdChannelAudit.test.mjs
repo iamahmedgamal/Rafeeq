@@ -160,10 +160,10 @@ test('travel-movements figures open the passports page they were read from, and 
     assert.equal(f.sourceKind,'official','the passports page is the source kind')
   }
   assert(priced.some(f=>/55\.50/.test(f.price))&&priced.some(f=>/58\.50/.test(f.price)),'the half-pound figures are rounded away')
-  assert(/7\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
-  // Re-pinned 07/12/2026 (Ahmed's website defect 3): the note stopped restating the read date by
-  // hand. The date lives on the record's own field, which is what the page prints as «قرأناه في».
-  assert.equal(r.feesReadAt,'2026-12-07','the read date must stay on the record field the page prints')
+  // Re-pinned 09/12/2026: the passports certificate page was opened again and the six bands held, so the
+  // read date moves to today; it still lives on the record's own field, which is what the page prints.
+  assert(/9\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
+  assert.equal(r.feesReadAt,'2026-12-09','the read date must stay on the record field the page prints')
   assert.doesNotMatch(r.note,/7 ديسمبر 2026/,'the note restates the read date by hand instead of leaving it to the field')
 })
 test('social-insurance limits carry the dated official announcement, not a bare number',()=>{
@@ -176,8 +176,9 @@ test('social-insurance limits carry the dated official announcement, not a bare 
     assert(/2025-11-30/.test(f.sourceDate||''),'the announcement date is not recorded on the row')
   }
   assert(/2700/.test(r.fees[0].price)&&/2300/.test(r.fees[0].price),'the previous value is part of what the page states')
-  assert(/7\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
-  assert.equal(r.feesReadAt,'2026-12-07','the read date must stay on the record field the page prints')
+  // 9 Dec 2026: the announcement was opened again and all four limits held, so the read date moves to today.
+  assert(/9\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
+  assert.equal(r.feesReadAt,'2026-12-09','the read date must stay on the record field the page prints')
   assert.doesNotMatch(r.note,/7 ديسمبر 2026/,'the note restates the read date by hand instead of leaving it to the field')
 })
 test('electricity rows carry the regulator page and are undated, and the dead Arabic path is out of the sources',()=>{

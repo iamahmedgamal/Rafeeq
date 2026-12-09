@@ -189,3 +189,63 @@ test('no printed minute starts before the time it describes', () => {
   assert.ok(asMinutes(sanna.Maghrib) >= 17 * 60 + 40, 'Sanaa Maghrib keeps the table minute it matches')
   assert.ok(asMinutes(sanna.Isha) >= 18 * 60 + 36, 'Sanaa Isha never precedes the table')
 })
+
+// Thailand. Read 09/12/2026 from https://skthai.org/th/pages/28433: the 77-province page links every
+// province to an Excel file on the office's own file manager, and Bangkok's file names its reference
+// point in the title row (Nong Khaem, 13°42'00"N, 100°20'00"E). The file carries a normal-year and a
+// leap-year block with no year anywhere in it, so it is a calendar rather than a 2026 table: the fit
+// below is run on 2026 and on 2027 and both land inside the same minute.
+const BANGKOK = { latitude: 13.7, longitude: 100.3333, timezone: 'Asia/Bangkok' }
+// The published Fajr and Isha in clock minutes, one pair per day.
+const THAILAND_DECEMBER = [
+  [303, 1145], [303, 1145], [304, 1145], [304, 1146], [305, 1146], [305, 1146], [306, 1147],
+  [306, 1147], [307, 1148], [307, 1148], [308, 1148], [308, 1149], [309, 1149], [309, 1150],
+  [310, 1150], [310, 1151], [311, 1151], [311, 1151], [312, 1152], [312, 1152], [313, 1153],
+  [313, 1153], [314, 1154], [314, 1154], [315, 1155], [315, 1155], [316, 1156], [316, 1156],
+  [317, 1157], [317, 1158], [317, 1158],
+]
+const THAILAND_JANUARY = [
+  [318, 1159], [318, 1159], [319, 1160], [319, 1160], [320, 1161], [320, 1161], [320, 1162],
+  [321, 1162], [321, 1163], [321, 1163], [322, 1164], [322, 1164], [322, 1165], [323, 1165],
+  [323, 1166], [323, 1166], [323, 1167], [324, 1167], [324, 1167], [324, 1168], [324, 1168],
+  [324, 1169], [324, 1169], [324, 1170], [325, 1170], [325, 1170], [325, 1171], [325, 1171],
+  [325, 1171], [325, 1172], [325, 1172],
+]
+
+test('the Thai angles sit inside a minute of the published table in both months (1.15 the worst day)', () => {
+  for (const [month, table] of [['12', THAILAND_DECEMBER], ['01', THAILAND_JANUARY]]) {
+    table.forEach(([fajr, isha], index) => {
+      const dateKey = `2026-${month}-${String(index + 1).padStart(2, '0')}`
+      const sun = solarDay({ ...BANGKOK, dateKey })
+      assert.ok(sun, `${dateKey} has a solar day`)
+      const fajrOut = sun.timeAtAngle(-20, false)
+      const ishaOut = sun.timeAtAngle(-18, true)
+      assert.ok(Math.abs(fajrOut - fajr) < 1.2, `${dateKey} Fajr ${fajrOut.toFixed(2)} vs the published ${fajr}`)
+      assert.ok(Math.abs(ishaOut - isha) < 1.2, `${dateKey} Isha ${ishaOut.toFixed(2)} vs the published ${isha}`)
+    })
+  }
+})
+
+test('the year-less Thai calendar fits the next year as well as the one it was read in', () => {
+  const sun = solarDay({ ...BANGKOK, dateKey: '2027-12-09' })
+  assert.ok(sun, 'the next year has a solar day too')
+  assert.ok(Math.abs(sun.timeAtAngle(-20, false) - 307) < 1, 'Fajr still lands on the published 5:07')
+  assert.ok(Math.abs(sun.timeAtAngle(-18, true) - 1148) < 1, 'Isha still lands on the published 19:08')
+})
+
+test('the Thai line names the office and both angles it sets', () => {
+  const detail = overrideDetail(countryOverride('TH'))
+  assert.match(detail, /وزاوية الفجر 20°/)
+  assert.match(detail, /وزاوية العشاء 18°/)
+})
+
+test('no Thai printed minute starts before the table it came from', () => {
+  const asMinutes = value => Number(value.slice(0, 2)) * 60 + Number(value.slice(3, 5))
+  const provider = { Fajr: '05:20', Sunrise: '06:26', Dhuhr: '12:12', Asr: '15:23', Maghrib: '17:50', Isha: '19:03' }
+  THAILAND_DECEMBER.forEach(([fajr, isha], index) => {
+    const dateKey = `2026-12-${String(index + 1).padStart(2, '0')}`
+    const out = applyCountryOverride(provider, countryOverride('TH'), { ...BANGKOK, dateKey })
+    assert.ok(asMinutes(out.Fajr) >= fajr, `${dateKey}: Fajr prints ${out.Fajr} before the published ${fajr}`)
+    assert.ok(asMinutes(out.Isha) >= isha, `${dateKey}: Isha prints ${out.Isha} before the published ${isha}`)
+  })
+})
