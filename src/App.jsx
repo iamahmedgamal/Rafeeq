@@ -537,7 +537,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
       // it, so a two-word service made a card half empty and the titles sat at different heights. One surface now:
       // the name on the card itself, the star in a 44px column beside it, and the height follows the words.
       const renderRow=s=>{const isFav=favs.includes(s.id);return <div key={s.id} className={'flex w-full items-center gap-0.5 rounded-3xl bg-white p-1.5 text-right font-bold shadow-sm dark:bg-night-2'}>
-      <button type="button" onClick={()=>{setStack([]);setOpenId(s.id)}} className="rf-tap flex min-h-11 flex-1 items-center rounded-2xl px-2.5 py-1 text-start text-sm font-bold leading-6 text-nile dark:text-white">{s.name}</button>
+      <button type="button" onClick={()=>{setStack([]);setOpenId(s.id)}} className="rf-tap flex min-h-11 flex-1 items-center rounded-2xl px-2 py-1 text-start text-[13.5px] font-bold leading-5 text-nile dark:text-white">{s.name}</button>
       <button onClick={e=>toggleFav(e,s.id)} aria-label={isFav?`شيل ${s.name} من المفضلة`:`ثبّت ${s.name} في المفضلة`} aria-pressed={isFav} className={'grid h-11 w-11 shrink-0 place-items-center rounded-lg '+(isFav?'text-gold':'text-slate-400 dark:text-slate-500')}><Star size={16} fill={isFav?'currentColor':'none'}/></button>
     </div>}
       // 32: an empty result used to render nothing at all, so the screen read as if the services had gone. It now
