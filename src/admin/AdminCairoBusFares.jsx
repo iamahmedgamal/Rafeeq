@@ -89,8 +89,8 @@ export default function AdminCairoBusFares() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-sm font-bold">{draft.label}</span>
               <span className="text-xs text-slate-600 dark:text-slate-300">
-                {draft.fromDashboard ? 'منشور من الداشبورد' : `المطبوع ${draft.printed}`}
-                {changed ? ' · متغيّر' : ''}
+                {draft.fromDashboard ? 'منشور من الداشبورد' : draft.fare === draft.printed ? '' : `المطبوع ${draft.printed}`}
+                {changed ? (draft.fromDashboard || draft.fare !== draft.printed ? ' · متغيّر' : ' · مصدر أو تاريخ جديد') : ''}
               </span>
             </div>
             <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-300">{draft.route}</p>

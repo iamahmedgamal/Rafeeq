@@ -45,6 +45,9 @@ export function cairoTariffBusRows(published, bundled = CAIRO_BUS_TARIFF_LINES) 
       readAt,
       currentOperationConfirmed: false,
       note: [own?.note || '', readAt ? 'قُرئت ' + readAt : ''].filter(Boolean).join(' · '),
+      // 149 cards of full printed routes is a wall, not a list. These rows print one short line and keep the rest
+      // behind «التفاصيل».
+      compact: true,
     })
   }
   return rows

@@ -18,7 +18,7 @@ import { rowPasses } from '../utils/packValidation'
 import { intercityFarePasses } from '../utils/intercityFareRule'
 import { gizaBusRows } from '../utils/gizaLines'
 import { groupBusRuns } from '../utils/provenance.js'
-import { BusFare, BusFareDetails, BusRouteDetail, BusDocument, BusProvenanceGroup, BusProvenanceNote, BusBadge, BusOperator, BusPrintedRoute, BusSourceStatus } from './BusRowParts'
+import { BusFare, BusFareDetails, BusRouteDetail, BusDocument, BusProvenanceGroup, BusProvenanceNote, BusBadge, BusOperator, BusPrintedRoute, BusSourceStatus, CompactBusRow } from './BusRowParts'
 import { METRO_LINE_STYLE as LINE_STYLE } from '../utils/metroPresentation'
 import MetroRouteSummary from './MetroRouteSummary'
 import { normalizeTransitHub, hubMatchesCity, hubMatchesSearch, hubLabelCollisions, hubLabelKey, placeAddsNothing } from '../utils/transitHubs'
@@ -732,7 +732,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           {busRuns.length===0&&<p data-testid="bus-search-empty" className="rounded-2xl border border-softgray bg-paper p-3 text-xs leading-5 text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300">{busFareView==='fare'?'مفيش خط بالأجرة الموثقة في البحث ده. جرّب تمسح البحث أو ترجّع الفلتر على «كل الخطوط».':'مفيش خط بالرقم أو المنطقة دي. جرّب رقم تاني، أو امسح البحث وشوف كل الخطوط.'}</p>}
           {busRuns.map(run=><Fragment key={`run:${run.key}:${run.rows[0].id||run.rows[0].no}`}>
             <BusProvenanceGroup note={run.groupNote}/>
-            {run.rows.map(b=>(
+            {run.rows.map(b=>b.compact?<CompactBusRow key={b.id||b.no} row={b}/>:(
             <div key={b.id||`${b.no}|${b.from}|${b.to}`} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1 dark:border-night-line dark:bg-night">
               <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                 <span className="flex min-w-0 flex-1 items-center gap-1.5">

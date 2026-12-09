@@ -75,6 +75,20 @@ test('the transit screen actually merges those rows into the bus picker', () => 
   assert.match(transit, /usePublishedConfig\('cairoBusTariff',normalizeTransitFares\)/)
 })
 
+test('the 149 lines print as one short line each, not a wall of cards', () => {
+  const rows = cairoTariffBusRows(null)
+  assert.ok(rows.every(row => row.compact === true))
+  const transit = readFileSync(new URL('../src/components/Transit.jsx', import.meta.url), 'utf8')
+  assert.match(transit, /b\.compact\?<CompactBusRow/)
+  const parts = readFileSync(new URL('../src/components/BusRowParts.jsx', import.meta.url), 'utf8')
+  assert.match(parts, /export function CompactBusRow/)
+  // The full printed route lives behind «التفاصيل», and the document, its date and the warning share one line.
+  const compact = parts.slice(parts.indexOf('export function CompactBusRow'))
+  assert.match(compact, /<details/)
+  assert.match(compact, /كما ورد في المستند/)
+  assert.match(compact, /مسار في وثيقة مؤرخة، مش تأكيد تشغيل حالي/)
+})
+
 test('a printed document is read, not reviewed: the row never claims a human review', () => {
   const rows = cairoTariffBusRows(null)
   assert.ok(rows.every(row => !row.reviewedAt && !row.fareVerifiedAt))

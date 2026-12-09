@@ -84,6 +84,32 @@ export function BusPrintedRoute({ row }) {
 
 // Everything the printed fare did not say on the row: the note the document printed around the
 // amount, and the source note already on the row. The row stays short, nothing is lost.
+// One line per printed line of the transport authority: the number, the fare, and where it goes. The printed route,
+// the document and the warning behind it sit behind «التفاصيل», because 149 expanded cards is a wall nobody reads.
+export function CompactBusRow({ row }) {
+  const printed = printedRouteForBusRow(row)
+  const page = printed?.page || row?.documentPage
+  return (
+    <div data-testid="bus-compact" className="rounded-2xl border border-softgray bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+        <span className="flex min-w-0 flex-1 items-center gap-1.5"><BusBadge row={row}/><BusOperator row={row}/></span>
+        <BusFare row={row}/>
+      </div>
+      <p className="mt-1 truncate text-xs text-slate-600 dark:text-slate-300">{row.from} {'←'} {row.to}</p>
+      <details className="mt-1 text-xs">
+        <summary className="cursor-pointer font-bold text-slate-600 dark:text-slate-300">التفاصيل</summary>
+        <p className="mt-1 leading-5 text-slate-600 dark:text-slate-300">{row.route}</p>
+        <p className="mt-1 leading-5 text-slate-500 dark:text-slate-400">
+          كما ورد في المستند{page ? <> {'· '}صفحة <bdi dir="ltr">{page}</bdi></> : null}
+          {' · '}<a href={row.source} target="_blank" rel="noreferrer" className="underline">المصدر</a>
+          {row.sourceDocumentDate ? <> {'· '}<bdi dir="ltr" className="whitespace-nowrap">{dmy(row.sourceDocumentDate)}</bdi></> : null}
+          {' · '}مسار في وثيقة مؤرخة، مش تأكيد تشغيل حالي.
+        </p>
+      </details>
+    </div>
+  )
+}
+
 export function BusFareDetails({ row }) {
   const fare = fareDisplay(row)
   const note = String(fare.note || '').trim()
