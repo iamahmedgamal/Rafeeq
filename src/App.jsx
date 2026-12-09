@@ -18,7 +18,7 @@ import OfficesDirectory from './components/OfficesDirectory'
 import {serviceVisible} from './utils/playContent.js'
 import {mergeServiceCatalog,remoteServiceFields} from './utils/serviceCatalog'
 import {dynamicDuration} from './utils/feeDuration'
-import {normalizeOptions,channelBadge,docText,docIf,docCondition,docCitation,docCitationUrl,docSources,sourceLabelWithDomain,channelLinkLabel,overlayVariants,overlayServices} from './utils/serviceTemplate'
+import {normalizeOptions,channelBadge,docText,docIf,docCondition,docCitation,docCitationUrl,sourceLabelWithDomain,channelLinkLabel,overlayVariants,overlayServices} from './utils/serviceTemplate'
 import {submissionChannel,serviceChannel,UNSETTLED_LINE,feeCaveat,feeAskLine,papersFootnote} from './utils/submissionChannel'
 import {catalogEvidence} from './utils/catalogEvidence'
 import {feeStateOf,feeSourceHref,feeRowsForReader} from './utils/feeState'
@@ -458,23 +458,9 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
             const g=getServiceGovernance(cur.id)
             return <>
               <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">{String((v&&v.warning)||cur.warning||'').slice(0,80)||papersFootnote(chAll.online)}</p>
-              <details data-testid="service-source-row" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">المصادر</summary>
+              <details data-testid="service-source-row" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">تفاصيل وملاحظات</summary>
                 <div className="mt-2 space-y-2 leading-5 text-slate-600 dark:text-slate-300">
                   {(()=>{const ch=chAll;return !ch.online&&ch.unsettled?<p data-testid="service-channel-unsettled" className="font-bold text-nile dark:text-white">{UNSETTLED_LINE}</p>:null})()}
-                  {(()=>{const rows=[]
-                    // One place for sources: every page this screen stands on, once, with the day it was read. The
-                    // same page reached from a record line and from a paper line is one row, and a page read twice
-                    // shows the later reading only.
-                    const add=(label,url,date)=>{const u=String(url||'').trim();if(!/^https:\/\//.test(u))return
-                      const d=/^\d{4}-\d{2}-\d{2}$/.test(String(date||''))?String(date):''
-                      const i=rows.findIndex(r=>r.url===u)
-                      if(i<0)rows.push({label:String(label||'').trim()||u,url:u,date:d})
-                      else if(d&&(!rows[i].date||d>rows[i].date))rows[i].date=d}
-                    add(cur.source,cur.sourceUrl,cur.checkedAt||'')
-                    add(v&&v.source,v&&v.sourceSource,(v&&v.checkedAt)||cur.checkedAt)
-                    for(const src of (Array.isArray(v?.sources)?v.sources:[]))add(src.label,src.url,(v&&v.checkedAt)||cur.checkedAt)
-                    for(const d of ds){const own=docSources(d,cur.id);for(const src of own)add(src.label,src.url,(d&&d.citationDate)||(v&&v.checkedAt)||cur.checkedAt||'')}
-                    return rows.length?<div data-testid="service-source-list" className="space-y-1">{rows.map(r=><p key={r.url} className="break-words"><a href={r.url} target="_blank" rel="noreferrer" className="font-semibold underline">{r.label}</a>{r.date&&<> · قرئ <bdi dir="auto" className="whitespace-nowrap">{arDate(r.date)}</bdi></>}</p>)}</div>:null})()}
                   {short&&<p>{short}</p>}
                   {keep.map((line,i)=><p key={i}><ClampText text={line}/></p>)}
                   {tplHas&&(()=>{const ov=v&&v.online!==undefined?v.online:null,t=ov!==null?ov:(cur.online?pickLang(cur,'online',lang):'');return t?<p>{t}</p>:null})()}

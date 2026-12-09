@@ -29,7 +29,10 @@ test('the sources fold states each page once with its read date, and the duplica
   // 09/12/2026: the fold used to print «آخر مراجعة» and then «مراجعة مسجّلة · التاريخ · المصدر» right under it, so the
   // same date and the word «المصدر» appeared twice. One list now answers both questions: which page, and when it was read.
   assert.ok(!/CatalogEvidence/.test(app), 'the review badge is back in the sources fold, duplicating the list date')
-  assert.match(app, /data-testid="service-source-list"/, 'the sources list is missing from the fold')
+  // 9 Dec 2026, Ahmed: no «المصدر» line under any item on any screen — every source lives in one place,
+  // حسابي ← كل المصادر. The service card keeps its notes fold, but the source rows moved out of it.
+  assert.ok(!app.includes('service-source-list'), 'the inline sources list came back to the service card')
+  assert.match(app, /data-testid="service-source-stale"/, 'the stale-review warning was lost with the badge')
   assert.match(app, /data-testid="service-source-stale"/, 'the stale-review warning was lost with the badge')
   assert.match(app, /catalogEvidence\(cur\)/, 'the fold no longer asks the helper whether the review is stale')
   assert.match(app, /==='stale'/, 'the fold no longer branches on the stale state')
