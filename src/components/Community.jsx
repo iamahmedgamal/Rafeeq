@@ -13,6 +13,7 @@ import { readCachedProfiles, writeCachedProfiles } from '../utils/communityProfi
 import { communityFeedErrorText } from '../utils/communityFeedError.js'
 import { publicAppearance } from '../utils/cosmetics'
 import RewardsCenter from './RewardsCenter'
+import { SimilarPostsHint } from './ui/SimilarPostsHint.jsx'
 import { normalizeCommunityTags } from '../utils/communityTags'
 import { useModal } from '../utils/useModal'
 import { apiUrl } from '../utils/apiBase'
@@ -883,6 +884,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
               <button type="button" key={tg.id} onClick={() => setNewTag(tg.id)} className={'rounded-full px-3 py-1 text-xs font-bold ' + (newTag === tg.id ? 'rf-grad-btn' : 'bg-paper dark:bg-night')}>{tg.label}</button>
             ))}
           </div>
+          <SimilarPostsHint en={en} posts={similarExistingPosts} onOpen={id => setOpenPostId(id)}/>
           <input value={newTitle} onChange={e => setNewTitle(e.target.value)} placeholder={en ? "Title (optional)" : "العنوان (اختياري)"} className="w-full rounded-xl border border-softgray bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night" />
           <textarea rows={3} value={newBody} onChange={e => setNewBody(e.target.value)} placeholder={en ? "Write your post here..." : "اكتب البوست هنا..."} className="w-full resize-none rounded-xl border border-softgray bg-paper px-3 py-2 text-xs dark:border-night-line dark:bg-night" />
           {!isPro && <p className="text-xs text-slate-500 dark:text-slate-400">{en ? 'You can edit a post for 15 minutes after publishing.' : 'تقدر تعدّل البوست أول 15 دقيقة بعد النشر.'}</p>}
