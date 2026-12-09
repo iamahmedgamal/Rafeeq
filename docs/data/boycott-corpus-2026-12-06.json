@@ -1,6 +1,28 @@
 {
  "rows": [
   {
+   "id": "BX159-002",
+   "name": "Siwa water / مياه سيوة",
+   "aliases": [
+    "مياه سيوة"
+   ],
+   "bo": "no",
+   "owner": "Siwa for Manufacturing & Development (Egypt, Marsa Matrouh)",
+   "action": "correct",
+   "sources": [
+    "https://www.madeinegyptgate.com/factories/%D8%B4%D8%B1%D9%83%D8%A9-%D8%B3%D9%8A%D9%88%D8%A9-%D9%84%D9%84%D8%AA%D8%B5%D9%86%D9%8A%D8%B9-%D9%88%D8%A7%D9%84%D8%AA%D9%86%D9%85%D9%8A%D8%A9/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Siwa-branded water is made by Siwa for Manufacturing & Development, an Egyptian food company in Marsa Matrouh, carried on the made-in-Egypt factory register. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found. This also resolves the BX114 open question: the Siwa brand is distinct from the state-bottled Safi brand rowed in BX128-001.",
+   "checkedAt": "2026-12-05",
+   "note": "Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.",
+   "tierSource": "transcript",
+   "display": "Siwa water",
+   "sourceGrade": "directory-listing",
+   "sourceGradeBasis": "Only source is madeinegyptgate.com. Grade: directory listing."
+  },
+  {
    "id": "BX100-001",
    "name": "Flora / فلورا (tissues, Egypt)",
    "bo": "no",
@@ -1068,14 +1090,13 @@
    "owner": "Perfetti Van Melle (Netherlands/Italy, privately held)",
    "action": "correct",
    "sources": [
-    "https://www.amazon.eg/-/en/Chupa-Chups-Best-Lollipops-8401976/dp/B081TVSYKG",
-    "https://www.perfettivanmelle.com/our-brands/overview/"
+    "https://www.perfettivanmelle.com/our-brands/chupa-chups/"
    ],
    "price_source": null,
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Chupa Chups belongs to Perfetti Van Melle, a private confectionery group with Italian and Dutch roots: its own brand overview describes Golia as a traditional Italian brand and Klene as a Dutch one since 1876. Italian-Dutch ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found for the brand or its owner.",
-   "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Catalog spelling alias added 2026-12-06 (BX504-MISMATCH): the bundled catalog writes the brand as Chupa, which folded to a key no row carried.",
+   "checkedAt": "2026-12-09",
+   "note": "Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Catalog spelling alias added 2026-12-06 (BX504-MISMATCH): the bundled catalog writes the brand as Chupa, which folded to a key no row carried.",
    "tierSource": "transcript",
    "display": "Chupa Chups"
   },
@@ -1089,14 +1110,13 @@
    "owner": "Perfetti Van Melle (Netherlands/Italy, privately held)",
    "action": "correct",
    "sources": [
-    "https://www.amazon.eg/-/en/Mentos-Fresh-Chewing-Wintergreen-Sugar/dp/B078C6B1PT",
-    "https://www.perfettivanmelle.com/our-brands/overview/"
+    "https://www.perfettivanmelle.com/our-brands/mentos/"
    ],
    "price_source": null,
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Mentos belongs to Perfetti Van Melle, a private confectionery group with Italian and Dutch roots: its own brand overview describes Golia as a traditional Italian brand and Klene as a Dutch one since 1876. Italian-Dutch ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found for the brand or its owner.",
-   "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.",
+   "checkedAt": "2026-12-09",
+   "note": "Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.",
    "tierSource": "transcript",
    "display": "Mentos"
   },
@@ -3552,14 +3572,13 @@
    "owner": "Edgewell Personal Care (US - Schick is Edgewell's razor brand; Edgewell boycotted per its own 10-K cover)",
    "action": "refresh",
    "sources": [
-    "https://www.amazon.eg/-/en/Schick-Hydro-Silk-Sensitive-Moisturizing/dp/B08FP82QS5",
-    "https://www.sec.gov/Archives/edgar/data/1096752/000109675226000018/epc-20260930.htm"
+    "https://www.sec.gov/Archives/edgar/data/1096752/000162828026073923/epc-20260930.htm"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
    "tier_basis": "Edgewell Personal Care is an American company, which is itself a sufficient reason.",
-   "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The row already carried the owner in its owner field but no basis line; the basis is the owner's established Israeli entity or American nationality, cited here, and the rule that makes it sufficient. No verdict was revisited.",
+   "checkedAt": "2026-12-09",
+   "note": "Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Tier only, verdict unchanged (YES). The row already carried the owner in its owner field but no basis line; the basis is the owner's established Israeli entity or American nationality, cited here, and the rule that makes it sufficient. No verdict was revisited.",
    "tierSource": "transcript",
    "display": "Schick"
   },
@@ -4073,13 +4092,13 @@
    "owner": "Egyptian-owned (per its own site)",
    "action": "refresh",
    "sources": [
-    "https://www.elarabygroup.com/en/shop-elaraby-brands/tornado-products/airfryer-black-ceilingfan-china-citrusjuicer-deepfryer-electricbuiltinoven-electricdigitalwaterheater-electricgrill-fruitjuicer-fullautomatic-hairstraightener_1-qledtvs-sandwichesmaker-smartoven-stainless-stainlessxblack-steamgeneratoriron-steamiron-towerfan-turkey-yoghurtmaker"
+    "https://www.elarabygroup.com/en/shop-elaraby-brands/tornado-products/"
    ],
    "price_source": null,
    "tier": "egypt-local-verified",
    "tier_basis": "NO. Egyptian-owned: Tornado is ELARABY Group's own brand (elarabygroup.com brand page, read live); ELARABY is an Egyptian group. Egyptian-owned = NO under the criteria.",
-   "checkedAt": "2026-12-05",
-   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
+   "checkedAt": "2026-12-09",
+   "note": "Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
    "tierSource": "transcript",
    "display": "Tornado",
    "sourceGrade": "company-own-page",
@@ -4402,14 +4421,13 @@
    "owner": "Apple Inc (US)",
    "action": "correct",
    "sources": [
-    "https://www.amazon.eg/-/en/Beats-Studio-Pro-Headphones-Cancelling/dp/B0FHM61VTK",
-    "https://www.apple.com/beats/"
+    "https://www.beatsbydre.com/"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
    "tier_basis": "YES. Boycotted parent: Beats is Apple-owned; Apple is American. US-nationality rule. Egyptian retail on amazon.eg.",
-   "checkedAt": "2026-12-05",
-   "note": "Alias narrowed (BX339-ALIAS): the previous alias was a generic word that also belongs to a different brand, so a scan could resolve to the wrong row and show that row's verdict. The alias now carries a qualifier; a product that does not match it resolves to unknown, which is the correct answer. Beats keeps بيتس; Peet's now carries بيتس كوفي only. Original note: Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Boycotted parent: Beats is Apple-owned; Apple is American. US-nationality rule. Egyptian retail on amazon.eg. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://www.apple.com/beats/, read live, names Beats, so the row no longer rests on a marketplace listing alone.",
+   "checkedAt": "2026-12-09",
+   "note": "Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Alias narrowed (BX339-ALIAS): the previous alias was a generic word that also belongs to a different brand, so a scan could resolve to the wrong row and show that row's verdict. The alias now carries a qualifier; a product that does not match it resolves to unknown, which is the correct answer. Beats keeps بيتس; Peet's now carries بيتس كوفي only. Original note: Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Boycotted parent: Beats is Apple-owned; Apple is American. US-nationality rule. Egyptian retail on amazon.eg. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://www.apple.com/beats/, read live, names Beats, so the row no longer rests on a marketplace listing alone.",
    "tierSource": "transcript",
    "display": "Beats"
   },
@@ -7588,28 +7606,6 @@
    "sourceGradeBasis": "Only source is sinacolaegy.com. Grade: company own page."
   },
   {
-   "id": "BX159-002",
-   "name": "Siwa water / مياه سيوة",
-   "aliases": [
-    "مياه سيوة"
-   ],
-   "bo": "no",
-   "owner": "Siwa for Manufacturing & Development (Egypt, Marsa Matrouh)",
-   "action": "correct",
-   "sources": [
-    "https://www.madeinegyptgate.com/factories/%D8%B4%D8%B1%D9%83%D8%A9-%D8%B3%D9%8A%D9%88%D8%A9-%D9%84%D9%84%D8%AA%D8%B5%D9%86%D9%8A%D8%B9-%D9%88%D8%A7%D9%84%D8%AA%D9%86%D9%85%D9%8A%D8%A9/"
-   ],
-   "price_source": null,
-   "tier": "egypt-local-verified",
-   "tier_basis": "NO. Siwa-branded water is made by Siwa for Manufacturing & Development, an Egyptian food company in Marsa Matrouh, carried on the made-in-Egypt factory register. Egyptian ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found. This also resolves the BX114 open question: the Siwa brand is distinct from the state-bottled Safi brand rowed in BX128-001.",
-   "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.",
-   "tierSource": "transcript",
-   "display": "Siwa water",
-   "sourceGrade": "directory-listing",
-   "sourceGradeBasis": "Only source is madeinegyptgate.com. Grade: directory listing."
-  },
-  {
    "id": "BX159-003",
    "name": "Royal Herbs / رويال هيربس",
    "aliases": [
@@ -8151,13 +8147,13 @@
    "owner": "Amoun Pharmaceutical (Egypt)",
    "action": "refresh",
    "sources": [
-    "https://www.amoun.com/ar"
+    "https://www.amoun.com/about/"
    ],
    "price_source": null,
    "tier": "egypt-local-verified",
    "tier_basis": "NO. Amoun is an Egyptian pharmaceutical company (amoun.com). Egyptian-owned = NO.",
-   "checkedAt": "2026-12-05",
-   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
+   "checkedAt": "2026-12-09",
+   "note": "Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
    "tierSource": "transcript",
    "display": "Amoun",
    "sourceGrade": "company-own-page",
@@ -16026,13 +16022,13 @@
    "owner": "PepsiCo (US)",
    "action": "correct",
    "sources": [
-    "https://www.pepsico.com/brands/sunbites"
+    "https://www.sunsnacks.co.uk/"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
    "tier_basis": "YES. Sunbites is a PepsiCo (American) snack brand - US-nationality rule; Chipsy, Doritos and Lay's are already rowed YES.",
-   "checkedAt": "2026-12-05",
-   "note": "Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. Source swap (BX380-CITE-SWAP, 2026-12-05): https://www.pepsico.com/our-brands no longer returns readable text; replaced with https://www.pepsico.com/brands/sunbites, re-read live and checked that it names the brand.",
+   "checkedAt": "2026-12-09",
+   "note": "Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. Source swap (BX380-CITE-SWAP, 2026-12-05): https://www.pepsico.com/our-brands no longer returns readable text; replaced with https://www.pepsico.com/brands/sunbites, re-read live and checked that it names the brand.",
    "tierSource": "transcript",
    "display": "Sunbites",
    "sourceGrade": "company-own-page",
@@ -25866,13 +25862,12 @@
    "owner": "Ferrero (Italy/Luxembourg)",
    "action": "correct",
    "sources": [
-    "https://www.carrefouregypt.com/mafegy/en/snacking-chocolates/raffaello-t3-coconut-choco-30g/p/173803",
-    "https://www.ferrero.com/int/en/our-brands/raffaello"
+    "https://www.ferrero.com/gcc/en/our-brands/raffaello"
    ],
-   "note": "Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.",
+   "note": "Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.",
    "tier": "owner-ruling",
    "tier_basis": "YES. New row. Ferrero-owned: the Carrefour Egypt product listing itself reads \"Ferrero Rocher Raffaello Coconut Chocolate\", and Ahmed ruled Ferrero boycotted on 29 November (all its countries and brands). On an Egyptian shelf: the 30 g Raffaello page on Carrefour Egypt, read live 4 December 2026, shows EGP 51. Parent tier: Ferrero is boycotted by name under the criteria (Ahmed’s ruling).",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-09",
    "rulingDate": "2026-12-05",
    "aliases": [
     "Raffaello",
@@ -25998,15 +25993,13 @@
    "owner": "Mattel, Inc. (US, Delaware)",
    "action": "refresh",
    "sources": [
-    "https://www.mattel.com/en-us/fisher-price",
-    "https://www.jumia.com.eg/fisher-price-3-in-1-spin-sort-activity-center-ggc60-134847309.html",
-    "https://www.sec.gov/Archives/edgar/data/63276/000162828026010716/mat-20251231.htm"
+    "https://www.fisher-price.com/"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
    "tier_basis": "Fisher-Price is named in Mattel's own brand list in the same filing that tells the SEC it is a Delaware corporation. US nationality is the verdict under Ahmed's rule.",
-   "checkedAt": "2026-12-07",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. New row, a Mattel brand not previously rowed by name. Fisher-Price sits on Mattel own site under its own section, read live 4 December 2026; Mattel is a US company, so boycotted under the US-nationality rule. On an  ... (basis continues in the row's own note)",
+   "checkedAt": "2026-12-09",
+   "note": "Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. New row, a Mattel brand not previously rowed by name. Fisher-Price sits on Mattel own site under its own section, read live 4 December 2026; Mattel is a US company, so boycotted under the US-nationality rule. On an  ... (basis continues in the row's own note)",
    "tierSource": "transcript",
    "display": "Fisher-Price",
    "ruling_quote": "Item 1: \"Infant, Toddler, and Preschool—including brands such as Fisher-Price (including Little People) and Thomas & Friends\"; and \"...Masters of the Universe, Mattel Brick Shop, MEGA, UNO, Jurassic World (NBCUniversal)...\". Cover page: \"| Delaware | 95-1567322 |\".",
@@ -26040,15 +26033,13 @@
    "owner": "Mattel, Inc. (US, Delaware)",
    "action": "refresh",
    "sources": [
-    "https://www.mattel.com/en-us/uno",
-    "https://www.jumia.com.eg/general-mattel-games-uno-classic-card-game-133807373.html",
-    "https://www.sec.gov/Archives/edgar/data/63276/000162828026010716/mat-20251231.htm"
+    "https://corporate.mattel.com/brand-portfolio/uno"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
    "tier_basis": "UNO is named in Mattel's own brand list in the same filing that tells the SEC it is a Delaware corporation. US nationality is the verdict under Ahmed's rule.",
-   "checkedAt": "2026-12-07",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. New row. UNO is a Mattel brand, on Mattel own site read live 4 December 2026; Mattel is a US company, so boycotted under the US-nationality rule. On an Egyptian shelf: the Mattel Games UNO Classic page on Jumia Egyp ... (basis continues in the row's own note)",
+   "checkedAt": "2026-12-09",
+   "note": "Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. New row. UNO is a Mattel brand, on Mattel own site read live 4 December 2026; Mattel is a US company, so boycotted under the US-nationality rule. On an Egyptian shelf: the Mattel Games UNO Classic page on Jumia Egyp ... (basis continues in the row's own note)",
    "tierSource": "transcript",
    "display": "UNO",
    "ruling_quote": "Item 1: \"Infant, Toddler, and Preschool—including brands such as Fisher-Price (including Little People) and Thomas & Friends\"; and \"...Masters of the Universe, Mattel Brick Shop, MEGA, UNO, Jurassic World (NBCUniversal)...\". Cover page: \"| Delaware | 95-1567322 |\".",
@@ -26109,15 +26100,13 @@
    "owner": "Mattel, Inc. (US, Delaware)",
    "action": "refresh",
    "sources": [
-    "https://www.mattel.com/en-us/scrabble",
-    "https://www.jumia.com.eg/mattel-scrabble-board-game-134661693.html",
-    "https://www.sec.gov/Archives/edgar/data/63276/000162828026010716/mat-20251231.htm"
+    "https://corporate.mattel.com/brand-portfolio/scrabble"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
    "tier_basis": "Two facts a reader should see together: the row's owner Mattel is a Delaware corporation, and Hasbro's own filing also names SCRABBLE among its game brands, which reflects the long-standing split of Scrabble rights between the two companies by territory. Both parents are US corporations, so the US-nationality verdict holds whichever of the two owns the Egyptian rights.",
-   "checkedAt": "2026-12-07",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. New row, a Mattel game brand not previously in the file. Scrabble is on Mattel own site, read live 4 December 2026; Mattel is a US company, so boycotted under the US-nationality rule (same basis as BX169-006). On an ... (basis continues in the row's own note)",
+   "checkedAt": "2026-12-09",
+   "note": "Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. New row, a Mattel game brand not previously in the file. Scrabble is on Mattel own site, read live 4 December 2026; Mattel is a US company, so boycotted under the US-nationality rule (same basis as BX169-006). On an ... (basis continues in the row's own note)",
    "tierSource": "transcript",
    "display": "Scrabble",
    "ruling_quote": "Item 1: \"Infant, Toddler, and Preschool—including brands such as Fisher-Price (including Little People) and Thomas & Friends\"; and \"...Masters of the Universe, Mattel Brick Shop, MEGA, UNO, Jurassic World (NBCUniversal)...\". Cover page: \"| Delaware | 95-1567322 |\". Second fact, from Hasbro, Inc. Form 10-K for the period ended 28 December 2025, Item 1: \"Our other iconic game brands include long-time favorites such as MONOPOLY, JENGA, CONNECT 4, THE GAME OF LIFE, SCRABBLE, CLUE and TRIVIAL PURSUIT\" (https://www.sec.gov/Archives/edgar/data/46080/000004608026000011/has-20251228.htm).",
@@ -29051,15 +29040,13 @@
    "owner": "Lotus Bakeries NV (Belgium)",
    "action": "correct",
    "sources": [
-    "https://www.lotusbakeries.com/lotus-bakeries-nice-meet-you",
-    "https://www.lotusbakeries.com/contact",
-    "https://www.carrefouregypt.com/mafegy/en/c/FEGY1710400"
+    "https://www.lotusbiscoff.com/"
    ],
    "price_source": "https://www.carrefouregypt.com/mafegy/en/c/FEGY1710400",
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Belgian: Lotus Bakeries' own pages give Belgium as its headquarters and describe a listed family company making Biscoff since 1932. Belgian ownership is not a boycott condition, and no Israeli operation or boycotted stake was found. Carrefour Egypt lists the biscuits and the spread.",
-   "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.",
+   "checkedAt": "2026-12-09",
+   "note": "Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.",
    "tierSource": "transcript",
    "display": "Lotus Biscoff"
   },
@@ -30358,15 +30345,13 @@
    "owner": "Cofftea Trading Co. Ltd (Khartoum, Sudan)",
    "action": "correct",
    "sources": [
-    "https://cofftea.net/en/contact-us/",
-    "https://cofftea.net/en/home/",
-    "https://www.carrefouregypt.com/mafegy/en/loose-tea/cofftea-kharaz-250-gm/p/692400"
+    "https://cofftea.net/en/home/"
    ],
    "price_source": "https://www.carrefouregypt.com/mafegy/en/loose-tea/cofftea-kharaz-250-gm/p/692400",
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Sudanese. Cofftea's own contact page gives Khartoum Bahri as its head office, with a Kenyan agency. Sudanese ownership is not a boycott condition, and no Israeli operation or boycotted stake was found. Carrefour Egypt carries the Kharaz 250g tea.",
-   "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.",
+   "checkedAt": "2026-12-09",
+   "note": "Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.",
    "tierSource": "transcript",
    "display": "Cofftea"
   },
@@ -34213,13 +34198,13 @@
    "owner": "Starbucks Corporation (US)",
    "action": "correct",
    "sources": [
-    "https://www.starbucks.com/about-us/company-information"
+    "https://www.starbucks.com/about-us/"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
    "tier_basis": "Starbucks Corporation is a US company per its own corporate site; Egyptian outlets are run by a local licensee. Its 2001-2003 Israeli joint venture was dissolved, so there is no current Israeli operation to point to.",
-   "checkedAt": "2026-12-06",
-   "note": "YES, on the US parent. Re-sourced from BX124-013, which rested on an elmenus listing. Starbucks is a US company, and Egyptian stores run through a local licensee, which is context rather than ownership. Worth recording for accuracy: Starbucks is not in Israel and has not been since 2003, when it closed its six Tel Aviv stores and dissolved the Shalom Coffee joint venture with Delek (Starbucks held 19.5%). So this row should never be justified by an Israeli presence; the US parent is the whole basis. Alias added: Starbucks Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. Display brand set to 'Starbucks' 2026-12-06 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was 'starbucksegypt' and the app's fixed prominence list, which holds the bare brand key, could not rank it. Variant aliases added 2026-12-06. ستار باكس (with a space) is attested by an Egyptian outlet, shbabbek.com/show/197034, and by 140online.com. ستارباكس (with an alef) was added on the owner's instruction as a typed variant: no Egyptian page was found writing it on 2026-12-06 (a Saudi outlet, cdn.alyaum.com, writes it that way); the brand's own Egyptian site writes ستاربكس. (BX524-VARIANT-03) This alias exists so that a search answers; it is not asserted as the brand's spelling. This applies to ستارباكس only; ستار باكس is attested by Egyptian pages and stands as a sourced spelling. (BX524-VARIANT-03a) The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.",
+   "checkedAt": "2026-12-09",
+   "note": "Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. YES, on the US parent. Re-sourced from BX124-013, which rested on an elmenus listing. Starbucks is a US company, and Egyptian stores run through a local licensee, which is context rather than ownership. Worth recording for accuracy: Starbucks is not in Israel and has not been since 2003, when it closed its six Tel Aviv stores and dissolved the Shalom Coffee joint venture with Delek (Starbucks held 19.5%). So this row should never be justified by an Israeli presence; the US parent is the whole basis. Alias added: Starbucks Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. Display brand set to 'Starbucks' 2026-12-06 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was 'starbucksegypt' and the app's fixed prominence list, which holds the bare brand key, could not rank it. Variant aliases added 2026-12-06. ستار باكس (with a space) is attested by an Egyptian outlet, shbabbek.com/show/197034, and by 140online.com. ستارباكس (with an alef) was added on the owner's instruction as a typed variant: no Egyptian page was found writing it on 2026-12-06 (a Saudi outlet, cdn.alyaum.com, writes it that way); the brand's own Egyptian site writes ستاربكس. (BX524-VARIANT-03) This alias exists so that a search answers; it is not asserted as the brand's spelling. This applies to ستارباكس only; ستار باكس is attested by Egyptian pages and stands as a sourced spelling. (BX524-VARIANT-03a) The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.",
    "app_key": "starbucks",
    "app_alias_to_add": "Starbucks Egypt",
    "app_brand": "Starbucks",

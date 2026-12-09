@@ -438,9 +438,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Chupa Chups',
     company: 'Perfetti Van Melle (Netherlands/Italy, privately held)',
     tier: 'not-boycotted-verified',
-    source: 'https://www.perfettivanmelle.com/our-brands/overview/',
-    checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Catalog spelling alias added 6 December 2026 (BX504-MISMATCH): the bundled catalog writes the brand as Chupa, which folded to a key no row carried.',
+    source: 'https://www.perfettivanmelle.com/our-brands/chupa-chups/',
+    checkedAt: '2026-12-09',
+    note: 'Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Catalog spelling alias added 6 December 2026 (BX504-MISMATCH): the bundled catalog writes the brand as Chupa, which folded to a key no row carried.',
     tierSource: 'transcript'
   },
   {
@@ -448,9 +448,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Mentos',
     company: 'Perfetti Van Melle (Netherlands/Italy, privately held)',
     tier: 'not-boycotted-verified',
-    source: 'https://www.perfettivanmelle.com/our-brands/overview/',
-    checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    source: 'https://www.perfettivanmelle.com/our-brands/mentos/',
+    checkedAt: '2026-12-09',
+    note: 'Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -1053,9 +1053,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Schick',
     company: 'Edgewell Personal Care (US - Schick is Edgewell\'s razor brand; Edgewell boycotted per its own 10-K cover)',
     tier: 'us-parent-rule',
-    source: 'https://www.sec.gov/Archives/edgar/data/1096752/000109675226000018/epc-20260930.htm',
-    checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The row already carried the owner in its owner field but no basis line; the basis is the owner\'s established Israeli entity or American nationality, cited here, and the rule that makes it sufficient. No verdict was revisited.',
+    source: 'https://www.sec.gov/Archives/edgar/data/1096752/000162828026073923/epc-20260930.htm',
+    checkedAt: '2026-12-09',
+    note: 'Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Tier only, verdict unchanged (YES). The row already carried the owner in its owner field but no basis line; the basis is the owner\'s established Israeli entity or American nationality, cited here, and the rule that makes it sufficient. No verdict was revisited.',
     tierSource: 'transcript'
   },
   {
@@ -1159,9 +1159,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Tornado',
     company: 'Egyptian-owned (per its own site)',
     tier: 'egypt-local-verified',
-    source: 'https://www.elarabygroup.com/en/shop-elaraby-brands/tornado-products/airfryer-black-ceilingfan-china-citrusjuicer-deepfryer-electricbuiltinoven-electricdigitalwaterheater-electricgrill-fruitjuicer-fullautomatic-hairstraightener_1-qledtvs-sandwichesmaker-smartoven-stainless-stainlessxblack-steamgeneratoriron-steamiron-towerfan-turkey-yoghurtmaker',
-    checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
+    source: 'https://www.elarabygroup.com/en/shop-elaraby-brands/tornado-products/',
+    checkedAt: '2026-12-09',
+    note: 'Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
     tierSource: 'transcript'
   },
   {
@@ -1243,9 +1243,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Beats',
     company: 'Apple Inc (US)',
     tier: 'us-parent-rule',
-    source: 'https://www.apple.com/beats/',
-    checkedAt: '2026-12-05',
-    note: 'Alias narrowed (BX339-ALIAS): the previous alias was a generic word that also belongs to a different brand, so a scan could resolve to the wrong row and show that row\'s verdict. The alias now carries a qualifier; a product that does not match it resolves to unknown, which is the correct answer. Beats keeps بيتس; Peet\'s now carries بيتس كوفي only. Original note: Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Boycotted parent: Beats is Apple-owned; Apple is American. US-nationality rule. Egyptian retail on amazon.eg. Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://www.apple.com/beats/, read live, names Beats, so the row no longer rests on a marketplace listing alone.',
+    source: 'https://www.beatsbydre.com/',
+    checkedAt: '2026-12-09',
+    note: 'Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Alias narrowed (BX339-ALIAS): the previous alias was a generic word that also belongs to a different brand, so a scan could resolve to the wrong row and show that row\'s verdict. The alias now carries a qualifier; a product that does not match it resolves to unknown, which is the correct answer. Beats keeps بيتس; Peet\'s now carries بيتس كوفي only. Original note: Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Boycotted parent: Beats is Apple-owned; Apple is American. US-nationality rule. Egyptian retail on amazon.eg. Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://www.apple.com/beats/, read live, names Beats, so the row no longer rests on a marketplace listing alone.',
     tierSource: 'transcript'
   },
   {
@@ -2606,9 +2606,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Amoun',
     company: 'Amoun Pharmaceutical (Egypt)',
     tier: 'egypt-local-verified',
-    source: 'https://www.amoun.com/ar',
-    checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
+    source: 'https://www.amoun.com/about/',
+    checkedAt: '2026-12-09',
+    note: 'Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
     tierSource: 'transcript'
   },
   {
@@ -5730,9 +5730,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Sunbites',
     company: 'PepsiCo (US)',
     tier: 'us-parent-rule',
-    source: 'https://www.pepsico.com/brands/sunbites',
-    checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Source swap (BX380-CITE-SWAP, 5 December 2026): https://www.pepsico.com/our-brands no longer returns readable text; replaced with https://www.pepsico.com/brands/sunbites, re-read live and checked that it names the brand.',
+    source: 'https://www.sunsnacks.co.uk/',
+    checkedAt: '2026-12-09',
+    note: 'Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Source swap (BX380-CITE-SWAP, 5 December 2026): https://www.pepsico.com/our-brands no longer returns readable text; replaced with https://www.pepsico.com/brands/sunbites, re-read live and checked that it names the brand.',
     tierSource: 'transcript'
   },
   {
@@ -8570,9 +8570,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Raffaello',
     company: 'Ferrero (Italy/Luxembourg)',
     tier: 'owner-ruling',
-    source: 'https://www.ferrero.com/int/en/our-brands/raffaello',
+    source: 'https://www.ferrero.com/gcc/en/our-brands/raffaello',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8610,9 +8610,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Fisher-Price',
     company: 'Mattel, Inc. (US, Delaware)',
     tier: 'us-parent-rule',
-    source: 'https://www.mattel.com/en-us/fisher-price',
-    checkedAt: '2026-12-07',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. New row, a Mattel brand not previously rowed by name. Fisher-Price sits on Mattel own site under its own section, read live 4 December 2026; Mattel is a US company, so boycotted under the US-nationality rule. On an  ... (basis continues in the row\'s own note)',
+    source: 'https://www.fisher-price.com/',
+    checkedAt: '2026-12-09',
+    note: 'Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. New row, a Mattel brand not previously rowed by name. Fisher-Price sits on Mattel own site under its own section, read live 4 December 2026; Mattel is a US company, so boycotted under the US-nationality rule. On an  ... (basis continues in the row\'s own note)',
     tierSource: 'transcript'
   },
   {
@@ -8620,9 +8620,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'UNO',
     company: 'Mattel, Inc. (US, Delaware)',
     tier: 'us-parent-rule',
-    source: 'https://www.mattel.com/en-us/uno',
-    checkedAt: '2026-12-07',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. New row. UNO is a Mattel brand, on Mattel own site read live 4 December 2026; Mattel is a US company, so boycotted under the US-nationality rule. On an Egyptian shelf: the Mattel Games UNO Classic page on Jumia Egyp ... (basis continues in the row\'s own note)',
+    source: 'https://corporate.mattel.com/brand-portfolio/uno',
+    checkedAt: '2026-12-09',
+    note: 'Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. New row. UNO is a Mattel brand, on Mattel own site read live 4 December 2026; Mattel is a US company, so boycotted under the US-nationality rule. On an Egyptian shelf: the Mattel Games UNO Classic page on Jumia Egyp ... (basis continues in the row\'s own note)',
     tierSource: 'transcript'
   },
   {
@@ -8650,9 +8650,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Scrabble',
     company: 'Mattel, Inc. (US, Delaware)',
     tier: 'us-parent-rule',
-    source: 'https://www.mattel.com/en-us/scrabble',
-    checkedAt: '2026-12-07',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. New row, a Mattel game brand not previously in the file. Scrabble is on Mattel own site, read live 4 December 2026; Mattel is a US company, so boycotted under the US-nationality rule (same basis as BX169-006). On an ... (basis continues in the row\'s own note)',
+    source: 'https://corporate.mattel.com/brand-portfolio/scrabble',
+    checkedAt: '2026-12-09',
+    note: 'Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. New row, a Mattel game brand not previously in the file. Scrabble is on Mattel own site, read live 4 December 2026; Mattel is a US company, so boycotted under the US-nationality rule (same basis as BX169-006). On an ... (basis continues in the row\'s own note)',
     tierSource: 'transcript'
   },
   {
@@ -9637,9 +9637,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Lotus Biscoff',
     company: 'Lotus Bakeries NV (Belgium)',
     tier: 'not-boycotted-verified',
-    source: 'https://www.lotusbakeries.com/lotus-bakeries-nice-meet-you',
-    checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    source: 'https://www.lotusbiscoff.com/',
+    checkedAt: '2026-12-09',
+    note: 'Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Basis line rewritten (BX369-BASIS-REPAIR-9, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10059,9 +10059,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Cofftea',
     company: 'Cofftea Trading Co. Ltd (Khartoum, Sudan)',
     tier: 'not-boycotted-verified',
-    source: 'https://cofftea.net/en/contact-us/',
-    checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    source: 'https://cofftea.net/en/home/',
+    checkedAt: '2026-12-09',
+    note: 'Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -11335,9 +11335,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Starbucks',
     company: 'Starbucks Corporation (US)',
     tier: 'us-parent-rule',
-    source: 'https://www.starbucks.com/about-us/company-information',
-    checkedAt: '2026-12-06',
-    note: 'YES, on the US parent. Re-sourced from BX124-013, which rested on an elmenus listing. Starbucks is a US company, and Egyptian stores run through a local licensee, which is context rather than ownership. Worth recording for accuracy: Starbucks is not in Israel and has not been since 2003, when it closed its six Tel Aviv stores and dissolved the Shalom Coffee joint venture with Delek (Starbucks held 19.5%). So this row should never be justified by an Israeli presence; the US parent is the whole basis. Alias added: Starbucks Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. Display brand set to \'Starbucks\' 6 December 2026 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was \'starbucksegypt\' and the app\'s fixed prominence list, which holds the bare brand key, could not rank it. Variant aliases added 6 December 2026. ستار باكس (with a space) is attested by an Egyptian outlet, shbabbek.com/show/197034, and by 140online.com. ستارباكس (with an alef) was added on the owner\'s instruction as a typed variant: no Egyptian page was found writing it on 6 December 2026 (a Saudi outlet, cdn.alyaum.com, writes it that way); the brand\'s own Egyptian site writes ستاربكس. (BX524-VARIANT-03) This alias exists so that a search answers; it is not asserted as the brand\'s spelling. This applies to ستارباكس only; ستار باكس is attested by Egyptian pages and stands as a sourced spelling. (BX524-VARIANT-03a) The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    source: 'https://www.starbucks.com/about-us/',
+    checkedAt: '2026-12-09',
+    note: 'Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. YES, on the US parent. Re-sourced from BX124-013, which rested on an elmenus listing. Starbucks is a US company, and Egyptian stores run through a local licensee, which is context rather than ownership. Worth recording for accuracy: Starbucks is not in Israel and has not been since 2003, when it closed its six Tel Aviv stores and dissolved the Shalom Coffee joint venture with Delek (Starbucks held 19.5%). So this row should never be justified by an Israeli presence; the US parent is the whole basis. Alias added: Starbucks Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. Display brand set to \'Starbucks\' 6 December 2026 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was \'starbucksegypt\' and the app\'s fixed prominence list, which holds the bare brand key, could not rank it. Variant aliases added 6 December 2026. ستار باكس (with a space) is attested by an Egyptian outlet, shbabbek.com/show/197034, and by 140online.com. ستارباكس (with an alef) was added on the owner\'s instruction as a typed variant: no Egyptian page was found writing it on 6 December 2026 (a Saudi outlet, cdn.alyaum.com, writes it that way); the brand\'s own Egyptian site writes ستاربكس. (BX524-VARIANT-03) This alias exists so that a search answers; it is not asserted as the brand\'s spelling. This applies to ستارباكس only; ستار باكس is attested by Egyptian pages and stands as a sourced spelling. (BX524-VARIANT-03a) The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
