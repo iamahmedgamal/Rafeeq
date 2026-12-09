@@ -5,7 +5,7 @@ import { openVaultDatabase, vaultTransaction, VAULT_DOCUMENTS as STORE, VAULT_KE
 import { VAULT_KEY_NAMES, getVaultScope, setVaultScope, vaultKey, vaultScopeFor } from '../utils/vaultScope'
 import {auth} from '../firebase'
 import { dropLegacyCopy, ensureVaultScope, legacyCopyState, markLegacyCopyDocumentOpened, sweepLegacyCopy } from '../utils/vaultMigrate'
-import { pushVaultDoc, deleteVaultDoc, pushVaultLock, flushCloudQueue, mergeCloudIntoVault, pullCloudLock, cloudEnabled, setCloudEnabled, cloudUidFor } from '../utils/vaultCloud'
+import { pushVaultDoc, deleteVaultDoc, pushVaultLock, flushCloudQueue, mergeCloudIntoVault, pullCloudLock, cloudLockState, cloudEnabled, setCloudEnabled, cloudUidFor, planCloudDoc } from '../utils/vaultCloud'
 import { markVaultBackup } from '../utils/vaultBackupGuard.js'
 import { DEFAULT_DOCUMENT_CORNERS, FULL_DOCUMENT, rotateDocument, scanDocument } from '../utils/documentScan'
 import { ENTITLEMENT_DEFAULTS, selectionWithinLimit } from '../utils/entitlements'
@@ -17,6 +17,7 @@ import { askConfirm } from '../utils/askConfirm'
 import {useSubscription} from '../utils/pro'
 import {Lock,Unlock,Plus,Trash2,Share2,Printer,Eye,X,AlertTriangle,Fingerprint,Cloud} from 'lucide-react'
 import {ATTEMPTS_KEY,checkKey,createVaultMeta,escapeHtml,legacyPinHash,lockoutRemainingMs,openVault,sealDoc,unsealDoc} from '../utils/vaultCrypto'
+import {fitForCloud,FIT_NOTICE,FLUSH_DENIED_NOTICE,cloudRefusalNotice} from '../utils/vaultDocFit'
 import DateInput from './ui/DateInput.jsx'
 import { arDate } from '../utils/dateFormat'
 
@@ -87,6 +88,31 @@ function compressImg(file){
     }
     r.onerror=rej;r.readAsDataURL(file)
   })
+}
+
+// The cloud copy has a size ceiling, and a scan that crosses it is squeezed here rather than dropped from
+// the copy: the pages are re-encoded at a smaller size and a lower quality until the sealed document fits.
+// The document keeps every page and every field; only its resolution changes.
+function shrinkPages(list,step){
+  return Promise.all((list||[]).map(src=>new Promise(res=>{
+    const img=new Image()
+    img.onload=()=>{
+      const scale=Math.min(1,step.scale)
+      const c=document.createElement('canvas')
+      c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale))
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height)
+      res(c.toDataURL('image/jpeg',step.quality))
+    }
+    img.onerror=()=>res(src)
+    img.src=src
+  })))
+}
+async function shrinkDocPages(plain,step){
+  const out={...plain}
+  if(Array.isArray(plain.images)&&plain.images.length)out.images=await shrinkPages(plain.images,step)
+  if(typeof plain.front==='string')out.front=(await shrinkPages([plain.front],step))[0]
+  if(typeof plain.back==='string')out.back=(await shrinkPages([plain.back],step))[0]
+  return out
 }
 
 function printAllPdf(doc){
@@ -201,6 +227,8 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
   const [key,setKey]=useState(null)
   const [unlocked,setUnlocked]=useState(()=>!readJSON(VK.meta,null)&&!(()=>{try{return localStorage.getItem(VK.pin)}catch{return ''}})())
   const [pinIn,setPinIn]=useState(''),[pinSet,setPinSet]=useState(''),[err,setErr]=useState('')
+  const [overwriteOpen,setOverwriteOpen]=useState(false)
+  const startOver=useRef(false)
   const [busy,setBusy]=useState(false)
   const [restoreReady,setRestoreReady]=useState(false)
   const [restoreFile,setRestoreFile]=useState(null)
@@ -293,6 +321,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
   const [keptCopy,setKeptCopy]=useState(null)
   const [cloudOn,setCloudOn]=useState(()=>cloudEnabled(scope))
   const [cloudConflicts,setCloudConflicts]=useState(0)
+  const [cloudNotice,setCloudNotice]=useState('')
   const [importedLock,setImportedLock]=useState(false)
   const [cloudBusy,setCloudBusy]=useState(false)
   const [view,setView]=useState(null)
@@ -390,7 +419,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       }
       if(!upgraded)assertVaultIdentity()
       if(epoch!==sessionEpoch.current)return
-      if(k){finishUnlock(k);void flushCloudQueue({uid:cloudUidFor(scope),scope});void mergeCloudIntoVault({uid:cloudUidFor(scope),scope}).then(r=>{if(!r?.ok){if(r?.reason==='denied')setErr(en?'The server refused the cloud copy for this account. Your documents on this phone are untouched.':'السيرفر رفض النسخة السحابية للحساب ده. مستنداتك على التليفون زي ما هي.');return}if(r.conflicts)setCloudConflicts(r.conflicts);if(r.added||r.replaced)loadDocs(k).catch(()=>{})})}
+      if(k){finishUnlock(k);void flushCloudQueue({uid:cloudUidFor(scope),scope}).then(r=>{if(r?.reason==='denied')setCloudNotice(FLUSH_DENIED_NOTICE);else if(r?.reason==='not-signed-in'&&r.left>0)setCloudNotice(cloudRefusalNotice('not-signed-in'))});void mergeCloudIntoVault({uid:cloudUidFor(scope),scope}).then(r=>{if(!r?.ok){if(r?.reason==='denied')setErr(en?'The server refused the cloud copy for this account. Your documents on this phone are untouched.':'السيرفر رفض النسخة السحابية للحساب ده. مستنداتك على التليفون زي ما هي.');return}if(r.conflicts)setCloudConflicts(r.conflicts);if(r.added||r.replaced)loadDocs(k).catch(()=>{})})}
       else{
         localStorage.setItem(ATTEMPTS_KEY,JSON.stringify({fails:Number(st.fails||0)+1,lastFail:Date.now()}))
         setErr('الرقم السري غير صحيح')
@@ -405,12 +434,41 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     if(!/^\d{6,}$/.test(pin)){setErr('اختر رقم سري من 6 أرقام على الأقل');return}
     setBusy(true)
     try{
+      // A phone with no vault of its own is not automatically a new vault: the account may already have
+      // one, and a lock written over it leaves every document already there unopenable by any PIN, because
+      // the salt that derived their key is gone. So the account is asked first, and it is asked even when
+      // this phone's cloud flag is off — a reinstall clears that flag, not the account. Nothing replaces a
+      // lock silently, and the only way past this is the explicit start-over button below.
+      if(!startOver.current){
+        const state=await cloudLockState({uid:cloudUidFor(scope)})
+        if(state.ok&&state.exists){
+          setOverwriteOpen(true)
+          setErr(en?'This account already has a vault. Restore its lock and open it with the PIN you used before — a new lock here would leave those documents locked for good.':'الحساب ده فيه خزنة بالفعل. استعيد قفلها وافتحها بالرقم السري اللي استخدمته قبل كده — القفل الجديد هنا هيسيب المستندات دي مقفولة للأبد.')
+          return
+        }
+        if(!state.ok){
+          setOverwriteOpen(true)
+          setErr(en?'Could not check this account for an existing vault. Try again in a moment, or start a new lock only if this really is the first one.':'ما قدرتش أتأكد إذا كان فيه خزنة على حسابك. جرّب تاني بعد لحظة، أو ابدأ قفل جديد لو دي أول مرة بجد.')
+          return
+        }
+      }
       const {key:k,meta:m}=await createVaultMeta(pin)
       assertVaultIdentity();if(epoch!==sessionEpoch.current)return;localStorage.setItem(VK.meta,JSON.stringify(m));localStorage.removeItem(VK.pin)
       void pushVaultLock({uid:cloudUidFor(scope),meta:m,scope})
       setMeta(m);setLegacyHash('');setKey(k);setPinSet('');setErr('تم تفعيل القفل. المستندات القديمة هتتشفّر على الجهاز.')
     }catch{setErr('تعذر تفعيل القفل')}
-    finally{setBusy(false)}
+    finally{setBusy(false);startOver.current=false}
+  }
+
+  // The only way past the check above, and it says what it costs before it does it. The old documents stay
+  // on the account under the lock they were saved with: no PIN opens them again, so this is not a reset.
+  const startOverAnyway=async()=>{
+    const yes=await askConfirm({danger:true,confirmText:en?'Start a new lock':'ابدأ قفل جديد',message:en?'The documents already saved in this account stay encrypted under the lock they were saved with. No PIN will open them again, and support cannot recover them. Start a new lock anyway?':'المستندات المحفوظة في حسابك هتفضل مشفّرة بالقفل اللي اتخزنت بيه. مفيش رقم سري هيفتحها تاني، والدعم ما يقدرش يسترجعها. تعمل قفل جديد رغم كده؟'})
+    if(!yes)return
+    startOver.current=true
+    setOverwriteOpen(false)
+    setErr('')
+    await saveNewPinBody()
   }
 
   // Turning the lock off decrypts the documents back to plain storage (only possible while unlocked).
@@ -556,11 +614,14 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     setSaving(true);setErr('')
     try{
       const item={id:editDoc?.id||'v_'+crypto.randomUUID(),cat,title:title.trim()||cat,expiry,images:imgs,createdAt:editDoc?.createdAt||Date.now()}
-      const raw={...await sealDoc(key,item),updatedAt:new Date().toISOString()}
+      const fit=await fitForCloud({row:item,seal:plain=>sealDoc(key,plain),reencode:shrinkDocPages})
+      const saved=fit.row||item
+      const raw={...(fit.sealed||await sealDoc(key,saved)),updatedAt:new Date().toISOString()}
       assertVaultIdentity();if(epoch!==sessionEpoch.current)throw Error();await saveManagedDocument(raw,{edit:!!editDoc,pro:isPro,selection:freeDocs,policy})
       if(epoch!==sessionEpoch.current)return
-      void pushVaultDoc({uid:cloudUidFor(scope),row:raw,scope}).then(r=>{if(r?.reason==='conflict')setCloudConflicts(n=>n+1);else if(r?.reason==='denied')setErr(en?'The server refused the cloud copy for this account. The document is saved on this phone.':'السيرفر رفض النسخة السحابية للحساب ده. المستند محفوظ على التليفون.')})
-      assertVaultIdentity();setDocs(old=>editDoc?old.map(row=>row.id===item.id?item:row):[item,...old])
+      setCloudNotice(fit.ok?(fit.shrunk?FIT_NOTICE:''):cloudRefusalNotice(fit.reason))
+      if(fit.ok)void pushVaultDoc({uid:cloudUidFor(scope),row:raw,scope}).then(r=>{if(r?.reason==='conflict')setCloudConflicts(n=>n+1);else if(r&&r.ok===false){const line=cloudRefusalNotice(r.reason);if(line)setCloudNotice(line)}})
+      assertVaultIdentity();setDocs(old=>editDoc?old.map(row=>row.id===saved.id?saved:row):[saved,...old])
       setAdding(false);setEditDoc(null);setTitle('');setExpiry('');setImgs([])
     }catch(error){setErr(error.message||'تعذر الحفظ على الجهاز.')}
     finally{setSaving(false)}
@@ -598,9 +659,27 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     setCloudBusy(true)
     try{
       setCloudEnabled(scope,true);setCloudOn(true)
-      let clashes=0,refused=0
-      for(const row of await dbGetAll()){const r=await pushVaultDoc({uid:cloudUidFor(scope),row,scope});if(r?.reason==='conflict')clashes+=1;else if(r?.reason==='denied')refused+=1}
+      let clashes=0,left=0,squeezed=0,refused=0
+      for(const row of await dbGetAll()){
+        let use=row
+        // A document saved before this ceiling existed can be over it. It is squeezed here, once, so a copy
+        // that never uploaded gets its chance; one that still does not fit is counted, and the screen says
+        // so instead of passing it over in silence.
+        if(planCloudDoc(row).reason==='too-large'&&key){
+          const fit=await fitForCloud({row:await unsealDoc(key,row),seal:plain=>sealDoc(key,plain),reencode:shrinkDocPages})
+          if(fit.ok&&fit.sealed){
+            use=typeof row.updatedAt==='string'?{...fit.sealed,updatedAt:row.updatedAt}:fit.sealed
+            await dbPut(use);squeezed+=1
+          }
+        }
+        const r=await pushVaultDoc({uid:cloudUidFor(scope),row:use,scope})
+        if(r?.reason==='conflict')clashes+=1
+        else if(r?.reason==='denied')refused+=1
+        else if(r&&r.ok===false&&r.reason==='too-large')left+=1
+      }
       if(clashes)setCloudConflicts(n=>n+clashes)
+      if(left)setCloudNotice(`${left} مستند أكبر من النسخة السحابية — محفوظين على التليفون بس`)
+      else if(squeezed)setCloudNotice(FIT_NOTICE)
       const m=readJSON(VK.meta,null);if(m){const lr=await pushVaultLock({uid:cloudUidFor(scope),meta:m,scope});if(lr?.reason==='denied')refused+=1}
       if(refused)setErr(en?'The server refused the copy for this account, so nothing went up. Your documents stay on this phone. Sign in with the account that owns the vault.':'السيرفر رفض النسخة للحساب ده، فمفيش حاجة طلعت. مستنداتك محفوظة على التليفون. سجّل دخول بالحساب صاحب الخزنة.')
     }finally{setCloudBusy(false)}
@@ -637,7 +716,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
   }
   const disableCloudCopy=()=>{
     if(!window.confirm(en?'Stop uploading to the cloud? The copy already there stays until it is deleted.':'توقف الرفع للسحابة؟ النسخة اللي هناك هتفضل لحد ما تتمسح.'))return
-    setCloudEnabled(scope,false);setCloudOn(false);setCloudConflicts(0)
+    setCloudEnabled(scope,false);setCloudOn(false);setCloudConflicts(0);setCloudNotice('')
   }
   if(!restoreReady||!scopeReady)return <div role="status" className="rounded-3xl bg-white p-5 text-sm dark:bg-night-2">{err||'بنراجع حالة استعادة الخزنة…'}</div>
 
@@ -649,7 +728,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     {err&&<p role="alert" className="text-xs leading-6 text-red-600">{err}</p>}
     <div className="space-y-2 rounded-2xl bg-paper p-4 text-xs leading-6 text-slate-700 dark:bg-night dark:text-slate-300">
       <p>• احفظ صور البطاقة، جواز السفر، الرخص، وشهادات الميلاد مع تنبيه قبل انتهاء الصلاحية.</p>
-      <p>• كل المستندات بتتحفظ محلياً جوه تليفونك ومش بتترفع على أي سيرفر.</p>
+      <p>• المستندات متشفّرة على تليفونك. لو فعّلت النسخة السحابية، بتترفع مشفّرة على حسابك، وتقدر ترجّعها على تليفون تاني بنفس الرقم السري.</p>
       <p>• تقدر تقفل الخزنة برقم سري (PIN) وتربطها ببصمة الجهاز في الخطوة الجاية.</p>
       <p>{en?'Keep your PIN and an encrypted backup in separate safe places. Support cannot recover the PIN or decrypt your files.':'احتفظ بالرقم السري والنسخة الاحتياطية المشفّرة في مكانين آمنين. الدعم ما يقدرش يسترجع الرقم أو يفك تشفير ملفاتك.'}</p>
     </div>
@@ -659,7 +738,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald/10 text-brand-ink"><Lock size={26}/></div>
     <h2 className="text-lg font-bold">{en?'Vault Locked':'الخزنة مقفولة'}</h2>
     <p className="text-xs text-slate-500">{en?'Your documents are encrypted and stored locally.':'مستنداتك محفوظة ومشفّرة بخصوصية تامة.'}</p>
-    <p className="rounded-xl bg-amber-50 p-3 text-start text-xs leading-6 text-amber-900 dark:bg-night-2 dark:text-amber-200">{en?'This vault lives on this phone only. Uninstalling the app or changing phones loses the files, and nobody can recover them.':'الخزنة على التليفون ده بس. لو مسحت التطبيق أو غيّرت تليفونك الملفات بتضيع، ومحدش يقدر يسترجعها.'}</p>
+    <p className="rounded-xl bg-amber-50 p-3 text-start text-xs leading-6 text-amber-900 dark:bg-night-2 dark:text-amber-200">{en?'The vault is on this phone. Uninstalling the app loses what is on this phone. With the cloud copy on, you get it back on any phone with the lock and your PIN.':'الخزنة على التليفون ده. لو مسحت التطبيق، اللي على التليفون بتضيع. لو فعّلت النسخة السحابية، بترجّعها على أي تليفون بالقفل والرقم السري.'}</p>
     <form onSubmit={event=>{event.preventDefault();unlockPin()}} className="space-y-3">
       <input type="password" inputMode="numeric" autoComplete="off" value={pinIn} onChange={e=>setPinIn(e.target.value)} aria-label={en?'Vault PIN':'الرقم السري للخزنة'} placeholder={en?"Enter PIN":"أدخل الرقم السري"} className="w-full rounded-xl border border-slate-300 bg-paper p-3 text-center text-base tracking-widest dark:border-night-line dark:bg-night"/>
       <button disabled={busy||!pinIn.trim()} className="w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{busy?(en?'Checking…':'جاري التحقق…'):(en?'Unlock Vault':'فتح الخزنة')}</button>
@@ -690,8 +769,8 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
   return <div className="space-y-4">
     {!lockSupported&&<p role="status" className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">استيراد النسخ متوقف في المتصفح ده لأنه لا يدعم Web Locks. ملفاتك الحالية والقفل والتعديل متاحين. استخدم الخزنة في صفحة واحدة فقط، وافتح متصفحًا أحدث للاستيراد.</p>}
     <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-start text-xs leading-6 text-amber-900 dark:border-amber-700 dark:bg-night-2 dark:text-amber-200">
-      <p className="font-bold">{en?'This vault lives on this phone only':'الخزنة على التليفون ده بس'}</p>
-      <p>{en?'If you uninstall the app or change phones, the files are gone and nobody can recover them.':'لو مسحت التطبيق أو غيّرت تليفونك، الملفات بتضيع ومحدش يقدر يسترجعها.'}</p>
+      <p className="font-bold">{en?'Make a backup you keep':'اعمل نسخة احتياطية تحتفظ بيها'}</p>
+      <p>{en?'Uninstalling the app loses what is on this phone. The cloud copy, when it is on, comes back with your PIN; this encrypted file opens with the original PIN.':'لو مسحت التطبيق، اللي على التليفون بتضيع. النسخة السحابية (لو مفعّلة) بترجع بالرقم السري، والملف المشفّر ده بيفتح بالرقم السري الأصلي.'}</p>
       <button type="button" onClick={exportBackup} className="mt-2 inline-flex min-h-11 items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><Share2 size={14}/>{en?'Download a backup now':'نزّل نسخة احتياطية الآن'}</button>
     </div>
     {keptCopy&&<div className="rounded-2xl border border-line bg-paper p-3 text-start text-xs leading-6 dark:border-night-line dark:bg-night-2">
@@ -699,14 +778,16 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       <p className="text-slate-500 dark:text-slate-400">{en?`It is removed on its own after ${keptCopy.needsDays} days and ${keptCopy.needsOpens} opened documents (${keptCopy.opened} so far).`:`بتتشال لوحدها بعد ${keptCopy.needsDays} أيام و${keptCopy.needsOpens} مستندات مفتوحة (${keptCopy.opened} لحد دلوقتي).`}</p>
       <button type="button" onClick={async()=>{if(!window.confirm(en?'Delete the older copy now?':'تمسح النسخة القديمة دلوقتي؟'))return;await dropLegacyCopy(scope);setKeptCopy(null)}} className="mt-2 inline-flex min-h-11 items-center gap-1 rounded-xl border border-line px-3 py-1.5 font-bold text-red-600 dark:border-night-line"><Trash2 size={14}/>{en?'Delete the older copy':'امسح النسخة القديمة'}</button>
     </div>}
+    {cloudNotice&&<div role="status" className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-start text-xs leading-6 text-amber-900 dark:border-amber-700 dark:bg-night-2 dark:text-amber-200">{cloudNotice}</div>}
     {cloudConflicts>0&&<div role="status" className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-start text-xs leading-6 text-amber-900 dark:border-amber-700 dark:bg-night-2 dark:text-amber-200">{en?`${cloudConflicts} document(s) were changed on another device. This phone keeps its own copy; nothing was overwritten.`:`${cloudConflicts} مستند اتغيّروا على جهاز تاني. التليفون ده محتفظ بنسخته، ومفيش حاجة اتكتب عليها.`}</div>}
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div><h2 className="font-bold text-base">{en?'Local Vault':'الخزنة المحلية'}</h2><p className="text-xs text-slate-500 dark:text-slate-400">{en?'Stored privately on-device · Never uploaded':'محفوظة بخصوصية تامة · بدون رفع على السيرفر'}</p></div>
+        <div><h2 className="font-bold text-base">{en?'Local Vault':'الخزنة المحلية'}</h2><p className="text-xs text-slate-500 dark:text-slate-400">{en?'Encrypted on this phone · Cloud copy is opt-in and stays encrypted':'مشفّرة على التليفون · النسخة السحابية اختيارية وبتفضل مشفّرة'}</p></div>
         <button onClick={()=>{setEditDoc(null);setTitle('');setExpiry('');setImgs([]);setAdding(!adding);setErr('')}} className="inline-flex min-h-11 items-center gap-1 rounded-2xl bg-brand px-3.5 py-2 text-xs font-bold text-white"><Plus size={15}/>{en?'Add Document':'إضافة مستند'}</button>
       </div>
       {remBlocked&&<p role="status" className="text-xs font-semibold leading-5 text-amber-700 dark:text-amber-300">{en?'Notifications are refused, so document-expiry reminders will not arrive. Allow them from «App permissions».':'الإشعارات مرفوضة، فتذكيرات انتهاء المستندات مش هتوصلك. اسمح بيها من «أذونات التطبيق».'}</p>}
       <div className="flex flex-wrap items-center gap-2 text-xs">
+        {overwriteOpen&&!hasPin&&<button type="button" onClick={startOverAnyway} className="w-full rounded-xl border border-red-300 px-3 py-2 text-xs font-bold leading-5 text-red-600 dark:border-red-700">{en?'Start a new lock anyway — the documents already saved stay locked for good':'ابدأ قفل جديد رغم كده — والمستندات المحفوظة هتفضل مقفولة للأبد'}</button>}
         {!hasPin?<div className="flex w-full min-w-0 gap-2"><input type="password" inputMode="numeric" value={pinSet} onChange={e=>setPinSet(e.target.value)} placeholder="عيّن رقم سري للخزنة (6+ أرقام)" className="min-w-0 flex-1 rounded-xl border-2 border-navy bg-white px-3 py-2 font-bold dark:border-mint dark:bg-night"/><button onClick={saveNewPin} className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-xl border border-navy px-3 py-1.5 font-bold text-navy dark:border-mint dark:text-mint">حفظ القفل</button></div>
         :<><button onClick={lock} className="inline-flex min-h-11 items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Lock size={13}/>{en?'Lock':'قفل الآن'}</button>
         {!bioId&&<button onClick={registerBio} className="inline-flex min-h-11 items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Fingerprint size={13}/>{en?'Enable Biometrics':'تفعيل البصمة'}</button>}

@@ -16,13 +16,13 @@ test('backup and restore are inside the fold',()=>{
   assert.match(block,/cursor-pointer inline-flex min-h-11 items-center gap-1 rounded-xl bg-paper/,'the restore picker is inside, and 44px tall')
 })
 
-// The vault lives on this phone only, so a backup is not only a yearly chore: the owner asked for a
-// visible button next to a line that says the files are lost with the app. It sits above the card, and
-// it calls the same handler the fold does.
+// The vault lives on this phone, so a backup is not only a yearly chore: the owner asked for a visible
+// button next to a line that says what uninstalling the app costs. It sits above the card, and it calls
+// the same handler the fold does.
 test('a visible backup button sits outside the fold, under the warning',()=>{
   const before=src.slice(0,start)
-  assert.match(before,/الخزنة على التليفون ده بس/,'the warning names the device')
-  assert.match(before,/لو مسحت التطبيق أو غيّرت تليفونك/,'and says what loses the files')
+  assert.match(before,/الخزنة على التليفون ده/,'the warning names the device')
+  assert.match(before,/لو مسحت التطبيق/,'and says what loses the files')
   assert.match(before,/onClick=\{exportBackup\}/,'with the export button right there')
 })
 

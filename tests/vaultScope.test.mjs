@@ -186,14 +186,19 @@ test('deleting an account clears the device but keeps the other account vault ke
   assert.equal(storage.getItem(vaultKey(VAULT_KEY_NAMES.meta, B)), '{"v":2}', "the other account's lock survives")
 })
 
-test('the vault screen says it lives on this phone only, with a backup button next to it', () => {
+test('the vault screen says what actually happens to the files, with a backup button next to it', () => {
   const source = readFileSync(new URL('../src/components/Vault.jsx', import.meta.url), 'utf8')
-  assert.match(source, /الخزنة على التليفون ده بس/)
-  assert.match(source, /لو مسحت التطبيق أو غيّرت تليفونك/)
+  assert.match(source, /الخزنة على التليفون ده/)
+  assert.match(source, /لو مسحت التطبيق/)
   assert.match(source, /نزّل نسخة احتياطية الآن/)
+  // It used to say the files were unrecoverable, which stopped being true when the cloud copy and its
+  // restore button arrived on the same screen: the two lines contradicted each other.
+  assert.doesNotMatch(source, /ومحدش يقدر يسترجعها/)
+  assert.match(source, /لو فعّلت النسخة السحابية/)
   // The line appears on the locked screen too: a locked user is the one most likely to lose the files.
   const locked = source.slice(source.indexOf("if(!unlocked)return"), source.indexOf('const exportBackup'))
-  assert.match(locked, /الخزنة على التليفون ده بس/)
+  assert.match(locked, /الخزنة على التليفون ده/)
+  assert.match(locked, /النسخة السحابية/)
 })
 
 test('the older vault is kept as a per-account copy instead of being deleted', async () => {

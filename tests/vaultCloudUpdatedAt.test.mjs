@@ -105,7 +105,9 @@ test('without a time on both sides the copy in the hand still wins', async () =>
 test('the save writes the time on the sealed row, before it reaches the store', () => {
   const source = readFileSync('src/components/Vault.jsx', 'utf8')
   const save = source.slice(source.indexOf('const saveDocBody'), source.indexOf('const deleteDoc'))
-  assert.match(save, /const raw=\{\.\.\.await sealDoc\(key,item\),updatedAt:new Date\(\)\.toISOString\(\)\}/,
+  // The row that is sealed is the one that fits the cloud copy (the pages may have been re-encoded smaller
+  // first), and the time goes on that sealed row.
+  assert.match(save, /const raw=\{\.\.\.\(fit\.sealed\|\|await sealDoc\(key,saved\)\),updatedAt:new Date\(\)\.toISOString\(\)\}/,
     'the sealed row carries the moment it was saved')
   assert.ok(save.indexOf('updatedAt:new Date().toISOString()') < save.indexOf('await saveManagedDocument'),
     'and it is set before the local write')

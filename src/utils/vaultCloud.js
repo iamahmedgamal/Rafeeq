@@ -30,6 +30,17 @@ export const MAX_CLOUD_DOC_BYTES = 700 * 1024
 export const MAX_QUEUE = 60
 
 const loadFirestore = () => import('firebase/firestore')
+// The database the app writes to. A test injects it; the app does not, and before this every call from
+// the vault screen passed no database at all, so every upload, every pull and every lock write failed on
+// the very first argument: uploads were filed as "queued" and never sent, and the restore always answered
+// "unreachable". Imported lazily, so this module still needs no browser to be checked.
+const loadDb = () => import('../firebase').then(module => module.db)
+const connect = async (api, db) => {
+  const fs = api || (await loadFirestore())
+  // A test injects the API and may not care which database its fake is handed; the app injects neither,
+  // and that is the case this has to get right.
+  return { fs, db: db || (api ? undefined : await loadDb()) }
+}
 const store = () => (typeof localStorage === 'undefined' ? null : localStorage)
 const bytesOf = value => new TextEncoder().encode(JSON.stringify(value)).length
 
@@ -153,9 +164,9 @@ const timeOf = row => (typeof row?.updatedAt === 'string' && row.updatedAt.lengt
 // A cloud lock with no time at all was written by a build before this rule, so it is stale by definition
 // and must not block the write; the alternative is the same trap by a different route.
 async function writeDoc({ uid, collection, id, doc, api, db }) {
-  const fs = api || (await loadFirestore())
-  const reference = docRef(fs, db, uid, collection, id)
-  return await fs.runTransaction(db, async run => {
+  const { fs, db: database } = await connect(api, db)
+  const reference = docRef(fs, database, uid, collection, id)
+  return await fs.runTransaction(database, async run => {
     const snapshot = await run.get(reference)
     const cloud = snapshot && snapshot.exists?.() ? snapshot.data() : null
     const mine = timeOf(doc), theirs = timeOf(cloud)
@@ -171,8 +182,8 @@ async function writeDoc({ uid, collection, id, doc, api, db }) {
 }
 
 async function removeDoc({ uid, id, api, db }) {
-  const fs = api || (await loadFirestore())
-  await fs.deleteDoc(docRef(fs, db, uid, CLOUD_DOCS, id))
+  const { fs, db: database } = await connect(api, db)
+  await fs.deleteDoc(docRef(fs, database, uid, CLOUD_DOCS, id))
 }
 
 export async function pushVaultDoc({ uid, row, scope = getVaultScope(), api, db } = {}) {
@@ -285,8 +296,8 @@ export async function pullCloudDocs({ uid, scope = getVaultScope(), api, db } = 
   if (!account) return { ok: false, reason: 'not-signed-in', docs: [] }
   if (!cloudEnabled(scope)) return { ok: false, reason: 'off', docs: [] }
   try {
-    const fs = api || (await loadFirestore())
-    const snapshot = await fs.getDocs(fs.collection(db, CLOUD_ROOT, account, CLOUD_DOCS))
+    const { fs, db: database } = await connect(api, db)
+    const snapshot = await fs.getDocs(fs.collection(database, CLOUD_ROOT, account, CLOUD_DOCS))
     const docs = snapshot.docs.map(item => ({ id: item.id, ...item.data() })).filter(isCloudRow)
     return { ok: true, docs }
   } catch (error) {
@@ -299,13 +310,34 @@ export async function pullCloudLock({ uid, scope = getVaultScope(), api, db } = 
   if (!account) return { ok: false, reason: 'not-signed-in', meta: null }
   if (!cloudEnabled(scope)) return { ok: false, reason: 'off', meta: null }
   try {
-    const fs = api || (await loadFirestore())
-    const snapshot = await fs.getDoc(fs.doc(db, CLOUD_ROOT, account, CLOUD_LOCK, CLOUD_LOCK_ID))
+    const { fs, db: database } = await connect(api, db)
+    const snapshot = await fs.getDoc(fs.doc(database, CLOUD_ROOT, account, CLOUD_LOCK, CLOUD_LOCK_ID))
     if (!snapshot || snapshot.exists?.() === false) return { ok: true, meta: null }
     const plan = planCloudLock(snapshot.data())
     return plan.ok ? { ok: true, meta: plan.doc } : { ok: false, reason: 'bad-lock', meta: null }
   } catch (error) {
     return { ok: false, reason: isDenied(error) ? 'denied' : 'unreachable', meta: null, error: error?.message || 'pull failed' }
+  }
+}
+
+// Whether the account already holds a vault lock, asked without this phone's own cloud flag: that flag
+// lives in this phone's storage and a reinstall clears it, so "off on this phone" says nothing about the
+// account. The setup screen must not guess at this one — a new lock written over an account that already
+// has one leaves every document already there unopenable by any PIN, because the salt that derived their
+// key is gone. ok:false means the answer could not be had, which is not the same as "there is none".
+export async function cloudLockState({ uid, api, db } = {}) {
+  const account = uid ?? cloudUidFor(getVaultScope())
+  if (!account) return { ok: false, reason: 'not-signed-in', exists: false, meta: null }
+  try {
+    const { fs, db: database } = await connect(api, db)
+    const snapshot = await fs.getDoc(fs.doc(database, CLOUD_ROOT, account, CLOUD_LOCK, CLOUD_LOCK_ID))
+    if (!snapshot || snapshot.exists?.() === false) return { ok: true, exists: false, meta: null }
+    const plan = planCloudLock(snapshot.data())
+    return plan.ok
+      ? { ok: true, exists: true, meta: plan.doc }
+      : { ok: false, reason: 'bad-lock', exists: true, meta: null }
+  } catch (error) {
+    return { ok: false, reason: 'unreachable', exists: false, meta: null, error: error?.message || 'read failed' }
   }
 }
 

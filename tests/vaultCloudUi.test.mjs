@@ -14,7 +14,11 @@ const source = readFileSync('src/components/Vault.jsx', 'utf8')
 const handler = name => {
   const start = source.indexOf(`const ${name}=`)
   assert.ok(start > -1, `${name} exists`)
-  return source.slice(start, start + 1400)
+  // To the next handler, not a fixed window: a handler that grows past an arbitrary length would
+  // otherwise stop being checked without anyone noticing.
+  const rest = source.slice(start + 1)
+  const end = rest.indexOf('\n  const ')
+  return end > -1 ? rest.slice(0, end) : rest
 }
 
 test('the cloud copy is off until it is turned on, and the screen starts from that answer', () => {
