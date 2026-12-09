@@ -29,6 +29,14 @@ const urlTail = url => {
   } catch { return '' }
 }
 
+// «5 و6 ديسمبر 2026»: days in one month share the month and year once; days across months keep their own.
+const joinDays = days => {
+  const parts = days.map(d => arDate(d))
+  const tail = p => p.replace(/^\d+\s*/, '')
+  const last = parts[parts.length - 1]
+  return parts.map((p, i) => (i < parts.length - 1 && tail(p) === tail(last) ? p.match(/^\d+/)[0] : p)).join(' و')
+}
+
 function feeSources(service) {
   const out = []
   const take = list => {
@@ -199,7 +207,8 @@ export default function SourcesPage({ lang = 'ar' }) {
             <span className="block font-bold text-nile dark:text-white">{r.covers}</span>
             <span className="block text-xs text-slate-500 dark:text-slate-400">
               {r.url ? <a href={r.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(r.url)}</bdi></a> : r.text}
-              {' · '}{r.read ? (en ? 'read ' : 'اتقرأت ') + arDate(r.read) + (r.readTo ? ' – ' + arDate(r.readTo) : '') : (en ? 'no read date' : 'مفيش تاريخ قراءة')}
+              {' · '}{r.read ? (r.earlier ? (en ? 'last read ' : 'آخر قراءة: ') : (en ? 'read ' : 'اتقرأت ')) + arDate(r.read) : (en ? 'no read date' : 'مفيش تاريخ قراءة')}
+              {r.earlier && r.earlier.length > 0 ? ' · ' + (en ? 'earlier: ' : 'قراءات سابقة: ') + joinDays(r.earlier) : ''}
               {r.stamp ? ' · ' + (en ? 'dated: ' : 'مكتوب: ') + r.stamp : ''}
             </span>
           </li>)}

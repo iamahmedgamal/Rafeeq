@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { transitSourceRows, TRANSIT_TAB_LINES } from '../src/utils/transitSourceList.js'
+import { transitSourceRows, TRANSIT_TAB_LINES, TRANSIT_DATA_TO_FIX } from '../src/utils/transitSourceList.js'
 import { METRO_FARE_SOURCE, TRANSIT_SOURCES } from '../src/data/transit.js'
 
 // Ahmed, 9 Dec: every source on the one page. Transport is the third group. A day written in words stays in words, a
@@ -12,9 +12,9 @@ const transit = readFileSync(new URL('../src/components/Transit.jsx', import.met
 const rows = transitSourceRows(prices)
 const row = id => rows.find(r => r.id === id)
 
-test('the transport rows are pinned: 12 sources, 5 with a reading day, the rest say they have none', () => {
-  assert.equal(rows.length, 12)
-  assert.equal(rows.filter(r => r.read).length, 5, 'the metro fares and the four bus price sets')
+test('the transport rows are pinned: 9 sources, 2 with a reading day, the rest say they have none', () => {
+  assert.equal(rows.length, 9)
+  assert.equal(rows.filter(r => r.read).length, 2, 'the metro fares and the bus prices')
   assert.equal(rows.filter(r => !r.read).length, 7)
 })
 
@@ -31,13 +31,22 @@ test('stamps written in words are not turned into days', () => {
   assert.equal(row('rail').read, '')
 })
 
-test('each bus price set carries the read range its own set holds', () => {
+test('the bus prices are one row: the latest reading day, then the earlier ones, never a travel day', () => {
   const sets = prices.buses.sets
-  for (const k of Object.keys(sets)) {
-    const r = row('bus-prices-' + k)
-    assert.ok(r, k)
-    assert.equal(r.read, sets[k].fetchedFrom || sets[k].fetchedAt)
-  }
+  const reads = new Set()
+  for (const k of Object.keys(sets)) for (const d of [sets[k].fetchedFrom, sets[k].fetchedTo, sets[k].fetchedAt]) if (/^\d{4}-\d\d-\d\d$/.test(String(d || ''))) reads.add(d)
+  const sorted = [...reads].sort()
+  const r = row('bus-prices')
+  assert.equal(r.read, sorted[sorted.length - 1])
+  assert.deepEqual(r.earlier, sorted.slice(0, -1))
+  assert.deepEqual(sorted, ['2026-12-05', '2026-12-06', '2026-12-08'], 'the days the data holds')
+  for (const t of prices.buses.dates) assert.ok(t === r.read || !r.earlier.includes(t) || reads.has(t), 'a travel day is not a reading day unless the data says it was read')
+  assert.ok(!rows.some(x => x.id.startsWith('bus-prices-')), 'no per-travel-day rows')
+})
+
+test('the train date conflict is recorded as data to fix and the row prints no reading day', () => {
+  assert.ok(TRANSIT_DATA_TO_FIX.some(x => x.id === 'rail'))
+  assert.equal(row('rail').read, '')
 })
 
 test('the tab lines equal what the transit screen prints, and a line with no page or day claims neither', () => {

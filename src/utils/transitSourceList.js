@@ -26,14 +26,22 @@ export function transitSourceRows(prices) {
   const metro = (TRANSIT_SOURCES || {}).metro
   if (metro && metro.source) rows.push({ id: 'metro-stations', covers: 'المترو: عدد المحطات', text: String(metro.source), url: '', read: '', stamp: String(metro.verifiedAt || '') })
   const rail = (TRANSIT_SOURCES || {}).rail
-  if (rail && rail.source) rows.push({ id: 'rail', covers: 'قطارات السكة الحديد', text: String(rail.source), url: '', read: '', stamp: String(rail.verifiedAt || '') })
+  if (rail && rail.source) rows.push({ id: 'rail', covers: 'القطارات: المواعيد والأسعار', text: String(rail.source), url: '', read: '', stamp: String(rail.verifiedAt || '') })
   for (const t of TRANSIT_TAB_LINES) rows.push({ id: t.id, covers: t.covers, text: t.text, url: '', read: '', stamp: '' })
+  // The bus price sets are one source read on several days. One row, the latest reading first and the earlier ones
+  // after it. These are READING days (fetchedFrom, fetchedTo, fetchedAt), never the travel days the prices are for.
   const sets = (prices && prices.buses && prices.buses.sets) || {}
-  for (const key of Object.keys(sets).sort()) {
+  const days = new Set()
+  for (const key of Object.keys(sets)) {
     const set = sets[key] || {}
-    const from = iso(set.fetchedFrom) ? set.fetchedFrom : (iso(set.fetchedAt) ? set.fetchedAt : '')
-    const to = iso(set.fetchedTo) ? set.fetchedTo : from
-    rows.push({ id: 'bus-prices-' + key, covers: 'أسعار أتوبيسات ليوم ' + (iso(set.travelDate) ? set.travelDate : key), text: 'مواقع شركات الأتوبيس نفسها', url: '', read: from, readTo: to && to !== from ? to : '', stamp: '' })
+    for (const d of [set.fetchedFrom, set.fetchedTo, set.fetchedAt]) if (iso(d)) days.add(String(d))
   }
+  const sorted = [...days].sort()
+  if (sorted.length) rows.push({ id: 'bus-prices', covers: 'أسعار الأتوبيسات', text: 'مواقع شركات الأتوبيس نفسها', url: '', read: sorted[sorted.length - 1], earlier: sorted.slice(0, -1), stamp: '' })
   return rows
 }
+
+// Known data conflicts. A row with a conflict prints no reading day until the data is fixed: no day beats a wrong day.
+export const TRANSIT_DATA_TO_FIX = [
+  { id: 'rail', what: 'تاريخ مجموعة أسعار القطارات: ملاحظة الداتا بتقول 2 ديسمبر واتقرأت 30 نوفمبر، وفهرس الأسعار فيه كلام عن 8 ديسمبر. لما يتصلح يتكتب التاريخ.' }
+]
