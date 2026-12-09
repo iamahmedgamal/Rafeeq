@@ -2604,12 +2604,12 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'BX161-016',
     brand: 'Amoun',
-    company: 'Amoun Pharmaceutical (Egypt)',
-    tier: 'egypt-local-verified',
+    company: 'ADQ / Arcera Life Sciences (Abu Dhabi, UAE) - bought from Bausch Health in 2021',
+    tier: 'not-boycotted-verified',
     source: 'https://www.amoun.com/about/',
     checkedAt: '2026-12-09',
-    note: 'Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
-    tierSource: 'transcript'
+    note: 'Ownership corrected 9 December 2026: the row said Egyptian-owned (tier egypt-local-verified, taken from the Dec 4 retroactive table). The seller own release (Bausch Health, 2 Aug 2021) records the sale of all its equity interests in Amoun Pharmaceutical Company S.A.E. to Abu Dhabi based ADQ, and Arcera own release (1 Apr 2024) records ADQ shareholdings in Acino International, Birgi Mefar Group and Amoun being consolidated under Arcera. Tier moved to not-boycotted-verified: foreign owner, not American, no link to the occupation, not in the references we rely on. Verdict unchanged (NO). The cited source page had died and was replaced the same day with the owner own about page.',
+    tierSource: 'ownership re-check 9 Dec'
   },
   {
     id: 'BX161-017',

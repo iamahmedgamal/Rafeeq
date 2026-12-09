@@ -8144,20 +8144,22 @@
     "أمون"
    ],
    "bo": "no",
-   "owner": "Amoun Pharmaceutical (Egypt)",
+   "owner": "ADQ / Arcera Life Sciences (Abu Dhabi, UAE) - bought from Bausch Health in 2021",
    "action": "refresh",
    "sources": [
-    "https://www.amoun.com/about/"
+    "https://www.amoun.com/about/",
+    "https://ir.bauschhealth.com/news-releases/2021/08-02-2021-120133060",
+    "https://www.arceralifesciences.com/news/article/adq-launches-holding-company-arcera-to-build-a-global-life-sciences-powerhouse-anchored-in-abu-dhabi/"
    ],
    "price_source": null,
-   "tier": "egypt-local-verified",
-   "tier_basis": "NO. Amoun is an Egyptian pharmaceutical company (amoun.com). Egyptian-owned = NO.",
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. Amoun is not Egyptian-owned: Bausch Health own release (2 Aug 2021) says it completed the sale of all its equity interests in Amoun Pharmaceutical Company S.A.E. to Abu Dhabi based ADQ, and Arcera own release (1 Apr 2024) says ADQ shareholdings in Acino International, Birgi Mefar Group and Amoun were consolidated under Arcera. Non-American ownership, no link to the occupation, not in the references we rely on.",
    "checkedAt": "2026-12-09",
-   "note": "Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
-   "tierSource": "transcript",
+   "note": "Ownership corrected 9 December 2026: the row said Egyptian-owned (tier egypt-local-verified, taken from the Dec 4 retroactive table). The seller own release (Bausch Health, 2 Aug 2021) records the sale of all its equity interests in Amoun Pharmaceutical Company S.A.E. to Abu Dhabi based ADQ, and Arcera own release (1 Apr 2024) records ADQ shareholdings in Acino International, Birgi Mefar Group and Amoun being consolidated under Arcera. Tier moved to not-boycotted-verified: foreign owner, not American, no link to the occupation, not in the references we rely on. Verdict unchanged (NO). The cited source page had died and was replaced the same day with the owner own about page.",
+   "tierSource": "ownership re-check 9 Dec",
    "display": "Amoun",
-   "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is amoun.com. Grade: company own page."
+   "sourceGrade": "issuer release + owner own page",
+   "sourceGradeBasis": "Bausch Health investor release (seller) and Arcera release (owner) both read 9 Dec 2026, plus amoun.com own about page."
   },
   {
    "id": "BX161-017",
