@@ -104,11 +104,20 @@ const DAY_ISO = /(?<![\w/.-])((?:19|20)\d{2})-(\d{2})-(\d{2})(?![\w/.-])/g
 // coordinate pair gets. Narrow on purpose, the same rule the generated-pages test uses to mask URLs: a token with a
 // scheme and a host, or a path ending in a real file extension. A bare word is not touched. Script blocks and URLs
 // already inside a bdi are masked first, so nothing is wrapped twice and no JSON-LD is broken.
+// A bare host printed in running Arabic text breaks the line the same way a full URL does, so it is wrapped too. It is
+// matched on its own rather than by widening URL_TEXT, and a token whose last label is a file extension is skipped, so
+// an asset path like alexandria-arabic-400-normal-*.woff2 in the licences page is not treated as a host. A version
+// string (0.383.0) cannot match because its last label is not letters.
+const HOST_TEXT = /(?<![\w@/.-])(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+([a-z]{2,6})(?![\w-])/gi
+const FILE_EXT = new Set(['js','css','png','jpg','jpeg','svg','webp','gif','ico','woff','woff2','ttf','otf','pdf','html','htm','json','xml','txt','map','mp4','mp3','webmanifest','avif','heic'])
+const hostInBdi = text => text.replace(HOST_TEXT, (token, tld) => FILE_EXT.has(tld.toLowerCase()) ? token : '<bdi dir="ltr">' + token + '</bdi>')
 const URL_TEXT = /(?<![\w/.-])(?:[a-z][a-z0-9+.-]*:\/\/[^\s<>"'،؛]+|[^\s<>"'،؛]*\/[^\s<>"'،؛]*\.(?:html?|aspx?|php\d?|jsp|pdf|json|xml|txt|shtml))(?![\w/-])/gi
 function urlsInBdi(html) {
   const held = []
-  const masked = html.replace(/<script[\s\S]*?<\/script>|<bdi dir="ltr">[\s\S]*?<\/bdi>/g, m => { held.push(m); return '\u0000' + (held.length - 1) + '\u0000' })
-  const wrapped = masked.replace(/>([^<]+)</g, (m, text) => '>' + text.replace(URL_TEXT, u => '<bdi dir="ltr">' + u + '</bdi>') + '<')
+  // style and title are raw-text elements: a <bdi> written inside either is literal text, not markup (2026-12-09:
+  // the bare-host pass wrapped the CSS selector h2.sec inside <style> on official-sources-play.html).
+  const masked = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<title[\s\S]*?<\/title>|<bdi dir="ltr">[\s\S]*?<\/bdi>/g, m => { held.push(m); return '\u0000' + (held.length - 1) + '\u0000' })
+  const wrapped = masked.replace(/>([^<]+)</g, (m, text) => '>' + hostInBdi(text.replace(URL_TEXT, u => '<bdi dir="ltr">' + u + '</bdi>')) + '<')
   return wrapped.replace(/\u0000(\d+)\u0000/g, (m, i) => held[+i])
 }
 

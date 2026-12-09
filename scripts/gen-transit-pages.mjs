@@ -39,13 +39,20 @@ const STYLE = 'article{border-top:1px solid #dce6e3;padding:1rem 0;overflow-wrap
 const COORD_PAIR = /(?<![\d.])\d{1,2}\.\d{4,}\s*[,،]\s*\d{1,3}\.\d{4,}(?![\d])/g
 const DAY_DMY = /(?<![\d/])(\d{1,2})\/(\d{1,2})\/((?:19|20)\d{2})(?![\d/])/g
 const DAY_ISO = /(?<![\w/.-])((?:19|20)\d{2})-(\d{2})-(\d{2})(?![\w/-]|\.[\w])/g
+// A bare host printed in running Arabic text breaks the line the same way a full URL does, so it is wrapped too. A
+// token whose last label is a file extension is skipped, so an asset path is not treated as a host, and a version
+// string cannot match because its last label is not letters.
+const HOST_TEXT = /(?<![\w@/.-])(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+([a-z]{2,6})(?![\w-])/gi
+const FILE_EXT = new Set(['js','css','png','jpg','jpeg','svg','webp','gif','ico','woff','woff2','ttf','otf','pdf','html','htm','json','xml','txt','map','mp4','mp3','webmanifest','avif','heic'])
+const hostInBdi = text => text.replace(HOST_TEXT, (token, tld) => FILE_EXT.has(tld.toLowerCase()) ? token : '<bdi dir="ltr">' + token + '</bdi>')
 function datesInWords(html) {
   const scripts = []
-  const held = html.replace(/<script[\s\S]*?<\/script>/gi, m => { scripts.push(m); return '\u0000' + (scripts.length - 1) + '\u0000' })
-  const words = held.replace(/>([^<]+)</g, (m, text) => '>' + text
+  // <style> is raw text: a <bdi> written inside it is not markup (2026-12-09, same reason as urlsInBdi).
+  const held = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, m => { scripts.push(m); return '\u0000' + (scripts.length - 1) + '\u0000' })
+  const words = held.replace(/>([^<]+)</g, (m, text) => '>' + hostInBdi(text
     .replace(DAY_DMY, (d, a, b, y) => arDate(y + '-' + b.padStart(2, '0') + '-' + a.padStart(2, '0')))
     .replace(DAY_ISO, d => arDate(d))
-    .replace(COORD_PAIR, pair => '<bdi dir="ltr">' + pair + '</bdi>') + '<')
+    .replace(COORD_PAIR, pair => '<bdi dir="ltr">' + pair + '</bdi>')) + '<')
   return words.replace(/\u0000(\d+)\u0000/g, (m, i) => scripts[+i])
 }
 
