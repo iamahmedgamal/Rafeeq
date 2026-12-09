@@ -266,6 +266,34 @@ export async function pullCloudDeletes({ uid, scope = getVaultScope(), api, db }
   }
 }
 
+// A tombstone exists so a phone that still holds a deleted document removes it, and it is worth nothing once
+// every phone has had that chance. They are pruned from the flush, oldest first, after this many days: the
+// merge reads the whole collection on every run, so a collection that grows for the life of the account is
+// a read cost that grows with it. The trade is deliberate and accepted: a phone that stays offline longer
+// than this window can put a deleted document back, because the delete it would have seen is gone.
+export const TOMBSTONE_KEEP_DAYS = 180
+export const TOMBSTONE_PRUNE_LIMIT = 50
+
+export async function pruneOldDeletes({ uid, scope = getVaultScope(), api, db, now = Date.now(), keepDays = TOMBSTONE_KEEP_DAYS, limit = TOMBSTONE_PRUNE_LIMIT } = {}) {
+  const account = uid ?? cloudUidFor(scope)
+  if (!account) return { ok: false, reason: 'not-signed-in', removed: 0 }
+  if (!cloudEnabled(scope)) return { ok: false, reason: 'off', removed: 0 }
+  const cutoff = new Date(now - keepDays * 86400000).toISOString()
+  try {
+    const { fs, db: database } = await connect(api, db)
+    const old = fs.query(fs.collection(database, CLOUD_ROOT, account, CLOUD_DELETES), fs.where('deletedAt', '<', cutoff), fs.limit(limit))
+    const snapshot = await fs.getDocs(old)
+    let removed = 0
+    for (const item of snapshot.docs) {
+      await fs.deleteDoc(fs.doc(database, CLOUD_ROOT, account, CLOUD_DELETES, item.id))
+      removed += 1
+    }
+    return { ok: true, removed, cutoff }
+  } catch (error) {
+    return { ok: false, reason: isDenied(error) ? 'denied' : 'unreachable', removed: 0, cutoff, error: error?.message || 'prune failed' }
+  }
+}
+
 export async function deleteVaultDoc({ uid, id, deletedAt, scope = getVaultScope(), api, db } = {}) {
   const account = uid ?? cloudUidFor(scope)
   if (!account) return { ok: false, reason: 'not-signed-in' }
@@ -309,10 +337,18 @@ export async function pushVaultLock({ uid, meta, scope = getVaultScope(), api, d
 // a successful upload, never in the middle of a save.
 export async function flushCloudQueue({ uid, scope = getVaultScope(), api, db } = {}) {
   const account = uid ?? cloudUidFor(scope)
+  if (!account) return { ok: false, reason: 'not-signed-in', sent: 0, left: 0, pruned: 0 }
+  if (!cloudEnabled(scope)) return { ok: false, reason: 'off', sent: 0, left: 0, pruned: 0 }
+  // The oldest tombstones go first, and this runs even when the queue is empty: the queue is usually empty,
+  // and a sweep that only ran on a failed upload would never run at all. A prune that cannot run never
+  // fails the flush; the tombstones simply stay, which is the safe direction.
+  let pruned = 0
+  try {
+    const sweep = await pruneOldDeletes({ uid: account, scope, api, db })
+    pruned = sweep.removed || 0
+  } catch { pruned = 0 }
   const list = readQueue(scope)
-  if (!account) return { ok: false, reason: 'not-signed-in', sent: 0, left: list.length }
-  if (!cloudEnabled(scope)) return { ok: false, reason: 'off', sent: 0, left: list.length }
-  if (!list.length) return { ok: true, reason: 'empty', sent: 0, left: 0 }
+  if (!list.length) return { ok: true, reason: 'empty', sent: 0, left: 0, pruned }
   let sent = 0, conflicts = 0, denied = 0
   const left = []
   for (const entry of list) {
@@ -320,8 +356,7 @@ export async function flushCloudQueue({ uid, scope = getVaultScope(), api, db } 
       if (entry.kind === 'del') {
         if (typeof entry.deletedAt === 'string' && entry.deletedAt) await writeTombstone({ uid: account, id: entry.id, deletedAt: entry.deletedAt, api, db })
         await removeDoc({ uid: account, id: entry.id, api, db })
-      }
-      else {
+      } else {
         const written = await writeDoc({ uid: account, collection: entry.kind === 'lock' ? CLOUD_LOCK : CLOUD_DOCS, id: entry.id, doc: entry.doc, api, db })
         // Refused because the cloud copy moved on: it is not kept for another try, and the person hears
         // about it once, the same way a pull reports what it would not overwrite.
@@ -334,7 +369,7 @@ export async function flushCloudQueue({ uid, scope = getVaultScope(), api, db } 
     }
   }
   writeQueue(scope, left)
-  const result = { ok: left.length === 0, sent, left: left.length, conflicts }
+  const result = { ok: left.length === 0, sent, left: left.length, conflicts, pruned }
   // Only present when the server actually refused, so an ordinary network failure reads exactly as it
   // did before and no caller has to learn a new field it never sees.
   if (denied) { result.denied = denied; result.reason = 'denied' }

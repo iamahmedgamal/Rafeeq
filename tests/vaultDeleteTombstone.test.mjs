@@ -12,7 +12,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { vaultTransaction, VAULT_DOCUMENTS as DOCS } from '../src/utils/vaultStorage.js'
-import { deleteVaultDoc, mergeCloudIntoVault, planTombstone, pullCloudDeletes, pushVaultDelete, queuedCount, setCloudEnabled } from '../src/utils/vaultCloud.js'
+import { TOMBSTONE_KEEP_DAYS, clearQueue, deleteVaultDoc, flushCloudQueue, mergeCloudIntoVault, planTombstone, pruneOldDeletes, pullCloudDeletes, pushVaultDelete, queuedCount, setCloudEnabled } from '../src/utils/vaultCloud.js'
 
 const A = 'uid-a'
 const EARLIER = '2026-12-04T09:00:00.000Z'
@@ -139,4 +139,59 @@ test('the screen and the rules carry the same rule', () => {
   assert.match(rules, /request\.resource\.data\.deletedAt > resource\.data\.deletedAt/,
     'a tombstone could be moved back in time')
   assert.match(rules, /keys\(\)\.hasOnly\(\['id','deletedAt'\]\)/, 'a tombstone could carry something else')
+})
+
+// A tombstone is worth nothing once every phone has seen it, and the merge reads the whole collection every
+// time it runs: a collection that grows for the life of the account is a read cost that grows with it. The
+// sweep runs from the flush, oldest first, and a phone that stays offline longer than the window can put a
+// deleted document back. That trade is deliberate.
+const NOW = Date.parse('2026-12-09T12:00:00.000Z')
+function pruningCloud(rows) {
+  const removed = []
+  let asked = null
+  return {
+    removed,
+    get asked() { return asked },
+    doc: (db, ...parts) => ({ path: parts.join('/') }),
+    collection: (db, ...parts) => ({ path: parts.join('/') }),
+    where: (field, op, value) => ({ where: { field, op, value } }),
+    limit: count => ({ limit: count }),
+    query: (ref, ...clauses) => ({ ref, clauses }),
+    getDocs: async ref => {
+      if (!ref.clauses) return { docs: [] }
+      const where = ref.clauses.find(clause => clause.where)
+      asked = where.where.value
+      return { docs: rows.filter(row => row.deletedAt < asked).map(row => ({ id: row.id, data: () => row })) }
+    },
+    deleteDoc: async ref => { removed.push(ref.path.split('/').pop()) },
+    runTransaction: async () => ({ ok: true }),
+  }
+}
+
+test('only tombstones older than the window are pruned, and the window is 180 days', async () => {
+  await fresh()
+  assert.equal(TOMBSTONE_KEEP_DAYS, 180)
+  const api = pruningCloud([
+    { id: 'old', deletedAt: '2026-01-01T00:00:00.000Z' },
+    { id: 'older', deletedAt: '2025-06-01T00:00:00.000Z' },
+    { id: 'recent', deletedAt: '2026-12-09T00:00:00.000Z' },
+  ])
+  const sweep = await pruneOldDeletes({ uid: A, scope: A, api, db: {}, now: NOW })
+  assert.equal(sweep.ok, true)
+  assert.equal(api.asked, '2026-06-12T12:00:00.000Z', 'the cutoff is not 180 days before now')
+  assert.deepEqual(api.removed.sort(), ['old', 'older'], 'the sweep did not take exactly the old ones')
+  assert.equal(api.removed.includes('recent'), false, 'a recent tombstone was deleted')
+})
+
+test('the flush sweeps even when the queue is empty, and never fails because of it', async () => {
+  await fresh()
+  clearQueue(A)
+  const api = pruningCloud([{ id: 'old', deletedAt: '2026-01-01T00:00:00.000Z' }])
+  const flushed = await flushCloudQueue({ uid: A, scope: A, api, db: {} })
+  assert.equal(flushed.reason, 'empty')
+  assert.equal(flushed.pruned, 1, 'the flush did not sweep the old tombstone')
+  const broken = { ...pruningCloud([]), getDocs: async () => { throw new Error('network down') } }
+  const stillFlushed = await flushCloudQueue({ uid: A, scope: A, api: broken, db: {} })
+  assert.equal(stillFlushed.ok, true, 'a failed sweep broke the flush')
+  assert.equal(stillFlushed.pruned, 0)
 })
