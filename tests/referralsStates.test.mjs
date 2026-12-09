@@ -34,8 +34,9 @@ test('the loaded count waits for the read instead of claiming zero', () => {
   // The unread state is still named, but once: the read-state line under the scope picker, not a second paragraph
   // explaining paging. The count appears only after the read has landed.
   assert.match(referrals, /ledger === null && <p role=\{ledgerState==='loading'\?'status':'alert'\}/, 'an unread ledger still names its state')
-  assert.match(referrals, /\{ledger!==null&&<p className="mb-2 text-xs" title=\{/, 'the count renders only after the read has landed')
-  assert.match(referrals, /محمّل \{fmtNum\(ledger\.length\)\} سجل دعوة/, 'and a read one counts what it holds')
+  assert.match(referrals, /\(ledger!==null\|\|ledgerMore\)&&<div/, 'the log line renders only when there is a log to speak about')
+  assert.match(referrals, /سجل الدعوات المحمّل: \{ledger===null\?'—':`\$\{fmtNum\(ledger\.length\)\} سجل`\}/, 'a read ledger counts what it holds, and an unread one shows a dash')
+  assert.ok(!/محمّل \{fmtNum\(ledger\.length\)\} سجل دعوة/.test(referrals), 'the unlabelled page-level count is gone')
   assert.ok(!/في الدفعة\. `\}>محمّل/.test(referrals), 'the paging sentence moved out of the visible line')
 })
 

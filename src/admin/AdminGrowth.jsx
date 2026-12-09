@@ -89,8 +89,6 @@ export function AdminReferrals({ d, openUser360, pageInfo, onLoadMore, paging })
       <ConfirmModal open={!!awardReview} title="مراجعة نقاط الدعوة الجديدة" confirmText="تأكيد حفظ نقاط الدعوة" confirmDisabled={awardSaving||!!awardError} cancelDisabled={awardSaving} error={awardError} onCancel={()=>{if(!awardSaving){setAwardReview(null);setAwardError('')}}} onConfirm={saveRefSettings} message={<span className="block space-y-2"><span className="block">الداعي الحالي: {awardReview?.baseline.referralInviter||'غير مسجل'}، المقترح: {awardReview?.form.referralInviter}</span><span className="block">المدعو الحالي: {awardReview?.baseline.referralInvitee||'غير مسجل'}، المقترح: {awardReview?.form.referralInvitee}</span><span className="block">القيم للتسجيلات الجديدة فقط. مفيش إعادة حساب أو سحب لمكافآت قديمة. الإعدادات وسجل المراجعة يتحفظوا مع بعض أو مفيش تغيير. الإلغاء يحتفظ بالمسودة.</span></span>}/>
       <PageHeader title="الدعوات" subtitle="الدعوات المحمّلة وملفات المجتمع المحمّلة. الأرقام تخص المحمّل فقط." actions={<Button disabled={ledgerState==='loading'} onClick={()=>loadLedger(false)}>تحديث سجل الدعوات</Button>} />
       <label className="mb-3 block text-xs">نطاق سجل الدعوات<select aria-label="نطاق سجل الدعوات" className={inputCls} value={ledgerScope} disabled={ledgerState==='loading'} onChange={e=>{if(ledgerLock.current)return;const scope=e.target.value;setLedgerScope(scope);loadLedger(false,scope)}}><option value="dated">سجلات مؤرخة، الأحدث أولاً</option><option value="all">كل السجلات، بترتيب الهوية</option></select></label>
-      {ledger!==null&&<p className="mb-2 text-xs" title={`${fmtNum(REFERRAL_PAGE)} في الدفعة. ${ledgerScope==='dated'?'ترتيب بتاريخ التسجيل والهوية، والسجلات بدون تاريخ مش ضمن القراءة.':'ترتيب الهوية مش زمني، ويشمل السجلات بدون تاريخ.'} الدفعات مش لقطة ثابتة.`}>محمّل {fmtNum(ledger.length)} سجل دعوة</p>}
-      {ledgerMore&&<Button disabled={ledgerState==='loading'} onClick={()=>loadLedger(true)}>{ledgerScope==='dated'?'تحميل 100 دعوة أقدم':'تحميل 100 دعوة تالية'}</Button>}
       {ledger!==null&&ledgerState==='loading'&&<p role="status">جاري قراءة دفعة الدعوات…</p>}
       {ledger!==null&&!['ready','empty','loading'].includes(ledgerState)&&<p role="alert">{sourceMessage(ledgerState)}. النتائج السابقة والمؤشر محفوظين. جرّب تاني أو حدّث السجل من البداية.</p>}
 
@@ -143,6 +141,10 @@ export function AdminReferrals({ d, openUser360, pageInfo, onLoadMore, paging })
         {!profilesPage.done && <Button onClick={() => onLoadMore && onLoadMore('profiles')} disabled={!onLoadMore || !!paging || !profilesPage.cursor}>{paging === 'profiles' ? 'بيتحمّل…' : 'حمّل 50 كمان'}</Button>}
       </div>
       <Card className="mt-4" title="سجل الدعوات التفصيلي" subtitle="السجل المحمّل. كل حالة معروضة زي ما اتسجلت، ومش كل الحالات دعوات ناجحة" pad={false}>
+        {(ledger!==null||ledgerMore)&&<div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-2 text-xs dark:border-night-line">
+          <p title={`${fmtNum(REFERRAL_PAGE)} في الدفعة. ${ledgerScope==='dated'?'ترتيب بتاريخ التسجيل والهوية، والسجلات بدون تاريخ مش ضمن القراءة.':'ترتيب الهوية مش زمني، ويشمل السجلات بدون تاريخ.'} الدفعات مش لقطة ثابتة.`}>سجل الدعوات المحمّل: {ledger===null?'—':`${fmtNum(ledger.length)} سجل`}{ledger===null&&ledgerState==='loading'&&<span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">بيتحمّل</span>}</p>
+          {ledgerMore&&<Button disabled={ledgerState==='loading'} onClick={()=>loadLedger(true)}>{ledgerScope==='dated'?'تحميل 100 دعوة أقدم':'تحميل 100 دعوة تالية'}</Button>}
+        </div>}
         {ledger === null ? <div className="p-5 text-sm text-slate-500">{sourceMessage(ledgerState)}</div> :
           <DataTable rows={ledger} empty={<Empty title="مفيش دعوات مسجلة لسه" body="كل كود دعوة يتستخدم من دلوقتي هيظهر هنا." />} initialSort={{ key: 'ts', dir: 'desc' }}
             columns={[
