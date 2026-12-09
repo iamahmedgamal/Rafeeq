@@ -114,7 +114,7 @@ export function AdminReferrals({ d, openUser360, pageInfo, onLoadMore, paging })
   const openBonusFix=async uid=>{
     if(fixBusy)return
     setFixBusy(true);setFixError('');setFixMsg('')
-    const res=await adminApi('/api/referral-backfill',{mode:'preview',uid})
+    const res=await adminApi('/api/community',{action:'admin_referral_backfill',mode:'preview',uid})
     setFixBusy(false)
     if(!res.ok){setFixError(res.error||'تعذر قراءة المكافأة');return}
     setFixPreview(res)
@@ -122,26 +122,37 @@ export function AdminReferrals({ d, openUser360, pageInfo, onLoadMore, paging })
   const commitBonusFix=async()=>{
     if(fixBusy||!fixPreview||fixError)return
     setFixBusy(true)
-    const res=await adminApi('/api/referral-backfill',{mode:'commit',uid:fixPreview.uid,expectedPoints:fixPreview.balanceAfter})
+    const res=await adminApi('/api/community',{action:'admin_referral_backfill',mode:'commit',uid:fixPreview.uid,expectedPoints:fixPreview.balanceAfter})
     setFixBusy(false)
     if(!res.ok){setFixError(res.error||'تعذر تثبيت المكافأة');return}
     setFixPreview(null)
     setFixMsg(res.fixed?`اتثبتت ${fmtNum(res.points)} نقطة للداعي، والرصيد بقى ${fmtNum(res.balanceAfter)}.`:'مفيش مكافأة محتاجة تثبيت للحساب ده.')
     loadLedger(false)
   }
+  const unpaidRows = useMemo(() => {
+    if(!ledger||bonusScan!=='ready'||!bonusPaid)return []
+    const seen=new Set()
+    return ledger.filter(r=>{
+      if(!r.inviterUid||!r.inviteeUid)return false
+      if(bonusPaid.has(`${r.inviterUid}_referral_${r.inviteeUid}`))return false
+      if(seen.has(r.inviterUid))return false
+      seen.add(r.inviterUid)
+      return true
+    })
+  },[ledger,bonusPaid,bonusScan])
   const bonusCell = r => {
     if(bonusScan==='error') return <span className="text-xs text-amber-700 dark:text-amber-300">تعذر فحص المكافأة</span>
     if(bonusScan!=='ready'||!bonusPaid) return <span className="text-xs text-slate-500">{bonusScan==='loading'?'بيتفحص…':'مش متاح'}</span>
     if(bonusPaid.has(`${r.inviterUid}_referral_${r.inviteeUid}`)) return <Badge tone="good">مثبَّتة</Badge>
     return <div className="flex flex-col items-start gap-1">
       <span className="text-xs font-bold text-amber-700 dark:text-amber-300">مش مثبَّتة</span>
-      <Button className="min-h-9 px-2 py-1 text-xs" disabled={fixBusy} onClick={e=>{e.stopPropagation();openBonusFix(r.inviterUid)}}>ثبّت المكافأة</Button>
+      <Button className="min-h-9 px-2 py-1 text-xs" disabled={fixBusy} onClick={e=>{e.stopPropagation();openBonusFix(r.inviterUid)}}>اعتماد المكافأة</Button>
     </div>
   }
   return (
     <div>
       <ConfirmModal open={!!awardReview} title="مراجعة نقاط الدعوة الجديدة" confirmText="تأكيد حفظ نقاط الدعوة" confirmDisabled={awardSaving||!!awardError} cancelDisabled={awardSaving} error={awardError} onCancel={()=>{if(!awardSaving){setAwardReview(null);setAwardError('')}}} onConfirm={saveRefSettings} message={<span className="block space-y-2"><span className="block">الداعي الحالي: {awardReview?.baseline.referralInviter||'غير مسجل'}، المقترح: {awardReview?.form.referralInviter}</span><span className="block">المدعو الحالي: {awardReview?.baseline.referralInvitee||'غير مسجل'}، المقترح: {awardReview?.form.referralInvitee}</span><span className="block">القيم للتسجيلات الجديدة فقط. مفيش إعادة حساب أو سحب لمكافآت قديمة. الإعدادات وسجل المراجعة يتحفظوا مع بعض أو مفيش تغيير. الإلغاء يحتفظ بالمسودة.</span></span>}/>
-      <ConfirmModal open={!!fixPreview} title="تثبيت مكافأة دعوة" confirmText={fixPreview&&!fixError?`ثبّت ${fmtNum(fixPreview.points)} نقطة`:'تم'} confirmDisabled={fixBusy||!!fixError} cancelDisabled={fixBusy} error={fixError} onCancel={()=>{if(!fixBusy){setFixPreview(null);setFixError('')}}} onConfirm={commitBonusFix} message={fixPreview?<span className="block space-y-2"><span className="block">الداعي: {accountCell(fixPreview.uid)} — دعواته المسجلة {fmtNum(fixPreview.invitations)}، منها {fmtNum(fixPreview.credited)} مثبَّتة و{fmtNum(fixPreview.missing)} من غير صف مكافأة.</span><span className="block">هيتثبت {fmtNum(fixPreview.points)} نقطة ({fmtNum(fixPreview.rate)} لكل دعوة)، والرصيد {fmtNum(fixPreview.balance)} ← {fmtNum(fixPreview.balanceAfter)}.</span><span className="block text-xs">المبلغ من إعدادات الخادم، مش من الشاشة. الحفظ بيكتب صفوف الـledger بنفس الـid اللي الـclaim بيكتبه، فالتنفيذ التاني مش بيدفع تاني. وسجل التدقيق بياخد صف بالعملية.</span></span>:null}/>
+      <ConfirmModal open={!!fixPreview} title="تثبيت مكافأة دعوة" confirmText={fixPreview&&!fixError?`اعتماد ${fmtNum(fixPreview.points)} نقطة`:'تم'} confirmDisabled={fixBusy||!!fixError} cancelDisabled={fixBusy} error={fixError} onCancel={()=>{if(!fixBusy){setFixPreview(null);setFixError('')}}} onConfirm={commitBonusFix} message={fixPreview?<span className="block space-y-2"><span className="block">الداعي: {accountCell(fixPreview.uid)} — دعواته المسجلة {fmtNum(fixPreview.invitations)}، منها {fmtNum(fixPreview.credited)} مثبَّتة و{fmtNum(fixPreview.missing)} من غير صف مكافأة.</span><span className="block">هيتثبت {fmtNum(fixPreview.points)} نقطة ({fmtNum(fixPreview.rate)} لكل دعوة)، والرصيد {fmtNum(fixPreview.balance)} ← {fmtNum(fixPreview.balanceAfter)}.</span><span className="block text-xs">المبلغ من إعدادات الخادم، مش من الشاشة. الحفظ بيكتب صفوف الـledger بنفس الـid اللي الـclaim بيكتبه، فالتنفيذ التاني مش بيدفع تاني. وسجل التدقيق بياخد صف بالعملية.</span></span>:null}/>
       <PageHeader title="الدعوات" subtitle="الدعوات المحمّلة وملفات المجتمع المحمّلة. الأرقام تخص المحمّل فقط." actions={<Button disabled={ledgerState==='loading'} onClick={()=>loadLedger(false)}>تحديث سجل الدعوات</Button>} />
       <label className="mb-3 block text-xs">نطاق سجل الدعوات<select aria-label="نطاق سجل الدعوات" className={inputCls} value={ledgerScope} disabled={ledgerState==='loading'} onChange={e=>{if(ledgerLock.current)return;const scope=e.target.value;setLedgerScope(scope);loadLedger(false,scope)}}><option value="dated">سجلات مؤرخة، الأحدث أولاً</option><option value="all">كل السجلات، بترتيب الهوية</option></select></label>
       {fixMsg&&<p role="status" className="mb-3 rounded-xl border border-line p-3 text-sm font-bold text-brand">{fixMsg}</p>}
@@ -188,7 +199,7 @@ export function AdminReferrals({ d, openUser360, pageInfo, onLoadMore, paging })
             { key: 'count', label: 'دعوات في السجل المحمّل', render: r => r.count === null ? <span className="text-xs text-slate-500">مش متاح</span> : <Badge tone={r.count > 0 ? 'good' : 'neutral'}>{fmtNum(r.count)}</Badge> },
             { key: 'profileCount', label: 'عداد الملف المسجل', render: r => r.profileCount === null ? <span className="text-xs text-slate-500">{d.profilesLoaded ? 'مفيش عداد مسجل' : 'مش متاح'}</span> : fmtNum(r.profileCount) },
             { key: 'referralPoints', label: 'نقاط مثبتة في السجل', render: r => <span className="font-bold text-brand rf-num">{r.referralPoints === null ? (r.missingBonuses ? 'مثبت جزئيًا' : 'مش متاح') : fmtNum(r.referralPoints)}{r.missingBonuses ? <small className="block text-slate-500">المعروف {fmtNum(r.knownPoints)}؛ ناقص {fmtNum(r.missingBonuses)}</small> : null}</span> },
-            { key: 'totalPoints', label: 'إجمالي نقاط العضو', render: r => r.totalPoints === null ? <span className="text-xs text-slate-500">مش متاح</span> : <span className="rf-num">{fmtNum(r.totalPoints)}</span> }
+            ...(d.profilesLoaded ? [{ key: 'totalPoints', label: 'إجمالي نقاط العضو', render: r => r.totalPoints === null ? <span className="text-xs text-slate-500">مش في العينة المحمّلة</span> : <span className="rf-num">{fmtNum(r.totalPoints)}</span> }] : [])
           ]}
         />
       </Card>
@@ -202,6 +213,18 @@ export function AdminReferrals({ d, openUser360, pageInfo, onLoadMore, paging })
           {ledgerMore&&<Button disabled={ledgerState==='loading'} onClick={()=>loadLedger(true)}>{ledgerScope==='dated'?'تحميل 100 دعوة أقدم':'تحميل 100 دعوة تالية'}</Button>}
         </div>}
         {ledger === null ? <div className="p-5 text-sm text-slate-500">{sourceMessage(ledgerState)}</div> :
+          <>
+          {/* Under 640px the bonus column sits past the table's horizontal strip, so the same action is listed here
+              instead: one row per inviter who still has an invitation with no ledger row behind it. */}
+          {unpaidRows.length > 0 && <div className="border-b border-line px-4 py-3 sm:hidden dark:border-night-line">
+            <p className="mb-2 text-xs font-bold">دعوات من غير صف مكافأة: {fmtNum(unpaidRows.length)} داعٍ</p>
+            <ul className="space-y-2">
+              {unpaidRows.map(r => <li key={r.inviterUid} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line p-2 text-xs dark:border-night-line">
+                <span className="min-w-0">الداعي: {accountCell(r.inviterUid)}</span>
+                <Button className="min-h-9 px-2 py-1 text-xs" disabled={fixBusy} onClick={()=>openBonusFix(r.inviterUid)}>اعتماد المكافأة</Button>
+              </li>)}
+            </ul>
+          </div>}
           <DataTable rows={ledger} empty={<Empty title="مفيش دعوات مسجلة لسه" body="كل كود دعوة يتستخدم من دلوقتي هيظهر هنا." />} initialSort={{ key: 'ts', dir: 'desc' }}
             columns={[
               { key: 'inviterUid', label: 'الداعي', render: r => <button className="inline-flex min-h-11 items-center font-semibold text-brand hover:underline sm:min-h-0" onClick={e => { e.stopPropagation(); openUser360(r.inviterUid) }}>{accountCell(r.inviterUid)}</button> },
@@ -210,7 +233,8 @@ export function AdminReferrals({ d, openUser360, pageInfo, onLoadMore, paging })
               { key: 'status', label: 'الحالة', render: r => r.status === 'registered' ? <Badge tone="good">اتسجّل</Badge> : r.status ? <span className="font-mono text-xs" dir="ltr">{r.status}</span> : <span className="text-xs text-slate-500">مفيش حالة مسجلة</span> },
               { key: 'bonus', label: 'مكافأة الداعي', sortable: false, render: r => bonusCell(r) },
               { key: 'ts', label: 'التاريخ', render: r => <span className="text-xs">{arDateTime(toDate(r.ts),{time:false}) || 'مفيش تاريخ مسجل'}</span> }
-            ]} />}
+            ]} />
+          </>}
       </Card>
     </div>
   )
