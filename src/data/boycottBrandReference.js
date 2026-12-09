@@ -348,9 +348,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Clear',
     company: 'Unilever (boycotted, parent evidence on file)',
     tier: 'israeli-registered-subsidiary',
-    source: 'https://www.unilever.com/brands/personal-care/clear/',
-    checkedAt: '2026-12-05',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
+    source: 'https://www.unilever.com/brands/beauty-wellbeing/clear/',
+    checkedAt: '2026-12-09',
+    note: 'Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner\'s own page, opened and read today. Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -358,9 +358,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Signal',
     company: 'Unilever (boycotted, parent evidence on file)',
     tier: 'israeli-registered-subsidiary',
-    source: 'https://www.unilever.com/brands/personal-care/signal/',
-    checkedAt: '2026-12-05',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
+    source: 'https://www.unilever-arabia.com/brands/personal-care/signal/',
+    checkedAt: '2026-12-09',
+    note: 'Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner\'s own page, opened and read today. Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -418,9 +418,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Safeguard',
     company: 'Procter & Gamble (boycotted - P&G Israel M.D.O. 513109249, BX67)',
     tier: 'us-parent-rule',
-    source: 'https://us.pg.com/brands/safeguard/',
-    checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged.',
+    source: 'https://www.pgsciencebehind.com/en-us/safeguard',
+    checkedAt: '2026-12-09',
+    note: 'Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner\'s own page, opened and read today. Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -1033,9 +1033,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Secret',
     company: 'Procter & Gamble (US - Secret is a P&G brand; P&G boycotted, registry 513109249)',
     tier: 'us-parent-rule',
-    source: 'https://us.pg.com/brands/secret/',
-    checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://us.pg.com/brands/secret/, read live, names Secret, so the row no longer rests on a marketplace listing alone.',
+    source: 'https://www.pgsciencebehind.com/en-us/secret',
+    checkedAt: '2026-12-09',
+    note: 'Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner\'s own page, opened and read today. Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://us.pg.com/brands/secret/, read live, names Secret, so the row no longer rests on a marketplace listing alone.',
     tierSource: 'transcript'
   },
   {

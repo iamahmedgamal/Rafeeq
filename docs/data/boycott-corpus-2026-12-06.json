@@ -798,13 +798,13 @@
    "action": "correct",
    "sources": [
     "https://www.amazon.eg/-/en/CLEAR-Hair-Body-Face-180ML/dp/B09PND3FL1",
-    "https://www.unilever.com/brands/personal-care/clear/",
+    "https://www.unilever.com/brands/beauty-wellbeing/clear/",
     "https://www.unilever.com/files/unilever-group-subsidiaries.pdf"
    ],
-   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.",
+   "note": "Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner's own page, opened and read today. Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.",
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "YES. Boycotted parent (Unilever, established with primary source in earlier batches) flips the brand. Egyptian retail on amazon.eg. Upgrade in place if a reference row exists. Unilever's own Group Companies list as at 31 December 2025 (the section 409 Companies Act 2006 list), page 4 of 10, names 'Unilever Israel Home and Personal Care Limited' under the country heading Israel at 52 Julius Simon Street, Haifa 3296279, among the subsidiary undertakings included in the consolidation, with no percentage shown, which by the document's own note means 100 per cent (read 2026-12-07); the Israeli companies registry entry 510516578, active, corroborates that the company exists in Israel, while Unilever's own filing is what makes it theirs.",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-09",
    "aliases": [
     "Clear",
     "كلير"
@@ -826,13 +826,13 @@
    "action": "correct",
    "sources": [
     "https://www.amazon.eg/-/en/Toothbrushes-Accessories-Signal-Oral-Hygiene-Products/s?rh=n%3A21858108031%2Cp_89%3ASignal",
-    "https://www.unilever.com/brands/personal-care/signal/",
+    "https://www.unilever-arabia.com/brands/personal-care/signal/",
     "https://www.unilever.com/files/unilever-group-subsidiaries.pdf"
    ],
-   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.",
+   "note": "Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner's own page, opened and read today. Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.",
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "YES. Boycotted parent (Unilever, established with primary source in earlier batches) flips the brand. Egyptian retail on amazon.eg. Upgrade in place if a reference row exists. Unilever's own Group Companies list as at 31 December 2025 (the section 409 Companies Act 2006 list), page 4 of 10, names 'Unilever Israel Home and Personal Care Limited' under the country heading Israel at 52 Julius Simon Street, Haifa 3296279, among the subsidiary undertakings included in the consolidation, with no percentage shown, which by the document's own note means 100 per cent (read 2026-12-07); the Israeli companies registry entry 510516578, active, corroborates that the company exists in Israel, while Unilever's own filing is what makes it theirs.",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-09",
    "aliases": [
     "Signal",
     "سيجنال"
@@ -1025,13 +1025,13 @@
    "action": "correct",
    "sources": [
     "https://www.amazon.eg/-/en/Safeguard-Beige-Washes-Bacteria-Antibacterial/dp/B085TQZVXJ",
-    "https://us.pg.com/brands/safeguard/"
+    "https://www.pgsciencebehind.com/en-us/safeguard"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
    "tier_basis": "YES. Boycotted parent (P&G, established with the live Israel Companies Registry entry in BX67) flips the brand. Egyptian retail on amazon.eg. Upgrade in place if a reference row exists.",
-   "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged.",
+   "checkedAt": "2026-12-09",
+   "note": "Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner's own page, opened and read today. Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged.",
    "tierSource": "transcript",
    "display": "Safeguard"
   },
@@ -3492,13 +3492,13 @@
    "action": "correct",
    "sources": [
     "https://www.amazon.eg/-/en/Secret-Aluminum-Deodorant-Women-Coconut/dp/B07QT9XTBR",
-    "https://us.pg.com/brands/secret/"
+    "https://www.pgsciencebehind.com/en-us/secret"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
    "tier_basis": "YES. Boycotted parent: Secret is a P&G brand; P&G is boycotted (P&G Israel M.D.O., registry 513109249, read live earlier). Egyptian retail on amazon.eg.",
-   "checkedAt": "2026-12-05",
-   "note": "Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://us.pg.com/brands/secret/, read live, names Secret, so the row no longer rests on a marketplace listing alone.",
+   "checkedAt": "2026-12-09",
+   "note": "Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner's own page, opened and read today. Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://us.pg.com/brands/secret/, read live, names Secret, so the row no longer rests on a marketplace listing alone.",
    "tierSource": "transcript",
    "display": "Secret"
   },
@@ -29970,8 +29970,8 @@
    "prefixBasis": {
     "source": "data-queue/2.10.51/prefix-candidates.tsv",
     "counts": {
-     "622300631": 6,
-     "622300169": 2
+     "622300169": 2,
+     "622300631": 6
     }
    }
   },
@@ -30521,8 +30521,8 @@
     "source": "data-queue/2.10.51/prefix-candidates.tsv",
     "counts": {
      "622201430": 16,
-     "622300035": 3,
-     "622201431": 3
+     "622201431": 3,
+     "622300035": 3
     }
    }
   },
