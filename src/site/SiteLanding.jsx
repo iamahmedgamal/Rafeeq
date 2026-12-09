@@ -38,6 +38,7 @@ import { landingCopyDefault, landingCopyLines } from './landingCopy'
 import { PLAN_PRICES } from '../utils/planPricing.js'
 import { normalizeSiteContent, featureCopy } from '../utils/siteContent'
 import './site.css'
+import { apiUrl } from '../utils/apiBase.js'
 
 // The Play state is not a constant in this file: it comes from settings/app, which the dashboard writes,
 // and resolveLandingSettings has already reduced it to playStoreUrl - empty unless the listing is enabled
@@ -175,7 +176,7 @@ export default function SiteLanding() {
 
   useEffect(() => {
     const controller=new AbortController()
-    fetch('/api/account?action=android_release',{signal:controller.signal}).then(response=>response.ok?response.json():null).then(data=>{
+    fetch(apiUrl('/api/account?action=android_release'),{signal:controller.signal}).then(response=>response.ok?response.json():null).then(data=>{
       if(data?.packageName==='eg.rafeeq.app'&&/^\d+\.\d+\.\d+$/.test(data.version)&&Number.isSafeInteger(data.build)&&data.build>0&&isValidHttpsUrl(data.apkUrl))setAndroidRelease(data)
     }).catch(()=>{})
     // The landing page is the public front door and it is opened far more often than these two settings change,

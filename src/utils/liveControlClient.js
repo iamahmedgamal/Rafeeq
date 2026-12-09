@@ -46,6 +46,8 @@ export function createLiveControlClient(options = {}) {
   const ttlMs = Number.isFinite(options.ttlMs) ? options.ttlMs : LIVE_CONTROL_TTL_MS
   const storageKey = options.storageKey || LIVE_CONTROL_KEY
   const storage = options.storage
+  // The fallback is a bare path, so it would go to the page's own host and not the API's. The caller passes
+  // apiUrl(...) today; anyone relying on the fallback must wrap it in apiUrl first.
   const url = options.url || (() => '/api/account?action=live_control')
   const validate = options.validate || (raw => (raw && typeof raw === 'object' ? raw : null))
   let inflight = null

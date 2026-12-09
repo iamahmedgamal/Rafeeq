@@ -23,6 +23,9 @@ function validResponse(operation, result, data, validateValue) {
   if (operation === 'preview') return result.version === data.version && safeId(result.version) && timestamp(result.publishedAt) && !!validateValue(result.value)
   return safeId(result.version)
 }
+// The default below is a bare path: it resolves against whatever host serves the page, which on the dashboard
+// project is not the API's host. Every caller passes apiUrl(...) today; anyone who leans on the default must
+// wrap it in apiUrl first.
 export function createContentClient({ getToken, fetcher = globalThis.fetch, url = '/api/account', kind, validateValue }) {
   return async function request(operation, data = {}, milliseconds = 15000) {
     if (!['read', 'history', 'preview', 'save', 'restore'].includes(operation)) return { ok: false, code: 'invalid-argument', error: 'عملية المحتوى غير مدعومة.' }
