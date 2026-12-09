@@ -20,7 +20,7 @@ function Row({ ok, warn, icon: I, title, note, action, onAction }) {
         {note && <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{note}</p>}
       </div>
       {ok ? <CheckCircle2 size={17} className="shrink-0 text-brand dark:text-brand-light" />
-        : action ? <button type="button" onClick={onAction} className="inline-flex min-h-11 basis-full items-center justify-center rounded-lg bg-nile px-2.5 py-2 text-xs font-bold text-white dark:bg-brand">{action}</button>
+        : action ? <button type="button" onClick={onAction} className="inline-flex min-h-11 basis-full items-center justify-center rounded-lg border border-line bg-transparent px-2.5 py-2 text-xs font-bold text-brand dark:border-night-line dark:text-mint">{action}</button>
           : <XCircle size={17} className={'shrink-0 ' + tone} />}
     </li>
   )
@@ -115,7 +115,7 @@ export default function NotificationHealth() {
         <ul className="mt-2 divide-y divide-line dark:divide-night-line">
           {(granted || denied) ? <Row ok={granted} icon={BellRing} title="إذن الإشعارات"
             note={granted ? null : denied ? (native ? (v?.appSwitchOff ? 'الإشعارات مقفولة لرفيق من إعدادات أندرويد.' : 'اترفض قبل كده، فأندرويد مش هيسأل تاني. فعّله من الإعدادات.') : 'افتح إعدادات الموقع من علامة القفل جنب الرابط واسمح بالإشعارات.') : 'هيظهرلك طلب من أندرويد، اختار «السماح».'}
-            action={busy === 'perm' ? 'جاري…' : denied && native ? 'افتح الإعدادات' : 'اسمح'} onAction={allow} /> : <li className="py-2"><button type="button" data-testid="notif-allow" onClick={allow} disabled={!!busy} className="min-h-11 w-full rounded-xl bg-brand px-4 text-sm font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{busy === 'perm' ? 'جاري…' : 'اسمح'}</button></li>}
+            action={busy === 'perm' ? 'جاري…' : denied && native ? 'افتح الإعدادات' : 'اسمح'} onAction={allow} /> : <li className="py-2"><button type="button" data-testid="notif-allow" onClick={allow} disabled={!!busy} className="min-h-11 w-full rounded-xl border border-line bg-transparent px-4 text-sm font-bold text-brand dark:border-night-line dark:text-mint disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{busy === 'perm' ? 'جاري…' : 'اسمح'}</button></li>}
           {native && v?.hasDeviceInfo && v.blockedChannels > 0 && (
             <Row ok={false} icon={Settings2} title={`${blocked} نوع إشعارات مقفول`} note="فيه قنوات إشعار لرفيق مقفولة من الإعدادات (زي الأذان أو العيلة)." action="افتح" onAction={openNotificationSettings} />
           )}

@@ -24,7 +24,7 @@ export default function GoogleSignInButton({ onClick, busy = false, label, lang 
       onClick={onClick}
       disabled={busy || disabled}
       aria-busy={busy || undefined}
-      className={'inline-flex min-h-11 w-full items-center justify-center gap-2.5 rounded-xl border border-line bg-white px-4 text-[13px] font-bold text-nile shadow-sm transition active:scale-[0.99] disabled:opacity-60 dark:border-night-line dark:bg-night dark:text-white ' + className}
+      className={'inline-flex min-h-11 w-full items-center justify-center gap-2.5 rounded-xl border border-line bg-white px-4 text-[13px] font-bold text-nile transition active:scale-[0.99] disabled:opacity-60 dark:border-night-line dark:bg-night dark:text-white ' + className}
     >
       {busy ? <Loader2 size={16} className="shrink-0 motion-safe:animate-spin" aria-hidden="true" /> : <GoogleGlyph size={18} />}
       <span>{text}</span>
