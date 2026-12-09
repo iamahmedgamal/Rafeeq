@@ -33,6 +33,10 @@ const STYLE = 'article{border-top:1px solid #dce6e3;padding:1rem 0;overflow-wrap
 // reads, and the old lookahead refused it because the next character was a dot, the same guard that keeps
 // «…/Pages/2025-11-30.aspx» intact. So a dot only refuses the match when a letter or digit follows it, which is
 // what a file extension looks like. The hub note on السيدة عائشة was printing the day as numbers for that reason.
+// A coordinate pair is not a day, so it stays as it is; what it needs is direction. «29.9612,30.9165» inside an
+// Arabic sentence is a Latin run in right-to-left text, and unbidi'd the reader can see the two numbers swapped,
+// which for a coordinate is a different place on the map. So the pair is wrapped, and the values are not touched.
+const COORD_PAIR = /(?<![\d.])\d{1,2}\.\d{4,}\s*[,،]\s*\d{1,3}\.\d{4,}(?![\d])/g
 const DAY_DMY = /(?<![\d/])(\d{1,2})\/(\d{1,2})\/((?:19|20)\d{2})(?![\d/])/g
 const DAY_ISO = /(?<![\w/.-])((?:19|20)\d{2})-(\d{2})-(\d{2})(?![\w/-]|\.[\w])/g
 function datesInWords(html) {
@@ -40,7 +44,8 @@ function datesInWords(html) {
   const held = html.replace(/<script[\s\S]*?<\/script>/gi, m => { scripts.push(m); return '\u0000' + (scripts.length - 1) + '\u0000' })
   const words = held.replace(/>([^<]+)</g, (m, text) => '>' + text
     .replace(DAY_DMY, (d, a, b, y) => arDate(y + '-' + b.padStart(2, '0') + '-' + a.padStart(2, '0')))
-    .replace(DAY_ISO, d => arDate(d)) + '<')
+    .replace(DAY_ISO, d => arDate(d))
+    .replace(COORD_PAIR, pair => '<bdi dir="ltr">' + pair + '</bdi>') + '<')
   return words.replace(/\u0000(\d+)\u0000/g, (m, i) => scripts[+i])
 }
 

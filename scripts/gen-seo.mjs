@@ -254,6 +254,22 @@ const schoolsIndexSection = () => '<h2>المدارس حسب المحافظة</h
   + '</ul>'
 
 const hostOf = u => { try { return new URL(u).host.replace(/^www\./, '') } catch { return '' } }
+// A phone number is something a person dials, so it is grouped the way a person writes it: 011 5800 0294 for a
+// mobile written locally, 02 2472 3271 for a Cairo landline, +20 111 572 6764 when the data holds it with the
+// country code. The digits never change: no zero is added and none is dropped, and only spaces are inserted. A
+// shape this does not recognise prints exactly as the data holds it, because a guessed grouping is worse than none
+// (15-digit strings, numbers carrying direction marks, a hotline like 16789). Grouping happens here, in the
+// generator, so the page carries the readable form and CSS has nothing to do with it.
+function phoneInWords(value) {
+  const raw = String(value ?? '')
+  if (raw !== raw.trim() || /[^\d+]/.test(raw)) return raw
+  let m
+  if ((m = /^(01\d)(\d{4})(\d{4})$/.exec(raw))) return `${m[1]} ${m[2]} ${m[3]}`
+  if ((m = /^(0\d)(\d{4})(\d{4})$/.exec(raw))) return `${m[1]} ${m[2]} ${m[3]}`
+  if ((m = /^\+20(1\d{2})(\d{3})(\d{4})$/.exec(raw))) return `+20 ${m[1]} ${m[2]} ${m[3]}`
+  if ((m = /^\+20([2-9])(\d{4})(\d{4})$/.exec(raw))) return `+20 ${m[1]} ${m[2]} ${m[3]}`
+  return raw
+}
 // A row prints only the fields it has. The source and the review date are on every row: a row that cannot name
 // where it came from says so, rather than reading like a checked fact.
 const schoolRow = s => {
@@ -265,7 +281,7 @@ const schoolRow = s => {
     + (meta ? `<p class="note">${meta}</p>` : '')
     + (s.address ? `<p>${esc(s.address)}</p>` : '')
     + (s.fees ? `<p>${esc(s.fees)}</p>` : '')
-    + (s.phone ? `<p class="note">الهاتف: <bdi dir="ltr">${esc(s.phone)}</bdi></p>` : '')
+    + (s.phone ? `<p class="note">الهاتف: <bdi dir="ltr">${esc(phoneInWords(s.phone))}</bdi></p>` : '')
     + `<p class="note">المصدر: ${src}${s.checkedAt ? ' · آخر مراجعة: ' + esc(arDate(s.checkedAt)) : ' · تاريخ المراجعة مش مسجل'}</p></article>`
 }
 
