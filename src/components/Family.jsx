@@ -105,7 +105,10 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
   // section falls back to a message instead of rendering nothing.
   const FAMILY_TOOL_TABS=['vaccines','meds','vitals','emergency','fever','growth','labs','qa','firstaid']
   const [members,setMembers]=useState(()=>{const def={id:'self',name:'أنا',relation:'شخصي',birthDate:'',vaccines:[],vacMeta:{}};const v=ls.get('rfq_fam_members',[def]);const arr=Array.isArray(v)&&v.length?v:[def];return arr.some(x=>x.id==='self'||x.relation==='شخصي')?arr:[def,...arr]})
-  const [selId,setSelId]=useState(()=>members[0]?.id||'m1')
+  // The member the section opens on. A household with a child opens on the child, not on whoever was added first:
+  // the child tabs are what the first screen is for, and an adult selected there read «متأخر 10398 يومًا» on a
+  // 29-year-old (9 Dec, the 0010 gate frame). An adult-only household still opens on its first member.
+  const [selId,setSelId]=useState(()=>{const kid=members.find(m=>!isAdultMem(m));return (kid||members[0])?.id||'m1'})
   const [tab,setTab]=useState(()=>initialFamilyTab(members,isAdultMem))
   const [medFormOpen,setMedFormOpen]=useState(false)
   const [delMemberId,setDelMemberId]=useState(null)
@@ -232,7 +235,11 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
     }catch{setNotice('ما قدرناش نجهّز ملف CSV. جرّب تاني.')}
   }
 
-  useEffect(()=>{if(isAdultMem(active)&&(tab==='vaccines'||tab==='growth'))setTab('meds')},[active?.id,active?.relation])
+  // The opening tab is decided once, by initialFamilyTab (a household with a child opens on vaccines). This effect
+  // is for a hand switch to an adult member later: with the adult still selected on mount it flipped a child
+  // household straight back to meds, so the rendered first run contradicted the rule (9 Dec, 0010 gate frame).
+  const [firstTabRun,setFirstTabRun]=useState(true)
+  useEffect(()=>{if(firstTabRun){setFirstTabRun(false);return}if(isAdultMem(active)&&(tab==='vaccines'||tab==='growth'))setTab('meds')},[active?.id,active?.relation,firstTabRun])
   const dueVaccines=isAdultMem(active)?0:vaccines.filter(g=>g.months<=(calcAge(active?.birthDate).months||0)&&g.mandatory.filter(i=>!i.supplement&&isVerifiedVaccine(i)).some(i=>!(active?.vaccines||[]).includes(i.id))).length
   const age=calcAge(active?.birthDate)
 
@@ -527,6 +534,13 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
     <div className="min-w-0"><SectionSwitch label={tx('family-sections-label')} value={tab} onChange={setTab} scroll
       options={ [['vaccines',tx('family-tab-vaccines'),Syringe],['meds',tx('family-tab-meds'),Pill],['vitals',tx('family-tab-vitals'),Activity],['emergency',tx('family-tab-emergency'),ShieldCheck],['fever',tx('family-tab-fever'),Thermometer],['growth',tx('family-tab-growth'),TrendingUp],['labs',tx('family-tab-labs'),FlaskConical],['qa',tx('family-tab-qa'),BookOpen],['firstaid',tx('family-tab-firstaid'),ShieldCheck]].filter(([key])=>!isAdultMem(active)||!['vaccines','growth'].includes(key)) }  wrap /></div>
 
+    {/* A household with no child gets one sentence, not a notice, and it sits under the section switch rather than in
+        the member card: in the card it pushed the tabs 66px down and the row landed under the tab bar at 320 (9 Dec).
+        It goes the moment a child is added. */}
+    {members.every(m=>isAdultMem(m))&&<button type="button" data-testid="family-add-child-line" onClick={()=>setShowAddMem(true)} className="flex min-h-11 w-full items-center gap-2 rounded-2xl border border-dashed border-brand/40 bg-paper px-3 py-1.5 text-start text-xs font-bold leading-5 text-nile dark:border-mint/40 dark:bg-night dark:text-mint">
+      <Plus size={15} aria-hidden="true" className="shrink-0"/>
+      <span>عندك طفل؟ ضيفه هنا، وتطعيماته ونموه هيتسجلوا لوحده.</span>
+    </button>}
     {!FAMILY_TOOL_TABS.includes(tab)&&<p role="status" className="rounded-xl bg-paper p-3 text-sm dark:bg-night dark:text-slate-200">القسم ده مش متاح في النسخة الحالية. اختار قسم تاني من فوق، أو ارجع لأقسام الأسرة.</p>}
     {locked&&<p role="status" className="rounded-xl bg-paper p-3 text-sm dark:bg-night">الملف محفوظ للقراءة. اختار الطفل المجاني أو جدّد Pro عشان تعدّل بياناته.</p>}
     <fieldset key={tab} disabled={locked&&!['qa','firstaid','emergency','vitals'].includes(tab)} className="rf-pane-in min-w-0 space-y-4">
