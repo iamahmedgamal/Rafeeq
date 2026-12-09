@@ -17,14 +17,16 @@ import { readFileSync } from 'node:fs'
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
 
-// The tickets listener in App.jsx, from the collection call to the snapshot options.
+// The ordered branch of the tickets listener in App.jsx: the query the index is published for. The listener also
+// carries a plain branch for the window before that index exists, which test 5 below covers.
 function ticketQuery () {
   const app = read('../src/App.jsx')
-  const at = app.indexOf("onSnapshot(query(collection(db,'tickets')")
-  assert.notEqual(at, -1, 'the tickets listener is still the query this test reads')
-  const end = app.indexOf('includeMetadataChanges', at)
-  assert.notEqual(end, -1, 'the tickets listener still passes its options')
-  return app.slice(at, end)
+  const at = app.indexOf('const ticketsQuery=plain')
+  assert.notEqual(at, -1, 'the tickets listener still builds its query where this test reads it')
+  const start = app.indexOf(": query(collection(db,'tickets')", at)
+  const end = app.indexOf('return onSnapshot(ticketsQuery', at)
+  assert.ok(start !== -1 && end > start, 'the ordered branch is there and ends before the listener')
+  return app.slice(start, end)
 }
 
 test('the tickets list is ordered newest first and capped at the popup page', () => {
@@ -74,4 +76,19 @@ test('every path that creates a ticket writes a ts', () => {
   const review = read('../server/_paymentReview.js')
   assert.match(review, /fields\.ts = \{ timestampValue: nowIso \}/, 'the payment ticket writes ts as a timestamp')
   assert.doesNotMatch(review, /ts: nowIso, updatedAt: nowIso, sentBy/, 'and no longer writes it as an ISO string')
+})
+
+test('an index that is not published yet falls back to the query the app shipped before', () => {
+  const app = read('../src/App.jsx')
+  const at = app.indexOf("error?.code==='failed-precondition'")
+  assert.notEqual(at, -1, 'the listener answers a missing composite index')
+  assert.match(app.slice(Math.max(0, at - 300), at + 260), /plainRef\.current=true;setRevision\(value=>value\+1\)/,
+    'by asking again without the ordered query instead of showing an empty list')
+  const plainAt = app.indexOf('const ticketsQuery=plain')
+  const branch = app.slice(plainAt, app.indexOf('return onSnapshot(ticketsQuery', plainAt))
+  assert.match(branch, /query\(collection\(db,'tickets'\),where\('uid','==',uid\)\)/,
+    'the fallback branch is the old query: same owner, no order, no cap')
+  assert.match(branch, /orderBy\('ts','desc'\),limit\(POPUP_PAGE\)/, 'the ordered branch keeps the cap')
+  assert.match(app, /capped:!plainRef\.current/, 'and the screen is told which of the two it is showing')
+  assert.match(app, /\},\[u\?\.uid,revision\]\)/, 'the fallback is a retry: the effect has no third reason to re-run')
 })

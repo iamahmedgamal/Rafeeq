@@ -107,6 +107,7 @@ import {ProBanner,ProLockIcon,ProUpsellHost,openProUpsell,requestOpenSubscriptio
 import {useSubscription} from './utils/pro'
 import {filterMessagesForUser,getOrInitFirstSeenMs,toMillis} from './utils/inboxFilter'
 import {POPUP_PAGE,nextScheduledAt,popupQuery,readAnnouncements,refreshAnnouncements} from './utils/inboxAnnouncements'
+import {mergeTicketPages,olderPageExhausted} from './utils/ticketPages'
 import {appSettingsState,publishAppSettings,publishAppSettingsFailure,subscribeAppSettings} from './utils/appSettingsSignal'
 import {APP_BUILD,APP_VERSION,IS_PLAY_BUILD,applyOtaOrStoreUpdate,checkForAppUpdate,downloadAndInstallApk,installedAppVersion,openUpdateInBrowser} from './utils/updater'
 import {WIDGET_DEFS,buildWidgetSnapshot,syncAllWidgets} from './utils/widgets'
@@ -1159,6 +1160,15 @@ const tAgo=t=>{const s=tsSecs(t);const d=Date.now()/1000-s;return !s?'':d<60?'د
 function useMyTickets(){
   const [u,setU]=useState(auth.currentUser),[source,setSource]=useState({uid:null,state:'loading',items:[]}),[revision,setRevision]=useState(0)
   const liveKey=useRef(null)
+  // The live page as the listener last delivered it, and the older pages the person asked for. Kept in refs so a
+  // snapshot never has to wait for a re-render to know what it is holding.
+  const liveRows=useRef([]),olderRef=useRef({rows:[],done:false,busy:false,error:''})
+  const [,setOlderTick]=useState(0)
+  // The composite index ships with this code, so there is a window where the ordered query fails with
+  // failed-precondition. Falling back to the query the app shipped before keeps the screen working; the order and
+  // the cap come back on their own once the index is there and the app is opened again. The fallback is a retry,
+  // not a third reason to re-attach: the effect still re-runs only for a different account or an explicit retry.
+  const plainRef=useRef(false)
   useEffect(()=>onAuthStateChanged(auth,setU),[])
   useEffect(()=>{
     const uid=u?.uid
@@ -1168,16 +1178,50 @@ function useMyTickets(){
     // downloaded the whole query again. Kept attached, a change costs one read and coming back costs none. A
     // different account or an explicit retry still starts empty.
     const key=uid+'|'+revision
-    if(liveKey.current!==key){liveKey.current=key;setSource({uid,state:'loading',items:[]})}
+    if(liveKey.current!==key){liveKey.current=key;liveRows.current=[];olderRef.current={rows:[],done:false,busy:false,error:''};setSource({uid,state:'loading',items:[]})}
     // The list is capped at the same page the popup listener uses: a listener on every ticket a person ever wrote is
     // a live target over the whole history. Ordered by `ts` (when the ticket was created), so the newest ten are the
     // ten that stay — not the ten Firestore happens to return first, which is what a bare limit would give.
-    return onSnapshot(query(collection(db,'tickets'),where('uid','==',uid),orderBy('ts','desc'),limit(POPUP_PAGE)),{includeMetadataChanges:true},snapshot=>{
-      setSource({uid,state:snapshot.metadata.fromCache?'cached':'ready',items:snapshot.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>secs(b.updatedAt||b.ts)-secs(a.updatedAt||a.ts))})
-    },()=>setSource(previous=>({uid,state:'error',items:previous.uid===uid?previous.items:[]})))
+    const ticketsQuery=plainRef.current
+      ? query(collection(db,'tickets'),where('uid','==',uid))
+      : query(collection(db,'tickets'),where('uid','==',uid),orderBy('ts','desc'),limit(POPUP_PAGE))
+    return onSnapshot(ticketsQuery,{includeMetadataChanges:true},snapshot=>{
+      const rows=snapshot.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>secs(b.updatedAt||b.ts)-secs(a.updatedAt||a.ts))
+      liveRows.current=rows
+      setSource({uid,state:snapshot.metadata.fromCache?'cached':'ready',items:rows})
+    },error=>{
+      // The index is the only thing that can answer this query and it may not be published yet: the ordered query
+      // asks again without it rather than showing an empty list as if the person had no tickets.
+      if(!plainRef.current&&error?.code==='failed-precondition'){plainRef.current=true;setRevision(value=>value+1);return}
+      setSource(previous=>({uid,state:'error',items:previous.uid===uid?previous.items:[]}))
+    })
   },[u?.uid,revision])
   const visible=source.uid===u?.uid?source:{uid:u?.uid,state:u?.uid?'loading':'signed-out',items:[]}
-  return {...visible,retry:()=>setRevision(value=>value+1)}
+  const older=olderRef.current
+  // Newest page live, older pages on request: the cap on the listener is a window, so the window needs a way back.
+  const items=mergeTicketPages(visible.items,older.rows,secs)
+  return {...visible,items,retry:()=>setRevision(value=>value+1),
+    // `capped` is whether the newest page is the whole list. Without the index the list is the old unordered one:
+    // it is neither capped nor pageable, so neither the line nor the button may claim otherwise.
+    capped:!plainRef.current,
+    hasOlder:!plainRef.current&&Boolean(u?.uid)&&visible.state!=='loading'&&visible.items.length>=POPUP_PAGE&&!older.done,
+    olderBusy:older.busy,olderError:older.error,
+    // One page per press, from the oldest ticket on screen. A page that comes back short ends the history.
+    loadOlder:async()=>{
+      const state=olderRef.current
+      if(state.busy||state.done)return
+      const known=[...liveRows.current,...state.rows].map(row=>tsSecs(row?.ts)).filter(n=>n>0)
+      if(!known.length)return
+      state.busy=true;state.error=''
+      setOlderTick(value=>value+1)
+      try{
+        const before=Timestamp.fromDate(new Date(Math.min(...known)*1000))
+        const snap=await getDocs(query(collection(db,'tickets'),where('uid','==',u.uid),where('ts','<',before),orderBy('ts','desc'),limit(POPUP_PAGE)))
+        for(const row of snap.docs)state.rows.push({...row.data(),id:row.id})
+        if(olderPageExhausted(snap.size,POPUP_PAGE))state.done=true
+      }catch{state.error='مقدرناش نحمّل التذاكر الأقدم. جرّب تاني.'}
+      finally{state.busy=false;setOlderTick(value=>value+1)}
+    }}
 }
 // A personal inbox is a window, not a history. These two queries used to be unbounded: every message ever addressed
 // to the account was downloaded again on each launch and each reconnect, so the list grew with the account and so
@@ -1266,7 +1310,7 @@ function useInbox(){
   })
 }
 
-function Support({tickets,listState='loading',retryTickets}){
+function Support({tickets,listState='loading',retryTickets,capped=true,hasOlder=false,loadOlder,olderBusy=false,olderError=''}){
   const [sel,setSel]=useState(null),[nw,setNw]=useState(false),[threadSource,setThreadSource]=useState({ticketId:null,state:'loading',items:[]}),[threadRevision,setThreadRevision]=useState(0),[draft,setDraft]=useState('')
   const pending=useRef(false)
   const [busy,setBusy]=useState(false)
@@ -1346,7 +1390,9 @@ function Support({tickets,listState='loading',retryTickets}){
       <div className="min-w-0"><p className="text-sm font-bold">{x.serviceId!=='suggestion'&&x.serviceName?'بلاغ: '+x.serviceName:(x.kind?ticketKindLabel(x.kind):'رسالة')}</p><p className="truncate text-xs text-slate-500">{x.lastBy==='staff'&&x.lastReply?x.lastReply:x.text}</p></div>
       <div className="shrink-0 text-left text-xs text-slate-500">{tAgo(x.updatedAt||x.ts)}{x.unreadUser&&<span className="mr-1 inline-block h-2 w-2 rounded-full bg-red-500"/>}<br/>{x.status==='answered'?'تم الرد':x.status==='closed'?'مقفولة':'قيد المراجعة'}</div>
     </button>)}
-    {tickets.length>=POPUP_PAGE&&<p role="status" className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">بينعرض آخر {POPUP_PAGE} تذاكر بس، والأقدم من كده مش ظاهر هنا.</p>}
+    {capped&&tickets.length>=POPUP_PAGE&&<p role="status" className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">بينعرض آخر {POPUP_PAGE} تذاكر بس، والأقدم من كده مش ظاهر هنا.</p>}
+    {hasOlder&&<button type="button" disabled={olderBusy} onClick={loadOlder} className={cardCls+' w-full text-center text-xs font-bold text-nile disabled:opacity-60 dark:text-white'}>{olderBusy?'بيتحمّل…':'اعرض التذاكر الأقدم'}</button>}
+    {olderError&&<p role="alert" className="px-1 text-xs font-semibold text-red-600">{olderError}</p>}
     {listState==='loading'&&<p role="status" className={cardCls+' text-sm'}>جاري تحميل سجل المحادثات…</p>}
     {listState==='cached'&&<p role="status" className={cardCls+' text-sm'}>المعروض نسخة محفوظة على الجهاز لو متاحة، ولسه ما اتأكدش من السيرفر. السجل ممكن يكون ناقص.</p>}
     {listState==='error'&&<ErrorState title="سجل المحادثات ما اتحمّلش من السيرفر." description="مفيش تأكيد إن القائمة كاملة. جرّب تحميلها تاني." onRetry={retryTickets}/>}
@@ -2175,7 +2221,7 @@ export default function SuperApp({theme,setTheme}){
       {tab==='goals'&&<Goals lang={lang}/>}
       {tab==='emergency'&&<Emergency lang={lang} extra={remoteCfg?.extraEmergency||[]}/>}
       {tab==='inbox'&&<div className="space-y-3"><Inbox msgs={inbox} onOpenMsg={x=>{const pid=x.postId||'';const cid=x.commentId||'';if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}));openPortal('community')}else if(x.targetTab){openPortal(x.targetTab)}else if(String(x.from||'').startsWith('community')){openPortal('community')}}} onLoadOlder={inbox.loadOlder} hasOlder={inbox.hasOlder}/></div>}
-      {tab==='suggest'&&<Support tickets={myTickets} listState={ticketSource.state} retryTickets={ticketSource.retry}/>}
+      {tab==='suggest'&&<Support tickets={myTickets} listState={ticketSource.state} retryTickets={ticketSource.retry} capped={ticketSource.capped} hasOlder={ticketSource.hasOlder} loadOlder={ticketSource.loadOlder} olderBusy={ticketSource.olderBusy} olderError={ticketSource.olderError}/>}
       {tab==='ask'&&<section className="space-y-2 rounded-2xl border border-line bg-white p-5 dark:border-night-line dark:bg-night-2"><h1 className="text-lg font-extrabold">{section.title||(lang==='en'?'Ask Rafeeq':'اسأل رفيق')}</h1>{remoteCfg.aiEnabled===false&&<p>{lang==='en'?'The assistant is unavailable right now.':'المساعد غير متاح حاليًا.'}</p>}</section>}
       <ProUpsellHost policy={policy} lang={lang} goToAccount={()=>{setTab('profile');ls.set('rfq_last_tab','profile')}}/>{tab==='profile'&&<div className="space-y-4"><Profile openSourcesReq={sourcesReq} accountTools={<><ProBanner lang={lang}/><SubscriptionCard lang={lang} policy={policy}/><RewardsCenter lang={lang}/></>} studioAssets={studio?.assets} rewardGrants={rewardGrants} theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenPermissions={()=>setPermsIntro(true)} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang}/></div>}
       </>}
