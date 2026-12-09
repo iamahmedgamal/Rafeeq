@@ -339,7 +339,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
           below the card now - the same weight as «مشوار قادم», not the prayer card's colour. */}
       {homeRate&&<button type="button" data-testid="home-rate-row" onClick={()=>openPortal('abroad',{section:'currency'})} className={'rf-trip-row rf-tap '+TAP}>
         <span className="shrink-0 text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-card-ink)'}}>دولار</span>
-        <span className="min-w-0 truncate text-[12.5px] font-normal leading-4 rf-num" style={{color:'var(--rf-card-2nd-ink)'}}>= {LRI}{homeRate}{PDI} ج.م</span>
+        <span className="min-w-0 truncate text-[12.5px] font-normal leading-4 rf-num" style={{color:'rgb(var(--c-brand-ink))'}}>= {LRI}{homeRate}{PDI} ج.م</span>
         <Chev size={16} className="ms-auto shrink-0" style={{color:'var(--rf-card-2nd-ink)'}} aria-hidden="true"/>
       </button>}
       {nextTrip&&<button type="button" data-testid="home-trip-row" onClick={()=>nextTrip.svc?openService(nextTrip.svc):openPortal('services')} className={'rf-trip-row rf-tap '+TAP}>
