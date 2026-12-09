@@ -28,12 +28,33 @@ public class PageRangePlugin extends Plugin {
   private static final long MAX_SPAN = 2L * 1024L * 1024L;
   private final ExecutorService worker = Executors.newSingleThreadExecutor();
 
+  /**
+   * Reads a numeric option as a real number. The bridge hands numbers over as Integer, Long or
+   * Double, and PluginCall.getLong only returns a value that is already a Long, so this reads the
+   * raw value and takes it as a number whatever its concrete type. Anything that is not a number,
+   * or that is fractional, stays null and is refused by the same BAD_RANGE check as before.
+   */
+  private static Long number(PluginCall call, String name) {
+    Object value = call.getData().opt(name);
+    if (!(value instanceof Number)) {
+      return null;
+    }
+    Number n = (Number) value;
+    if (n instanceof Double || n instanceof Float) {
+      double d = n.doubleValue();
+      if (Double.isNaN(d) || Double.isInfinite(d) || d != Math.rint(d)) {
+        return null;
+      }
+    }
+    return n.longValue();
+  }
+
   @PluginMethod
   public void getRange(PluginCall call) {
     String raw = call.getString("url", "");
-    Long start = call.getLong("start");
-    Long end = call.getLong("end");
-    Long suffix = call.getLong("suffix");
+    Long start = number(call, "start");
+    Long end = number(call, "end");
+    Long suffix = number(call, "suffix");
     if (raw == null || raw.isEmpty()) { call.reject("BAD_URL"); return; }
     URL url;
     try {
