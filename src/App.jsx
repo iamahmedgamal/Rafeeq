@@ -1689,20 +1689,24 @@ export default function SuperApp({theme,setTheme}){
   },[remoteCfg?.feedbackEnabled,remoteCfg?.feedbackIntervalDays])
   useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{cfgLoaded.current=true;const cfg=d.exists()?d.data():null;publishAppSettings(cfg);if(cfg){const x=cfg;if(x.notice)setNotice(x.notice);setRemoteCfg(x);syncRemoteAudioConfig(x);if(Array.isArray(x.smartNotificationTemplates)&&x.smartNotificationTemplates.length){try{localStorage.setItem('rfq_smart_templates',JSON.stringify(x.smartNotificationTemplates))}catch{}if(isNative())scheduleSmartNotifications(x.smartNotificationTemplates).catch(()=>{})}try{document.documentElement.style.fontSize=x.uiScale==='compact'?'14.5px':x.uiScale==='large'?'17.5px':'16px'}catch{}}}).catch(()=>{cfgLoaded.current=true;publishAppSettingsFailure()})},[])
   // A session that stays open still learns that something was published: the same settings document is
-  // re-read when the app comes back to the foreground and, while it stays open, once every five minutes.
-  // That is the whole freshness cost of the inbox now, and the document carries every signal the shell
-  // uses, not only the inbox one.
+  // re-read when the app comes back to the foreground and, while it stays open, once every thirty minutes.
+  // It used to be every five, which is one read every five minutes for every visible device all day, to
+  // follow a document the owner edits a few times a week. Coming back to the app is the case that matters,
+  // and it is now read whenever the app has been away for more than a minute, instead of being held back
+  // by the same gate that paced the drip.
   useEffect(()=>{
+    const OPEN_EVERY=30*60e3, RESUME_FLOOR=60e3
     let last=Date.now()
-    const check=()=>{
+    const check=resume=>{
       try{if(document.visibilityState==='hidden')return}catch{}
-      if(Date.now()-last<5*60e3)return
+      if(Date.now()-last<(resume?RESUME_FLOOR:OPEN_EVERY))return
       last=Date.now()
       getDoc(doc(db,'settings','app')).then(d=>publishAppSettings(d.exists()?d.data():null)).catch(()=>publishAppSettingsFailure())
     }
-    const timer=setInterval(check,60e3)
-    document.addEventListener('visibilitychange',check)
-    return()=>{clearInterval(timer);document.removeEventListener('visibilitychange',check)}
+    const timer=setInterval(()=>check(false),60e3)
+    const onVisible=()=>check(true)
+    document.addEventListener('visibilitychange',onVisible)
+    return()=>{clearInterval(timer);document.removeEventListener('visibilitychange',onVisible)}
   },[])
   useEffect(()=>{
     let unsub=()=>{}
