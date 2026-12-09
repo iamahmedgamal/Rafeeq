@@ -677,7 +677,9 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
         const j = await r.json().catch(() => ({}))
         return { r, j }
       })
-      if (r.status !== 404 && (!r.ok || !j.ok)) { setDeleteError(j.error || 'تعذر الحذف. جرّب تاني.'); return }
+      // The row leaves the list only when the server says the write landed. A 200 that does not carry that
+      // confirmation is not a delete: the API used to answer ok:true without ever reading its own commit.
+      if (r.status !== 404 && (!r.ok || !j.ok || j.deleted !== true)) { setDeleteError(j.error || 'تعذر الحذف. جرّب تاني.'); return }
       if (targetType === 'post') changePosts(p => p.filter(x => x.id !== postId))
       else setCommentsByPost(p => ({ ...p, [postId]: (p[postId] || []).filter(c => c.id !== commentId) }))
       setDeleteTarget(null)

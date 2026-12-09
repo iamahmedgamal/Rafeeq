@@ -977,8 +977,13 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const withdrawal=await withdrawalWriteFor({ base, fsHeaders, read: readRewardDoc, targetType, target, alsoFields: rewardIdx===-1?null:fromFsDoc(rewardWrites[rewardIdx].update) })
       const mergedRewards=rewardIdx!==-1&&withdrawal?rewardWrites.map((w,i)=>i===rewardIdx?partialUpdateWrite(withdrawal.name,withdrawal.fields,{updateTime:withdrawal.updateTime}):w):rewardWrites
       const r = await fetch(`${base}:commit`,{method:'POST',headers:fsHeaders,body:JSON.stringify({writes:[partialUpdateWrite(deletionRaw.name,deletionChanges,{updateTime:deletionRaw.updateTime}),...mergedRewards,...(withdrawal&&rewardIdx===-1?[partialUpdateWrite(withdrawal.name,withdrawal.fields,{updateTime:withdrawal.updateTime})]:[])]})})
+      // The commit is the delete. Until 9 Dec this result was never read, so a refused write (the usual one is a
+      // 409 FAILED_PRECONDITION from the updateTime precondition, when something else wrote the row between the
+      // read above and this commit) reached the client as 200 {ok:true}: the post left the screen and stayed
+      // published. Every other commit in this file is checked; this one was the only one that was not.
+      if (!r.ok) return res.status(409).json({ error: 'تعذر حذف المشاركة. مفيش حاجة اتغيرت — حدّث القائمة وجرّب تاني.' })
       await removeInboxForTarget(base, fsHeaders, targetType === 'post' ? 'postId' : 'commentId', targetType === 'post' ? postId : commentId)
-      return res.status(200).json({ ok: true })
+      return res.status(200).json({ ok: true, deleted: true })
     }
 
     if (action === 'report') {
