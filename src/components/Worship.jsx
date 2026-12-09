@@ -44,7 +44,7 @@ import { isNativeApp, openAppSettings, openNotificationSettings } from '../utils
 import { registerNativePushToken } from '../firebase'
 import { haptic } from '../utils/haptics'
 import { markWirdRead, readWirdResume, saveAudioResume, wirdResumeLabel } from '../utils/wirdResume'
-import { appendRecitationQueue, ensurePlaybackNotification, pauseRecitation, playRecitation, resumeRecitation, setRecitationHandlers, stopRecitation, playerState, subscribePlayer, syncWithService } from '../utils/quranPlayer'
+import { appendRecitationQueue, ensurePlaybackNotification, pauseRecitation, playRecitation, playSurahByAyahs, resumeRecitation, setRecitationHandlers, stopRecitation, playerState, subscribePlayer, syncWithService } from '../utils/quranPlayer'
 import { listenButtonState } from '../utils/listenControls'
 import { readerRestoreFromService } from '../utils/readerQueueRestore'
 import { apiUrl } from '../utils/apiBase'
@@ -791,7 +791,19 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         if (p) setPage(p)
       }
     })
-    if (!ok) { setAudioErr('مقدرتش أشغّل التلاوة. اتأكد من اتصالك بالنت وحاول تاني.'); return }
+    if (!ok) {
+      // The whole-surah file is gone on every host. The same reciter's ayah set is a second source, so the surah
+      // carries on ayah by ayah from its first ayah, and the line under the page says the source switched.
+      const byAyahs = await playSurahByAyahs({
+        surahNum: sNum,
+        reciterId: reciter,
+        artist: RECITERS.find(r => r.id === reciter)?.name || 'رفيق',
+        source: 'reader',
+        onEnded: () => endedRef.current?.()
+      })
+      if (!byAyahs) { setAudioErr('مقدرتش أشغّل التلاوة. اتأكد من اتصالك بالنت وحاول تاني.'); return }
+      setAudioErr('مصدر السورة كاملة ما استجابش، فبنكملها آية آية بنفس القارئ.')
+    }
     playingModeRef.current = 'surah'
     saveAudioResume({ page, surah: sNum, surahName: curSurahName, mode: 'surah', reciter })
   }
@@ -2020,7 +2032,11 @@ function SurahPlayer({lang='ar'}){ const en=lang==='en';
       onEnded:()=>{const cur=Number(n)||1;goRef.current?.(cur<114?cur+1:1,r)},
       onTrack:({index})=>{ if(index<=0)return; const k=((n-1+index)%114)+1; setSura(k); ls.set('rafeeq_listen_surah',String(k)) }
     })
-    if(!ok)setErr('تعذر تشغيل التلاوة. تأكد من الإنترنت وجرّب مرة تانية.')
+    if(!ok){
+      // Same switch as the reader: the same reciter's ayah set, from the first ayah, and the screen says so.
+      const byAyahs=await playSurahByAyahs({surahNum:n,reciterId:r,artist:art,source:'listen',onEnded:()=>{const cur=Number(n)||1;goRef.current?.(cur<114?cur+1:1,r)}})
+      setErr(byAyahs?'مصدر السورة كاملة ما استجابش، فبنكملها آية آية بنفس القارئ.':'تعذر تشغيل التلاوة. تأكد من الإنترنت وجرّب مرة تانية.')
+    }
   }
   goRef.current=go
   const stop=()=>stopRecitation()

@@ -117,6 +117,21 @@ export function buildEveryAyahUrls(reciterId, surahNum, ayahNum) {
   return [`${WORSHIP_META.everyAyahBase}/${folder}/${code}`, `${WORSHIP_META.everyAyahMirror}/${folder}/${code}`]
 }
 
+// One surah as an ayah queue, for the case where its whole-surah file cannot be played at all. Empty when this
+// reciter has no per-ayah set either, which is the only case where there is nothing left to try.
+export function surahAyahQueue(surahNum, reciterId) {
+  const n = Math.max(1, Math.min(114, Number(surahNum) || 1))
+  const row = SURAHS.find(s => s[0] === n) || [n, 'سورة', 0]
+  const count = Number(row[2]) || 0
+  const items = []
+  for (let a = 1; a <= count; a += 1) {
+    const [url, ...alternatives] = buildEveryAyahUrls(reciterId, n, a)
+    if (!url) return []
+    items.push({ url, title: `${row[1]} — آية ${a}`, alternatives })
+  }
+  return items
+}
+
 export const DAILY_PRAYERS = [
   { id: 'fajr', name: 'الفجر' },
   { id: 'dhuhr', name: 'الظهر' },
