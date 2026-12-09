@@ -11,7 +11,7 @@ import { apiUrl } from '../utils/apiBase'
 import { alternativesFor, codeFromScan, currentProductClassification, displayBarcode, gs1CountryHint, isValidProductImage, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productBrowseKeys, productCriteria, productSearchKeys, productSearchText } from '../utils/products'
 import { EGYPT_PRODUCTS_SEED } from '../data/productsSeed'
 import { mergeProductSources } from '../utils/productMerge'
-import { reportBarcodeMiss, validMissCode } from '../utils/barcodeMiss'
+import { missReportState, reportBarcodeMiss, validMissCode } from '../utils/barcodeMiss'
 import { watchBarcode, readWatched } from '../utils/barcodeWatch'
 import { nextScanHold } from '../utils/scanHold'
 import { brandAliasesFor, canonicalBrandKey } from '../data/brandAliases'
@@ -301,17 +301,29 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       setMatch(local)
       if(local||!validMissCode(exact))return
       const result=await reportBarcodeMiss(exact)
-      if(current)setReportState(result==='sent'?'sent':result==='skipped'?'already':result==='signin'?'signin':'failed')
+      if(current)setReportState(missReportState(result))
     }).catch(()=>{if(current)setMatch(null)})
-    else if (exact) offReady.then(() => getDocFromServer(doc(db, 'products', exact)).then(result => {
-      if (current) setMatch(result.exists() && result.data().listed === true ? { ...result.data(), id:result.id } : (filterSeedProducts('', '[]', exact)[0] || null))
-    }).catch(async error => {
-      try{
-        if(error.code!=='permission-denied')throw error
-        const result=await readPublicPage('',exact)
-        if(current)setMatch(result.rows[0]||filterSeedProducts('', '[]', exact)[0]||null)
-      }catch{if(current)setMatch(filterSeedProducts('', '[]', exact)[0]||false)}
-    }))
+    else if (exact) offReady.then(async () => {
+      let found=null
+      try {
+        const result=await getDocFromServer(doc(db, 'products', exact))
+        found=result.exists() && result.data().listed === true ? { ...result.data(), id:result.id } : (filterSeedProducts('', '[]', exact)[0] || null)
+      } catch (error) {
+        try{
+          if(error.code!=='permission-denied')throw error
+          const page=await readPublicPage('',exact)
+          found=page.rows[0]||filterSeedProducts('', '[]', exact)[0]||null
+        }catch{found=filterSeedProducts('', '[]', exact)[0]||false}
+      }
+      if(!current)return
+      setMatch(found)
+      // The live directory reports an unknown barcode by itself too, the same way the bundled one does:
+      // the number alone, nothing about the person, and only when the read really found no record.
+      if(found===null&&validMissCode(exact)){
+        const reported=await reportBarcodeMiss(exact)
+        if(current)setReportState(missReportState(reported))
+      }
+    })
     return () => { current = false }
   }, [exact,reload])
   useEffect(()=>{
@@ -344,13 +356,15 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
     let active=true
     let scanner
     let held=false
-    const finish=message=>{
+    // A scan that ends without a code keeps the screen in the scan: the message stays, and the two
+    // retry buttons under it are the way back in, so nothing drops the person at the start.
+    const finish=(message,{keepCamera=false}={})=>{
       if(!active)return
       setScanMessage(message)
-      setCamera(false)
+      if(!keepCamera)setCamera(false)
     }
     // The no-barcode timeout speaks only for a scan that has read nothing at all.
-    const timer=setTimeout(()=>{if(!held)finish(tx('products-no-barcode'))},45000)
+    const timer=setTimeout(()=>{if(!held)finish(tx('products-no-barcode'),{keepCamera:true})},45000)
     ;(async()=>{
       const cap=window.Capacitor
       if(cap?.isNativePlatform?.()&&cap?.Plugins?.RafeeqSystem?.ensureCameraPermission){
@@ -394,7 +408,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
     if(reportState==='sending'||!validMissCode(exact))return
     setReportState('sending')
     const result=await reportBarcodeMiss(exact)
-    setReportState(result==='sent'?'sent':result==='skipped'?'already':result==='signin'?'signin':'failed')
+    setReportState(missReportState(result))
   }
   // The queue takes a real account, so an anonymous session is offered the sign-in and the report then
   // goes on its own, without a second button to press.
@@ -404,7 +418,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
     const {signInWithGoogle,googleErrorText}=await import('../utils/googleAuth')
     try{await signInWithGoogle()}catch(error){setReportState('signin');setReportError(googleErrorText(error));return}
     const result=await reportBarcodeMiss(exact)
-    setReportState(result==='sent'?'sent':result==='skipped'?'already':result==='signin'?'signin':'failed')
+    setReportState(missReportState(result))
   }
   const watchUnknown=async()=>{
     if(watchState==='sending'||!validMissCode(exact))return
@@ -502,6 +516,10 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       <p className="text-sm">وجّه الكاميرا للباركود وخلي الرقم واضح جوه الصورة.</p>
     </div>}
     {scanMessage&&<p role="status" className="flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-sm leading-6 text-amber-900 dark:border-amber-900/40 dark:bg-amber-950/30 dark:text-amber-100"><Info className="mt-0.5 shrink-0" size={16} aria-hidden="true"/><span className="min-w-0">{scanMessage}</span></p>}
+    {scanMessage&&!camera&&!scanHold&&<div className="grid grid-cols-2 gap-2">
+      <button type="button" className={btnMain} onClick={()=>{setScanMessage('');setCamera(true)}}>{tr(tx('products-scan-again'),'Scan again')}</button>
+      <button type="button" className={btnSoft} onClick={()=>{setScanMessage('');file.current?.click()}}>{tr(tx('products-scan-from-image'),'Try a photo')}</button>
+    </div>}
     {!exact&&<header className="space-y-1.5 rounded-3xl border border-line bg-white p-3 sm:p-5 dark:border-night-line dark:bg-night-2">
       <h1 className="sr-only">{title || tr(tx('products-switch-product'), 'Products & alternatives')}</h1>
       <p className="max-w-prose text-xs leading-5 text-slate-600 dark:text-slate-300">{tr('«معندناش معلومات كفاية» معناها مفيش حكم عندنا، مش إن المنتج مش مقاطعة.','"Not enough information" means we have no judgement, not that a product is not boycotted.')}</p>
@@ -526,6 +544,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       {!exact&&<p className="text-sm leading-6 text-slate-600 dark:text-slate-300">{narrowed?tr('جرّب اسم تاني أو امسح الفلاتر.','Try another name or clear the filters.'):tr('تقدر تبعت اسم منتج ورابط مصدره لرادار، ويتضاف للدليل بعد المراجعة والنشر.','Send a product name and its source to Radar for review and publication.')}</p>}
       {!exact&&narrowed&&<button type="button" className={btnSoft} onClick={()=>{setFilters({});setSearch('')}}>{tr(tx('products-clear-search'),'Clear search and filters')}</button>}
       {exact&&<div className="space-y-2">
+        {reportState===''&&<button type="button" className={btnSoft} onClick={reportUnknown}>{tr(tx('products-report-missing'),'بلّغ إن الباركود مش مسجّل')}</button>}
         {reportState==='sending'&&<p role="status" className="text-xs leading-5 text-slate-600 dark:text-slate-300">{tr(tx('products-report-sending'),'Sending…')}</p>}
         {reportState==='sent'&&<p role="status" className="text-xs font-semibold leading-5 text-emerald-800 dark:text-mint">{tr(tx('products-report-sent'),'Sent for review. Only the barcode number, with no data about you.')}</p>}
         {reportState==='already'&&<p role="status" className="text-xs font-semibold leading-5 text-slate-600 dark:text-slate-300">{tr(tx('products-report-already'),'This barcode was already sent for review, with no data about you.')}</p>}

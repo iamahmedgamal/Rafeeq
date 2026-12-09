@@ -185,6 +185,8 @@ export const UI_TEXT = Object.freeze({
   'products-scan-hold-once': 'اتقرا مرة واحدة. لو الرقم صح كمّل، ولو مش واضح امسح تاني.',
   'products-scan-accept': 'هات المنتج',
   'products-scan-again': 'امسح تاني',
+  'products-scan-from-image': 'جرّب من صورة',
+  'products-report-missing': 'بلّغ إن الباركود مش مسجّل',
   'products-report-sending': 'جاري التبليغ…',
   'products-report-sent': 'وصل للمراجعة. بعتنا رقم الباركود بس، من غير أي بيانات عنك.',
   'products-report-already': 'الباركود ده اتبعت للمراجعة قبل كده، من غير أي بيانات عنك.',

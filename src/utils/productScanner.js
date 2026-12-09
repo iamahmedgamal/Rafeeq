@@ -1,7 +1,7 @@
 import { BrowserMultiFormatReader } from '@zxing/browser'
 import { BarcodeFormat, DecodeHintType, MultiFormatReader, BinaryBitmap, HybridBinarizer, RGBLuminanceSource } from '@zxing/library'
 import { codeFromBarcodeDetection } from './products.js'
-import { nextScanHold, SCAN_STEADY_READS } from './scanHold.js'
+import { nextScanHold, scanDelay, SCAN_STEADY_READS } from './scanHold.js'
 
 const formats = {
   [BarcodeFormat.EAN_8]:'ean_8', [BarcodeFormat.EAN_13]:'ean_13',
@@ -105,17 +105,20 @@ export async function scanProductVideo(video, onResult, onStatus=()=>{}, { stead
           hold=nextScanHold(hold,code,{required:steadyReads})
           onCandidate(hold.code,hold.reads)
           if(hold.steady){stop();onResult(hold.code);return}
-          // One read: keep looking for the same code instead of resolving on a single frame.
-          timer=setTimeout(tick,detector?120:180)
+          // One read: chase the same code immediately instead of resolving on a single frame or
+          // sitting out the ordinary pause while the barcode is still in front of the camera.
+          timer=setTimeout(tick,scanDelay({native:!!detector,chasing:true}))
           return
         }
         if(frames%10===0)onStatus(misread?'قريبنا: قرّب الباركود وثبّت الموبايل.':'بدوّر على الباركود… قرّب وخلّي الخطوط مفرودة.')
       }
     } catch {/* skip a bad frame */}
-    timer=setTimeout(tick,detector?120:180)
+    timer=setTimeout(tick,scanDelay({native:!!detector}))
   }
   tick()
-  return {stop}
+  // attempts() is the number of frames this scan has decoded, so a scan's real rate can be measured
+  // rather than assumed.
+  return {stop,attempts:()=>frames}
 }
 
 export async function scanProductImage(file) {

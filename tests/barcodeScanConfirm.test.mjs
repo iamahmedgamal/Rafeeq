@@ -4,7 +4,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { nextScanHold, SCAN_STEADY_READS } from '../src/utils/scanHold.js'
+import { nextScanHold, scanDelay, SCAN_DELAY_NATIVE, SCAN_DELAY_WASM, SCAN_STEADY_READS } from '../src/utils/scanHold.js'
 import { reportBarcodeMiss, readSentMisses } from '../src/utils/barcodeMiss.js'
 import { displayBarcode, gs1CountryHint } from '../src/utils/products.js'
 import * as products from '../src/utils/products.js'
@@ -121,4 +121,33 @@ test('the pack number is only what is shown: lookups and the report still take t
   assert.equal(codeFromScan(displayBarcode('04015400439110')), '04015400439110')
   assert.equal(codeFromScan(displayBarcode('6221031325007')), '06221031325007')
   assert.equal(displayBarcode(codeFromScan('04015400439110')), '4015400439110')
+})
+
+test('the loop chases the second read without the ordinary pause', () => {
+  assert.equal(scanDelay({ native: true }), SCAN_DELAY_NATIVE)
+  assert.equal(scanDelay({ native: false }), SCAN_DELAY_WASM)
+  assert.equal(scanDelay({ native: true, chasing: true }), 0)
+  assert.equal(scanDelay({ chasing: true }), 0)
+})
+
+test('a failed scan keeps the screen in the scan, with two ways back in', () => {
+  const src = read('src/components/ProductsDirectory.jsx')
+  assert.match(src, /scanMessage&&!camera&&!scanHold/, 'the retry buttons are not tied to a failed scan')
+  assert.match(src, /tx\('products-scan-again'\)/, 'no scan-again button on the retry row')
+  assert.match(src, /tx\('products-scan-from-image'\)/, 'no photo option on the retry row')
+  assert.match(src, /keepCamera:true/, 'the no-barcode timeout closes the camera instead of staying in the scan')
+})
+
+test('the live directory reports an unknown barcode by itself, not only the bundled one', () => {
+  const src = read('src/components/ProductsDirectory.jsx')
+  const start = src.indexOf('else if (exact) offReady')
+  const remote = src.slice(start, src.indexOf('return () => { current = false }', start))
+  assert.ok(start > 0 && remote.length > 100, 'the live lookup branch is not where this test expects it')
+  assert.match(remote, /reportBarcodeMiss\(exact\)/, 'the live path never reports the miss')
+  assert.match(remote, /found===null&&validMissCode\(exact\)/, 'the live path reports without checking that no record was found')
+})
+
+test('a card with no ruling offers the report before anything was sent', () => {
+  const src = read('src/components/ProductsDirectory.jsx')
+  assert.match(src, /reportState===''&&<button[^>]*onClick=\{reportUnknown\}/, 'the card has no one-tap report')
 })

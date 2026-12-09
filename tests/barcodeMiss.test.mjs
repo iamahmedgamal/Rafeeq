@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { reportBarcodeMiss, validMissCode, readSentMisses, sha256Hex, BARCODE_MISS_MAX_REMEMBERED } from '../src/utils/barcodeMiss.js'
+import { missReportState, reportBarcodeMiss, validMissCode, readSentMisses, sha256Hex, BARCODE_MISS_MAX_REMEMBERED } from '../src/utils/barcodeMiss.js'
 
 const store = () => { const m = new Map(); return { getItem: k => m.has(k) ? m.get(k) : null, setItem: (k, v) => m.set(k, String(v)) } }
 
@@ -90,4 +90,12 @@ test('admin panel reads only on buttons, thanks list is deleted after sending, d
   const transit = readFileSync(new URL('../src/components/CommunityTransit.jsx', import.meta.url), 'utf8')
   assert.match(transit, /limit\(100\)/)
   assert.match(transit, /visibilitychange/)
+})
+
+test('a report result maps to exactly one card state', () => {
+  assert.equal(missReportState('sent'), 'sent')
+  assert.equal(missReportState('skipped'), 'already')
+  assert.equal(missReportState('signin'), 'signin')
+  assert.equal(missReportState('failed'), 'failed')
+  assert.equal(missReportState(''), 'failed')
 })

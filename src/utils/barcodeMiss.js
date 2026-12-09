@@ -18,6 +18,10 @@ export async function sha256Hex(text) {
   const digest = await crypto.subtle.digest('SHA-256', bytes)
   return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('')
 }
+// The screen's state for a report result: the send says 'skipped' when this device already sent the
+// code, and the card says 'already' for that. One mapping, so the call sites cannot drift apart.
+export const missReportState = result => result === 'sent' ? 'sent' : result === 'skipped' ? 'already' : result === 'signin' ? 'signin' : 'failed'
+
 // Returns 'sent' | 'skipped' | 'signin' | 'failed'. Never throws.
 // 'skipped' means this device already sent this code. 'signin' means the queue only takes a real
 // account, so the screen must ask for sign-in instead of claiming the code went anywhere.
