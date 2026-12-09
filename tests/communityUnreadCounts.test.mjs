@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 const src = readFileSync(new URL('../src/AdminCommunity.jsx', import.meta.url), 'utf8')
 test('community tab labels and list counts print a number only after the data was read', () => {
   assert.doesNotMatch(src, /dataLoaded\?[^:]*:'\.\.\.'/)
-  assert.match(src, /`البوستات\$\{dataLoaded\?` \(\$\{posts\.length\}\)`:''\}`/)
+  assert.match(src, /`البوستات\$\{dataLoaded\?` \(\$\{posts\.length\} محمّل\)`:''\}`/, 'the count says it is what is loaded')
   assert.match(src, /dataLoaded\?posts\.length:'لسه ما اتقرأتش'/)
   assert.match(src, /\{dataLoaded&&<p title="80 في الدفعة/, 'the report count waits for the read')
 })

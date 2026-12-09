@@ -15,8 +15,17 @@ const cairoOffsetMs = time => {
   return Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour % 24, +parts.minute, +parts.second) - (time - ((time % 1000) + 1000) % 1000)
 }
 
+// يوم القاهرة للّحظة زي yyyy-mm-dd، للمقارنة بس.
+const cairoDay = time => { const p = cairoParts(time); return p.year + '-' + p.month + '-' + p.day }
+
 // المدة لحد أول لحظة التاريخ فيها بيتغيّر في القاهرة. بيتحسب مرتين: مرة بفرق توقيت دلوقتي، ومرة بفرق
 // توقيت اللحظة اللي طلعت — كفاية عشان تظبيط التوقيت الصيفي اللي بيحصل عند نص الليل.
+//
+// وبعد الحساب بيتقاس على الساعة نفسها، لأن الحساب بالفرق بيتوه بالظبط في الليلة اللي الساعة بتتنطّ فيها عند
+// نص الليل (أول التوقيت الصيفي): منتصف الليل مش موجود في الساعة المحلية، فالهدف ممكن يقع ميللي ثانية قبل ما
+// اليوم يتغيّر، أو يبقى في الماضي خالص. وMath.max(1000, …) كان بيحوّل التانية دي لـ1000، فيرن المؤقّت 3,600
+// مرة في الساعة دي وكل رنّة تعيد رسم الشاشة (App.jsx). فلما الهدف ميلاقيش يوم جديد، بنقيس أول لحظة يومها
+// مختلف بين دلوقتي وبعد 26 ساعة، وأطول يوم في القاهرة 25 ساعة، فـ26 بتخرج برّه اليوم دايمًا.
 export function msToNextCairoMidnight(now = Date.now()) {
   const parts = cairoParts(now)
   const wallNow = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour % 24, +parts.minute, +parts.second)
@@ -24,6 +33,16 @@ export function msToNextCairoMidnight(now = Date.now()) {
   const wallMidnight = wallNow - intoDay + 86400000
   let target = wallMidnight - cairoOffsetMs(now)
   target = wallMidnight - cairoOffsetMs(target)
+  const today = cairoDay(now)
+  if (target - now <= 0 || cairoDay(target) === today) {
+    let early = now, late = now + 26 * 3600000
+    while (late - early > 1) {
+      const mid = early + Math.floor((late - early) / 2)
+      if (cairoDay(mid) === today) early = mid
+      else late = mid
+    }
+    target = late
+  }
   return Math.max(1000, target - now)
 }
 

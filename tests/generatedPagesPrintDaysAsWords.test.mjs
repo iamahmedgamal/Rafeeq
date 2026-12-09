@@ -14,12 +14,23 @@ import path from 'node:path'
 //   - <meta content="…">, the same machine metadata for social previews.
 // sitemap.xml keeps ISO days for the same reason and has its own check below.
 //
-// CEILING IS TEMPORARY. On 9 Dec 2026 the SEO page generator (scripts/gen-seo.mjs) still printed 313 days as
-// numbers and 458 ISO days in text across 156 of the 166 generated pages. Leen Al-Waraq owns that generator and
-// is fixing it; whoever lands that fix lowers these three numbers to zero in the same patch. Until then this is a
-// freeze on a known defect so no new page can join it, not a target: the numbers only go down. A drop does not
-// fail the test (progress is not a regression), but the ceiling has to follow it down.
-const CEILING = { pages: 156, dmy: 313, iso: 458 }
+// EXACT SINCE 9 Dec 2026, NO LONGER A CEILING. The SEO page generator (scripts/gen-seo.mjs) that printed 313 days
+// as numbers and 458 ISO days across 156 of the 166 generated pages now prints them in words, and the last
+// dd/mm/yyyy a reader could still see («بتتجدد 12/01/2027», three times in public/preview/screens/index.html) went
+// to words in the same patch. What is left is the three pages in PAGE_BACKLOG below, and these three numbers are
+// their exact sum: 3 pages, no dd/mm/yyyy at all, 3 ISO days. They are asserted with === so a drop fails too, and
+// the map has to follow the backlog down. Ahmed, 9 Dec.
+const CEILING = { pages: 3, dmy: 0, iso: 3 }
+
+// Every generated page that still prints a day as numbers, with the exact count it is allowed and why it is still
+// there. Membership, not totals: with totals alone one page could leave the backlog while another joined and the
+// test stayed green, which is the hole this map closes. An entry has to match its count exactly, so a page that is
+// fixed fails here until its line is dropped, and a page that is not listed has to print no day at all.
+const PAGE_BACKLOG = new Map([
+  ['public/official-sources.html', { dmy: 0, iso: 1, why: 'the ISO day sits inside the nosi.gov.eg news URL printed as the link text in <bdi>, not a day a reader reads' }],
+  ['public/official-sources-play.html', { dmy: 0, iso: 1, why: 'the same nosi.gov.eg URL text on the Play copy' }],
+  ['public/transit/hubs/greater-cairo/index.html', { dmy: 0, iso: 1, why: 'scripts/gen-transit-pages.mjs writes «في 2026-11-28» into the fare row note; the generator has to write it in words' }]
+])
 
 const ROOT = new URL('..', import.meta.url).pathname
 const DMY = /(?<![\d/])\d{1,2}\/\d{1,2}\/\d{4}(?![\d/])/g
@@ -43,22 +54,26 @@ function readerText(html) {
     .replace(/<meta[^>]*>/gi, ' ')
 }
 
-test('no generated page joins the numeric-day backlog, and the backlog never grows', () => {
+test('no generated page prints a day as numbers outside the named backlog', () => {
   const pages = walkHtml('public')
   assert.ok(pages.length > 100, 'expected the generated public pages to be present, found ' + pages.length)
-  let withDays = 0, dmy = 0, iso = 0
-  const worst = []
+  const found = new Map()
+  let dmy = 0, iso = 0
   for (const page of pages) {
     const text = readerText(fs.readFileSync(path.join(ROOT, page), 'utf8'))
     const a = (text.match(DMY) || []).length, b = (text.match(ISO) || []).length
-    if (a || b) withDays++
     dmy += a; iso += b
-    if (a + b) worst.push(page + ' (' + (a + b) + ')')
+    if (a || b) found.set(page, { dmy: a, iso: b })
   }
-  const now = 'now ' + withDays + ' pages, ' + dmy + ' days as dd/mm/yyyy, ' + iso + ' days as ISO in text'
-  assert.ok(withDays <= CEILING.pages, 'generated pages printing days as numbers grew: ' + now + ', ceiling ' + CEILING.pages + ' pages — ' + worst.slice(0, 10).join(', '))
-  assert.ok(dmy <= CEILING.dmy, 'days printed as dd/mm/yyyy grew: ' + now + ', ceiling ' + CEILING.dmy)
-  assert.ok(iso <= CEILING.iso, 'ISO days in visible text grew: ' + now + ', ceiling ' + CEILING.iso)
+  const now = 'now ' + found.size + ' pages, ' + dmy + ' days as dd/mm/yyyy, ' + iso + ' days as ISO in text'
+  const unlisted = [...found].filter(([page]) => !PAGE_BACKLOG.has(page))
+  assert.deepEqual(unlisted, [], 'these generated pages print a day as numbers and are not in the backlog: ' + unlisted.map(([page, counts]) => page + ' (' + (counts.dmy + counts.iso) + ')').join(', ') + '. ' + now)
+  for (const [page, allowed] of PAGE_BACKLOG) {
+    assert.deepEqual(found.get(page) || { dmy: 0, iso: 0 }, { dmy: allowed.dmy, iso: allowed.iso }, page + ' no longer prints the days the backlog records (' + allowed.why + '), so drop it from the backlog. ' + now)
+  }
+  assert.equal(found.size, CEILING.pages, 'generated pages printing days as numbers: ' + now + ', the backlog lists ' + CEILING.pages)
+  assert.equal(dmy, CEILING.dmy, 'days printed as dd/mm/yyyy: ' + now)
+  assert.equal(iso, CEILING.iso, 'ISO days in visible text: ' + now)
 })
 
 test('the sitemap keeps ISO days, because that is what the format is', () => {
