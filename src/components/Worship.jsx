@@ -1468,27 +1468,27 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         <div className="rf-pane-in space-y-3">
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <p className="text-xs text-slate-500">{cachedCount === 0 && !dlState.busy ? 'المصحف كامل، أوفلاين بعد أول تحميل' : 'استكمال القراءة والتدبر'}</p>
-                <p className="text-sm font-bold">{readResume ? `كمّل من ${wirdResumeLabel(readResume)}` : 'هتبدأ من الفاتحة'}</p>
-                <p className="mt-0.5 text-xs text-slate-400">{cachedCount > 0 ? `${arabicCount(cachedCount, PAGE_COUNT, { dropDigitForOneTwo: true })} أوفلاين` : 'حمّل جزءاً للقراءة بدون إنترنت'}</p>
-              </div>
+              {/* One sentence, one size, one weight, one colour, start-aligned. It used to be three paragraphs with
+                  three different type treatments, so it read as three unrelated lines. */}
+              <p className="min-w-0 flex-1 text-start text-xs leading-5 text-slate-500 dark:text-slate-400">
+                {cachedCount === 0 && !dlState.busy ? 'المصحف كامل، أوفلاين بعد أول تحميل' : 'استكمال القراءة والتدبر'} · {readResume ? `كمّل من ${wirdResumeLabel(readResume)}` : 'هتبدأ من الفاتحة'} · {cachedCount > 0 ? `${arabicCount(cachedCount, PAGE_COUNT, { dropDigitForOneTwo: true })} أوفلاين` : 'حمّل جزءاً للقراءة بدون إنترنت'}
+              </p>
               <div className="flex flex-wrap gap-2">
-                <button onClick={() => { setPage(lastPage); setTafsirOpen(true) }} className="inline-flex items-center gap-1.5 rounded-2xl border border-brand/30 bg-brand/10 px-3 py-2 text-xs font-extrabold text-brand-ink dark:text-mint"><BookOpen size={14} aria-hidden="true"/> التفسير الميسر</button>
-                <button onClick={() => setShowTools(v => !v)} className="rounded-2xl border border-softgray bg-cream px-3 py-2 text-xs font-bold text-ink dark:border-night-line dark:bg-night dark:text-softgray">{showTools ? 'إخفاء الإعدادات' : 'إعدادات والتحميل'}</button>
-                {cachedCount === 0 && !dlState.busy
-                  ? <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl border border-brand/40 bg-white px-5 py-2.5 text-sm font-extrabold text-brand shadow-sm dark:border-mint/30 dark:bg-night dark:text-mint">{readResume ? 'كمّل من هنا' : 'افتح المصحف'}</button>
-                  : <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl bg-brand px-5 py-2.5 text-sm font-extrabold text-white shadow-sm">{readResume ? 'كمّل من هنا' : 'افتح المصحف'}</button>}
+                {/* Three levels, one radius, and only the primary is filled: two of these four used to carry a
+                    background a hair away from the card, so they read as plain text next to a real button. */}
+                <button onClick={() => { setPage(lastPage); setTafsirOpen(true) }} className="inline-flex items-center gap-1.5 rounded-2xl px-2 py-2 text-xs font-extrabold text-brand-ink dark:text-mint"><BookOpen size={14} aria-hidden="true"/> التفسير الميسر</button>
+                <button onClick={() => setShowTools(v => !v)} className="rounded-2xl px-2 py-2 text-xs font-bold text-slate-600 dark:text-slate-300">{showTools ? 'إخفاء الإعدادات' : 'إعدادات والتحميل'}</button>
+                <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl bg-brand px-5 py-2.5 text-sm font-extrabold text-white shadow-sm">{readResume ? 'كمّل من هنا' : (cachedCount === 0 && !dlState.busy ? 'حمّل وافتح' : 'افتح المصحف')}</button>
               </div>
             </div>
             {cachedCount === 0 && !dlState.busy && (
               <>
-                <p className="mt-2 text-xs leading-5 text-slate-400">حمّل الـ604 صفحة مرة واحدة (يُفضل على واي فاي) واقرأ بعدها من غير نت. لو التحميل اتقطع، دوس نفس الزرار وهيكمّل من حيث وقف — المحفوظ مش بيضيع.</p>
-                <button onClick={() => startDownload(1, 604)} className="mt-2.5 inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-extrabold text-white"><Download size={14} aria-hidden="true"/> تحميل المصحف كاملاً</button>
+                <p className="mt-2 text-start text-xs leading-5 text-slate-400">حمّل الـ604 صفحة مرة واحدة (يُفضل على واي فاي) واقرأ بعدها من غير نت. لو التحميل اتقطع، دوس نفس الزرار وهيكمّل من حيث وقف — المحفوظ مش بيضيع.</p>
+                <button onClick={() => startDownload(1, 604)} className="mt-2.5 inline-flex items-center gap-1.5 rounded-2xl border border-brand/40 bg-brand/10 px-4 py-2 text-xs font-extrabold text-brand-ink dark:border-mint/30 dark:bg-mint/10 dark:text-mint"><Download size={14} aria-hidden="true"/> تحميل المصحف كاملاً</button>
               </>
             )}
             <MushafLinkNote lang={lang} show={mushafLinkNoteShown({ known: linkKnown, cachedPages: cachedCount, busy: dlState.busy })} />
-            <p className="mt-2 text-xs leading-5 text-slate-400">المصدر: مصحف المدينة المنورة برسم عثماني وتلاوة آية بآية من الصفحة الحالية + التفسير الميسر والجلالين.</p>
+            <p className="mt-2 text-start text-xs leading-5 text-slate-400">المصدر: مصحف المدينة المنورة برسم عثماني وتلاوة آية بآية من الصفحة الحالية + التفسير الميسر والجلالين.</p>
             {showTools && <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-softgray pt-3 dark:border-night-line">
               <select value={reciter} onChange={e => { setReciter(e.target.value); ls.set('rafeeq_reciter', e.target.value) }} className="flex-1 rounded-xl border border-slate-200 bg-cream px-2.5 py-2 text-xs dark:border-night-line dark:bg-night">
                 {RECITERS.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
@@ -1589,7 +1589,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                     <span className="min-w-0 truncate">الصلاة الجاية: {prayerProg.nextLabel}</span>
                     <span className={'shrink-0 whitespace-nowrap tabular-nums '+(prayerProg.minsLeft <= 15 ? 'font-bold text-amber-700 dark:text-amber-300' : '')} style={prayerProg.minsLeft <= 15 ? undefined : { color: 'rgb(var(--rf-brand-text))' }}>{remainingAr(prayerProg.minsLeft)}</span>
                   </div>
-                  <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-night">
+                  {/* #f1f5f9 on a white card is 1.1:1, so the unfilled part read as a broken white notch instead of a
+                      track. Neutral grey, not the brand colour: the fill turns amber in the last 15 minutes. */}
+                  <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-300 dark:bg-white/15">
                     <div className="h-full rounded-full transition-all duration-500" style={{ width: `${prayerProg.pct}%`, backgroundColor: prayerProg.minsLeft <= 15 ? '#D9A93E' : 'rgb(var(--c-brand))' }} />
                   </div>
                 </div>
@@ -1598,13 +1600,16 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           )}
 
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
-            <div className="mb-3 flex items-start justify-between gap-2">
+            {/* The title shared this row with the country picker, so at 390px it was squeezed into a 128px column and
+                wrapped to two lines, and the two pickers sat in a 62% column while the town list under them was full
+                width. One column: the title on its own line, every list the same width. */}
+            <div className="mb-3 flex flex-col gap-2">
               <div className="min-w-0">
                 <h3 className="flex items-center gap-2 font-bold"><Clock size={18} className="text-emerald" />مواقيت الصلاة</h3>
               </div>
-              <div className="flex min-w-0 max-w-[62%] shrink flex-col gap-1">
+              <div className="flex min-w-0 flex-col gap-1">
                 <label htmlFor="rfq-prayer-country" className="text-[13px] font-bold text-slate-500 dark:text-slate-400">الدولة</label>
-                <input type="search" value={countryQ} onChange={e=>setCountryQ(e.target.value)} placeholder="دوّر على الدولة" aria-label="بحث في الدول" className="w-full min-w-0 rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night" />
+                <input type="search" value={countryQ} onChange={e=>setCountryQ(e.target.value)} placeholder="دوّر على الدولة" aria-label="بحث في الدول" className="w-full min-w-0 rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs placeholder:text-slate-500 dark:border-night-line dark:bg-night dark:placeholder:text-slate-400" />
                 <select id="rfq-prayer-country" aria-label="دولة مواقيت الصلاة" value={shownCountry} onChange={e => {
                   const value = e.target.value
                   setCountry(value)
@@ -1662,8 +1667,12 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               </div>
             )}
             <p data-testid="prayer-method-line" className="mb-2 text-xs text-slate-600 dark:text-slate-300">المواقيت حسب طريقة {methodPhrase}</p>
-            {city===''&&prayers&&!prayers.locationIsGps&&locPerm==='denied'&&<div data-testid="prayer-gps-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">صلاحية الموقع مقفولة، فبنعرض مواقيت {fallbackPlace}{zoneHint}، ومش متظبطة على مكانك.</p><button type="button" onClick={grantLocation} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الموقع':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-xs leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالموقع، وبعدين اضغط الزرار ده تاني.</p>}</div>}
-            {city===''&&prayers&&!prayers.locationIsGps&&locPerm!=='denied'&&<div role="alert" data-testid="prayer-gps-fallback" className="mb-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 dark:border-amber-800 dark:bg-amber-950/40"><p className="text-xs font-bold leading-5 text-amber-800 dark:text-amber-200">صلاحية الموقع مش متاحة، فبنعرض مواقيت {fallbackPlace}{zoneHint}.</p><button type="button" onClick={useMyLocation} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">استخدم موقعي الحالي</button></div>}
+            {/* A refusal is the only case that is a warning: it says what we fall back to and how to change it. */}
+            {city===''&&prayers&&!prayers.locationIsGps&&locPerm==='denied'&&<div data-testid="prayer-gps-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">صلاحية الموقع مقفولة، فبنعرض مواقيت {fallbackPlace}{zoneHint}. تقدر تغيّرها في أي وقت.</p><button type="button" onClick={grantLocation} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الموقع':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-xs leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالموقع، وبعدين اضغط الزرار ده تاني.</p>}</div>}
+            {/* Before the app has asked there is no permission to report and nothing went wrong: a new user was shown
+                «صلاحية الموقع مش متاحة» in an amber box as the first thing on the screen, and the app had never asked.
+                The default city is stated plainly, with the one tap that would use the device's place. */}
+            {city===''&&prayers&&!prayers.locationIsGps&&locPerm!=='denied'&&locPerm!=='granted'&&<div data-testid="prayer-gps-fallback" className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 dark:border-night-line dark:bg-night"><p className="text-xs leading-5 text-slate-600 dark:text-slate-300">المواقيت على {fallbackPlace}{zoneHint}.</p><button type="button" onClick={useMyLocation} className="shrink-0 text-xs font-extrabold text-brand">استخدم موقعي</button></div>}
             {city!==''&&prayers&&!prayers.locationIsGps&&locPerm!=='granted'&&!gpsPromptOff&&<div data-testid="prayer-switch-to-gps" className="mb-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 dark:border-amber-800 dark:bg-amber-950/40"><div className="flex items-start justify-between gap-2"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">المواقيت على {prayers.gov||prayerCityLabel(city)||countryCity}. تحب تخلّيها حسب موقعك؟</p><button type="button" aria-label="إغلاق" onClick={dismissGpsPrompt} className="shrink-0 rounded-full p-1 text-amber-700 dark:text-amber-300"><X size={15}/></button></div><button type="button" onClick={switchToGps} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()&&locPerm==='denied'?'افتح الإعدادات وفعّل الموقع':'حسب موقعي'}</button></div>}
             {notifPerm==='denied'&&<div data-testid="prayer-notif-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">الإشعارات مقفولة، فتنبيه الأذان ومواقيت الصلاة مش هيوصلك.</p><button type="button" onClick={grantNotifications} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الإشعارات':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-xs leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالإشعارات، وبعدين اضغط الزرار ده تاني.</p>}</div>}
             {gpsEnableError&&<p role="alert" className="mb-2 text-xs text-red-700">{gpsEnableError}</p>}
@@ -1731,7 +1740,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint">متابعة صلوات اليوم</h3>
+              <div className="flex min-w-0 items-center gap-2">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint"><Clock size={18} aria-hidden="true" /></span>
+                <h3 className="min-w-0 text-sm font-extrabold text-brand-ink dark:text-mint">متابعة صلوات اليوم</h3>
+              </div>
               <span role="status" aria-live="polite" className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">
                 {fardNames.filter(([k]) => !!todayPrayers[k]).length} / 5 فروض
               </span>

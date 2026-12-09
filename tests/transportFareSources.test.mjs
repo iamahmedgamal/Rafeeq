@@ -34,5 +34,10 @@ test('the LRT fare prints the page and day it was read from', () => {
 // it up as a fresh reading.
 test('the source date line prints the stamp the source itself gives', () => {
   assert.ok(transit.includes('data-testid="transit-source-date"'), 'the tab prints the source\'s own update stamp')
-  assert.ok(transit.includes('{TRANSIT_SOURCES[sub].verifiedAt}'), 'the stamp is the recorded one, not a computed date')
+  // Changed when the metro tab started reading two sources on two days: the fares come from the governorate
+  // ticket page (read 2026-12-09, stamps itself June 2026) and the station count from the tunnels authority
+  // (November 2026). A tab read on one day still prints the recorded stamp; a tab read on two days prints each
+  // date beside what it belongs to, because a date printed under another source's numbers is a wrong claim.
+  assert.ok(transit.includes('TRANSIT_SOURCES[sub].verifiedAt'), 'a tab with one read still prints the recorded stamp, not a computed date')
+  assert.ok(transit.includes('SOURCE_DATE_BY_TAB={'), 'a tab whose sources were read on different days prints each date beside what it belongs to')
 })

@@ -65,13 +65,20 @@ const ALL = 'الكل'
 // companies' own booking sites. One line crediting the tunnels authority under the bus prices credits the
 // wrong body for every number above it, so the line follows the tab.
 const SOURCE_LINE_BY_TAB={
-  metro:'الهيئة القومية للأنفاق (nat.gov.eg) وشركة مترو القاهرة',
-  brt:'بوابة محافظة القاهرة (cairo.gov.eg) لأسعار التذاكر',
+  metro:'الهيئة القومية للأنفاق (nat.gov.eg) لعدد المحطات، وصفحة تذاكر المترو على بوابة محافظة القاهرة (cairo.gov.eg) لأسعار التذاكر',
+  brt:'بوابة محافظة القاهرة (cairo.gov.eg) لأسعار التذاكر ومواعيد التشغيل',
   lrt:'الهيئة القومية للأنفاق',
   trains:'الهيئة القومية لسكك حديد مصر (obs.enr.gov.eg)',
   intercity:'مواقع شركات الأتوبيس نفسها (سوبر جيت، جو باص وغيرهم)',
   buses:'المصادر الرسمية للخطوط',
   community:'المصادر المكتوبة على كل سجل',
+}
+// A tab whose sources were read on different days says each date beside what it belongs to, instead of
+// stamping the whole tab with one date. The metro is the case: the fares come from the governorate's ticket
+// page (which stamps itself June 2026 and was read on 2026-12-09) and the station count from the tunnels
+// authority, read in November 2026.
+const SOURCE_DATE_BY_TAB={
+  metro:'أسعار التذاكر: صفحة تذاكر المترو على بوابة محافظة القاهرة (آخر تحديث على الصفحة: يونيو 2026)، اتقرأت 09/12/2026 · عدد المحطات: الهيئة القومية للأنفاق (آخر تحديث مكتوب عندها: نوفمبر 2026).',
 }
 
 function distKm(lat1,lng1,lat2,lng2){
@@ -552,7 +559,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
             {/* The route name sat inside a 40px circle meant for an icon, so a long name spilled over the line
                 under it. It is a heading now, with the meta line under it. */}
             <h3 className="text-base font-extrabold text-nile dark:text-white">{BRT_ROUTE.name}</h3>
-            <p className="text-xs text-slate-500">{arabicCount(BRT_ROUTE.stations.length,STATION_COUNT)} · طول المسار {BRT_ROUTE.lengthKm} كم · يومياً 6 ص – 12 م (كل 5–10 د)</p>
+            <p className="text-xs text-slate-500">{arabicCount(BRT_ROUTE.stations.length,STATION_COUNT)} في بياناتنا · طول المسار {BRT_ROUTE.lengthKm} كم · 24 ساعة على 3 دوريات (صفحة بوابة محافظة القاهرة، آخر تحديث على الصفحة: يونيو 2026، اتقرأت 09/12/2026)</p>
           </div>
           <span className="rounded-full bg-mint-wash px-2.5 py-1 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{brtFareRange}</span>
         </div>
@@ -956,7 +963,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       {mapRoute&&mapRoute.line4&&<p data-testid="metro-map-line4" className="text-center text-xs leading-5 text-amber-300">الرسمة دي مش فيها الخط الرابع.</p>}
     </div>,document.body)}
     <p data-testid="transit-source-line" className="mt-4 text-center text-xs leading-5 text-slate-600 dark:text-slate-400">مصادر البيانات: {SOURCE_LINE_BY_TAB[sub]}. الأسعار والمواعيد قد تتغير، راجع الجهة الرسمية.</p>
-    {TRANSIT_SOURCES?.[sub]?.verifiedAt&&<p data-testid="transit-source-date" className="mt-1 text-center text-xs leading-5 text-slate-500 dark:text-slate-400">آخر تحديث مكتوب على المصدر: {TRANSIT_SOURCES[sub].verifiedAt}.</p>}
+    {(SOURCE_DATE_BY_TAB[sub]||TRANSIT_SOURCES?.[sub]?.verifiedAt)&&<p data-testid="transit-source-date" className="mt-1 text-center text-xs leading-5 text-slate-500 dark:text-slate-400">{SOURCE_DATE_BY_TAB[sub]||('آخر تحديث مكتوب على المصدر: '+TRANSIT_SOURCES[sub].verifiedAt+'.')}</p>}
     {sub==='trains'&&<details className="mt-2 px-2 text-xs leading-6 text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">عن المصدر</summary><p className="mt-1">الأسعار والمواعيد في قائمة القطارات دي نتائج بحث مسجلة من موقع حجز السكة الحديد الرسمي، مش جدول دائم ولا سعر حالي ولا تأكيد مقاعد. أما عدد المقاعد فمش مسجل هنا: بيتقرأ من نفس الموقع لحظة ما تطلبه، ومكتوب جنبه وقت القراءة. اختلاف النتائج بين يومين أو غياب رقم مش دليل إن خدمة اتلغت. كل الأسعار بالجنيه، لاتجاه واحد وبدون الخدمات الإضافية.</p></details>}
   </div>
 }
