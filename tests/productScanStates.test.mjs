@@ -34,7 +34,7 @@ test('the three states stay apart: brand-only keeps the not-added line, no-recor
 })
 
 test('the sheet that opens over a scan drops the reason and alternatives blocks', () => {
-  assert.match(sheet, /sharing, scan = false \}\)/)
+  assert.match(sheet, /sharing, scan = false, onReport = reportBarcodeMiss \}\)/)
   assert.match(sheet, /\{!scan && classification !== 'unknown' && \(row\.campaign \|\| row\.reason\)/)
   assert.match(sheet, /\{!scan && classification !== 'unknown' && !!alternativesFor\(row\)\.items\.length/)
   assert.match(sheet, /\{scan && barcodeText &&/)

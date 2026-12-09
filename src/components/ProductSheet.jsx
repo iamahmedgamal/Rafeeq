@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
-import { ExternalLink, Share2, X } from 'lucide-react'
+import { ExternalLink, Flag, Share2, X } from 'lucide-react'
 import { alternativesFor, currentProductClassification, isValidProductImage, nameLineExtras, PRODUCT_CATEGORIES, productBrandFallback } from '../utils/products'
 import { brandCardPresentation } from '../utils/brandPresentation.js'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { reportBarcodeMiss } from '../utils/barcodeMiss'
-import { CPA_COMPLAINT_URL, rightsChecklist, changeReportCode, takeChangeReportSlot } from '../utils/productRights'
+import { CPA_COMPLAINT_URL, rightsChecklist, changeReportTarget, sendProductReport, takeChangeReportSlot } from '../utils/productRights'
 import { arDate } from '../utils/dateFormat.js'
 
 // Bottom sheet shown when a product is tapped or a barcode is scanned.
@@ -16,7 +16,7 @@ const BADGE = {
 const link = 'inline-flex items-center gap-1 break-words font-bold text-brand underline dark:text-mint'
 const productLogo = value => /^\/product-logos\/[A-Za-z0-9._-]+\.(?:webp|png|jpe?g)$/i.test(String(value || '').trim()) ? String(value).trim() : ''
 
-export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onShare, sharing, scan = false }) {
+export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onShare, sharing, scan = false, onReport = reportBarcodeMiss }) {
   const en = lang === 'en'
   const tr = (ar, english) => en ? english : ar
   const [reportState, setReportState] = useState('')
@@ -28,8 +28,14 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
     return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = previous }
   }, [onClose])
   if (!row) return null
-  const reportCode = changeReportCode(row)
-  const sendChangeReport = async () => { if (reportState === 'sending') return; if (!takeChangeReportSlot()) { setReportState('limit'); return } setReportState('sending'); const r = await reportBarcodeMiss(reportCode); setReportState(r === 'failed' ? 'failed' : 'sent') }
+  // The report about this product travels with the two things that say which product it is: the barcode
+  // from the record and the name this card prints. Nothing about the person goes with it.
+  const reportTarget = changeReportTarget(row)
+  const sendReport = async () => {
+    if (!reportTarget || reportState === 'sending') return
+    setReportState('sending')
+    setReportState(await sendProductReport(row, { report: onReport, slot: takeChangeReportSlot }))
+  }
   const raw = currentProductClassification(row, criteria)
   const classification = raw === 'reviewed' ? 'unknown' : raw
   // A product with no current verdict of its own used to print nothing about its maker, even when the
@@ -103,6 +109,15 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
       {hasSource && row.verifiedAt && onShare && <button type="button" disabled={Boolean(sharing)} onClick={() => onShare(row, classification)} className="rf-tap mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">
         <Share2 size={15}/>{sharing === row.id ? tr('جاري تجهيز البطاقة…', 'Generating card…') : tr('شارك بطاقة المنتج', 'Share product card')}
       </button>}
+      {reportTarget && <div className="mt-3 text-xs">
+        {reportState === '' && <button type="button" onClick={sendReport} className="rf-tap inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-line px-3 py-2 font-bold text-slate-600 dark:border-night-line dark:text-slate-300">
+          <Flag size={14} aria-hidden="true"/>{tr('بلّغ إن فيه حاجة غلط في بيانات المنتج', 'Report something wrong with this product')}
+        </button>}
+        {reportState === 'sending' && <p role="status" className="text-center font-semibold text-slate-600 dark:text-slate-300">{tr('جاري التبليغ…', 'Sending…')}</p>}
+        {reportState === 'sent' && <p role="status" className="rounded-xl bg-mint-wash/60 p-2.5 font-bold text-nile dark:bg-brand/15 dark:text-mint">{tr('وصل البلاغ ومعاه اسم المنتج والباركود، من غير أي بيانات عنك.', 'Sent, with the product name and barcode, and nothing about you.')}</p>}
+        {reportState === 'limit' && <p role="status" className="rounded-xl bg-amber-50 p-2.5 font-semibold text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">{tr('وصلنا الحد اليومي للبلاغات من الجهاز ده. جرّب تاني بكرة.', 'The daily report limit for this device is reached. Try again tomorrow.')}</p>}
+        {reportState === 'failed' && <p role="alert" className="rounded-xl bg-rose-50 p-2.5 font-semibold text-rose-800 dark:bg-rose-950/30 dark:text-rose-200">{tr('البلاغ ما اتبعتش. اتأكد من النت وجرّب تاني.', 'It did not send. Check your connection and try again.')}</p>}
+      </div>}
     </div>
   </div>
 }

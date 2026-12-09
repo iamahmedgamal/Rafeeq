@@ -36,7 +36,7 @@ test('firestore rule allows create-only with gtin and ts', async () => {
   const { readFileSync } = await import('node:fs')
   const rules = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8')
   const block = rules.slice(rules.indexOf('match /barcodeMisses/{id}'), rules.indexOf('match /barcodeWatchers/{id}'))
-  assert.match(block, /hasOnly\(\['gtin','ts'\]\)/)
+  assert.match(block, /hasOnly\(\['gtin','name','ts'\]\)/)
   assert.match(block, /allow update: if false/)
   assert.match(block, /allow read, delete: if can\('catalog'\)/)
   assert.doesNotMatch(block, /uid/)

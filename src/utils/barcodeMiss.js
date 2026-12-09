@@ -1,9 +1,19 @@
-// Barcode that is not in the bundled directory: send ONLY the code number, once per device per code.
-// The document id is the SHA-256 of the code, so every device that scans the same unknown code
-// writes the same single document (create-only in firestore.rules). No uid, no device id, no name.
+// A report about a product: the barcode, and the product name the screen was printing, once per device
+// per code. The name is what the report was missing - a bare number told the reviewer nothing about
+// which product it was about. The document id is the SHA-256 of the code, so every device that reports
+// the same code writes the same single document (create-only in firestore.rules). No uid, no device id,
+// nothing about the person.
 export const BARCODE_MISS_KEY = 'rfq_bc_miss_sent'
+export const REPORT_NAME_MAX = 80
 export const BARCODE_MISS_MAX_REMEMBERED = 200
 export const validMissCode = code => /^\d{8,14}$/.test(String(code || ''))
+
+// The product name as the report carries it: one line, trimmed, capped, and nothing at all for a value
+// that is not a name (a bare number is the barcode again, not a name).
+export function reportName(value) {
+  const clean = String(value || '').replace(/\s+/g, ' ').trim().slice(0, REPORT_NAME_MAX).trim()
+  return clean && !/^[\d\s]+$/.test(clean) ? clean : ''
+}
 
 export function readSentMisses(storage = typeof localStorage === 'undefined' ? null : localStorage) {
   try { const v = JSON.parse(storage?.getItem(BARCODE_MISS_KEY) || '[]'); return Array.isArray(v) ? v.filter(validMissCode) : [] } catch { return [] }
@@ -33,17 +43,18 @@ export const silentAutoReportState = result => {
 // Returns 'sent' | 'skipped' | 'signin' | 'failed'. Never throws.
 // 'skipped' means this device already sent this code. 'signin' means the queue only takes a real
 // account, so the screen must ask for sign-in instead of claiming the code went anywhere.
-export async function reportBarcodeMiss(code, { storage, send, getUser } = {}) {
+export async function reportBarcodeMiss(code, { storage, send, getUser, name } = {}) {
   if (!validMissCode(code)) return 'skipped'
   if (readSentMisses(storage).includes(code)) return 'skipped'
+  const label = reportName(name)
   try {
     const id = await sha256Hex(code)
-    if (send) await send(id, code)
+    if (send) await send(id, code, label)
     else {
       const user = getUser ? await getUser() : await (await import('../firebase')).ensureAuth()
       if (!user || user.isAnonymous) return 'signin'
       const [{ doc, setDoc, serverTimestamp }, { db }] = await Promise.all([import('firebase/firestore'), import('../firebase')])
-      await setDoc(doc(db, 'barcodeMisses', id), { gtin: code, ts: serverTimestamp() })
+      await setDoc(doc(db, 'barcodeMisses', id), { gtin: code, ...(label ? { name: label } : {}), ts: serverTimestamp() })
     }
     rememberMiss(code, storage)
     return 'sent'

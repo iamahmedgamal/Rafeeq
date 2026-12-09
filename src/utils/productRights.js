@@ -23,6 +23,25 @@ export function changeReportCode(row) {
   return /^\d{8,14}$/.test(code) ? code : ''
 }
 
+// The report about the product the person was standing on: the barcode from the record and the name the
+// card was printing. A record with no usable barcode has nothing to report, so it returns null and the
+// card shows no button - never a report that cannot say which product it is about.
+export function changeReportTarget(row) {
+  const code = changeReportCode(row)
+  if (!code) return null
+  return { code, name: String(row?.name || row?.nameEn || '').trim() }
+}
+
+// One send for the card, so the payload cannot drift from the target it was built from. Returns the
+// state the card prints: 'skip' (nothing to report) | 'limit' | 'failed' | 'sent'.
+export async function sendProductReport(row, { report, slot } = {}) {
+  const target = changeReportTarget(row)
+  if (!target || typeof report !== 'function') return 'skip'
+  if (typeof slot === 'function' && !slot()) return 'limit'
+  const result = await report(target.code, { name: target.name })
+  return result === 'failed' ? 'failed' : 'sent'
+}
+
 // Device-side cap so the review queue cannot be flooded from one phone: 5 change reports a day.
 export const CHANGE_REPORT_DAILY_MAX = 5
 export function takeChangeReportSlot(storage = typeof localStorage === 'undefined' ? null : localStorage, now = Date.now()) {

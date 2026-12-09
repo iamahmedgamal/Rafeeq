@@ -35,7 +35,7 @@ export default function BarcodeMissesPanel({ canClearWatchers = false }) {
     setBusy(row.gtin); setMsg('')
     try {
       const uids = [...new Set(list.map(w => w.uid))]
-      for (let i = 0; i < uids.length; i += 100) await adminApi('/api/notify', { uids: uids.slice(i, i + 100), title: THANKS_TITLE, body: thanksBody((names[row.gtin] || '').trim().slice(0, 60)), targetTab: 'home' })
+      for (let i = 0; i < uids.length; i += 100) await adminApi('/api/notify', { uids: uids.slice(i, i + 100), title: THANKS_TITLE, body: thanksBody((names[row.gtin] || row.name || '').trim().slice(0, 60)), targetTab: 'home' })
       for (const w of list) await deleteDoc(doc(db, 'barcodeWatchers', w.id))
       setWatchers(x => ({ ...x, [row.gtin]: [] }))
       setMsg(`اتبعت الشكر لـ ${uids.length} مستخدم.`)
@@ -55,6 +55,7 @@ export default function BarcodeMissesPanel({ canClearWatchers = false }) {
     <ul className="mt-3 space-y-2">
       {(rows || []).map(row => <li key={row.id} className="flex flex-wrap items-center gap-2 rounded-xl border border-line p-3 text-sm dark:border-night-line">
         <bdi dir="ltr" className="font-mono font-bold">{row.gtin}</bdi>
+        {row.name && <bdi dir="auto" className="min-w-0 break-words text-xs font-semibold">{row.name}</bdi>}
         <span data-testid="miss-label" className={'rounded-full px-2 py-0.5 text-xs font-bold ' + (missLabel(row.gtin, seed).inBundle ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-700')}>{missLabel(row.gtin, seed).text}</span>
         <span className="text-xs text-slate-500">{row.ts?.toDate ? row.ts.toDate().toISOString().slice(0, 10) : ''}</span>
         <Button size="sm" onClick={() => loadWatchers(row.gtin)} disabled={!!busy}>المنتظرين{watchers[row.gtin] ? ` (${watchers[row.gtin].length})` : ''}</Button>
