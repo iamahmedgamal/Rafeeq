@@ -96,7 +96,10 @@ test('a fix with no country picked takes the country from the provider zone, con
   const src = fs.readFileSync(new URL('../src/utils/prayerSchedule.js', import.meta.url), 'utf8')
   assert.match(src, /const devicePlace = location\.coordTag \? await resolveDevicePlace\(location\.latitude, location\.longitude\)/)
   assert.match(src, /const zoneCountry = countryForTimeZone\(days\[0\]\?\.timezone \|\| ''\)/)
-  assert.match(src, /if \(zoneCountry && geoCountry && zoneCountry !== geoCountry\) countryAmbiguous = true/)
+  // The zone name is still the fallback, but the phone's own country now outranks it when the geocode puts the
+  // fix inside that country; the comparison and the border case live in utils/deviceCountry.js.
+  assert.match(src, /const decided = resolvePrayerCountry\(\{ zoneCountry, geocoded: geoCountry, locale: localeRegion\(\) \}\)/)
+  assert.match(src, /countryAmbiguous = decided\.ambiguous/)
   assert.match(src, /return timings === day\.timings \? day : \{ \.\.\.day, countryTable: code, timings \}/, 'a day is stamped with the country only when the override replaced a time')
   assert.match(src, /countryAmbiguous: true/)
 })

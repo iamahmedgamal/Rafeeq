@@ -6,6 +6,7 @@ import { prayerCountry } from '../data/prayerCountries.js'
 import { prayerCountryCities } from '../data/prayerCountryCities.js'
 import { countryForTimeZone } from '../data/timeZoneCountries.js'
 import { applyHighLatitudeToDays, readHighLatitudeRule } from './highLatitude.js'
+import { localeRegion, resolvePrayerCountry } from './deviceCountry.js'
 
 const snapshotKey = 'rafeeq_prayer_times'
 const calendarKey = 'rfq_prayer_calendar'
@@ -143,12 +144,26 @@ export function loadPrayerSchedule(location, now = new Date()) {
     // the times stay the provider's and the screen asks for the country instead of guessing.
     let days = calendar
     let countryAmbiguous = false
+    let deviceCountry = ''
     if (!location.countryCode && location.coordTag) {
       const zoneCountry = countryForTimeZone(days[0]?.timezone || '')
       const geoCountry = devicePlace.country
-      if (zoneCountry && geoCountry && zoneCountry !== geoCountry) countryAmbiguous = true
-      else {
-        const code = zoneCountry || geoCountry
+      // A zone name is not a country: at a border it can name the neighbour, and the screen would then show
+      // that neighbour's table and method to someone who never left their own country. When the phone's own
+      // country and the geocoder agree, that country wins over the zone name (utils/deviceCountry.js).
+      const decided = resolvePrayerCountry({ zoneCountry, geocoded: geoCountry, locale: localeRegion() })
+      countryAmbiguous = decided.ambiguous
+      deviceCountry = decided.source === 'device' ? decided.code : ''
+      if (deviceCountry && deviceCountry !== String(zoneCountry || '').toUpperCase()) {
+        // The times already fetched carry the zone's method. Fetch again with the country's own method, and if
+        // that fails the first answer stands: a wrong method for one screen beats no times at all.
+        try {
+          const again = await fetchPrayerCalendar({ ...location, method: prayerCountry(deviceCountry)?.method ?? null, countryCode: deviceCountry }, now, AbortSignal.timeout(15000))
+          if (Array.isArray(again) && again.length) days = again
+        } catch {}
+      }
+      if (!countryAmbiguous) {
+        const code = decided.code
         const override = countryOverride(code)
         if (override) {
           // A day is marked with the country's table only when that table replaced at least one time: the override
@@ -168,6 +183,7 @@ export function loadPrayerSchedule(location, now = new Date()) {
     const current = days.find(day => day.dateKey === localDateKey(now, day.timezone))
     if (!current) throw new Error('Prayer schedule is missing today')
     const snapshot = { ...current, timezoneVersion: 2, ...(countryAmbiguous ? { countryAmbiguous: true } : {}),
+      ...(deviceCountry ? { deviceCountry } : {}),
       ...prayerSnapshotFields(location, countryPlace(location) || (location.coordTag ? (deviceCity || 'حسب موقع الجهاز') : prayerCityLabel(location.city))) }
     return { snapshot, calendar: days, refreshed: true }
   })().finally(() => requests.delete(key))
