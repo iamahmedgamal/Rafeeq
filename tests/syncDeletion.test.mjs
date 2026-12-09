@@ -47,10 +47,13 @@ test('an anonymous session writes nothing to an account it does not own', async 
 })
 
 test('a failed tombstone never throws at the delete the user already confirmed', async () => {
+  // التعاقد اتغير: الحذف بقى يتطابور بدل ما يضيع
   const api = { doc: () => ({}), setDoc: async () => { throw new Error('offline') } }
-  const result = await noteDeletedEntry('expenses', expense, { user: account, db: {}, storage: memoryStorage(), api })
+  const storage = memoryStorage()
+  const result = await noteDeletedEntry('expenses', expense, { user: account, db: {}, storage, api })
   assert.equal(result.ok, false)
-  assert.equal(result.reason, 'failed')
+  assert.equal(result.reason, 'queued', 'the delete waits for the next sync instead of being dropped')
+  assert.equal(JSON.parse(storage.getItem('rfq_pending_deletions')).length, 1, 'and it is written on the device')
 })
 
 test('nothing to delete is not a write', async () => {

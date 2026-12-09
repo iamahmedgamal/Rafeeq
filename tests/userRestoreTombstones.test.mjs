@@ -125,6 +125,7 @@ test('the sync reports the delete and tells the screens that hold the record', a
 })
 
 test('the screens that can delete a synced record all record the delete on the account', () => {
+  // التعاقد اتغير: الحذف بقى يتطابور بدل ما يضيع
   const family = read('../src/components/Family.jsx')
   assert.ok(family.includes("m.tombstoneNow('family',goneMember?[goneMember]:[],'rfq_fam_members')"), 'deleting a member must tombstone the member')
   assert.ok(family.includes("m.tombstoneNow('meds',dropMeds,'rfq_fam_meds')"), 'deleting a member must tombstone their medications')
@@ -136,5 +137,5 @@ test('the screens that can delete a synced record all record the delete on the a
   assert.ok(worship.includes('const removed = Boolean(next[khatmaDay])'), 'the un-tick has to be told apart from the tick')
 
   const deletion = read('../src/utils/syncDeletion.js')
-  assert.ok(deletion.includes('MAX_TOMBSTONES_PER_ACTION'), 'one delete must be capped so it cannot become hundreds of writes')
+  assert.ok(deletion.includes('for (const batch of tombstoneBatches(list))'), 'a delete larger than one batch writes every record instead of dropping the rest')
 })

@@ -17,6 +17,7 @@ import {
 } from './userSync.js'
 import { restoreLocalFromAccount } from './userRestore.js'
 import { MAX_BATCH_BYTES, documentBytes, planDocument } from './userSync.js'
+import { BASKET_COLLECTION, hasBasketHeld, isBasketAdopted, markBasketAdopted, planBasketAdoption } from './basketAdoption.js'
 
 export const SYNC_ROOT = 'users'
 
@@ -127,12 +128,15 @@ export function tombstoneDocument({ uid, collection, deviceId, now }) {
   }
 }
 
-export async function tombstoneEntry({ db, uid, collection, entry, deviceId, now, api }) {
+export async function tombstoneEntry({ db, uid, collection, entry, deviceId, now, api, documentId }) {
   if (!isSyncAccount({ uid })) return { ok: false, reason: 'not-signed-in' }
   const fs = api || (await loadFirestore())
   const document = tombstoneDocument({ uid, collection, deviceId, now })
   // No merge: setDoc replaces the document, so nothing of the deleted record survives the write.
-  await fs.setDoc(fs.doc(db, SYNC_ROOT, uid, collection, syncDocumentId(collection, entry)), document)
+  // The document id is normally built from the entry; a row read back from the account carries its id
+  // as a separate field, not as a field of the row, so it can be passed in.
+  const id = documentId || syncDocumentId(collection, entry)
+  await fs.setDoc(fs.doc(db, SYNC_ROOT, uid, collection, id), document)
   return { ok: true, document }
 }
 
@@ -208,4 +212,36 @@ export async function restoreFromAccount({ db, storage, user, api }) {
   const fs = api || (await loadFirestore())
   const remoteByCollection = await readAllCollections({ db, uid: user.uid, api: fs })
   return { ok: true, ...restoreLocalFromAccount({ remoteByCollection, storage }) }
+}
+
+// The one-time basket cleanup, and the only place that decides it has to happen: every basket row on
+// the account this phone does not have gets a tombstone, so the errands removed before deletes
+// travelled do not come back on the first sync after the update. basketAdoption.js holds the
+// reasoning and the cost of it; this is the part that talks to the account.
+export async function adoptLocalBasket({ db, storage, user, api, deviceId, syncedBefore = false, now } = {}) {
+  if (!isSyncAccount(user)) return { ok: false, reason: 'not-signed-in', firstRun: false, written: 0 }
+  if (isBasketAdopted(storage)) return { ok: true, firstRun: false, written: 0 }
+  // The gate is positive evidence, not the absence of it: this device must have held a basket row at
+  // some point. An empty list on a phone or a tablet that never added an errand is the normal state
+  // of that device, and adopting it would delete every errand on the account. Nothing is deleted
+  // here, and the marker is left alone so the cleanup can still run on a device that later holds rows.
+  if (!hasBasketHeld(storage)) return { ok: true, firstRun: false, written: 0, reason: 'no-basket-here' }
+  // Nor does a device that has never synced speak for the account: it has not been reconciled with it
+  // once, so its list cannot be the truth about what the account holds.
+  if (!syncedBefore) return { ok: true, firstRun: false, written: 0, reason: 'not-synced-yet' }
+  const fs = api || (await loadFirestore())
+  const remote = await readUserCollection({ db, uid: user.uid, collection: BASKET_COLLECTION, api: fs })
+  const plan = planBasketAdoption(remote.entries, storage)
+  if (!plan.firstRun) return { ok: true, firstRun: false, written: 0 }
+  let written = 0
+  // A throw here is the caller's business on purpose: a half-written cleanup must not be marked done,
+  // or the rows it missed come back for good.
+  for (const entry of plan.tombstones) {
+    await tombstoneEntry({
+      db, uid: user.uid, collection: BASKET_COLLECTION, entry, deviceId, now, api: fs, documentId: entry.documentId,
+    })
+    written += 1
+  }
+  markBasketAdopted(storage)
+  return { ok: true, firstRun: true, written, kept: plan.kept, skipped: plan.skipped }
 }
