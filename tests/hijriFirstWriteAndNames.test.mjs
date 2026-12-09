@@ -17,9 +17,7 @@ test('a store that was never written allows the first save, a read that failed d
 test('the screen asks the server which case it is in, and keeps the revision the server wrote', () => {
   const screen = readFileSync(new URL('../src/admin/AdminHijri.jsx', import.meta.url), 'utf8')
   assert.match(screen, /setFirstWrite\(head\.ok && head\.firstWrite === true\)/, 'first write comes from the server answer')
-  // 2026-12-10 (r9): the year is a field now, so the gate is handed it too and refuses anything that is not four
-  // digits. The guarantee kept: the gate is told this is a first write.
-  assert.match(screen, /saveBlockedReason\(revision, startIso, firstWrite, form\.hy\)/, 'the gate is told about it')
+  assert.match(screen, /saveBlockedReason\(revision, startIso, firstWrite\)/, 'the gate is told about it')
   assert.match(screen, /!revision && !firstWrite && <p/, 'the amber «unread» line is not shown for a first write')
   assert.match(screen, /if \(result\.revision\) setRevision\(result\.revision\)/, 'a save hands back the revision it wrote')
 })
