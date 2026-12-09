@@ -1,6 +1,7 @@
 import { durationAr } from '../utils/durationAr.js'
 import { arDate } from '../utils/dateFormat'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Clock, ExternalLink, Ticket } from 'lucide-react'
 import { ActiveFiltersChip } from './ui/ActiveFiltersChip'
 import { fetchEnrSeats } from '../utils/enrSeats.js'
@@ -351,7 +352,10 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
 
     <a href={result?.link || 'https://obs.enr.gov.eg/o-city/obs/enr/railway/en/booktickets'} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-brand dark:text-mint">{trEn('الحجز الرسمي للخط والتاريخ ده', lang)} <ExternalLink size={12} aria-hidden="true"/></a>
 
-    {stopsTrain && <div onClick={() => setStopsTrain(null)} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">
+    {/* Portaled to the body like the trains search sheets: a position:fixed box inside the tab's transformed
+        page container (rf-page-enter carries a transform) is laid out against that box, not the screen, so this
+        sheet was opening 14,000px down the page and the person saw nothing when they tapped the button. */}
+    {stopsTrain && createPortal(<div onClick={() => setStopsTrain(null)} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">
       <div role="dialog" aria-modal="true" aria-label={trEn('محطات القطار ومواعيدها', lang)} data-testid="enr-day-stops-sheet" onClick={event => event.stopPropagation()} className="flex max-h-[85vh] w-full max-w-md flex-col rounded-t-3xl bg-white dark:bg-night-2 sm:rounded-3xl">
         <div className="flex items-center justify-between border-b border-line px-4 py-3 dark:border-night-line">
           <div>
@@ -362,7 +366,7 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">{stopsBody(stops[`${stopsTrain.no}|${stopsTrain.departIso}`], stopsTrain)}</div>
       </div>
-    </div>}
+    </div>, document.body)}
 
   </section>
 }
