@@ -23,7 +23,7 @@ import { CAIRO_TERMINAL_COVERAGE, CAIRO_TERMINAL_COVERAGE_SOURCE, CAIRO_TERMINAL
 export const TFC_TERMINALS_SOURCE = 'https://static.transport-data.org/@tfc/tfc-cairo-gtfs-for-public-road-transport'
 export const TFC_ATTRIBUTION = 'Transport for Cairo'
 export const TFC_LICENCE = 'CC BY 4.0'
-export const TFC_FEED_PERIOD = '2025-01-01 إلى 2025-12-31'
+export const TFC_FEED_PERIOD = '1 يناير 2025 إلى 31 ديسمبر 2025'
 export const TFC_FIELDWORK = '2019 إلى 2023'
 export const TFC_FEED_UPDATED = '2026-09-15'
 export const CTA_TERMINALS_SOURCE = 'https://www.cairo.gov.eg/media/t1xb0ku3/ma7tat.pdf'
