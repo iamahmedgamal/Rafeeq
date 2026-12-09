@@ -32,7 +32,11 @@ test('community tags reject invalid IDs, blank labels, duplicates and preserve v
 test('prayer instants respect Egypt winter and daylight-saving time independently of device timezone', () => {
   assert.equal(prayerInstant('2026-11-19','05:00','Africa/Cairo').toISOString(),'2026-11-19T03:00:00.000Z')
   assert.equal(prayerInstant('2026-07-19','05:00 (EEST)','Africa/Cairo').toISOString(),'2026-07-19T02:00:00.000Z')
-  assert.equal(prayerInstant('2026-11-19','24:30'),null)
+  // A time may name the next day: above the polar circle in summer the sunset is after midnight, and the app
+  // writes it 24:30 rather than pretend it happened a day early (utils/highLatitude.js). Past one day it is a
+  // typo, not a time.
+  assert.equal(prayerInstant('2026-11-19','24:30','Africa/Cairo').toISOString(),'2026-11-19T22:30:00.000Z')
+  assert.equal(prayerInstant('2026-11-19','48:30'),null)
   assert.equal(prayerInstant('invalid','05:00'),null)
   assert.equal(prayerInstant('2026-11-19','05:00','Not/AZone'),null)
 })

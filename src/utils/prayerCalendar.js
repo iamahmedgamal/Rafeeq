@@ -20,8 +20,12 @@ export function deviceTimeZone() {
 export function prayerInstant(dateKey, time, timezone = deviceTimeZone()) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return null
   const match = String(time || '').match(/^(\d{2}):(\d{2})/)
-  if (!match || +match[1] > 23 || +match[2] > 59) return null
-  const target = Date.parse(`${dateKey}T${match[1]}:${match[2]}:00Z`)
+  if (!match || +match[1] > 47 || +match[2] > 59) return null
+  // Above the polar circle in summer the sunset is after midnight: Maghrib 24:03 means 00:03 tomorrow, and the
+  // clock keeps the day it belongs to instead of placing it a day early.
+  const dayOffset = Math.floor(Number(match[1]) / 24)
+  const clockHour = Number(match[1]) % 24
+  const target = Date.parse(`${dateKey}T${String(clockHour).padStart(2, '0')}:${match[2]}:00Z`) + dayOffset * 86400000
   try {
     const format = new Intl.DateTimeFormat('en-GB', { timeZone: timezone, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23' })
     let instant = target
@@ -120,8 +124,8 @@ export function prayerMethodLabel(method) {
 
 export function formatPrayerTime(value, lang = 'ar') {
   const match = String(value || '').match(/^(\d{1,2}):(\d{2})/)
-  if (!match || Number(match[1]) > 23 || Number(match[2]) > 59) return '—'
-  const hour = Number(match[1])
+  if (!match || Number(match[1]) > 47 || Number(match[2]) > 59) return '—'
+  const hour = Number(match[1]) % 24
   const clock = `${hour % 12 || 12}:${match[2]}`
   if (lang === 'en') return `${clock} ${hour < 12 ? 'AM' : 'PM'}`
   return `${clock} ${hour < 12 ? 'ص' : 'م'}`

@@ -85,11 +85,19 @@ export function solarDay({ dateKey, latitude, longitude, timezone }) {
     const angle = hourAngle(altitude)
     return angle === null ? null : transit + (after ? 1 : -1) * angle * 4
   }
+  // Asr is not an angle of the sun but a shadow: when an object's shadow is `shadow` times its own length. The
+  // sun's altitude at that moment depends on how far the place is from the sun's declination, so it is computed
+  // here where the declination is already known rather than guessed at from outside.
+  const timeAtAsr = (shadow = 1) => {
+    const altitude = toDeg(Math.atan(1 / (shadow + Math.tan(Math.abs(phi - dec)))))
+    return at(altitude, true)
+  }
   return {
     transit,
     sunset: at(-0.833, true),
     sunrise: at(-0.833, false),
     timeAtAngle: at,
+    timeAtAsr,
   }
 }
 

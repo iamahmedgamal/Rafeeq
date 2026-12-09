@@ -5,6 +5,7 @@ import { PRAYER_CITY_COORDS, prayerCityLabel } from './prayerCities.js'
 import { prayerCountry } from '../data/prayerCountries.js'
 import { prayerCountryCities } from '../data/prayerCountryCities.js'
 import { countryForTimeZone } from '../data/timeZoneCountries.js'
+import { applyHighLatitudeToDays, readHighLatitudeRule } from './highLatitude.js'
 
 const snapshotKey = 'rafeeq_prayer_times'
 const calendarKey = 'rfq_prayer_calendar'
@@ -160,6 +161,10 @@ export function loadPrayerSchedule(location, now = new Date()) {
         }
       }
     }
+    // Above the polar circle the provider's Fajr and Isha can be missing, or land on the same minute as
+    // another prayer. The rule the person chose fills them in; a day it cannot fill carries a warning
+    // instead of a time, and the screen and the scheduler both refuse to use it.
+    days = applyHighLatitudeToDays(days, { latitude: location.latitude, longitude: location.longitude, rule: readHighLatitudeRule() })
     const current = days.find(day => day.dateKey === localDateKey(now, day.timezone))
     if (!current) throw new Error('Prayer schedule is missing today')
     const snapshot = { ...current, timezoneVersion: 2, ...(countryAmbiguous ? { countryAmbiguous: true } : {}),

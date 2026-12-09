@@ -546,6 +546,9 @@ async function writeWorshipNotifications(timings,calendar,snapshot){
     const timezone=snapshot.timezone||'Africa/Cairo'
     const dateKey=snapshot.dateKey||localDateKey(new Date(),timezone)
     const days=upcomingPrayerDays(calendar.length?calendar:[{dateKey,timings,timezone}],new Date(),PRAYER_HORIZON_DAYS)
+      // A day whose times cannot be stood behind is never scheduled: no alert is better than an alert at a time
+      // nobody can vouch for (highLatitude.js marks those days).
+      .filter(day=>!day.timeWarning)
     // How far this scheduling reaches. The native plan (utils/adhanPlan.js) only covers what is past it, so a
     // phone that opens the app every day never gets two alerts for one prayer.
     let coveredUntil=0

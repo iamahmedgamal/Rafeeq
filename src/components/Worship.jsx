@@ -13,6 +13,7 @@ import { inferredPlace, loadPrayerSchedule, readCachedPrayerSchedule, prayerCity
 import { PRAYER_COUNTRIES, prayerCityNameNote } from '../data/prayerCountries'
 import { isPublishedForCountry, methodScope, methodsForCountry } from '../data/prayerMethodScope'
 import { countryOverride, overrideDetail } from '../utils/prayerCountryOverride'
+import { HIGH_LATITUDE_RULES, dayTimesUsable, highLatitudeRuleById, readHighLatitudeRule, saveHighLatitudeRule } from '../utils/highLatitude'
 import { wordsMatch } from '../utils/searchWords'
 import { prayerCountryCities } from '../data/prayerCountryCities'
 import { syncAllWidgets } from '../utils/widgets'
@@ -264,6 +265,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   // offered only for methods a published body names for that country, plus the two worldwide ones,
   // so no other country's authority ever appears on this screen.
   const [methodOverride, setMethodOverride] = useState(() => String(ls.get('rafeeq_prayer_method') || ''))
+  // Which way the night is divided where the sun never reaches the angle: a setting, not a decision made for
+  // the person, because the three published rules print different times for a real prayer.
+  const [hlRule, setHlRule] = useState(() => readHighLatitudeRule())
   const [methodOpen, setMethodOpen] = useState(false)
   // A saved value is either a governorate key (the original 27) or a town key that hangs under one.
   const cityGov = prayerTownGov(city) || city
@@ -895,7 +899,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       }
     }).catch(()=>{if(!cancelled)setPrayerError(true)}).finally(()=>{if(!cancelled)setLoadingPrayers(false)})
     return ()=>{cancelled=true}
-  }, [sub, city, country, prayerDateKey, prayerResume, methodOverride])
+  }, [sub, city, country, prayerDateKey, prayerResume, methodOverride, hlRule])
 
   // Deny-state awareness for the prayers screen: re-read both permission states on open and on
   // returning from Android settings, so the grant cards below flip themselves without a reload.
@@ -1174,7 +1178,14 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     ls.set('rfq_prayer_log', next)
     return next
   }) }
-  const { today: prayerToday, next: nextPrayer, progress: prayerProg } = getDatedPrayerState(prayers, prayerCalendar, prayerClock)
+  // A day the high-latitude rule could not settle carries a warning instead of times: the rows print no clock,
+  // there is no countdown to the next prayer, and nothing is notified. A wrong time on the screen is the one
+  // thing this must never do.
+  const timesUsable = dayTimesUsable(prayers)
+  const dated = getDatedPrayerState(prayers, prayerCalendar, prayerClock)
+  const prayerToday = dated.today
+  const nextPrayer = timesUsable ? dated.next : null
+  const prayerProg = timesUsable ? dated.progress : null
   const fasting = getFastingReminder(prayerToday?.hijri, prayerClock, prayers?.timezone)
 
   const filteredSurahs = SURAHS.filter(s => !searchQ || s[1].includes(searchQ.trim()))
@@ -1745,6 +1756,22 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 it comes back up here only when there are no timings to show, where it explains the failure. */}
             {!prayers?.timings&&(<p data-testid="prayer-method-line" className="mb-2 text-xs text-slate-600 dark:text-slate-300">{countryTable?countryTableLine:`المواقيت محسوبة عبر AlAdhan ${methodPublished?`بزوايا ${methodPhrase}`:`على طريقة ${methodPhrase}`}${methodAngles?` (${methodAngles})`:''}.`}{esaTableUrl&&<> <a href={esaTableUrl} target="_blank" rel="noreferrer" className="font-bold underline">قارن بجدول الهيئة</a></>}{countryTable&&<> <a href={countryTable.source} target="_blank" rel="noreferrer" className="font-bold underline">جدولها المنشور</a></>}</p>)}
             {prayers?.countryAmbiguous&&<p data-testid="prayer-country-ambiguous" className="mb-2 rounded-lg bg-amber-50 px-2 py-1 text-xs font-bold text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">موقعك على حدود بلدين ومش عارفين جدول مين يخصك. اختار بلدك من القايمة فوق والمواقيت هتتبع جدول بلدك.</p>}
+            {/* Above the polar circle the sun does not reach the angle some days, so the night is divided by a rule
+                the person picks. It only ever touches a day the provider could not answer for; a day the rule cannot
+                answer either carries the warning below instead of a time, and nothing is notified for it. */}
+            <div className="mb-2">
+              <details data-testid="prayer-high-latitude" className="rounded-xl border border-softgray bg-paper px-3 py-2 text-xs dark:border-night-line dark:bg-night">
+                <summary className="cursor-pointer font-bold text-brand dark:text-mint">قاعدة خطوط العرض العالية — {highLatitudeRuleById(hlRule).label}</summary>
+                <p className="mt-1 text-slate-600 dark:text-slate-300">في البلاد اللي الشمس فيها مش بتوصل لزاوية الفجر والعشاء (زي شمال أوروبا في الصيف)، الليل بيتقسم بقاعدة منشورة. القاعدة بتتطبق على الأيام اللي المزوّد مش قادر يحسبها بس.</p>
+                {HIGH_LATITUDE_RULES.map(rule=>(
+                  <label key={rule.id} className="mt-2 flex items-start gap-2 rounded-lg px-1 py-1">
+                    <input type="radio" name="rfq-high-latitude" className="mt-0.5" checked={hlRule===rule.id} onChange={()=>{saveHighLatitudeRule(rule.id);setHlRule(rule.id)}} />
+                    <span className="min-w-0"><b>{rule.label}</b> <span className="text-slate-600 dark:text-slate-300">{rule.note}</span><span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">بتوصي بيها {rule.source}</span></span>
+                  </label>
+                ))}
+              </details>
+            </div>
+            {prayers?.timeWarning&&<p data-testid="prayer-time-warning" role="status" className="mb-2 rounded-lg bg-amber-50 px-2 py-1 text-xs font-bold text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">{prayers.timeWarning} مش هيتعرض وقت ولا هيتبعت تنبيه ولا أذان على اليوم ده.</p>}
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <button type="button" data-testid="prayer-method-change" aria-expanded={methodOpen} onClick={()=>setMethodOpen(v=>!v)} className="min-h-11 rounded-lg border border-softgray px-3 text-xs font-bold text-brand dark:border-night-line dark:text-mint">غيّر الطريقة</button>
             </div>
@@ -1778,7 +1805,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   {prayerNames.map(([k, label]) => (
                     <div key={k} className={'flex items-center justify-between rounded-2xl px-3 py-2.5 text-xs ' + (nextPrayer?.dateKey === prayerToday.dateKey && nextPrayer?.key === k ? 'border border-brand/40 bg-mint-wash dark:bg-brand/20' : 'bg-cream dark:bg-night')}>
                       <span className="font-bold">{label}</span>
-                      <span className="font-bold text-brand-ink dark:text-mint" dir="ltr">{formatPrayerTime(prayerToday.timings[k],lang)}</span>
+                      <span className="font-bold text-brand-ink dark:text-mint" dir="ltr">{timesUsable?formatPrayerTime(prayerToday.timings[k],lang):'—'}</span>
                     </div>
                   ))}
                 </div>

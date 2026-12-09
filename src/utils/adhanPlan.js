@@ -23,6 +23,9 @@ export function buildAdhanPlan({ prefs, days, now = new Date(), coveredUntil = 0
   const vibrate = prefs?.vibration !== false
   for (const day of Array.isArray(days) ? days : []) {
     if (!day || !day.dateKey || !day.timings) continue
+    // A day whose times are not confirmed (highLatitude.js) never gets a recording or an alert: an adhan at a
+    // time nobody can vouch for is the one thing this must not do.
+    if (day.timeWarning) continue
     for (const key of PRAYER_KEYS) {
       const mode = prefs?.prayers?.[key] || 'adhan'
       if (mode === 'off') continue

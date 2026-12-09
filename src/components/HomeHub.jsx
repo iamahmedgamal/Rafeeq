@@ -1,6 +1,7 @@
 import { prayerCityLabel, PRAYER_CITY_COORDS } from '../utils/prayerCities'
 import { dayCardTileTitle, homeTilesWithDayCard } from '../utils/homeTiles'
 import { egyptHijri, hijriHomeLabel, isEgyptPlace } from '../utils/hijriEgypt'
+import { dayTimesUsable } from '../utils/highLatitude'
 import { arDateTime, hijriApiToWords, hijriWords, weekdayAr, remainingAr, arDate, todayIso } from '../utils/dateFormat'
 import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useRef, useState } from 'react'
@@ -241,7 +242,11 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const nextTrip=sectionActive('services')?upcomingTrip(ls.getJson('rfq_trips',[]),id=>SERVICE_IDS.has(id)):null
 
   const calendar=schedule.calendar
-  const {next:np,progress:prayerProgress}=getDatedPrayerState(pt,calendar)
+  // A day whose times the app cannot stand behind has no next prayer to count down to: the card keeps its place
+  // and drops the clock, and the prayer screen carries the reason.
+  const dated=getDatedPrayerState(pt,calendar)
+  const np=dayTimesUsable(pt)?dated.next:null
+  const prayerProgress=dayTimesUsable(pt)?dated.progress:null
   const docVisible=usePageVisible()
   const prayerPlace=pt?.locationIsGps
     ? (weather?.isGps&&weather.coordTag===pt.coordTag&&weather.city!=='موقعك الحالي'?weather.city:
