@@ -4,6 +4,7 @@ import { handleAppContentPublication } from './_appContentPublication.js'
 import { profileAssets, ASSET_SIZES, isStudioAssetId } from '../src/utils/profileAssets.js'
 import { productCriteria, PRODUCT_REVIEW_DIMENSIONS } from '../src/utils/products.js'
 import { cardsStudio, CARD_PALETTES, CARD_KINDS } from '../src/utils/cardsStudio.js'
+import { normalizeTransitFares } from '../src/utils/transitFarePublication.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
 import { BOYCOTT_BRAND_REFERENCE, BOYCOTT_TIERS } from '../src/data/boycottBrandReference.js'
 import { canonicalBrandKey } from '../src/data/brandAliases.js'
@@ -17,6 +18,7 @@ import { liveConfiguration } from '../src/utils/liveControl.js'
 export function validatePublication(kind, input) {
   if (kind==='productCriteria') { const value=productCriteria(input);return value&&{required:value.required} }
   if (kind==='brandReference') return normalizeBrandOverlay(input)
+  if (kind==='transitFares') return normalizeTransitFares(input)
   if (kind==='profileAssets') return profileAssets(input)
   if (kind==='cardTemplates') return cardsStudio(input)
   if (kind==='liveControl') {
@@ -152,6 +154,7 @@ export function publicationProblem(kind, input) {
   if (kind === 'profileAssets') return profileAssetsProblem(input)
   if (kind === 'cardTemplates') return cardTemplatesProblem(input)
   if (kind === 'liveControl') return liveControlProblem(input)
+  if (kind === 'transitFares') return refuse('جدول التعريفة محتاج (table, rows[].key, fare, source, checkedAt) وكل صف بمصدر https ويوم قراءة.')
   return refuse('نوع الإعدادات مش معروف.')
 }
 
@@ -161,7 +164,7 @@ export async function handlePublishedSettings(req,res) {
   const staff=await requireStaff(req,'settings')
   if(!staff.ok)return res.status(staff.status).json({error:'تحتاج صلاحية تعديل الإعدادات.'})
   const {kind,value,version,baseVersion=''}=req.body||{}
-  if(!['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','brandReference'].includes(kind)|| (baseVersion&&!isSafeId(baseVersion)) || (version&&!isSafeId(version))) {
+  if(!(['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','brandReference'].includes(kind)||kind==='transitFares')|| (baseVersion&&!isSafeId(baseVersion)) || (version&&!isSafeId(version))) {
     return res.status(400).json({error:'طلب النشر غير صالح.'})
   }
   const account=getServiceAccount()
