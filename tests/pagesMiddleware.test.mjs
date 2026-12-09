@@ -57,3 +57,17 @@ test('a merged page redirects to the service that carries it, and every page tha
   for (const parent of map.values()) assert.ok(listed.has(parent), 'redirect target is not a served page: ' + parent)
   for (const id of map.keys()) assert.ok(!listed.has(id), 'a redirected id is still listed as a page: ' + id)
 })
+
+// /download is the address that was printed and forwarded; the page itself is /install. A 404 there is a dead end
+// for a link we cannot go back and edit, so every shape of it redirects, and the page it lands on is a served page.
+test('the old install addresses redirect to the install page instead of 404ing', async () => {
+  const { onRequest } = await import('../functions/_middleware.js')
+  for (const path of ['/download', '/download/', '/downloads', '/apk', '/install-apk', '/APK']) {
+    const request = new Request('https://rafeeq-eg.pages.dev' + path)
+    const response = await onRequest({ request, next: async () => new Response('next'), env: { ASSETS: { fetch: async () => new Response('asset') } } })
+    assert.equal(response.status, 301, path + ' did not redirect')
+    assert.equal(new URL(response.headers.get('location')).pathname, '/install', path + ' redirected to the wrong page')
+  }
+  const kept = await onRequest({ request: new Request('https://rafeeq-eg.pages.dev/install'), next: async () => new Response('page'), env: { ASSETS: { fetch: async () => new Response('asset') } } })
+  assert.equal(await kept.text(), 'page', 'the install page itself must still be served, not redirected')
+})

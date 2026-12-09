@@ -310,6 +310,16 @@ const SERVICE_REDIRECTS = new Map([
 
 const ASSET_EXTENSION = /\.[a-zA-Z0-9]{1,8}$/;
 
+// The install page has always lived at /install, but the address people were given, printed and forwarded is
+// /download. Every shape of that address answers with a redirect to the page that exists instead of a 404: a link
+// in a press post or a WhatsApp forward is not something we can go back and edit.
+const INSTALL_ALIASES = {
+  "/download": "/install",
+  "/downloads": "/install",
+  "/apk": "/install",
+  "/install-apk": "/install",
+};
+
 // The generated pages are static HTML with no motion of their own. One shared stylesheet and one small script give
 // them the reveal-on-scroll the app already has, and they are added here rather than in 130 committed files, so a page
 // regenerated next month gets them too. The tags go in before the first body element and nothing else in the document
@@ -356,6 +366,13 @@ async function handle(context) {
   const url = new URL(request.url);
   let path = url.pathname;
   if (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
+
+  const installAlias = INSTALL_ALIASES[path.toLowerCase()];
+  if (installAlias) {
+    const target = new URL(installAlias, url);
+    target.search = url.search;
+    return Response.redirect(target.toString(), 301);
+  }
 
   if (
     PAGE_ROUTES.has(path) ||
