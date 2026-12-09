@@ -148,7 +148,33 @@ const QURAN_CARDS = [
 const QURAN_EVERY = 5
 const mixed = []
 let nextVerse = 0
-const dataCards = [...feeCards, ...docCards]
+// بطاقتين ورا بعض بنفس النص = نفس البطاقة مرتين. صفحة digital.gov.eg واحدة بتنشر خدمات كتير بنفس
+// المستندات، فالعنوان بيتغيّر والجسم بيتكرر حرفيًا («صك الأضحية» ثم «صك الإطعام» ثم «عمارة المساجد» —
+// تلات أيام بنفس البطاقة من حيث المضمون). البطاقات كلها فاضلة، ومواضع الآيات زي ما هي، والترتيب محسوب
+// مش عشوائي: بنأخّر البطاقة اللي جسمها زي اللي قبلها ونحطها في أول مكان جسمه مختلف عن اللي قبله واللي بعده.
+const bodyKey = card => String(card?.body || '')
+  .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+  .replace(/[إأآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+  .replace(/\s+/g, ' ').trim()
+const spacedCards = source => {
+  const spaced = []
+  const held = []
+  for (const card of source) {
+    const key = bodyKey(card)
+    if (spaced.length && key && key === bodyKey(spaced[spaced.length - 1])) held.push({ card, home: spaced.length })
+    else spaced.push(card)
+  }
+  for (const { card, home } of held) {
+    const key = bodyKey(card)
+    let at = spaced.length
+    for (let i = Math.min(home, spaced.length); i <= spaced.length; i += 1) {
+      if (key !== bodyKey(spaced[i - 1]) && key !== bodyKey(spaced[i])) { at = i; break }
+    }
+    spaced.splice(at, 0, card)
+  }
+  return spaced
+}
+const dataCards = spacedCards([...feeCards, ...docCards])
 for (let index = 0; index < dataCards.length; index += 1) {
   mixed.push(dataCards[index])
   if ((index + 1) % QURAN_EVERY === 0 && nextVerse < QURAN_CARDS.length) mixed.push(QURAN_CARDS[nextVerse++])
