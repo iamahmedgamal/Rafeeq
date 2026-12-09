@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react'
 import { CARD_FORMATS, CARD_FREE_SKINS, CARD_SKINS, publicCardsStudio } from '../utils/cardsStudio'
 import DailyCardHome from './DailyCardHome'
 import { cairoDay, dailyCardById, dailyCardLibrary, dailyCardOn } from '../utils/dailyCards'
+import { readPersonalCards } from '../utils/dailyCardPersonal'
+import { withReadLabel } from '../utils/dailyCardRotation'
 import { dailyCardHistory, recordDailyCard } from '../utils/dailyCardLog'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent } from '../utils/appContent'
@@ -53,7 +55,8 @@ export default function CardsGallery({ lang='ar', initialId='', title }) {
   const [skinNote,setSkinNote]=useState('')
   const templates=dailyCardLibrary(config)
   const today=cairoDay()
-  const todayCard=dailyCardOn(config,today)
+  // بطاقات المستخدم المحسوبة بتيجي الأول، وسطر المصدر بيقول «آخر قراءة» لما القراءة تعدّي ٣٠ يوم.
+  const todayCard=withReadLabel(dailyCardOn(config,today,readPersonalCards(today)),today)
   // كل يوم البطاقة بتظهر فيه بيتكتب لها صف في السجل، والسجل ده هو اللي بيبني «بطاقات الأيام اللي فاتت».
   useEffect(()=>{if(todayCard)recordDailyCard(today,todayCard)},[today,todayCard?.id])
   const archive=dailyCardHistory(today,{days:7})

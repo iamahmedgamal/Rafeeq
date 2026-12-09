@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { LocalNotifications } from '@capacitor/local-notifications'
 import { cairoDay, dailyCardOn, dailyCardReminders } from '../utils/dailyCards'
+import { readPersonalCards } from '../utils/dailyCardPersonal'
+import { withReadLabel } from '../utils/dailyCardRotation'
 import { recordDailyCard } from '../utils/dailyCardLog'
 import { getNotifPrefs, isWithinQuietHours, saveNotifPrefs } from '../utils/notificationPrefs'
 import { isNative, syncGroup } from '../utils/reminders'
@@ -61,7 +63,7 @@ export default function DailyCardHome({config,lang='ar',openCard,titleHidden=fal
     document.addEventListener('visibilitychange',update)
     return()=>{clearInterval(timer);document.removeEventListener('visibilitychange',update)}
   },[])
-  const card=dailyCardOn(config,day)
+  const card=withReadLabel(dailyCardOn(config,day,readPersonalCards(day)),day)
   // اليوم اللي البطاقة بتظهر فيه بيتكتب في السجل هنا، عشان «الأيام اللي فاتت» تبقى أيام حقيقية بس.
   useEffect(()=>{if(card)recordDailyCard(day,card)},[day,card?.id])
   if(!card)return null

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 import { DAILY_CARD_DECK } from '../src/data/dailyCardDeck.js'
 import { cairoDay, dailyCardById, dailyCardLibrary, dailyCardOn, dailyCardReminders, normalizeDailyCards } from '../src/utils/dailyCards.js'
 import { dailyCardHistory, readDailyCardLog, recordDailyCard } from '../src/utils/dailyCardLog.js'
+import { rotationPool } from '../src/utils/dailyCardRotation.js'
 import { CARD_PALETTES, STARTER_CARDS, cardsStudio } from '../src/utils/cardsStudio.js'
 import { SERVICE_RESEARCH } from '../src/data/serviceResearch.js'
 import { BUILTIN } from '../src/data/services.js'
@@ -18,13 +19,20 @@ const shift = (day, by) => new Date(Date.parse(day + 'T00:00:00Z') + by * 864000
 
 test('the bundled deck covers weeks and mixes Rafeeq data with a smaller share of Quran', () => {
   assert.ok(DAILY_CARD_DECK.length >= 50, 'the deck needs to cover weeks, not a week')
-  const ids = new Set()
-  for (let i = 0; i < DAILY_CARD_DECK.length; i += 1) ids.add(dailyCardOn(null, shift('2026-12-01', i)).id)
-  assert.equal(ids.size, DAILY_CARD_DECK.length, 'every card in the deck lands on its own day before any repeat')
-  const quran = DAILY_CARD_DECK.filter(card => /^https:\/\/quran\.com\//.test(card.source)).length
-  const share = quran / DAILY_CARD_DECK.length
-  assert.ok(share >= 0.15 && share <= 0.3, `the deck is ${Math.round(share * 100)}% Quran; it is the app's card, not a Quran reader`)
-  assert.ok(DAILY_CARD_DECK.length - quran >= 30, 'most cards come from the app data itself')
+  // الدورة بتلف على كتالوج مسقوف المصدر: كل بطاقة في الدورة بتطلع مرة قبل أي تكرار، والكتالوج بيفضل كامل.
+  const pool = rotationPool(DAILY_CARD_DECK)
+  const seen = new Set()
+  for (let i = 0; i < pool.length * 5; i += 1) seen.add(dailyCardOn(null, shift('2026-12-01', i)).id)
+  assert.deepEqual([...seen].sort(), pool.map(card => card.id).sort(), 'كل بطاقة في الدورة بتطلع، ومفيش بطاقة من برة الدورة')
+  assert.ok(pool.length < DAILY_CARD_DECK.length, 'the source cap took the extra cards out of the rotation')
+  const quran = pool.filter(card => /^https:\/\/quran\.com\//.test(card.source)).length
+  const share = quran / pool.length
+  assert.ok(share >= 0.15 && share <= 0.25, `the rotation is ${Math.round(share * 100)}% Quran; it stays one in five, never above a quarter`)
+  assert.ok(pool.length - quran >= 30, 'most cards come from the app data itself')
+  const perSource = new Map()
+  for (const card of pool) perSource.set(card.source, (perSource.get(card.source) || 0) + 1)
+  assert.ok([...perSource.values()].every(n => n <= 4), 'no page feeds the rotation more than four cards')
+  assert.equal(dailyCardLibrary(null).length, DAILY_CARD_DECK.length, 'the catalogue keeps every card')
 })
 
 test('every deck card names a published page and the date it was read, and no card carries a bare figure', () => {

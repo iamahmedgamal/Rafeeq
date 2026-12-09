@@ -1,4 +1,5 @@
 import { DAILY_CARD_DECK } from '../data/dailyCardDeck.js'
+import { pickRotationCard, rotationPool } from './dailyCardRotation.js'
 export { readDailyCardLog, recordDailyCard, dailyCardHistory, DAILY_CARD_LOG_KEY, DAILY_CARD_LOG_LIMIT } from './dailyCardLog.js'
 
 const dayMs=86400000
@@ -23,7 +24,11 @@ export function normalizeDailyCards(raw, templates) {
 // البطاقة اليومية بتيجي من ديك محمّل مع التطبيق، وكل بطاقة فيه ليها مصدر منشور. الاختيار بيمشي على
 // التقويم بترتيب ثابت: النهاردة غير إمبارح دايمًا، ومفيش يوم بيرجع بطاقة الأسبوع اللي فات، والبطاقة
 // بترجع تاني بعد ما الدورة (طول الديك) تخلص. اللوحة تقدر تثبّت بطاقة لفترة بحد أقصى ٣٠ يوم.
-export function dailyCardOn(config, day) {
+// الدورة بتلف على كتالوج مسقوف المصدر (٤ من كل صفحة)، والبطاقة اللي بتتحسب من بيانات المستخدم بتيجي
+// قبل الثابتة في الأيام العادية. الكتالوج نفسه ما بينقصش: كل بطاقة لسه في المعرض والبحث.
+const ROTATION_POOL=rotationPool(DAILY_CARD_DECK)
+
+export function dailyCardOn(config, day, personal=[]) {
   const index=ordinal(day)
   if(!Number.isFinite(index))return null
   const pin=config?.daily
@@ -31,8 +36,8 @@ export function dailyCardOn(config, day) {
     const match=(config?.templates||[]).find(row=>row.id===pin.pin&&row.published)
     if(match)return match
   }
-  if(!DAILY_CARD_DECK.length)return null
-  return DAILY_CARD_DECK[((index%DAILY_CARD_DECK.length)+DAILY_CARD_DECK.length)%DAILY_CARD_DECK.length]
+  if(!ROTATION_POOL.length&&!(personal||[]).length)return null
+  return pickRotationCard(day,ROTATION_POOL,personal)
 }
 
 // كل اللي المستخدم يقدر يفتحه: الديك المحمّل الأول، وبعده البطاقات اللي متشيرة من لوحة التحكم.
