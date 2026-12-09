@@ -390,7 +390,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       }
       if(!upgraded)assertVaultIdentity()
       if(epoch!==sessionEpoch.current)return
-      if(k){finishUnlock(k);void flushCloudQueue({uid:cloudUidFor(scope),scope});void mergeCloudIntoVault({uid:cloudUidFor(scope),scope}).then(r=>{if(!r?.ok)return;if(r.conflicts)setCloudConflicts(r.conflicts);if(r.added||r.replaced)loadDocs(k).catch(()=>{})})}
+      if(k){finishUnlock(k);void flushCloudQueue({uid:cloudUidFor(scope),scope});void mergeCloudIntoVault({uid:cloudUidFor(scope),scope}).then(r=>{if(!r?.ok){if(r?.reason==='denied')setErr(en?'The server refused the cloud copy for this account. Your documents on this phone are untouched.':'السيرفر رفض النسخة السحابية للحساب ده. مستنداتك على التليفون زي ما هي.');return}if(r.conflicts)setCloudConflicts(r.conflicts);if(r.added||r.replaced)loadDocs(k).catch(()=>{})})}
       else{
         localStorage.setItem(ATTEMPTS_KEY,JSON.stringify({fails:Number(st.fails||0)+1,lastFail:Date.now()}))
         setErr('الرقم السري غير صحيح')
@@ -559,7 +559,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       const raw={...await sealDoc(key,item),updatedAt:new Date().toISOString()}
       assertVaultIdentity();if(epoch!==sessionEpoch.current)throw Error();await saveManagedDocument(raw,{edit:!!editDoc,pro:isPro,selection:freeDocs,policy})
       if(epoch!==sessionEpoch.current)return
-      void pushVaultDoc({uid:cloudUidFor(scope),row:raw,scope}).then(r=>{if(r?.reason==='conflict')setCloudConflicts(n=>n+1)})
+      void pushVaultDoc({uid:cloudUidFor(scope),row:raw,scope}).then(r=>{if(r?.reason==='conflict')setCloudConflicts(n=>n+1);else if(r?.reason==='denied')setErr(en?'The server refused the cloud copy for this account. The document is saved on this phone.':'السيرفر رفض النسخة السحابية للحساب ده. المستند محفوظ على التليفون.')})
       assertVaultIdentity();setDocs(old=>editDoc?old.map(row=>row.id===item.id?item:row):[item,...old])
       setAdding(false);setEditDoc(null);setTitle('');setExpiry('');setImgs([])
     }catch(error){setErr(error.message||'تعذر الحفظ على الجهاز.')}
@@ -598,10 +598,11 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     setCloudBusy(true)
     try{
       setCloudEnabled(scope,true);setCloudOn(true)
-      let clashes=0
-      for(const row of await dbGetAll()){const r=await pushVaultDoc({uid:cloudUidFor(scope),row,scope});if(r?.reason==='conflict')clashes+=1}
+      let clashes=0,refused=0
+      for(const row of await dbGetAll()){const r=await pushVaultDoc({uid:cloudUidFor(scope),row,scope});if(r?.reason==='conflict')clashes+=1;else if(r?.reason==='denied')refused+=1}
       if(clashes)setCloudConflicts(n=>n+clashes)
-      const m=readJSON(VK.meta,null);if(m)await pushVaultLock({uid:cloudUidFor(scope),meta:m,scope})
+      const m=readJSON(VK.meta,null);if(m){const lr=await pushVaultLock({uid:cloudUidFor(scope),meta:m,scope});if(lr?.reason==='denied')refused+=1}
+      if(refused)setErr(en?'The server refused the copy for this account, so nothing went up. Your documents stay on this phone. Sign in with the account that owns the vault.':'السيرفر رفض النسخة للحساب ده، فمفيش حاجة طلعت. مستنداتك محفوظة على التليفون. سجّل دخول بالحساب صاحب الخزنة.')
     }finally{setCloudBusy(false)}
   })
   // A new phone has no lock, so the PIN alone cannot derive the key. This pulls the lock down and installs
@@ -617,6 +618,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       const pulled=await pullCloudLock({uid:cloudUidFor(scope),scope})
       if(!pulled.ok){
         if(pulled.reason==='bad-lock'){setErr(en?'The cloud lock is damaged. Nothing was put on this phone.':'قفل النسخة السحابية تالف. مفيش حاجة اتحطّت على التليفون.');return}
+        if(pulled.reason==='denied'){setErr(en?'The server refused this account: it may not read the cloud copy. Sign in with the account that turned it on.':'السيرفر رفض الحساب ده: مش مسموح له يقرأ النسخة السحابية. سجّل دخول بالحساب اللي شغّلها.');return}
         setErr(pulled.reason==='unreachable'?(en?'Could not reach the cloud copy.':'تعذر الوصول للنسخة السحابية.'):(en?'No cloud copy was found for this account.':'مفيش نسخة سحابية للحساب ده.'));return
       }
       if(!pulled.meta){setErr(en?'No cloud copy was found for this account.':'مفيش نسخة سحابية للحساب ده.');return}

@@ -33,6 +33,16 @@ const loadFirestore = () => import('firebase/firestore')
 const store = () => (typeof localStorage === 'undefined' ? null : localStorage)
 const bytesOf = value => new TextEncoder().encode(JSON.stringify(value)).length
 
+// A refusal by the server's rules is not a network failure. Retrying it forever is silent and pointless,
+// and the person needs to hear that it is about the account, not about their connection. Firestore
+// reports it as `permission-denied` (with an older message wording still in the wild), and nothing else
+// in this file produces that code, so nothing else is read as a refusal.
+const isDenied = error => {
+  const code = String(error?.code || '')
+  const message = String(error?.message || '')
+  return code === 'permission-denied' || /permission-denied|insufficient permissions/i.test(message)
+}
+
 export const cloudFlagKey = (scope = getVaultScope()) => vaultKey(CLOUD_FLAG, scope)
 export const cloudQueueKey = (scope = getVaultScope()) => vaultKey(CLOUD_QUEUE, scope)
 
@@ -179,7 +189,9 @@ export async function pushVaultDoc({ uid, row, scope = getVaultScope(), api, db 
     return { ok: true, id: plan.doc.id }
   } catch (error) {
     enqueue(scope, { kind: 'put', id: plan.doc.id, doc: plan.doc })
-    return { ok: false, reason: 'queued', error: error?.message || 'upload failed' }
+    // The document is kept for a later try either way. What changes is what the screen is told: a
+    // refusal is not "no connection", and saying so would send someone to check their Wi-Fi.
+    return { ok: false, reason: isDenied(error) ? 'denied' : 'queued', error: error?.message || 'upload failed' }
   }
 }
 
@@ -193,7 +205,7 @@ export async function deleteVaultDoc({ uid, id, scope = getVaultScope(), api, db
     return { ok: true, id }
   } catch (error) {
     enqueue(scope, { kind: 'del', id })
-    return { ok: false, reason: 'queued', error: error?.message || 'delete failed' }
+    return { ok: false, reason: isDenied(error) ? 'denied' : 'queued', error: error?.message || 'delete failed' }
   }
 }
 
@@ -212,7 +224,7 @@ export async function pushVaultLock({ uid, meta, scope = getVaultScope(), api, d
     return { ok: true }
   } catch (error) {
     enqueue(scope, { kind: 'lock', id: CLOUD_LOCK_ID, doc })
-    return { ok: false, reason: 'queued', error: error?.message || 'upload failed' }
+    return { ok: false, reason: isDenied(error) ? 'denied' : 'queued', error: error?.message || 'upload failed' }
   }
 }
 
@@ -224,7 +236,7 @@ export async function flushCloudQueue({ uid, scope = getVaultScope(), api, db } 
   if (!account) return { ok: false, reason: 'not-signed-in', sent: 0, left: list.length }
   if (!cloudEnabled(scope)) return { ok: false, reason: 'off', sent: 0, left: list.length }
   if (!list.length) return { ok: true, reason: 'empty', sent: 0, left: 0 }
-  let sent = 0, conflicts = 0
+  let sent = 0, conflicts = 0, denied = 0
   const left = []
   for (const entry of list) {
     try {
@@ -236,10 +248,17 @@ export async function flushCloudQueue({ uid, scope = getVaultScope(), api, db } 
         if (!written.ok) { conflicts += 1; continue }
       }
       sent += 1
-    } catch { left.push(entry) }
+    } catch (error) {
+      if (isDenied(error)) denied += 1
+      left.push(entry)
+    }
   }
   writeQueue(scope, left)
-  return { ok: left.length === 0, sent, left: left.length, conflicts }
+  const result = { ok: left.length === 0, sent, left: left.length, conflicts }
+  // Only present when the server actually refused, so an ordinary network failure reads exactly as it
+  // did before and no caller has to learn a new field it never sees.
+  if (denied) { result.denied = denied; result.reason = 'denied' }
+  return result
 }
 
 // ---- pulling (item 3) -------------------------------------------------------------------------
@@ -271,7 +290,7 @@ export async function pullCloudDocs({ uid, scope = getVaultScope(), api, db } = 
     const docs = snapshot.docs.map(item => ({ id: item.id, ...item.data() })).filter(isCloudRow)
     return { ok: true, docs }
   } catch (error) {
-    return { ok: false, reason: 'unreachable', docs: [], error: error?.message || 'pull failed' }
+    return { ok: false, reason: isDenied(error) ? 'denied' : 'unreachable', docs: [], error: error?.message || 'pull failed' }
   }
 }
 
@@ -286,7 +305,7 @@ export async function pullCloudLock({ uid, scope = getVaultScope(), api, db } = 
     const plan = planCloudLock(snapshot.data())
     return plan.ok ? { ok: true, meta: plan.doc } : { ok: false, reason: 'bad-lock', meta: null }
   } catch (error) {
-    return { ok: false, reason: 'unreachable', meta: null, error: error?.message || 'pull failed' }
+    return { ok: false, reason: isDenied(error) ? 'denied' : 'unreachable', meta: null, error: error?.message || 'pull failed' }
   }
 }
 
