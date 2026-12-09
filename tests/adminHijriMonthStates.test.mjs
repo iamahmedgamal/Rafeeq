@@ -26,5 +26,9 @@ test('the month the save will write is named with its year', () => {
   // 2026-12-10: the line under the form now names the month from the app's own table («هتحفظ رجب سنة 1448») instead
   // of printing its number, because the owner reads a month by its name. The guarantee kept: the line says which
   // month and which year the click will write.
-  assert.match(source, /هتحفظ \$\{HIJRI_MONTHS_AR\[Number\(form\.hm\) - 1\] \|\| 'شهر ' \+ form\.hm\} سنة \$\{form\.hy\}/)
+  // 2026-12-10 (r9): the parent asked for the whole sentence before the click - month, year and the first day in
+  // words («هتحفظ شعبان 1448، أول يومه 8 فبراير 2027») - so the line is now built from formMonthName and arDate.
+  // The guarantee kept: the line names the month and the year the click will write, and the day it starts.
+  assert.match(source, /هتحفظ \$\{formMonthName\} \$\{form\.hy\}، أول يومه \$\{arDate\(startIso\)\}/)
+  assert.match(source, /const formMonthName = form\.hm \? HIJRI_MONTHS_AR\[Number\(form\.hm\) - 1\]/, 'the name still comes from the app table')
 })

@@ -1117,7 +1117,10 @@ function AdminSession({s}){
           {tab==='export'&&role==='owner'&&<AdminCustomerExport/>}
           {tab==='health'&&top&&<AdminHealth/>}
 
-          {tab==='staff'&&top&&<AdminStaff actorRole={role}/>}
+          {tab==='staff'&&top&&<div className="space-y-4">
+            <PageHeader title="المشرفون والصلاحيات" subtitle="شوف مين مسجّل من المشرفين، وافتح حساب مشرف أو حمّل حساباتهم من الإيميل."/>
+            <AdminStaff actorRole={role}/>
+          </div>}
 
           {tab==='schools'&&<div className="space-y-4">
             <PageHeader title="دليل المدارس" subtitle="راجع المدارس أو حدّث الدليل."

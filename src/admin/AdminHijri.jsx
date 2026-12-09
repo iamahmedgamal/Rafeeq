@@ -3,7 +3,7 @@ import { doc, getDocFromServer } from 'firebase/firestore'
 import { db } from '../firebase'
 import { adminApi } from './api'
 import { Button, Card, PageHeader, inputCls } from './ui'
-import { dmy, arDateTime, dmyToIso, maskDmy, HIJRI_MONTHS_AR } from '../utils/dateFormat.js'
+import { dmy, arDate, arDateTime, dmyToIso, isoToDmy, HIJRI_MONTHS_AR } from '../utils/dateFormat.js'
 import { mergeMonthRows, monthRow, HIJRI_MONTHS_DOC } from '../utils/hijriMonths.js'
 import { REVISION_UNREAD, saveBlockedReason } from './hijriSaveGate.js'
 import CardState from './CardState'
@@ -76,7 +76,15 @@ export default function AdminHijri() {
 
   const startIso = dmyToIso(form.start)
 
-  const gate = saveBlockedReason(revision, startIso, firstWrite)
+  const gate = saveBlockedReason(revision, startIso, firstWrite, form.hy)
+
+  // Said out loud before the click, because the month used to be a bare number: whoever typed 8 for Sha'ban got
+  // Rajab saved under the number 8 and never saw which month that was until the list showed the wrong name.
+  const formMonthName = form.hm ? HIJRI_MONTHS_AR[Number(form.hm) - 1] || '' : ''
+  const missing = [!formMonthName && 'الشهر', !form.hy && 'السنة', !startIso && 'أول يوم'].filter(Boolean).join(' و ')
+  const preview = formMonthName && form.hy && startIso
+    ? `هتحفظ ${formMonthName} ${form.hy}، أول يومه ${arDate(startIso)}.`
+    : `لسه ناقص: ${missing}.`
 
   const save = async () => {
     if (busy) return
@@ -160,15 +168,21 @@ export default function AdminHijri() {
       </Card>
       <Card title="الشهر">
         <div className="grid gap-3 sm:grid-cols-2">
-          <label className="text-sm">الشهر (1 لـ 12)<input className={inputCls} inputMode="numeric" value={form.hm} onChange={event => setForm({ ...form, hm: event.target.value })} /></label>
-          <label className="text-sm">أول يوم<input className={inputCls} inputMode="numeric" placeholder="يوم/شهر/سنة" value={form.start} onChange={event => setForm({ ...form, start: maskDmy(event.target.value) })} /></label>
+          <label className="text-sm">الشهر
+            <select className={inputCls} value={form.hm} onChange={event => setForm({ ...form, hm: event.target.value })}>
+              <option value="">اختار الشهر</option>
+              {HIJRI_MONTHS_AR.map((name, index) => <option key={name} value={String(index + 1)}>{name}</option>)}
+            </select>
+          </label>
+          <label className="text-sm">السنة الهجرية<input className={inputCls} inputMode="numeric" placeholder="1448" value={form.hy} onChange={event => setForm({ ...form, hy: event.target.value.replace(/[^0-9]/g, '').slice(0, 4) })} /></label>
+          <label className="text-sm">أول يوم<input type="date" className={inputCls} value={dmyToIso(form.start)} onChange={event => setForm({ ...form, start: isoToDmy(event.target.value) })} /></label>
           <label className="text-sm sm:col-span-2">لينك البيان<input className={inputCls} inputMode="url" placeholder="https://www.dar-alifta.org/ar/articles/details/…" value={form.source} onChange={event => setForm({ ...form, source: event.target.value })} /></label>
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
           <Button onClick={save} disabled={busy || !!gate}>احفظ الشهر</Button>
           {selected && selected.sourceKind === 'manual' && <Button variant="secondary" onClick={revert} disabled={busy}>رجّع لبيان دار الإفتاء</Button>}
         </div>
-        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{form.hm && form.hy ? `هتحفظ ${HIJRI_MONTHS_AR[Number(form.hm) - 1] || 'شهر ' + form.hm} سنة ${form.hy}.` : 'الشهر والسنة لسه مش متحددين.'}</p>
+        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{preview}</p>
         {loadState === 'ready' && !revision && !firstWrite && <p className="mt-1 text-xs font-bold text-amber-700 dark:text-amber-300">{REVISION_UNREAD}</p>}
         {message && <p className="mt-3 text-sm text-emerald-700">{message}</p>}
         {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
