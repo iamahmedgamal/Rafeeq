@@ -9911,8 +9911,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-08',
     note: 'The row\'s owner line named Abu Auf (Egypt) alone. Abu Auf\'s own page shows it joined Agthia Group in 2022, so the parent is Agthia, and Agthia\'s filing is the nationality leg. This is why the row could not be closed on the Abu Auf page alone.',
     tierSource: 'transcript',
-    prefixes: ['622301143', '622300631', '622300169'],
-    prefixBasis: { source: 'data-queue/2.10.51/prefix-candidates.tsv', counts: { '622300169': 3, '622300631': 6, '622301143': 11 } }
+    prefixes: ['622300631'],
+    prefixBasis: { source: 'data-queue/2.10.51/prefix-candidates.tsv', counts: { '622300631': 6 } }
   },
   {
     id: 'BX283-002',
@@ -15858,8 +15858,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-05',
     note: 'Source added: Domty\'s own investor page, which lists its EGX filings. Verdict, tier and owner unchanged; the Arla bid is still not a completed sale.',
     tierSource: 'transcript',
-    prefixes: ['622300075', '622301657'],
-    prefixBasis: { source: 'data-queue/2.10.51/prefix-candidates.tsv', counts: { '622300075': 12, '622301657': 4 } }
+    prefixes: ['622301657'],
+    prefixBasis: { source: 'data-queue/2.10.51/prefix-candidates.tsv', counts: { '622301657': 4 } }
   },
   {
     id: 'BX76-002',

@@ -1,0 +1,9 @@
+# Prefixes the strict rule refuses, and the product that broke them.
+# Rule: a 9-digit prefix stands behind a brand verdict only when every product carrying it is that brand.
+# Read from src/data/productsOpenFoodFacts.json on 2026-12-09. One row per offending product.
+prefix	gtin	off_brand	expected_brand	reason	source
+622300075	6223000754573	Rich Bake	Domty	another company's product under the prefix	https://world.openfoodfacts.org/product/6223000754573
+622300169	6223001690047	Benson	Abu Auf	another company's product under the prefix	https://world.openfoodfacts.org/product/6223001690047
+622301143	6223011433764	Live Green	Abu Auf	another company's product under the prefix	https://world.openfoodfacts.org/product/6223011433764
+622300631	6223006311848	Abo 3oof	Abu Auf	same brand, Latin transliteration of أبو عوف	https://world.openfoodfacts.org/product/6223006311848
+622300631	6223006312388	Abu Auf - Coffe & chocolate	Abu Auf	same brand, Abu Auf sub-line	https://world.openfoodfacts.org/product/6223006312388

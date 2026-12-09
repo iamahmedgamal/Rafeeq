@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs'
 import { brandForBarcode } from '../src/utils/brandPrefix.js'
 import { brandPrefixConflicts, brandOverlayRow, normalizeBrandOverlay, cleanPrefixes } from '../src/utils/brandOverlay.js'
 import { BOYCOTT_BRAND_REFERENCE } from '../src/data/boycottBrandReference.js'
+import { canonicalBrandKey } from '../src/data/brandAliases.js'
 
 const row = (brand, tier, prefixes, company = brand + ' Co') => ({ brand, company, tier, prefixes, source: 'https://example.com/x', checkedAt: '2026-12-02', note: 'x'.repeat(40) })
 const find = rows => name => rows.find(r => r.brand === name)
@@ -62,7 +63,7 @@ test('prefix shorter than 9 digits or longer than 12 is rejected', () => {
 
 // Every prefix the app ships carries the basis it was inferred from, and that basis is at least three products.
 // The pinned counts are the guard: a thin number cannot come back with the next catalogue addition.
-const SHIPPED = { '622201430': 16, '622300035': 3, '622201431': 3, '622301143': 11, '622300631': 6, '622300169': 3, '622300075': 12, '622301657': 4, '622103300': 4, '622103317': 3 }
+const SHIPPED = { '622201430': 16, '622300035': 3, '622201431': 3, '622300631': 6, '622301657': 4, '622103300': 4, '622103317': 3 }
 test('every shipped prefix names its basis, and the basis is three products or more', () => {
   const shipped = {}
   for (const row of BOYCOTT_BRAND_REFERENCE) {
@@ -100,4 +101,27 @@ test('screen shows one message for an unknown barcode', () => {
   assert.match(s, /tx\('products-not-added'\)/)
   assert.equal(UI_TEXT['products-not-added'], 'المنتج نفسه ملوش سجل عندنا، والحكم فوق على العلامة.')
   assert.match(s, /brandForBarcode\(exact, brandRows\)/)
+})
+
+// The strict rule: a prefix stands behind a verdict only when every product carrying it is that brand.
+// An exception that nobody wrote down fails here, so a new product cannot quietly widen a prefix.
+test('every shipped prefix is one brand in the catalogue, or the exception is on record', () => {
+  const catalogue = JSON.parse(readFileSync(new URL('../src/data/productsOpenFoodFacts.json', import.meta.url), 'utf8'))
+  const exceptions = new Set(readFileSync(new URL('../data-queue/2.10.51/prefix-brand-exceptions-2026-12-09.tsv', import.meta.url), 'utf8')
+    .split('\n').filter(line => line && !line.startsWith('#') && !line.startsWith('prefix\t')).map(line => line.split('\t')[1]))
+  const gtin13 = value => { const digits = String(value || '').replace(/\D/g, ''); return digits.length === 14 && digits.startsWith('0') ? digits.slice(1) : digits }
+  const problems = []
+  for (const row of BOYCOTT_BRAND_REFERENCE) {
+    for (const prefix of row.prefixes || []) {
+      const key = canonicalBrandKey(row.brand)
+      for (const product of catalogue) {
+        const gtin = gtin13(product.gtin || product.barcode)
+        if (gtin.length !== 13 || !gtin.startsWith(prefix)) continue
+        const brand = String(product.brand || '').trim()
+        if (!brand || canonicalBrandKey(brand) === key || exceptions.has(gtin)) continue
+        problems.push(prefix + ' ' + gtin + ' ' + brand)
+      }
+    }
+  }
+  assert.deepEqual(problems, [])
 })
