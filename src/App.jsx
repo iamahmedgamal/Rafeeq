@@ -330,7 +330,18 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
             const feeTagNow=feeTag(pf),showTotal=!!totalRange&&ds.length>0&&(extraDocsFee>0||!!feeTagNow)
             const dynDur=dynamicDuration(pf?.label,pf?.state,feeUnconfirmed,estDuration)
             return <>
-              <section aria-label="نوع الطلب والسعر" className="space-y-1.5"><p className="px-1 text-xs font-bold text-slate-500 dark:text-slate-400">{lang==='en'?'Type and price':'2. النوع والسعر'}</p>{(()=>{const opts=normalizeOptions(cur,v,fs),known=opts.filter(o=>o.fee||o.duration),where=(v&&v.where)||cur.where||'',chan=(v&&v.channel)||cur.channel||'unknown',chanNote=(v&&v.channelNote)||cur.channelNote||''
+              <section aria-label="نوع الطلب والسعر" className="space-y-1.5"><p className="px-1 text-xs font-bold text-slate-500 dark:text-slate-400">{lang==='en'?'Type and price':'2. النوع والسعر'}</p>{(()=>{
+                // The estimate was computed here and never shown: dynamicDuration's result went into dynDur and
+                // nothing rendered it, so the screen sold the price and kept the wait to itself. The line appears
+                // whenever the data has a duration, marked as an estimate with the page it came from, and it stays
+                // out when the selected option's chip already prints the same text.
+                const knownDur=(v&&v.duration)||(durChecked?cur.duration:null)||''
+                if(!knownDur)return null
+                const selDur=(()=>{const opts=normalizeOptions(cur,v,fs).filter(o=>o.fee||o.duration);const sel=opts.find(o=>o.idx===(feePick[cur.id]||0))||opts[0];return String(sel?.duration||'')})()
+                if(selDur&&selDur===String(dynDur))return null
+                const fromVariant=!!(v&&v.duration)
+                return <p data-testid="service-duration" className="px-1 text-xs leading-5 text-slate-600 dark:text-slate-300">{lang==='en'?'Estimated time: ':'المدة التقديرية: '}<b>{dynDur}</b>{fromVariant?(lang==='en'?' — from this route':' — من مسار الطلب'):(lang==='en'?' — from the service page':' — من صفحة الخدمة')}{cur.duration&&!durChecked?(lang==='en'?' (the page is not verified)':' (الصفحة مش متحققة)'):''}</p>
+              })()}{(()=>{const opts=normalizeOptions(cur,v,fs),known=opts.filter(o=>o.fee||o.duration),where=(v&&v.where)||cur.where||'',chan=(v&&v.channel)||cur.channel||'unknown',chanNote=(v&&v.channelNote)||cur.channelNote||''
                 // A chip says what the money buys, not only what the form is called. The sector page sells
                 // «مستعجلة» (72 ساعة) beside «عاجلة في نفس اليوم» (305), and two chips reading «مستعجل» and
                 // «عاجل» with only a number apart left the reader guessing which one arrives today: the delivery
