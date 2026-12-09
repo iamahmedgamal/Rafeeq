@@ -96,7 +96,8 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
     { key: 'isPro', label: 'الباقة', sort: r => (r.pro.isPro ? 1 : 0), render: r => (r.pro.isPro ? <Badge tone="pro">Pro</Badge> : <span className="text-sm text-slate-600 dark:text-slate-400">{r.recordsRead ? (r.sub ? (r.pro.tier === 'expired' ? `منتهي${r.pro.expiresAt ? ' ' + arDateTime(r.pro.expiresAt, { time: false, timeZone: 'Africa/Cairo' }) : ''}` : 'مجاني') : 'مفيش سجل اشتراك') : <span title="سجل الاشتراك لسه ما اتقراش">لسه ما اتقراش</span>}</span>) },
     { key: 'points', label: 'النقاط', align: 'end', render: r => <span className="rf-num">{fmtNum(profiles.has(r.uid)?r.points:null)}</span> },
     { key: 'firstAt', label: 'أول دخول', render: r => <span className="text-sm text-slate-500">{rel(r.firstSeen)}</span> },
-    { key: 'lastAt', label: 'آخر ظهور', render: r => <span className="text-sm">{rel(r.lastSeen || r.firstSeen)}</span> }
+    { key: 'lastAt', label: 'آخر ظهور', render: r => <span className="text-sm">{rel(r.lastSeen || r.firstSeen)}</span> },
+    { key: 'open', label: '', sortable: false, render: () => <span className="whitespace-nowrap text-xs font-bold text-brand dark:text-mint">افتح الملف ›</span> }
   ]
 
   if (!d.usersLoaded) return <div>
@@ -107,7 +108,15 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
   return (
     <div>
       <PageHeader title="المستخدمون" subtitle="كل سجلات الحساب: المسجّلين والزوار بدون حساب. اضغط على أي صف لعرض ملفه."
-        actions={<><Button onClick={reload} disabled={loading}>تحديث البيانات</Button><details className="relative"><summary className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-line px-3 py-2 text-xs font-bold dark:border-night-line sm:min-h-0">المزيد</summary><div className="absolute end-0 z-20 min-w-48 rounded-xl border border-line bg-white p-2 shadow-lg dark:border-night-line dark:bg-night-2"><Button disabled={proFilterUnavailable} onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, USER_EXPORT_HEADERS, filtered.map(publicUserRow))}><Download size={14} />تصدير الملخص (CSV)</Button></div></details></>} />
+        actions={<><Button onClick={reload} disabled={loading}>تحديث البيانات</Button><details className="relative"><summary className="inline-flex min-h-11 cursor-pointer select-none items-center px-1 text-xs font-bold text-brand underline-offset-4 hover:underline dark:text-mint sm:min-h-0">المزيد</summary><div className="absolute end-0 z-20 min-w-48 rounded-xl border border-line bg-white p-2 shadow-lg dark:border-night-line dark:bg-night-2"><Button disabled={proFilterUnavailable} onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, USER_EXPORT_HEADERS, filtered.map(publicUserRow))}><Download size={14} />تصدير الملخص (CSV)</Button></div></details></>} />
+      {/* The four numbers are the question this screen answers, so they come first, each carrying the scope it was
+          counted on. A figure read off the loaded page says «عينة من» at its own size, never in the small print. */}
+      <div className="mt-4 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-4">
+        <Stat label="سجلات محمّلة" value={fmtNum(rows.length)} foot={totalFoot(sourceHasData(d.sources?.usersTotal), d.st?.usersTotal, fmtNum)} />
+        <Stat label="حسابات Google" value={fmtNum(google)} sample={`${fmtNum(rows.length)} سجل`} foot={loadedShareFoot(rows.length, google, fmtNum)} />
+        <Stat label="نشطين 30 يوم" value={fmtNum(act.mau)} sample={`${fmtNum(rows.length)} سجل`} foot={`يومي ${fmtNum(act.dau)} · آخر ظهور مسجل`} />
+        <Stat label="اشتراكات Pro فعّالة" value={fmtNum(Number.isFinite(d.st?.subsCount) ? d.st.subsCount : null)} foot={Number.isFinite(d.st?.subsCount) ? 'رقم من السيرفر: الحسابات المسجّلة pro وحالتها active، من غير مراجعة تاريخ الانتهاء' : sourceMessage(d.sources?.subsCount) || 'لسه ما اتقرأتش'} />
+      </div>
       <Card className="mt-4" pad={false}>
         {summary && <p className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2 text-xs text-slate-600 dark:border-night-line dark:text-slate-300" role="status">
           <span>{summary.live ? 'الملخص العام: قراءة حالية من الخادم' : 'الملخص العام: أرقام محفوظة من قراءة سابقة'} · آخر تحديث {arDateTime(summary.asOf) || 'مفيش وقت مسجل'}{!summary.live && isStale(summary) ? ' · قديم' : ''}</span>
@@ -118,18 +127,17 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
           <FootLine at={usersPage.at} label="المستخدمون" foot={{ loaded: loadedUsers, total: d.st?.usersTotal, hasMore: !usersPage.done, done: usersPage.done }} />
           <Button variant="ghost" onClick={reload} disabled={loading}>{loading ? 'بيتحمّل…' : 'تحديث'}</Button>
         </p>
-        <div className="flex flex-wrap items-center gap-2 border-b border-line p-3 dark:border-night-line">
-          <div className="relative w-full flex-1 basis-56">
+        <div className="flex flex-col gap-2 border-b border-line p-3 dark:border-night-line sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="relative w-full min-w-0 sm:flex-1 sm:basis-56">
             <Search size={15} className="pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-400 [inset-inline-start:12px]" />
             <input type="search" dir="auto" aria-label="البحث في المستخدمين" value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث بالاسم أو البريد أو معرّف المستخدم" className={inputCls + ' ps-9'} />
           </div>
-          <select value={prov} onChange={e => setProv(e.target.value)} className={inputCls.replace('w-full', 'w-auto min-w-[170px]')} aria-label="طريقة التسجيل">
+          <select value={prov} onChange={e => setProv(e.target.value)} className={inputCls.replace('w-full', 'w-full sm:w-auto sm:min-w-[170px]')} aria-label="طريقة التسجيل">
             <option value="all">كل طرق التسجيل</option><option value="google.com">حسابات Google بس</option>
             {Object.entries(PROVIDER_LABELS).filter(([k]) => k !== 'google.com').map(([k, l]) => <option key={k} value={k}>{l}</option>)}
           </select>
-          <Segmented value={seg} onChange={setSeg} options={[['all', 'الكل'], ['active', 'نشط'], ['dormant', 'خامل'], ['pro', 'Pro']]} />
+          <div className="-mx-1 max-w-full overflow-x-auto px-1 pb-0.5 sm:mx-0 sm:overflow-visible sm:px-0"><Segmented value={seg} onChange={setSeg} options={[['all', 'الكل'], ['active', 'نشط'], ['dormant', 'خامل'], ['pro', 'Pro']]} /></div>
         </div>
-        <p className="border-b border-line px-3 py-1.5 text-xs text-slate-500 dark:border-night-line dark:text-slate-400">{PAGE_SEARCH_NOTE} · الفلاتر كمان على المحمّل</p>
         {prov !== 'all' && <p data-testid="users-count-line" className="border-b border-line px-3 py-1.5 text-xs font-semibold text-slate-600 dark:border-night-line dark:text-slate-300">{`${PROVIDER_LABELS[prov] || prov}: ${fmtNum(provRows)} من ${fmtNum(rows.length)} محمّل${rows.length ? ` · ${fmtNum(Math.round((provRows / rows.length) * 100))}%` : ''} · ${Number.isFinite(d.st?.usersTotal) ? `من ${fmtNum(d.st.usersTotal)} إجمالي` : 'الإجمالي مش متاح دلوقتي'}${usersPage.done ? '' : ' · لسه فيه صفحات مش محمّلة'}`}</p>}
         {d.recordsError&&<p role="alert" className="border-b border-line px-3 py-2 text-xs leading-6 text-amber-700 dark:border-night-line dark:text-amber-300">{sourceMessage(d.recordsError)}</p>}
         {proFilterUnavailable ? <p role="alert" className="p-4 text-sm text-rose-700 dark:text-rose-300">ملفات المجتمع ما اتحمّلتش؛ فلتر Pro مش متاح دلوقتي. حدّث البيانات أو اختار فلتر تاني.</p> : <DataTable label="جدول المستخدمين" columns={columns} rows={filtered} empty={emptyCopy ? <Empty title={emptyCopy.title} body={emptyCopy.body} /> : undefined} onRowClick={r => openUser360(r.uid)} cardRender={r => (
@@ -151,14 +159,6 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
         {countContradiction({ loaded: loadedUsers, total: d.st?.usersTotal }) && <p role="alert" className="border-t border-line px-3 py-2 text-xs leading-6 text-amber-700 dark:border-night-line dark:text-amber-300">العدّاد رجع {fmtNum(d.st?.usersTotal)} والصفوف المحمّلة {fmtNum(loadedUsers)}: العدّاد أقل من المحمّل، وده تناقض مش رقم بيتعرض كأنه صح.</p>}
       </Card>
       <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">عن الأرقام وحدودها</summary><p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">بيتحمّل 50 سجل في المرة بأول ظهور بعد تاريخ الإطلاق؛ «حمّل 50 كمان» بيجيب اللي بعده. السجلات الأقدم من الإطلاق مش في الجدول. الطريقة المحفوظة مش كل طرق حسابات الدخول. اضغط على أي صف لعرض ملفه.</p></details>
-      <div className="mt-4">
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="سجلات محمّلة" value={fmtNum(rows.length)} foot={totalFoot(sourceHasData(d.sources?.usersTotal), d.st?.usersTotal, fmtNum)} />
-        <Stat label="Google في السجلات المحمّلة" value={fmtNum(google)} foot={loadedShareFoot(rows.length, google, fmtNum)} />
-        <Stat label="نشطين 30 يوم" value={fmtNum(act.mau)} foot={`يومي ${fmtNum(act.dau)} · آخر ظهور مسجل في العينة`} />
-        <Stat label="اشتراكات Pro فعّالة" value={fmtNum(Number.isFinite(d.st?.subsCount) ? d.st.subsCount : null)} foot={Number.isFinite(d.st?.subsCount) ? 'رقم من السيرفر: الحسابات المسجّلة pro وحالتها active، من غير مراجعة تاريخ الانتهاء' : sourceMessage(d.sources?.subsCount) || 'لسه ما اتقرأتش'} />
-      </div>
-      </div>
       {isOwner&&<details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line" data-testid="users-advanced"><summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">أدوات متقدمة</summary><div className="mt-3"><UserDirectory onOpen={openUser360}/></div></details>}
     </div>
   )

@@ -7,10 +7,10 @@ export const cx = (...a) => a.filter(Boolean).join(' ')
 
 export function PageHeader({ title, subtitle, actions, equalActions = false }) {
   return (
-    <div className="rf-admin-page-header mb-5 flex flex-wrap items-end justify-between gap-3">
+    <div className="rf-admin-page-header mb-6 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
-        <h1 className="hidden text-[19px] font-semibold leading-snug text-nile dark:text-white md:block">{title}</h1>
-        {subtitle && <p className="mt-1 max-w-2xl text-[13px] leading-6 text-slate-500 dark:text-slate-400">{subtitle}</p>}
+        <h1 className="text-[20px] font-semibold leading-tight text-nile dark:text-white">{title}</h1>
+        {subtitle && <p className="mt-1.5 max-w-2xl text-[13px] leading-6 text-slate-600 dark:text-slate-300">{subtitle}</p>}
       </div>
       {actions && <div className={cx('flex flex-wrap items-center gap-2', equalActions && 'w-full max-sm:grid max-sm:grid-cols-2 max-sm:[&>button]:w-full max-sm:[&>button]:whitespace-normal sm:w-auto')}>{actions}</div>}
     </div>
@@ -23,13 +23,13 @@ export function Card({ title, subtitle, actions, children, className = '', pad =
       {(title || actions) && (
         <header className="flex flex-wrap items-start justify-between gap-2 border-b border-line px-4 py-3 dark:border-night-line">
           <div className="min-w-0">
-            {title && <h2 className="text-[13px] font-semibold text-nile dark:text-white">{title}</h2>}
-            {subtitle && <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{subtitle}</p>}
+            {title && <h2 className="rf-card-title text-[14px] font-semibold text-nile dark:text-white">{title}</h2>}
+            {subtitle && <p className="rf-card-sub mt-0.5 text-xs text-slate-500 dark:text-slate-400">{subtitle}</p>}
           </div>
           {actions && <div className="flex min-w-0 max-w-full flex-wrap items-center gap-1.5">{actions}</div>}
         </header>
       )}
-      <div className={pad ? 'p-5' : ''}>{children}</div>
+      <div className={pad ? 'p-4' : ''}>{children}</div>
     </section>
   )
 }
@@ -62,26 +62,26 @@ const nf = new Intl.NumberFormat('en-US')
 export const fmtNum = n => (n === null || n === undefined || Number.isNaN(n) ? '—' : nf.format(Math.round(n)))
 
 // A KPI tile: label, big number, optional delta vs previous period and a footnote.
-export function Stat({ label, value, delta, deltaLabel, foot, icon: Icon, tone = 'brand', onClick }) {
+export function Stat({ label, value, sample, delta, deltaLabel, foot, icon: Icon, tone = 'brand', onClick }) {
   const up = typeof delta === 'number' && delta > 0
   const down = typeof delta === 'number' && delta < 0
   const Tag = onClick ? 'button' : 'div'
   // A value that was never read is a state, not a number: a dashed card and a named placeholder, not a dash.
   const unread = value === '\u2014'
+  const numeric = /^[\d.,%+\-\u2014\s]+$/.test(String(value ?? ''))
   return (
-    <Tag onClick={onClick} className={cx(unread && 'rf-a-stat-empty border-dashed', 'rf-a-card rf-a-stat flex h-full min-h-[112px] flex-col justify-between rounded-2xl border border-line bg-white p-4 text-start dark:border-night-line dark:bg-night-2', onClick && 'transition-colors hover:border-brand/40')}>
-      <div className="flex items-start justify-between gap-2">
-        <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{label}</p>
-        {Icon && <span className={cx('grid h-7 w-7 shrink-0 place-items-center rounded-md', tone === 'warn' ? 'bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300' : tone === 'bad' ? 'bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300' : 'bg-mint-wash text-brand dark:bg-white/5 dark:text-brand-light')}><Icon size={14} /></span>}
+    <Tag onClick={onClick} className={cx('rf-a-stat flex h-full min-h-[108px] flex-col justify-between gap-3 rounded-xl border border-line bg-white p-4 text-start dark:border-night-line dark:bg-night-2', unread && 'rf-a-stat-empty border-dashed', onClick && 'rf-a-card transition-colors hover:border-brand/40')}>
+      <div className="flex items-center gap-1.5">
+        {Icon && <Icon size={14} aria-hidden="true" className="shrink-0 text-slate-400 dark:text-slate-500" />}
+        <p className="rf-a-stat-label text-[13px] font-medium text-slate-600 dark:text-slate-300">{label}</p>
       </div>
-      <div>
-        {/* A number gets the big type; a word gets one that fits on one line in the same cell. A state word broken
-            across two lines reads as a headline, not as the value of a stat. */}
+      <div className="min-w-0">
         {unread
-          ? <p className="mt-2 inline-flex items-center whitespace-nowrap rounded-lg border border-dashed border-slate-400 px-2.5 py-1.5 text-xs font-bold text-slate-600 dark:border-slate-500 dark:text-slate-300">لسه ما اتحمّلش</p>
-          : <p className={cx('mt-2 break-words font-bold leading-none text-nile rf-num rf-a-stat-num dark:text-white', /^[\d.,%+\-\u2014\s]+$/.test(String(value ?? '')) ? 'text-[clamp(20px,6.4vw,26px)]' : 'whitespace-nowrap text-[clamp(15px,4.2vw,20px)]')} dir="ltr" style={{ textAlign: 'start' }}>{value}</p>}
+          ? <p className="inline-flex items-center whitespace-nowrap rounded-lg border border-dashed border-slate-400 px-2.5 py-1.5 text-xs font-bold text-slate-600 dark:border-slate-500 dark:text-slate-300">لسه ما اتحمّلش</p>
+          : <p className={cx('rf-num rf-a-stat-num font-bold text-nile dark:text-white', numeric ? 'text-[30px] leading-none' : 'text-[19px] leading-tight')} dir="ltr" style={{ textAlign: 'right' }}>{value}</p>}
+        {sample && <p className="rf-a-stat-sample mt-1 text-[13px] font-medium leading-tight text-slate-500 dark:text-slate-400">عينة من {sample}</p>}
         {(delta !== undefined || foot) && (
-          <p className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+          <p className="rf-a-stat-foot mt-2 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
             {typeof delta === 'number' && <span className={cx('font-semibold rf-num', up && 'text-emerald-700 dark:text-mint', down && 'text-rose-700 dark:text-rose-300')} dir="ltr">{up ? '▲' : down ? '▼' : '•'} {Math.abs(delta)}{deltaLabel || ''}</span>}
             {foot && <span>{unread && typeof foot === 'string' ? foot.replace(/^لسه ما اتحمّلش\s*·\s*/, '') : foot}</span>}
           </p>

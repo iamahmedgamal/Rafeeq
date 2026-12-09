@@ -30,12 +30,12 @@ import { apiUrl } from '../utils/apiBase'
 import { failureText } from '../utils/failureText'
 
 const QUEUES = [
-  { tab: 'tickets', collection: 'tickets', status: 'open', label: 'تذاكر دعم مفتوحة' },
-  { tab: 'promos', collection: 'paymentRequests', statuses: REVIEW_STATES, label: 'طلبات دفع مستنية المراجعة' },
-  { tab: 'community', collection: 'communityReports', status: 'open', label: 'بلاغات مجتمع مفتوحة' },
-  { tab: 'radar', collection: 'radarQueue', status: 'pending', label: 'تحديثات بيانات مستنية المراجعة' },
-  { tab: 'products', collection: 'barcodeMisses', all: true, label: 'باركودات وبلاغات تغيير منتجات' },
-  { tab: 'transit', collection: 'transitRoutes', status: 'needs_review', label: 'خطوط مواصلات محتاجة مراجعة' }
+  { tab: 'tickets', collection: 'tickets', status: 'open', label: 'تذاكر دعم مفتوحة', waits: 'رد على عميل أو إغلاق' },
+  { tab: 'promos', collection: 'paymentRequests', statuses: REVIEW_STATES, label: 'طلبات دفع مستنية المراجعة', waits: 'اعتماد أو رفض دفع' },
+  { tab: 'community', collection: 'communityReports', status: 'open', label: 'بلاغات مجتمع مفتوحة', waits: 'حذف منشور أو كتم عضو' },
+  { tab: 'radar', collection: 'radarQueue', status: 'pending', label: 'تحديثات بيانات مستنية المراجعة', waits: 'اعتماد تحديث أو رفضه' },
+  { tab: 'products', collection: 'barcodeMisses', all: true, label: 'باركودات وبلاغات تغيير منتجات', waits: 'ربط منتج أو تصحيحه' },
+  { tab: 'transit', collection: 'transitRoutes', status: 'needs_review', label: 'خطوط مواصلات محتاجة مراجعة', waits: 'مراجعة خط أو محطة' }
 ]
 
 export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUsersCount, proUsersLoaded = false, totalEgp, totalUsd, aiStats, setTab, onRefresh, sourceBusy=false, lang = 'ar' }) {
@@ -235,7 +235,9 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const queue = QUEUES.filter(item => allowedTabs.includes(item.tab))
   // A queue is listed when it has work above zero, or when it was never read: an unread queue carries a dashed
   // pill, never a number, so it cannot be mistaken for a count. Queues read at zero drop out of the list.
-  const visibleQueue = queue.filter(item => { const c = overviewQueueRowCount(queueCounts, ticketCount, item.tab); return c?.value == null || c.value > 0 })
+  const queueCount = item => overviewQueueRowCount(queueCounts, ticketCount, item.tab)?.value
+  // Biggest pile first: a list of what is waiting is only useful if the top row is the one to open now.
+  const visibleQueue = queue.filter(item => { const c = queueCount(item); return c == null || c > 0 }).sort((a, b) => { const x = queueCount(a), y = queueCount(b); return (Number.isFinite(y) ? y : -1) - (Number.isFinite(x) ? x : -1) })
   // One sentence for the whole card: when every visible row is waiting on the same read, it is said once above the
   // list instead of five identical lines. Computed here, where the queue state is already resolved — the list
   // itself asks no source for anything.
@@ -264,9 +266,11 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       />
       {/* On a phone the card that asks for action comes before the numbers; from xl up the numbers take the wide
           column and the card sits beside them, so nothing useful waits below the fold. */}
-      <div className={'mb-4 grid gap-4 '+(queueShown?'xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]':'')}>
-      <div className="order-2 grid grid-cols-2 gap-3 xl:order-1">
-        <Stat label={`نشطين آخر 30 يوم (${userScope.complete?'مسجلين من الإطلاق':'من السجلات المحمّلة'})`} value={d.usersLoaded&&Number.isFinite(act.mau)?fmtNum(act.mau):'لسه ما اتقرأش'} icon={Activity} foot={d.usersLoaded?scopeFoot(userScope,'عدّ من كل السجلات المسجلة من الإطلاق، مش اتصال حي','الرقم لكل السجلات في الكارت اللي جنبه'):status('users')} />
+      {/* What is waiting comes first, at every width: it is the only block on this page that asks for work, and the
+          four numbers below it are context for it, not the other way round. */}
+      <div className="mb-4 flex flex-col gap-4">
+      <div className="order-2 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-4">
+        <Stat label="اشتراكات Pro فعّالة" value={fmtNum(proUsersLoaded?proUsersCount:null)} icon={Crown} foot={proUsersLoaded?'رقم من السيرفر: الحسابات المسجّلة pro وحالتها active، من غير مراجعة تاريخ الانتهاء':status('subsCount')} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
         <Stat label="كل سجلات المستخدمين من الإطلاق" value={Number.isFinite(uc?.all)?fmtNum(uc.all):'لسه ما اتقرأش'} icon={Users} foot={uc ? 'عدّ مباشر من الخادم للسجلات المسجّلة من تاريخ الإطلاق، نفس تعريف القايمة اللي تحت، مش حسابات دخول' : status('userCounts')} />
         <Stat label="نشطين آخر 30 يوم (كل السجلات)" value={Number.isFinite(uc?.active30)?fmtNum(uc.active30):'لسه ما اتقرأش'} icon={Activity} foot={uc ? 'عدّ مباشر من الخادم حسب آخر ظهور، مش اتصال حي' : status('userCounts')} />
         <Stat label="أقسام فيها شغل مستني" value={typeof queueCard.value==='number'?fmtNum(queueCard.value):queueCard.value} icon={LifeBuoy} tone={queueNeeds ? 'warn' : 'brand'} foot={queueCard.foot||undefined} />
@@ -274,7 +278,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       {/* The card earns its place only when something is waiting on a person: rows that still have work,
           or one quiet line when nothing does. Rows that were never read are counted in that line instead of
           five dashed chips, so an unread source reads as a state, not as five broken numbers. */}
-      {queueShown&&<div className="order-1 min-w-0 xl:order-2">
+      {queueShown&&<div className="order-1 min-w-0">
         <Card title="محتاج انتباهك" subtitle={queueNote||undefined} pad={false}>
           {visibleQueue.length ? (
             <ul className="divide-y divide-line dark:divide-night-line">
@@ -282,8 +286,8 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
                 const count = overviewQueueRowCount(queueCounts, ticketCount, item.tab)
                 return <li key={item.tab}>
                   <button type="button" onClick={() => setTab(item.tab)} className="flex min-h-12 w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2.5 text-start transition-colors hover:bg-paper dark:hover:bg-white/[.03]">
-                    <span className="min-w-0 text-[13px] text-slate-700 dark:text-slate-200">{item.label}</span>
-                    <span className={count?.value == null ? 'shrink-0 rounded-full border border-dashed border-slate-400 px-2.5 py-0.5 text-end text-xs font-semibold text-slate-500 dark:border-slate-500 dark:text-slate-400' : 'shrink-0 text-end text-[13px] font-semibold text-brand-ink rf-num dark:text-brand-light'}>{count?.value == null ? (queueAllPending ? 'لسه ما اتقرأش' : sourceMessage(queueStateLabel(count?.state, familyStates.queues?.state))) : fmtNum(count.value)}</span>
+                    <span className="min-w-0"><span className="block text-[13px] text-slate-700 dark:text-slate-200">{item.label}</span><span className="block text-xs text-slate-500 dark:text-slate-400">بيستنى {item.waits}</span></span>
+                    <span className={count?.value == null ? 'shrink-0 rounded-full border border-dashed border-slate-400 px-2.5 py-0.5 text-end text-xs font-semibold text-slate-500 dark:border-slate-500 dark:text-slate-400' : 'shrink-0 text-end text-[13px] font-semibold text-slate-700 rf-num dark:text-slate-200'}>{count?.value == null ? (queueAllPending ? 'لسه ما اتقرأش' : sourceMessage(queueStateLabel(count?.state, familyStates.queues?.state))) : fmtNum(count.value)}</span>
                   </button>
                 </li>
               })}
@@ -320,7 +324,6 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
 
       <details className="mt-3 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">مؤشرات تانية</summary>
         <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="اشتراكات Pro فعّالة" value={fmtNum(proUsersLoaded?proUsersCount:null)} icon={Crown} foot={`${proUsersLoaded?'رقم من السيرفر: الحسابات المسجّلة pro وحالتها active، من غير مراجعة تاريخ الانتهاء':status('subsCount')} · ${d.paymentsLoaded ? `مدفوعات مؤكدة ضمن آخر 50 طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : status('payments')}`} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
         <Stat label={`تنزيلات APK ${LAUNCH_LABEL}`} value={fmtNum(downloads.value)} icon={Wifi} foot={sourceMessage(downloads.state) || 'إصدارات GitHub المنشورة بعد الإطلاق فقط. التنزيلات اللي حصلت بعد الإطلاق لإصدار أقدم مش محسوبة، والعداد بيشمل تنزيلاتك'} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
         <Stat label="حسابات مسجلة بـ Google" value={fmtNum(googleAccountsCount)} icon={Users} foot={providerFoot} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
         <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} foot={sourceMessage(allowedTabs.includes('tickets') ? queueStateLabel(openTicketState, familyStates.queues?.state) : 'forbidden')} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />

@@ -37,6 +37,7 @@ import { recentPresenceCount } from './admin/analytics'
 import { customTagText, customTagPatch } from './admin/userProfileEditor'
 import { validAvatarImage } from './utils/cosmetics'
 import { Button, Card, DataTable, Field, PageHeader, Segmented } from './admin/ui'
+import { PREVIEW_READONLY } from './previewReadonly'
 import { LANDING_COPY_KEYS } from './site/settings'
 import { landingCopyDefault } from './site/landingCopy'
 import { dashboardReport, publicPaymentRow, publicTicketRow, publicUserRow } from './admin/reportExport'
@@ -721,51 +722,57 @@ function AdminSession({s}){
   // (content), what people are telling us (messages & tickets), what they pay for (Pro & subscriptions),
   // and how the console itself is set up. Every earlier screen still exists inside its section.
   const NAV=[
-    ['home','نظرة عامة','today',true],
-    ['users','المستخدمون','people',can(s,'outbound')||can(s,'tickets')],
+    // Six sections, one purpose each, ordered by what the owner opens daily first. Content editing is the
+    // biggest pile but not the daily job, so it sits low and never leads.
+    ['home','نظرة عامة','daily',true],
+    ['users','المستخدمون','daily',can(s,'outbound')||can(s,'tickets')],
+    ['tickets',`الدعم الفني`,'daily',can(s,'tickets'),openCount],
+    ['promos','الاشتراكات والمدفوعات','daily',can(s,'settings')||can(s,'payments')],
     ['referrals','الدعوات','people',can(s,'analytics')||can(s,'settings')],
-    ['staff','المشرفون والصلاحيات','people',top],
     ['community','المجتمع','people',canUseCommunityAdmin(s)],
-    ['services','الخدمات الحكومية','content',true],
-    ['prices','أسعار الخدمات','content',can(s,'services')],
-    ['radar','الرادار والبيانات','content',can(s,'services')],
-    ['data','استيراد ومراجعة الدليل','content',can(s,'catalog')],
-    ['automation','المهام التلقائية','content',can(s,'services')||can(s,'settings')],
-    ['transit','المواصلات','content',can(s,'catalog')],
-    ['products','المنتجات','content',can(s,'catalog')||can(s,'services')],
-    ['schools','المدارس','content',can(s,'catalog')||can(s,'services')],
-    ['family','الأسرة والخزنة','content',can(s,'catalog')],
-    ['brands','قائمة المقاطعة','content',can(s,'settings')],
-    ['cairoBusFares','أسعار أتوبيس النقل العام','content',can(s,'settings')],
+    ['staff','المشرفون والصلاحيات','people',top],
+    ['ai','المساعد الذكي','people',can(s,'ai')||can(s,'settings')],
+    ['msgs','الإشعارات والحملات','people',can(s,'outbound')],
+    ['notifs','نصوص الرسائل','people',can(s,'settings')],
+    ['services','الخدمات الحكومية','services',true],
+    ['prices','أسعار الخدمات','services',can(s,'services')],
+    ['cairoBusFares','أسعار أتوبيس النقل العام','services',can(s,'settings')],
+    ['brands','قائمة المقاطعة','services',can(s,'settings')],
+    ['products','المنتجات','services',can(s,'catalog')||can(s,'services')],
+    ['rewards','متجر المكافآت','services',role==='owner'],
+    ['entitlements','ما المسموح في كل خطة','services',can(s,'settings')],
+    ['radar','مصادر البيانات','data',can(s,'services')],
+    ['data','دفعات الاستيراد','data',can(s,'catalog')],
+    ['transit','المواصلات','data',can(s,'catalog')],
+    ['schools','المدارس','data',can(s,'catalog')||can(s,'services')],
+    ['family','الأسرة والخزنة','data',can(s,'catalog')],
+    ['automation','المهام المجدولة','data',can(s,'services')||can(s,'settings')],
+    // No write path exists for an integration row: the console has no connect/disconnect, and the screen's checks
+    // are probes that change nothing. Its one actionable card (aged payments) is the promos screen, which does carry
+    // the approve/reject. So it leaves the sidebar and stays reachable by search and link, like the guide.
+    ['health','التكاملات وسجل التدقيق','hidden',top],
     ['appContent','محتوى التطبيق','content',can(s,'settings')],
     ['siteContent','محتوى الموقع','content',can(s,'settings')],
+    ['website','الموقع','content',can(s,'settings')],
     ['cards','بطاقات رفيق','content',can(s,'settings')],
-    ['profileAssets','أصول البروفايل','content',can(s,'settings')],
+    ['profileAssets','صور وإطارات البروفايل','content',can(s,'settings')],
+    ['social','صور المشاركة','content',can(s,'settings')],
     ['audio','الأذان والنغمات','content',can(s,'settings')],
-    ['packs','نشر الباكدجات','product',can(s,'settings')||can(s,'catalog')],
-    ['tickets',`الدعم الفني`,'community',can(s,'tickets'),openCount],
-    ['msgs','الإشعارات والحملات','community',can(s,'outbound')],
-    ['notifs','نصوص الرسائل','community',can(s,'settings')],
-    ['ai','المساعد الذكي','community',can(s,'ai')||can(s,'settings')],
-    ['promos','الاشتراكات والمدفوعات','revenue',can(s,'settings')||can(s,'payments')],
-    ['rewards','متجر المكافآت','revenue',role==='owner'],
-    ['entitlements','حدود Free و Pro','revenue',can(s,'settings')],
-    ['live','التحكم المباشر','product',can(s,'settings')],
-    ['releases','الإصدارات','product',can(s,'settings')],
-    ['website','الموقع','product',can(s,'settings')],
-    ['social','بطاقات السوشيال','product',can(s,'settings')],
-    ['health','التكاملات وسجل التدقيق','product',top],
-    ['export','تصدير بيانات العملاء','product',role==='owner'],
+    ['releases','الإصدارات','content',can(s,'settings')],
+    ['live','مفاتيح التشغيل','system',can(s,'settings')],
     ['hijri','بداية الشهر الهجري','system',can(s,'settings')],
-    ['set','الإعدادات العامة','product',can(s,'settings')],
-    ['guide','دليل الاستخدام','system',true]
+    ['set','الإعدادات العامة','system',can(s,'settings')],
+    ['packs','تجهيز الباكدجات','system',can(s,'settings')||can(s,'catalog')],
+    ['export','تصدير بيانات العملاء','system',role==='owner'],
+    // A guide is a report, not a screen you act on: it stays reachable by search and by link, not in the sidebar.
+    ['guide','دليل الاستخدام','hidden',true]
   ].filter(x=>x[3])
   // Group ids stay what the rest of the repo knows them by; the sidebar shows six sections and
   // merges the two operations ids ('product', 'system') under one heading.
-  const NAV_GROUPS=[['today','نظرة عامة'],['people','المستخدمون'],['content','المحتوى'],['community','الرسائل والتذاكر'],['revenue','البرو والاشتراكات'],['product','الإعدادات'],['system','الإعدادات']]
+  const NAV_GROUPS=[['daily','كل يوم'],['people','الناس والرسائل'],['services','الخدمات والأسعار'],['data','الدليل والبيانات'],['content','المحتوى'],['system','النظام'],['hidden','دليل الاستخدام']]
   const tabs=NAV.map(([k,l])=>[k,l])
-  // What the sidebar draws, in order: a heading and the group ids under it.
-  const NAV_SECTIONS=[['نظرة عامة',['today']],['المستخدمون',['people']],['المحتوى',['content']],['الرسائل والتذاكر',['community']],['البرو والاشتراكات',['revenue']],['الإعدادات',['product','system']]]
+  // What the sidebar draws, in order: a heading and the group ids under it. 'hidden' is drawn nowhere.
+  const NAV_SECTIONS=[['كل يوم',['daily']],['الناس والرسائل',['people']],['الخدمات والأسعار',['services']],['الدليل والبيانات',['data']],['المحتوى',['content']],['النظام',['system']]]
   const TAB_ICONS={hijri:CalendarDays,export:Download,packs:Package,users:UserRound,ai:Bot,referrals:Share2,releases:Rocket,home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,automation:Activity,tickets:LifeBuoy,community:Users,msgs:Bell,notifs:MessageSquareText,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,social:Share2,audio:Volume2,set:Settings}
 
 
@@ -859,6 +866,10 @@ function AdminSession({s}){
     <aside className={'rf-admin-sidebar fixed inset-y-0 z-40 hidden bg-nile lg:block '+(sidebarCollapsed?'w-[72px]':'w-[248px]')} style={{insetInlineStart:0}}>{sidebar}</aside>
     {mobileNavVisible&&<div className="fixed inset-0 z-50 lg:hidden" ref={mobileNavRef} role="dialog" aria-modal="true" aria-label="أقسام لوحة التحكم"><div className="absolute inset-0 bg-night/60" onClick={()=>setMobileNavOpen(false)}/><aside className="absolute inset-y-0 w-[min(320px,88vw)] bg-nile" style={{insetInlineStart:0}}><button type="button" onClick={()=>setMobileNavOpen(false)} className="absolute end-3 top-3 z-10 rounded-full bg-white/10 p-2 text-white" aria-label="إغلاق القائمة"><XIcon size={18}/></button>{sidebar}</aside></div>}
     <div className={sidebarCollapsed?'lg:ps-[72px]':'lg:ps-[248px]'}>
+      {/* A preview build runs against the real database. The bar sits above the sticky header, in the page flow, so it
+          is the first thing on the screen and it never covers a control: the buttons stay, the confirm dialogs open,
+          and nothing is written. */}
+      {PREVIEW_READONLY&&<div data-testid="preview-readonly-banner" role="status" className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 bg-amber-300 px-4 py-2 text-center text-[13px] font-bold leading-6 text-amber-950"><span>نسخة معاينة — القراءة فقط، مفيش حفظ.</span><span className="font-normal">كل الأزرار زي العادي، وأي تأكيد مش بيكتب على البيانات الحقيقية.</span></div>}
       <header className="sticky top-0 z-30 flex min-h-14 items-center gap-3 border-b border-line bg-white/85 px-4 py-1.5 backdrop-blur dark:border-night-line dark:bg-night/85 lg:px-6">
         <button type="button" onClick={()=>setMobileNavOpen(true)} className="rounded-lg p-2 hover:bg-paper lg:hidden dark:hover:bg-night" aria-label="القائمة"><Menu size={19}/></button>
         <button type="button" onClick={()=>setSidebarCollapsed(c=>!c)} className="hidden rounded-lg p-2 text-slate-500 hover:bg-paper lg:inline-flex dark:hover:bg-night" aria-label="طي القائمة">{sidebarCollapsed?<PanelRightOpen size={18}/>:<PanelRightClose size={18}/>}</button>

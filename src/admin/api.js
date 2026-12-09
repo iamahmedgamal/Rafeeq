@@ -1,9 +1,12 @@
 import { auth } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
+import { PREVIEW_READONLY, PREVIEW_READONLY_MESSAGE } from '../previewReadonly'
 
 // POST to a staff API with the signed-in admin's token. Always resolves: {ok:false,error} on failure,
 // with a 20s timeout so a page never spins forever.
 export async function adminApi(path, body = {}, timeoutMs = 20000) {
+  // A preview build reads everything and writes nothing: the refusal happens here, before the request is made.
+  if (PREVIEW_READONLY) return { ok: false, status: 0, code: 'preview_readonly', error: PREVIEW_READONLY_MESSAGE }
   const ctrl = new AbortController()
   const timer = setTimeout(() => ctrl.abort(), timeoutMs)
   try {

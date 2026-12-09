@@ -158,20 +158,22 @@ export default function AdminPacks({ publishedBuild = null }) {
       </>}
       <p className="mt-3 text-sm leading-6">{readerLine}</p>
     </Card>
-    <Card title="حالة النشر" actions={<Button variant="primary" disabled={busy || indexState !== 'ready' || blocked} onClick={() => { setError(''); setConfirm(true) }}>{busy ? 'جاري النشر…' : 'نشر الباكدجات'}</Button>}>
+    <Card title="حالة النشر" actions={<Button variant="primary" disabled={busy || indexState !== 'ready' || blocked} onClick={() => { setError(''); setConfirm(true) }}>{busy ? 'جاري نشر كل الباكدجات…' : 'انشر كل الباكدجات'}</Button>}>
       {indexState === 'loading' && <p role="status" className="text-sm">جاري قراءة سجل النشر…</p>}
       {indexState === 'error' && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-800 dark:bg-rose-950/40 dark:text-rose-200">سجل النشر ما اتقراش، فمش عارفين إيه المنشور دلوقتي. النشر مقفول لحد ما القراءة تنجح.</p>}
       {indexState === 'ready' && <>
+        <p className="mb-2 rounded-xl border border-line px-3 py-2 text-sm leading-6 dark:border-night-line">ده بيمس <b>كل الباكدجات</b> ({rows.length})، مش الباكدج اللي انت واقف عليها. مفيش نشر لباكدج واحدة لوحدها.</p>
         <p className="text-sm leading-6">آخر نشر: <bdi>{publishedAtText(index?.publishedAt)}</bdi> · الناشر: <bdi>{publisherText(index?.publishedBy)}</bdi></p>
         {publishedCount === 0 && <p className="mt-2 rounded-xl bg-amber-50 p-3 text-sm font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">مفيش أي باكدج منشورة لسه. القناة فاضية، والأجهزة بتستخدم اللي عندها.</p>}
         <p className="mt-1 text-sm">منشور {publishedCount} من {rows.length} باكدج.</p>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full text-sm">
-            <thead><tr className="text-xs font-extrabold text-slate-600 dark:text-slate-300"><th className="py-2 text-start">الباكدج</th><th className="py-2 text-start">المنشور</th><th className="py-2 text-start">اللي الخادم بيخدّمه</th></tr></thead>
+            <thead><tr className="text-xs font-extrabold text-slate-600 dark:text-slate-300"><th className="py-2 text-start">الباكدج</th><th className="py-2 text-start">المنشور</th><th className="py-2 text-start">اللي الخادم بيخدّمه</th><th className="py-2 text-start">حالة الصف</th></tr></thead>
             <tbody>{rows.map(row => <tr key={row.name} className="border-t border-line dark:border-night-line">
               <td className="py-2">{row.label} <bdi className="text-xs text-slate-500 dark:text-slate-400">{row.name}</bdi></td>
               <td className="py-2"><bdi>{packVersionText(row.published)}</bdi></td>
-              <td className="py-2">{servedState === 'loading' ? 'بيتقرأ…' : servedState === 'error' ? 'المانيفست ما اتقراش' : <bdi>{packVersionText(row.served)}</bdi>}{packDiffers(row) && <span className="block text-xs font-bold text-amber-800 dark:text-amber-200">مختلف عن المنشور — المانيفست بيتخزن على الحافة 5 دقايق</span>}</td>
+              <td className="py-2">{servedState === 'loading' ? 'بيتقرأ…' : servedState === 'error' ? 'المانيفست ما اتقراش' : <bdi>{packVersionText(row.served)}</bdi>}</td>
+              <td className="py-2">{servedState === 'loading' ? <span className="text-xs text-slate-500 dark:text-slate-400">بيتقرأ…</span> : servedState === 'error' ? <span className="text-xs font-bold text-amber-800 dark:text-amber-200">مش معروف</span> : !row.published ? <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700 dark:bg-white/10 dark:text-slate-200">مش منشور</span> : packDiffers(row) ? <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">منشور جديد، الأجهزة لسه على القديم</span> : <span className="rounded-full bg-mint-wash px-2 py-0.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-white">مطابق للخادم</span>}</td>
             </tr>)}</tbody>
           </table>
         </div>
