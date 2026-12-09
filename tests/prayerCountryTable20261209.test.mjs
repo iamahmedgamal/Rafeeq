@@ -71,6 +71,7 @@ test('every override row carries a published source, a read date and its evidenc
       assert.ok(keys.includes(prayer), `${code} applies minutes to a real prayer`)
       assert.ok(Number.isFinite(minutes) && minutes >= 0 && minutes <= 30, `${code} keeps the precaution sane`)
     }
+    if (row.fajrAngle !== undefined) assert.ok(row.fajrAngle >= 10 && row.fajrAngle <= 21, `${code} keeps the Fajr angle sane`)
     if (row.ishaAngle !== undefined) assert.ok(row.ishaAngle >= 10 && row.ishaAngle <= 21, `${code} keeps the angle sane`)
   }
 })
@@ -111,4 +112,62 @@ test('a fix on a border asks for the country instead of guessing one', () => {
   const src = fs.readFileSync(new URL('../src/components/Worship.jsx', import.meta.url), 'utf8')
   assert.match(src, /data-testid="prayer-country-ambiguous"/)
   assert.match(src, /اختار بلدك من القايمة فوق/)
+})
+
+// Brunei. Read 09/12/2026 from https://www.mora.gov.bn/ (the KHEU prayer widget, whose table the
+// site serves as "Backup_WaktuSebahyang"): Brunei-Muara, 09/12/2026 gives Suboh 4:54, Syuruk 6:17,
+// Zohor 12:13, Asar 3:35, Maghrib 6:08, Isyak 7:22. The provider (AlAdhan, MWL, method 3) gives
+// 05:02, 06:17, 12:12, 15:36, 18:08, 19:18 for the same place and day: the gap is the angle, not a
+// precaution margin, so the row carries the angles and nothing else.
+const BSB = { latitude: 4.9031, longitude: 114.9398, timezone: 'Asia/Brunei', dateKey: '2026-12-09' }
+const bruneiProvider = {
+  Fajr: '05:02', Sunrise: '06:17', Dhuhr: '12:12',
+  Asr: '15:36', Maghrib: '18:08', Isha: '19:18',
+}
+
+// The published December 2026 table for Brunei-Muara, Fajr and Isha in clock minutes (day: [fajr, isha]).
+const BRUNEI_DECEMBER = {
+  1: [291, 1159], 2: [291, 1159], 3: [291, 1160], 4: [292, 1160], 5: [292, 1161],
+  6: [293, 1161], 7: [293, 1161], 8: [293, 1162], 9: [294, 1162], 10: [294, 1163],
+  11: [295, 1163], 12: [295, 1164], 13: [295, 1164], 14: [296, 1165], 15: [296, 1165],
+  16: [297, 1166], 17: [297, 1166], 18: [298, 1167], 19: [298, 1167], 20: [299, 1168],
+  21: [299, 1168], 22: [300, 1169], 23: [300, 1169], 24: [301, 1170], 25: [301, 1170],
+  26: [302, 1171], 27: [302, 1171], 28: [303, 1172], 29: [303, 1172], 30: [304, 1173],
+  31: [304, 1173],
+}
+
+test('the Brunei table moves Fajr and Isha to its own angles and leaves the rest alone', () => {
+  const timings = applyCountryOverride(bruneiProvider, countryOverride('BN'), BSB)
+  assert.equal(timings.Fajr, '04:53', 'Fajr is the published 20 degrees, not the provider 18')
+  assert.equal(timings.Isha, '19:22', 'Isha is the published 18 degrees, not the provider 17')
+  assert.equal(timings.Dhuhr, bruneiProvider.Dhuhr, 'Dhuhr stays as the provider answered it')
+  assert.equal(timings.Asr, bruneiProvider.Asr, 'Asr stays as the provider answered it')
+  assert.equal(timings.Maghrib, bruneiProvider.Maghrib, 'Maghrib stays as the provider answered it')
+  assert.equal(timings.Sunrise, bruneiProvider.Sunrise, 'Sunrise stays as the provider answered it')
+})
+
+test('the Brunei angles sit inside a minute of the published table every day of December', () => {
+  for (const [day, [fajr, isha]] of Object.entries(BRUNEI_DECEMBER)) {
+    const dateKey = `2026-12-${String(day).padStart(2, '0')}`
+    const sun = solarDay({ ...BSB, dateKey })
+    assert.ok(sun, `${dateKey} has a solar day`)
+    const fajrOut = sun.timeAtAngle(-20, false)
+    const ishaOut = sun.timeAtAngle(-18, true)
+    assert.ok(Math.abs(fajrOut - fajr) < 1, `${dateKey} Fajr ${fajrOut.toFixed(2)} vs the published ${fajr}`)
+    assert.ok(Math.abs(ishaOut - isha) < 1, `${dateKey} Isha ${ishaOut.toFixed(2)} vs the published ${isha}`)
+  }
+})
+
+test('a user in Kuala Belait lands on the district offset the table publishes', () => {
+  const muara = solarDay(BSB)
+  const belait = solarDay({ ...BSB, latitude: 4.5828, longitude: 114.1900 })
+  const offset = belait.transit - muara.transit
+  assert.ok(offset > 2.5 && offset < 3.5, `Kuala Belait is the published 3 minutes after Brunei-Muara, got ${offset.toFixed(2)}`)
+})
+
+test('the Brunei line names the body and both angles it sets', () => {
+  const detail = overrideDetail(countryOverride('BN'))
+  assert.match(detail, /وزاوية الفجر 20°/)
+  assert.match(detail, /وزاوية العشاء 18°/)
+  assert.doesNotMatch(detail, /احتياط/, 'the table adds no precaution minutes, so the screen claims none')
 })

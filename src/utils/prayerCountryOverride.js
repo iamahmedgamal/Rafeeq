@@ -31,6 +31,7 @@ export function overrideDetail(override) {
     })
     parts.push(`احتياط ${named.join('، و')}`)
   }
+  if (Number.isFinite(override.fajrAngle)) parts.push(`وزاوية الفجر ${override.fajrAngle}°`)
   if (Number.isFinite(override.ishaAngle)) parts.push(`وزاوية العشاء ${override.ishaAngle}°`)
   return parts.join('، ')
 }
@@ -45,6 +46,9 @@ export function applyCountryOverride(timings, override, { dateKey, latitude, lon
   const write = (key, minutes) => {
     const value = clockMinutes(minutes, timeSuffix(timings[key]))
     if (value) next[key] = value
+  }
+  if (Number.isFinite(override.fajrAngle)) {
+    write('Fajr', sun.timeAtAngle(-override.fajrAngle, false))
   }
   if (Number.isFinite(override.ihtiyat?.Dhuhr) && Number.isFinite(sun.transit)) {
     write('Dhuhr', sun.transit + override.ihtiyat.Dhuhr)
