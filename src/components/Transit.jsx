@@ -439,6 +439,12 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
 
     {sub==='metro'&&<div className="space-y-4">
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
+        {/* The last three routes were already saved to rfq_metro_recent on every route change and never shown.
+            One tap puts a route back in the two fields instead of picking both stations again. */}
+        {recentRoutes.length>0&&<div>
+          <p className="mb-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">آخر خطوط جربتها</p>
+          <div className="flex flex-wrap gap-1.5">{recentRoutes.map(r=><button key={r.key} type="button" onClick={()=>{haptic(8);setFromSt(r.from);setToSt(r.to)}} className="min-h-11 rounded-full border border-softgray bg-paper px-3 py-1.5 text-xs font-bold text-slate-700 dark:bg-night dark:text-slate-200">من <bdi dir="auto">{r.from}</bdi> لـ <bdi dir="auto">{r.to}</bdi></button>)}</div>
+        </div>}
         <div className="grid grid-cols-1 sm:grid-cols-11 gap-2 items-center">
           <button onClick={()=>{haptic(6);setStQ('');setStLine('all');setPicker('from')}} className="min-h-11 sm:col-span-5 flex items-center justify-between rounded-2xl border border-softgray bg-paper px-3.5 py-2.5 text-right dark:border-night-line dark:bg-night">
             {fromSt
