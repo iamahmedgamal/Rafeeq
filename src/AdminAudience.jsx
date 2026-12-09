@@ -9,7 +9,12 @@ import { adminApi } from './admin/api'
 import { Button, PageHeader } from './admin/ui'
 import { catalogSearchKey } from './utils/catalogBrowse'
 import {useEffect,useRef,useState} from 'react'
-import {doc,writeBatch,collection,getDocsFromServer,documentId,limit,orderBy,query,startAfter,serverTimestamp} from 'firebase/firestore'
+import {doc,writeBatch,collection,getCountFromServer,getDocsFromServer,documentId,limit,orderBy,query,startAfter,serverTimestamp} from 'firebase/firestore'
+
+// 2026-12-10: the audience picker asked Firestore for a thousand-and-one users on every open to show a thousand-row list, so opening
+// «الإشعارات والحملات» cost that many reads before anyone typed anything: 8 openings a day was 8,008 reads, and the
+// free quota was at 60%. The page is what the screen shows, and the total is its own aggregation.
+const AUDIENCE_PAGE = 50
 import {markAnnouncementPublished} from './utils/inboxSignalWrite'
 import {readDocumentNow} from './utils/confirmedWrite'
 import {auth,db} from './firebase'
@@ -35,12 +40,16 @@ export default function AdminAudience({ canReadTickets }){
   const [sendError,setSendError]=useState('')
   useAdminDraftProtection(!!m.title||!!m.body,sending)
   const loadRevision=useRef(0),audienceLock=useRef(false),audienceScopeRef=useRef('recent'),audienceRetry=useRef({scope:'recent',append:false})
-  const [audienceScope,setAudienceScope]=useState('recent'),[audienceCursor,setAudienceCursor]=useState(null),[audienceMore,setAudienceMore]=useState(false),[audienceBusy,setAudienceBusy]=useState(false),[audienceError,setAudienceError]=useState('')
+  const [audienceScope,setAudienceScope]=useState('recent'),[audienceCursor,setAudienceCursor]=useState(null),[audienceMore,setAudienceMore]=useState(false),[audienceBusy,setAudienceBusy]=useState(false),[audienceError,setAudienceError]=useState(''),[audienceTotal,setAudienceTotal]=useState(null),[audienceCountState,setAudienceCountState]=useState('idle')
   const metricNow=useMetricClock()
   const load=async()=>{
     if(audienceLock.current)return
     const revision=++loadRevision.current
     setSources(previous=>({...previous,tickets:undefined,tokens:undefined}));setTickets([]);setTokens({});loadHistory(false);loadAudience(audienceScopeRef.current,false)
+    // The total is one indexed count, not a document per user. When it cannot be read the box says so: a count that
+    // failed is not zero users, and the old screen would have shown the list size as if it were the whole thing.
+    setAudienceCountState('counting')
+    getCountFromServer(query(collection(db,'users'))).then(result=>{if(!mounted.current||revision!==loadRevision.current)return;setAudienceTotal(result.data().count);setAudienceCountState('ready')}).catch(()=>{if(mounted.current&&revision===loadRevision.current)setAudienceCountState('error')})
     await Promise.all([
       ['tokens',collection(db,'fcmTokens'),rows=>setTokens(Object.fromEntries(rows.filter(row=>row.token).map(row=>[row.id,true])))],
       ...(canReadTickets?[['tickets',query(collection(db,'tickets'),orderBy('ts','desc'),limit(500)),setTickets]]:[])
@@ -56,7 +65,7 @@ export default function AdminAudience({ canReadTickets }){
   const loadAudience=async(scope=audienceScopeRef.current,append=false)=>{
     if(audienceLock.current||append&&!audienceMore)return
     audienceLock.current=true;audienceRetry.current={scope,append};setAudienceBusy(true);setAudienceError('');const revision=loadRevision.current
-    try{const snapshot=await getDocsFromServer(query(collection(db,'users'),...(scope==='all'?[orderBy(documentId())]:[orderBy('lastSeen','desc')]),...(append&&audienceCursor?[startAfter(audienceCursor)]:[]),limit(scope==='all'?101:1001))),page=snapshot.docs.slice(0,scope==='all'?100:1000),rows=page.map(row=>({...row.data(),id:row.id,uid:row.id}));if(!mounted.current||revision!==loadRevision.current)return;setUsers(previous=>append?[...new Map([...previous,...rows].map(row=>[row.id,row])).values()]:rows);setAudienceCursor(page.at(-1)||null);setAudienceMore(snapshot.size>(scope==='all'?100:1000));audienceScopeRef.current=scope;setAudienceScope(scope);setSources(previous=>({...previous,users:'ready'}))}
+    try{const snapshot=await getDocsFromServer(query(collection(db,'users'),...(scope==='all'?[orderBy(documentId())]:[orderBy('lastSeen','desc')]),...(append&&audienceCursor?[startAfter(audienceCursor)]:[]),limit(AUDIENCE_PAGE+1))),page=snapshot.docs.slice(0,AUDIENCE_PAGE),rows=page.map(row=>({...row.data(),id:row.id,uid:row.id}));if(!mounted.current||revision!==loadRevision.current)return;setUsers(previous=>append?[...new Map([...previous,...rows].map(row=>[row.id,row])).values()]:rows);setAudienceCursor(page.at(-1)||null);setAudienceMore(snapshot.size>AUDIENCE_PAGE);audienceScopeRef.current=scope;setAudienceScope(scope);setSources(previous=>({...previous,users:'ready'}))}
     catch{if(mounted.current&&revision===loadRevision.current){setAudienceError('دفعة الجمهور ما اتحمّلتش. النطاق والنتائج والمؤشر السابق محفوظين.');setSources(previous=>({...previous,users:previous.users||'error'}))}}
     finally{audienceLock.current=false;if(mounted.current)setAudienceBusy(false)}
   }
@@ -131,11 +140,12 @@ export default function AdminAudience({ canReadTickets }){
     <fieldset disabled={sending||!!confirmation} className="space-y-3">
     <div className={card+' space-y-2'}>
       <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="min-w-0 font-bold">سجلات المستخدمين المحمّلة ({sources.users==='ready'?users.length:(sources.users==='error'?'القراءة فشلت':'لسه ما اتقرأتش')})</h2><button className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap text-xs underline sm:min-h-0" disabled={audienceBusy} onClick={load}>تحديث</button></div>
-      <p className="text-xs text-slate-500 dark:text-slate-400">{audienceScope==='all'?'كل سجلات التطبيق بترتيب الهوية، ومعاها السجلات اللي ما اتسجلش لها آخر ظهور، مش كل حسابات الدخول.':'الأحدث بس من السجلات اللي ليها آخر ظهور مسجل.'}{audienceScope==='all'?100:1000} في الدفعة، والمعروض حتى60 نتيجة من المحمّل، مش بحث شامل. تغيير النطاق يبدّل السجلات المحمّلة، وإضافة دفعات ممكن تغيّر جمهور الفلتر اللي بيتثبت عند المراجعة. تاريخ الدعم من أحدث 500 تذكرة فقط، وسجل الحملات تحت بيكمل بدفعات 25 بترتيب الهوية، مش ترتيب زمني. البيانات هنا بيانات الحساب والجهاز وتاريخ الدعم فقط. مستندات الخزنة والأسرة على جهاز العميل ومبتوصلش لنا.</p>
+      <p className="text-xs font-bold">{audienceCountState==='ready'?`إجمالي سجلات المستخدمين: ${audienceTotal} — عدّاد من فهرسة المجموعة، مش قراية مستند لكل مستخدم.`:audienceCountState==='error'?'العدد الكلي مش مقروء من الخادم دلوقتي — ده مش صفر، القراءة فشلت.':'بجيب العدد الكلي…'}</p>
+      <p className="text-xs text-slate-500 dark:text-slate-400">{audienceScope==='all'?'كل سجلات التطبيق بترتيب الهوية، ومعاها السجلات اللي ما اتسجلش لها آخر ظهور، مش كل حسابات الدخول.':'الأحدث بس من السجلات اللي ليها آخر ظهور مسجل.'}{AUDIENCE_PAGE} في الدفعة، والمعروض حتى60 نتيجة من المحمّل، مش بحث شامل. تغيير النطاق يبدّل السجلات المحمّلة، وإضافة دفعات ممكن تغيّر جمهور الفلتر اللي بيتثبت عند المراجعة. تاريخ الدعم من أحدث 500 تذكرة فقط، وسجل الحملات تحت بيكمل بدفعات 25 بترتيب الهوية، مش ترتيب زمني. البيانات هنا بيانات الحساب والجهاز وتاريخ الدعم فقط. مستندات الخزنة والأسرة على جهاز العميل ومبتوصلش لنا.</p>
       <label className="block text-xs font-bold">نطاق جمهور التطبيق<select aria-label="نطاق جمهور التطبيق" className={inp} disabled={audienceBusy} value={audienceScope} onChange={e=>loadAudience(e.target.value)}><option value="recent">الأحدث بآخر ظهور</option><option value="all">كل السجلات بالهوية</option></select></label>
       <p className="text-xs">{sources.users==='ready'?`محمّل ${users.length} سجل جمهور. `:(sources.users==='error'?'قراءة الجمهور فشلت، فمفيش عدد. ':'عدد سجلات الجمهور لسه ما اتقرأش. ')}أقصى حجم للمجموعة {CAMPAIGN_GROUP_LIMIT}، والهويات بتتراجع قبل الإرسال.</p>
       {audienceError&&<p role="alert" className="text-xs text-rose-600">{audienceError}<button type="button" disabled={audienceBusy} onClick={()=>loadAudience(audienceRetry.current.scope,audienceRetry.current.append)} className="ms-2 underline">إعادة محاولة الجمهور</button></p>}
-      {audienceMore&&<button type="button" disabled={audienceBusy} onClick={()=>loadAudience(audienceScope,true)} className="rounded-xl border border-line p-2 text-xs">تحميل{audienceScope==='all'?100:1000} سجل جمهور إضافي</button>}
+      {audienceMore&&<button type="button" disabled={audienceBusy} onClick={()=>loadAudience(audienceScope,true)} className="rounded-xl border border-line p-2 text-xs">تحميل {AUDIENCE_PAGE} سجل جمهور إضافي</button>}
       <div className="flex flex-wrap gap-1.5">{[['all','الكل'],['google','مسجلين بجوجل'],['guest','زوار']].map(([k,l])=><button type="button" key={k} onClick={()=>setAuthFlt(k)} className={'min-h-11 sm:min-h-9 rounded-xl px-2.5 py-1 text-xs font-bold '+(authFlt===k?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{l}</button>)}</div>
       <input className={inp} placeholder="ابحث بالاسم أو البريد أو الجهاز..." value={q} onChange={e=>setQ(e.target.value)}/>
       <div className="max-h-64 space-y-1.5 overflow-y-auto">{shown.map(u=><button key={u.id} onClick={()=>setOpen(u.id===open?null:u.id)} className={'w-full rounded-xl border p-2.5 text-right text-xs '+(open===u.id?'border-brand bg-emerald/10':'border-slate-200 dark:border-night-line')}>
