@@ -731,7 +731,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3 text-xs">
         <div className="flex items-center justify-between">
           <h3 className="flex items-center gap-1.5 font-extrabold text-sm text-nile dark:text-mint"><Clock size={15} aria-hidden="true"/> الخط الزمني الموحد للحرارة والجرعات{unifiedTimeline.length?` (${unifiedTimeline.length})`:''}</h3>
-          {mFevers.length>0&&<button type="button" onClick={()=>{setVitals(vitals.filter(x=>!(x.type==='temp'&&x.memberId===active?.id)));setFevers(fevers.filter(x=>x.memberId!==active?.id))}} className="shrink-0 whitespace-nowrap text-xs font-bold text-rose-600">مسح قراءات الحرارة</button>}
+          {mFevers.length>0&&<button type="button" onClick={()=>{const goneV=vitals.filter(x=>x.type==='temp'&&x.memberId===active?.id),goneF=fevers.filter(x=>x.memberId===active?.id);setVitals(vitals.filter(x=>!(x.type==='temp'&&x.memberId===active?.id)));setFevers(fevers.filter(x=>x.memberId!==active?.id));import('../utils/syncDeletion.js').then(m=>{if(goneV.length)m.tombstoneNow('family',goneV,'rfq_fam_vitals');if(goneF.length)m.tombstoneNow('family',goneF,'rfq_fam_fevers')}).catch(()=>{})}} className="shrink-0 whitespace-nowrap text-xs font-bold text-rose-600">مسح قراءات الحرارة</button>}
         </div>
         {unifiedTimeline.length? (
           <div className="space-y-2 border-r-2 border-brand/30 pr-3">
@@ -748,7 +748,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
                   <p className="mt-0.5 text-xs text-slate-400">{dmyTime(ev.at,{year:false})}</p>
                 </div>
                 {ev.kind==='fever'&&(
-                  <button type="button" onClick={()=>{if(ev.fromVitals){setVitals(vitals.filter(x=>x.id!==ev.id));setFevers(fevers.filter(x=>x.vitalId!==ev.id))}else setFevers(fevers.filter(x=>x.id!==ev.id))}} className="text-slate-400 hover:text-rose-600"><Trash2 size={14}/></button>
+                  <button type="button" onClick={()=>{const goneV=ev.fromVitals?vitals.filter(x=>x.id===ev.id):[],goneF=fevers.filter(x=>ev.fromVitals?x.vitalId===ev.id:x.id===ev.id);if(ev.fromVitals){setVitals(vitals.filter(x=>x.id!==ev.id));setFevers(fevers.filter(x=>x.vitalId!==ev.id))}else setFevers(fevers.filter(x=>x.id!==ev.id));import('../utils/syncDeletion.js').then(m=>{if(goneV.length)m.tombstoneNow('family',goneV,'rfq_fam_vitals');if(goneF.length)m.tombstoneNow('family',goneF,'rfq_fam_fevers')}).catch(()=>{})}} className="text-slate-400 hover:text-rose-600"><Trash2 size={14}/></button>
                 )}
               </div>
             ))}
@@ -831,7 +831,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
             <p className="text-slate-500">{l.date}{(l.min||l.max)?` · المرجع المطبوع: ${l.min||'—'}–${l.max||'—'}`:''}{l.note?' · '+l.note:''}</p>
           </div>
         </div>})()}
-        <button onClick={()=>setLabs(labs.filter(x=>x.id!==l.id))} className="text-slate-400 hover:text-red-600 shrink-0"><Trash2 size={15}/></button>
+        <button onClick={()=>{setLabs(labs.filter(x=>x.id!==l.id));import('../utils/syncDeletion.js').then(m=>m.tombstoneNow('family',[l],'rfq_fam_labs')).catch(()=>{})}} className="text-slate-400 hover:text-red-600 shrink-0"><Trash2 size={15}/></button>
       </div>)}</div>
     </div>}
 

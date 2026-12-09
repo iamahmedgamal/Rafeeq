@@ -214,8 +214,10 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
           const monthLabel=new Date().toLocaleDateString('ar-EG-u-nu-latn',{month:'long',year:'numeric'})
           const total=Math.round(Number(elecRes.total)+Number(waterRes.total)+Number(gasRes.total)+Number(netBill||0)+Number(mobBill||0)+transitSpend+smartExpenseTotal)
           const next=[{id:'m_'+Date.now(),month:monthLabel,total,elec:elecRes.total,water:waterRes.total,gas:gasRes.total,transit:transitSpend,smartExpenses:smartExpenseTotal},...savedMonths.slice(0,5)]
+          const dropped=savedMonths.slice(5)
           setSavedMonths(next)
           try{localStorage.setItem('rfq_household_budget_history',JSON.stringify(next))}catch{}
+          if(dropped.length)import('../utils/syncDeletion.js').then(m=>m.tombstoneNow('expenses',dropped,'rfq_household_budget_history')).catch(()=>{})
         }} className="rounded-xl bg-nile px-3 py-1.5 text-xs font-bold text-white dark:bg-brand">+ حفظ إجمالي هذا الشهر في السجل</button>
         <button type="button" onClick={async()=>{
           const total=Math.round(Number(elecRes.total)+Number(waterRes.total)+Number(gasRes.total)+Number(netBill||0)+Number(mobBill||0)+transitSpend+smartExpenseTotal)
