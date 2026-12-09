@@ -630,7 +630,9 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         authorNameColor: official ? '#F4B942' : (curProf.nameColor || ''),
         authorCustomTag: official ? { label: 'فريق رفيق', bg: '#123F46', text: '#F4B942' } : (curProf.customTag || (staffPostOk ? { label: 'مشرف المجتمع', bg: '#1E3A8A', text: '#BAE6FD' } : null)),
         authorIsPro: official ? true : isPro,
-        authorPoints: nextPoints,
+        // A persona write carries no points field at all: a number under «رفيق» would either be the app's own score
+        // (invented) or the staff member's real total, which is the same leak, quieter.
+        ...(official ? {} : { authorPoints: nextPoints }),
         isOfficialRafeeq: official,
         authorVerified: official ? true : !!curProf.isVerified,
         pinned: false,
@@ -648,7 +650,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       }
 
       if (!profCheck.ok) {
-        postFields.status='hold';postFields.authorPoints=Number(curProf.points)||0
+        postFields.status='hold';if(!official)postFields.authorPoints=Number(curProf.points)||0
         const reviewId=`review_${postId}`
         const held=await fetch(`${base}:commit`,{method:'POST',headers:fsHeaders,body:JSON.stringify({writes:[{currentDocument:postRlRaw?.updateTime?{updateTime:postRlRaw.updateTime}:{exists:false},update:{name:`${filterRoot}/rateLimits/${postRlId}`,fields:toFsDoc({uid:user.uid,lastAttemptMs:now,updatedAt:nowIso})}},{currentDocument:{exists:false},update:{name:`${filterRoot}/communityPosts/${postId}`,fields:toFsDoc(postFields)}},filterReviewWrite(filterRoot,{id:reviewId,type:'post',postId,uid:user.uid,email:user.email,matchedWord:profCheck.matchedWord,text:cleanBody,title:cleanTitle,nowIso})]})})
         if(!held.ok)return res.status(409).json({error:'تعذر حفظ النص للمراجعة. النص ما اتنشرش، جرّب تاني.'})
@@ -751,7 +753,9 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         authorNameColor: official ? '#F4B942' : (curProf.nameColor || ''),
         authorCustomTag: official ? { label: 'فريق رفيق', bg: '#123F46', text: '#F4B942' } : (curProf.customTag || (staffOk ? { label: 'مشرف المجتمع', bg: '#1E3A8A', text: '#BAE6FD' } : null)),
         authorIsPro: official ? true : isPro,
-        authorPoints: nextPoints,
+        // A persona write carries no points field at all: a number under «رفيق» would either be the app's own score
+        // (invented) or the staff member's real total, which is the same leak, quieter.
+        ...(official ? {} : { authorPoints: nextPoints }),
         isOfficialRafeeq: official,
         authorVerified: official ? true : !!curProf.isVerified,
         body: cleanBody,
@@ -764,7 +768,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       }
 
       if (!profCheck.ok) {
-        cFields.status='hold';cFields.authorPoints=Number(curProf.points)||0
+        cFields.status='hold';if(!official)cFields.authorPoints=Number(curProf.points)||0
         const reviewId=`review_${commentId}`
         const held=await fetch(`${base}:commit`,{method:'POST',headers:fsHeaders,body:JSON.stringify({writes:[{currentDocument:rlRaw?.updateTime?{updateTime:rlRaw.updateTime}:{exists:false},update:{name:`${filterRoot}/rateLimits/${rlId}`,fields:toFsDoc({uid:user.uid,lastAttemptMs:now,updatedAt:nowIso})}},{currentDocument:{exists:false},update:{name:`${filterRoot}/communityPosts/${postId}/comments/${commentId}`,fields:toFsDoc(cFields)}},filterReviewWrite(filterRoot,{id:reviewId,type:'comment',postId,commentId,uid:user.uid,email:user.email,matchedWord:profCheck.matchedWord,text:cleanBody,nowIso})]})})
         if(!held.ok)return res.status(409).json({error:'تعذر حفظ التعليق للمراجعة. التعليق ما اتنشرش، جرّب تاني.'})

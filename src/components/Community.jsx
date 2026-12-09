@@ -582,7 +582,9 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       authorIsPro: appearance.isPro,
       authorVerified: lp.isVerified ?? item.authorVerified,
       authorCustomTag: lp.customTag ?? item.authorCustomTag,
-      authorPoints: lp.points ?? item.authorPoints
+      // A row posted as the official رفيق persona carries no points, so nothing downstream can print one next to the
+      // app's own name.
+      authorPoints: item.isOfficialRafeeq ? undefined : (lp.points ?? item.authorPoints)
     }
   }
 

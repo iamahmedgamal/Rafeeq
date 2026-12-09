@@ -50,3 +50,17 @@ test('both persona-capable writes go through the one decision, and the uid stays
   assert.match(source, /uid: user\.uid,\n\s+authorName: official \? 'رفيق'/)
   assert.match(source, /isOfficialRafeeq: official,/)
 })
+
+// A number beside «رفيق» is a lie either way: the app's own score (invented) or the staff member's total (the same
+// leak, quieter). A persona write therefore carries no points field at all, on a post, on a comment, and on a held
+// copy that may later be published.
+test('a persona write carries no points field, and the client never attaches one to a persona row', () => {
+  const api = fs.readFileSync('api/community.js', 'utf8')
+  const spread = api.match(/\.\.\.\(official \? \{\} : \{ authorPoints: nextPoints \}\)/g) || []
+  assert.equal(spread.length, 2, 'a persona write still writes an authorPoints field')
+  assert.ok(!/^\s+authorPoints: nextPoints,$/m.test(api), 'an unconditional authorPoints field is still there')
+  const held = api.match(/status='hold';if\(!official\)\w+\.authorPoints=/g) || []
+  assert.equal(held.length, 2, 'a held persona copy gets the author points added back')
+  const client = fs.readFileSync('src/components/Community.jsx', 'utf8')
+  assert.match(client, /authorPoints: item\.isOfficialRafeeq \? undefined : \(lp\.points \?\? item\.authorPoints\)/)
+})
