@@ -6,6 +6,7 @@ import { arDate } from '../utils/dateFormat.js'
 import { hostOf, catalogueName } from '../utils/officialLinks.js'
 import { feeSourceHref, feeStateOf } from '../utils/feeState.js'
 import { NEW_VISA_RECORDS } from '../data/visaGuidesNov30.js'
+import { SCHOOLS } from '../data/schools.js'
 
 // Every source the app holds, in one place. The service screens show the papers, the fees and one link to the
 // authority; where each number and each line came from lives here, so a citation is never printed twice and a
@@ -115,6 +116,14 @@ export default function SourcesPage({ lang = 'ar' }) {
   // One date for the whole section: the latest day any visa record was read. A record with no date adds nothing, and
   // no date at all prints no line, so the page never shows a day the data does not hold.
   const visaUpdated = visaGroups.reduce((latest, group) => (group.read && group.read > latest ? group.read : latest), '')
+  // Schools: the built-in directory only. Each school keeps its own page when the record has one; a school with no page
+  // of its own says the directory is all it rests on, and a school with no date says so. Nothing is filled in.
+  const schoolRows = useMemo(() => (Array.isArray(SCHOOLS) ? SCHOOLS : []).map(sc => {
+    const own = /^https:\/\//.test(String(sc.sourceUrl || '')) ? String(sc.sourceUrl) : ''
+    const dir = /^https:\/\//.test(String(sc.url || '')) ? String(sc.url) : ''
+    return { id: String(sc.id || sc.name), name: String(sc.name || ''), area: String(sc.area || ''), url: own || dir, own: !!own, read: isDate(sc.checkedAt) ? String(sc.checkedAt) : '' }
+  }), [])
+  const schoolShown = term ? schoolRows.filter(r => [r.name, r.area, r.url ? hostOf(r.url) : ''].join(' ').toLowerCase().includes(term)) : schoolRows
   const visaCount = visaShown.reduce((n, group) => n + group.sources.length, 0)
   const isCataloguePage = r => !!(r.page && catalogueName(hostOf(r.page.url)))
   const totals = rows.reduce((a, r) => ({ lines: a.lines + r.lines.length, fees: a.fees + r.fees.length, bodyPages: a.bodyPages + (r.page && !isCataloguePage(r) ? 1 : 0), cataloguePages: a.cataloguePages + (isCataloguePage(r) ? 1 : 0) }), { lines: 0, fees: 0, bodyPages: 0, cataloguePages: 0 })
@@ -153,6 +162,27 @@ export default function SourcesPage({ lang = 'ar' }) {
         </ul>
       </details>)}
       {visaShown.length === 0 && <p data-testid="sources-visas-empty" className="text-slate-500 dark:text-slate-400">{en ? 'No visa record matches that search.' : 'مفيش سجل تأشيرات بالبحث ده.'}</p>}
+    </section>
+    <section data-testid="sources-schools" className="space-y-2">
+      <details className="rounded-xl border border-line dark:border-night-line">
+        <summary className="min-h-12 cursor-pointer p-3 font-bold text-nile dark:text-white">
+          {en ? 'Schools' : 'المدارس'}{' '}
+          <span data-testid="sources-schools-count" className="text-xs font-normal text-slate-500 dark:text-slate-400">
+            ({schoolShown.length} {en ? 'schools' : 'مدرسة'} · {schoolShown.filter(r => r.read).length} {en ? 'dated' : 'بتاريخ'})
+          </span>
+        </summary>
+        <p className="px-3 text-xs text-slate-500 dark:text-slate-400">{en ? 'Each school’s data: its own page, or the directory.' : 'بيانات كل مدرسة: صفحتها، أو الدليل.'}</p>
+        <ul className="space-y-1 p-3">
+          {schoolShown.map(r => <li key={r.id} data-testid="sources-school-row" className="flex flex-wrap items-center justify-between gap-x-2">
+            <span className="min-w-0">{r.name}</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400">
+              {r.url ? <a href={r.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(r.url)}</bdi></a> : (en ? 'no page' : 'مفيش صفحة')}
+              {!r.own && r.url ? (en ? ' · directory' : ' · دليل') : ''}
+              {' · '}{r.read ? arDate(r.read) : (en ? 'no date' : 'مفيش تاريخ')}
+            </span>
+          </li>)}
+        </ul>
+      </details>
     </section>
     <ul className="space-y-2">
       {shown.map(row => <li key={row.id} className="rounded-xl border border-line dark:border-night-line">
@@ -214,6 +244,6 @@ export default function SourcesPage({ lang = 'ar' }) {
         </details>
       </li>)}
     </ul>
-    {shown.length === 0 && visaShown.length === 0 && <p data-testid="sources-empty">{en ? 'Nothing matches that search.' : 'مفيش حاجة بالبحث ده.'}</p>}
+    {shown.length === 0 && visaShown.length === 0 && schoolShown.length === 0 && <p data-testid="sources-empty">{en ? 'Nothing matches that search.' : 'مفيش حاجة بالبحث ده.'}</p>}
   </div>
 }
