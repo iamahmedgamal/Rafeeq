@@ -1954,7 +1954,10 @@ export default function SuperApp({theme,setTheme}){
               sentence at 14px/700 next to 15px/700 (Ahmed, 8 Dec). The mark still goes home, and a rule separates it. */}
           {tab!=='emergency'&&['active','maintenance'].includes(liveSection(live,'ask').state)?<AskEntry onOpen={()=>openPortal('ask')} mark={24}/>:<span className="flex shrink-0 items-center"><Logo s={22}/></span>}
           <span aria-hidden="true" className="mx-0.5 h-4 w-px shrink-0 bg-slate-200 dark:bg-night-line"/>
-          <h1 className="min-w-0 break-words text-[15px] font-bold leading-6 text-nile sm:text-[17px] dark:text-white">{section.state==='hidden'?(lang==='en'?'Section unavailable':'القسم غير متاح'):section.title||sectionTitle(tab)}</h1>
+          {/* Measured on a 360 screen (9 Dec): the section title had 123px, and «صلاتك ومصحفك» needs 129px at 15px,
+              so it wrapped and the second line sat on the header rule. At 14px it needs 121px and stays on one line;
+              leading-5 keeps a two-line title (narrower than 360) inside the header instead of clipping it. */}
+          <h1 className="min-w-0 break-words text-[14px] font-bold leading-5 text-nile sm:text-[17px] sm:leading-6 dark:text-white">{section.state==='hidden'?(lang==='en'?'Section unavailable':'القسم غير متاح'):section.title||sectionTitle(tab)}</h1>
         </div>}
       <div className="flex shrink-0 items-center gap-1">
         {!isHome&&hasTutorial(tab)&&<button onClick={()=>setHelpSignal(x=>x+1)} className="rf-icon-btn" aria-label={lang==='en'?'How this section works':'شرح القسم'}><HelpCircle size={19}/></button>}
