@@ -13,7 +13,7 @@ const catalog = read('AdminCatalogImport.jsx')
 test('these sections read their data when they mount, not when a button is found', () => {
   assert.ok(live.includes('useEffect(()=>{refresh();return()=>{epoch.current++}},[kind])'), 'live settings refresh on mount')
   assert.ok(studio.includes('useEffect(()=>{refresh()},[])'), 'cards studio refresh on mount')
-  assert.ok(staff.includes('useEffect(()=>{list(false)},[])'), 'staff list loads on mount')
+  assert.ok(staff.includes('useEffect(()=>{if(canSeeStaff)list(false)},[canSeeStaff])'), 'staff list loads on mount for the owner and the superadmin')
   assert.ok(catalog.includes('useEffect(()=>{mounted.current=true;'), 'catalog import loads on mount')
 })
 

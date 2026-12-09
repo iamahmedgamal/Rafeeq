@@ -26,7 +26,7 @@ const codeLabel = (map, code) => map[code] || code
 // tell which chip on the phone screen they are about to change.
 const badgeNames = ids => { const list = Array.isArray(ids) ? ids : []; return list.length ? list.map(id => BADGE_DEFS[id] ? `${BADGE_DEFS[id].label} (${id})` : id).join(' · ') : 'مفيش' }
 
-export default function AdminCommunity({ onInspectUser }) {
+export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
   const [sub, setSub] = useState('posts')
   const [filterDecision,setFilterDecision]=useState(null),[filterDecisionError,setFilterDecisionError]=useState('')
   const [reviewSaving,setReviewSaving]=useState(false),reviewSaveLock=useRef(false)
@@ -557,7 +557,9 @@ export default function AdminCommunity({ onInspectUser }) {
                   </div>
                   <div className="flex flex-wrap gap-1">
                     <button onClick={() => openMemberEditor(uid)} className="min-h-11 sm:min-h-9 rounded-lg bg-brand px-2.5 py-1 font-bold text-white">تعديل كامل / VIP</button>
-                    <button disabled={grantSaving} onClick={() => planGrant(uid)} className="min-h-11 sm:min-h-9 rounded-lg bg-nile px-2.5 py-1 font-bold text-brass">تفعيل Pro 30 يوم</button>
+                    {/* Granting Pro is the owner's alone (api/community.js admin_grant_pro refuses anyone else), so the
+                        button is not shown to a staffer who cannot use it. */}
+                    {canGrantPro && <button disabled={grantSaving} onClick={() => planGrant(uid)} className="min-h-11 sm:min-h-9 rounded-lg bg-nile px-2.5 py-1 font-bold text-brass">تفعيل Pro 30 يوم</button>}
                     <button onClick={() => setDmTarget({ uid, email: u.email || '', name: pr.displayName || '', body: '' })} className="min-h-11 sm:min-h-9 rounded-lg bg-sky-100 px-2.5 py-1 font-bold text-sky-900 dark:bg-sky-900/40 dark:text-sky-200">رسالة للعضو</button>
                     <button onClick={() => { setSelectedUid(uid); setSub('posts') }} className="min-h-11 sm:min-h-9 rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night">مشاركاته{Number.isFinite(pr.postsCount)?` (${pr.postsCount})`:''}</button>
                     {pr.banned || pr.mutedUntil ? (
