@@ -4,6 +4,8 @@ import { db } from '../firebase'
 import { adminApi } from './api'
 import { Button, Card } from './ui'
 import { missLabel } from './barcodeMissLabel'
+import { readDocumentNow } from '../utils/confirmedWrite'
+import { thanksOutcome } from './barcodeThanks'
 
 export const THANKS_TITLE = 'شكراً من رفيق'
 export const thanksBody = name => `ضفنا المنتج اللي بلّغت عنه${name ? ' (' + name + ')' : ''} في رفيق. شكراً على مساعدتك.`
@@ -35,17 +37,28 @@ export default function BarcodeMissesPanel({ canClearWatchers = false }) {
     setBusy(row.gtin); setMsg('')
     try {
       const uids = [...new Set(list.map(w => w.uid))]
-      for (let i = 0; i < uids.length; i += 100) await adminApi('/api/notify', { uids: uids.slice(i, i + 100), title: THANKS_TITLE, body: thanksBody((names[row.gtin] || row.name || '').trim().slice(0, 60)), targetTab: 'home' })
+      const responses = []
+      for (let i = 0; i < uids.length; i += 100) responses.push(await adminApi('/api/notify', { uids: uids.slice(i, i + 100), title: THANKS_TITLE, body: thanksBody((names[row.gtin] || row.name || '').trim().slice(0, 60)), targetTab: 'home' }))
+      // A refused batch keeps the watchers where they are: the person was not thanked, so the request to
+      // thank them must still be on the screen to try again.
+      const outcome = thanksOutcome(responses)
+      if (!outcome.ok) throw new Error(outcome.error)
       for (const w of list) await deleteDoc(doc(db, 'barcodeWatchers', w.id))
       setWatchers(x => ({ ...x, [row.gtin]: [] }))
-      setMsg(`اتبعت الشكر لـ ${uids.length} مستخدم.`)
+      setMsg(`اتبعت الشكر لـ ${uids.length} مستخدم. خدمة الإشعارات قبلت ${outcome.sent} طلب إرسال، مش تأكيد وصول.`)
     } catch { setMsg('الإرسال ما اكتملش. طلبات الإشعار لسه موجودة، جرّب تاني.') }
     setBusy('')
   }
   const done = async row => {
     if (busy || (watchers[row.gtin] || []).length) return
     setBusy(row.gtin)
-    try { await deleteDoc(doc(db, 'barcodeMisses', row.id)); setRows(r => r.filter(x => x.id !== row.id)) } catch { setMsg('ما اتشالش.') }
+    try {
+      const ref = doc(db, 'barcodeMisses', row.id)
+      await deleteDoc(ref)
+      // A queued delete resolves on the phone; the row leaves the screen only once the server's copy is gone.
+      if (await readDocumentNow(ref)) throw new Error('miss-not-deleted')
+      setRows(r => r.filter(x => x.id !== row.id))
+    } catch { setMsg('ما اتشالش.') }
     setBusy('')
   }
   return <Card title="باركودات مش موجودة" subtitle="الباركودات اللي المستخدمين مسحوها ومش في الدليل، وبلاغات «المعلومة اتغيّرت» على منتجات موجودة (راجع سجل المنتج الأول). أضف المنتج في الحزمة، ابعت الشكر للي طلب إشعار، وبعدها اشطب الباركود.">

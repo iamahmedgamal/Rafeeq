@@ -4,6 +4,7 @@ import {transitReviewBinding} from './utils/transitReviewBinding'
 import AdminTransitRecords from './admin/AdminTransitRecords'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import { adminApi } from './admin/api'
+import { readDocumentNow } from './utils/confirmedWrite'
 import { Button, PageHeader } from './admin/ui'
 import LastRead, { useReadState } from './admin/LastReadLine'
 import { useEffect, useState,useRef } from 'react'
@@ -98,6 +99,10 @@ export default function AdminTransit({go,publishedBuild}) {
     setReviewing(row.id); setReviewError(''); setReviewMsg('')
     try {
       await updateDoc(doc(db, 'transitStops', row.id), { status, reviewedAt: serverTimestamp() })
+      // updateDoc resolves once the write is queued on this device, so the decision is only real when the
+      // server's own copy of the stop carries the status we wrote. A read that fails is a failure.
+      const savedStop = await readDocumentNow(doc(db, 'transitStops', row.id))
+      if (savedStop?.status !== status) throw new Error('قرار اقتراح الموقف ما اتأكدش على السيرفر. جرّب تاني.')
       setReviewMsg(status === 'reviewed' ? 'اتقفل اقتراح الموقف بعد المراجعة. نص الراكب زي ما هو.' : 'اترفض اقتراح الموقف من غير أي تغيير في البيانات المعروضة.')
       await load()
     } catch (error) { setReviewError(error.message || 'تعذر حفظ قرار اقتراح الموقف.') }

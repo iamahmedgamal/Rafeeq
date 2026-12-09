@@ -11,6 +11,7 @@ import { catalogSearchKey } from './utils/catalogBrowse'
 import {useEffect,useRef,useState} from 'react'
 import {doc,writeBatch,collection,getDocsFromServer,documentId,limit,orderBy,query,startAfter,serverTimestamp} from 'firebase/firestore'
 import {markAnnouncementPublished} from './utils/inboxSignalWrite'
+import {readDocumentNow} from './utils/confirmedWrite'
 import {auth,db} from './firebase'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 
@@ -93,7 +94,12 @@ export default function AdminAudience({ canReadTickets }){
       if(!plan?.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.')
       const d={title:plan.title.trim()||'رفيق',body:plan.body.trim(),kind:plan.kind,category:plan.category,targetTab:plan.targetTab,from:plan.by,ts:serverTimestamp()}
       if(plan.all)d.to='all';else{d.to='group';d.toUids=plan.uids}
-      const batch=writeBatch(db);batch.set(doc(db,'messages',plan.id),d);batch.set(doc(db,'auditLog',plan.id),{by:plan.by,action:'إرسال رسالة',detail:plan.all?'للجميع':`مجموعة (${plan.uids.length})`,messageId:plan.id,ts:serverTimestamp()});await batch.commit();inboxSaved=true;if(plan.all)markAnnouncementPublished(db)
+      const batch=writeBatch(db);batch.set(doc(db,'messages',plan.id),d);batch.set(doc(db,'auditLog',plan.id),{by:plan.by,action:'إرسال رسالة',detail:plan.all?'للجميع':`مجموعة (${plan.uids.length})`,messageId:plan.id,ts:serverTimestamp()});await batch.commit()
+      // A committed batch is a queued write on this device. «تم حفظ الرسالة داخل التطبيق» waits for the
+      // server's own copy of the message document, so a rules rejection or a dead connection is not
+      // reported to the sender as a saved announcement.
+      if(!(await readDocumentNow(doc(db,'messages',plan.id))))throw new Error('تعذر تأكيد حفظ الرسالة.')
+      inboxSaved=true;if(plan.all)markAnnouncementPublished(db)
       if(!mounted.current||auth.currentUser?.uid!==plan.accountUid)return
       let result='تم حفظ الرسالة داخل التطبيق.'
       if(plan.push){

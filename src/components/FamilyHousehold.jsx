@@ -9,6 +9,7 @@ import { syncFamilyPro } from '../utils/pro'
 import { revokeFamilyMember } from '../utils/familyRevoke.js'
 import { openProLocked } from './ProUpsell'
 import { usePageVisible } from '../utils/usePageVisible'
+import { readDocumentNow } from '../utils/confirmedWrite'
 
 function genInviteCode() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
@@ -274,6 +275,10 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
       })
       const own = confirmedLogs.current.get(familyId) || new Map()
       const confirmed = { id: saved.id, childId: activeChild.id, medId: med.id, childName: activeChild.name, medName: med.name, actualDose: actualDose.trim() || med.dose || '', administeredAt, administeredByRole: FAMILY_ROLES[myMemberRole]?.label || 'ولي أمر' }
+      // addDoc resolves when the write is queued on this phone. A dose in a shared medical log is only
+      // recorded once the server holds the entry, so the sentence below waits for that read; the catch
+      // already says the save is unconfirmed and marks the family uncertain.
+      if (!(await readDocumentNow(doc(db, 'families', familyId, 'medLogs', saved.id)))) throw new Error('dose-not-confirmed')
       own.set(saved.id, confirmed); confirmedLogs.current.set(familyId, own)
       if (familyRef.current === familyId) setMedLogs(rows => [confirmed, ...rows.filter(row => row.id !== saved.id)])
       if (scopeRef.current !== capturedScope) return

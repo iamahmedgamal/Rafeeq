@@ -17,8 +17,23 @@ export function paymentReceiptDigest(receiptData) {
 
 export function paymentSubmissionKey(proof) {
   // Account scope avoids disclosing whether another user has submitted the same reference.
+  //
+  // The reference decides when there is one. The app form is receipt only, so without a reference the
+  // receipt's own digest is what tells one payment from another: submissionId is picked by the client, and
+  // a fresh id carrying the same image used to open a second pending request for a payment already sent.
+  // The digest is byte-exact, so the same receipt re-encoded is a different file and lands on the attempt
+  // branch instead; the owner's reference at approval is what stops that copy being activated twice.
+  //
+  // Two different jobs, deliberately kept apart: the digest decides whether a submission is a repeat of one
+  // already on file, and the reference decides whether a payment may be activated. The image hash is never
+  // used to activate anything and never replaces a missing reference; it only stops the same file opening a
+  // second pending request under a fresh client-chosen id.
+  //
+  // The attempt and legacy branches only reach requests the app no longer sends: the API refuses a proof
+  // with no receipt, and a proof with a receipt never needs the client's id or the day-wide fallback.
   const ref = proof.txRef.trim().toLowerCase()
-  const identifiers = ref ? ['reference', ref] : proof.submissionId ? ['attempt', proof.submissionId]
+  const receipt = String(proof.receiptDigest || paymentReceiptDigest(proof.receiptData) || '').trim().toLowerCase()
+  const identifiers = ref ? ['reference', ref] : receipt ? ['receipt', receipt] : proof.submissionId ? ['attempt', proof.submissionId]
     : ['legacy', proof.days, proof.amount, proof.payerAccount.toLowerCase(), proof.createdAt.slice(0, 10)]
   return 'PAY-' + digest([proof.uid, proof.method, ...identifiers]).slice(0, 32).toUpperCase()
 }

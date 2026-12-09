@@ -126,6 +126,7 @@ import { announceNotificationPermission, onNotificationPermission, readNotificat
 import {useAppLang} from './utils/i18n'
 import {ADHAN_STYLES,APP_TONES,MUEZZINS,SMART_NOTIF_CATEGORIES,DEFAULT_NOTIF_PREFS,DEFAULT_SMART_TEMPLATES,getAdvicePolicy,getNotifPrefs,previewAdhanSound,previewRafeeqChime,saveNotifPrefs,scheduleSmartNotifications,stopAdhanPreview,syncRemoteAudioConfig} from './utils/notificationPrefs'
 import {withReferral,referralFromInstallReferrer,referralFromSearch,rememberOwnReferral,ownReferral} from './utils/referralLink'
+import {pendingReferral,rememberReferral,claimPendingReferral} from './utils/pendingReferral'
 import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,EARNED_BADGE_IDS,EARNED_BADGE_PROGRESS,GENDERS,PRO_NAME_COLORS,getTierForPoints,normalizeUsername,pickDefaultAvatar,referralCodeForUid,suggestUsername,computeEarnedBadges} from './utils/communityProfile'
 import AvatarSvg from './components/AvatarSvg'
 import SectionTutorial,{hasTutorial} from './components/SectionTutorial'
@@ -643,6 +644,16 @@ function PfSegment({value,onChange,options}){
   return <div className="flex gap-1 rounded-2xl bg-paper p-1 dark:bg-night">{options.map(([k,l,I])=><button key={k} type="button" onClick={()=>{haptic(6);onChange(k)}} aria-pressed={value===k} className={'flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2 text-[12px] font-bold transition-colors '+(value===k?'bg-white text-brand shadow-sm dark:bg-night-2 dark:text-brand-light':'text-slate-600 dark:text-slate-300')}>{I&&<I size={14}/>}{l}</button>)}</div>
 }
 
+// The claim the device retries. It answers true only when the server took the code, so the caller can
+// leave the code where it is and say so once, in «حسابي».
+async function claimReferralCode(code, token) {
+  try {
+    const r = await fetch(apiUrl('/api/community'), { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ action: 'claim_referral', code }) })
+    const j = await r.json().catch(() => ({}))
+    return Boolean(r.ok && j.ok)
+  } catch { return false }
+}
+
 function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,unreadSupport=0,remoteCfg={},lang="ar",rewardGrants=[],studioAssets=[],accountTools,onOpenPermissions=()=>{}}){
   const en=lang==='en'
   const [themeMsg,setThemeMsg]=useState('')
@@ -656,6 +667,9 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   const [cMsg,setCMsg]=useState('')
   const [cBusy,setCBusy]=useState(false)
   const [cStats,setCStats]=useState({points:0,badges:[],customTag:null,referralsCount:0})
+  // A referral code waiting on the server: shown as one line with a retry, never as a popup.
+  const [pendingRef,setPendingRef]=useState(()=>pendingReferral(globalThis.localStorage))
+  const [refBusy,setRefBusy]=useState(false)
   const [cUsername,setCUsername]=useState('')
   const [cColor,setCColor]=useState('')
   const [cFrame,setCFrame]=useState('default')
@@ -737,6 +751,27 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   // screen that is: the vault tab, the timeline or the delete-account guard.
   useEffect(()=>{ensureVaultScope(vaultScopeFor(au?.uid)).catch(()=>{})},[au?.uid])
   useEffect(()=>{if(!au?.uid||au.isAnonymous)return;return startUserDataSync({user:au,storage:localStorage,db,doc:typeof document==='undefined'?null:document,win:typeof window==='undefined'?null:window})},[au?.uid])
+  const claimWaitingReferral=async () => {
+    const token = await auth.currentUser?.getIdToken().catch(() => '')
+    if (!token) return
+    const outcome = await claimPendingReferral({ storage: globalThis.localStorage, claim: code => claimReferralCode(code, token) })
+    setPendingRef(outcome.state === 'failed' ? outcome.code : '')
+    if (outcome.state === 'claimed') setCMsg('كود الدعوة اتسجل ✓')
+  }
+  // First chance after signing in, and again whenever the connection comes back.
+  useEffect(() => {
+    if (!au?.email || !pendingReferral(globalThis.localStorage)) return
+    claimWaitingReferral()
+    const online = () => claimWaitingReferral()
+    window.addEventListener('online', online)
+    return () => window.removeEventListener('online', online)
+  }, [au?.uid])
+  const retryReferral = async () => {
+    if (refBusy) return
+    setRefBusy(true)
+    try { await claimWaitingReferral() } finally { setRefBusy(false) }
+  }
+
   const saveCommunityProf=async e=>{
     e.preventDefault();if(!au?.email||cBusy)return
     setCBusy(true);setCMsg('')
@@ -858,6 +893,12 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
             <button type="button" onClick={()=>{navigator.clipboard?.writeText(myRefCode);haptic(8);setCMsg('تم نسخ كود الدعوة ✓')}} className="flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-2.5 py-1.5 font-mono text-[13px] font-extrabold tracking-wider text-brand shadow-sm dark:bg-night-2" dir="ltr" aria-label="نسخ كود الدعوة">{myRefCode}<Copy size={13}/></button>
           </div>
           <button type="button" onClick={shareApp} className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-xl bg-brand py-2.5 text-[13px] font-bold text-white"><Share2 size={15}/>{en?'Share Rafeeq with friends':'شارك رفيق مع صحابك'}</button>
+        </div>}
+        {pendingRef&&<div className="px-4 pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200 bg-amber-50 p-3 dark:border-amber-900/40 dark:bg-amber-950/30">
+            <p className="text-[12px] font-bold text-amber-900 dark:text-amber-200">{en?'That invite code was not registered — try again':'كود الدعوة ما اتسجلش — جرّب تاني'}</p>
+            <button type="button" disabled={refBusy} onClick={retryReferral} className="rounded-xl bg-white px-2.5 py-1 text-xs font-bold text-amber-900 shadow-sm disabled:opacity-60 dark:bg-night-2 dark:text-amber-200">{en?'Retry':'جرّب تاني'}</button>
+          </div>
         </div>}
         {cMsg&&<p role="status" className="border-t border-line px-4 py-2.5 text-[12px] font-bold text-brand dark:border-night-line dark:text-mint">{cMsg}</p>}
       </div>
@@ -2007,7 +2048,7 @@ export default function SuperApp({theme,setTheme}){
     {popup&&!themeIntro&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4"><div className="w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 text-right shadow-xl dark:bg-night-2"><h3 className="font-bold">{popup.title}</h3><p className="text-sm leading-7">{popup.body}</p><button onClick={()=>{const n=[...seenPop,popup.id];setSeenPop(n);ls.set('rfq_seen_pop',JSON.stringify(n))}} className="w-full rounded-2xl bg-brand py-2.5 text-sm font-bold text-white">تمام</button></div></div>}
 
     {needUname&&<div className="fixed inset-0 z-[60] flex items-center justify-center bg-navy/70 p-4 backdrop-blur-sm">
-      <form onSubmit={async e=>{e.preventDefault();if(unameBusy||unameCancelBusy)return;setUnameErr('');const clean=normalizeUsername(unameVal);const minL=Number(remoteCfg?.minUsernameLen)||5;if(clean.length<minL){setUnameErr(lang==='en'?`At least ${minL} English letters, numbers, or _ without spaces.`:`لازم ${minL} حروف إنجليزي أو أرقام على الأقل بدون مسافات.`);return}setUnameBusy(true);try{const tok=await needUname.getIdToken();const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:needUname.displayName||clean,username:clean,avatarId:unameAvatar||'av_1'})});const j=await r.json().catch(()=>({}));if(r.ok&&j.ok){if(unameRef.trim()){await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'claim_referral',code:unameRef.trim()})}).catch(()=>{})}setNeedUname(null)}else{const alt=suggestUsername(needUname.displayName,needUname.email,needUname.uid,Number(remoteCfg?.minUsernameLen)||5,true);setUnameErr((j.error||(lang==='en'?'Username taken':'الاسم مستخدم بالفعل'))+` — جرب: @${alt}`)}}catch(er){setUnameErr(er.message)}finally{setUnameBusy(false)}}} className={"w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 shadow-2xl dark:bg-night-2 "+(lang==='en'?'text-left':'text-right')}>
+      <form onSubmit={async e=>{e.preventDefault();if(unameBusy||unameCancelBusy)return;setUnameErr('');const clean=normalizeUsername(unameVal);const minL=Number(remoteCfg?.minUsernameLen)||5;if(clean.length<minL){setUnameErr(lang==='en'?`At least ${minL} English letters, numbers, or _ without spaces.`:`لازم ${minL} حروف إنجليزي أو أرقام على الأقل بدون مسافات.`);return}setUnameBusy(true);try{const tok=await needUname.getIdToken();const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:needUname.displayName||clean,username:clean,avatarId:unameAvatar||'av_1'})});const j=await r.json().catch(()=>({}));if(r.ok&&j.ok){if(unameRef.trim()){rememberReferral(globalThis.localStorage,unameRef);claimPendingReferral({storage:globalThis.localStorage,claim:code=>claimReferralCode(code,tok)}).catch(()=>{})}setNeedUname(null)}else{const alt=suggestUsername(needUname.displayName,needUname.email,needUname.uid,Number(remoteCfg?.minUsernameLen)||5,true);setUnameErr((j.error||(lang==='en'?'Username taken':'الاسم مستخدم بالفعل'))+` — جرب: @${alt}`)}}catch(er){setUnameErr(er.message)}finally{setUnameBusy(false)}}} className={"w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 shadow-2xl dark:bg-night-2 "+(lang==='en'?'text-left':'text-right')}>
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-base font-extrabold text-nile dark:text-mint">{lang==='en'?'Pick Your Avatar & Username':'اختار شخصيتك واسم المستخدم'}</h3>
           <button type="button" onClick={dismissNeedUname} disabled={unameCancelBusy} aria-label="إلغاء" className="rounded-full p-1 text-slate-400 hover:bg-slate-100 disabled:opacity-50 dark:hover:bg-night"><X size={16}/></button>
