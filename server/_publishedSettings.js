@@ -18,6 +18,10 @@ import { liveConfiguration } from '../src/utils/liveControl.js'
 export function validatePublication(kind, input) {
   if (kind==='productCriteria') { const value=productCriteria(input);return value&&{required:value.required} }
   if (kind==='brandReference') return normalizeBrandOverlay(input)
+  // The dashboard publishes the transport authority's fares under its own kind, and they are the same shape as
+  // transitFares, so they go through the same validator. The transitFares line below stays byte for byte as it was:
+  // another test pins it.
+  if (kind==='cairoBusTariff') return normalizeTransitFares(input)
   if (kind==='transitFares') return normalizeTransitFares(input)
   if (kind==='profileAssets') return profileAssets(input)
   if (kind==='cardTemplates') return cardsStudio(input)
@@ -164,7 +168,7 @@ export async function handlePublishedSettings(req,res) {
   const staff=await requireStaff(req,'settings')
   if(!staff.ok)return res.status(staff.status).json({error:'تحتاج صلاحية تعديل الإعدادات.'})
   const {kind,value,version,baseVersion=''}=req.body||{}
-  if(!(['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','brandReference'].includes(kind)||kind==='transitFares')|| (baseVersion&&!isSafeId(baseVersion)) || (version&&!isSafeId(version))) {
+  if(!(['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','brandReference'].includes(kind)||kind==='cairoBusTariff'||kind==='transitFares')|| (baseVersion&&!isSafeId(baseVersion)) || (version&&!isSafeId(version))) {
     return res.status(400).json({error:'طلب النشر غير صالح.'})
   }
   const account=getServiceAccount()

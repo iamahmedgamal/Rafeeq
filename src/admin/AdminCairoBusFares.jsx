@@ -62,7 +62,7 @@ export default function AdminCairoBusFares() {
       if (result.ok) {
         setReview(null)
         await load()
-        setMessage(`تم نشر ${review.value.rows.length} سطر. التطبيق هيقراها في الفتحة الجاية.`)
+        setMessage(`تم نشر ${review.value.rows.length} سطر. التطبيق هيقراها في أول فتحة بعد 6 ساعات كحد أقصى.`)
       } else setReviewError(result.error || 'تعذر النشر. حدّث الصفحة وراجع قبل المحاولة.')
     } finally { lock.current = false; setBusy(false) }
   }
