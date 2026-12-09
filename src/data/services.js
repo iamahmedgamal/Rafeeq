@@ -6024,49 +6024,6 @@ export const BUILTIN=[
     "office": ""
   },
     {
-    "id": "dg-5dc26a2a",
-    "source": "مصر الرقمية - أملاك الدولة",
-    "name": "سداد المديونيات",
-    "online": "الصفحة الرسمية للخدمة مش بتفتح دلوقتي (بترجع 404)، فمفيش أوراق مسجّلة منها؛ اللينك الرسمي تحت، والخدمة متاحة إلكترونيًا عبر بوابة مصر الرقمية.",
-    "docs": [],
-    "steps": [],
-    "fees": [
-      {
-        "label": "الرسوم",
-        "price": "",
-        "state": "not_published",
-        "verdictText": "صفحة الخدمة على مصر الرقمية مش موجودة (صفحة خطأ)، فمفيش صفحة رسمية منشورة للخدمة ولا لرسمها.",
-        "source": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%88%D9%86%D8%A7%D8%AA",
-        "sourceKind": "official",
-        "note": "الصفحة اتقرأت 9/12/2026: بترجع 404 Not Found، مفيش صفحة خدمة."
-      }
-    ],
-    "link": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%88%D9%86%D8%A7%D8%AA",
-    "note": "سداد المديونيات على اﻷصول المسجلة للمواطن بدلالة الرقم القومي الشروط: المديونيات الموجودة بالاستعلام طبقا لبيانات التعاقد مع الجهة وغير شاملة اي مصروفات اضافية (ادارية وغيرها)",
-    "sourceUrl": "https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%88%D9%86%D8%A7%D8%AA",
-    "sourceTitle": "مصر الرقمية - سداد المديونيات",
-    "checkedAt": "2026-12-01",
-    "checkedFields": [
-      "name",
-      "docs",
-      "conditions",
-      "description",
-      "fees-checked-no-official-publication"
-    ],
-    "unresolvedFields": [
-      "docs",
-      "fees",
-      "steps",
-      "office"
-    ],
-    "extraSources": [],
-    "office": "",
-    "feesReadAt": "2026-12-09",
-    "fieldProvenance": {
-      "current-fees": "صفحة الخدمة على مصر الرقمية مش موجودة (صفحة خطأ)، فمفيش صفحة رسمية منشورة للخدمة ولا لرسمها. الصفحة اتقرأت 9/12/2026، ومفيش مبلغ منشور عليها."
-    }
-  },
-    {
     "id": "dg-1bd80d68",
     "noDocs": "reference",
     "noDocsLine": "الصفحة الرسمية بتقول مفيش مستندات مطلوبة في الخدمة دي، فمفيش ورقة تتقدم.",

@@ -95,7 +95,6 @@ const SERVICE_PAGES = new Set([
   "dg-426679d0",
   "dg-446c7c53",
   "dg-55a7e264",
-  "dg-5dc26a2a",
   "dg-67a10574",
   "dg-7551f8c9",
   "dg-7ef66d52",
@@ -305,6 +304,7 @@ const SERVICE_REDIRECTS = new Map([
   ["dg-8000467b", "/services"],
   ["dg-221954fc", "/services"],
   ["dg-6a20faca", "/services"],
+  ["dg-5dc26a2a", "/services"],
 ]);
 
 

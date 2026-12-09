@@ -7,13 +7,9 @@ import { BUILTIN } from '../src/data/services.js'
 // Anything else with an empty list is a silent hole and fails here.
 const KINDS = new Set(['reference', 'gap'])
 
-// dg-5dc26a2a is a dead page (404), not a reference and not a papers gap: the fix there is the link,
-// and another lane owns that patch. It leaves this list when its row says the page is gone.
-const DEAD_PAGE = new Set(['dg-5dc26a2a'])
-
 test('every service with an empty paper list declares why', () => {
   const undeclared = BUILTIN
-    .filter(s => (s.docs || []).length === 0 && !KINDS.has(String(s.noDocs || '')) && !DEAD_PAGE.has(s.id))
+    .filter(s => (s.docs || []).length === 0 && !KINDS.has(String(s.noDocs || '')))
     .map(s => s.id)
   assert.deepEqual(undeclared, [], 'services with no papers and no noDocs: ' + undeclared.join(', '))
 })
