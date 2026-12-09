@@ -33,12 +33,16 @@ test('the snapshot keeps the list when it fits, and says so when it cannot', () 
 const route = fs.readFileSync(new URL('../api/sync-schools.js', import.meta.url), 'utf8')
 const panel = fs.readFileSync(new URL('../src/admin/AdminSchools.jsx', import.meta.url), 'utf8')
 
+// 2026-12-09: the catalog moved from one whole-list document to one document per school (Main's decision: the
+// list could not fit a single document - 821 rows serialise to 1,223,761 characters against a 1,048,576-byte limit).
+// This is a text correction, not a loosened guard: the rule it protects is unchanged - the history entry must be
+// written before any catalog write, and a failed history write must stop the sync with nothing written.
 test('the previous list is saved before the catalog is replaced', () => {
   const history = route.indexOf("addDocument(base, fsHeaders, HISTORY_COLLECTION")
-  const replace = route.indexOf("method: 'PATCH',\n      headers: fsHeaders,")
-  assert.ok(history > 0 && replace > 0, 'both the snapshot and the replace must be in the route')
-  assert.ok(history < replace, 'a snapshot written after the replace would hold the new list, not the old one')
-  assert.ok(route.includes('تعذر حفظ نسخة القائمة قبل الاستبدال، فالمزامنة ما اتنفذتش.'), 'a failed snapshot must stop the sync')
+  const writes = route.indexOf('commitSchoolWrites(base, fsHeaders, plan.writes)')
+  assert.ok(history > 0 && writes > 0, 'both the history entry and the catalog write must be in the route')
+  assert.ok(history < writes, 'a history entry written after the catalog write would hold the new list, not the old one')
+  assert.ok(route.includes('تعذر حفظ سجل المزامنة، فالمزامنة ما اتنفذتش.'), 'a failed history write must stop the sync')
 })
 
 test('the sync writes a review record with the counts it changed', () => {

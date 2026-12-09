@@ -1,6 +1,7 @@
 import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
 import { fromFsValue, getGoogleAccessToken, getServiceAccount, toFsDoc, toFsValue } from '../server/_firebaseAdmin.js'
+import { SCHOOLS } from '../src/data/schools.js'
 
 const SOURCE_BASE = 'https://egyptschools.info'
 
@@ -135,8 +136,121 @@ async function fetchWpListings(maxPages = 10) {
 
 export const HISTORY_ITEMS_MAX_CHARS = 600000
 const CATALOG_DOC_PATH = 'schoolsCatalog/egyptschools_info'
+const CATALOG_COLLECTION = 'schoolsCatalog'
 const HISTORY_COLLECTION = 'schoolsCatalogSyncHistory'
 const HISTORY_PAGE = 10
+// One document per school. The whole-list document could not hold the catalog: 821 rows serialise to 1,223,761
+// characters, and Firestore rejects any document over 1,048,576 bytes, so every sync of a real source failed on the
+// write. A document per school has no ceiling to hit and makes a single school editable on its own.
+export const SCHOOL_SEED_BATCH = 400
+const DOC_ID = /^[A-Za-z0-9._-]{1,200}$/
+
+// Key order is not content: two rows that differ only in how their fields are ordered are the same school, and a
+// hash that said otherwise would rewrite all 954 documents on every run.
+export function stableStringify(value) {
+  if (value === null || typeof value !== 'object') return JSON.stringify(value) ?? 'null'
+  if (Array.isArray(value)) return '[' + value.map(stableStringify).join(',') + ']'
+  return '{' + Object.keys(value).sort().map(key => JSON.stringify(key) + ':' + stableStringify(value[key])).join(',') + '}'
+}
+
+// The hash is stored on the document and must never be part of what it hashes, or every run would see a change.
+export function schoolContentHash(row) {
+  const { contentHash, ...rest } = row && typeof row === 'object' ? row : {}
+  const text = stableStringify(rest)
+  let hash = 0xcbf29ce484222325n
+  const prime = 0x100000001b3n
+  for (let i = 0; i < text.length; i++) {
+    hash ^= BigInt(text.charCodeAt(i))
+    hash = (hash * prime) & 0xffffffffffffffffn
+  }
+  return hash.toString(16).padStart(16, '0')
+}
+
+// The catalog is two lists that share one collection: the curated guide that ships in the app, and the source. They
+// carry different ids, so a shared id would mean the same school twice and the first copy wins.
+export function buildSeedRows({ builtin = [], source = [] } = {}) {
+  const seen = new Map()
+  for (const row of [...builtin, ...source]) {
+    if (!row || typeof row.id !== 'string' || !DOC_ID.test(row.id)) continue
+    if (seen.has(row.id)) continue
+    seen.set(row.id, row)
+  }
+  return [...seen.values()]
+}
+
+// A write plan, not a write: what is missing, what actually differs, and what the cloud holds that the source no
+// longer names. The last group is reported and never deleted - an entry a person made in the panel must survive a
+// source that stopped listing it.
+export function planSchoolSeed({ existingHashes = new Map(), rows = [] } = {}) {
+  const writes = []
+  let unchanged = 0
+  const seen = new Set()
+  for (const row of rows) {
+    if (!row || typeof row.id !== 'string' || !DOC_ID.test(row.id)) continue
+    if (seen.has(row.id)) continue
+    seen.add(row.id)
+    const hash = schoolContentHash(row)
+    const before = existingHashes.get(row.id)
+    if (before === hash) { unchanged++; continue }
+    writes.push({ id: row.id, action: before ? 'update' : 'create', hash, data: { ...row, contentHash: hash } })
+  }
+  const stale = [...existingHashes.keys()].filter(id => !seen.has(id))
+  return { writes, unchanged, stale, total: seen.size }
+}
+
+async function listSchoolHashes(base, headers) {
+  const out = new Map()
+  const metaId = CATALOG_DOC_PATH.split('/').pop()
+  let token = ''
+  for (let page = 0; page < 20; page++) {
+    const url = `${base}/${CATALOG_COLLECTION}?pageSize=300&mask.fieldPaths=contentHash${token ? `&pageToken=${encodeURIComponent(token)}` : ''}`
+    const response = await fetch(url, { headers })
+    if (response.status === 404) return out
+    if (!response.ok) throw new Error('firestore_read_failed')
+    const body = await response.json()
+    for (const document of Array.isArray(body.documents) ? body.documents : []) {
+      const id = String(document.name || '').split('/').pop()
+      // The count document lives in this collection and is not a school: counting it as one the source stopped
+      // listing would report a phantom row on every run.
+      if (!id || id === metaId) continue
+      const hash = document.fields?.contentHash ? fromFsValue(document.fields.contentHash) : ''
+      out.set(id, String(hash || ''))
+    }
+    token = body.nextPageToken || ''
+    if (!token) break
+  }
+  return out
+}
+
+async function countSchoolDocs(base, headers) {
+  const response = await fetch(`${base}:runAggregationQuery`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ structuredAggregationQuery: { structuredQuery: { from: [{ collectionId: CATALOG_COLLECTION }], aggregations: [{ count: {} }] } } })
+  })
+  if (!response.ok) return null
+  const rows = await response.json()
+  const value = Array.isArray(rows) ? rows[0]?.result?.aggregateFields?.count : null
+  if (!value) return null
+  const counted = Number(fromFsValue(value))
+  // The count document is in the collection too, and it is not a school.
+  return Number.isFinite(counted) ? Math.max(0, counted - 1) : null
+}
+
+async function commitSchoolWrites(base, headers, writes) {
+  let written = 0
+  for (let at = 0; at < writes.length; at += SCHOOL_SEED_BATCH) {
+    const batch = writes.slice(at, at + SCHOOL_SEED_BATCH)
+    const response = await fetch(`${base}:commit`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ writes: batch.map(row => ({ update: { name: `${base}/${CATALOG_COLLECTION}/${row.id}`, fields: toFsDoc(row.data) } })) })
+    })
+    if (!response.ok) throw new Error('firestore_write_failed')
+    written += batch.length
+  }
+  return written
+}
 
 // A sync replaces the whole synced list in one write, so the panel keeps the list that was there before the swap.
 // Two rows are the same school when they carry the same id, which is what turns a diff into numbers a person can read.
@@ -261,10 +375,14 @@ export default async function handler(req, res) {
   if (action === 'state') {
     try {
       const current = await readDocument(base, fsHeaders, CATALOG_DOC_PATH)
+      let docs = null
+      try { docs = await countSchoolDocs(base, fsHeaders) } catch { docs = null }
       return res.status(200).json({
         ok: true,
         exists: !!current,
         count: Number(current?.count) || (Array.isArray(current?.items) ? current.items.length : 0),
+        docsInCollection: docs,
+        mode: String(current?.mode || (current ? 'single-document' : '')),
         syncedAt: String(current?.syncedAt || ''),
         syncedBy: String(current?.syncedBy || '')
       })
@@ -345,54 +463,84 @@ export default async function handler(req, res) {
     }
 
     let current = null
+    let existing = new Map()
     try {
       current = await readDocument(base, fsHeaders, CATALOG_DOC_PATH)
+      existing = await listSchoolHashes(base, fsHeaders)
     } catch {
-      return res.status(503).json({ error: 'مش قادر أقرا القائمة الحالية، فمش هستبدلها من غير نسخة منها. مفيش تغيير حصل.' })
+      return res.status(503).json({ error: 'مش قادر أقرا القائمة الحالية، فمش هكتب عليها من غير ما أعرفها. مفيش تغيير حصل.' })
     }
-    const beforeItems = Array.isArray(current?.items) ? current.items : []
-    const diff = diffSchoolItems(beforeItems, items)
-    const snapshot = historySnapshot(beforeItems)
-    const beforeCount = Number(current?.count) || beforeItems.length
+
+    const rows = buildSeedRows({ builtin: SCHOOLS, source: items })
+    const plan = planSchoolSeed({ existingHashes: existing, rows })
+    const beforeCount = Number(current?.count) || existing.size
+    const created = plan.writes.filter(row => row.action === 'create').length
+    const updated = plan.writes.length - created
 
     let historyId = ''
     try {
       historyId = await addDocument(base, fsHeaders, HISTORY_COLLECTION, {
-        schemaVersion: 1,
+        schemaVersion: 2,
         action: 'sync',
+        mode: 'per-school',
         target: CATALOG_DOC_PATH,
         by: triggeredBy,
         at: nowIso,
         beforeCount,
-        afterCount: items.length,
+        afterCount: rows.length,
         beforeSyncedAt: String(current?.syncedAt || ''),
-        added: diff.added,
-        removed: diff.removed,
-        changed: diff.changed,
-        beforeItems: snapshot.items,
-        revertible: snapshot.revertible
+        added: created,
+        removed: 0,
+        changed: updated,
+        unchanged: plan.unchanged,
+        staleNotDeleted: plan.stale.length,
+        beforeItems: [],
+        revertible: false
       })
     } catch {
-      return res.status(503).json({ error: 'تعذر حفظ نسخة القائمة قبل الاستبدال، فالمزامنة ما اتنفذتش.' })
+      return res.status(503).json({ error: 'تعذر حفظ سجل المزامنة، فالمزامنة ما اتنفذتش.' })
     }
 
-    const saveRes = await fetch(`${base}/${CATALOG_DOC_PATH}`, {
+    let written = 0
+    try {
+      written = await commitSchoolWrites(base, fsHeaders, plan.writes)
+    } catch {
+      return res.status(500).json({
+        error: `الكتابة وقفت بعد ${written} سجل. اللي اتكتب اتكتب، والسجلات التانية زي ما هي. شغّل المزامنة تاني وهي كمّلت من غير تكرار.`,
+        historyId,
+        written
+      })
+    }
+
+    // The meta document keeps the numbers and drops the list: it is the one document a client reads to know how many
+    // schools the server holds without paging the collection. It keeps an empty `items` array on purpose: a build
+    // published before the catalog moved to one document per school reads a missing `items` as a broken payload and
+    // shows a failure banner, while an empty list is valid to it and says the truth for this document.
+    const metaRes = await fetch(`${base}/${CATALOG_DOC_PATH}`, {
       method: 'PATCH',
       headers: fsHeaders,
       body: JSON.stringify({
         fields: {
+          schemaVersion: toFsValue(2),
+          mode: toFsValue('per-school'),
+          items: toFsValue([]),
           source: toFsValue('egyptschools.info'),
           sourceUrl: toFsValue(`${SOURCE_BASE}/`),
-          count: toFsValue(items.length),
-          items: toFsValue(items),
+          count: toFsValue(rows.length),
+          builtinCount: toFsValue(SCHOOLS.length),
+          sourceCount: toFsValue(items.length),
+          staleNotDeleted: toFsValue(plan.stale.length),
           syncedAt: toFsValue(nowIso),
           syncedBy: toFsValue(triggeredBy)
         }
       })
     })
-    if (!saveRes.ok) {
-      return res.status(500).json({ error: 'فشل حفظ دليل المدارس في قاعدة البيانات. النسخة اللي قبل المزامنة محفوظة.' })
+    if (!metaRes.ok) {
+      return res.status(500).json({ error: 'السجلات اتكتبت، ومستند العدد ما اتكتبش. شغّل المزامنة تاني عشان يتكتب.', historyId, written })
     }
+
+    let docsInCollection = null
+    try { docsInCollection = await countSchoolDocs(base, fsHeaders) } catch { docsInCollection = null }
 
     try {
       await addDocument(base, fsHeaders, 'auditLog', {
@@ -402,12 +550,26 @@ export default async function handler(req, res) {
         by: triggeredBy,
         ts: nowIso,
         beforeCount,
-        afterCount: items.length,
-        ...diff
+        afterCount: rows.length,
+        added: created,
+        removed: 0,
+        changed: updated,
+        unchanged: plan.unchanged,
+        staleNotDeleted: plan.stale.length
       })
     } catch {}
 
-    return res.status(200).json({ ok: true, count: items.length, syncedAt: nowIso, historyId, revertible: snapshot.revertible, ...diff })
+    return res.status(200).json({
+      ok: true,
+      count: rows.length,
+      docsInCollection,
+      created,
+      updated,
+      unchanged: plan.unchanged,
+      staleNotDeleted: plan.stale.length,
+      syncedAt: nowIso,
+      historyId
+    })
   } catch (e) {
     console.error('[sync-schools]', e)
     return res.status(500).json({ error: 'Sync error' })
