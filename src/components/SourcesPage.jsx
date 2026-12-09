@@ -222,6 +222,7 @@ export default function SourcesPage({ lang = 'ar' }) {
           {abroadShown.map(r => <li key={r.id} data-testid="sources-abroad-row">
             <span className="block font-bold text-nile dark:text-white">{r.covers}</span>
             <span className="block text-xs text-slate-500 dark:text-slate-400">
+              {r.url && r.text ? r.text + ' · ' : ''}
               {r.url ? <a href={r.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(r.url)}</bdi></a> : (r.text || (en ? 'no page' : 'مفيش صفحة'))}
               {r.none ? '' : ' · ' + (r.read ? (en ? 'read ' : 'اتقرأت ') + arDate(r.read) : (en ? 'no read date' : 'مفيش تاريخ قراءة'))}
             </span>

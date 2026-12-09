@@ -36,7 +36,7 @@ const VISIBLE_BACKLOG = new Map([
 ])
 
 const MACHINE = new Map([
-  ['src/data/abroad.js', 1],
+  ['src/data/abroad.js', 11],
   ['src/data/assistantInfo.js', 1],
   ['src/data/boycottBrandReference.js', 1685],
   ['src/data/brandPolicyRelationships.js', 15],

@@ -12,8 +12,17 @@ export function abroadSourceRows() {
   rows.push({ id: 'meta', covers: 'السفر بالخارج: عام', text: String(ABROAD_META.source || ''), url: '', read: iso(ABROAD_META.verifiedAt) ? String(ABROAD_META.verifiedAt) : '' })
   rows.push({ id: 'prayer', covers: 'مواقيت الصلاة بالخارج', text: 'AlAdhan API', url: https(ABROAD_META.prayerApi), read: '' })
   const guide = Array.isArray(CONSULAR_SERVICES_GUIDE) ? CONSULAR_SERVICES_GUIDE : []
-  const guideSources = guide.reduce((n, g) => n + (Array.isArray(g.sources) ? g.sources.length : 0), 0)
-  rows.push({ id: 'consular-guide', covers: 'الدليل القنصلي (' + guide.length + ' ملخصات)', text: guideSources ? '' : 'مفيش مصدر مسجل', url: '', read: '', none: guideSources === 0 })
+  for (const g of guide) {
+    const sources = Array.isArray(g.sources) ? g.sources.filter(x => https(x.url)) : []
+    if (!sources.length) {
+      // A summary nobody can point at a page for says so plainly, once, and names what it covers.
+      rows.push({ id: 'guide-' + g.id, covers: 'الدليل القنصلي: ' + String(g.title || ''), text: 'مفيش مصدر مسجل', url: '', read: '', none: true })
+      continue
+    }
+    for (const [i, src] of sources.entries()) {
+      rows.push({ id: 'guide-' + g.id + '-' + i, covers: 'الدليل القنصلي: ' + String(g.title || ''), text: String(src.title || ''), url: https(src.url), read: iso(src.checkedAt) ? String(src.checkedAt) : '' })
+    }
+  }
   for (const e of EMBASSIES || []) {
     const ck = EMBASSY_CHECKS[e.cityEn]
     rows.push({
