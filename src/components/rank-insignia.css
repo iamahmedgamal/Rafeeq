@@ -19,30 +19,3 @@
 @media (prefers-reduced-motion: reduce) {
   .rf-rank-sheen { animation: none !important; opacity: 0; }
 }
-
-
-/* Tap to name the rank (Dec 5 2026) */
-.rf-rank-btn {
-  position: absolute; inset: 0; display: block; padding: 0; margin: 0;
-  border: 0; background: none; cursor: pointer; border-radius: 999px;
-}
-.rf-rank-btn:focus-visible { outline: 2px solid #F4B942; outline-offset: 2px; }
-.rf-rank-tip {
-  position: absolute; bottom: calc(100% + 6px); left: 50%; z-index: 40;
-  transform: translateX(-50%) translateY(3px);
-  padding: 3px 9px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16);
-  background: #123F46; color: #fff; box-shadow: 0 6px 18px -8px rgba(0,0,0,.7); font-size: 11px; font-weight: 700; line-height: 1.7;
-  white-space: nowrap; direction: rtl; pointer-events: none;
-  opacity: 0; transition: opacity .14s ease, transform .14s ease;
-}
-.rf-rank-insignia.is-open .rf-rank-tip { opacity: 1; transform: translateX(-50%) translateY(0); }
-@media (prefers-reduced-motion: reduce) { .rf-rank-tip { transition: none; } }
-.rf-rank-tip { max-width: 190px; }
-/* The tip is placed with fixed coordinates measured from the badge (RankInsignia.jsx), so the
-   absolute-positioning offsets must not apply to it: `bottom: 100%` on a fixed element is 100% of the
-   viewport, which combined with the inline top collapsed the box and threw it off the top of the screen. */
-.rf-rank-tip.rf-rank-tip-fixed,
-.rf-rank-insignia.is-open .rf-rank-tip.rf-rank-tip-fixed { position: fixed; bottom: auto; transform: translate(-50%, -100%); }
-.rf-rank-tip.rf-rank-tip-fixed.is-below,
-.rf-rank-insignia.is-open .rf-rank-tip.rf-rank-tip-fixed.is-below { transform: translate(-50%, 0); }
-

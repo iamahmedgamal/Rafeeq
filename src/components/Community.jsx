@@ -830,7 +830,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
           <textarea rows={3} value={newBody} onChange={e => setNewBody(e.target.value)} placeholder={en ? "Write your post here..." : "اكتب البوست هنا..."} className="w-full resize-none rounded-xl border border-softgray bg-paper px-3 py-2 text-xs dark:border-night-line dark:bg-night" />
           {!isPro && <p className="text-xs text-slate-500 dark:text-slate-400">{en ? 'You can edit a post for 15 minutes after publishing.' : 'تقدر تعدّل البوست أول 15 دقيقة بعد النشر.'}</p>}
           {isAdminUser && (
-            <label className="flex items-center gap-2 text-xs font-bold text-nile dark:text-mint">
+            <label className="flex min-h-11 items-center gap-2 text-xs font-bold text-nile dark:text-mint">
               <input type="checkbox" checked={asOfficial} onChange={e => setAsOfficial(e.target.checked)} />
               النشر كحساب «رفيق» الرسمي الموثّق
             </label>
@@ -852,10 +852,10 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-paper px-3 py-2 text-xs dark:bg-night">
             <span className="w-full text-xs leading-5 text-slate-600 dark:text-slate-300">قواعد اسأل مجرب: الاحترام المتبادل، عدم نشر بيانات شخصية، والالتزام بالموضوع. تقدر تبلّغ عن أي منشور أو تحظر صاحبه من الزر جنب المنشور، أو تراسلنا على rafeeqapp.eg@gmail.com.</span>
             <div className="flex w-full flex-wrap items-center gap-1.5">
-              <button type="button" onClick={() => setSortBy('latest')} className={"rounded-lg px-2 py-0.5 font-bold " + (sortBy === 'latest' ? 'bg-brand text-white' : 'bg-white dark:bg-night-2')}>الأحدث</button>
-              <button type="button" onClick={() => setSortBy('helpful')} className={"rounded-lg px-2 py-0.5 font-bold " + (sortBy === 'helpful' ? 'bg-brand text-white' : 'bg-white dark:bg-night-2')}>الأكثر فائدة</button>
-              {tagFilter !== 'saved' && <button type="button" disabled={loading || busy} onClick={() => loadFeed(true)} className="ms-auto inline-flex min-h-8 items-center gap-1 rounded-lg px-2 py-0.5 font-bold text-brand dark:text-mint"><RefreshCw size={12} aria-hidden="true" />{en ? 'Refresh feed from start' : 'تحديث'}</button>}
-              {blockedUids.length > 0 && <button type="button" onClick={unblockAll} className="rounded-lg bg-rose-50 px-2 py-0.5 font-bold text-rose-700">إلغاء حظر الجميع ({blockedUids.length})</button>}
+              <button type="button" onClick={() => setSortBy('latest')} className={"inline-flex min-h-11 items-center rounded-lg px-2.5 py-0.5 font-bold " + (sortBy === 'latest' ? 'bg-brand text-white' : 'bg-white dark:bg-night-2')}>الأحدث</button>
+              <button type="button" onClick={() => setSortBy('helpful')} className={"inline-flex min-h-11 items-center rounded-lg px-2.5 py-0.5 font-bold " + (sortBy === 'helpful' ? 'bg-brand text-white' : 'bg-white dark:bg-night-2')}>الأكثر فائدة</button>
+              {tagFilter !== 'saved' && <button type="button" disabled={loading || busy} onClick={() => loadFeed(true)} className="ms-auto inline-flex min-h-11 items-center gap-1 rounded-lg px-2 py-0.5 font-bold text-brand dark:text-mint"><RefreshCw size={12} aria-hidden="true" />{en ? 'Refresh feed from start' : 'تحديث'}</button>}
+              {blockedUids.length > 0 && <button type="button" onClick={unblockAll} className="inline-flex min-h-11 items-center rounded-lg bg-rose-50 px-2.5 py-0.5 font-bold text-rose-700">إلغاء حظر الجميع ({blockedUids.length})</button>}
             </div>
           </div>
           {tagFilter === 'saved' && <div className="space-y-2 rounded-xl bg-paper p-3 text-xs dark:bg-night" role="status">
@@ -897,8 +897,8 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                         <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-400">
                           {p.authorUsername && <span dir="ltr" className="max-w-full break-all font-semibold">@{p.authorUsername}</span>}
                           {/* A new member has no points, and printing «0 نقطة» beside the medal both tells them
-                              they are a beginner and costs a whole line of header. The medal alone carries the rank
-                              (its tooltip names it); the count appears once there is a count. Ahmed, 9 Dec. */}
+                              they are a beginner and costs a whole line of header. The medal alone carries the rank;
+                              the count appears once there is a count. Ahmed, 9 Dec. */}
                           {!p.isOfficialRafeeq && <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full font-bold ${badgeCls} ${tr.bg} ${tr.text}`}><RankInsignia rankId={tr.id} size={18} still/>{p.authorPoints > 0 && <span>{formatPoints(p.authorPoints)} نقطة</span>}</span>}
                           {p.pinned && <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-900"><Pin size={9} />مثبت</span>}
                           {p.locked && <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full bg-slate-200 px-1.5 py-0.5 text-xs font-bold text-slate-700"><Lock size={9} />مغلق</span>}
@@ -908,17 +908,17 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                     </button>
                     <div className="flex shrink-0 items-center justify-between gap-1 sm:flex-col sm:items-end">
                       <div className="flex items-center gap-0.5">
-                      <button onClick={() => toggleBookmark(p.id)} disabled={savedLoading} aria-label="حفظ" className={'flex min-h-10 min-w-10 items-center justify-center rounded-lg ' + (isSaved ? 'text-brass' : 'text-slate-400 hover:text-brand')}>
+                      <button onClick={() => toggleBookmark(p.id)} disabled={savedLoading} aria-label="حفظ" className={'flex min-h-11 min-w-11 items-center justify-center rounded-lg ' + (isSaved ? 'text-brass' : 'text-slate-400 hover:text-brand')}>
                         <Bookmark size={14} fill={isSaved ? 'currentColor' : 'none'} />
                       </button>
-                      <details className="relative"><summary aria-label="المزيد" className="flex min-h-10 min-w-10 cursor-pointer list-none items-center justify-center rounded-lg text-lg font-extrabold text-slate-500 dark:text-slate-300">⋯</summary><div className="absolute end-0 z-20 mt-1 flex gap-1 rounded-xl border border-line bg-white p-1 shadow-lg dark:border-night-line dark:bg-night-2">
+                      <details className="relative"><summary aria-label="المزيد" className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-lg text-lg font-extrabold text-slate-500 dark:text-slate-300">⋯</summary><div className="absolute start-0 z-20 mt-1 flex gap-1 rounded-xl border border-line bg-white p-1 shadow-lg dark:border-night-line dark:bg-night-2">
                       {isOwner && !isPro && !postEditAllowed(p.createdAt, isPro) && <span className="self-center px-1 text-xs text-slate-500 dark:text-slate-400">{en ? 'Editing is open for 15 minutes' : 'التعديل متاح أول 15 دقيقة'}</span>}
-                      {isOwner && postEditAllowed(p.createdAt, isPro) && <button disabled={busy} onClick={() => setEditingPost({ id: p.id, title: p.title || '', body: p.body || '', tag: p.tag || 'question', expectedBody:p.body || '', expectedTitle:p.title || '' })} aria-label="تعديل" className="rounded-lg p-1.5 text-brand"><Edit3 size={14} /></button>}
-                      {(isOwner || isAdminUser) && <button onClick={() => requestDelete('post', p.id, undefined, p.title || p.body)} aria-label="حذف المنشور" className="rounded-lg p-1.5 text-red-500"><Trash2 size={14} /></button>}
-                      <button onClick={() => setReportTarget({ targetType: 'post', postId: p.id, targetUid: p.uid })} aria-label="إبلاغ" className="rounded-lg p-1.5 text-slate-400 hover:text-amber-600"><Flag size={14} /></button>
+                      {isOwner && postEditAllowed(p.createdAt, isPro) && <button disabled={busy} onClick={() => setEditingPost({ id: p.id, title: p.title || '', body: p.body || '', tag: p.tag || 'question', expectedBody:p.body || '', expectedTitle:p.title || '' })} aria-label="تعديل" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-brand"><Edit3 size={14} /></button>}
+                      {(isOwner || isAdminUser) && <button onClick={() => requestDelete('post', p.id, undefined, p.title || p.body)} aria-label="حذف المنشور" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-red-500"><Trash2 size={14} /></button>}
+                      <button onClick={() => setReportTarget({ targetType: 'post', postId: p.id, targetUid: p.uid })} aria-label="إبلاغ" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-slate-400 hover:text-amber-600"><Flag size={14} /></button>
                       </div></details>
                       </div>
-                      <button type="button" onClick={() => setTagFilter(tagFilter === tagObj.id ? 'all' : tagObj.id)} className={`whitespace-nowrap rounded-md px-1.5 py-0.5 text-xs font-bold transition hover:opacity-80 ${tagObj.color}`}>#{tagObj.label}</button>
+                      <button type="button" onClick={() => setTagFilter(tagFilter === tagObj.id ? 'all' : tagObj.id)} className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-2 text-xs font-bold transition hover:opacity-80 ${tagObj.color}`}>#{tagObj.label}</button>
                     </div>
                   </div>
                 </div>
@@ -928,8 +928,8 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                     <input aria-label="عنوان تعديل منشوري" maxLength={120} disabled={busy} value={editingPost.title} onChange={e => setEditingPost(x => ({ ...x, title: e.target.value }))} className="w-full rounded-xl border border-softgray bg-white px-3 py-1.5 text-xs font-bold dark:border-night-line dark:bg-night-2" />
                     <textarea aria-label="نص تعديل منشوري" maxLength={1500} disabled={busy} rows={3} value={editingPost.body} onChange={e => setEditingPost(x => ({ ...x, body: e.target.value }))} className="w-full rounded-xl border border-softgray bg-white px-3 py-1.5 text-xs dark:border-night-line dark:bg-night-2" />
                     <div className="flex gap-2">
-                      <button onClick={saveOwnEdit} disabled={busy} className="rf-grad-btn rounded-xl px-3 py-1.5 text-xs font-bold">حفظ</button>
-                      <button disabled={busy} onClick={() => setEditingPost(null)} className="rounded-xl bg-slate-200 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">إلغاء</button>
+                      <button onClick={saveOwnEdit} disabled={busy} className="rf-grad-btn inline-flex min-h-11 items-center rounded-xl px-3 py-1.5 text-xs font-bold">حفظ</button>
+                      <button disabled={busy} onClick={() => setEditingPost(null)} className="inline-flex min-h-11 items-center rounded-xl bg-slate-200 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">إلغاء</button>
                     </div>
                   </div>
                 ) : (
@@ -941,14 +941,14 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
 
                 <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
                   <span className="inline-flex items-center overflow-hidden rounded-full bg-paper dark:bg-night">
-                  <button aria-label="إعجاب" onClick={() => handleVote('post', p.id, null, 1)} className={'inline-flex min-h-10 items-center gap-1 px-3 font-bold active:scale-95 ' + (myV === 1 ? 'bg-emerald-600 text-white' : 'text-slate-600 dark:text-slate-300')}>
+                  <button aria-label="إعجاب" onClick={() => handleVote('post', p.id, null, 1)} className={'inline-flex min-h-11 items-center gap-1 px-3 font-bold active:scale-95 ' + (myV === 1 ? 'bg-emerald-600 text-white' : 'text-slate-600 dark:text-slate-300')}>
                     <ThumbsUp size={13} />{p.likesCount || 0}
                   </button>
-                  <button aria-label="عدم إعجاب" onClick={() => handleVote('post', p.id, null, -1)} className={'inline-flex min-h-10 items-center gap-1 px-3 font-bold active:scale-95 ' + (myV === -1 ? 'bg-rose-600 text-white' : 'text-slate-600 dark:text-slate-300')}>
+                  <button aria-label="عدم إعجاب" onClick={() => handleVote('post', p.id, null, -1)} className={'inline-flex min-h-11 items-center gap-1 px-3 font-bold active:scale-95 ' + (myV === -1 ? 'bg-rose-600 text-white' : 'text-slate-600 dark:text-slate-300')}>
                     <ThumbsDown size={13} />{p.dislikesCount || 0}
                   </button>
                   </span>
-                  <button onClick={() => toggleComments(p.id)} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-paper px-3.5 font-bold text-nile dark:bg-night dark:text-white">
+                  <button onClick={() => toggleComments(p.id)} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-paper px-3.5 font-bold text-nile dark:bg-night dark:text-white">
                     <MessageSquare size={13} />{(p.commentsCount || 0) > 0 ? arabicCount(p.commentsCount, COMMENT_COUNT) : 'اكتب أول تعليق'}
                   </button>
                   {p.acceptedCommentId && <span className="inline-flex items-center gap-1 rounded-full bg-emerald/15 px-2.5 py-1 text-xs font-bold text-brand-ink"><Award size={12} />محلولة ✓</span>}
@@ -961,9 +961,9 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                 {isAdminUser && (
                   <div className="flex flex-wrap items-center gap-1.5 border-t border-softgray pt-2 text-xs dark:border-night-line">
                     <span className="font-bold text-slate-500 dark:text-slate-400">أدوات الإشراف:</span>
-                    <button onClick={() => moderatePost(p.id, 'admin_pin_lock', { pinned: !p.pinned })} title={p.pinned ? 'إلغاء التثبيت' : 'تثبيت'} className={'rounded-lg px-2 py-1 text-xs font-bold ' + (p.pinned ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>{p.pinned ? 'مثبّت' : 'تثبيت'}</button>
-                    <button onClick={() => moderatePost(p.id, 'admin_pin_lock', { locked: !p.locked })} title={p.locked ? 'فتح التعليقات' : 'قفل التعليقات'} className={'rounded-lg px-2 py-1 text-xs font-bold ' + (p.locked ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>{p.locked ? 'مقفول' : 'قفل'}</button>
-                    <button onClick={() => moderatePost(p.id, 'admin_moderate', { status: 'hold' })} title="إخفاء للمراجعة" className="rounded-lg bg-amber-50 px-2 py-1 text-xs font-bold text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">مراجعة</button>
+                    <button onClick={() => moderatePost(p.id, 'admin_pin_lock', { pinned: !p.pinned })} title={p.pinned ? 'إلغاء التثبيت' : 'تثبيت'} className={'inline-flex min-h-11 items-center rounded-lg px-2.5 text-xs font-bold ' + (p.pinned ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>{p.pinned ? 'مثبّت' : 'تثبيت'}</button>
+                    <button onClick={() => moderatePost(p.id, 'admin_pin_lock', { locked: !p.locked })} title={p.locked ? 'فتح التعليقات' : 'قفل التعليقات'} className={'inline-flex min-h-11 items-center rounded-lg px-2.5 text-xs font-bold ' + (p.locked ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>{p.locked ? 'مقفول' : 'قفل'}</button>
+                    <button onClick={() => moderatePost(p.id, 'admin_moderate', { status: 'hold' })} title="إخفاء للمراجعة" className="inline-flex min-h-11 items-center rounded-lg bg-amber-50 px-2.5 text-xs font-bold text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">مراجعة</button>
                   </div>
                 )}
 
@@ -971,7 +971,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                   <div className="mt-2 space-y-2 border-t border-softgray pt-3 dark:border-night-line">
                     <div role="status" className="space-y-2 text-xs leading-5">
 
-                      <button type="button" disabled={commentRead.loading || busy} className="font-bold text-brand dark:text-mint" onClick={() => loadComments(p.id, true)}>{en ? 'Refresh comments from start' : 'تحديث التعليقات من البداية'}</button>
+                      <button type="button" disabled={commentRead.loading || busy} className="inline-flex min-h-11 items-center rounded-lg px-2 font-bold text-brand dark:text-mint" onClick={() => loadComments(p.id, true)}>{en ? 'Refresh comments from start' : 'تحديث التعليقات من البداية'}</button>
                       {commentRead.loading && <p>{en ? 'Loading comments…' : 'جاري تحميل التعليقات…'}</p>}
                       {commentRead.error && <p>{commentRead.error}</p>}
                       {(commentRead.more || commentRead.error) && <button type="button" disabled={commentRead.loading} className="font-bold text-brand dark:text-mint" onClick={() => loadComments(p.id)}>{commentRead.error ? (en ? 'Retry comments' : 'إعادة محاولة التعليقات') : (en ? 'Load 25 more comments' : 'تحميل 25 تعليق تالي')}</button>}
@@ -1009,10 +1009,10 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                             <CommunityTime row={c} lang={lang}/>
                             <p className="break-words [overflow-wrap:anywhere] leading-5 text-slate-700 dark:text-slate-200">{renderMentionText(c.body, openUserByUsername)}</p>
                             <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                              <button aria-label="إعجاب" onClick={() => handleVote('comment', p.id, c.id, 1)} className={'inline-flex items-center gap-1 min-h-8 rounded-lg px-2.5 py-1 text-xs font-bold ' + (cVote === 1 ? 'rf-grad-btn' : 'bg-white dark:bg-night-2')}>
+                              <button aria-label="إعجاب" onClick={() => handleVote('comment', p.id, c.id, 1)} className={'inline-flex items-center gap-1 min-h-11 rounded-lg px-2.5 py-1 text-xs font-bold ' + (cVote === 1 ? 'rf-grad-btn' : 'bg-white dark:bg-night-2')}>
                                 <ThumbsUp size={10} />{c.likesCount || 0}
                               </button>
-                              <button aria-label="عدم إعجاب" onClick={() => handleVote('comment', p.id, c.id, -1)} className={'inline-flex items-center gap-1 min-h-8 rounded-lg px-2.5 py-1 text-xs font-bold ' + (cVote === -1 ? 'bg-red-600 text-white' : 'bg-white dark:bg-night-2')}>
+                              <button aria-label="عدم إعجاب" onClick={() => handleVote('comment', p.id, c.id, -1)} className={'inline-flex items-center gap-1 min-h-11 rounded-lg px-2.5 py-1 text-xs font-bold ' + (cVote === -1 ? 'bg-red-600 text-white' : 'bg-white dark:bg-night-2')}>
                                 <ThumbsDown size={10} />{c.dislikesCount || 0}
                               </button>
                               {!p.locked && (
@@ -1080,7 +1080,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                           {isReplying && (
                             <div className="mr-7 space-y-1.5">
                               {isAdminUser && (
-                                <label className="flex items-center gap-1.5 text-xs font-bold text-nile dark:text-mint">
+                                <label className="flex min-h-11 items-center gap-1.5 text-xs font-bold text-nile dark:text-mint">
                                   <input type="checkbox" checked={commentOfficial} onChange={e => setCommentOfficial(e.target.checked)} />
                                   الرد كـ رفيق الرسمي ✓
                                 </label>
@@ -1090,9 +1090,9 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                                   value={commentDraft[replyKey] || ''}
                                   onChange={e => setCommentDraft(d => ({ ...d, [replyKey]: e.target.value }))}
                                   placeholder={`رد على ${replyTarget.username}...`}
-                                  className="flex-1 rounded-xl border border-softgray bg-paper px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night"
+                                  className="min-h-11 flex-1 rounded-xl border border-softgray bg-paper px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night"
                                 />
-                                <button onClick={() => submitComment(p.id, c.id, replyTarget?.username || c.authorUsername || '')} disabled={busy} className="rf-grad-btn rounded-xl px-3 py-1.5 text-xs font-bold">رد</button>
+                                <button onClick={() => submitComment(p.id, c.id, replyTarget?.username || c.authorUsername || '')} disabled={busy} className="rf-grad-btn inline-flex min-h-11 items-center rounded-xl px-3 py-1.5 text-xs font-bold">رد</button>
                               </div>
                             </div>
                           )}
@@ -1103,14 +1103,14 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                     {!p.locked && (
                       <div className="space-y-1.5 pt-1">
                         {isAdminUser && (
-                          <label className="flex items-center gap-2 text-xs font-bold text-nile dark:text-mint">
+                          <label className="flex min-h-11 items-center gap-2 text-xs font-bold text-nile dark:text-mint">
                             <input type="checkbox" checked={commentOfficial} onChange={e => setCommentOfficial(e.target.checked)} />
                             الرد كحساب «رفيق» الرسمي الموثّق
                           </label>
                         )}
                         <div className="flex gap-2">
-                          <input value={commentDraft[p.id] || ''} onChange={e => setCommentDraft(d => ({ ...d, [p.id]: e.target.value }))} placeholder="اكتب تعليقك أو منشن @username..." className="min-w-0 flex-1 rounded-xl border border-softgray bg-paper px-3 py-2 text-xs dark:border-night-line dark:bg-night" />
-                          <button onClick={() => submitComment(p.id)} disabled={busy} className="rf-grad-btn inline-flex shrink-0 items-center gap-1 rounded-xl px-3.5 py-2 text-xs font-bold whitespace-nowrap"><Send size={13} />رد</button>
+                          <input value={commentDraft[p.id] || ''} onChange={e => setCommentDraft(d => ({ ...d, [p.id]: e.target.value }))} placeholder="اكتب تعليقك..." className="min-h-11 min-w-0 flex-1 rounded-xl border border-softgray bg-paper px-3 py-2 text-xs dark:border-night-line dark:bg-night" />
+                          <button onClick={() => submitComment(p.id)} disabled={busy} className="rf-grad-btn inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl px-3.5 py-2 text-xs font-bold whitespace-nowrap"><Send size={13} />رد</button>
                         </div>
                       </div>
                     )}
