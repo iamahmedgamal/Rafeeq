@@ -7,7 +7,7 @@ import { setPendingContentSearch } from './contentSearchHandoff'
 // The sidebar is a table of contents, not a toolbar: six sections, one line per screen,
 // nothing competing for attention. The active row is a quiet fill plus one accent hairline
 // (drawn in index.css), so the section you are in reads at a glance.
-export default function AdminNavigation({ sidebarCollapsed, NAV, NAV_GROUPS, SECTIONS, TAB_ICONS, tab, go, user, role, onSignOut }) {
+export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], NAV, NAV_GROUPS, SECTIONS, TAB_ICONS, tab, go, user, role, onSignOut }) {
   const [search,setSearch]=useState('')
   const [openGroups,setOpenGroups]=useState({})
   const [app,setApp]=useState(()=>readAdminApp())
@@ -21,7 +21,9 @@ export default function AdminNavigation({ sidebarCollapsed, NAV, NAV_GROUPS, SEC
   const sections=SECTIONS||NAV_GROUPS.map(([g,gl])=>[gl,[g]])
   // A screen can be searchable without being in a section (the guide is a report, not a section). If the search
   // lands on one of those, offer it as a row instead of claiming there is nothing.
-  const drawn=matches.filter(([, , group])=>sections.some(([,ids])=>ids.includes(group)))
+  // A hidden screen keeps its group so every entry still belongs to a drawn section; it is kept out of the list by
+  // key, and a search still finds it.
+  const drawn=matches.filter(([key, , group])=>!hiddenKeys.includes(key)&&sections.some(([,ids])=>ids.includes(group)))
   return <nav className="flex h-full flex-col" aria-label="أقسام لوحة التحكم">
     <div className="flex items-center gap-2.5 px-4 pb-3 pt-4">
       <img src={app.icon} alt="" className="h-8 w-8 rounded-lg"/>
@@ -45,7 +47,7 @@ export default function AdminNavigation({ sidebarCollapsed, NAV, NAV_GROUPS, SEC
         // Eight entries at most per group, the rest behind a disclosure that still names the group and the count.
         const open=!!openGroups[gl]||!!needle;const shown=open?items:items.slice(0,8);const rest=items.length-shown.length;
         return <div key={gl}>
-        {!sidebarCollapsed&&!selfNamed&&<p className="rf-nav-group-head">{gl}</p>}
+        {!sidebarCollapsed&&!selfNamed&&<p className="rf-nav-group-head mb-1 border-t border-white/10 px-2.5 pt-2 text-xs font-medium -mx-2.5">{gl}</p>}
         <ul className="rf-nav-list">{shown.map(([k,l,,,badge])=>{const Icon=TAB_ICONS[k]||LayoutDashboard;const on=tab===k;return <li key={k}><button type="button" title={l} aria-label={l} onClick={()=>go(k)} aria-current={on?'page':undefined} className={sidebarCollapsed?'justify-center':''}><Icon size={16} aria-hidden="true" className={'shrink-0 '+(on?'text-brand-light':'text-white/50')}/>{!sidebarCollapsed&&<span className="min-w-0 flex-1 whitespace-normal break-words text-start leading-5">{l}</span>}{!sidebarCollapsed&&badge>0&&<span className="rounded-md bg-brass/90 px-1.5 text-xs font-bold text-nile rf-num">{badge}</span>}</button></li>})}</ul>
         {!sidebarCollapsed&&rest>0&&<button type="button" className="rf-nav-more" aria-expanded={open} onClick={()=>setOpenGroups(o=>({...o,[gl]:!o[gl]}))}>{open?'أقل ▲':'باقي القسم ('+rest+') ▼'}</button>}
       </div>})}

@@ -260,7 +260,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   return (
     <div>
       <PageHeader
-        title="نظرة عامة"
+        title="الرئيسية"
         subtitle="ملخص الاستخدام والمحتاج مراجعة."
         actions={<Segmented value={range} onChange={setRange} options={[['launch', 'من الإطلاق'], ['7', '7 أيام'], ['30', '30 يوم'], ['90', '90 يوم']]} />}
       />
@@ -270,7 +270,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
           four numbers below it are context for it, not the other way round. */}
       <div className="mb-4 flex flex-col gap-4">
       <div className="order-2 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-4">
-        <Stat label="اشتراكات Pro فعّالة" value={fmtNum(proUsersLoaded?proUsersCount:null)} icon={Crown} foot={proUsersLoaded?'رقم من السيرفر: الحسابات المسجّلة pro وحالتها active، من غير مراجعة تاريخ الانتهاء':status('subsCount')} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
+        <Stat label="اشتراكات Pro فعّالة" value={proUsersLoaded&&Number.isFinite(proUsersCount)?fmtNum(proUsersCount):'لسه ما اتقرأش'} icon={Crown} foot={proUsersLoaded?'رقم من السيرفر: الحسابات المسجّلة pro وحالتها active، من غير مراجعة تاريخ الانتهاء':status('subsCount')} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
         <Stat label="كل سجلات المستخدمين من الإطلاق" value={Number.isFinite(uc?.all)?fmtNum(uc.all):'لسه ما اتقرأش'} icon={Users} foot={uc ? 'عدّ مباشر من الخادم للسجلات المسجّلة من تاريخ الإطلاق، نفس تعريف القايمة اللي تحت، مش حسابات دخول' : status('userCounts')} />
         <Stat label="نشطين آخر 30 يوم (كل السجلات)" value={Number.isFinite(uc?.active30)?fmtNum(uc.active30):'لسه ما اتقرأش'} icon={Activity} foot={uc ? 'عدّ مباشر من الخادم حسب آخر ظهور، مش اتصال حي' : status('userCounts')} />
         <Stat label="أقسام فيها شغل مستني" value={typeof queueCard.value==='number'?fmtNum(queueCard.value):queueCard.value} icon={LifeBuoy} tone={queueNeeds ? 'warn' : 'brand'} foot={queueCard.foot||undefined} />

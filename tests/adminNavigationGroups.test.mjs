@@ -9,5 +9,7 @@ test('every dashboard navigation entry belongs to a rendered sidebar group',()=>
  const entries=[...nav.matchAll(/\['([^']+)'\s*,(?:'[^']*'|`[^`]*`)\s*,'([^']+)'/g)]
  assert.ok(entries.length>=25,'inspect the full navigation list')
  for(const [,id,group] of entries)assert.ok(groupIds.has(group),`${id} has no rendered group: ${group}`)
- assert.match(nav,/\['tickets',`الدعم الفني`,'community'/)
+ // 2026-12-09: the six-group sidebar moved tickets into the daily group (the owner opens it every day), so the
+ // guard now checks that it still carries its open count and sits in a group the sidebar draws.
+ assert.match(nav,/\['tickets',`الدعم الفني`,'daily',can\(s,'tickets'\),openCount\]/)
 })

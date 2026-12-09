@@ -67,7 +67,7 @@ export function NotificationsView({
   return (
     <div className="space-y-4">
       <PageHeader
-        title="نصوص الرسائل"
+        title="قوالب الرسائل"
         subtitle="النص اللي المستخدم بيقراه في صندوقه. لو مفيش نص محفوظ، بيتبعت نص الكود زي ما هو."
         actions={loadState === 'ready' && changed.length
           ? <Button variant="primary" disabled={busy} onClick={onReview}>{`راجع وأكّد الحفظ (${changed.length})`}</Button>

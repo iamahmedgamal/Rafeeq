@@ -108,7 +108,7 @@ export default function AdminHijri() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="بداية الشهر الهجري" subtitle="الشهر اللي بيتحفظ هنا هو اللي التطبيقات بتقراه، من غير تحديث." />
+      <PageHeader title="التقويم الهجري" subtitle="الشهر اللي بيتحفظ هنا هو اللي التطبيقات بتقراه، من غير تحديث." />
       <LastRead at={lastRead} state={loadState} />
       <Card title="الفحص الليلي">
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm">

@@ -32,9 +32,11 @@ test('the release form warnings are Arabic with no Latin inside', () => {
 
 test('a state word in a stat fits on one line, and a number keeps the big type', () => {
   const ui = readFileSync(new URL('../src/admin/ui.jsx', import.meta.url), 'utf8')
-  assert.ok(ui.includes('whitespace-nowrap text-[clamp(15px,4.2vw,20px)]'), 'words get a size that fits the cell on one line')
+  // 2026-12-09: the clamp sizes were replaced by two fixed steps (30px numbers, 19px state words) that were measured
+  // at 1440 and 390. The guarantee kept: a state word stays on one line, and a number keeps the big type.
+  assert.ok(ui.includes('whitespace-nowrap text-[19px] leading-tight'), 'words get a size that fits the cell on one line')
   assert.ok(ui.includes("String(value ?? '')"), 'the value is classified before it is sized')
-  assert.ok(ui.includes("'text-[clamp(20px,6.4vw,26px)]'"), 'numbers keep the big type')
+  assert.ok(ui.includes("'text-[30px] leading-none'"), 'numbers keep the big type')
 })
 
 test('the stat values are short state words, with the reason in the foot', () => {

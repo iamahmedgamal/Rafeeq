@@ -145,7 +145,7 @@ export default function AdminTransit({go,publishedBuild}) {
       <div className={card + ' space-y-2'}>
         <h2 className="font-bold">استيراد بيانات المواصلات</h2>
         <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">الاستيراد من مسار مراجعة الدليل: اختار النوع «المواصلات الداخلية» أو «السفر وسوبر جيت»، راجع الحقول والمصدر والفرق، وبعدها اعتمد الصفوف المختارة. الصفحة دي مبتكتبش في الدليل مباشرة.</p>
-        <Button onClick={()=>go('data')}>فتح استيراد ومراجعة الدليل</Button>
+        <Button onClick={()=>go('data')}>فتح إدارة الدليل</Button>
       </div>
       <AdminTransitRecords canEdit bundled collectionName="transitData" label="سجلات المواصلات الداخلية"/>
       <AdminTransitRecords canEdit bundled collectionName="intercityData" label="سجلات السفر وسوبر جيت" publishedBuild={publishedBuild}/>

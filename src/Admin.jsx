@@ -724,7 +724,7 @@ function AdminSession({s}){
   const NAV=[
     // Six sections, one purpose each, ordered by what the owner opens daily first. Content editing is the
     // biggest pile but not the daily job, so it sits low and never leads.
-    ['home','نظرة عامة','daily',true],
+    ['home','الرئيسية','daily',true],
     ['users','المستخدمون','daily',can(s,'outbound')||can(s,'tickets')],
     ['tickets',`الدعم الفني`,'daily',can(s,'tickets'),openCount],
     ['promos','الاشتراكات والمدفوعات','daily',can(s,'settings')||can(s,'payments')],
@@ -733,16 +733,16 @@ function AdminSession({s}){
     ['staff','المشرفون والصلاحيات','people',top],
     ['ai','المساعد الذكي','people',can(s,'ai')||can(s,'settings')],
     ['msgs','الإشعارات والحملات','people',can(s,'outbound')],
-    ['notifs','نصوص الرسائل','people',can(s,'settings')],
+    ['notifs','قوالب الرسائل','people',can(s,'settings')],
     ['services','الخدمات الحكومية','services',true],
     ['prices','أسعار الخدمات','services',can(s,'services')],
     ['cairoBusFares','أسعار أتوبيس النقل العام','services',can(s,'settings')],
     ['brands','قائمة المقاطعة','services',can(s,'settings')],
     ['products','المنتجات','services',can(s,'catalog')||can(s,'services')],
     ['rewards','متجر المكافآت','services',role==='owner'],
-    ['entitlements','ما المسموح في كل خطة','services',can(s,'settings')],
-    ['radar','مصادر البيانات','data',can(s,'services')],
-    ['data','دفعات الاستيراد','data',can(s,'catalog')],
+    ['entitlements','الباقات والحدود','services',can(s,'settings')],
+    ['radar','نظرة عامة','data',can(s,'services')],
+    ['data','إدارة الدليل','data',can(s,'catalog')],
     ['transit','المواصلات','data',can(s,'catalog')],
     ['schools','المدارس','data',can(s,'catalog')||can(s,'services')],
     ['family','الأسرة والخزنة','data',can(s,'catalog')],
@@ -750,26 +750,29 @@ function AdminSession({s}){
     // No write path exists for an integration row: the console has no connect/disconnect, and the screen's checks
     // are probes that change nothing. Its one actionable card (aged payments) is the promos screen, which does carry
     // the approve/reject. So it leaves the sidebar and stays reachable by search and link, like the guide.
-    ['health','التكاملات وسجل التدقيق','hidden',top],
+    ['health','التكاملات والسجل','system',top],
     ['appContent','محتوى التطبيق','content',can(s,'settings')],
     ['siteContent','محتوى الموقع','content',can(s,'settings')],
     ['website','الموقع','content',can(s,'settings')],
     ['cards','بطاقات رفيق','content',can(s,'settings')],
-    ['profileAssets','صور وإطارات البروفايل','content',can(s,'settings')],
+    ['profileAssets','ملفات البروفايل','content',can(s,'settings')],
     ['social','صور المشاركة','content',can(s,'settings')],
     ['audio','الأذان والنغمات','content',can(s,'settings')],
     ['releases','الإصدارات','content',can(s,'settings')],
     ['live','مفاتيح التشغيل','system',can(s,'settings')],
-    ['hijri','بداية الشهر الهجري','system',can(s,'settings')],
+    ['hijri','التقويم الهجري','system',can(s,'settings')],
     ['set','الإعدادات العامة','system',can(s,'settings')],
     ['packs','تجهيز الباكدجات','system',can(s,'settings')||can(s,'catalog')],
     ['export','تصدير بيانات العملاء','system',role==='owner'],
     // A guide is a report, not a screen you act on: it stays reachable by search and by link, not in the sidebar.
-    ['guide','دليل الاستخدام','hidden',true]
+    ['guide','دليل الاستخدام','system',true]
   ].filter(x=>x[3])
   // Group ids stay what the rest of the repo knows them by; the sidebar shows six sections and
   // merges the two operations ids ('product', 'system') under one heading.
-  const NAV_GROUPS=[['daily','كل يوم'],['people','الناس والرسائل'],['services','الخدمات والأسعار'],['data','الدليل والبيانات'],['content','المحتوى'],['system','النظام'],['hidden','دليل الاستخدام']]
+  const NAV_GROUPS=[['daily','كل يوم'],['people','الناس والرسائل'],['services','الخدمات والأسعار'],['data','الدليل والبيانات'],['content','المحتوى'],['system','النظام']]
+  // Two screens are reports rather than places to work, so they stay out of the sidebar and reachable by search and
+  // by link. They keep a real group (every entry belongs to a drawn section) and are filtered out by key here.
+  const NAV_HIDDEN=['health','guide']
   const tabs=NAV.map(([k,l])=>[k,l])
   // What the sidebar draws, in order: a heading and the group ids under it. 'hidden' is drawn nowhere.
   const NAV_SECTIONS=[['كل يوم',['daily']],['الناس والرسائل',['people']],['الخدمات والأسعار',['services']],['الدليل والبيانات',['data']],['المحتوى',['content']],['النظام',['system']]]
@@ -860,7 +863,7 @@ function AdminSession({s}){
     setMobileNavOpen(false)
     window.scrollTo({top:0})
   }
-  const sidebar=<AdminNavigation sidebarCollapsed={sidebarCollapsed} NAV={NAV} NAV_GROUPS={NAV_GROUPS} SECTIONS={NAV_SECTIONS} TAB_ICONS={TAB_ICONS} tab={tab} go={go} user={user} role={role} onSignOut={()=>{if(allowAdminNavigation())signOut(auth)}}/>
+  const sidebar=<AdminNavigation sidebarCollapsed={sidebarCollapsed} hiddenKeys={NAV_HIDDEN} NAV={NAV} NAV_GROUPS={NAV_GROUPS} SECTIONS={NAV_SECTIONS} TAB_ICONS={TAB_ICONS} tab={tab} go={go} user={user} role={role} onSignOut={()=>{if(allowAdminNavigation())signOut(auth)}}/>
   return <div className={(adminDark?'dark ':'')+'rf-admin-shell min-h-screen bg-paper text-nile dark:bg-night dark:text-slate-100'} dir={lang==='ar'?'rtl':'ltr'}>
     <a href="#admin-main" onClick={e=>{e.preventDefault();document.getElementById('admin-main')?.focus()}} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3">انتقل إلى المحتوى</a>
     <aside className={'rf-admin-sidebar fixed inset-y-0 z-40 hidden bg-nile lg:block '+(sidebarCollapsed?'w-[72px]':'w-[248px]')} style={{insetInlineStart:0}}>{sidebar}</aside>

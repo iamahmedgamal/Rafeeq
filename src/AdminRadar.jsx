@@ -357,7 +357,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="الرادار ومراجعة البيانات" actions={<Button disabled={readState==='loading'||reviewBusy} onClick={loadAll}>تحديث السجلات</Button>}/>
+      <PageHeader title="نظرة عامة" actions={<Button disabled={readState==='loading'||reviewBusy} onClick={loadAll}>تحديث السجلات</Button>}/>
       <LastRead at={lastRead} state={readState} />
       {readState==='loading'&&<p role="status" className="text-sm">لسه ما اتقرأش: سجلات المراجعة.</p>}
       {!!readErrors.length&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">تعذر تحميل {readErrors.join('، ')}.</p>}

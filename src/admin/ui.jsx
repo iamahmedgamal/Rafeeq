@@ -78,7 +78,7 @@ export function Stat({ label, value, sample, delta, deltaLabel, foot, icon: Icon
       <div className="min-w-0">
         {unread
           ? <p className="inline-flex items-center whitespace-nowrap rounded-lg border border-dashed border-slate-400 px-2.5 py-1.5 text-xs font-bold text-slate-600 dark:border-slate-500 dark:text-slate-300">لسه ما اتحمّلش</p>
-          : <p className={cx('rf-num rf-a-stat-num font-bold text-nile dark:text-white', numeric ? 'text-[30px] leading-none' : 'text-[19px] leading-tight')} dir="ltr" style={{ textAlign: 'right' }}>{value}</p>}
+          : <p className={cx('rf-num rf-a-stat-num font-bold text-nile dark:text-white', numeric ? 'text-[30px] leading-none' : 'whitespace-nowrap text-[19px] leading-tight')} dir="ltr" style={{ textAlign: 'right' }}>{value}</p>}
         {sample && <p className="rf-a-stat-sample mt-1 text-[13px] font-medium leading-tight text-slate-500 dark:text-slate-400">عينة من {sample}</p>}
         {(delta !== undefined || foot) && (
           <p className="rf-a-stat-foot mt-2 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">

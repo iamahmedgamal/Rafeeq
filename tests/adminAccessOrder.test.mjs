@@ -30,16 +30,19 @@ test('the handoff and the heading dedupe are still ours', () => {
   assert.match(nav, /const selfNamed=whole\.length===1&&whole\[0\]\[1\]===gl/, 'a section named after its only screen still prints once')
 })
 
-test('on a phone the queue card comes before the numbers, two per row', () => {
-  assert.match(overview, /\{queueShown&&<div className="order-1 min-w-0 xl:order-2">/, 'the card is first in the flow on a phone, second from xl up')
-  assert.match(overview, /<div className="order-2 grid grid-cols-2 gap-3 xl:order-1">/, 'the numbers follow it on a phone, two per row, and take the wide column from xl up')
-  assert.match(overview, /xl:grid-cols-\[minmax\(0,3fr\)_minmax\(0,2fr\)\]/, 'from xl up the card sits beside the numbers, not below them')
+// 2026-12-09: the card stopped sharing a row with the numbers. What is waiting now comes first at every width and
+// the four numbers follow it (a decision taken with the owner), so the old side-by-side grid is gone on purpose.
+// The guarantee this test still owns: the waiting card is the first block in the flow, and the numbers are two per
+// row on a phone instead of one.
+test('the waiting card comes before the numbers, and the numbers are two per row on a phone', () => {
+  assert.match(overview, /\{queueShown&&<div className="order-1 min-w-0">/, 'the waiting card is first in the flow at every width')
+  assert.match(overview, /<div className="order-2 grid grid-cols-1 gap-3 min-\[420px\]:grid-cols-2 xl:grid-cols-4">/, 'the numbers follow it, two per row from 420px and four from xl')
   assert.equal(/grid-cols-1 gap-3 sm:grid-cols-2/.test(overview), false, 'the numbers are not one per row on a phone')
 })
 
 test('the queue card keeps its permission gate and its tickets shortcut', () => {
   assert.match(overview, /const queueShown = visibleQueue\.length > 0 \|\| canReadTickets/, 'a role without tickets and with nothing waiting sees no card')
-  assert.match(overview, /\{queueShown&&<div className="order-1 min-w-0 xl:order-2">/, 'the card renders only behind that gate')
+  assert.match(overview, /\{queueShown&&<div className="order-1 min-w-0">/, 'the card renders only behind that gate')
   assert.match(overview, /افتح قائمة المراجعة/, 'the quiet state still opens the review list')
 })
 

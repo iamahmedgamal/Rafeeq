@@ -101,7 +101,7 @@ export default function AdminLiveSettings({ kind }) {
   })
   const edit=(index,patch)=>setDraft(old=>({...old,cards:old.cards.map((row,i)=>i===index?{...row,...patch}:row)}))
   return <div className="space-y-4">
-    <PageHeader title={kind==='entitlements'?'حدود Free و Pro':'التحكم المباشر'} actions={<Button disabled={busy||loading||!!review} onClick={()=>{if(abandon()){try{localStorage.removeItem(draftKey)}catch{};refresh()}}}>تحديث من السيرفر</Button>}/>
+    <PageHeader title={kind==='entitlements'?'الباقات والحدود':'مفاتيح التشغيل'} actions={<Button disabled={busy||loading||!!review} onClick={()=>{if(abandon()){try{localStorage.removeItem(draftKey)}catch{};refresh()}}}>تحديث من السيرفر</Button>}/>
     <p role="status" className="text-xs font-bold text-slate-600 dark:text-slate-300">{livePublishStateText({ kind, historyState, count: history.length, lastPublishedAt: history[0]?versionPublishedAt(history[0].publishedAt):'' })}</p>
     {!loading&&version===null&&<p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-800 dark:bg-rose-950/40 dark:text-rose-200">الإعدادات المنشورة ما اتقرتش، فمفيش قيمة معروضة تحت: الخانات مقفولة ومفيش خانة بتتعرض على إنها الحالية. اضغط «تحديث من السيرفر».</p>}
     <fieldset disabled={busy||loading||version===null||!!review} className="min-w-0 space-y-4">

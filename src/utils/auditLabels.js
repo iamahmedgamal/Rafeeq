@@ -14,6 +14,7 @@ export const AUDIT_ACTION_LABELS = {
   admin_extend: 'تمديد اشتراك',
   admin_generate_tips: 'توليد نصائح',
   admin_grant_pro: 'منح اشتراك Pro',
+  admin_referral_backfill: 'تثبيت مكافأة دعوة سابقة',
   admin_list_conversations: 'عرض محادثات المساعد',
   admin_moderate: 'إجراء إشراف',
   admin_pin_lock: 'تثبيت أو قفل',
