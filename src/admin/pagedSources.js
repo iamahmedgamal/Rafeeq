@@ -4,6 +4,11 @@
 // about one read per 1,000 documents.
 export const PAGE_SIZE = 50
 
+// The support desk opens its ticket list on one page too. It used to open on 300 tickets behind a live listener, 301
+// documents read to draw a list the reader scrolls from the top, while the older batches under it were already 100.
+// One page, the same size as those batches, held here so the screen and the pagination test read the same number.
+export const DESK_PAGE = 100
+
 // Switching tabs used to re-read every source every time. A page read in the last five minutes is still the page:
 // the screen says when it was read, and «تحديث» reads again on demand.
 export const FRESH_MS = 5 * 60 * 1000

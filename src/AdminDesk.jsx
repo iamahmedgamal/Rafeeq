@@ -2,6 +2,7 @@ import { arDateTime } from './utils/dateFormat.js'
 import {uniqueTickets} from './admin/ticketCounts.js'
 import {ticketKindLabel} from './utils/ticketLabels.js'
 import {TICKET_THREAD_PAGE,ticketThreadPage,mergeTicketThread} from './admin/ticketThreadPages'
+import {DESK_PAGE} from './admin/pagedSources'
 import {commitTicketReply} from './admin/ticketReply'
 import {commitTicketState} from './admin/ticketState'
 import ConfirmModal from './components/ui/ConfirmModal'
@@ -47,13 +48,13 @@ export default function AdminDesk({onOpenUser}){
   const abandonReply=()=>!busy&&!replyReview&&!stateReview&&!editReview&&(!replyDirty||window.confirm('فيه رد أو تعديل غير محفوظ. تتجاهله وتفتح محادثة تانية؟'))
   useEffect(()=>setEditing(null),[sel])
   useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;pageEpoch.current++}},[])
-  useEffect(()=>{if(scope!=='dated'||!pageVisible)return;const subscriptionEpoch=pageEpoch.current;const unsubscribe=onSnapshot(query(collection(db,'tickets'),orderBy('ts','desc'),orderBy('__name__','desc'),limit(301)),{includeMetadataChanges:true},snap=>{
+  useEffect(()=>{if(scope!=='dated'||!pageVisible)return;const subscriptionEpoch=pageEpoch.current;const unsubscribe=onSnapshot(query(collection(db,'tickets'),orderBy('ts','desc'),orderBy('__name__','desc'),limit(DESK_PAGE+1)),{includeMetadataChanges:true},snap=>{
     if(snap.metadata.fromCache||subscriptionEpoch!==pageEpoch.current)return
-    const page=snap.docs.slice(0,300),incoming=page.map(d=>({...d.data(),id:d.id}))
+    const page=snap.docs.slice(0,DESK_PAGE),incoming=page.map(d=>({...d.data(),id:d.id}))
     setRawRows(previous=>[...new Map([...previous,...incoming].map(row=>[row.id,row])).values()]);setListState('ready')
     const epoch=pageEpoch.current
     for(const change of snap.docChanges().filter(change=>change.type==='removed'))getDocFromServer(change.doc.ref).then(current=>{if(epoch!==pageEpoch.current)return;setRawRows(previous=>current.exists()?previous.map(row=>row.id===current.id?{...current.data(),id:current.id}:row):previous.filter(row=>row.id!==change.doc.id))}).catch(()=>{if(mounted.current&&epoch===pageEpoch.current)setPageError('تعذر تأكيد تغيير تذكرة خرجت من الجزء المباشر. راجع المصدر قبل إجراء عليها.')})
-    if(!pageStarted.current){setPageCursor(page.at(-1)||null);setPageMore(snap.docs.length>300);pageStarted.current=true}
+    if(!pageStarted.current){setPageCursor(page.at(-1)||null);setPageMore(snap.docs.length>DESK_PAGE);pageStarted.current=true}
   },()=>{if(subscriptionEpoch===pageEpoch.current)setListState('error')});return()=>{unsubscribe()}},[scope,listReload,pageVisible])
   const readTickets=async(append=false,nextScope=scopeRef.current)=>{
     if(pageLock.current||busy||replyReview||stateReview||editReview||append&&(!pageCursor||!pageMore))return
@@ -61,7 +62,7 @@ export default function AdminDesk({onOpenUser}){
     pageLock.current=true;setPageBusy(true);setPageError('');listRetry.current={append,scope:nextScope}
     const epoch=pageEpoch.current
     try{
-      const size=append||nextScope==='all'?100:300
+      const size=append||nextScope==='all'?100:DESK_PAGE
       const snap=await getDocsFromServer(query(collection(db,'tickets'),...(nextScope==='all'?[orderBy(documentId(),'asc')]:[orderBy('ts','desc'),orderBy('__name__','desc')]),...(append?[startAfter(pageCursor)]:[]),limit(size+1))),page=snap.docs.slice(0,size),incoming=page.map(d=>({...d.data(),id:d.id}))
       if(!mounted.current||epoch!==pageEpoch.current)return
       if(!append){pageEpoch.current++;scopeRef.current=nextScope;setScope(nextScope);setListReload(value=>value+1);setRawRows(incoming);setSel(null);setDraft('');setEditing(null);setMsg('')}
@@ -154,7 +155,7 @@ export default function AdminDesk({onOpenUser}){
 
   return <div><PageHeader title="الدعم الفني" subtitle="تابع تذاكر الدعم ورد عليها."/>
     <details className="mb-3 rounded-xl border border-line px-4 py-2.5 text-xs text-slate-600 dark:border-night-line dark:text-slate-300"><summary className="cursor-pointer font-bold">عن الأرقام وحدودها</summary><p className="mt-2 leading-6">اختار الأحدث المؤرّخ بتحديث مباشر أو كل الهويات في دفعات 100 تشمل بدون تاريخ. العدادات والبحث في المحمّل فقط، مش كل تاريخ الدعم. الدفعات مش لقطة ثابتة.</p></details>
-    <Card title="نطاق قائمة التذاكر" className="mb-3"><label className="grid min-w-0 gap-1 text-xs">نطاق التذاكر<select aria-label="نطاق التذاكر" className={inp+' min-w-0 truncate text-ellipsis'} value={scope} disabled={busy||pageBusy||!!replyReview||!!stateReview||!!editReview} onChange={e=>readTickets(false,e.target.value)}><option value="dated">الأحدث المؤرخ،300 مباشر</option><option value="all">كل الهويات، يشمل بدون تاريخ</option></select></label><p className="text-xs">{scope==='all'?'ترتيب الهوية،100في الدفعة، من غير تحديث مباشر. غياب التاريخ مش معناه تذكرة جديدة.':'الأحدث300 مؤرخة بتحديث مباشر، والأقدم100في الدفعة. التذاكر بدون تاريخ مش ضمن ترتيب التاريخ.'}</p><div className="flex flex-wrap gap-2"><Button disabled={busy||pageBusy||!!replyReview||!!stateReview||!!editReview} onClick={()=>readTickets(false)}>تحديث نطاق التذاكر</Button>{pageError&&<Button disabled={busy||pageBusy} onClick={()=>readTickets(listRetry.current.append,listRetry.current.scope)}>إعادة نفس قراءة التذاكر</Button>}</div>{pageBusy&&<p role="status">جاري قراءة نطاق أو دفعة التذاكر…</p>}{pageError&&<p role="alert">{pageError}</p>}</Card>
+    <Card title="نطاق قائمة التذاكر" className="mb-3"><label className="grid min-w-0 gap-1 text-xs">نطاق التذاكر<select aria-label="نطاق التذاكر" className={inp+' min-w-0 truncate text-ellipsis'} value={scope} disabled={busy||pageBusy||!!replyReview||!!stateReview||!!editReview} onChange={e=>readTickets(false,e.target.value)}><option value="dated">الأحدث المؤرخ،100 مباشر</option><option value="all">كل الهويات، يشمل بدون تاريخ</option></select></label><p className="text-xs">{scope==='all'?'ترتيب الهوية،100في الدفعة، من غير تحديث مباشر. غياب التاريخ مش معناه تذكرة جديدة.':'الأحدث 100 مؤرخة بتحديث مباشر، والأقدم 100 في الدفعة. التذاكر بدون تاريخ مش ضمن ترتيب التاريخ.'}</p><div className="flex flex-wrap gap-2"><Button disabled={busy||pageBusy||!!replyReview||!!stateReview||!!editReview} onClick={()=>readTickets(false)}>تحديث نطاق التذاكر</Button>{pageError&&<Button disabled={busy||pageBusy} onClick={()=>readTickets(listRetry.current.append,listRetry.current.scope)}>إعادة نفس قراءة التذاكر</Button>}</div>{pageBusy&&<p role="status">جاري قراءة نطاق أو دفعة التذاكر…</p>}{pageError&&<p role="alert">{pageError}</p>}</Card>
     <fieldset disabled={pageBusy} className="grid min-w-0 gap-3 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
     <div className={'space-y-2 '+(sel?'hidden md:block':'')}>
       <div className="flex flex-wrap gap-1.5">{TICKET_FILTERS.map(([k,l])=><button key={k} aria-pressed={f===k} onClick={()=>setF(k)} className={'rounded-xl px-3 py-1.5 text-xs font-bold '+(f===k?'bg-nile text-white dark:bg-brand':'bg-white shadow-sm dark:bg-night-2 dark:text-line')}>{l}{k!=='all'&&listState==='ready'?` (${cnt(k)})`:''}</button>)}</div>
