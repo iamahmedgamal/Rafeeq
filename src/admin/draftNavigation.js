@@ -9,7 +9,7 @@ export function attachAdminDraftProtection(target, { dirty, busy, confirm, alert
     if (busy) {
       event.preventDefault()
       alert('في عملية حفظ شغالة. استنى نتيجتها قبل مغادرة القسم.')
-    } else if (!confirm('عندك مسودة لسه ما اتنشرتش. تسيبها وتكمل؟')) event.preventDefault()
+    } else if (!confirm('عندك مسودة لسه ما اتنشرتش.\n«موافق» = سيبها وروح.\n«إلغاء» = ارجع للتاب والمسودة زي ما هي.')) event.preventDefault()
   }
   const unload = event => { event.preventDefault(); event.returnValue = '' }
   target.addEventListener(ADMIN_DRAFT_NAVIGATION, navigate)
