@@ -1,4 +1,5 @@
 import { X } from 'lucide-react'
+import { createPortal } from 'react-dom'
 import { trEn } from '../utils/i18nContent'
 
 // One sheet for every filter on the trains tab. The chips used to sit loose above the saved reads with no titles,
@@ -22,7 +23,10 @@ export default function TrainsFilters({ lang = 'ar', open = false, onClose, valu
   if (!open) return null
   const { period = 'all', klass = 'all', sort = 'time', boardKlass = '', availableOnly = false } = value
   const set = patch => onChange?.(patch)
-  return <div onClick={onClose} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">
+  // Portaled to the body like the trains search sheets: a position:fixed box inside the tab's transformed page
+  // container (rf-page-enter carries a transform) is laid out against that box, not the screen, so this sheet was
+  // opening thousands of pixels down the page and the person saw nothing when they tapped the filters button.
+  return createPortal(<div onClick={onClose} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">
     <div role="dialog" aria-modal="true" aria-label={trEn('فلترة القطارات', lang)} data-testid="trains-filters" onClick={event => event.stopPropagation()} className="flex max-h-[85vh] w-full max-w-md flex-col rounded-t-3xl bg-white dark:bg-night-2 sm:rounded-3xl">
       <div className="flex items-center justify-between border-b border-line px-4 py-3 dark:border-night-line">
         <h4 className="text-base font-extrabold text-nile dark:text-white">{trEn('فلترة القطارات', lang)}</h4>
@@ -57,5 +61,5 @@ export default function TrainsFilters({ lang = 'ar', open = false, onClose, valu
         <button type="button" onClick={() => onClear?.()} className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-line px-3 text-xs font-bold text-slate-600 dark:border-night-line dark:text-slate-300"><X size={14} aria-hidden="true"/> {trEn('امسح الفلاتر', lang)}</button>
       </div>
     </div>
-  </div>
+  </div>, document.body)
 }
