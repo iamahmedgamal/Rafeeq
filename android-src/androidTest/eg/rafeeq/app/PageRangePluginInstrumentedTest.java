@@ -37,17 +37,24 @@ public class PageRangePluginInstrumentedTest {
   private JSONObject call(ActivityScenario<MainActivity> sc, String args) throws Exception {
     // evaluateJavascript does not await a promise: start the call, park the outcome on window.__qfa,
     // then poll that global. Polling is what makes this the same call the reader makes.
+    // Record the callable's type and any synchronous throw: a kick that throws before the promise
+    // attaches leaves __qfa 'pending' forever, which looks exactly like a plugin that never answered.
     String kick = "(function(){window.__qfa={state:'pending'};"
-      + "window.Capacitor.Plugins.PageRange.getRange(" + args + ")"
-      + ".then(r=>{window.__qfa={state:'ok',bytes:r.bytes,status:r.status,cr:r.contentRange,b64:(r.base64||'').length}})"
-      + ".catch(e=>{window.__qfa={state:'err',err:(e&&(e.message||e.code))||String(e)}});return 'started'})()";
+      + "var t=typeof (window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.PageRange&&window.Capacitor.Plugins.PageRange.getRange);"
+      + "window.__qfa.getRangeType=t;"
+      + "try{window.Capacitor.Plugins.PageRange.getRange(" + args + ")"
+      + ".then(r=>{window.__qfa={state:'ok',getRangeType:t,bytes:r.bytes,status:r.status,cr:r.contentRange,b64:(r.base64||'').length}})"
+      + ".catch(e=>{window.__qfa={state:'err',getRangeType:t,err:(e&&(e.message||e.code))||String(e)}});}"
+      + "catch(th){window.__qfa={state:'throw',getRangeType:t,err:String((th&&(th.message||th))||th)};}"
+      + "return 'started'})()";
     long t0 = System.currentTimeMillis();
     eval(sc, kick, 20000);
     String raw = null;
     for (int i = 0; i < 120; i++) {
       raw = eval(sc, "JSON.stringify(window.__qfa)", 20000);
       // "null" (the global not set yet) must not end the wait: only a settled state does.
-      if (raw != null && (raw.contains("\"state\":\"ok\"") || raw.contains("\"state\":\"err\""))) break;
+      if (raw != null && (raw.contains("\"state\":\"ok\"") || raw.contains("\"state\":\"err\"")
+        || raw.contains("\"state\":\"throw\""))) break;
       Thread.sleep(500);
     }
     long ms = System.currentTimeMillis() - t0;
