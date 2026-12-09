@@ -31,10 +31,11 @@ export default function HolidaysCard({ lang = 'ar' }) {
     <button type="button" aria-expanded={open} onClick={() => setOpen(v => !v)} className="flex min-h-11 w-full items-start gap-2 py-1 text-right">
       <CalendarDays size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-brand dark:text-mint" />
       <span className="min-w-0 flex-1">
-        <span className="flex items-baseline justify-between gap-2">
-          <span className="truncate text-xs font-bold leading-5 text-nile dark:text-white">{next.name}</span>
-          <span className="rf-num shrink-0 whitespace-nowrap text-xs font-semibold leading-5 text-slate-600 dark:text-slate-300">{isoToDmy(next.date)}<span className="hidden min-[360px]:inline"> · {when}</span></span>
-        </span>
+        {/* Ahmed, 9 Dec, item 19: the name was clipped to an ellipsis beside the date, and the date sat alone on the
+            next line with nothing tying it to the holiday. The name now gets the full width and the date, with how
+            far off it is, sits directly under it. */}
+        <span className="block text-xs font-bold leading-5 text-nile dark:text-white">{next.name}</span>
+        <span className="rf-num block text-xs font-semibold leading-5 text-slate-600 dark:text-slate-300">{isoToDmy(next.date)} · {when}</span>
         <span className="block text-xs leading-5 text-slate-500 dark:text-slate-400">{closesLabel(next)}</span>
       </span>
       <ChevronDown size={16} aria-hidden="true" className={'mt-0.5 shrink-0 text-slate-400 transition-transform ' + (open ? 'rotate-180' : '')} />

@@ -480,12 +480,19 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
   return <div className="space-y-3">
     <div className={cardCls+' space-y-2.5'}>
       <div className="space-y-2">
-        <input className="w-full rounded-2xl border border-slate-200 bg-paper px-3.5 py-2.5 text-sm outline-none focus:border-brand dark:border-night-line dark:bg-night" placeholder="ابحث عن خدمة أو ورقة" value={q} onChange={e=>setQ(e.target.value)}/>
+        {/* Ahmed, 9 Dec, item 18: the field had no icon, so nothing said it was a search box. */}
+        <div className="relative">
+          <Search size={16} aria-hidden="true" className="pointer-events-none absolute inset-y-0 start-3 my-auto text-slate-400"/>
+          <input aria-label="ابحث عن خدمة أو ورقة" className="w-full rounded-2xl border border-slate-200 bg-paper py-2.5 pe-3.5 ps-10 text-sm outline-none focus:border-brand dark:border-night-line dark:bg-night" placeholder="ابحث عن خدمة أو ورقة" value={q} onChange={e=>setQ(e.target.value)}/>
+        </div>
+        {/* The row used to carry three different jobs at once: your saved trips, the community feed, and the nearest
+            office. The two that act on this screen's papers stay together; the community link gets its own row so it
+            reads as a way out of the screen, not a third tool. */}
         <div className="flex flex-wrap items-center gap-2">
-          <button onClick={()=>setView('trips')} className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-brand/15 px-2 text-xs font-bold text-brand-ink dark:text-mint"><ShoppingBag size={14}/>{trips.length?`مشاويري (${trips.length})`:'مشاويري'}</button>
-          {onOpenCommunity&&<button onClick={onOpenCommunity} className='inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-paper px-2 text-xs font-bold text-nile dark:bg-night dark:text-mint'>اسأل مجرب</button>}
+          <button onClick={()=>setView('trips')} className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-brand/15 px-2 text-xs font-bold text-brand-ink dark:text-mint"><ShoppingBag size={14}/>{trips.length?`مشاويري (${trips.length})`:'مشاويري'}</button>
           <NearestOffice lang={lang} inline/>
         </div>
+        {onOpenCommunity&&<button onClick={onOpenCommunity} className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-line bg-white px-3 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-mint"><span className="inline-flex items-center gap-1.5"><MessageSquare size={14} aria-hidden="true"/>{lang==='en'?'Ask someone who filed it':'اسأل مجرب'}</span><span className="text-xs font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?'People who filed the same paper':'تجارب الناس في نفس الورق'}</span></button>}
       </div>
       {(()=>{const cats=['الكل',...Object.keys(SVC_CATS).filter(c=>HEALTH_FEATURES?true:c!=='صحة')]
         return <div role="group" aria-label="تصنيف الخدمات" className="space-y-1.5">
