@@ -1,6 +1,7 @@
 import { toLatinDigits } from './fees.js'
 import { SITE_HOST } from './apiBase.js'
 import { CARD_FORMATS, CARD_KINDS, CARD_PALETTES, skinColors, studioCardCopy } from './cardsStudio.js'
+import { cardTextBox, cardTextTop, cardTypeFill } from './cardLayout.js'
 
 const font = "Alexandria, system-ui, sans-serif"
 // خط الآيات: Alexandria ناقصها علامات الوقف والسكون الصغيرة (U+06D6…U+06ED)، فالآية بالرسم العثماني
@@ -142,12 +143,19 @@ export async function generateStudioCardPng(template, format='square', { skin=''
   ctx.direction=rtl?'rtl':'ltr'
   ctx.textAlign=centered?'center':rtl?'right':'left'
   ctx.textBaseline='middle'
-  const available=h-265
-  const heading=copy.title?block(ctx,copy.title,textWidth,available*.34,62,700):null
+  // المساحة اللي النص بيتحرك فيها: من الحد العلوي لسطر المصدر.
+  const {available,target}=cardTextBox(h)
+  // قياس أول بالمقاسات الأساسية: النص محتاج قد إيه، عشان الخط يكبر بنسبة الفرق (fit-to-fill).
+  const naturalHeading=copy.title?block(ctx,copy.title,textWidth,target,62,700):null
+  const naturalGap=naturalHeading?24:0
+  const naturalBody=block(ctx,copy.body,textWidth,target-(naturalHeading?.height||0)-naturalGap,devotional?86:44,devotional?700:500,devotional?quranFont:font)
+  const fill=cardTypeFill({natural:(naturalHeading?.height||0)+naturalGap+naturalBody.height,target,devotional})
+  const heading=copy.title?block(ctx,copy.title,textWidth,Math.round(target*.5),Math.round(62*fill),700):null
   const gap=heading?24:0
-  const body=block(ctx,copy.body,textWidth,available-(heading?.height||0)-gap,devotional?86:44,devotional?700:500,devotional?quranFont:font)
+  const body=block(ctx,copy.body,textWidth,target-(heading?.height||0)-gap,devotional?86:Math.round(44*fill),devotional?700:500,devotional?quranFont:font)
   const height=(heading?.height||0)+gap+body.height
-  const top=88+Math.max(0,(available-height)/2)
+  // والنص بيتوسّط في المساحة، فالفراغ فوق قد اللي تحت.
+  const top=cardTextTop({available,height})
   ctx.fillStyle=surfaceInk
   if(heading)drawBlock(ctx,heading,x,top,textWidth)
   drawBlock(ctx,body,x,top+(heading?.height||0)+gap,textWidth)

@@ -35,7 +35,8 @@ export function CardPreview({ template, format='square', lang='ar', skin='', isP
     {image?<img src={image} alt={template.body} width={width} height={height} className="mx-auto h-auto max-h-[72vh] w-auto max-w-full rounded-2xl shadow-sm"/>:
       image===false?<p role="status">{en?'Preview could not be generated.':tx('cards-preview-failed')}</p>:
       <div className="rf-skeleton mx-auto w-full max-w-80 rounded-2xl" style={{aspectRatio:`${width}/${height}`}} role="status" aria-label={en?'Generating preview':tx('cards-preview-generating')}/>}
-    <a href={template.source} target="_blank" rel="noreferrer" className="block text-center text-sm font-bold underline">{template.attribution||(en?'Source':tx('cards-source'))}</a>
+    {/* السطر الكامل مكتوب جوه الصورة نفسها، فاللي تحت الصورة لينك صغير «المصدر» عشان المصدر يفضل قابل للدوس. */}
+    <a href={template.source} target="_blank" rel="noreferrer" className="mx-auto block w-fit text-center text-xs font-bold underline">{en?'Source':tx('cards-source')}</a>
   </article>
 }
 
