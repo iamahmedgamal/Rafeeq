@@ -18,6 +18,7 @@ import { useModal } from '../utils/useModal'
 import { apiUrl } from '../utils/apiBase'
 import { useEffect, useRef, useState } from 'react'
 import ConfirmModal from './ui/ConfirmModal'
+import { SavedTabLabel } from './ui/SavedTabLabel.jsx'
 import { communityDeletePrompt } from '../utils/communityDelete'
 import { collection, doc, documentId, getDoc, getDocs, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { onAuthStateChanged } from 'firebase/auth'
@@ -838,7 +839,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             <FilterSegment id="status" label={en ? 'Status' : 'الحالة'} value={tagFilter === 'solved' ? (en ? 'Solved' : 'تم الحل') : tagFilter === 'saved' ? (en ? 'Saved' : 'المحفوظات') : ''} openId={openFilter} setOpenId={setOpenFilter}>
               <FilterOption active={tagFilter !== 'solved' && tagFilter !== 'saved'} onClick={() => { setTagFilter('all'); setOpenFilter(null) }}>{en ? 'All' : 'الكل'}</FilterOption>
               <FilterOption active={tagFilter === 'solved'} onClick={() => { setTagFilter('solved'); setOpenFilter(null) }}>تم الحل{(() => { const n = posts.filter(p => !!p.acceptedCommentId).length; return n > 0 ? ` (${n})` : '' })()}</FilterOption>
-              <FilterOption active={tagFilter === 'saved'} onClick={() => { setTagFilter('saved'); setOpenFilter(null) }}>{en ? 'Saved' : 'المحفوظات'}{savedCount > 0 ? ` (${savedCount})` : ''}</FilterOption>
+              <FilterOption active={tagFilter === 'saved'} onClick={() => { setTagFilter('saved'); setOpenFilter(null) }}><SavedTabLabel en={en} count={savedCount}/></FilterOption>
             </FilterSegment>
           </div>
         )}
