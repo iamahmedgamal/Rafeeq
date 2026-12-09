@@ -54,6 +54,21 @@ export function sizeBlockText(gate, cap = PACK_ROW_CAP) {
   return `النشر مقفول: ${parts.join('، و')}. الحد ${cap} سجل للقسم، والباكدج الناقصة مش بتتنشر. لازم القسم ينزل تحت الحد الأول.`
 }
 
+// Which build can read a pack is a fact about the release, not about this screen. The stored settings value only
+// moves when someone saves that form, so printing it as the current build went stale: on 2026-12-09 it said 385 while
+// the release route served build 398. The line prints the build the release route actually serves, says when the
+// stored value lags behind it, and calls an unread release unread instead of printing any number for it.
+export function packReaderLine({ releaseState = 'error', releaseBuild = 0, storedBuild = 0 } = {}) {
+  const head = 'الباكدج بتتخزن على الخادم. اللي بيستقبلها هو الجهاز اللي عليه بناء فيه قارئ الباكدجات؛'
+  const tail = '، فراجعه في شاشة الإصدارات قبل ما تعتمد على النشر.'
+  const build = Number(releaseBuild) > 0 ? Number(releaseBuild) : 0
+  if (releaseState === 'loading') return `${head} رقم البناء المنشور لسه ما اتقرأش${tail}`
+  if (releaseState !== 'ready' || build === 0) return `${head} رقم البناء المنشور ما اتقرأش من مسار الإصدار${tail}`
+  const stored = Number(storedBuild) > 0 ? Number(storedBuild) : 0
+  const lag = stored > 0 && stored !== build ? ` · المخزّن في الإعدادات ${stored} متأخر عنه` : ''
+  return `${head} آخر بناء منشور ${build}${lag}${tail}`
+}
+
 export function publishResultText(result) {
   const packs = result?.manifest?.packs && typeof result.manifest.packs === 'object' ? result.manifest.packs : {}
   const count = Object.keys(packs).length

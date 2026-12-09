@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { doc, getDocFromServer } from 'firebase/firestore'
 import { db } from '../firebase'
 import { validateManifest } from '../utils/packManifest'
+import { readPublishedRelease } from '../utils/releases'
 import { apiUrl } from '../utils/apiBase'
 import { adminApi } from './api'
 import { Button, Card, PageHeader } from './ui'
 import ConfirmModal from '../components/ui/ConfirmModal'
-import { packRows, packDiffers, packVersionText, publishedAtText, publisherText, publishResultText, countText, sizeBlockText, packLabel, PACK_ROW_CAP } from './packPublishText'
+import { packRows, packDiffers, packVersionText, publishedAtText, publisherText, publishResultText, countText, sizeBlockText, packLabel, packReaderLine, PACK_ROW_CAP } from './packPublishText'
 
 // The server has had a staff-only `publish_packs` action and no screen calling it, so the pack channel was empty and
 // every device kept using whatever it had. This is the door: it shows how many rows each class would publish, blocks
@@ -18,6 +19,8 @@ export default function AdminPacks({ publishedBuild = null }) {
   const [indexState, setIndexState] = useState('loading')
   const [served, setServed] = useState(null)
   const [servedState, setServedState] = useState('loading')
+  const [release, setRelease] = useState(null)
+  const [releaseState, setReleaseState] = useState('loading')
   const [preview, setPreview] = useState(null)
   const [previewState, setPreviewState] = useState('loading')
   const [busy, setBusy] = useState(false)
@@ -31,6 +34,7 @@ export default function AdminPacks({ publishedBuild = null }) {
     const request = ++epoch.current
     setIndexState('loading')
     setServedState('loading')
+    setReleaseState('loading')
     setPreviewState('loading')
     try {
       const snapshot = await getDocFromServer(doc(db, 'settings', 'packIndex'))
@@ -53,6 +57,16 @@ export default function AdminPacks({ publishedBuild = null }) {
       if (request !== epoch.current) return
       setServed(null)
       setServedState('error')
+    }
+    try {
+      const published = await readPublishedRelease(fetch)
+      if (request !== epoch.current) return
+      setRelease(published)
+      setReleaseState(published ? 'ready' : 'error')
+    } catch {
+      if (request !== epoch.current) return
+      setRelease(null)
+      setReleaseState('error')
     }
     try {
       const result = await adminApi('/api/account', { action: 'pack_preview' }, 30000)
@@ -81,13 +95,12 @@ export default function AdminPacks({ publishedBuild = null }) {
     : collectionsMissing
       ? 'الخادم رجّع قراءة من غير أي قسم، فمش عارفين حجم اللي هيتنشر. النشر مقفول لحد قراءة ناجحة.'
       : sizeBlockText(preview?.gate)
-  const publishedBuildNumber = Number(publishedBuild) > 0 ? Number(publishedBuild) : 0
-  // Which builds can read a pack is a fact about the release, not about this screen. Saying it here went stale the
-  // moment a build carrying the reader shipped, so the line states the mechanism, prints the recorded build number,
-  // and sends the reader to the screen that owns that number instead of claiming the answer.
-  const readerLine = publishedBuildNumber === 0
-    ? 'الباكدج بتتخزن على الخادم. اللي بيستقبلها هو الجهاز اللي عليه بناء فيه قارئ الباكدجات؛ رقم البناء المسجّل مش مقروء، فراجعه في شاشة الإصدارات قبل ما تعتمد على النشر.'
-    : `الباكدج بتتخزن على الخادم. اللي بيستقبلها هو الجهاز اللي عليه بناء فيه قارئ الباكدجات؛ رقم البناء المسجّل دلوقتي ${publishedBuildNumber}، فراجعه في شاشة الإصدارات قبل ما تعتمد على النشر.`
+  const storedBuildNumber = Number(publishedBuild) > 0 ? Number(publishedBuild) : 0
+  // Which builds can read a pack is a fact about the release, not about this screen. The stored value in settings
+  // only moves when that form is saved, so it was printing 385 while the release route served 398 (2026-12-09).
+  // The line now prints the build the release route serves, names the stored value when it lags, and says unread
+  // when the route does not answer, instead of printing any number for it.
+  const readerLine = packReaderLine({ releaseState, releaseBuild: release?.build || 0, storedBuild: storedBuildNumber })
 
   const publish = async () => {
     if (lock.current || blocked) return
