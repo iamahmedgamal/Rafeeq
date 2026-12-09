@@ -191,7 +191,9 @@ test('the lock goes up with the salt, the iterations and the verifier, and nothi
   assert.equal(result.ok, true)
   const [call] = api.calls
   assert.equal(call.path, `users/${A}/vaultLock/lock`)
-  assert.deepEqual(Object.keys(call.data).sort(), ['iterations', 'salt', 'verifier'])
+  assert.deepEqual(Object.keys(call.data).sort(), ['iterations', 'salt', 'updatedAt', 'verifier'])
+  assert.equal(typeof call.data.updatedAt, 'string', 'the lock carries the moment the PIN changed')
+  assert.equal(call.data.updatedAt.length <= 40, true)
   assert.equal(JSON.stringify(call.data).includes('should-never-leave'), false, 'no key in the lock')
   assert.equal(JSON.stringify(call.data).includes('482913'), false, 'no PIN in the lock')
   assert.equal(planCloudLock({ salt: 'c2FsdA==', iterations: 310000 }).reason, 'bad-lock')
@@ -267,6 +269,22 @@ test('a queued offline edit is refused at flush when the cloud copy moved on', a
   assert.deepEqual({ sent: flushed.sent, left: flushed.left, conflicts: flushed.conflicts }, { sent: 0, left: 0, conflicts: 1 })
   assert.equal(queuedCount(A), 0, 'the refusal is not kept for ever')
   assert.equal(cloud[path].enc.ct, 'TkVXRVI=', 'the newer cloud copy is untouched')
+})
+
+test('a stale lock does not replace a newer one, and an old lock with no time never blocks a PIN change', async () => {
+  fresh(); setCloudEnabled(A, true)
+  const path = `users/${A}/vaultLock/lock`
+  // A lock written by another phone after this one, which is what a late flush must not overwrite.
+  const later = fakeApi({ cloud: { [path]: { ...META, updatedAt: '2030-01-01T00:00:00.000Z' } } })
+  const refused = await pushVaultLock({ uid: A, meta: META, scope: A, api: later })
+  assert.equal(refused.ok, false)
+  assert.equal(refused.reason, 'conflict')
+  assert.equal(later.calls.length, 0, 'the newer lock stays')
+  // A lock from a build before the field existed is stale by definition, so it must not trap a PIN change.
+  const old = fakeApi({ cloud: { [path]: { ...META } } })
+  const written = await pushVaultLock({ uid: A, meta: META, scope: A, api: old })
+  assert.equal(written.ok, true, 'an untimed lock is replaced rather than blocking the change')
+  assert.equal(old.calls.length, 1)
 })
 
 test('the vault screen wires the three writes, and none of them is awaited inside the save path', () => {

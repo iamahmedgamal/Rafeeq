@@ -93,6 +93,11 @@ test('the vault lock: one owner-only document, and it carries no key of its own'
     const mine = google(env, 'lock-owner'), other = google(env, 'lock-stranger')
     await assertSucceeds(setDoc(doc(mine, 'users/lock-owner/vaultLock/lock'), lockDoc()))
     assert.equal((await assertSucceeds(getDoc(doc(mine, 'users/lock-owner/vaultLock/lock')))).data().iterations, 310000)
+    // The lock carries the moment the PIN changed, so a late flush cannot replace a newer lock. The field
+    // is optional only for a build that predates it, and it is still a short string when it is there.
+    await assertSucceeds(setDoc(doc(mine, 'users/lock-owner/vaultLock/lock'), lockDoc({ updatedAt: '2026-12-09T09:00:00.000Z' })))
+    assert.equal((await assertSucceeds(getDoc(doc(mine, 'users/lock-owner/vaultLock/lock')))).data().updatedAt, '2026-12-09T09:00:00.000Z')
+    await denied(setDoc(doc(mine, 'users/lock-owner/vaultLock/lock'), lockDoc({ updatedAt: 'x'.repeat(41) })), 'a lock time longer than forty characters')
 
     await denied(setDoc(doc(mine, 'users/lock-owner/vaultLock/other'), lockDoc()), 'a lock under any id but "lock"')
     await denied(setDoc(doc(mine, 'users/lock-owner/vaultLock/lock'), lockDoc({ pin: '482913' })), 'a lock that stores the PIN itself')

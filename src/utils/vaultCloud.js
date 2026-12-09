@@ -126,34 +126,36 @@ export function clearQueue(scope = getVaultScope()) {
 
 const docRef = (fs, db, ...parts) => fs.doc(db, CLOUD_ROOT, ...parts)
 
+const timeOf = row => (typeof row?.updatedAt === 'string' && row.updatedAt.length > 0 && row.updatedAt.length <= 40 ? row.updatedAt : '')
+
 // The write is a transaction, not a blind set: it reads the cloud copy first and refuses when that copy
 // is newer than what this device holds. An edit made offline at 09:00 and flushed at 11:00 must not put
 // the cloud back to 09:00 over a copy another phone edited at 10:00. The rule is the one the pull side
 // already uses: the same ciphertext is nothing to do, both sides carrying a time means only a strictly
 // later one writes, and no usable time on either side is ambiguous, so it refuses instead of writing.
 //
-// The lock is the exception and is still written whole: it carries no time by design (the rules allow
-// only the salt, the iterations and the verifier), so there is nothing to compare, and a lock that
-// refused to update would leave a changed PIN unable to restore anywhere.
+// The lock is written under the same strictly-later rule and is NOT the exception it used to be. It now
+// carries its own written-at time, stamped when the PIN changed rather than when the upload happened, so
+// a lock flushed late from an offline phone cannot replace the lock another phone wrote after it. Do not
+// "fix" this back into a blind write: a lock that refuses to update is worse than a lock that can be
+// replayed, because a PIN change that never reaches the cloud leaves the next phone deriving the old key
+// and finding every document unreadable, which is silent data loss wearing the costume of a safeguard.
+// A cloud lock with no time at all was written by a build before this rule, so it is stale by definition
+// and must not block the write; the alternative is the same trap by a different route.
 async function writeDoc({ uid, collection, id, doc, api, db }) {
   const fs = api || (await loadFirestore())
   const reference = docRef(fs, db, uid, collection, id)
-  if (collection !== CLOUD_DOCS) {
-    await fs.setDoc(reference, doc, {})
-    return { ok: true }
-  }
   return await fs.runTransaction(db, async run => {
     const snapshot = await run.get(reference)
     const cloud = snapshot && snapshot.exists?.() ? snapshot.data() : null
-    if (cloud) {
+    const mine = timeOf(doc), theirs = timeOf(cloud)
+    if (cloud && collection === CLOUD_DOCS) {
       const same = cloud.enc && typeof cloud.enc.iv === 'string' && typeof cloud.enc.ct === 'string'
         && cloud.enc.iv === doc.enc.iv && cloud.enc.ct === doc.enc.ct
       if (same) return { ok: true, same: true }
-      const mine = typeof doc.updatedAt === 'string' && doc.updatedAt ? doc.updatedAt : ''
-      const theirs = typeof cloud.updatedAt === 'string' && cloud.updatedAt.length > 0 && cloud.updatedAt.length <= 40 ? cloud.updatedAt : ''
       if (!mine || !theirs || mine <= theirs) return { ok: false, reason: 'conflict' }
-    }
-    run.set(reference, doc, typeof doc.updatedAt === 'string' ? { merge: true } : {})
+    } else if (cloud && theirs && !(mine && mine > theirs)) return { ok: false, reason: 'conflict' }
+    run.set(reference, doc, collection === CLOUD_DOCS && mine ? { merge: true } : {})
     return { ok: true }
   })
 }
@@ -201,11 +203,15 @@ export async function pushVaultLock({ uid, meta, scope = getVaultScope(), api, d
   if (!cloudEnabled(scope)) return { ok: false, reason: 'off' }
   const plan = planCloudLock(meta)
   if (!plan.ok) return plan
+  // The lock's own time is stamped here, when the PIN changed, and the queue stores it as it is: a lock
+  // flushed hours later carries the moment it was written, not the moment it was flushed.
+  const doc = { ...plan.doc, updatedAt: new Date().toISOString() }
   try {
-    await writeDoc({ uid: account, collection: CLOUD_LOCK, id: CLOUD_LOCK_ID, doc: plan.doc, api, db })
+    const written = await writeDoc({ uid: account, collection: CLOUD_LOCK, id: CLOUD_LOCK_ID, doc, api, db })
+    if (!written.ok) return { ok: false, reason: written.reason }
     return { ok: true }
   } catch (error) {
-    enqueue(scope, { kind: 'lock', id: CLOUD_LOCK_ID, doc: plan.doc })
+    enqueue(scope, { kind: 'lock', id: CLOUD_LOCK_ID, doc })
     return { ok: false, reason: 'queued', error: error?.message || 'upload failed' }
   }
 }

@@ -260,11 +260,20 @@ service cloud.firestore {
       // The vault lock: one document holding the salt, the iteration count and an encrypted verifier. It is
       // what lets a new device derive the same key from the same PIN. It holds no key of its own and can
       // decrypt nothing on its own.
+      //
+      // updatedAt is the moment the PIN changed, stamped by the phone that changed it, and the lock is
+      // written under the same strictly-later rule as every other vault document: a lock flushed late from
+      // an offline phone cannot replace the lock a second phone wrote after it. Without this field the only
+      // safe rule would be "never replace an existing lock", and that is a trap. A PIN change would never
+      // reach the cloud, the next phone would derive the old key, and every document would come back
+      // unreadable. Do not remove the field to "protect" the lock. It is optional here only so a build from
+      // before this rule can still write one, and a lock with no time is read as stale, not as newer.
       match /vaultLock/{docId} {
         allow read, delete: if signedIn() && request.auth.uid == uid;
         allow create, update: if signedIn() && request.auth.uid == uid
           && docId == 'lock'
-          && request.resource.data.keys().hasOnly(['salt','iterations','verifier'])
+          && request.resource.data.keys().hasOnly(['salt','iterations','verifier','updatedAt'])
+          && (!('updatedAt' in request.resource.data) || str(request.resource.data.updatedAt, 40))
           && request.resource.data.salt is string && request.resource.data.salt.size() <= 64
           && request.resource.data.iterations is int
           && request.resource.data.iterations >= 1000 && request.resource.data.iterations <= 1000000
