@@ -113,7 +113,6 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   }
 
   const AUTO_FAMILIES=['users','profilesPayments','ai','counts','queues','release']
-  const autoLoadStarted=useRef(false)
   const autoBusy=useRef(false)
   const [eventsCap,setEventsCap]=useState(EVENTS_SAMPLE_LIGHT)
   const runAutoLoad=async()=>{

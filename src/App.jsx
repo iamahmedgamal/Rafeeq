@@ -1158,7 +1158,6 @@ const tsSecs=t=>{if(!t)return 0;if(t.seconds)return t.seconds;if(typeof t.toDate
 const siteLabel=url=>{try{return new URL(String(url)).hostname.replace(/^www\./,'')}catch{return 'المصدر'}}
 // The label the service itself gives that link when it has one, so the line reads in Arabic; the bare host only when
 // the link is not in the service's own source list.
-const sourceLabel=(service,url)=>((Array.isArray(service?.sources)?service.sources:[]).find(entry=>entry&&entry.url===url)||{}).label||siteLabel(url)
 const dmyOf=ms=>{const d=new Date(ms);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()}
 const tAgo=t=>{const s=tsSecs(t);const d=Date.now()/1000-s;return !s?'':d<60?'دلوقتي':d<3600?Math.floor(d/60)+' د':d<86400?Math.floor(d/3600)+' س':dmyOf(s*1000)}
 

@@ -128,7 +128,6 @@ const rows=async (ref, map)=>(await getDocsFromServer(ref)).docs.map(map)
 const inp='min-h-11 w-full rounded-xl border border-softgray bg-cream px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 const btn='min-h-11 rounded-xl px-4 py-2 text-sm font-semibold'
 const card='rf-admin-card rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
-const lines=s=>s.split('\n').map(x=>x.trim()).filter(Boolean)
 const today=()=>new Date().toISOString().slice(0,10)
 const exportCsv=(filename,headers,rows)=>{
   const csv='\uFEFF'+[headers.map(csvCell).join(','),...rows.map(r=>r.map(csvCell).join(','))].join('\n')
@@ -747,13 +746,7 @@ function AdminSession({s}){
   // What the sidebar draws, in order: a heading and the group ids under it.
   const NAV_SECTIONS=[['نظرة عامة',['today']],['المستخدمون',['people']],['المحتوى',['content']],['الرسائل والتذاكر',['community']],['البرو والاشتراكات',['revenue']],['الإعدادات',['product','system']]]
   const TAB_ICONS={hijri:CalendarDays,export:Download,packs:Package,users:UserRound,ai:Bot,referrals:Share2,releases:Rocket,home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,automation:Activity,tickets:LifeBuoy,community:Users,msgs:Bell,notifs:MessageSquareText,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,social:Share2,audio:Volume2,set:Settings}
-  const groups=[
-    [lang==='ar'?'نظرة عامة':'Overview',['home']],
-    [lang==='ar'?'المستخدمون والمجتمع':'Users & Community',['tickets','community']],
-    [lang==='ar'?'التشغيل والمحتوى والأتمتة':'Operations & Automation',['automation','radar','services','prices','transit','schools','family']],
-    [lang==='ar'?'الاشتراكات والباقات':'Subscriptions & Promos',['promos']],
-    [lang==='ar'?'النظام والتخصيص':'System & Customization',['website','audio','msgs','health','staff','set']]
-  ]
+
 
 
   const resetTestAnalytics=async()=>{

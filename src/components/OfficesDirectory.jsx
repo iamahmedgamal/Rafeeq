@@ -13,7 +13,6 @@ import {OFFICE_PAGE_LIMIT,OFFICE_SOURCE_TIMEOUT_MS,mergeOfficeRows,officeSliceFi
 const CAT_LABEL={civil:'سجلات مدنية',traffic:'مرور',tax:'مأموريات ضرائب',courts:'محاكم'}
 const hostOf=url=>{try{return new URL(url).hostname.replace(/^www\./,'')}catch{return ''}}
 // The rows carry a read day as yyyy-mm-dd. A bare year is not a day, so it prints nothing; a real day prints in words.
-const readDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||''))?arDate(s):''
 
 // A read that takes longer than this is a failed read for the screen, not a spinner that never ends.
 function withTimeout(read, ms = OFFICE_SOURCE_TIMEOUT_MS) {

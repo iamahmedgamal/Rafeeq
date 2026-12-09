@@ -500,7 +500,6 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
   // Native playback goes through RafeeqAudioService (the same foreground service the radio uses), so a
   // recitation keeps playing with the screen off. The WebView <audio> element stays as the web fallback.
-  const nativeMedia = () => (typeof window !== 'undefined' && window.Capacitor?.isNativePlatform?.() ? window.Capacitor?.Plugins?.MediaNotif : null)
 
   // The rest of the page as one queue, and the pages after it are added to it while the app is still in the
   // foreground, so a locked screen keeps reciting past the end of the page instead of stopping there. The page

@@ -21,7 +21,6 @@ const classRank = name => {
   const at = ENR_CLASS_ORDER.indexOf(name)
   return at === -1 ? ENR_CLASS_ORDER.length : at
 }
-const field = 'min-h-11 w-full min-w-0 rounded-xl border border-line bg-paper px-2 py-1.5 text-xs font-bold dark:border-night-line dark:bg-night'
 // The class chips that sit centred at the top of the answer, in the booking app's shape.
 const classChip = on => `min-h-11 whitespace-nowrap rounded-full border px-3 text-xs font-bold ${on ? 'border-brand bg-brand text-white' : 'border-line bg-paper text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300'}`
 // The trains tab opens here: every train the railway runs between two stations on one day, with its

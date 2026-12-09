@@ -245,7 +245,7 @@ export function AdminReleases({ d, setMsg }) {
   const sourceLabel = sourceMessage(sample.state)
   const sampleFoot = sample.state === 'ready' ? `من ${sample.count} سجل محمّل، حتى 50. بناء معروف: ${sample.knownBuilds}؛ بناء غير معروف: ${sample.missingBuilds}. مش إجمالي المستخدمين أو الأجهزة.` : sourceLabel
   const previewState = releasePreview({ latestBuild: r.latestBuild, minSupportedBuild: r.minSupportedBuild, updateMode: r.updateMode, previewBuild })
-  const preview = previewState.result, previewCurrentBuild = previewState.currentBuild, previewMinBuild = previewState.minSupportedBuild
+  const previewCurrentBuild = previewState.currentBuild, previewMinBuild = previewState.minSupportedBuild
   const releaseDirty=!!releaseInitial&&JSON.stringify(r)!==JSON.stringify(releaseInitial)
   useAdminDraftProtection(releaseDirty,saving)
   const save = async () => {
