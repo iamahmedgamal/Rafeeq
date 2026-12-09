@@ -8,7 +8,7 @@ import ConfirmModal from '../components/ui/ConfirmModal'
 import {useAdminDraftProtection} from './useAdminDraftProtection'
 // Referrals and app releases — two pages that share the "growth" group in the sidebar.
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { collection, documentId, startAfter, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp } from 'firebase/firestore'
+import { collection, documentId, startAfter, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp, where } from 'firebase/firestore'
 import { auth, db } from '../firebase'
 import { Megaphone, Rocket, Save } from 'lucide-react'
 import { audit } from '../audit'
@@ -84,11 +84,67 @@ export function AdminReferrals({ d, openUser360, pageInfo, onLoadMore, paging })
   // A uid whose profile is not in the loaded sample is a state, not a name: the cell says so and keeps a short tail,
   // and the whole uid stays one click away in user 360.
   const accountCell = uid => { const label = ledgerAccountLabel(profiles.get(uid), uid); return label.unknown ? <span className="text-xs text-slate-500">{label.name}{label.sub && <span dir="ltr"> · {label.sub}</span>}</span> : label.name }
+  // The invitation row and the bonus are two rows: the claim writes referrals/{invitee} and, in the same commit, a
+  // ledger row whose id is fixed by the pair. So a row's bonus state is one lookup of that exact id — never a guess
+  // from the profile counter — and a failed lookup says it failed instead of showing the row as unpaid.
+  const [bonusPaid,setBonusPaid]=useState(null)
+  const [bonusScan,setBonusScan]=useState('idle')
+  useEffect(()=>{
+    if(ledger===null){setBonusPaid(null);setBonusScan('idle');return}
+    const ids=[...new Set(ledger.filter(r=>r.inviterUid&&r.inviteeUid).map(r=>`${r.inviterUid}_referral_${r.inviteeUid}`))]
+    if(!ids.length){setBonusPaid(new Set());setBonusScan('ready');return}
+    let active=true
+    setBonusScan('loading')
+    ;(async()=>{
+      const have=new Set()
+      try{
+        for(let i=0;i<ids.length;i+=30){
+          const snap=await getDocsFromServer(query(collection(db,'pointsLedger'),where(documentId(),'in',ids.slice(i,i+30))))
+          snap.docs.forEach(d=>have.add(d.id))
+        }
+      }catch{ if(active)setBonusScan('error'); return }
+      if(active){setBonusPaid(have);setBonusScan('ready')}
+    })()
+    return ()=>{active=false}
+  },[ledger])
+  const [fixPreview,setFixPreview]=useState(null)
+  const [fixError,setFixError]=useState('')
+  const [fixBusy,setFixBusy]=useState(false)
+  const [fixMsg,setFixMsg]=useState('')
+  const openBonusFix=async uid=>{
+    if(fixBusy)return
+    setFixBusy(true);setFixError('');setFixMsg('')
+    const res=await adminApi('/api/referral-backfill',{mode:'preview',uid})
+    setFixBusy(false)
+    if(!res.ok){setFixError(res.error||'تعذر قراءة المكافأة');return}
+    setFixPreview(res)
+  }
+  const commitBonusFix=async()=>{
+    if(fixBusy||!fixPreview||fixError)return
+    setFixBusy(true)
+    const res=await adminApi('/api/referral-backfill',{mode:'commit',uid:fixPreview.uid,expectedPoints:fixPreview.balanceAfter})
+    setFixBusy(false)
+    if(!res.ok){setFixError(res.error||'تعذر تثبيت المكافأة');return}
+    setFixPreview(null)
+    setFixMsg(res.fixed?`اتثبتت ${fmtNum(res.points)} نقطة للداعي، والرصيد بقى ${fmtNum(res.balanceAfter)}.`:'مفيش مكافأة محتاجة تثبيت للحساب ده.')
+    loadLedger(false)
+  }
+  const bonusCell = r => {
+    if(bonusScan==='error') return <span className="text-xs text-amber-700 dark:text-amber-300">تعذر فحص المكافأة</span>
+    if(bonusScan!=='ready'||!bonusPaid) return <span className="text-xs text-slate-500">{bonusScan==='loading'?'بيتفحص…':'مش متاح'}</span>
+    if(bonusPaid.has(`${r.inviterUid}_referral_${r.inviteeUid}`)) return <Badge tone="good">مثبَّتة</Badge>
+    return <div className="flex flex-col items-start gap-1">
+      <span className="text-xs font-bold text-amber-700 dark:text-amber-300">مش مثبَّتة</span>
+      <Button className="min-h-9 px-2 py-1 text-xs" disabled={fixBusy} onClick={e=>{e.stopPropagation();openBonusFix(r.inviterUid)}}>ثبّت المكافأة</Button>
+    </div>
+  }
   return (
     <div>
       <ConfirmModal open={!!awardReview} title="مراجعة نقاط الدعوة الجديدة" confirmText="تأكيد حفظ نقاط الدعوة" confirmDisabled={awardSaving||!!awardError} cancelDisabled={awardSaving} error={awardError} onCancel={()=>{if(!awardSaving){setAwardReview(null);setAwardError('')}}} onConfirm={saveRefSettings} message={<span className="block space-y-2"><span className="block">الداعي الحالي: {awardReview?.baseline.referralInviter||'غير مسجل'}، المقترح: {awardReview?.form.referralInviter}</span><span className="block">المدعو الحالي: {awardReview?.baseline.referralInvitee||'غير مسجل'}، المقترح: {awardReview?.form.referralInvitee}</span><span className="block">القيم للتسجيلات الجديدة فقط. مفيش إعادة حساب أو سحب لمكافآت قديمة. الإعدادات وسجل المراجعة يتحفظوا مع بعض أو مفيش تغيير. الإلغاء يحتفظ بالمسودة.</span></span>}/>
+      <ConfirmModal open={!!fixPreview} title="تثبيت مكافأة دعوة" confirmText={fixPreview&&!fixError?`ثبّت ${fmtNum(fixPreview.points)} نقطة`:'تم'} confirmDisabled={fixBusy||!!fixError} cancelDisabled={fixBusy} error={fixError} onCancel={()=>{if(!fixBusy){setFixPreview(null);setFixError('')}}} onConfirm={commitBonusFix} message={fixPreview?<span className="block space-y-2"><span className="block">الداعي: {accountCell(fixPreview.uid)} — دعواته المسجلة {fmtNum(fixPreview.invitations)}، منها {fmtNum(fixPreview.credited)} مثبَّتة و{fmtNum(fixPreview.missing)} من غير صف مكافأة.</span><span className="block">هيتثبت {fmtNum(fixPreview.points)} نقطة ({fmtNum(fixPreview.rate)} لكل دعوة)، والرصيد {fmtNum(fixPreview.balance)} ← {fmtNum(fixPreview.balanceAfter)}.</span><span className="block text-xs">المبلغ من إعدادات الخادم، مش من الشاشة. الحفظ بيكتب صفوف الـledger بنفس الـid اللي الـclaim بيكتبه، فالتنفيذ التاني مش بيدفع تاني. وسجل التدقيق بياخد صف بالعملية.</span></span>:null}/>
       <PageHeader title="الدعوات" subtitle="الدعوات المحمّلة وملفات المجتمع المحمّلة. الأرقام تخص المحمّل فقط." actions={<Button disabled={ledgerState==='loading'} onClick={()=>loadLedger(false)}>تحديث سجل الدعوات</Button>} />
       <label className="mb-3 block text-xs">نطاق سجل الدعوات<select aria-label="نطاق سجل الدعوات" className={inputCls} value={ledgerScope} disabled={ledgerState==='loading'} onChange={e=>{if(ledgerLock.current)return;const scope=e.target.value;setLedgerScope(scope);loadLedger(false,scope)}}><option value="dated">سجلات مؤرخة، الأحدث أولاً</option><option value="all">كل السجلات، بترتيب الهوية</option></select></label>
+      {fixMsg&&<p role="status" className="mb-3 rounded-xl border border-line p-3 text-sm font-bold text-brand">{fixMsg}</p>}
       {ledger!==null&&ledgerState==='loading'&&<p role="status">جاري قراءة دفعة الدعوات…</p>}
       {ledger!==null&&!['ready','empty','loading'].includes(ledgerState)&&<p role="alert">{sourceMessage(ledgerState)}. النتائج السابقة والمؤشر محفوظين. جرّب تاني أو حدّث السجل من البداية.</p>}
 
@@ -152,6 +208,7 @@ export function AdminReferrals({ d, openUser360, pageInfo, onLoadMore, paging })
               { key: 'inviteeUid', label: 'الحساب الجديد', render: r => <button className="inline-flex min-h-11 items-center hover:underline sm:min-h-0" onClick={e => { e.stopPropagation(); openUser360(r.inviteeUid) }}>{accountCell(r.inviteeUid)}</button> },
               { key: 'code', label: 'الكود', render: r => <span className="rf-num" dir="ltr">{r.code}</span> },
               { key: 'status', label: 'الحالة', render: r => r.status === 'registered' ? <Badge tone="good">اتسجّل</Badge> : r.status ? <span className="font-mono text-xs" dir="ltr">{r.status}</span> : <span className="text-xs text-slate-500">مفيش حالة مسجلة</span> },
+              { key: 'bonus', label: 'مكافأة الداعي', sortable: false, render: r => bonusCell(r) },
               { key: 'ts', label: 'التاريخ', render: r => <span className="text-xs">{arDateTime(toDate(r.ts),{time:false}) || 'مفيش تاريخ مسجل'}</span> }
             ]} />}
       </Card>
