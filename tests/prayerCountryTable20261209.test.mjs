@@ -8,7 +8,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { solarDay } from '../src/utils/prayerSolar.js'
+import { solarDay, clockMinutes } from '../src/utils/prayerSolar.js'
 import { applyCountryOverride, countryOverride, overrideDetail } from '../src/utils/prayerCountryOverride.js'
 import { PRAYER_OVERRIDES } from '../src/data/prayerCountryOverrides.js'
 
@@ -35,7 +35,7 @@ test('the Yemeni table lands on its own published minutes', () => {
   const timings = applyCountryOverride(provider, countryOverride('YE'), SANAA)
   assert.equal(timings.Dhuhr, '11:57 (AST)', 'Dhuhr is the transit plus the published precaution')
   assert.equal(timings.Maghrib, '17:40 (AST)', 'Maghrib is the sunset plus the published precaution')
-  assert.equal(timings.Isha, '18:36 (AST)', 'Isha is the published 16 degrees, not the provider 17')
+  assert.equal(timings.Isha, '18:37 (AST)', 'Isha is the published 16 degrees, rounded up so the printed minute has started')
   assert.equal(timings.Fajr, provider.Fajr, 'Fajr is left as the provider answered it')
   assert.equal(timings.Asr, provider.Asr, 'Asr is left as the provider answered it')
   assert.equal(timings.Sunrise, provider.Sunrise, 'Sunrise is left as the provider answered it')
@@ -138,8 +138,8 @@ const BRUNEI_DECEMBER = {
 
 test('the Brunei table moves Fajr and Isha to its own angles and leaves the rest alone', () => {
   const timings = applyCountryOverride(bruneiProvider, countryOverride('BN'), BSB)
-  assert.equal(timings.Fajr, '04:53', 'Fajr is the published 20 degrees, not the provider 18')
-  assert.equal(timings.Isha, '19:22', 'Isha is the published 18 degrees, not the provider 17')
+  assert.equal(timings.Fajr, '04:54', 'Fajr is the published 20 degrees, rounded up so the printed minute has started')
+  assert.equal(timings.Isha, '19:23', 'Isha is the published 18 degrees, rounded up so the printed minute has started')
   assert.equal(timings.Dhuhr, bruneiProvider.Dhuhr, 'Dhuhr stays as the provider answered it')
   assert.equal(timings.Asr, bruneiProvider.Asr, 'Asr stays as the provider answered it')
   assert.equal(timings.Maghrib, bruneiProvider.Maghrib, 'Maghrib stays as the provider answered it')
@@ -170,4 +170,22 @@ test('the Brunei line names the body and both angles it sets', () => {
   assert.match(detail, /وزاوية الفجر 20°/)
   assert.match(detail, /وزاوية العشاء 18°/)
   assert.doesNotMatch(detail, /احتياط/, 'the table adds no precaution minutes, so the screen claims none')
+})
+
+// The minute on the screen is the minute a person prays at. A time computed from an angle has no precaution
+// around it, so it is rounded up: printing 04:53 for an event at 04:53:56 opens a window that has not opened.
+// A time carrying the table's own margin is floored instead, which keeps it on the table's own minute.
+test('no printed minute starts before the time it describes', () => {
+  const asMinutes = value => Number(value.slice(0, 2)) * 60 + Number(value.slice(3, 5))
+  const clock = minutes => `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`
+  for (const [day, [fajr, isha]] of Object.entries(BRUNEI_DECEMBER)) {
+    const dateKey = `2026-12-${String(day).padStart(2, '0')}`
+    const out = applyCountryOverride(bruneiProvider, countryOverride('BN'), { ...BSB, dateKey })
+    assert.ok(asMinutes(out.Fajr) >= fajr, `${dateKey}: Fajr prints ${out.Fajr} before the published ${clock(fajr)}`)
+    assert.ok(asMinutes(out.Isha) >= isha, `${dateKey}: Isha prints ${out.Isha} before the published ${clock(isha)}`)
+  }
+  const sanna = applyCountryOverride(provider, countryOverride('YE'), SANAA)
+  assert.ok(asMinutes(sanna.Dhuhr) >= 11 * 60 + 57, 'Sanaa Dhuhr keeps the table minute it matches')
+  assert.ok(asMinutes(sanna.Maghrib) >= 17 * 60 + 40, 'Sanaa Maghrib keeps the table minute it matches')
+  assert.ok(asMinutes(sanna.Isha) >= 18 * 60 + 36, 'Sanaa Isha never precedes the table')
 })

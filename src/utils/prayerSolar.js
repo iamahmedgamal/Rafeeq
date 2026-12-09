@@ -95,9 +95,15 @@ export function solarDay({ dateKey, latitude, longitude, timezone }) {
 
 // "HH:MM" from local clock minutes, keeping the provider's suffix when there is one, so a replaced
 // time reads exactly like the times around it.
-export function clockMinutes(minutes, suffix = '') {
+//
+// `round` is how the fraction of a minute is taken, and it is not a display detail: every time this
+// app prints opens or closes a prayer window, and a minute printed before the event has started is a
+// minute a person can pray in and be early. A window that opens is rounded up ('up'); a window that
+// closes is floored ('down'). The epsilon keeps an exact minute exact under the ceiling.
+export function clockMinutes(minutes, suffix = '', round = 'down') {
   if (!Number.isFinite(minutes)) return ''
-  const total = Math.floor(((minutes % 1440) + 1440) % 1440)
+  const raw = ((minutes % 1440) + 1440) % 1440
+  const total = (round === 'up' ? Math.ceil(raw - 1e-9) : Math.floor(raw)) % 1440
   const hour = Math.floor(total / 60)
   const minute = total - hour * 60
   return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}${suffix}`

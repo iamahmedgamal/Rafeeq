@@ -43,12 +43,18 @@ export function applyCountryOverride(timings, override, { dateKey, latitude, lon
   const sun = solarDay({ dateKey, latitude, longitude, timezone })
   if (!sun) return timings
   const next = { ...timings }
-  const write = (key, minutes) => {
-    const value = clockMinutes(minutes, timeSuffix(timings[key]))
+  const write = (key, minutes, round = 'down') => {
+    const value = clockMinutes(minutes, timeSuffix(timings[key]), round)
     if (value) next[key] = value
   }
+  // A time computed from an angle has nothing around it to absorb the fraction of a minute, so it is
+  // rounded up: Fajr and Isha are the two minutes that open a window, and a screen printing 04:53 for
+  // an event at 04:53:56 has printed a minute that has not started. A time carrying the table's own
+  // precaution margin is floored instead, which is both safe (the margin is what keeps it off the
+  // event) and what the published tables print: Sanaa's Dhuhr is 11:47.97 + 10 = 11:57.97 and the
+  // authority prints 11:57.
   if (Number.isFinite(override.fajrAngle)) {
-    write('Fajr', sun.timeAtAngle(-override.fajrAngle, false))
+    write('Fajr', sun.timeAtAngle(-override.fajrAngle, false), 'up')
   }
   if (Number.isFinite(override.ihtiyat?.Dhuhr) && Number.isFinite(sun.transit)) {
     write('Dhuhr', sun.transit + override.ihtiyat.Dhuhr)
@@ -57,7 +63,7 @@ export function applyCountryOverride(timings, override, { dateKey, latitude, lon
     write('Maghrib', sun.sunset + override.ihtiyat.Maghrib)
   }
   if (Number.isFinite(override.ishaAngle)) {
-    write('Isha', sun.timeAtAngle(-override.ishaAngle, true))
+    write('Isha', sun.timeAtAngle(-override.ishaAngle, true), 'up')
   }
   return next
 }
