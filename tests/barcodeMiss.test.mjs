@@ -88,7 +88,9 @@ test('admin panel reads only on buttons, thanks list is deleted after sending, d
   const account = readFileSync(new URL('../api/account.js', import.meta.url), 'utf8')
   assert.match(account, /'barcodeWatchers', 'uid', 'EQUAL', uid/)
   const transit = readFileSync(new URL('../src/components/CommunityTransit.jsx', import.meta.url), 'utf8')
-  assert.match(transit, /limit\(100\)/)
+  // One page of routes per read, with 100 still the ceiling a reader can reach by tapping for more.
+  assert.match(transit, /limit\(routeLimit\)/)
+  assert.match(transit, /ROUTE_LIMIT_MAX = 100/)
   assert.match(transit, /visibilitychange/)
 })
 

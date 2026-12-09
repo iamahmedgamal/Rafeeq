@@ -33,7 +33,7 @@ test('the ticket and inbox listeners attach only while the page is visible', () 
   const inbox = src.split('function useInbox(){')[1].split('function Support(')[0]
   assert.ok(inbox.includes('usePageVisible()'), 'useInbox must read page visibility')
   assert.ok(inbox.indexOf('if(!pageVisible)return') < inbox.indexOf('onSnapshot('), 'the inbox gate must come before its listeners')
-  assert.ok(inbox.includes('},[u?.uid,u?.email,pageVisible])'), 'visibility must re-run the inbox effect')
+  assert.ok(inbox.includes('},[u?.uid,u?.email,pageVisible,signal])'), 'visibility and the owner signal must re-run the inbox effect')
   assert.ok(!inbox.includes('const parts={a:[],b:[],c:[]}'), 'the rows kept while hidden must survive the re-attach')
 })
 
@@ -49,7 +49,7 @@ test('the family screen keeps its rows and drops both listeners while hidden', (
 
 test('the medLogs window and newest-first order are unchanged', () => {
   const src = read('../src/components/FamilyHousehold.jsx')
-  assert.ok(src.includes("collection(db, 'families', familyId, 'medLogs'), orderBy('administeredAt', 'desc'), limit(100))"))
+  assert.ok(src.includes("collection(db, 'families', familyId, 'medLogs'), orderBy('administeredAt', 'desc'), limit(20))"))
   assert.ok(src.includes('medLogs.slice(0, 6)'))
 })
 

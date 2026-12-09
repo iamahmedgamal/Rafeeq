@@ -103,7 +103,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
       setSyncErr(!snap.exists()); setFamilyCurrent(snap.exists() && !snap.metadata?.fromCache && !snap.metadata?.hasPendingWrites)
       setFamily(snap.exists() ? { ...snap.data(), id: snap.id } : null)
     }, () => { if (alive) { setFamily(null); setFamilyCurrent(false); setSyncErr(true) } })
-    const u2 = onSnapshot(query(collection(db, 'families', familyId, 'medLogs'), orderBy('administeredAt', 'desc'), limit(100)), { includeMetadataChanges: true }, snap => {
+    const u2 = onSnapshot(query(collection(db, 'families', familyId, 'medLogs'), orderBy('administeredAt', 'desc'), limit(20)), { includeMetadataChanges: true }, snap => {
       if (!alive) return
       const rows = snap.docs.map(d => ({ ...d.data(), id: d.id }))
       const current = !snap.metadata?.fromCache && !snap.metadata?.hasPendingWrites
