@@ -137,7 +137,6 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
   const isEn = lang === 'en'
   const welcome = { role: 'assistant', text: isEn ? WELCOME_EN : (HEALTH_FEATURES ? tx('ai-welcome-family') : tx('ai-welcome')), welcome: true }
   const [open, setOpen] = useState(false)
-  const [scrolling, setScrolling] = useState(false)
   const [view, setView] = useState('chat')
   const [q, setQ] = useState('')
   const [busy, setBusy] = useState(false)
@@ -169,13 +168,6 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
     const timer = setInterval(() => setWaited(Date.now() - startedAt), 300)
     return () => clearInterval(timer)
   }, [busy])
-
-  useEffect(() => {
-    let timer
-    const onScroll=()=>{setScrolling(true);clearTimeout(timer);timer=setTimeout(()=>setScrolling(false),500)}
-    window.addEventListener('scroll',onScroll,{passive:true,capture:true})
-    return()=>{window.removeEventListener('scroll',onScroll,true);clearTimeout(timer)}
-  },[])
 
 
   if (!available) return null
