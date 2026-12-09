@@ -146,6 +146,17 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     return ls.get('rafeeq_mushaf_night') === '0' ? 'day' : 'night'
   })
   const readerNight = readerMode === 'night'
+  // The page's own light, from his voice note: the night filter gave one fixed level and nothing else. 60% to
+  // 130%, kept on the device, applied to the page image only.
+  const [readerBright, setReaderBright] = useState(() => {
+    const saved = Number(ls.get('rafeeq_mushaf_bright'))
+    return saved >= 60 && saved <= 130 ? saved : 100
+  })
+  const setBrightness = value => {
+    const next = Math.max(60, Math.min(130, Math.round(Number(value) / 5) * 5))
+    setReaderBright(next)
+    ls.set('rafeeq_mushaf_bright', next)
+  }
   const [appDark, setAppDark] = useState(() => typeof document !== 'undefined' && document.documentElement.classList.contains('dark'))
   useEffect(() => {
     if (typeof document === 'undefined') return undefined
@@ -161,7 +172,6 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [topSurah, setTopSurah] = useState(0)
   // The reading surface scrolls on its own once the page is taller than the screen, so a page turn has to put it
   // back at the top: the next page must start where its text starts, not where the last one left off.
-  const [ayahPanelOpen, setAyahPanelOpen] = useState(false)
   const readerScrollRef = useRef(null)
   const readerBarRef = useRef(null)
   // The bottom bar is a fixed overlay, so the scroller has to reserve its real height or the last line of the page
@@ -177,7 +187,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     if (ro) ro.observe(el)
     window.addEventListener('resize', measure)
     return () => { if (ro) ro.disconnect(); window.removeEventListener('resize', measure) }
-  }, [readingOpen, readerControls, ayahPanelOpen, pageMeta])
+  }, [readingOpen, readerControls, pageMeta])
   const [blobUrl, setBlobUrl] = useState(null)
   // Whether the cropped page could not be built and the raw file is all that is left. The raw file is one half of a
   // printed spread: the Quran column sits off to one side with a wide empty margin, which is the «النص على الشمال»
@@ -1256,6 +1266,14 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     const sepia = readerMode === 'sepia'
     const dim = appDark && !night
     const darkShell = night || appDark
+    // Brightness multiplies whichever mode is on instead of becoming a fourth mode: the night look keeps its
+    // invert and hue rotation, the paper look keeps its sepia, and the number moves both.
+    const bright = Math.max(60, Math.min(130, readerBright)) / 100
+    const pageFilter = night
+      ? `brightness(${(bright * 0.95).toFixed(2)}) contrast(1.25) invert(0.92) hue-rotate(180deg)`
+      : dim
+        ? `brightness(${(bright * 0.84).toFixed(2)}) contrast(0.94) sepia(0.18)`
+        : `brightness(${bright.toFixed(2)})`
     const bgClass = darkShell ? 'bg-[#091A1D] text-[#E8F0EE]' : sepia ? 'bg-[#F5E9D3] text-[#2B1E12]' : 'bg-[#FFFDF7] text-[#1A1A1A]'
     const directCandidates = mushafDirectImageCandidates(page)
     // The cropped page or nothing. Falling back to the raw CDN file here painted the uncropped spread for as long as
@@ -1267,8 +1285,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       if (longPressTimerRef.current) clearTimeout(longPressTimerRef.current)
       longPressTimerRef.current = setTimeout(() => {
         haptic(20)
-        setPlayMode('page')
-        playSpecificAyah(a, idx)
+        // One ayah, in the reciter chosen under the page. The queue (the rest of the page, then the next page)
+        // belongs to «تلاوة الصفحة», not to a press on a single ayah.
+        playSpecificAyah(a, idx, 'ayah')
       }, 460)
     }
     const cancelLongPressAyah = () => {
@@ -1380,7 +1399,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   }}
                   alt={`صفحة ${page} من مصحف المدينة`}
                   draggable={false}
-                  className={'block h-auto w-full ' + (night ? 'brightness-95 contrast-125 invert-[0.92] hue-rotate-180' : dim ? 'brightness-[0.84] contrast-[0.94] sepia-[0.18]' : '')}
+                  className="block h-auto w-full"
+                  style={{ filter: pageFilter }}
                 />
               </div>
 
@@ -1401,8 +1421,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                     onMouseDown={() => startLongPressAyah(a, i)}
                     onMouseUp={cancelLongPressAyah}
                     onMouseLeave={cancelLongPressAyah}
-                    onContextMenu={e => { e.preventDefault(); e.stopPropagation(); playSpecificAyah(a, i) }}
-                    className={'cursor-pointer rounded px-0.5 transition-colors ' + (playingAudio && playMode === 'page' && activeAyahIdx === i ? 'bg-brand/20 text-brand font-bold' : '')}
+                    onContextMenu={e => { e.preventDefault(); e.stopPropagation(); playSpecificAyah(a, i, 'ayah') }}
+                    className={'cursor-pointer rounded px-0.5 transition-colors ' + (playingAudio && activeAyahIdx === i ? 'bg-brand/20 text-brand font-bold' : '')}
                   >
                     {a.t} <span className={'mx-1 inline-flex h-5 w-5 items-center justify-center rounded-full border text-xs font-bold ' + (night ? 'border-mint/40 text-mint' : 'border-brass-deep/50 text-brand')}>{a.n}</span>{' '}
                   </span>
@@ -1421,97 +1441,40 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
         {readerControls && (
           <div ref={readerBarRef} className={'fixed inset-x-0 bottom-0 z-20 space-y-1 border-t px-2.5 py-1.5 text-xs backdrop-blur-md ' + (darkShell ? 'border-white/10 bg-[#091A1D]/90 text-white' : 'border-amber-200/70 bg-white/90 text-slate-800')}>
-            {pageMeta?.ayahs?.length > 0 && (
-              <div onClick={e => e.stopPropagation()} className="pb-1">
-                {/* The button opens the full set; it does not restate where you are. The row under it already names the
-                    ayah and its surah, and printing «آية 10 من 21 · سورة العاديات» twice, one above the other, was the
-                    duplicate Ahmed pointed at. The label sits outside the scroller so it keeps labelling the grid. */}
-                <div className="flex items-center gap-1.5">
-                  <span className={'shrink-0 text-xs font-bold ' + (darkShell ? 'text-mint' : 'text-slate-500')}>تلاوة آية:</span>
-                  <button
-                    type="button"
-                    onClick={() => { haptic(8); setAyahPanelOpen(v => !v) }}
-                    aria-expanded={ayahPanelOpen}
-                    className={'flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-extrabold transition ' + (darkShell ? 'border-white/15 bg-white/10 text-mint' : 'border-amber-300 bg-amber-50/80 text-nile')}
-                  >
-                    كل الآيات ({pageMeta.ayahs.length})
-                    <ChevronDown size={12} className={'transition-transform ' + (ayahPanelOpen ? 'rotate-180' : '')} />
-                  </button>
-                </div>
-                {ayahPanelOpen && (
-                  <div className={'mt-1 max-h-56 space-y-1 overflow-y-auto rounded-xl border p-1.5 ' + (darkShell ? 'border-white/10 bg-white/5' : 'border-amber-200/70 bg-amber-50/60')}>
-                    {/* A page can hold the end of one surah and the start of the next, so the ayah numbers repeat:
-                        three surahs on page 600 restart at 1. Each surah gets its own line of chips under its own
-                        name, otherwise the grid shows three different ayahs all called (1). */}
-                    {pageMeta.ayahs.reduce((groups, a, idx) => {
-                      const name = a.surah || curSurahName
-                      const last = groups[groups.length - 1]
-                      if (last && last.name === name) last.items.push({ a, idx })
-                      else groups.push({ name, items: [{ a, idx }] })
-                      return groups
-                    }, []).map((g, gi) => (
-                      <div key={g.name}>
-                        {/* The button above already names the surah of the ayah you are on, and the first group's header
-                            printed the same name on the next line. The header stays for every other surah: on a page
-                            that holds three, the numbers restart and an unlabelled grid shows three ayahs called (1). */}
-                        {pageMeta.ayahs.some(a => (a.surah || curSurahName) !== g.name) &&
-                         !(gi === 0 && g.name === (pageMeta.ayahs[activeAyahIdx]?.surah || curSurahName)) && (
-                          <div className={'px-0.5 text-xs font-bold ' + (darkShell ? 'text-mint/70' : 'text-slate-500')}>{g.name}</div>
-                        )}
-                        <div className="grid grid-cols-6 gap-1.5">
-                    {g.items.map(({ a, idx }) => {
-                      const isPlayingThis = playingAudio && playMode === 'page' && activeAyahIdx === idx
-                      return (
-                        <button
-                          key={idx}
-                          type="button"
-                          onClick={() => { haptic(12); setAyahPanelOpen(false); setActiveAyahIdx(idx); setPlayMode('page'); playSpecificAyah(a, idx) }}
-                          className={'rounded-full border px-1 py-0.5 text-xs font-extrabold transition ' + (isPlayingThis ? 'border-brand bg-brand text-white' : (darkShell ? 'border-white/15 bg-white/10 text-mint' : 'border-amber-300 bg-white text-nile'))}
-                          title={`تلاوة الآية ${a.n}`}
-                        >
-                          ﴿{a.n}﴾
-                        </button>
-                      )
-                    })}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-            {pageMeta?.ayahs?.length > 0 && (
-              <div className="flex items-center justify-between gap-1.5">
-                <span className="truncate text-xs font-bold text-brand dark:text-mint">
-                  {playingAudio && curAyahObj ? `يتلو آية ${curAyahObj.n} (${curSurahName})` : 'اختر آية:'}
-                </span>
-                <div className="flex items-center gap-1 shrink-0">
-                  <select
-                    value={activeAyahIdx}
-                    onChange={e => {
-                      const idx = Number(e.target.value) || 0
-                      setActiveAyahIdx(idx)
-                      if (pageMeta?.ayahs?.[idx]) {
-                        setPlayMode('page')
-                        playSpecificAyah(pageMeta.ayahs[idx], idx)
-                      }
-                    }}
-                    className={'rounded-lg border px-2 py-0.5 text-xs font-bold ' + (darkShell ? 'border-white/20 bg-[#0D2226] text-white' : 'border-amber-200 bg-amber-50/70 text-nile')}
-                  >
-                    {pageMeta.ayahs.map((a, idx) => (
-                      <option key={idx} value={idx}>آية {a.n} ({a.surah || curSurahName})</option>
-                    ))}
-                  </select>
-                  <button
-                    type="button"
-                    onClick={() => { const next = playMode === 'page' ? 'surah' : 'page'; setPlayMode(next); ls.set('rafeeq_quran_play_mode', next) }}
-                    className={'whitespace-nowrap rounded-lg border px-2 py-0.5 text-xs font-bold ' + (darkShell ? 'border-white/20 bg-white/10 text-mint' : 'border-amber-200 bg-white text-nile')}
-                  >
-                    {playMode === 'page' ? 'تلاوة الصفحة' : 'تلاوة السورة'}
-                  </button>
-                </div>
-              </div>
-            )}
+            {/* Brightness sits in the bar, not in the header: the header row already carries the title and four
+                controls, and a fifth pushes «الكهف · ص 293» into an ellipsis at 360px. The bar measures itself, so a
+                row here costs the scroller exactly its own height and the last line of the page stays reachable. */}
+            <div className="flex items-center gap-1.5" onClick={e => e.stopPropagation()}>
+              <Sun size={13} aria-hidden="true" className="shrink-0 opacity-70" />
+              <input
+                type="range"
+                min="60"
+                max="130"
+                step="5"
+                value={readerBright}
+                onChange={e => setBrightness(e.target.value)}
+                aria-label="سطوع صفحة المصحف"
+                data-testid="mushaf-brightness"
+                className="h-6 min-w-0 flex-1 accent-brand"
+              />
+              <span className="rf-num w-9 shrink-0 text-center text-xs font-bold">{readerBright}%</span>
+            </div>
+            {/* His interaction, 9 Dec: a long press on an ayah recites that ayah in the chosen reciter's voice, and
+                nothing else on the page answers a press. The two pickers that used to sit here, a «تلاوة آية» grid of
+                numbers and a «اختر آية» select, asked the reader to choose an ayah by its number instead of touching
+                it. The page is the picker now, and the reciter stays where it was, under the page. */}
+            <div className="flex items-center justify-between gap-1.5">
+              <span className="min-w-0 truncate text-xs font-bold text-brand dark:text-mint">
+                {playingAudio && curAyahObj ? `يتلو آية ${curAyahObj.n} (${curSurahName})` : 'اضغط مطولاً على أي آية تسمعها'}
+              </span>
+              <button
+                type="button"
+                onClick={() => { const next = playMode === 'page' ? 'surah' : 'page'; setPlayMode(next); ls.set('rafeeq_quran_play_mode', next) }}
+                className={'shrink-0 whitespace-nowrap rounded-lg border px-2 py-0.5 text-xs font-bold ' + (darkShell ? 'border-white/20 bg-white/10 text-mint' : 'border-amber-200 bg-white text-nile')}
+              >
+                {playMode === 'page' ? 'تلاوة الصفحة' : 'تلاوة السورة'}
+              </button>
+            </div>
             <div className="flex items-center justify-between gap-1.5">
               <button disabled={page <= 1} onClick={() => setPage(p => Math.max(1, p - 1))} className={'inline-flex shrink-0 items-center gap-0.5 rounded-lg px-2.5 py-1 font-bold shadow-sm disabled:opacity-40 ' + (darkShell ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-800')}>
                 <ChevronRight size={13} />السابقة
@@ -1541,13 +1504,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   return <>
     <MushafOfflineBar lang={lang}/>
     {audioErr && <p role="status" className="mb-2 text-center text-xs font-bold text-amber-600">{audioErr}</p>}
-    {playingAudio && !readingOpen && (
-      <div className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom,0px)+84px)] z-40 flex justify-center px-4">
-        <button type="button" onClick={stopQuranAudio} className="inline-flex items-center gap-2 rounded-full bg-night px-4 py-2 text-xs font-extrabold text-white shadow-lg ring-1 ring-white/10">
-          <Square size={12} fill="currentColor" /> إيقاف التلاوة
-        </button>
-      </div>
-    )}
+    {/* The floating «إيقاف التلاوة» pill that sat over the screen is gone (Ahmed, 9 Dec). There is one stop, in the
+        reader's own bottom bar, where the sound and the page are; the recitation cannot outlive the reader either,
+        because closing it already stops the audio. A second control floating over the app was a third answer to
+        the same question. */}
     <audio ref={quranAudioRef} preload="none" onEnded={handleAudioEnded} />
         {/* An error, a clean end and a stall are the same fact to the person: the sound stopped. Another server
             first; the stop inside radioDropped is for the case where the whole list is spent. */}
@@ -1566,7 +1526,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             <p className="min-w-0 text-start text-xs leading-5 text-slate-500 dark:text-slate-400">
                 {cachedCount === 0 && !dlState.busy ? 'المصحف كامل، أوفلاين بعد أول تحميل' : 'استكمال القراءة والتدبر'} · {readResume ? `كمّل من ${wirdResumeLabel(readResume)}` : 'هتبدأ من الفاتحة'} · {cachedCount > 0 ? `${arabicCount(cachedCount, PAGE_COUNT, { dropDigitForOneTwo: true })} أوفلاين` : 'حمّل جزءاً للقراءة بدون إنترنت'}
               </p>
-            <button onClick={() => openPageFullScreen(lastPage)} className="mt-3 inline-flex w-full items-center justify-center rounded-2xl bg-brand px-5 py-3 text-sm font-extrabold text-white shadow-sm">{mushafPrimaryLabel}</button>
+            <button onClick={() => openPageFullScreen(readResume?.page || lastPage)} className="mt-3 inline-flex w-full items-center justify-center rounded-2xl bg-brand px-5 py-3 text-sm font-extrabold text-white shadow-sm">{mushafPrimaryLabel}</button>
             {cachedCount === 0 && !dlState.busy && (
               <>
                 <p className="mt-2 text-start text-xs leading-5 text-slate-400">حمّل الـ604 صفحة مرة واحدة (يُفضل على واي فاي) واقرأ بعدها من غير نت. لو التحميل اتقطع، دوس نفس الزرار وهيكمّل من حيث وقف — المحفوظ مش بيضيع.</p>

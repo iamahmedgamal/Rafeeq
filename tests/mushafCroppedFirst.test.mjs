@@ -23,8 +23,10 @@ test('the raw file is a last resort: the fallback is armed by the failure, not b
   assert.match(reader, /setRawPage\(true\)\s*\n\s*setSvgFailed\(false\)/, 'only a failed cropped page arms it')
 })
 
-test('the direct candidates are the raw page files, so they cannot lead anywhere else', async () => {
+test('there is no direct candidate left: the page is the archive page or the reader says so', async () => {
   const cache = readFileSync(new URL('../src/utils/mushafCache.js', import.meta.url), 'utf8')
-  assert.match(cache, /export function mushafDirectImageCandidates\(page\) \{[^}]*return \[mushafSvgFallbackUrl\(page\), mushafSvgUrl\(page\)\]/s,
-    'the direct list is the raw file, which is why it is the last resort')
+  assert.match(cache, /export function mushafDirectImageCandidates\(\) \{[\s\S]*?return \[\]\n\}/,
+    'the reader no longer points its <img> at a CDN file at all')
+  assert.match(cache, /files\.quran\.app\/hafs\/madani\/zips/,
+    'the page comes from the same archive the reference app ships')
 })
