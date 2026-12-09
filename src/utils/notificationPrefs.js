@@ -40,7 +40,72 @@ export const LEGACY_NOTIFICATION_CHANNELS=[
   'rafeeq_family_tone_6_v7', 'rafeeq_family_tone_6_v7_novib'
 ]
 
-export const MUEZZINS=[]  // no adhan ships (Ahmed, 05/12/2026): prayer alerts use PRAYER_VOICES only
+export const MUEZZINS=[]  // the old muezzin list is gone; the recordings below are the adhan list now
+
+// The adhans the app can play. The picker, the plan and the native service all read this one list, so adding a
+// recording is a row here and nothing else: `file` is a recording bundled in the app (public/audio/adhan/, copied
+// into res/raw at build), `url` + `sha256` is one fetched the first time it is chosen, and `prayers` says which
+// prayers a recording is for, because a Fajr adhan is not the same recording as the rest of the day.
+export const ADHAN_NONE='none'
+export const ADHAN_SOUNDS=[
+  {id:'ahmed_al_imadi',label:'أذان أحمد العيمادي',labelEn:'Adhan — Ahmed Al-Imadi',file:'ahmed_al_imadi.ogg',seconds:178,prayers:'all'},
+  {id:'mishary_afasy_fajr',label:'أذان مشاري العفاسي — الفجر',labelEn:'Adhan — Mishary Alafasy (Fajr)',file:'mishary_afasy_fajr.ogg',seconds:183,prayers:['Fajr']},
+  // A dua is not a call to prayer: it is offered after the adhan, never as the sound of one. `afterOnly` keeps it
+  // out of every prayer row, so nobody can set a 23 second dua to play at prayer time.
+  {id:'dua_after_adhan',label:'دعاء بعد الأذان',labelEn:'Dua after the adhan',file:'dua_after_adhan.ogg',seconds:23,prayers:'all',afterOnly:true}
+]
+export const ADHAN_DIR='/audio/adhan/'
+// Where the choice lives. Its own key on purpose: this is the one notification setting that travels to the account,
+// and keeping it apart is what lets the sync carry the choice without carrying the rest of the notification prefs.
+export const ADHAN_CHOICE_KEY='rfq_adhan_sound_v1'
+
+// The plan writer is handed in by the app (utils/adhanPlan.js) instead of imported here: this module is loaded on
+// its own by tests and by the notification health card, and the plan only matters where there is an Android side
+// to hand it to.
+let adhanPlanWriter=null
+export function setAdhanPlanWriter(fn){adhanPlanWriter=typeof fn==='function'?fn:null}
+// Asked before an adhan is allowed to replace the ordinary notification: the native side answers whether Android
+// will wake the app on the minute. Defaults to false, so the notification stays until something proves the adhan
+// can be played on time.
+let adhanCapabilityReader=null
+export function setAdhanCapabilityReader(fn){adhanCapabilityReader=typeof fn==='function'?fn:null}
+
+export function adhanSoundById(id){return ADHAN_SOUNDS.find(s=>s&&s.id===id)||null}
+export function adhanSoundAppliesTo(sound,prayerKey){
+  if(!sound||sound.afterOnly)return false
+  if(sound.prayers==='all')return true
+  return Array.isArray(sound.prayers)&&sound.prayers.includes(prayerKey)
+}
+export function adhanSoundUrl(sound){return sound&&sound.file?ADHAN_DIR+sound.file:''}
+// What the native service plays: a bundled recording by its resource name, a downloaded one by its path.
+export function adhanNativeFile(sound){
+  if(!sound)return ''
+  if(sound.file)return 'raw:'+String(sound.file).replace(/\.[^.]+$/,'')
+  return sound.path||''
+}
+// The sound chosen for one prayer: the prayer's own choice when it has one, otherwise the one chosen for all.
+export function adhanSoundForPrayer(prefs,prayerKey){
+  const per=prefs&&prefs.adhanPerPrayer&&typeof prefs.adhanPerPrayer==='object'?prefs.adhanPerPrayer:{}
+  const own=adhanSoundById(per[prayerKey])
+  if(own&&adhanSoundAppliesTo(own,prayerKey))return own
+  const all=adhanSoundById(prefs&&prefs.adhanSound)
+  return all&&adhanSoundAppliesTo(all,prayerKey)?all:null
+}
+export function sanitizeAdhanChoice(raw){
+  const sound=ADHAN_SOUNDS.some(s=>s.id===raw?.sound&&!s.afterOnly)?raw.sound:ADHAN_NONE
+  const per={}
+  const given=raw&&raw.perPrayer&&typeof raw.perPrayer==='object'?raw.perPrayer:{}
+  for(const key of Object.keys(PRAYER_VOICES)){
+    if(ADHAN_SOUNDS.some(s=>s.id===given[key])&&adhanSoundAppliesTo(adhanSoundById(given[key]),key))per[key]=given[key]
+  }
+  return {sound,perPrayer:per}
+}
+export function readAdhanChoice(){
+  try{return sanitizeAdhanChoice(JSON.parse(localStorage.getItem(ADHAN_CHOICE_KEY)||'null'))}catch{return {sound:ADHAN_NONE,perPrayer:{}}}
+}
+export function saveAdhanChoice(choice){
+  try{localStorage.setItem(ADHAN_CHOICE_KEY,JSON.stringify(sanitizeAdhanChoice(choice)))}catch{}
+}
 
 export const PRAYER_VOICES={
   Fajr:{label:'الفجر',url:'/audio/prayer_fajr.mp3',raw:'prayer_fajr.mp3',channelId:'rafeeq_prayer_voice_fajr_v7'},
@@ -150,6 +215,8 @@ export const DEFAULT_SMART_TEMPLATES=[
 export const DEFAULT_NOTIF_PREFS={
   prayers:{Fajr:'adhan',Dhuhr:'adhan',Asr:'adhan',Maghrib:'adhan',Isha:'adhan'},
   adhanStyle:'voice',
+  adhanSound:ADHAN_NONE,
+  adhanPerPrayer:{},
   muezzin:'cairo_abdulbasit',
   appTone:'default',
   vibration:true,
@@ -210,13 +277,20 @@ export function getNotifPrefs(){
   const defTone=APP_TONES.some(t=>t.id===remote.defaultAppTone)?remote.defaultAppTone:'default'
   try{
     const raw=localStorage.getItem(KEY)
-    if(!raw)return {...DEFAULT_NOTIF_PREFS,...adviceDefaultsFromPolicy(),adhanStyle:defStyle,appTone:defTone}
+    if(!raw){
+      // Nothing saved on this device yet, but the account may carry an adhan from before a reinstall.
+      const restored=readAdhanChoice()
+      return {...DEFAULT_NOTIF_PREFS,...adviceDefaultsFromPolicy(),adhanStyle:defStyle,appTone:defTone,adhanSound:restored.sound,adhanPerPrayer:restored.perPrayer}
+    }
     const p=migrateNotifPrefs(JSON.parse(raw))
     const style=p.adhanStyle==='silent'?'silent':'voice'
     const tone=APP_TONES.some(t=>t.id===p.appTone)?p.appTone:defTone
+    const choice=readAdhanChoice()
     return{
       prayers:{...DEFAULT_NOTIF_PREFS.prayers,...(p.prayers||{})},
       adhanStyle:style,
+      adhanSound:choice.sound,
+      adhanPerPrayer:choice.perPrayer,
       muezzin:p.muezzin||'cairo_abdulbasit',
       appTone:tone,
       vibration:p.vibration!==undefined?!!p.vibration:true,
@@ -238,6 +312,11 @@ export function getNotifPrefs(){
 
 export function saveNotifPrefs(prefs){
   try{localStorage.setItem(KEY,JSON.stringify(prefs))}catch{}
+  // The chosen adhan keeps its own key, which is the one the account carries (utils/userSync.js). Writing it here
+  // means every path that saves a notification preference saves the choice with it.
+  if(prefs&&(prefs.adhanSound!==undefined||prefs.adhanPerPrayer!==undefined)){
+    saveAdhanChoice({sound:prefs.adhanSound,perPrayer:prefs.adhanPerPrayer})
+  }
   if(typeof window!=='undefined')window.dispatchEvent(new Event('rfq_notification_prefs'))
 }
 
@@ -273,7 +352,7 @@ function playWebAudioFallback(freqs = [523.25, 659.25, 783.99], dur = 0.22) {
   }
 }
 
-export async function previewAdhanSound(muezzinId='cairo_abdulbasit',style='voice',onEnded,prayerKey='Fajr',overrideUrl=''){
+export async function previewAdhanSound(muezzinId='cairo_abdulbasit',style='voice',onEnded,prayerKey='Fajr',overrideUrl='',maxSeconds=0){
   stopAdhanPreview()
   if(style==='silent')return {ok:false,reason:'silent'}
   const remote=getRemoteAudioConfig()
@@ -285,6 +364,10 @@ export async function previewAdhanSound(muezzinId='cairo_abdulbasit',style='voic
       previewAudio=audio
       audio.onended=()=>{stopAdhanPreview();if(onEnded)onEnded()}
       await audio.play()
+      // A preview of a three minute recording is a sample, not the recording: it is cut here so the person can
+      // hear what they are choosing without waiting out the whole adhan.
+      const cap=Number(maxSeconds)>0?Math.min(Number(maxSeconds),60):0
+      if(cap)previewTimer=setTimeout(()=>{stopAdhanPreview();if(onEnded)onEnded()},cap*1000)
       return {ok:true,src}
     }catch{}
   }
@@ -451,6 +534,11 @@ async function writeWorshipNotifications(timings,calendar,snapshot){
     if(perm?.display!=='granted')return false
     await ensureAdhanChannel(ln)
     const prefs=getNotifPrefs()
+    // An adhan stands in for the ordinary notification only when the system will wake the app on the minute. If
+    // the exact-alarm exemption is missing the alarm may land an hour late, so that prayer keeps its normal
+    // notification: a prayer that reaches the person late is worse than one that reaches them on time.
+    let canCover=false
+    try{if(adhanCapabilityReader)canCover=!!(await adhanCapabilityReader())}catch{}
     await ln.cancel({notifications:prayerNotificationIds.map(id=>({id}))}).catch(()=>{})
 
     const map=[['Fajr','الفجر',9101],['Dhuhr','الظهر',9102],['Asr','العصر',9103],['Maghrib','المغرب',9104],['Isha','العشاء',9105]]
@@ -458,11 +546,18 @@ async function writeWorshipNotifications(timings,calendar,snapshot){
     const timezone=snapshot.timezone||'Africa/Cairo'
     const dateKey=snapshot.dateKey||localDateKey(new Date(),timezone)
     const days=upcomingPrayerDays(calendar.length?calendar:[{dateKey,timings,timezone}],new Date(),PRAYER_HORIZON_DAYS)
+    // How far this scheduling reaches. The native plan (utils/adhanPlan.js) only covers what is past it, so a
+    // phone that opens the app every day never gets two alerts for one prayer.
+    let coveredUntil=0
     for(const [dayIndex,day] of days.entries())for(const [prayerIndex,[k,label]] of map.entries()){
       const mode=prefs.prayers?.[k]||'adhan'
       if(mode==='off')continue
       const at=prayerInstant(day.dateKey,day.timings?.[k],day.timezone)
       if(!at||at<=new Date())continue
+      // An adhan is a recording of up to three minutes and cannot come out of a notification channel. The audio
+      // service plays it and posts its own card, so nothing is scheduled here for that prayer at all.
+      if(mode==='adhan'&&adhanSoundForPrayer(prefs,k)&&canCover)continue
+      coveredUntil=Math.max(coveredUntil,at.getTime())
       const vib=prefs.vibration!==false
       const useSound=mode==='adhan'&&prefs.adhanStyle!=='silent'
       const ch=useSound?adhanChannelFor(prefs.muezzin,prefs.adhanStyle,k,vib):{id:withVibSuffix('rafeeq_adhan_silent_v3',vib),sound:undefined}
@@ -524,6 +619,9 @@ async function writeWorshipNotifications(timings,calendar,snapshot){
       try{await ln.schedule({notifications:notifs})}
       catch{await ln.schedule({notifications:notifs.map(n=>({...n,schedule:{...n.schedule,allowWhileIdle:false}}))})}
     }
+    // The plan the native side keeps: every adhan from today, and every ordinary alert past what was just
+    // scheduled. This is what keeps the alerts arriving after a month without opening the app.
+    try{if(adhanPlanWriter)await adhanPlanWriter({prefs,days,coveredUntil,allowAdhan:canCover})}catch{}
     return true
   }catch{return false}
 }

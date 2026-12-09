@@ -125,6 +125,7 @@ import GoogleSignInButton from './components/GoogleSignInButton'
 import { announceNotificationPermission, onNotificationPermission, readNotificationPermission, shouldAskForNotifications } from './utils/permissionTruth'
 import {useAppLang} from './utils/i18n'
 import {ADHAN_STYLES,APP_TONES,MUEZZINS,SMART_NOTIF_CATEGORIES,DEFAULT_NOTIF_PREFS,DEFAULT_SMART_TEMPLATES,getAdvicePolicy,getNotifPrefs,previewAdhanSound,previewRafeeqChime,saveNotifPrefs,scheduleSmartNotifications,stopAdhanPreview,syncRemoteAudioConfig} from './utils/notificationPrefs'
+import AdhanPicker from './components/AdhanPicker'
 import {withReferral,referralFromInstallReferrer,referralFromSearch,rememberOwnReferral,ownReferral} from './utils/referralLink'
 import {pendingReferral,rememberReferral,claimPendingReferral} from './utils/pendingReferral'
 import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,EARNED_BADGE_IDS,EARNED_BADGE_PROGRESS,GENDERS,PRO_NAME_COLORS,getTierForPoints,normalizeUsername,pickDefaultAvatar,referralCodeForUid,suggestUsername,computeEarnedBadges} from './utils/communityProfile'
@@ -1034,6 +1035,8 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
             <button type="button" onClick={async()=>{if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false);return}setTestMsg('');setPreviewPlaying(true);const r=await previewAdhanSound(nprefs.muezzin,nprefs.adhanStyle,()=>setPreviewPlaying(false),'Fajr');if(!r?.ok){setPreviewPlaying(false);setTestMsg(r?.reason==='silent'?'الوضع صامت حالياً.':'تعذر تشغيل الصوت، تأكد من رفع صوت الجهاز.')}}} className="shrink-0 whitespace-nowrap flex items-center gap-1 rounded-lg bg-mint-wash px-2.5 py-1 text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint"><Volume2 size={13}/>{previewPlaying?'إيقاف':'اسمع'}</button>
           </div>
           <PfSegment value={nprefs.adhanStyle} onChange={v=>updPref({...nprefs,adhanStyle:v})} options={ADHAN_STYLES.map(s=>[s.id,s.label])}/>
+          {/* The adhan itself: one recording for every prayer or one per prayer, previewed and stopped in place. */}
+          {nprefs.adhanStyle!=='silent'&&<div className="mt-3"><AdhanPicker prefs={nprefs} onChange={next=>updPref(next)} onMessage={setTestMsg} lang={lang}/></div>}
           {/* The preview buttons have always set a sentence here when the sound could not play; nothing rendered it, so
               «تعذر تشغيل الصوت» never reached the person. The line shows whatever the last action actually reported. */}
           {testMsg&&<p role="status" aria-live="polite" className="mt-2 rounded-lg bg-paper px-2.5 py-1.5 text-xs font-semibold text-slate-600 dark:bg-night dark:text-slate-300">{testMsg}</p>}

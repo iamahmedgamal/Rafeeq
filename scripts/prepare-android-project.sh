@@ -60,6 +60,11 @@ mkdir -p $R/raw
 for f in public/audio/prayer_*.mp3; do
   [ -f "$f" ] && cp "$f" "$R/raw/$(basename "$f")"
 done
+# The adhan recordings that ship inside the app. Each one is a row in the app's own catalogue, and the native
+# service plays it from res/raw; a recording that is not in the repository is simply not copied.
+for f in public/audio/adhan/*.ogg; do
+  [ -f "$f" ] && cp "$f" "$R/raw/$(basename "$f")"
+done
 # Firebase config (needed for Google sign-in on Android)
 if [ -f google-services.json ]; then cp google-services.json android/app/google-services.json; else echo "ERROR: google-services.json not found!"; exit 1; fi
 mkdir -p $R/xml android/app/src/main/java/eg/rafeeq/app
@@ -83,7 +88,11 @@ svc_and_widgets = '''    <service android:name="eg.rafeeq.app.RafeeqAudioService
     <receiver android:name="eg.rafeeq.app.MedWidgetProvider" android:exported="true" android:label="رفيق — متابعة الأدوية"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_med_info" /></receiver>
     <receiver android:name="eg.rafeeq.app.ExpensesWidgetProvider" android:exported="false" android:label="رفيق — مصروفاتك"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_expenses_info" /></receiver>
     <activity android:name="eg.rafeeq.app.ExpenseQuickAddActivity" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:taskAffinity="" android:excludeFromRecents="true" android:launchMode="singleTask" android:windowSoftInputMode="stateVisible|adjustResize" />
-    <receiver android:name="eg.rafeeq.app.RadioWidgetProvider" android:exported="false" android:label="رفيق — إذاعة القرآن"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /><action android:name="eg.rafeeq.app.RADIO_STATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_radio_info" /></receiver>'''
+    <receiver android:name="eg.rafeeq.app.RadioWidgetProvider" android:exported="false" android:label="رفيق — إذاعة القرآن"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /><action android:name="eg.rafeeq.app.RADIO_STATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_radio_info" /></receiver>
+    <receiver android:name="eg.rafeeq.app.HijriWidgetProvider" android:exported="false" android:label="رفيق — التاريخ الهجري"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_hijri_info" /></receiver>
+    <receiver android:name="eg.rafeeq.app.TasbihWidgetProvider" android:exported="false" android:label="رفيق — السبحة"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_tasbih_info" /></receiver>
+    <receiver android:name="eg.rafeeq.app.RamadanWidgetProvider" android:exported="false" android:label="رفيق — رمضان"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /><action android:name="android.intent.action.BOOT_COMPLETED" /><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /><action android:name="android.intent.action.TIME_SET" /><action android:name="android.intent.action.TIMEZONE_CHANGED" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_ramadan_info" /></receiver>
+    <receiver android:name="eg.rafeeq.app.AdhanAlarmReceiver" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /><action android:name="android.intent.action.TIME_SET" /><action android:name="android.intent.action.TIMEZONE_CHANGED" /></intent-filter></receiver><receiver android:name="eg.rafeeq.app.AdhanPermissionReceiver" android:exported="false"><intent-filter><action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" /></intent-filter></receiver>'''
 if 'android:scheme="eg.rafeeq.app"' not in ms:
     links = '''    <intent-filter>
             <action android:name="android.intent.action.VIEW" />
@@ -121,6 +130,7 @@ public class MainActivity extends BridgeActivity {
     registerPlugin(PageRangePlugin.class);
     registerPlugin(MediaNotifPlugin.class);
     registerPlugin(WidgetBridgePlugin.class);
+    registerPlugin(AdhanBridgePlugin.class);
     registerPlugin(RafeeqSystemPlugin.class);
     super.onCreate(savedInstanceState);
     // CI smoke hook: active only when the launch intent carries

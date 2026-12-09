@@ -5,7 +5,9 @@ import { getDatedPrayerState } from './worshipHelpers'
 import { expensesWidgetData } from './expensesStore'
 import { HEALTH_FEATURES } from './features'
 import { drainWidgetExpenses } from './widgetExpenseQueue'
-import { widgetHijriRows } from './hijriEgypt'
+import { egyptHijri, widgetHijriRows } from './hijriEgypt'
+import { HIJRI_MONTHS_AR } from './dateFormat'
+import { localDateKey } from './prayerCalendar'
 
 export const WIDGET_DEFS = [
   { id: 'prayer', title: '🕌 الصلاة القادمة', desc: 'يعرض اسم ووقت الصلاة القادمة والمحافظة على الشاشة الرئيسية' },
@@ -13,6 +15,9 @@ export const WIDGET_DEFS = [
   ...(HEALTH_FEATURES ? [{ id: 'med', title: '💊 متابعة الأدوية', desc: 'يعرض أقرب دواء مسجل للأسرة أو الأطفال' }] : []),
   { id: 'expenses', title: '💸 مصروفاتك', desc: 'صرفت كام الشهر ده، وزرار تسجّل مصروف بسرعة' },
   { id: 'radio', title: 'إذاعة القرآن', desc: 'اضغط يشتغل البث واضغط تاني يوقف، من غير ما تفتح التطبيق' },
+  { id: 'hijri', title: '🌙 التاريخ الهجري', desc: 'تاريخ النهارده الهجري من نفس الجدول اللي التطبيق بيستخدمه، ويتحدّث لوحده' },
+  { id: 'tasbih', title: '📿 السبحة', desc: 'عدّاد تسبيح بضغطة واحدة، بيتحفظ من غير ما تفتح التطبيق' },
+  { id: 'ramadan', title: '🌙 فاضل كام لرمضان', desc: 'عدّ تنازلي لرمضان، بيتحدّث كل يوم لوحده' },
 ]
 
 // The Quran radio widget plays the same stream the worship screen plays, through RafeeqAudioService.
@@ -93,7 +98,36 @@ export function buildWidgetSnapshot() {
     if(m){weatherLat=m[1];weatherLng=m[2]}
     else{const c=PRAYER_CITY_COORDS[prayerCityPreference()];if(c){weatherLat=String(c[0]);weatherLng=String(c[1])}}
   }catch{}
+  // The Hijri date, the tasbih and the Ramadan countdown. The Hijri date comes from the same Egypt table the app
+  // and the prayer widget read, so the home screen cannot show a different day from the app.
+  const zone = prayerTimezone || 'Africa/Cairo'
+  const todayKey = localDateKey(new Date(), zone)
+  let hijriMain = '—', hijriSub = ''
+  try {
+    const hijri = egyptHijri(todayKey, widgetHijriRows())
+    if (hijri) {
+      hijriMain = `${hijri.day} ${HIJRI_MONTHS_AR[(Number(hijri.month) - 1 + 12) % 12] || ''} ${hijri.year}`
+      hijriSub = hijri.estimated ? 'تقدير' : ''
+    }
+  } catch {}
+  // The next first of Ramadan the announced table covers. The widget counts down to it itself, one refresh a day.
+  let ramadanStart = '', ramadanDate = ''
+  try {
+    const rows = widgetHijriRows()
+    const next = rows.filter(r => Number(r.hm) === 9 && String(r.start) >= todayKey).sort((a, b) => String(a.start).localeCompare(String(b.start)))[0]
+    if (next) { ramadanStart = String(next.start); ramadanDate = `1 رمضان ${next.hy}` }
+  } catch {}
   return {
+    hijriTitle: '🌙 التاريخ الهجري',
+    hijriMain,
+    hijriSub,
+    hijriDate: todayKey,
+    tasbihTitle: '📿 السبحة',
+    tasbihLabel: 'سبحان الله وبحمده',
+    tasbihTarget: '33',
+    ramadanTitle: '🌙 رمضان',
+    ramadanDate,
+    ramadanStart,
     weatherLat,weatherLng,prayerLat,prayerLng,
     prayerDate,
     prayerTimezone,
