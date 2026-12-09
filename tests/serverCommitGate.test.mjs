@@ -37,30 +37,56 @@ const statementEnd = (lines, start) => {
   return start
 }
 
-const uncheckedCommits = () => {
+// A commit call is either the global fetch or an injected fetcher. Both are the same Firestore call, so both are held
+// to the same rule: the answer is kept and read. The injected name is not an exemption - it is why server/ was never
+// scanned, and server/ is 61 files of the same writes.
+const COMMIT_CALL = /(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*await\s+(?:fetch|fetcher)\(/
+
+export const commitProblems = (file, lines) => {
   const problems = []
-  for (const file of [...filesUnder('api'), ...filesUnder('workers')]) {
-    const lines = readFileSync(file, 'utf8').split('\n')
-    lines.forEach((line, index) => {
-      if (!line.includes(':commit`')) return
-      const end = statementEnd(lines, index)
-      const assigned = /(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*await\s+fetch\(/.exec(line)
-      if (!assigned) {
-        problems.push(`${file}:${index + 1} is awaited without keeping the response`)
-        return
-      }
-      const name = assigned[1]
-      const after = lines.slice(end + 1, end + 9).join('\n')
-      const checked = new RegExp(`\\b${name}\\.(ok|status)\\b`).test(after)
-      if (!checked) problems.push(`${file}:${index + 1} never reads ${name}.ok`)
-    })
+  lines.forEach((line, index) => {
+    if (!line.includes(':commit`')) return
+    const end = statementEnd(lines, index)
+    const assigned = COMMIT_CALL.exec(line)
+    if (!assigned) {
+      problems.push(`${file}:${index + 1} is awaited without keeping the response`)
+      return
+    }
+    const name = assigned[1]
+    const after = lines.slice(end + 1, end + 9).join('\n')
+    if (!new RegExp(`\\b${name}\\.(ok|status)\\b`).test(after)) problems.push(`${file}:${index + 1} never reads ${name}.ok`)
+  })
+  return problems
+}
+
+const SCANNED = ['api', 'workers', 'server']
+
+const uncheckedCommits = (dirs = SCANNED) => {
+  const problems = []
+  for (const dir of dirs) {
+    for (const file of filesUnder(dir)) problems.push(...commitProblems(file, readFileSync(file, 'utf8').split('\n')))
   }
   return problems
 }
 
-test('every :commit in api/ and workers/ has its answer read', () => {
+test('every :commit in api/, workers/ and server/ has its answer read', () => {
   const problems = uncheckedCommits()
   assert.deepEqual(problems, [], `unchecked commits:\n${problems.join('\n')}`)
+})
+
+test('server/ is scanned, not left out', () => {
+  assert.deepEqual(uncheckedCommits(['server']), [], 'server/ has an unchecked commit')
+  // The four files that call an injected fetcher are covered by the same rule, not skipped by name.
+  for (const file of ['server/_filterReview.js', 'server/_paymentAlerts.js', 'server/_postEdits.js', 'server/_supportReplies.js']) {
+    assert.ok(readFileSync(file, 'utf8').includes(':commit`'), `${file} still writes through :commit`)
+    assert.deepEqual(commitProblems(file, readFileSync(file, 'utf8').split('\n')), [], `${file} stopped reading its answer`)
+  }
+})
+
+test('the rule catches an injected fetcher that nobody reads', () => {
+  assert.deepEqual(commitProblems('x.js', ['const a = await fetcher(`${b}:commit`, {})']), ['x.js:1 never reads a.ok'])
+  assert.deepEqual(commitProblems('x.js', ['const a = await fetcher(`${b}:commit`, {})', 'if (!a.ok) return']), [])
+  assert.deepEqual(commitProblems('x.js', ['await fetch(`${b}:commit`, {})']), ['x.js:1 is awaited without keeping the response'])
 })
 
 test('the family Pro sync answers a refused commit with a failure, not 200', () => {
