@@ -93,6 +93,14 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-tap-highlight-color: transparent;
 }
+/* 9 Dec: the cards sat on a flat paper, so a white card had no surface to stand on. A 5% wash of the
+   theme's own nile over the first 240dp separates the two without moving the colour's identity, and
+   it is one static background image: no animation, no repaint after the first paint. Light theme only -
+   in the night themes the paper is already a surface and a wash on it would only muddy it. */
+html:not(.dark) body {
+  background-image: linear-gradient(180deg, rgb(var(--c-nile) / .05) 0, rgb(var(--c-nile) / 0) 240px);
+  background-repeat: no-repeat;
+}
 
 h1, h2, .font-display {
   font-family: 'Alexandria', system-ui, sans-serif;
@@ -275,6 +283,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .rf-tap {
   transition: transform .14s cubic-bezier(.23,1,.32,1), box-shadow .18s linear, background-color .18s linear;
 }
+/* 9 Dec, from Ahmed's note that the home needed روح: three moves, each one transform + opacity only so
+   the compositor carries it and nothing repaints or reflows, and each one removed outright under
+   prefers-reduced-motion rather than softened. */
+@keyframes rf-prayer-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* The track is drawn right-to-left in Arabic, so the fill grows out of its right end. */
+.rf-prayer-fill { transform-origin: right center; animation: rf-prayer-fill .6s cubic-bezier(.23,1,.32,1) both; }
+@keyframes rf-tile-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.rf-tile-in { animation: rf-tile-in .22s cubic-bezier(.23,1,.32,1) both; }
+@keyframes rf-tick { from { opacity: .35; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.rf-tick { animation: rf-tick .16s cubic-bezier(.23,1,.32,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .rf-prayer-fill, .rf-tile-in, .rf-tick { animation: none !important; }
+}
+
 .rf-tap:active {
   transform: scale(0.97);
 }
@@ -361,10 +383,13 @@ html.amoled {
    a 100% white fill with a hard edge between them at x=282 (390) and x=259 (360). The track is a groove, not a panel:
    14% white keeps the line and lets the fill be the only thing the eye stops on. */
 .rf-prayer-card { display: block; --rf-card-ink: #fff; --rf-card-2nd-ink: #fff; --rf-fasting-ink: #fff; --rf-card-amber-track: rgb(255 255 255 / .14); --rf-card-amber: #fff; }
+/* 9 Dec: both halves of the card are the same nile, so the seam between them was a white 18% line. It is
+   the theme's own brass now, at 55%: the edge comes from a hairline in the theme's accent rather than from
+   filling more of the card with colour, and brass stays the one rare highlight it is meant to be. */
 .rf-prayer-body { box-sizing: border-box; display: flex; width: 100%; height: 134px; flex-direction: column;
-  padding: 14px 16px; border: 1px solid rgb(var(--c-line)); border-bottom: 1px solid rgb(255 255 255 / .18); border-radius: 20px 20px 0 0;
+  padding: 14px 16px; border: 1px solid rgb(var(--c-line)); border-bottom: 1px solid rgb(var(--c-brass) / .55); border-radius: 20px 20px 0 0;
   background: rgb(var(--c-nile)); color: #fff; }
-.dark .rf-prayer-body { border-color: rgb(var(--c-night-line)); border-bottom-color: rgb(255 255 255 / .18); }
+.dark .rf-prayer-body { border-color: rgb(var(--c-night-line)); border-bottom-color: rgb(var(--c-brass) / .45); }
 .rf-prayer-card.rf-no-strip .rf-prayer-body { border-bottom: 1px solid rgb(255 255 255 / .18); border-radius: 20px; }
 .dark .rf-prayer-card.rf-no-strip .rf-prayer-body { border-bottom-color: rgb(255 255 255 / .18); }
 /* The 7dp dot with its 5dp halo at 14% of the same amber, the card's one accent mark. */
