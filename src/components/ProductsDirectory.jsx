@@ -12,6 +12,7 @@ import { alternativesFor, codeFromScan, currentProductClassification, displayBar
 import { EGYPT_PRODUCTS_SEED } from '../data/productsSeed'
 import { mergeProductSources } from '../utils/productMerge'
 import { missReportState, reportBarcodeMiss, validMissCode } from '../utils/barcodeMiss'
+import { isoToDmy } from '../utils/dateFormat'
 import { watchBarcode, readWatched } from '../utils/barcodeWatch'
 import { nextScanHold } from '../utils/scanHold'
 import { brandAliasesFor, canonicalBrandKey } from '../data/brandAliases'
@@ -190,6 +191,9 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
   const brandRuled = !!brandHit && brandHitVerdict.tone !== 'unknown' && !brandHitVerdict.needsReview
   const noRecordLabel = en ? 'Not in our records' : 'منتج مش مسجّل عندنا'
   const brandSourceName = useMemo(() => { try { return new URL(brandHit?.source || '').hostname.replace(/^www\./, '') } catch { return '' } }, [brandHit])
+  // A source with no date says nothing about how current the verdict is. The row carries the day it was
+  // read, so the card prints it next to the source, as its own field and never inside a sentence.
+  const brandReviewedAt = useMemo(() => isoToDmy(brandHit?.checkedAt || ''), [brandHit])
   // Where the barcode is registered, from the GS1 prefix. It is a fact about the number, not a verdict:
   // the same number can be on a product made anywhere.
   const gs1Hint = useMemo(() => exact ? gs1CountryHint(exact) : null, [exact])
@@ -538,7 +542,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       {exact&&<span className={'inline-block rounded-full px-2.5 py-0.5 text-xs font-bold '+(brandRuled?BRAND_STATUS_TONES[brandHitVerdict.tone]:label.unknown[2])}>{brandRuled?(en?'Brand: '+brandHitVerdict.en:'العلامة '+brandHitVerdict.ar):noRecordLabel}</span>}
       {exact&&brandHit&&<p className="text-xs font-semibold text-slate-600 dark:text-slate-300">{tr(tx('products-not-added'),'The product itself has no record with us; the verdict above is the brand’s.')}</p>}
       {exact&&brandHit&&brandHit.prefixBasis&&<p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{en?'The prefix behind this number is inferred from the product catalogue, not from the brand page: ':'البريفيکس اللي ورا الرقم ده مستنتج من كتالوج المنتجات، مش من صفحة العلامة: '}<bdi>{Object.entries(brandHit.prefixBasis.counts).map(([prefix,count],index,all)=><span key={prefix} className="inline-block whitespace-nowrap" dir="ltr">{`${prefix} (${count}${en?(count===1?' product':' products'):(count>=3&&count<=10?' منتجات':' منتج')})`}{index<all.length-1?(en?',\u00A0':'، '):''}</span>)}</bdi></p>}
-      {exact&&brandHit&&isValidHttpsUrl(brandHit.source)&&<div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs"><a className={link} href={brandHit.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/><bdi dir="ltr">{brandSourceName||tr('المصدر','Source')}</bdi></a></div>}
+      {exact&&brandHit&&isValidHttpsUrl(brandHit.source)&&<div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs"><a className={link} href={brandHit.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/><bdi dir="ltr">{brandSourceName||tr('المصدر','Source')}</bdi></a>{brandReviewedAt&&<span className="text-slate-500 dark:text-slate-400">{en?'Last reviewed ':'آخر مراجعة '}<bdi dir="ltr">{brandReviewedAt}</bdi></span>}</div>}
       {exact&&!brandHit&&<p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{tr('ده مش معناه إنه مش مقاطعة.','This does not mean it is not boycotted.')}</p>}
       {exact&&!brandHit&&gs1Hint&&<p className="text-xs font-semibold leading-5 text-slate-600 dark:text-slate-300">{en?'Barcode registered in '+gs1Hint.en:'الباركود ده مسجّل في '+gs1Hint.ar}</p>}
       {!exact&&<p className="text-sm leading-6 text-slate-600 dark:text-slate-300">{narrowed?tr('جرّب اسم تاني أو امسح الفلاتر.','Try another name or clear the filters.'):tr('تقدر تبعت اسم منتج ورابط مصدره لرادار، ويتضاف للدليل بعد المراجعة والنشر.','Send a product name and its source to Radar for review and publication.')}</p>}

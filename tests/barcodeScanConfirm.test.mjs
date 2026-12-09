@@ -151,3 +151,10 @@ test('a card with no ruling offers the report before anything was sent', () => {
   const src = read('src/components/ProductsDirectory.jsx')
   assert.match(src, /reportState===''&&<button[^>]*onClick=\{reportUnknown\}/, 'the card has no one-tap report')
 })
+
+test('the brand card says when its source was read', () => {
+  const src = read('src/components/ProductsDirectory.jsx')
+  assert.match(src, /brandReviewedAt/, 'the card never shows when the brand row was last reviewed')
+  assert.match(src, /isoToDmy\(brandHit\?\.checkedAt/, 'the review date is not read from the brand row')
+  assert.match(src, /Last reviewed|آخر مراجعة/, 'no label for the review date')
+})
