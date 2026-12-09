@@ -253,5 +253,5 @@ test('a metro price names the page it came from and the day it was read', () => 
   assert.match(answer.sentence, /بوابة محافظة القاهرة/)
   assert.match(answer.sentence, /آخر تحديث على الصفحة: يونيو 2026/)
   // The day the page was read reaches the reader in words like every other day on a screen, not 09/12/2026. Ahmed, 9 Dec.
-  assert.match(answer.sentence, /اتقرأت 9 ديسمبر 2026/)
+  assert.match(answer.sentence, /اتقرأت 10 ديسمبر 2026/)
 })

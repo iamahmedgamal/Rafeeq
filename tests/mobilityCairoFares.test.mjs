@@ -30,7 +30,7 @@ test('مصدر تعريفة المترو صفحة رسمية بتنشر الشر
   // الصفحة دي على بوابة محافظة القاهرة، وبتنشر شرائح المترو كلها مش شرائح خط واحد،
   // فبقت هي المصدر بدل صفحة مشغّل الخط الثالث اللي كانت محدودة بخط واحد.
   assert.match(METRO_FARE_SOURCE.url,/^https:\/\/www\.cairo\.gov\.eg\/ar\/governorate-services\/transportation-services\/metro\/metro-tickets\/$/)
-  assert.equal(METRO_FARE_SOURCE.checkedAt,'2026-12-09')
+  assert.equal(METRO_FARE_SOURCE.checkedAt,'2026-12-10')
   assert.equal(METRO_FARE_SOURCE.sourceStamp,'يونيو 2026')
   assert.deepEqual(METRO_FARE_SOURCE.tiers.map(t=>[t.stations,t.price]),[[9,10],[16,12],[23,15],[39,20]])
   assert.match(METRO_FARE_SOURCE.note,/يونيو 2026/)
