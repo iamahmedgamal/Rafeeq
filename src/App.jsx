@@ -768,7 +768,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
                 : (PRO_UPSELL_ENABLED && <button type="button" data-pro-badge="free" onClick={()=>requestOpenSubscription()} className="inline-flex items-center gap-1 rounded-full bg-white/12 px-2 py-0.5 text-xs font-extrabold text-brass ring-1 ring-brass/40"><Crown size={11} aria-hidden="true"/>اشترك في رفيق برو · شوف المزايا</button>)}</div>
               <p className={'truncate text-lg font-extrabold '+(profIsPro&&cColor?'rf-glow-name':'')} title={cName||au.displayName||''} style={{color:profIsPro&&cColor?(NAME_ON_DARK[cColor.toUpperCase()]||liftForDark(cColor,nileHex())):'#fff'}}>{cName||au.displayName||'ملفك الشخصي'}</p>
               {cUsername&&<p className="truncate text-[12px] font-semibold text-mint" dir="ltr" title={'@'+cUsername} style={{textAlign:'start'}}>@{cUsername}</p>}
-              <p className="truncate text-xs leading-5 text-white/60" dir="ltr" title={au.email} style={{textAlign:'start'}}>{au.email}</p>
+              <p className="break-all text-xs leading-5 text-white/60" dir="ltr" title={au.email} style={{textAlign:'start'}}>{au.email}</p>
             </div>
             <button type="button" onClick={()=>setSheet('edit')} className="shrink-0 rounded-xl bg-white/12 px-3 py-2 text-[12px] font-bold text-white ring-1 ring-white/20 hover:bg-white/20">{en?'Edit':'تعديل'}</button>
           </div>

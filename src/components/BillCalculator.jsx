@@ -1,3 +1,4 @@
+import { ltrRange } from '../utils/bidi'
 import { trEn } from '../utils/i18nContent'
 import CatalogEvidence from './ui/CatalogEvidence'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
@@ -37,7 +38,7 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
   const kodiNote=en
     ? `A code meter is billed at a flat ${kodiRate} EGP per kWh with no tiers, and no customer-service fee is published for code meters, so none is included here. If you hold a utility connection approval certificate, distributors bill the code meter on tiers until it becomes a legal meter (Egyptian Electricity Holding Company statement, 6 September 2026), so ask your distributor about your case.`
     : trEn('العداد الكودي بيتحاسب بسعر موحد {rate} جنيه للكيلووات من غير شرائح، ومفيش رسوم خدمة عملاء منشورة للعداد الكودي فمش محسوبة هنا. ولو معاك شهادة موافقة على توصيل المرافق، شركات التوزيع بتحاسب العداد الكودي بنظام الشرائح لحد ما يتحول لعداد قانوني (بيان الشركة القابضة لكهرباء مصر 6 سبتمبر 2026)، فاسأل شركة التوزيع عن حالتك.',lang,{rate:kodiRate})
-  const exampleTier=slabEn(exampleElectricity.slabLabel,en)
+  const exampleTier=ltrRange(slabEn(exampleElectricity.slabLabel,en))
   const waterRes=calcWaterBill(m3,sewage,waterSlabs)
   const gasRes=calcGasBill(gasM3)
 
@@ -75,7 +76,7 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
         <input type="range" min="0" max={maxKwh} step="10" value={kwh} onChange={e=>{setHasUserInput(true);setKwh(Math.min(maxKwh,Math.max(0,Number(e.target.value)||0)))}} className="w-full accent-brand"/>
         <div className="flex items-center gap-2 mt-2">
           <input type="number" min="0" max={maxKwh} value={kwh} onChange={e=>{setHasUserInput(true);setKwh(Math.min(maxKwh,Math.max(0,Number(e.target.value)||0)))}} className="w-28 rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs font-bold dark:border-night-line dark:bg-night"/>
-          <span className="rounded-xl bg-mint-wash px-2.5 py-1.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{isKodi?(en?`Flat ${kodiRate} EGP/kWh`:`سعر موحد ${kodiRate} جنيه/ك.و.س`):slabEn(elecRes.slabLabel,en)}</span>
+          <span className="rounded-xl bg-mint-wash px-2.5 py-1.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{isKodi?(en?`Flat ${kodiRate} EGP/kWh`:`سعر موحد ${kodiRate} جنيه/ك.و.س`):ltrRange(slabEn(elecRes.slabLabel,en))}</span>
         </div>
       </div>
 
@@ -102,7 +103,7 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
         <div className="flex flex-wrap items-center justify-between gap-2 mt-2">
           <div className="flex items-center gap-2">
             <input type="number" min="0" max="500" value={m3} onChange={e=>{setHasUserInput(true);setM3(Math.max(0,Number(e.target.value)||0))}} className="w-24 rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs font-bold dark:border-night-line dark:bg-night"/>
-            <span className="rounded-xl bg-[#EDF2F8] px-2.5 py-1.5 text-xs font-bold text-nile dark:bg-[#6488B9]/20 dark:text-mint">{slabEn(waterRes.slabLabel,en)}</span>
+            <span className="rounded-xl bg-[#EDF2F8] px-2.5 py-1.5 text-xs font-bold text-nile dark:bg-[#6488B9]/20 dark:text-mint">{ltrRange(slabEn(waterRes.slabLabel,en))}</span>
           </div>
           <label className="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
             <input type="checkbox" checked={sewage} onChange={e=>setSewage(e.target.checked)} className="accent-brand"/>
@@ -123,7 +124,7 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
     </div>:<div className="space-y-3">
       <div className="flex items-center justify-between text-xs"><span className="font-bold">{trEn('استهلاك الغاز الطبيعي (م³)', lang)}</span><span className="font-extrabold text-brand">{gasM3} {trEn('م³', lang)}</span></div>
       <input type="range" min="1" max="150" value={gasM3} onChange={e=>{setHasUserInput(true);setGasM3(Number(e.target.value))}} className="w-full accent-brand"/>
-      <div className="rounded-2xl bg-paper p-3 text-xs dark:bg-night flex items-center justify-between"><span>{gasRes.tier}</span><div className="text-end"><div className="text-xs text-slate-500">{trEn('الإجمالي التقديري', lang)}</div><strong className="text-base text-brand">{gasRes.total} {trEn('ج.م', lang)}</strong></div></div>
+      <div className="rounded-2xl bg-paper p-3 text-xs dark:bg-night flex items-center justify-between"><span>{ltrRange(gasRes.tier)}</span><div className="text-end"><div className="text-xs text-slate-500">{trEn('الإجمالي التقديري', lang)}</div><strong className="text-base text-brand">{gasRes.total} {trEn('ج.م', lang)}</strong></div></div>
     </div>}
 
         <div className="rounded-2xl border border-softgray bg-paper p-3 text-xs leading-6 text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300 space-y-1">

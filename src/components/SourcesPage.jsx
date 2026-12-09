@@ -55,7 +55,10 @@ export default function SourcesPage({ lang = 'ar' }) {
       manual: service.contentEdit && service.contentEdit.verification === 'unconfirmed'
         ? { url: /^https:\/\//.test(String(service.contentEdit.sourceUrl || '')) ? service.contentEdit.sourceUrl : '', note: String(service.contentEdit.source || ''), date: isDate(String(service.contentEdit.recordedAt || '').slice(0, 10)) ? String(service.contentEdit.recordedAt).slice(0, 10) : '' }
         : null,
-      hosts: [page && hostOf(page.url), ...(Array.isArray(service.extraSources) ? service.extraSources.map(hostOf) : [])].filter(Boolean)
+      hosts: [page && hostOf(page.url), ...(Array.isArray(service.extraSources) ? service.extraSources.map(hostOf) : [])].filter(Boolean),
+      // 9 Dec, Ahmed: the page said «كل سطر معاه تاريخ قراءة صفحته» and the collapsed rows showed a service and a
+      // host only, so the date lived one tap deeper than the sentence promised. The row now carries it.
+      read: page && isDate(page.readDate) ? page.readDate : ''
     }
   }), [])
   const term = query.trim().toLowerCase()
@@ -84,9 +87,12 @@ export default function SourcesPage({ lang = 'ar' }) {
     <ul className="space-y-2">
       {shown.map(row => <li key={row.id} className="rounded-xl border border-line dark:border-night-line">
         <details data-testid={'sources-service-' + row.id}>
-          <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-2 p-3 font-bold text-nile dark:text-white">
+          <summary className="flex min-h-12 cursor-pointer items-start justify-between gap-2 p-3 font-bold text-nile dark:text-white">
             <span className="min-w-0">{row.name}</span>
-            <span className="shrink-0 text-xs font-normal text-slate-500 dark:text-slate-400">{row.page ? hostOf(row.page.url) : (en ? 'no page' : 'مفيش صفحة')}</span>
+            <span className="shrink-0 text-end text-xs font-normal text-slate-500 dark:text-slate-400">
+              {row.page ? hostOf(row.page.url) : (en ? 'no page' : 'مفيش صفحة')}
+              {row.page && <span data-testid="sources-row-date" className="mt-0.5 block">{row.read ? (en ? 'read ' : 'اتقرأت ') + dmy(row.read) : (en ? 'no read date' : 'مفيش تاريخ قراءة')}</span>}
+            </span>
           </summary>
           <div className="space-y-2 px-3 pb-3">
             {row.page
