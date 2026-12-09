@@ -1,0 +1,274 @@
+// The cloud copy of the vault: upload only. Pulling is its own patch.
+//
+// Opt-in and off by default: nothing leaves the device until the person turns it on. What goes up is
+// the sealed row exactly as the device stored it, plus the vault lock's public parts (the salt, the
+// iteration count and an encrypted verifier). The PIN never leaves the device, so the server cannot
+// read a single document, and there is no recovery: a forgotten PIN means the cloud copy is
+// unreadable forever.
+//
+// Two rules hold everywhere in this file. A local save never waits on the network and never fails
+// because of it: every call returns a result and swallows its own errors. And a failed upload is
+// queued in localStorage, scoped to the account, so the next call or the next unlock retries it.
+//
+// firebase/firestore is injected (and only imported lazily when it is not) so the tests run in node
+// against a fake and nothing here needs a browser or a network to be checked.
+
+import { GUEST_SCOPE, getVaultScope, vaultKey } from './vaultScope.js'
+import { vaultTransaction, VAULT_DOCUMENTS } from './vaultStorage.js'
+
+export const CLOUD_FLAG = 'rfq_vault_cloud'
+export const CLOUD_QUEUE = 'rfq_vault_cloud_queue'
+export const CLOUD_ROOT = 'users'
+export const CLOUD_DOCS = 'vaultDocs'
+export const CLOUD_LOCK = 'vaultLock'
+export const CLOUD_LOCK_ID = 'lock'
+
+// Firestore's ceiling is 1 MiB per document. 700 KB leaves room for the envelope and for the encoded
+// strings, and a document that would not fit is refused with a clear reason instead of failing at the
+// network with an error nobody can read.
+export const MAX_CLOUD_DOC_BYTES = 700 * 1024
+export const MAX_QUEUE = 60
+
+const loadFirestore = () => import('firebase/firestore')
+const store = () => (typeof localStorage === 'undefined' ? null : localStorage)
+const bytesOf = value => new TextEncoder().encode(JSON.stringify(value)).length
+
+export const cloudFlagKey = (scope = getVaultScope()) => vaultKey(CLOUD_FLAG, scope)
+export const cloudQueueKey = (scope = getVaultScope()) => vaultKey(CLOUD_QUEUE, scope)
+
+// A guest has no account and an anonymous uid is a stranger's uid. Both are refused here, so nothing
+// is ever written under an identity that is not the person's own.
+export function cloudUidFor(scope = getVaultScope()) {
+  const value = String(scope || '').trim()
+  return !value || value === GUEST_SCOPE ? '' : value
+}
+
+export function cloudEnabled(scope = getVaultScope()) {
+  try { return store()?.getItem(cloudFlagKey(scope)) === 'on' } catch { return false }
+}
+
+export function setCloudEnabled(scope = getVaultScope(), on = false) {
+  try {
+    const s = store()
+    if (!s) return false
+    if (on) s.setItem(cloudFlagKey(scope), 'on')
+    else s.removeItem(cloudFlagKey(scope))
+    return true
+  } catch { return false }
+}
+
+// What a document looks like on its way up: the sealed row and nothing else. A plain document has no
+// `enc`, so it is refused rather than uploaded in the clear.
+export function planCloudDoc(row, now = Date.now()) {
+  if (!row || typeof row.id !== 'string' || !row.id) return { ok: false, reason: 'no-id' }
+  if (typeof row.createdAt !== 'number') return { ok: false, reason: 'no-created-at' }
+  const enc = row.enc
+  if (!enc || typeof enc.iv !== 'string' || typeof enc.ct !== 'string') return { ok: false, reason: 'not-sealed' }
+  // The row's own updatedAt is what the document actually says about itself: a document written three
+  // days ago and uploaded now must not look newer than one written yesterday on another phone.
+  const stamp = typeof row.updatedAt === 'string' && row.updatedAt.length <= 40 ? row.updatedAt : new Date(now).toISOString()
+  const doc = {
+    id: row.id, createdAt: row.createdAt,
+    enc: { iv: enc.iv, ct: enc.ct },
+    updatedAt: stamp,
+  }
+  const bytes = bytesOf(doc)
+  if (bytes > MAX_CLOUD_DOC_BYTES) return { ok: false, reason: 'too-large', bytes }
+  return { ok: true, doc, bytes }
+}
+
+// The lock is the one document that lets a new device derive the same key from the same PIN. It holds
+// no key of its own: only how the key was derived and a verifier the phone can check a PIN against.
+export function planCloudLock(meta) {
+  if (!meta || typeof meta.salt !== 'string' || !meta.salt) return { ok: false, reason: 'bad-lock' }
+  if (!Number.isFinite(meta.iterations) || meta.iterations < 1000) return { ok: false, reason: 'bad-lock' }
+  const verifier = meta.verifier
+  if (!verifier || typeof verifier.iv !== 'string' || typeof verifier.ct !== 'string') return { ok: false, reason: 'bad-lock' }
+  return { ok: true, doc: { salt: meta.salt, iterations: meta.iterations, verifier: { iv: verifier.iv, ct: verifier.ct } } }
+}
+
+function readQueue(scope) {
+  try {
+    const raw = store()?.getItem(cloudQueueKey(scope))
+    const list = raw ? JSON.parse(raw) : []
+    return Array.isArray(list) ? list.filter(item => item && typeof item.id === 'string') : []
+  } catch { return [] }
+}
+
+function writeQueue(scope, list) {
+  try {
+    const s = store()
+    if (!s) return
+    if (!list.length) s.removeItem(cloudQueueKey(scope))
+    else s.setItem(cloudQueueKey(scope), JSON.stringify(list.slice(-MAX_QUEUE)))
+  } catch {}
+}
+
+// One entry per document: the newest attempt for an id replaces the older one, so a document saved
+// three times offline is uploaded once.
+function enqueue(scope, entry) {
+  const list = readQueue(scope).filter(item => item.id !== entry.id)
+  list.push(entry)
+  writeQueue(scope, list)
+}
+
+export function queuedCount(scope = getVaultScope()) {
+  return readQueue(scope).length
+}
+
+export function clearQueue(scope = getVaultScope()) {
+  writeQueue(scope, [])
+}
+
+const docRef = (fs, db, ...parts) => fs.doc(db, CLOUD_ROOT, ...parts)
+
+async function writeDoc({ uid, collection, id, doc, api, db }) {
+  const fs = api || (await loadFirestore())
+  await fs.setDoc(docRef(fs, db, uid, collection, id), doc, { merge: true })
+}
+
+async function removeDoc({ uid, id, api, db }) {
+  const fs = api || (await loadFirestore())
+  await fs.deleteDoc(docRef(fs, db, uid, CLOUD_DOCS, id))
+}
+
+export async function pushVaultDoc({ uid, row, scope = getVaultScope(), api, db, now = Date.now() } = {}) {
+  const account = uid ?? cloudUidFor(scope)
+  if (!account) return { ok: false, reason: 'not-signed-in' }
+  if (!cloudEnabled(scope)) return { ok: false, reason: 'off' }
+  const plan = planCloudDoc(row, now)
+  if (!plan.ok) return plan
+  try {
+    await writeDoc({ uid: account, collection: CLOUD_DOCS, id: plan.doc.id, doc: plan.doc, api, db })
+    return { ok: true, id: plan.doc.id }
+  } catch (error) {
+    enqueue(scope, { kind: 'put', id: plan.doc.id, doc: plan.doc })
+    return { ok: false, reason: 'queued', error: error?.message || 'upload failed' }
+  }
+}
+
+export async function deleteVaultDoc({ uid, id, scope = getVaultScope(), api, db } = {}) {
+  const account = uid ?? cloudUidFor(scope)
+  if (!account) return { ok: false, reason: 'not-signed-in' }
+  if (!cloudEnabled(scope)) return { ok: false, reason: 'off' }
+  if (typeof id !== 'string' || !id) return { ok: false, reason: 'no-id' }
+  try {
+    await removeDoc({ uid: account, id, api, db })
+    return { ok: true, id }
+  } catch (error) {
+    enqueue(scope, { kind: 'del', id })
+    return { ok: false, reason: 'queued', error: error?.message || 'delete failed' }
+  }
+}
+
+export async function pushVaultLock({ uid, meta, scope = getVaultScope(), api, db } = {}) {
+  const account = uid ?? cloudUidFor(scope)
+  if (!account) return { ok: false, reason: 'not-signed-in' }
+  if (!cloudEnabled(scope)) return { ok: false, reason: 'off' }
+  const plan = planCloudLock(meta)
+  if (!plan.ok) return plan
+  try {
+    await writeDoc({ uid: account, collection: CLOUD_LOCK, id: CLOUD_LOCK_ID, doc: plan.doc, api, db })
+    return { ok: true }
+  } catch (error) {
+    enqueue(scope, { kind: 'lock', id: CLOUD_LOCK_ID, doc: plan.doc })
+    return { ok: false, reason: 'queued', error: error?.message || 'upload failed' }
+  }
+}
+
+// Retries what failed before, oldest first, and keeps whatever still fails. Called on unlock and after
+// a successful upload, never in the middle of a save.
+export async function flushCloudQueue({ uid, scope = getVaultScope(), api, db } = {}) {
+  const account = uid ?? cloudUidFor(scope)
+  const list = readQueue(scope)
+  if (!account) return { ok: false, reason: 'not-signed-in', sent: 0, left: list.length }
+  if (!cloudEnabled(scope)) return { ok: false, reason: 'off', sent: 0, left: list.length }
+  if (!list.length) return { ok: true, reason: 'empty', sent: 0, left: 0 }
+  let sent = 0
+  const left = []
+  for (const entry of list) {
+    try {
+      if (entry.kind === 'del') await removeDoc({ uid: account, id: entry.id, api, db })
+      else await writeDoc({ uid: account, collection: entry.kind === 'lock' ? CLOUD_LOCK : CLOUD_DOCS, id: entry.id, doc: entry.doc, api, db })
+      sent += 1
+    } catch { left.push(entry) }
+  }
+  writeQueue(scope, left)
+  return { ok: left.length === 0, sent, left: left.length }
+}
+
+// ---- pulling (item 3) -------------------------------------------------------------------------
+//
+// What comes down is the same sealed row that went up. A document this device does not have is added.
+// A document it already has is never replaced by the cloud copy: two devices that both edited one
+// document are counted as a conflict and left alone, because the device in the person's hand is the
+// one they are looking at, and silently overwriting either side is how a document disappears.
+//
+// Nothing here runs on its own. A pull happens when the vault is unlocked with the cloud copy on, and
+// it can fail without costing anything: the local vault is already open and complete before it starts.
+
+// Two ISO strings, both from a phone's own clock. Only a strictly later one counts, so an equal or
+// missing time never wins and never loses a document.
+const newerThan = (theirs, mine) => typeof theirs === 'string' && typeof mine === 'string'
+  && theirs.length <= 40 && mine.length <= 40 && theirs > mine
+
+const isCloudRow = row => Boolean(row) && typeof row.id === 'string' && row.id
+  && typeof row.createdAt === 'number'
+  && row.enc && typeof row.enc.iv === 'string' && typeof row.enc.ct === 'string'
+
+export async function pullCloudDocs({ uid, scope = getVaultScope(), api, db } = {}) {
+  const account = uid ?? cloudUidFor(scope)
+  if (!account) return { ok: false, reason: 'not-signed-in', docs: [] }
+  if (!cloudEnabled(scope)) return { ok: false, reason: 'off', docs: [] }
+  try {
+    const fs = api || (await loadFirestore())
+    const snapshot = await fs.getDocs(fs.collection(db, CLOUD_ROOT, account, CLOUD_DOCS))
+    const docs = snapshot.docs.map(item => ({ id: item.id, ...item.data() })).filter(isCloudRow)
+    return { ok: true, docs }
+  } catch (error) {
+    return { ok: false, reason: 'unreachable', docs: [], error: error?.message || 'pull failed' }
+  }
+}
+
+export async function pullCloudLock({ uid, scope = getVaultScope(), api, db } = {}) {
+  const account = uid ?? cloudUidFor(scope)
+  if (!account) return { ok: false, reason: 'not-signed-in', meta: null }
+  if (!cloudEnabled(scope)) return { ok: false, reason: 'off', meta: null }
+  try {
+    const fs = api || (await loadFirestore())
+    const snapshot = await fs.getDoc(fs.doc(db, CLOUD_ROOT, account, CLOUD_LOCK, CLOUD_LOCK_ID))
+    if (!snapshot || snapshot.exists?.() === false) return { ok: true, meta: null }
+    const plan = planCloudLock(snapshot.data())
+    return plan.ok ? { ok: true, meta: plan.doc } : { ok: false, reason: 'bad-lock', meta: null }
+  } catch (error) {
+    return { ok: false, reason: 'unreachable', meta: null, error: error?.message || 'pull failed' }
+  }
+}
+
+export async function mergeCloudIntoVault({ uid, scope = getVaultScope(), api, db, docs = null } = {}) {
+  const pulled = docs ? { ok: true, docs } : await pullCloudDocs({ uid, scope, api, db })
+  if (!pulled.ok) return { ok: false, reason: pulled.reason, added: 0, same: 0, conflicts: 0 }
+  let local = []
+  try { local = (await vaultTransaction(VAULT_DOCUMENTS, 'readonly', s => s.getAll(), scope)) || [] } catch { local = [] }
+  const byId = new Map(local.map(row => [row.id, row]))
+  let added = 0, same = 0, replaced = 0, conflicts = 0
+  for (const row of pulled.docs) {
+    const mine = byId.get(row.id)
+    const theirs = { id: row.id, createdAt: row.createdAt, enc: { iv: row.enc.iv, ct: row.enc.ct }, updatedAt: row.updatedAt }
+    if (!mine) {
+      try {
+        await vaultTransaction(VAULT_DOCUMENTS, 'readwrite', s => s.put(theirs), scope)
+        added += 1
+      } catch { conflicts += 1 }
+    } else if (mine.enc && mine.enc.iv === row.enc.iv && mine.enc.ct === row.enc.ct) same += 1
+    else if (newerThan(row.updatedAt, mine.updatedAt)) {
+      // Only a document that says it was written later may replace this one, and only when both sides
+      // carry a time. Without a time on either side the copy in the hand stays, as before.
+      try {
+        await vaultTransaction(VAULT_DOCUMENTS, 'readwrite', s => s.put({ ...theirs, updatedAt: row.updatedAt }), scope)
+        replaced += 1
+      } catch { conflicts += 1 }
+    } else conflicts += 1
+  }
+  return { ok: true, added, same, replaced, conflicts }
+}

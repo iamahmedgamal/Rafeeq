@@ -19,7 +19,7 @@ import {serviceVisible} from './utils/playContent.js'
 import {mergeServiceCatalog,remoteServiceFields} from './utils/serviceCatalog'
 import {dynamicDuration} from './utils/feeDuration'
 import {normalizeOptions,channelBadge,docText,docIf,docCondition,docCitation,docCitationUrl,docSources,sourceLabelWithDomain,channelLinkLabel,overlayVariants,overlayServices} from './utils/serviceTemplate'
-import {submissionChannel,UNSETTLED_LINE} from './utils/submissionChannel'
+import {submissionChannel,serviceChannel,UNSETTLED_LINE} from './utils/submissionChannel'
 import {catalogEvidence} from './utils/catalogEvidence'
 import {feeStateOf,feeSourceHref,feeRowsForReader} from './utils/feeState'
 import { profileAssets, visibleProfileAsset } from './utils/profileAssets'
@@ -302,7 +302,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
         <div className="w-full text-center">
           <h2 className="text-lg font-extrabold text-nile dark:text-white">{lang==='en'?'Prepare your papers':'جهّز ورقك'}</h2>
           <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?pickLang(cur,'name',lang):cur.name}</p>
-          {(()=>{const ch=submissionChannel(cur,v||(vs.length?{id:'__none__',online:''}:undefined));if(!ch.online&&!ch.office&&!ds.length&&!st.length)return null;const href=(v&&v.link)||cur.link||'';return <div data-testid="service-channel" className="mt-1 flex flex-wrap items-center justify-center gap-1.5">
+          {(()=>{const ch=serviceChannel(cur,v,vs);if(!ch.online&&!ch.office&&!ds.length&&!st.length)return null;const href=(v&&v.link)||cur.link||'';return <div data-testid="service-channel" className="mt-1 flex flex-wrap items-center justify-center gap-1.5">
             <span data-testid="service-channel-badge" className={'rounded-full px-2 py-0.5 text-xs font-bold '+(ch.online?'bg-emerald/15 text-brand-ink dark:text-mint':'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white')}>{ch.online?'أونلاين':'حضوري'}</span>
             {ch.online&&/^https:\/\//.test(href)&&<a data-testid="service-channel-link" href={href} target="_blank" rel="noreferrer" className="rounded-lg bg-brand px-2.5 py-1 text-xs font-bold text-white">{lang==='en'?'Open the service page':channelLinkLabel(href)}</a>}
           </div>})()}
@@ -445,7 +445,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
               <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">{String((v&&v.warning)||cur.warning||'').slice(0,80)||'الأوراق والرسوم للحالات الشائعة، واتأكد من المكتب. رفيق مش جهة حكومية.'}</p>
               <details data-testid="service-source-row" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">المصادر</summary>
                 <div className="mt-2 space-y-2 leading-5 text-slate-600 dark:text-slate-300">
-                  {(()=>{const ch=submissionChannel(cur,v||(vs.length?{id:'__none__',online:''}:undefined));return !ch.online&&ch.unsettled?<p data-testid="service-channel-unsettled" className="font-bold text-nile dark:text-white">{UNSETTLED_LINE}</p>:null})()}
+                  {(()=>{const ch=serviceChannel(cur,v,vs);return !ch.online&&ch.unsettled?<p data-testid="service-channel-unsettled" className="font-bold text-nile dark:text-white">{UNSETTLED_LINE}</p>:null})()}
                   {(()=>{const rows=[]
                     // One place for sources: every page this screen stands on, once, with the day it was read. The
                     // same page reached from a record line and from a paper line is one row, and a page read twice
@@ -545,7 +545,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
       const favRows=filtered.filter(x=>favs.includes(x.id)),seen=new Set(favRows.map(x=>x.id)),secs=[...(favRows.length?[{name:'المفضلة',rows:favRows}]:[]),...Object.keys(SVC_CATS).map(name=>{const ids=SVC_CATS[name];const rows=ids.map(id=>filtered.find(x=>x.id===id)).filter(x=>x&&!seen.has(x.id));rows.forEach(x=>seen.add(x.id));return {name,rows}})]
       const other=filtered.filter(x=>!seen.has(x.id))
       if(other.length)secs.push({name:'أخرى',rows:other})
-      return secs.filter(g=>g.rows.length).map(g=><section key={g.name} data-testid="svc-family" aria-label={g.name} className="space-y-2"><h2 className="px-1 pt-1 text-xs font-extrabold text-slate-500 dark:text-slate-400">{g.name}</h2><div data-testid="svc-grid" className="grid grid-cols-2 gap-2">{g.rows.map(renderRow)}</div></section>)
+      return secs.filter(g=>g.rows.length).map(g=><section key={g.name} data-testid="svc-family" aria-label={g.name} className="space-y-2"><h2 className="px-1 pt-1 text-xs font-extrabold text-slate-600 dark:text-slate-400">{g.name}</h2><div data-testid="svc-grid" className="grid grid-cols-2 gap-2">{g.rows.map(renderRow)}</div></section>)
     })()}
     <div data-testid="services-ref-status"><RefStatus compact names={['services']} onRefreshed={out=>{const fs=out[0]&&out[0].docs;const merged=mergeServiceCatalog(BUILTIN,fs);if(merged){setItems(merged);setCloudFields(remoteServiceFields(fs))}}}/></div>
     <div data-testid="services-holidays-block" className="mt-2 border-t border-line pt-3 dark:border-night-line"><HolidaysCard lang={lang}/></div>

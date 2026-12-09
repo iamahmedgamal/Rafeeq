@@ -48,7 +48,13 @@ export async function resolveDevicePlace(lat,lng) {
       })
       if(response.ok){
         const {address}=await response.json()
-        const city=address?.city||address?.town||address?.village||address?.state
+        // The city a person would name, not the neighbourhood under it. Nominatim keeps the city in
+        // `city` in most countries and in `province` in Turkey, while `town`, `suburb` and `quarter`
+        // name the district inside it: a fix in Ankara answered town «ألتنداغ» and province «Ankara»,
+        // and with the district first the screen named a neighbourhood nobody recognises.
+        const pick=(...keys)=>{for(const k of keys){const v=address?.[k];if(typeof v==='string'&&v.trim())return v.trim()}return ''}
+        const city=pick('city','province','municipality','town','village','city_district','district','county','state_district','suburb','quarter','neighbourhood','hamlet','state','region')
+        // The country stays a code: the prayer table and the picker key off it, and a name would not match.
         const country=typeof address?.country_code==='string'?address.country_code.toUpperCase():''
         if((typeof city==='string'&&city)||country)return { city: typeof city==='string'?city:'', country }
       }

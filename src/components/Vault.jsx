@@ -5,6 +5,7 @@ import { openVaultDatabase, vaultTransaction, VAULT_DOCUMENTS as STORE, VAULT_KE
 import { VAULT_KEY_NAMES, getVaultScope, setVaultScope, vaultKey, vaultScopeFor } from '../utils/vaultScope'
 import {auth} from '../firebase'
 import { dropLegacyCopy, ensureVaultScope, legacyCopyState, markLegacyCopyDocumentOpened, sweepLegacyCopy } from '../utils/vaultMigrate'
+import { pushVaultDoc, deleteVaultDoc, pushVaultLock, flushCloudQueue, mergeCloudIntoVault, pullCloudLock, cloudEnabled, setCloudEnabled, cloudUidFor } from '../utils/vaultCloud'
 import { markVaultBackup } from '../utils/vaultBackupGuard.js'
 import { DEFAULT_DOCUMENT_CORNERS, FULL_DOCUMENT, rotateDocument, scanDocument } from '../utils/documentScan'
 import { ENTITLEMENT_DEFAULTS, selectionWithinLimit } from '../utils/entitlements'
@@ -14,7 +15,7 @@ import {useEffect,useRef,useState} from 'react'
 import {createPortal} from 'react-dom'
 import { askConfirm } from '../utils/askConfirm'
 import {useSubscription} from '../utils/pro'
-import {Lock,Unlock,Plus,Trash2,Share2,Printer,Eye,X,AlertTriangle,Fingerprint} from 'lucide-react'
+import {Lock,Unlock,Plus,Trash2,Share2,Printer,Eye,X,AlertTriangle,Fingerprint,Cloud} from 'lucide-react'
 import {ATTEMPTS_KEY,checkKey,createVaultMeta,escapeHtml,legacyPinHash,lockoutRemainingMs,openVault,sealDoc,unsealDoc} from '../utils/vaultCrypto'
 import DateInput from './ui/DateInput.jsx'
 import { arDate } from '../utils/dateFormat'
@@ -227,7 +228,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       const current=readJSON(VK.meta,null)
       setMeta(current);setLegacyHash(localStorage.getItem(VK.pin)||'');setBioId(localStorage.getItem(VK.bio)||'')
       setUnlocked(!current&&!localStorage.getItem(VK.pin));setRestoreReady(true)
-      setFreeDocs(readJSON(VK.active,[]));setIntroDone(!!localStorage.getItem(VK.intro)||!!localStorage.getItem(VK.meta)||!!localStorage.getItem(VK.pin))
+      setFreeDocs(readJSON(VK.active,[]));setIntroDone(!!localStorage.getItem(VK.intro)||!!localStorage.getItem(VK.meta)||!!localStorage.getItem(VK.pin));setCloudOn(cloudEnabled(scope));setCloudConflicts(0);setImportedLock(false)
     }).catch(()=>{if(live){setErr(navigator.locks?.request?'تعذرت تسوية استعادة الخزنة. ملفاتك لم تُحذف. أعد فتح الصفحة، واحتفظ بنسختك الاحتياطية.':'فيه استعادة سابقة محتاجة تسوية. المتصفح ده لا يدعم Web Locks؛ افتح نفس الخزنة في متصفحها أو تطبيقها الداعم بعد تحديثه. لا تمسح بياناته، واحتفظ بنسختك. التعديل متوقف لحماية الملفات.');setRestoreReady(false)}})
     return()=>{live=false}
   },[scope,scopeReady])
@@ -290,6 +291,10 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
   const [saving,setSaving]=useState(false)
 
   const [keptCopy,setKeptCopy]=useState(null)
+  const [cloudOn,setCloudOn]=useState(()=>cloudEnabled(scope))
+  const [cloudConflicts,setCloudConflicts]=useState(0)
+  const [importedLock,setImportedLock]=useState(false)
+  const [cloudBusy,setCloudBusy]=useState(false)
   const [view,setView]=useState(null)
   const viewPanelRef=useModal(!!view,()=>setView(null))
   // Opening a document from the new vault is one of the two signals that retires the older copy.
@@ -380,11 +385,12 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
         // One-time upgrade from the old unencrypted vault: derive a real key and encrypt every document.
         const {key:nk,meta:nm}=await createVaultMeta(pinIn.trim())
         assertVaultIdentity();if(epoch!==sessionEpoch.current)return;localStorage.setItem(VK.meta,JSON.stringify(nm));localStorage.removeItem(VK.pin)
+        void pushVaultLock({uid:cloudUidFor(scope),meta:nm,scope})
         setMeta(nm);setLegacyHash('');k=nk;upgraded=true
       }
       if(!upgraded)assertVaultIdentity()
       if(epoch!==sessionEpoch.current)return
-      if(k)finishUnlock(k)
+      if(k){finishUnlock(k);void flushCloudQueue({uid:cloudUidFor(scope),scope});void mergeCloudIntoVault({uid:cloudUidFor(scope),scope}).then(r=>{if(!r?.ok)return;if(r.conflicts)setCloudConflicts(r.conflicts);if(r.added||r.replaced)loadDocs(k).catch(()=>{})})}
       else{
         localStorage.setItem(ATTEMPTS_KEY,JSON.stringify({fails:Number(st.fails||0)+1,lastFail:Date.now()}))
         setErr('الرقم السري غير صحيح')
@@ -401,6 +407,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     try{
       const {key:k,meta:m}=await createVaultMeta(pin)
       assertVaultIdentity();if(epoch!==sessionEpoch.current)return;localStorage.setItem(VK.meta,JSON.stringify(m));localStorage.removeItem(VK.pin)
+      void pushVaultLock({uid:cloudUidFor(scope),meta:m,scope})
       setMeta(m);setLegacyHash('');setKey(k);setPinSet('');setErr('تم تفعيل القفل. المستندات القديمة هتتشفّر على الجهاز.')
     }catch{setErr('تعذر تفعيل القفل')}
     finally{setBusy(false)}
@@ -549,9 +556,10 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     setSaving(true);setErr('')
     try{
       const item={id:editDoc?.id||'v_'+crypto.randomUUID(),cat,title:title.trim()||cat,expiry,images:imgs,createdAt:editDoc?.createdAt||Date.now()}
-      const raw=await sealDoc(key,item)
+      const raw={...await sealDoc(key,item),updatedAt:new Date().toISOString()}
       assertVaultIdentity();if(epoch!==sessionEpoch.current)throw Error();await saveManagedDocument(raw,{edit:!!editDoc,pro:isPro,selection:freeDocs,policy})
       if(epoch!==sessionEpoch.current)return
+      void pushVaultDoc({uid:cloudUidFor(scope),row:raw,scope})
       assertVaultIdentity();setDocs(old=>editDoc?old.map(row=>row.id===item.id?item:row):[item,...old])
       setAdding(false);setEditDoc(null);setTitle('');setExpiry('');setImgs([])
     }catch(error){setErr(error.message||'تعذر الحفظ على الجهاز.')}
@@ -578,13 +586,63 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     try { await runVaultOperation(operation) } catch(error){setErr(error.message||'تعذر تنفيذ العملية بأمان. أعد فتح الخزنة.')} 
   }
   const unlockPin=guarded(unlockPinBody),saveNewPin=guarded(saveNewPinBody),removePin=guarded(removePinBody),registerBio=guarded(registerBioBody),unlockBio=guarded(unlockBioBody),saveDoc=guarded(saveDocBody)
-  const deleteDoc=id=>runVaultOperation(()=>dbDel(id)).then(()=>setDocs(rows=>rows.filter(row=>row.id!==id))).catch(error=>setErr(error.message||'تعذر الحذف.'))
+  const deleteDoc=id=>runVaultOperation(()=>dbDel(id)).then(()=>{setDocs(rows=>rows.filter(row=>row.id!==id));void deleteVaultDoc({uid:cloudUidFor(scope),id,scope})}).catch(error=>setErr(error.message||'تعذر الحذف.'))
+
+  // The cloud copy is opt-in, and the switch says what it costs before it is turned on: the PIN is the
+  // only key, so losing it loses the cloud copy too. Turning it on uploads what is already in the vault
+  // and the lock, so a new phone can derive the same key from the same PIN.
+  const enableCloudCopy=guarded(async()=>{
+    if(!cloudUidFor(scope)){setErr(en?'Sign in first so the copy belongs to your account.':'سجّل دخول الأول عشان النسخة تبقى على حسابك.');return}
+    const ok=window.confirm(en?'The encrypted copy in the cloud opens with your vault PIN only. If you forget the PIN, that copy is lost forever and nobody can recover it. Turn it on?':'النسخة المشفّرة على السحابة بتتفتح بالرقم السري بتاعك بس. لو نسيته، النسخة بتضيع للأبد ومحدش يقدر يرجعها. تحب تكمّل؟')
+    if(!ok)return
+    setCloudBusy(true)
+    try{
+      setCloudEnabled(scope,true);setCloudOn(true)
+      for(const row of await dbGetAll())await pushVaultDoc({uid:cloudUidFor(scope),row,scope})
+      const m=readJSON(VK.meta,null);if(m)await pushVaultLock({uid:cloudUidFor(scope),meta:m,scope})
+    }finally{setCloudBusy(false)}
+  })
+  // A new phone has no lock, so the PIN alone cannot derive the key. This pulls the lock down and installs
+  // it, and it refuses when this phone already has a vault of its own: installing a different lock over
+  // existing documents would strand them.
+  const restoreLockFromCloud=guarded(async()=>{
+    if(!cloudUidFor(scope)){setErr(en?'Sign in first so the copy belongs to your account.':'سجّل دخول الأول عشان النسخة تبقى على حسابك.');return}
+    const rows=await dbGetAll()
+    if(meta||rows.length){setErr(en?'This phone already has a vault. Unlock it with its own PIN.':'التليفون ده فيه خزنة بالفعل. افتحها برقمها السري.');return}
+    setCloudBusy(true)
+    try{
+      setCloudEnabled(scope,true);setCloudOn(true)
+      const pulled=await pullCloudLock({uid:cloudUidFor(scope),scope})
+      if(!pulled.ok){
+        if(pulled.reason==='bad-lock'){setErr(en?'The cloud lock is damaged. Nothing was put on this phone.':'قفل النسخة السحابية تالف. مفيش حاجة اتحطّت على التليفون.');return}
+        setErr(pulled.reason==='unreachable'?(en?'Could not reach the cloud copy.':'تعذر الوصول للنسخة السحابية.'):(en?'No cloud copy was found for this account.':'مفيش نسخة سحابية للحساب ده.'));return
+      }
+      if(!pulled.meta){setErr(en?'No cloud copy was found for this account.':'مفيش نسخة سحابية للحساب ده.');return}
+      localStorage.setItem(VK.meta,JSON.stringify(pulled.meta));setMeta(pulled.meta)
+      // The lock is back, so the setup screen is over and the PIN prompt is what comes next.
+      setIntroDone(true);setUnlocked(false);setImportedLock(true)
+      setErr(en?'Lock restored. Enter the PIN you used before.':'تم استرجاع القفل. اكتب الرقم السري اللي استخدمته قبل كده.')
+    }finally{setCloudBusy(false)}
+  })
+  // A lock that came from the cloud on a phone that had none can be undone. A damaged or wrong copy
+  // must never leave someone behind a lock that opens nothing, with setup no longer reachable.
+  const undoImportedLock=()=>{
+    if(!window.confirm(en?'Remove the imported lock and go back to setup?':'تشيل القفل المستورد وترجع لشاشة الإعداد؟'))return
+    try{localStorage.removeItem(VK.meta);localStorage.removeItem(VK.pin);localStorage.removeItem(ATTEMPTS_KEY)}catch{}
+    setMeta(null);setLegacyHash('');setKey(null);setPinIn('');setErr('');setImportedLock(false);setIntroDone(false);setUnlocked(true)
+  }
+  const disableCloudCopy=()=>{
+    if(!window.confirm(en?'Stop uploading to the cloud? The copy already there stays until it is deleted.':'توقف الرفع للسحابة؟ النسخة اللي هناك هتفضل لحد ما تتمسح.'))return
+    setCloudEnabled(scope,false);setCloudOn(false);setCloudConflicts(0)
+  }
   if(!restoreReady||!scopeReady)return <div role="status" className="rounded-3xl bg-white p-5 text-sm dark:bg-night-2">{err||'بنراجع حالة استعادة الخزنة…'}</div>
 
   if(!introDone)return <div className="mx-auto max-w-md rounded-3xl border border-softgray bg-white p-6 shadow-sm dark:border-night-line dark:bg-night-2 space-y-4 text-right">
     <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand/15 text-brand-ink"><Lock size={26}/></div>
     <div className="text-center"><h2 className="text-lg font-bold text-nile dark:text-white">{en?'Welcome to Local Vault':'أهلاً بيك في الخزنة المحلية'}</h2><p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{en?'A private encrypted space for your documents on this device only':'مكان آمن لحفظ صور مستنداتك المهمة على جهازك فقط'}</p></div>
     <button onClick={()=>{try{localStorage.setItem(VK.intro,'1')}catch{};setIntroDone(true)}} className="w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white">{en?'Set up Vault':'ابدأ إعداد الخزنة'}</button>
+    {!!cloudUidFor(scope)&&<button type="button" disabled={cloudBusy||busy} onClick={restoreLockFromCloud} className="w-full rounded-2xl border border-line py-3 text-sm font-bold text-nile dark:border-night-line dark:text-slate-200">{cloudBusy?(en?'Checking the cloud…':'بجرّب السحابة…'):(en?'Restore the lock from the cloud':'استعيد القفل من السحابة')}</button>}
+    {err&&<p role="alert" className="text-xs leading-6 text-red-600">{err}</p>}
     <div className="space-y-2 rounded-2xl bg-paper p-4 text-xs leading-6 text-slate-700 dark:bg-night dark:text-slate-300">
       <p>• احفظ صور البطاقة، جواز السفر، الرخص، وشهادات الميلاد مع تنبيه قبل انتهاء الصلاحية.</p>
       <p>• كل المستندات بتتحفظ محلياً جوه تليفونك ومش بتترفع على أي سيرفر.</p>
@@ -604,6 +662,8 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     </form>
     {bioId&&<button onClick={unlockBio} className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-100 py-3 text-sm font-bold dark:bg-slate-700"><Fingerprint size={18}/>{en?'Unlock with Biometrics':'فتح ببصمة الجهاز'}</button>}
     {err&&<p role="alert" className="text-xs text-red-600">{err}</p>}
+    {importedLock&&<button type="button" onClick={undoImportedLock} className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-line py-3 text-sm font-bold text-red-600 dark:border-night-line">{en?'Remove the imported lock':'امسح القفل المستورد وابدأ من جديد'}</button>}
+    {!meta&&!!cloudUidFor(scope)&&<button type="button" disabled={cloudBusy||busy} onClick={restoreLockFromCloud} className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-line py-3 text-sm font-bold text-nile dark:border-night-line dark:text-slate-200"><Cloud size={16}/>{cloudBusy?(en?'Checking the cloud…':'بجرّب السحابة…'):(en?'Restore the lock from the cloud':'استعيد القفل من السحابة')}</button>}
     <details className="text-start text-xs leading-6">
       <summary className="cursor-pointer font-semibold">{en?'Forgot the PIN?':'نسيت الرقم السري؟'}</summary>
       <p>{en?'Try device biometrics if you enabled them. An encrypted backup still needs its original PIN. The files stay on this device, and support cannot unlock them.':'جرّب البصمة لو كنت فعّلتها. النسخة الاحتياطية المشفّرة بتحتاج الرقم السري الأصلي. الملفات هتفضل على جهازك، والدعم ما يقدرش يفتحها.'}</p>
@@ -635,6 +695,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       <p className="text-slate-500 dark:text-slate-400">{en?`It is removed on its own after ${keptCopy.needsDays} days and ${keptCopy.needsOpens} opened documents (${keptCopy.opened} so far).`:`بتتشال لوحدها بعد ${keptCopy.needsDays} أيام و${keptCopy.needsOpens} مستندات مفتوحة (${keptCopy.opened} لحد دلوقتي).`}</p>
       <button type="button" onClick={async()=>{if(!window.confirm(en?'Delete the older copy now?':'تمسح النسخة القديمة دلوقتي؟'))return;await dropLegacyCopy(scope);setKeptCopy(null)}} className="mt-2 inline-flex min-h-11 items-center gap-1 rounded-xl border border-line px-3 py-1.5 font-bold text-red-600 dark:border-night-line"><Trash2 size={14}/>{en?'Delete the older copy':'امسح النسخة القديمة'}</button>
     </div>}
+    {cloudConflicts>0&&<div role="status" className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-start text-xs leading-6 text-amber-900 dark:border-amber-700 dark:bg-night-2 dark:text-amber-200">{en?`${cloudConflicts} document(s) were changed on another device. This phone keeps its own copy; nothing was overwritten.`:`${cloudConflicts} مستند اتغيّروا على جهاز تاني. التليفون ده محتفظ بنسخته، ومفيش حاجة اتكتب عليها.`}</div>}
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div><h2 className="font-bold text-base">{en?'Local Vault':'الخزنة المحلية'}</h2><p className="text-xs text-slate-500 dark:text-slate-400">{en?'Stored privately on-device · Never uploaded':'محفوظة بخصوصية تامة · بدون رفع على السيرفر'}</p></div>
@@ -655,6 +716,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <button type="button" onClick={exportBackup} className="inline-flex min-h-11 items-center gap-1 rounded-xl bg-brand/10 px-3 py-1.5 font-bold text-brand-ink dark:bg-night dark:text-mint">{hasPin?(en?'Encrypted backup':'نسخة احتياطية مشفّرة'):(en?'Local backup':'نسخة احتياطية محلية')}</button>
             <label className="cursor-pointer inline-flex min-h-11 items-center gap-1 rounded-xl bg-paper px-3 py-1.5 font-bold text-nile dark:bg-night dark:text-slate-200">{en?'Restore Backup':'استيراد نسخة'}<input aria-label="ملف نسخة الخزنة" disabled={restoreBusy||loading||saving||busy} type="file" accept=".json,application/json" className="hidden" onChange={event=>{setRestoreFile(event.target.files?.[0]||null);setRestorePin('');setErr('');event.target.value=''}}/></label>
+            <button type="button" disabled={cloudBusy} onClick={cloudOn?disableCloudCopy:enableCloudCopy} className="inline-flex min-h-11 items-center gap-1 rounded-xl bg-paper px-3 py-1.5 font-bold text-nile dark:bg-night dark:text-slate-200"><Cloud size={14}/>{cloudOn?(en?'Cloud copy: on':'النسخة السحابية: مفعّلة'):(en?'Turn on the cloud copy':'فعّل النسخة السحابية')}</button>
           </div>
         </details>
         {restoreFile&&<div className="w-full space-y-2 rounded-xl border border-line p-3 text-xs">

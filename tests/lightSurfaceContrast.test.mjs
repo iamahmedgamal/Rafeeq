@@ -56,3 +56,16 @@ test('the prayer times and the profile headings carry the readable ink, not the 
   assert.doesNotMatch(app, /mb-2 px-1 text-\[12px\] font-bold tracking-wide text-slate-500/,
     'the profile section headings are not left at slate-500 on the light page')
 })
+
+// The independence banner and the official-sources list sit on the light page itself, not on a white card, so
+// the fill colour cannot carry their text: brand measures 3.91:1 there and brand-ink 4.93:1.
+test('the banner and the official sources carry the ink, not the fill colour', () => {
+  const banner = read('src/components/IndependenceBanner.jsx')
+  assert.match(banner, /font-bold text-brand-ink underline dark:text-mint/, 'the banner summary reads brand-ink on the page')
+  const sources = read('src/components/OfficialSources.jsx')
+  assert.match(sources, /p-3 font-bold text-brand-ink dark:text-mint/, 'each source link reads brand-ink on the page')
+  assert.match(sources, /font-bold text-brand-ink underline/, 'the edit-source link reads brand-ink on the page')
+  const app = read('src/App.jsx')
+  assert.doesNotMatch(app, /text-xs font-extrabold text-slate-500 dark:text-slate-400">\{g\.name\}/,
+    'the service family headings are not left at slate-500 on the light page')
+})

@@ -51,3 +51,14 @@ export function submissionChannel(service, variant) {
 }
 export const channelLabel = c => (c && c.online ? 'أونلاين' : 'حضوري')
 export const UNSETTLED_LINE = 'مفيش تأكيد رسمي إن الخدمة دي بتتعمل أونلاين، فالأضمن تروح المكتب.'
+
+// The badge above the route chips answers for the service, not for a route nobody has picked yet. It used to
+// receive a placeholder route whose text was empty, so a service whose every route reads «بتتعمل أونلاين» still
+// wore «حضوري» above them — the papers screen carried both claims at once (traffic fines, 9 December 2026).
+export function serviceChannel(service, variant, variants = []) {
+  if (variant) return submissionChannel(service, variant)
+  const own = submissionChannel(service)
+  if (own.online || !variants.length) return own
+  const route = variants.map(x => submissionChannel(service, x)).find(c => c.online)
+  return route ? { ...own, online: true, unsettled: false } : own
+}

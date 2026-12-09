@@ -14,7 +14,7 @@ export default function IndependenceBanner({ lang = 'ar', compact = false, class
     <div role="note" data-testid="independence-banner" dir={en ? 'ltr' : 'rtl'} className={base + className}>
       <p>{en ? copy.shortEn : copy.shortAr} {en ? copy.checkEn : copy.checkAr}</p>
       <details className="mt-1">
-        <summary className="inline-block cursor-pointer select-none font-bold text-brand underline dark:text-mint">{en ? 'Official websites' : 'المصادر الرسمية'}</summary>
+        <summary className="inline-block cursor-pointer select-none font-bold text-brand-ink underline dark:text-mint">{en ? 'Official websites' : 'المصادر الرسمية'}</summary>
         <div className="mt-2"><OfficialSources hideNotice lang={lang} /></div>
       </details>
     </div>
