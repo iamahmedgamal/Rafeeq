@@ -59,6 +59,7 @@ import {auth,db} from './firebase'
 import {OWNER_EMAIL,OWNER_EMAILS} from './config'
 import {invalidateRefCache} from './utils/refCache'
 import {APP_VERSION,APP_BUILD} from './utils/updater'
+import {readPublishedRelease} from './utils/releases'
 const AdminProfileAssets=lazy(()=>import('./admin/AdminProfileAssets'))
 const AdminCardsStudio=lazy(()=>import('./admin/AdminCardsStudio'))
 const AdminProducts=lazy(()=>import('./admin/AdminProducts'))
@@ -595,6 +596,10 @@ function AdminSession({s}){
     return success
   })
   useEffect(()=>{document.documentElement.classList.toggle('dark',adminDark);try{localStorage.setItem('rfq_admin_dark',adminDark?'1':'0')}catch{}},[adminDark])
+  // The stored latestBuild only moves when someone saves this form, so it can sit behind the published release
+  // for months. The build the app compares against is the release API's, so that one is read when the screen opens.
+  const [publishedRelease,setPublishedRelease]=useState(null)
+  useEffect(()=>{let live=true;readPublishedRelease().then(r=>{if(live)setPublishedRelease(r)}).catch(()=>{});return()=>{live=false}},[])
   // The tab is the dashboard, not the marketing site: a panel left open among ten tabs has to be findable by its own name.
   useEffect(()=>{const before=document.title;document.title='لوحة رفيق — الإدارة';return()=>{document.title=before}},[])
   useEffect(()=>{
@@ -1144,7 +1149,8 @@ function AdminSession({s}){
               <div><label className="mb-1 block text-xs font-bold">رابط تحميل الـ APK المباشر (GitHub Releases)</label><input className={inp} dir="ltr" value={apk} onChange={e=>setApk(e.target.value)} placeholder="https://github.com/.../releases/download/..."/></div>
               <div><label className="mb-1 block text-xs font-bold">رابط Google Play (عند النشر يتحول زر الموقع تلقائياً)</label><input className={inp} dir="ltr" value={playUrl} onChange={e=>setPlayUrl(e.target.value)} placeholder="https://play.google.com/store/apps/details?id=eg.rafeeq.app"/></div>
               <div><label className="mb-1 block text-xs font-bold">رسالة تنبيه عامة أعلى التطبيق (اختياري)</label><input className={inp} value={notice} onChange={e=>setNotice(e.target.value)} placeholder="اتركه فارغاً لإخفاء التنبيه"/></div>
-              <p className="text-xs font-bold text-brand">بناء اللوحة اللي بتقرا منها: v{APP_VERSION} (Build {APP_BUILD})</p><div className="grid grid-cols-1 gap-2 sm:grid-cols-2"><input className={inp} dir="ltr" type="number" value={latestBuild} onChange={e=>setLatestBuild(e.target.value)} placeholder="أحدث رقم بناء OTA (مثال: 175)"/></div>
+              <p className="text-xs font-bold text-brand">بناء اللوحة اللي بتقرا منها: v{APP_VERSION} (Build {APP_BUILD})</p>
+              <p className="text-xs">{publishedRelease?<>آخر بناء منشور (من release API): <bdi dir="ltr">v{publishedRelease.version||'—'} · Build {publishedRelease.build}</bdi>{Number(latestBuild||0)!==publishedRelease.build&&<> · المخزّن <bdi dir="ltr">{latestBuild||'—'}</bdi> متأخر عنه</>}</>:'آخر بناء منشور: لسه ما اتقرأش'}</p><div className="grid grid-cols-1 gap-2 sm:grid-cols-2"><input className={inp} dir="ltr" type="number" value={latestBuild} onChange={e=>setLatestBuild(e.target.value)} placeholder="أحدث رقم بناء OTA (مثال: 175)"/></div>
               <div className="space-y-2 rounded-xl border border-line p-3 dark:border-night-line">
                 <h4 className="text-sm font-bold">مصادر تعريفات المرافق</h4>
                 <p className="text-xs">سجّل رابط التعريفة المطابقة للأرقام في الحاسبة وتاريخ مراجعتها. لو المصدر مفقود، الحاسبة هتعرض إن الأرقام محتاجة مراجعة.</p>

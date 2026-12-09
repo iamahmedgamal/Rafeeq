@@ -1,4 +1,25 @@
 import { APP_RELEASE_NOTES } from './updater.js'
+import { SITE_ORIGIN } from '../site/siteOrigin.js'
+
+// Where the published APK announces itself. The app reads the same route when it checks for an update.
+export const RELEASE_MANIFEST_URL = `${SITE_ORIGIN}/api/account?action=android_release`
+
+// The build that is actually published, read when the screen renders. The stored latestBuild only moves when
+// someone saves the settings form, so a screen that prints it as the current release goes stale without saying
+// so. Returns null when the route does not answer with a usable build, and the caller says it was not read.
+export async function readPublishedRelease(fetchImpl = typeof fetch === 'function' ? fetch : null, url = RELEASE_MANIFEST_URL) {
+  if (!fetchImpl) return null
+  try {
+    const response = await fetchImpl(url, { headers: { accept: 'application/json' }, cache: 'no-store' })
+    if (!response.ok) return null
+    const data = await response.json()
+    const build = Number(data?.build)
+    if (!Number.isInteger(build) || build <= 0) return null
+    return { build, version: typeof data.version === 'string' ? data.version : '', apkSha256: typeof data.apkSha256 === 'string' ? data.apkSha256 : '' }
+  } catch {
+    return null
+  }
+}
 // Decides how an update is presented. Controlled from the dashboard (settings/app):
 //   updateMode: 'optional' (default) | 'mandatory' | 'silent'
 //   minSupportedBuild: builds below this are forced to update even when updateMode is optional
