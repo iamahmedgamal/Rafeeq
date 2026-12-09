@@ -56,6 +56,9 @@ export default function TrainsSearch({ lang = 'ar', from = '', to = '', date = '
     <div className="flex flex-wrap items-center gap-2">
       <button type="button" onClick={() => set({ from: to, to: from })} className="inline-flex min-h-11 items-center gap-2 text-xs font-bold text-brand dark:text-mint"><ArrowLeftRight size={14} aria-hidden="true"/> {trEn('بدّل المحطتين', lang)}</button>
       <DatePicker label={trEn('يوم السفر', lang)} value={date} min={todayIso()} onChange={next => set({ date: next })} className="rounded-xl border border-line bg-paper px-3 py-1.5 text-xs dark:border-night-line dark:bg-night" />
+      {/* 9 Dec, the eye pass: the chip read «9 ديسمبر 2026» with nothing saying which day that is, and a rider who
+          did not open the picker could take it for a fixed value. It says «النهارده» when the date is today. */}
+      {date === todayIso() && <span data-testid="trains-date-today" className="rounded-full bg-mint-wash px-2 py-0.5 text-xs font-bold text-brand-ink dark:bg-brand/15 dark:text-mint">{trEn('النهارده', lang)}</span>}
     </div>
     <div className="flex flex-wrap items-center gap-2">
       <button type="button" onClick={() => onSearch?.()} disabled={!from || !to || from === to || !date} data-testid="trains-search-go" className="min-h-11 rounded-xl bg-nile px-4 text-sm font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400 dark:bg-brand">{trEn('ابحث', lang)}</button>

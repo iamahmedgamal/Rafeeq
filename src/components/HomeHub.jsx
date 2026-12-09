@@ -416,14 +416,26 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                       takes the card's whole width now and the button sits under it: 246dp, two lines at 320 and
                       one line at 360 and 390. The card is 27dp taller and the action is a full-width button, which
                       is also easier to hit. Nothing is shortened and nothing is clamped. */}
-                  <div className="flex flex-col gap-2">
-                    <button type="button" onClick={()=>openPortal('expenses')} className={'rf-tap '+TAP+' block min-w-0 text-start'}>
-                      <span className="block text-[13px] font-bold text-nile dark:text-mint">{ex.liveTitle||cardTitle(ex)}</span>
-                      <span className="mt-0.5 block text-[19px] font-bold rf-num text-nile dark:text-white">{spent||'0.00 ج.م'}</span>
-                      <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{expensesCardCaption(e,noSpend)}</span>
-                    </button>
-                    <button type="button" onClick={onAddExpense} className="rf-hit rf-tap inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl bg-brand px-3 text-[12px] font-bold text-white">سجّل مصروف</button>
-                  </div>
+                  {/* 9 Dec, the eye pass (Ahmed: «كارت المصروفات الفاضي: سطر واحد»): with nothing spent the card
+                      still carried a 19px zero and a stacked green button, so an empty state was the tallest block
+                      on the first screen. Empty reads as one line now - the title, the caption, and the action
+                      beside it. The moment there is a number the old shape comes back. */}
+                  {noSpend
+                    ? <div className="flex items-center gap-2">
+                        <button type="button" onClick={()=>openPortal('expenses')} className={'rf-tap '+TAP+' min-w-0 flex-1 text-start'}>
+                          <span className="block text-[13px] font-bold text-nile dark:text-mint">{ex.liveTitle||cardTitle(ex)}</span>
+                          <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{expensesCardCaption(e,noSpend)}</span>
+                        </button>
+                        <button type="button" onClick={onAddExpense} className="rf-hit rf-tap inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl bg-brand px-3 text-[12px] font-bold text-white">سجّل مصروف</button>
+                      </div>
+                    : <div className="flex flex-col gap-2">
+                        <button type="button" onClick={()=>openPortal('expenses')} className={'rf-tap '+TAP+' block min-w-0 text-start'}>
+                          <span className="block text-[13px] font-bold text-nile dark:text-mint">{ex.liveTitle||cardTitle(ex)}</span>
+                          <span className="mt-0.5 block text-[19px] font-bold rf-num text-nile dark:text-white">{spent||'0.00 ج.م'}</span>
+                          <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{expensesCardCaption(e,noSpend)}</span>
+                        </button>
+                        <button type="button" onClick={onAddExpense} className="rf-hit rf-tap inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl bg-brand px-3 text-[12px] font-bold text-white">سجّل مصروف</button>
+                      </div>}
                 </div>}
                 {prod&&<button type="button" data-testid="home-products-card" onClick={()=>openPortal('products')} className={'rf-tap '+TAP+' flex w-full items-center gap-2 rounded-xl px-1 py-1.5 text-start'}>
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><ProdIcon size={17}/></span>

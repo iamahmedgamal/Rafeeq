@@ -310,8 +310,8 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     return <div className="space-y-2.5">
       <div className="flex items-center justify-between gap-2">
         <div className="w-full text-center">
-          <h2 className="text-lg font-extrabold text-nile dark:text-white">{lang==='en'?'Prepare your papers':'جهّز ورقك'}</h2>
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?pickLang(cur,'name',lang):cur.name}</p>
+          <p className="text-xs font-bold text-slate-500 dark:text-slate-400">{lang==='en'?'Prepare your papers':'جهّز ورقك'}</p>
+          <h2 className="text-lg font-extrabold leading-7 text-nile dark:text-white">{lang==='en'?pickLang(cur,'name',lang):cur.name}</h2>
           {(()=>{const ch=chAll;if(!ch.online&&!ch.office&&!ds.length&&!st.length)return null;const href=(v&&v.link)||cur.link||'';return <div data-testid="service-channel" className="mt-1 flex flex-wrap items-center justify-center gap-1.5">
             <span data-testid="service-channel-badge" className={'rounded-full px-2 py-0.5 text-xs font-bold '+(ch.online?'bg-emerald/15 text-brand-ink dark:text-mint':'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white')}>{ch.online?'أونلاين':'حضوري'}</span>
             {ch.online&&/^https:\/\//.test(href)&&<a data-testid="service-channel-link" href={href} target="_blank" rel="noreferrer" className="rounded-lg bg-brand px-2.5 py-1 text-xs font-bold text-white">{lang==='en'?'Open the service page':channelLinkLabel(href)}</a>}
@@ -351,7 +351,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
                 // «مستعجلة» (72 ساعة) beside «عاجلة في نفس اليوم» (305), and two chips reading «مستعجل» and
                 // «عاجل» with only a number apart left the reader guessing which one arrives today: the delivery
                 // time rides on the chip itself, and the selected chip keeps its summary line underneath.
-                if(opts.length>=2&&known.length){const sel=opts.find(o=>o.idx===(feePick[cur.id]||0))||opts[0];return <div className="space-y-1"><div data-testid="service-options" className="flex flex-wrap gap-1.5">{opts.map(o=>{const on=o.idx===sel.idx;return <button key={o.idx} type="button" aria-pressed={on} onClick={()=>setFeePick(p=>({...p,[cur.id]:o.idx}))} className={'flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 text-start text-xs '+(on?'border-brand bg-brand/10 text-nile shadow-sm dark:text-white':'border-slate-200 bg-white text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300')}><span className="font-extrabold">{(()=>{const w=String(o.label).split(/[–—-]/)[0].trim().split(/\s+/);const two=w.length>2?w[0]+' '+w[1]:w.join(' ');return two.length>24?two.substring(0,24):two})()}</span>{o.fee&&<span className="font-bold text-brand rf-num dark:text-mint">{o.fee}</span>}{o.duration&&<span className="font-semibold text-slate-500 dark:text-slate-400">{o.duration}</span>}{o.feeTag&&<span className="rounded-md bg-gold/20 px-1 text-amber-700 dark:text-gold">{o.feeTag}</span>}</button>})}</div>{(sel.duration||sel.durationNote||channelBadge(sel.channel))&&<p data-testid="service-option-summary" className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{[sel.duration&&`المدة: ${sel.duration}`,channelBadge(sel.channel),sel.durationNote].filter(Boolean).join(' · ')}</p>}</div>}
+                if(opts.length>=2&&known.length){const sel=opts.find(o=>o.idx===(feePick[cur.id]||0))||opts[0];return <div className="space-y-1"><div data-testid="service-options" className="flex flex-wrap gap-1.5">{opts.map(o=>{const on=o.idx===sel.idx;return <button key={o.idx} type="button" aria-pressed={on} onClick={()=>setFeePick(p=>({...p,[cur.id]:o.idx}))} className={'flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 text-start text-xs '+(on?'border-brand bg-brand/10 text-nile shadow-sm dark:text-white':'border-slate-200 bg-white text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300')}><span className="font-extrabold">{(()=>{const w=String(o.label).split(/[–—-]/)[0].trim().split(/\s+/);const two=w.length>2?w[0]+' '+w[1]:w.join(' ');return two.length>24?two.substring(0,24):two})()}</span>{o.fee&&<span className="font-bold text-brand rf-num dark:text-mint">{o.fee}</span>}{o.duration&&<span className="font-semibold text-slate-500 dark:text-slate-400">{o.duration}</span>}{o.feeTag&&<span className="rounded-md bg-gold/20 px-1 text-amber-700 dark:text-gold">{o.feeTag}</span>}</button>})}</div>{(sel.duration||sel.durationNote||channelBadge(sel.channel))&&<p data-testid="service-option-summary" className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{[channelBadge(sel.channel),sel.durationNote].filter(Boolean).join(' · ')}</p>}</div>}
                 // A price names its own source. The tariff block above is the estimate's basis, not this row's, so the
                 // row carries the fee's date and the link the record holds instead of leaving the reader to guess which
                 // of the links below belongs to the number.
@@ -426,8 +426,8 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
                   </button>
                 </li>)}
               </ul>
-              {(()=>{const n=docsReadNote(cur.id);return n&&<p data-testid="service-docs-read" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{(lang==='en'?'Read from ':'المصدر: ')}{n.title}{lang==='en'?' on ':' · اتقرأ في '}<bdi dir="auto">{arDate(n.readDate)}</bdi></p>})()}
-              {extra.length>0&&<details data-testid="service-docs-conditional" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">ورقة زيادة لو حالتك كذا ({extra.length})</summary><ul className="mt-2 divide-y divide-slate-100 dark:divide-night-line">{extra.map(r=><li key={r.key} className="flex items-start gap-2 py-1">
+              {(()=>{const n=docsReadNote(cur.id);return n&&<p data-testid="service-docs-read" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{(lang==='en'?'Read from ':'المصدر: ')}{n.title}{lang==='en'?' on ':' · آخر مراجعة '}<bdi dir="auto">{arDate(n.readDate)}</bdi></p>})()}
+              {extra.length>0&&<details data-testid="service-docs-conditional" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">أوراق زيادة لحالتك ({extra.length})</summary><ul className="mt-2 divide-y divide-slate-100 dark:divide-night-line">{extra.map(r=><li key={r.key} className="flex items-start gap-2 py-1">
                   <button type="button" aria-pressed={r.checked} onClick={()=>{haptic(6);setDocHave(p=>({...p,[r.key]:!p[r.key]}))}} className="flex min-w-0 flex-1 items-start gap-2 text-right">
                     {r.checked
                       ?<span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand text-white"><CheckCircle2 size={13}/></span>
@@ -533,11 +533,12 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
         </div>})()}
     </div>
     {(()=>{
-      const renderRow=s=>{const isFav=favs.includes(s.id);return <div key={s.id} className={cardCls+' flex w-full flex-col items-stretch gap-0.5 text-right font-bold'}>
-      <button type="button" onClick={()=>{setStack([]);setOpenId(s.id)}} className="rf-tap flex min-h-11 w-full items-center justify-center rounded-xl bg-slate-50 px-2 py-1 text-center text-sm font-bold text-nile dark:bg-night-2 dark:text-white">{s.name}</button>
-      <div className="flex items-center justify-center">
-      <button onClick={e=>toggleFav(e,s.id)} aria-label={isFav?`شيل ${s.name} من المفضلة`:`ثبّت ${s.name} في المفضلة`} aria-pressed={isFav} className={'grid h-11 w-11 shrink-0 place-items-center rounded-lg '+(isFav?'text-gold':'text-slate-500 dark:text-slate-400')}><Star size={16} fill={isFav?'currentColor':'none'}/></button>
-      </div>
+      // 9 Dec, the eye pass: the cell stacked the name on its own filled box with the star on a second row under
+      // it, so a two-word service made a card half empty and the titles sat at different heights. One surface now:
+      // the name on the card itself, the star in a 44px column beside it, and the height follows the words.
+      const renderRow=s=>{const isFav=favs.includes(s.id);return <div key={s.id} className={'flex w-full items-center gap-0.5 rounded-3xl bg-white p-1.5 text-right font-bold shadow-sm dark:bg-night-2'}>
+      <button type="button" onClick={()=>{setStack([]);setOpenId(s.id)}} className="rf-tap flex min-h-11 flex-1 items-center rounded-2xl px-2.5 py-1 text-start text-sm font-bold leading-6 text-nile dark:text-white">{s.name}</button>
+      <button onClick={e=>toggleFav(e,s.id)} aria-label={isFav?`شيل ${s.name} من المفضلة`:`ثبّت ${s.name} في المفضلة`} aria-pressed={isFav} className={'grid h-11 w-11 shrink-0 place-items-center rounded-lg '+(isFav?'text-gold':'text-slate-400 dark:text-slate-500')}><Star size={16} fill={isFav?'currentColor':'none'}/></button>
     </div>}
       // 32: an empty result used to render nothing at all, so the screen read as if the services had gone. It now
       // says so and offers the closest rows to the query instead of a blank page.
@@ -918,7 +919,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     <PfGroup id="pf-look" title={en?'Appearance and haptics':'المظهر والاهتزاز'}>
       <div className="space-y-3 border-b border-line p-4 dark:border-night-line">
         <p className="text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Mode':'الوضع'}</p>
-        <PfSegment value={theme} onChange={setTheme} options={[['light',en?'Light':'فاتح',Sun],['dark',en?'Dark':'غامق',Moon],['amoled',en?'Black':'أسود',Moon],['system',en?'Auto':'تلقائي',SunMoon]]}/>
+        <PfSegment value={theme} onChange={setTheme} options={[['light',en?'Light':'فاتح',Sun],['dark',en?'Dark':'غامق',Moon],['system',en?'Auto':'تلقائي',SunMoon]]}/>
 
 
         <p className="pt-1 text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Vibration strength':'قوة الاهتزاز'}</p>
@@ -2057,7 +2058,7 @@ export default function SuperApp({theme,setTheme}){
           <button onClick={goHome} className="rf-icon-btn" aria-label={t('backHome')}>{lang==='en'?<ArrowLeft size={19}/>:<ArrowRight size={19}/>}</button>
           {/* The brand sits in the mark on a sub-screen, not as a word beside the title: «رفيق» + «فواتيرك بكام؟» read as one
               sentence at 14px/700 next to 15px/700 (Ahmed, 8 Dec). The mark still goes home, and a rule separates it. */}
-          {tab!=='emergency'&&['active','maintenance'].includes(liveSection(live,'ask').state)?<AskEntry onOpen={()=>openPortal('ask')} mark={24}/>:<span className="flex shrink-0 items-center"><Logo s={22}/></span>}
+          {tab!=='emergency'&&['active','maintenance'].includes(liveSection(live,'ask').state)?<span className="flex shrink-0 items-center" data-ask-hint="off"><AskEntry onOpen={()=>openPortal('ask')} mark={24}/></span>:<span className="flex shrink-0 items-center"><Logo s={22}/></span>}
           <span aria-hidden="true" className="mx-0.5 h-4 w-px shrink-0 bg-slate-200 dark:bg-night-line"/>
           {/* Measured on a 360 screen (9 Dec): the section title had 123px, and «صلاتك ومصحفك» needs 129px at 15px,
               so it wrapped and the second line sat on the header rule. At 14px it needs 121px and stays on one line;

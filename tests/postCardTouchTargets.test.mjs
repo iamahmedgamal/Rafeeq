@@ -66,14 +66,9 @@ test('the logged-out sample questions are open, with the chevron beside the titl
   assert.ok(!gate.includes('justify-between'), 'the chevron is pushed to the far edge again')
 })
 
-test('the logged-out gate says how the product works in three quiet steps', () => {
-  const at = src.indexOf('community-how-it-works')
-  assert.ok(at > 0, 'the how-it-works strip is gone')
-  const block = src.slice(at, src.indexOf('</ol>', at))
-  assert.equal((block.match(/<li /g) || []).length, 3, 'three steps')
-  assert.ok(!block.includes('<button'), 'the steps are not controls')
+test('the logged-out gate does not repeat the tour sheet', () => {
+  assert.ok(!src.includes('community-how-it-works'), 'the how-it-works strip is back beside the sign-in gate')
 })
-
 test('the rank medal is a picture, not a tap target', () => {
   const rank = readFileSync(new URL('../src/components/RankInsignia.jsx', import.meta.url), 'utf8')
   assert.ok(!rank.includes('<button'), 'the medal is a button again')

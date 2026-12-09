@@ -1,5 +1,5 @@
-import { hijriApiToWords, remainingAr } from '../utils/dateFormat'
 import SourcesLink from './SourcesLink'
+import { hijriApiToWords, remainingAr } from '../utils/dateFormat'
 import { PRAYER_CITIES, prayerCityLabel, prayerTownGov, prayerTownsFor } from '../utils/prayerCities'
 import { adhkarPeriodFor } from '../utils/adhkarPeriod'
 import { orderAdhkarSections } from '../utils/adhkarOrder'
@@ -1547,26 +1547,27 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       {sub === 'quran' && (
         <div className="rf-pane-in space-y-3">
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              {/* One sentence, one size, one weight, one colour, start-aligned. It used to be three paragraphs with
-                  three different type treatments, so it read as three unrelated lines. */}
-              <p className="min-w-0 flex-1 text-start text-xs leading-5 text-slate-500 dark:text-slate-400">
+            {/* 9 Dec, second pass (Ahmed): the primary sat in a row beside two secondary buttons and a paragraph, so the
+                eye started on «التفسير الميسر» and «إعدادات والتحميل». The card reads in the order it is used now:
+                the line about the mushaf, then «حمّل وافتح» full width, then the quiet full download, then the two
+                secondary controls. */}
+            <p className="min-w-0 text-start text-xs leading-5 text-slate-500 dark:text-slate-400">
                 {cachedCount === 0 && !dlState.busy ? 'المصحف كامل، أوفلاين بعد أول تحميل' : 'استكمال القراءة والتدبر'} · {readResume ? `كمّل من ${wirdResumeLabel(readResume)}` : 'هتبدأ من الفاتحة'} · {cachedCount > 0 ? `${arabicCount(cachedCount, PAGE_COUNT, { dropDigitForOneTwo: true })} أوفلاين` : 'حمّل جزءاً للقراءة بدون إنترنت'}
               </p>
-              <div className="flex flex-wrap gap-2">
-                {/* Three levels, one radius, and only the primary is filled: two of these four used to carry a
-                    background a hair away from the card, so they read as plain text next to a real button. */}
-                <button onClick={() => { setPage(lastPage); setTafsirOpen(true) }} className="inline-flex items-center gap-1.5 rounded-2xl border border-softgray bg-cream px-3 py-2 text-xs font-extrabold text-brand-ink dark:border-night-line dark:bg-night dark:text-mint"><BookOpen size={14} aria-hidden="true"/> التفسير الميسر</button>
-                <button onClick={() => setShowTools(v => !v)} className="rounded-2xl border border-softgray bg-cream px-3 py-2 text-xs font-bold text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300">{showTools ? 'إخفاء الإعدادات' : 'إعدادات والتحميل'}</button>
-                <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl bg-brand px-5 py-2.5 text-sm font-extrabold text-white shadow-sm">{mushafPrimaryLabel}</button>
-              </div>
-            </div>
+            <button onClick={() => openPageFullScreen(lastPage)} className="mt-3 inline-flex w-full items-center justify-center rounded-2xl bg-brand px-5 py-3 text-sm font-extrabold text-white shadow-sm">{mushafPrimaryLabel}</button>
             {cachedCount === 0 && !dlState.busy && (
               <>
                 <p className="mt-2 text-start text-xs leading-5 text-slate-400">حمّل الـ604 صفحة مرة واحدة (يُفضل على واي فاي) واقرأ بعدها من غير نت. لو التحميل اتقطع، دوس نفس الزرار وهيكمّل من حيث وقف — المحفوظ مش بيضيع.</p>
-                <button onClick={() => startDownload(1, 604)} className="mt-2.5 inline-flex items-center gap-1.5 rounded-2xl border border-brand/40 bg-brand/10 px-4 py-2 text-xs font-extrabold text-brand-ink dark:border-mint/30 dark:bg-mint/10 dark:text-mint"><Download size={14} aria-hidden="true"/> تحميل المصحف كاملاً</button>
+                {/* 9 Dec, the eye pass: while nothing was cached the card showed two download buttons of near-equal weight - the
+                    filled primary above and this bordered one - and a first-time reader could not tell what the difference
+                    was. The primary stays the one action; this is the quiet alternative under the line that explains it. */}
+                <button onClick={() => startDownload(1, 604)} className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-brand underline underline-offset-2 dark:text-mint"><Download size={12} aria-hidden="true"/> تحميل المصحف كاملاً دلوقتي</button>
               </>
             )}
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button onClick={() => { setPage(lastPage); setTafsirOpen(true) }} className="inline-flex items-center gap-1.5 rounded-2xl border border-softgray bg-cream px-3 py-2 text-xs font-extrabold text-brand-ink dark:border-night-line dark:bg-night dark:text-mint"><BookOpen size={14} aria-hidden="true"/> التفسير الميسر</button>
+              <button onClick={() => setShowTools(v => !v)} className="rounded-2xl border border-softgray bg-cream px-3 py-2 text-xs font-bold text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300">{showTools ? 'إخفاء الإعدادات' : 'إعدادات والتحميل'}</button>
+            </div>
             <MushafLinkNote lang={lang} label={mushafPrimaryLabel} show={mushafLinkNoteShown({ known: linkKnown, cachedPages: cachedCount, busy: dlState.busy })} />
             <SourcesLink lang={lang} className="text-xs" />
             {showTools && <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-softgray pt-3 dark:border-night-line">
@@ -1746,7 +1747,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 </select>
               </div>
             )}
-            <p data-testid="prayer-method-line" className="mb-2 text-xs text-slate-600 dark:text-slate-300">{countryTable?countryTableLine:`المواقيت محسوبة عبر AlAdhan ${methodPublished?`بزوايا ${methodPhrase}`:`على طريقة ${methodPhrase}`}${methodAngles?` (${methodAngles})`:''}.`}{esaTableUrl&&<> <a href={esaTableUrl} target="_blank" rel="noreferrer" className="font-bold underline">قارن بجدول الهيئة</a></>}{countryTable&&<> <a href={countryTable.source} target="_blank" rel="noreferrer" className="font-bold underline">جدولها المنشور</a></>}</p>
+            {/* 9 Dec, the eye pass (Ahmed): the method line and «غيّر الطريقة» sat on the prayer screen every day,
+                reading as a paragraph about AlAdhan before a single time. The method lives in «مصدر المواقيت» below;
+                it comes back up here only when there are no timings to show, where it explains the failure. */}
+            {!prayers?.timings&&(<p data-testid="prayer-method-line" className="mb-2 text-xs text-slate-600 dark:text-slate-300">{countryTable?countryTableLine:`المواقيت محسوبة عبر AlAdhan ${methodPublished?`بزوايا ${methodPhrase}`:`على طريقة ${methodPhrase}`}${methodAngles?` (${methodAngles})`:''}.`}{esaTableUrl&&<> <a href={esaTableUrl} target="_blank" rel="noreferrer" className="font-bold underline">قارن بجدول الهيئة</a></>}{countryTable&&<> <a href={countryTable.source} target="_blank" rel="noreferrer" className="font-bold underline">جدولها المنشور</a></>}</p>)}
             {prayers?.countryAmbiguous&&<p data-testid="prayer-country-ambiguous" className="mb-2 rounded-lg bg-amber-50 px-2 py-1 text-xs font-bold text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">موقعك على حدود بلدين ومش عارفين جدول مين يخصك. اختار بلدك من القايمة فوق والمواقيت هتتبع جدول بلدك.</p>}
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <button type="button" data-testid="prayer-method-change" aria-expanded={methodOpen} onClick={()=>setMethodOpen(v=>!v)} className="min-h-11 rounded-lg border border-softgray px-3 text-xs font-bold text-brand dark:border-night-line dark:text-mint">غيّر الطريقة</button>

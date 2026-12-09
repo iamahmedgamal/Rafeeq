@@ -399,7 +399,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
     {/* The governorate microbus/taxi tariff is the transport tab's home block. On the trains screen it pushed the
         train search below the fold (695px at 390, 829px at 320), so the tab read as the transport home instead of
         the trains screen. It stays on every other screen. */}
-    {sub!=='trains'&&<GovTariffCard lang={lang}/>}
+    {sub!=='trains'&&sub!=='metro'&&<GovTariffCard lang={lang}/>}
 
     {nearest&&nearest.error&&<div className="rf-page-enter rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{nearest.error}</div>}
     {nearest&&nearest.item&&<div data-m-done="" className="rf-page-enter rounded-2xl bg-emerald/10 border border-emerald/30 p-3 text-xs flex items-center justify-between flex-wrap gap-2">
@@ -765,6 +765,9 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
         <button type="button" onClick={()=>setSharePick(null)} className="min-h-11 w-full rounded-xl border border-line text-xs font-bold text-slate-600 dark:border-night-line dark:text-slate-300">إلغاء</button>
       </div>
     </div>}
+    {/* 9 Dec, the eye pass: on the metro screen the governorate tariff card sat above the station picker, so
+        the first thing a rider met was a decree table instead of «من فين لـ فين». It closes the metro screen now. */}
+    {sub==='metro'&&<GovTariffCard lang={lang}/>}
     {sub==='trains'&&<div className="w-full min-w-0 space-y-3">
       {/* The tab opens on the railway's own day board for today: every train on the route, its seats in
           each class, its fares, and its stops with their times. The recorded reads of 22–24 November are

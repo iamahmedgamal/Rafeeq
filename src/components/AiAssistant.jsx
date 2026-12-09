@@ -97,6 +97,8 @@ export function AskEntry({ onOpen, mark = 28 }) {
   // so the pill is anchored to the row's own start edge: it cannot reach the title, the button or the card at any
   // font size, because nothing about its position depends on their widths.
   const [hintBar, setHintBar] = useState(null)
+  const [hintOff, setHintOff] = useState(false)
+  const rootRef = useRef(null)
   const clear = () => { setHint(false); try { localStorage.setItem(ASK_HINT_KEY, '1') } catch {} }
   useEffect(() => {
     if (HAD_SESSION) return
@@ -115,20 +117,32 @@ export function AskEntry({ onOpen, mark = 28 }) {
   }, [hint])
   useEffect(() => {
     if (!hint) { setHintBar(null); return }
+    // 9 Dec, second pass: the pill is only drawn where the header row has free space - the home header, whose title
+    // is one short word beside the mark. A sub-screen header fills its row (back arrow, title, mark), so the caller
+    // marks it with data-ask-hint="off" and the pill is skipped there. The decision rides on the DOM, not on a new
+    // prop, so the entry's signature and its call sites stay exactly what they were.
+    try { setHintOff(!!rootRef.current?.closest('[data-ask-hint="off"]')) } catch {}
     const find = () => { try { return document.querySelector('.rf-appbar') } catch { return null } }
     const bar = find()
     if (bar) { setHintBar(bar); return }
     const id = setTimeout(() => setHintBar(find()), 60)
     return () => clearTimeout(id)
   }, [hint])
-  return <span className="relative shrink-0">
+  return <span ref={rootRef} className="relative shrink-0">
     {/* 9 Dec: the disc was the 44dp button itself with a 2dp ring at 30% - twice the height of the 15dp title beside it and
         the darkest thing in a header that is only a title and two hairlines. The disc is 36dp with a 1.5dp ring at 20%,
         drawn inside the button, and the button keeps its 44x44 tap target in its own box. The 4dp the title needed came
         from the row's gap, not from a negative margin on the button: a -4dp margin put the button's hit area over the
         last 4dp of the title, so pressing the end of «صلاتك ومصحفك» opened the assistant (9 Dec, validator). */}
     <button type="button" onClick={onOpen} aria-label={tx('ai-ask')} data-testid="assistant-header-entry" className="grid h-11 w-11 shrink-0 place-items-center rounded-full"><span className="grid h-9 w-9 place-items-center rounded-full ring-[1.5px] ring-brand/20 dark:ring-mint/20"><img src="/icon.svg" alt="" width={mark} height={mark} className="rounded-[28%]"/></span></button>
-    {hint&&hintBar&&createPortal(<span role="status" data-testid="assistant-entry-hint" style={{insetInlineEnd:'4.25rem'}} className="pointer-events-none absolute top-1/2 z-40 w-max max-w-[10rem] -translate-y-1/2 rounded-xl bg-nile px-2.5 py-1.5 text-[12px] font-bold leading-5 text-white shadow-lg dark:bg-brand dark:text-white">اسألني من هنا</span>,hintBar)}
+    {/* 9 Dec, the eye pass: centred in the row, the pill printed «اسألني من هنا» across «صلاتك ومصحفك» on any tab with a
+        long title. Moving it under the row put it on the hero's date line instead - measured at 390: the pill spans
+        64-96dp while the bar ends at 61dp, so it covered the first 32dp of the intro card. The row itself has the free
+        space, but only on the home header, where the title is one short word beside the mark: the sub-screen header
+        fills its row with a back arrow, the title and the mark. So the geometry stays in the row - 4.25rem from the
+        row's end edge, centred on it, which is empty space on home at every font size - and the pill is simply not
+        drawn on the sub-screen header, where a first-run user never starts anyway. */}
+      {hint&&!hintOff&&hintBar&&createPortal(<span role="status" data-testid="assistant-entry-hint" style={{insetInlineEnd:'4.25rem'}} className="pointer-events-none absolute top-1/2 z-40 w-max max-w-[10rem] -translate-y-1/2 rounded-xl bg-nile px-2.5 py-1.5 text-[12px] font-bold leading-5 text-white shadow-lg dark:bg-brand dark:text-white">اسألني من هنا</span>,hintBar)}
   </span>
 }
 

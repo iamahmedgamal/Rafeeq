@@ -765,11 +765,11 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             <p className="text-xs text-slate-500 dark:text-slate-400">أمثلة فقط.</p>
           </section>
         </details>
-        <div className="rounded-3xl bg-white p-6 text-center shadow-sm dark:bg-night-2 space-y-3">
-          <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-mint-wash text-brand dark:bg-night">
-            <Lock size={26} />
+        <div className="rounded-3xl bg-white p-4 text-center shadow-sm dark:bg-night-2 space-y-2.5">
+          <div className="mx-auto grid h-11 w-11 place-items-center rounded-2xl bg-mint-wash text-brand dark:bg-night">
+            <Lock size={22} />
           </div>
-          <h2 className="text-base font-extrabold text-nile dark:text-white">شارك وساعد (الخطوط والخبرات)</h2>
+          <h2 className="text-sm font-extrabold text-nile dark:text-white">شارك وساعد (الخطوط والخبرات)</h2>
           <p className="mx-auto max-w-sm text-xs leading-6 text-slate-600 dark:text-slate-300">
             سجّل دخولك بجوجل عشان تسأل وتشارك.
           </p>
@@ -778,17 +778,8 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
           </button>
           {msg && <p className="text-xs font-bold text-red-600">{msg}</p>}
         </div>
-        {/* Ahmed, 9 Dec: a first-time visitor still met 40% empty screen under the sign-in card. Three
-            lines on how the product works, in the product's own terms - not invented content, and not
-            a control. */}
-        <div data-testid="community-how-it-works" className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
-          <p className="text-sm font-extrabold text-nile dark:text-white">إزاي بيمشي</p>
-          <ol className="mt-1.5 space-y-1 text-xs leading-6 text-slate-600 dark:text-slate-300">
-            <li className="flex gap-2"><span className="shrink-0 font-bold text-slate-400">1</span><span>تسأل سؤالك في القسم اللي يخصه.</span></li>
-            <li className="flex gap-2"><span className="shrink-0 font-bold text-slate-400">2</span><span>اللي جرّبوا نفس الحاجة بيردوا عليك.</span></li>
-            <li className="flex gap-2"><span className="shrink-0 font-bold text-slate-400">3</span><span>الردود المفيدة بتجيبلك نقاط وترفع رتبتك.</span></li>
-          </ol>
-        </div>
+        {/* 9 Dec, the eye pass: the three-step «إزاي بيمشي» card is gone. The tour sheet a first-time visitor
+            already gets on open says the same three things, so the gate screen was explaining itself twice. */}
       </div>
     )
   }

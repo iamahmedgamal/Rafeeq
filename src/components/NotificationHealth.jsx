@@ -109,16 +109,16 @@ export default function NotificationHealth() {
       <div className="flex items-start gap-3">
         <span className={'grid h-10 w-10 shrink-0 place-items-center rounded-xl ' + (granted && exactOk && batteryOk && !blocked ? 'bg-mint-wash text-brand dark:bg-brand/20' : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300')}><BellRing size={19} /></span>
         <div className="min-w-0 flex-1">
-          <p className="text-[15px] font-bold text-nile dark:text-white">أذونات الإشعارات <span className={'mt-1 block w-fit rounded-full px-2 py-0.5 text-xs font-semibold ' + tone}>{label}</span></p>
+          <p className="text-[15px] font-bold text-nile dark:text-white">أذونات الإشعارات <span className={'ms-1 inline-block rounded-full px-2 py-0.5 align-middle text-xs font-semibold ' + tone}>{label}</span></p>
           {v && v.status !== 'unknown' && v.status !== 'ask' && <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{summary}</p>}
         </div>
       </div>
 
       {v?.status === 'ask' && (
-        <button type="button" data-testid="notif-allow" onClick={allow} disabled={!!busy} className="mt-3 min-h-11 w-full rounded-xl border border-line bg-transparent px-4 text-sm font-bold text-brand dark:border-night-line dark:text-mint disabled:bg-slate-200 dark:disabled:bg-night-line dark:disabled:text-slate-400">{busy === 'perm' ? 'جاري…' : 'اسمح'}</button>
+        <button type="button" data-testid="notif-allow" onClick={allow} disabled={!!busy} className="mt-2 inline-flex min-h-9 items-center rounded-xl border border-line bg-transparent px-3 text-xs font-bold text-brand dark:border-night-line dark:text-mint disabled:bg-slate-200 dark:disabled:bg-night-line dark:disabled:text-slate-400">{busy === 'perm' ? 'جاري…' : 'اسمح'}</button>
       )}
       {denied && (
-        <button type="button" onClick={allow} disabled={!!busy} className="mt-3 min-h-11 w-full rounded-xl border border-line bg-transparent px-4 text-sm font-bold text-brand dark:border-night-line dark:text-mint disabled:bg-slate-200 dark:disabled:bg-night-line dark:disabled:text-slate-400">{busy === 'perm' ? 'جاري…' : 'افتح الإعدادات'}</button>
+        <button type="button" onClick={allow} disabled={!!busy} className="mt-2 inline-flex min-h-9 items-center rounded-xl border border-line bg-transparent px-3 text-xs font-bold text-brand dark:border-night-line dark:text-mint disabled:bg-slate-200 dark:disabled:bg-night-line dark:disabled:text-slate-400">{busy === 'perm' ? 'جاري…' : 'افتح الإعدادات'}</button>
       )}
 
       {v?.status !== 'unsupported' && native && v?.hasDeviceInfo && (v.blockedChannels > 0 || !exactOk || !batteryOk || v.aggressiveOem) && (

@@ -94,10 +94,14 @@ test('notifications: the profile card shows the real state and offers no test en
   assert.ok(read('src/App.jsx').includes('<NotificationHealth/>'))
 })
 
-test('appearance: AMOLED true black and follow-system themes', () => {
+test('appearance: dark mode and follow-system themes', () => {
   const app = read('src/App.jsx'), css = read('src/index.css')
-  assert.ok(app.includes("['amoled',") && app.includes("['system',"))
-  assert.ok(css.includes('html.amoled') && css.includes('--c-night: 0 0 0'))
+  // 9 Dec, the eye pass: Ahmed asked for «أسود» and «غامق» to be one choice - two dark options read as a
+  // distinction nobody could see. The picker offers three now, and a phone that already saved amoled still
+  // resolves to it and still paints true black, so nothing that was on is taken away.
+  assert.ok(app.includes("['system',"), 'follow-system is still offered')
+  assert.equal(app.includes("['amoled',"), false, 'the separate black option is gone from the picker')
+  assert.ok(css.includes('html.amoled') && css.includes('--c-night: 0 0 0'), 'and black is still painted for a saved amoled')
 })
 
 test('dashboard: new pages are registered and AI conversation reads are audited', () => {

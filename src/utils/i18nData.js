@@ -24,7 +24,7 @@ export const DICT={
     tourCopy:'دقيقتين وهتعرف الأقسام والبحث والاختصارات، خطوة بخطوة.',
     nextPrayer:'الصلاة القادمة',
     todayInRafeeq:'اليوم في رفيق',
-    tapForPrayer:'اضغط لعرض مواقيت الصلاة',
+    tapForPrayer:'مفيش مواقيت محفوظة — اضغط لتحديث',
     remainingPrefix:'متبقي',
     hourUnit:'ساعة و',
     minUnit:'دقيقة',

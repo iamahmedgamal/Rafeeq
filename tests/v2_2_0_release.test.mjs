@@ -54,7 +54,7 @@ test('native RafeeqSystem plugin ships with the APK and the APK version follows 
 
 test('profile: grouped settings, sheets rendered in a portal, all account actions kept', () => {
   const app = read('src/App.jsx')
-  for (const s of ['function PfSheet', 'createPortal(', 'function PfGroup', 'function PfRow', 'المتابعة بجوجل', 'تواصل معانا والرسائل', 'حذف حسابي وبياناتي', 'تسجيل خروج', 'كود الدعوة بتاعك', 'ثيمات الألوان', 'التحقق من التحديثات', '<NotificationHealth/>', "['amoled',", "['system',"]) assert.ok(app.includes(s), s)
+  for (const s of ['function PfSheet', 'createPortal(', 'function PfGroup', 'function PfRow', 'المتابعة بجوجل', 'تواصل معانا والرسائل', 'حذف حسابي وبياناتي', 'تسجيل خروج', 'كود الدعوة بتاعك', 'ثيمات الألوان', 'التحقق من التحديثات', '<NotificationHealth/>', "['system',"]) assert.ok(app.includes(s), s)
 })
 
 test('AI chats: every conversation is stored (guests too) and staff can search and page through them', () => {
