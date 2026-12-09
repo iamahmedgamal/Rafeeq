@@ -244,7 +244,10 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
           </div>
 
           <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2 space-y-3">
-            <h4 className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint">{curFlow.label}</h4>
+            {/* 9 Dec, Ahmed: the flow name is a sentence («أول مرة — مدرسة حكومية / تجريبية لغات»), and it was
+                laid out as a 40×40 icon badge, so the text spilled out of its box and painted over the age box
+                below it and over the «خطوات التقديم» line. It is a heading: it takes its own height. */}
+            <h4 dir="auto" className="text-[15px] font-extrabold leading-6 text-nile dark:text-white">{curFlow.label}</h4>
             {curFlow.contentSource&&<SchoolTextEvidence row={curFlow} lang={lang}/>}
             <p className="rounded-xl bg-emerald/10 p-2.5 text-xs leading-6">{curFlow.age}</p>
             <div>
