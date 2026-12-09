@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { fromFsDoc, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
 import { isReceiptImage, isReceiptPdf } from '../src/utils/receiptImage.js'
+import { notifyOwnersOfProof } from './_paymentAlerts.js'
 
 export async function submitPaymentReply({base,root,headers,uid,body,now=new Date().toISOString()}) {
   const {requestId,round,attachment=''}=body||{}
@@ -30,7 +31,15 @@ export async function submitPaymentReply({base,root,headers,uid,body,now=new Dat
   ]
   if(attachment)writes.push(partialUpdateWrite(`${root}/paymentReceipts/${id}`,{uid,requestId,data:attachment},{exists:false}))
   const commit=await fetch(base+':commit',{method:'POST',headers,body:JSON.stringify({writes})})
-  if(commit.ok)return {status:200}
+  if(commit.ok){
+    // A receipt that lands with nobody told is the delay this whole path exists to avoid: the first proof is
+    // announced from the submission, and a proof answering a needs-info round was not announced at all. The round's
+    // own id keys the alert, so it is one message per proof and a retry does not open a second one.
+    if(attachment)await notifyOwnersOfProof({base,projectId:String(root).split('/')[1],headers,requestId,
+      email:request.email||'',planLabel:request.planLabel||'',amount:request.amount??'',currency:request.currency??'',
+      proofKey:id.slice(0,12)})
+    return {status:200}
+  }
   const latest=await fetch(`${base}/paymentRequests/${requestId}`,{headers})
   if(latest.ok&&fromFsDoc(await latest.json()).replies?.some(row=>row.id===id&&row.signature===signature)){
     return {status:200,duplicate:true}
