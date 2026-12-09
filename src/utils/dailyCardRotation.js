@@ -21,7 +21,31 @@ export function rotationPool(deck, cap = SOURCE_CAP) {
     used.set(key, seen + 1)
     out.push(card)
   }
-  return out
+  return interleaveFamilies(out)
+}
+
+// عائلة البطاقة: «doc-…» أوراق مطلوبة، «fee-…» رسوم، «quran-…» آية. الديك مرتّب عائلة ورا عائلة،
+// فالدورة كانت بتطلّع ٢٥ يوم ورا بعض كلهم «الأوراق المطلوبة»: معرّفات مختلفة وشكل واحد. التبادل ده
+// بيوزّع العائلات بالتبادل مع الحفاظ على ترتيب كل عائلة جواها، فكل يوم لسه ثابت ومحسوب من التاريخ.
+export const cardFamily = card => String(card?.id || '').split('-')[0] || String(card?.source || 'other')
+
+export function interleaveFamilies(cards) {
+  const list = (cards || []).filter(Boolean)
+  const groups = new Map()
+  for (const card of list) {
+    const key = cardFamily(card)
+    if (!groups.has(key)) groups.set(key, [])
+    groups.get(key).push(card)
+  }
+  const total = list.length
+  const slots = []
+  for (const [family, group] of groups) {
+    group.forEach((card, index) => slots.push({ card, family, at: ((index + 0.5) / group.length) * total }))
+  }
+  // كل عائلة بتتوزّع على طول الدورة بنفس المسافة، فالعائلة الكبيرة (٢٩ ورقة من ٥١) ما بتكدّسش آخر الدورة.
+  // الترتيب ثابت لأن المفاتيح أرقام محسوبة، مش عشوائية.
+  slots.sort((a, b) => a.at - b.at || (a.family < b.family ? -1 : a.family > b.family ? 1 : 0))
+  return slots.map(slot => slot.card)
 }
 
 export const isDevotional = card => card?.kind === 'devotional'
@@ -34,20 +58,33 @@ export function isDevotionalDay(day, every = DEVOTIONAL_EVERY) {
   return ((index % every) + every) % every === every - 1
 }
 
+export const PERSONAL_EVERY = 14
+
+// بطاقة المستخدم (ورق ناقص، مصروف الشهر، هدف قريب) أقرب بطاقة له، بس مش كل يوم. قبل كده كانت بتحل
+// محل الدورة في كل يوم عادي، فأي حد عنده بطاقة واحدة كان بيشوف نفس البطاقة أيام ورا بعض — وده بالظبط
+// اللي الوعد «كل يوم بطاقة جديدة» بيمنعه. بقت تيجي مرة كل PERSONAL_EVERY يوم معلومات، والديك بيمشي
+// في باقي الأيام من غير ما يقفز بطاقة.
 export function pickRotationCard(day, pool, personal = []) {
   const index = ordinal(day)
   if (!Number.isFinite(index)) return null
   const list = (pool || []).filter(Boolean)
   const devotional = list.filter(isDevotional)
   const information = list.filter(card => !isDevotional(card))
+  const mine = (personal || []).filter(Boolean)
   const devotionalIndex = Math.floor(index / DEVOTIONAL_EVERY)
   const informationIndex = index - Math.floor((index + 1) / DEVOTIONAL_EVERY)
   if (isDevotionalDay(day)) {
     return devotional.length ? devotional[devotionalIndex % devotional.length] : null
   }
-  const mine = (personal || []).filter(Boolean)
+  if (mine.length && informationIndex % PERSONAL_EVERY === PERSONAL_EVERY - 1) {
+    return mine[Math.floor(informationIndex / PERSONAL_EVERY) % mine.length]
+  }
+  if (information.length) {
+    // أيام المعلومات اللي فاتت من غير أيام بطاقة المستخدم، عشان الديك ما يقفزش بطاقة كل مرة.
+    const deckIndex = informationIndex - (mine.length ? Math.floor((informationIndex + 1) / PERSONAL_EVERY) : 0)
+    return information[((deckIndex % information.length) + information.length) % information.length]
+  }
   if (mine.length) return mine[informationIndex % mine.length]
-  if (information.length) return information[informationIndex % information.length]
   return devotional.length ? devotional[devotionalIndex % devotional.length] : null
 }
 

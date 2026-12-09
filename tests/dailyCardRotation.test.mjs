@@ -1,7 +1,8 @@
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
-import { DEVOTIONAL_EVERY, SOURCE_CAP, isDevotionalDay, pickRotationCard, readLabel, rotationPool, withReadLabel } from '../src/utils/dailyCardRotation.js'
+import { DEVOTIONAL_EVERY, SOURCE_CAP, cardFamily, isDevotionalDay, pickRotationCard, readLabel, rotationPool, withReadLabel } from '../src/utils/dailyCardRotation.js'
+import { DAILY_CARD_DECK } from '../src/data/dailyCardDeck.js'
 import { budgetCard, goalCard, personalCards, transitCard } from '../src/utils/dailyCardPersonal.js'
 
 const info = (id, source) => ({ id, kind: 'information', source, title: id, body: 'b', attribution: 'x · قراءة 2026-12-07', verifiedOn: '2026-12-07', sourceName: 'جهة', palette: 'nile' })
@@ -17,20 +18,35 @@ test('القرآن يوم من كل خمسة بالظبط، ولو الديك ك
   assert.equal(week.filter(Boolean).length, 1, 'في أي 5 أيام ورا بعض فيه يوم قرآن واحد بس')
 })
 
-test('البطاقة المحسوبة من بيانات المستخدم بتاخد اليوم، والقرآن ما بيتزحش', () => {
-  const pool = [info('i1', 'https://a'), info('i2', 'https://b'), verse('q1')]
+test('بطاقة المستخدم بتيجي في مكانها وما بتقعد يومين ورا بعض، والديك بيفضل يمشي كل يوم', () => {
+  const pool = [info('i1', 'https://a'), info('i2', 'https://b'), info('i3', 'https://c'), info('i4', 'https://d'), verse('q1')]
   const mine = [{ id: 'me-1', kind: 'personal' }, { id: 'me-2', kind: 'personal' }]
-  const plain = days(20).map(day => pickRotationCard(day, pool))
-  const withMine = days(20).map(day => pickRotationCard(day, pool, mine))
-  const devotionalDays = days(20).filter(day => isDevotionalDay(day))
-  for (const day of devotionalDays) {
-    assert.equal(pickRotationCard(day, pool, mine).kind, 'devotional', `${day}: يوم قرآن واتغيّر`)
+  const week = days(120)
+  const withMine = week.map(day => pickRotationCard(day, pool, mine))
+  for (const day of week.filter(day => isDevotionalDay(day))) assert.equal(pickRotationCard(day, pool, mine).kind, 'devotional', `${day}: يوم قرآن واتغيّر بوجود بيانات المستخدم`)
+  // الوعد «كل يوم بطاقة جديدة» بيقف على ده: مفيش بطاقة بترجع في اليوم اللي بعده، لا من الديك ولا من بيانات المستخدم.
+  for (let i = 1; i < withMine.length; i += 1) assert.notEqual(withMine[i].id, withMine[i - 1].id, `البطاقة ${withMine[i].id} اتكررت يومين ورا بعض`)
+  const personalDays = withMine.filter(card => card.kind === 'personal')
+  assert.ok(personalDays.length > 0, 'بطاقة المستخدم اختفت خالص')
+  assert.ok(personalDays.length <= Math.ceil(withMine.length / 7), `بطاقة المستخدم طلعت ${personalDays.length} من ${withMine.length} يوم — أكتر من مرة في الأسبوع`)
+  assert.ok(withMine.some(card => card.kind !== 'personal' && card.kind !== 'devotional'), 'الديك مابقاش يطلع مع وجود بيانات المستخدم')
+  assert.deepEqual([...new Set(personalDays.map(card => card.id))].sort(), ['me-1', 'me-2'], 'بطاقات المستخدم بتلف بينها')
+})
+
+test('الدورة بتبادل العائلات، فمفيش أسبوع كامل من «الأوراق المطلوبة»', () => {
+  const real = rotationPool(DAILY_CARD_DECK)
+  const families = real.map(cardFamily)
+  assert.ok(new Set(families).size >= 3, 'الدورة فيها أقل من ٣ عائلات')
+  let run = 1
+  let longest = 1
+  for (let i = 1; i < families.length; i += 1) {
+    run = families[i] === families[i - 1] ? run + 1 : 1
+    if (run > longest) longest = run
   }
-  assert.equal(plain.length, 20)
-  const mineInfo = withMine.filter(card => card.kind !== 'devotional').map(card => card.id)
-  assert.ok(mineInfo.length > 0, 'فيه أيام عادية')
-  assert.ok(mineInfo.every(id => id.startsWith('me-')), 'مفيش يوم عادي رجع بطاقة ثابتة مع وجود بيانات')
-  assert.deepEqual([...new Set(mineInfo)].sort(), ['me-1', 'me-2'], 'بطاقات المستخدم بتلف بينها')
+  assert.ok(longest <= 3, `عائلة واحدة فضلت ${longest} أيام ورا بعض في الدورة`)
+  for (let start = 0; start + 10 <= families.length; start += 1) {
+    assert.ok(new Set(families.slice(start, start + 10)).size >= 3, `عشر أيام من ${start} فيهم أقل من ٣ عائلات`)
+  }
 })
 
 test('سقف ٤ بطاقات من نفس صفحة المصدر في الدورة، والكتالوج ما بينقصش', () => {
