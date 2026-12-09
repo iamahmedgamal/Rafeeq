@@ -986,6 +986,9 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
             <button type="button" onClick={async()=>{if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false);return}setTestMsg('');setPreviewPlaying(true);const r=await previewAdhanSound(nprefs.muezzin,nprefs.adhanStyle,()=>setPreviewPlaying(false),'Fajr');if(!r?.ok){setPreviewPlaying(false);setTestMsg(r?.reason==='silent'?'الوضع صامت حالياً.':'تعذر تشغيل الصوت، تأكد من رفع صوت الجهاز.')}}} className="shrink-0 whitespace-nowrap flex items-center gap-1 rounded-lg bg-mint-wash px-2.5 py-1 text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint"><Volume2 size={13}/>{previewPlaying?'إيقاف':'اسمع'}</button>
           </div>
           <PfSegment value={nprefs.adhanStyle} onChange={v=>updPref({...nprefs,adhanStyle:v})} options={ADHAN_STYLES.map(s=>[s.id,s.label])}/>
+          {/* The preview buttons have always set a sentence here when the sound could not play; nothing rendered it, so
+              «تعذر تشغيل الصوت» never reached the person. The line shows whatever the last action actually reported. */}
+          {testMsg&&<p role="status" aria-live="polite" className="mt-2 rounded-lg bg-paper px-2.5 py-1.5 text-xs font-semibold text-slate-600 dark:bg-night dark:text-slate-300">{testMsg}</p>}
         </div>
         <div>
           <p className="mb-2 text-[12px] font-semibold text-slate-500">هزاز الإشعارات</p>
