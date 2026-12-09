@@ -35,11 +35,20 @@ public class PageRangePluginInstrumentedTest {
   }
 
   private JSONObject call(ActivityScenario<MainActivity> sc, String args) throws Exception {
-    String expr = "window.Capacitor.Plugins.PageRange.getRange(" + args + ")"
-      + ".then(r=>JSON.stringify({ok:1,bytes:r.bytes,status:r.status,cr:r.contentRange,b64:(r.base64||'').length}))"
-      + ".catch(e=>JSON.stringify({ok:0,err:(e&&(e.message||e.code))||String(e)}))";
+    // evaluateJavascript does not await a promise: start the call, park the outcome on window.__qfa,
+    // then poll that global. Polling is what makes this the same call the reader makes.
+    String kick = "(function(){window.__qfa={state:'pending'};"
+      + "window.Capacitor.Plugins.PageRange.getRange(" + args + ")"
+      + ".then(r=>{window.__qfa={state:'ok',bytes:r.bytes,status:r.status,cr:r.contentRange,b64:(r.base64||'').length}})"
+      + ".catch(e=>{window.__qfa={state:'err',err:(e&&(e.message||e.code))||String(e)}});return 'started'})()";
     long t0 = System.currentTimeMillis();
-    String raw = eval(sc, expr, 90000);
+    eval(sc, kick, 20000);
+    String raw = null;
+    for (int i = 0; i < 120; i++) {
+      raw = eval(sc, "JSON.stringify(window.__qfa)", 20000);
+      if (raw != null && !raw.contains("pending")) break;
+      Thread.sleep(500);
+    }
     long ms = System.currentTimeMillis() - t0;
     Log.i(TAG, "args=" + args + " ms=" + ms + " result=" + raw);
     JSONObject o = new JSONObject(raw);
@@ -62,14 +71,14 @@ public class PageRangePluginInstrumentedTest {
       awaitPlugin(sc);
       JSONObject tail = call(sc, "{url:'" + DIR + "',suffix:65536}");
       Log.i(TAG, "QFA_DIRECTORY " + tail);
-      assertEquals("suffix read rejected: " + tail, 1, tail.getInt("ok"));
+      assertEquals("suffix read rejected: " + tail, "ok", tail.getString("state"));
       assertEquals(206, tail.getInt("status"));
       assertEquals(65536, tail.getInt("bytes"));
       assertTrue("no Content-Range: " + tail, tail.getString("cr").startsWith("bytes "));
 
       JSONObject head = call(sc, "{url:'" + DIR + "',start:0,end:1023}");
       Log.i(TAG, "QFA_PAGE_HEADER " + head);
-      assertEquals("range read rejected: " + head, 1, head.getInt("ok"));
+      assertEquals("range read rejected: " + head, "ok", head.getString("state"));
       assertEquals(206, head.getInt("status"));
       assertEquals(1024, head.getInt("bytes"));
     }
@@ -81,7 +90,7 @@ public class PageRangePluginInstrumentedTest {
       awaitPlugin(sc);
       JSONObject o = call(sc, "{url:'https://example.com/hafs/x.zip',start:0,end:10}");
       Log.i(TAG, "QFA_FOREIGN " + o);
-      assertEquals(0, o.getInt("ok"));
+      assertEquals("expected a refusal, got " + o, "err", o.getString("state"));
       assertTrue("expected HOST_NOT_ALLOWED, got " + o, o.getString("err").contains("HOST_NOT_ALLOWED"));
     }
   }
@@ -92,7 +101,7 @@ public class PageRangePluginInstrumentedTest {
       awaitPlugin(sc);
       JSONObject o = call(sc, "{url:'https://files.quran.app/hafs/madani/zips/does-not-exist.zip',start:0,end:10}");
       Log.i(TAG, "QFA_NON206 " + o);
-      assertEquals(0, o.getInt("ok"));
+      assertEquals("expected a refusal, got " + o, "err", o.getString("state"));
       assertTrue("expected HTTP_<code>, got " + o, o.getString("err").startsWith("HTTP_"));
     }
   }
