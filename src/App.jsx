@@ -258,10 +258,14 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   if(view==='trips'){
     // نفس الحساب اللي بقى في utils/tripPapers، اللي بيستخدمه كمان كارت «ورق ناقص» — مكان واحد للقاعدة.
     const rows=tripRows(liveTrips,byId,varsOf).map(({trip,service,variant})=>({t:trip,s:service,v:variant}))
-    const {missing}=missingTripDocs(rows,docHave)
+    // missingTripDocs reads {service, variant}, which is the shape tripRows returns; handing it the
+    // screen's {t,s,v} rows gave it undefined and it threw on service.docs, so the whole «مشاويري»
+    // screen crashed as soon as one errand was in the basket.
+    const {missing}=missingTripDocs(tripRows(liveTrips,byId,varsOf),docHave)
     const {total,unknown}=tripFeeTotals(rows.map(({t,s,v})=>feesOf(s,v)[t.fee]||feesOf(s,v)[0]),feeNum)
     return <div className="space-y-3">
-      <div className={cardCls+' flex items-center justify-between gap-2'}><button onClick={()=>setView('list')} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">رجوع</button><h2 className="flex-1 text-sm font-bold">مشاويري</h2>{!!rows.length&&<button type="button" onClick={async()=>{if(!clearAsk){setClearAsk(true);return}setClearAsk(false);const r=await clearBasketNow();if(r?.ok){setTrips([]);flashTrip('اتفضّت المشاويري')}else flashTrip('مقدرناش نفضّي المشاويري، جرّب تاني')}} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">{clearAsk?'متأكد؟ اضغط تاني':'فضّي المشاويري'}</button>}</div>
+      <div className={cardCls+' flex items-center justify-between gap-2'}><button onClick={()=>setView('list')} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">رجوع</button><h2 className="flex-1 text-sm font-bold">مشاويري</h2>{!!rows.length&&<button type="button" data-testid="basket-clear" onClick={()=>{haptic(8);setClearAsk(true)}} className="text-xs font-bold text-slate-500 underline dark:text-slate-400">امسح سلة الحساب</button>}</div>
+      <ConfirmModal open={clearAsk} danger title="امسح سلة الحساب" message="هيتشال كل اللي في السلة على حسابك، ومش هيرجع." confirmText="امسح" cancelText="إلغاء" onConfirm={async()=>{setClearAsk(false);const r=await clearBasketNow();if(r?.ok){setTrips([]);flashTrip('اتفضّت المشاويري')}else flashTrip(r?.reason==='not-signed-in'||r?.reason==='no-client'?'محتاج تسجل دخول عشان تمسح من الحساب':'مقدرناش نمسح سلة الحساب، جرّب تاني')}} onCancel={()=>setClearAsk(false)}/>
       {!!rows.length&&(()=>{const gone=rows.some(r=>r.v?.removedVariant),n=Object.keys(missing).length,ready=!gone&&n===0
         return <section aria-label="قبل ما تنزل" className={cardCls+' space-y-1 text-sm'}>
           <p className="font-bold">قبل ما تنزل</p>

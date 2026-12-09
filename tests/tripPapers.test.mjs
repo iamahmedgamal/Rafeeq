@@ -44,7 +44,10 @@ test('شاشة المشاوير بتستخدم نفس الدالة، مش نسخ
   assert.match(app, /from '\.\/utils\/tripPapers'/, 'الاستيراد موجود')
   assert.match(app, /const dk=docKey/, 'المفتاح واحد في المكانين')
   assert.doesNotMatch(app, /const dk=\(s,v,i\)=>/, 'مفيش نسخة قديمة من المفتاح')
-  assert.match(app, /missingTripDocs\(rows,docHave\)/, 'الناقص بيتحسب من الدالة المشتركة')
+  // 09/12/2026: the screen used to hand missingTripDocs its {t,s,v} rows, which is a shape that function
+  // cannot read (it wants {service, variant}), so the screen crashed with one errand in the basket. The call
+  // is pinned to the rows tripRows returns, which is the shape the shared function documents.
+  assert.match(app, /missingTripDocs\(tripRows\(/, 'الناقص بيتحسب من الدالة المشتركة على صفوف tripRows')
 })
 
 test('صف خدمته مابقتش في الكتالوج ما بيترسمش، فالعداد والصفوف من نفس القائمة', () => {
