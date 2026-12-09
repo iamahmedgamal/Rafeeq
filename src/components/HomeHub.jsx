@@ -256,7 +256,8 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
         <div className="flex items-center justify-between gap-2">
           <p className="text-[12px] font-medium text-slate-600 dark:text-slate-400">{todayStr}</p>
           <div className="flex min-w-0 items-center gap-2">
-            {hijriToday&&<p data-testid="home-hijri-date" className="truncate text-[12px] font-medium text-slate-600 dark:text-slate-400">{hijriToday}</p>}
+            {/* 9 Dec, at 320: 126dp of date in a 115dp box, cut mid-word. It wraps to two lines; the badge and the words are unchanged. */}
+            {hijriToday&&<p data-testid="home-hijri-date" className="text-[12px] font-medium text-slate-600 dark:text-slate-400">{hijriToday}</p>}
             {/* The tour's way in, 8 Dec: it was a whole card under the prayer card. It is now a «؟» sitting with
                 the greeting it explains, so the screen stops spending a block on it while the way in stays. */}
             {tourPending&&<button type="button" data-testid="home-tour-card" onClick={openTour} aria-label={t('tourTitle')} title={t('tourTitle')} className={'rf-home-tour-q rf-tap '+TAP+' grid h-6 w-6 shrink-0 place-items-center rounded-full border border-line text-brand dark:border-night-line dark:text-mint'}><HelpCircle size={14} aria-hidden="true"/></button>}
@@ -366,8 +367,10 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                   <span className="min-w-0 flex-1"><span className="block text-[13px] font-bold text-nile dark:text-white">{prod.liveTitle||cardTitle(prod)}</span><span className="mt-0.5 block truncate text-[12px] leading-4 text-slate-500 dark:text-slate-400">امسح باركود أو اكتب الاسم</span></span>
                   <Chev size={16} className="shrink-0 text-brand dark:text-mint"/>
                 </button>}
-                {billCard&&bill&&<button type="button" onClick={()=>openPortal('bills')} className={'rf-tap '+TAP+' flex w-full items-center gap-2 rounded-xl px-1 py-1.5 text-start'}>
-                  <span className="min-w-0 flex-1"><span className="block text-[13px] font-bold text-nile dark:text-mint">{billCard.liveTitle||cardTitle(billCard)}</span><span className="mt-0.5 block truncate text-[12px] text-slate-600 dark:text-slate-300">فواتير الكهرباء والمياه والغاز · تقدير من حاسبتك: {bill} ج.م</span></span>
+                {/* 9 Dec, at 360 and 320: the bills line was 297dp of text in a 274dp box at 360 and 234dp at 320, so it
+                  ended in an ellipsis. It wraps to two lines instead - the card grows 17dp and nothing is cut. */}
+              {billCard&&bill&&<button type="button" onClick={()=>openPortal('bills')} className={'rf-tap '+TAP+' flex w-full items-center gap-2 rounded-xl px-1 py-1.5 text-start'}>
+                  <span className="min-w-0 flex-1"><span className="block text-[13px] font-bold text-nile dark:text-mint">{billCard.liveTitle||cardTitle(billCard)}</span><span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">فواتير الكهرباء والمياه والغاز · تقدير من حاسبتك: {bill} ج.م</span></span>
                   <Chev size={16} className="shrink-0 text-brand dark:text-mint"/>
                 </button>}
               </div>
