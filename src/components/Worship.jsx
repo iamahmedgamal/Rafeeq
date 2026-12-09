@@ -18,7 +18,7 @@ import { generateDhikrCardPng, shareOrDownloadPngBlob } from '../utils/familyCar
 import { getCoordsIfAllowed, getCurrentCoords, getLocationPermissionState } from '../utils/location'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, Square, ArrowRight, Radio, Sparkles, CheckCircle2, Circle, X, Camera, ChevronDown } from 'lucide-react'
+import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, Square, ArrowRight, Radio, Sparkles, CheckCircle2, Circle, X, Camera, ChevronDown, Sun, Moon, SunMedium } from 'lucide-react'
 import { ADHKAR, ADHKAR_CATS, buildEveryAyahUrls, RECITERS, SURAH_START_PAGES, SURAHS, TAFSIR_EDITIONS, WORSHIP_META, surahAudioUrls } from '../data/worship'
 import {
   clearMushafCache,
@@ -158,7 +158,23 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [topSurah, setTopSurah] = useState(0)
   // The reading surface scrolls on its own once the page is taller than the screen, so a page turn has to put it
   // back at the top: the next page must start where its text starts, not where the last one left off.
+  const [ayahPanelOpen, setAyahPanelOpen] = useState(false)
   const readerScrollRef = useRef(null)
+  const readerBarRef = useRef(null)
+  // The bottom bar is a fixed overlay, so the scroller has to reserve its real height or the last line of the page
+  // sits under the bar with nothing left to scroll. That height is not a constant: on a 360px screen the reserve was
+  // 144px while the bar measured 339px with the ayah grid open, so the last line was cut and unreachable. Measure it.
+  const [readerBarH, setReaderBarH] = useState(0)
+  useEffect(() => {
+    const el = readerBarRef.current
+    if (!el || !readerControls) { setReaderBarH(0); return }
+    const measure = () => setReaderBarH(Math.ceil(el.getBoundingClientRect().height))
+    measure()
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
+    if (ro) ro.observe(el)
+    window.addEventListener('resize', measure)
+    return () => { if (ro) ro.disconnect(); window.removeEventListener('resize', measure) }
+  }, [readingOpen, readerControls, ayahPanelOpen, pageMeta])
   const [blobUrl, setBlobUrl] = useState(null)
   const [svgFailed, setSvgFailed] = useState(false)
   const [imgCandidateIdx, setImgCandidateIdx] = useState(0)
@@ -1169,33 +1185,45 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     const readerEl = (
       <div ref={readerDialog} role="dialog" aria-modal="true" aria-label={en?'Mushaf reader':'قارئ المصحف'} tabIndex={-1} className={'fixed inset-0 z-[9999] flex flex-col ' + bgClass} dir="rtl">
         {readerControls && (
-          <div className={'fixed inset-x-0 top-0 z-20 flex items-center justify-between gap-1.5 border-b px-2.5 py-1.5 text-xs font-bold backdrop-blur-md ' + (darkShell ? 'border-white/10 bg-[#091A1D]/90' : sepia ? 'border-amber-300/70 bg-[#F5E9D3]/90' : 'border-amber-200/70 bg-white/90')}>
-            <button onClick={() => { setReadingOpen(false); stopAudioRef.current?.() }} className={'inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold ' + (darkShell ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-700')}>
-              <ArrowRight size={14} />رجوع
+          <div className={'fixed inset-x-0 top-0 z-20 flex items-center justify-between gap-1 border-b px-2 py-1.5 text-xs font-bold backdrop-blur-md ' + (darkShell ? 'border-white/10 bg-[#091A1D]/90' : sepia ? 'border-amber-300/70 bg-[#F5E9D3]/90' : 'border-amber-200/70 bg-white/90')}>
+            {/* The header has one row at 360px and the surah/page line was getting zero width behind these buttons:
+                the reader could not see where he was without scrolling. Every control here is now the size of what it
+                has to say, and the line between them gets the rest. */}
+            <button onClick={() => { setReadingOpen(false); stopAudioRef.current?.() }} aria-label="رجوع" title="رجوع" className={'inline-flex shrink-0 items-center rounded-lg px-1.5 py-1 ' + (darkShell ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-700')}>
+              <ArrowRight size={16} />
             </button>
-            <div className="min-w-0 flex-1 text-center truncate px-1">
+            {/* Surah and page, the two things a reader needs; the juz stays in the tooltip and in the page's own header,
+                because at 360px it was the part that pushed the page number into an ellipsis. */}
+            <div className="min-w-0 flex-1 text-center truncate px-0" title={`${curSurahName} · صفحة ${page} · الجزء ${curJuz}`}>
               <span className={'text-xs font-extrabold ' + (darkShell ? 'text-mint' : 'text-nile')}>{curSurahName}</span>
-              <span className={'mx-1 text-xs ' + (darkShell ? 'text-white/60' : 'text-slate-500')}>· ص {page} · ج {curJuz}</span>
+              <span className={'mx-1 text-xs ' + (darkShell ? 'text-white/60' : 'text-slate-500')}>· ص {page}</span>
             </div>
-            <div className="flex shrink-0 items-center gap-1">
+            <div className="flex shrink-0 items-center gap-0.5">
+              {/* The label names the view that is showing, not the one a tap would give. Two buttons in this row both
+                  read as selected («آيات الصفحة» white inside a pill, «التفسير» teal with a book) while the screen was
+                  the mushaf image, so nothing said which view was on. One tinted button, the rest grey. */}
               <button
                 type="button"
                 onClick={() => setShowAyahOverlay(v => !v)}
-                className={'whitespace-nowrap rounded-lg border px-2 py-1 text-xs font-extrabold ' + (showAyahOverlay ? 'border-brand bg-brand text-white' : (darkShell ? 'border-white/20 bg-white/10 text-mint' : 'border-amber-200 bg-white text-nile'))}
+                aria-pressed={!showAyahOverlay}
+                aria-label={showAyahOverlay ? 'آيات الصفحة' : 'صورة المصحف'}
+                title={showAyahOverlay ? 'آيات الصفحة' : 'صورة المصحف'}
+                className="whitespace-nowrap rounded-lg border border-brand bg-brand px-1.5 py-1 text-xs font-extrabold text-white"
               >
-                {showAyahOverlay ? 'صورة المصحف' : 'آيات الصفحة'}
+                {showAyahOverlay ? 'آيات' : 'صورة'}
               </button>
               <button
                 type="button"
                 onClick={() => setTafsirOpen(true)}
-                className={'whitespace-nowrap rounded-lg border px-2 py-1 text-xs font-extrabold ' + (darkShell ? 'border-mint/30 bg-mint/15 text-mint' : 'border-brand/30 bg-brand/10 text-brand')}
-              ><BookOpen size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> التفسير</button>
+                className={'whitespace-nowrap rounded-lg border px-1.5 py-1 text-xs font-extrabold ' + (darkShell ? 'border-white/20 bg-white/10 text-mint' : 'border-amber-200 bg-white text-slate-700')}
+              ><BookOpen size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> تفسير</button>
               <button
                 type="button"
                 onClick={cycleReaderMode}
-                aria-label="وضع القراءة"
-                className={'whitespace-nowrap rounded-lg border px-2 py-1 text-xs font-bold ' + (darkShell ? 'border-white/20 bg-white/10 text-mint' : 'border-amber-200 bg-white text-slate-700')}
-              >{night ? 'ليلي' : sepia ? 'ورقي' : 'نهاري'}</button>
+                aria-label={'وضع القراءة: ' + (night ? 'ليلي' : sepia ? 'ورقي' : 'نهاري')}
+                title={'وضع القراءة: ' + (night ? 'ليلي' : sepia ? 'ورقي' : 'نهاري')}
+                className={'inline-flex shrink-0 items-center rounded-lg border px-1.5 py-1 ' + (darkShell ? 'border-white/20 bg-white/10 text-mint' : 'border-amber-200 bg-white text-slate-700')}
+              >{night ? <Moon size={14} aria-hidden="true" /> : sepia ? <SunMedium size={14} aria-hidden="true" /> : <Sun size={14} aria-hidden="true" />}</button>
               <button type="button" onClick={() => toggleBookmark(page)} aria-label="علامة مرجعية" className={'rounded-lg border p-1 ' + (isBookmarked ? 'border-brass-deep bg-brass-deep/15 text-brass-deep' : (darkShell ? 'border-white/20 bg-white/10 text-white/70' : 'border-amber-200 bg-white text-slate-500'))}>
                 <Bookmark size={13} fill={isBookmarked ? 'currentColor' : 'none'} />
               </button>
@@ -1217,7 +1245,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           // each side, which puts the text at 90% of the width - big, but not touching the edge («زوّد شوية وسيب
           // هوامش»). Pages whose column is taller than the screen scroll vertically instead of shrinking.
           ref={readerScrollRef}
-          className={'flex h-full w-full flex-1 flex-col items-center overflow-y-auto overflow-x-hidden select-none touch-pan-y transition-all px-[5%] ' + (readerControls ? 'pt-11 pb-36' : 'py-0') + ' ' + bgClass}
+          style={{ paddingBottom: readerControls ? readerBarH + 8 : 0 }}
+          className={'flex h-full w-full flex-1 flex-col items-center overflow-y-auto overflow-x-hidden select-none touch-pan-y transition-all px-[5%] ' + (readerControls ? 'pt-11' : 'py-0') + ' ' + bgClass}
         >
           {loadingPage && !activeImgSrc ? (
             <div className="text-center space-y-2">
@@ -1295,30 +1324,70 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         </div>
 
         {readerControls && (
-          <div className={'fixed inset-x-0 bottom-0 z-20 space-y-1 border-t px-2.5 py-1.5 text-xs backdrop-blur-md ' + (darkShell ? 'border-white/10 bg-[#091A1D]/90 text-white' : 'border-amber-200/70 bg-white/90 text-slate-800')}>
+          <div ref={readerBarRef} className={'fixed inset-x-0 bottom-0 z-20 space-y-1 border-t px-2.5 py-1.5 text-xs backdrop-blur-md ' + (darkShell ? 'border-white/10 bg-[#091A1D]/90 text-white' : 'border-amber-200/70 bg-white/90 text-slate-800')}>
             {pageMeta?.ayahs?.length > 0 && (
-              <div onClick={e => e.stopPropagation()} className="flex items-center gap-1.5 overflow-x-auto pb-1">
-                <span className={'shrink-0 text-xs font-bold ' + (darkShell ? 'text-mint' : 'text-slate-500')}>تلاوة آية:</span>
-                {pageMeta.ayahs.map((a, idx) => {
-                  const isPlayingThis = playingAudio && playMode === 'page' && activeAyahIdx === idx
-                  return (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => { haptic(12); setActiveAyahIdx(idx); setPlayMode('page'); playSpecificAyah(a, idx) }}
-                      className={'shrink-0 rounded-full border px-2 py-0.5 text-xs font-extrabold transition ' + (isPlayingThis ? 'border-brand bg-brand text-white' : (darkShell ? 'border-white/15 bg-white/10 text-mint' : 'border-amber-300 bg-amber-50/80 text-nile'))}
-                      title={`تلاوة الآية ${a.n}`}
-                    >
-                      ﴿{a.n}﴾
-                    </button>
-                  )
-                })}
+              <div onClick={e => e.stopPropagation()} className="pb-1">
+                {/* The button opens the full set; it does not restate where you are. The row under it already names the
+                    ayah and its surah, and printing «آية 10 من 21 · سورة العاديات» twice, one above the other, was the
+                    duplicate Ahmed pointed at. The label sits outside the scroller so it keeps labelling the grid. */}
+                <div className="flex items-center gap-1.5">
+                  <span className={'shrink-0 text-xs font-bold ' + (darkShell ? 'text-mint' : 'text-slate-500')}>تلاوة آية:</span>
+                  <button
+                    type="button"
+                    onClick={() => { haptic(8); setAyahPanelOpen(v => !v) }}
+                    aria-expanded={ayahPanelOpen}
+                    className={'flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-extrabold transition ' + (darkShell ? 'border-white/15 bg-white/10 text-mint' : 'border-amber-300 bg-amber-50/80 text-nile')}
+                  >
+                    كل الآيات ({pageMeta.ayahs.length})
+                    <ChevronDown size={12} className={'transition-transform ' + (ayahPanelOpen ? 'rotate-180' : '')} />
+                  </button>
+                </div>
+                {ayahPanelOpen && (
+                  <div className={'mt-1 max-h-56 space-y-1 overflow-y-auto rounded-xl border p-1.5 ' + (darkShell ? 'border-white/10 bg-white/5' : 'border-amber-200/70 bg-amber-50/60')}>
+                    {/* A page can hold the end of one surah and the start of the next, so the ayah numbers repeat:
+                        three surahs on page 600 restart at 1. Each surah gets its own line of chips under its own
+                        name, otherwise the grid shows three different ayahs all called (1). */}
+                    {pageMeta.ayahs.reduce((groups, a, idx) => {
+                      const name = a.surah || curSurahName
+                      const last = groups[groups.length - 1]
+                      if (last && last.name === name) last.items.push({ a, idx })
+                      else groups.push({ name, items: [{ a, idx }] })
+                      return groups
+                    }, []).map((g, gi) => (
+                      <div key={g.name}>
+                        {/* The button above already names the surah of the ayah you are on, and the first group's header
+                            printed the same name on the next line. The header stays for every other surah: on a page
+                            that holds three, the numbers restart and an unlabelled grid shows three ayahs called (1). */}
+                        {pageMeta.ayahs.some(a => (a.surah || curSurahName) !== g.name) &&
+                         !(gi === 0 && g.name === (pageMeta.ayahs[activeAyahIdx]?.surah || curSurahName)) && (
+                          <div className={'px-0.5 text-xs font-bold ' + (darkShell ? 'text-mint/70' : 'text-slate-500')}>{g.name}</div>
+                        )}
+                        <div className="grid grid-cols-6 gap-1.5">
+                    {g.items.map(({ a, idx }) => {
+                      const isPlayingThis = playingAudio && playMode === 'page' && activeAyahIdx === idx
+                      return (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={() => { haptic(12); setAyahPanelOpen(false); setActiveAyahIdx(idx); setPlayMode('page'); playSpecificAyah(a, idx) }}
+                          className={'rounded-full border px-1 py-0.5 text-xs font-extrabold transition ' + (isPlayingThis ? 'border-brand bg-brand text-white' : (darkShell ? 'border-white/15 bg-white/10 text-mint' : 'border-amber-300 bg-white text-nile'))}
+                          title={`تلاوة الآية ${a.n}`}
+                        >
+                          ﴿{a.n}﴾
+                        </button>
+                      )
+                    })}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
             {pageMeta?.ayahs?.length > 0 && (
               <div className="flex items-center justify-between gap-1.5">
                 <span className="truncate text-xs font-bold text-brand dark:text-mint">
-                  {playingAudio && curAyahObj ? `يتلو آية ${curAyahObj.n} (${curSurahName})` : 'اختر آية من الصفحة للاستماع المباشر:'}
+                  {playingAudio && curAyahObj ? `يتلو آية ${curAyahObj.n} (${curSurahName})` : 'اختر آية:'}
                 </span>
                 <div className="flex items-center gap-1 shrink-0">
                   <select
