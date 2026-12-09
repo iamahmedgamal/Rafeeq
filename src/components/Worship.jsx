@@ -177,6 +177,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     return () => { if (ro) ro.disconnect(); window.removeEventListener('resize', measure) }
   }, [readingOpen, readerControls, ayahPanelOpen, pageMeta])
   const [blobUrl, setBlobUrl] = useState(null)
+  // Whether the cropped page could not be built and the raw file is all that is left. The raw file is one half of a
+  // printed spread: the Quran column sits off to one side with a wide empty margin, which is the «النص على الشمال»
+  // screen. It is a last resort, never a preview.
+  const [rawPage, setRawPage] = useState(false)
   const [svgFailed, setSvgFailed] = useState(false)
   const [imgCandidateIdx, setImgCandidateIdx] = useState(0)
   const [showAyahOverlay, setShowAyahOverlay] = useState(false)
@@ -398,6 +402,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
     if (readingOpen) {
       setSvgFailed(false)
+      setRawPage(false)
       setTopSurah(0)
       setLoadingPage(true)
 
@@ -414,8 +419,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         })
         .catch(() => {
           if (!ctrl.signal.aborted) {
+            // The cropped page could not be built, so the raw file is the only page left: shown now, and only now.
             setBlobUrl(null)
-            setSvgFailed(true)
+            setRawPage(true)
+            setSvgFailed(false)
           }
         })
         .finally(() => { if (!ctrl.signal.aborted) setLoadingPage(false) })
@@ -1188,7 +1195,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     const darkShell = night || appDark
     const bgClass = darkShell ? 'bg-[#091A1D] text-[#E8F0EE]' : sepia ? 'bg-[#F5E9D3] text-[#2B1E12]' : 'bg-[#FFFDF7] text-[#1A1A1A]'
     const directCandidates = mushafDirectImageCandidates(page)
-    const activeImgSrc = blobUrl || directCandidates[imgCandidateIdx] || directCandidates[0]
+    // The cropped page or nothing. Falling back to the raw CDN file here painted the uncropped spread for as long as
+    // the cropped page took to arrive - on a slow link, the whole time the reader was open - and it also made the
+    // spinner unreachable, because the src was never empty.
+    const activeImgSrc = blobUrl || (rawPage ? (directCandidates[imgCandidateIdx] || directCandidates[0]) : null)
 
     const startLongPressAyah = (a, idx) => {
       if (longPressTimerRef.current) clearTimeout(longPressTimerRef.current)
