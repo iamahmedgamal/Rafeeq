@@ -16,11 +16,22 @@ export async function loadProductSourceRows(loadOff) {
     name: String(p.name || p.nameEn || ''),
     url: https(p.source),
     read: iso(p.verifiedAt) ? String(p.verifiedAt) : '',
-    campaign: https(p.campaignSource),
-    ownership: https(p.ownershipSource)
+    // `verdict` is the page behind the product's verdict: the page differs from product to product, so each product keeps
+    // its own and the name links to it. `extras` is the ownership page. Neither carries a day of its own: the row's day
+    // is the record's, and nothing is added to them.
+    verdict: https(p.campaignSource),
+    extras: [
+      https(p.ownershipSource) ? { kind: 'ownership', url: https(p.ownershipSource), read: '' } : null
+    ].filter(Boolean)
   }))
   const brandList = [...(ref.BOYCOTT_BRAND_REFERENCE || []), ...(ident.IDENTITY_BRAND_REFERENCE || [])]
-  const brands = brandList.map((b, i) => ({ id: 'b' + i, name: String(b.brand || ''), url: https(b.source), read: iso(b.checkedAt) ? String(b.checkedAt) : '' }))
+  const brands = brandList.map((b, i) => ({
+    id: 'b' + i,
+    name: String(b.brand || ''),
+    url: https(b.source),
+    read: iso(b.checkedAt) ? String(b.checkedAt) : '',
+    extras: b.relationship && https(b.relationship.source) ? [{ kind: 'ownership', url: https(b.relationship.source), read: iso(b.relationship.checkedAt) ? String(b.relationship.checkedAt) : '' }] : []
+  }))
   const offRows = Array.isArray(off) ? off : (Array.isArray(off && off.default) ? off.default : [])
   const days = [...new Set(offRows.map(r => r.verifiedAt).filter(iso))].sort()
   const offSummary = {

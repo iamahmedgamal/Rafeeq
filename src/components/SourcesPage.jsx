@@ -264,13 +264,17 @@ export default function SourcesPage({ lang = 'ar' }) {
             </p>
             <details className="rounded-lg border border-line dark:border-night-line">
               <summary className="min-h-11 cursor-pointer p-2 font-bold">{en ? 'Products' : 'منتجات'} ({prodProducts.length})</summary>
+              <p className="px-2 text-xs text-slate-500 dark:text-slate-400">{en ? 'Tap a name for its verdict page.' : 'اضغط على الاسم لصفحة الحكم.'}</p>
               <ul data-testid="sources-product-list" className="space-y-1 p-2">
                 {prodProducts.map(r => <li key={r.id} className="flex flex-wrap items-center justify-between gap-x-2">
-                <span className="min-w-0">{r.name}</span>
+                <span className="min-w-0">{r.verdict ? <a href={r.verdict} target="_blank" rel="noreferrer" className="underline">{r.name}</a> : r.name}</span>
                 <span className="text-xs text-slate-500 dark:text-slate-400">
                   {r.url ? <a href={r.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(r.url)}</bdi></a> : (en ? 'no page' : 'مفيش صفحة')}
                   {' · '}{r.read ? arDate(r.read) : (en ? 'no date' : 'مفيش تاريخ')}
                 </span>
+                {r.extras.length > 0 && <span className="basis-full text-xs text-slate-500 dark:text-slate-400">
+                  {r.extras.map((x, i) => <span key={i}>{i > 0 ? ' · ' : ''}{x.kind === 'campaign' ? (en ? 'verdict ' : 'الحكم ') : (en ? 'ownership ' : 'الملكية ')}<a href={x.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(x.url)}</bdi></a>{x.read ? ' · ' + arDate(x.read) : ''}</span>)}
+                </span>}
               </li>)}
               </ul>
             </details>
@@ -283,6 +287,9 @@ export default function SourcesPage({ lang = 'ar' }) {
                   {r.url ? <a href={r.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(r.url)}</bdi></a> : (en ? 'no page' : 'مفيش صفحة')}
                   {' · '}{r.read ? arDate(r.read) : (en ? 'no date' : 'مفيش تاريخ')}
                 </span>
+                {r.extras.length > 0 && <span className="basis-full text-xs text-slate-500 dark:text-slate-400">
+                  {r.extras.map((x, i) => <span key={i}>{i > 0 ? ' · ' : ''}{x.kind === 'campaign' ? (en ? 'verdict ' : 'الحكم ') : (en ? 'ownership ' : 'الملكية ')}<a href={x.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(x.url)}</bdi></a>{x.read ? ' · ' + arDate(x.read) : ''}</span>)}
+                </span>}
               </li>)}
               </ul>
             </details>

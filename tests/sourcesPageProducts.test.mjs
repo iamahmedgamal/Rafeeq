@@ -27,3 +27,18 @@ test('the page loads the sets on demand and prints a missing page or day as miss
   assert.ok(page.includes("'مفيش صفحة'") && page.includes("'مفيش تاريخ'"))
   assert.ok(!/20\d\d-\d\d-\d\d/.test(page), 'no date is written into the component')
 })
+
+test('every verdict page stays with its own product: 244 products, 66 different pages, the name links to it', () => {
+  assert.equal(data.products.filter(r => r.verdict).length, 244)
+  assert.equal(new Set(data.products.map(r => r.verdict).filter(Boolean)).size, 66)
+  assert.ok(page.includes('<a href={r.verdict}'), 'the product name is the link to its verdict page')
+  assert.ok(!page.includes('prod.shared'), 'no section line speaks for the products')
+})
+
+test('ownership pages stay on their rows: 119 products, and 16 brands with their own day', () => {
+  assert.equal(data.products.flatMap(r => r.extras.filter(x => x.kind === 'ownership')).length, 119)
+  assert.ok(data.products.every(r => r.extras.every(x => x.read === '')), 'a product extra carries no day of its own')
+  const own = data.brands.filter(r => r.extras.length)
+  assert.equal(own.length, 16)
+  assert.ok(own.every(r => /^\d{4}-\d\d-\d\d$/.test(r.extras[0].read)), 'a brand ownership page keeps its own day')
+})
