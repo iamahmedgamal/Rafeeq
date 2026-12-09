@@ -1,3 +1,4 @@
+import { SITE_NAV } from '../data/siteNav.js'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { HEALTH_FEATURES } from '../utils/features'
 import { liveConfiguration, liveSection } from '../utils/liveControl'
@@ -238,9 +239,7 @@ export default function SiteLanding() {
   const active = FEATURES.find(f => f.id === feature) || FEATURES[0]
   const links = [
     active && ['#features', tx('المميزات', 'Features')],
-    ['/services/', tx('دليل الخدمات', 'Services')],
-    ['/transit/', tx('المواصلات', 'Transit')],
-    ['/schools/', tx('المدارس', 'Schools')],
+    ...SITE_NAV.map(({ href, ar, en: enLabel }) => [href, tx(ar, enLabel)]),
     ['#how', tx('إزاي تبدأ', 'Get started')],
     cfg.landingShowFaq !== false && ['#faq', tx('الأسئلة', 'FAQ')]
   ].filter(Boolean)
@@ -485,7 +484,7 @@ export default function SiteLanding() {
           <div>
             <h4>{tx('أدلة', 'Guides')}</h4>
             <ul>
-              {[['/services/', tx('دليل الخدمات', 'Services')], ['/transit/', tx('المواصلات', 'Transit')], ['/schools/', tx('المدارس', 'Schools')], ['#features', tx('المميزات', 'Features')], ['#how', tx('إزاي بيشتغل', 'How it works')], ['#faq', tx('الأسئلة الشائعة', 'FAQ')]].map(([h, l]) => <li key={h}><a href={h}>{l}</a></li>)}
+              {[...SITE_NAV.map(({ href, ar, en: enLabel }) => [href, tx(ar, enLabel)]), ['#features', tx('المميزات', 'Features')], ['#how', tx('إزاي بيشتغل', 'How it works')], ['#faq', tx('الأسئلة الشائعة', 'FAQ')]].map(([h, l]) => <li key={h}><a href={h}>{l}</a></li>)}
             </ul>
           </div>
           <div>
