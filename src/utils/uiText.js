@@ -78,7 +78,6 @@ export const UI_TEXT = Object.freeze({
   'goals-achievements': 'إنجازاتك',
   'cards-preview-failed': 'المعاينة ما اتجهّزتش.',
   'cards-preview-generating': 'جاري تجهيز المعاينة',
-  'cards-source': 'المصدر',
   'cards-export-failed': 'البطاقة ما اتصدّرتش.',
   'cards-title': 'بطاقة اليوم',
   'cards-subtitle': 'كل يوم بطاقة جديدة: تذكرة أو معلومة أو دعاء تقدر تحفظها كصورة وتبعتها لحد.',
