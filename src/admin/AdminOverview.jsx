@@ -335,6 +335,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
           </div>
           {chartView === 'first' ? (serverFirst?<LineChart data={serverFirst} label="أول فتح للتطبيق يومياً" valueLabel="أول فتح" />:d.usersLoaded?<LineChart data={signups} label="أول ظهور في السجلات يومياً" valueLabel="سجل بأول ظهور" />:<Empty title={status('users')} />) : (serverActivity?<LineChart data={serverActivity} label="نشاط التطبيق" valueLabel="حدث" />:events === undefined ? <Skeleton className="h-40 w-full" /> : events===null?<Empty title={sourceMessage(eventStatus)} />:<LineChart data={activity} label="نشاط التطبيق" valueLabel="حدث" />)}
           {serverRows && <p role="status" className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">{storedSeries?.asOf ? `الرسم من نسخة محفوظة في المتصفح من آخر قراءة ناجحة على الخادم، بتاريخ ${arDateTime(new Date(storedSeries.asOf))}. مش قراءة جديدة؛ زرار تحديث بيجيب أحدث.` : 'الرسم من نسخة محفوظة في المتصفح من قراءة سابقة، من غير تاريخ محفوظ. مش قراءة جديدة؛ زرار تحديث بيجيب أحدث.'}</p>}
+          {storedSeries?.unreadable && <p role="status" className="mt-2 text-xs leading-5 text-amber-700 dark:text-amber-300">العدّ اليومي على الخادم ما اتقراش المرة دي. اللي تحت من سجلات التطبيق المحمّلة، مش من عدّ الخادم.</p>}
           {serverRows && !seriesIsProd && <p role="status" className="mt-2 text-xs leading-5 text-amber-700 dark:text-amber-300">الرقم ده مش محدّث: الرسم بيشمل تسجيلات من نسخ تجريبية. العدّ الصح بيتحسب من أول نسخة جديدة.</p>}
         </Card>
       </div>

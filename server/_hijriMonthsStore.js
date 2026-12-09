@@ -63,11 +63,15 @@ export async function saveMonthRows(rows, revision, { by = '', action = '' } = {
   if (!fs) return { ok: false, unavailable: true }
   const value = hijriMonthsDocument(rows)
   const ok = await writeDoc(fs, MONTHS_DOC, value, revision)
+  let auditFailed = false
   if (ok && by) {
     const audit = partialUpdateWrite(`${fs.root}/auditLog/${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, { action: action || 'save_hijri_months', detail: MONTHS_DOC, ts: value.updatedAt, by }, { exists: false })
-    await fetch(`${fs.base}:commit`, { method: 'POST', headers: fs.headers, body: JSON.stringify({ writes: [audit] }) }).catch(() => {})
+    // The month is saved either way, but a save whose audit line did not land is a save with a missing record. The
+    // caller is told, so it can answer a failure instead of reporting a clean write nobody can account for.
+    const written = await fetch(`${fs.base}:commit`, { method: 'POST', headers: fs.headers, body: JSON.stringify({ writes: [audit] }) }).catch(() => null)
+    auditFailed = !(written && written.ok)
   }
-  return { ok, conflict: !ok, rows: value.rows, updatedAt: value.updatedAt }
+  return { ok, conflict: !ok, rows: value.rows, updatedAt: value.updatedAt, auditFailed }
 }
 
 // The row set with one month set by hand. The published statement it replaces rides along inside the row.

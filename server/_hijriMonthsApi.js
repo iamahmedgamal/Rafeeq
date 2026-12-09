@@ -32,6 +32,7 @@ async function watch(req, res, fetchPage) {
   if (look.lastSeenId) next.lastSeenId = look.lastSeenId
   let wrote = false
   let conflict = false
+  let auditFailed = false
   if (look.reason === 'confirmed') {
     const row = normalizeMonthRow({
       hy: look.parsed.hy, hm: look.parsed.hm, start: look.parsed.start, monthName: look.parsed.monthName,
@@ -41,6 +42,7 @@ async function watch(req, res, fetchPage) {
       const saved = await saveMonthRows(withAnnouncedRow(months.rows, row), months.revision, { by: 'watcher', action: 'hijri_month_announced' })
       wrote = saved.ok
       conflict = !saved.ok
+      auditFailed = saved.ok && saved.auditFailed === true
     }
   }
   // A night that ends with the month still missing is reported the same night, once, and shown in the dashboard.
@@ -54,6 +56,8 @@ async function watch(req, res, fetchPage) {
   next.lastRunAt = new Date(now).toISOString()
   next.lastRunReason = look.reason || null
   await saveWatchState(next)
+  // The month landed and its audit line did not: the run is not complete, and a green answer would say it was.
+  if (auditFailed) return res.status(500).json({ error: 'الشهر اتحفظ، وسطر التدقيق ما اتكتبش. شغّل الفحص تاني عشان يتكتب.', checked: look.checked, reason: look.reason, wrote, conflict })
   return res.status(200).json({
     checked: look.checked, reason: look.reason, wrote, conflict, lastRunAt: next.lastRunAt,
     window: look.window ? { open: look.window.open, hy: look.window.hy, hm: look.window.hm, days: look.window.days } : null,
@@ -112,6 +116,7 @@ async function byHand(req, res) {
     if (!reverted.changed) return res.status(404).json({ error: 'الشهر ده مش محدد يدويًا.' })
     const saved = await saveMonthRows(reverted.rows, months.revision, { by: staff.email, action: 'hijri_month_reverted' })
     if (!saved.ok) return res.status(409).json({ error: 'الحفظ ما اتأكدش. حدّث الصفحة وحاول تاني.' })
+    if (saved.auditFailed) return res.status(500).json({ error: 'الشهر اتحفظ، وسطر التدقيق ما اتكتبش. شغّل الحفظ تاني عشان يتكتب.', rows: saved.rows })
     return res.status(200).json({ ok: true, rows: saved.rows })
   }
   const row = normalizeMonthRow({ hy, hm, start, sourceKind: 'manual', source, confirmedBy: staff.email, confirmedAt: new Date().toISOString() })
@@ -119,6 +124,7 @@ async function byHand(req, res) {
   if (months.rows.length >= MAX_ROWS) return res.status(400).json({ error: 'الشهور المحفوظة كتير. راجع الصفوف القديمة.' })
   const saved = await saveMonthRows(withManualRow(months.rows, row), months.revision, { by: staff.email, action: 'hijri_month_by_hand' })
   if (!saved.ok) return res.status(409).json({ error: 'الحفظ ما اتأكدش. حدّث الصفحة وحاول تاني.' })
+  if (saved.auditFailed) return res.status(500).json({ error: 'الشهر اتحفظ، وسطر التدقيق ما اتكتبش. شغّل الحفظ تاني عشان يتكتب.', rows: saved.rows })
   return res.status(200).json({ ok: true, rows: saved.rows })
 }
 

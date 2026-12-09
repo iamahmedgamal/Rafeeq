@@ -33,6 +33,11 @@ export function parseSummary(payload) {
     firstOpens: num(row?.firstOpens)
   })).filter(row => row.date && row.events !== null && row.firstOpens !== null)
   if (series.length) { out.series = series; out.seriesEnv = raw.seriesEnv === 'prod' ? 'prod' : '' }
+  // The server could not read its stored series this time. That is not the same news as "nothing stored yet", and the
+  // chart says which one it got instead of leaving the person to guess why the line is missing.
+  // The server sends the state with the payload; the cached copy carries the flag itself, so a second open that reads
+  // the cache keeps the same news instead of losing it.
+  if (raw.seriesState === 'unreadable' || raw.seriesUnreadable === true) out.seriesUnreadable = true
   return out
 }
 export const isStale = (s, now = Date.now()) => !s || now - s.asOf > STALE_AFTER_MS

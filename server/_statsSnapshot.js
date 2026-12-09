@@ -333,12 +333,16 @@ export function createSnapshotHandlers({ fetcher = fetch, serviceAccount = getSe
       }
       // The per-day series is stored by the snapshot, not counted on open (28 queries per open would be a different bill).
       // It rides along so the charts have something to draw; one document read, and any failure just omits it.
-      let series, seriesEnv
+      let series, seriesEnv, seriesState = 'none'
       try {
         const stored = await readStoredSummary(ctx, fetcher)
-        if (stored?.series?.length) { series = stored.series; seriesEnv = stored.seriesEnv === 'prod' ? 'prod' : undefined }
-      } catch { /* no series: the charts fall back */ }
-      return res.status(200).json({ ok: true, live: true, asOf, summary: { ...values, asOf, ok, reason, ...(series ? { series, seriesEnv } : {}) }, cutoff: LAUNCH_CUTOFF_ISO })
+        if (stored?.series?.length) { series = stored.series; seriesEnv = stored.seriesEnv === 'prod' ? 'prod' : undefined; seriesState = 'stored' }
+      } catch {
+        // A read that failed is not a series that was never stored. The charts fall back either way, but the screen
+        // has to be able to say which of the two it got instead of drawing an empty line and calling it live.
+        seriesState = 'unreadable'
+      }
+      return res.status(200).json({ ok: true, live: true, asOf, seriesState, summary: { ...values, asOf, ok, reason, seriesState, ...(series ? { series, seriesEnv } : {}) }, cutoff: LAUNCH_CUTOFF_ISO })
     } catch (error) {
       // 200 with ok:false so the dashboard keeps its last numbers calmly instead of showing an error page.
       return res.status(200).json({ ok: false, reason: error?.status === 429 ? 'quota' : 'unavailable' })

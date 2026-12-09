@@ -15,7 +15,9 @@ export const cachedSeriesInfo = (storage = typeof localStorage === 'undefined' ?
   try {
     const raw = storage?.getItem(SUMMARY_CACHE_KEY)
     const parsed = raw ? readCache(raw) : null
-    return parsed?.series ? { rows: parsed.series, prod: parsed.seriesEnv === 'prod', asOf: parsed.asOf || null } : null
+    if (parsed?.series) return { rows: parsed.series, prod: parsed.seriesEnv === 'prod', asOf: parsed.asOf || null }
+    // No series and the server said the read failed: the caller shows that instead of treating it as "never stored".
+    return parsed?.seriesUnreadable ? { rows: null, prod: false, asOf: parsed.asOf || null, unreadable: true } : null
   } catch { return null }
 }
 

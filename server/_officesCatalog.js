@@ -284,7 +284,11 @@ export async function handleOfficeCatalog(req, res) {
         unchanged: plan.unchanged,
         staleNotDeleted: plan.stale.length
       })
-    } catch {}
+    } catch {
+      // The audit line is part of the record, not a nicety. If it was not written, the sync did not finish, and this
+      // answers exactly like the count document above does instead of reporting a clean run with a missing line.
+      return res.status(500).json({ error: 'السجلات اتكتبت، وسجل التدقيق ما اتكتبش. شغّل المزامنة تاني عشان يتكتب.', historyId, written })
+    }
 
     return res.status(200).json({
       ok: true,
