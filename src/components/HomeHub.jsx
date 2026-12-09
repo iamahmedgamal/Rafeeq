@@ -418,7 +418,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                       <span className="mt-0.5 block text-[19px] font-bold rf-num text-nile dark:text-white">{spent||'0.00 ج.م'}</span>
                       <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{expensesCardCaption(e,noSpend)}</span>
                     </button>
-                    <button type="button" onClick={onAddExpense} className="rf-tap inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl bg-brand px-3 text-[12px] font-bold text-white">سجّل مصروف</button>
+                    <button type="button" onClick={onAddExpense} className="rf-hit rf-tap inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl bg-brand px-3 text-[12px] font-bold text-white">سجّل مصروف</button>
                   </div>
                 </div>}
                 {prod&&<button type="button" data-testid="home-products-card" onClick={()=>openPortal('products')} className={'rf-tap '+TAP+' flex w-full items-center gap-2 rounded-xl px-1 py-1.5 text-start'}>

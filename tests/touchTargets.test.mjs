@@ -18,3 +18,14 @@ test('the skip button in the permissions sheet is 44px tall', () => {
   const src = read('src/components/FirstRunPermissions.jsx')
   assert.match(src, /className="inline-flex min-h-11 items-center px-2 text-xs font-semibold text-slate-500">\{en \? 'Skip' : 'تخطي'\}/)
 })
+
+test('the three home controls that were under 44px carry a 44px hit area', () => {
+  // 9 Dec: measured on the home at 390 and 320, the live-notice close was 23x23, «ترتيب» 73x28 and
+  // «سجّل مصروف» 316x36. The same rule as above, and nothing on screen changes size: the hit area grows
+  // through a ::after that belongs to the same button.
+  const css = read('src/index.css')
+  assert.match(css, /\.rf-hit::after \{[^}]*inset-block: calc\(\(44px - 100%\) \/ -2\)/, 'the 44px hit area is not defined in the stylesheet')
+  assert.match(read('src/App.jsx'), /aria-label="إغلاق" onClick=\{\(\)=>setLiveNotice\(null\)\} className="rf-hit shrink-0/, 'the live-notice close lost its hit area')
+  assert.match(read('src/components/HomeSectionsHeader.jsx'), /className="rf-hit rf-tap rf-reorder-enter inline-flex h-7/, '«ترتيب» lost its hit area')
+  assert.match(read('src/components/HomeHub.jsx'), /className="rf-hit rf-tap inline-flex min-h-9 shrink-0[^"]*">سجّل مصروف/, '«سجّل مصروف» lost its hit area')
+})

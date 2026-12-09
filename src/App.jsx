@@ -2005,7 +2005,7 @@ export default function SuperApp({theme,setTheme}){
         <p className="text-sm font-bold text-nile dark:text-white">{liveNotice.title}</p>
         {liveNotice.body?<p className="mt-0.5 text-xs leading-5 text-slate-600 dark:text-slate-300">{liveNotice.body}</p>:null}
       </button>
-      <button type="button" aria-label="إغلاق" onClick={()=>setLiveNotice(null)} className="shrink-0 rounded-lg p-1 text-slate-400"><X size={15}/></button>
+      <button type="button" aria-label="إغلاق" onClick={()=>setLiveNotice(null)} className="rf-hit shrink-0 rounded-lg p-1 text-slate-400"><X size={15}/></button>
     </div>}
 
     {pushPrompt&&pushAllowed&&!themeIntro&&tab==='worship'&&<div className="mb-4 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
