@@ -85,9 +85,11 @@ export function pickRotationCard(day, pool, personal = []) {
   const mine = (personal || []).filter(Boolean)
   const devotionalIndex = Math.floor(index / DEVOTIONAL_EVERY)
   const informationIndex = index - Math.floor((index + 1) / DEVOTIONAL_EVERY)
-  if (isDevotionalDay(day)) {
-    return devotional.length ? devotional[devotionalIndex % devotional.length] : null
+  if (isDevotionalDay(day) && devotional.length) {
+    return devotional[devotionalIndex % devotional.length]
   }
+  // يوم قرآن ومفيش آيات في الدورة (ديك قديم أو كتالوج مسقوف طلع منه القرآن): اليوم ما يقفش، بنكمل ببطاقة
+  // معلومات من نفس اليوم. الاختيار لسه محسوب من رقم اليوم، فكل يوم له بطاقته.
   if (mine.length && informationIndex % PERSONAL_EVERY === PERSONAL_EVERY - 1) {
     return mine[Math.floor(informationIndex / PERSONAL_EVERY) % mine.length]
   }

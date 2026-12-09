@@ -28,16 +28,30 @@ export function normalizeDailyCards(raw, templates) {
 // قبل الثابتة في الأيام العادية. الكتالوج نفسه ما بينقصش: كل بطاقة لسه في المعرض والبحث.
 const ROTATION_POOL=rotationPool(DAILY_CARD_DECK)
 
+// البطاقة المثبّتة من اللوحة لازم يكون معاها نص. صف منشور بعنوان وجسم فاضيين هو بطاقة بيضا على شاشة
+// المستخدم، فبنتعامل معاه كأنه مش موجود ونكمّل بالدورة بدل ما نعرضه.
+const hasCopy=row=>!!row&&String(row.title||'').trim()!==''&&String(row.body||'').trim()!==''
+
+// آخر سكة: الديك المحمّل نفسه. بطاقة حقيقية بمصدرها وتاريخ قراءتها، ومحسوبة من رقم اليوم، فاليوم بيفضل
+// له بطاقته هو — مش بطاقة عامة بتتكرر ولا شاشة فاضية.
+function dayCardFallback(day){
+  const deck=DAILY_CARD_DECK
+  if(!deck.length)return null
+  const index=ordinal(day)
+  return deck[((index%deck.length)+deck.length)%deck.length]
+}
+
 export function dailyCardOn(config, day, personal=[]) {
   const index=ordinal(day)
   if(!Number.isFinite(index))return null
   const pin=config?.daily
   if(pin?.pin&&day>=pin.from&&day<=pin.through){
     const match=(config?.templates||[]).find(row=>row.id===pin.pin&&row.published)
-    if(match)return match
+    if(hasCopy(match))return match
   }
-  if(!ROTATION_POOL.length&&!(personal||[]).length)return null
-  return pickRotationCard(day,ROTATION_POOL,personal)
+  // الاختيار التلقائي لما مفيش تثبيت ساري، أو لما التثبيت ناقص النص. ومهما حصل، اليوم ما بيطلعش فاضي:
+  // الدورة الأول، وبعدها بطاقة اليوم من الديك.
+  return pickRotationCard(day,ROTATION_POOL,personal)||dayCardFallback(day)
 }
 
 // كل اللي المستخدم يقدر يفتحه: الديك المحمّل الأول، وبعده البطاقات اللي متشيرة من لوحة التحكم.
