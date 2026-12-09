@@ -50,7 +50,7 @@ function Thread({ conv, who, onClose, onUser, onAllForUser }) {
   return (
     <div className="flex h-full min-h-0 flex-col">
       <header className="flex items-center gap-2 border-b border-line px-4 py-3 dark:border-night-line">
-        <button onClick={onClose} className="rounded-lg p-1.5 hover:bg-paper lg:hidden dark:hover:bg-night" aria-label="رجوع"><ArrowRight size={18} /></button>
+        <button onClick={onClose} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg p-1.5 hover:bg-paper sm:min-h-9 sm:min-w-9 lg:hidden dark:hover:bg-night" aria-label="رجوع"><ArrowRight size={18} /></button>
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-mint-wash text-sm font-bold text-brand dark:bg-brand/15">{who.initial}</span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-bold text-nile dark:text-white">{who.name}</p>

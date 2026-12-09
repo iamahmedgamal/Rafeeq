@@ -391,7 +391,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
             <h2 className="font-bold text-sm">⚡ المهام التلقائية واستخراج البيانات الذكي في {SECTION_LABELS[section]}</h2>
             <p className="text-xs text-slate-500">يستخرج بيانات مهيكلة (خطوط مواصلات، قطارات، إرشادات أسرة، مصالح، ونصائح) من المصادر الرسمية والإنترنت ويضعها في طابور المراجعة لتعتمدها بضغطة زر.</p>
           </div>
-          <button onClick={scanOnline} disabled={rss.loading} className="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white disabled:opacity-50">
+          <button onClick={scanOnline} disabled={rss.loading} className="min-h-11 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white disabled:opacity-50 sm:min-h-9">
             {rss.loading ? 'جاري السحب والاستخراج...' : 'بحث وجلب بيانات مهيكلة الآن'}
           </button>
         </div>
@@ -406,7 +406,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
               onChange={e => setExtractUrl(e.target.value)}
               placeholder="https://... الصق رابط صفحة ويب (هيئة الأنفاق، السكة الحديد، وزارة الصحة...)"
             />
-            <button type="submit" disabled={extractBusy} className="rounded-xl bg-nile px-4 py-2 text-xs font-bold text-white dark:bg-brand disabled:opacity-50">
+            <button type="submit" disabled={extractBusy} className="min-h-11 rounded-xl bg-nile px-4 py-2 text-xs font-bold text-white dark:bg-brand disabled:opacity-50 sm:min-h-9">
               {extractBusy ? 'جاري التحليل...' : 'استخراج لطابور المراجعة'}
             </button>
           </div>
@@ -475,7 +475,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
               </select>
             </div>
             <input className={inp} placeholder="شرح مبسط للمستخدم (ما الذي تغير؟)" value={form.userExplanation} onChange={e => setForm({ ...form, userExplanation: e.target.value })} />
-            <button type="submit" className="rounded-xl bg-brand px-5 py-2 text-xs font-bold text-white">إضافة لقائمة المراجعة</button>
+            <button type="submit" className="min-h-11 rounded-xl bg-brand px-5 py-2 text-xs font-bold text-white sm:min-h-9">إضافة لقائمة المراجعة</button>
           </form>
 
           <div className={card + ' space-y-2'}>

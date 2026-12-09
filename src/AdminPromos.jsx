@@ -501,7 +501,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
         <div className="flex flex-wrap items-end gap-2">
           <div className="flex-1 min-w-[200px]"><label className={lbl}>معرّف المستخدم</label><input className={inp} dir="ltr" value={extendUid} onChange={e => setExtendUid(e.target.value)} placeholder="معرّف المستخدم من شاشة المستخدمين" /></div>
           <div className="w-28"><label className={lbl}>أيام إضافية</label><input className={inp} type="number" min="1" value={extendDays} onChange={e => setExtendDays(e.target.value)} /></div>
-          <button type="submit" className="rounded-xl bg-nile px-4 py-2.5 text-xs font-bold text-white dark:bg-brand">مراجعة التمديد</button>
+          <button type="submit" className="min-h-11 rounded-xl bg-nile px-4 py-2.5 text-xs font-bold text-white sm:min-h-9 dark:bg-brand">مراجعة التمديد</button>
         </div>
       </fieldset></form>
       </>}
