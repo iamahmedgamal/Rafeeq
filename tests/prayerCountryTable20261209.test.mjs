@@ -97,7 +97,7 @@ test('a fix with no country picked takes the country from the provider zone, con
   assert.match(src, /const devicePlace = location\.coordTag \? await resolveDevicePlace\(location\.latitude, location\.longitude\)/)
   assert.match(src, /const zoneCountry = countryForTimeZone\(days\[0\]\?\.timezone \|\| ''\)/)
   assert.match(src, /if \(zoneCountry && geoCountry && zoneCountry !== geoCountry\) countryAmbiguous = true/)
-  assert.match(src, /days = days\.map\(day => \(\{ \.\.\.day, countryTable: code,/)
+  assert.match(src, /return timings === day\.timings \? day : \{ \.\.\.day, countryTable: code, timings \}/, 'a day is stamped with the country only when the override replaced a time')
   assert.match(src, /countryAmbiguous: true/)
 })
 

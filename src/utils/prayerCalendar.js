@@ -80,7 +80,10 @@ export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo',
       const method = Number.isFinite(methodId) ? { id: methodId, name: String(day.meta?.method?.name || '') } : null
       const dateKey = `${y}-${m}-${d}`
       const timings = applyCountryOverride(day.timings, override, { dateKey, latitude, longitude, timezone })
-      return { dateKey, timezone, timings, hijri:day.date?.hijri?.date || '', date:day.date?.readable || '', method, ...(override ? { countryTable: countryCode.toUpperCase() } : {}) }
+      // The day is marked with the country's table only when that table is what its times are. An override that
+      // could not compute (no place, no zone) hands back the provider's own object, and a day carrying the country's
+      // name over the provider's numbers names a source the times did not come from.
+      return { dateKey, timezone, timings, hijri:day.date?.hijri?.date || '', date:day.date?.readable || '', method, ...(override && timings !== day.timings ? { countryTable: countryCode.toUpperCase() } : {}) }
     }).filter(day => /^\d{4}-\d{2}-\d{2}$/.test(day.dateKey))
   }
   const days = (await Promise.all(months.map(fetchMonth))).flat()

@@ -150,8 +150,13 @@ export function loadPrayerSchedule(location, now = new Date()) {
         const code = zoneCountry || geoCountry
         const override = countryOverride(code)
         if (override) {
-          days = days.map(day => ({ ...day, countryTable: code,
-            timings: applyCountryOverride(day.timings, override, { dateKey: day.dateKey, latitude: location.latitude, longitude: location.longitude, timezone: day.timezone }) }))
+          // A day is marked with the country's table only when that table replaced at least one time: the override
+          // hands back the provider's own object when it could not compute, and naming the country over the
+          // provider's numbers claims a source the times did not come from.
+          days = days.map(day => {
+            const timings = applyCountryOverride(day.timings, override, { dateKey: day.dateKey, latitude: location.latitude, longitude: location.longitude, timezone: day.timezone })
+            return timings === day.timings ? day : { ...day, countryTable: code, timings }
+          })
         }
       }
     }
