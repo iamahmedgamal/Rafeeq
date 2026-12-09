@@ -1,0 +1,45 @@
+name: deploy-firestore
+
+# Deploys the Firestore rules and the message indexes at the commit this runs on, and proves the
+# rules are live: it prints the sha256 of firestore.rules in the commit and the sha256 of the ruleset
+# the cloud.firestore release points at after the deploy. Equal hashes mean the rules serving the
+# project are this commit's rules.
+#
+# Dispatch only. It does not build the app, does not install app dependencies, and does not touch
+# data. The indexes step is the existing add-only script; it never removes an index.
+on:
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: 'Why this deploy is running'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Commit and rules file under deploy
+        run: |
+          echo "commit=$GITHUB_SHA"
+          sha256sum firestore.rules
+
+      - name: Add the message indexes (add-only, never removes)
+        env:
+          FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
+          FIRESTORE_PROJECT: rafeeq-22196
+        run: node scripts/create-firestore-indexes.mjs
+
+      - name: Deploy the rules and prove the live ruleset matches this commit
+        env:
+          FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
+          FIRESTORE_PROJECT: rafeeq-22196
+        run: node scripts/deploy-firestore-rules.mjs
