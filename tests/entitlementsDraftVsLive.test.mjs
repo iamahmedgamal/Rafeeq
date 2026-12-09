@@ -3,13 +3,17 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 
 const panel = fs.readFileSync(new URL('../src/admin/AdminLiveSettings.jsx', import.meta.url), 'utf8')
+// 2026-12-09: the limit row moved into src/admin/LiveLimitRow.jsx so it could be rendered in a test together with
+// its read state (unread, failed read, empty, a real zero). The assertions follow the markup to where it now lives;
+// every guarantee they carried is unchanged.
+const row = fs.readFileSync(new URL('../src/admin/LiveLimitRow.jsx', import.meta.url), 'utf8')
 const block = panel.slice(panel.indexOf("kind==='entitlements'?<div"), panel.indexOf("kind==='entitlements'?<div") + 2600)
 
 test('the limits tab shows the live values beside the draft, in two readable columns', () => {
   assert.ok(block.includes('الحيّ (شغال للمستخدمين)'), 'the live column is named')
   assert.ok(block.includes('المسودة'), 'the draft column is named')
   assert.ok(block.includes('shownLimit(baseline[key])'), 'the live column reads the published policy, not the draft')
-  assert.ok(/<input[^>]*value=\{draft\[key\]\}/.test(block), 'the draft column stays editable')
+  assert.ok(/<input[^>]*value=\{draftValue\}/.test(row), 'the draft column stays editable')
   assert.ok(!/readOnly|disabled/.test(block.split('الحيّ (شغال للمستخدمين)')[1].split('المسودة')[0]), 'the live column is not an input at all')
 })
 
@@ -19,7 +23,7 @@ test('the draft is labelled as a draft that has not reached users', () => {
 })
 
 test('a changed row shows the before and after, and the card shows the last publish', () => {
-  assert.ok(/changed&&<bdi[^>]*>\{`\$\{live\?\?'—'\} → \$\{next\?\?'—'\}`\}/.test(block), 'each changed row carries its own diff')
+  assert.ok(/changed && <bdi[^>]*>\{`\$\{shownLive\} → \$\{shownDraft\}`\}/.test(row), 'each changed row carries its own diff')
   assert.ok(block.includes('آخر نشر: '), 'the last publish time sits with the publish controls')
   assert.ok(block.includes('versionPublishedAt(history[0].publishedAt)'))
 })

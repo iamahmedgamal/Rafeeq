@@ -6,6 +6,8 @@ import { auth, db } from '../firebase'
 import { entitlementPolicy, entitlementIssues, ENTITLEMENT_BOUNDS } from '../utils/entitlements'
 import { liveConfiguration, liveNeedsSource, liveSourceIssues, LIVE_SECTION_IDS, LIVE_STATES, stampLiveReview } from '../utils/liveControl'
 import { adminApi } from './api'
+import LiveLimitRow from './LiveLimitRow'
+import { liveReadText } from './liveReadState'
 import ConfirmModal from '../components/ui/ConfirmModal'
 import {useAdminDraftProtection} from './useAdminDraftProtection'
 import { Button, Card, PageHeader, inputCls } from './ui'
@@ -34,6 +36,9 @@ export default function AdminLiveSettings({ kind }) {
   const lock=useRef(false),epoch=useRef(0),historyLock=useRef(false)
   const [historyCursor,setHistoryCursor]=useState(null),[historyMore,setHistoryMore]=useState(false)
   const [loading,setLoading]=useState(true),[historyState,setHistoryState]=useState('loading'),[baseline,setBaseline]=useState(()=>draftOf(kind,null)),[review,setReview]=useState(null),[reviewError,setReviewError]=useState('')
+  // A read has three outcomes and the fields need all three: still reading, failed, or read. A boolean loading flag
+  // cannot say which, so a failed read left the defaults on screen looking like the live values.
+  const [readState,setReadState]=useState('loading')
   const signature=JSON.stringify(draft),dirty=signature!==JSON.stringify(baseline),previewCurrent=preview===signature
   // A limit the server would clamp away must not be published as if it were chosen.
   const limitIssues=kind==='entitlements'?entitlementIssues(draft):[]
@@ -41,7 +46,7 @@ export default function AdminLiveSettings({ kind }) {
   const abandon=()=>!busy&&!loading&&(!dirty||window.confirm('فيه مسودة إعدادات غير منشورة. تستبدلها بالنسخة من الخادم؟'))
   const refresh=async()=>{
     const request=++epoch.current
-    setLoading(true);setVersion(null);setPreview(false);setHistoryState('loading');setMessage('')
+    setLoading(true);setVersion(null);setPreview(false);setHistoryState('loading');setMessage('');setReadState('loading')
     try {
       const result=await getDocFromServer(doc(db,'settings',kind))
       const head=result.data()?.version||''
@@ -49,8 +54,8 @@ export default function AdminLiveSettings({ kind }) {
       try{saved=JSON.parse(localStorage.getItem(draftKey))}catch{}
       if(request!==epoch.current)return
       const published=draftOf(kind,result.data())
-      setBaseline(published);setDraft(saved?.version===head?draftOf(kind,saved.value):published);setVersion(head)
-    }catch{if(request===epoch.current)setMessage('تعذر تحميل الإعدادات المنشورة. الحفظ مقفول والمسودة لسه موجودة.')}finally{if(request===epoch.current)setLoading(false)}
+      setBaseline(published);setDraft(saved?.version===head?draftOf(kind,saved.value):published);setVersion(head);setReadState('ready')
+    }catch{if(request===epoch.current){setMessage('تعذر تحميل الإعدادات المنشورة. الحفظ مقفول والمسودة لسه موجودة.');setReadState('failed')}}finally{if(request===epoch.current)setLoading(false)}
     try {
       const page=await readSettingsVersionPage(kind)
       if(request===epoch.current){setHistory(page.rows);setHistoryCursor(page.cursor);setHistoryMore(page.more);setHistoryState('ready')}
@@ -96,24 +101,19 @@ export default function AdminLiveSettings({ kind }) {
   const edit=(index,patch)=>setDraft(old=>({...old,cards:old.cards.map((row,i)=>i===index?{...row,...patch}:row)}))
   return <div className="space-y-4">
     <PageHeader title={kind==='entitlements'?'حدود Free و Pro':'التحكم المباشر'} actions={<Button disabled={busy||loading||!!review} onClick={()=>{if(abandon()){try{localStorage.removeItem(draftKey)}catch{};refresh()}}}>تحديث من السيرفر</Button>}/>
-    {!loading&&version===null&&<p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-800 dark:bg-rose-950/40 dark:text-rose-200">الإعدادات المنشورة ما اتقرتش، فالقيم تحت مش القيم الحالية في التطبيق. الخانات مقفولة. اضغط «تحديث من السيرفر».</p>}
+    {!loading&&version===null&&<p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-800 dark:bg-rose-950/40 dark:text-rose-200">الإعدادات المنشورة ما اتقرتش، فمفيش قيمة معروضة تحت: الخانات مقفولة ومفيش خانة بتتعرض على إنها الحالية. اضغط «تحديث من السيرفر».</p>}
     <fieldset disabled={busy||loading||version===null||!!review} className="min-w-0 space-y-4">
     <Card title="مسودة على الجهاز">
       {kind==='entitlements'?<div className="space-y-2">
         <div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">مسودة</span><p className="text-xs text-slate-500 dark:text-slate-400">التغييرات هنا مش واصلة للمستخدمين لحد النشر. العمود «الحيّ» هو اللي شغال دلوقتي، ومقفول للقراءة.</p></div>
         <table className="w-full text-sm">
           <thead><tr className="text-xs text-slate-500 dark:text-slate-400"><th className="p-1 text-start">الحد</th><th className="p-1 text-start">الحيّ (شغال للمستخدمين)</th><th className="p-1 text-start">المسودة</th></tr></thead>
-          <tbody>{Object.entries(ENTITLEMENT_BOUNDS).map(([key,[min,max]])=>{
-            const live=shownLimit(baseline[key]), next=shownLimit(draft[key]), changed=live!==next
-            return <tr key={key} className="border-t border-line align-top dark:border-night-line">
-              <th scope="row" className="p-1 text-start font-bold">{fields[key]}</th>
-              <td className="p-1"><bdi className="block text-slate-600 dark:text-slate-300">{live??'—'}</bdi></td>
-              <td className="p-1"><label className="grid gap-1"><span className="sr-only">{fields[key]}</span><input className={inputCls+' tabular-nums [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none'} type="number" min={min} max={max} value={draft[key]} onChange={e=>setDraft(old=>({...old,[key]:Number(e.target.value)}))}/></label>{changed&&<bdi className="mt-1 block text-xs font-bold text-amber-700 dark:text-amber-200">{`${live??'—'} → ${next??'—'}`}</bdi>}</td>
-            </tr>})}</tbody>
+          <tbody>{Object.entries(ENTITLEMENT_BOUNDS).map(([key,[min,max]])=><LiveLimitRow key={key} label={fields[key]} live={shownLimit(baseline[key])} draftValue={draft[key]} min={min} max={max} readState={readState} onChange={value=>setDraft(old=>({...old,[key]:value}))}/>)}</tbody>
         </table>
         <p className="text-xs text-slate-500 dark:text-slate-400">{`آخر نشر: ${history[0]?versionPublishedAt(history[0].publishedAt):'مفيش نسخة منشورة مقروءة لسه'}`}</p>
       </div>:<div className="space-y-3">
-        <div className="grid gap-2 sm:grid-cols-2">
+        {readState!=='ready'&&<p role="status" className="rounded-xl bg-paper p-3 text-sm font-bold dark:bg-night">{liveReadText(readState)}: البنر والأقسام مش معروضة، لأن الإعدادات المنشورة لسه ما اتقرأتش. مفيش قيمة بتتعرض على إنها الحالية.</p>}
+        {readState==='ready'&&<><div className="grid gap-2 sm:grid-cols-2">
           <label className="grid gap-1 text-sm">البنر بالعربي<input className={inputCls} value={draft.banner.text||''} maxLength={180} onChange={e=>setDraft(old=>({...old,banner:{...old.banner,text:e.target.value}}))}/></label>
           <label className="grid gap-1 text-sm">البنر بالإنجليزي<input className={inputCls} value={draft.banner.textEn||''} maxLength={180} onChange={e=>setDraft(old=>({...old,banner:{...old.banner,textEn:e.target.value}}))}/></label>
           <label className="flex items-center gap-2 text-sm accent-brand"><input type="checkbox" checked={!!draft.banner.showOnSite} onChange={e=>setDraft(old=>({...old,banner:{...old.banner,showOnSite:e.target.checked}}))}/> اعرض البنر في الموقع كمان</label>
@@ -129,6 +129,7 @@ export default function AdminLiveSettings({ kind }) {
           </div>
           <div className="mt-2 grid gap-2 sm:grid-cols-2">{(row.state==='maintenance'?[['maintenance','رسالة الصيانة بالعربي',180],['maintenanceEn','رسالة الصيانة بالإنجليزي',180]]:[]).map(([key,label,len])=><label key={key} className="grid gap-1 text-sm">{label}<input maxLength={len} className={inputCls} value={row[key]||''} onChange={e=>edit(index,{[key]:e.target.value})}/></label>)}{[['title','عنوان عربي',65],['titleEn','عنوان إنجليزي',65],['description','وصف عربي',140],['descriptionEn','وصف إنجليزي',140]].map(([key,label,len])=><label key={key} className="grid gap-1 text-sm">{label}<input maxLength={len} className={inputCls} value={row[key]||''} onChange={e=>edit(index,{[key]:e.target.value})}/></label>)}<label className="grid gap-1 text-sm sm:col-span-2">المصدر (رابط HTTPS){liveNeedsSource(row)&&!row.source?<span className="text-xs font-bold text-amber-700 dark:text-amber-400">مطلوب: النص ده فيه رقم أو تاريخ أو ادعاء</span>:null}<input dir="ltr" maxLength={300} className={inputCls} value={row.source||''} onChange={e=>edit(index,{source:e.target.value})}/></label></div>
         </details>)}
+        </>}
       </div>}
       {limitIssues.length>0&&<p role="alert" className="mt-3 rounded-xl bg-amber-50 p-2 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{limitIssues.length} حد خارج المسموح: {limitIssues.map(({key,min,max,reason})=>`${fields[key]} ${reason==='empty'?'فاضي':'('+draft[key]+')'} والمسموح من ${min} إلى ${max}`).join('، ')}. النشر مقفول لحد ما تظبطها.</p>}
       <div className="mt-4 flex gap-2"><Button onClick={()=>setPreview(previewCurrent?false:signature)}>معاينة</Button><Button variant="primary" disabled={busy||version===null||!previewCurrent||limitIssues.length>0} onClick={()=>propose()}>نشر المسودة</Button></div>
