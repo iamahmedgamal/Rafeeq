@@ -91,6 +91,12 @@ export function AskEntry({ onOpen, mark = 28 }) {
   // leaves on the first tap anywhere, on a screen change, or after nine seconds - whichever comes first. It waits
   // for onboarding to finish, because a hint drawn under the intro is a hint nobody reads.
   const [hint, setHint] = useState(false)
+  // The pill lives in the header row, not under the button. Under the button it hung 6dp past a 44dp target into a
+  // header that leaves 8dp before the first card, so it sat on the card's top edge (9 Dec: 17dp of a 169dp card
+  // covered, and a taller font would cover more). The row has 195dp free between the bell and the title at 360dp,
+  // so the pill is anchored to the row's own start edge: it cannot reach the title, the button or the card at any
+  // font size, because nothing about its position depends on their widths.
+  const [hintBar, setHintBar] = useState(null)
   const clear = () => { setHint(false); try { localStorage.setItem(ASK_HINT_KEY, '1') } catch {} }
   useEffect(() => {
     if (HAD_SESSION) return
@@ -107,6 +113,14 @@ export function AskEntry({ onOpen, mark = 28 }) {
     addEventListener('keydown', clear, { once: true })
     return () => { clearTimeout(t); removeEventListener('pointerdown', clear); removeEventListener('keydown', clear); try { localStorage.setItem(ASK_HINT_KEY, '1') } catch {} }
   }, [hint])
+  useEffect(() => {
+    if (!hint) { setHintBar(null); return }
+    const find = () => { try { return document.querySelector('.rf-appbar') } catch { return null } }
+    const bar = find()
+    if (bar) { setHintBar(bar); return }
+    const id = setTimeout(() => setHintBar(find()), 60)
+    return () => clearTimeout(id)
+  }, [hint])
   return <span className="relative shrink-0">
     {/* 9 Dec: the disc was the 44dp button itself with a 2dp ring at 30% - twice the height of the 15dp title beside it and
         the darkest thing in a header that is only a title and two hairlines. The disc is 36dp with a 1.5dp ring at 20%,
@@ -114,7 +128,7 @@ export function AskEntry({ onOpen, mark = 28 }) {
         from the row's gap, not from a negative margin on the button: a -4dp margin put the button's hit area over the
         last 4dp of the title, so pressing the end of «صلاتك ومصحفك» opened the assistant (9 Dec, validator). */}
     <button type="button" onClick={onOpen} aria-label={tx('ai-ask')} data-testid="assistant-header-entry" className="grid h-11 w-11 shrink-0 place-items-center rounded-full"><span className="grid h-9 w-9 place-items-center rounded-full ring-[1.5px] ring-brand/20 dark:ring-mint/20"><img src="/icon.svg" alt="" width={mark} height={mark} className="rounded-[28%]"/></span></button>
-    {hint&&<span role="status" data-testid="assistant-entry-hint" className="pointer-events-none absolute start-0 top-[calc(100%+6px)] z-40 w-max max-w-[10rem] rounded-xl bg-nile px-2.5 py-1.5 text-[12px] font-bold leading-5 text-white shadow-lg dark:bg-brand dark:text-white">اسألني من هنا</span>}
+    {hint&&hintBar&&createPortal(<span role="status" data-testid="assistant-entry-hint" style={{insetInlineEnd:'4.25rem'}} className="pointer-events-none absolute top-1/2 z-40 w-max max-w-[10rem] -translate-y-1/2 rounded-xl bg-nile px-2.5 py-1.5 text-[12px] font-bold leading-5 text-white shadow-lg dark:bg-brand dark:text-white">اسألني من هنا</span>,hintBar)}
   </span>
 }
 

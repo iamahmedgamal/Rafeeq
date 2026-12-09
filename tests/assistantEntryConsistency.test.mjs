@@ -34,7 +34,10 @@ test('the hint points at the app-bar entry once, never blocks a tap, and skips a
   assert.match(ai, /addEventListener\('keydown', clear, \{ once: true \}\)/)
   assert.match(ai, /setTimeout\(clear, 9000\)/)
   assert.match(ai, /data-testid="assistant-entry-hint"/)
-  assert.match(ai, /pointer-events-none absolute start-0/, 'the hint must not take a tap and must not leave the screen')
+  // 9 Dec: the hint used to hang under the button (start-0, top-100%+6) and landed on the hero card's top edge.
+  // It is now anchored to the header row's own start edge, so it still cannot take a tap and no longer covers a card.
+  assert.match(ai, /pointer-events-none absolute top-1\/2/, 'the hint must not take a tap')
+  assert.match(ai, /insetInlineEnd:'4\.25rem'/, 'the hint is anchored to the row, not to the button')
   assert.ok(ai.includes('اسألني من هنا'), 'the hint copy changed without a decision')
   assert.match(ai, /localStorage\.setItem\(ASK_HINT_KEY, '1'\)/, 'the hint is never marked as shown')
 })
