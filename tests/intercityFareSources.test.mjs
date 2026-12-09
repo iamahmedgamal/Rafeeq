@@ -41,16 +41,48 @@ test('a row with no fare date prints no price and says so', () => {
 // open the link and see the fare, so what it demands now is a deep page that carries the fare, never a site root:
 // https://go-bus.com/en is a front door and still fails, while a Blue Bus line page with the fare passes whether
 // or not it is also the visible link.
-test('the proof link is rendered, and the proof is a deep page that carries the fare', () => {
+// The rows allowed to prove a fare with the very link the rider taps. Each one is a Blue Bus line page that
+// publishes the fare itself, so a second link would have to be invented. The list is closed on purpose: a row
+// that is not on it must carry its own separate proof, which is what stops this from decaying back into
+// «some row somewhere still has a second link» while the rest lose theirs one patch at a time.
+const SAME_PAGE_PROOF_ALLOWED = new Set([
+  'ic_bluebus_hrg',
+  'ic_bluebus_alex_hrg',
+  'ic_bluebus_sohag',
+  'ic_bluebus_luxor',
+  'ic_bluebus_alex_cai',
+  'ic_bluebus_hrg_giza',
+])
+
+test('the proof link is rendered, and every fare row proves itself with a page that shows the fare', () => {
   const ui = readFileSync('src/components/Transit.jsx', 'utf8')
   assert.match(ui, /data-testid="intercity-fare-source"/)
   assert.match(ui, /href=\{item\.sourceUrl\}/)
-  const withProof = rows.filter(r => r.fareVerifiedAt && r.sourceUrl)
-  assert.ok(withProof.length > 0, 'the second link must be in use, not just supported')
   const isSiteRoot = u => /^https?:\/\/[^/]+\/?([a-z]{2}\/?)?$/.test(u)
-  assert.ok(withProof.some(r => r.sourceUrl !== r.url), 'at least one row still carries a separate proof link')
-  for (const row of withProof) {
-    assert.ok(/^https:\/\//.test(row.url), `${row.id}: the visible link must stay the operator page`)
+  const fareRows = rows.filter(r => r.fareVerifiedAt)
+  assert.ok(fareRows.length > 0, 'the catalog must still carry documented fares')
+  for (const row of fareRows) {
+    assert.ok(/^https:\/\//.test(String(row.sourceUrl || '')), `${row.id}: a documented fare with no proof link`)
     assert.ok(!isSiteRoot(row.sourceUrl), `${row.id}: the proof must be a page that carries the fare, not a site root`)
+    assert.ok(/^https:\/\//.test(String(row.url || '')), `${row.id}: the visible link must stay the operator page`)
+    if (SAME_PAGE_PROOF_ALLOWED.has(row.id)) continue
+    assert.notEqual(
+      row.sourceUrl,
+      row.url,
+      `${row.id}: the proof is the same page as the visible link; that is only allowed for the rows named in SAME_PAGE_PROOF_ALLOWED`,
+    )
+  }
+})
+
+test('the allowance to prove a row with its own link is closed, and still earns its place', () => {
+  for (const id of SAME_PAGE_PROOF_ALLOWED) {
+    const row = rows.find(r => r.id === id)
+    assert.ok(row, `${id} is in SAME_PAGE_PROOF_ALLOWED but the catalog no longer has that row`)
+    assert.ok(row.fareVerifiedAt && row.sourceUrl, `${id} is allowed to prove itself but lost its fare or its proof`)
+    assert.equal(
+      row.sourceUrl,
+      row.url,
+      `${id} now carries a separate proof link, so take it out of SAME_PAGE_PROOF_ALLOWED`,
+    )
   }
 })
