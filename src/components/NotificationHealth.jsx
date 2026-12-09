@@ -105,11 +105,11 @@ export default function NotificationHealth() {
   const tone = granted ? 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-brand-light' : denied ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300' : 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200'
 
   return (
-    <section className="rounded-[20px] border border-line bg-white p-4 dark:border-night-line dark:bg-night-2" aria-label="حالة أذونات الإشعار">
+    <section className="rounded-[20px] border border-line bg-white p-4 dark:border-night-line dark:bg-night-2" aria-label="حالة أذونات الإشعارات">
       <div className="flex items-start gap-3">
         <span className={'grid h-10 w-10 shrink-0 place-items-center rounded-xl ' + (granted && exactOk && batteryOk && !blocked ? 'bg-mint-wash text-brand dark:bg-brand/20' : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300')}><BellRing size={19} /></span>
         <div className="min-w-0 flex-1">
-          <p className="text-[15px] font-bold text-nile dark:text-white">أذونات الإشعار <span className={'mt-1 block w-fit rounded-full px-2 py-0.5 text-xs font-semibold ' + tone}>{label}</span></p>
+          <p className="text-[15px] font-bold text-nile dark:text-white">أذونات الإشعارات <span className={'mt-1 block w-fit rounded-full px-2 py-0.5 text-xs font-semibold ' + tone}>{label}</span></p>
           {v && v.status !== 'unknown' && v.status !== 'ask' && <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{summary}</p>}
         </div>
       </div>
