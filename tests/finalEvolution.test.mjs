@@ -62,8 +62,12 @@ test('Live Control accepts only known safe routes and preserves essential cards'
   assert.equal(config.banner.target,'')
   assert.equal(config.banner.url,undefined)
   const cards=applyLiveCards(['services','worship','vault','transit','schools'].map(id=>({id})),config,'en')
-  assert.deepEqual(cards.map(row=>row.id),['transit','services','worship','schools'])
-  assert.equal(cards[0].liveTitle,'Transit')
+  // The order is the app's own list, not the order the payload mentions cards in: the payload used to promote
+  // every card it named to the front, which gave a user a different home whenever the config arrived in a
+  // different order. What this test still holds is the safety half - essential cards survive a hide, an
+  // unknown route is dropped - and that a live title lands on the card it belongs to.
+  assert.deepEqual(cards.map(row=>row.id),['services','worship','transit','schools'])
+  assert.equal(cards.find(row=>row.id==='transit').liveTitle,'Transit')
 })
 
 test('catalog reads JSON or CSV, preserves quoted values and refuses invalid sources or older data',()=>{

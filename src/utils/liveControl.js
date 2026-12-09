@@ -62,15 +62,18 @@ export function liveConfiguration(raw) {
 }
 
 export function applyLiveCards(cards, config, lang) {
-  const map=new Map(cards.map(card=>[card.id,card]))
+  // The order is the app's own order and nothing else. The live payload used to decide it: every card it
+  // mentioned was pushed to the front in the payload's order, so a config that arrived in a different
+  // order gave the user a different home on the next open. The payload now only says what each card is
+  // called and whether it shows; the order comes from `cards`.
+  const overrides=new Map((config?.cards||[]).map(item=>[item.id,item]))
   const result=[]
-  for(const override of config?.cards||[]){
-    const base=map.get(override.id)
-    if(!base)continue
-    map.delete(override.id)
-    if(override.state ? override.state!=='hidden' : !override.hidden) result.push({...base,liveTitle:lang==='en'?override.titleEn:override.title, liveDescription:lang==='en'?override.descriptionEn:override.description})
+  for(const card of cards){
+    const override=overrides.get(card.id)
+    if(!override){result.push(card);continue}
+    if(override.state ? override.state!=='hidden' : !override.hidden) result.push({...card,liveTitle:lang==='en'?override.titleEn:override.title, liveDescription:lang==='en'?override.descriptionEn:override.description})
   }
-  return [...result,...map.values()]
+  return result
 }
 
 // Legacy hidden flags only hid a home card. Section-wide state is explicit.
