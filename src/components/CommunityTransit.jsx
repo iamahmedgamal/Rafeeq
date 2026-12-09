@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { addDoc, collection, onSnapshot, orderBy, query, serverTimestamp, limit} from 'firebase/firestore'
 import { Flag, Plus, ThumbsUp, Bus, Train, Navigation, MapPin } from 'lucide-react'
 import { db, ensureAuth } from '../firebase'
+import { addConfirmed } from '../utils/confirmedWrite'
 import { canSubmitTransitAction, fareReviewed, REPORT_REASONS, ROUTE_STATUSES } from '../utils/transitModeration'
 import { EmptyState, StatusBadge } from './ui/StateViews'
 import { usePublishedConfig } from '../utils/publishedConfig'
@@ -163,7 +164,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
         setMsg(isEn ? 'Please sign in with Google first to add a route.' : 'سجّل الدخول بحساب جوجل الأول عشان تضيف خط جديد.')
         return
       }
-      await addDoc(collection(db, 'transitRoutes'), {
+      await addConfirmed({ db, path: 'transitRoutes', payload: {
         name: autoName,
         mode: selectedMode,
         provider: selectedProvider || modeObj.prefix,
@@ -183,7 +184,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
         createdBy: u.uid,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp()
-      })
+      } })
       setLastActionMs(Date.now())
       setForm({ name: '', origin: '', destination: '', stops: '', fare: '', schedule: '', description: '', serviceClass: '' })
       setLineNo('')
@@ -214,7 +215,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
         setMsg(isEn ? 'Please sign in with Google first to suggest a stop.' : 'سجّل الدخول بحساب جوجل الأول عشان تقترح موقف.')
         return
       }
-      await addDoc(collection(db, 'transitStops'), {
+      await addConfirmed({ db, path: 'transitStops', payload: {
         name: name.slice(0, 120),
         mode: selectedMode,
         line: stop.line.trim().slice(0, 120),
@@ -223,7 +224,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
         status: 'unconfirmed',
         createdBy: u.uid,
         createdAt: serverTimestamp()
-      })
+      } })
       setLastActionMs(Date.now())
       setStop({ name: '', line: '', place: '', note: '' })
       setShowForm(false)

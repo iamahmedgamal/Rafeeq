@@ -30,7 +30,9 @@ test('each entry shows only its own fields',()=>{
 
 test('a stop suggestion goes to transitStops and never to the line records',()=>{
   const body=between(form(),'const submitStop = async e => {','const submitRoute')
-  assert.ok(body.includes("addDoc(collection(db, 'transitStops')"),'the suggestion lands in its own collection')
+  // التعاقد اتغير: الكتابة بقت من confirmedWrite.js اللي بيقرا المستند من السيرفر بعد addDoc،
+  // عشان الشاشة ما تقولش «وصلنا اقتراح الموقف» على write اتطابور محلياً. نفس المجموعة، نفس الحقول.
+  assert.ok(body.includes("addConfirmed({ db, path: 'transitStops'"),'the suggestion lands in its own collection')
   assert.ok(body.includes("status: 'unconfirmed'"),'it arrives unconfirmed, so it cannot be shown as fact')
   assert.ok(body.includes('createdBy: u.uid'),'it carries who sent it')
   assert.ok(!body.includes('transitRoutes'),'a stop suggestion never writes a route record')
