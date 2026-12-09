@@ -38,8 +38,12 @@ test('the strip is a drawn surface, not a bare band', () => {
   // place label. It is now one drawing authored at the card's width, drawn once, with a flat end above the ground
   // line on both sides so the place and the rate each sit on plain nile.
   assert.ok(/\.rf-prayer-strip\s*\{[^}]*background-repeat:\s*no-repeat,\s*no-repeat/.test(css), 'the skyline is one drawing: nothing repeats, so no dome is sliced at the card edge')
-  assert.ok(/\.rf-prayer-strip\s*\{[^}]*background-size:\s*100% 34px/.test(css), 'the drawing is the card width and the strip height')
-  assert.ok(/viewBox='0 0 358 34'/.test(css), 'the skyline is authored at the card width, not tiled from a narrow strip')
+  // 9 Dec: the requirement changed. The drawing was 34dp tall in a 33dp padding box and bottom-anchored, so its top
+  // 1dp was outside the box and the dome crowns sat against the strip's top edge. It is authored at 358x38 with the
+  // skyline 4 units lower and drawn at 100% 100%, so it maps onto the box exactly and nothing is clipped.
+  assert.ok(/\.rf-prayer-strip\s*\{[^}]*background-size:\s*100% 100%/.test(css), 'the drawing fills the strip box exactly, so no edge of it is clipped')
+  assert.ok(/viewBox='0 0 358 38'/.test(css), 'the skyline is authored at the card width, not tiled from a narrow strip')
+  assert.ok(/transform='translate\(0,4\)'/.test(css), 'the skyline sits 4 units lower, so its crowns clear the strip\u2019s top edge')
   assert.ok(/\.rf-prayer-strip\s*\{[^}]*linear-gradient\(180deg/.test(css), 'a horizon wash gives the strip a top and a foot')
   assert.ok(/\.rf-prayer-strip\s*\{[^}]*box-shadow:\s*inset 0 1px 0/.test(css), 'the join to the body is a hairline, not a gap')
   assert.ok(/\.rf-prayer-strip\s*\{[^}]*color:\s*#fff/.test(css))
@@ -51,7 +55,9 @@ test('white prayer-card text clears AA contrast against every Nile token in ever
   for(const rgb of colors) assert.ok(contrast([255,255,255],rgb)>=4.5, `white text contrast fails on rgb(${rgb.join(' ')})`)
   assert.ok(/--rf-card-2nd-ink:\s*#FFFFFF/i.test(css))
   assert.ok(/--rf-fasting-ink:\s*#FFFFFF/i.test(css))
-  assert.ok(/--rf-card-amber-track:\s*rgb\(255 255 255 \/ \.30\)/.test(css))
+  // 9 Dec: the requirement changed. The track was 30% white, which read as a second panel beside the 100% white
+  // fill with a hard edge at x=282 (390) / x=259 (360). It is a groove now, so the fill is the only bright segment.
+  assert.ok(/--rf-card-amber-track:\s*rgb\(255 255 255 \/ \.14\)/.test(css))
   assert.ok(/--rf-card-amber:\s*#fff/i.test(css))
   assert.ok(/border-bottom:\s*1px solid rgb\(255 255 255 \/ \.18\)/.test(css))
 })
