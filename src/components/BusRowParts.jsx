@@ -36,7 +36,10 @@ export function BusFare({ row }) {
           {' '}
           <span data-testid="bus-fare-source" className="ms-1 font-normal text-slate-500 dark:text-slate-400">
             {fare.label ? <>{fare.label}{' '}</> : null}
-            {fare.date ? <><bdi dir="ltr" className="whitespace-nowrap">{dmy(fare.date)}</bdi>{' '}</> : null}
+            {/* The document's own day, then the day we read it. Two days with one unlabelled reads as one
+                day, so the read day says «اتقرأت» whenever the document's stamp is beside it. */}
+            {fare.documentStamp ? <span data-testid="bus-fare-document-date" className="whitespace-nowrap">الوثيقة آخر تحديث {fare.documentStamp}{' '}</span> : null}
+            {fare.date ? <>{fare.documentStamp ? <span className="whitespace-nowrap">اتقرأت </span> : null}<bdi dir="ltr" className="whitespace-nowrap">{dmy(fare.date)}</bdi>{' '}</> : null}
             {fare.source ? <a href={fare.source} target="_blank" rel="noreferrer" className="whitespace-nowrap underline">المصدر</a> : null}
           </span>
         </>

@@ -170,3 +170,18 @@ test('a catalog fare read from a document prints the day it was read and the doc
     assert.match(String(fare.source), /^https:\/\//, `${row.no}: the row links the document it came from`)
   }
 })
+
+// A fare read from a document prints the document's own update day as well as the day we read it: a number
+// with only our read day cannot be told apart from a stale one.
+test('a fare read from a stamped document prints the document day and the read day', () => {
+  const stamped = PUBLIC_BUSES.filter(row => /nakl_gama3y\.pdf$/.test(String(row?.source || '')))
+  assert.ok(stamped.length > 0, 'the catalog still carries the transport-companies document')
+  for (const row of stamped) {
+    const fare = fareDisplay(row)
+    assert.equal(fare.documentStamp, '12 مارس 2026', `${row.no}: the document prints its own update day`)
+    assert.match(String(fare.date), /^\d{4}-\d{2}-\d{2}$/, `${row.no}: the day we read it is still printed`)
+  }
+  const other = PUBLIC_BUSES.find(row => /giza\.gov\.eg/.test(String(row?.source || '')))
+  assert.ok(other, 'a row from another document exists')
+  assert.equal(fareDisplay(other).documentStamp, '', 'a document with no printed stamp claims none')
+})

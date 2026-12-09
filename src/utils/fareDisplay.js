@@ -1,4 +1,5 @@
 import { isValidHttpsUrl, isValidIsoDate } from './dataValidation.js'
+import { busDocumentStamp } from '../data/busDocumentStamps.js'
 
 // One gate for every bus fare the picker prints. Flipping this to false puts the app back to
 // "only a staff-reviewed fare is shown" without touching any component.
@@ -68,11 +69,14 @@ export function fareDisplay(row, { showDatedSourceFares = SHOW_DATED_SOURCE_FARE
   const routeSource = clean(row?.source)
   const fareHasOwnDocument = !!fareSource && !!routeSource && fareSource !== routeSource
   const { amount, note } = splitPrintedFare(fare)
-  const hidden = { fare: '', amount: '', note: '', date: '', dateMissing: false, label, source: '' }
+  const hidden = { fare: '', amount: '', note: '', date: '', dateMissing: false, label, source: '', documentStamp: '' }
+  // The document's own update day, when the document prints one. It travels with the fare, never instead of
+  // the day we read it: the two answer different questions.
+  const documentStamp = busDocumentStamp(sourceUrl)
   if (!fare) return { state: 'unpublished', text: 'السعر غير منشور', ...hidden }
   if (NOT_AN_AMOUNT.test(fare) || !/\d/.test(fare)) return { state: 'unverified', text: 'الأجرة غير موثقة حالياً', ...hidden }
   if (reviewedAt) {
-    return { state: 'reviewed', text: fare, fare, amount, note, date: reviewedAt, dateMissing: false, label, source: sourceUrl }
+    return { state: 'reviewed', text: fare, fare, amount, note, date: reviewedAt, dateMissing: false, label, source: sourceUrl, documentStamp }
   }
   if (!showDatedSourceFares) return { state: 'unverified', text: 'الأجرة غير موثقة حالياً', ...hidden }
   // A row read from a document on a recorded day, with no staff review and no document date. The day it
@@ -80,13 +84,13 @@ export function fareDisplay(row, { showDatedSourceFares = SHOW_DATED_SOURCE_FARE
   // never dressed up as the document's own date: a date under a number belongs to that number's source.
   const readAt = clean(row?.reviewedAt)
   if (isValidIsoDate(readAt) && isValidHttpsUrl(sourceUrl)) {
-    return { state: 'reviewed', text: fare, fare, amount, note, date: readAt, dateMissing: false, label, source: sourceUrl }
+    return { state: 'reviewed', text: fare, fare, amount, note, date: readAt, dateMissing: false, label, source: sourceUrl, documentStamp }
   }
   if (fareHasOwnDocument && isValidHttpsUrl(sourceUrl)) {
-    return { state: 'sourced', text: fare, fare, amount, note, date, dateMissing: !date, label, source: sourceUrl }
+    return { state: 'sourced', text: fare, fare, amount, note, date, dateMissing: !date, label, source: sourceUrl, documentStamp }
   }
   if (date && isValidHttpsUrl(sourceUrl)) {
-    return { state: 'sourced', text: fare, fare, amount, note, date, dateMissing: false, label, source: sourceUrl }
+    return { state: 'sourced', text: fare, fare, amount, note, date, dateMissing: false, label, source: sourceUrl, documentStamp }
   }
   return { state: 'unverified', text: 'الأجرة غير موثقة حالياً', ...hidden }
 }
