@@ -5,7 +5,9 @@ import {VARIANTS} from '../src/data/variants.js';
 const service=id=>BUILTIN.find(row=>row.id===id);
 test('driving replacement separates online declaration and electronic-unit police memo',()=>{
  const lost=service('lost-driving-license');
- assert.equal(lost.checkedAt,'2026-12-01');
+ // 9 Dec 2026: the record was read again for the four fields closed that day (fees, delivery, duration,
+ // individual-application-eligibility), so the day it carries moved with the reading.
+ assert.equal(lost.checkedAt,'2026-12-09');
  assert.match(lost.sourceUrl,/traffic\.moi\.gov\.eg.*drivinglicense-replacement-of-lost/);
  assert(lost.steps.some(text=>text.startsWith('للفاقد فقط')&&text.includes('يقوم مقام مذكرة الفقد')));
  assert(!lost.office.includes('مصر الرقمية'));assert.match(lost.office,/العادية غير محسومة/);
@@ -39,7 +41,10 @@ test('vehicle licence delivery has three exclusions without conflating delivery 
 });
 test('unresolved first licence and professional cases are not recertified by replacement audit',()=>{
  for(const id of ['driving','driving-renew']){
-  const row=service(id);assert(row.unverified);assert.equal(row.checkedAt,'2026-12-08');assert(!row.unresolvedFields.includes('current-national-checklist'));
+  const row=service(id);assert(row.unverified);
+  // 9 Dec 2026: current-tariff, delivery-time, medical-provider, online-completion and unit-implementation
+  // were closed on that day's reading; training stays open because no page answers it.
+  assert.equal(row.checkedAt,'2026-12-09');assert(!row.unresolvedFields.includes('current-national-checklist'));
   for(const item of VARIANTS[id].filter(item=>!item.goto&&!['lost','damaged'].includes(item.id)))assert.match(item.note,/غير متحقق حاليًا|غير مؤرخة|traffic\.moi\.gov\.eg/);
  }
 });
