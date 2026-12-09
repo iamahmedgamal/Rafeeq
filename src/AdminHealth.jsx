@@ -114,11 +114,14 @@ export default function AdminHealth(){
         <h2 className="font-bold">جودة بيانات التطبيق</h2>
         <span className={'rounded-full px-2.5 py-1 text-xs font-bold '+(dataIssues.length?'bg-red-100 text-red-700':dataWarnings.length?'bg-amber-100 text-amber-800':'bg-emerald-100 text-emerald-800')}>{dataIssues.length?`${dataIssues.length} خطأ${dataWarningSummary.distinct?` · ${dataWarningSummary.distinct} قيمة مش منشورة`:''}`:dataWarningSummary.distinct?`مفيش أخطاء · ${dataWarningSummary.distinct} قيمة مش منشورة رسميًا`:'مفيش أخطاء ولا تحذيرات'}</span>
       </div>
+      {/* These four are counts of files bundled into the app, not reads from the server, so each one names the module it
+          was counted from and says so. Borrowing the read-date line the Releases tab prints here would claim a read
+          that never happened: there is no fetch and no date to show. */}
       <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
-        <div className="rounded-xl bg-paper p-2 dark:bg-night"><strong>{dataQuality.places.stats.totalPlaces}</strong><p className="text-slate-500">مواقع وخدمات مكانية</p></div>
-        <div className="rounded-xl bg-paper p-2 dark:bg-night"><strong>{dataQuality.schools.stats.schools}</strong><p className="text-slate-500">مدارس</p></div>
-        <div className="rounded-xl bg-paper p-2 dark:bg-night"><strong>{dataQuality.services.stats.builtin}</strong><p className="text-slate-500">خدمات حكومية</p></div>
-        <div className="rounded-xl bg-paper p-2 dark:bg-night"><strong>{dataQuality.transit.stats.metroStations+dataQuality.transit.stats.trainStations+dataQuality.transit.stats.brtStations}</strong><p className="text-slate-500">محطات نقل مدرجة</p></div>
+        <div className="rounded-xl bg-paper p-2 dark:bg-night"><strong>{dataQuality.places.stats.totalPlaces}</strong><p className="text-slate-500">مواقع وخدمات مكانية</p><p className="text-slate-500" title="من src/data/places.js. الرقم من ملفات التطبيق نفسها. مفيش قراءة من السيرفر ومفيش تاريخ قراءة.">من ملف الأماكن المدمج · بيانات التطبيق، مش قراءة من السيرفر</p></div>
+        <div className="rounded-xl bg-paper p-2 dark:bg-night"><strong>{dataQuality.schools.stats.schools}</strong><p className="text-slate-500">مدارس</p><p className="text-slate-500" title="من src/data/schools.js. الرقم من ملفات التطبيق نفسها. مفيش قراءة من السيرفر ومفيش تاريخ قراءة.">من ملف المدارس المدمج · بيانات التطبيق، مش قراءة من السيرفر</p></div>
+        <div className="rounded-xl bg-paper p-2 dark:bg-night"><strong>{dataQuality.services.stats.builtin}</strong><p className="text-slate-500">خدمات حكومية</p><p className="text-slate-500" title="من src/data/services.js. الرقم من ملفات التطبيق نفسها. مفيش قراءة من السيرفر ومفيش تاريخ قراءة.">من ملف الخدمات المدمج · بيانات التطبيق، مش قراءة من السيرفر</p></div>
+        <div className="rounded-xl bg-paper p-2 dark:bg-night"><strong>{dataQuality.transit.stats.metroStations+dataQuality.transit.stats.trainStations+dataQuality.transit.stats.brtStations}</strong><p className="text-slate-500">محطات نقل مدرجة</p><p className="text-slate-500" title="من src/data/places.js. الرقم من ملفات التطبيق نفسها. مفيش قراءة من السيرفر ومفيش تاريخ قراءة.">من ملف الأماكن المدمج · بيانات التطبيق، مش قراءة من السيرفر</p></div>
       </div>
       <p className="text-xs text-slate-500">الفحص يتحقق من البنية والإحداثيات والروابط والحقول المطلوبة؛ لا يثبت وحده أن السعر أو الموعد ما زال سارياً لدى الجهة الرسمية.</p>
       {dataIssues.length>0&&<p className="text-xs font-semibold text-red-700">{dataIssues.length} ملاحظة هيكلية محتاجة معالجة في بيانات التطبيق.</p>}
