@@ -23,6 +23,9 @@ test('a missing sync moment is named instead of printed as an id or left blank',
 })
 
 test('the restore confirmation states both counts before the admin confirms', () => {
-  assert.ok(screen.includes("Number.isFinite(restoreReview.entry.beforeCount)?`${restoreReview.entry.beforeCount} مدرسة`:'عددها مش مسجّل'"))
-  assert.ok(screen.includes("Number.isFinite(restoreReview.currentCount)?`${restoreReview.currentCount} مدرسة`:'عددها مش مسجّل'"))
+  // 2026-12-09 text correction: the restore now writes one document per school and never deletes, so the
+  // confirmation says "في اللقطة" for the snapshot count instead of calling it the whole list. The intent of the
+  // guard is unchanged: both numbers are stated before the admin confirms.
+  assert.ok(screen.includes("Number.isFinite(restoreReview.entry.beforeCount)?`${restoreReview.entry.beforeCount} مدرسة في اللقطة`:'عددها مش مسجّل'"))
+  assert.ok(screen.includes("Number.isFinite(restoreReview.currentCount)?`${restoreReview.currentCount} مدرسة`:'عدده مش مسجّل'"))
 })

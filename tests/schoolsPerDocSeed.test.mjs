@@ -119,3 +119,20 @@ test('the count document keeps an empty items list for builds published before t
   const src = fs.readFileSync(new URL('../api/sync-schools.js', import.meta.url), 'utf8')
   assert.match(src, /items: toFsValue\(\[\]\)/)
 })
+
+// The writer has to follow the reader. A restore that wrote the old list back into the meta document answered 200
+// with a count while every school document stayed untouched, and the meta count then described a list nothing read.
+// Text check, labelled as such: it pins the restore branch to the same per-document path a sync uses.
+test('a restore writes one document per school and never the whole list into the meta document', () => {
+  const src = fs.readFileSync(new URL('../api/sync-schools.js', import.meta.url), 'utf8')
+  const start = src.indexOf("if (action === 'restore')")
+  const end = src.indexOf('const items = await fetchWpListings', start)
+  assert.ok(start > 0 && end > start, 'the restore branch is found and closed before the sync path')
+  const block = src.slice(start, end)
+  assert.match(block, /planSchoolSeed\(\{ existingHashes: existing, rows: restoredItems \}\)/)
+  assert.match(block, /commitSchoolWrites\(base, fsHeaders, plan\.writes\)/)
+  assert.doesNotMatch(block, /replaceDocument\(base, fsHeaders, CATALOG_DOC_PATH/)
+  assert.doesNotMatch(block, /items: restoredItems/)
+  assert.match(block, /extraNotDeleted/, 'a school the snapshot does not list is reported, not deleted')
+  assert.doesNotMatch(block, /method:\s*'DELETE'|deleteDocument/)
+})

@@ -294,13 +294,9 @@ async function readDocument(base, headers, path) {
   return out
 }
 
-// A replace, not a merge: the synced list is the whole document, so a leftover row from an older shape would stay
-// visible forever if the write merged.
-async function replaceDocument(base, headers, path, data) {
-  const response = await fetch(`${base}/${path}`, { method: 'PATCH', headers, body: JSON.stringify({ fields: toFsDoc(data) }) })
-  if (!response.ok) throw new Error('firestore_write_failed')
-  return response.json()
-}
+// There is deliberately no whole-document writer for the catalog anymore: the app reads one document per school, so
+// writing the list back into the meta document answered 200 with a count while nothing the app reads had changed.
+// Every write goes through commitSchoolWrites, which updates those documents and has no delete path.
 
 async function addDocument(base, headers, collectionId, data) {
   const response = await fetch(`${base}/${collectionId}`, { method: 'POST', headers, body: JSON.stringify({ fields: toFsDoc(data) }) })
@@ -407,35 +403,83 @@ export default async function handler(req, res) {
     if (!current) return res.status(409).json({ error: 'القائمة الحالية مش موجودة. اعمل مزامنة جديدة الأول.' })
     if (String(current.syncedAt || '') !== expectedSyncedAt) return res.status(409).json({ error: 'القائمة اتزامنت من بعد النسخة دي. حدّث التاريخ واختار النسخة من جديد.' })
 
-    const restoredItems = entry.beforeItems
-    const diff = diffSchoolItems(Array.isArray(current.items) ? current.items : [], restoredItems)
-    const snapshot = historySnapshot(current.items)
+    const restoredItems = (Array.isArray(entry.beforeItems) ? entry.beforeItems : []).filter(row => row && typeof row.id === 'string')
+    if (!restoredItems.length) return res.status(409).json({ error: 'النسخة دي مفيهاش أي مدرسة، فمفيش حاجة تتستعاد.' })
+
+    let existing
+    try { existing = await listSchoolHashes(base, fsHeaders) } catch {
+      return res.status(503).json({ error: 'دليل المدارس الحالي ما اتقرأش، فمش هكتب عليه من غير ما أعرفه. مفيش تغيير حصل.' })
+    }
+    // The writer follows the reader: the catalog is one document per school, so a restore writes those documents.
+    // Writing the list back into the meta document would answer 200 while the app kept reading untouched schools.
+    // Nothing here deletes: a school the snapshot does not list stays where it is, is counted, and is named.
+    const plan = planSchoolSeed({ existingHashes: existing, rows: restoredItems })
+    const created = plan.writes.filter(row => row.action === 'create').length
+    const updated = plan.writes.length - created
+    const afterCount = existing.size + created
+
+    let restoreId = ''
     try {
-      const restoreId = await addDocument(base, fsHeaders, HISTORY_COLLECTION, {
-        schemaVersion: 1,
+      restoreId = await addDocument(base, fsHeaders, HISTORY_COLLECTION, {
+        schemaVersion: 2,
         action: 'restore',
+        mode: 'per-school',
         target: CATALOG_DOC_PATH,
         by: triggeredBy,
         at: nowIso,
         restoredFrom: historyId,
-        beforeCount: Number(current.count) || (Array.isArray(current.items) ? current.items.length : 0),
-        afterCount: restoredItems.length,
+        beforeCount: existing.size,
+        afterCount,
         beforeSyncedAt: String(current.syncedAt || ''),
-        added: diff.added,
-        removed: diff.removed,
-        changed: diff.changed,
-        beforeItems: snapshot.items,
-        revertible: snapshot.revertible
+        added: created,
+        removed: 0,
+        changed: updated,
+        unchanged: plan.unchanged,
+        staleNotDeleted: plan.stale.length,
+        beforeItems: [],
+        revertible: false
       })
-      await replaceDocument(base, fsHeaders, CATALOG_DOC_PATH, {
-        ...current,
-        count: restoredItems.length,
-        items: restoredItems,
-        syncedAt: String(entry.beforeSyncedAt || ''),
-        syncedBy: triggeredBy,
-        restoredAt: nowIso,
-        restoredFrom: historyId
+    } catch {
+      return res.status(503).json({ error: 'تعذر حفظ سجل الاستعادة، فالاستعادة ما اتنفذتش.' })
+    }
+
+    let written = 0
+    try {
+      written = await commitSchoolWrites(base, fsHeaders, plan.writes)
+    } catch {
+      return res.status(500).json({
+        error: `الاستعادة وقفت بعد ${written} مدرسة. اللي اتكتب اتكتب، والباقي زي ما هو. جرّب الاستعادة تاني وهي كمّلت من غير تكرار.`,
+        historyId: restoreId,
+        written
       })
+    }
+
+    // The meta document keeps the numbers and stays list-free, exactly like a sync writes it: a build published
+    // before the move to one document per school reads a missing `items` as a broken payload and shows a failure.
+    const metaRes = await fetch(`${base}/${CATALOG_DOC_PATH}`, {
+      method: 'PATCH',
+      headers: fsHeaders,
+      body: JSON.stringify({
+        fields: {
+          schemaVersion: toFsValue(2),
+          mode: toFsValue('per-school'),
+          items: toFsValue([]),
+          count: toFsValue(afterCount),
+          builtinCount: toFsValue(SCHOOLS.length),
+          sourceCount: toFsValue(restoredItems.length),
+          staleNotDeleted: toFsValue(plan.stale.length),
+          syncedAt: toFsValue(String(entry.beforeSyncedAt || nowIso)),
+          syncedBy: toFsValue(triggeredBy),
+          restoredAt: toFsValue(nowIso),
+          restoredFrom: toFsValue(historyId)
+        }
+      })
+    })
+    if (!metaRes.ok) {
+      return res.status(500).json({ error: 'المدارس اتكتبت، ومستند العدد ما اتكتبش. جرّب الاستعادة تاني عشان يتكتب.', historyId: restoreId, written })
+    }
+
+    try {
       await addDocument(base, fsHeaders, 'auditLog', {
         action: 'schools_catalog_restore',
         target: CATALOG_DOC_PATH,
@@ -443,14 +487,26 @@ export default async function handler(req, res) {
         restoredFrom: historyId,
         by: triggeredBy,
         ts: nowIso,
-        beforeCount: Number(current.count) || 0,
-        afterCount: restoredItems.length,
-        ...diff
+        beforeCount: existing.size,
+        afterCount,
+        added: created,
+        removed: 0,
+        changed: updated,
+        unchanged: plan.unchanged,
+        staleNotDeleted: plan.stale.length
       })
-      return res.status(200).json({ ok: true, count: restoredItems.length, restoredFrom: historyId, ...diff })
-    } catch {
-      return res.status(500).json({ error: 'الاستعادة ما اتأكدتش. راجع التاريخ قبل أي محاولة تانية.' })
-    }
+    } catch {}
+
+    return res.status(200).json({
+      ok: true,
+      count: afterCount,
+      created,
+      updated,
+      unchanged: plan.unchanged,
+      extraNotDeleted: plan.stale.length,
+      restoredFrom: historyId,
+      historyId: restoreId
+    })
   }
 
   try {
