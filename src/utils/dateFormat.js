@@ -110,3 +110,40 @@ export function remainingAr(totalMinutes){
   if(!h)return `متبقي ${m} د`
   return m?`متبقي ${h} س و ${m} د`:`متبقي ${h} س`
 }
+
+function isoParts(value) {
+  if (value instanceof Date) {
+    if (Number.isNaN(value.getTime())) return null
+    return [value.getFullYear(), value.getMonth() + 1, value.getDate()]
+  }
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value || ''))
+  if (!m) return null
+  const y = +m[1], mo = +m[2], d = +m[3]
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) return null
+  return [y, mo, d]
+}
+
+const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+
+export function arDate(value) {
+  const p = isoParts(value)
+  if (!p) return value
+  const [y, mo, d] = p
+  return `${d} ${AR_MONTHS[mo - 1]} ${y}`
+}
+
+export function arTime(value) {
+  let h, mi
+  if (value instanceof Date) {
+    if (Number.isNaN(value.getTime())) return value
+    h = value.getHours(); mi = value.getMinutes()
+  } else {
+    const m = /^(\d{1,2}):(\d{2})/.exec(String(value || '').trim())
+    if (!m) return value
+    h = +m[1]; mi = +m[2]
+  }
+  if (h > 23 || mi > 59) return value
+  const suffix = h < 12 ? 'ص' : 'م'
+  const hour12 = h % 12 === 0 ? 12 : h % 12
+  return `${hour12}:${String(mi).padStart(2, '0')} ${suffix}`
+}

@@ -1,6 +1,6 @@
 import { prayerCityLabel, PRAYER_CITY_COORDS } from '../utils/prayerCities'
 import { homeTilesWithDayCard } from '../utils/homeTiles'
-import { dmyTime, hijriApiToWords, hijriWords, weekdayAr, remainingAr } from '../utils/dateFormat'
+import { dmyTime, hijriApiToWords, hijriWords, weekdayAr, remainingAr, arDate, todayIso } from '../utils/dateFormat'
 import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -242,7 +242,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
 
   // Home dates follow the prayer location; with no cached schedule they follow the phone's own zone, never Cairo.
   const homeZone=pt?.timezone||(typeof Intl!=='undefined'?Intl.DateTimeFormat().resolvedOptions().timeZone:'')
-  const todayStr=`${weekdayAr(new Date(),homeZone)} ${dmyTime(new Date(),{time:false,timeZone:homeZone})}`
+  const todayStr=`${weekdayAr(new Date(),homeZone)} ${arDate(todayIso(new Date(),homeZone))}`
   // One Hijri calendar everywhere: the date AlAdhan returns with the cached timings, so the header and the
   // prayer card can never disagree and the date survives offline. The device's Umm al-Qura calendar is the
   // first-run case only, before any schedule has ever loaded.

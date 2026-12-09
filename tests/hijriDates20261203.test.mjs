@@ -47,8 +47,10 @@ test('home header shows named Hijri on the left beside the Gregorian date', () =
 test('home header dates follow the prayer location, not Cairo', () => {
   assert.match(homeSrc, /const homeZone=pt\?\.timezone\|\|/)
   assert.match(homeSrc, /weekdayAr\(new Date\(\),homeZone\)/)
-  assert.match(homeSrc, /dmyTime\(new Date\(\),\{time:false,timeZone:homeZone\}\)/)
-  assert.doesNotMatch(homeSrc, /weekdayAr\(\)|dmyTime\(new Date\(\),\{time:false\}\)|hijriWords\(\)/)
+  // 9 Dec: the header printed «الأربعاء 09/12/2026» while «صلاتك» on the same screen printed «9 ديسمبر 2026», so the
+  // header now reads the shared arDate. What this guards is unchanged: the day comes from the prayer city's zone.
+  assert.match(homeSrc, /arDate\(todayIso\(new Date\(\),homeZone\)\)/)
+  assert.doesNotMatch(homeSrc, /weekdayAr\(\)|todayIso\(new Date\(\)\)|hijriWords\(\)/)
 })
 test('conversion stays on Aladhan numbers + Intl Umm al-Qura, no new libraries', () => {
   assert.match(fmtSrc, /islamic-umalqura/)
