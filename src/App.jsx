@@ -51,7 +51,7 @@ import { motion } from './motion/motion.js'
 // entering against the one it left, instead of sniffing the tab bar's classes.
 const TAB_ORDER=['home','services','transit','worship','family','profile']
 import {createPortal} from 'react-dom'
-import {addDoc,collection,deleteDoc,doc,getDoc,getDocs,onSnapshot,orderBy,limit,query,serverTimestamp,setDoc,updateDoc,where,writeBatch} from 'firebase/firestore'
+import {addDoc,collection,deleteDoc,doc,getDoc,getDocs,onSnapshot,orderBy,limit,query,serverTimestamp,setDoc,updateDoc,where,writeBatch,Timestamp} from 'firebase/firestore'
 import {onAuthStateChanged} from 'firebase/auth'
 import {googleErrorText,logGoogleSignInFailure,signInWithGoogle,signOutEverywhere} from './utils/googleAuth'
 import {wipeVault} from './utils/vaultCrypto'
@@ -1170,11 +1170,18 @@ function useMyTickets(){
   const visible=source.uid===u?.uid?source:{uid:u?.uid,state:u?.uid?'loading':'signed-out',items:[]}
   return {...visible,retry:()=>setRevision(value=>value+1)}
 }
+// A personal inbox is a window, not a history. These two queries used to be unbounded: every message ever addressed
+// to the account was downloaded again on each launch and each reconnect, so the list grew with the account and so
+// did the reads. The newest page stays live; anything older is read only when the person asks for it.
+export const MESSAGES_PAGE = 100
+export const MESSAGES_WINDOW_DAYS = 30
+export const messagesSince = (now = Date.now()) => Timestamp.fromDate(new Date(now - MESSAGES_WINDOW_DAYS * 86400e3))
+
 function useInbox(){
   const [u,setU]=useState(auth.currentUser),[m,setM]=useState([])
   const [firstSeenMs]=useState(()=>getOrInitFirstSeenMs())
   const [signal,setSignal]=useState(()=>appSettingsState())
-  const partsRef=useRef({a:[],b:[],c:[],p:[]}),inboxUid=useRef(null)
+  const partsRef=useRef({a:[],b:[],c:[],p:[]}),inboxUid=useRef(null),olderRef=useRef({rows:[],done:false,busy:false}),syncRef=useRef(()=>{}),[,setOlderTick]=useState(0)
   useEffect(()=>onAuthStateChanged(auth,setU),[])
   // The owner's signal rides the settings/app document the shell already reads, so asking whether
   // anything was published costs no read of its own.
@@ -1184,13 +1191,24 @@ function useInbox(){
     // unsubscribed query loses its resume token, so re-attaching on every return downloaded the whole list again.
     // Each listener still replaces its own rows, and a different account still starts from empty.
     if(inboxUid.current!==(u?.uid||'')){inboxUid.current=u?.uid||'';partsRef.current={a:[],b:[],c:[],p:[]}}
-    const parts=partsRef.current;const sync=()=>{
+    const parts=partsRef.current;const older=olderRef.current;const sync=()=>{
       const byId=new Map()
-      for(const row of [...parts.p,...parts.a,...parts.b,...parts.c])if(row?.id&&!byId.has(row.id))byId.set(row.id,row)
+      for(const row of [...parts.p,...parts.a,...parts.b,...parts.c,...older.rows])if(row?.id&&!byId.has(row.id))byId.set(row.id,row)
       const merged=[...byId.values()].sort((x,y)=>toMillis(y.ts)-toMillis(x.ts))
       setM(filterMessagesForUser(merged.filter(msg=>!msg.scheduledForMs||Number(msg.scheduledForMs)<=Date.now()),firstSeenMs))
     }
-    const sub=(k,q)=>onSnapshot(q,s=>{parts[k]=s.docs.map(d=>({...d.data(),id:d.id}));sync()},()=>{})
+    syncRef.current=sync
+    const apply=(k,s)=>{parts[k]=s.docs.map(d=>({...d.data(),id:d.id}));sync()}
+    // A bounded query needs its composite index. Until that index is READY the plain query keeps the inbox working,
+    // so a build that lands before the index does not leave the screen empty.
+    const sub=(k,q,plain)=>{
+      let fallback=null
+      const stop=onSnapshot(q,s=>apply(k,s),err=>{
+        if(fallback||!plain||String(err?.code||'')!=='failed-precondition')return
+        fallback=onSnapshot(plain,s=>apply(k,s),()=>{})
+      })
+      return()=>{stop();if(fallback)fallback()}
+    }
     // Announcements used to be a listener on the whole `messages` collection, which is the read that put
     // the project over its daily free tier. The copy on the device is shown at once and read again only
     // when the owner's signal moved; the two personal queries below stay live because they are tiny.
@@ -1209,11 +1227,34 @@ function useInbox(){
     // is the one that answers, and it rides the composite index messages(to, kind, ts). Until that index
     // answers, the popup still arrives with the cached list.
     subs.push(sub('p',popupQuery(db,{collection,limit,orderBy,query,where})))
-    if(u?.email)subs.push(sub('b',query(collection(db,'messages'),where('to','==',u.email.toLowerCase()))))
-    if(u?.uid)subs.push(sub('c',query(collection(db,'messages'),where('toUids','array-contains',u.uid))))
+    if(u?.email){const plain=query(collection(db,'messages'),where('to','==',u.email.toLowerCase()));subs.push(sub('b',query(plain,where('ts','>=',messagesSince()),orderBy('ts','desc'),limit(MESSAGES_PAGE)),plain))}
+    if(u?.uid){const plain=query(collection(db,'messages'),where('toUids','array-contains',u.uid));subs.push(sub('c',query(plain,where('ts','>=',messagesSince()),orderBy('ts','desc'),limit(MESSAGES_PAGE)),plain))}
     return()=>{alive=false;clearTimeout(timer);subs.forEach(f=>f())}
   },[u?.uid,u?.email,signal])
-  return m
+  // The list keeps its identity so the toast effect that watches it does not re-run on every render; the two
+  // methods ride along on the array the screen already reads.
+  return Object.assign(m,{
+    hasOlder:!olderRef.current.done&&Boolean(u?.uid||u?.email),
+    loadOlder:async()=>{
+      const older=olderRef.current
+      if(older.busy||older.done)return
+      const parts=partsRef.current
+      const known=[...parts.p,...parts.a,...parts.b,...parts.c,...older.rows].map(row=>toMillis(row?.ts)).filter(n=>n>0)
+      if(!known.length)return
+      older.busy=true
+      try{
+        const before=Timestamp.fromDate(new Date(Math.min(...known)))
+        const pages=[]
+        if(u?.email)pages.push(query(collection(db,'messages'),where('to','==',u.email.toLowerCase()),where('ts','<',before),orderBy('ts','desc'),limit(MESSAGES_PAGE)))
+        if(u?.uid)pages.push(query(collection(db,'messages'),where('toUids','array-contains',u.uid),where('ts','<',before),orderBy('ts','desc'),limit(MESSAGES_PAGE)))
+        let found=0
+        for(const page of pages){const snap=await getDocs(page);found+=snap.size;for(const row of snap.docs)older.rows.push({...row.data(),id:row.id})}
+        if(found<MESSAGES_PAGE)older.done=true
+        syncRef.current()
+        setOlderTick(value=>value+1)
+      }catch{}finally{older.busy=false}
+    }
+  })
 }
 
 function Support({tickets,listState='loading',retryTickets}){
@@ -1325,7 +1366,7 @@ function useKeyboardOpen(){
   return open
 }
 
-function Inbox({msgs,onOpenMsg}){
+function Inbox({msgs,onOpenMsg,onLoadOlder,hasOlder}){
   return <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
     <h2 className="mb-3 text-sm font-extrabold text-nile dark:text-white">رسائل وإشعارات من رفيق</h2>
     {msgs.length?<div className="divide-y divide-slate-200/80 dark:divide-night-line">{msgs.map((x,i)=>{
@@ -1343,6 +1384,7 @@ function Inbox({msgs,onOpenMsg}){
       <p className="text-xs font-bold text-nile dark:text-white">مفيش رسائل أو إشعارات دلوقتي.</p>
       <p className="max-w-[36ch] text-xs leading-5 text-slate-500 dark:text-slate-400">هتلاقي هنا تنبيهات المواقيت والتحديثات وردود رفيق على رسائلك.</p>
     </div>}
+    {onLoadOlder&&hasOlder&&<button type="button" onClick={onLoadOlder} className="mt-3 w-full rounded-xl border border-line py-2 text-xs font-bold text-nile transition hover:bg-paper dark:border-night-line dark:text-white dark:hover:bg-night">تحميل الرسائل الأقدم</button>}
   </div>
 }
 
@@ -2118,7 +2160,7 @@ export default function SuperApp({theme,setTheme}){
       {['services','transit','schools','abroad'].includes(tab)&&<IndependenceBanner lang={lang} className="mt-6"/>}
       {tab==='goals'&&<Goals lang={lang}/>}
       {tab==='emergency'&&<Emergency lang={lang} extra={remoteCfg?.extraEmergency||[]}/>}
-      {tab==='inbox'&&<div className="space-y-3"><Inbox msgs={inbox} onOpenMsg={x=>{const pid=x.postId||'';const cid=x.commentId||'';if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}));openPortal('community')}else if(x.targetTab){openPortal(x.targetTab)}else if(String(x.from||'').startsWith('community')){openPortal('community')}}}/></div>}
+      {tab==='inbox'&&<div className="space-y-3"><Inbox msgs={inbox} onOpenMsg={x=>{const pid=x.postId||'';const cid=x.commentId||'';if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}));openPortal('community')}else if(x.targetTab){openPortal(x.targetTab)}else if(String(x.from||'').startsWith('community')){openPortal('community')}}} onLoadOlder={inbox.loadOlder} hasOlder={inbox.hasOlder}/></div>}
       {tab==='suggest'&&<Support tickets={myTickets} listState={ticketSource.state} retryTickets={ticketSource.retry}/>}
       {tab==='ask'&&<section className="space-y-2 rounded-2xl border border-line bg-white p-5 dark:border-night-line dark:bg-night-2"><h1 className="text-lg font-extrabold">{section.title||(lang==='en'?'Ask Rafeeq':'اسأل رفيق')}</h1>{remoteCfg.aiEnabled===false&&<p>{lang==='en'?'The assistant is unavailable right now.':'المساعد غير متاح حاليًا.'}</p>}</section>}
       <ProUpsellHost policy={policy} lang={lang} goToAccount={()=>{setTab('profile');ls.set('rfq_last_tab','profile')}}/>{tab==='profile'&&<div className="space-y-4"><Profile accountTools={<><ProBanner lang={lang}/><SubscriptionCard lang={lang} policy={policy}/><RewardsCenter lang={lang}/></>} studioAssets={studio?.assets} rewardGrants={rewardGrants} theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenPermissions={()=>setPermsIntro(true)} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang}/></div>}

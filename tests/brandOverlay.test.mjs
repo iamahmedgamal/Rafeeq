@@ -85,5 +85,10 @@ test('app screens read the merged list, not the raw bundle; the one-shot config 
     assert.match(src, /useBrandReference\(\)/)
     assert.doesNotMatch(src, /import \{ BOYCOTT_BRAND_REFERENCE \}/)
   }
-  assert.match(fs.readFileSync(new URL('../src/utils/publishedConfig.js', import.meta.url), 'utf8'), /ONE_SHOT_KINDS = Object\.freeze\(\[[^\]]*'brandReference'/)
+  const published = fs.readFileSync(new URL('../src/utils/publishedConfig.js', import.meta.url), 'utf8')
+  assert.match(published, /ONE_SHOT_KINDS = Object\.freeze\(\[[^\]]*'brandReference'/)
+  // Templates and profile assets are published content like the rest: a listener on each cost a read per attach
+  // for a document that changes when the owner publishes, so they ride the same one-shot window.
+  assert.match(published, /ONE_SHOT_KINDS = Object\.freeze\(\[[^\]]*'cardTemplates'/)
+  assert.match(published, /ONE_SHOT_KINDS = Object\.freeze\(\[[^\]]*'profileAssets'/)
 })

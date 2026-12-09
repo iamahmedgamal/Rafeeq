@@ -219,7 +219,11 @@ test('the ordered read continues after the ts and the document id, on the index 
   assert.deepEqual(messages.map(index => index.fields.map(field => `${field.fieldPath}:${field.order || field.arrayConfig}`)), [
     ['to:ASCENDING', 'ts:DESCENDING'],
     ['to:ASCENDING', 'kind:ASCENDING', 'ts:DESCENDING'],
-  ], 'no new index: the declared one already sorts __name__ in the direction of its last field')
+    // The personal message read filters on toUids and orders by ts, and an array-contains cannot ride an
+    // index that starts with another field, so it declares one of its own. The announcement read above
+    // still adds nothing: the declared index already sorts __name__ in the direction of its last field.
+    ['toUids:CONTAINS', 'ts:DESCENDING'],
+  ], 'the announcement read adds no index: the declared one already sorts __name__ in the direction of its last field')
 })
 
 test('a cursor keeps the exact instant of the document it stopped after', async () => {
@@ -331,7 +335,11 @@ test('community routes read one page, and the family log reads a recent window',
   const family = read('../src/components/FamilyHousehold.jsx')
   assert.ok(family.includes("orderBy('administeredAt', 'desc'), limit(20))"))
   const grants = read('../src/utils/rewardGrants.js')
-  assert.ok(grants.includes('limit(50)'))
+  assert.ok(grants.includes('limit(50)'), 'the grants read stays one page')
+  // The list rides the app shell, so a listener here re-downloaded up to 50 documents on every launch and every
+  // reconnect. One read per window instead, and a refresh when the app returns to the screen after that window.
+  assert.equal(grants.includes('onSnapshot'), false, 'grants must not hold a live listener')
+  assert.ok(grants.includes('GRANTS_TTL_MS') && grants.includes('visibilitychange'), 'a window and a return-to-screen refresh replace it')
 })
 
 // A paged read that honours the document it is told to continue after, the way the index does: the fixture
