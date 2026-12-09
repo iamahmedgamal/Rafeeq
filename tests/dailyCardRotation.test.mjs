@@ -104,10 +104,13 @@ test('ورق ناقص في مشوار محفوظ: البطاقة بتسمّي ا
   assert.equal(tripPapersCard([], {}, '2026-12-09'), null, 'مفيش مشاوير مفيش بطاقة')
 })
 
-test('البطاقة بتوصل لشاشة البطاقات من App كـprop، مش بحساب تاني جوه الشاشة', () => {
+test('حماية من الحذف (مش تست سلوك): البطاقة بتتحسب في App، مربوطة بإشارة تغيّر البيانات، وبتتسلّم للشاشة كـprop', () => {
   const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
   const gallery = readFileSync(new URL('../src/components/CardsGallery.jsx', import.meta.url), 'utf8')
-  assert.ok(app.includes('tripPapersCard(tripRows(read(\'rfq_trips\',[]),serviceOf,variantListOf),read(\'rfq_svc_have\',{}),cairoDay())'), 'الحساب في App')
+  // الحساب نفسه متغطّي بسلوك في تستات dailyCardPersonal؛ اللي هنا بيحمي الوصلات: لو الحساب اتنقل
+  // للشاشة، أو الإشارة اللي بتخلّيه يتجدّد اتشالت من الاعتماديات، ده بيسقط. مفيش React هنا نعيد فيه الحساب.
+  assert.match(app, /subscribeAppData\(\{win:window,doc:document,restoredEvent:RESTORED_EVENT/, 'البطاقة بتتجدّد لما بيانات الجهاز أو اليوم يتغيّروا')
+  assert.match(app, /\},\[tab,appDataTick\]\)/, 'والاعتماديات فيها إشارة البيانات، مش التاب لوحده')
   assert.match(app, /personal=\{cardPersonal\}/, 'والنتيجة بتتسلّم للشاشة')
   assert.match(gallery, /personal=\[\]/, 'الشاشة بتاخد البطاقات كـprop')
   assert.match(gallery, /\.\.\.\(personal\|\|\[\]\)/, 'وبتدمجها مع بطاقات الجهاز')

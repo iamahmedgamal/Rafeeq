@@ -70,6 +70,7 @@ import {Wallet,BellOff,Ban,Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Sma
 import {IcWallet,IcBag,IcCard,IcAsk,IcBolt,IcPapers,IcTransit,IcWorship,IcFamily,IcVault,IcSchool,IcEmergency,IcGoals,IcAbroad,IcHome,IcProfile} from './components/homeIcons'
 import {loadRefCollection} from './utils/refCache'
 import {runUserDataSync,startUserDataSync,RESTORED_EVENT} from './utils/userDataSyncRunner'
+import {subscribeAppData} from './utils/appDataTick'
 import {clearBasketNow} from './utils/basketClear'
 import {writeTicket,writeTicketReply} from './utils/ticketWrite'
 import {markBasketHeld} from './utils/basketAdoption'
@@ -1363,6 +1364,10 @@ export default function SuperApp({theme,setTheme}){
   // the vault first read the guest store, and the guest store could claim the device's older vault
   // before the account's scope was known, stranding the documents under the guest name.
   setVaultScope(auth.currentUser?.uid)
+  // قراية الجهاز محتاجة إشارة تتغيّر: المزامنة في الخلفية وشاشات تانية بتكتب نفس المفاتيح، والتطبيق
+  // ممكن يفضل مفتوح أيام. العدّاد ده بيزيد لما البيانات تتغيّر أو اليوم يتغيّر، فالبطاقة ما تفضلش قديمة.
+  const [appDataTick,setAppDataTick]=useState(0)
+  useEffect(()=>subscribeAppData({win:window,doc:document,restoredEvent:RESTORED_EVENT,onChange:()=>setAppDataTick(n=>n+1)}),[])
   // بطاقة «ورق ناقص» بتتحسب هنا، من نفس مفاتيح «مشاويري» على الجهاز وبالكتالوج المحمّل، وبتتسلّم لشاشة
   // البطاقات كـprop — الشاشة ما تحمّلش الخدمات تاني، عشان ما يبقاش عندنا نسختين من نفس الحقيقة.
   const cardPersonal=useMemo(()=>{
@@ -1372,7 +1377,7 @@ export default function SuperApp({theme,setTheme}){
     const variantListOf=id=>BUILTIN_VARIANTS[id]||[]
     const card=tripPapersCard(tripRows(read('rfq_trips',[]),serviceOf,variantListOf),read('rfq_svc_have',{}),cairoDay())
     return card?[card]:[]
-  },[tab])
+  },[tab,appDataTick])
   // Arrival direction and tab pop are told, not inferred. The ref holds the tab
   // that was on screen during the previous render, so the new pane reads the
   // direction on its very first paint, which is when the animation starts.
