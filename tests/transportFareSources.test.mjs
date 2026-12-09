@@ -10,7 +10,7 @@ const data = readFileSync(new URL('../src/data/transit.js', import.meta.url), 'u
 test('the BRT fare prints its own page and the day it was read', () => {
   assert.ok(transit.includes('data-testid="brt-fare-source"'), 'the BRT fare carries a source line')
   assert.ok(transit.includes('href={BRT_ROUTE.faresSourceUrl}'), 'the source line links to the page the fare came from')
-  assert.ok(transit.includes('{dmy(BRT_ROUTE.faresCheckedAt)}'), 'the source line prints the day the fare was read')
+  assert.ok(transit.includes('{arDate(BRT_ROUTE.faresCheckedAt)}'), 'the source line prints the day the fare was read')
   assert.match(data, /faresSourceUrl:\s*'https?:\/\/www\.cairo\.gov\.eg\//, 'the BRT fares name the Cairo governorate page')
   assert.match(data, /faresCheckedAt:\s*'\d{4}-\d{2}-\d{2}'/, 'the BRT fares carry a read day, not a month')
 })

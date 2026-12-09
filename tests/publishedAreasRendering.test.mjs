@@ -28,9 +28,9 @@ export const frames={n:render(<N/>),v:render(<V itemId="v_r1"/>),h:render(<H/>),
   const {frames}=require(out)
   assert.match(frames.n,/TEST DEPARTURE/)
   assert.match(frames.n,/https:\/\/example.test\/route-proof/)
-  assert.match(frames.n,/01\/12\/2026/)
+  assert.match(frames.n,/1 ديسمبر 2026/)
   assert.match(frames.n,/https:\/\/example.test\/notice-proof/)
-  assert.match(frames.n,/02\/12\/2026/)
+  assert.match(frames.n,/2 ديسمبر 2026/)
   assert.match(frames.v,/TEST MEDICAL COPY/)
   assert.match(frames.v,/https:\/\/www.edaegypt.gov.eg\/test-proof.pdf/)
   assert.match(frames.v,/2026-12-03/)
@@ -45,7 +45,7 @@ export const frames={n:render(<N/>),v:render(<V itemId="v_r1"/>),h:render(<H/>),
   assert.match(frames.s,/https:\/\/example.test\/profile-proof/)
   assert.match(frames.o,/TEST PORTAL/)
   assert.match(frames.o,/مصدر التعديل/)
-  assert.match(frames.o,/01\/12\/2026/)
+  assert.match(frames.o,/1 ديسمبر 2026/)
   if(process.env.RFQ_RENDER_EVIDENCE){fs.writeFileSync(process.env.RFQ_RENDER_EVIDENCE,`<!doctype html><html dir="rtl" class="dark"><head><meta charset="utf-8"><style>${fs.readFileSync('/tmp/render/app.css','utf8')}</style></head><body style="background:#0c1722;color:white;padding:24px"><h1>TEST FIXTURES, NOT LIVE DATA</h1><div style="display:grid;gap:24px">${Object.values(frames).join('').replace(/<details/g,'<details open')}</div></body></html>`)}
  }finally{fs.rmSync(dir,{recursive:true,force:true})}
 })

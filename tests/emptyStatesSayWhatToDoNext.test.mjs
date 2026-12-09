@@ -20,7 +20,7 @@ test('the transport-prices state points at the day select that is already on the
   assert.ok(!src.includes('مفيش رحلات مقروءة للخط ده يوم العينة'),'the warning-only line is gone')
   const line=src.split('\n').find(l=>l.includes('مفيش له رحلات مقروءة يوم'))
   assert.ok(line,'the empty state still exists')
-  assert.match(line,/dmy\(dates\.travelDate\)/,'it names the day the reader is looking at')
+  assert.match(line,/arDate\(dates\.travelDate\)/,'it names the day the reader is looking at')
   assert.match(line,/يوم السفر/,'and points at the select that changes it')
 })
 

@@ -56,7 +56,7 @@ import NileBusCard from './NileBusCard'
 import {usePublishedConfig} from '../utils/publishedConfig'
 import {normalizeAppContent,mergeMetroSubscriptionOverrides,mergeMetroLineOverrides,mergeMetroStationOverrides} from '../utils/appContent'
 import {normalizeSiteContent} from '../utils/siteContent'
-import { dmy, todayIso } from '../utils/dateFormat.js'
+import { dmy, arDate, todayIso } from '../utils/dateFormat.js'
 
 // «الكل» is the sentinel every filter in this file starts on and compares against: the state seeds, the
 // option lists and the predicates all use it. It is a value, not copy, so it is named once here. The chips
@@ -88,7 +88,7 @@ const SOURCE_LINE_BY_TAB={
 // page (which stamps itself June 2026 and was read on 2026-12-09) and the station count from the tunnels
 // authority, read in November 2026.
 const SOURCE_DATE_BY_TAB={
-  metro:'أسعار التذاكر: صفحة تذاكر المترو على بوابة محافظة القاهرة (آخر تحديث على الصفحة: يونيو 2026)، اتقرأت 09/12/2026 · عدد المحطات: الهيئة القومية للأنفاق (آخر تحديث مكتوب عندها: نوفمبر 2026).',
+  metro:'أسعار التذاكر: صفحة تذاكر المترو على بوابة محافظة القاهرة (آخر تحديث على الصفحة: يونيو 2026)، اتقرأت 9 ديسمبر 2026 · عدد المحطات: الهيئة القومية للأنفاق (آخر تحديث مكتوب عندها: نوفمبر 2026).',
 }
 
 function distKm(lat1,lng1,lat2,lng2){
@@ -603,7 +603,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         <div className="flex flex-wrap gap-1.5">
           {BRT_ROUTE.fares.map(f=><span key={f.label} className="rounded-xl bg-paper px-2.5 py-1 text-xs font-bold dark:bg-night">{f.label}: <span className="text-brand">{f.price}</span></span>)}
           {BRT_ROUTE.faresNote&&<span className="text-xs text-slate-500 dark:text-slate-400">{BRT_ROUTE.faresNote}</span>}
-          {BRT_ROUTE.faresSource&&<p data-testid="brt-fare-source" className="w-full text-xs leading-5 text-slate-500 dark:text-slate-400">التعريفة من <a href={BRT_ROUTE.faresSourceUrl} target="_blank" rel="noreferrer" className="underline">صفحة محافظة القاهرة للأتوبيس الترددي</a>{BRT_ROUTE.faresCheckedAt?<>، اتقرأت <bdi dir="ltr">{dmy(BRT_ROUTE.faresCheckedAt)}</bdi></>:null}.</p>}
+          {BRT_ROUTE.faresSource&&<p data-testid="brt-fare-source" className="w-full text-xs leading-5 text-slate-500 dark:text-slate-400">التعريفة من <a href={BRT_ROUTE.faresSourceUrl} target="_blank" rel="noreferrer" className="underline">صفحة محافظة القاهرة للأتوبيس الترددي</a>{BRT_ROUTE.faresCheckedAt?<>، اتقرأت <bdi dir="ltr">{arDate(BRT_ROUTE.faresCheckedAt)}</bdi></>:null}.</p>}
         </div>
         <input value={brtQ} onChange={e=>setBrtQ(e.target.value)} placeholder="ابحث باسم محطة الأتوبيس الترددي (مثال: عدلي منصور، المعادي، المريوطية)..." className="min-h-11 w-full rounded-xl border border-softgray bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
       </div>
@@ -661,8 +661,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         </div>
         {n.fares&&<p className="text-brand font-bold">{n.fares}</p>}
         {n.faresUnannounced&&<p data-testid="lrt-fare-unannounced" className="font-bold text-ink/80 dark:text-white/80">التعريفة مش معلنة على صفحة رسمية.</p>}
-        {n.faresPageUrl&&<p data-testid="lrt-fare-page" className="text-xs leading-5 text-slate-500 dark:text-slate-400">آخر صفحة رسمية اتقرأت: <a href={n.faresPageUrl} target="_blank" rel="noreferrer" className="underline">صفحة المونوريل على بوابة محافظة القاهرة</a>، <bdi dir="ltr">{dmy(n.faresPageReadAt)}</bdi> — بتنشر المحطات ومش بتنشر التعريفة.</p>}
-        {n.faresSourceUrl&&<p data-testid="lrt-fare-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">التعريفة من <a href={n.faresSourceUrl} target="_blank" rel="noreferrer" className="underline">صفحة محافظة القاهرة</a>{n.faresCheckedAt?<>، اتقرأت <bdi dir="ltr">{dmy(n.faresCheckedAt)}</bdi></>:null}.</p>}
+        {n.faresPageUrl&&<p data-testid="lrt-fare-page" className="text-xs leading-5 text-slate-500 dark:text-slate-400">آخر صفحة رسمية اتقرأت: <a href={n.faresPageUrl} target="_blank" rel="noreferrer" className="underline">صفحة المونوريل على بوابة محافظة القاهرة</a>، <bdi dir="ltr">{arDate(n.faresPageReadAt)}</bdi> — بتنشر المحطات ومش بتنشر التعريفة.</p>}
+        {n.faresSourceUrl&&<p data-testid="lrt-fare-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">التعريفة من <a href={n.faresSourceUrl} target="_blank" rel="noreferrer" className="underline">صفحة محافظة القاهرة</a>{n.faresCheckedAt?<>، اتقرأت <bdi dir="ltr">{arDate(n.faresCheckedAt)}</bdi></>:null}.</p>}
         {n.hours&&<p className="text-ink/80 dark:text-white/80">{n.hours}</p>}
         <div className="flex flex-wrap gap-4">{n.stations.map((s,i)=>{const hasXY=hasCatalogCoordinates(s);const Tag=hasXY?'a':'span';return <Tag key={i} {...(hasXY?{href:`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`,target:'_blank',rel:'noreferrer'}:{})} title={s.hub||s.name} className="relative inline-flex items-center gap-1 rounded-xl bg-paper border border-slate-200 px-2.5 py-1.5 font-semibold after:absolute after:inset-x-0 after:-inset-y-[7px] after:content-[''] dark:bg-night dark:border-night-line"><MapPin size={12} className="text-brand"/><span>{s.name}</span>{s.hub&&<span className="rounded bg-amber-100 px-1 text-xs font-bold text-amber-800">تبادلية</span>}</Tag>})}</div>
       </div>)}
@@ -717,7 +717,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
                 {h.verification&&h.verification.source&&h.lat&&h.lng&&<a href={`https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}`} target="_blank" rel="noreferrer" className="shrink-0 whitespace-nowrap font-bold text-brand underline">الاتجاهات ↗</a>}
               </div>
               {h.unconfirmed&&!(h.verification&&h.verification.status==='official')&&!(sharedSource&&h.verification&&h.verification.source===sharedSource.source)&&<p data-testid="hub-unconfirmed" className="text-xs text-amber-800 dark:text-amber-200">بيانات الموقف غير مؤكدة رسمياً — اتأكد من تشغيل الخطوط قبل التحرك.</p>}
-              {h.contentEdit&&<p data-testid="hub-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · {h.contentEdit.sourceDate} · <a href={h.contentEdit.sourceUrl} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. مش تأكيد تشغيل الخطوط.</p>}
+              {h.contentEdit&&<p data-testid="hub-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · {arDate(h.contentEdit.sourceDate)} · <a href={h.contentEdit.sourceUrl} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. مش تأكيد تشغيل الخطوط.</p>}
               {h.note&&h.verification&&h.verification.source&&!(sharedSource&&h.verification.source===sharedSource.source)&&<p className="text-xs text-slate-400">{h.note}</p>}
             </div></Fragment>)}
           </div>
@@ -755,7 +755,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
               <BusDocument row={b}/>
               <BusFareDetails row={b}/>
               {b.note&&<p className="text-xs text-slate-500 dark:text-slate-400">{b.note}</p>}
-              {b.contentEdit&&<p data-testid="bus-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · <bdi dir="ltr" className="whitespace-nowrap">{dmy(b.contentEdit.sourceDate)}</bdi> · <a href={b.contentEdit.sourceUrl} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المصدر القديم مش تأكيد للمسار الجديد.</p>}
+              {b.contentEdit&&<p data-testid="bus-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · <bdi dir="ltr" className="whitespace-nowrap">{arDate(b.contentEdit.sourceDate)}</bdi> · <a href={b.contentEdit.sourceUrl} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المصدر القديم مش تأكيد للمسار الجديد.</p>}
               {b.unconfirmed&&!b.contentEdit&&<p data-testid="bus-unconfirmed" className="text-xs text-amber-800 dark:text-amber-200">بيانات الخط غير مؤكدة رسمياً — اتأكد من التشغيل قبل التحرك.</p>}
               <BusSourceStatus row={b}/>
               <BusProvenanceNote row={b} grouped={!!run.groupNote}/>
@@ -885,7 +885,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
             <span className="font-extrabold text-sm text-nile dark:text-white">{item.company}</span>
             <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-brand/15">{item.badge}</span>
           </div>
-          <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{item.route}</p>{item.contentEdit?.verification==='unconfirmed'?<p data-testid="intercity-manual-entry" className="text-xs leading-6 text-amber-800 dark:text-amber-200">اتعدّلت يدويًا ولسه ما اتأكدتش · <bdi>{dmy(item.contentEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(item.contentEdit.sourceUrl||'')?item.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. مش تأكيد سعر أو مقاعد أو جدول دائم.</p>:null}{item.catalogBatch&&<p className="text-xs text-amber-800 dark:text-amber-200">نص مسار من استيراد إداري مراجع، مش تأكيد جدول دائم أو سعر أو مقاعد.</p>}
+          <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{item.route}</p>{item.contentEdit?.verification==='unconfirmed'?<p data-testid="intercity-manual-entry" className="text-xs leading-6 text-amber-800 dark:text-amber-200">اتعدّلت يدويًا ولسه ما اتأكدتش · <bdi>{arDate(item.contentEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(item.contentEdit.sourceUrl||'')?item.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. مش تأكيد سعر أو مقاعد أو جدول دائم.</p>:null}{item.catalogBatch&&<p className="text-xs text-amber-800 dark:text-amber-200">نص مسار من استيراد إداري مراجع، مش تأكيد جدول دائم أو سعر أو مقاعد.</p>}
           <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
             {/* The number leads and its provenance sits under it in grey: a person reads «كام» first, then
                 where the number came from. The note prints on the card, never behind a tap. */}
@@ -895,23 +895,23 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
                   {/* The note prints without its parentheses: a wrapped parenthetical in an RTL line puts the
                       opening bracket at one edge and the closing one at the other, which reads as broken text.
                       A short qualifier and the day it priced need no brackets. */}
-                  <p data-testid="intercity-fare-note" className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{fd.note.replace(/^\(|\)$/g,'')}{isValidHttpsUrl(item.sourceUrl)?null:<>{' '}· اتقرأت <bdi dir="ltr">{dmy(item.fareVerifiedAt)}</bdi></>}</p>
+                  <p data-testid="intercity-fare-note" className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{fd.note.replace(/^\(|\)$/g,'')}{isValidHttpsUrl(item.sourceUrl)?null:<>{' '}· اتقرأت <bdi dir="ltr">{arDate(item.fareVerifiedAt)}</bdi></>}</p>
                   {item.fareDetail?<details className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                     <summary className="min-h-11 cursor-pointer font-bold">تفاصيل الدرجات</summary>
                     <p data-testid="intercity-fare-detail" className="mt-1 leading-5">{item.fareDetail}</p>
                   </details>:null}
                 </div>
               : <strong className="text-brand">السعر الحالي غير موثق — راجع موقع الشركة</strong>})()}
-            {item.fareVerifiedAt&&isValidHttpsUrl(item.sourceUrl)&&<a data-testid="intercity-fare-source" href={item.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-bold text-brand underline dark:text-mint">مصدر السعر <bdi dir="ltr">{dmy(item.fareVerifiedAt)}</bdi></a>}
+            {item.fareVerifiedAt&&isValidHttpsUrl(item.sourceUrl)&&<a data-testid="intercity-fare-source" href={item.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-bold text-brand underline dark:text-mint">مصدر السعر <bdi dir="ltr">{arDate(item.fareVerifiedAt)}</bdi></a>}
             <span data-testid="intercity-schedule">{scheduleLine(item)}</span>
             {routePriceLabel(item)&&<span data-testid="route-start-price" className="w-full font-bold text-amber-800 dark:text-amber-200">{routePriceLabel(item)}</span>}
             {item.duration&&<span className="inline-flex items-center gap-1"><Clock size={13} aria-hidden="true"/>{item.duration}</span>}
             {item.unconfirmed&&<span data-testid="intercity-unconfirmed" className="text-amber-800 dark:text-amber-200">بيانات الخط غير مؤكدة رسمياً — اتأكد من الشركة قبل التحرك.</span>}
           </div>
           {(()=>{const n=SUPERJET_APP_NOTES[item.id];if(!n)return null;const m=SUPERJET_SAMPLE_24.meta
-            const txt=n.k==='quote'?`في موقع الحجز الرسمي يوم ${dmy(m.travelDate)} (اتقرا ${dmyAge(m.observedOn)}): ${n.lo===n.hi?`${n.lo} ج.م`:`${n.lo} إلى ${n.hi} ج.م`} لراكب واحد (${n.rides} رحلة في النتيجة). عينة يوم واحد، مش سعر ثابت ولا تأكيد إن فيه مقاعد.`
-              :n.k==='multi'?`بحث موقع الحجز الرسمي ليوم ${dmy(m.travelDate)} (اتقرا ${dmyAge(m.observedOn)}) لكل وجهة لوحدها من نقطة القيام المعروفة: ${n.parts.map(([to,st,fare,dep])=>st==='quote'?`${to}: ${fare} ج.م لراكب واحد، قيام ${dep}`:st==='catalog'?`${to}: مش مسجلة كمدينة في الموقع`:`${to}: نتيجة فاضية`).join(' · ')}. النتيجة الفاضية مش دليل إن الخط موقوف، والسعر عينة يوم واحد.`
-              :n.k==='empty'?`بحث موقع الحجز الرسمي ليوم ${dmy(m.travelDate)} (اتقرا ${dmyAge(m.observedOn)}) رجّع نتيجة فاضية للخط ده. ده مش دليل إن الخط موقوف، راجع الموقع لتاريخ رحلتك.`
+            const txt=n.k==='quote'?`في موقع الحجز الرسمي يوم ${arDate(m.travelDate)} (اتقرا ${dmyAge(m.observedOn)}): ${n.lo===n.hi?`${n.lo} ج.م`:`${n.lo} إلى ${n.hi} ج.م`} لراكب واحد (${n.rides} رحلة في النتيجة). عينة يوم واحد، مش سعر ثابت ولا تأكيد إن فيه مقاعد.`
+              :n.k==='multi'?`بحث موقع الحجز الرسمي ليوم ${arDate(m.travelDate)} (اتقرا ${dmyAge(m.observedOn)}) لكل وجهة لوحدها من نقطة القيام المعروفة: ${n.parts.map(([to,st,fare,dep])=>st==='quote'?`${to}: ${fare} ج.م لراكب واحد، قيام ${dep}`:st==='catalog'?`${to}: مش مسجلة كمدينة في الموقع`:`${to}: نتيجة فاضية`).join(' · ')}. النتيجة الفاضية مش دليل إن الخط موقوف، والسعر عينة يوم واحد.`
+              :n.k==='empty'?`بحث موقع الحجز الرسمي ليوم ${arDate(m.travelDate)} (اتقرا ${dmyAge(m.observedOn)}) رجّع نتيجة فاضية للخط ده. ده مش دليل إن الخط موقوف، راجع الموقع لتاريخ رحلتك.`
               :`المدينة دي مش مسجلة كمدينة رئيسية في موقع الحجز الرسمي وقت القراءة (${dmyAge(m.observedOn)})، فمفيش سعر مؤكد من هناك.`
             return <p data-testid="superjet-app-note" className="rounded-xl bg-paper p-2 text-xs leading-relaxed text-slate-600 dark:bg-night dark:text-slate-300">{txt}</p>})()}
           <div className="flex flex-wrap items-center gap-2 pt-0.5">
