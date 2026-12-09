@@ -66,7 +66,7 @@ import {serviceOfficialLinks} from './utils/officialLinks'
 import {Wallet,BellOff,Ban,Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,SunMoon,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight,LayoutGrid, Camera, Crown} from 'lucide-react'
 import {IcWallet,IcBag,IcCard,IcAsk,IcBolt,IcPapers,IcTransit,IcWorship,IcFamily,IcVault,IcSchool,IcEmergency,IcGoals,IcAbroad,IcHome,IcProfile} from './components/homeIcons'
 import {loadRefCollection} from './utils/refCache'
-import {runUserDataSync,startUserDataSync,RESTORED_EVENT} from './utils/userDataSyncRunner'
+import {runUserDataSync,startUserDataSync} from './utils/userDataSyncRunner'
 import RankInsignia from './components/RankInsignia'
 import RefStatus from './components/RefStatus'
 import {auth,db,enablePush,ensureAuth,log,onForegroundPush,registerNativePushToken,syncUser} from './firebase'
@@ -191,10 +191,6 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   useEffect(()=>{if(initialId){setOpenId(initialId);setStack([]);setView('list');onClearInitial?.()}},[initialId])
   useEffect(()=>{loadRefCollection('services').then(fs=>{const merged=mergeServiceCatalog(BUILTIN,fs);if(merged){setItems(merged);setCloudFields(remoteServiceFields(fs))}}).catch(()=>{})},[])
   useEffect(()=>lsS('rfq_svc_var',varPick),[varPick]);useEffect(()=>lsS('rfq_svc_have',docHave),[docHave]);useEffect(()=>lsS('rfq_trips',trips),[trips])
-  // A row that came down from the account has to reach this screen now, not on the next launch. The
-  // sync announces what it restored, and the basket is one of the lists it can restore.
-  useEffect(()=>{const onRestored=e=>{const cols=e?.detail?.collections||[];if(!cols.includes('expenses'))return;const v=lsJ('rfq_trips',[]);setTrips(Array.isArray(v)?v:[])};
-    window.addEventListener(RESTORED_EVENT,onRestored);return()=>window.removeEventListener(RESTORED_EVENT,onRestored)},[])
   const appContent=usePublishedConfig('appContent',normalizeAppContent)
   const VARIANTS0=useMemo(()=>mergeServiceRequestCases(mergeVariantOverrides(BUILTIN_VARIANTS,appContent.items),itemsBase),[appContent,itemsBase])
   useEffect(()=>{let live=true;import('./data/serviceResearch').then(m=>{if(live)setResearch(m.SERVICE_RESEARCH)}).catch(()=>{});return()=>{live=false}},[])
@@ -216,11 +212,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const dk=(s,v,i)=>`${s.id}.${v?v.id:'x'}.${v?.customVariant&&Array.isArray(v.documentKeys)?v.documentKeys[i]:!v&&Array.isArray(s.documentKeys)?s.documentKeys[i]??i:i}`
   const tripKey=(s,v)=>`${s.id}.${v?v.id:'x'}`
   const inTrip=(s,v)=>trips.some(t=>t.k===tripKey(s,v))
-  const toggleTrip=(s,v)=>{haptic(10);const added=!inTrip(s,v);const row={k:tripKey(s,v),svc:s.id,name:s.name,v:v?v.id:null,fee:feePick[s.id]||0,feePicked:feePick[s.id]!=null};setTrips(t=>added?[...t,row]:t.filter(x=>x.k!==tripKey(s,v)))
-    // The basket is on the account, so a row that only stops being here is a row the next restore
-    // brings back. The delete travels as a tombstone, the way it does for every other list there.
-    if(!added)import('./utils/syncDeletion.js').then(m=>m.tombstoneNow('expenses',[row],'rfq_trips')).catch(()=>{})
-    flashTrip(tripToastText(added,s.name))}
+  const toggleTrip=(s,v)=>{haptic(10);const added=!inTrip(s,v);setTrips(t=>added?[...t,{k:tripKey(s,v),svc:s.id,name:s.name,v:v?v.id:null,fee:feePick[s.id]||0,feePicked:feePick[s.id]!=null}]:t.filter(x=>x.k!==tripKey(s,v)));flashTrip(tripToastText(added,s.name))}
   const tripToastEl=tripToast&&<div role="status" aria-live="polite" data-testid="trip-toast" className="rf-toast-down fixed inset-x-4 bottom-24 z-50 mx-auto max-w-md rounded-2xl bg-nile px-4 py-2.5 text-center text-xs font-bold text-white shadow-xl">{tripToast}</div>
   const doc=(t,i,have,s,v)=>{const key=dk(s,v,i),dep=findDep(docText(t),s.id)
     return <div key={key} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 px-3 py-2 dark:border-night-line">
@@ -249,7 +241,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
             <p data-testid="trip-fee-amount" className="text-xs text-slate-500">الرسوم: {fr&&fr.amount?fr.amount:'غير معلنة'}{fr&&fr.tag?` · ${fr.tag}`:''}</p>
             {fr&&fr.variant&&<p data-testid="trip-fee-category" className="text-xs text-slate-500">الفئة: {fr.variant}{fr.defaultVariant?' (الافتراضية)':''}</p>}
           </>})()}
-          <div className="flex gap-2 pt-1 text-xs"><button onClick={()=>{if(v)setVarPick(p=>({...p,[s.id]:v.id}));goSvc(s.id)}} className="rounded-lg bg-emerald/15 px-3 py-1.5 font-bold text-brand-ink dark:text-mint">افتح</button><button onClick={()=>{setTrips(x=>x.filter(y=>y.k!==t.k));import('./utils/syncDeletion.js').then(m=>m.tombstoneNow('expenses',[t],'rfq_trips')).catch(()=>{})}} className="rounded-lg bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">شيل</button></div>
+          <div className="flex gap-2 pt-1 text-xs"><button onClick={()=>{if(v)setVarPick(p=>({...p,[s.id]:v.id}));goSvc(s.id)}} className="rounded-lg bg-emerald/15 px-3 py-1.5 font-bold text-brand-ink dark:text-mint">افتح</button><button onClick={()=>setTrips(x=>x.filter(y=>y.k!==t.k))} className="rounded-lg bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">شيل</button></div>
         </div>})}
       {!!rows.length&&<div className={cardCls+' space-y-2 text-xs'}>
         <p className="text-sm font-bold">{rows.some(r=>r.v?.removedVariant)?'إجمالي الرسوم المتوقعة: غير متاح لوجود حالة محذوفة':<>إجمالي الرسوم المتوقعة: {total} ج.م{unknown?` + ${arCount(unknown,UNPUBLISHED_TRIP_COUNT)}`:''}</>}</p>

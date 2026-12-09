@@ -184,14 +184,10 @@ export function planRestore(remoteByCollection = {}, storage) {
         const seen = new Set(existing.map((entry) => fingerprintFor(collection, entry)))
         // An entry that carries an id this device already has is the same record, edited somewhere
         // else. The local copy wins (rule 3) and the incoming one is dropped: appending it would put
-        // two entries with one id in the same list, which no screen expects. A basket row carries no
-        // id, it carries a k (the service and its request case), and that is its identity for the
-        // same reason: one errand on two phones is one row, not two rows with the same k.
+        // two entries with one id in the same list, which no screen expects.
         const localIds = new Set(existing.map((entry) => entry?.id).filter(Boolean).map(String))
-        const localKeys = new Set(existing.map((entry) => entry?.k).filter(Boolean).map(String))
         const added = incoming.filter((entry) => !seen.has(fingerprintFor(collection, entry))
-          && !(entry?.id && localIds.has(String(entry.id)))
-          && !(entry?.k && localKeys.has(String(entry.k))))
+          && !(entry?.id && localIds.has(String(entry.id))))
         if (added.length) {
           writes.push({ key, value: [...existing, ...added], action: 'merged' })
           mergedKeys.push(key)

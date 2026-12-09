@@ -5,7 +5,7 @@
 // Nothing here draws anything. It reports what it did through the 'rfq-user-sync' event so a screen
 // can say "5 مصروفات اترفعت" when there is wording for it, and it stays quiet otherwise.
 
-import { isSyncAccount, syncDeviceData, restoreFromAccount, adoptLocalBasket } from './userSyncStore.js'
+import { isSyncAccount, syncDeviceData, restoreFromAccount } from './userSyncStore.js'
 import { sizeLimitLine } from './userSync.js'
 import { syncFailedLine, syncUnreachableLine } from './userRestore.js'
 import { watchVisibility, isVisible } from './pageVisibility.js'
@@ -41,24 +41,12 @@ export function shouldRunSync(user, storage, now = Date.now()) {
 export async function runUserDataSync({ user, storage, db, api, win = null, now = Date.now() }) {
   if (!isSyncAccount(user)) return { ok: false, reason: 'not-signed-in', written: 0 }
   if (!shouldRunSync(user, storage, now)) return { ok: true, skipped: true, reason: 'recently-run', written: 0 }
-  // A phone that has never synced is a new phone, and an empty basket on it is not the truth about
-  // anything: adopting it would delete every errand on the account. The cleanup therefore only runs
-  // where there is a basket worth trusting, which is a device that has synced before. On a new phone
-  // it is marked done instead, so the rows simply restore and nothing is deleted from under him.
-  const syncedBefore = Boolean(read(storage, SYNC_RUN_KEY))
   const deviceId = deviceIdFor(storage)
   const target = win || (typeof window === 'undefined' ? null : window)
   let restored = { restoredByCollection: {}, restoredCount: 0, removedByCollection: {}, removedCount: 0, line: null, removedLine: null }
-  let adopted = { ok: true, firstRun: false, written: 0 }
   let result = { ok: false, written: 0, trimmed: [], failed: [], failedCount: 0, failedByCollection: {} }
   let unreachable = null
   try {
-    // The basket's one-time cleanup runs before the restore, and this order is the whole point: it
-    // writes a tombstone for every errand the account still holds and this phone no longer does, and a
-    // restore that ran first would put those errands back on the screen before they could be deleted.
-    // If it throws, the run stops here, the day stays unmarked and the next open tries again, rather
-    // than showing him the rows he removed.
-    adopted = await adoptLocalBasket({ db, storage, user, api, deviceId, syncedBefore, now: new Date(now).toISOString() })
     // Down before up. What the account holds lands on this device first, so the upload plan below sees
     // it as already on the account and does not send the same record back as a new one.
     restored = await restoreFromAccount({ db, storage, user, api })
@@ -116,7 +104,6 @@ export async function runUserDataSync({ user, storage, db, api, win = null, now 
     removedLine: restored.removedLine || null,
     failedLine,
     unreachable,
-    basketAdopted: adopted,
     keptOnDeviceLine: sizeLimitLine(result.trimmed || []),
   }
 }

@@ -38,14 +38,14 @@ export const LOCAL_SOURCES = Object.freeze([
   { key: 'rfq_household_budget_history', collection: 'expenses', kind: 'month-log' },
   { key: 'rfq_transit_expense_log', collection: 'expenses', kind: 'transit-log' },
   { key: 'rfq_trip_logs', collection: 'expenses', kind: 'trip-log' },
-  // «مشاويري» is a basket of errands the owner is about to do, and it belongs on the account: open
-  // the app on another phone and his errands are there. What it needs, and did not have, is a delete
-  // that travels. Removing a row is nothing more than dropping it out of the array, so with no
-  // tombstone the account kept its copy and the next restore merged it back: an item removed on this
-  // phone reappeared on the next update, and the app looked like it was putting errands in the basket
-  // by itself. Both delete paths in App.jsx now write a tombstone, and basketAdoption.js handles the
-  // one-time cleanup of the rows deleted before tombstones existed.
-  { key: 'rfq_trips', collection: 'expenses', kind: 'trip-log' },
+  // «مشاويري» (rfq_trips) is deliberately not here, and must not be added back. It is a basket of
+  // services the owner is about to do, emptied and refilled constantly, and its delete is nothing
+  // more than dropping the row from the array: there is no record of the delete to carry. While it
+  // was uploaded, the daily restore merged the account's copy of every row back into the list, so an
+  // item removed on this phone reappeared on the next update and the app looked like it was putting
+  // errands in the basket by itself. The favourites and the papers already ticked stay on the device
+  // for the same reason; the basket joins them. Documents an older build uploaded under this key are
+  // still in those accounts and are never read again, which is what stops them coming back.
   // budgets: single-value settings, last write wins
   { key: 'rfq_expenses_settings_v1', collection: 'budgets', kind: 'expenses-settings' },
   { key: 'rfq_budget_categories', collection: 'budgets', kind: 'categories' },
@@ -123,10 +123,11 @@ export function sourceForDocument(collection, entry) {
   const sources = sourcesForCollection(collection)
   const named = sources.find((source) => source.key === entry?.sourceKey)
   if (named) return named
-  // A document that names a key this build does not carry is not the same thing as a document that
-  // names nothing. Folding it into the collection's first key would restore it into a list it never
-  // belonged to (a basket row arriving as an expense nobody typed). It gets no source, so the
-  // restore counts it as skipped and leaves it on the account.
+  // A document that names a key this build no longer carries is not the same thing as a document
+  // that names nothing. It belongs to a list that stopped syncing (the «مشاويري» basket), and
+  // folding it into the collection's first key would restore a basket entry into the expense log as
+  // an expense nobody typed. It gets no source, so the restore counts it as skipped and leaves it on
+  // the account.
   if (entry?.sourceKey) return null
   return sources[0] || null
 }
