@@ -85,7 +85,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       fx: fx.status === 'fulfilled' ? fx.value : { ok: false, reason: 'error', detail: String(fx.reason?.message || fx.reason || '').slice(0, 40) },
       gold: gold.status === 'fulfilled'
-        ? { ok: Boolean(gold.value.snapshot) && !gold.value.stale, reason: gold.value.snapshot ? (gold.value.stale ? 'stale' : 'fresh') : (gold.value.detail || 'empty'), detail: gold.value.detail || null, generatedAt: gold.value.snapshot?.generatedAt || null }
+        ? { ok: Boolean(gold.value.snapshot) && !gold.value.stale, reason: gold.value.snapshot ? (gold.value.stale ? 'stale' : 'fresh') : (gold.value.detail || 'empty'), detail: gold.value.detail || null, retryAtMs: Number.isFinite(gold.value.retryAtMs) ? gold.value.retryAtMs : null, lastSuccessMs: Number.isFinite(gold.value.lastSuccessMs) ? gold.value.lastSuccessMs : null, generatedAt: gold.value.snapshot?.generatedAt || null }
         : { ok: false, reason: 'error', detail: String(gold.reason?.message || gold.reason || '').slice(0, 40) } })
   }
   if (req.query?.action === 'daily_gold_preferences') return handlePriceSubscriptions(req, res)

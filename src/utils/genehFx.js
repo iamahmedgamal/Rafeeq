@@ -1,5 +1,7 @@
 export const GENEH_CODES = ['USD', 'EUR', 'SAR', 'AED', 'GBP', 'KWD']
-export const GENEH_MAX_AGE = 96 * 60 * 60 * 1000
+// Two days, not four. A central-bank rate older than this is not a price, it is history: past it the
+// app shows no number at all rather than a figure a reader would take for today's.
+export const GENEH_MAX_AGE = 48 * 60 * 60 * 1000
 const positive = value => typeof value === 'number' && Number.isFinite(value) && value > 0
 const validTime = (value, now) => typeof value === 'string' && Number.isFinite(Date.parse(value)) && Date.parse(value) > 0 && Date.parse(value) <= now + 300000 && now - Date.parse(value) <= GENEH_MAX_AGE
 export function normalizeGenehFx(payloads, now = Date.now()) {

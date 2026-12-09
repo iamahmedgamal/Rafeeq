@@ -113,7 +113,10 @@ export async function refreshFxFromCron() {
   if (!key) return { ok: false, reason: 'configuration' }
   const deps = await storageDependencies(key)
   const r = await refreshSharedFx({ ...deps, now: Date.now() })
+  // retryAtMs is the gate's own answer to "when may this try again". Without it a caller sees only
+  // "waiting" and cannot tell a spent hourly slot from a provider cooldown.
   return { ok: Boolean(r.snapshot) && !r.stale, reason: r.reason, detail: r.detail || null,
+           retryAtMs: Number.isFinite(r.retryAtMs) ? r.retryAtMs : null,
            fetchedAt: r.snapshot?.fetchedAt || null }
 }
 

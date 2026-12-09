@@ -51,6 +51,11 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
   const { snapshot: rates, loading: ratesLoading, refresh: refreshRates } = useExchangeRates()
   // The sentence under the prices describes whichever source the snapshot came from.
   const rateNote=rateSourceNote(rates)
+  // The price carries an age and the screen has to say it. Under a day it reads normally, a day to two days
+  // it is named by its day so it cannot pass for today, and past two days no number is shown at all.
+  const fxAgeMs = rates?.fetchedAt && Number.isFinite(Date.parse(rates.fetchedAt)) ? Date.now() - Date.parse(rates.fetchedAt) : null
+  const fxDayOld = fxAgeMs !== null && fxAgeMs > 24 * 3600000
+  const fxExpired = fxAgeMs !== null && fxAgeMs > 48 * 3600000
   const [egpInput, setEgpInput] = useState(100)
   const [convCur, setConvCur] = useState('USD')
   const [egpToForeign, setEgpToForeign] = useState(false)
@@ -97,8 +102,8 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
       </header>
       <div id="travel-panel-visas" role="tabpanel" aria-labelledby="travel-tab-visas" hidden={section!=='visas'}><VisaGuide initialCountry={initialCountry} lang={lang} /></div>
       <div id="travel-panel-currency" role="tabpanel" aria-labelledby="travel-tab-currency" hidden={section!=='currency'} className="space-y-4">
-      {!rates && <div role="status" className="rounded-3xl bg-white p-4 text-xs leading-6 dark:bg-night-2"><p>{ratesLoading ? trEn('جارٍ التحقق من مصدر أسعار العملات…', lang) : trEn('مش قادرين نجيب أسعار العملات دلوقتي، أو آخر سعر محفوظ أقدم من المسموح. مش هنعرض رقم قديم على إنه حالي.', lang)}</p><button type="button" onClick={refreshRates} disabled={ratesLoading} className="mt-2 rounded-xl border border-softgray px-3 py-1 font-bold text-brand disabled:opacity-50">{trEn('إعادة المحاولة', lang)}</button></div>}
-      {rates && (
+      {!rates && <div role="status" className="rounded-3xl bg-white p-4 text-xs leading-6 dark:bg-night-2"><p>{ratesLoading ? trEn('جارٍ التحقق من مصدر أسعار العملات…', lang) : trEn('سعر الصرف مش متاح دلوقتي. آخر سعر محفوظ أقدم من 48 ساعة، ومش هنعرض رقم قديم على إنه حالي.', lang)}</p><button type="button" onClick={refreshRates} disabled={ratesLoading} className="mt-2 rounded-xl border border-softgray px-3 py-1 font-bold text-brand disabled:opacity-50">{trEn('إعادة المحاولة', lang)}</button></div>}
+      {rates && !fxExpired && (
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="flex items-center gap-2 text-sm font-bold text-nile dark:text-white"><Coins size={16} className="text-brass" />{trEn('أسعار الصرف مقابل الجنيه المصري', lang)}</h3>
@@ -106,7 +111,8 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
           </div>
                     {rateNote&&<p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{trEn(rateNote.template, lang).replace('{delay}', String(rateNote.delayMinutes)).replace('{time}', exchangeUpdatedLabel(rates.updatedAt || rates.fetchedAt))}</p>}
           <p className="text-xs leading-5 text-slate-500">{trEn('آخر تغيير في السعر:', lang)} {exchangeUpdatedLabel(rates.effectiveAt?.[convCur] || rates.updatedAt)}<br />{trEn('آخر فحص:', lang)} {exchangeUpdatedLabel(rates.fetchedAt)} · المصدر: <a href={rates.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-brand underline">{trEn('جنيه', lang)}{sourceHost(rates.sourceUrl)?<> · <bdi dir="ltr">{sourceHost(rates.sourceUrl)}</bdi></>:null}</a> {trEn('· مراجعة كل ساعة', lang)}</p>
-          {rates.fetchedAt && Date.now() - Date.parse(rates.fetchedAt) > 2 * 3600000 && <p role="status" className="rounded-xl bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-900 dark:bg-amber-500/15 dark:text-amber-200">{trEn('الأسعار ممكن تكون قديمة، بنحاول نحدّث. المعروض آخر سعر محفوظ.', lang)}</p>}
+          {fxDayOld && !fxExpired && <p role="status" className="rounded-xl bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-900 dark:bg-amber-500/15 dark:text-amber-200">{trEn('آخر تحديث لهذه الأسعار يوم ', lang)}{arDate(rates.fetchedAt)}{trEn(' — مش النهاردة. اتأكد من البنك قبل ما تعتمد على الرقم.', lang)}</p>}
+          {!fxDayOld && rates.fetchedAt && fxAgeMs > 2 * 3600000 && <p role="status" className="rounded-xl bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-900 dark:bg-amber-500/15 dark:text-amber-200">{trEn('الأسعار ممكن تكون قديمة، بنحاول نحدّث. المعروض آخر سعر محفوظ.', lang)}</p>}
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 text-xs">
             {orderedRates(rates.rates).map(([k, v]) => (
               <div key={k} className="rounded-2xl bg-paper px-3 py-2 dark:bg-night">
