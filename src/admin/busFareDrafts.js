@@ -3,6 +3,7 @@
 // admin actually changed, already shaped for the publication gate.
 import { CAIRO_BUS_TARIFF_LINES } from '../data/cairoBusTariffLines.js'
 import { normalizeTransitFares } from '../utils/transitFarePublication.js'
+import { fareAmountOnly } from '../utils/fareDisplay.js'
 
 const httpsUrl = value => /^https:\/\/[^\s]+$/i.test(String(value || '').trim())
 const DAY = /^\d{4}-\d{2}-\d{2}$/
@@ -49,6 +50,6 @@ export function changedBusFareRows(drafts, today = new Date().toISOString().slic
   const invalid = changed.filter(draft => draftProblems(draft, today).length)
   const rows = changed
     .filter(draft => !draftProblems(draft, today).length)
-    .map(draft => ({ key: draft.key, fare: String(draft.fare).trim(), source: String(draft.source).trim(), checkedAt: draft.checkedAt }))
+    .map(draft => ({ key: draft.key, fare: fareAmountOnly(draft.fare), source: String(draft.source).trim(), checkedAt: draft.checkedAt }))
   return { rows, changed: changed.length, invalid }
 }

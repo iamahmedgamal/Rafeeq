@@ -26,6 +26,17 @@ export function splitPrintedFare(value) {
 // the amount stay wrappable, so a long printed phrase still fits the cell instead of overflowing it.
 const PINNED_TOKEN = /^(?:[\d.,]+|ج|ج\.م|جنيه|قرش|[-–—/·:×]+)$/u
 
+// A fare is an amount; the currency is the screen's job, not the editor's. A row that carries a bare number
+// prints with «ج.م» like the printed rows beside it, and a fare that already names its unit is left alone. The
+// editor stores the amount only, so the same number typed as «30» or «30 ج.م» is one value in the document.
+const CURRENCY = ' ج.م'
+const hasLetter = value => /\p{L}/u.test(String(value || ''))
+export const fareAmountOnly = value => String(value || '').replace(/\s*(?:ج\.?\s*م|جنيه|LE|EGP)\s*$/iu, '').trim()
+export const withCurrency = value => {
+  const amount = String(value || '').trim()
+  return /\d/.test(amount) && !hasLetter(amount) ? amount + CURRENCY : amount
+}
+
 export function fareAmountChunks(amount) {
   const tokens = clean(amount).split(/\s+/).filter(Boolean)
   const chunks = []
@@ -72,7 +83,10 @@ export function fareDisplay(row, { showDatedSourceFares = SHOW_DATED_SOURCE_FARE
   const fareSource = clean(row?.fareSource)
   const routeSource = clean(row?.source)
   const fareHasOwnDocument = !!fareSource && !!routeSource && fareSource !== routeSource
-  const { amount, note } = splitPrintedFare(fare)
+  const { amount: printedAmount, note } = splitPrintedFare(fare)
+  // A bare number gets the unit the printed rows beside it carry. A fare that carries its own note is left exactly
+  // as the document printed it: the note says what the document says, and adding a unit would rewrite it.
+  const amount = note ? printedAmount : withCurrency(printedAmount)
   const hidden = { fare: '', amount: '', note: '', date: '', dateMissing: false, label, source: '', documentStamp: '' }
   // The document's own update day, when the document prints one. It travels with the fare, never instead of
   // the day we read it: the two answer different questions.

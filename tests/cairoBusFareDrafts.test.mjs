@@ -26,7 +26,9 @@ test('an untouched line is never republished, and a changed one needs source and
   const edited = { ...drafts[0], fare: '30 ج.م', checkedAt: '2026-12-08' }
   const result = changedBusFareRows([edited, ...drafts.slice(1)], today)
   assert.equal(result.changed, 1)
-  assert.deepEqual(result.rows, [{ key: edited.key, fare: '30 ج.م', source: edited.printedSource, checkedAt: '2026-12-08' }])
+  // 9 Dec: the document stores the amount alone. The unit belongs to the screen, so «30 ج.م» typed here is
+  // stored as «30» and printed back with «ج.م» by fareDisplay.
+  assert.deepEqual(result.rows, [{ key: edited.key, fare: '30', source: edited.printedSource, checkedAt: '2026-12-08' }])
   assert.deepEqual(draftProblems({ ...edited, source: 'http://insecure.example/f.pdf' }, today), ['المصدر لازم رابط https'])
   assert.deepEqual(draftProblems({ ...edited, checkedAt: '' }, today), ['تاريخ القراءة لازم يوم صحيح مش في المستقبل'])
   assert.deepEqual(draftProblems({ ...edited, checkedAt: '2027-01-01' }, today), ['تاريخ القراءة لازم يوم صحيح مش في المستقبل'])
