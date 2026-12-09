@@ -42,20 +42,30 @@ export const syncGroup = async () => ({ ok:true })
 export const isNative = () => false
 `)
 
-const CLOUD = stubFile('vaultCloud.mjs', `
-// The cloud module is replaced so the screen can be driven without a network: pullCloudLock answers
-// from globalThis.__PULL__, which each test sets. The flag helpers keep their real shape.
-const store = () => globalThis.localStorage
-const flagKey = scope => 'rfq_vault_cloud::' + scope
-export const cloudUidFor = scope => { const v = String(scope || '').trim(); return !v || v === 'local' ? '' : v }
-export const cloudEnabled = scope => { try { return store()?.getItem(flagKey(scope)) === 'on' } catch { return false } }
-export const setCloudEnabled = (scope, on) => { try { const s = store(); if (!s) return false; if (on) s.setItem(flagKey(scope), 'on'); else s.removeItem(flagKey(scope)); return true } catch { return false } }
-export const pushVaultDoc = async () => ({ ok:true })
-export const deleteVaultDoc = async () => ({ ok:true })
-export const pushVaultLock = async () => ({ ok:true })
-export const flushCloudQueue = async () => ({ ok:true })
-export const mergeCloudIntoVault = async () => ({ ok:true, added:0, same:0, replaced:0, conflicts:0 })
-export const pullCloudLock = async () => (globalThis.__PULL__ ? globalThis.__PULL__() : { ok:true, meta:null })
+const FIRESTORE = stubFile('firestore.mjs', `
+// firebase/firestore is replaced so the screen can be driven without a network. The real
+// vaultCloud module stays in the bundle: what is faked is only the database underneath it, so
+// pullCloudLock, planCloudLock and the refusal paths run for real.
+const state = () => (globalThis.__FS__ || (globalThis.__FS__ = { docs: {} }))
+const pathOf = parts => parts.join('/')
+export const doc = (db, ...parts) => ({ path: pathOf(parts) })
+export const collection = (db, ...parts) => ({ path: pathOf(parts) })
+export async function getDoc(ref) {
+  const value = state().docs[ref.path]
+  return { exists: () => value !== undefined, data: () => value }
+}
+export async function getDocs(ref) {
+  const prefix = ref.path + '/'
+  const rows = Object.entries(state().docs)
+    .filter(([key]) => key.startsWith(prefix))
+    .map(([, value]) => ({ data: () => value }))
+  return { docs: rows, forEach: fn => rows.forEach(fn) }
+}
+export async function setDoc(ref, value) { state().docs[ref.path] = value }
+export async function deleteDoc(ref) { delete state().docs[ref.path] }
+export async function runTransaction(db, fn) {
+  return fn({ set: (ref, value) => { state().docs[ref.path] = value } })
+}
 `)
 
 await esbuild.build({
@@ -74,7 +84,7 @@ await esbuild.build({
       build.onResolve({ filter: /(^|\/)firebase(\.js)?$/ }, () => ({ path: FIREBASE }))
       build.onResolve({ filter: /utils\/pro(\.js)?$/ }, () => ({ path: PRO }))
       build.onResolve({ filter: /utils\/reminders(\.js)?$/ }, () => ({ path: REMINDERS }))
-      build.onResolve({ filter: /utils\/vaultCloud(\.js)?$/ }, () => ({ path: CLOUD }))
+      build.onResolve({ filter: /^firebase\/firestore$/ }, () => ({ path: FIRESTORE }))
     }
   }]
 })
@@ -140,6 +150,12 @@ async function click(w, pattern) {
 }
 
 const GOOD_META = { salt: 'c2FsdA==', iterations: 1000, verifier: { iv: 'aXY=', ct: 'Y3Q=' } }
+const lockPath = uid => `users/${uid}/vaultLock/lock`
+// What the account's lock document holds, as the cloud would return it. `null` means no document.
+function seedCloudLock(uid, meta) {
+  globalThis.__FS__ = { docs: {} }
+  if (meta !== null) globalThis.__FS__.docs[lockPath(uid)] = meta
+}
 
 test('a signed-in phone with no vault offers to restore the lock from the cloud', async () => {
   const dom = await openWindow()
@@ -158,7 +174,7 @@ test('a signed-out phone is not offered a cloud restore', async () => {
 // A damaged copy must change nothing on the phone: the person stays on setup, and no lock is written.
 test('a damaged cloud lock is refused, says so, and leaves the phone on setup', async () => {
   const dom = await openWindow()
-  globalThis.__PULL__ = async () => ({ ok: false, reason: 'bad-lock', meta: null })
+  seedCloudLock('accC', { salt: '', iterations: 1000, verifier: { iv: 'aXY=', ct: 'Y3Q=' } })
   const w = await mountAndSettle(dom, { uid: 'accC' })
 
   await click(w, /استعيد القفل من السحابة/)
@@ -171,7 +187,7 @@ test('a damaged cloud lock is refused, says so, and leaves the phone on setup', 
 // A good copy installs the lock and asks for the PIN; nothing is opened without it.
 test('a restored lock brings up the PIN screen instead of setup', async () => {
   const dom = await openWindow()
-  globalThis.__PULL__ = async () => ({ ok: true, meta: GOOD_META })
+  seedCloudLock('accD', GOOD_META)
   const w = await mountAndSettle(dom, { uid: 'accD' })
 
   await click(w, /استعيد القفل من السحابة/)
@@ -183,7 +199,7 @@ test('a restored lock brings up the PIN screen instead of setup', async () => {
 // An imported lock on a phone that had none can be undone, so a wrong copy never traps anyone.
 test('an imported lock can be removed, and the phone goes back to setup', async () => {
   const dom = await openWindow()
-  globalThis.__PULL__ = async () => ({ ok: true, meta: GOOD_META })
+  seedCloudLock('accE', GOOD_META)
   const w = await mountAndSettle(dom, { uid: 'accE' })
   await click(w, /استعيد القفل من السحابة/)
 
