@@ -960,7 +960,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                             </span>
                           )}
                           {/* @handle was slate-400 on the card: 2.31:1 at 12px. slate-600 clears 4.5:1 on both card backgrounds. */}
-                          {p.authorUsername && <span dir="ltr" className="min-w-0 flex-1 truncate text-right font-semibold text-slate-600 dark:text-slate-300">@{p.authorUsername}</span>}
+                          {p.authorUsername && <span dir="ltr" className="min-w-0 truncate text-right font-semibold text-slate-600 dark:text-slate-300">@{p.authorUsername}</span>}
                           {/* A new member has no points, and printing «0 نقطة» beside the medal both tells them
                               they are a beginner and costs a whole line of header. The medal alone carries the rank;
                               the count appears once there is a count. Ahmed, 9 Dec. */}
