@@ -2,12 +2,11 @@ import { HEALTH_FEATURES } from '../utils/features.js'
 import { useEffect, useState } from 'react'
 import { CARD_FORMATS, CARD_FREE_SKINS, CARD_SKINS, publicCardsStudio } from '../utils/cardsStudio'
 import DailyCardHome from './DailyCardHome'
-import { cairoDay, dailyCardById, dailyCardLibrary, dailyCardOn } from '../utils/dailyCards'
-import { readPersonalCards } from '../utils/dailyCardPersonal'
-import { withReadLabel } from '../utils/dailyCardRotation'
-import { dailyCardHistory, recordDailyCard } from '../utils/dailyCardLog'
+import { dailyCardById, dailyCardLibrary } from '../utils/dailyCards'
+import { dailyCardHistory } from '../utils/dailyCardLog'
 import { arDate } from '../utils/dateFormat'
 import { usePublishedConfig } from '../utils/publishedConfig'
+import { useDailyCardToday } from '../utils/dailyCardToday'
 import { normalizeAppContent } from '../utils/appContent'
 import { uiTextMap } from '../utils/uiText'
 import { useSubscription } from '../utils/pro'
@@ -55,11 +54,8 @@ export default function CardsGallery({ lang='ar', initialId='', title, personal=
   const [message,setMessage]=useState('')
   const [skinNote,setSkinNote]=useState('')
   const templates=dailyCardLibrary(config)
-  const today=cairoDay()
-  // بطاقات المستخدم المحسوبة بتيجي الأول، وسطر المصدر بيقول «آخر قراءة» لما القراءة تعدّي ٣٠ يوم.
-  const todayCard=withReadLabel(dailyCardOn(config,today,[...(personal||[]),...readPersonalCards(today)]),today)
-  // كل يوم البطاقة بتظهر فيه بيتكتب لها صف في السجل، والسجل ده هو اللي بيبني «بطاقات الأيام اللي فاتت».
-  useEffect(()=>{if(todayCard)recordDailyCard(today,todayCard)},[today,todayCard?.id])
+  // البطاقة والسجل من هوك واحد، فالرئيسية والمعرض بيشوفوا نفس البطاقة النهاردة.
+  const { card: todayCard, day: today } = useDailyCardToday(config, personal, undefined, status)
   const archive=dailyCardHistory(today,{days:7})
   const current=dailyCardById(templates,archive,selected)||(!selected?(todayCard||templates[0]):null)
   const isToday=!!current&&!!todayCard&&current.id===todayCard.id

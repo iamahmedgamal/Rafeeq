@@ -3,6 +3,8 @@
 // الديك كتالوج، والدورة اللي بتلف اختيار مختلف: الكتالوج بيفضل فيه كل البطاقات للبحث والمعرض، لكن
 // الاختيار اليومي ما بياخدش أكتر من ٤ بطاقات من نفس صفحة المصدر — ١٩ من ٦٤ من موقع الجوازات كان عيب
 // بيخلّي التطبيق يبان إعلان حكومي.
+import { arDate } from './dateFormat.js'
+
 const dayMs = 86400000
 export const SOURCE_CAP = 4
 export const DEVOTIONAL_EVERY = 5
@@ -37,15 +39,25 @@ export function interleaveFamilies(cards) {
     if (!groups.has(key)) groups.set(key, [])
     groups.get(key).push(card)
   }
-  const total = list.length
-  const slots = []
-  for (const [family, group] of groups) {
-    group.forEach((card, index) => slots.push({ card, family, at: ((index + 0.5) / group.length) * total }))
+  const families = [...groups.entries()].sort((a, b) => b[1].length - a[1].length || (a[0] < b[0] ? -1 : 1))
+  // العائلة الأكبر بتتوزّع في الفراغات اللي بين العائلات الصغيرة بنفس المسافة، والفراغ بياخد بطاقة أو
+  // اتنين على حسب نصيبه. كده مفيش عائلة بتعدّي بطاقتين ورا بعض حتى لو هي تلتين الديك (85 ورقة من 129)،
+  // وترتيب كل عائلة جواها زي ما هو، والدورة ثابتة لأن الحساب كله أرقام مش عشوائية.
+  const spread = (remaining) => {
+    if (remaining.length <= 1) return remaining.length ? remaining[0][1].slice() : []
+    const [largest, ...rest] = remaining
+    const restCards = spread(rest)
+    const gaps = restCards.length + 1
+    const out = []
+    let used = 0
+    for (let gap = 0; gap < gaps; gap += 1) {
+      const target = Math.round(((gap + 1) * largest[1].length) / gaps)
+      while (used < target) out.push(largest[1][used++])
+      if (gap < restCards.length) out.push(restCards[gap])
+    }
+    return out
   }
-  // كل عائلة بتتوزّع على طول الدورة بنفس المسافة، فالعائلة الكبيرة (٢٩ ورقة من ٥١) ما بتكدّسش آخر الدورة.
-  // الترتيب ثابت لأن المفاتيح أرقام محسوبة، مش عشوائية.
-  slots.sort((a, b) => a.at - b.at || (a.family < b.family ? -1 : a.family > b.family ? 1 : 0))
-  return slots.map(slot => slot.card)
+  return spread(families)
 }
 
 export const isDevotional = card => card?.kind === 'devotional'
@@ -104,7 +116,8 @@ export function isStaleRead(verifiedOn, today, limit = STALE_READ_DAYS) {
 
 export function readLabel(verifiedOn, today, limit = STALE_READ_DAYS) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(verifiedOn || ''))) return ''
-  return `${isStaleRead(verifiedOn, today, limit) ? 'آخر قراءة' : 'قراءة'} ${verifiedOn}`
+  // اليوم اللي الصفحة اتقرت فيه بيتكتب بكلام («27 نوفمبر 2026»)، زي كل يوم على شاشة في التطبيق.
+  return `${isStaleRead(verifiedOn, today, limit) ? 'آخر قراءة' : 'قراءة'} ${arDate(verifiedOn)}`
 }
 
 export function withReadLabel(card, today, limit = STALE_READ_DAYS) {

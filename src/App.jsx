@@ -130,6 +130,7 @@ import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,EARNED_BADGE_IDS,EARNED_BADG
 import AvatarSvg from './components/AvatarSvg'
 import SectionTutorial,{hasTutorial} from './components/SectionTutorial'
 import { liftForDark, nileHex } from './utils/nameColor'
+import { useDailyCardToday } from './utils/dailyCardToday'
 import {pushRecentSection} from './utils/recentSections'
 import { normalizePlace, haversineKm } from './utils/placesSchema'
 import { fillInviteCode } from './utils/inviteMessage'
@@ -1437,13 +1438,14 @@ export default function SuperApp({theme,setTheme}){
   // بطاقة «ورق ناقص» بتتحسب هنا، من نفس مفاتيح «مشاويري» على الجهاز وبالكتالوج المحمّل، وبتتسلّم لشاشة
   // البطاقات كـprop — الشاشة ما تحمّلش الخدمات تاني، عشان ما يبقاش عندنا نسختين من نفس الحقيقة.
   const cardPersonal=useMemo(()=>{
-    if(tab!=='cards')return []
     const read=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key)||'null');return v??fallback}catch{return fallback}}
     const serviceOf=id=>BUILTIN.find(x=>x.id===id)
     const variantListOf=id=>BUILTIN_VARIANTS[id]||[]
     const card=tripPapersCard(tripRows(read('rfq_trips',[]),serviceOf,variantListOf),read('rfq_svc_have',{}),cairoDay())
     return card?[card]:[]
-  },[tab,appDataTick])
+  },[appDataTick])
+  // بطاقة النهارده محسوبة هنا مرة واحدة: مربّع الرئيسية وشاشة البطاقات بياخدوا نفس البطاقة ونفس السجل.
+  const { card: dayCard } = useDailyCardToday(dailyConfig, cardPersonal, undefined, dailyStatus)
   // Arrival direction and tab pop are told, not inferred. The ref holds the tab
   // that was on screen during the previous render, so the new pane reads the
   // direction on its very first paint, which is when the animation starts.
@@ -2094,7 +2096,7 @@ export default function SuperApp({theme,setTheme}){
         <button type="button" className="rounded-xl bg-brand px-4 py-2 font-bold text-white" onClick={()=>openPortal('home')}>{t('home')}</button>
       </section>}
       {activePane&&<>
-      {tab==='home'&&<HomeHub live={live} cards={HOME_CARDS} SearchComponent={GlobalSearch} searchSections={HOME_CARDS.map(x=>({id:x.id,title:lang==='en'?(t('card_'+x.id+'_t')||x.t):x.t,desc:x.t+' '+x.d}))} setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>openPortal('services',{service:id})} visited={visited} recent={recentTabs} openTour={()=>setTour(true)} onAddExpense={()=>{openPortal('expenses');setExpenseAdd(true)}} disabledTabs={(remoteCfg?.disabledTabs||[]).filter(id=>!live?.cards?.some(row=>row.id===id&&row.state))} t={t} lang={lang} remoteCfg={remoteCfg}/>}
+      {tab==='home'&&<HomeHub dayCard={dayCard} live={live} cards={HOME_CARDS} SearchComponent={GlobalSearch} searchSections={HOME_CARDS.map(x=>({id:x.id,title:lang==='en'?(t('card_'+x.id+'_t')||x.t):x.t,desc:x.t+' '+x.d}))} setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>openPortal('services',{service:id})} visited={visited} recent={recentTabs} openTour={()=>setTour(true)} onAddExpense={()=>{openPortal('expenses');setExpenseAdd(true)}} disabledTabs={(remoteCfg?.disabledTabs||[]).filter(id=>!live?.cards?.some(row=>row.id===id&&row.state))} t={t} lang={lang} remoteCfg={remoteCfg}/>}
       {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)} remoteCfg={remoteCfg} onOpenCommunity={()=>openCommunityRoom('services')} lang={lang}/>}
       {tab==='transit'&&<Transit onOpenCommunity={()=>openCommunityRoom('transit')} remoteCfg={remoteCfg} lang={lang} focus={transitFocus} onConsumeFocus={()=>setTransitFocus(null)}/>}
       {HEALTH_FEATURES&&tab==='family'&&<Family policy={policy} onOpenCommunity={()=>openCommunityRoom('family')} onOpenExpenses={()=>{setTab('expenses');ls.set('rfq_last_tab','expenses')}} lang={lang}/>}

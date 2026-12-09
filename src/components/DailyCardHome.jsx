@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react'
 import { LocalNotifications } from '@capacitor/local-notifications'
-import { cairoDay, dailyCardOn, dailyCardReminders } from '../utils/dailyCards'
-import { readPersonalCards } from '../utils/dailyCardPersonal'
-import { withReadLabel } from '../utils/dailyCardRotation'
-import { recordDailyCard } from '../utils/dailyCardLog'
+import { cairoDay, dailyCardReminders } from '../utils/dailyCards'
+import { useDailyCardToday } from '../utils/dailyCardToday'
 import { getNotifPrefs, isWithinQuietHours, saveNotifPrefs } from '../utils/notificationPrefs'
 import { isNative, syncGroup } from '../utils/reminders'
 import { openAppSettings } from '../utils/nativeSystem'
@@ -63,9 +61,8 @@ export default function DailyCardHome({config,lang='ar',openCard,titleHidden=fal
     document.addEventListener('visibilitychange',update)
     return()=>{clearInterval(timer);document.removeEventListener('visibilitychange',update)}
   },[])
-  const card=withReadLabel(dailyCardOn(config,day,readPersonalCards(day)),day)
-  // اليوم اللي البطاقة بتظهر فيه بيتكتب في السجل هنا، عشان «الأيام اللي فاتت» تبقى أيام حقيقية بس.
-  useEffect(()=>{if(card)recordDailyCard(day,card)},[day,card?.id])
+  // نفس البطاقة اللي الرئيسية بتعرضها، ومن نفس المكان — والسجل بيتكتب في الهوك مرة واحدة.
+  const { card } = useDailyCardToday(config, [], day)
   if(!card)return null
   const toggle=async()=>{
     setWorking(true)

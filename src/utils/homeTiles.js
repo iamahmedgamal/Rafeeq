@@ -13,3 +13,12 @@ export function homeTilesWithDayCard(tiles, day, { showFamily = false } = {}) {
   if (at === -1) return [...base, day]
   return [...base.slice(0, at), day, ...base.slice(at)]
 }
+
+// نص المربّع: عنوان بطاقة النهارده، مش الاسم العام للقسم. أحمد 9 ديسمبر: «البطاقة الجديدة كل يوم لازم تبان في
+// الرئيسية نفسها، مش بس في المعرض» — مع إنه رفض 8 ديسمبر إنها ترجع كارت كبير، فالمربّع فضل مكانه وحجمه.
+export function dayCardTileTitle(dayCard, fallback) {
+  // العنوان القصير (tile) هو اللي بيتكتب في المربّع، عشان ما يتقصّرش بنقط. العنوان الكامل للبطاقة وللمعرض.
+  const tile = String((dayCard && dayCard.tile) || '').trim()
+  const title = String((dayCard && dayCard.title) || '').trim()
+  return tile || title || fallback
+}

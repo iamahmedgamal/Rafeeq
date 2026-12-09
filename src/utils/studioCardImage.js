@@ -183,6 +183,7 @@ export async function generateStudioCardPng(template, format='square', { skin=''
   ctx.textAlign='left'
   ctx.direction='ltr'
   ctx.font=`500 20px ${font}`
-  ctx.fillText(SITE_HOST,margin,h-66)
+  // البطاقة بتتحفظ وتتبعت كصورة لحد بره التطبيق، فالمكتوب عليها لازم يكون اسم رفيق مش دومين استضافة.
+  // الاسم واللوجو على اليمين كفاية.
   return new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
 }

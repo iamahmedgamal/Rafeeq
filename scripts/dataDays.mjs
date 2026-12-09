@@ -26,6 +26,8 @@ const URL = /https?:\/\/\S+/g
 // it on that line, so a date inside a note is text even when the same line also carries a checkedAt.
 export function scanText(text) {
   const visible = []
+  // Where each machine day sits, so a test can check its form (yyyy-mm-dd) and not only count it.
+  const machineList = []
   let machine = 0
   const lines = text.split('\n')
   for (let i = 0; i < lines.length; i++) {
@@ -37,13 +39,13 @@ export function scanText(text) {
     const urls = [...line.matchAll(URL)].map(m => [m.index, m.index + m[0].length])
     for (const token of tokens) {
       const at = token.index
-      if (urls.some(([a, b]) => a <= at && at < b)) { machine += 1; continue }
+      if (urls.some(([a, b]) => a <= at && at < b)) { machine += 1; machineList.push({ line: i + 1, token: token[0], key: 'url' }); continue }
       const owner = keys.filter(k => k.at < at).pop()
-      if (owner && MACHINE_KEYS.has(owner.key)) machine += 1
+      if (owner && MACHINE_KEYS.has(owner.key)) { machine += 1; machineList.push({ line: i + 1, token: token[0], key: owner.key }) }
       else visible.push({ line: i + 1, token: token[0] })
     }
   }
-  return { visible, machine }
+  return { visible, machine, machineList }
 }
 
 export function walkDataFiles(root) {

@@ -3,16 +3,17 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { DAILY_CARD_DECK } from '../src/data/dailyCardDeck.js'
+import { arDate } from '../src/utils/dateFormat.js'
 
 const isQuran = card => /^https:\/\/quran\.com\//.test(card.source)
-const READ_DATE = /قراءة (\d{4}-\d{2}-\d{2})$/
+const READ_DATE = /قراءة (.+)$/
 
 test('every card shows the day its page was read', () => {
   assert.ok(DAILY_CARD_DECK.length > 0, 'the deck is empty')
   for (const card of DAILY_CARD_DECK) {
     const found = card.attribution.match(READ_DATE)
     assert.ok(found, `${card.id} does not end with the day its page was read: ${card.attribution}`)
-    assert.equal(found[1], card.verifiedOn, `${card.id} shows a read date that is not the date it was verified`)
+    assert.equal(found[1], arDate(card.verifiedOn), `${card.id} shows a read date that is not the date it was verified`)
   }
 })
 
@@ -23,7 +24,7 @@ test('a verse card keeps its surah and ayah next to the read date', () => {
     const [, surah, ayah] = card.id.match(/^quran-(\d{1,3})-(\d{1,3})$/) || []
     assert.ok(surah && ayah, `${card.id} is not a verse id`)
     assert.ok(card.attribution.split(' · ')[0].length > 2, `${card.id} lost the surah name: ${card.attribution}`)
-    assert.match(card.attribution, new RegExp(`· الآية ${ayah} · قراءة \\d{4}-\\d{2}-\\d{2}$`), `${card.id} lost its locator: ${card.attribution}`)
+    assert.ok(card.attribution.endsWith(`· الآية ${ayah} · قراءة ${arDate(card.verifiedOn)}`), `${card.id} lost its locator: ${card.attribution}`)
     assert.equal(card.source, `https://quran.com/${surah}/${ayah}`, `${card.id} links to another verse`)
   }
 })

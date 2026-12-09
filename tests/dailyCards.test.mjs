@@ -10,6 +10,7 @@ import { CARD_PALETTES, STARTER_CARDS, cardsStudio } from '../src/utils/cardsStu
 import { SERVICE_RESEARCH } from '../src/data/serviceResearch.js'
 import { BUILTIN } from '../src/data/services.js'
 import fs from 'node:fs'
+import { arDate } from '../src/utils/dateFormat.js'
 
 const memory = () => {
   const map = new Map()
@@ -52,7 +53,7 @@ test('every deck card names a published page and the date it was read, and no ca
       assert.doesNotMatch(card.body, /[0-9\u0660-\u0669]/, `${card.id} carries a figure with no source beside it`)
     } else {
       // A fee or a paper from the app data: the card itself has to show the page and the date it was read.
-      assert.ok(card.attribution.includes(`قراءة ${card.verifiedOn}`), `${card.id} does not carry its read date`)
+      assert.ok(card.attribution.includes(`قراءة ${arDate(card.verifiedOn)}`), `${card.id} does not carry its read date`)
       assert.doesNotMatch(card.body, /[\u0660-\u0669]/, `${card.id} writes its figure in Arabic-Indic digits`)
     }
   }
@@ -164,7 +165,7 @@ test('every fee card carries the figure and the read date of one data row, never
     const shown = card.body.includes('=') ? (card.body.match(/=\s*(\d+(?:\.\d+)?)/) || [])[1] : (card.body.match(/\d+(?:\.\d+)?/) || [])[0]
     const row = rows.find(row => row.source === card.source && row.readOn === card.verifiedOn && row.fee === shown)
     assert.ok(row, `${card.id} publishes a figure or a read date that no data row carries`)
-    assert.ok(card.attribution.includes(`قراءة ${row.readOn}`), `${card.id} does not say when the page was read`)
+    assert.ok(card.attribution.includes(`قراءة ${arDate(row.readOn)}`), `${card.id} does not say when the page was read`)
     // الرقم يا إما صف واحد منشور، يا إما جمع مكتوب بعناصره. الجمع ما ينفعش يتنكر في شكل «المعلن على صفحة الجهة».
     if (card.body.includes('+')) {
       assert.ok(row.parts, `${card.id} adds figures that the data does not carry as published parts`)
@@ -192,7 +193,7 @@ test('every required-papers card quotes the page and the papers the data lists f
   for (const card of docs) {
     const services = byPage.get(`${card.source}|${card.verifiedOn}`) || []
     assert.ok(services.length, `${card.id} points at a page and a read date the data does not carry`)
-    assert.ok(card.attribution.includes(`قراءة ${card.verifiedOn}`), `${card.id} does not say when the page was read`)
+    assert.ok(card.attribution.includes(`قراءة ${arDate(card.verifiedOn)}`), `${card.id} does not say when the page was read`)
     const parts = card.body.split(' · ').filter(part => part !== 'وغيرها على الصفحة.')
     assert.ok(parts.length > 0, `${card.id} lists nothing`)
     for (const part of parts) {

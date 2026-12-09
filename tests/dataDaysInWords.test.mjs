@@ -10,9 +10,12 @@ import { walkDataFiles, scanText } from '../scripts/dataDays.mjs'
 // was listed: a file may only go down, and a file that reaches zero must leave the list, so the list cannot go stale.
 //
 // MACHINE is a day the code reads: checkedAt, publishedAt, a date inside a source URL. It stays a number, because it
-// is compared, sorted and formatted at render, so its count is a frozen map: it may fall (a row retired), never rise.
-// Do not delete this counter because it is not zero. A zero ceiling on the machine side is impossible by design, and
-// removing it would leave nobody watching for a new machine day that should have been text.
+// is compared, sorted and formatted at render. Its count is not a ceiling, because a counter on data punishes honest
+// data: every new verified card or fee row moves it. So the machine side is a registration, not a budget - each file
+// that holds a machine day is named here with its exact count, growth and drop both fail until the number is
+// updated, and every machine day must be written yyyy-mm-dd so the code can compare and format it. The total is
+// printed as a report line and fails nothing. What protects Ahmed's rule is the VISIBLE side above: a day a reader
+// sees is spelled, never counted.
 //
 // Written 9 Dec 2026 (Ahmed), after the boycott brand notes were spelled out.
 const VISIBLE_BACKLOG = new Map([
@@ -76,6 +79,7 @@ const MACHINE = new Map([
   ['src/data/brandPolicyRelationships.js', 15],
   ['src/data/companyIdentityReference.js', 1],
   ['src/data/ctaPrintedRoutes.js', 1],
+  ['src/data/dailyCardDeck.js', 1],
   ['src/data/egyptHolidays.js', 8],
   ['src/data/family.js', 20],
   ['src/data/gizaLines.js', 2],
@@ -120,19 +124,29 @@ test('a day in text a person reads is spelled, so the visible backlog only shrin
   assert.ok(total <= 5847, `reader-text days went up: ${total} > 5847`)
 })
 
-test('the machine dates in src/data are a frozen map', () => {
+test('the machine dates in src/data are registered and written as days', () => {
   const unlisted = []
-  const grew = []
+  const stale = []
+  const drifted = []
+  const notIso = []
+  const seen = new Set()
   let total = 0
   for (const file of files) {
-    const { machine } = scanText(fs.readFileSync(file, 'utf8'))
+    const { machine, machineList } = scanText(fs.readFileSync(file, 'utf8'))
+    for (const { line, token } of machineList) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(token)) notIso.push(`${file}:${line} ${token}`)
+    }
     if (!machine) continue
+    seen.add(file)
     total += machine
-    const allowed = MACHINE.get(file)
-    if (allowed === undefined) unlisted.push(file)
-    else if (machine > allowed) grew.push(`${file}: ${allowed} -> ${machine}`)
+    const recorded = MACHINE.get(file)
+    if (recorded === undefined) unlisted.push(`${file}: ${machine}`)
+    else if (recorded !== machine) drifted.push(`${file}: registered ${recorded}, now ${machine}`)
   }
-  assert.deepEqual(unlisted, [], 'these data files hold a machine date and are not on the frozen map: ' + unlisted.join(', '))
-  assert.deepEqual(grew, [], 'these files gained machine dates: ' + grew.join(', '))
-  assert.ok(total <= 9050, `machine dates went up: ${total} > 9050`)
+  for (const file of MACHINE.keys()) if (!seen.has(file)) stale.push(file)
+  assert.deepEqual(notIso, [], 'these machine dates are not written as yyyy-mm-dd, so the code cannot compare or format them: ' + notIso.join(', '))
+  assert.deepEqual(unlisted, [], 'these data files hold a machine date and are not registered, so nothing tells a reviewer the day arrived: ' + unlisted.join(', '))
+  assert.deepEqual(stale, [], 'these files hold no machine date any more, so drop them from the register: ' + stale.join(', '))
+  assert.deepEqual(drifted, [], 'these files changed their machine-date count, so set the register to the new number: ' + drifted.join(', '))
+  console.log(`machine dates in src/data: ${total} across ${seen.size} files (report only, no ceiling)`)
 })

@@ -8,6 +8,7 @@
 // الآيات من القرآن بنصها ورقمها ورابطها، وواحدة من كل خمس بطاقات تقريبًا. الباقي من بيانات رفيق نفسها.
 // أي بطاقة جديدة تتضاف هنا لازم يكون معاها صفحة مصدر وتاريخ قراءة، ومفيش رقم من غير صف في البيانات.
 import { BUILTIN } from './services.js'
+import { arDate } from '../utils/dateFormat.js'
 import { SERVICE_RESEARCH } from './serviceResearch.js'
 
 const ARABIC_INDIC = '٠١٢٣٤٥٦٧٨٩'
@@ -78,7 +79,7 @@ const feeCards = feeRows.map((row, position) => {
     kind: 'information',
     source: row.source,
     sourceName: authority(row.service),
-    attribution: `${authority(row.service)} · قراءة ${row.readOn}`,
+    attribution: `${authority(row.service)} · قراءة ${arDate(row.readOn)}`,
     verifiedOn: row.readOn
   }
 })
@@ -93,7 +94,7 @@ const docLine = text => {
 }
 const docCards = []
 for (const service of BUILTIN) {
-  if (docCards.length >= 30) break
+  if (docCards.length >= 90) break
   const docs = (service.docs || []).map(clean).filter(text => text.length > 15 && !skipDoc.test(text))
   if (!docs.length || !isPage(service.sourceUrl) || !isDay(service.checkedAt)) continue
   docCards.push({
@@ -103,7 +104,7 @@ for (const service of BUILTIN) {
     kind: 'information',
     source: service.sourceUrl,
     sourceName: authority(service),
-    attribution: `${authority(service)} · قراءة ${service.checkedAt}`,
+    attribution: `${authority(service)} · قراءة ${arDate(service.checkedAt)}`,
     verifiedOn: service.checkedAt
   })
 }
@@ -112,6 +113,8 @@ for (const service of BUILTIN) {
 // تاريخ آخر مطابقة لنص كل آية مع الصفحة المنشورة (api.alquran.cloud · الرسم العثماني).
 // البطاقة بتعرضه على وشها زي بطاقات البيانات، عشان كل بطاقة تقول صفحتها وامتى اتقرت.
 const QURAN_READ_ON = '2026-12-08'
+// الآيات الجديدة اتقرت من نفس المصحف يوم 9 ديسمبر 2026، فالتاريخ متخزن مرة واحدة هنا وكل بطاقة بتاخده منه.
+const QURAN_LATE_READ = { checkedAt: '2026-12-09' }
 const QURAN_CARDS = [
   { id: 'quran-2-152', title: 'ذكر وشكر', body: 'فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ', attribution: 'البقرة · الآية 152', source: 'https://quran.com/2/152' },
   { id: 'quran-3-139', title: 'لا تهن', body: 'وَلَا تَهِنُوا۟ وَلَا تَحْزَنُوا۟ وَأَنتُمُ ٱلْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ', attribution: 'آل عمران · الآية 139', source: 'https://quran.com/3/139' },
@@ -124,8 +127,21 @@ const QURAN_CARDS = [
   { id: 'quran-47-7', title: 'انصر الله', body: 'يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِن تَنصُرُوا۟ ٱللَّهَ يَنصُرْكُمْ وَيُثَبِّتْ أَقْدَامَكُمْ', attribution: 'محمد · الآية 7', source: 'https://quran.com/47/7' },
   { id: 'quran-62-10', title: 'ابتغ من فضل الله', body: 'فَإِذَا قُضِيَتِ ٱلصَّلَوٰةُ فَٱنتَشِرُوا۟ فِى ٱلْأَرْضِ وَٱبْتَغُوا۟ مِن فَضْلِ ٱللَّهِ وَٱذْكُرُوا۟ ٱللَّهَ كَثِيرًا لَّعَلَّكُمْ تُفْلِحُونَ', attribution: 'الجمعة · الآية 10', source: 'https://quran.com/62/10' },
   { id: 'quran-90-4', title: 'كبد', body: 'لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِى كَبَدٍ', attribution: 'البلد · الآية 4', source: 'https://quran.com/90/4' },
-  { id: 'quran-99-8', title: 'مثقال ذرة شر', body: 'وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُۥ', attribution: 'الزلزلة · الآية 8', source: 'https://quran.com/99/8' }
-].map(card => ({ ...card, kind: 'devotional', attribution: `${card.attribution} · قراءة ${QURAN_READ_ON}`, verifiedOn: QURAN_READ_ON }))
+  { id: 'quran-99-8', title: 'مثقال ذرة شر', body: 'وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُۥ', attribution: 'الزلزلة · الآية 8', source: 'https://quran.com/99/8' },
+  // آيات اتقرت صفحتها يوم 9 ديسمبر 2026 من نفس المصدر (api.alquran.cloud · الرسم العثماني).
+  { id: 'quran-94-5', title: 'مع العسر يسر', body: 'فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا', attribution: 'الشرح · الآية 5', source: 'https://quran.com/94/5', checkedAt: QURAN_LATE_READ.checkedAt },
+  { id: 'quran-55-60', title: 'جزاء الإحسان', body: 'هَلْ جَزَآءُ ٱلْإِحْسَٰنِ إِلَّا ٱلْإِحْسَٰنُ', attribution: 'الرحمن · الآية 60', source: 'https://quran.com/55/60', checkedAt: QURAN_LATE_READ.checkedAt },
+  { id: 'quran-51-56', title: 'الغاية من الخلق', body: 'وَمَا خَلَقْتُ ٱلْجِنَّ وَٱلْإِنسَ إِلَّا لِيَعْبُدُونِ', attribution: 'الذاريات · الآية 56', source: 'https://quran.com/51/56', checkedAt: QURAN_LATE_READ.checkedAt },
+  { id: 'quran-21-107', title: 'رحمة للعالمين', body: 'وَمَآ أَرْسَلْنَٰكَ إِلَّا رَحْمَةً لِّلْعَٰلَمِينَ', attribution: 'الأنبياء · الآية 107', source: 'https://quran.com/21/107', checkedAt: QURAN_LATE_READ.checkedAt },
+  { id: 'quran-33-41', title: 'ذكر كثير', body: 'يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱذْكُرُوا۟ ٱللَّهَ ذِكْرًا كَثِيرًا', attribution: 'الأحزاب · الآية 41', source: 'https://quran.com/33/41', checkedAt: QURAN_LATE_READ.checkedAt },
+  { id: 'quran-2-45', title: 'الصبر والصلاة', body: 'وَٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ وَإِنَّهَا لَكَبِيرَةٌ إِلَّا عَلَى ٱلْخَٰشِعِينَ', attribution: 'البقرة · الآية 45', source: 'https://quran.com/2/45', checkedAt: QURAN_LATE_READ.checkedAt },
+  { id: 'quran-16-128', title: 'مع المتقين', body: 'إِنَّ ٱللَّهَ مَعَ ٱلَّذِينَ ٱتَّقَوا۟ وَّٱلَّذِينَ هُم مُّحْسِنُونَ', attribution: 'النحل · الآية 128', source: 'https://quran.com/16/128', checkedAt: QURAN_LATE_READ.checkedAt },
+  { id: 'quran-49-10', title: 'إخوة', body: 'إِنَّمَا ٱلْمُؤْمِنُونَ إِخْوَةٌ فَأَصْلِحُوا۟ بَيْنَ أَخَوَيْكُمْ ۚ وَٱتَّقُوا۟ ٱللَّهَ لَعَلَّكُمْ تُرْحَمُونَ', attribution: 'الحجرات · الآية 10', source: 'https://quran.com/49/10', checkedAt: QURAN_LATE_READ.checkedAt },
+  { id: 'quran-40-60', title: 'ادعوني أستجب لكم', body: 'وَقَالَ رَبُّكُمُ ٱدْعُونِىٓ أَسْتَجِبْ لَكُمْ ۚ إِنَّ ٱلَّذِينَ يَسْتَكْبِرُونَ عَنْ عِبَادَتِى سَيَدْخُلُونَ جَهَنَّمَ دَاخِرِينَ', attribution: 'غافر · الآية 60', source: 'https://quran.com/40/60', checkedAt: QURAN_LATE_READ.checkedAt },
+  { id: 'quran-87-14', title: 'الفلاح', body: 'قَدْ أَفْلَحَ مَن تَزَكَّىٰ', attribution: 'الأعلى · الآية 14', source: 'https://quran.com/87/14', checkedAt: QURAN_LATE_READ.checkedAt },
+  { id: 'quran-92-5', title: 'العطاء والتقوى', body: 'فَأَمَّا مَنْ أَعْطَىٰ وَٱتَّقَىٰ', attribution: 'الليل · الآية 5', source: 'https://quran.com/92/5', checkedAt: QURAN_LATE_READ.checkedAt },
+  { id: 'quran-5-35', title: 'الوسيلة', body: 'يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَٱبْتَغُوٓا۟ إِلَيْهِ ٱلْوَسِيلَةَ وَجَٰهِدُوا۟ فِى سَبِيلِهِۦ لَعَلَّكُمْ تُفْلِحُونَ', attribution: 'المائدة · الآية 35', source: 'https://quran.com/5/35', checkedAt: QURAN_LATE_READ.checkedAt },
+].map(card => ({ ...card, kind: 'devotional', attribution: `${card.attribution} · قراءة ${arDate(card.checkedAt || QURAN_READ_ON)}`, verifiedOn: card.checkedAt || QURAN_READ_ON }))
 
 // الترتيب: بيانات التطبيق، وآية كل خمس بطاقات. البطاقة بتتغيّر كل يوم بترتيب ثابت على التقويم
 // (شوف dailyCardOn في src/utils/dailyCards.js)، والدورة طول الديك.
@@ -139,4 +155,138 @@ for (let index = 0; index < dataCards.length; index += 1) {
 }
 while (nextVerse < QURAN_CARDS.length) mixed.push(QURAN_CARDS[nextVerse++])
 
-export const DAILY_CARD_DECK = Object.freeze(mixed.map((card, index) => ({ ...card, palette: paletteAt(index) })))
+// عنوان قصير لمربّع الرئيسية: حد أقصى 24 حرف، بيقول البطاقة إيه في كلمتين. العنوان الكامل بيفضل للبطاقة
+// نفسها وللمعرض. أحمد 9 ديسمبر: «العنوان متقطّع بنقط... ده مش عنوان، ده عنوان مقصوص».
+const TILE_TITLES = {
+  'doc-address-change': 'تغيير محل الإقامة',
+  'doc-cairo-giza-civil-malls': 'سجل مدني في المولات',
+  'doc-cairo-giza-passport-offices': 'مكاتب الجوازات',
+  'doc-cairo-giza-traffic-units': 'وحدات المرور المميكنة',
+  'doc-car-license-renewal': 'تجديد رخصة سيارة',
+  'doc-car-poa': 'توكيل بيع سيارة',
+  'doc-case-data-inquiry': 'بيانات دعوى للمحامين',
+  'doc-case-inquiries-lawyer': 'استعلام رول دعوى',
+  'doc-civil-case-filing-lawyer': 'إقامة دعوى مدنية',
+  'doc-commercial-reg': 'السجل التجاري',
+  'doc-death-cert': 'شهادة وفاة مميكنة',
+  'doc-dg-0aa92537': 'ترخيص ثروة حيوانية',
+  'doc-dg-1e92e9c0': 'ترخيص مزارع حيوانية',
+  'doc-dg-1fcfbe2e': 'عمارة المساجد',
+  'doc-dg-3116c4f8': 'ترخيص مشتل خضر',
+  'doc-dg-3aef3ecc': 'صك الإطعام',
+  'doc-dg-446c7c53': 'موافقة فحص أمني',
+  'doc-dg-67a10574': 'حجز دور مناسبات',
+  'doc-dg-7551f8c9': 'تحديث بيانات المواطن',
+  'doc-dg-7ef66d52': 'ترخيص مناحل',
+  'doc-dg-8287338a': 'طلب نذور الأوقاف',
+  'doc-dg-8f82fce0': 'حجز ملحقات اللجنة',
+  'doc-dg-9c79a761': 'الاستعلام عن مديونيات',
+  'doc-dg-9d06dd0b': 'مشتل شتلات فراولة',
+  'doc-dg-9d777963': 'إقرار الذمة المالية',
+  'doc-dg-a328c462': 'صك الأضحية',
+  'doc-dg-a734fc93': 'ترخيص صوب خضر',
+  'doc-dg-b797442b': 'إحلال وتجديد دواجن',
+  'doc-dg-c9b1480e': 'ترخيص مركز ألبان',
+  'doc-dg-d3c6f0b4': 'ترخيص حديقة فاكهة',
+  'doc-dg-d46626d1': 'ترخيص مزارع دواجن',
+  'doc-dg-e315192c': 'السكن البديل',
+  'doc-dg-f606e914': 'تسجيل محامٍ',
+  'doc-dg-f9f3cca5': 'كارنية النقابة',
+  'doc-divorce-doc-copy': 'صورة وثيقة طلاق',
+  'doc-divorce-doc-mechanized': 'وثيقة طلاق مميكنة',
+  'doc-driving': 'رخصة قيادة لأول مرة',
+  'doc-driving-renew': 'تجديد رخصة القيادة',
+  'doc-e-invoice-receipt': 'الفاتورة الإلكترونية',
+  'doc-family-record': 'القيد العائلي',
+  'doc-gafi-company': 'تأسيس منشأة فردية',
+  'doc-gafi-dsid3': 'شركة الشخص الواحد',
+  'doc-gafi-dsid6': 'تأسيس شركة مساهمة',
+  'doc-id-lost': 'بدل فاقد رقم قومي',
+  'doc-income-tax': 'شرائح ضريبة الدخل',
+  'doc-insurance': 'الرقم التأميني',
+  'doc-integrated-card': 'كارت الخدمات المتكاملة',
+  'doc-iscore-bounced-cheques': 'شيكات مرتجعة',
+  'doc-iscore-credit-report': 'تقرير ائتماني',
+  'doc-legal-aid-notary': 'توكيل رسمي في القضايا',
+  'doc-lost-driving-license': 'بدل فاقد رخصة قيادة',
+  'doc-marital-affairs-poa': 'توكيل أمور زوجية',
+  'doc-marriage-cert': 'وثيقة زواج مميكنة',
+  'doc-marriage-doc-copy': 'صورة وثيقة زواج',
+  'doc-mfa-attestation': 'تصديق من الخارجية',
+  'doc-notary': 'توثيق الشهر العقاري',
+  'doc-notary-appointment-booking': 'حجز ميعاد توثيق',
+  'doc-passport': 'مستندات جواز السفر',
+  'doc-passport-renew': 'مستندات تجديد الجواز',
+  'doc-power-bill-installment': 'جدولة فاتورة الكهرباء',
+  'doc-practice-license': 'ترخيص مزاولة مهنة',
+  'doc-property-dispositions-cert': 'شهادة تصرفات عقارية',
+  'doc-ration-card': 'بطاقة التموين',
+  'doc-ration-card-service': 'خدمات بطاقة التموين',
+  'doc-skill-measure-cert': 'شهادة مستوى المهارة',
+  'doc-smart-electricity-meter': 'عداد كهرباء كودي',
+  'doc-social-insurance-print': 'برنت تأمينات',
+  'doc-state-treatment': 'علاج على نفقة الدولة',
+  'doc-takaful': 'تكافل وكرامة',
+  'doc-tax-card': 'بطاقة ضريبية لأول مرة',
+  'doc-tax-card-extract': 'بطاقة ضريبية للأعمال',
+  'doc-traffic-fines': 'مخالفات المرور',
+  'doc-travel-movements-cert': 'مستندات شهادة تحركات',
+  'doc-travel-permit': 'تصريح سفر للتجنيد',
+  'doc-universal-health': 'التأمين الصحي الشامل',
+  'doc-vehicle-data-certificate': 'شهادة بيانات مركبة',
+  'doc-vehicle-first-license': 'ترخيص سيارة جديدة',
+  'doc-vehicle-inspection-renew': 'تجديد رخصة وفحص',
+  'doc-vehicle-license-lost': 'بدل فاقد رخصة سيارة',
+  'doc-vehicle-ownership-transfer': 'نقل ملكية مركبة',
+  'doc-water-meter-install': 'عداد مياه جديد',
+  'doc-work-permit': 'تصريح العمل بالخارج',
+  'doc-work-stub': 'كعب العمل',
+  'doc-work-stub-profession-change': 'تغيير المهنة',
+  'doc-work-stub-verify': 'التحقق من كعب العمل',
+  'fee-mfa-attestation-19': 'تصديق مستندات عادي',
+  'fee-mfa-attestation-20': 'تصديق مستندات تجاري',
+  'fee-passport-10': 'تجديد جواز السفر',
+  'fee-passport-11': 'تجديد جواز عاجل',
+  'fee-passport-12': 'تجديد جواز مميز',
+  'fee-passport-13': 'بدل فاقد جواز سفر',
+  'fee-passport-14': 'بدل فاقد جواز عاجل',
+  'fee-passport-15': 'بدل فاقد جواز مميز',
+  'fee-passport-16': 'جواز سفر لطفل',
+  'fee-passport-17': 'جواز طفل عاجل',
+  'fee-passport-18': 'جواز طفل مميز',
+  'fee-passport-7': 'جواز سفر أول مرة',
+  'fee-passport-8': 'جواز أول مرة عاجل',
+  'fee-passport-9': 'جواز أول مرة مميز',
+  'fee-travel-movements-cert-1': 'تحركات 1-8 سنة',
+  'fee-travel-movements-cert-2': 'تحركات 9-16 سنة',
+  'fee-travel-movements-cert-3': 'تحركات 17-25 سنة',
+  'fee-travel-movements-cert-4': 'تحركات 26-28 سنة',
+  'fee-travel-movements-cert-5': 'تحركات 29-31 سنة',
+  'fee-travel-movements-cert-6': 'شهادة تحركات مستعجلة',
+  'quran-13-28': 'آية طمأنينة الذكر',
+  'quran-16-128': 'آية مع المتقين',
+  'quran-17-35': 'آية الكيل والميزان',
+  'quran-2-152': 'آية الذكر والشكر',
+  'quran-2-45': 'آية الصبر والصلاة',
+  'quran-21-107': 'آية رحمة للعالمين',
+  'quran-29-69': 'آية المجاهدة',
+  'quran-3-139': 'آية لا تهن',
+  'quran-33-21': 'آية أسوة حسنة',
+  'quran-33-41': 'آية ذكر كثير',
+  'quran-39-53': 'آية لا تقنط',
+  'quran-40-60': 'آية ادعوني أستجب',
+  'quran-47-7': 'آية انصر الله',
+  'quran-49-10': 'آية إخوة',
+  'quran-5-35': 'آية الوسيلة',
+  'quran-51-56': 'آية الغاية من الخلق',
+  'quran-55-60': 'آية جزاء الإحسان',
+  'quran-6-17': 'آية الخير والضر',
+  'quran-62-10': 'آية ابتغ من فضل الله',
+  'quran-87-14': 'آية الفلاح',
+  'quran-90-4': 'آية كبد',
+  'quran-92-5': 'آية العطاء والتقوى',
+  'quran-94-5': 'آية مع العسر يسر',
+  'quran-99-8': 'آية مثقال ذرة',
+}
+
+export const DAILY_CARD_DECK = Object.freeze(mixed.map((card, index) => ({ ...card, tile: TILE_TITLES[card.id] || card.title, palette: paletteAt(index) })))

@@ -44,8 +44,10 @@ test('الدورة بتبادل العائلات، فمفيش أسبوع كام�
     if (run > longest) longest = run
   }
   assert.ok(longest <= 3, `عائلة واحدة فضلت ${longest} أيام ورا بعض في الدورة`)
-  for (let start = 0; start + 10 <= families.length; start += 1) {
-    assert.ok(new Set(families.slice(start, start + 10)).size >= 3, `عشر أيام من ${start} فيهم أقل من ٣ عائلات`)
+  // الدورة بعد ما كبرت: رسوم 10 من 118، يعني بطاقة رسوم كل 12 يوم تقريباً. عشر أيام ورا بعض من غير
+  // رسوم حاجة طبيعية بالحساب، فالنافذة اللي بنقيس عليها 20 يوم: جواها لازم العائلات التلاتة تبان.
+  for (let start = 0; start + 20 <= families.length; start += 1) {
+    assert.ok(new Set(families.slice(start, start + 20)).size >= 3, `عشرين يوم من ${start} فيهم أقل من ٣ عائلات`)
   }
 })
 
@@ -64,12 +66,12 @@ test('الرقم بيفضل، وتاريخ القراءة بيفضل، والل�
   const card = info('fee', 'https://a')
   const fresh = withReadLabel(card, '2026-12-20')
   const old = withReadLabel(card, '2027-01-31')
-  assert.equal(fresh.attribution, 'جهة · قراءة 2026-12-07', 'القراءة الجديدة بتقول «قراءة»')
-  assert.equal(old.attribution, 'جهة · آخر قراءة 2026-12-07', 'القديمة بتقول «آخر قراءة»')
+  assert.equal(fresh.attribution, 'جهة · قراءة 7 ديسمبر 2026', 'القراءة الجديدة بتقول «قراءة»')
+  assert.equal(old.attribution, 'جهة · آخر قراءة 7 ديسمبر 2026', 'القديمة بتقول «آخر قراءة»')
   assert.equal(old.readStale, true)
   assert.equal(old.body, card.body, 'النص والرقم ما اتغيّرش')
-  assert.equal(readLabel('2026-12-07', '2027-01-06'), 'قراءة 2026-12-07', '30 يوم بالظبط لسه «قراءة»')
-  assert.equal(readLabel('2026-12-07', '2027-01-07'), 'آخر قراءة 2026-12-07', '31 يوم «آخر قراءة»')
+  assert.equal(readLabel('2026-12-07', '2027-01-06'), 'قراءة 7 ديسمبر 2026', '30 يوم بالظبط لسه «قراءة»')
+  assert.equal(readLabel('2026-12-07', '2027-01-07'), 'آخر قراءة 7 ديسمبر 2026', '31 يوم «آخر قراءة»')
 })
 
 test('مصروف الشهر والمشاوير من الصفوف المحفوظة، ولو مفيش صف مفيش بطاقة', () => {
@@ -126,10 +128,11 @@ test('حماية من الحذف (مش تست سلوك): البطاقة بتتح
   // الحساب نفسه متغطّي بسلوك في تستات dailyCardPersonal؛ اللي هنا بيحمي الوصلات: لو الحساب اتنقل
   // للشاشة، أو الإشارة اللي بتخلّيه يتجدّد اتشالت من الاعتماديات، ده بيسقط. مفيش React هنا نعيد فيه الحساب.
   assert.match(app, /subscribeAppData\(\{win:window,doc:document,restoredEvent:RESTORED_EVENT/, 'البطاقة بتتجدّد لما بيانات الجهاز أو اليوم يتغيّروا')
-  assert.match(app, /\},\[tab,appDataTick\]\)/, 'والاعتماديات فيها إشارة البيانات، مش التاب لوحده')
+  assert.match(app, /\},\[appDataTick\]\)/, 'والاعتماديات فيها إشارة البيانات')
+  assert.match(app, /useDailyCardToday\(dailyConfig, cardPersonal/, 'والبطاقة بتتحسب في App من الهوك الواحد')
   assert.match(app, /personal=\{cardPersonal\}/, 'والنتيجة بتتسلّم للشاشة')
   assert.match(gallery, /personal=\[\]/, 'الشاشة بتاخد البطاقات كـprop')
-  assert.match(gallery, /\.\.\.\(personal\|\|\[\]\)/, 'وبتدمجها مع بطاقات الجهاز')
+  assert.match(gallery, /useDailyCardToday\(config, personal/, 'وبتسلّمها للهوك اللي بيدمجها مع بطاقات الجهاز')
   assert.doesNotMatch(gallery, /from '\.\.\/data\/services/, 'الشاشة ما بتحمّلش الخدمات تاني')
 })
 
