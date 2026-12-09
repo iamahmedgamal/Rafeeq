@@ -24,3 +24,19 @@ test('a deliberate stop is still a deliberate stop', () => {
   const lines = src.split('\n').filter(line => line.includes("'rfq_stop_radio'"))
   assert.equal(lines.filter(line => line.includes('dispatchEvent')).length, 1, 'the deliberate stop moved or multiplied')
 })
+
+// The walk lives inside the element's own onError arrow, and the order inside it is the point: the walk runs first
+// and the stop sits inside it, so a spent list is the only thing that ends the radio. A dropped stream must never
+// fire the deliberate stop event, which belongs to the person pressing stop.
+test('the error handler walks before it stops, and a dropped stream is never a deliberate stop', () => {
+  const onError = src.match(/<audio ref=\{radioRef\}[^>]*onError=\{\(\) => \{[\s\S]*?\}\} \/>/)
+  assert.ok(onError, 'the radio audio element carries its own onError handler')
+  const block = onError[0]
+  const tries = block.indexOf('webRadioNextServer().then')
+  const stops = block.indexOf('setRadioOn(false)')
+  assert.ok(tries >= 0, 'the handler calls the walk')
+  assert.ok(stops >= 0, 'the handler can still stop')
+  assert.ok(tries < stops, 'the walk runs before the stop, so a spent list is the only thing that stops the radio')
+  assert.match(block, /if \(moved\) return/, 'a successful switch leaves the radio on')
+  assert.doesNotMatch(block, /rfq_stop_radio/, 'a dropped stream never fires the deliberate stop event')
+})
