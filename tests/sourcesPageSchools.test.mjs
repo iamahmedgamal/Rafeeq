@@ -9,11 +9,16 @@ const page = readFileSync(new URL('../src/components/SourcesPage.jsx', import.me
 const iso = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ''))
 
 test('the school counts are pinned to the data: every school is a row, and only the dated ones are counted dated', () => {
-  assert.equal(SCHOOLS.length, 133, 'the built-in directory holds 133 schools')
-  assert.equal(SCHOOLS.filter(s => iso(s.checkedAt)).length, 91, '91 carry a reading day')
+  assert.equal(SCHOOLS.length, 466, 'the built-in directory holds 466 rows: 133 schools, 141 Hadanty nurseries and 192 licensed nursery rows')
+  assert.equal(SCHOOLS.filter(s => iso(s.checkedAt)).length, 424, '424 carry a reading day')
   assert.equal(SCHOOLS.filter(s => !iso(s.checkedAt)).length, 42, 'and 42 have none')
   assert.equal(SCHOOLS.filter(s => /^https:\/\//.test(String(s.sourceUrl || ''))).length, 102, '102 have a page of their own')
-  assert.ok(SCHOOLS.every(s => /^https:\/\//.test(String(s.sourceUrl || s.url || ''))), 'every school has some page: its own or the directory')
+  // The governorate serves its licensed-nursery tables over http only, and that page is the authority for the licence
+  // on those rows - so it is the one host allowed to be http. Every other row still needs an https page.
+  const HTTP_OK = ['giza.gov.eg']
+  const pageOk = s => /^https:\/\//.test(String(s.sourceUrl || s.url || '')) ||
+    HTTP_OK.some(host => String(s.sourceUrl || s.url || '').includes(host))
+  assert.ok(SCHOOLS.every(pageOk), 'every school has some page: its own or the directory')
 })
 
 test('the page reads the schools from the data and invents nothing', () => {
