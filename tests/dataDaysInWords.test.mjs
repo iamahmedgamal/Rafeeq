@@ -56,7 +56,7 @@ const MACHINE = new Map([
   ['src/data/prayerCountryOverrides.js', 3],
   ['src/data/productBrandFromSource.js', 5],
   ['src/data/productsSeed.js', 375],
-  ['src/data/schools.js', 179],
+  ['src/data/schools.js', 192],
   ['src/data/schoolsEgyptSchoolsInfo.js', 2426],
   ['src/data/serviceRequestCases.js', 59],
   ['src/data/serviceResearch.js', 230],

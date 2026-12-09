@@ -84,6 +84,8 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 30.0491,
     "lng": 31.3564,
     "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%81%d9%8a%d9%88%d8%aa%d8%b4%d8%b1%d8%b2-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d9%85%d8%af%d9%8a%d9%86%d8%a9-%d9%86%d8%b5%d8%b1-futures-language-schools-nasr-city/",
+    "sourceUrl": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%81%d9%8a%d9%88%d8%aa%d8%b4%d8%b1%d8%b2-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d9%85%d8%af%d9%8a%d9%86%d8%a9-%d9%86%d8%b5%d8%b1-futures-language-schools-nasr-city/",
+    "checkedAt": "2026-12-10",
     "phones": ["0222874391","01285775847","01285800857"],
     "stages": ["الإعدادي","الابتدائي","التمهيدي","الثانوي","الحضانة"],
     "languages": ["الإنجليزية"],
@@ -106,6 +108,8 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 30.0561,
     "lng": 31.3452,
     "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ad%d9%88%d8%b1%d8%b3-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-horus-language-school/",
+    "sourceUrl": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%ad%d9%88%d8%b1%d8%b3-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-horus-language-school/",
+    "checkedAt": "2026-12-10",
     "phones": ["0222716974","01094908807","0222725768","0222716984"],
     "stages": ["الإعدادي","الابتدائي","الثانوي","الحضانة"],
     "languages": ["الإنجليزية"],
@@ -128,6 +132,8 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 30.0468,
     "lng": 31.3341,
     "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a3%d9%84%d8%b3%d9%86-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-alsun-modern-school/",
+    "sourceUrl": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d8%a3%d9%84%d8%b3%d9%86-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-alsun-modern-school/",
+    "checkedAt": "2026-12-10",
     "phones": ["0222708479","01000835819"],
     "stages": ["الإعدادي","الابتدائي","التمهيدي","الثانوي","الحضانة"],
     "languages": ["الإنجليزية","العربية"],
@@ -164,6 +170,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 29.95619,
     "lng": 30.92769,
     "url": "https://nes.moe.gov.eg/",
+    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -189,6 +196,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 30.04506,
     "lng": 30.96606,
     "url": "https://nes.moe.gov.eg/",
+    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -218,6 +226,7 @@ const SCHOOLS_BASE_ROWS = [
     "lng": null,
     "coordinatesUnavailable": true,
     "url": "https://nes.moe.gov.eg/",
+    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -272,6 +281,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 29.981961,
     "lng": 30.8825492,
     "url": "https://ejs4students.moe.gov.eg/",
+    "sourceNote": "الصفحة (ejs4students.moe.gov.eg) بترفض القراءة الآلية (403) لما فتحناها 10 ديسمبر 2026، فمفيش قراءة جديدة؛ المصدر لسه هو الرابط ده",
     "coordinatesNote": "صُححت 27 نوفمبر 2026: العنوان من بوابة المدارس المصرية اليابانية الرسمية (الحي 11 - الشماليات - المنطقة الصناعية). الإحداثيات من دبوس خرائط جوجل للمدرسة (OPERATIONAL) وكانت القديمة أبعد جنوبًا بحوالي 5.5 كم.",
     "fieldSources": {
       "phone": {
@@ -304,6 +314,8 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 29.9619276,
     "lng": 30.9021212,
     "url": "https://www.stemegypt.net/",
+    "source": "الموقع الرسمي للمدرسة (stemegypt.net)",
+    "checkedAt": "2026-12-10",
     "coordinatesNote": "صُححت 27 نوفمبر 2026: عنوان الصف (الحي الحادي عشر بجوار سنتر الوجيه) يطابق دبوس خرائط جوجل 'STEM 11th district 6th of October' (مركز الوجيه، OPERATIONAL). كانت الإحداثيات القديمة أبعد بحوالي 3.4 كم. المدرسة مدرجة في قائمة وزارة التربية والتعليم: 6 أكتوبر الحي 11 المشتركة.",
     "sourceUrl": "https://exls.emis.gov.eg/stem.pdf"
   },
@@ -397,6 +409,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 30.2321,
     "lng": 31.4712,
     "url": "https://nes.moe.gov.eg/",
+    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -458,6 +471,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 30.0573598,
     "lng": 31.4611801,
     "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-cmis-cairo-modern-school/",
+    "checkedAt": "2026-12-10",
     "coordinatesNote": "صُححت 27 نوفمبر 2026: موقع المدرسة يذكر العنوان: المجاورة الأولى، طريق مدينة الرحاب الرئيسي، التجمع الأول. كانت الإحداثيات القديمة أبعد بحوالي 5.3 كم. يوجد على خرائط جوجل فرع آخر بنفس الاسم في قصر الدوبارة، لا علاقة له بالصف. الإحداثيات من دبوس خرائط جوجل (OPERATIONAL)، تقريبية على مستوى المبنى.",
     "sourceUrl": "https://cmsamerican.com/contact/",
     "phones": ["0223442588","01001781924","01143834000","01118200288"],
@@ -482,6 +496,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 30.0681,
     "lng": 31.4256,
     "url": "https://www.cesegypt.com/",
+    "sourceNote": "الصفحة (cesegypt.com) بترفض القراءة الآلية (403) لما فتحناها 10 ديسمبر 2026، فمفيش قراءة جديدة؛ المصدر لسه هو الرابط ده",
     "fieldSources": {
       "phone": {
         "url": "https://www.cesegypt.com/about/contact-information",
@@ -503,6 +518,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 29.9508862,
     "lng": 31.1638329,
     "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d8%a7%d9%8a%d8%ac%d9%84%d8%b2-%d9%84%d9%84%d8%ba%d8%a7%d8%aa-%d8%a7%d9%84%d8%ac%d9%8a%d8%b2%d8%a9-eagles-language-school-giza/",
+    "checkedAt": "2026-12-10",
     "coordinatesNote": "صُححت 27 نوفمبر 2026: العنوان من دليل IECF: 153 زاوية أبو مسلم، أبو الهول، الهرم، الجيزة (مصدر غير رسمي مؤرخ؛ دبوس خرائط جوجل في زاوية أبو مسلم يتفق معه). كانت الإحداثيات القديمة أبعد بحوالي 6 كم. يوجد فرع آخر باسم Eagles في العبور، منفصل. الإحداثيات من دبوس خرائط جوجل (OPERATIONAL)، تقريبية على مستوى المبنى.",
     "sourceUrl": "https://www.iecf-edu.com/ar/education/schools?page=136",
     "phones": ["01210588867","01288803957","0233626633"],
@@ -527,6 +543,9 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 30.0568,
     "lng": 30.9465,
     "url": "https://asbhc.edupage.org/",
+    "source": "الموقع الرسمي للمدرسة (asbhc.edupage.org)",
+    "sourceUrl": "https://asbhc.edupage.org/",
+    "checkedAt": "2026-12-10",
     "fieldSources": {
       "phone": {
         "url": "https://asbhc.edupage.org/",
@@ -548,6 +567,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 30.0561,
     "lng": 31.3392,
     "url": "https://mhischool.net/",
+    "sourceNote": "الصفحة (mhischool.net) اتفتحت 10 ديسمبر 2026 بس النص اللي فيها مش بيطابق اسم المدرسة، فالصف لسه من غير قراءة مؤكدة",
     "fieldSources": {
       "address": {
         "url": "https://mhischool.net/contact/",
@@ -584,6 +604,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 30.057741,
     "lng": 31.4173199,
     "url": "https://egyptschools.info/",
+    "sourceNote": "رابط الصف على دليل إيجيبت سكولز بيرجع صفحة الدليل الرئيسية مش صفحة المدرسة، فمفيش صفحة تخص الصف تتقرأ 10 ديسمبر 2026",
     "coordinatesNote": "صُححت 27 نوفمبر 2026: العنوان من دليل المدارس: قطعة 4، قرية النخيل بجوار أكاديمية الشرطة، التجمع الأول، القاهرة الجديدة (easyschools وelmasareef، محدثة أكتوبر 2026). كانت الإحداثيات القديمة أبعد شرقًا بحوالي 4.8 كم. الإحداثيات من دبوس خرائط جوجل (OPERATIONAL)، تقريبية على مستوى المبنى.",
     "sourceUrl": "https://elmasareef.com/schools/manaret-al-farouk-new-cairo",
     "gov": "القاهرة",
@@ -599,6 +620,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 30.0444,
     "lng": 31.2357,
     "url": "https://egyptschools.info/",
+    "sourceNote": "رابط الصف على دليل إيجيبت سكولز بيرجع صفحة الدليل الرئيسية مش صفحة المدرسة، فمفيش صفحة تخص الصف تتقرأ 10 ديسمبر 2026",
     "source": "مفيش مصدر رسمي متاح للمدرسة؛ البيانات جايه من دليل غير رسمي (اتأكدنا 2026-12-06)."
   },
   {
@@ -611,6 +633,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 30.0019185,
     "lng": 31.4072483,
     "url": "https://isccairo.sabis.net/",
+    "checkedAt": "2026-12-10",
     "fieldSources": {
       "phone": {
         "url": "https://isccairo.sabis.net/contact-us",
@@ -645,6 +668,9 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 30.0551,
     "lng": 30.9498,
     "url": "https://www.bisc.edu.eg/",
+    "source": "الموقع الرسمي للمدرسة (bisc.edu.eg)",
+    "sourceUrl": "https://www.bisc.edu.eg/",
+    "checkedAt": "2026-12-10",
     "fieldSources": {
       "phone": {
         "url": "https://www.bisc.edu.eg/home-test.html",
@@ -686,6 +712,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 30.0589,
     "lng": 31.3371,
     "url": "https://www.stfatima.edu.eg/",
+    "sourceNote": "الصفحة (stfatima.edu.eg) اتفتحت 10 ديسمبر 2026 بس النص اللي فيها مش بيطابق اسم المدرسة، فالصف لسه من غير قراءة مؤكدة",
     "fieldSources": {
       "address": {
         "url": "https://www.stfatima.edu.eg/british/contact/",
@@ -722,6 +749,8 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 30.0912,
     "lng": 31.3245,
     "url": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%b5%d8%b1-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa/",
+    "sourceUrl": "https://egyptschools.info/school/%d9%85%d8%af%d8%b1%d8%b3%d8%a9-%d9%85%d8%b5%d8%b1-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d8%a7%d9%84%d8%b1%d8%b3%d9%85%d9%8a%d8%a9-%d9%84%d8%ba%d8%a7%d8%aa/",
+    "checkedAt": "2026-12-10",
     "stages": ["الإعدادي","الابتدائي","الثانوي","الحضانة"],
     "languages": ["الإنجليزية"],
     "gender": "مختلط",
@@ -795,6 +824,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 29.9766385,
     "lng": 31.3308915,
     "url": "https://www.tiba.school/",
+    "sourceNote": "الصفحة (tiba.school) اتفتحت 10 ديسمبر 2026 بس النص اللي فيها مش بيطابق اسم المدرسة، فالصف لسه من غير قراءة مؤكدة",
     "fieldSources": {
       "url": {
         "url": "https://www.tiba.school/",
@@ -814,6 +844,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 30.0365,
     "lng": 31.2095,
     "url": "https://egyptschools.info/",
+    "sourceNote": "رابط الصف على دليل إيجيبت سكولز بيرجع صفحة الدليل الرئيسية مش صفحة المدرسة، فمفيش صفحة تخص الصف تتقرأ 10 ديسمبر 2026",
     "source": "مفيش صفحة رسمية بتأكد بيانات المدرسة؛ الأرقام المتداولة غير مؤكدة (اتأكدنا 2026-12-06)."
   },
   {
@@ -885,6 +916,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 29.9674355,
     "lng": 32.4872839,
     "url": "https://moe.gov.eg/",
+    "sourceNote": "الصفحة (moe.gov.eg) بترفض القراءة الآلية (403) لما فتحناها 10 ديسمبر 2026، فمفيش قراءة جديدة؛ المصدر لسه هو الرابط ده",
     "coordinatesNote": "صُححت 27 نوفمبر 2026: موقع مدارس WE للتكنولوجيا التطبيقية يذكر عنوان فرع السويس: مدينة الشهداء - عتاقة. الإحداثيات من دبوس خرائط جوجل لمدرسة WE بالسويس (OPERATIONAL، السمد - عتاقة) بدل 'حي فيصل'. تقريبية.",
     "sourceUrl": "https://we-ats.com/school-locations/"
   },
@@ -900,6 +932,7 @@ const SCHOOLS_BASE_ROWS = [
     "address": "أبتاون كايرو (إعمار مصر)، المقطم، القاهرة",
     "phone": "+20226174002",
     "url": "https://www.aisegypt.com/",
+    "sourceNote": "الصفحة (aisegypt.com) بترفض القراءة الآلية (403) لما فتحناها 10 ديسمبر 2026، فمفيش قراءة جديدة؛ المصدر لسه هو الرابط ده",
     "coordinatesNote": "صُححت 27 نوفمبر 2026: موقع المدرسة الرسمي يذكر أن الحرم الرئيسي انتقل من القاهرة الجديدة إلى حرم أبتاون كايرو (إعمار مصر) وافتُتح في سبتمبر 2025، والعنوان البريدي: أبتاون كايرو، المقطم. الإحداثيات من دبوس خرائط جوجل للمدرسة (OPERATIONAL، محور العروبة بالمقطم)، وكانت القديمة في التجمع الخامس. الهاتف في الصف لم يُراجع.",
     "sourceUrl": "https://www.aisegypt.com/admissions/uptown"
   },
@@ -915,6 +948,9 @@ const SCHOOLS_BASE_ROWS = [
     "address": "ميدان دجلة، 1 شارع 253، المعادي",
     "phone": "+20227555555",
     "url": "https://www.cacegypt.org/",
+    "source": "الموقع الرسمي للمدرسة (cacegypt.org)",
+    "sourceUrl": "https://www.cacegypt.org/",
+    "checkedAt": "2026-12-10",
     "fieldSources": {
       "phone": {
         "url": "https://www.cacegypt.org/index.php/contact-us",
@@ -934,6 +970,8 @@ const SCHOOLS_BASE_ROWS = [
     "address": "طريق 17، الحي الأول، المنطقة الثالثة، التجمع الخامس",
     "phone": "+20225657115",
     "url": "https://ncbis.co.uk/",
+    "sourceUrl": "https://ncbis.co.uk/",
+    "checkedAt": "2026-12-10",
     "fieldSources": {
       "url": {
         "url": "https://ncbis.co.uk/contact/",
@@ -1007,6 +1045,8 @@ const SCHOOLS_BASE_ROWS = [
     "address": "طريق سقارة المريوطية، الجيزة",
     "phone": "+20233625364",
     "url": "https://www.westcliffschool.com/",
+    "source": "الموقع الرسمي للمدرسة (westcliffschool.com)",
+    "checkedAt": "2026-12-10",
     "fieldSources": {
       "phone": {
         "url": "https://www.westcliffschool.com/",
@@ -1031,6 +1071,7 @@ const SCHOOLS_BASE_ROWS = [
     "lng": 31.1476,
     "address": "79 شارع محمد متولي الشعراوي، خلف سياج، المريوطية، الهرم",
     "url": "https://egyptschools.info/region/giza/",
+    "sourceNote": "رابط الصف على دليل إيجيبت سكولز بيرجع صفحة الدليل الرئيسية مش صفحة المدرسة، فمفيش صفحة تخص الصف تتقرأ 10 ديسمبر 2026",
     "source": "مفيش مصدر رسمي متاح للمدرسة؛ البيانات جايه من دليل غير رسمي (اتأكدنا 2026-12-06)."
   },
 
@@ -1061,6 +1102,7 @@ const SCHOOLS_BASE_ROWS = [
     "lng": 31.4798889,
     "address": "القاهرة الجديدة، جاردينيا هايتس (أبو الهول سابقًا)، جنينة المستثمرين الجنوبية، التجمع الخامس، خلف سور الغابة المتحجرة",
     "url": "https://ejs4students.moe.gov.eg/",
+    "sourceNote": "الصفحة (ejs4students.moe.gov.eg) بترفض القراءة الآلية (403) لما فتحناها 10 ديسمبر 2026، فمفيش قراءة جديدة؛ المصدر لسه هو الرابط ده",
     "coordinatesNote": "صُححت 27 نوفمبر 2026: العنوان من بوابة المدارس المصرية اليابانية الرسمية (جاردينيا هايتس، خلف سور الغابة المتحجرة) بدل 'حي النرجس'. الإحداثيات من دبوس خرائط جوجل (OPERATIONAL) وكانت القديمة أبعد بحوالي 4 كم. تقريبية على مستوى المبنى.",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/"
   },
@@ -1089,6 +1131,7 @@ const SCHOOLS_BASE_ROWS = [
     "lng": 31.3042,
     "address": "زهراء المعادي، المعادي الجديدة، القاهرة",
     "url": "https://ips-edu.com/",
+    "sourceNote": "الرابط (ips-edu.com) مش بيرد من 10 ديسمبر 2026؛ مفيش صفحة تتقرأ، والصف واقف على آخر نسخة معروفة",
     "source": "مفيش صفحة رسمية بتأكد بيانات المدرسة؛ الأرقام المتداولة غير مؤكدة (اتأكدنا 2026-12-06)."
   },
 
@@ -1103,6 +1146,7 @@ const SCHOOLS_BASE_ROWS = [
     "lng": 31.0728064,
     "address": "القرية الكونية، حدائق أكتوبر، الجيزة",
     "url": "https://moe.gov.eg/stem/",
+    "sourceNote": "الصفحة (moe.gov.eg) بترفض القراءة الآلية (403) لما فتحناها 10 ديسمبر 2026، فمفيش قراءة جديدة؛ المصدر لسه هو الرابط ده",
     "coordinatesNote": "صُححت 27 نوفمبر 2026: المدرسة مدرجة في قائمة وزارة التربية والتعليم باسم 6 أكتوبر بنين، وعنوانها المنشور القرية الكونية أمام جامعة زويل (حدائق أكتوبر). الإحداثيات من دبوس خرائط جوجل 'STEM High School for Boys - 6th of October' (OPERATIONAL، حدائق أكتوبر) على بعد حوالي 1.5 كم من مدينة زويل. كانت القديمة أبعد غربًا بحوالي 4 كم. تقريبية.",
     "sourceUrl": "https://exls.emis.gov.eg/stem.pdf"
   },
@@ -1117,6 +1161,7 @@ const SCHOOLS_BASE_ROWS = [
     "lng": 30.9812,
     "address": "حدائق أكتوبر، الجيزة",
     "url": "https://ips-edu.com/",
+    "sourceNote": "الرابط (ips-edu.com) مش بيرد من 10 ديسمبر 2026؛ مفيش صفحة تتقرأ، والصف واقف على آخر نسخة معروفة",
     "source": "مفيش صفحة رسمية بتأكد بيانات المدرسة؛ الأرقام المتداولة غير مؤكدة (اتأكدنا 2026-12-06)."
   },
   {
@@ -1168,6 +1213,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 28.08904,
     "lng": 30.77592,
     "url": "https://nes.moe.gov.eg/",
+    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
     "fieldSources": {
       "phone": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -1207,6 +1253,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 30.37431,
     "lng": 30.51686,
     "url": "https://nes.moe.gov.eg/",
+    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
     "fieldSources": {
       "phone": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -1232,6 +1279,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 27.27236,
     "lng": 31.27898,
     "url": "https://nes.moe.gov.eg/",
+    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -1258,6 +1306,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 31.25249,
     "lng": 32.27108,
     "url": "https://nes.moe.gov.eg/",
+    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
     "fieldSources": {
       "phone": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -1283,6 +1332,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 26.18684,
     "lng": 32.75236,
     "url": "https://nes.moe.gov.eg/",
+    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
     "fieldSources": {
       "phone": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -1306,6 +1356,7 @@ const SCHOOLS_BASE_ROWS = [
     "address": "384 شارع جعفر بن أبي طالب، أول القاهرة الجديدة، الياسمين 4",
     "phone": "+201099549682",
     "url": "https://nes.moe.gov.eg/",
+    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -1332,6 +1383,7 @@ const SCHOOLS_BASE_ROWS = [
     "address": "حي الأندلس، التجمع الخامس، بجوار كمبوند ميفيدا",
     "phone": "+201144251891",
     "url": "https://nes.moe.gov.eg/",
+    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -1358,6 +1410,7 @@ const SCHOOLS_BASE_ROWS = [
     "address": "طيبة الجديدة، 620 فدان، الإسكان الاجتماعي، حي الزهور",
     "phone": "+20952210988",
     "url": "https://nes.moe.gov.eg/",
+    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -1384,6 +1437,7 @@ const SCHOOLS_BASE_ROWS = [
     "address": "أسوان الجديدة، الشارع الخامس بجوار كلية الدراسات الإسلامية للبنات",
     "phone": "+201095910496",
     "url": "https://nes.moe.gov.eg/",
+    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -1409,6 +1463,7 @@ const SCHOOLS_BASE_ROWS = [
     "address": "شارع البحر، حي المتميز، أمام البوابة الجنوبية لدار مصر، دمياط الجديدة",
     "phone": "+201001946694",
     "url": "https://nes.moe.gov.eg/",
+    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
