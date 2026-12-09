@@ -173,3 +173,9 @@ test('the scanned product card says when its source was read', () => {
   assert.match(block, /آخر مراجعة /, 'the scanned card prints a source with no review date')
   assert.match(block, /dmy\(row\.verifiedAt\)/, 'the review date is not read from the record')
 })
+
+test('the classification history labels its date in the same Egyptian order as the cards', () => {
+  const src = read('src/components/PublicProductHistory.jsx')
+  assert.match(src, /isoToDmy\(productHistoryDate\(row\.at\)\)/, 'the history date is not shown as day/month/year')
+  assert.match(src, /'التاريخ '|'Date '/, 'the history date carries no label')
+})

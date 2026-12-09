@@ -2,6 +2,7 @@ import {useEffect,useRef,useState} from 'react'
 import {collection,documentId,getDocsFromServer,limit,orderBy,query,startAfter,where} from 'firebase/firestore'
 import {db} from '../firebase'
 import {productHistoryDate,publicProductDecision} from '../utils/productHistory'
+import {isoToDmy} from '../utils/dateFormat'
 export default function PublicProductHistory({productId,lang='ar'}){
  const en=lang==='en',tr=(ar,english)=>en?english:ar
  const [rows,setRows]=useState([]),[state,setState]=useState('idle'),[cursor,setCursor]=useState(null),[more,setMore]=useState(false)
@@ -25,6 +26,9 @@ export default function PublicProductHistory({productId,lang='ar'}){
   {state==='loading'&&<p role="status">{tr('جاري قراءة القرارات…','Loading decisions…')}</p>}
   {state==='error'&&<p role="alert">{tr('الدفعة ما اتحمّلتش. القرارات السابقة محفوظة. جرّب نفس زر التحميل تاني.','Could not load this page. Previous decisions kept. Retry the same load button.')}</p>}
   {state!=='idle'&&<p role="status">{tr('محمّل '+rows.length+' قرار.','Loaded '+rows.length+' decisions.')}{state==='ready'&&!more&&tr(' دي نهاية القراءة الحالية.',' End of the current read.')}</p>}
-  {rows.map(row=><p key={row.id} className="break-words rounded-lg border border-line p-2 leading-6 dark:border-night-line"><bdi>{productHistoryDate(row.at)||tr('تاريخ غير متاح','Date unavailable')}</bdi> · {row.classification==='listed'?tr('مقاطعة','Boycott'):row.classification==='reviewed'?tr('مراجعة قديمة (مش حكم حالي)','Earlier review (not a current verdict)'):tr('تصنيف غير مؤكد','Unconfirmed classification')}{row.campaign&&<span> · {row.campaign}</span>}{row.campaignSource&&<a className="mr-2 underline" href={row.campaignSource} target="_blank" rel="noreferrer">{tr('مصدر القرار القديم','Earlier decision source')}</a>}</p>)}
+  {rows.map(row=><p key={row.id} className="break-words rounded-lg border border-line p-2 leading-6 dark:border-night-line">{/* The date is its own labelled field in the Egyptian day/month/year order, not a bare number at the
+      start of a line: the public decision carries the day it was made and no separate day the source was read,
+      so the row labels what it has instead of borrowing the card's wording for a date it does not hold. */}
+    <span className="font-semibold">{tr('التاريخ ','Date ')}</span><bdi dir="ltr">{isoToDmy(productHistoryDate(row.at))||tr('غير متاح','unavailable')}</bdi> · {row.classification==='listed'?tr('مقاطعة','Boycott'):row.classification==='reviewed'?tr('مراجعة قديمة (مش حكم حالي)','Earlier review (not a current verdict)'):tr('تصنيف غير مؤكد','Unconfirmed classification')}{row.campaign&&<span> · {row.campaign}</span>}{row.campaignSource&&<a className="mr-2 underline" href={row.campaignSource} target="_blank" rel="noreferrer">{tr('مصدر القرار القديم','Earlier decision source')}</a>}</p>)}
  </section>
 }
