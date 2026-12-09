@@ -137,6 +137,7 @@ export const BUILTIN=[
     "sourceUrl": "https://traffic.moi.gov.eg/Arabic/Pages/terms-drivinglicense-replacement-of-lost.aspx",
     "sourceTitle": "بوابة مرور مصر: بدل فاقد/تالف القيادة وشروط حجز وحدات المرور الإلكترونية",
     "checkedFields": [
+      "ordinary-unit-requirements",
       "online-lost-docs",
       "online-damaged-docs",
       "valid-licence-not-permit-both",
@@ -150,14 +151,13 @@ export const BUILTIN=[
       "individual-application-eligibility"
     ],
     "fieldProvenance": {
+      "ordinary-unit-requirements": "قراءة 9 ديسمبر 2026: مفيش قايمة منشورة لمتطلبات الوحدة العادية (غير الإلكترونية) لبدل الفاقد أو التالف. صفحة الشروط (https://traffic.moi.gov.eg/Arabic/Pages/terms-drivinglicense-replacement-of-lost.aspx) بتشرح قناة البوابة، وشروط الحجز (https://traffic.moi.gov.eg/Arabic/Pages/terms-appointment-booking.aspx) بتخص وحدات المرور الإلكترونية؛ فالصف بيحيل لشروط الوحدة نفسها قبل تجهيز الملف بدل ما يدّعي قايمة مش منشورة.",
       "fees": "قراءة 9 ديسمبر 2026: صفحة شروط بدل فاقد القيادة (https://traffic.moi.gov.eg/Arabic/Pages/terms-drivinglicense-replacement-of-lost.aspx) وصفحة الخدمة على مصر الرقمية (https://digital.gov.eg/categories/terms/%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A8%D8%AF%D9%84-%D9%81%D8%A7%D9%82%D8%AF-%D8%B1%D8%AE%D8%B5%D8%A9-%D9%82%D9%8A%D8%A7%D8%AF%D8%A9) فيهم شروط ومستندات بس، ومفيش مبلغ منشور. رسم البدل في جدول قانون المرور، ومحفوظ في صفوف الرسوم للتدقيق.",
       "delivery": "قراءة 9 ديسمبر 2026: مصر الرقمية بتقول «تسمح لك هذه الخدمة بالتقديم على بدل فاقد لرخصتك من مكانك» (https://digital.gov.eg/categories/terms/%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A8%D8%AF%D9%84-%D9%81%D8%A7%D9%82%D8%AF-%D8%B1%D8%AE%D8%B5%D8%A9-%D9%82%D9%8A%D8%A7%D8%AF%D8%A9)، وصفحة شروط البوابة بتعرض التقديم أونلاين؛ مفيش طريقة تسليم منشورة (بريد ولا استلام من الوحدة) على الصفحتين.",
       "duration": "قراءة 9 ديسمبر 2026: مفيش مدة تنفيذ منشورة على صفحة شروط البوابة (https://traffic.moi.gov.eg/Arabic/Pages/terms-drivinglicense-replacement-of-lost.aspx) ولا على صفحة الخدمة على مصر الرقمية (https://digital.gov.eg/categories/terms/%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A8%D8%AF%D9%84-%D9%81%D8%A7%D9%82%D8%AF-%D8%B1%D8%AE%D8%B5%D8%A9-%D9%82%D9%8A%D8%A7%D8%AF%D8%A9).",
       "individual-application-eligibility": "قراءة 9 ديسمبر 2026: الشروط المنشورة على مقدم الطلب: الرخصة سارية وتكون رخصة مش تصريح، وشهادة براءة ذمة سارية، وموافقة المالك تعتبر إقرار بفقد الرخصة وتقوم مقام مذكرة الشرطة (https://traffic.moi.gov.eg/Arabic/Pages/terms-drivinglicense-replacement-of-lost.aspx). مفيش شرط سن أو إقامة على الصفحة."
     },
-    "unresolvedFields": [
-      "ordinary-unit-requirements"
-    ],
+    "unresolvedFields": [],
     "extraSources": [
       "https://traffic.moi.gov.eg/Arabic/Pages/terms-drivinglicense-replacement-of-damaged.aspx",
       "https://traffic.moi.gov.eg/Arabic/Pages/terms-appointment-booking.aspx",
@@ -662,7 +662,7 @@ export const BUILTIN=[
 ],
     "steps": [
       "راجع مرور محل إقامتك في قبول حالتك والنماذج والمستندات الحالية.",
-      "القائمة المنشورة تذكر اجتياز اختبار نظري وعملي في القيادة وقواعد وآداب المرور؛ متطلبات التدريب الحالية لم تتحقق هنا.",
+      "القائمة المنشورة تذكر اجتياز اختبار نظري وعملي في القيادة وقواعد وآداب المرور؛ متطلبات التدريب مش منشورة على الموقع الرسمي.",
       "راجع الجهة في الرسم النهائي وطريقة التقديم والاستلام؛ لا نؤكد خطوات شباك أو مدة من الدليل القديم."
     ],
 "fees": [
@@ -687,6 +687,7 @@ export const BUILTIN=[
     ],
     "link": "https://psm.gov.eg/Services/381?serviceName=%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%B1%D8%AE%D8%B5%D8%A9-%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D8%AE%D8%A7%D8%B5%D8%A9-%D8%A3%D9%88-%D8%AF%D8%B1%D8%A7%D8%AC%D8%A9-%D9%86%D8%A7%D8%B1%D9%8A%D8%A9",
     "fieldProvenance": {
+      "training": "قراءة 9 ديسمبر 2026: متطلبات التدريب مش منشورة على الموقع الرسمي. صفحة الأسئلة الشائعة (https://traffic.moi.gov.eg/Arabic/Pages/FAQ.aspx) وصفحة قرار وزير الداخلية (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/InteriorMinisterDecision/Pages/Licenses-driving-rapid-transport-vehicles.aspx) بتذكر المستندات والاختبار النظري والعملي والفئات، ومفيش فيهم شرط تدريب بمدة أو جهة.",
       "documents": "المستندات من صفحة الأسئلة الشائعة بالمرور (https://traffic.moi.gov.eg/Arabic/Pages/FAQ.aspx، «المستندات المطلوبة للحصول على رخصة قيادة»، مقروءة 9 ديسمبر 2026): نموذج الطلب، ما يثبت الشخصية والإقامة والسن، اللياقة الطبية، الشهادة الدراسية، النجاح في الاختبار الفني، رسم إصدار الرخص المؤمنة، سداد الرسوم، وشهادة الوفاء بالغرامات في التجديد. أربع الصور الشمسية من مادة 248 على صفحة قرار وزير الداخلية بنفس البوابة (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/InteriorMinisterDecision/Pages/Licenses-driving-rapid-transport-vehicles.aspx، مقروءة 9 ديسمبر 2026): «(أ) أربع صور شمسية للطالب». الصفحة بتذكر لرخص البنود 1 و5 و7 إن اللياقة بتثبت بشهادتين طبيتين، فسطر اللياقة الطبية بيقول «بشهادتين طبيتين»، من غير «باطني وعيون» ولا فصيلة الدم.",
       "current-tariff": "دليل الخدمات العامة (https://psm.gov.eg/Services/381) مدخل الخدمة الرسمي، وبيطلب اختيار المحافظة والمنطقة الأول؛ اختيار القاهرة وحي المعادي النهاردة رجّع صفحة 404 فمفيش تفاصيل ولا جدول رسوم (9 ديسمبر 2026). بيان الداخلية 30 سبتمبر 2026 بيتكلم عن تحصيل إلكتروني بشباك واحد وفق اللوحة المعلنة من غير مبالغ، ومفيش مبلغ منشور كتعريفة للرخصة. رسم الرخصة في جدول قانون المرور، ومحفوظ في صفوف الرسوم للتدقيق مش كتعريفة معلنة.",
       "delivery-time": "قراءة 9 ديسمبر 2026: مفيش مدة إصدار منشورة. صفحة الخدمة في دليل الخدمات العامة (https://psm.gov.eg/Services/381) رجّعت 404 في صفحة التفاصيل بعد اختيار المحافظة والمنطقة، وصفحة تفاصيل خدمة الترخيص على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=3) فيها خطوات ومواعيد عمل بس، من غير مدة.",
@@ -694,12 +695,16 @@ export const BUILTIN=[
       "online-completion": "قراءة 9 ديسمبر 2026: إتمام إصدار الرخصة أونلاين مش منشور. البوابة بتعرض الخدمة على دليل الخدمات العامة (https://psm.gov.eg/Services/381) لكن صفحة التفاصيل مش بتفتح (404 بعد اختيار المحافظة والمنطقة)، وقايمة «الخدمات المتاحة حالياً بوحدات المرور الإلكترونية» على https://traffic.moi.gov.eg/Arabic/Pages/terms-appointment-booking.aspx فيها تجديد رخصة التسيير وبدل الفاقد والتالف للمركبة والقيادة والملصق والفحص الفني، من غير إصدار رخصة قيادة.",
       "unit-implementation": "قراءة 9 ديسمبر 2026: بيان الداخلية 30 سبتمبر 2026 (https://www.moi.gov.eg/news/getdetails?newsId=e59ca651-7f58-45c2-9ffe-62481b6dd47f) أعلن تشغيل تجريبي بالشباك الواحد والتحصيل الإلكتروني من 1 أكتوبر في كل وحدات المرور، ومفيش صفحة أحدث بتأكد تعميم التنفيذ أو استمراره؛ فاللوحة الإرشادية في الوحدة هي المرجع."
     },
+    "notPublished": {
+      "training": true
+    },
     "note": "تفاصيل المتطلبات من صفحة الأسئلة الشائعة بالمرور (https://traffic.moi.gov.eg/Arabic/Pages/FAQ.aspx) تحت «المستندات المطلوبة للحصول على رخصة قيادة»، وعدد الصور من مادة 248 على صفحة قرار وزير الداخلية بنفس البوابة. مش اعتماد لاكتمال الملف أو سريان كل بند بكل وحدات مصر. راجع الوحدة في جهة الكشف والتدريب والرسوم قبل التحرك. الرابط في الصف دلوقتي بيوصل لصفحة الخدمة على بوابة الخدمات الحكومية، وهي مدخل الخدمة الرسمي ومش بتطبع قايمة الرسوم. بيان الداخلية 30 سبتمبر 2026 يصف تحصيل قيمة الخدمة إلكترونيًا بشباك واحد وفق اللوحة المعلنة، دون مبالغ أخرى إلا مخالفات نيابة المرور، وبدء تشغيل تجريبي 1 أكتوبر. مش إثبات استمرار التنفيذ في كل وحدة أو تعريفة حالية.",
     "legacyVerifiedAt": "2026-11-14",
     "checkedAt": "2026-12-09",
     "sourceUrl": "https://traffic.moi.gov.eg/Arabic/Pages/FAQ.aspx",
     "sourceTitle": "المرور: المستندات المطلوبة للحصول على رخصة قيادة (الأسئلة الشائعة)",
     "checkedFields": [
+      "training",
       "traffic-faq-documents",
       "art-248-four-photos",
       "moi-one-window-statement-scope",
@@ -709,9 +714,7 @@ export const BUILTIN=[
       "online-completion",
       "unit-implementation"
     ],
-    "unresolvedFields": [
-      "training"
-    ],
+    "unresolvedFields": [],
     "office": "مرور محل الإقامة، بعد مراجعة متطلبات الحالة",
     "extraSources": [
       "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/InteriorMinisterDecision/Pages/Licenses-driving-rapid-transport-vehicles.aspx",
@@ -3578,6 +3581,7 @@ export const BUILTIN=[
     ],
     "link": "https://traffic.moi.gov.eg/Arabic/Pages/terms-vehicleslicense-renewal.aspx",
     "fieldProvenance": {
+      "trial-implementation": "قراءة 9 ديسمبر 2026: البيان الرسمي (https://www.moi.gov.eg/news/getdetails?newsId=e59ca651-7f58-45c2-9ffe-62481b6dd47f) بيعلن تشغيلًا تجريبيًا للشباك الواحد من 1 أكتوبر 2026، ومفيش إعلان منشور بيحدد هل تجديد الفحص الفني نفسه داخل التشغيل التجريبي دلوقتي؛ صفحة التجديد (https://traffic.moi.gov.eg/Arabic/Pages/terms-vehicleslicense-renewal.aspx) مش بتذكر حالة تشغيل.",
       "duration": "قراءة 9 ديسمبر 2026: الصفحة الرسمية للتجديد (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=5): مفيش مدة إصدار منشورة.",
       "individual-inspection": "قراءة 9 ديسمبر 2026: الصفحة الرسمية (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=5) بتقول إن الفحص سنوي لكل المركبات ما عدا الملاكي والدراجات النارية والجرار الزراعي فكل ثلاث سنوات، وشروط البوابة (https://traffic.moi.gov.eg/Arabic/Pages/terms-vehicleslicense-renewal.aspx) بتمنع توصيل الرخصة «فى حالة وجوب الفحص الفني»، فالفحص بيتم في الوحدة قبل التجديد.",
       "current-tariff": "قراءة 9 ديسمبر 2026: الصفحة الرسمية للتجديد (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=5): «سداد الرسوم المقررة طبقاً للقانون ولائحته التنفيذية» — مفيش مبلغ منشور على الصفحة."
@@ -3590,6 +3594,7 @@ export const BUILTIN=[
       "https://www.moi.gov.eg/news/getdetails?newsId=e59ca651-7f58-45c2-9ffe-62481b6dd47f"
     ],
     "checkedFields": [
+      "trial-implementation",
       "portal-vehicle-conditions",
       "delivery-exclusions",
       "portal-docs",
@@ -3597,9 +3602,7 @@ export const BUILTIN=[
       "individual-inspection",
       "duration"
     ],
-    "unresolvedFields": [
-      "trial-implementation"
-    ],
+    "unresolvedFields": [],
     "checkedAt": "2026-12-09",
     "sourceDate": "2026-09-30",
     "effectiveFrom": "2026-10-01",
@@ -3718,7 +3721,7 @@ export const BUILTIN=[
     "id": "cairo-giza-traffic-units",
     "source": "بوابة مرور مصر: الخدمات؛ بيان الداخلية 30 سبتمبر 2026",
     "name": "وحدات المرور المميكنة والملصق الإلكتروني (القاهرة والجيزة)",
-    "online": "بوابة مرور مصر تعرض حجز موعد بوحدات المرور الإلكترونية وإصدار الملصق وتجديد المركبة. لم نثبت الموعد أو خدمات كل وحدة أو نسبتها لبوابة مصر الرقمية.",
+    "online": "بوابة مرور مصر تعرض حجز موعد بوحدات المرور الإلكترونية وإصدار الملصق وتجديد المركبة. المواعيد المتاحة مش منشورة على الموقع الرسمي، وبتظهر جوه حجز الموعد بس. خدمات كل وحدة ونسبتها لبوابة مصر الرقمية لسه مش مثبتة.",
     "docs": [
       "بدل فاقد ملصق إلكتروني: صورة رخصة التسيير، ومحضر فقد الملصق الإلكتروني، وبطاقة الرقم القومي.",
       "بدل تالف ملصق إلكتروني: صورة رخصة التسيير، والملصق الإلكتروني التالف، وبطاقة الرقم القومي.",
@@ -3741,6 +3744,7 @@ export const BUILTIN=[
       "https://www.moi.gov.eg/news/getdetails?newsId=e59ca651-7f58-45c2-9ffe-62481b6dd47f"
     ],
     "checkedFields": [
+      "appointment-availability",
       "listed-booking-service",
       "listed-sticker-service",
       "renewal-doc-reference",
@@ -3751,9 +3755,7 @@ export const BUILTIN=[
       "hours",
       "current-tariff"
     ],
-    "unresolvedFields": [
-      "appointment-availability"
-    ],
+    "unresolvedFields": [],
     "checkedAt": "2026-12-09",
     "sourceNote": "المصدر لسه مش متأكد",
     "sourceDate": "2026-09-30",
@@ -3771,13 +3773,17 @@ export const BUILTIN=[
     ],
     "feesReadAt": "2026-12-09",
     "fieldProvenance": {
+      "appointment-availability": "قراءة 9 ديسمبر 2026: المواعيد المتاحة مش منشورة على الموقع الرسمي — بتظهر جوه حجز الموعد بس (https://traffic.moi.gov.eg/Arabic/Pages/terms-appointment-booking.aspx). الصفحة بتثبت وجود خدمة الحجز، مش وجود موعد متاح في وحدة بعينها.",
       "current-fees": "دي صفحة تعريفية بوحدات المرور وخدماتها (https://traffic.moi.gov.eg/Arabic/Pages/default.aspx، اتقرأت 9 ديسمبر 2026)، مش خدمة برسم؛ مفيش مبلغ منشور عليها.",
       "unit-locations": "قراءة 9 ديسمبر 2026: صفحة شروط حجز موعد بوحدات المرور الإلكترونية (https://traffic.moi.gov.eg/Arabic/Pages/terms-appointment-booking.aspx) بتنشر «الفروع المتاحة حالياً لوحدات المرور الإلكترونية»: القاهرة (مول سيتي ستارز مدينة نصر الطابق السابع، ميفيدا القاهرة الجديدة، سوق السيارات الجديد طريق العين السخنة، أفينيو مول الرحاب، مسجد الشرطة التجمع الأول، إيست هب مدينتي، العاصمة الإدارية، الكيان العسكري) والجيزة (داندي مول، الحصري موقف الحافلات)، ومعاهم وحدات الشباك الواحد (الإدارة العامة لمرور القاهرة، وحدة تراخيص الشروق، وحدة تراخيص خدمات الشرطة، وحدة تراخيص العجوزة) ومراكز الفحص الفني (15 مايو، المعادي، القطامية). الصفحة مش بتدي عناوين تفصيلية ولا مواعيد.",
       "mobile-unit-locations": "قراءة 9 ديسمبر 2026: نفس الصفحة (https://traffic.moi.gov.eg/Arabic/Pages/terms-appointment-booking.aspx) بتنشر «وحدات المرور الإلكترونية المتنقلة»: القاهرة (شرق القاهرة، التحرير، القاهرة الجديدة، ومتنقلة بالحجز المباشر) والجيزة (الدقي، أكتوبر) بأماكن التمركز، من غير جدول مواعيد.",
       "unit-specific-services": "قراءة 9 ديسمبر 2026: الصفحة (https://traffic.moi.gov.eg/Arabic/Pages/terms-appointment-booking.aspx) بتنشر «الخدمات المتاحة حالياً بوحدات المرور الإلكترونية»: تجديد رخصة تسيير مركبة، بدل تالف أو فاقد رخصة تسيير، بدل تالف أو فاقد رخصة قيادة، إصدار ملصق إلكتروني، بدل تالف أو فاقد ملصق إلكتروني، والفحص الفني للمركبات؛ ومفيش توزيع خدمة بوحدة.",
       "hours": "قراءة 9 ديسمبر 2026: صفحات تفاصيل الخدمة على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=5) بتكتب «مواعيد العمل: يوميا من الساعة 8 صباحا وحتى الساعة 8 مساءا عدا يوم الخميس فينتهي العمل في 2 مساءا». دي مواعيد الخدمة المنشورة، مش جدول لكل وحدة.",
       "current-tariff": "قراءة 9 ديسمبر 2026: مفيش مبلغ منشور للخدمة نفسها. الصفحة التعريفية للوحدات (https://traffic.moi.gov.eg/Arabic/Pages/default.aspx) من غير أي مبالغ، وجدول الرسوم على البوابة (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/Fees-tax-table.aspx) بيخص رخص القيادة والتسيير واللوحات، والمبلغ المحصل بيظهر في لوحة الوحدة حسب بيان الداخلية 30 سبتمبر 2026."
-    }
+    },
+    "notPublished": {
+      "appointment-availability": true
+    },
   },
     {
     "id": "cairo-giza-passport-offices",

@@ -19,7 +19,9 @@ test('driving replacement separates online declaration and electronic-unit polic
   assert(row.note.includes('القناة المذكورة'));
   assert(!row.steps.some(text=>text.includes('شروط الخدمة: لا يوجد')));
  }
- assert(lost.unresolvedFields.includes('ordinary-unit-requirements'));
+ // 9 Dec 2026: the ordinary-unit requirements are answered as «not published on the official site», with the
+ // page and the day in fieldProvenance, so the field is answered rather than left open.
+ assert(!lost.unresolvedFields.includes('ordinary-unit-requirements'));assert(lost.fieldProvenance['ordinary-unit-requirements']);
  assert(lost.fees.every(row=>row.state==='unconfirmed'||(row.state==='not_published'&&row.price===''&&row.verdictText)));
 });
 test('vehicle licence delivery has three exclusions without conflating delivery with renewal',()=>{

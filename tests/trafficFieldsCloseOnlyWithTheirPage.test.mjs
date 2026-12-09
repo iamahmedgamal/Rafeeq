@@ -12,14 +12,14 @@ const closed={
   'vehicle-data-certificate':['current-tariff','exact-unit','online-route','duration'],
   'vehicle-license-lost':['current-tariff','online-route','duration'],
   'car-license-renewal':['inspection-requirements','fees','duration'],
-  'vehicle-inspection-renew':['current-tariff','individual-inspection','duration'],
+  'vehicle-inspection-renew':['current-tariff','individual-inspection','duration','trial-implementation'],
   // 9 Dec 2026 reading: the two licence channels and the practice licence close on the pages read that day.
-  // training (driving), ordinary-unit-requirements (lost licence) and appointment-availability (units) stay
-  // open on purpose: no published page answers them, and the record must not look complete.
-  'lost-driving-license':['fees','delivery','duration','individual-application-eligibility'],
-  'driving':['current-tariff','delivery-time','medical-provider','online-completion','unit-implementation'],
+  // The four fields no official page answers are answered the same way - «not published on the official site»,
+  // with the page and the day in fieldProvenance - so none of them stands open on the record.
+  'lost-driving-license':['fees','delivery','duration','individual-application-eligibility','ordinary-unit-requirements'],
+  'driving':['current-tariff','delivery-time','medical-provider','online-completion','unit-implementation','training'],
   'driving-renew':['current-tariff','delivery-time','drug-test-applicability','medical-provider','online-completion','unit-implementation'],
-  'cairo-giza-traffic-units':['unit-locations','mobile-unit-locations','unit-specific-services','hours','current-tariff'],
+  'cairo-giza-traffic-units':['unit-locations','mobile-unit-locations','unit-specific-services','hours','current-tariff','appointment-availability'],
   'practice-license':['current-tariff','delivery-time-and-method','authenticated-workflow','individual-eligibility','which-conditions-apply-to-this-service'],
 }
 
@@ -49,6 +49,24 @@ test('no closed field invents a number the page does not publish',()=>{
       if (f!=='current-tariff'&&f!=='fees') continue
       assert.match(svc.fieldProvenance[f],/مفيش مبلغ منشور|مفيش مبلغ/,`${id}: the tariff answer is «nothing published»`)
       assert.ok(!/جنيه|مليم|ج\.م/.test(svc.fieldProvenance[f]),`${id}: the tariff provenance carries no amount`)
+    }
+  }
+})
+
+test('a field the official site does not publish is flagged, so no counter reads it as an answered value',()=>{
+  const flagged={'driving':['training'],'cairo-giza-traffic-units':['appointment-availability']}
+  for (const [id,fields] of Object.entries(flagged)) {
+    const svc=BUILTIN.find(s=>s.id===id)
+    for (const f of fields) {
+      assert.equal((svc.notPublished||{})[f],true,`${id}: ${f} carries the not-published flag`)
+      assert.ok(svc.fieldProvenance[f],`${id}: ${f} keeps the page and the day it was read`)
+      assert.ok(!(svc.unresolvedFields||[]).includes(f),`${id}: ${f} is not left open`)
+    }
+  }
+  // The flag never stands in for a value: nothing may carry it without also being a checked field.
+  for (const svc of BUILTIN) {
+    for (const f of Object.keys(svc.notPublished||{})) {
+      assert.ok(svc.checkedFields.includes(f),`${svc.id}: ${f} is flagged and checked`)
     }
   }
 })
