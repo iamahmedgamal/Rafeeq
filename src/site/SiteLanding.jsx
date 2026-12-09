@@ -365,7 +365,7 @@ export default function SiteLanding() {
               <DownloadLink {...download} big />
               {active && <a href="#features" className="rs-ghost">{tx('شوف المميزات', 'See features')}<ArrowLeft size={16} className="ltr:rotate-180" /></a>}
             </div>
-            <p className="rs-cta-note">{tx('محتاج أندرويد 7 أو أحدث. حوالي 19 ميجا، بينزل من صفحة إصداراتنا على GitHub، وأندرويد بيحذّرك مرتين قبل التثبيت: المتصفح، وبعده Play Protect.','Needs Android 7 or newer. About 19 MB, downloaded from our GitHub releases page, and Android warns you twice before it installs: your browser, then Play Protect.')} <a className="rs-inline-link" href="/install.html">{tx('خطوات التثبيت','Install steps')}</a></p>
+            <p className="rs-cta-note">{tx('محتاج أندرويد 7 أو أحدث. حوالي 20 ميجا، بينزل من صفحة إصداراتنا على GitHub، وأندرويد بيحذّرك مرتين قبل التثبيت: المتصفح، وبعده Play Protect.','Needs Android 7 or newer. About 20 MB, downloaded from our GitHub releases page, and Android warns you twice before it installs: your browser, then Play Protect.')} <a className="rs-inline-link" href="/install.html">{tx('خطوات التثبيت','Install steps')}</a></p>
             <p className="rs-cta-note">{tx('رفيق دليل مستقل وغير حكومي، ولا يمثل أي جهة رسمية. راجع المصدر الحكومي قبل أي إجراء.', 'Rafeeq is an independent information guide, not a government service. Verify information with the relevant authority before acting.')} <a className="rs-inline-link" href="/official-sources">{tx('المصادر الرسمية','Official references')}</a></p>
             <p className="rs-play-row"><PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" /></p>
             <ul className="rs-trust">
