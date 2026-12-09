@@ -129,6 +129,10 @@ test('the second read waits for a frame that came after the first one', () => {
   // A camera frame lasts 33ms at 30fps. Anything shorter than that re-reads the frame that is already
   // on the sensor, which is one look counted twice, not a second look.
   assert.ok(SCAN_CONFIRM_MIN_GAP_MS > 33)
+  // The chasing shortcut is gone for good: a caller that still passes it gets the ordinary pause, so a second
+  // read can never come back at 0ms and count one camera frame as two looks.
+  assert.equal(scanDelay({ native: true, chasing: true }), SCAN_DELAY_NATIVE)
+  assert.equal(scanDelay({ chasing: true }), SCAN_DELAY_WASM)
 })
 
 test('a failed scan keeps the screen in the scan, with two ways back in', () => {
