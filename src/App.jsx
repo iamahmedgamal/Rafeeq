@@ -77,6 +77,8 @@ import {auth,db,enablePush,ensureAuth,log,onForegroundPush,registerNativePushTok
 import {BUILTIN,EMERGENCY} from './data/services'
 import {tripsWithService,orphanTrips} from './utils/tripBasket'
 import {docKey,missingTripDocs,tripDocs,tripRows} from './utils/tripPapers'
+import {tripPapersCard} from './utils/dailyCardPersonal'
+import {cairoDay} from './utils/dailyCards'
 import {serviceSortKey} from './data/serviceOrder'
 import {VARIANTS as BUILTIN_VARIANTS,VARIANTS_NOTE} from './data/variants'
 import {visibleNote,stepsFor,stepsNotice,docsNotice,docsReadNote} from './utils/servicePapers'
@@ -1344,6 +1346,16 @@ export default function SuperApp({theme,setTheme}){
   const cardsActive=liveSection(live,'cards').state==='active'
   useDailyCardNotifications(dailyConfig,cardsActive&&liveStatus==='ready'&&dailyStatus==='ready')
   const [cardId,setCardId]=useState('')
+  // بطاقة «ورق ناقص» بتتحسب هنا، من نفس مفاتيح «مشاويري» على الجهاز وبالكتالوج المحمّل، وبتتسلّم لشاشة
+  // البطاقات كـprop — الشاشة ما تحمّلش الخدمات تاني، عشان ما يبقاش عندنا نسختين من نفس الحقيقة.
+  const cardPersonal=useMemo(()=>{
+    if(tab!=='cards')return []
+    const read=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key)||'null');return v??fallback}catch{return fallback}}
+    const serviceOf=id=>BUILTIN.find(x=>x.id===id)
+    const variantListOf=id=>BUILTIN_VARIANTS[id]||[]
+    const card=tripPapersCard(tripRows(read('rfq_trips',[]),serviceOf,variantListOf),read('rfq_svc_have',{}),cairoDay())
+    return card?[card]:[]
+  },[tab])
   const [remoteCfg,setRemoteCfg]=useState({disabledTabs:[],socialLinks:{}})
   const [appTheme,setAppTheme]=useState(()=>{try{return localStorage.getItem('rfq_app_theme')||'classic'}catch{return 'classic'}})
   const rewardGrants=useRewardGrants()
@@ -1995,7 +2007,7 @@ export default function SuperApp({theme,setTheme}){
       {tab==='expenses'&&<Expenses focusAdd={expenseAdd} lang={lang}/>}
       {tab==='community'&&<Community studioAssets={studio?.assets} initialRoom={communityRoom} onOpenProfile={()=>openPortal('profile')} remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='vault'&&<Vault policy={policy} remoteCfg={remoteCfg} lang={lang}/>}
-      {tab==='cards'&&<CardsGallery key={cardId} initialId={cardId} lang={lang} title={section.title}/>}
+      {tab==='cards'&&<CardsGallery key={cardId} initialId={cardId} lang={lang} title={section.title} personal={cardPersonal}/>}
       {tab==='products'&&<ProductsDirectory lang={lang} title={section.title} initialQuery={productQuery} onConsumeInitialQuery={()=>setProductQuery('')}/>}
       {tab==='schools'&&<Schools onOpenService={id=>openPortal('services',{service:id})} lang={lang} initialQuery={schoolQuery} onConsumeInitialQuery={()=>setSchoolQuery('')}/>}
       {tab==='abroad'&&<Abroad lang={lang} initialSection={abroadSection} initialCountry={visaCountry} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined}/>}
