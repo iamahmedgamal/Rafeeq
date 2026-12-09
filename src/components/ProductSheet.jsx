@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ExternalLink, Share2, X } from 'lucide-react'
-import { alternativesFor, currentProductClassification, isValidProductImage, PRODUCT_CATEGORIES } from '../utils/products'
+import { alternativesFor, currentProductClassification, isValidProductImage, nameLineExtras, PRODUCT_CATEGORIES, productBrandFallback } from '../utils/products'
+import { brandCardPresentation } from '../utils/brandPresentation.js'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { reportBarcodeMiss } from '../utils/barcodeMiss'
 import { CPA_COMPLAINT_URL, rightsChecklist, changeReportCode, takeChangeReportSlot } from '../utils/productRights'
@@ -31,9 +32,18 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
   const sendChangeReport = async () => { if (reportState === 'sending') return; if (!takeChangeReportSlot()) { setReportState('limit'); return } setReportState('sending'); const r = await reportBarcodeMiss(reportCode); setReportState(r === 'failed' ? 'failed' : 'sent') }
   const raw = currentProductClassification(row, criteria)
   const classification = raw === 'reviewed' ? 'unknown' : raw
+  // A product with no current verdict of its own used to print nothing about its maker, even when the
+  // maker's row was right there in the brand reference. Withholding that is the worse failure: the block
+  // names the brand it is talking about, so its verdict can never be read as a verdict on this product.
+  const brandRow = productBrandFallback(row, criteria)
+  const brandVerdict = brandRow ? brandCardPresentation(brandRow) : null
+  const brandRuled = !!brandVerdict && brandVerdict.tone !== 'unknown' && !brandVerdict.needsReview
+  const brandSource = isValidHttpsUrl(brandRow?.source) ? brandRow.source : ''
+  const brandHost = (() => { try { return new URL(brandSource).hostname.replace(/^www\./, '') } catch { return '' } })()
+  const brandReviewedAt = arDate(brandRow?.checkedAt || '')
   const [badgeAr, badgeEn, tone] = BADGE[classification] || BADGE.unknown
   const displayName = ((en ? row.nameEn : row.name) || row.name || row.nameEn || '').trim()
-  const secondaryName = ((en ? row.name : row.nameEn) || '').trim()
+  const secondaryName = nameLineExtras(displayName, (en ? row.name : row.nameEn) || '')
   const imageSrc = isValidProductImage(row.imageUrl) ? row.imageUrl.trim() : productLogo(row.logo)
   const category = PRODUCT_CATEGORIES[row.category] ? PRODUCT_CATEGORIES[row.category][en ? 1 : 0] : ''
   const brandLevel = Boolean(row.brand) && displayName.toLowerCase() === String(row.brand).trim().toLowerCase()
@@ -53,12 +63,20 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
           {secondaryName && secondaryName !== displayName && <p dir="auto" className="mt-0.5 text-sm font-medium text-slate-500 dark:text-slate-400">{secondaryName}</p>}
           {scan && barcodeText && <p className="mt-0.5 text-xs font-medium text-slate-500 dark:text-slate-400">{tr('باركود ','Barcode ')}<bdi>{barcodeText}</bdi></p>}
           <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
-            <span className={'rounded-full px-2.5 py-0.5 font-bold ' + tone}>{en ? badgeEn : badgeAr}</span>
+            <span className={'rounded-full px-2.5 py-0.5 font-bold ' + tone}>{brandRuled ? tr('الحكم على العلامة', 'Brand verdict') : (en ? badgeEn : badgeAr)}</span>
           </div>
-          {classification === 'unknown' && <p className="mt-2 text-xs font-semibold text-slate-600 dark:text-slate-300">{tr('ده مش معناه إنه مش مقاطعة.', 'This does not mean it is not boycotted.')}</p>}
+          {classification === 'unknown' && !brandRuled && <p className="mt-2 text-xs font-semibold text-slate-600 dark:text-slate-300">{tr('ده مش معناه إنه مش مقاطعة.', 'This does not mean it is not boycotted.')}</p>}
         </div>
         <button type="button" onClick={onClose} aria-label={tr('إغلاق', 'Close')} className="rf-tap grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate-500 hover:bg-paper dark:text-slate-300 dark:hover:bg-night"><X size={18}/></button>
       </div>
+      {brandRuled && <div className="mt-3 rounded-2xl border border-line bg-paper p-3 text-xs dark:border-night-line dark:bg-night">
+        <p className="font-bold text-nile dark:text-white">{tr('العلامة ', 'Brand ')}<bdi>{brandRow.brand}</bdi>: <span>{en ? brandVerdict.en : brandVerdict.ar}</span></p>
+        <p className="mt-1 font-semibold text-slate-600 dark:text-slate-300">{tr('الحكم ده على العلامة، مش على المنتج ده.', "This verdict is the brand's, not this product's.")}</p>
+        {brandSource && <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <a className={link} href={brandSource} target="_blank" rel="noreferrer"><ExternalLink size={13}/><bdi dir="ltr">{brandHost || tr('المصدر', 'Source')}</bdi></a>
+          {brandReviewedAt && <span className="text-slate-500 dark:text-slate-400">{tr('آخر مراجعة ', 'Last reviewed ')}<bdi dir="auto">{brandReviewedAt}</bdi></span>}
+        </div>}
+      </div>}
       {brandLevel && <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">{tr('ده سجل على مستوى العلامة، مش منتج بعينه.','This is a brand-level record, not one specific product.')}</p>}
       {!scan && classification !== 'unknown' && (row.campaign || row.reason) && <div className="mt-3 rounded-2xl border border-rose-100 bg-rose-50/70 p-3 text-xs dark:border-rose-900/40 dark:bg-rose-950/20">
         <p className="font-bold text-rose-900 dark:text-rose-200">{tr('سبب التصنيف', 'Why it is listed')}</p>
@@ -73,13 +91,15 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
           {item.reason && <span className="text-slate-600 dark:text-slate-300"> — {item.reason}</span>}
         </li>)}</ul>
       </div>}
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600 dark:text-slate-300">
+      {/* When the maker's record is the one on the card, the product's own source and its older review
+          date come off: two sources and two dates for one card is a page arguing with itself. */}
+      {!brandRuled && <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600 dark:text-slate-300">
         {hasSource && <a className={link} href={row.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr('المصدر', 'Source')}</a>}
         {/* A source with no date says nothing about how current the record is. The record carries the day
             it was verified, so the sheet prints it next to the source as its own field, never inside a
             sentence, in words, like every other date on the screen. */}
         {hasSource && row.verifiedAt && <span className="text-slate-500 dark:text-slate-400">{tr('آخر مراجعة ', 'Last reviewed ')}<bdi dir="auto">{arDate(row.verifiedAt)}</bdi></span>}
-      </div>
+      </div>}
       {hasSource && row.verifiedAt && onShare && <button type="button" disabled={Boolean(sharing)} onClick={() => onShare(row, classification)} className="rf-tap mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">
         <Share2 size={15}/>{sharing === row.id ? tr('جاري تجهيز البطاقة…', 'Generating card…') : tr('شارك بطاقة المنتج', 'Share product card')}
       </button>}

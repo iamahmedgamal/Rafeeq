@@ -7836,7 +7836,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "verdict": "no"
   },
   {
-    "name": "دومتي دومتي سندوتش جبنة كريمي سادة",
+    "name": "دومتي سندوتش جبنة كريمي سادة",
     "nameEn": "Domty دومتي سندوتش جبنة كريمي سادة",
     "source": "https://world.openfoodfacts.org/product/6223000758564",
     "verifiedAt": "2026-11-29",
@@ -7914,8 +7914,8 @@ export const EGYPT_PRODUCTS_SEED = [
     "verdict": "no"
   },
   {
-    "name": "دومتي Domty Light White",
-    "nameEn": "Domty Domty Light White",
+    "name": "دومتي Light White",
+    "nameEn": "Domty Light White",
     "source": "https://world.openfoodfacts.org/product/6223000752982",
     "verifiedAt": "2026-11-29",
     "gtin": "6223000752982",
@@ -8148,7 +8148,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "verdict": "no"
   },
   {
-    "name": "دومتي دومتي سندوتش جبنة كريمي لايت بخبز الحبة الكاملة",
+    "name": "دومتي سندوتش جبنة كريمي لايت بخبز الحبة الكاملة",
     "nameEn": "Domty دومتي سندوتش جبنة كريمي لايت بخبز الحبة الكاملة",
     "source": "https://world.openfoodfacts.org/product/6223000750957",
     "verifiedAt": "2026-11-29",

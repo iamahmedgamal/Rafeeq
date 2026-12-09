@@ -1,6 +1,6 @@
 import { CATEGORY_ALTERNATIVES } from '../data/categoryAlternatives.js'
 import { brandAliasesFor, canonicalBrandKey, ambiguousAliases, normalizeBrandAlias } from '../data/brandAliases.js'
-import { findBrandReference } from './brandPresentation.js'
+import { brandCardPresentation, findBrandReference } from './brandPresentation.js'
 import { isValidHttpsUrl } from './dataValidation.js'
 
 const arabicDigits = '٠١٢٣٤٥٦٧٨٩'
@@ -179,6 +179,34 @@ export function currentProductClassification(row, criteria) {
   if(corpusVerdict==='no')return 'reviewed'
   return (criteria?.version||'')===(row.criteriaVersion||'') ?
     (PRODUCT_CLASSIFICATIONS.includes(row.classification)?row.classification:'unknown') : 'unknown'
+}
+
+// A product row can carry no current verdict of its own - nothing ruled yet, or an older review the
+// app already calls «مراجعة قديمة» - while the maker's row carries a current, sourced one. The sheet has
+// to say what that row says, and say whose verdict it is, instead of printing nothing about the maker.
+// Nothing is inferred from the number here: the brand is the one the record already prints.
+export function productBrandFallback(row, criteria) {
+  if (!row) return null
+  if (currentProductClassification(row, criteria) === 'listed') return null
+  const brand = findBrandReference(row.brand || '')
+  if (!brand) return null
+  const card = brandCardPresentation(brand)
+  return card && card.tone !== 'unknown' && !card.needsReview ? brand : null
+}
+
+// A second name line earns its place only by saying something the first one does not. A record that
+// repeats the same name in another field (an English field carrying the Arabic name too) would print the
+// same words twice at the top of the card; here it prints just the part that is new, and nothing when
+// nothing is new. Legitimate names that repeat a word (Taw Taw, agar agar) are the record's own words and
+// are left alone - only the second line is trimmed against the first.
+export function nameLineExtras(primary, secondary) {
+  const norm = value => String(value || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+  const words = String(secondary || '').trim().split(/\s+/).filter(Boolean)
+  if (!words.length) return ''
+  const seen = new Set(norm(primary).split(' ').filter(Boolean))
+  const extras = words.filter(word => !seen.has(norm(word)))
+  if (extras.length === words.length) return String(secondary).trim()
+  return extras.join(' ')
 }
 
 // The number a person can match to the pack. A GTIN-14 carries a packaging indicator in front, so a
