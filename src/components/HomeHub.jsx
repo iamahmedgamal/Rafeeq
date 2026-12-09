@@ -357,7 +357,9 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       {/* 9 Dec, from the video: the currency sat on the prayer card's green. It is its own thin white row
           below the card now - the same weight as «مشوار قادم», not the prayer card's colour. */}
       {homeRate&&<button type="button" data-testid="home-rate-row" onClick={()=>openPortal('abroad',{section:'currency'})} className={'rf-trip-row rf-tap '+TAP}>
-        <span className="shrink-0 text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-card-ink)'}}>دولار</span>
+        {/* The row read «دولار = 54.09 ج.م» with nothing saying what the number was. The label names it now, in the
+            same 12.5px weight, so the row says a fact instead of leaving an equation fragment on the screen. */}
+        <span className="shrink-0 text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-card-ink)'}}>سعر الدولار النهارده</span>
         <span className="min-w-0 truncate text-[12.5px] font-normal leading-4 rf-num" style={{color:'rgb(var(--c-brand-ink))'}}>= {LRI}{homeRate}{PDI} ج.م</span>
         <Chev size={16} className="ms-auto shrink-0" style={{color:'var(--rf-card-2nd-ink)'}} aria-hidden="true"/>
       </button>}
