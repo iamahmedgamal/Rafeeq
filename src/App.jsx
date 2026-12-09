@@ -537,13 +537,29 @@ function Emergency({lang='ar',extra=[]}){
   // Every number says which page of its own authority carries it. A source line under the list would leave each
   // number unattributed, and an unattributed emergency number is the one thing a reader must not have to guess about.
   const hostOf=url=>{try{return new URL(url).hostname.replace(/^www\./,'')}catch{return ''}}
-  const sourceLink=src=>src&&src.url?<a href={src.url} target="_blank" rel="noreferrer" className="mt-0.5 w-full max-w-full break-words text-xs leading-tight text-slate-500 underline dark:text-slate-400" dir="ltr">{hostOf(src.url).split('.').join('.\u200b')}</a>:null
+  // 9 Dec, measured at 390 and 360 on 030a2b18: the host was drawn at 12dp with no line control, so the long ones
+  // broke inside the domain - «eservices.eehc.» over «gov.eg» - and those cards grew a 30dp source line against 15dp
+  // for the rest, which also pushed their number down. It is one line at 9.5dp now, the size at which every host in
+  // the list fits the card at 360 and at 390, and a host with more than three labels keeps its last three behind an
+  // ellipsis, so the authority and its TLD are what stay readable. The full host is on the link's title and the href
+  // is untouched.
+  const shortHost=url=>{const parts=hostOf(url).split('.');return parts.length>3?'\u2026'+parts.slice(-3).join('.'):hostOf(url)}
+  const sourceLink=src=>src&&src.url?<a href={src.url} target="_blank" rel="noreferrer" title={hostOf(src.url)} className="mt-0.5 block w-full truncate text-[9.5px] leading-4 text-slate-500 underline dark:text-slate-400" dir="ltr">{shortHost(src.url)}</a>:null
   return <div className="space-y-3">
     {big.length>0&&<div className="grid grid-cols-3 gap-2" data-testid="emergency-big">{big.map(([n,p,,src])=><div key={p} className="flex min-h-[104px] flex-col items-center justify-center gap-1 rounded-3xl bg-white p-3 text-center shadow-sm ring-1 ring-emerald/20 dark:bg-night-2"><a href={'tel:'+p} aria-label={label(n,p)+' '+p} className="rf-press flex min-h-[72px] w-full flex-col items-center justify-center gap-1.5"><span className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint"><Phone size={20}/></span><span className="text-sm font-bold">{label(n,p)}</span><span className="text-lg font-black text-brand dark:text-mint" dir="ltr">{p}</span></a>{sourceLink(src)}</div>)}</div>}
     {/* The name used to sit inside the 40px icon circle, so a name longer than «النجدة» overflowed the circle and
         printed over its own description and over the number. The name is a line of text now, the circle is gone from
         this grid, and both the name and the description wrap inside the card instead of spilling past it. */}
-    <div className="grid grid-cols-3 gap-2">{rest.map(([n,p,d,src])=>{const enE=lang==='en'?EN_EMERGENCY[p]:null;const nm=enE?enE.n:n,ds=enE?enE.d:d,long=p.length>7;return <div key={p} className="flex min-h-[104px] min-w-0 flex-col items-center gap-1 rounded-3xl bg-white p-2 text-center shadow-sm ring-1 ring-emerald/20 dark:bg-night-2"><a href={'tel:'+p} aria-label={nm+' '+p} className="rf-press flex min-h-[44px] w-full min-w-0 flex-1 flex-col items-center justify-center gap-1"><span className="line-clamp-2 w-full break-words text-xs font-bold leading-tight text-brand-ink dark:text-mint">{nm}</span>{ds&&<span className="line-clamp-3 w-full break-words text-xs leading-snug text-slate-500 dark:text-slate-400">{ds}</span>}<span className={'flex w-full items-center justify-center gap-1 font-black leading-none text-brand dark:text-mint '+(long?'text-xs tracking-tight':'text-lg')} dir="ltr">{!long&&<Phone size={12} aria-hidden="true"/>}{p}</span></a>{sourceLink(src)}</div>})}</div>
+    {/* 9 Dec, measured at 390 and 360 on 030a2b18: the number sat at three heights in one row - 121 at y294, 129 at
+        y303, 137 at y318 - because each card centred its own stack and the descriptions are different lengths. The
+        anchor fills the card and bottom-aligns its contents, so the number sits on one line across the row whatever
+        the description does. The small phone glyph that only the shorter cards carried before their number is gone:
+        one field, one form, 180 and 121 print the same way.
+        The description is clamped to two lines, not three, and the thirteen notes in services.js were rewritten to fit
+        two lines at 360 (measured: 88dp wide, 12/16.5, each one two lines). Removing break-words alone did not stop the
+        mid-word cut: the clamp trims the last visible line to make room for its own ellipsis, so a word can still lose
+        its tail («الأموم…» for «الأمومة»). A note that fits in two lines never reaches that trim. */}
+    <div className="grid grid-cols-3 gap-2">{rest.map(([n,p,d,src])=>{const enE=lang==='en'?EN_EMERGENCY[p]:null;const nm=enE?enE.n:n,ds=enE?enE.d:d,long=p.length>7;return <div key={p} className="flex min-h-[104px] min-w-0 flex-col items-center justify-between gap-1 rounded-3xl bg-white p-2 text-center shadow-sm ring-1 ring-emerald/20 dark:bg-night-2"><a href={'tel:'+p} aria-label={nm+' '+p} className="rf-press flex min-h-[44px] w-full min-w-0 flex-1 flex-col items-center justify-end gap-1"><span className="line-clamp-2 w-full break-words text-xs font-bold leading-tight text-brand-ink dark:text-mint">{nm}</span>{ds&&<span className="line-clamp-2 w-full text-xs leading-snug text-slate-500 dark:text-slate-400">{ds}</span>}<span className={'flex w-full items-center justify-center gap-1 font-black leading-none text-brand dark:text-mint '+(long?'text-xs tracking-tight':'text-lg')} dir="ltr">{p}</span></a>{sourceLink(src)}</div>})}</div>
   </div>
 }
 
