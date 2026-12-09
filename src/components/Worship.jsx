@@ -347,7 +347,6 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [radioOn, setRadioOn] = useState(false)
   const [radioErr, setRadioErr] = useState('')
   const [radioLoading, setRadioLoading] = useState(false)
-  const [radioTiming, setRadioTiming] = useState('')
   const radioWebPaused = useRef(false)
   const webRadioCtl = useRef({})
   useEffect(() => {
@@ -1009,10 +1008,6 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     radioWebPaused.current = false
     if (forceIdx !== null && a) { try { a.pause(); a.removeAttribute('src'); a.load() } catch {} }
     setRadioLoading(true)
-    const radioT0 = Date.now()
-    let nativeTrace = ''
-    let nativeNote = ''
-    setRadioTiming('')
     const rawUrls = await loadRadioUrls()
     if (stale()) return
     const idx = (forceIdx !== null ? forceIdx : radioIdx) % Math.max(1, rawUrls.length)
@@ -1030,7 +1025,6 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           let sawActive = false
           const poll = setInterval(() => {
             cap.Plugins.MediaNotif.getRadioState().then(r => {
-              if (r?.trace) nativeTrace = r.trace
               if (r?.state === 'loading' || r?.state === 'playing') sawActive = true
               if (r?.state === 'playing') { clearTimeout(t); clearInterval(poll); finish(true) }
               // A "failed" read before the service reported loading is the previous attempt's leftover, not this one.
@@ -1042,8 +1036,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           setTimeout(() => clearInterval(poll), 15200)
         })
         if (stale()) { syncMediaPlaybackNotif(false); return }
-        if (okNative) { setRadioOn(true); setRadioLoading(false); setRadioTiming('native · ' + ((Date.now() - radioT0) / 1000).toFixed(1) + ' s · ' + nativeTrace); return }
-        nativeNote = (radioDetailRef.current || 'timeout') + ' · ' + nativeTrace
+        if (okNative) { setRadioOn(true); setRadioLoading(false); return }
         syncMediaPlaybackNotif(false)
       } catch {}
     }
@@ -1061,7 +1054,6 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         setRadioOn(true)
         setRadioLoading(false)
         radioWebPaused.current = false
-        setRadioTiming('web · ' + ((Date.now() - radioT0) / 1000).toFixed(1) + ' s' + (nativeNote ? ' · native: ' + nativeNote : ''))
         syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق')
         if ('mediaSession' in navigator) {
           try {
