@@ -295,7 +295,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
     }
   }
 
-  const inp = 'w-full rounded-xl border border-softgray bg-cream px-3 py-2 text-xs outline-none focus:border-emerald dark:border-night-line dark:bg-night'
+  const inp = 'min-h-11 w-full rounded-xl border border-softgray bg-cream px-3 py-2 text-xs outline-none focus:border-emerald dark:border-night-line dark:bg-night'
   const visibleRoutes = routes
     .filter(r => r.status !== 'rejected')
     .filter(r => modeFilter === 'all' || r.mode === modeFilter || (r.name || '').includes(TRANSPORT_MODES.find(m => m.id === modeFilter)?.prefix || ''))
@@ -307,7 +307,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
           <h3 className="flex items-center gap-2 text-sm font-bold"><Bus size={17} className="text-brand" />{isEn ? 'Community Transit Routes & Suggestions' : tx('ct-heading')}</h3>
           <p className="text-xs text-slate-500 dark:text-slate-400">{isEn ? 'Pick the transport type, company or hub, origin & destination in seconds.' : tx('ct-intro')}</p>
         </div>
-        <button onClick={() => setShowForm(v => !v)} className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white shadow-sm">
+        <button onClick={() => setShowForm(v => !v)} className="min-h-11 inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white shadow-sm">
           <Plus size={14} />{showForm ? (isEn ? 'Cancel' : tx('ct-cancel')) : (isEn ? 'Add / Suggest Route' : tx('ct-add-line'))}
         </button>
       </div>
@@ -319,7 +319,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
           {/* What is missing: a whole line, or one stop we do not carry? */}
           <div className="flex flex-wrap gap-1.5">
             {[['line', isEn ? 'Add a whole line' : 'أضف خط كامل'], ['stop', isEn ? 'Add a stop here' : 'أضف محطة هنا']].map(([id, label]) => (
-              <button key={id} type="button" onClick={() => setEntry(id)} className={'rounded-xl px-3 py-1.5 text-xs font-extrabold transition ' + (entry === id ? 'bg-nile text-white dark:bg-brand' : 'bg-paper text-nile hover:bg-mint-wash dark:bg-night dark:text-slate-200')}>{label}</button>
+              <button key={id} type="button" onClick={() => setEntry(id)} className={'min-h-11 rounded-xl px-3 py-1.5 text-xs font-extrabold transition ' + (entry === id ? 'bg-nile text-white dark:bg-brand' : 'bg-paper text-nile hover:bg-mint-wash dark:bg-night dark:text-slate-200')}>{label}</button>
             ))}
           </div>
           {/* Step 1: Select Transport Type */}
@@ -333,7 +333,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
                   key={m.id}
                   type="button"
                   onClick={() => { setSelectedMode(m.id); setSelectedProvider('') }}
-                  className={'rounded-xl px-3 py-1.5 text-xs font-bold transition ' + (selectedMode === m.id ? 'bg-brand text-white shadow-sm' : 'bg-paper text-nile hover:bg-mint-wash dark:bg-night dark:text-slate-200')}
+                  className={'min-h-11 rounded-xl px-3 py-1.5 text-xs font-bold transition ' + (selectedMode === m.id ? 'bg-brand text-white shadow-sm' : 'bg-paper text-nile hover:bg-mint-wash dark:bg-night dark:text-slate-200')}
                 >
                   {isEn ? m.labelEn : m.labelAr}
                 </button>
@@ -425,7 +425,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
                     else if (!form.destination && form.origin !== pl) setForm(f => ({ ...f, destination: pl }))
                     else setForm(f => ({ ...f, origin: pl }))
                   }}
-                  className="shrink-0 rounded-full border border-line bg-paper px-2.5 py-0.5 font-bold text-nile hover:border-brand dark:border-night-line dark:bg-night dark:text-slate-200"
+                  className="min-h-11 shrink-0 rounded-full border border-line bg-paper px-2.5 py-0.5 font-bold text-nile hover:border-brand dark:border-night-line dark:bg-night dark:text-slate-200"
                 >
                   {pl}
                 </button>
@@ -466,7 +466,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
             </div>
             <textarea className={inp} rows={2} placeholder={isEn ? 'Anything else that helps the reviewer (optional)' : 'أي حاجة تانية تساعد المراجع (اختياري)'} value={stop.note} onChange={e => setStop({ ...stop, note: e.target.value })} />
           </>}
-          <button type="submit" className="w-full rounded-xl bg-brand py-2.5 text-xs font-extrabold text-white shadow-sm">
+          <button type="submit" className="min-h-11 w-full rounded-xl bg-brand py-2.5 text-xs font-extrabold text-white shadow-sm">
             {entry === 'line' ? (isEn ? 'Submit Route Suggestion' : tx('ct-publish')) : (isEn ? 'Send the stop suggestion' : 'ابعت اقتراح المحطة')}
           </button>
         </form>
@@ -475,11 +475,11 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
       {/* Filter Community Routes by Mode */}
       {routes.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
-          <button type="button" onClick={() => setModeFilter('all')} className={'rounded-full px-3 py-1 text-xs font-bold ' + (modeFilter === 'all' ? 'bg-nile text-white dark:bg-brand' : 'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>
+          <button type="button" onClick={() => setModeFilter('all')} className={'inline-flex min-h-11 items-center rounded-full px-3 py-1 text-xs font-bold ' + (modeFilter === 'all' ? 'bg-nile text-white dark:bg-brand' : 'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>
             {isEn ? 'All Routes' : tx('ct-all-lines')}
           </button>
           {TRANSPORT_MODES.map(m => (
-            <button key={m.id} type="button" onClick={() => setModeFilter(m.id)} className={'rounded-full px-3 py-1 text-xs font-bold ' + (modeFilter === m.id ? 'bg-nile text-white dark:bg-brand' : 'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>
+            <button key={m.id} type="button" onClick={() => setModeFilter(m.id)} className={'inline-flex min-h-11 items-center rounded-full px-3 py-1 text-xs font-bold ' + (modeFilter === m.id ? 'bg-nile text-white dark:bg-brand' : 'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>
               {isEn ? m.labelEn : m.labelAr}
             </button>
           ))}
@@ -506,10 +506,10 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
               <span>إبلاغات: <strong>{r.reportCount || 0}</strong></span>
             </div>
             <div className="flex gap-2 pt-1">
-              <button onClick={() => confirmRoute(r)} className="inline-flex items-center gap-1 rounded-xl bg-mint/40 px-3 py-1.5 text-xs font-bold text-navy dark:bg-emerald/20 dark:text-mint">
+              <button onClick={() => confirmRoute(r)} className="min-h-11 inline-flex items-center gap-1 rounded-xl bg-mint/40 px-3 py-1.5 text-xs font-bold text-navy dark:bg-emerald/20 dark:text-mint">
                 <ThumbsUp size={13} /> تأكيد المعلومة
               </button>
-              <button onClick={() => setReportId(reportId === r.id ? null : r.id)} className="inline-flex items-center gap-1 rounded-xl bg-softgray px-3 py-1.5 text-xs font-semibold text-ink dark:bg-night-line dark:text-softgray">
+              <button onClick={() => setReportId(reportId === r.id ? null : r.id)} className="min-h-11 inline-flex items-center gap-1 rounded-xl bg-softgray px-3 py-1.5 text-xs font-semibold text-ink dark:bg-night-line dark:text-softgray">
                 <Flag size={13} /> إبلاغ عن تغيير
               </button>
             </div>
@@ -521,7 +521,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
                 {(reportReason === 'fare_change' || reportReason === 'stops_changed' || reportReason === 'stop_wrong_place') && <input className={inp} aria-label={tx('ct-correct-verdict')} placeholder={reportReason === 'fare_change' ? tx('ct-correct-fare') : reportReason === 'stop_wrong_place' ? 'اكتب المكان الصح للمحطة أو الموقف' : tx('ct-correct-route')} value={reportProposed} onChange={e => setReportProposed(e.target.value)} />}
                 <input className={inp} placeholder={tx('ct-details-optional')} value={reportNote} onChange={e => setReportNote(e.target.value)} />
                 <p className="text-xs text-slate-500">اقتراحك بيروح للمراجعة، وكل بلاغ بيتراجع. اللي معروض دلوقتي مش بيتغير لحد ما يتراجع، والتصحيح اللي يطلع صح بيوصل لباقي الركاب.</p>
-                <button onClick={() => sendReport(r)} className="rounded-xl bg-coral px-4 py-1.5 text-xs font-bold text-white">إرسال البلاغ</button>
+                <button onClick={() => sendReport(r)} className="min-h-11 rounded-xl bg-coral px-4 py-1.5 text-xs font-bold text-white">إرسال البلاغ</button>
               </div>
             )}
           </div>

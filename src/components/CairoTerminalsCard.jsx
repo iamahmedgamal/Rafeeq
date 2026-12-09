@@ -53,7 +53,7 @@ export default function CairoTerminalsCard({ lang = 'ar' }) {
         ))}
       </div>
       {rows.length > 8 && (
-        <button type="button" onClick={() => setExpanded(!expanded)} className="rounded-lg bg-nile px-3 py-1.5 text-xs font-bold text-white dark:bg-brand">
+        <button type="button" onClick={() => setExpanded(!expanded)} className="min-h-11 rounded-lg bg-nile px-3 py-1.5 text-xs font-bold text-white dark:bg-brand">
           {expanded ? trEn('أقل', lang) : trEn('كل المواقف', lang)}
         </button>
       )}

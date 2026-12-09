@@ -30,13 +30,13 @@ export default function MetroRouteSummary({ route, tier, stations = [], onShare,
       <p className="text-xs leading-6 text-slate-600 dark:text-slate-400">التكلفة حسب التعريفة المسجلة بالتطبيق، راجع التعريفة المعلنة بالمحطة. المدة تقريبية ولا تشمل الانتظار. العدد يشمل محطتي الركوب والنزول.</p>
       {planned && <p role="note" className="rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs font-bold leading-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">مسار تخطيطي يشمل الخط الرابع قيد التنفيذ، مش رحلة تشغيل حالية على الخط الرابع.</p>}
       <div className="flex flex-wrap gap-2 border-b border-line pb-4 dark:border-night-line">
-        <button type="button" onClick={onShare} className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl bg-brand px-3 text-xs font-bold text-white"><Image size={14}/>بطاقة المشوار</button>
-        <button type="button" onClick={onSave} className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-line px-3 text-xs font-bold text-nile dark:border-night-line dark:text-mint"><Bookmark size={14}/>حفظ المشوار</button>
-        <button type="button" onClick={onExpense} className="inline-flex min-h-10 items-center justify-center gap-1 rounded-xl px-2 text-xs font-bold text-brand dark:text-mint"><Plus size={14}/>سجل التكلفة</button>
+        <button type="button" onClick={onShare} className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-brand px-3 text-xs font-bold text-white"><Image size={14}/>بطاقة المشوار</button>
+        <button type="button" onClick={onSave} className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-line px-3 text-xs font-bold text-nile dark:border-night-line dark:text-mint"><Bookmark size={14}/>حفظ المشوار</button>
+        <button type="button" onClick={onExpense} className="inline-flex min-h-11 items-center justify-center gap-1 rounded-xl px-2 text-xs font-bold text-brand dark:text-mint"><Plus size={14}/>سجل التكلفة</button>
       </div>
       <div className="flex items-center justify-between gap-2">
         <h4 className="text-sm font-extrabold text-nile dark:text-white">خطوات الرحلة</h4>
-        {hasIntermediate && <button type="button" aria-expanded={expanded} aria-controls={stationsId} onClick={() => setExpanded(v => !v)} className="inline-flex min-h-10 items-center gap-1 text-xs font-bold text-brand dark:text-mint">{expanded ? 'طي المحطات' : 'كل المحطات'}{expanded ? <ChevronUp size={14}/> : <ChevronDown size={14}/>}</button>}
+        {hasIntermediate && <button type="button" aria-expanded={expanded} aria-controls={stationsId} onClick={() => setExpanded(v => !v)} className="inline-flex min-h-11 items-center gap-1 text-xs font-bold text-brand dark:text-mint">{expanded ? 'طي المحطات' : 'كل المحطات'}{expanded ? <ChevronUp size={14}/> : <ChevronDown size={14}/>}</button>}
       </div>
       <ol id={stationsId} className="space-y-3">
         {legs.map((leg, index) => {
@@ -58,7 +58,7 @@ export default function MetroRouteSummary({ route, tier, stations = [], onShare,
       </ol>
       <div className="flex flex-wrap gap-2 border-t border-line pt-3 dark:border-night-line">{[{ label: 'اتجاه محطة الركوب', name: route.from }, { label: 'اتجاه محطة النزول', name: route.to }].map(item => {
         const station = stations.find(station => station.name === item.name)
-        return station && Number.isFinite(Number(station.lat)) && Number.isFinite(Number(station.lng)) ? <a key={item.label} href={`https://www.google.com/maps/dir/?api=1&destination=${station.lat},${station.lng}`} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-1 rounded-xl bg-paper px-3 text-xs font-bold text-nile dark:bg-night dark:text-mint"><MapPin size={13}/>{item.label}</a> : null
+        return station && Number.isFinite(Number(station.lat)) && Number.isFinite(Number(station.lng)) ? <a key={item.label} href={`https://www.google.com/maps/dir/?api=1&destination=${station.lat},${station.lng}`} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 rounded-xl bg-paper px-3 text-xs font-bold text-nile dark:bg-night dark:text-mint"><MapPin size={13}/>{item.label}</a> : null
       })}</div>
     </div>
   </section>

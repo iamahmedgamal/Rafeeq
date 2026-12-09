@@ -91,7 +91,7 @@ export function BusFareDetails({ row }) {
   if (!note && !sourceNote) return null
   return (
     <details className="text-xs text-slate-500 dark:text-slate-400">
-      <summary className="cursor-pointer font-bold">عن المصدر</summary>
+      <summary className="min-h-11 cursor-pointer font-bold">عن المصدر</summary>
       {note && <p data-testid="bus-fare-note" className="mt-1 leading-5">{note}</p>}
       {sourceNote && <p className="mt-1 leading-5">{sourceNote}</p>}
     </details>

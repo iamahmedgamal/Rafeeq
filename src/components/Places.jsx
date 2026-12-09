@@ -89,9 +89,9 @@ export default function Places({id,lang='ar'}){
       {/* A chip filters the rows, so pressing one opens them. While the list was collapsed a press changed the
           filter and nothing on screen, which reads as a chip that did nothing. */}
       {list.length>1&&<div className="flex flex-wrap gap-1.5">
-        {govs.map(g=><button key={g} onClick={()=>{haptic(6);setGov(g);setShowAll(true)}} className={'rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(gov===g?'bg-nile text-white dark:bg-brand':'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{g}</button>)}
-        <button onClick={()=>{haptic(6);setEveOnly(v=>!v);setShowAll(true)}} className={'rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(eveOnly?'bg-amber-600 text-white':'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300')}>{tx('places-evening-filter')}</button>
-        <button onClick={()=>{haptic(6);setFavOnly(v=>!v);setShowAll(true)}} className={'rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(favOnly?'bg-brand text-white':'bg-mint-wash text-brand dark:bg-night-2 dark:text-mint')}>{trEn('⭐ المفضلة', lang)} ({favCount})</button>
+        {govs.map(g=><button key={g} onClick={()=>{haptic(6);setGov(g);setShowAll(true)}} className={'inline-flex min-h-11 items-center rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(gov===g?'bg-nile text-white dark:bg-brand':'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{g}</button>)}
+        <button onClick={()=>{haptic(6);setEveOnly(v=>!v);setShowAll(true)}} className={'inline-flex min-h-11 items-center rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(eveOnly?'bg-amber-600 text-white':'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300')}>{tx('places-evening-filter')}</button>
+        <button onClick={()=>{haptic(6);setFavOnly(v=>!v);setShowAll(true)}} className={'inline-flex min-h-11 items-center rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(favOnly?'bg-brand text-white':'bg-mint-wash text-brand dark:bg-night-2 dark:text-mint')}>{trEn('⭐ المفضلة', lang)} ({favCount})</button>
       </div>}
       <div className="space-y-1.5">
         {(showAll?filteredList:filteredList.slice(0,1)).map((p,i)=>{

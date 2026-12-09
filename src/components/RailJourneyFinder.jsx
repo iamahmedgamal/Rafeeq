@@ -103,7 +103,7 @@ export default function RailJourneyFinder({lang = 'ar', from = '', to = '', date
         sample note sat under it, so most of a screen went on caveats before the first result. Not a word is
         deleted - they live in one fold that opens in place, and the official booking link stays visible. */}
     <details data-testid="rail-notes-fold" className="rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
-      <summary className="cursor-pointer text-xs font-bold text-nile dark:text-white">{trEn('مصدر البيانات والملاحظات', lang)}</summary>
+      <summary className="flex min-h-11 cursor-pointer items-center text-xs font-bold text-nile dark:text-white">{trEn('مصدر البيانات والملاحظات', lang)}</summary>
       <div className="mt-1.5 space-y-1.5 text-xs leading-6 text-slate-600 dark:text-slate-300">
         <p>{trEn('التاريخ ده للحجز بس: النتايج من الدليل المحفوظ ومش بتتفلتر بالتاريخ، وكل نتيجة بتقول متقراة ليوم كام.', lang)}</p>
         <p>{trEn('القايمة فيها المحطات اللي اتسجلت في العينة بس، مش كل محطات الشبكة.', lang)}</p>

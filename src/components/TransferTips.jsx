@@ -14,7 +14,7 @@ export default function TransferTips() {
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3" data-testid="transfer-tips">
       <h3 className="font-bold text-sm text-nile dark:text-white">أروح إزاي؟ نصايح تحويل من تجارب ناس</h3>
       <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">دي مشاوير مفيش لها خط واحد. الإجابات من تجارب مستخدمين اتفق عليها أكتر من تعليق، مش جدول رسمي ومن غير أسعار. اتأكد من الموقف قبل ما تتحرك.</p>
-      <input value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث باسم المكان..." className="w-full rounded-xl border border-line bg-paper px-3 py-2 text-xs outline-none focus:border-brand dark:border-night-line dark:bg-night dark:text-white" />
+      <input value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث باسم المكان..." className="min-h-11 w-full rounded-xl border border-line bg-paper px-3 py-2 text-xs outline-none focus:border-brand dark:border-night-line dark:bg-night dark:text-white" />
       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         {rows.map(t => (
           <div key={t.id} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1.5 dark:border-night-line dark:bg-night">

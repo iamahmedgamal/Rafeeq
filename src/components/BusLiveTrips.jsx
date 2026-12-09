@@ -50,7 +50,7 @@ function PlacePicker({ label, value, places, onPick, placeholder, testId }) {
           onChange={event => { setQuery(event.target.value); setOpen(true); if (value) onPick('') }}
           onFocus={() => { setQuery(''); setOpen(true) }}
           placeholder={placeholder}
-          className="w-full rounded-2xl border border-line bg-paper pr-9 pl-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night"
+          className="min-h-11 w-full rounded-2xl border border-line bg-paper pr-9 pl-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night"
         />
       </div>
       {open && matches.length > 0 && (
@@ -60,7 +60,7 @@ function PlacePicker({ label, value, places, onPick, placeholder, testId }) {
               key={place.id}
               type="button"
               onClick={() => { onPick(place.id); setOpen(false); setQuery('') }}
-              className="flex w-full items-center justify-between gap-2 px-3 py-2 text-start text-xs font-bold hover:bg-paper dark:hover:bg-night"
+              className="min-h-11 flex w-full items-center justify-between gap-2 px-3 py-2 text-start text-xs font-bold hover:bg-paper dark:hover:bg-night"
             >
               <span>{place.name}</span>
               {place.region && place.region !== place.name && <span className="text-xs font-normal text-slate-500 dark:text-slate-400">{place.region}</span>}
@@ -147,7 +147,7 @@ export default function BusLiveTrips({ lang = 'ar' }) {
               type="button"
               onClick={() => setOperator(op.id)}
               aria-pressed={operator === op.id}
-              className={'rounded-xl px-3 py-1.5 text-xs font-extrabold ' + (operator === op.id ? 'bg-brand text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}
+              className={'min-h-11 rounded-xl px-3 py-1.5 text-xs font-extrabold ' + (operator === op.id ? 'bg-brand text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}
             >{op.nameAr}</button>
           ))}
         </div>
@@ -164,16 +164,16 @@ export default function BusLiveTrips({ lang = 'ar' }) {
           type="button"
           onClick={ask}
           disabled={!canAsk || busy}
-          className="w-full rounded-2xl bg-brand px-3 py-2.5 text-xs font-extrabold text-white disabled:opacity-50"
+          className="min-h-11 w-full rounded-2xl bg-brand px-3 py-2.5 text-xs font-extrabold text-white disabled:opacity-50"
         >{busy ? 'بنسأل موقع الشركة…' : 'اعرض رحلات اليوم ده'}</button>
         {!canAsk && <p className="text-xs text-slate-500 dark:text-slate-400">اختار محطتين مختلفتين ويوم من النهاردة أو بعده.</p>}
       </div>
 
       {classes.length > 1 && (
         <div className="flex flex-wrap gap-2" data-testid="bus-live-classes">
-          <button type="button" onClick={() => setClassName('')} aria-pressed={!className} className={'rounded-xl px-3 py-1.5 text-xs font-extrabold ' + (!className ? 'bg-brand text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>كل الدرجات</button>
+          <button type="button" onClick={() => setClassName('')} aria-pressed={!className} className={'min-h-11 rounded-xl px-3 py-1.5 text-xs font-extrabold ' + (!className ? 'bg-brand text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>كل الدرجات</button>
           {classes.map(name => (
-            <button key={name} type="button" onClick={() => setClassName(name)} aria-pressed={className === name} className={'rounded-xl px-3 py-1.5 text-xs font-extrabold ' + (className === name ? 'bg-brand text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{name}</button>
+            <button key={name} type="button" onClick={() => setClassName(name)} aria-pressed={className === name} className={'min-h-11 rounded-xl px-3 py-1.5 text-xs font-extrabold ' + (className === name ? 'bg-brand text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{name}</button>
           ))}
         </div>
       )}
@@ -210,12 +210,12 @@ export default function BusLiveTrips({ lang = 'ar' }) {
                 <div className="flex flex-wrap items-center gap-2">
                   <a href={answer.bookUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-1.5 text-xs font-bold text-brand-ink">{trEn('احجز في موقع الشركة', lang)} <ExternalLink size={12} aria-hidden="true" /></a>
                   {trip.operator === 'gobus' && trip.tripDataId && trip.tripSubDataId && (
-                    <button type="button" data-testid="bus-seat-ask" onClick={() => askSeats(trip)} disabled={seatBusy === trip.id} className="rounded-xl bg-paper px-3 py-1.5 text-xs font-bold text-brand disabled:opacity-60 dark:bg-night">
+                    <button type="button" data-testid="bus-seat-ask" onClick={() => askSeats(trip)} disabled={seatBusy === trip.id} className="min-h-11 rounded-xl bg-paper px-3 py-1.5 text-xs font-bold text-brand disabled:opacity-60 dark:bg-night">
                       {seatBusy === trip.id ? 'بنقرأ المقاعد...' : seatOpen === trip.id ? 'اقفل المقاعد' : 'اعرض المقاعد'}
                     </button>
                   )}
                   {stops.length > 0 && (
-                    <button type="button" onClick={() => setOpenStops(openStops === trip.id ? '' : trip.id)} className="rounded-xl bg-paper px-3 py-1.5 text-xs font-bold text-brand dark:bg-night">
+                    <button type="button" onClick={() => setOpenStops(openStops === trip.id ? '' : trip.id)} className="min-h-11 rounded-xl bg-paper px-3 py-1.5 text-xs font-bold text-brand dark:bg-night">
                       {openStops === trip.id ? 'اقفل المحطات' : 'عرض المحطات'}
                     </button>
                   )}

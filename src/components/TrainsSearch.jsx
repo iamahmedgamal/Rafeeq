@@ -36,7 +36,7 @@ export default function TrainsSearch({ lang = 'ar', from = '', to = '', date = '
     setQuery('')
   }
   const station = (kind, value, label) => (
-    <button key={kind} type="button" onClick={() => { setQuery(''); setPicker(kind) }} data-testid={`trains-pick-${kind}`} className="flex min-w-0 flex-col items-start gap-0.5 rounded-2xl border border-line bg-paper px-3 py-2 text-start dark:border-night-line dark:bg-night">
+    <button key={kind} type="button" onClick={() => { setQuery(''); setPicker(kind) }} data-testid={`trains-pick-${kind}`} className="min-h-11 flex min-w-0 flex-col items-start gap-0.5 rounded-2xl border border-line bg-paper px-3 py-2 text-start dark:border-night-line dark:bg-night">
       <span className="text-xs font-bold text-slate-500 dark:text-slate-400">{label}</span>
       <span className="w-full truncate font-extrabold text-nile dark:text-white">{value ? enrPlaceAr(value) : trEn('اختار محطة', lang)}</span>
     </button>
@@ -68,11 +68,11 @@ export default function TrainsSearch({ lang = 'ar', from = '', to = '', date = '
         </div>
         <div className="flex items-center justify-between">
           <h4 className="text-sm font-extrabold text-nile dark:text-white">{picker === 'from' ? trEn('اختار محطة القيام', lang) : trEn('اختار محطة النزول', lang)}</h4>
-          <button type="button" onClick={() => setPicker('')} aria-label={trEn('إغلاق', lang)} className="rounded-xl bg-slate-100 px-2 py-1 dark:bg-night">×</button>
+          <button type="button" onClick={() => setPicker('')} aria-label={trEn('إغلاق', lang)} className="min-h-11 rounded-xl bg-slate-100 px-2 py-1 dark:bg-night">×</button>
         </div>
-        <input autoFocus type="search" aria-label={trEn('اكتب اسم المحطة', lang)} value={query} onChange={event => setQuery(event.target.value)} placeholder={trEn('اكتب اسم المحطة', lang)} className="w-full rounded-xl border border-line bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night"/>
+        <input autoFocus type="search" aria-label={trEn('اكتب اسم المحطة', lang)} value={query} onChange={event => setQuery(event.target.value)} placeholder={trEn('اكتب اسم المحطة', lang)} className="min-h-11 w-full rounded-xl border border-line bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night"/>
         <div className="flex-1 space-y-1 overflow-y-auto">
-          {options.map(item => <button key={item.id} type="button" onClick={() => pick(item.ar)} className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-start text-xs font-bold hover:bg-slate-50 dark:hover:bg-night">
+          {options.map(item => <button key={item.id} type="button" onClick={() => pick(item.ar)} className="min-h-11 flex w-full items-center justify-between rounded-xl px-3 py-2 text-start text-xs font-bold hover:bg-slate-50 dark:hover:bg-night">
             <span>{enrPlaceAr(item.ar)}</span>
             <bdi dir="ltr" className="text-slate-400">{item.en}</bdi>
           </button>)}

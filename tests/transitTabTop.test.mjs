@@ -21,6 +21,6 @@ test('the booking line sits under the list, not above it', () => {
 
 test('the explanation lives in the sources fold at the bottom', () => {
   const t = read('Transit.jsx')
-  assert.match(t, /<summary className="cursor-pointer font-bold">عن المصدر<\/summary>/)
+  assert.match(t, /<summary className="min-h-11 cursor-pointer font-bold">عن المصدر<\/summary>/)
   assert.match(t, /نتائج بحث مسجلة من موقع حجز السكة الحديد الرسمي، مش جدول دائم ولا سعر حالي ولا تأكيد مقاعد/)
 })

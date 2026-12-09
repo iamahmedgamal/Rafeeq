@@ -8,7 +8,7 @@ import { trEn } from '../utils/i18nContent'
 const PERIODS = [['all', 'الكل'], ['dawn', 'فجراً'], ['morning', 'صباحاً'], ['afternoon', 'بعد الضهر'], ['night', 'مساءً']]
 const SORTS = [['time', 'حسب القيام'], ['cheap', 'الأرخص أولاً']]
 
-const chip = on => `min-h-9 whitespace-nowrap rounded-full px-3 text-xs font-bold ${on ? 'bg-brand text-white' : 'border border-line bg-paper text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300'}`
+const chip = on => `min-h-11 whitespace-nowrap rounded-full px-3 text-xs font-bold ${on ? 'bg-brand text-white' : 'border border-line bg-paper text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300'}`
 
 function Group({ title, hint, children }) {
   return <div className="space-y-1.5">
@@ -26,7 +26,7 @@ export default function TrainsFilters({ lang = 'ar', open = false, onClose, valu
     <div role="dialog" aria-modal="true" aria-label={trEn('فلترة القطارات', lang)} data-testid="trains-filters" onClick={event => event.stopPropagation()} className="flex max-h-[85vh] w-full max-w-md flex-col rounded-t-3xl bg-white dark:bg-night-2 sm:rounded-3xl">
       <div className="flex items-center justify-between border-b border-line px-4 py-3 dark:border-night-line">
         <h4 className="text-base font-extrabold text-nile dark:text-white">{trEn('فلترة القطارات', lang)}</h4>
-        <button type="button" onClick={onClose} aria-label={trEn('إغلاق', lang)} className="rounded-xl bg-slate-100 px-2.5 py-1 text-sm dark:bg-night">×</button>
+        <button type="button" onClick={onClose} aria-label={trEn('إغلاق', lang)} className="min-h-11 rounded-xl bg-slate-100 px-2.5 py-1 text-sm dark:bg-night">×</button>
       </div>
 
       <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 py-3">
