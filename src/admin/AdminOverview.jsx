@@ -16,6 +16,7 @@ import { LineChart } from './LineChart'
 import { queueStateLabel, withDeadline } from './queueState'
 import { cachedSeriesInfo, seriesForRange, seriesPoints } from './chartSeries'
 import { overviewQueueRowCount, overviewTicketCount, overviewTicketState } from './overviewTicketCount'
+import { queueCardState } from './queueCardState'
 import { DAY, PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, breakdown, dailySeries, pct, countSince, providerOf } from './analytics'
 import { validAuthMetricSummary, METRIC_DEFINITIONS } from './metricDefinitions'
 import { useMetricClock } from './useMetricClock'
@@ -242,6 +243,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   // The card counts sections with work waiting, not the items inside them: a sum printed under a label about queues
   // read as a queue count. Only rows that were actually read are measured, and the foot says how many were.
   const measuredQueues = queue.map(item => overviewQueueRowCount(queueCounts, ticketCount, item.tab)?.value).filter(Number.isFinite)
+  const queueCard = queueCardState({ queueTotal: queue.length, measured: measuredQueues.length, needs: measuredQueues.filter(value => value > 0).length })
   const queueNeeds = measuredQueues.filter(value => value > 0).length
   const queueShown = visibleQueue.length > 0 || canReadTickets
   const sources = d.sources || {}
@@ -264,7 +266,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         <Stat label="نشطين آخر 30 يوم (مسجلين من الإطلاق)" value={d.usersLoaded&&Number.isFinite(act.mau)?fmtNum(act.mau):'لسه ما اتقرأش'} icon={Activity} foot={d.usersLoaded?(usersCapped?'وصلنا لحد 1000 سجل، الرقم تقريبي':'عدّ من سجلات المسجلين من الإطلاق مباشرة، مش اتصال حي'):status('users')} />
         <Stat label="كل سجلات المستخدمين من الإطلاق" value={Number.isFinite(uc?.all)?fmtNum(uc.all):'لسه ما اتقرأش'} icon={Users} foot={uc ? 'عدّ مباشر من الخادم للسجلات المسجّلة من تاريخ الإطلاق، نفس تعريف القايمة اللي تحت، مش حسابات دخول' : status('userCounts')} />
         <Stat label="نشطين آخر 30 يوم (كل السجلات)" value={Number.isFinite(uc?.active30)?fmtNum(uc.active30):'لسه ما اتقرأش'} icon={Activity} foot={uc ? 'عدّ مباشر من الخادم حسب آخر ظهور، مش اتصال حي' : status('userCounts')} />
-        <Stat label="أقسام فيها شغل مستني" value={queue.length&&measuredQueues.length===queue.length?fmtNum(queueNeeds):measuredQueues.length?'—':'لسه ما اتقرأش'} icon={LifeBuoy} tone={queueNeeds ? 'warn' : 'brand'} foot={measuredQueues.length?`اتراجع ${measuredQueues.length} من ${queue.length} أقسام${measuredQueues.length<queue.length?'، والباقي لسه ما اتقرأش':''}`:undefined} />
+        <Stat label="أقسام فيها شغل مستني" value={typeof queueCard.value==='number'?fmtNum(queueCard.value):queueCard.value} icon={LifeBuoy} tone={queueNeeds ? 'warn' : 'brand'} foot={queueCard.foot||undefined} />
       </div>
       {/* The card earns its place only when something is waiting on a person: rows that still have work,
           or one quiet line when nothing does. Rows that were never read are counted in that line instead of

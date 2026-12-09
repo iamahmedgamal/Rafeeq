@@ -10,7 +10,9 @@ test('the four headline counters name an unread source instead of printing a das
   assert.ok(src.includes("value={d.usersLoaded&&Number.isFinite(act.mau)?fmtNum(act.mau):'لسه ما اتقرأش'}"))
   assert.ok(src.includes("value={Number.isFinite(uc?.all)?fmtNum(uc.all):'لسه ما اتقرأش'}"))
   assert.ok(src.includes("value={Number.isFinite(uc?.active30)?fmtNum(uc.active30):'لسه ما اتقرأش'}"))
-  assert.ok(src.includes("value={measuredQueues.length ? fmtNum(queueNeeds) : 'لسه ما اتقرأش'}"))
+  // 2026-12-09: the queue counter takes its value from queueCardState(), which is tested by rendering the card
+  // (tests/overviewQueueCardRenders.test.mjs). The other three counters are unchanged and still checked here.
+  assert.ok(src.includes("value={typeof queueCard.value==='number'?fmtNum(queueCard.value):queueCard.value}"))
 })
 
 test('no null is handed to fmtNum in those counters', () => {

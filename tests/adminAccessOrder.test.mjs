@@ -46,8 +46,12 @@ test('the queue card keeps its permission gate and its tickets shortcut', () => 
 test('the queue figure counts sections and says so', () => {
   assert.match(overview, /const measuredQueues = queue\.map\(item => overviewQueueRowCount\(queueCounts, ticketCount, item\.tab\)\?\.value\)\.filter\(Number\.isFinite\)/, 'only rows that were read are measured')
   assert.match(overview, /const queueNeeds = measuredQueues\.filter\(value => value > 0\)\.length/, 'the number is a count of sections with work')
-  assert.match(overview, /<Stat label="أقسام فيها شغل مستني" value=\{measuredQueues\.length \? fmtNum\(queueNeeds\) : 'لسه ما اتقرأش'\}/, 'the label matches the number, and nothing measured names the state instead of a dash')
-  assert.match(overview, /foot=\{measuredQueues\.length \? `اتراجع \$\{measuredQueues\.length\} من \$\{queue\.length\} أقسام`/, 'the foot says how many sections were measured')
+  // 2026-12-09: the value and the line under it moved into queueCardState() so that a render test can check what
+  // a person actually sees (tests/overviewQueueCardRenders.test.mjs). This guard names the same two things at the
+  // card's call site instead of matching the expression that used to be inline.
+  assert.match(overview, /<Stat label="أقسام فيها شغل مستني" value=\{typeof queueCard\.value==='number'\?fmtNum\(queueCard\.value\):queueCard\.value\}/, 'the label matches the number, and an unknown count is a named state')
+  assert.match(overview, /foot=\{queueCard\.foot\|\|undefined\}/, 'the foot comes from the same decision as the value')
+  assert.match(overview, /const queueCard = queueCardState\(\{ queueTotal: queue\.length, measured: measuredQueues\.length, needs: measuredQueues\.filter\(value => value > 0\)\.length \}\)/, 'the card reads its state from queueCardState')
 })
 
 test('the overview still reads once per session, and adds no read', () => {
