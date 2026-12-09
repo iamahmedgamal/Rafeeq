@@ -160,6 +160,15 @@ for (const rel of (corpus.policy_relationships || [])) {
   if (key && !relByKey.has(key)) relByKey.set(key, { source: rel.source || '', checkedAt: rel.checkedAt || '' })
 }
 
+// A day a person reads is written in words. A note is text a person reads in the brand table, so a day inside one
+// is spelled out; the corpus writes its working notes in English, so the words are English. checkedAt stays a machine
+// date: it is compared, sorted and formatted at render (arDate), so it is not text.
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const dayWords = (y, m, d) => `${Number(d)} ${MONTHS[Number(m) - 1]} ${y}`
+const daysInWords = text => String(text)
+  .replace(/(?<![\w-])(\d{4})-(\d{2})-(\d{2})(?![\w-])/g, (m, y, mo, d) => dayWords(y, mo, d))
+  .replace(/(?<![\w/])(\d{1,2})\/(\d{1,2})\/(\d{4})(?![\w/])/g, (m, d, mo, y) => dayWords(y, mo, d))
+
 // ---------------------------------------------------------------- brand rows
 
 const disp = new Map()
@@ -168,7 +177,7 @@ for (const r of live) {
   // display is a corpus field, so the generator never needs a previous output to name a brand.
   const brand = r.app_brand || r.display || brandOf(r)
   disp.set(r.id, brand)
-  let note = r.note || ''
+  let note = daysInWords(r.note || '')
   let checked = r.checkedAt || ''
   // An owner-ruling row is dated to the day of the ruling, and its note opens with that date, so a
   // row can never claim a ruling it carries no date for.
@@ -176,8 +185,8 @@ for (const r of live) {
     const ruled = String(r.rulingDate || checked || '')
     if (ruled) {
       const [yy, mm, dd] = ruled.split('-')
-      const dmy = `${dd}/${mm}/${yy}`
-      if (!new RegExp('Owner ruling \\d{2}/\\d{2}/\\d{4}').test(note)) note = note ? `Owner ruling ${dmy}: ${note}` : `Owner ruling ${dmy}`
+      const words = dayWords(yy, mm, dd)
+      if (!/Owner ruling \d{1,2} [A-Z][a-z]+ \d{4}/.test(note)) note = note ? `Owner ruling ${words}: ${note}` : `Owner ruling ${words}`
       checked = ruled
     }
   }
@@ -224,7 +233,9 @@ const tierLines = ['export const BOYCOTT_TIERS = {']
 const tierEntries = Object.entries(TIERS)
 tierEntries.forEach(([key, def], i) => {
   tierLines.push(`  ${JSON.stringify(key)}: {`)
-  tierLines.push(Object.entries(def).map(([k, v]) => `    ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n'))
+  // The tier text is read on the brand card, so a day inside it is spelled in words like a note. publishedAt is
+  // left alone: it is the machine date the tier text is checked against, not text a person reads.
+  tierLines.push(Object.entries(def).map(([k, v]) => `    ${JSON.stringify(k)}: ${JSON.stringify((k === 'ar' || k === 'en') && typeof v === 'string' ? daysInWords(v) : v)}`).join(',\n'))
   tierLines.push('  }' + (i < tierEntries.length - 1 ? ',' : ''))
 })
 tierLines.push('}')

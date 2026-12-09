@@ -76,15 +76,15 @@ export const BOYCOTT_TIERS = {
     "tone": "pressure"
   },
   "egypt-press-documented": {
-    "ar": "ذكرها تقرير صحفي عن أثر المقاطعة في مصر (2025-09-07)",
-    "en": "Named in a press report on the boycott in Egypt (2025-09-07)",
+    "ar": "ذكرها تقرير صحفي عن أثر المقاطعة في مصر (7 September 2025)",
+    "en": "Named in a press report on the boycott in Egypt (7 September 2025)",
     "kind": "press",
     "publishedAt": "2025-09-07",
     "tone": "unknown"
   },
   "egypt-press-reported-list": {
-    "ar": "ظهرت في قوائم مقاطعة متداولة نشرتها صحيفة (2023-11-04). أساس أضعف من دليل البدائل، لكن قائمة منشورة تسمي الجهة هي مصدر، والحكم قائم.",
-    "en": "Appeared on circulated boycott lists reported by a newspaper (2023-11-04). A weaker basis than the alternatives guide, but a published list naming the entity is a source and the verdict stands.",
+    "ar": "ظهرت في قوائم مقاطعة متداولة نشرتها صحيفة (4 November 2023). أساس أضعف من دليل البدائل، لكن قائمة منشورة تسمي الجهة هي مصدر، والحكم قائم.",
+    "en": "Appeared on circulated boycott lists reported by a newspaper (4 November 2023). A weaker basis than the alternatives guide, but a published list naming the entity is a source and the verdict stands.",
     "kind": "press",
     "publishedAt": "2023-11-04",
     "tone": "boycott"
@@ -110,7 +110,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.hayat.com/en-tr/our-brands/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'lane-A pass 4'
   },
   {
@@ -120,7 +120,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://beesline.com/en-lb/pages/about',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -130,7 +130,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.parkvillepharma.com/our-company/about-us',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -140,7 +140,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://sebamed.com/en/info/company/about-us/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -150,7 +150,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.galderma.com/cetaphil',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -160,7 +160,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://naos.com/en/who-we-are/who-is-naos',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -170,7 +170,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.eau-thermale-avene.fr/les-marques-pierre-fabre',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -190,7 +190,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.expanscience.com/en',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -200,7 +200,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://sanitalb.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -210,7 +210,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.usa.philips.com/c-m-mo/philips-avent-baby-products/overview',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -220,7 +220,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.artsana.com/brand/chicco/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -230,7 +230,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.pigeon.com/about/corporate/companyprofile/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -250,7 +250,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.mambaby.com/en-us/imprint/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -260,7 +260,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.bigen.jp/global/en/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -270,7 +270,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -290,7 +290,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -300,7 +300,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -310,7 +310,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript'
   },
   {
@@ -320,7 +320,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -330,7 +330,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/personal-care/axe/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript'
   },
   {
@@ -340,7 +340,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -350,7 +350,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/personal-care/clear/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -360,7 +360,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/personal-care/signal/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -370,7 +370,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/personal-care/close-up/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript'
   },
   {
@@ -380,7 +380,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -390,7 +390,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/home-care/cif/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -400,7 +400,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://us.pg.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -440,7 +440,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.perfettivanmelle.com/our-brands/overview/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Catalog spelling alias added 2026-12-06 (BX504-MISMATCH): the bundled catalog writes the brand as Chupa, which folded to a key no row carried.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Catalog spelling alias added 6 December 2026 (BX504-MISMATCH): the bundled catalog writes the brand as Chupa, which folded to a key no row carried.',
     tierSource: 'transcript'
   },
   {
@@ -450,7 +450,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.perfettivanmelle.com/our-brands/overview/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -460,7 +460,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.freudenberg.com/en/technologies/pioneering-portfolio/freudenberg-home-and-cleaning-solutions',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -470,7 +470,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://corp.pilot.co.jp/english/company/overview/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -480,7 +480,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.schwan-stabilo.com/en/company-group/at-a-glance',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -490,7 +490,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.egopharm.com/au/en/about-us/history.html',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -500,7 +500,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.dawaanews.com/avalon-pharma-cosmo-appe-egypt-manufacturing-partnership-2026/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -510,7 +510,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/media/pressreleases/allpressreleases/nestle-completes-acquisition-bountiful-company-brands',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -520,7 +520,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/media/pressreleases/allpressreleases/nestle-completes-acquisition-bountiful-company-brands',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -530,7 +530,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.reckittpro.ae/products/pif-paf-all-insect-killer',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -542,7 +542,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-26' }
   },
@@ -564,7 +564,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-26' }
   },
@@ -575,7 +575,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'rafeeq-verified-family-policy',
     source: 'https://www.pepsico.com/brands/lays',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-23' }
   },
@@ -586,7 +586,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -596,7 +596,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/coffee',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -606,7 +606,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/sites/default/files/2025-02/annual-review-2024-en.pdf',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -616,7 +616,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/allbrands/cerelac',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -626,7 +626,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/allbrands/nido',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -636,7 +636,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.mars.com/our-brands/mars-wrigley',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX388-OWNER-CITE-2, 2026-12-05): https://www.mars.com/our-brands/mars-wrigley, read live, names Maltesers, so the row no longer rests on a marketplace listing alone.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX388-OWNER-CITE-2, 5 December 2026): https://www.mars.com/our-brands/mars-wrigley, read live, names Maltesers, so the row no longer rests on a marketplace listing alone.',
     tierSource: 'transcript'
   },
   {
@@ -646,7 +646,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515690758',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -678,7 +678,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://egyptdwa.com/m/9090',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -690,7 +690,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.dawaagate.com/medicine/gaviscon-liquid-24-sachets-10-ml',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -702,7 +702,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.colgatepalmolive.com/en-us/brands',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX385-OWNER-CITE, 2026-12-05): https://www.colgatepalmolive.com/en-us/brands, read live, names elmex, so the row no longer rests on a marketplace listing alone.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX385-OWNER-CITE, 5 December 2026): https://www.colgatepalmolive.com/en-us/brands, read live, names elmex, so the row no longer rests on a marketplace listing alone.',
     tierSource: 'transcript'
   },
   {
@@ -712,7 +712,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.colgatepalmolive.com/en-us/brands',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX385-OWNER-CITE, 2026-12-05): https://www.colgatepalmolive.com/en-us/brands, read live, names meridol, so the row no longer rests on a marketplace listing alone.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX385-OWNER-CITE, 5 December 2026): https://www.colgatepalmolive.com/en-us/brands, read live, names meridol, so the row no longer rests on a marketplace listing alone.',
     tierSource: 'transcript'
   },
   {
@@ -722,7 +722,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/1024305/000102430526000048/coty-20260630.htm',
     checkedAt: '2026-12-07',
-    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. 2026-12-07: parent filing written into the row (lane-A pass 24). The Coty 10-K cover is cited here with its page and jurisdiction line, so the row no longer points at BX79 for the parent proof.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. 7 December 2026: parent filing written into the row (lane-A pass 24). The Coty 10-K cover is cited here with its page and jurisdiction line, so the row no longer points at BX79 for the parent proof.',
     tierSource: 'transcript'
   },
   {
@@ -732,7 +732,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.rbi.com/English/brands/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Bare-brand alias added 2026-12-06 (BX501-BARE-BRAND): the bare name lived only on a retired duplicate row, so typing it resolved to nothing. Display brand set to \'Burger King\' 2026-12-06 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was \'burgerkingegypt\' and the app\'s fixed prominence list, which holds the bare brand key, could not rank it. Variant alias برجركنج (no space) added 2026-12-06 on the owner\'s instruction: it is the same name typed without the space, and no Egyptian page was found writing that exact form when searched on 2026-12-06; Egyptian pages (talabat, elmenus, menuegypt) write برجر كينج. Recorded as a typed variant, not as a sourced spelling. (BX524-VARIANT-01) This alias exists so that a search answers; it is not asserted as the brand\'s spelling. Attested Egyptian spelling برجر كينج (with the yeh) added 2026-12-06: elmenus.com and menuegypt.com both write it that way in their Egyptian listings, so the shipped برجر كنج is not the only spelling on Egyptian pages. talabat.com writes the form already shipped, برجر كنج, so it is not counted as evidence for the yeh spelling. (BX524-VARIANT-05) Tier relabelled 2026-12-06 (BX-RBI-01): the row said us-parent-rule while its basis rested on the user\'s own 5 December ruling on the RBI group, which is the owner-ruling shape already used on Tim Hortons (BX188-007). Verdict unchanged. The American brand company is now context only, because the group\'s parent, Restaurant Brands International, is Canadian and an American parent was never the reason for this verdict.',
+    note: 'Owner ruling 5 December 2026: Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Bare-brand alias added 6 December 2026 (BX501-BARE-BRAND): the bare name lived only on a retired duplicate row, so typing it resolved to nothing. Display brand set to \'Burger King\' 6 December 2026 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was \'burgerkingegypt\' and the app\'s fixed prominence list, which holds the bare brand key, could not rank it. Variant alias برجركنج (no space) added 6 December 2026 on the owner\'s instruction: it is the same name typed without the space, and no Egyptian page was found writing that exact form when searched on 6 December 2026; Egyptian pages (talabat, elmenus, menuegypt) write برجر كينج. Recorded as a typed variant, not as a sourced spelling. (BX524-VARIANT-01) This alias exists so that a search answers; it is not asserted as the brand\'s spelling. Attested Egyptian spelling برجر كينج (with the yeh) added 6 December 2026: elmenus.com and menuegypt.com both write it that way in their Egyptian listings, so the shipped برجر كنج is not the only spelling on Egyptian pages. talabat.com writes the form already shipped, برجر كنج, so it is not counted as evidence for the yeh spelling. (BX524-VARIANT-05) Tier relabelled 6 December 2026 (BX-RBI-01): the row said us-parent-rule while its basis rested on the user\'s own 5 December ruling on the RBI group, which is the owner-ruling shape already used on Tim Hortons (BX188-007). Verdict unchanged. The American brand company is now context only, because the group\'s parent, Restaurant Brands International, is Canadian and an American parent was never the reason for this verdict.',
     tierSource: 'transcript'
   },
   {
@@ -742,7 +742,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.rbi.com/English/brands/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Bare-brand alias added 2026-12-06 (BX501-BARE-BRAND): the bare name lived only on a retired duplicate row, so typing it resolved to nothing. Tier relabelled 2026-12-06 (BX-RBI-01): the row said us-parent-rule while its basis rested on the user\'s own 5 December ruling on the RBI group, which is the owner-ruling shape already used on Tim Hortons (BX188-007). Verdict unchanged. The American brand company is now context only, because the group\'s parent, Restaurant Brands International, is Canadian and an American parent was never the reason for this verdict.',
+    note: 'Owner ruling 5 December 2026: Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Bare-brand alias added 6 December 2026 (BX501-BARE-BRAND): the bare name lived only on a retired duplicate row, so typing it resolved to nothing. Tier relabelled 6 December 2026 (BX-RBI-01): the row said us-parent-rule while its basis rested on the user\'s own 5 December ruling on the RBI group, which is the owner-ruling shape already used on Tim Hortons (BX188-007). Verdict unchanged. The American brand company is now context only, because the group\'s parent, Restaurant Brands International, is Canadian and an American parent was never the reason for this verdict.',
     tierSource: 'transcript'
   },
   {
@@ -752,7 +752,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.loacker.com/int/en/about-us/the-story-of-a-family/our-history.html',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX361-BASIS-REPAIR-3, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX361-BASIS-REPAIR-3, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -762,7 +762,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://gandour.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -792,7 +792,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.deliveryhero.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -812,7 +812,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.sec.gov/Archives/edgar/data/1756708/000175670826000015/R7.htm',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -822,7 +822,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.breadfast.com/',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://breadfast.com/, read live, names Breadfast, so the row no longer rests on a marketplace listing alone. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://breadfast.com/, read live, names Breadfast, so the row no longer rests on a marketplace listing alone. Ownership citation added (BX390-OWNER-CITE-4, 2026-12-05): https://www.ycombinator.com/companies/breadfast (names Breadfast); https://www.menabytes.com/breadfast-yc-series-a/ (names Breadfast), read live, so the row no longer rests on a marketplace listing alone.',
+    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://breadfast.com/, read live, names Breadfast, so the row no longer rests on a marketplace listing alone. Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://breadfast.com/, read live, names Breadfast, so the row no longer rests on a marketplace listing alone. Ownership citation added (BX390-OWNER-CITE-4, 5 December 2026): https://www.ycombinator.com/companies/breadfast (names Breadfast); https://www.menabytes.com/breadfast-yc-series-a/ (names Breadfast), read live, so the row no longer rests on a marketplace listing alone.',
     tierSource: 'transcript'
   },
   {
@@ -842,7 +842,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.nspo.com.eg/nspo/ar/safi.html',
     checkedAt: '2026-12-06',
-    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.\nBX128-REPAIR (2026-12-06): the owner line now names the company the NSPO\'s own page names, the basis names the sources that say it, and the NSPO page is pinned as the reason URL. Verdict unchanged (no).\nWATCH: the Egyptian state has been offering a stake in Safi to strategic investors (Masrawy 2023-03-13; Enterprise 2026-06-16). A stake sold to a US or Israeli investor flips this row to YES under the criteria. Still NSPO-owned today.',
+    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.\nBX128-REPAIR (6 December 2026): the owner line now names the company the NSPO\'s own page names, the basis names the sources that say it, and the NSPO page is pinned as the reason URL. Verdict unchanged (no).\nWATCH: the Egyptian state has been offering a stake in Safi to strategic investors (Masrawy 13 March 2023; Enterprise 16 June 2026). A stake sold to a US or Israeli investor flips this row to YES under the criteria. Still NSPO-owned today.',
     tierSource: 'transcript'
   },
   {
@@ -882,7 +882,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://almalnews.com/439496/%D8%AD%DA%AF%D9%85-%D9%82%D8%B6%D8%A7%D8%A6%D9%8A-%D8%A8%D8%A3%D8%AD%D9%82%D9%8A%D8%A9-%D9%83%D9%88%D9%83%D8%A7%D9%83%D9%88%D9%84%D8%A7-%D9%85%D8%B5%D8%B1-%D9%81%D9%8A-%D8%B9%D9%84%D8%A7%D9%85%D8%A9/',
     checkedAt: '2026-12-06',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     relationship: { source: 'https://www.coca-cola.com/eg/en/brands/schweppes', checkedAt: '2026-11-26' }
   },
@@ -893,7 +893,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513975508',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -905,7 +905,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.monsterbevcorp.com/our-brands',
     checkedAt: '2026-12-07',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. US nationality: Monster Beverage is an American company (Corona, California). Boycotted under the US-nationality rule. Egyptian retail on amazon.eg. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://www.monsterbevcorp.com/our-brands, read live, names Monster, so the row no longer rests on a marketplace listing alone. Brand-name alias added 2026-12-06 (BX495): the duplicate row carried this brand as its display name, so the name has to keep answering after the duplicate is retired. 2026-12-07: parent filing written into the row (lane-A pass 24). The company\'s own 10-K cover is cited with its page, so the verdict no longer rests on a generic \'American company\' line.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. US nationality: Monster Beverage is an American company (Corona, California). Boycotted under the US-nationality rule. Egyptian retail on amazon.eg. Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://www.monsterbevcorp.com/our-brands, read live, names Monster, so the row no longer rests on a marketplace listing alone. Brand-name alias added 6 December 2026 (BX495): the duplicate row carried this brand as its display name, so the name has to keep answering after the duplicate is retired. 7 December 2026: parent filing written into the row (lane-A pass 24). The company\'s own 10-K cover is cited with its page, so the verdict no longer rests on a generic \'American company\' line.',
     tierSource: 'transcript'
   },
   {
@@ -915,7 +915,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://powerhorse.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -925,7 +925,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/allbrands/nesquik',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -935,7 +935,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/allbrands/milo',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -945,7 +945,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.danone.com/brands/specialized-nutrition.html',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -955,7 +955,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.danone.com/content/dam/corp/global/danonecom/medias/medias-en/2019/localnews/Danone_Egypt_Receives_BCorp_Certification.pdf',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -965,7 +965,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/allbrands/nan',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -975,7 +975,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/allbrands/s-26',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -985,7 +985,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.dawaagate.com/medicine/similac-2-milk-350-gm',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript'
   },
   {
@@ -1015,7 +1015,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.henkel.com/our-businesses/somat-26504',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript'
   },
   {
@@ -1025,7 +1025,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/1024305/000102430526000048/coty-20260630.htm',
     checkedAt: '2026-12-07',
-    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. 2026-12-07: parent filing written into the row (lane-A pass 24). The Coty 10-K cover is cited here with its page and jurisdiction line, so the row no longer points at BX79 for the parent proof.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. 7 December 2026: parent filing written into the row (lane-A pass 24). The Coty 10-K cover is cited here with its page and jurisdiction line, so the row no longer points at BX79 for the parent proof.',
     tierSource: 'transcript'
   },
   {
@@ -1035,7 +1035,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://us.pg.com/brands/secret/',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://us.pg.com/brands/secret/, read live, names Secret, so the row no longer rests on a marketplace listing alone.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://us.pg.com/brands/secret/, read live, names Secret, so the row no longer rests on a marketplace listing alone.',
     tierSource: 'transcript'
   },
   {
@@ -1045,7 +1045,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.reuters.com/article/business/p-g-to-sell-soap-brands-camay-and-zest-to-unilever-idUSKBN0K01OM/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript'
   },
   {
@@ -1065,7 +1065,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://ahp.alharamainperfumes.com/about-us/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -1075,7 +1075,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://en-ae.ajmal.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -1085,7 +1085,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://uae.swissarabian.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -1095,7 +1095,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514797851',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -1107,7 +1107,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=516352986',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -1119,7 +1119,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513646430',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -1131,7 +1131,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-priority',
     source: 'https://bdsmovement.net/ar/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-06',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. US nationality: HP Inc is an American company (Palo Alto). Boycotted under the US-nationality rule. Egyptian retail at B.Tech. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://www.hp.com/us-en/home.html, read live, names HP, so the row no longer rests on a marketplace listing alone. Tier restored 2026-12-05: the corpus had replaced the campaign tier with an ownership tier; the campaign tier is what the row shipped with and what the app campaign reasoning reads. Source order fixed 2026-12-06 (BX483): the B.Tech product page is dropped from the row\'s sources because a marketplace listing cannot carry a verdict; HP\'s own About Us pages lead instead. HP Inc.\'s own 10-K and office-locations page put the company at Palo Alto, California. Basis corrected 2026-12-06: tier_basis no longer cites a retailer as the campaign source; the BNC guide (Arabic edition) is primary.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. US nationality: HP Inc is an American company (Palo Alto). Boycotted under the US-nationality rule. Egyptian retail at B.Tech. Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://www.hp.com/us-en/home.html, read live, names HP, so the row no longer rests on a marketplace listing alone. Tier restored 5 December 2026: the corpus had replaced the campaign tier with an ownership tier; the campaign tier is what the row shipped with and what the app campaign reasoning reads. Source order fixed 6 December 2026 (BX483): the B.Tech product page is dropped from the row\'s sources because a marketplace listing cannot carry a verdict; HP\'s own About Us pages lead instead. HP Inc.\'s own 10-K and office-locations page put the company at Palo Alto, California. Basis corrected 6 December 2026: tier_basis no longer cites a retailer as the campaign source; the BNC guide (Arabic edition) is primary.',
     tierSource: 'transcript'
   },
   {
@@ -1141,7 +1141,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-priority',
     source: 'https://www.dell.com/en-us',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. US nationality: Dell Technologies is an American company (Round Rock, Texas). Boycotted under the US-nationality rule. Egyptian retail on amazon.eg. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://www.dell.com/en-us, read live, names Dell, so the row no longer rests on a marketplace listing alone. Tier restored 2026-12-05: the corpus had replaced the campaign tier with an ownership tier; the campaign tier is what the row shipped with and what the app campaign reasoning reads.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. US nationality: Dell Technologies is an American company (Round Rock, Texas). Boycotted under the US-nationality rule. Egyptian retail on amazon.eg. Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://www.dell.com/en-us, read live, names Dell, so the row no longer rests on a marketplace listing alone. Tier restored 5 December 2026: the corpus had replaced the campaign tier with an ownership tier; the campaign tier is what the row shipped with and what the app campaign reasoning reads.',
     tierSource: 'transcript'
   },
   {
@@ -1151,7 +1151,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.apple.com/',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. US nationality: Apple Inc is an American company (Cupertino). Boycotted under the US-nationality rule. Egyptian retail at B.Tech (Apple brand page). Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://www.apple.com/, read live, names Apple, so the row no longer rests on a marketplace listing alone.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. US nationality: Apple Inc is an American company (Cupertino). Boycotted under the US-nationality rule. Egyptian retail at B.Tech (Apple brand page). Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://www.apple.com/, read live, names Apple, so the row no longer rests on a marketplace listing alone.',
     tierSource: 'transcript'
   },
   {
@@ -1201,7 +1201,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513646430',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -1213,7 +1213,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.harman.com/company',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://www.harman.com/company, read live, names JBL, so the row no longer rests on a marketplace listing alone.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://www.harman.com/company, read live, names JBL, so the row no longer rests on a marketplace listing alone.',
     tierSource: 'transcript'
   },
   {
@@ -1223,7 +1223,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=516352986',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -1235,7 +1235,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.microsoft.com/en-us/store/b/xbox',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. US nationality: Microsoft is an American company. Boycotted under the US-nationality rule. Egyptian retail at B.Tech. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://www.microsoft.com/en-us/store/b/xbox, read live, names Xbox, so the row no longer rests on a marketplace listing alone.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. US nationality: Microsoft is an American company. Boycotted under the US-nationality rule. Egyptian retail at B.Tech. Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://www.microsoft.com/en-us/store/b/xbox, read live, names Xbox, so the row no longer rests on a marketplace listing alone.',
     tierSource: 'transcript'
   },
   {
@@ -1245,7 +1245,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.apple.com/beats/',
     checkedAt: '2026-12-05',
-    note: 'Alias narrowed (BX339-ALIAS): the previous alias was a generic word that also belongs to a different brand, so a scan could resolve to the wrong row and show that row\'s verdict. The alias now carries a qualifier; a product that does not match it resolves to unknown, which is the correct answer. Beats keeps بيتس; Peet\'s now carries بيتس كوفي only. Original note: Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Boycotted parent: Beats is Apple-owned; Apple is American. US-nationality rule. Egyptian retail on amazon.eg. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://www.apple.com/beats/, read live, names Beats, so the row no longer rests on a marketplace listing alone.',
+    note: 'Alias narrowed (BX339-ALIAS): the previous alias was a generic word that also belongs to a different brand, so a scan could resolve to the wrong row and show that row\'s verdict. The alias now carries a qualifier; a product that does not match it resolves to unknown, which is the correct answer. Beats keeps بيتس; Peet\'s now carries بيتس كوفي only. Original note: Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Boycotted parent: Beats is Apple-owned; Apple is American. US-nationality rule. Egyptian retail on amazon.eg. Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://www.apple.com/beats/, read live, names Beats, so the row no longer rests on a marketplace listing alone.',
     tierSource: 'transcript'
   },
   {
@@ -1255,7 +1255,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512889965',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -1267,7 +1267,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512897216',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -1279,7 +1279,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.primevideo.com/',
     checkedAt: '2026-12-05',
-    note: 'Checked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged.',
+    note: 'Checked for a reason page 6 December 2026 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -1299,7 +1299,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.wmg.com/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -1311,7 +1311,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'rafeeq-verified-family-policy',
     source: 'https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Tier moved to rafeeq-verified-family-policy 2026-12-06 (BX498): the row rests on a verified ownership chain to PepsiCo, and the chain is now recorded on the row as a relationship naming the source it was verified from and the day it was verified: PepsiCo\'s own 10-K, read 2026-12-05; the brand-to-parent link is the Egyptian operation the row already names, because no PepsiCo page names Chipsy. The earlier version of this line carried the date 2026-11-23, which came from a test\'s pinned expectation rather than from any check on that day; it is replaced with the dates the sources were actually read. Verdict unchanged (YES). The chain record lives once, in the corpus policy_relationships list (BX498, 2026-12-06); the generator writes it onto this row and into src/data/brandPolicyRelationships.js from that one place, so the same fact is not kept twice with two dates. The row keeps the family-policy tier, which is the verdict label it renders.',
+    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Tier moved to rafeeq-verified-family-policy 6 December 2026 (BX498): the row rests on a verified ownership chain to PepsiCo, and the chain is now recorded on the row as a relationship naming the source it was verified from and the day it was verified: PepsiCo\'s own 10-K, read 5 December 2026; the brand-to-parent link is the Egyptian operation the row already names, because no PepsiCo page names Chipsy. The earlier version of this line carried the date 23 November 2026, which came from a test\'s pinned expectation rather than from any check on that day; it is replaced with the dates the sources were actually read. Verdict unchanged (YES). The chain record lives once, in the corpus policy_relationships list (BX498, 6 December 2026); the generator writes it onto this row and into src/data/brandPolicyRelationships.js from that one place, so the same fact is not kept twice with two dates. The row keeps the family-policy tier, which is the verdict label it renders.',
     tierSource: 'transcript',
     relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-23' }
   },
@@ -1322,7 +1322,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-priority',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-06',
-    note: 'Owner field now names the company instead of a list, and the basis quotes the guide\'s own entry for the brand. Tier and verdict unchanged. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'Owner field now names the company instead of a list, and the basis quotes the guide\'s own entry for the brand. Tier and verdict unchanged. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -1342,7 +1342,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-priority',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-05',
-    note: 'Owner field now names the company instead of a list, and the basis quotes the guide\'s own entry for the brand. Tier and verdict unchanged. Duplicate row BX178-002 (Siemens home appliances) retired into this one and its sources merged. | Owner clarified (BX458 spin-off sweep): the appliances come from BSH, the Bosch-owned appliance company, not from Siemens AG directly; the Siemens brand is licensed. Verdict unchanged at YES. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: BSH Home Appliances Ltd (בי.אס.אייץ.מכשירים ביתיים בע~מ), Israeli company no. 513102178, active, incorporated 17/04/2001; ROBERT BOSCH TECHNOLOGIES ISRAEL  LTD (רוברט בוש טכנולוגיות ישראל  בע~מ), Israeli company no. 515884294, active, incorporated 02/08/2018.',
+    note: 'Owner field now names the company instead of a list, and the basis quotes the guide\'s own entry for the brand. Tier and verdict unchanged. Duplicate row BX178-002 (Siemens home appliances) retired into this one and its sources merged. | Owner clarified (BX458 spin-off sweep): the appliances come from BSH, the Bosch-owned appliance company, not from Siemens AG directly; the Siemens brand is licensed. Verdict unchanged at YES. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: BSH Home Appliances Ltd (בי.אס.אייץ.מכשירים ביתיים בע~מ), Israeli company no. 513102178, active, incorporated 17 April 2001; ROBERT BOSCH TECHNOLOGIES ISRAEL  LTD (רוברט בוש טכנולוגיות ישראל  בע~מ), Israeli company no. 515884294, active, incorporated 2 August 2018.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -1404,7 +1404,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.meta.com/about/company-info/',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names Meta Platforms, Inc. (US). Verdict untouched.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 5 December 2026): it read "US company / registered Israeli subsidiary", which named no company; it now names Meta Platforms, Inc. (US). Verdict untouched.',
     tierSource: 'transcript'
   },
   {
@@ -1414,7 +1414,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.meta.com/about/company-info/',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names Meta Platforms, Inc. (US). Verdict untouched.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 5 December 2026): it read "US company / registered Israeli subsidiary", which named no company; it now names Meta Platforms, Inc. (US). Verdict untouched.',
     tierSource: 'transcript'
   },
   {
@@ -1424,7 +1424,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.meta.com/about/company-info/',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names Meta Platforms, Inc. (US). Verdict untouched.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 5 December 2026): it read "US company / registered Israeli subsidiary", which named no company; it now names Meta Platforms, Inc. (US). Verdict untouched.',
     tierSource: 'transcript'
   },
   {
@@ -1444,7 +1444,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://about.google/company-info/',
     checkedAt: '2026-12-07',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names Google LLC / Alphabet Inc. (US). Verdict untouched. 2026-12-07: parent filing written into the row (lane-A pass 25). The parent\'s own 10-K cover is cited with its page and jurisdiction line, so the verdict no longer rests on a generic \'American company\' line.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 5 December 2026): it read "US company / registered Israeli subsidiary", which named no company; it now names Google LLC / Alphabet Inc. (US). Verdict untouched. 7 December 2026: parent filing written into the row (lane-A pass 25). The parent\'s own 10-K cover is cited with its page and jurisdiction line, so the verdict no longer rests on a generic \'American company\' line.',
     tierSource: 'transcript'
   },
   {
@@ -1454,7 +1454,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://en.wikipedia.org/wiki/X_Corp.',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX391-X-CORP, 2026-12-05): https://about.x.com/en, read in a browser (the fetcher returns only a script shell), is X Corp\'s own company site and its footer reads "(c) 2026 X Corp.", so the row no longer rests on a Wikipedia article. The owner string still reads "US company / registered Israeli subsidiary", which names no company; that placeholder is left for a separate decision across all 56 rows that carry it. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names X Corp (US). Verdict untouched. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Alias إكس removed 2026-12-06 (BX495): it is the other brand\'s name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX391-X-CORP, 5 December 2026): https://about.x.com/en, read in a browser (the fetcher returns only a script shell), is X Corp\'s own company site and its footer reads "(c) 2026 X Corp.", so the row no longer rests on a Wikipedia article. The owner string still reads "US company / registered Israeli subsidiary", which names no company; that placeholder is left for a separate decision across all 56 rows that carry it. Owner field corrected (BX392-TIER-LABELS, 5 December 2026): it read "US company / registered Israeli subsidiary", which named no company; it now names X Corp (US). Verdict untouched. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Alias إكس removed 6 December 2026 (BX495): it is the other brand\'s name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it.',
     tierSource: 'transcript'
   },
   {
@@ -1464,7 +1464,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.snap.com/',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names Snap Inc. (US). Verdict untouched.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 5 December 2026): it read "US company / registered Israeli subsidiary", which named no company; it now names Snap Inc. (US). Verdict untouched.',
     tierSource: 'transcript'
   },
   {
@@ -1474,7 +1474,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.microsoft.com/en-us/about',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names Microsoft Corporation (US). Verdict untouched.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 5 December 2026): it read "US company / registered Israeli subsidiary", which named no company; it now names Microsoft Corporation (US). Verdict untouched.',
     tierSource: 'transcript'
   },
   {
@@ -1484,7 +1484,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-pressure',
     source: 'https://bdsmovement.net/ar/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-06',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://www.amazon.com/, read live, names Amazon, so the row no longer rests on a marketplace listing alone. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names Amazon.com, Inc. (US). Verdict untouched. Tier restored 2026-12-05: the corpus had replaced the campaign tier with an ownership tier; the campaign tier is what the row shipped with and what the app campaign reasoning reads. Marked as a brand row on 5 December 2026, so its product rows can point at it. Basis corrected 2026-12-06: the campaign basis is the BNC guide, not Amazon\'s own corporate page, which stays as identification only.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://www.amazon.com/, read live, names Amazon, so the row no longer rests on a marketplace listing alone. Owner field corrected (BX392-TIER-LABELS, 5 December 2026): it read "US company / registered Israeli subsidiary", which named no company; it now names Amazon.com, Inc. (US). Verdict untouched. Tier restored 5 December 2026: the corpus had replaced the campaign tier with an ownership tier; the campaign tier is what the row shipped with and what the app campaign reasoning reads. Marked as a brand row on 5 December 2026, so its product rows can point at it. Basis corrected 6 December 2026: the campaign basis is the BNC guide, not Amazon\'s own corporate page, which stays as identification only.',
     tierSource: 'transcript'
   },
   {
@@ -1494,7 +1494,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=516180353',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names ByteDance Ltd (China). Verdict untouched. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: TIKTOK INFORMATION TECHNOLOGIES TEL-AVIV  LTD (טיקטוק אינפורמיישן טכנולוג\'יס תל-אביב  בע~מ), Israeli company no. 516180353, active, incorporated 25/03/2020.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 5 December 2026): it read "US company / registered Israeli subsidiary", which named no company; it now names ByteDance Ltd (China). Verdict untouched. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: TIKTOK INFORMATION TECHNOLOGIES TEL-AVIV  LTD (טיקטוק אינפורמיישן טכנולוג\'יס תל-אביב  בע~מ), Israeli company no. 516180353, active, incorporated 25 March 2020.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -1526,7 +1526,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.temu.com/about-temu.html',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Checked for a reason page 2026-12-06 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Checked for a reason page 6 December 2026 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -1556,7 +1556,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.arla.com/all-our-brands/',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.\nWrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries a Lurpak page, but its reason section is empty: the page says nothing about why. A site-search URL can never be a reason page. No page states the reason for this row. The row carries no sourceUrl for the reason and this dated note instead.\nSources added 2026-12-06 (BX-PURGE-03): the row now rests on Arla\'s own brand list, the Danish CVR record for Arla Foods amba (CVR no. 25313763) and Arla\'s 2025 annual report filed with the Danish Business Authority. The Israeli register open data was searched the same day for ARLA and ארלה and returns no Arla entity. The verdict stays NO: no sufficient reason found.',
+    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.\nWrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries a Lurpak page, but its reason section is empty: the page says nothing about why. A site-search URL can never be a reason page. No page states the reason for this row. The row carries no sourceUrl for the reason and this dated note instead.\nSources added 6 December 2026 (BX-PURGE-03): the row now rests on Arla\'s own brand list, the Danish CVR record for Arla Foods amba (CVR no. 25313763) and Arla\'s 2025 annual report filed with the Danish Business Authority. The Israeli register open data was searched the same day for ARLA and ארלה and returns no Arla entity. The verdict stays NO: no sufficient reason found.',
     tierSource: 'transcript'
   },
   {
@@ -1576,7 +1576,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://about.nike.com/en',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Nike, Inc. is an American company - US-nationality rule. Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://about.nike.com/en instead of a company name, so the row sat outside its owner group; it now reads "Nike, Inc. (US)". The URL is kept in sources. Verdict untouched.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Nike, Inc. is an American company - US-nationality rule. Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 5 December 2026): it held the citation URL https://about.nike.com/en instead of a company name, so the row sat outside its owner group; it now reads "Nike, Inc. (US)". The URL is kept in sources. Verdict untouched.',
     tierSource: 'transcript'
   },
   {
@@ -1596,7 +1596,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.newbalance.com/our-purpose.html',
     checkedAt: '2026-12-05',
-    note: 'Alias narrowed (BX339-ALIAS): the previous alias was a generic word that also belongs to a different brand, so a scan could resolve to the wrong row and show that row\'s verdict. The alias now carries a qualifier; a product that does not match it resolves to unknown, which is the correct answer. New Balance keeps نيو بالانس only, so it stops matching Balance (بالانس). Original note: Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. New Balance Athletics is an American company - US-nationality rule. Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://www.newbalance.com/our-purpose.html instead of a company name, so the row sat outside its owner group; it now reads "New Balance Athletics, Inc. (US)". The URL is kept in sources. Verdict untouched.',
+    note: 'Alias narrowed (BX339-ALIAS): the previous alias was a generic word that also belongs to a different brand, so a scan could resolve to the wrong row and show that row\'s verdict. The alias now carries a qualifier; a product that does not match it resolves to unknown, which is the correct answer. New Balance keeps نيو بالانس only, so it stops matching Balance (بالانس). Original note: Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. New Balance Athletics is an American company - US-nationality rule. Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 5 December 2026): it held the citation URL https://www.newbalance.com/our-purpose.html instead of a company name, so the row sat outside its owner group; it now reads "New Balance Athletics, Inc. (US)". The URL is kept in sources. Verdict untouched.',
     tierSource: 'transcript'
   },
   {
@@ -1606,7 +1606,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-ruled',
     source: 'https://about.skechers.com/',
     checkedAt: '2026-12-07',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Skechers U.S.A., Inc. is an American company - US-nationality rule. Has Egyptian retail (City Stars store directory). Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://about.skechers.com/ instead of a company name, so the row sat outside its owner group; it now reads "Skechers U.S.A., Inc. (US)". The URL is kept in sources. Verdict untouched. 2026-12-07: parked as not-ruled (lane-A pass 25). The registrant was taken private on 2025-09-12 by an entity managed by 3G Capital funds and the record does not state their nationality, so the \'American company\' line no longer describes the brand\'s owner. The row keeps its place so a search still answers, and the park is not a clearance.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Skechers U.S.A., Inc. is an American company - US-nationality rule. Has Egyptian retail (City Stars store directory). Owner field corrected (BX394-OWNER-NAMES, 5 December 2026): it held the citation URL https://about.skechers.com/ instead of a company name, so the row sat outside its owner group; it now reads "Skechers U.S.A., Inc. (US)". The URL is kept in sources. Verdict untouched. 7 December 2026: parked as not-ruled (lane-A pass 25). The registrant was taken private on 12 September 2025 by an entity managed by 3G Capital funds and the record does not state their nationality, so the \'American company\' line no longer describes the brand\'s owner. The row keeps its place so a search still answers, and the park is not a clearance.',
     tierSource: 'transcript'
   },
   {
@@ -1616,7 +1616,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://about.underarmour.com/en/our-company.html',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Under Armour is an American company - US-nationality rule. Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://about.underarmour.com/en/our-company.html instead of a company name, so the row sat outside its owner group; it now reads "Under Armour, Inc. (US)". The URL is kept in sources. Verdict untouched.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Under Armour is an American company - US-nationality rule. Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 5 December 2026): it held the citation URL https://about.underarmour.com/en/our-company.html instead of a company name, so the row sat outside its owner group; it now reads "Under Armour, Inc. (US)". The URL is kept in sources. Verdict untouched.',
     tierSource: 'transcript'
   },
   {
@@ -1626,7 +1626,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-priority',
     source: 'https://corporate.authentic.com/press-releases/abg-finalizes-reebok',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Reebok is owned by Authentic Brands Group, an American company (ABG official acquisition release). Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://corporate.authentic.com/press-releases/abg-finalizes-reebok instead of a company name, so the row sat outside its owner group; it now reads "Authentic Brands Group (US)". The URL is kept in sources. Verdict untouched. Tier restored 2026-12-05: the corpus had replaced the campaign tier with an ownership tier; the campaign tier is what the row shipped with and what the app campaign reasoning reads.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Reebok is owned by Authentic Brands Group, an American company (ABG official acquisition release). Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 5 December 2026): it held the citation URL https://corporate.authentic.com/press-releases/abg-finalizes-reebok instead of a company name, so the row sat outside its owner group; it now reads "Authentic Brands Group (US)". The URL is kept in sources. Verdict untouched. Tier restored 5 December 2026: the corpus had replaced the campaign tier with an ownership tier; the campaign tier is what the row shipped with and what the app campaign reasoning reads.',
     tierSource: 'transcript'
   },
   {
@@ -1636,7 +1636,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.vfc.com/brands',
     checkedAt: '2026-12-07',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Vans is a VF Corporation brand; VF is an American company - US-nationality rule. Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://www.vfc.com/brands instead of a company name, so the row sat outside its owner group; it now reads "VF Corporation (US)". The URL is kept in sources. Verdict untouched. 2026-12-07: parent filing written into the row (lane-A pass 25). The parent\'s own 10-K cover is cited with its page and jurisdiction line, so the verdict no longer rests on a generic \'American company\' line.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Vans is a VF Corporation brand; VF is an American company - US-nationality rule. Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 5 December 2026): it held the citation URL https://www.vfc.com/brands instead of a company name, so the row sat outside its owner group; it now reads "VF Corporation (US)". The URL is kept in sources. Verdict untouched. 7 December 2026: parent filing written into the row (lane-A pass 25). The parent\'s own 10-K cover is cited with its page and jurisdiction line, so the verdict no longer rests on a generic \'American company\' line.',
     tierSource: 'transcript'
   },
   {
@@ -1646,7 +1646,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.vfc.com/brands',
     checkedAt: '2026-12-07',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Timberland is a VF Corporation brand (American). Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://www.vfc.com/brands instead of a company name, so the row sat outside its owner group; it now reads "VF Corporation (US)". The URL is kept in sources. Verdict untouched. 2026-12-07: parent filing written into the row (lane-A pass 25). The parent\'s own 10-K cover is cited with its page and jurisdiction line, so the verdict no longer rests on a generic \'American company\' line.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Timberland is a VF Corporation brand (American). Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 5 December 2026): it held the citation URL https://www.vfc.com/brands instead of a company name, so the row sat outside its owner group; it now reads "VF Corporation (US)". The URL is kept in sources. Verdict untouched. 7 December 2026: parent filing written into the row (lane-A pass 25). The parent\'s own 10-K cover is cited with its page and jurisdiction line, so the verdict no longer rests on a generic \'American company\' line.',
     tierSource: 'transcript'
   },
   {
@@ -1656,7 +1656,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.vfc.com/brands',
     checkedAt: '2026-12-07',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. The North Face is a VF Corporation brand (American). Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://www.vfc.com/brands instead of a company name, so the row sat outside its owner group; it now reads "VF Corporation (US)". The URL is kept in sources. Verdict untouched. 2026-12-07: parent filing written into the row (lane-A pass 25). The parent\'s own 10-K cover is cited with its page and jurisdiction line, so the verdict no longer rests on a generic \'American company\' line.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. The North Face is a VF Corporation brand (American). Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 5 December 2026): it held the citation URL https://www.vfc.com/brands instead of a company name, so the row sat outside its owner group; it now reads "VF Corporation (US)". The URL is kept in sources. Verdict untouched. 7 December 2026: parent filing written into the row (lane-A pass 25). The parent\'s own 10-K cover is cited with its page and jurisdiction line, so the verdict no longer rests on a generic \'American company\' line.',
     tierSource: 'transcript'
   },
   {
@@ -1666,7 +1666,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://investors.crocs.com/overview/',
     checkedAt: '2026-12-07',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Crocs, Inc. is an American company - US-nationality rule. Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://investors.crocs.com/overview/ instead of a company name, so the row sat outside its owner group; it now reads "Crocs, Inc. (US)". The URL is kept in sources. Verdict untouched. 2026-12-07: parent filing written into the row (lane-A pass 24). The company\'s own 10-K cover is cited with its page, so the verdict no longer rests on a generic \'American company\' line.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Crocs, Inc. is an American company - US-nationality rule. Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 5 December 2026): it held the citation URL https://investors.crocs.com/overview/ instead of a company name, so the row sat outside its owner group; it now reads "Crocs, Inc. (US)". The URL is kept in sources. Verdict untouched. 7 December 2026: parent filing written into the row (lane-A pass 24). The company\'s own 10-K cover is cited with its page, so the verdict no longer rests on a generic \'American company\' line.',
     tierSource: 'transcript'
   },
   {
@@ -1676,7 +1676,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://corp.asics.com/en/about_asics/',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://corp.asics.com/en/about_asics/ instead of a company name, so the row sat outside its owner group; it now reads "ASICS Corporation (Japan)". The URL is kept in sources. Verdict untouched.',
+    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX394-OWNER-NAMES, 5 December 2026): it held the citation URL https://corp.asics.com/en/about_asics/ instead of a company name, so the row sat outside its owner group; it now reads "ASICS Corporation (Japan)". The URL is kept in sources. Verdict untouched.',
     tierSource: 'transcript'
   },
   {
@@ -1686,7 +1686,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.mistoholdings.com/group/eng/history.do',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://www.mistoholdings.com/group/eng/history.do instead of a company name, so the row sat outside its owner group; it now reads "Misto Holdings (South Korea)". The URL is kept in sources. Verdict untouched.',
+    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Owner field corrected (BX394-OWNER-NAMES, 5 December 2026): it held the citation URL https://www.mistoholdings.com/group/eng/history.do instead of a company name, so the row sat outside its owner group; it now reads "Misto Holdings (South Korea)". The URL is kept in sources. Verdict untouched.',
     tierSource: 'transcript'
   },
   {
@@ -1696,7 +1696,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.decathlon.media/fr_FR/a-propos',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://www.decathlon.media/fr_FR/a-propos instead of a company name, so the row sat outside its owner group; it now reads "Decathlon (France)". The URL is kept in sources. Verdict untouched.',
+    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX394-OWNER-NAMES, 5 December 2026): it held the citation URL https://www.decathlon.media/fr_FR/a-propos instead of a company name, so the row sat outside its owner group; it now reads "Decathlon (France)". The URL is kept in sources. Verdict untouched.',
     tierSource: 'transcript'
   },
   {
@@ -1706,7 +1706,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.ryohin-keikaku.jp/corporate/overview',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://www.ryohin-keikaku.jp/corporate/overview instead of a company name, so the row sat outside its owner group; it now reads "Ryohin Keikaku Co., Ltd. (Japan)". The URL is kept in sources. Verdict untouched.',
+    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Owner field corrected (BX394-OWNER-NAMES, 5 December 2026): it held the citation URL https://www.ryohin-keikaku.jp/corporate/overview instead of a company name, so the row sat outside its owner group; it now reads "Ryohin Keikaku Co., Ltd. (Japan)". The URL is kept in sources. Verdict untouched.',
     tierSource: 'transcript'
   },
   {
@@ -1716,7 +1716,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://mangofashiongroup.com/en/about-us',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://mangofashiongroup.com/en/about-us instead of a company name, so the row sat outside its owner group; it now reads "Mango Fashion Group (Spain)". The URL is kept in sources. Verdict untouched.',
+    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Owner field corrected (BX394-OWNER-NAMES, 5 December 2026): it held the citation URL https://mangofashiongroup.com/en/about-us instead of a company name, so the row sat outside its owner group; it now reads "Mango Fashion Group (Spain)". The URL is kept in sources. Verdict untouched.',
     tierSource: 'transcript'
   },
   {
@@ -1776,7 +1776,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.marksandspencer.com/food/l/drinks/alcoholic-drinks/wine',
     checkedAt: '2026-12-06',
-    note: 'Owner ruling 06/12/2026: Checked for a reason page 2026-12-06 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
+    note: 'Owner ruling 6 December 2026: Checked for a reason page 6 December 2026 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -1786,7 +1786,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://corporate.lcwaikiki.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -1796,7 +1796,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://kurumsal.defacto.com/hakkimizda/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -1826,7 +1826,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512972811',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -1838,7 +1838,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512972811',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -1850,7 +1850,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512972811',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -1862,7 +1862,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514522937',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names EssilorLuxottica (France). Verdict untouched. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ESSILOR ISRAELI HOLDINGS LTD (אסילור אחזקות ישראליות בע~מ), Israeli company no. 514522937, active, incorporated 21/11/2010.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 5 December 2026): it read "US company / registered Israeli subsidiary", which named no company; it now names EssilorLuxottica (France). Verdict untouched. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ESSILOR ISRAELI HOLDINGS LTD (אסילור אחזקות ישראליות בע~מ), Israeli company no. 514522937, active, incorporated 21 November 2010.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -1874,7 +1874,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514522937',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names EssilorLuxottica (France). Verdict untouched. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ESSILOR ISRAELI HOLDINGS LTD (אסילור אחזקות ישראליות בע~מ), Israeli company no. 514522937, active, incorporated 21/11/2010.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 5 December 2026): it read "US company / registered Israeli subsidiary", which named no company; it now names EssilorLuxottica (France). Verdict untouched. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ESSILOR ISRAELI HOLDINGS LTD (אסילור אחזקות ישראליות בע~מ), Israeli company no. 514522937, active, incorporated 21 November 2010.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -1946,7 +1946,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.seiko.co.jp/en/group/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -1966,7 +1966,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.rolex.com/about-rolex',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://www.rolex.com/, read live, names Rolex, so the row no longer rests on a marketplace listing alone.',
+    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://www.rolex.com/, read live, names Rolex, so the row no longer rests on a marketplace listing alone.',
     tierSource: 'transcript'
   },
   {
@@ -1976,7 +1976,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.sothebys.com/en/press/sothebys-to-offer-wines-direct-from-the-chanel-vineyards-chateaux-rauzan-segla-and-canon-from-one-bank-to-another',
     checkedAt: '2026-12-06',
-    note: 'Owner ruling 06/12/2026: Checked for a reason page 2026-12-06 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
+    note: 'Owner ruling 6 December 2026: Checked for a reason page 6 December 2026 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -1986,7 +1986,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512972811',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -1998,7 +1998,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512972811',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -2010,7 +2010,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512972811',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -2022,7 +2022,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512972811',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -2034,7 +2034,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512972811',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -2046,7 +2046,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512972811',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -2058,7 +2058,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512972811',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -2070,7 +2070,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512972811',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -2082,7 +2082,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512972811',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -2094,7 +2094,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512972811',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -2106,7 +2106,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512972811',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -2118,7 +2118,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512972811',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -2130,7 +2130,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514522937',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names EssilorLuxottica (France). Verdict untouched. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ESSILOR ISRAELI HOLDINGS LTD (אסילור אחזקות ישראליות בע~מ), Israeli company no. 514522937, active, incorporated 21/11/2010.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 5 December 2026): it read "US company / registered Israeli subsidiary", which named no company; it now names EssilorLuxottica (France). Verdict untouched. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ESSILOR ISRAELI HOLDINGS LTD (אסילור אחזקות ישראליות בע~מ), Israeli company no. 514522937, active, incorporated 21 November 2010.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -2142,7 +2142,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514522937',
     checkedAt: '2026-12-05',
-    note: 'Alias narrowed (BX339-ALIAS): the previous alias was a generic word that also belongs to a different brand, so a scan could resolve to the wrong row and show that row\'s verdict. The alias now carries a qualifier; a product that does not match it resolves to unknown, which is the correct answer. Vogue Eyewear keeps فوج آيوير only, so it stops matching Fogg (فوج). Original note: Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict w Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names EssilorLuxottica (France). Verdict untouched. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ESSILOR ISRAELI HOLDINGS LTD (אסילור אחזקות ישראליות בע~מ), Israeli company no. 514522937, active, incorporated 21/11/2010.',
+    note: 'Alias narrowed (BX339-ALIAS): the previous alias was a generic word that also belongs to a different brand, so a scan could resolve to the wrong row and show that row\'s verdict. The alias now carries a qualifier; a product that does not match it resolves to unknown, which is the correct answer. Vogue Eyewear keeps فوج آيوير only, so it stops matching Fogg (فوج). Original note: Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict w Owner field corrected (BX392-TIER-LABELS, 5 December 2026): it read "US company / registered Israeli subsidiary", which named no company; it now names EssilorLuxottica (France). Verdict untouched. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ESSILOR ISRAELI HOLDINGS LTD (אסילור אחזקות ישראליות בע~מ), Israeli company no. 514522937, active, incorporated 21 November 2010.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -2174,7 +2174,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/coffee/nespresso',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -2204,7 +2204,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.reckitt.com/us/our-brands/enfamil/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript'
   },
   {
@@ -2224,7 +2224,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://en.wikipedia.org/wiki/Moro_(chocolate_bar)',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -2234,7 +2234,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://ar.wikipedia.org/wiki/%D9%83%D9%88%D8%B1%D9%88%D9%86%D8%A7_(%D8%B4%D8%B1%D9%83%D8%A9)',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX393-CORONA, 2026-12-05): the Egyptian Businessmen’s Association record and two press pieces; no Sonid corporate site exists to cite. Verdict untouched. Duplicate resolved 2026-12-05: the corpus row and the bundled identity row name one company (Alexandria Confectionery & Chocolate = Sonid Group, Eng. Sami Saad); the corpus row wins and the bundled row is replaced, so the brand ships once. Product-style aliases added 2026-12-06 (BX485): the writer lane removed the brand-only product rows, and these names stopped resolving, so the spellings a product row carries are aliases on this row. Bare-name rule set 2026-12-06 (BX494): a search for the bare Latin word Corona must not answer for the chocolate company, because Corona is also a beer brand with a different owner. The row keeps كورونا and Corona Chocolate & Biscuits, and a bare Corona returns nothing rather than a wrong answer. Display name restored to the app\'s own brand string, Corona (chocolate), on 2026-12-06 (BX498): the repo test pins that exact string and requires the bare name Corona to resolve to nothing, so the bare Arabic spelling كورونا came off the alias list and only كورونا للشوكولاتة stays. Verdict, tier, owner and sources unchanged. (BX511-ALIAS-07: a bare Latin «Corona» was added and withdrawn the same day; Corona is also a beer brand with a different owner, so the bare word stays unanswered.)',
+    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX393-CORONA, 5 December 2026): the Egyptian Businessmen’s Association record and two press pieces; no Sonid corporate site exists to cite. Verdict untouched. Duplicate resolved 5 December 2026: the corpus row and the bundled identity row name one company (Alexandria Confectionery & Chocolate = Sonid Group, Eng. Sami Saad); the corpus row wins and the bundled row is replaced, so the brand ships once. Product-style aliases added 6 December 2026 (BX485): the writer lane removed the brand-only product rows, and these names stopped resolving, so the spellings a product row carries are aliases on this row. Bare-name rule set 6 December 2026 (BX494): a search for the bare Latin word Corona must not answer for the chocolate company, because Corona is also a beer brand with a different owner. The row keeps كورونا and Corona Chocolate & Biscuits, and a bare Corona returns nothing rather than a wrong answer. Display name restored to the app\'s own brand string, Corona (chocolate), on 6 December 2026 (BX498): the repo test pins that exact string and requires the bare name Corona to resolve to nothing, so the bare Arabic spelling كورونا came off the alias list and only كورونا للشوكولاتة stays. Verdict, tier, owner and sources unchanged. (BX511-ALIAS-07: a bare Latin «Corona» was added and withdrawn the same day; Corona is also a beer brand with a different owner, so the bare word stays unanswered.)',
     tierSource: 'inferred-from-note'
   },
   {
@@ -2284,7 +2284,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://sinalco.com/imprint/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -2304,7 +2304,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.lavazzagroup.com/en/who-we-are.html',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -2314,7 +2314,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.pif.gov.sa/en/our-investments/our-portfolio/noon-investment/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -2344,7 +2344,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://mmd.mansourgroup.com/manufacturing/hayat-water/',
     checkedAt: '2026-12-05',
-    note: 'Owner source replaced: the group\'s own portfolio page now carries the ownership, instead of a third-party bottling map. Verdict and tier unchanged. Brand-name alias added 2026-12-06 (BX495): the duplicate row carried this brand as its display name, so the name has to keep answering after the duplicate is retired.',
+    note: 'Owner source replaced: the group\'s own portfolio page now carries the ownership, instead of a third-party bottling map. Verdict and tier unchanged. Brand-name alias added 6 December 2026 (BX495): the duplicate row carried this brand as its display name, so the name has to keep answering after the duplicate is retired.',
     tierSource: 'transcript'
   },
   {
@@ -2354,7 +2354,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.alahrambeverages.com/brands/fayrouz/',
     checkedAt: '2026-12-06',
-    note: 'Owner ruling 06/12/2026: Basis rewritten (BX358, 2026-12-05) to what is actually true: Albadeel lists it, Al Ahram Beverages produces it, Pepsi-Cola Egypt sells and distributes it. The entry\'s production clause is wrong and is recorded as wrong; the listing is the ground the app\'s verdict rests on. Verdict unchanged (NO). Distribution does not become a corpus-wide boycott reason: a distributor is not a subsidiary. FLIPPED to YES 2026-12-06 (BX488): parent-produces-alcohol rule. The earlier NO rested on the product or the brand\'s own category; that is no longer the test. Reason page withdrawn 2026-12-06 (BX-PIN-05) and the owner being re-checked: Heineken has owned Al Ahram Beverages since 2002, so albadeel’s PepsiCo reason is out of date, but Heineken’s own page could not be read today (the site served an age gate to plain fetching and the browser read came back empty). No verdict change on a guess. The row carries no sourceUrl for the reason until a Heineken-side page is read.',
+    note: 'Owner ruling 6 December 2026: Basis rewritten (BX358, 5 December 2026) to what is actually true: Albadeel lists it, Al Ahram Beverages produces it, Pepsi-Cola Egypt sells and distributes it. The entry\'s production clause is wrong and is recorded as wrong; the listing is the ground the app\'s verdict rests on. Verdict unchanged (NO). Distribution does not become a corpus-wide boycott reason: a distributor is not a subsidiary. FLIPPED to YES 6 December 2026 (BX488): parent-produces-alcohol rule. The earlier NO rested on the product or the brand\'s own category; that is no longer the test. Reason page withdrawn 6 December 2026 (BX-PIN-05) and the owner being re-checked: Heineken has owned Al Ahram Beverages since 2002, so albadeel’s PepsiCo reason is out of date, but Heineken’s own page could not be read today (the site served an age gate to plain fetching and the browser read came back empty). No verdict change on a guess. The row carries no sourceUrl for the reason until a Heineken-side page is read.',
     tierSource: 'transcript'
   },
   {
@@ -2364,7 +2364,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.alahrambeverages.com/brands/birell/',
     checkedAt: '2026-12-06',
-    note: 'Owner ruling 06/12/2026: Basis rewritten (BX358, 2026-12-05) to what is actually true: Albadeel lists it, Al Ahram Beverages produces it, Pepsi-Cola Egypt sells and distributes it. The entry\'s production clause is wrong and is recorded as wrong; the listing is the ground the app\'s verdict rests on. Verdict unchanged (NO). Distribution does not become a corpus-wide boycott reason: a distributor is not a subsidiary. FLIPPED to YES 2026-12-06 (BX488): parent-produces-alcohol rule. The earlier NO rested on the product or the brand\'s own category; that is no longer the test. Reason page withdrawn 2026-12-06 (BX-PIN-05) and the owner being re-checked: Heineken has owned Al Ahram Beverages since 2002, so albadeel’s PepsiCo reason is out of date, but Heineken’s own page could not be read today (the site served an age gate to plain fetching and the browser read came back empty). No verdict change on a guess. The row carries no sourceUrl for the reason until a Heineken-side page is read.',
+    note: 'Owner ruling 6 December 2026: Basis rewritten (BX358, 5 December 2026) to what is actually true: Albadeel lists it, Al Ahram Beverages produces it, Pepsi-Cola Egypt sells and distributes it. The entry\'s production clause is wrong and is recorded as wrong; the listing is the ground the app\'s verdict rests on. Verdict unchanged (NO). Distribution does not become a corpus-wide boycott reason: a distributor is not a subsidiary. FLIPPED to YES 6 December 2026 (BX488): parent-produces-alcohol rule. The earlier NO rested on the product or the brand\'s own category; that is no longer the test. Reason page withdrawn 6 December 2026 (BX-PIN-05) and the owner being re-checked: Heineken has owned Al Ahram Beverages since 2002, so albadeel’s PepsiCo reason is out of date, but Heineken’s own page could not be read today (the site served an age gate to plain fetching and the browser read came back empty). No verdict change on a guess. The row carries no sourceUrl for the reason until a Heineken-side page is read.',
     tierSource: 'transcript'
   },
   {
@@ -2404,7 +2404,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.madeinegyptgate.com/factories/%D8%B4%D8%B1%D9%83%D8%A9-%D8%B3%D9%8A%D9%88%D8%A9-%D9%84%D9%84%D8%AA%D8%B5%D9%86%D9%8A%D8%B9-%D9%88%D8%A7%D9%84%D8%AA%D9%86%D9%85%D9%8A%D8%A9/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -2434,7 +2434,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512896622',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names GSK plc (UK). Verdict untouched. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: GLAXOSMITHKLINE (ISRAEL) LTD (גלקסוסמיתקליין (ישראל) בע~מ), Israeli company no. 512896622, active, incorporated 25/01/2000.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 5 December 2026): it read "US company / registered Israeli subsidiary", which named no company; it now names GSK plc (UK). Verdict untouched. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: GLAXOSMITHKLINE (ISRAEL) LTD (גלקסוסמיתקליין (ישראל) בע~מ), Israeli company no. 512896622, active, incorporated 25 January 2000.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -2446,7 +2446,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512896622',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: GLAXOSMITHKLINE (ISRAEL) LTD (גלקסוסמיתקליין (ישראל) בע~מ), Israeli company no. 512896622, active, incorporated 25/01/2000.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: GLAXOSMITHKLINE (ISRAEL) LTD (גלקסוסמיתקליין (ישראל) בע~מ), Israeli company no. 512896622, active, incorporated 25 January 2000.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -2458,7 +2458,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512896622',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: GLAXOSMITHKLINE (ISRAEL) LTD (גלקסוסמיתקליין (ישראל) בע~מ), Israeli company no. 512896622, active, incorporated 25/01/2000.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: GLAXOSMITHKLINE (ISRAEL) LTD (גלקסוסמיתקליין (ישראל) בע~מ), Israeli company no. 512896622, active, incorporated 25 January 2000.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -2470,7 +2470,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515140994',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -2482,7 +2482,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515140994',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -2494,7 +2494,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512645052',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -2506,7 +2506,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512645052',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -2518,7 +2518,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512645052',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -2530,7 +2530,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=516691417',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -2542,7 +2542,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512730821',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -2554,7 +2554,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=511411142',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -2566,7 +2566,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514081256',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -2578,7 +2578,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.dawaagate.com/medicine/brufen-600mg-30-tab',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Brufen is an Abbott Laboratories brand; Abbott is an American company - US-nationality rule. Sold in Egypt (dawaagate). Ownership citation added (BX388-OWNER-CITE-2, 2026-12-05): https://www.abbott.com/brufen, read live, names Brufen, so the row no longer rests on a marketplace listing alone.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Brufen is an Abbott Laboratories brand; Abbott is an American company - US-nationality rule. Sold in Egypt (dawaagate). Ownership citation added (BX388-OWNER-CITE-2, 5 December 2026): https://www.abbott.com/brufen, read live, names Brufen, so the row no longer rests on a marketplace listing alone.',
     tierSource: 'transcript'
   },
   {
@@ -2648,7 +2648,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.msd.com/company-overview/',
     checkedAt: '2026-12-07',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Merck & Co. (MSD) is an American company - US-nationality rule. 2026-12-07: parent filing written into the row (lane-A pass 25). The parent\'s own 10-K cover is cited with its page and jurisdiction line, so the verdict no longer rests on a generic \'American company\' line.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Merck & Co. (MSD) is an American company - US-nationality rule. 7 December 2026: parent filing written into the row (lane-A pass 25). The parent\'s own 10-K cover is cited with its page and jurisdiction line, so the verdict no longer rests on a generic \'American company\' line.',
     tierSource: 'transcript'
   },
   {
@@ -2668,7 +2668,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514020551',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -2680,7 +2680,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514020551',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -2692,7 +2692,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512702374',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -2704,7 +2704,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512702374',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -2716,7 +2716,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://www.tropicana.com/',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. | Owner clarified (BX457): the 2022 PepsiCo-PAI juice transaction covered North America and an option on certain European businesses, not Egypt, and PepsiCo Egypt still sells Tropicana here. The brand is also on the Albadeel list, so it stays boycotted on the list alone. Verdict unchanged at YES. Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. | Owner clarified (BX457): the 2022 PepsiCo-PAI juice transaction covered North America and an option on certain European businesses, not Egypt, and PepsiCo Egypt still sells Tropicana here. The brand is also on the Albadeel list, so it stays boycotted on the list alone. Verdict unchanged at YES. Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -2756,7 +2756,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/allbrands/fitness',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -2766,7 +2766,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.mondelezinternational.com/our-brands/tang/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -2786,7 +2786,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://corporate.bic.com/fr-fr/',
     checkedAt: '2026-12-05',
-    note: 'Alias narrowed (BX339-ALIAS): the previous alias was a generic word that also belongs to a different brand, so a scan could resolve to the wrong row and show that row\'s verdict. The alias now carries a qualifier; a product that does not match it resolves to unknown, which is the correct answer. BIC keeps بيك; Bake Rolls keeps بيك رولز. Original note: Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict wa Catalog spelling alias added 2026-12-06 (BX504-MISMATCH): the bundled catalog writes the brand as BIC SA, which folded to a key no row carried.',
+    note: 'Alias narrowed (BX339-ALIAS): the previous alias was a generic word that also belongs to a different brand, so a scan could resolve to the wrong row and show that row\'s verdict. The alias now carries a qualifier; a product that does not match it resolves to unknown, which is the correct answer. BIC keeps بيك; Bake Rolls keeps بيك رولز. Original note: Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict wa Catalog spelling alias added 6 December 2026 (BX504-MISMATCH): the bundled catalog writes the brand as BIC SA, which folded to a key no row carried.',
     tierSource: 'transcript'
   },
   {
@@ -2796,7 +2796,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.groupeseb.com/en/tefal',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -2806,7 +2806,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.arc-intl.com/en/activities/consumer-goods/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -2826,7 +2826,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://kartesia.com/news/kartesia-participates-in-the-acquisition-of-international-cookware-the-leading-kitchenware-manufacturer-under-the-pyrex-brand-in-emea/',
     checkedAt: '2026-12-05',
-    note: 'Basis rewritten 2026-12-06 (pass 2) after the owner line was found to name Instant Brands / Corelle Brands, which the sources do not support for the trademark. The owner is Corning Inc; the EMEA business is French under Kartesia. Verdict unchanged (YES), tier unchanged (us-parent-rule), and the reason is brand ownership rather than manufacturing.',
+    note: 'Basis rewritten 6 December 2026 (pass 2) after the owner line was found to name Instant Brands / Corelle Brands, which the sources do not support for the trademark. The owner is Corning Inc; the EMEA business is French under Kartesia. Verdict unchanged (YES), tier unchanged (us-parent-rule), and the reason is brand ownership rather than manufacturing.',
     tierSource: 'transcript'
   },
   {
@@ -2896,7 +2896,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.gree.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -2936,7 +2936,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.lego.com/en-us/aboutus/lego-group',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -2946,7 +2946,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.hero-group.ch/en/hero-baby',
     checkedAt: '2026-12-06',
-    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out. (BX511-ALIAS-02: bare هيرو restored 6 Dec 2026 on main ruling - tests/brandAliasSingleClaim.test.mjs deliberately shares it between Hero Delicia BX309-002 and Hero Baby BX169-003 so a Hero honey jar gets no verdict rather than a wrong one.)',
+    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out. (BX511-ALIAS-02: bare هيرو restored 6 Dec 2026 on main ruling - tests/brandAliasSingleClaim.test.mjs deliberately shares it between Hero Delicia BX309-002 and Hero Baby BX169-003 so a Hero honey jar gets no verdict rather than a wrong one.)',
     tierSource: 'lane-A pass 2'
   },
   {
@@ -2956,7 +2956,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.hipp.de/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -3036,7 +3036,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -3048,7 +3048,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757',
     checkedAt: '2026-12-06',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -3060,7 +3060,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -3072,7 +3072,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -3084,7 +3084,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -3146,7 +3146,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -3158,7 +3158,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.mars.com/our-brands/mars-snacking',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -3198,7 +3198,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript'
   },
   {
@@ -3208,7 +3208,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript'
   },
   {
@@ -3228,7 +3228,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.danone.com/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -3238,7 +3238,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.danone.com/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -3248,7 +3248,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.danone.com/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -3258,7 +3258,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.danone.com/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -3268,7 +3268,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.danone.com/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -3278,7 +3278,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript'
   },
   {
@@ -3298,7 +3298,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://ised-isde.canada.ca/cipo/trademark-search/0706390',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Source swap (BX380-CITE-SWAP, 2026-12-05): https://www.scjohnson.com/en/brands no longer returns readable text; replaced with https://ised-isde.canada.ca/cipo/trademark-search/0706390, https://www.lenzstaehelin.com/news-and-insights/browse-deals-and-cases/dealscases-detail/sc-johnson-acquired-duck-global-licensing-ag/, re-read live and checked that it names the brand. Basis corrected (BX382-SWAP2, 2026-12-05): the 2008 acquisition is marked in the line as the adviser\'s account rather than SC Johnson\'s own announcement, which is what it is. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Source swap (BX380-CITE-SWAP, 5 December 2026): https://www.scjohnson.com/en/brands no longer returns readable text; replaced with https://ised-isde.canada.ca/cipo/trademark-search/0706390, https://www.lenzstaehelin.com/news-and-insights/browse-deals-and-cases/dealscases-detail/sc-johnson-acquired-duck-global-licensing-ag/, re-read live and checked that it names the brand. Basis corrected (BX382-SWAP2, 5 December 2026): the 2008 acquisition is marked in the line as the adviser\'s account rather than SC Johnson\'s own announcement, which is what it is. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -3308,7 +3308,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.vodafone.com/our-company',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Bare-brand alias added 2026-12-06 (BX501-BARE-BRAND): the row is displayed as \'Vodafone Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one.',
+    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Bare-brand alias added 6 December 2026 (BX501-BARE-BRAND): the row is displayed as \'Vodafone Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one.',
     tierSource: 'transcript'
   },
   {
@@ -3318,7 +3318,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.orange.com/en/about-us',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out. Bare-brand alias added 2026-12-06 (BX501-BARE-BRAND): the row is displayed as \'Orange Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one.',
+    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out. Bare-brand alias added 6 December 2026 (BX501-BARE-BRAND): the row is displayed as \'Orange Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one.',
     tierSource: 'transcript'
   },
   {
@@ -3388,7 +3388,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515884294',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -3420,7 +3420,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.bsh-group.com/products-brands/appliance-brands/',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ROBERT BOSCH TECHNOLOGIES ISRAEL  LTD (רוברט בוש טכנולוגיות ישראל  בע~מ), Israeli company no. 515884294, active, incorporated 02/08/2018.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ROBERT BOSCH TECHNOLOGIES ISRAEL  LTD (רוברט בוש טכנולוגיות ישראל  בע~מ), Israeli company no. 515884294, active, incorporated 2 August 2018.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -3432,7 +3432,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.bsh-group.com/products-brands/appliance-brands/',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names BSH Hausgeräte GmbH (Germany, Bosch group). Verdict untouched. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ROBERT BOSCH TECHNOLOGIES ISRAEL  LTD (רוברט בוש טכנולוגיות ישראל  בע~מ), Israeli company no. 515884294, active, incorporated 02/08/2018.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 5 December 2026): it read "US company / registered Israeli subsidiary", which named no company; it now names BSH Hausgeräte GmbH (Germany, Bosch group). Verdict untouched. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ROBERT BOSCH TECHNOLOGIES ISRAEL  LTD (רוברט בוש טכנולוגיות ישראל  בע~מ), Israeli company no. 515884294, active, incorporated 2 August 2018.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -3444,7 +3444,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.bsh-group.com/products-brands/appliance-brands/',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ROBERT BOSCH TECHNOLOGIES ISRAEL  LTD (רוברט בוש טכנולוגיות ישראל  בע~מ), Israeli company no. 515884294, active, incorporated 02/08/2018.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ROBERT BOSCH TECHNOLOGIES ISRAEL  LTD (רוברט בוש טכנולוגיות ישראל  בע~מ), Israeli company no. 515884294, active, incorporated 2 August 2018.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -3456,7 +3456,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.bsh-group.com/products-brands/appliance-brands/',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ROBERT BOSCH TECHNOLOGIES ISRAEL  LTD (רוברט בוש טכנולוגיות ישראל  בע~מ), Israeli company no. 515884294, active, incorporated 02/08/2018.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ROBERT BOSCH TECHNOLOGIES ISRAEL  LTD (רוברט בוש טכנולוגיות ישראל  בע~מ), Israeli company no. 515884294, active, incorporated 2 August 2018.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -3468,7 +3468,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.bsh-group.com/products-brands/appliance-brands/',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ROBERT BOSCH TECHNOLOGIES ISRAEL  LTD (רוברט בוש טכנולוגיות ישראל  בע~מ), Israeli company no. 515884294, active, incorporated 02/08/2018.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ROBERT BOSCH TECHNOLOGIES ISRAEL  LTD (רוברט בוש טכנולוגיות ישראל  בע~מ), Israeli company no. 515884294, active, incorporated 2 August 2018.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -3480,7 +3480,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.bsh-group.com/products-brands/appliance-brands/',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ROBERT BOSCH TECHNOLOGIES ISRAEL  LTD (רוברט בוש טכנולוגיות ישראל  בע~מ), Israeli company no. 515884294, active, incorporated 02/08/2018.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ROBERT BOSCH TECHNOLOGIES ISRAEL  LTD (רוברט בוש טכנולוגיות ישראל  בע~מ), Israeli company no. 515884294, active, incorporated 2 August 2018.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -3492,7 +3492,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.bsh-group.com/products-brands/appliance-brands/',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ROBERT BOSCH TECHNOLOGIES ISRAEL  LTD (רוברט בוש טכנולוגיות ישראל  בע~מ), Israeli company no. 515884294, active, incorporated 02/08/2018.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ROBERT BOSCH TECHNOLOGIES ISRAEL  LTD (רוברט בוש טכנולוגיות ישראל  בע~מ), Israeli company no. 515884294, active, incorporated 2 August 2018.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -3504,7 +3504,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.bsh-group.com/products-brands/appliance-brands/',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ROBERT BOSCH TECHNOLOGIES ISRAEL  LTD (רוברט בוש טכנולוגיות ישראל  בע~מ), Israeli company no. 515884294, active, incorporated 02/08/2018.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ROBERT BOSCH TECHNOLOGIES ISRAEL  LTD (רוברט בוש טכנולוגיות ישראל  בע~מ), Israeli company no. 515884294, active, incorporated 2 August 2018.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -3516,7 +3516,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515501302',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -3528,7 +3528,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515802825',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -3540,7 +3540,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515886539',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -3562,7 +3562,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://hyundai-egypt.net/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -3632,7 +3632,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.chery-eg.com/en/find_us',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -3642,7 +3642,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.peugeot-eg.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -3672,7 +3672,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515802825',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -3684,7 +3684,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515802825',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -3696,7 +3696,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515802825',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -3708,7 +3708,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515802825',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -3720,7 +3720,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515802825',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -3742,7 +3742,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.chevroletarabia.com/eg-en',
     checkedAt: '2026-12-07',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Chevrolet is a GM brand; General Motors is American - US-nationality rule. Official Egypt site chevroletarabia.com/eg-en. 2026-12-07: parent filing written into the row (lane-A pass 24). The parent\'s own 10-K cover is cited with its page, so the verdict no longer rests on a generic \'American company\' line.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Chevrolet is a GM brand; General Motors is American - US-nationality rule. Official Egypt site chevroletarabia.com/eg-en. 7 December 2026: parent filing written into the row (lane-A pass 24). The parent\'s own 10-K cover is cited with its page, so the verdict no longer rests on a generic \'American company\' line.',
     tierSource: 'transcript'
   },
   {
@@ -3752,7 +3752,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.cadillacarabia.com/eg-en/',
     checkedAt: '2026-12-07',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Cadillac is a GM brand; GM is American - US-nationality rule. Official Egypt site cadillacarabia.com/eg-en. 2026-12-07: parent filing written into the row (lane-A pass 24). The parent\'s own 10-K cover is cited with its page, so the verdict no longer rests on a generic \'American company\' line.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Cadillac is a GM brand; GM is American - US-nationality rule. Official Egypt site cadillacarabia.com/eg-en. 7 December 2026: parent filing written into the row (lane-A pass 24). The parent\'s own 10-K cover is cited with its page, so the verdict no longer rests on a generic \'American company\' line.',
     tierSource: 'transcript'
   },
   {
@@ -3902,7 +3902,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=516253515',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -3914,7 +3914,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514774603',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -3926,7 +3926,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514774603',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -3938,7 +3938,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514774603',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -3950,7 +3950,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514774603',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -4242,7 +4242,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.avis.com/en/home',
     checkedAt: '2026-12-06',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias corrected 2026-12-06 (BX468): the brand\'s own Arabic site writes «بدجت» (budget-uae.com/ar, read live 6 Dec 2026), so that spelling is carried first; the earlier ear-transliteration stays as a second alias because a shopper may type it. Budget\'s Arabic site writes بدجت, not بادجت.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias corrected 6 December 2026 (BX468): the brand\'s own Arabic site writes «بدجت» (budget-uae.com/ar, read live 6 Dec 2026), so that spelling is carried first; the earlier ear-transliteration stays as a second alias because a shopper may type it. Budget\'s Arabic site writes بدجت, not بادجت.',
     tierSource: 'transcript'
   },
   {
@@ -4302,7 +4302,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript'
   },
   {
@@ -4312,7 +4312,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript'
   },
   {
@@ -4332,7 +4332,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/allbrands/mega',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -4342,7 +4342,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://about.google/company-info/',
     checkedAt: '2026-12-05',
-    note: 'Checked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged.',
+    note: 'Checked for a reason page 6 December 2026 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -4382,7 +4382,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://eg.hm.com/en/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Checked for a reason page 2026-12-06 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Checked for a reason page 6 December 2026 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -4392,7 +4392,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.adidas.com.eg/en',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Checked for a reason page 2026-12-06 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Checked for a reason page 6 December 2026 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -4412,7 +4412,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.hugoboss.com/eg/en/home',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Checked for a reason page 2026-12-06 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Checked for a reason page 6 December 2026 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -4422,7 +4422,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ikea.com/eg/en/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Checked for a reason page 2026-12-06 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Checked for a reason page 6 December 2026 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -4522,7 +4522,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-boycott-americana',
     source: 'https://egypt.kfc.me/',
     checkedAt: '2026-12-06',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -4532,7 +4532,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://ar.wikipedia.org/wiki/%D9%81%D8%A7%D9%8A%D9%81_%D9%82%D8%A7%D9%8A%D8%B2',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Five Guys is an American chain - US-nationality rule. Operating in Egypt (Talabat listing). Arabic alias added (فايف قايز): Arabic rendering read from the Arabic Wikipedia article titled فايف قايز - https://ar.wikipedia.org/wiki/%D9%81%D8%A7%D9%8A%D9%81_%D9%82%D8%A7%D9%8A%D8%B2 Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://www.fiveguys.com/, read live, names Five Guys, so the row no longer rests on a marketplace listing alone.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Five Guys is an American chain - US-nationality rule. Operating in Egypt (Talabat listing). Arabic alias added (فايف قايز): Arabic rendering read from the Arabic Wikipedia article titled فايف قايز - https://ar.wikipedia.org/wiki/%D9%81%D8%A7%D9%8A%D9%81_%D9%82%D8%A7%D9%8A%D8%B2 Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://www.fiveguys.com/, read live, names Five Guys, so the row no longer rests on a marketplace listing alone.',
     tierSource: 'transcript'
   },
   {
@@ -4562,7 +4562,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://seoudisupermarket.com/en/coffee-cocoa',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://seoudisupermarket.com/en, read live, names Seoudi, so the row no longer rests on a marketplace listing alone. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://seoudisupermarket.com/en, read live, names Seoudi, so the row no longer rests on a marketplace listing alone. Ownership citation added (BX390-OWNER-CITE-4, 2026-12-05): https://www.seoudi.com/ (names Seoudi Investment Group), read live, so the row no longer rests on a marketplace listing alone.',
+    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://seoudisupermarket.com/en, read live, names Seoudi, so the row no longer rests on a marketplace listing alone. Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://seoudisupermarket.com/en, read live, names Seoudi, so the row no longer rests on a marketplace listing alone. Ownership citation added (BX390-OWNER-CITE-4, 5 December 2026): https://www.seoudi.com/ (names Seoudi Investment Group), read live, so the row no longer rests on a marketplace listing alone.',
     tierSource: 'transcript'
   },
   {
@@ -4572,7 +4572,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.rbi.com/English/brands/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Verdict set 2026-12-06 (BX-TH-01) to close the last open row above product level. The brand had three rows, all not_ruled, two of them already marked retire and blocked from retiring by the verdict guard. It is one brand, so it is one row: the two duplicates retire into this one. The ruling is the user\'s own of 5 December 13:02, recorded on BX124-002, and the page that shows Tim Hortons under the boycotted group is RBI\'s own brand list. This reverses BX524-CORR-01, which had recorded the brand as unknown because the earlier YES rested on a LinkedIn directory page; that objection does not reach the evidence used here.',
+    note: 'Owner ruling 5 December 2026: Verdict set 6 December 2026 (BX-TH-01) to close the last open row above product level. The brand had three rows, all not_ruled, two of them already marked retire and blocked from retiring by the verdict guard. It is one brand, so it is one row: the two duplicates retire into this one. The ruling is the user\'s own of 5 December 13:02, recorded on BX124-002, and the page that shows Tim Hortons under the boycotted group is RBI\'s own brand list. This reverses BX524-CORR-01, which had recorded the brand as unknown because the earlier YES rested on a LinkedIn directory page; that objection does not reach the evidence used here.',
     tierSource: 'transcript'
   },
   {
@@ -4602,7 +4602,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515501807',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -4614,7 +4614,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512046053',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -4626,7 +4626,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512515081',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: U.B.S  Securities Israel ltd (יו.בי.אס. ניירות ערך ישראל בע~מ), Israeli company no. 512515081, active, incorporated 03/08/1997.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: U.B.S  Securities Israel ltd (יו.בי.אס. ניירות ערך ישראל בע~מ), Israeli company no. 512515081, active, incorporated 3 August 1997.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -4648,7 +4648,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515097582',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. JPMorgan Chase is American; also has J.P. Morgan Israel Limited (515097582, read live). US-nationality rule. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: J.P. MORGAN ISRAEL LIMITED (ג\'יי.פי. מורגן ישראל בערבון מוגבל), Israeli company no. 515097582, active, incorporated 24/06/2014.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. JPMorgan Chase is American; also has J.P. Morgan Israel Limited (515097582, read live). US-nationality rule. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: J.P. MORGAN ISRAEL LIMITED (ג\'יי.פי. מורגן ישראל בערבון מוגבל), Israeli company no. 515097582, active, incorporated 24 June 2014.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -4670,7 +4670,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513065219',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Morgan Stanley is American; also has Morgan Stanley (Israel) Limited (513065219, read live). US-nationality rule. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: Morgan Stanley (Israel) Limited (מורגן סטנלי (ישראל) בערבון מוגבל), Israeli company no. 513065219, active, incorporated 08/01/2001.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Morgan Stanley is American; also has Morgan Stanley (Israel) Limited (513065219, read live). US-nationality rule. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: Morgan Stanley (Israel) Limited (מורגן סטנלי (ישראל) בערבון מוגבל), Israeli company no. 513065219, active, incorporated 8 January 2001.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -4712,7 +4712,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.paypal.com/us/home',
     checkedAt: '2026-12-07',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. PayPal is American - US-nationality rule. 2026-12-07: parent filing written into the row (lane-A pass 24). The company\'s own 10-K cover is cited with its page, so the verdict no longer rests on a generic \'American company\' line.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. PayPal is American - US-nationality rule. 7 December 2026: parent filing written into the row (lane-A pass 24). The company\'s own 10-K cover is cited with its page, so the verdict no longer rests on a generic \'American company\' line.',
     tierSource: 'transcript'
   },
   {
@@ -4782,7 +4782,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.albaraka.com.eg/',
     checkedAt: '2026-12-05',
-    note: 'Source moved to https after the same page was read live over TLS on 5 December 2026. Bare-brand alias added 2026-12-06 (BX501-BARE-BRAND): the row is displayed as \'Al Baraka Bank Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one.',
+    note: 'Source moved to https after the same page was read live over TLS on 5 December 2026. Bare-brand alias added 6 December 2026 (BX501-BARE-BRAND): the row is displayed as \'Al Baraka Bank Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one.',
     tierSource: 'transcript'
   },
   {
@@ -4822,7 +4822,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.alexbank.com/en/retail/our-group/who-we-are/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -4852,7 +4852,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.cibeg.com/en/institutional/enterprise-and-government-entities',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Bare-brand alias added 2026-12-06 (BX501-BARE-BRAND): the row is displayed as \'CIB Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one.',
+    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Bare-brand alias added 6 December 2026 (BX501-BARE-BRAND): the row is displayed as \'CIB Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one.',
     tierSource: 'transcript'
   },
   {
@@ -4932,7 +4932,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.linkedin.com/posts/rmbvpe_privateequity-developmentfinance-egypteconomy-activity-7423967456647405568-0skr',
     checkedAt: '2026-12-05',
-    note: 'Verdict corrected YES to NO (BX364-SPINNEYS, 2026-12-05). The row had been YES because the seller TRG still owned the company while the RMBV sale awaited clearance. The ECA approved the sale on 6 December 2025 and it has closed: RMBV calls Spinneys Egypt its portfolio company in a post dated 2 February 2026, and reporting states the acquisition completed. A stale YES is a wrong answer a user acts on, so this is its own patch rather than part of the basis repair.',
+    note: 'Verdict corrected YES to NO (BX364-SPINNEYS, 5 December 2026). The row had been YES because the seller TRG still owned the company while the RMBV sale awaited clearance. The ECA approved the sale on 6 December 2025 and it has closed: RMBV calls Spinneys Egypt its portfolio company in a post dated 2 February 2026, and reporting states the acquisition completed. A stale YES is a wrong answer a user acts on, so this is its own patch rather than part of the basis repair.',
     tierSource: 'transcript'
   },
   {
@@ -5092,7 +5092,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.goldsgym.com/blog/new-management-rsg-group-usa-inc/',
     checkedAt: '2026-12-06',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Gold\'s Gym is an American brand operating in Egypt under franchise - franchises of American brands are boycotted under the criteria. Bare-brand alias added 2026-12-06 (BX501-BARE-BRAND): the row is displayed as \'Gold\'s Gym Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source. Grade recorded 2026-12-06 (BX-R08-02): own brand page, not a filing. It proves the brand\'s American origin; it does not prove a state of incorporation and is not cited as one.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Gold\'s Gym is an American brand operating in Egypt under franchise - franchises of American brands are boycotted under the criteria. Bare-brand alias added 6 December 2026 (BX501-BARE-BRAND): the row is displayed as \'Gold\'s Gym Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source. Grade recorded 6 December 2026 (BX-R08-02): own brand page, not a filing. It proves the brand\'s American origin; it does not prove a state of incorporation and is not cited as one.',
     tierSource: 'transcript'
   },
   {
@@ -5102,7 +5102,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.anytimefitness.com/locations/',
     checkedAt: '2026-12-06',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Bare-brand alias added 2026-12-06 (BX501-BARE-BRAND): the bare name lived only on a retired duplicate row, so typing it resolved to nothing. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source. Grade recorded 2026-12-06 (BX-R08-02): own legal page naming the legal entity, a Minnesota address and Minnesota governing law. Stronger than a brand page and still not a state filing.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Bare-brand alias added 6 December 2026 (BX501-BARE-BRAND): the bare name lived only on a retired duplicate row, so typing it resolved to nothing. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source. Grade recorded 6 December 2026 (BX-R08-02): own legal page naming the legal entity, a Minnesota address and Minnesota governing law. Stronger than a brand page and still not a state filing.',
     tierSource: 'transcript'
   },
   {
@@ -5122,7 +5122,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.tupperware.com/',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Tupperware is an American company - US-nationality rule. Israeli registry search read live: collisions only (Target Home Houseware 515344026, Soltam-Radad 515360188). Retails on amazon.eg. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: TARGET HOME HOUSEWARE LTD (טארגט הום כלים לבית בע~מ), Israeli company no. 515344026, active, incorporated 22/11/2015. Israeli-company citation removed 2026-12-06 (BX497): the register shows company 515344026 as TARGET HOME HOUSEWARE LTD, which is not this brand\'s company, so the row no longer claims an Israeli registration. It rests on the brand\'s own site instead; the verdict is unchanged and never depended on the Israeli claim.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Tupperware is an American company - US-nationality rule. Israeli registry search read live: collisions only (Target Home Houseware 515344026, Soltam-Radad 515360188). Retails on amazon.eg. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: TARGET HOME HOUSEWARE LTD (טארגט הום כלים לבית בע~מ), Israeli company no. 515344026, active, incorporated 22 November 2015. Israeli-company citation removed 6 December 2026 (BX497): the register shows company 515344026 as TARGET HOME HOUSEWARE LTD, which is not this brand\'s company, so the row no longer claims an Israeli registration. It rests on the brand\'s own site instead; the verdict is unchanged and never depended on the Israeli claim.',
     tierSource: 'transcript'
   },
   {
@@ -5132,7 +5132,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.ashleyfurniture.com/',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Ashley Furniture is an American company - US-nationality rule. Registry collisions only (Ashley diamonds 511501215, Ashlei Isr 512763558). Retails on amazon.eg. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: אשלי כלי יהלומים בע~מ (אשלי כלי יהלומים בע~מ), Israeli company no. 511501215, active, incorporated 02/09/1990. Israeli-company citation removed 2026-12-06 (BX497): the register shows company 511501215 as אשלי כלי יהלומים בע~מ, which is not this brand\'s company, so the row no longer claims an Israeli registration. It rests on the brand\'s own site instead; the verdict is unchanged and never depended on the Israeli claim.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Ashley Furniture is an American company - US-nationality rule. Registry collisions only (Ashley diamonds 511501215, Ashlei Isr 512763558). Retails on amazon.eg. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: אשלי כלי יהלומים בע~מ (אשלי כלי יהלומים בע~מ), Israeli company no. 511501215, active, incorporated 2 September 1990. Israeli-company citation removed 6 December 2026 (BX497): the register shows company 511501215 as אשלי כלי יהלומים בע~מ, which is not this brand\'s company, so the row no longer claims an Israeli registration. It rests on the brand\'s own site instead; the verdict is unchanged and never depended on the Israeli claim.',
     tierSource: 'transcript'
   },
   {
@@ -5172,7 +5172,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513731901',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: INTLOCK LTD (אינטלוק בע~מ), Israeli company no. 513731901, active, incorporated 13/09/2005.',
+    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: INTLOCK LTD (אינטלוק בע~מ), Israeli company no. 513731901, active, incorporated 13 September 2005.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -5184,7 +5184,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.zwilling.com/',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: JOSEF ZWILLINGER HOLDINGS( 2000 )LTD (יוסף צבילינגר החזקות (2000) בע~מ), Israeli company no. 512920257, active, incorporated 08/03/2000. Israeli-company citation removed 2026-12-06 (BX497): the register shows company 512920257 as JOSEF ZWILLINGER HOLDINGS( 2000 )LTD, which is not this brand\'s company, so the row no longer claims an Israeli registration. It rests on the brand\'s own site instead; the verdict is unchanged and never depended on the Israeli claim.',
+    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: JOSEF ZWILLINGER HOLDINGS( 2000 )LTD (יוסף צבילינגר החזקות (2000) בע~מ), Israeli company no. 512920257, active, incorporated 8 March 2000. Israeli-company citation removed 6 December 2026 (BX497): the register shows company 512920257 as JOSEF ZWILLINGER HOLDINGS( 2000 )LTD, which is not this brand\'s company, so the row no longer claims an Israeli registration. It rests on the brand\'s own site instead; the verdict is unchanged and never depended on the Israeli claim.',
     tierSource: 'transcript'
   },
   {
@@ -5194,7 +5194,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.wmf.com/',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: W.M. INVESTMENTS LTD. (דבליו.אם. השקעות בע~מ), Israeli company no. 512559717, active, incorporated 09/12/1997. Israeli-company citation removed 2026-12-06 (BX497): the register shows company 512559717 as W.M. INVESTMENTS LTD., which is not this brand\'s company, so the row no longer claims an Israeli registration. It rests on the brand\'s own site instead; the verdict is unchanged and never depended on the Israeli claim.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: W.M. INVESTMENTS LTD. (דבליו.אם. השקעות בע~מ), Israeli company no. 512559717, active, incorporated 9 December 1997. Israeli-company citation removed 6 December 2026 (BX497): the register shows company 512559717 as W.M. INVESTMENTS LTD., which is not this brand\'s company, so the row no longer claims an Israeli registration. It rests on the brand\'s own site instead; the verdict is unchanged and never depended on the Israeli claim.',
     tierSource: 'transcript'
   },
   {
@@ -5204,7 +5204,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.fissler.com/',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: DOV FISHLER & CO. LAW OFFICES (דב פישלר ושות\' - חברת עורכי דין), Israeli company no. 513265827, active, incorporated 17/07/2002. Israeli-company citation removed 2026-12-06 (BX497): the register shows company 513265827 as DOV FISHLER & CO. LAW OFFICES, which is not this brand\'s company, so the row no longer claims an Israeli registration. It rests on the brand\'s own site instead; the verdict is unchanged and never depended on the Israeli claim.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: DOV FISHLER & CO. LAW OFFICES (דב פישלר ושות\' - חברת עורכי דין), Israeli company no. 513265827, active, incorporated 17 July 2002. Israeli-company citation removed 6 December 2026 (BX497): the register shows company 513265827 as DOV FISHLER & CO. LAW OFFICES, which is not this brand\'s company, so the row no longer claims an Israeli registration. It rests on the brand\'s own site instead; the verdict is unchanged and never depended on the Israeli claim.',
     tierSource: 'transcript'
   },
   {
@@ -5234,7 +5234,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://iconixbrand.com/umbro/',
     checkedAt: '2026-12-06',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Umbro has been owned by Iconix Brand Group (American, New York) since 2012 - US-nationality rule. Kit is sold in Egypt through licensees, which is a franchise-type arrangement and does not change the ruling. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Umbro has been owned by Iconix Brand Group (American, New York) since 2012 - US-nationality rule. Kit is sold in Egypt through licensees, which is a franchise-type arrangement and does not change the ruling. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -5244,7 +5244,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.prnewswire.com/news-releases/authentic-brands-group-propels-prince-sports-throughout-the-globe-with-key-operating-partners-166404106.html',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: PRINCE - SEGAL BROTHERS LTD (פרינס - אחים סגל בע~מ), Israeli company no. 513107474, active, incorporated 03/05/2001.',
+    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: PRINCE - SEGAL BROTHERS LTD (פרינס - אחים סגל בע~מ), Israeli company no. 513107474, active, incorporated 3 May 2001.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -5256,7 +5256,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.head.com/en_US/imprint',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -5286,7 +5286,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.yonex.co.jp/en/company/info/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -5306,7 +5306,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.kappa.com/pages/about',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
     tierSource: 'lane-A pass 3'
   },
   {
@@ -5316,7 +5316,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.lotto.it/en-eu/pages/history',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -5326,7 +5326,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://pentlandbrands.com/where-to-find-us/',
     checkedAt: '2026-12-05',
-    note: 'Basis re-worded to cite the parent-group test as amended after it replaced the brand-company reading. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: PENTLAND  LTD (פנטלנד  בע~מ), Israeli company no. 516010550, active, incorporated 10/04/2019.',
+    note: 'Basis re-worded to cite the parent-group test as amended after it replaced the brand-company reading. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: PENTLAND  LTD (פנטלנד  בע~מ), Israeli company no. 516010550, active, incorporated 10 April 2019.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -5428,7 +5428,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.newellbrands.com/our-brands/graco',
     checkedAt: '2026-12-07',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Graco is a Newell Brands (American) brand - US-nationality rule. Note: Graco the baby-gear brand is unrelated to Graco Inc., the US fluid-handling company. 2026-12-07: parent filing written into the row (lane-A pass 25). The parent\'s own 10-K cover is cited with its page and jurisdiction line, so the verdict no longer rests on a generic \'American company\' line.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Graco is a Newell Brands (American) brand - US-nationality rule. Note: Graco the baby-gear brand is unrelated to Graco Inc., the US fluid-handling company. 7 December 2026: parent filing written into the row (lane-A pass 25). The parent\'s own 10-K cover is cited with its page and jurisdiction line, so the verdict no longer rests on a generic \'American company\' line.',
     tierSource: 'transcript'
   },
   {
@@ -5438,7 +5438,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.playmobil.com/de-de/content/p_impressum/P_IMPRESSUM.html',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -5468,7 +5468,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://en-eu.vtechphones.eu/en-eu/company-info',
     checkedAt: '2026-12-06',
-    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 2026-12-05). Ownership citation upgraded 2026-12-06 (BX465-SOURCE-RETRIES): the corporate profile page now loads and is cited first, replacing the Wikipedia line the row used to rest on. The verdict is unchanged.',
+    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 5 December 2026). Ownership citation upgraded 6 December 2026 (BX465-SOURCE-RETRIES): the corporate profile page now loads and is cited first, replacing the Wikipedia line the row used to rest on. The verdict is unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -5488,7 +5488,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://mapa.de/nuk',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -5528,7 +5528,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://gulfnews.com/business/markets/landmark-group-acquires-fitness-first-franchise-1.691062',
     checkedAt: '2026-12-06',
-    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -5538,7 +5538,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.puig.com/en/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -5588,7 +5588,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.hul.co.in/brands/home-care/domex/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript'
   },
   {
@@ -5608,7 +5608,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.essity.com/brands',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -5648,7 +5648,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://macleans.co.uk/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -5660,7 +5660,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.co.uk/brands/beauty-wellbeing/simple/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript'
   },
   {
@@ -5690,7 +5690,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.coca-colacompany.com/brands',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -5700,7 +5700,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.coca-cola.com/us/en/brands/sprite',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     relationship: { source: 'https://investors.coca-colacompany.com/filings-reports/all-sec-filings/content/0000021344-25-000047/ko-20250626_d2.htm', checkedAt: '2026-11-23' }
   },
@@ -5711,7 +5711,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.coca-cola.com/us/en/brands/fanta',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     relationship: { source: 'https://investors.coca-colacompany.com/filings-reports/all-sec-filings/content/0000021344-25-000047/ko-20250626_d2.htm', checkedAt: '2026-11-23' }
   },
@@ -5732,7 +5732,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.pepsico.com/brands/sunbites',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Source swap (BX380-CITE-SWAP, 2026-12-05): https://www.pepsico.com/our-brands no longer returns readable text; replaced with https://www.pepsico.com/brands/sunbites, re-read live and checked that it names the brand.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Source swap (BX380-CITE-SWAP, 5 December 2026): https://www.pepsico.com/our-brands no longer returns readable text; replaced with https://www.pepsico.com/brands/sunbites, re-read live and checked that it names the brand.',
     tierSource: 'transcript'
   },
   {
@@ -5802,7 +5802,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -5812,7 +5812,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -5822,7 +5822,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -5832,7 +5832,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -5892,7 +5892,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.glanbia.com/sites/glanbia-plc/files/glanbia/investors/agm/2026/Glanbia-plc-Notice-of-AGM-25-March-2026.pdf',
     checkedAt: '2026-12-07',
-    note: 'Flipped YES to NO on 2026-12-07 as part of the polarity repair. The row carried bo=yes with tier not-boycotted-verified and a basis that simply called the brand American. Both legs are now sourced: the brand belongs to Glanbia (its own brands list) and Glanbia plc is registered in Ireland (its own AGM notice). The US-based operating company stays on the row as a fact; the rule\'s own name makes the parent\'s nationality the test.',
+    note: 'Flipped YES to NO on 7 December 2026 as part of the polarity repair. The row carried bo=yes with tier not-boycotted-verified and a basis that simply called the brand American. Both legs are now sourced: the brand belongs to Glanbia (its own brands list) and Glanbia plc is registered in Ireland (its own AGM notice). The US-based operating company stays on the row as a fact; the rule\'s own name makes the parent\'s nationality the test.',
     tierSource: 'transcript'
   },
   {
@@ -5912,7 +5912,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.flormar.com/about-us/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -5972,7 +5972,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://pastelcosmeticsuk.com/pages/about-us',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -5992,7 +5992,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.rituals.com/en-nl/lp/about-rituals',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -6042,7 +6042,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515740108',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -6054,7 +6054,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514846385',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -6066,7 +6066,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=511468845',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -6078,7 +6078,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520038845',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -6090,7 +6090,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513143545',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Kingston is an American company (US-nationality rule), and the register also holds Kingston Technologies Ltd (513143545, Rehovot, 2001), read live. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: KINGSTON TECHNOLOGIES LTD (קינגסטון טכנולוגיות בע~מ), Israeli company no. 513143545, active, incorporated 27/08/2001.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Kingston is an American company (US-nationality rule), and the register also holds Kingston Technologies Ltd (513143545, Rehovot, 2001), read live. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: KINGSTON TECHNOLOGIES LTD (קינגסטון טכנולוגיות בע~מ), Israeli company no. 513143545, active, incorporated 27 August 2001.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -6102,7 +6102,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.nikon.com/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -6212,7 +6212,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=511323974',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -6314,7 +6314,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.segafredo.it/en/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -6364,7 +6364,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/dairy/coffee-mate',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -6374,7 +6374,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/coffee',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -6484,7 +6484,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-ruled',
     source: 'https://www.reuters.com/article/us-argus-m-a-continental-idUSKBN1D31DR/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -6524,7 +6524,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://tu-egy.co/about/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -6544,7 +6544,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.fujitsu-general.com/global/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -6564,7 +6564,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.vitamix.com/',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Vitamix is an American blender maker (Cleveland, Ohio) - US-nationality rule. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://www.vitamix.com/us/en_us/, read live, names Vitamix, so the row no longer rests on a marketplace listing alone.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Vitamix is an American blender maker (Cleveland, Ohio) - US-nationality rule. Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://www.vitamix.com/us/en_us/, read live, names Vitamix, so the row no longer rests on a marketplace listing alone.',
     tierSource: 'transcript'
   },
   {
@@ -6674,7 +6674,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://investors.coca-colacompany.com/news-events/press-releases/detail/339/correcting-and-replacing-the-coca-cola-company-completes-transaction-with-aujan-industries',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -6724,7 +6724,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://nabilfoods.com/our-story/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -6754,7 +6754,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.aig.com/',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES on two grounds. AIG is American, and the register holds its Israeli insurer - Aig Israel Insurance Company Ltd., 512304882, Petah Tikva, incorporated 1996, read live. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: AIG ISRAEL INSURANCE COMPANY LTD. (איי אי ג\'י ישראל חברה לביטוח בע~מ), Israeli company no. 512304882, active, incorporated 27/03/1996.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES on two grounds. AIG is American, and the register holds its Israeli insurer - Aig Israel Insurance Company Ltd., 512304882, Petah Tikva, incorporated 1996, read live. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: AIG ISRAEL INSURANCE COMPANY LTD. (איי אי ג\'י ישראל חברה לביטוח בע~מ), Israeli company no. 512304882, active, incorporated 27 March 1996.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -6776,7 +6776,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.allianz.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -6796,7 +6796,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.coca-colacompany.com/brands',
     checkedAt: '2026-12-07',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Source swap (BX380-CITE-SWAP, 2026-12-05): https://www.coca-cola.com/eg/en/brands no longer returns readable text; replaced with https://www.coca-colacompany.com/brands, re-read live and checked that it names the brand.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Source swap (BX380-CITE-SWAP, 5 December 2026): https://www.coca-cola.com/eg/en/brands no longer returns readable text; replaced with https://www.coca-colacompany.com/brands, re-read live and checked that it names the brand.',
     tierSource: 'transcript'
   },
   {
@@ -6806,7 +6806,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://am.coca-colahellenic.com/en/our-24-7-portfolio/brands-a-z/Pulpy',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Source swap (BX380-CITE-SWAP, 2026-12-05): dropped https://www.coca-cola.com/eg/en/brands, which no longer returns readable text; the Coca-Cola HBC Pulpy page already on the row carries the brand.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Source swap (BX380-CITE-SWAP, 5 December 2026): dropped https://www.coca-cola.com/eg/en/brands, which no longer returns readable text; the Coca-Cola HBC Pulpy page already on the row carries the brand.',
     tierSource: 'transcript'
   },
   {
@@ -6816,7 +6816,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/water',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -6826,7 +6826,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/water',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -6836,7 +6836,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.danone.com/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -6846,7 +6846,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://sbarro.com/',
     checkedAt: '2026-12-06',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Sbarro is an American pizza chain (franchise-operated in Egypt) - US-nationality rule and franchise rule both give YES. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Sbarro is an American pizza chain (franchise-operated in Egypt) - US-nationality rule and franchise rule both give YES. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -6856,7 +6856,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.thecheesecakefactory.com/',
     checkedAt: '2026-12-06',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. The Cheesecake Factory is an American restaurant company - US-nationality rule; any Egyptian operation is a franchise, which also gives YES. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. The Cheesecake Factory is an American restaurant company - US-nationality rule; any Egyptian operation is a franchise, which also gives YES. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -6866,7 +6866,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.johnnyrockets.com/',
     checkedAt: '2026-12-06',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Johnny Rockets is an American diner chain - US-nationality rule; Egyptian outlets are franchises, which also gives YES. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Johnny Rockets is an American diner chain - US-nationality rule; Egyptian outlets are franchises, which also gives YES. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -6886,7 +6886,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514081256',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -6898,7 +6898,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.bayer.com/en/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -6910,7 +6910,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.abbott.com/',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Abbott is an American healthcare company, and the register also holds Abbott Medical Laboratories Ltd (514634427), read live. Similac, an Abbott brand, is already rowed YES. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ABBOTT MEDICAL LABORATORIES LTD (אבוט מעבדות רפואיות בע~מ), Israeli company no. 514634427, active, incorporated 27/06/2011.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Abbott is an American healthcare company, and the register also holds Abbott Medical Laboratories Ltd (514634427), read live. Similac, an Abbott brand, is already rowed YES. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ABBOTT MEDICAL LABORATORIES LTD (אבוט מעבדות רפואיות בע~מ), Israeli company no. 514634427, active, incorporated 27 June 2011.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -6952,7 +6952,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.gnc.com/',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. GNC is an American supplement retailer - US-nationality rule; the register also holds GNC Holdings Ltd (515275352), read live. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: GNC HOLDINGS LTD (ג\'י. אן. סי החזקות בע~מ), Israeli company no. 515275352, active, incorporated 21/06/2015.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. GNC is an American supplement retailer - US-nationality rule; the register also holds GNC Holdings Ltd (515275352), read live. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: GNC HOLDINGS LTD (ג\'י. אן. סי החזקות בע~מ), Israeli company no. 515275352, active, incorporated 21 June 2015.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -6964,7 +6964,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.dairyqueen.com/',
     checkedAt: '2026-12-06',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Dairy Queen is an American chain owned by Berkshire Hathaway - US-nationality rule; Egyptian outlets would be franchises, which also gives YES. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Dairy Queen is an American chain owned by Berkshire Hathaway - US-nationality rule; Egyptian outlets would be franchises, which also gives YES. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -6974,7 +6974,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.churchs.com/',
     checkedAt: '2026-12-06',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Church\'s Texas Chicken is an American chain (Atlanta) - US-nationality rule. Not to be confused with Texas Chicken, which is already rowed separately. Parent nationality sourced 2026-12-06 (BX-PRIV-01) from the Georgia Secretary of State registry record for Cajun Operating Company (control number 0470577, jurisdiction Delaware), which the brand\'s own site names as its copyright holder. Verdict unchanged.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Church\'s Texas Chicken is an American chain (Atlanta) - US-nationality rule. Not to be confused with Texas Chicken, which is already rowed separately. Parent nationality sourced 6 December 2026 (BX-PRIV-01) from the Georgia Secretary of State registry record for Cajun Operating Company (control number 0470577, jurisdiction Delaware), which the brand\'s own site names as its copyright holder. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -7034,7 +7034,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://littlecaesars.com/en-us/',
     checkedAt: '2026-12-06',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Little Caesars is an American pizza chain (Detroit) - US-nationality rule; Egyptian outlets would be franchises, which also gives YES. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Little Caesars is an American pizza chain (Detroit) - US-nationality rule; Egyptian outlets would be franchises, which also gives YES. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -7114,7 +7114,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.cottonon.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -7124,7 +7124,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.swatchgroup.com/en/swatch-group/swatch-group-subsidiaries',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026: Checked for a reason page 2026-12-06 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
+    note: 'Owner ruling 4 December 2026: Checked for a reason page 6 December 2026 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -7134,7 +7134,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://danielwellington.com/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -7144,7 +7144,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.swatchgroup.com/en/swatch-group/swatch-group-subsidiaries',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026: Checked for a reason page 2026-12-06 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
+    note: 'Owner ruling 4 December 2026: Checked for a reason page 6 December 2026 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -7154,7 +7154,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.pandora.net/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
+    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -7164,7 +7164,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.3m.com/',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Post-it is a 3M (American) brand, and 3M also runs its own Israeli company - 3M Israel Ltd, 512112368, Ra\'anana, read live. Two independent grounds for YES. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: 3M ISRAEL LTD (3 אם ישראל בע~מ), Israeli company no. 512112368, active, incorporated 20/02/1995.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Post-it is a 3M (American) brand, and 3M also runs its own Israeli company - 3M Israel Ltd, 512112368, Ra\'anana, read live. Two independent grounds for YES. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: 3M ISRAEL LTD (3 אם ישראל בע~מ), Israeli company no. 512112368, active, incorporated 20 February 1995.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7506,7 +7506,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.osem.co.il/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -7516,7 +7516,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.sabra.com/',
     checkedAt: '2026-12-06',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Tier label corrected 2026-12-06 (BX-PARENT-03): us-parent-rule was the wrong heading for an Israeli parent. Verdict unchanged.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Tier label corrected 6 December 2026 (BX-PARENT-03): us-parent-rule was the wrong heading for an Israeli parent. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -7526,7 +7526,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513566836',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7538,7 +7538,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513769091',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7550,7 +7550,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520022732',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7562,7 +7562,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520042821',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7574,7 +7574,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514100056',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7586,7 +7586,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514440874',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7598,7 +7598,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514744887',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7610,7 +7610,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-ruled',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514593573',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: GT GET TAXI SYSTEMS LTD (ג\'יטי גטאקסי סיסטמס בע~מ), Israeli company no. 514593573, active, incorporated 20/03/2011.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: GT GET TAXI SYSTEMS LTD (ג\'יטי גטאקסי סיסטמס בע~מ), Israeli company no. 514593573, active, incorporated 20 March 2011.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7632,7 +7632,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=511947988',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7644,7 +7644,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520025602',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7656,7 +7656,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512157603',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7668,7 +7668,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520037649',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7680,7 +7680,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513881177',
     checkedAt: '2026-12-07',
-    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: WIX.COM LTD (וויקס.קום בע~מ), Israeli company no. 513881177, active, incorporated 05/10/2006.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: WIX.COM LTD (וויקס.קום בע~מ), Israeli company no. 513881177, active, incorporated 5 October 2006.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7692,7 +7692,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=511251217',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7704,7 +7704,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520036872',
     checkedAt: '2026-12-07',
-    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: NICE LTD (נייס בע~מ), Israeli company no. 520036872, active, incorporated 28/09/1986.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: NICE LTD (נייס בע~מ), Israeli company no. 520036872, active, incorporated 28 September 1986.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7716,7 +7716,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520026311',
     checkedAt: '2026-12-07',
-    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: תשלובת כיתן בע~מ (תשלובת כיתן בע~מ), Israeli company no. 520026311, active, incorporated 08/01/1958.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: תשלובת כיתן בע~מ (תשלובת כיתן בע~מ), Israeli company no. 520026311, active, incorporated 8 January 1958.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7728,7 +7728,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510706153',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7740,7 +7740,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520017146',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7752,7 +7752,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515345734',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7764,7 +7764,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520038258',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7776,7 +7776,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510289564',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7788,7 +7788,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-priority',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520013954',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: TEVA PHARMACEUTICAL INDUSTRIES LIMITED (טבע תעשיות פרמצבטיות בע~מ), Israeli company no. 520013954, active, incorporated 13/02/1944.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: TEVA PHARMACEUTICAL INDUSTRIES LIMITED (טבע תעשיות פרמצבטיות בע~מ), Israeli company no. 520013954, active, incorporated 13 February 1944.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7800,7 +7800,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520043027',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7812,7 +7812,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520032848',
     checkedAt: '2026-12-06',
-    note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: טמפו תעשיות בירה בע~מ (טמפו תעשיות בירה בע~מ), Israeli company no. 520032848, active, incorporated 08/02/1966. Tier label corrected 2026-12-06 (BX-PARENT-03): us-parent-rule was the wrong heading for an Israeli parent. Verdict unchanged. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: טמפו תעשיות בירה בע~מ (טמפו תעשיות בירה בע~מ), Israeli company no. 520032848, active, incorporated 8 February 1966. Tier label corrected 6 December 2026 (BX-PARENT-03): us-parent-rule was the wrong heading for an Israeli parent. Verdict unchanged. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7824,7 +7824,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=511310476',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7836,7 +7836,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510182702',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7848,7 +7848,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513789818',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7860,7 +7860,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520003781',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7872,7 +7872,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520003781',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7884,7 +7884,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512545377',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7896,7 +7896,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520027830',
     checkedAt: '2026-12-07',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ICL GROUP   LTD (איי.סי.אל גרופ  בע~מ), Israeli company no. 520027830, active, incorporated 01/01/1968.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ICL GROUP   LTD (איי.סי.אל גרופ  בע~מ), Israeli company no. 520027830, active, incorporated 1 January 1968.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7908,7 +7908,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515722536',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7920,7 +7920,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513389270',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7932,7 +7932,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512245457',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7944,7 +7944,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520042482',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7956,7 +7956,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=511483133',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7968,7 +7968,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510482136',
     checkedAt: '2026-12-06',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: the central bottling company limited (החברה המרכזית לייצור משקאות קלים בע~מ), Israeli company no. 510482136, active, incorporated 23/02/1967. Tier label corrected 2026-12-06 (BX-PARENT-03): us-parent-rule was the wrong heading for an Israeli parent. Verdict unchanged. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: the central bottling company limited (החברה המרכזית לייצור משקאות קלים בע~מ), Israeli company no. 510482136, active, incorporated 23 February 1967. Tier label corrected 6 December 2026 (BX-PARENT-03): us-parent-rule was the wrong heading for an Israeli parent. Verdict unchanged. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7980,7 +7980,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520022732',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -7992,7 +7992,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520039967',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8004,7 +8004,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=516053253',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8016,7 +8016,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041187',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8028,7 +8028,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513057067',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8040,7 +8040,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513973099',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8052,7 +8052,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=511902801',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8064,7 +8064,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514321850',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8076,7 +8076,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510722291',
     checkedAt: '2026-12-07',
-    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: שילב שיווק ישיר לבית היולדת בע~מ (שילב שיווק ישיר לבית היולדת בע~מ), Israeli company no. 510722291, active, incorporated 08/10/1975.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: שילב שיווק ישיר לבית היולדת בע~מ (שילב שיווק ישיר לבית היולדת בע~מ), Israeli company no. 510722291, active, incorporated 8 October 1975.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8088,7 +8088,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512054750',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8100,7 +8100,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515134583',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8112,7 +8112,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520043878',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8124,7 +8124,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=511524605',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8136,7 +8136,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514068980',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8148,7 +8148,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510960719',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8160,7 +8160,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510216054',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8172,7 +8172,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510902729',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8184,7 +8184,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514669878',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8196,7 +8196,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510942840',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8208,7 +8208,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041682',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8220,7 +8220,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510477748',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8232,7 +8232,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513185389',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8244,7 +8244,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-priority',
     source: 'https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D',
     checkedAt: '2026-12-06',
-    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: SODASTREAM INDUSTRIES  LTD (סודהסטרים תעשיות בע~מ), Israeli company no. 511491979, active, incorporated 23/07/1990. Basis corrected 2026-12-06: tier_basis no longer cites a marketplace as the campaign source; the BDS news page is primary and the PepsiCo acquisition release is corroboration.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: SODASTREAM INDUSTRIES  LTD (סודהסטרים תעשיות בע~מ), Israeli company no. 511491979, active, incorporated 23 July 1990. Basis corrected 6 December 2026: tier_basis no longer cites a marketplace as the campaign source; the BDS news page is primary and the PepsiCo acquisition release is corroboration.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8256,7 +8256,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=511334252',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8268,7 +8268,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514031053',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8280,7 +8280,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515806891',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8292,7 +8292,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=511631715',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8304,7 +8304,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515188365',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8316,7 +8316,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514434133',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8328,7 +8328,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514244714',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8340,7 +8340,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514868579',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8352,7 +8352,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513639013',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8364,7 +8364,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=516003837',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8376,7 +8376,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510494321',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8388,7 +8388,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515865194',
     checkedAt: '2026-12-07',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES, correction adding the registry record. Alpa-BDF Ltd (Hebrew: Alpa-BDF), 515865194, Herzliya, active private company, incorporated 25 June 2018, last annual report 2026, registered address Medinat HaYehudim 89, Herzl ... (basis continues in the row\'s own note) Owner field corrected (BX395-BEIERSDORF, 2026-12-05): it read "Alpa-BDF Ltd (Israel) - Beiersdorf Israeli company", which named the local company but not the owner of the Hansaplast brand. It now names Beiersdorf AG with Alpa-BDF kept as the registered Israeli company the tier rests on. Verdict untouched. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ALPA-BDF  LTD (אלפא- ב.ד.ף  בע~מ), Israeli company no. 515865194, active, incorporated 25/06/2018.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES, correction adding the registry record. Alpa-BDF Ltd (Hebrew: Alpa-BDF), 515865194, Herzliya, active private company, incorporated 25 June 2018, last annual report 2026, registered address Medinat HaYehudim 89, Herzl ... (basis continues in the row\'s own note) Owner field corrected (BX395-BEIERSDORF, 5 December 2026): it read "Alpa-BDF Ltd (Israel) - Beiersdorf Israeli company", which named the local company but not the owner of the Hansaplast brand. It now names Beiersdorf AG with Alpa-BDF kept as the registered Israeli company the tier rests on. Verdict untouched. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ALPA-BDF  LTD (אלפא- ב.ד.ף  בע~מ), Israeli company no. 515865194, active, incorporated 25 June 2018.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8400,7 +8400,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.netflix.com/eg/',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES, availability restored with a page and a price. netflix.com/eg, read live 4 December 2026, shows the Egyptian sign-up page with "Starts at $8.99. Cancel anytime." Netflix prices Egypt in US dollars. Corrects BX142-00 ... (basis continues in the row\'s own note) Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://www.netflix.com/, read live, names Netflix, so the row no longer rests on a marketplace listing alone.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES, availability restored with a page and a price. netflix.com/eg, read live 4 December 2026, shows the Egyptian sign-up page with "Starts at $8.99. Cancel anytime." Netflix prices Egypt in US dollars. Corrects BX142-00 ... (basis continues in the row\'s own note) Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://www.netflix.com/, read live, names Netflix, so the row no longer rests on a marketplace listing alone.',
     tierSource: 'transcript'
   },
   {
@@ -8410,7 +8410,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://shahid.mbc.net/en',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -8420,7 +8420,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.osn.com/en-eg',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -8440,7 +8440,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.vichy.eg/en/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8452,7 +8452,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://ar.wikipedia.org/wiki/%D9%83%D9%84%D9%8A%D9%86_%D8%A2%D9%86%D8%AF_%D9%83%D9%84%D9%8A%D8%B1',
     checkedAt: '2026-12-07',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES, availability verified. Retailer: Carrefour Egypt. The Clean and Clear category page names the brand and lists items at EGP 28 and EGP 131, read live 4 December 2026. Buyable in Egypt. Arabic alias added (كلين آند كلير): Arabic rendering read from the Arabic Wikipedia article titled كلين آند كلير - https://ar.wikipedia.org/wiki/%D9%83%D9%84%D9%8A%D9%86_%D8%A2%D9%86%D8%AF_%D9%83%D9%84%D9%8A%D8%B1 Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://kenvuepro.com/en-gb/brands/clean-and-clear, read live, names Clean & Clear, so the row no longer rests on a marketplace listing alone. Owner line corrected 2026-12-07 (Kenvue merger): the owner is now Kenvue LLC (as successor by merger to Kenvue Inc.), a direct wholly owned subsidiary of Kimberly-Clark Corporation (Delaware, USA). Source: Kenvue Inc. Form 8-K, accession no. 0000950157-26-001147, filed 2026-11-02, Item 2.01, read 2026-12-07 - https://www.sec.gov/Archives/edgar/data/1944048/000095015726001147/form8-k.htm. The company\'s own press release for the closing (https://www.kimberlyclark.gcs-web.com/news-releases/news-release-details/kimberly-clark-completes-acquisition-kenvue-creating-preeminent) was unreachable when this line was written: the fetch returned HTTP 502 and the page was not read. The citation is the SEC filing instead. Do not replace it with the press link unless that page is read. Verdict, tier and bo are unchanged; only the owner line and this note changed.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES, availability verified. Retailer: Carrefour Egypt. The Clean and Clear category page names the brand and lists items at EGP 28 and EGP 131, read live 4 December 2026. Buyable in Egypt. Arabic alias added (كلين آند كلير): Arabic rendering read from the Arabic Wikipedia article titled كلين آند كلير - https://ar.wikipedia.org/wiki/%D9%83%D9%84%D9%8A%D9%86_%D8%A2%D9%86%D8%AF_%D9%83%D9%84%D9%8A%D8%B1 Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://kenvuepro.com/en-gb/brands/clean-and-clear, read live, names Clean & Clear, so the row no longer rests on a marketplace listing alone. Owner line corrected 7 December 2026 (Kenvue merger): the owner is now Kenvue LLC (as successor by merger to Kenvue Inc.), a direct wholly owned subsidiary of Kimberly-Clark Corporation (Delaware, USA). Source: Kenvue Inc. Form 8-K, accession no. 0000950157-26-001147, filed 2 November 2026, Item 2.01, read 7 December 2026 - https://www.sec.gov/Archives/edgar/data/1944048/000095015726001147/form8-k.htm. The company\'s own press release for the closing (https://www.kimberlyclark.gcs-web.com/news-releases/news-release-details/kimberly-clark-completes-acquisition-kenvue-creating-preeminent) was unreachable when this line was written: the fetch returned HTTP 502 and the page was not read. The citation is the SEC filing instead. Do not replace it with the press link unless that page is read. Verdict, tier and bo are unchanged; only the owner line and this note changed.',
     tierSource: 'transcript'
   },
   {
@@ -8472,7 +8472,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://glade.com/en-us',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -8482,7 +8482,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://scjohnson.com/en/our-brands',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry. Ownership citation added (BX385-OWNER-CITE, 2026-12-05): https://scjohnson.com/en/our-brands, read live, names Raid, so the row no longer rests on a marketplace listing alone.',
+    note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry. Ownership citation added (BX385-OWNER-CITE, 5 December 2026): https://scjohnson.com/en/our-brands, read live, names Raid, so the row no longer rests on a marketplace listing alone.',
     tierSource: 'transcript'
   },
   {
@@ -8492,7 +8492,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510516578',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: UNILEVER ISRAEL HOME AND PERSONAL CARE LTD (יוניליוור ישראל טיפוח אישי וביתי בע~מ), Israeli company no. 510516578, active, incorporated 06/05/1969.',
+    note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: UNILEVER ISRAEL HOME AND PERSONAL CARE LTD (יוניליוור ישראל טיפוח אישי וביתי בע~מ), Israeli company no. 510516578, active, incorporated 6 May 1969.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8504,7 +8504,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/1413329/000162828026005939/pm-20251231.htm',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -8514,7 +8514,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.zest.com.mx/about.html',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript'
   },
   {
@@ -8524,7 +8524,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.mars.com/our-brands',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: MARS PACIFIC INTERNATIONAL TRADE LTD (מארס פסיפיק אינטרנשיונל למסחר בע~מ), Israeli company no. 513432419, active, incorporated 15/07/2003; ROYAL CANIN ISRAEL  LTD (רויאל קנין ישראל  בע~מ), Israeli company no. 515847366, active, incorporated 16/05/2018.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: MARS PACIFIC INTERNATIONAL TRADE LTD (מארס פסיפיק אינטרנשיונל למסחר בע~מ), Israeli company no. 513432419, active, incorporated 15 July 2003; ROYAL CANIN ISRAEL  LTD (רויאל קנין ישראל  בע~מ), Israeli company no. 515847366, active, incorporated 16 May 2018.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -8536,7 +8536,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.mars.com/our-brands',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ROYAL CANIN ISRAEL  LTD (רויאל קנין ישראל  בע~מ), Israeli company no. 515847366, active, incorporated 16/05/2018.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: ROYAL CANIN ISRAEL  LTD (רויאל קנין ישראל  בע~מ), Israeli company no. 515847366, active, incorporated 16 May 2018.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8548,7 +8548,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.mars.com/our-brands',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: MARS PACIFIC INTERNATIONAL TRADE LTD (מארס פסיפיק אינטרנשיונל למסחר בע~מ), Israeli company no. 513432419, active, incorporated 15/07/2003; ROYAL CANIN ISRAEL  LTD (רויאל קנין ישראל  בע~מ), Israeli company no. 515847366, active, incorporated 16/05/2018.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: MARS PACIFIC INTERNATIONAL TRADE LTD (מארס פסיפיק אינטרנשיונל למסחר בע~מ), Israeli company no. 513432419, active, incorporated 15 July 2003; ROYAL CANIN ISRAEL  LTD (רויאל קנין ישראל  בע~מ), Israeli company no. 515847366, active, incorporated 16 May 2018.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -8560,7 +8560,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515690758',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -8572,7 +8572,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands/raffaello',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8582,7 +8582,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://investors.jmsmucker.com/news/news-details/2023/The-J.M.-Smucker-Co.-Completes-the-Acquisition-of-Hostess-Brands-to-Advance-Strategy-and-Expand-Family-of-Brands-in-Growing-Categories/default.aspx',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. New row. The J.M. Smucker Co., a US company, completed its acquisition of Hostess Brands in 2023, per Smucker own investor release read live 4 December 2026, so Twinkies sits under a US parent and is boycotted under ... (basis continues in the row\'s own note) Applied to the app: the app shows this brand clear. The corpus basis is a registry record or the acquirer’s own announcement, which is the standard for adding a verdict. Carrefour Egypt\'s own Twinkies product page added on 5 December 2026 as a second Egyptian listing; that page carried no price at the time it was read, so no price is recorded. The pack sold in Egypt is made locally, which is manufacture and not ownership. | VERDICT FLIPPED YES to NO on 2026-12-05 (BX459). The row was added on 4 December 2026 from the Smucker/Hostess ownership alone and never met the HoHos ruling: the corpus already carried HoHos and Tiger Tail at NO as Edita brands, so the same brand family was carrying two answers depending on which row loaded. The rights for the MENA territory are Edita\'s, Edita is Egyptian, and Ahmed ruled the precedent. The Smucker ownership is still recorded in the owner field because it explains where the brand came from, but it is not the owner of the Egyptian rights.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. New row. The J.M. Smucker Co., a US company, completed its acquisition of Hostess Brands in 2023, per Smucker own investor release read live 4 December 2026, so Twinkies sits under a US parent and is boycotted under ... (basis continues in the row\'s own note) Applied to the app: the app shows this brand clear. The corpus basis is a registry record or the acquirer’s own announcement, which is the standard for adding a verdict. Carrefour Egypt\'s own Twinkies product page added on 5 December 2026 as a second Egyptian listing; that page carried no price at the time it was read, so no price is recorded. The pack sold in Egypt is made locally, which is manufacture and not ownership. | VERDICT FLIPPED YES to NO on 5 December 2026 (BX459). The row was added on 4 December 2026 from the Smucker/Hostess ownership alone and never met the HoHos ruling: the corpus already carried HoHos and Tiger Tail at NO as Edita brands, so the same brand family was carrying two answers depending on which row loaded. The rights for the MENA territory are Edita\'s, Edita is Egyptian, and Ahmed ruled the precedent. The Smucker ownership is still recorded in the owner field because it explains where the brand came from, but it is not the owner of the Egyptian rights.',
     tierSource: 'transcript'
   },
   {
@@ -8592,7 +8592,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.coca-colacompany.com/brands',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -8642,7 +8642,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://corporate.mattel.com/brand-portfolio/mega-bloks',
     checkedAt: '2026-12-07',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. New row, a Mattel building-toy brand not previously in the file. The Jumia Egypt listing names Mattel MEGA BLOKS directly; Mattel is a US company, so boycotted under the US-nationality rule (same basis as the existi ... (basis continues in the row\'s own note) Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://corporate.mattel.com/brand-portfolio/mega-bloks, read live, names Mega Bloks, so the row no longer rests on a marketplace listing alone.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. New row, a Mattel building-toy brand not previously in the file. The Jumia Egypt listing names Mattel MEGA BLOKS directly; Mattel is a US company, so boycotted under the US-nationality rule (same basis as the existi ... (basis continues in the row\'s own note) Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://corporate.mattel.com/brand-portfolio/mega-bloks, read live, names Mega Bloks, so the row no longer rests on a marketplace listing alone.',
     tierSource: 'transcript'
   },
   {
@@ -8662,7 +8662,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferreroprofessional.com/int/en/products/kinder/kinder-country',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8672,7 +8672,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://us.pg.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8702,7 +8702,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands/kinder',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8712,7 +8712,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://shop.hasbro.com/en-us/monopoly',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -8742,7 +8742,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.bayer.com/en/portfolio/consumer-health/supporting-hair-and-scalp-health',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript'
   },
   {
@@ -8752,7 +8752,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.mirena-us.com/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript'
   },
   {
@@ -8762,7 +8762,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestlehealthscience.com/brands/peptamen',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8772,7 +8772,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.purina.eu/brands/felix',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8782,7 +8782,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.colgate.com/en-us/colgate-total',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8792,7 +8792,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.lorealparisusa.com/brands/infallible',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8802,7 +8802,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.lorealparisusa.com/hair-color/permanent/excellence-creme-permanent-triple-protection-hair-color',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8812,7 +8812,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.loreal-paris.co.uk/hair-colour/casting-creme-gloss',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8822,7 +8822,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.loreal-paris-me.com/en/hair-color/prodigy',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8832,7 +8832,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.loreal-paris-me.com/en/paradise-extatic/extatic-mascara',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8842,7 +8842,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.loreal-paris-me.com/en/face-care/hyaluron-expert',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8852,7 +8852,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.mondelezinternational.com/our-brands/barni/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -8862,7 +8862,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.mondelezinternational.com/our-brands/toblerone/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8872,7 +8872,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.pepsico.com/brands/mountain-dew',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-26' }
   },
@@ -8883,7 +8883,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.loreal.com/en/brands/professional-products-division/redken/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript'
   },
   {
@@ -8893,7 +8893,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.laroche-posay-me.com/en/effaclar',
     checkedAt: '2026-12-06',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8903,7 +8903,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.laroche-posay.co.uk/en_GB/cicaplast-baume-b5-repairing-balm/LRP_035.html',
     checkedAt: '2026-12-06',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8913,7 +8913,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.laroche-posay-me.com/en/anthelios',
     checkedAt: '2026-12-06',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8923,7 +8923,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.vichy.fr/dercos',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8933,7 +8933,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.vichy-me.com/en-ae/liftactiv',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8943,7 +8943,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.garnier.co.uk/our-brands/skin-care/micellar',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8953,7 +8953,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.garnierarabia.com/en/about-our-brands/hair-color/color-naturals',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8963,7 +8963,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.maybelline.com/face-makeup/foundation-makeup/super-stay-full-coverage-foundation',
     checkedAt: '2026-12-06',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8973,7 +8973,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.maybelline.com/eye-makeup/mascara/lash-sensational-washable-mascara',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8983,7 +8983,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.in.pampers.com/diapers-wipes/pampers-premium-care-diaper-pants',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -8993,7 +8993,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://oralb.com/en-us/products/electric-toothbrushes/vitality-floss-action-electric-rechargeable-toothbrush/',
     checkedAt: '2026-12-06',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9003,7 +9003,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.olay.com/collections/regenerist',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9013,7 +9013,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.olay.com/collections/total-effects-1',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9023,7 +9023,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.dove.com/us/en/collections/advanced-care.html',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9033,7 +9033,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.dove.com/us/en/men-care/about.html',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9043,7 +9043,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.cerave.com/skincare/cleansers/facial-cleansers',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9053,7 +9053,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.cerave.com/skincare/cleansers/facial-cleansers',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9063,7 +9063,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.cerave.com/skincare/moisturizers',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9073,7 +9073,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://int.eucerin.com/products',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9083,7 +9083,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.nivea.co.uk/products',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9093,7 +9093,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.nivea.co.uk/products',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9103,7 +9103,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.reckitt.com/offices/israel/',
     checkedAt: '2026-12-06',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9113,7 +9113,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.reckitt.com/offices/israel/',
     checkedAt: '2026-12-06',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9123,7 +9123,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.veet.us/products',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9133,7 +9133,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.veet.us/products',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9143,7 +9143,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.sensodyne.com/en-gb/products/deep-clean-gel-toothpaste/',
     checkedAt: '2026-12-06',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9153,7 +9153,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.finishdishwashing.com/products/detergents/power/',
     checkedAt: '2026-12-06',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9163,7 +9163,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.rexona.com/au/products/advanced-protection.html',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9173,7 +9173,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.vaseline.com/us/en/p/vaseline-healing-jelly-cocoa-butter.html/00305210069275',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9183,7 +9183,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://headandshoulders.com/en-us/products/classic-clean-shampoo',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9193,7 +9193,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://oldspice.com/shop-at-retailers/old-spice-high-endurance-deodorant-for-men-aluminum-free-fresh-scent-3-0-oz/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9203,7 +9203,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.always.com/en-us/shop-products/menstrual-pads/maxi-pads',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9213,7 +9213,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.ariel.co.uk/en-gb/product/by-type/pods',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9223,7 +9223,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://tide.com/en-us/shop/type/stain-remover/tide-to-go',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9233,7 +9233,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://vicks.com/en-us/shop-products/vapo/vicks-vaporub-topical-cough-suppresant',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9243,7 +9243,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.henkel.com/our-businesses/pril-27222',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript'
   },
   {
@@ -9253,7 +9253,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/personal-care/close-up/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9263,7 +9263,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.harpic.co.uk/toilet/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9273,7 +9273,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/home-care/cif/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9283,7 +9283,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/1103982/000110398225000030/mdlz-20241231.htm',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9293,7 +9293,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/us/en/all-brands-united-states',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9303,7 +9303,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.mars.com/our-brands',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -9315,7 +9315,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.mars.com/our-brands',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -9327,7 +9327,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.mars.com/our-brands/mars-wrigley',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -9349,7 +9349,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.adcoegypt.com/brand.php?id=5',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX368-BASIS-REPAIR-8, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9359,7 +9359,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.almarai.com/en/brands/lusine',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX368-BASIS-REPAIR-8, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9369,7 +9369,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://richmixeg.com/about/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX368-BASIS-REPAIR-8, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9379,7 +9379,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.marassigroup.com/en/brands/torta',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX368-BASIS-REPAIR-8, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9389,7 +9389,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://dreem.com.eg/contactus.html',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX368-BASIS-REPAIR-8, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9399,7 +9399,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.elmarwaegypt.com/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX368-BASIS-REPAIR-8, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9409,7 +9409,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/media/pressreleases/allpressreleases/nestle-rr-joint-venture-froneri',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9419,7 +9419,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.generalmills.com/our-food/brands/haagen-dazs',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX368-BASIS-REPAIR-8, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9429,7 +9429,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.juhayna.com/brands-category/bekhero/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX368-BASIS-REPAIR-8, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9439,7 +9439,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.viniinternational.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX368-BASIS-REPAIR-8, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9449,7 +9449,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.nestle.com/media/pressreleases/allpressreleases/nestle-rr-joint-venture-froneri',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9459,7 +9459,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.nestle.com/media/pressreleases/allpressreleases/nestle-rr-joint-venture-froneri',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9469,7 +9469,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nescafe.com/coffees/range/gold',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9479,7 +9479,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.maggiarabia.com/en/maggi%E2%80%99s-stock-range/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9489,7 +9489,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.lipton.com/ca/en/our-teas/yellow-label%C2%AE-black-tea/',
     checkedAt: '2026-12-07',
-    note: 'Owner ruling 07/12/2026: Checked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged. Carrefour product page removed from sources 2026-12-07: on a row whose verdict is a ruling, a shop page in the sources field reads as the thing that justified the verdict, and it is not. The barcode identifies the product; the ruling is the source.',
+    note: 'Owner ruling 7 December 2026: Checked for a reason page 6 December 2026 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged. Carrefour product page removed from sources 7 December 2026: on a row whose verdict is a ruling, a shop page in the sources field reads as the thing that justified the verdict, and it is not. The barcode identifies the product; the ruling is the source.',
     tierSource: 'transcript'
   },
   {
@@ -9499,7 +9499,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever-arabia.com/brands/foods/knorr/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9509,7 +9509,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.lipton.com/ca/en/our-teas/green-tea/',
     checkedAt: '2026-12-07',
-    note: 'Owner ruling 07/12/2026: Checked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged. Carrefour product page removed from sources 2026-12-07: on a row whose verdict is a ruling, a shop page in the sources field reads as the thing that justified the verdict, and it is not. The barcode identifies the product; the ruling is the source.',
+    note: 'Owner ruling 7 December 2026: Checked for a reason page 6 December 2026 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged. Carrefour product page removed from sources 7 December 2026: on a row whose verdict is a ruling, a shop page in the sources field reads as the thing that justified the verdict, and it is not. The barcode identifies the product; the ruling is the source.',
     tierSource: 'transcript'
   },
   {
@@ -9519,7 +9519,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever-arabia.com/brands/home-care/comfort/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9529,7 +9529,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever-arabia.com/brands/foods/hellmanns/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9539,7 +9539,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-boycott-americana',
     source: 'https://www.potatopro.com/companies/lion',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9549,7 +9549,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://egyptfoodsgroup.com/our-brands/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9559,7 +9559,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://egyptfoodsgroup.com/our-brands/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9569,7 +9569,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://classatrading.com/brand/ponky-2/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9579,7 +9579,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.kemetfood.com/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9589,7 +9589,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://egyptfoodsgroup.com/our-brands/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9599,7 +9599,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://en.wikipedia.org/wiki/Shani_(drink)',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9609,7 +9609,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://wapcoegypt.com/who-we-are/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9619,7 +9619,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://wapcoegypt.com/who-we-are/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Name collision closed 2026-12-06 (BX489): \'Delta water / مياه دلتا\' is carried as an alias here because the Egyptian shelf item is this company\'s Aqua Delta, per Aqua Delta\'s own about page (aquadelta.net/about-us, read live 6 Dec 2026: \'Aqua Delta is a brand owned by Water Products Egypt Company\'). The other bearers of the name are not Egyptian drinks: Delta Marketing Co. of Jeddah, whose bottled water brand went to Agthia in 2017, and Delta Water of Alexandria (deltawater.net), which sells magnetic water-treatment equipment, not a beverage.',
+    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Name collision closed 6 December 2026 (BX489): \'Delta water / مياه دلتا\' is carried as an alias here because the Egyptian shelf item is this company\'s Aqua Delta, per Aqua Delta\'s own about page (aquadelta.net/about-us, read live 6 Dec 2026: \'Aqua Delta is a brand owned by Water Products Egypt Company\'). The other bearers of the name are not Egyptian drinks: Delta Marketing Co. of Jeddah, whose bottled water brand went to Agthia in 2017, and Delta Water of Alexandria (deltawater.net), which sells magnetic water-treatment equipment, not a beverage.',
     tierSource: 'transcript'
   },
   {
@@ -9629,7 +9629,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.mondelezinternational.com/our-brands/belvita/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9639,7 +9639,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.lotusbakeries.com/lotus-bakeries-nice-meet-you',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9649,7 +9649,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://kgroup-eg.com/unveiling-bakeys-a-culinary-triumph-crafted-by-afi-foods-a-k-group-subsidiary/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. | Alias added on 5 December 2026 from the Carrefour Egypt shelf spelling (Becky\'s): the retailer lists the biscuits as Becky\'s Plain Marie, while the row carried only Bakey\'s.',
+    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. | Alias added on 5 December 2026 from the Carrefour Egypt shelf spelling (Becky\'s): the retailer lists the biscuits as Becky\'s Plain Marie, while the row carried only Bakey\'s.',
     tierSource: 'transcript'
   },
   {
@@ -9659,7 +9659,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://almalnews.com/486647/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9669,7 +9669,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.oetker-gruppe.de/en/business-divisions/beverages',
     checkedAt: '2026-12-06',
-    note: 'Owner ruling 06/12/2026: Checked for a reason page 2026-12-06 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
+    note: 'Owner ruling 6 December 2026: Checked for a reason page 6 December 2026 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9679,7 +9679,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.bonne-maman.com/pages/mentions-legales',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9689,7 +9689,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.generalmills.com/our-food/brands/betty-crocker',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9699,7 +9699,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://ir.mondelezinternational.com/news-releases/news-release-details/mondelez-international-completes-acquisition-chipita-global-sa/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9709,7 +9709,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.melitta-group.com/en/ueber-uns/familienunternehmen',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9719,7 +9719,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-ruled',
     source: 'https://www.dilmahtea.com/about',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9729,7 +9729,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.elvan.com.tr/about-us',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9739,7 +9739,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://kervangida.com/en/our-brands/bebeto',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9749,7 +9749,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9759,7 +9759,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9769,7 +9769,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9779,7 +9779,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9789,7 +9789,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.prnewswire.com/news-releases/kellogg-company-acquires-mass-food-group-egypts-leading-cereal-company-300149679.html',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a brand row on 5 December 2026, so its product rows can point at it. | Owner corrected (BX460, completing the BX456 sweep): the row still named Kellanova, which ceased to exist as an independent company on 11 December 2025 when Mars completed its acquisition. Catalog spelling alias added 2026-12-06 (BX504-MISMATCH): the bundled catalog writes the brand as Temmy, which folded to a key no row carried.',
+    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a brand row on 5 December 2026, so its product rows can point at it. | Owner corrected (BX460, completing the BX456 sweep): the row still named Kellanova, which ceased to exist as an independent company on 11 December 2025 when Mars completed its acquisition. Catalog spelling alias added 6 December 2026 (BX504-MISMATCH): the bundled catalog writes the brand as Temmy, which folded to a key no row carried.',
     tierSource: 'transcript'
   },
   {
@@ -9799,7 +9799,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.kelloggs.com/me/en/who-we-are/about-kellogg-menat-and-sa.html',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9809,7 +9809,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/allbrands/nesquik',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9829,7 +9829,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://givrex.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://www.givrex.com/about.html, read live, names Givrex, so the row no longer rests on a marketplace listing alone.',
+    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://www.givrex.com/about.html, read live, names Givrex, so the row no longer rests on a marketplace listing alone.',
     tierSource: 'transcript'
   },
   {
@@ -9839,7 +9839,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://oroubafoods.com/en/brands/basma',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9849,7 +9849,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.prnewswire.com/news-releases/kellogg-company-acquires-mass-food-group-egypts-leading-cereal-company-300149679.html',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9859,7 +9859,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.kelloggs.com/me/en/who-we-are/about-kellogg-menat-and-sa.html',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -9879,7 +9879,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://imtenan.com/pages/about-us',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. | Alias added on 5 December 2026 from the Carrefour Egypt shelf spelling (Imatenan): the retailer lists the clover honey as Imatenan; the row carried Imtenan.',
+    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. | Alias added on 5 December 2026 from the Carrefour Egypt shelf spelling (Imatenan): the retailer lists the clover honey as Imatenan; the row carried Imtenan.',
     tierSource: 'transcript'
   },
   {
@@ -9889,7 +9889,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.wadi-food.com/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Catalog spelling alias added 2026-12-06 (BX504-MISMATCH): the bundled catalog writes the brand as Wadi Foods, which folded to a key no row carried.',
+    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Catalog spelling alias added 6 December 2026 (BX504-MISMATCH): the bundled catalog writes the brand as Wadi Foods, which folded to a key no row carried.',
     tierSource: 'transcript'
   },
   {
@@ -9899,7 +9899,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.menz-gasser.it/en/about-us/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9921,7 +9921,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://don-lopez.com/about-us/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9931,7 +9931,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.obourland.com/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9941,7 +9941,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://madeinegypt.imc-egypt.org/company/25',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9951,7 +9951,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/Harvest-Foods-%D8%B1%D8%A7%D8%A6%D8%AF-%D8%B5%D9%86%D8%A7%D8%B9%D8%A9-%D8%A7%D9%84%D8%AD%D9%84%D8%A7%D9%88%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A7%D9%82-%D8%A8%D9%80-%D8%A7%D9%84%D8%A8%D9%88%D8%A7%D8%AF%D9%8A-20227',
     checkedAt: '2026-12-06',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marketplace source removed 2026-12-06 (BX476): buymassry and the tradewheel brochure are out, the press article is in. Collapsed with the هارفست canned foul and fasolia row on 6 December 2026 (BX525-TM-04) rather than kept as a second row: Egyptian trademark records name one registrant for both lines - شركة هارفست فودز - شركة مساهمة مصرية - holding هارفست فوودز in class 30 (EG/352821, 2017) and in class 29, which is where canned foul and fasolia sit (EG/268047, 2011; EG/371073 and EG/371074, 2018). Same registrant, same verdict, one row. The Arabic هارفست is an alias here so a shopper typing it reaches this row, and the class 29 record is carried as an added source because that registration covers what those shoppers scan. Do not split it again for being a different product: a second row would fold to the same brand key and shadow this one in the app\'s lookup.',
+    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marketplace source removed 6 December 2026 (BX476): buymassry and the tradewheel brochure are out, the press article is in. Collapsed with the هارفست canned foul and fasolia row on 6 December 2026 (BX525-TM-04) rather than kept as a second row: Egyptian trademark records name one registrant for both lines - شركة هارفست فودز - شركة مساهمة مصرية - holding هارفست فوودز in class 30 (EG/352821, 2017) and in class 29, which is where canned foul and fasolia sit (EG/268047, 2011; EG/371073 and EG/371074, 2018). Same registrant, same verdict, one row. The Arabic هارفست is an alias here so a shopper typing it reaches this row, and the class 29 record is carried as an added source because that registration covers what those shoppers scan. Do not split it again for being a different product: a second row would fold to the same brand key and shadow this one in the app\'s lookup.',
     tierSource: 'transcript'
   },
   {
@@ -9961,7 +9961,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-ruled',
     source: 'https://www.globalxport.com/company/',
     checkedAt: '2026-12-06',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Parked as not_ruled 2026-12-06 (BX-PARENT-02): nationality rested on a headquarters address, the inference this corpus does not make. The brand still trades in Egypt and the row stays so a search answers.',
+    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Parked as not_ruled 6 December 2026 (BX-PARENT-02): nationality rested on a headquarters address, the inference this corpus does not make. The brand still trades in Egypt and the row stays so a search answers.',
     tierSource: 'transcript'
   },
   {
@@ -9971,7 +9971,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.almarai.com/en/contact-us/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -9981,7 +9981,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.savola.com/en/investments/food-investments/savola-foods/italiano',
     checkedAt: '2026-12-06',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marketplace source removed 2026-12-06 (BX476): the Gulfood listing and a price-comparison page are out, Savola\'s own brand page is in.',
+    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marketplace source removed 6 December 2026 (BX476): the Gulfood listing and a price-comparison page are out, Savola\'s own brand page is in.',
     tierSource: 'transcript'
   },
   {
@@ -9991,7 +9991,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://pastaregina.com/corporate/about-us/our-heritage/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10001,7 +10001,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.dinafarms.com/about',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Catalog spelling alias added 2026-12-06 (BX504-MISMATCH): the bundled catalog writes the brand as Dina Farm, which folded to a key no row carried.',
+    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Catalog spelling alias added 6 December 2026 (BX504-MISMATCH): the bundled catalog writes the brand as Dina Farm, which folded to a key no row carried.',
     tierSource: 'transcript'
   },
   {
@@ -10011,7 +10011,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.yasar.com.tr/en/companies-and-sector-activities/detail/Pinar-Sut/115/187/0',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10041,7 +10041,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://oroubacoffee.com/ar/about/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10051,7 +10051,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://shaheencoffee.com/ar/pages/about',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Duplicate row BX63-003 retired into this one and its sources merged (5 December 2026).',
+    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Duplicate row BX63-003 retired into this one and its sources merged (5 December 2026).',
     tierSource: 'transcript'
   },
   {
@@ -10061,7 +10061,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://cofftea.net/en/contact-us/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10071,7 +10071,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://mmd.mansourgroup.com/our-brands/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10081,7 +10081,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.montanaeg.com/en/about',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10091,7 +10091,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://ueffi.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10101,7 +10101,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://beyti.eg/corporate/about-beyti/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10111,7 +10111,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://english.mubasher.info/markets/EGX/stocks/JUFO/profile/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript',
     prefixes: ['622201430', '622300035', '622201431'],
     prefixBasis: { source: 'data-queue/2.10.51/prefix-candidates.tsv', counts: { '622201430': 16, '622201431': 3, '622300035': 3 } }
@@ -10123,7 +10123,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://mmd.mansourgroup.com/our-brands/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10133,7 +10133,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.armagroupeg.com/about/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Duplicate row BX163-004 retired into this one and its sources merged (5 December 2026).',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Duplicate row BX163-004 retired into this one and its sources merged (5 December 2026).',
     tierSource: 'transcript'
   },
   {
@@ -10143,7 +10143,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://zeinagroup.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Duplicate row BX60-002 retired into this one and its sources merged (5 December 2026).',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Duplicate row BX60-002 retired into this one and its sources merged (5 December 2026).',
     tierSource: 'transcript'
   },
   {
@@ -10153,7 +10153,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.belfoodservice.com/about-us/bel-at-glance/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10163,7 +10163,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.belfoodservice.com/about-us/bel-at-glance/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10173,7 +10173,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.pfanner.com/en/about-us/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10183,7 +10183,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://rootsegy.com/pages/about',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10193,7 +10193,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://tmtdistribution.com/en/dairy-teama.html',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10203,7 +10203,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.rehanaproducts.com/en/home',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10223,7 +10223,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.adcoegypt.com/brand.php?id=3',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10233,7 +10233,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.armacorporate.com/ar/_files/ugd/323294_ce8699258f604005b6d1523669b93410.pdf',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10243,7 +10243,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://inco.pl/en/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10253,7 +10253,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://finehh.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -10263,7 +10263,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://newsroom.kellanova.com/2025-6-3A-Decade-of-Impact-How-Our-Partnership-with-Tolaram-Fuels-Strategic-Growth-in-Africa',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -10273,7 +10273,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-boycott-americana',
     source: 'https://www.americanafoods.com/our-history/',
     checkedAt: '2026-12-05',
-    note: 'Checked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged.',
+    note: 'Checked for a reason page 6 December 2026 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -10283,7 +10283,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-boycott-americana',
     source: 'https://www.koki.com.eg/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10293,7 +10293,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-boycott-americana',
     source: 'https://solutions.americanafoods.com/company-history/2024/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10303,7 +10303,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://tolido-group.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Alias added 5 December 2026: the Carrefour Egypt canned-beans shelf spells the brand Toledo on its white, red and kidney bean lines, so the spelling now resolves to this row.',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Alias added 5 December 2026: the Carrefour Egypt canned-beans shelf spells the brand Toledo on its white, red and kidney bean lines, so the spelling now resolves to this row.',
     tierSource: 'transcript'
   },
   {
@@ -10313,7 +10313,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.carrefouruae.com/mafuae/en/helpcenter/topics/211?articleId=4187',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10323,7 +10323,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://portsfi.com/zaza-edible-sunflower-oil/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10333,7 +10333,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.nile-garden.com/About',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10343,7 +10343,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.goldalex.net/Profile-En.htm',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10353,7 +10353,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.earabicmarket.com/en/elbawadi',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10363,7 +10363,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://herodelicia.heromea.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Bare Arabic هيرو added 2026-12-06 so that the name is ambiguous between this honey and jam row and Hero Baby BX169-003, which already carries it, rather than resolving to whichever row claimed it first. A shopper holding a Hero honey jar types هيرو, and answering with Hero Baby would be a wrong answer rather than a missing one, the Corona precedent. (BX524-AMBIG-01) Bare هيرو is carried by this row and covers both Hero Baby (BX169-003) and Hero Delicia, because both are one owner, Hero Group: a shopper holding either pack who types هيرو gets this answer and it is right for both. The baby row keeps هيرو بيبي and Hero Baby for anyone who types the fuller name.',
+    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Bare Arabic هيرو added 6 December 2026 so that the name is ambiguous between this honey and jam row and Hero Baby BX169-003, which already carries it, rather than resolving to whichever row claimed it first. A shopper holding a Hero honey jar types هيرو, and answering with Hero Baby would be a wrong answer rather than a missing one, the Corona precedent. (BX524-AMBIG-01) Bare هيرو is carried by this row and covers both Hero Baby (BX169-003) and Hero Delicia, because both are one owner, Hero Group: a shopper holding either pack who types هيرو gets this answer and it is right for both. The baby row keeps هيرو بيبي and Hero Baby for anyone who types the fuller name.',
     tierSource: 'transcript'
   },
   {
@@ -10373,7 +10373,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://valleywaterco.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10383,7 +10383,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.ueffi.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10393,7 +10393,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://mntraeg.com/mntra-gardens/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10403,7 +10403,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-boycott-americana',
     source: 'https://www.americanafoods.com/our-history/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -10413,7 +10413,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://mmd.mansourgroup.com/our-brands/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10423,7 +10423,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://mmd.mansourgroup.com/our-brands/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10433,7 +10433,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://mmd.mansourgroup.com/our-brands/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10443,7 +10443,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://mmd.mansourgroup.com/our-brands/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10453,7 +10453,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://mmd.mansourgroup.com/our-brands/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10463,7 +10463,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://amgroup-egypt.com/about/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10473,7 +10473,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://amgroup-egypt.com/about/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10483,7 +10483,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.aljawharagroup.com/en/snacks.html',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10493,7 +10493,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-boycott-americana',
     source: 'https://www.americanafoods.com/product-category/snacks/extruded-products/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10503,7 +10503,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://linooats.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10513,7 +10513,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://eg.coca-colahellenic.com/en/our-24-7-portfolio/brands/coca-cola-energy/fury-energy',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Second claim added 2026-12-06 (BX494): the albadeel guide lists Fury as boycotted, as the shipped table recorded. Carried as a second source on this row rather than a second row, so the answer does not depend on load order. Reason wording corrected 2026-12-06 (BX-PARENT-05): HBC is the bottler, not the parent. Verdict unchanged.',
+    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Second claim added 6 December 2026 (BX494): the albadeel guide lists Fury as boycotted, as the shipped table recorded. Carried as a second source on this row rather than a second row, so the answer does not depend on load order. Reason wording corrected 6 December 2026 (BX-PARENT-05): HBC is the bottler, not the parent. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -10593,7 +10593,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-priority',
     source: 'https://bdsmovement.net/boycott-carrefour',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10603,7 +10603,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-priority',
     source: 'https://bdsmovement.net/boycott-carrefour',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10613,7 +10613,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://ezbetna.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10623,7 +10623,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-ruled',
     source: 'https://milkys.net/Our-Story',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10633,7 +10633,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-ruled',
     source: 'https://www.milkys.net/Reefy',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10643,7 +10643,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://egyptiangrowers.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10653,7 +10653,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.armacorporate.com/brands',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10663,7 +10663,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.adcoegypt.com/brand.php?id=4',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10673,7 +10673,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.armacorporate.com/brands',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10683,7 +10683,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.armacorporate.com/brands',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10693,7 +10693,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.armacorporate.com/brands',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10703,7 +10703,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.hsaglobal.com/news/arma-group-announces-promising-investments-in-the-egyptian-economy-and-starts-operations-at-bisco-misr',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10713,7 +10713,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.hsaglobal.com/news/arma-group-announces-promising-investments-in-the-egyptian-economy-and-starts-operations-at-bisco-misr',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10723,7 +10723,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://moodeg.com/ar/product/%d9%85%d9%88%d9%88%d8%af-%d9%83%d9%8a%d8%b1%d8%a7%d8%aa%d9%8a%d9%86-%d8%a8%d9%84%d8%b3-%d8%b4%d8%a7%d9%85%d8%a8%d9%88-%d8%a5%d8%b5%d9%84%d8%a7%d8%ad-%d9%85%d9%83%d8%ab%d9%81-%d8%ae%d8%a7%d9%84%d9%8d/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10733,7 +10733,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://hajarafa.com/en/pages/about-us',
     checkedAt: '2026-12-06',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). Source repaired 2026-12-06 (BX465-SOURCE-RETRIES): the site did not return usable text on the earlier pass and now loads at the /en about page, which is cited first. The group took an investment from East Lane Partners, a buyout firm whose own company page gives Cairo as its headquarters with a presence in the UAE, announced 2026-08-10 (linkedin.com/company/east-lane-partners); that is Egyptian and Emirati capital, so it does not change the verdict. The verdict is unchanged.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). Source repaired 6 December 2026 (BX465-SOURCE-RETRIES): the site did not return usable text on the earlier pass and now loads at the /en about page, which is cited first. The group took an investment from East Lane Partners, a buyout firm whose own company page gives Cairo as its headquarters with a presence in the UAE, announced 10 August 2026 (linkedin.com/company/east-lane-partners); that is Egyptian and Emirati capital, so it does not change the verdict. The verdict is unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -10753,7 +10753,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://nahrain.info/en/about.html',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10763,7 +10763,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://nahrain.info/en/about.html',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10773,7 +10773,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://squeasy.me/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10783,7 +10783,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://iffco.com/international-operations/egypt/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10793,7 +10793,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://dayma-eg.com/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10803,7 +10803,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.dixie-mills.com/en/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10813,7 +10813,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-ruled',
     source: 'https://egeufoods.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10823,7 +10823,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://smartverse-eg.com/bubuzy/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10833,7 +10833,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-ruled',
     source: 'https://khoshala.net/brands/avanti/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10843,7 +10843,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://mobidp.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10853,7 +10853,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://dailynewsegypt.com/2015/11/10/qalaa-seals-sale-and-purchase-of-rashidi-el-mizan/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10863,7 +10863,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://mlekovita.com.pl/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -10873,7 +10873,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.unilever.com/brands/home-care/domestos/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -10883,7 +10883,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.unilever.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -10893,7 +10893,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.danone.com/brands/dairy-plant-based-products/actimel.html',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -10923,7 +10923,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.bus-ex.com/article/nestlr-egypt',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -10933,7 +10933,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.unilever.com/investors/the-magnum-ice-cream-company-demerger/tmicc-frequently-asked-questions/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-05). albadeel’s Magnum and Wall’s pages still describe the brands as Unilever products, which stopped being the ownership at the December 2025 demerger, so they are not used as the reason page. The verdict is unchanged and it does not rest on a parent that no longer owns the brand: it rests on the retained 19.85% holding.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-05). albadeel’s Magnum and Wall’s pages still describe the brands as Unilever products, which stopped being the ownership at the December 2025 demerger, so they are not used as the reason page. The verdict is unchanged and it does not rest on a parent that no longer owns the brand: it rests on the retained 19.85% holding.',
     tierSource: 'transcript'
   },
   {
@@ -10943,7 +10943,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.unilever.com/investors/the-magnum-ice-cream-company-demerger/tmicc-frequently-asked-questions/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-05). albadeel’s Magnum and Wall’s pages still describe the brands as Unilever products, which stopped being the ownership at the December 2025 demerger, so they are not used as the reason page. The verdict is unchanged and it does not rest on a parent that no longer owns the brand: it rests on the retained 19.85% holding.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-05). albadeel’s Magnum and Wall’s pages still describe the brands as Unilever products, which stopped being the ownership at the December 2025 demerger, so they are not used as the reason page. The verdict is unchanged and it does not rest on a parent that no longer owns the brand: it rests on the retained 19.85% holding.',
     tierSource: 'transcript'
   },
   {
@@ -10953,7 +10953,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/sites/default/files/asset-library/documents/reports/csv%20reports/water/sustainability_protection_stewardship_english.pdf',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -10963,7 +10963,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.keurigdrpepper.com/brands',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -10973,7 +10973,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://dbi.org.il/company/514226463',
     checkedAt: '2026-12-07',
-    note: 'YES. Flip of BX138-003, which was NO on a btech.com product page alone. Huawei owns an Israeli operating subsidiary. The Israeli Registrar of Companies open data lists TOGA NETWORKS LTD, company number 514226463, an active Israeli private company incorporated 13/01/2009 at 4 Hod Hasharon, last annual report 2022 (dbi.org.il/company/514226463, which mirrors the data.gov.il Registrar of Companies open data); the company\'s own site states it is Huawei\'s innovation centre in Israel, and Huawei confirmed the acquisition of Toga Networks in January 2017. The registered name is Toga Networks Ltd, not Huawei Israel R&D Ltd; Huawei Israel R&D Ltd is the name the company trades under. (BX519-CORR-03)',
+    note: 'YES. Flip of BX138-003, which was NO on a btech.com product page alone. Huawei owns an Israeli operating subsidiary. The Israeli Registrar of Companies open data lists TOGA NETWORKS LTD, company number 514226463, an active Israeli private company incorporated 13 January 2009 at 4 Hod Hasharon, last annual report 2022 (dbi.org.il/company/514226463, which mirrors the data.gov.il Registrar of Companies open data); the company\'s own site states it is Huawei\'s innovation centre in Israel, and Huawei confirmed the acquisition of Toga Networks in January 2017. The registered name is Toga Networks Ltd, not Huawei Israel R&D Ltd; Huawei Israel R&D Ltd is the name the company trades under. (BX519-CORR-03)',
     tierSource: 'transcript'
   },
   {
@@ -11003,7 +11003,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.transsion.com/en/about',
     checkedAt: '2026-12-07',
-    note: 'NO. Re-sourced from BX140-006, which rested on a btech.com product page. Transsion\'s own site lists TECNO, itel and Infinix in its brand portfolio and identifies Shenzhen Transsion Holdings as a Chinese company dual-listed on the SSE STAR Market and HKEX. Registry check: the only similarly named Israeli company found is Transision Ltd (Hebrew תרנזיציון בע"מ), company 516555539, a private Tel Aviv company incorporated 7 February 2022 whose registered description is real-estate investment and rental. Nothing ties it to Transsion Holdings and it is not counted as an Israeli subsidiary, but it is the one loose end in this row, so it is flagged rather than buried. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: TRANSISION  LTD (תרנזיציון  בע~מ), Israeli company no. 516555539, active, incorporated 07/02/2022.',
+    note: 'NO. Re-sourced from BX140-006, which rested on a btech.com product page. Transsion\'s own site lists TECNO, itel and Infinix in its brand portfolio and identifies Shenzhen Transsion Holdings as a Chinese company dual-listed on the SSE STAR Market and HKEX. Registry check: the only similarly named Israeli company found is Transision Ltd (Hebrew תרנזיציון בע"מ), company 516555539, a private Tel Aviv company incorporated 7 February 2022 whose registered description is real-estate investment and rental. Nothing ties it to Transsion Holdings and it is not counted as an Israeli subsidiary, but it is the one loose end in this row, so it is flagged rather than buried. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: TRANSISION  LTD (תרנזיציון  בע~מ), Israeli company no. 516555539, active, incorporated 7 February 2022.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -11015,7 +11015,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.transsion.com/en/about',
     checkedAt: '2026-12-07',
-    note: 'NO. Re-sourced from BX140-005, which rested on a btech.com product page. Infinix is one of Transsion\'s brands alongside TECNO and itel (Transsion\'s own site), and Transsion is a Shenzhen company. Same registry loose end as TECNO: a similarly named Israeli company, Transision Ltd (516555539), exists but is not established as Transsion\'s. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: TRANSISION  LTD (תרנזיציון  בע~מ), Israeli company no. 516555539, active, incorporated 07/02/2022.',
+    note: 'NO. Re-sourced from BX140-005, which rested on a btech.com product page. Infinix is one of Transsion\'s brands alongside TECNO and itel (Transsion\'s own site), and Transsion is a Shenzhen company. Same registry loose end as TECNO: a similarly named Israeli company, Transision Ltd (516555539), exists but is not established as Transsion\'s. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: TRANSISION  LTD (תרנזיציון  בע~מ), Israeli company no. 516555539, active, incorporated 7 February 2022.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -11127,7 +11127,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://ir.mondelezinternational.com/news-releases/news-release-details/mondelez-international-completes-acquisition-chipita-global-sa/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -11187,7 +11187,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.as-export.com/about-us/',
     checkedAt: '2026-12-06',
-    note: 'NO. Re-sourced from BX263-003, which rested on as-export and a noon listing. Ayman Shahin Group\'s own portfolio page lists its own labels created in 2014 as Al Tahya, Frooba, Fisherman, Funday and Sweetlife, and the Funday brand page says it is manufactured in the group\'s Egyptian factories. Ayman Shahin Group is Egyptian, founded in 1991, based in Heliopolis with factories in Obour City. Egyptian ownership, no Israeli tie found. Note the earlier reading of this brand as a Carrefour house label was wrong, and this row corrects it. Ruled 2026-12-06 (BX467): Funday is one of the five own labels Ayman Shahin Group created in 2014, per the group\'s own export company\'s about page. The row was held because as-export.com had been read as an export directory; that page shows it is the group\'s own company (Ayman Shahin Export, one of six, launched 2009), so the directory-class objection does not apply. Verdict unchanged: NO. Popcorn line closed 2026-12-06 (BX491): Ayman Shahin Export\'s own brand page describes Funday as an all-Egyptian brand manufactured in the group\'s factories, covering popcorn as well as cakes and biscuits, so the popcorn line belongs to this row.',
+    note: 'NO. Re-sourced from BX263-003, which rested on as-export and a noon listing. Ayman Shahin Group\'s own portfolio page lists its own labels created in 2014 as Al Tahya, Frooba, Fisherman, Funday and Sweetlife, and the Funday brand page says it is manufactured in the group\'s Egyptian factories. Ayman Shahin Group is Egyptian, founded in 1991, based in Heliopolis with factories in Obour City. Egyptian ownership, no Israeli tie found. Note the earlier reading of this brand as a Carrefour house label was wrong, and this row corrects it. Ruled 6 December 2026 (BX467): Funday is one of the five own labels Ayman Shahin Group created in 2014, per the group\'s own export company\'s about page. The row was held because as-export.com had been read as an export directory; that page shows it is the group\'s own company (Ayman Shahin Export, one of six, launched 2009), so the directory-class objection does not apply. Verdict unchanged: NO. Popcorn line closed 6 December 2026 (BX491): Ayman Shahin Export\'s own brand page describes Funday as an all-Egyptian brand manufactured in the group\'s factories, covering popcorn as well as cakes and biscuits, so the popcorn line belongs to this row.',
     tierSource: 'transcript'
   },
   {
@@ -11197,7 +11197,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.as-export.com/about-us/',
     checkedAt: '2026-12-06',
-    note: 'NO. Re-sourced from BX263-004, which rested on as-export alone. Ayman Shahin Group lists Al Tahya among the five own labels it created in 2014, and the brand page states the brand is owned by the Egyptian company Ayman Shahin Group, covering basmati rice and canned foods. Egyptian ownership, no Israeli tie found. Same correction as Funday: not a Carrefour house label. Ruled 2026-12-06 (BX467): Al Tahya is one of the five own labels Ayman Shahin Group created in 2014, per the group\'s own export company\'s about page. The row was held because as-export.com had been read as an export directory; that page shows it is the group\'s own company (Ayman Shahin Export, one of six, launched 2009), so the directory-class objection does not apply. Verdict unchanged: NO.',
+    note: 'NO. Re-sourced from BX263-004, which rested on as-export alone. Ayman Shahin Group lists Al Tahya among the five own labels it created in 2014, and the brand page states the brand is owned by the Egyptian company Ayman Shahin Group, covering basmati rice and canned foods. Egyptian ownership, no Israeli tie found. Same correction as Funday: not a Carrefour house label. Ruled 6 December 2026 (BX467): Al Tahya is one of the five own labels Ayman Shahin Group created in 2014, per the group\'s own export company\'s about page. The row was held because as-export.com had been read as an export directory; that page shows it is the group\'s own company (Ayman Shahin Export, one of six, launched 2009), so the directory-class objection does not apply. Verdict unchanged: NO.',
     tierSource: 'transcript'
   },
   {
@@ -11207,7 +11207,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.as-export.com/about-us/',
     checkedAt: '2026-12-06',
-    note: 'NO. Re-sourced from BX263-005, which rested on as-export alone. Frooba is one of the five own labels Ayman Shahin Group created in 2014, per the group\'s own portfolio page; the group is Egyptian, founded in 1991. Egyptian ownership, no Israeli tie found. Same correction: not a Carrefour house label. Ruled 2026-12-06 (BX467): Frooba is one of the five own labels Ayman Shahin Group created in 2014, per the group\'s own export company\'s about page. The row was held because as-export.com had been read as an export directory; that page shows it is the group\'s own company (Ayman Shahin Export, one of six, launched 2009), so the directory-class objection does not apply. Verdict unchanged: NO.',
+    note: 'NO. Re-sourced from BX263-005, which rested on as-export alone. Frooba is one of the five own labels Ayman Shahin Group created in 2014, per the group\'s own portfolio page; the group is Egyptian, founded in 1991. Egyptian ownership, no Israeli tie found. Same correction: not a Carrefour house label. Ruled 6 December 2026 (BX467): Frooba is one of the five own labels Ayman Shahin Group created in 2014, per the group\'s own export company\'s about page. The row was held because as-export.com had been read as an export directory; that page shows it is the group\'s own company (Ayman Shahin Export, one of six, launched 2009), so the directory-class objection does not apply. Verdict unchanged: NO.',
     tierSource: 'transcript'
   },
   {
@@ -11217,7 +11217,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://fishermaneg.com/about-us',
     checkedAt: '2026-12-06',
-    note: 'NO. Re-sourced from BX263-006, which rested on as-export alone. Fisherman\'s own site states it is part of the Ayman Shahin Group, one of Egypt\'s FMCG distributors and manufacturers, established April 2018 and selling canned tuna, sardines, caviar and pastes; the group\'s portfolio page lists Fisherman among the labels it created in 2014 and launched in 2018. Egyptian ownership, no Israeli tie found. Not a Carrefour house label. Ruled 2026-12-06 (BX467): Fisherman is one of the five own labels Ayman Shahin Group created in 2014, per the group\'s own export company\'s about page. The row was held because as-export.com had been read as an export directory; that page shows it is the group\'s own company (Ayman Shahin Export, one of six, launched 2009), so the directory-class objection does not apply. Verdict unchanged: NO.',
+    note: 'NO. Re-sourced from BX263-006, which rested on as-export alone. Fisherman\'s own site states it is part of the Ayman Shahin Group, one of Egypt\'s FMCG distributors and manufacturers, established April 2018 and selling canned tuna, sardines, caviar and pastes; the group\'s portfolio page lists Fisherman among the labels it created in 2014 and launched in 2018. Egyptian ownership, no Israeli tie found. Not a Carrefour house label. Ruled 6 December 2026 (BX467): Fisherman is one of the five own labels Ayman Shahin Group created in 2014, per the group\'s own export company\'s about page. The row was held because as-export.com had been read as an export directory; that page shows it is the group\'s own company (Ayman Shahin Export, one of six, launched 2009), so the directory-class objection does not apply. Verdict unchanged: NO.',
     tierSource: 'transcript'
   },
   {
@@ -11227,7 +11227,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.as-export.com/about-us/',
     checkedAt: '2026-12-06',
-    note: 'NO. Re-sourced from BX263-007, which rested on as-export alone. Sweetlife is one of the five own labels Ayman Shahin Group created in 2014 per the group\'s portfolio page; the group is Egyptian, founded in 1991. Egyptian ownership, no Israeli tie found. The search also turns up unrelated businesses called Sweet Life in Dubai and Kuwait, which are not this brand and were not counted. Not a Carrefour house label. Ruled 2026-12-06 (BX467): Sweetlife is one of the five own labels Ayman Shahin Group created in 2014, per the group\'s own export company\'s about page. The row was held because as-export.com had been read as an export directory; that page shows it is the group\'s own company (Ayman Shahin Export, one of six, launched 2009), so the directory-class objection does not apply. Verdict unchanged: NO.',
+    note: 'NO. Re-sourced from BX263-007, which rested on as-export alone. Sweetlife is one of the five own labels Ayman Shahin Group created in 2014 per the group\'s portfolio page; the group is Egyptian, founded in 1991. Egyptian ownership, no Israeli tie found. The search also turns up unrelated businesses called Sweet Life in Dubai and Kuwait, which are not this brand and were not counted. Not a Carrefour house label. Ruled 6 December 2026 (BX467): Sweetlife is one of the five own labels Ayman Shahin Group created in 2014, per the group\'s own export company\'s about page. The row was held because as-export.com had been read as an export directory; that page shows it is the group\'s own company (Ayman Shahin Export, one of six, launched 2009), so the directory-class objection does not apply. Verdict unchanged: NO.',
     tierSource: 'transcript'
   },
   {
@@ -11237,7 +11237,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.global.vc/founders/elmenus',
     checkedAt: '2026-12-06',
-    note: 'NO. Re-sourced from BX127-008, which rested on the company\'s own directory page. elmenus is an Egyptian food discovery and ordering platform founded in 2011 by Amir Allam and based in Cairo; Global Ventures lists it as an Egyptian portfolio company and EnterpriseAM records the 2025 CEO change from founder Allam to Walid El Saadany, with USD 30m raised from Algebra Ventures, Careem and Global Ventures. Egyptian ownership, no Israeli tie found. Corporate source added 2026-12-06 (BX478): elmenus.com/about-us is cited first; the app listing stays as context.',
+    note: 'NO. Re-sourced from BX127-008, which rested on the company\'s own directory page. elmenus is an Egyptian food discovery and ordering platform founded in 2011 by Amir Allam and based in Cairo; Global Ventures lists it as an Egyptian portfolio company and EnterpriseAM records the 2025 CEO change from founder Allam to Walid El Saadany, with USD 30m raised from Algebra Ventures, Careem and Global Ventures. Egyptian ownership, no Israeli tie found. Corporate source added 6 December 2026 (BX478): elmenus.com/about-us is cited first; the app listing stays as context.',
     tierSource: 'transcript'
   },
   {
@@ -11257,7 +11257,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/63908/000006390824000123/R20.htm',
     checkedAt: '2026-12-06',
-    note: 'YES, and the reason is now stronger than the franchise rule. McDonald\'s Corporation bought its Israeli franchisee: its SEC subsequent-events note records the completion of the Alonyal Limited acquisition on 2 July 2024, covering 228 restaurants in Israel, now consolidated as company-owned and operated rather than franchised. Reuters, AP, BBC and CNBC reported the deal in April 2024. In Egypt the brand runs through Manfoods-McDonald\'s Egypt, the Mansour Group franchisee that has held the licence since 1994. So the row rests on two independent facts: a US parent and McDonald\'s own Israeli operations. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Bare-brand alias added 2026-12-06 (BX501-BARE-BRAND): the row is displayed as \'McDonald\'s Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one. Display brand set to \'McDonald\'s\' 2026-12-06 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was \'mcdonaldsegypt\' and the app\'s fixed prominence list, which holds the bare brand key, could not rank it. Variant alias ماكدونالد (without the final ز) added 2026-12-06 on the owner\'s instruction: the same name with the possessive ending dropped, as it gets typed. No Egyptian page was found writing that exact form when searched on 2026-12-06; the brand\'s own site writes ماكدونالدز. Recorded as a typed variant, not as a sourced spelling. (BX524-VARIANT-02) This alias exists so that a search answers; it is not asserted as the brand\'s spelling. (BX524-VARIANT-02a) The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'YES, and the reason is now stronger than the franchise rule. McDonald\'s Corporation bought its Israeli franchisee: its SEC subsequent-events note records the completion of the Alonyal Limited acquisition on 2 July 2024, covering 228 restaurants in Israel, now consolidated as company-owned and operated rather than franchised. Reuters, AP, BBC and CNBC reported the deal in April 2024. In Egypt the brand runs through Manfoods-McDonald\'s Egypt, the Mansour Group franchisee that has held the licence since 1994. So the row rests on two independent facts: a US parent and McDonald\'s own Israeli operations. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Bare-brand alias added 6 December 2026 (BX501-BARE-BRAND): the row is displayed as \'McDonald\'s Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one. Display brand set to \'McDonald\'s\' 6 December 2026 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was \'mcdonaldsegypt\' and the app\'s fixed prominence list, which holds the bare brand key, could not rank it. Variant alias ماكدونالد (without the final ز) added 6 December 2026 on the owner\'s instruction: the same name with the possessive ending dropped, as it gets typed. No Egyptian page was found writing that exact form when searched on 6 December 2026; the brand\'s own site writes ماكدونالدز. Recorded as a typed variant, not as a sourced spelling. (BX524-VARIANT-02) This alias exists so that a search answers; it is not asserted as the brand\'s spelling. (BX524-VARIANT-02a) The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -11267,7 +11267,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.americanarestaurants.com/our-brands/',
     checkedAt: '2026-12-06',
-    note: 'YES. Re-sourced from BX124-003, which rested on an elmenus listing. Hardee\'s belongs to CKE Restaurants Holdings, a US company, and Americana Restaurants states it has held the Hardee\'s franchise for forty years and operates the brand across ten MENA markets including Egypt, with 45 Egyptian stores at the end of 2022. US parent, and the Egyptian operator is a franchisee, which is context rather than ownership. Alias added: Hardee\'s Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'YES. Re-sourced from BX124-003, which rested on an elmenus listing. Hardee\'s belongs to CKE Restaurants Holdings, a US company, and Americana Restaurants states it has held the Hardee\'s franchise for forty years and operates the brand across ten MENA markets including Egypt, with 45 Egyptian stores at the end of 2022. US parent, and the Egyptian operator is a franchisee, which is context rather than ownership. Alias added: Hardee\'s Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -11277,7 +11277,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.dominos.com/en/about-pizza/',
     checkedAt: '2026-12-06',
-    note: 'YES. Re-sourced from BX124-004, which rested on an elmenus listing. Domino\'s Pizza is a US company (its own corporate site). Its Israeli business is run by the independent master franchisee Elgad Pizza Ltd and its Egyptian business by a local franchisee; both are franchise relationships, not ownership, so the row rests on the US parent. Alias added: Domino\'s Pizza Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. Bare-brand alias added 2026-12-06 (BX501-BARE-BRAND): the bare name lived only on a retired duplicate row, so typing it resolved to nothing. Display brand set to \'Domino\'s\' 2026-12-06 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was \'dominosegypt\' and the app\'s fixed prominence list, which holds the bare brand key, could not rank it. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'YES. Re-sourced from BX124-004, which rested on an elmenus listing. Domino\'s Pizza is a US company (its own corporate site). Its Israeli business is run by the independent master franchisee Elgad Pizza Ltd and its Egyptian business by a local franchisee; both are franchise relationships, not ownership, so the row rests on the US parent. Alias added: Domino\'s Pizza Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. Bare-brand alias added 6 December 2026 (BX501-BARE-BRAND): the bare name lived only on a retired duplicate row, so typing it resolved to nothing. Display brand set to \'Domino\'s\' 6 December 2026 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was \'dominosegypt\' and the app\'s fixed prominence list, which holds the bare brand key, could not rank it. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -11287,7 +11287,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.yum.com/wps/portal/yumbrands/Yumbrands/company/our-brands',
     checkedAt: '2026-12-07',
-    note: 'YES. Re-sourced from BX124-005, which rested on an elmenus listing. Pizza Hut belongs to Yum! Brands, a US company. In Israel the chain is run by Tabasco Holdings Ltd (514179803), an independent franchisee that has held the franchise since 2008, which is context and not ownership. The Egyptian business is likewise franchised. US parent decides the row. Alias added: Pizza Hut Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. Display brand set to \'Pizza Hut\' 2026-12-06 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was \'pizzahutegypt\' and the app\'s fixed prominence list, which holds the bare brand key, could not rank it. Variant alias بيتزاهت (no space) added 2026-12-06: attested on the brand\'s own Egyptian site, https://www.pizzahut-me.com/ar/home-country-EG, whose welcome line reads أهلاً بك في بيتزاهت. (BX524-VARIANT-04) Alias kept from the shipped table 2026-12-06 (BX524-KEEP-01): the shipped app answers this name today, and the name-loss guard compares against it, so the row carries it as an alias so the same name reaches the same row after the patch. No verdict change and no new spelling. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'YES. Re-sourced from BX124-005, which rested on an elmenus listing. Pizza Hut belongs to Yum! Brands, a US company. In Israel the chain is run by Tabasco Holdings Ltd (514179803), an independent franchisee that has held the franchise since 2008, which is context and not ownership. The Egyptian business is likewise franchised. US parent decides the row. Alias added: Pizza Hut Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. Display brand set to \'Pizza Hut\' 6 December 2026 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was \'pizzahutegypt\' and the app\'s fixed prominence list, which holds the bare brand key, could not rank it. Variant alias بيتزاهت (no space) added 6 December 2026: attested on the brand\'s own Egyptian site, https://www.pizzahut-me.com/ar/home-country-EG, whose welcome line reads أهلاً بك في بيتزاهت. (BX524-VARIANT-04) Alias kept from the shipped table 6 December 2026 (BX524-KEEP-01): the shipped app answers this name today, and the name-loss guard compares against it, so the row carries it as an alias so the same name reaches the same row after the patch. No verdict change and no new spelling. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -11297,7 +11297,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.subway.com/en-us/aboutus',
     checkedAt: '2026-12-06',
-    note: 'YES. Re-sourced from BX124-007, which rested on an elmenus listing. Subway is a US company (its own corporate site); Egyptian restaurants are run by franchisees, which is context rather than ownership. The verdict rests on the US parent. Alias added: Subway Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'YES. Re-sourced from BX124-007, which rested on an elmenus listing. Subway is a US company (its own corporate site); Egyptian restaurants are run by franchisees, which is context rather than ownership. The verdict rests on the US parent. Alias added: Subway Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -11307,7 +11307,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://inspirebrands.com/brands/',
     checkedAt: '2026-12-06',
-    note: 'YES. Re-sourced from BX124-010, which rested on an elmenus listing. Dunkin\' is an Inspire Brands brand (Inspire\'s own brand list), and Inspire is a US company. Egyptian outlets are franchisee-run, which is context rather than ownership. Alias added: Dunkin\' Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. Parent nationality sourced 2026-12-06 (BX-PARENT-07) from Inspire Brands\' own terms-of-use page. Grade recorded as own legal page, not a state filing: it settles American nationality from the company\'s own words, and it is not a substitute for a 10-K cover. Inspire Brands is privately held and files none. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'YES. Re-sourced from BX124-010, which rested on an elmenus listing. Dunkin\' is an Inspire Brands brand (Inspire\'s own brand list), and Inspire is a US company. Egyptian outlets are franchisee-run, which is context rather than ownership. Alias added: Dunkin\' Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. Parent nationality sourced 6 December 2026 (BX-PARENT-07) from Inspire Brands\' own terms-of-use page. Grade recorded as own legal page, not a state filing: it settles American nationality from the company\'s own words, and it is not a substitute for a 10-K cover. Inspire Brands is privately held and files none. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -11317,7 +11317,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://inspirebrands.com/brands/',
     checkedAt: '2026-12-06',
-    note: 'YES. Re-sourced from BX124-011, which rested on an elmenus listing. Baskin-Robbins is an Inspire Brands brand (Inspire\'s own brand list), a US company. Egyptian outlets are franchisee-run, which is context rather than ownership. Product-style aliases added 2026-12-06 (BX485): the writer lane removed the brand-only product rows, and these names stopped resolving, so the spellings a product row carries are aliases on this row. Bare-brand alias added 2026-12-06 (BX501-BARE-BRAND): the row is displayed as \'Baskin-Robbins Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one. Parent nationality sourced 2026-12-06 (BX-PARENT-07) from Inspire Brands\' own terms-of-use page. Grade recorded as own legal page, not a state filing: it settles American nationality from the company\'s own words, and it is not a substitute for a 10-K cover. Inspire Brands is privately held and files none. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'YES. Re-sourced from BX124-011, which rested on an elmenus listing. Baskin-Robbins is an Inspire Brands brand (Inspire\'s own brand list), a US company. Egyptian outlets are franchisee-run, which is context rather than ownership. Product-style aliases added 6 December 2026 (BX485): the writer lane removed the brand-only product rows, and these names stopped resolving, so the spellings a product row carries are aliases on this row. Bare-brand alias added 6 December 2026 (BX501-BARE-BRAND): the row is displayed as \'Baskin-Robbins Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one. Parent nationality sourced 6 December 2026 (BX-PARENT-07) from Inspire Brands\' own terms-of-use page. Grade recorded as own legal page, not a state filing: it settles American nationality from the company\'s own words, and it is not a substitute for a 10-K cover. Inspire Brands is privately held and files none. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -11327,7 +11327,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.brinker.com/',
     checkedAt: '2026-12-07',
-    note: 'YES. Re-sourced from BX124-012, which rested on an elmenus listing. Chili\'s belongs to Brinker International, a US company whose corporate site carries Chili\'s and Maggiano\'s. Egyptian outlets are franchisee-run, which is context rather than ownership. Alias added: Chili\'s Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'YES. Re-sourced from BX124-012, which rested on an elmenus listing. Chili\'s belongs to Brinker International, a US company whose corporate site carries Chili\'s and Maggiano\'s. Egyptian outlets are franchisee-run, which is context rather than ownership. Alias added: Chili\'s Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -11337,7 +11337,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.starbucks.com/about-us/company-information',
     checkedAt: '2026-12-06',
-    note: 'YES, on the US parent. Re-sourced from BX124-013, which rested on an elmenus listing. Starbucks is a US company, and Egyptian stores run through a local licensee, which is context rather than ownership. Worth recording for accuracy: Starbucks is not in Israel and has not been since 2003, when it closed its six Tel Aviv stores and dissolved the Shalom Coffee joint venture with Delek (Starbucks held 19.5%). So this row should never be justified by an Israeli presence; the US parent is the whole basis. Alias added: Starbucks Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. Display brand set to \'Starbucks\' 2026-12-06 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was \'starbucksegypt\' and the app\'s fixed prominence list, which holds the bare brand key, could not rank it. Variant aliases added 2026-12-06. ستار باكس (with a space) is attested by an Egyptian outlet, shbabbek.com/show/197034, and by 140online.com. ستارباكس (with an alef) was added on the owner\'s instruction as a typed variant: no Egyptian page was found writing it on 2026-12-06 (a Saudi outlet, cdn.alyaum.com, writes it that way); the brand\'s own Egyptian site writes ستاربكس. (BX524-VARIANT-03) This alias exists so that a search answers; it is not asserted as the brand\'s spelling. This applies to ستارباكس only; ستار باكس is attested by Egyptian pages and stands as a sourced spelling. (BX524-VARIANT-03a) The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'YES, on the US parent. Re-sourced from BX124-013, which rested on an elmenus listing. Starbucks is a US company, and Egyptian stores run through a local licensee, which is context rather than ownership. Worth recording for accuracy: Starbucks is not in Israel and has not been since 2003, when it closed its six Tel Aviv stores and dissolved the Shalom Coffee joint venture with Delek (Starbucks held 19.5%). So this row should never be justified by an Israeli presence; the US parent is the whole basis. Alias added: Starbucks Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. Display brand set to \'Starbucks\' 6 December 2026 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was \'starbucksegypt\' and the app\'s fixed prominence list, which holds the bare brand key, could not rank it. Variant aliases added 6 December 2026. ستار باكس (with a space) is attested by an Egyptian outlet, shbabbek.com/show/197034, and by 140online.com. ستارباكس (with an alef) was added on the owner\'s instruction as a typed variant: no Egyptian page was found writing it on 6 December 2026 (a Saudi outlet, cdn.alyaum.com, writes it that way); the brand\'s own Egyptian site writes ستاربكس. (BX524-VARIANT-03) This alias exists so that a search answers; it is not asserted as the brand\'s spelling. This applies to ستارباكس only; ستار باكس is attested by Egyptian pages and stands as a sourced spelling. (BX524-VARIANT-03a) The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -11347,7 +11347,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.coca-cola.com/gb/en/brands/costa-coffee',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: YES. Re-sourced from BX124-014, which rested on an elmenus listing. Costa Coffee sits in Coca-Cola\'s brand portfolio (Coca-Cola\'s own brand page), and Coca-Cola is boycotted by Ahmed\'s ruling, so the parent flips the brand. Egyptian outlets are franchisee-run. Alias added: Costa Coffee Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. Source swap (BX382-SWAP2, 2026-12-05): the US Costa page no longer returns readable text; replaced with the Coca-Cola UK Costa page, re-read live, which names Costa. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source. Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: YES. Re-sourced from BX124-014, which rested on an elmenus listing. Costa Coffee sits in Coca-Cola\'s brand portfolio (Coca-Cola\'s own brand page), and Coca-Cola is boycotted by Ahmed\'s ruling, so the parent flips the brand. Egyptian outlets are franchisee-run. Alias added: Costa Coffee Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. Source swap (BX382-SWAP2, 5 December 2026): the US Costa page no longer returns readable text; replaced with the Coca-Cola UK Costa page, re-read live, which names Costa. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source. Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -11357,7 +11357,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.tgifridays.com/',
     checkedAt: '2026-12-06',
-    note: 'YES. Re-sourced from BX125-001, which rested on an elmenus listing. TGI Friday\'s is a US brand (its own site); Egyptian outlets are run by a franchisee, which is context rather than ownership. The US parent decides the row. Bare-brand alias added 2026-12-06 (BX501-BARE-BRAND): the row is displayed as \'TGI Friday\'s Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'YES. Re-sourced from BX125-001, which rested on an elmenus listing. TGI Friday\'s is a US brand (its own site); Egyptian outlets are run by a franchisee, which is context rather than ownership. The US parent decides the row. Bare-brand alias added 6 December 2026 (BX501-BARE-BRAND): the row is displayed as \'TGI Friday\'s Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -11367,7 +11367,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://churchs.com/',
     checkedAt: '2026-12-06',
-    note: 'YES. Re-sourced from BX125-002, which rested on an elmenus listing. Texas Chicken is Church\'s Texas Chicken, a US brand (its own site). Egyptian outlets are franchisee-run, which is context rather than ownership. Bare-brand alias added 2026-12-06 (BX501-BARE-BRAND): the row is displayed as \'Texas Chicken Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one. Parent nationality sourced 2026-12-06 (BX-PRIV-01) from the Georgia Secretary of State registry record for Cajun Operating Company (control number 0470577, jurisdiction Delaware), which churchs.com names as its copyright holder. Verdict unchanged. Cross-reference added 2026-12-06 (BX-PARENT-06): this is the same company as Church\'s Chicken, rowed separately at BX215-002 because it trades under two names in the same market and a search for either must answer. Do not merge the rows. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'YES. Re-sourced from BX125-002, which rested on an elmenus listing. Texas Chicken is Church\'s Texas Chicken, a US brand (its own site). Egyptian outlets are franchisee-run, which is context rather than ownership. Bare-brand alias added 6 December 2026 (BX501-BARE-BRAND): the row is displayed as \'Texas Chicken Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one. Parent nationality sourced 6 December 2026 (BX-PRIV-01) from the Georgia Secretary of State registry record for Cajun Operating Company (control number 0470577, jurisdiction Delaware), which churchs.com names as its copyright holder. Verdict unchanged. Cross-reference added 6 December 2026 (BX-PARENT-06): this is the same company as Church\'s Chicken, rowed separately at BX215-002 because it trades under two names in the same market and a search for either must answer. Do not merge the rows. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -11377,7 +11377,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.cariboucoffee.com/about-us/',
     checkedAt: '2026-12-06',
-    note: 'YES. Re-sourced from BX125-003, which rested on an elmenus listing. Caribou Coffee is a US company (its own corporate page); Egyptian outlets run through a franchisee, which is context rather than ownership. Bare-brand alias added 2026-12-06 (BX501-BARE-BRAND): the row is displayed as \'Caribou Coffee Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'YES. Re-sourced from BX125-003, which rested on an elmenus listing. Caribou Coffee is a US company (its own corporate page); Egyptian outlets run through a franchisee, which is context rather than ownership. Bare-brand alias added 6 December 2026 (BX501-BARE-BRAND): the row is displayed as \'Caribou Coffee Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -11387,7 +11387,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.prnewswire.com/news-releases/mty-completes-the-acquisition-of-kahala-brands-ltd-588307062.html',
     checkedAt: '2026-12-06',
-    note: 'Parent line updated: the owner is MTY Food Group since the 2016 merger, which the Kahala brand list alone did not show. Verdict and tier unchanged, and the basis now says which rule carries it. Product-style aliases added 2026-12-06 (BX485): the writer lane removed the brand-only product rows, and these names stopped resolving, so the spellings a product row carries are aliases on this row. Bare-brand alias added 2026-12-06 (BX501-BARE-BRAND): the row is displayed as \'Cold Stone Creamery Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one. Rule citation corrected 2026-12-06 (BX-PARENT-01): The franchise rule is not one of his rules and is removed from this row. The verdict now rests on the brand\'s American nationality, and the Canadian ownership through MTY and Kahala is stated in the basis rather than left out. Verdict unchanged. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'Parent line updated: the owner is MTY Food Group since the 2016 merger, which the Kahala brand list alone did not show. Verdict and tier unchanged, and the basis now says which rule carries it. Product-style aliases added 6 December 2026 (BX485): the writer lane removed the brand-only product rows, and these names stopped resolving, so the spellings a product row carries are aliases on this row. Bare-brand alias added 6 December 2026 (BX501-BARE-BRAND): the row is displayed as \'Cold Stone Creamery Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one. Rule citation corrected 6 December 2026 (BX-PARENT-01): The franchise rule is not one of his rules and is removed from this row. The verdict now rests on the brand\'s American nationality, and the Canadian ownership through MTY and Kahala is stated in the basis rather than left out. Verdict unchanged. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -11397,7 +11397,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.papajohns.com/company/',
     checkedAt: '2026-12-06',
-    note: 'YES. Re-sourced from BX124-006, which rested on an elmenus listing. Papa John\'s is a US company (its own corporate site); Egyptian outlets run through a franchisee, which is context rather than ownership. Alias added: Papa John\'s Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'YES. Re-sourced from BX124-006, which rested on an elmenus listing. Papa John\'s is a US company (its own corporate site); Egyptian outlets run through a franchisee, which is context rather than ownership. Alias added: Papa John\'s Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -11407,7 +11407,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://investors.krispykreme.com/',
     checkedAt: '2026-12-06',
-    note: 'YES. Re-sourced from BX124-008, which rested on an elmenus listing. Krispy Kreme, Inc. is a US company (its own investor relations site); the Egyptian business runs through a franchisee, which is context rather than ownership. The US parent decides the row. Alias added: Krispy Kreme Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'YES. Re-sourced from BX124-008, which rested on an elmenus listing. Krispy Kreme, Inc. is a US company (its own investor relations site); the Egyptian business runs through a franchisee, which is context rather than ownership. The US parent decides the row. Alias added: Krispy Kreme Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -11417,7 +11417,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.gotofoods.com/about/our-brands/',
     checkedAt: '2026-12-06',
-    note: 'YES. Re-sourced from BX124-009, which rested on an elmenus listing. Source upgraded 2026-12-06 (BX465-SOURCE-RETRIES) from the GoTo Foods homepage, whose brand text would not load, to the brand list page, which names Cinnabon and gives the Atlanta office. Alias added: Cinnabon Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. Parent nationality sourced 2026-12-06 (BX-PRIV-01) from the Georgia Secretary of State registry record for GoTo Foods LLC (control number 16017821, jurisdiction Delaware). The earlier basis rested American nationality on the corporate office address; the registry record replaces that inference. Verdict unchanged. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'YES. Re-sourced from BX124-009, which rested on an elmenus listing. Source upgraded 6 December 2026 (BX465-SOURCE-RETRIES) from the GoTo Foods homepage, whose brand text would not load, to the brand list page, which names Cinnabon and gives the Atlanta office. Alias added: Cinnabon Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. Parent nationality sourced 6 December 2026 (BX-PRIV-01) from the Georgia Secretary of State registry record for GoTo Foods LLC (control number 16017821, jurisdiction Delaware). The earlier basis rested American nationality on the corporate office address; the registry record replaces that inference. Verdict unchanged. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -11427,7 +11427,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.gotofoods.com/about/our-brands/',
     checkedAt: '2026-12-06',
-    note: 'YES. Re-sourced from BX125-004, which rested on an elmenus listing. Source upgraded 2026-12-06 (BX465-SOURCE-RETRIES) from the GoTo Foods homepage to the brand list page, which names Auntie Anne\'s alongside Cinnabon and gives the Atlanta office. Alias added: Auntie Anne\'s Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. Parent nationality sourced 2026-12-06 (BX-PRIV-01) from the Georgia Secretary of State registry record for GoTo Foods LLC (control number 16017821, jurisdiction Delaware). The earlier basis rested American nationality on the corporate office address; the registry record replaces that inference. Verdict unchanged. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    note: 'YES. Re-sourced from BX125-004, which rested on an elmenus listing. Source upgraded 6 December 2026 (BX465-SOURCE-RETRIES) from the GoTo Foods homepage to the brand list page, which names Auntie Anne\'s alongside Cinnabon and gives the Atlanta office. Alias added: Auntie Anne\'s Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. Parent nationality sourced 6 December 2026 (BX-PRIV-01) from the Georgia Secretary of State registry record for GoTo Foods LLC (control number 16017821, jurisdiction Delaware). The earlier basis rested American nationality on the corporate office address; the registry record replaces that inference. Verdict unchanged. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
   {
@@ -11437,7 +11437,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.tmdn.org/tmview/#/tmview/results?page=1&pageSize=30&criteria=C&basicSearch=KIT%20KAT&offices=EG',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -11527,7 +11527,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.soreal.fr/en/corporate/presentation/soreal-me&na',
     checkedAt: '2026-12-07',
-    note: 'Basis re-worded to cite the parent-group test as amended after it replaced the brand-company reading. Verdict, tier and sources unchanged. Alias added 2026-12-06 (BX506-CATALOG-GAP): the catalog carries this brand as \'Good France\' (Texas Burger Sauce), which the row did not answer, so the name resolved to no verdict. Added as aliases on this row rather than a second row: one brand, one row, and the app resolves first-wins. \'جود فرانس\' is the Arabic form printed on Soreal\'s own brand line.',
+    note: 'Basis re-worded to cite the parent-group test as amended after it replaced the brand-company reading. Verdict, tier and sources unchanged. Alias added 6 December 2026 (BX506-CATALOG-GAP): the catalog carries this brand as \'Good France\' (Texas Burger Sauce), which the row did not answer, so the name resolved to no verdict. Added as aliases on this row rather than a second row: one brand, one row, and the app resolves first-wins. \'جود فرانس\' is the Arabic form printed on Soreal\'s own brand line.',
     tierSource: 'transcript'
   },
   {
@@ -11547,7 +11547,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.persilegypt.com/meta/imprint.html',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript'
   },
   {
@@ -11597,7 +11597,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.reckitt.com/offices/israel/',
     checkedAt: '2026-12-06',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -11607,7 +11607,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.reckitt.com/brands/harpic/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -11619,7 +11619,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.contact-us-reckitt.com/finish/finish.eg/en/',
     checkedAt: '2026-12-06',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -11631,7 +11631,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-pressure',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-05',
-    note: 'New brand row (BX374-COVERAGE-ELEC, 2026-12-05): the app carries this brand and the corpus had no row for it. The verdict rests on the owner nationality or the registered Israeli company named in the line. Tier restored 2026-12-05: the corpus had replaced the campaign tier with an ownership tier; the campaign tier is what the row shipped with and what the app campaign reasoning reads. Tier moved from bds-priority to bds-pressure 2026-12-06 (BX498) so the row records the call the guide\'s own entry makes; verdict and owner unchanged.',
+    note: 'New brand row (BX374-COVERAGE-ELEC, 5 December 2026): the app carries this brand and the corpus had no row for it. The verdict rests on the owner nationality or the registered Israeli company named in the line. Tier restored 5 December 2026: the corpus had replaced the campaign tier with an ownership tier; the campaign tier is what the row shipped with and what the app campaign reasoning reads. Tier moved from bds-priority to bds-pressure 6 December 2026 (BX498) so the row records the call the guide\'s own entry makes; verdict and owner unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -11641,7 +11641,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-pressure',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-05',
-    note: 'New brand row (BX374-COVERAGE-ELEC, 2026-12-05): the app carries this brand and the corpus had no row for it. The verdict rests on the owner nationality or the registered Israeli company named in the line. Tier restored 2026-12-05: the corpus had replaced the campaign tier with an ownership tier; the campaign tier is what the row shipped with and what the app campaign reasoning reads.',
+    note: 'New brand row (BX374-COVERAGE-ELEC, 5 December 2026): the app carries this brand and the corpus had no row for it. The verdict rests on the owner nationality or the registered Israeli company named in the line. Tier restored 5 December 2026: the corpus had replaced the campaign tier with an ownership tier; the campaign tier is what the row shipped with and what the app campaign reasoning reads.',
     tierSource: 'transcript'
   },
   {
@@ -11651,7 +11651,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-priority',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-05',
-    note: 'New brand row (BX374-COVERAGE-ELEC, 2026-12-05): the app carries this brand and the corpus had no row for it. The verdict rests on the owner nationality or the registered Israeli company named in the line. Tier restored 2026-12-05: the corpus had replaced the campaign tier with an ownership tier; the campaign tier is what the row shipped with and what the app campaign reasoning reads.',
+    note: 'New brand row (BX374-COVERAGE-ELEC, 5 December 2026): the app carries this brand and the corpus had no row for it. The verdict rests on the owner nationality or the registered Israeli company named in the line. Tier restored 5 December 2026: the corpus had replaced the campaign tier with an ownership tier; the campaign tier is what the row shipped with and what the app campaign reasoning reads.',
     tierSource: 'transcript'
   },
   {
@@ -11661,7 +11661,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512112368',
     checkedAt: '2026-12-07',
-    note: 'New brand row (BX374-COVERAGE-ELEC, 2026-12-05): the app carries this brand and the corpus had no row for it. The verdict rests on the owner nationality or the registered Israeli company named in the line. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: 3M ISRAEL LTD (3 אם ישראל בע~מ), Israeli company no. 512112368, active, incorporated 20/02/1995.',
+    note: 'New brand row (BX374-COVERAGE-ELEC, 5 December 2026): the app carries this brand and the corpus had no row for it. The verdict rests on the owner nationality or the registered Israeli company named in the line. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: 3M ISRAEL LTD (3 אם ישראל בע~מ), Israeli company no. 512112368, active, incorporated 20 February 1995.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -11673,7 +11673,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.kodak.com/content/pdfs/corp/ISO-9001-2015-Certificate-Kodak-Israel-EN.PDF',
     checkedAt: '2026-12-05',
-    note: 'New brand row (BX374-COVERAGE-ELEC, 2026-12-05): the app carries this brand and the corpus had no row for it. The verdict rests on the owner nationality or the registered Israeli company named in the line.',
+    note: 'New brand row (BX374-COVERAGE-ELEC, 5 December 2026): the app carries this brand and the corpus had no row for it. The verdict rests on the owner nationality or the registered Israeli company named in the line.',
     tierSource: 'transcript'
   },
   {
@@ -11683,7 +11683,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-priority',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-05',
-    note: 'New brand row (BX374-COVERAGE-ELEC, 2026-12-05): the app carries this brand and the corpus had no row for it. The verdict rests on the owner nationality or the registered Israeli company named in the line. Tier restored 2026-12-05: the corpus had replaced the campaign tier with an ownership tier; the campaign tier is what the row shipped with and what the app campaign reasoning reads. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: THE WALT DISNEY COMPANY ISRAEL LTD (חברת וולט דיסני ישראל בע~מ), Israeli company no. 512889965, active, incorporated 27/01/2000.',
+    note: 'New brand row (BX374-COVERAGE-ELEC, 5 December 2026): the app carries this brand and the corpus had no row for it. The verdict rests on the owner nationality or the registered Israeli company named in the line. Tier restored 5 December 2026: the corpus had replaced the campaign tier with an ownership tier; the campaign tier is what the row shipped with and what the app campaign reasoning reads. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: THE WALT DISNEY COMPANY ISRAEL LTD (חברת וולט דיסני ישראל בע~מ), Israeli company no. 512889965, active, incorporated 27 January 2000.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -11695,7 +11695,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.pepsico.com/brands/gatorade',
     checkedAt: '2026-12-05',
-    note: 'New brand row (BX374-COVERAGE-ELEC, 2026-12-05): the app carries this brand and the corpus had no row for it. The verdict rests on the owner nationality or the registered Israeli company named in the line.',
+    note: 'New brand row (BX374-COVERAGE-ELEC, 5 December 2026): the app carries this brand and the corpus had no row for it. The verdict rests on the owner nationality or the registered Israeli company named in the line.',
     tierSource: 'transcript'
   },
   {
@@ -11705,7 +11705,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.trademarkelite.com/wipo/trademark/trademark-detail/802605/BORIO',
     checkedAt: '2026-12-05',
-    note: 'New brand row (BX376-BRANDS, 2026-12-05): a shelf brand the corpus did not carry, read from the owner\'s own page or the trademark record named in the line.',
+    note: 'New brand row (BX376-BRANDS, 5 December 2026): a shelf brand the corpus did not carry, read from the owner\'s own page or the trademark record named in the line.',
     tierSource: 'transcript'
   },
   {
@@ -11715,7 +11715,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://manga.com.sa/news/grendizer-on-the-package-of-tasali-chips-in-collaboration-between-manga-productions-and-pepsico/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -11725,7 +11725,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.foodtripegypt.com/about-food-trip/',
     checkedAt: '2026-12-05',
-    note: 'New brand row (BX376-BRANDS, 2026-12-05): a shelf brand the corpus did not carry, read from the owner\'s own page or the trademark record named in the line.',
+    note: 'New brand row (BX376-BRANDS, 5 December 2026): a shelf brand the corpus did not carry, read from the owner\'s own page or the trademark record named in the line.',
     tierSource: 'transcript'
   },
   {
@@ -11735,7 +11735,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.foodtripegypt.com/spuds-premium-potato-chips/',
     checkedAt: '2026-12-07',
-    note: 'New brand row (BX376-BRANDS, 2026-12-05): a shelf brand the corpus did not carry, read from the owner\'s own page or the trademark record named in the line.',
+    note: 'New brand row (BX376-BRANDS, 5 December 2026): a shelf brand the corpus did not carry, read from the owner\'s own page or the trademark record named in the line.',
     tierSource: 'transcript'
   },
   {
@@ -11745,7 +11745,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://higeen.co/pages/about-us',
     checkedAt: '2026-12-05',
-    note: 'New brand row (BX376-BRANDS, 2026-12-05): a shelf brand the corpus did not carry, read from the owner\'s own page or the trademark record named in the line.',
+    note: 'New brand row (BX376-BRANDS, 5 December 2026): a shelf brand the corpus did not carry, read from the owner\'s own page or the trademark record named in the line.',
     tierSource: 'transcript'
   },
   {
@@ -11755,7 +11755,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://todaychocolate.com/about/',
     checkedAt: '2026-12-07',
-    note: 'New brand row (BX376-BRANDS, 2026-12-05): a shelf brand the corpus did not carry, read from the owner\'s own page or the trademark record named in the line.',
+    note: 'New brand row (BX376-BRANDS, 5 December 2026): a shelf brand the corpus did not carry, read from the owner\'s own page or the trademark record named in the line.',
     tierSource: 'transcript'
   },
   {
@@ -11765,7 +11765,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.mondelezinternational.com/our-brands/',
     checkedAt: '2026-12-05',
-    note: 'New brand row (BX377-BRANDS, 2026-12-05): read from the owner\'s own brands page, the owner\'s SEC filing, or the Israeli registry record named in the line.',
+    note: 'New brand row (BX377-BRANDS, 5 December 2026): read from the owner\'s own brands page, the owner\'s SEC filing, or the Israeli registry record named in the line.',
     tierSource: 'transcript'
   },
   {
@@ -11775,7 +11775,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.mondelezinternational.com/our-brands/',
     checkedAt: '2026-12-05',
-    note: 'New brand row (BX377-BRANDS, 2026-12-05): read from the owner\'s own brands page, the owner\'s SEC filing, or the Israeli registry record named in the line. Clash handled 2026-12-05: the bare Arabic دايم belongs to Dayem (Touch Food, Egypt, not boycotted), the Egyptian meats brand a shopper means; this Mondelez chocolate row is found by its Latin name Daim and by دايم شوكولاتة, so a shopper holding a Daim bar still reaches this boycotted row. Alias دايم removed 2026-12-06 (BX495): it is the other brand\'s name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it.',
+    note: 'New brand row (BX377-BRANDS, 5 December 2026): read from the owner\'s own brands page, the owner\'s SEC filing, or the Israeli registry record named in the line. Clash handled 5 December 2026: the bare Arabic دايم belongs to Dayem (Touch Food, Egypt, not boycotted), the Egyptian meats brand a shopper means; this Mondelez chocolate row is found by its Latin name Daim and by دايم شوكولاتة, so a shopper holding a Daim bar still reaches this boycotted row. Alias دايم removed 6 December 2026 (BX495): it is the other brand\'s name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it.',
     tierSource: 'transcript'
   },
   {
@@ -11785,7 +11785,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/55067/000162828025007118/k-20241228.htm',
     checkedAt: '2026-12-05',
-    note: 'New brand row (BX377-BRANDS, 2026-12-05): read from the owner\'s own brands page, the owner\'s SEC filing, or the Israeli registry record named in the line. | Owner corrected (BX460, completing the BX456 sweep): the row still named Kellanova, which ceased to exist as an independent company on 11 December 2025 when Mars completed its acquisition.',
+    note: 'New brand row (BX377-BRANDS, 5 December 2026): read from the owner\'s own brands page, the owner\'s SEC filing, or the Israeli registry record named in the line. | Owner corrected (BX460, completing the BX456 sweep): the row still named Kellanova, which ceased to exist as an independent company on 11 December 2025 when Mars completed its acquisition.',
     tierSource: 'transcript'
   },
   {
@@ -11795,7 +11795,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/55067/000162828025007118/k-20241228.htm',
     checkedAt: '2026-12-05',
-    note: 'New brand row (BX377-BRANDS, 2026-12-05): read from the owner\'s own brands page, the owner\'s SEC filing, or the Israeli registry record named in the line. | Owner corrected (BX460, completing the BX456 sweep): the row still named Kellanova, which ceased to exist as an independent company on 11 December 2025 when Mars completed its acquisition.',
+    note: 'New brand row (BX377-BRANDS, 5 December 2026): read from the owner\'s own brands page, the owner\'s SEC filing, or the Israeli registry record named in the line. | Owner corrected (BX460, completing the BX456 sweep): the row still named Kellanova, which ceased to exist as an independent company on 11 December 2025 when Mars completed its acquisition.',
     tierSource: 'transcript'
   },
   {
@@ -11805,7 +11805,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/55067/000162828025007118/k-20241228.htm',
     checkedAt: '2026-12-05',
-    note: 'New brand row (BX377-BRANDS, 2026-12-05): read from the owner\'s own brands page, the owner\'s SEC filing, or the Israeli registry record named in the line. | Owner corrected (BX460, completing the BX456 sweep): the row still named Kellanova, which ceased to exist as an independent company on 11 December 2025 when Mars completed its acquisition.',
+    note: 'New brand row (BX377-BRANDS, 5 December 2026): read from the owner\'s own brands page, the owner\'s SEC filing, or the Israeli registry record named in the line. | Owner corrected (BX460, completing the BX456 sweep): the row still named Kellanova, which ceased to exist as an independent company on 11 December 2025 when Mars completed its acquisition.',
     tierSource: 'transcript'
   },
   {
@@ -11815,7 +11815,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://us.pg.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -11827,7 +11827,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512790908',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -11839,7 +11839,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.kenvue.com/brands',
     checkedAt: '2026-12-05',
-    note: 'New brand row (BX378-HOUSEHOLD, 2026-12-05): Stayfree is listed on Kenvue\'s own brands page, read live. Kenvue is the American consumer-health company spun off from Johnson & Johnson in 2023. No Israeli entity, Egyptian operator or licence was established for this row; the verdict rests on American ownership alone.',
+    note: 'New brand row (BX378-HOUSEHOLD, 5 December 2026): Stayfree is listed on Kenvue\'s own brands page, read live. Kenvue is the American consumer-health company spun off from Johnson & Johnson in 2023. No Israeli entity, Egyptian operator or licence was established for this row; the verdict rests on American ownership alone.',
     tierSource: 'transcript'
   },
   {
@@ -11849,7 +11849,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/313927/000119312526048139/chd-20251231.htm',
     checkedAt: '2026-12-07',
-    note: 'New brand row (BX379-FILINGS, 2026-12-05): Church & Dwight\'s FY2025 10-K carries Vitafusion in its brand list, which is the ownership proof; the American nationality of the parent is what makes it boycotted. No Israeli entity or Egyptian operator was established for this row.',
+    note: 'New brand row (BX379-FILINGS, 5 December 2026): Church & Dwight\'s FY2025 10-K carries Vitafusion in its brand list, which is the ownership proof; the American nationality of the parent is what makes it boycotted. No Israeli entity or Egyptian operator was established for this row.',
     tierSource: 'transcript'
   },
   {
@@ -11859,7 +11859,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/313927/000119312526048139/chd-20251231.htm',
     checkedAt: '2026-12-07',
-    note: 'New brand row (BX379-FILINGS, 2026-12-05): Church & Dwight\'s FY2025 10-K carries Batiste in its brand list. Verdict rests on the parent\'s American nationality; no separate Israeli or Egyptian entity was established for the brand.',
+    note: 'New brand row (BX379-FILINGS, 5 December 2026): Church & Dwight\'s FY2025 10-K carries Batiste in its brand list. Verdict rests on the parent\'s American nationality; no separate Israeli or Egyptian entity was established for the brand.',
     tierSource: 'transcript'
   },
   {
@@ -11869,7 +11869,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/313927/000119312526048139/chd-20251231.htm',
     checkedAt: '2026-12-07',
-    note: 'New brand row (BX379-FILINGS, 2026-12-05): Church & Dwight\'s FY2025 10-K carries Waterpik in its brand list. Verdict rests on the parent\'s American nationality.',
+    note: 'New brand row (BX379-FILINGS, 5 December 2026): Church & Dwight\'s FY2025 10-K carries Waterpik in its brand list. Verdict rests on the parent\'s American nationality.',
     tierSource: 'transcript'
   },
   {
@@ -11879,7 +11879,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/313927/000119312526048139/chd-20251231.htm',
     checkedAt: '2026-12-07',
-    note: 'New brand row (BX379-FILINGS, 2026-12-05): Church & Dwight\'s FY2025 10-K carries Trojan in its brand list. Verdict rests on the parent\'s American nationality.',
+    note: 'New brand row (BX379-FILINGS, 5 December 2026): Church & Dwight\'s FY2025 10-K carries Trojan in its brand list. Verdict rests on the parent\'s American nationality.',
     tierSource: 'transcript'
   },
   {
@@ -11889,7 +11889,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/313927/000119312526048139/chd-20251231.htm',
     checkedAt: '2026-12-07',
-    note: 'New brand row (BX379-FILINGS, 2026-12-05): Church & Dwight\'s FY2025 10-K carries First Response in its brand list. Verdict rests on the parent\'s American nationality.',
+    note: 'New brand row (BX379-FILINGS, 5 December 2026): Church & Dwight\'s FY2025 10-K carries First Response in its brand list. Verdict rests on the parent\'s American nationality.',
     tierSource: 'transcript'
   },
   {
@@ -11899,7 +11899,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.loreal-finance.com/site/URD24/app/en/uploads/2074/Document/loreal-urd-2024-en.82fc3.pdf',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -11911,7 +11911,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.retail-week.com/finance/ferrero-completes-112m-acquisition-of-chocolatier-thorntons/5078149.article',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -11921,7 +11921,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.hersheyland.com/brands',
     checkedAt: '2026-12-05',
-    note: 'New brand row (BX379-FILINGS, 2026-12-05): Hershey\'s own brands page carries Jolly Rancher, which is the ownership proof; the American nationality of the parent is the boycott reason.',
+    note: 'New brand row (BX379-FILINGS, 5 December 2026): Hershey\'s own brands page carries Jolly Rancher, which is the ownership proof; the American nationality of the parent is the boycott reason.',
     tierSource: 'transcript'
   },
   {
@@ -11931,7 +11931,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.reynoldsconsumerproducts.com/brands',
     checkedAt: '2026-12-05',
-    note: 'New brand row (BX379-FILINGS, 2026-12-05): the brand page proves Reynolds owns Hefty; Reynolds is American by incorporation and listing. The New Zealand majority shareholder is named in the basis so it is not mistaken for an oversight; it changes nothing under the criteria.',
+    note: 'New brand row (BX379-FILINGS, 5 December 2026): the brand page proves Reynolds owns Hefty; Reynolds is American by incorporation and listing. The New Zealand majority shareholder is named in the basis so it is not mistaken for an oversight; it changes nothing under the criteria.',
     tierSource: 'transcript'
   },
   {
@@ -11941,7 +11941,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://scjohnson.com/en/our-brands',
     checkedAt: '2026-12-05',
-    note: 'New brand row (BX379-FILINGS, 2026-12-05): the page was reached at scjohnson.com/en/our-brands after the deeper product sub-paths returned no readable text; it lists Scrubbing Bubbles among SC Johnson\'s brands.',
+    note: 'New brand row (BX379-FILINGS, 5 December 2026): the page was reached at scjohnson.com/en/our-brands after the deeper product sub-paths returned no readable text; it lists Scrubbing Bubbles among SC Johnson\'s brands.',
     tierSource: 'transcript'
   },
   {
@@ -11951,7 +11951,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/1103982/000110398225000030/mdlz-20241231.htm',
     checkedAt: '2026-12-05',
-    note: 'New brand row (BX379-FILINGS, 2026-12-05): Mondelez\'s 10-K names Clif, which is the ownership proof after the 2022 acquisition; the parent\'s American nationality is the boycott reason.',
+    note: 'New brand row (BX379-FILINGS, 5 December 2026): Mondelez\'s 10-K names Clif, which is the ownership proof after the 2022 acquisition; the parent\'s American nationality is the boycott reason.',
     tierSource: 'transcript'
   },
   {
@@ -11961,7 +11961,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.reckitt.com/offices/egypt/',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: RECKITT BENCKISER (NEAR EAST) LTD (RECKITT BENCKISER (NEAR EAST) LTD), Israeli company no. 512790908, active, incorporated 10/06/1999.',
+    note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: RECKITT BENCKISER (NEAR EAST) LTD (RECKITT BENCKISER (NEAR EAST) LTD), Israeli company no. 512790908, active, incorporated 10 June 1999.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -11973,7 +11973,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.reckitt.com/offices/israel/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -11985,7 +11985,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.reckitt.com/brands/durex/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -11997,7 +11997,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://drugs.doseshq.com/en/manufacturer/be5269ce-edd8-4a10-b935-6b2e35bae012/reckitt-benckiser-healthcare-united-partners-company',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: RECKITT BENCKISER (NEAR EAST) LTD (RECKITT BENCKISER (NEAR EAST) LTD), Israeli company no. 512790908, active, incorporated 10/06/1999.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: RECKITT BENCKISER (NEAR EAST) LTD (RECKITT BENCKISER (NEAR EAST) LTD), Israeli company no. 512790908, active, incorporated 10 June 1999.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -12009,7 +12009,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://ised-isde.canada.ca/cipo/trademark-search/1164230',
     checkedAt: '2026-12-05',
-    note: 'New brand row (BX381-MARKS, 2026-12-05): built on the trademark register record for the mark plus Mondelez International\'s Exhibit 21 subsidiary list, which names Mondelez Canada Inc. The register alone would have put this row on Canadian nationality; the filing is what carries it to the boycotted parent.',
+    note: 'New brand row (BX381-MARKS, 5 December 2026): built on the trademark register record for the mark plus Mondelez International\'s Exhibit 21 subsidiary list, which names Mondelez Canada Inc. The register alone would have put this row on Canadian nationality; the filing is what carries it to the boycotted parent.',
     tierSource: 'transcript'
   },
   {
@@ -12019,7 +12019,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://ised-isde.canada.ca/cipo/trademark-search/0376883',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -12029,7 +12029,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.beiersdorf.com/about-us/locations/global-presence',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -12039,7 +12039,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.beiersdorf.com/about-us/locations/global-presence',
     checkedAt: '2026-12-06',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias corrected 2026-12-06 (BX468): the brand\'s own Arabic site writes «هانزابلاست» (ar.beiersdorf-me.com/brands/hansaplast, read live 6 Dec 2026), so that spelling is carried first; the earlier ear-transliteration stays as a second alias because a shopper may type it.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias corrected 6 December 2026 (BX468): the brand\'s own Arabic site writes «هانزابلاست» (ar.beiersdorf-me.com/brands/hansaplast, read live 6 Dec 2026), so that spelling is carried first; the earlier ear-transliteration stays as a second alias because a shopper may type it.',
     tierSource: 'transcript'
   },
   {
@@ -12049,7 +12049,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.loreal.com/en/brands/dermatological-beauty-division/la-roche-posay/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -12061,7 +12061,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.loreal-finance.com/eng/news-release/loreal-signs-agreement-acquire-nyx-cosmetics',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: L\'Oréal Israel Ltd, registered Israeli company (see BX39). Arabic alias added (نيكس): Arabic product name read on an Egyptian retail or brand page (NYX) - https://tdawi.com/ar_eg/brand/nyx-professional-makeup Duplicate row BX379-006 retired into this one and its sources merged (5 December 2026). Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: L\'OREAL ISRAEL  LTD (לוריאל ישראל  בע~מ), Israeli company no. 520041757, active, incorporated 10/12/1959.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: L\'Oréal Israel Ltd, registered Israeli company (see BX39). Arabic alias added (نيكس): Arabic product name read on an Egyptian retail or brand page (NYX) - https://tdawi.com/ar_eg/brand/nyx-professional-makeup Duplicate row BX379-006 retired into this one and its sources merged (5 December 2026). Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: L\'OREAL ISRAEL  LTD (לוריאל ישראל  בע~מ), Israeli company no. 520041757, active, incorporated 10 December 1959.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -12073,7 +12073,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'rafeeq-verified-family-policy',
     source: 'https://www.pepsico.com/brands/pepsi',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-23' }
   },
@@ -12094,7 +12094,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://int.lorealaccess.com/eg/brands/kerastase',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -12106,7 +12106,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.mallofegypt.com/en/stores/lancme',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -12118,7 +12118,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.faces.eg/en/brands/ysl',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: L\'OREAL ISRAEL  LTD (לוריאל ישראל  בע~מ), Israeli company no. 520041757, active, incorporated 10/12/1959.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: L\'OREAL ISRAEL  LTD (לוריאל ישראל  בע~מ), Israeli company no. 520041757, active, incorporated 10 December 1959.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -12130,7 +12130,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-priority',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-05',
-    note: 'Added from the BDS consumer-boycott list, which named Chevron, Caltex and Texaco and which the corpus did not carry. The three names are one row because they are one company and one shelf: engine oil. Brand-name alias added 2026-12-06 (BX495): the duplicate row carried this brand as its display name, so the name has to keep answering after the duplicate is retired. Split into two brand rows on 2026-12-06 (BX498): this row carried Chevron, Caltex and Texaco as aliases of one key, so three different brand names resolved to a single row. Caltex keeps this row; Chevron has its own row (BX498-002) on the same BDS entry and the same owner. Texaco is not carried as a row because no Texaco-branded product was found on sale in Egypt. Company, tier, verdict and sources unchanged.',
+    note: 'Added from the BDS consumer-boycott list, which named Chevron, Caltex and Texaco and which the corpus did not carry. The three names are one row because they are one company and one shelf: engine oil. Brand-name alias added 6 December 2026 (BX495): the duplicate row carried this brand as its display name, so the name has to keep answering after the duplicate is retired. Split into two brand rows on 6 December 2026 (BX498): this row carried Chevron, Caltex and Texaco as aliases of one key, so three different brand names resolved to a single row. Caltex keeps this row; Chevron has its own row (BX498-002) on the same BDS entry and the same owner. Texaco is not carried as a row because no Texaco-branded product was found on sale in Egypt. Company, tier, verdict and sources unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -12180,7 +12180,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.loreal.com/he-il/israel/pages/group/term-of-use/',
     checkedAt: '2026-12-05',
-    note: 'New row. Named both ways because Egyptian shelves and search use Elvive while the international line is Elseve. Sources replaced and the duplicate folded in, 2026-12-06 (BX494): the row rested first on a business-directory page; it now rests on L\'Oreal\'s own Israel site terms and the group\'s 2024 universal registration document, which lists the Israeli subsidiary. BX39-004 carried the same brand as \'L\'Oreal Paris / Elvive\' and is retired into this row, with لوريال باريس and the Latin line name carried as aliases so both spellings still find one answer. Alias لوريال باريس removed 2026-12-06 (BX495): it is the other brand\'s name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it. Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'New row. Named both ways because Egyptian shelves and search use Elvive while the international line is Elseve. Sources replaced and the duplicate folded in, 6 December 2026 (BX494): the row rested first on a business-directory page; it now rests on L\'Oreal\'s own Israel site terms and the group\'s 2024 universal registration document, which lists the Israeli subsidiary. BX39-004 carried the same brand as \'L\'Oreal Paris / Elvive\' and is retired into this row, with لوريال باريس and the Latin line name carried as aliases so both spellings still find one answer. Alias لوريال باريس removed 6 December 2026 (BX495): it is the other brand\'s name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it. Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript'
   },
   {
@@ -12200,7 +12200,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.adcoegypt.com/brand.php?id=1',
     checkedAt: '2026-12-07',
-    note: 'New row. No price recorded: the search listing carried prices but no product page was pinned when it was read on 5 December 2026. Carrefour search link dropped 2026-12-06 (BX484): a search page is not a product page and the row records no price.',
+    note: 'New row. No price recorded: the search listing carried prices but no product page was pinned when it was read on 5 December 2026. Carrefour search link dropped 6 December 2026 (BX484): a search page is not a product page and the row records no price.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -12680,7 +12680,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.adcoegypt.com/brand.php?id=6',
     checkedAt: '2026-12-07',
-    note: 'New brand from the Carrefour Egypt surface-cleaner shelf read on 5 December 2026, diffed against the live corpus first. Maxell Magic multi-purpose spray appears at EGP 80.00 on the search page, but a search page is not a product page, so no price_source is recorded. ADCO’s brand page lists Maxell alongside Velveta, Feba, Clorel and Diva, all already rowed separately. Source order fixed 2026-12-06 (BX484): the Carrefour search page is dropped because a marketplace search cannot carry a verdict; ADCO\'s own brand page is the only source the row needs.',
+    note: 'New brand from the Carrefour Egypt surface-cleaner shelf read on 5 December 2026, diffed against the live corpus first. Maxell Magic multi-purpose spray appears at EGP 80.00 on the search page, but a search page is not a product page, so no price_source is recorded. ADCO’s brand page lists Maxell alongside Velveta, Feba, Clorel and Diva, all already rowed separately. Source order fixed 6 December 2026 (BX484): the Carrefour search page is dropped because a marketplace search cannot carry a verdict; ADCO\'s own brand page is the only source the row needs.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -12790,7 +12790,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://briskbites.net/brands/',
     checkedAt: '2026-12-07',
-    note: 'New brand from the Carrefour Egypt frozen-seafood shelf read on 5 December 2026, diffed against the live corpus first. Same owner as the Sea Cube row written alongside it. No price_source: read on a search page, not a product page. Catalog spelling alias added 2026-12-06 (BX504-MISMATCH): the bundled catalog writes the brand as Ocean, which folded to a key no row carried.',
+    note: 'New brand from the Carrefour Egypt frozen-seafood shelf read on 5 December 2026, diffed against the live corpus first. Same owner as the Sea Cube row written alongside it. No price_source: read on a search page, not a product page. Catalog spelling alias added 6 December 2026 (BX504-MISMATCH): the bundled catalog writes the brand as Ocean, which folded to a key no row carried.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -12810,7 +12810,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.carrefouregypt.com/mafegy/en/chocolate-spread/elmizan-cr-chocolate-spread-300g/p/469642',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -12820,7 +12820,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.carrefouregypt.com/mafegy/en/other-spreadables/yummies-halawah-nutcrnchspread-300g/p/664289',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -12850,7 +12850,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.pepsico.com/newsroom/press-releases/2026/from-the-roar-of-formula-1-to-a-global-anthem-alan-walker-sting-energy-bring-sound-of-f1-to-life',
     checkedAt: '2026-12-07',
-    note: 'New brand from the Carrefour Egypt energy-drink shelf read on 5 December 2026, diffed against the live corpus first. The PepsiCo bottler in Egypt is not named on the page read. No price_source: read on a search page, not a product page. Second claim added 2026-12-06 (BX494): the albadeel guide also lists Sting as boycotted. The shipped table carried that as a separate row; it is carried here as a second source on the same row instead, so the brand has one answer and the guide\'s claim is still visible.',
+    note: 'New brand from the Carrefour Egypt energy-drink shelf read on 5 December 2026, diffed against the live corpus first. The PepsiCo bottler in Egypt is not named on the page read. No price_source: read on a search page, not a product page. Second claim added 6 December 2026 (BX494): the albadeel guide also lists Sting as boycotted. The shipped table carried that as a separate row; it is carried here as a second source on the same row instead, so the brand has one answer and the guide\'s claim is still visible.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -12860,7 +12860,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/investors/overview/mergers-and-acquisitions/wyeth-nutrition-acquisition',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -12880,7 +12880,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/allbrands/nan',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -13112,7 +13112,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://dailynewsegypt.com/2025/06/01/haleon-captures-over-20-market-share-in-egypt-locally-manufactures-90-of-product-portfolio/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -13124,7 +13124,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.haleonhealthpartner.com/en-eg/oral-health/brands/sensodyne/products/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -13226,7 +13226,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.kingcar.com.tw/en/about.aspx',
     checkedAt: '2026-12-06',
-    note: 'Owner ruling 06/12/2026: Checked for a reason page 2026-12-06 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
+    note: 'Owner ruling 6 December 2026: Checked for a reason page 6 December 2026 (BX-PIN-04); none states the reason for this owner, so the row carries no sourceUrl for the reason. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -13376,7 +13376,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://aujan.com/our-companies/fmgc/aujan-coca-cola-beverages-company/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -13446,7 +13446,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://finehh.com/history/',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Marked as a brand row on 5 December 2026, so its product rows can point at it. Line-name aliases carried 2026-12-06 (BX525-KEEP-03, owner ruling): these are product-line spellings a shopper types, they sit on this brand row, and the worst case of carrying them is that the shopper gets this brand, which is the right brand; dropping them is silence where the shipped app answers today. بكر is an ordinary word elsewhere, so it is carried only because it sits on this row and cannot resolve to another row in the table; if it ever appears on a non-Fine row it comes out. (BX511-ALIAS-09: 3 product-name spellings carried over from the branch table so the app keeps resolving them after this corpus is applied.)',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Marked as a brand row on 5 December 2026, so its product rows can point at it. Line-name aliases carried 6 December 2026 (BX525-KEEP-03, owner ruling): these are product-line spellings a shopper types, they sit on this brand row, and the worst case of carrying them is that the shopper gets this brand, which is the right brand; dropping them is silence where the shipped app answers today. بكر is an ordinary word elsewhere, so it is carried only because it sits on this row and cannot resolve to another row in the table; if it ever appears on a non-Fine row it comes out. (BX511-ALIAS-09: 3 product-name spellings carried over from the branch table so the app keeps resolving them after this corpus is applied.)',
     tierSource: 'transcript'
   },
   {
@@ -13476,7 +13476,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://corporate.magnumicecream.com/en/brands/walls.html',
     checkedAt: '2026-12-06',
-    note: 'Owner ruling 06/12/2026: Reason page pinned 2026-12-06 (BX-PIN-05). albadeel’s Magnum and Wall’s pages still describe the brands as Unilever products, which stopped being the ownership at the December 2025 demerger, so they are not used as the reason page. The verdict is unchanged and it does not rest on a parent that no longer owns the brand: it rests on the retained 19.85% holding.',
+    note: 'Owner ruling 6 December 2026: Reason page pinned 6 December 2026 (BX-PIN-05). albadeel’s Magnum and Wall’s pages still describe the brands as Unilever products, which stopped being the ownership at the December 2025 demerger, so they are not used as the reason page. The verdict is unchanged and it does not rest on a parent that no longer owns the brand: it rests on the retained 19.85% holding.',
     tierSource: 'transcript'
   },
   {
@@ -13486,7 +13486,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://aujan.com/our-companies/fmgc/aujan-coca-cola-beverages-company/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -13496,7 +13496,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/water',
     checkedAt: '2026-12-06',
-    note: 'Owner ruling 06/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 6 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -13506,7 +13506,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.dreyersgrandicecream.com/brands/outshine/',
     checkedAt: '2026-12-06',
-    note: 'Owner ruling 06/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 6 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -13516,7 +13516,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.froneri.eg/brand/?brand_id=3',
     checkedAt: '2026-12-06',
-    note: 'Owner ruling 06/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 6 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -13526,7 +13526,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://corporate.magnumicecream.com/en/brands.html',
     checkedAt: '2026-12-06',
-    note: 'Owner ruling 06/12/2026: Reason page pinned 2026-12-06 (BX-PIN-05). albadeel’s Magnum and Wall’s pages still describe the brands as Unilever products, which stopped being the ownership at the December 2025 demerger, so they are not used as the reason page. The verdict is unchanged and it does not rest on a parent that no longer owns the brand: it rests on the retained 19.85% holding.',
+    note: 'Owner ruling 6 December 2026: Reason page pinned 6 December 2026 (BX-PIN-05). albadeel’s Magnum and Wall’s pages still describe the brands as Unilever products, which stopped being the ownership at the December 2025 demerger, so they are not used as the reason page. The verdict is unchanged and it does not rest on a parent that no longer owns the brand: it rests on the retained 19.85% holding.',
     tierSource: 'transcript'
   },
   {
@@ -13536,7 +13536,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://corporate.magnumicecream.com/en/brands/walls.html',
     checkedAt: '2026-12-06',
-    note: 'Owner ruling 06/12/2026: Reason page pinned 2026-12-06 (BX-PIN-05). albadeel’s Magnum and Wall’s pages still describe the brands as Unilever products, which stopped being the ownership at the December 2025 demerger, so they are not used as the reason page. The verdict is unchanged and it does not rest on a parent that no longer owns the brand: it rests on the retained 19.85% holding.',
+    note: 'Owner ruling 6 December 2026: Reason page pinned 6 December 2026 (BX-PIN-05). albadeel’s Magnum and Wall’s pages still describe the brands as Unilever products, which stopped being the ownership at the December 2025 demerger, so they are not used as the reason page. The verdict is unchanged and it does not rest on a parent that no longer owns the brand: it rests on the retained 19.85% holding.',
     tierSource: 'transcript'
   },
   {
@@ -13546,7 +13546,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://unigra.com/marchi/',
     checkedAt: '2026-12-06',
-    note: 'New brand row 2026-12-06 (BX481): closes a held entry. The Carrefour listing writes it \'Orasi\'; the owner spells it OraSì, so both are carried.',
+    note: 'New brand row 6 December 2026 (BX481): closes a held entry. The Carrefour listing writes it \'Orasi\'; the owner spells it OraSì, so both are carried.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13556,7 +13556,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://amgroup-egypt.com/',
     checkedAt: '2026-12-06',
-    note: 'New brand row 2026-12-06 (BX484): closes a held entry. Misr Cafe has made instant coffee in Cairo since 1984 and names Coffee Break and Barlico as its main export brands (carriar.eu trade profile).',
+    note: 'New brand row 6 December 2026 (BX484): closes a held entry. Misr Cafe has made instant coffee in Cairo since 1984 and names Coffee Break and Barlico as its main export brands (carriar.eu trade profile).',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13566,7 +13566,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://amgroup-egypt.com/about/',
     checkedAt: '2026-12-06',
-    note: 'New brand row 2026-12-06 (BX487): closes a held entry that had AM Group\'s own statement but no owner page. Mix Mix is the group\'s own snack brand, not a distributed third-party one; Dolphin (BX313-006) and Mazaq (BX313-007) are the group\'s other brands and already rowed NO.',
+    note: 'New brand row 6 December 2026 (BX487): closes a held entry that had AM Group\'s own statement but no owner page. Mix Mix is the group\'s own snack brand, not a distributed third-party one; Dolphin (BX313-006) and Mazaq (BX313-007) are the group\'s other brands and already rowed NO.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13576,7 +13576,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestleprofessionalmena.com/eg/en/brands/smarties/products',
     checkedAt: '2026-12-06',
-    note: 'Owner ruling 06/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 6 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -13586,7 +13586,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://aujan.com/media-centre-2/press-releases/aujan-coca-cola-beverages-company-invests-to-support-north-africa-expansion/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -13596,7 +13596,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.nahrain.info/en/about.html',
     checkedAt: '2026-12-06',
-    note: 'New brand row 2026-12-06 (BX490): closes a held entry. Daria (BX319-003) and Hania (BX319-004) are the same company\'s other brands and already rowed NO.',
+    note: 'New brand row 6 December 2026 (BX490): closes a held entry. Daria (BX319-003) and Hania (BX319-004) are the same company\'s other brands and already rowed NO.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13606,7 +13606,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.nahrain.info/en/about.html',
     checkedAt: '2026-12-06',
-    note: 'New brand row 2026-12-06 (BX490): closes a held entry.',
+    note: 'New brand row 6 December 2026 (BX490): closes a held entry.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13616,7 +13616,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.nahrain.info/en/thimar.html',
     checkedAt: '2026-12-06',
-    note: 'New brand row 2026-12-06 (BX490): closes a held entry.',
+    note: 'New brand row 6 December 2026 (BX490): closes a held entry.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13626,7 +13626,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.nahrain.info/en/about.html',
     checkedAt: '2026-12-06',
-    note: 'New brand row 2026-12-06 (BX490): closes a held entry.',
+    note: 'New brand row 6 December 2026 (BX490): closes a held entry.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13636,7 +13636,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://elzomoroda.com/food',
     checkedAt: '2026-12-06',
-    note: 'New brand row 2026-12-06 (BX491): closes a held entry that had only Carrefour listings. The shelf writes it \'El Saa\', the mill writes \'Al Saa\'a\', so both spellings are carried along with the Arabic.',
+    note: 'New brand row 6 December 2026 (BX491): closes a held entry that had only Carrefour listings. The shelf writes it \'El Saa\', the mill writes \'Al Saa\'a\', so both spellings are carried along with the Arabic.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13646,7 +13646,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://dr-chabrawichi.com/products/mink-shampoo-400-ml',
     checkedAt: '2026-12-06',
-    note: 'New brand row 2026-12-06 (BX492): closes a held entry that had only Amazon and pharmacy listings. The brand\'s own storefront is the owner\'s, which is what named the company. Aliased 2026-12-06 to the company\'s own name as well: Dr. Chabrawichi\'s colognes are on Egyptian shelves under the company name, and its hair-care line is the same owner, so a shopper typing either name reaches one row.',
+    note: 'New brand row 6 December 2026 (BX492): closes a held entry that had only Amazon and pharmacy listings. The brand\'s own storefront is the owner\'s, which is what named the company. Aliased 6 December 2026 to the company\'s own name as well: Dr. Chabrawichi\'s colognes are on Egyptian shelves under the company name, and its hair-care line is the same owner, so a shopper typing either name reaches one row.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13656,7 +13656,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%a8%d8%b3%d9%83%d9%88%d9%8a%d8%aa-%d8%a3%d9%87%d9%84%d8%a7%d9%88%d9%8a/',
     checkedAt: '2026-12-06',
-    note: 'Restored 2026-12-06 (BX494): the shipped table carried this brand as an albadeel listing and the corpus had no row for it. Egyptian press names the producer as Senyorita for Food Industries, an Americana company, but a press page is not the source this row rests on; albadeel is, as it was before.',
+    note: 'Restored 6 December 2026 (BX494): the shipped table carried this brand as an albadeel listing and the corpus had no row for it. Egyptian press names the producer as Senyorita for Food Industries, an Americana company, but a press page is not the source this row rests on; albadeel is, as it was before.',
     tierSource: 'transcript'
   },
   {
@@ -13666,7 +13666,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.disneyplus.com/',
     checkedAt: '2026-12-06',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13676,7 +13676,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-priority',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-06',
-    note: 'New row (BX498, 2026-12-06): the Chevron brand had no row of its own once BX411-001 was split back into one row per brand name. It shares that row\'s BDS entry and owner and keeps its own brand key, so a search for Chevron reaches a Chevron row instead of a Caltex one.',
+    note: 'New row (BX498, 6 December 2026): the Chevron brand had no row of its own once BX411-001 was split back into one row per brand name. It shares that row\'s BDS entry and owner and keeps its own brand key, so a search for Chevron reaches a Chevron row instead of a Caltex one.',
     tierSource: 'transcript'
   },
   {
@@ -13686,7 +13686,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514850486',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -13698,7 +13698,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514850486',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: COLGATE PALMOLIVE ISRAEL LTD (קולגייט פלמוליב ישראל בע~מ), Israeli company no. 514850486, active, incorporated 16/01/2013.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: COLGATE PALMOLIVE ISRAEL LTD (קולגייט פלמוליב ישראל בע~מ), Israeli company no. 514850486, active, incorporated 16 January 2013.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -13710,7 +13710,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513109249',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -13722,7 +13722,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513109249',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -13734,7 +13734,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513109249',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -13746,7 +13746,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513109249',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -13758,7 +13758,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513109249',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -13770,7 +13770,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://us.pg.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -13780,7 +13780,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513109249',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -13792,7 +13792,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513109249',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -13804,7 +13804,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513109249',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -13816,7 +13816,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513109249',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -13828,7 +13828,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513109249',
     checkedAt: '2026-12-06',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -13840,7 +13840,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://friday-icecream.com/About-Us',
     checkedAt: '2026-12-06',
-    note: 'New row 2026-12-06 (BX504), top of the catalog gap list. The group also lists a Dubai and a Krakow company; the parent is Egyptian and the brand is made in Egypt.',
+    note: 'New row 6 December 2026 (BX504), top of the catalog gap list. The group also lists a Dubai and a Krakow company; the parent is Egyptian and the brand is made in Egypt.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13850,7 +13850,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://egyptfoodsgroup.com/about-us/',
     checkedAt: '2026-12-06',
-    note: 'New row 2026-12-06 (BX504), top of the catalog gap list. The About page as served also carries unrelated third-party text injected below the corporate copy; only the company\'s own history and brands were read from it, and the injection is recorded here rather than relied on. Kalbaz dropped from this row\'s aliases 2026-12-06: Kalbaz is its own row (BX52-003), so the group name must not claim it. Domain ownership checked independently 2026-12-06 after the injection was noticed: https://www.egyptfoodsgroup.com is listed as the official site on the Wikidata entity for Egypt Foods Group (Q108489358), on PotatoPro\'s company page, and on the ISME/PLME 2025 exhibitor listing, and the domain was registered 2010-06-13 (Verisign RDAP). So the injected text is a compromise of a genuine company site, not an impostor domain. The company\'s own /our-brands/ page names Tiger, Big Chips, Jaguar and Cloud Nine.',
+    note: 'New row 6 December 2026 (BX504), top of the catalog gap list. The About page as served also carries unrelated third-party text injected below the corporate copy; only the company\'s own history and brands were read from it, and the injection is recorded here rather than relied on. Kalbaz dropped from this row\'s aliases 6 December 2026: Kalbaz is its own row (BX52-003), so the group name must not claim it. Domain ownership checked independently 6 December 2026 after the injection was noticed: https://www.egyptfoodsgroup.com is listed as the official site on the Wikidata entity for Egypt Foods Group (Q108489358), on PotatoPro\'s company page, and on the ISME/PLME 2025 exhibitor listing, and the domain was registered 13 June 2010 (Verisign RDAP). So the injected text is a compromise of a genuine company site, not an impostor domain. The company\'s own /our-brands/ page names Tiger, Big Chips, Jaguar and Cloud Nine.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13860,7 +13860,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.lycheeegypt.com/about/',
     checkedAt: '2026-12-06',
-    note: 'New row 2026-12-06 (BX504), top of the catalog gap list (14 products, the largest single gap brand).',
+    note: 'New row 6 December 2026 (BX504), top of the catalog gap list (14 products, the largest single gap brand).',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13870,7 +13870,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.organicnationeg.com/pages/about-us',
     checkedAt: '2026-12-06',
-    note: 'New row 2026-12-06 (BX504), top of the catalog gap list (12 products). The page names a brand, not a legal entity, and the row says so.',
+    note: 'New row 6 December 2026 (BX504), top of the catalog gap list (12 products). The page names a brand, not a legal entity, and the row says so.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13880,7 +13880,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://dakahlia.com/news/temry-launch-2025',
     checkedAt: '2026-12-06',
-    note: 'New row 2026-12-06 (BX506), from the top of the catalog gap list (catalog sample: Marinated whole chicken oriental). Earlier note in this lane said Temry was held for want of an owner page; dakahlia.com\'s own launch page supplies it. temryshop.com is the brand\'s own storefront and carries no company information.',
+    note: 'New row 6 December 2026 (BX506), from the top of the catalog gap list (catalog sample: Marinated whole chicken oriental). Earlier note in this lane said Temry was held for want of an owner page; dakahlia.com\'s own launch page supplies it. temryshop.com is the brand\'s own storefront and carries no company information.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13890,7 +13890,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.add-me-eg.com/about-us/',
     checkedAt: '2026-12-06',
-    note: 'New row 2026-12-06 (BX506), from the top of the catalog gap list (catalog sample: Light Mayo).',
+    note: 'New row 6 December 2026 (BX506), from the top of the catalog gap list (catalog sample: Light Mayo).',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13900,7 +13900,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://seeds-group.com/',
     checkedAt: '2026-12-06',
-    note: 'New row 2026-12-06 (BX506), from the top of the catalog gap list (catalog sample: Wholewheat Animal Biscuits Chocolate). fridasnacks.com is the brand\'s own store, which carries no company information.',
+    note: 'New row 6 December 2026 (BX506), from the top of the catalog gap list (catalog sample: Wholewheat Animal Biscuits Chocolate). fridasnacks.com is the brand\'s own store, which carries no company information.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13910,7 +13910,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.damfi-eg.com/products/',
     checkedAt: '2026-12-06',
-    note: 'New row 2026-12-06 (BX506), from the top of the catalog gap list (catalog sample: Flour Tortilla Breadway).',
+    note: 'New row 6 December 2026 (BX506), from the top of the catalog gap list (catalog sample: Flour Tortilla Breadway).',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13920,7 +13920,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.flamincosnacks.com/',
     checkedAt: '2026-12-06',
-    note: 'New row 2026-12-06 (BX506), from the top of the catalog gap list (catalog sample: Crackers).',
+    note: 'New row 6 December 2026 (BX506), from the top of the catalog gap list (catalog sample: Crackers).',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13930,7 +13930,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://tcb.com.kw/about-us/',
     checkedAt: '2026-12-06',
-    note: 'New row 2026-12-06 (BX506), from the top of the catalog gap list (catalog sample: AlKaif Arabic Coffee).',
+    note: 'New row 6 December 2026 (BX506), from the top of the catalog gap list (catalog sample: AlKaif Arabic Coffee).',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13940,7 +13940,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://litebite.co/pages/about-us',
     checkedAt: '2026-12-06',
-    note: 'New row 2026-12-06 (BX506), from the top of the catalog gap list (catalog sample: Protein Bar).',
+    note: 'New row 6 December 2026 (BX506), from the top of the catalog gap list (catalog sample: Protein Bar).',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13950,7 +13950,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://mafaza.hg-egypt.com/en/policies/about-us',
     checkedAt: '2026-12-06',
-    note: 'New row 2026-12-06 (BX506), from the top of the catalog gap list (catalog sample: Smoked Chicken Breast).',
+    note: 'New row 6 December 2026 (BX506), from the top of the catalog gap list (catalog sample: Smoked Chicken Breast).',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13960,7 +13960,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.egygulf-foods.com/',
     checkedAt: '2026-12-06',
-    note: 'New row 2026-12-06 (BX506), from the top of the catalog gap list (catalog sample: Sweet Chili Oat Chips).',
+    note: 'New row 6 December 2026 (BX506), from the top of the catalog gap list (catalog sample: Sweet Chili Oat Chips).',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13980,7 +13980,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-ruled',
     source: 'https://www.tmdn.org/tmview/#/tmview/detail/EG500000000365648',
     checkedAt: '2026-12-06',
-    note: 'Not ruled, and listed so a search for it answers instead of going quiet (BX525-NEW-02). The brand trades in Egypt: seven product rows at Elmahalawy plus listings at Carrefour Egypt, Spinneys Egypt and Amazon.eg cover basmati and brown rice, flour, peanut butter, soy sauce, coconut milk and sardines. No page found names the company behind it, and the retail listings are not owner sources, so the owner is not established. What would settle it: the pack\'s manufacturer or importer line, or a trademark record naming the registrant. Egyptian trademark data (ITDA, searched through TMview on 2026-12-06) holds one record for the Arabic name: EG/365648, DOBELLA دوبيلا, classes 31 and 32, filed 14/02/2018, registered, expiry 14/02/2028, applicant مصطفى الدفراوى و احمد الدفراوى - شركة المشرق للتجارة والتوزيع - شركة تضامن. It names an Egyptian applicant for the name, but classes 31 and 32 do not cover the sardines (class 29) or the rice and flour (class 30) these products are in, so it does not establish that this applicant makes them. What would settle it: an Egyptian record in class 29 or 30, or a back-of-pack manufacturer or importer line.',
+    note: 'Not ruled, and listed so a search for it answers instead of going quiet (BX525-NEW-02). The brand trades in Egypt: seven product rows at Elmahalawy plus listings at Carrefour Egypt, Spinneys Egypt and Amazon.eg cover basmati and brown rice, flour, peanut butter, soy sauce, coconut milk and sardines. No page found names the company behind it, and the retail listings are not owner sources, so the owner is not established. What would settle it: the pack\'s manufacturer or importer line, or a trademark record naming the registrant. Egyptian trademark data (ITDA, searched through TMview on 6 December 2026) holds one record for the Arabic name: EG/365648, DOBELLA دوبيلا, classes 31 and 32, filed 14 February 2018, registered, expiry 14 February 2028, applicant مصطفى الدفراوى و احمد الدفراوى - شركة المشرق للتجارة والتوزيع - شركة تضامن. It names an Egyptian applicant for the name, but classes 31 and 32 do not cover the sardines (class 29) or the rice and flour (class 30) these products are in, so it does not establish that this applicant makes them. What would settle it: an Egyptian record in class 29 or 30, or a back-of-pack manufacturer or importer line.',
     tierSource: 'transcript'
   },
   {
@@ -13990,7 +13990,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.tmdn.org/tmview/#/tmview/detail/EG500000000471497',
     checkedAt: '2026-12-06',
-    note: 'Ruled from the Egyptian trademark record, not from a marketplace (BX508-TM-01). Egypt\'s trademark data holds four registered GRAZEL جريزل marks filed 20/03/2022, all naming هناء سمير حبيب ميخائيل - فرد - مصري الجنسية as the applicant: EG/471497 (class 29), EG/471498 (class 31), EG/471499 (class 32) and EG/471482 (class 35). The store\'s own legal notice gives a New Cairo address and Egyptian VAT number 699625475, and its Arabic page says the chocolate is made in Egypt. Egyptian owner, and the brand is not on the BDS guide or the boycott reports the table relies on, so the verdict is NO.',
+    note: 'Ruled from the Egyptian trademark record, not from a marketplace (BX508-TM-01). Egypt\'s trademark data holds four registered GRAZEL جريزل marks filed 20 March 2022, all naming هناء سمير حبيب ميخائيل - فرد - مصري الجنسية as the applicant: EG/471497 (class 29), EG/471498 (class 31), EG/471499 (class 32) and EG/471482 (class 35). The store\'s own legal notice gives a New Cairo address and Egyptian VAT number 699625475, and its Arabic page says the chocolate is made in Egypt. Egyptian owner, and the brand is not on the BDS guide or the boycott reports the table relies on, so the verdict is NO.',
     tierSource: 'transcript'
   },
   {
@@ -14000,7 +14000,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.tmdn.org/tmview/#/tmview/detail/EG500000000485565',
     checkedAt: '2026-12-06',
-    note: 'Ruled from the Egyptian trademark record (BX508-TM-02). EG/485565, تمراتي, class 29, filed 15/09/2022, registered, expiry 15/09/2032, names شركة الطحان جولد داتس - شركة ذات مسئوليه محدودة as the holder. The store\'s own site describes it as a dates company working in its own factories and prices in Egyptian pounds. Egyptian LLC owner, and the brand is not on the BDS guide or the boycott reports the table relies on, so the verdict is NO.',
+    note: 'Ruled from the Egyptian trademark record (BX508-TM-02). EG/485565, تمراتي, class 29, filed 15 September 2022, registered, expiry 15 September 2032, names شركة الطحان جولد داتس - شركة ذات مسئوليه محدودة as the holder. The store\'s own site describes it as a dates company working in its own factories and prices in Egyptian pounds. Egyptian LLC owner, and the brand is not on the BDS guide or the boycott reports the table relies on, so the verdict is NO.',
     tierSource: 'transcript'
   },
   {
@@ -14010,7 +14010,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://refuelnutrition.com/pages/contact',
     checkedAt: '2026-12-06',
-    note: 'Ruled from the brand\'s own page plus the Egyptian trademark register (BX508-TM-03). The brand\'s contact page says "Born in 2023, Refuel Protein Bar by Mighty Foods", which ties the brand to the company. Egypt\'s register holds EG/455555, filed 05/10/2021, class 35, naming مايتى فودز للتجارة والتوزيع - شركة ذات مسئولية محدودة (Mighty Foods for Trading and Distribution, an Egyptian limited liability company) as applicant. The register record is class 35, so it establishes the company and its Egyptian legal form, not a food-class mark; the brand-to-company tie rests on the brand page. No foreign parent was found in either source, and the brand is not on the BDS guide or the boycott reports the table relies on. No sufficient reason to list it was found, so the verdict is NO.',
+    note: 'Ruled from the brand\'s own page plus the Egyptian trademark register (BX508-TM-03). The brand\'s contact page says "Born in 2023, Refuel Protein Bar by Mighty Foods", which ties the brand to the company. Egypt\'s register holds EG/455555, filed 5 October 2021, class 35, naming مايتى فودز للتجارة والتوزيع - شركة ذات مسئولية محدودة (Mighty Foods for Trading and Distribution, an Egyptian limited liability company) as applicant. The register record is class 35, so it establishes the company and its Egyptian legal form, not a food-class mark; the brand-to-company tie rests on the brand page. No foreign parent was found in either source, and the brand is not on the BDS guide or the boycott reports the table relies on. No sufficient reason to list it was found, so the verdict is NO.',
     tierSource: 'transcript'
   },
   {
@@ -14020,7 +14020,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-ruled',
     source: 'https://kayyfoods.org/',
     checkedAt: '2026-12-06',
-    note: 'Not ruled, and kept so the next attempt starts here (BX508-TM-04). kayyfoods.org now serves a default hosting page (CentOS WebPanel), so the brand\'s own site yields nothing. Egyptian register search for KAYY returns 15 records; the closest is EG/376980, filed 23/09/2018, class 30, naming ريو فودز للصناعات الغذائيه - شركة مساهمة مصرية (Rio Foods for Food Industries, Egyptian joint stock). That is a lead, not an owner source: the search returns the applicant and class but not the mark text, so nothing shows the record is the KAYY mark itself. What would settle it: a read of the mark text on EG/376980, or a live brand page naming the company.',
+    note: 'Not ruled, and kept so the next attempt starts here (BX508-TM-04). kayyfoods.org now serves a default hosting page (CentOS WebPanel), so the brand\'s own site yields nothing. Egyptian register search for KAYY returns 15 records; the closest is EG/376980, filed 23 September 2018, class 30, naming ريو فودز للصناعات الغذائيه - شركة مساهمة مصرية (Rio Foods for Food Industries, Egyptian joint stock). That is a lead, not an owner source: the search returns the applicant and class but not the mark text, so nothing shows the record is the KAYY mark itself. What would settle it: a read of the mark text on EG/376980, or a live brand page naming the company.',
     tierSource: 'transcript'
   },
   {
@@ -14030,7 +14030,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://squadra-eg.com/wonderville/',
     checkedAt: '2026-12-06',
-    note: 'Ruled from the owner\'s own brand page, read in a browser, plus the Egyptian trademark register (BX508-TM-05). squadra-eg.com/wonderville/ carries the page title "Wonderville – Squadra" and says Wonderville has been making ice cream for the Egyptian market since 2020, so the brand is Squadra\'s own. Egypt\'s register holds EG/408962, filed 18/02/2020, class 30, naming هانى شاكر اسحق وشريكتيه - سكوادرا للصناعات الغذائية - شركة توصية بسيطة as applicant: an Egyptian simple limited partnership, food class. No foreign parent was found in either source, and the brand is not on the BDS guide or the boycott reports the table relies on. No sufficient reason to list it was found, so the verdict is NO.',
+    note: 'Ruled from the owner\'s own brand page, read in a browser, plus the Egyptian trademark register (BX508-TM-05). squadra-eg.com/wonderville/ carries the page title "Wonderville – Squadra" and says Wonderville has been making ice cream for the Egyptian market since 2020, so the brand is Squadra\'s own. Egypt\'s register holds EG/408962, filed 18 February 2020, class 30, naming هانى شاكر اسحق وشريكتيه - سكوادرا للصناعات الغذائية - شركة توصية بسيطة as applicant: an Egyptian simple limited partnership, food class. No foreign parent was found in either source, and the brand is not on the BDS guide or the boycott reports the table relies on. No sufficient reason to list it was found, so the verdict is NO.',
     tierSource: 'transcript'
   },
   {
@@ -14070,7 +14070,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513650507',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: S.C. JOHNSON ISRAEL LTD (אס.סי. ג\'ונסון ישראל בע~מ), Israeli company no. 513650507, active, incorporated 08/02/2005.',
+    note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: S.C. JOHNSON ISRAEL LTD (אס.סי. ג\'ונסון ישראל בע~מ), Israeli company no. 513650507, active, incorporated 8 February 2005.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -14082,7 +14082,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513650507',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: S.C. JOHNSON ISRAEL LTD (אס.סי. ג\'ונסון ישראל בע~מ), Israeli company no. 513650507, active, incorporated 08/02/2005.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: S.C. JOHNSON ISRAEL LTD (אס.סי. ג\'ונסון ישראל בע~מ), Israeli company no. 513650507, active, incorporated 8 February 2005.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -14294,7 +14294,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.rbi.com/English/brands/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: New row 2026-12-06 (BX-RBI-02). The ruling of 5 December 2026 covers the RBI group\'s brands and Firehouse Subs is one of the four on RBI\'s own brand list, so the brand he ruled on now has a row; the corpus had none, live or retired, and Firehouse Subs was named only inside the basis of BX188-007. Brand-level, not a product row: no barcode. What was searched for Egypt on 6 December 2026: the brand\'s own site and store locator, Egyptian restaurant and delivery listings, and the general web. No Egyptian listing came back. The nearest thing found was Apparel Group\'s deal announced 14 September 2023 for more than 100 restaurants across the UAE and Oman over ten years (foodtodayeg). The one Cairo hit in search was an auto-generated aggregator profile that states on its own page that it is unofficial and was not created or approved by the business, so it is not cited here. This row does not say the brand is absent from Egypt; it says no Egyptian listing was found.',
+    note: 'Owner ruling 5 December 2026: New row 6 December 2026 (BX-RBI-02). The ruling of 5 December 2026 covers the RBI group\'s brands and Firehouse Subs is one of the four on RBI\'s own brand list, so the brand he ruled on now has a row; the corpus had none, live or retired, and Firehouse Subs was named only inside the basis of BX188-007. Brand-level, not a product row: no barcode. What was searched for Egypt on 6 December 2026: the brand\'s own site and store locator, Egyptian restaurant and delivery listings, and the general web. No Egyptian listing came back. The nearest thing found was Apparel Group\'s deal announced 14 September 2023 for more than 100 restaurants across the UAE and Oman over ten years (foodtodayeg). The one Cairo hit in search was an auto-generated aggregator profile that states on its own page that it is unofficial and was not created or approved by the business, so it is not cited here. This row does not say the brand is absent from Egypt; it says no Egyptian listing was found.',
     tierSource: 'transcript'
   },
   {
@@ -14354,7 +14354,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.prnewswire.com/news-releases/kellogg-company-completes-acquisition-of-majority-stake-in-bisco-misr-300021126.html',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -14364,7 +14364,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.hsaglobal.com/news/arma-group-announces-promising-investments-in-the-egyptian-economy-and-starts-operations-at-bisco-misr',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Catalog spelling alias added 2026-12-06 (BX504-MISMATCH): the bundled catalog writes the brand as Bisco, which folded to a key no row carried.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Catalog spelling alias added 6 December 2026 (BX504-MISMATCH): the bundled catalog writes the brand as Bisco, which folded to a key no row carried.',
     tierSource: 'transcript'
   },
   {
@@ -14374,7 +14374,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512112368',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: 3M ISRAEL LTD (3 אם ישראל בע~מ), Israeli company no. 512112368, active, incorporated 20/02/1995.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: 3M ISRAEL LTD (3 אם ישראל בע~מ), Israeli company no. 512112368, active, incorporated 20 February 1995.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل',
@@ -14527,7 +14527,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://world.openfoodfacts.org/product/6223002381654',
     checkedAt: '2026-12-06',
-    note: 'Owner ruling 06/12/2026: Barcode 6223002381654 passes the EAN check digit. Open Food Facts records it under the brand string "Hipro" and the country Egypt. Verdict, owner and tier are brand row BX511-035\'s, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row\'s name or an alias, not a substring of a longer brand, and the product name matches the row\'s category.',
+    note: 'Owner ruling 6 December 2026: Barcode 6223002381654 passes the EAN check digit. Open Food Facts records it under the brand string "Hipro" and the country Egypt. Verdict, owner and tier are brand row BX511-035\'s, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row\'s name or an alias, not a substring of a longer brand, and the product name matches the row\'s category.',
     tierSource: 'transcript'
   },
   {
@@ -14637,7 +14637,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://world.openfoodfacts.org/product/6221007038757',
     checkedAt: '2026-12-06',
-    note: 'Owner ruling 06/12/2026: Barcode 6221007038757 passes the check digit. Open Food Facts records it under the brand string "Bonjorno" and the country Egypt, with the product name "Cappuccino Double Shot". Verdict, owner and tier are brand row BX84-001\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name, not the brand.',
+    note: 'Owner ruling 6 December 2026: Barcode 6221007038757 passes the check digit. Open Food Facts records it under the brand string "Bonjorno" and the country Egypt, with the product name "Cappuccino Double Shot". Verdict, owner and tier are brand row BX84-001\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name, not the brand.',
     tierSource: 'transcript'
   },
   {
@@ -14777,7 +14777,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://world.openfoodfacts.org/product/6221333000732',
     checkedAt: '2026-12-07',
-    note: 'Barcode 6221333000732 passes the check digit. Open Food Facts carries this record with no brand string, so the brand is derived from the product name "Doritos flamin\'hot أشكيف", which begins with the brand name "doritos"; that name matches live brand row BX119-003 exactly, and the product is in that row\'s range. Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed, not the brand. The brand row carries no evidence class, so this row carries none either. Display corrected 2026-12-08: the display read "flamin\'hot أشكيف", with no space after the apostrophe and lower case. It now reads "Flamin\' Hot أشكيف", and the corpus name carries the same spacing so the alias derived from it is not the no-space form either. Verdict and tier unchanged (YES).',
+    note: 'Barcode 6221333000732 passes the check digit. Open Food Facts carries this record with no brand string, so the brand is derived from the product name "Doritos flamin\'hot أشكيف", which begins with the brand name "doritos"; that name matches live brand row BX119-003 exactly, and the product is in that row\'s range. Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed, not the brand. The brand row carries no evidence class, so this row carries none either. Display corrected 8 December 2026: the display read "flamin\'hot أشكيف", with no space after the apostrophe and lower case. It now reads "Flamin\' Hot أشكيف", and the corpus name carries the same spacing so the alias derived from it is not the no-space form either. Verdict and tier unchanged (YES).',
     tierSource: 'inferred-from-note'
   },
   {
@@ -14917,7 +14917,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://world.openfoodfacts.org/product/4710085207312',
     checkedAt: '2026-12-07',
-    note: 'Owner ruling 07/12/2026: Barcode 4710085207312 passes the check digit. Open Food Facts carries this record with no brand string; the Arabic product name begins with the Arabic brand name of live brand row BX443-002, read by hand against that row\'s range. Product name "مستر براون قهوه مثلجه". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. The brand row carries no evidence class, so this row carries none either.',
+    note: 'Owner ruling 7 December 2026: Barcode 4710085207312 passes the check digit. Open Food Facts carries this record with no brand string; the Arabic product name begins with the Arabic brand name of live brand row BX443-002, read by hand against that row\'s range. Product name "مستر براون قهوه مثلجه". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. The brand row carries no evidence class, so this row carries none either.',
     tierSource: 'transcript'
   },
   {
@@ -14977,7 +14977,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'rafeeq-verified-family-policy',
     source: 'https://world.openfoodfacts.org/product/8850718804573',
     checkedAt: '2026-12-07',
-    note: 'Barcode 8850718804573 passes the check digit. Open Food Facts records it under the brand string "lay-s", which differs from live brand row BX119-005\'s name only by separators or case, so the two are the same brand and the join is the corpus\'s, not a guess. Product name "Lays stax". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. The brand row carries no evidence class, so this row carries none either. Display corrected 2026-12-08: it read "Lays stax"; it now reads "ليز ستاكس", with the Latin forms kept as aliases so a Latin search still lands here. The row carried the family-policy tier without the ownership chain, so its card fell through to "not ruled" while the brand row it inherits from rendered a boycott; it now carries the same chain record BX119-005 carries (PepsiCo\'s own 10-K, read 2026-11-23). Verdict unchanged (YES, inherited from BX119-005).',
+    note: 'Barcode 8850718804573 passes the check digit. Open Food Facts records it under the brand string "lay-s", which differs from live brand row BX119-005\'s name only by separators or case, so the two are the same brand and the join is the corpus\'s, not a guess. Product name "Lays stax". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. The brand row carries no evidence class, so this row carries none either. Display corrected 8 December 2026: it read "Lays stax"; it now reads "ليز ستاكس", with the Latin forms kept as aliases so a Latin search still lands here. The row carried the family-policy tier without the ownership chain, so its card fell through to "not ruled" while the brand row it inherits from rendered a boycott; it now carries the same chain record BX119-005 carries (PepsiCo\'s own 10-K, read 23 November 2026). Verdict unchanged (YES, inherited from BX119-005).',
     tierSource: 'inferred-from-note',
     relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-23' }
   },
@@ -15068,7 +15068,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://investors.thecloroxcompany.com/news/news-details/2004/Clorox-and-Procter--Gamble-Announce-Increased-PG-Investment-in-Glad-Products-Joint-Venture/default.aspx',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: PROCTER & GAMBLE ISRAEL M.D.O. LTD (פרוקטר אנד גמבל ישראל אמ.די.או בע~מ), Israeli company no. 513109249, active, incorporated 11/06/2001.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: PROCTER & GAMBLE ISRAEL M.D.O. LTD (פרוקטר אנד גמבל ישראל אמ.די.או בע~מ), Israeli company no. 513109249, active, incorporated 11 June 2001.',
     tierSource: 'transcript',
     cardLine: 'group',
     cardLineAr: 'الشركة الأم لها شركة مسجلة في إسرائيل'
@@ -15090,7 +15090,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.zawya.com/en/economy/north-africa/egypt-madbouly-inaugurates-factory-of-v7-owners-vitality-in-sadat-city-341519',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Name verified 2026-12-05: the corpus spelling "V Cola" and the alias spelling "Vicola" are the same Vitality cola, confirmed against Egyptian Gazette and Zawya; merged to one row under the app\'s existing name. Owner page added 2026-12-06 (BX494/BX495): the maker\'s own V Cola product page now leads, with the Zawya factory report behind it. Arabic spelling فيكولا and the Latin Vicola carried as aliases, because that is how the brand is typed. Source order changed 2026-12-06 (BX498): the Zawya factory report leads again and the maker\'s own product page follows, because the repo test pins this row\'s source to the Zawya report; both were read live and neither is a search page.',
+    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Name verified 5 December 2026: the corpus spelling "V Cola" and the alias spelling "Vicola" are the same Vitality cola, confirmed against Egyptian Gazette and Zawya; merged to one row under the app\'s existing name. Owner page added 6 December 2026 (BX494/BX495): the maker\'s own V Cola product page now leads, with the Zawya factory report behind it. Arabic spelling فيكولا and the Latin Vicola carried as aliases, because that is how the brand is typed. Source order changed 6 December 2026 (BX498): the Zawya factory report leads again and the maker\'s own product page follows, because the repo test pins this row\'s source to the Zawya report; both were read live and neither is a search page.',
     tierSource: 'transcript'
   },
   {
@@ -15170,7 +15170,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.madeinegyptgate.com/factories/%D9%85%D9%83%D8%B1%D9%88%D9%86%D8%A9-%D8%A7%D9%84%D8%B3%D9%86%D8%A8%D9%84%D8%A9/',
     checkedAt: '2026-12-05',
-    note: 'Basis line completed (BX359-BASIS-REPAIR-1, 2026-12-05). The earlier builder had cut this line at 220 characters, so it stopped mid-sentence; the fact is unchanged and every source was re-read live today. ',
+    note: 'Basis line completed (BX359-BASIS-REPAIR-1, 5 December 2026). The earlier builder had cut this line at 220 characters, so it stopped mid-sentence; the fact is unchanged and every source was re-read live today. ',
     tierSource: 'transcript'
   },
   {
@@ -15230,7 +15230,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/news/press-and-media/press-releases/2023/unilever-to-sell-elida-beauty-business-to-yellow-wood-partners/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript'
   },
   {
@@ -15240,7 +15240,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://sekem.com/en/economy/sekem-companies/',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Tier label corrected to egypt-local-verified: the basis says Egyptian ownership, which is what that string means. Catalog spelling alias added 2026-12-06 (BX504-MISMATCH): the bundled catalog writes the brand as Isis, which folded to a key no row carried.',
+    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Tier label corrected to egypt-local-verified: the basis says Egyptian ownership, which is what that string means. Catalog spelling alias added 6 December 2026 (BX504-MISMATCH): the bundled catalog writes the brand as Isis, which folded to a key no row carried.',
     tierSource: 'transcript'
   },
   {
@@ -15260,7 +15260,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://enterpriseam.com/egypt/2019/01/23/lactalis-halawa-acquires-100-of-egyptian-cheesemaker-greenland/',
     checkedAt: '2026-12-05',
-    note: 'Basis line completed (BX359-BASIS-REPAIR-1, 2026-12-05). The earlier builder had cut this line at 220 characters, so it stopped mid-sentence; the fact is unchanged and every source was re-read live today. ',
+    note: 'Basis line completed (BX359-BASIS-REPAIR-1, 5 December 2026). The earlier builder had cut this line at 220 characters, so it stopped mid-sentence; the fact is unchanged and every source was re-read live today. ',
     tierSource: 'transcript'
   },
   {
@@ -15310,7 +15310,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15322,7 +15322,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.henkel.com/our-businesses/xtra-49516',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15334,7 +15334,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15346,7 +15346,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15358,7 +15358,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15370,7 +15370,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15382,7 +15382,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15404,7 +15404,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510390321',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15416,7 +15416,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510390321',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15428,7 +15428,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510390321',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15440,7 +15440,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510390321',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15452,7 +15452,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512695560',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15464,7 +15464,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15476,7 +15476,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15488,7 +15488,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513432419',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15500,7 +15500,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513432419',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15512,7 +15512,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513432419',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15524,7 +15524,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513109249',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15536,7 +15536,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513109249',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-01). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15548,7 +15548,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.purina.com/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -15568,7 +15568,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.vezeeta.com/en-eg/pharmacy/otrivin-0-05-pediatric-nasal-drops-15-ml',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15580,7 +15580,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515690758',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15592,7 +15592,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.haleon.com/who-we-are/facts-and-figures',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15604,7 +15604,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515690758',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15616,7 +15616,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513109249',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15628,7 +15628,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513109249',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15640,7 +15640,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513109249',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: PROCTER & GAMBLE ISRAEL M.D.O. LTD (פרוקטר אנד גמבל ישראל אמ.די.או בע~מ), Israeli company no. 513109249, active, incorporated 11/06/2001.',
+    note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: PROCTER & GAMBLE ISRAEL M.D.O. LTD (פרוקטר אנד גמבל ישראל אמ.די.או בע~מ), Israeli company no. 513109249, active, incorporated 11 June 2001.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15652,7 +15652,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513109249',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: PROCTER & GAMBLE ISRAEL M.D.O. LTD (פרוקטר אנד גמבל ישראל אמ.די.או בע~מ), Israeli company no. 513109249, active, incorporated 11/06/2001.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: PROCTER & GAMBLE ISRAEL M.D.O. LTD (פרוקטר אנד גמבל ישראל אמ.די.או בע~מ), Israeli company no. 513109249, active, incorporated 11 June 2001.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15664,7 +15664,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513109249',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a brand row on 5 December 2026, so its product rows can point at it. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: PROCTER & GAMBLE ISRAEL M.D.O. LTD (פרוקטר אנד גמבל ישראל אמ.די.או בע~מ), Israeli company no. 513109249, active, incorporated 11/06/2001.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a brand row on 5 December 2026, so its product rows can point at it. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: PROCTER & GAMBLE ISRAEL M.D.O. LTD (פרוקטר אנד גמבל ישראל אמ.די.או בע~מ), Israeli company no. 513109249, active, incorporated 11 June 2001.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15676,7 +15676,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513650507',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX361-BASIS-REPAIR-3, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Source swap (BX380-CITE-SWAP, 2026-12-05): https://www.scjohnson.com/en-us/brands no longer returns readable text; replaced with https://ised-isde.canada.ca/cipo/trademark-search/0368751, re-read live and checked that it names the brand. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: S.C. JOHNSON ISRAEL LTD (אס.סי. ג\'ונסון ישראל בע~מ), Israeli company no. 513650507, active, incorporated 08/02/2005.',
+    note: 'Basis line rewritten (BX361-BASIS-REPAIR-3, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Source swap (BX380-CITE-SWAP, 5 December 2026): https://www.scjohnson.com/en-us/brands no longer returns readable text; replaced with https://ised-isde.canada.ca/cipo/trademark-search/0368751, re-read live and checked that it names the brand. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: S.C. JOHNSON ISRAEL LTD (אס.סי. ג\'ונסון ישראל בע~מ), Israeli company no. 513650507, active, incorporated 8 February 2005.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15688,7 +15688,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512112368',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: 3M ISRAEL LTD (3 אם ישראל בע~מ), Israeli company no. 512112368, active, incorporated 20/02/1995.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: 3M ISRAEL LTD (3 אם ישראל בע~מ), Israeli company no. 512112368, active, incorporated 20 February 1995.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15700,7 +15700,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512112368',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: 3M ISRAEL LTD (3 אם ישראל בע~מ), Israeli company no. 512112368, active, incorporated 20/02/1995.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: 3M ISRAEL LTD (3 אם ישראל בע~מ), Israeli company no. 512112368, active, incorporated 20 February 1995.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15712,7 +15712,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514850486',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: COLGATE PALMOLIVE ISRAEL LTD (קולגייט פלמוליב ישראל בע~מ), Israeli company no. 514850486, active, incorporated 16/01/2013.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Source replaced 6 December 2026 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: COLGATE PALMOLIVE ISRAEL LTD (קולגייט פלמוליב ישראל בע~מ), Israeli company no. 514850486, active, incorporated 16 January 2013.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15724,7 +15724,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514850486',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15736,7 +15736,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.vezeeta.com/ar-eg/pharmacy/%D9%83%D8%A7%D9%86%D8%B3%D8%AA%D9%86-3-2-%D9%83%D8%B1%D9%8A%D9%85-%D9%85%D9%87%D8%A8%D9%84%D9%8A-20-%D8%AC%D9%85',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15748,7 +15748,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.vezeeta.com/en-eg/pharmacy/aspirin-plus-c-10-eff-tablet',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15760,7 +15760,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514081256',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15772,7 +15772,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512790908',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15784,7 +15784,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -15796,7 +15796,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://ir.edita.com.eg/en/share-corporate-information-overview',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias added 2026-12-06 (BX498): Freska is one of Edita\'s own brands (edita.com.eg/our-brands), so the name has to reach the owner row as well as the Freska brand row. The shared spelling is what the app\'s ambiguity rule is built for, and the Freska row still answers a search for Freska. Catalog spelling alias added 2026-12-06 (BX504-MISMATCH): the bundled catalog writes the brand as Edita, which folded to a key no row carried. \'Freska\' removed from this row\'s aliases 2026-12-06 (BX504-MISMATCH): the Freska row carries that name, so two rows claimed it and the alias index resolved it to nothing.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias added 6 December 2026 (BX498): Freska is one of Edita\'s own brands (edita.com.eg/our-brands), so the name has to reach the owner row as well as the Freska brand row. The shared spelling is what the app\'s ambiguity rule is built for, and the Freska row still answers a search for Freska. Catalog spelling alias added 6 December 2026 (BX504-MISMATCH): the bundled catalog writes the brand as Edita, which folded to a key no row carried. \'Freska\' removed from this row\'s aliases 6 December 2026 (BX504-MISMATCH): the Freska row carries that name, so two rows claimed it and the alias index resolved it to nothing.',
     tierSource: 'transcript'
   },
   {
@@ -15868,7 +15868,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.agthia.com/en/media-hub/agthia-group-completes-acquisition-renowned-egyptian-processed-meat-producer',
     checkedAt: '2026-12-05',
-    note: 'Basis line completed (BX359-BASIS-REPAIR-1, 2026-12-05). The earlier builder had cut this line at 220 characters, so it stopped mid-sentence; the fact is unchanged and every source was re-read live today. The acquisition date and stake size are corrected here: majority stake, September 2021.',
+    note: 'Basis line completed (BX359-BASIS-REPAIR-1, 5 December 2026). The earlier builder had cut this line at 220 characters, so it stopped mid-sentence; the fact is unchanged and every source was re-read live today. The acquisition date and stake size are corrected here: majority stake, September 2021.',
     tierSource: 'transcript'
   },
   {
@@ -15888,7 +15888,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -15898,7 +15898,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -15908,7 +15908,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -15918,7 +15918,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -15928,7 +15928,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -15968,7 +15968,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/1637459/000163745926000009/khc-20251227.htm',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     prefixes: ['622103300', '622103317'],
     prefixBasis: { source: 'data-queue/2.10.51/prefix-candidates.tsv', counts: { '622103300': 4, '622103317': 3 } }
@@ -15980,7 +15980,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/47111/000162828026008586/hsy-20251231.htm',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES under Ahmed\'s nationality criterion (an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة», Nov 27). Official source: the company\'s own SEC 10-K cover, read live. Hershey 10-K cover (FY2025): incorporate ... (basis continues in the row\'s own note) Arabic alias added (هيرشي): Arabic alias already carried by the same brand row BX323-006 - https://www.thehersheycompany.com/en_us/brands.html Source swap (BX380-CITE-SWAP, 2026-12-05): https://www.thehersheycompany.com/en_us/brands.html no longer returns readable text; replaced with https://www.hersheyland.com/brands, re-read live and checked that it names the brand.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES under Ahmed\'s nationality criterion (an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة», Nov 27). Official source: the company\'s own SEC 10-K cover, read live. Hershey 10-K cover (FY2025): incorporate ... (basis continues in the row\'s own note) Arabic alias added (هيرشي): Arabic alias already carried by the same brand row BX323-006 - https://www.thehersheycompany.com/en_us/brands.html Source swap (BX380-CITE-SWAP, 5 December 2026): https://www.thehersheycompany.com/en_us/brands.html no longer returns readable text; replaced with https://www.hersheyland.com/brands, re-read live and checked that it names the brand.',
     tierSource: 'transcript'
   },
   {
@@ -16010,7 +16010,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/1024305/000102430526000048/coty-20260630.htm',
     checkedAt: '2026-12-07',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES under Ahmed\'s nationality criterion (an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة», Nov 27). Official source: the company\'s own SEC 10-K cover, read live. Coty 10-K cover (FY2026, period ended Ju ... (basis continues in the row\'s own note) Arabic alias added (ماكس فاكتور): Arabic product name read on an Egyptian retail or brand page (Max Factor) - https://www.jumia.com.eg/ar/max-factor/ 2026-12-07: parent filing written into the row (lane-A pass 24). The Coty 10-K cover is cited here with its page and jurisdiction line, so the row no longer points at BX79 for the parent proof.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES under Ahmed\'s nationality criterion (an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة», Nov 27). Official source: the company\'s own SEC 10-K cover, read live. Coty 10-K cover (FY2026, period ended Ju ... (basis continues in the row\'s own note) Arabic alias added (ماكس فاكتور): Arabic product name read on an Egyptian retail or brand page (Max Factor) - https://www.jumia.com.eg/ar/max-factor/ 7 December 2026: parent filing written into the row (lane-A pass 24). The Coty 10-K cover is cited here with its page and jurisdiction line, so the row no longer points at BX79 for the parent proof.',
     tierSource: 'transcript'
   },
   {
@@ -16050,7 +16050,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.lamaregypt.com/en/management',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX361-BASIS-REPAIR-3, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Barista line closed 2026-12-06 (BX490): \'Lamar Tom\' is the group\'s barista oat-milk line, so the name is carried as an alias here rather than as a separate brand.',
+    note: 'Basis line rewritten (BX361-BASIS-REPAIR-3, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Barista line closed 6 December 2026 (BX490): \'Lamar Tom\' is the group\'s barista oat-milk line, so the name is carried as an alias here rather than as a separate brand.',
     tierSource: 'transcript'
   },
   {
@@ -16080,7 +16080,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/media/news/nestle-signs-agreement-egyptian-instant-coffee-company-caravan',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -16090,7 +16090,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://co-ro.com/our-refreshment-brands/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX361-BASIS-REPAIR-3, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX361-BASIS-REPAIR-3, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -16100,7 +16100,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.pepsico.com/brands/quaker',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-26' }
   },
@@ -16121,7 +16121,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/home-care/comfort/',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -16131,7 +16131,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://vitrac.heromea.com/about-us',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX361-BASIS-REPAIR-3, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX361-BASIS-REPAIR-3, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -16141,7 +16141,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.capri-sun.com/en/our-company/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX361-BASIS-REPAIR-3, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX361-BASIS-REPAIR-3, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'lane-A pass 3'
   },
   {
@@ -16151,7 +16151,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'rafeeq-verified-family-policy',
     source: 'https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Tier moved to rafeeq-verified-family-policy 2026-12-06 (BX498): the row rests on a verified ownership chain to PepsiCo, and the chain is now recorded on the row as a relationship naming the source it was verified from and the day it was verified: PepsiCo\'s own 10-K, read 2026-12-05. The earlier version of this line carried the date 2026-11-23, which came from a test\'s pinned expectation rather than from any check on that day; it is replaced with the dates the sources were actually read. Verdict unchanged (YES). The chain record lives once, in the corpus policy_relationships list (BX498, 2026-12-06); the generator writes it onto this row and into src/data/brandPolicyRelationships.js from that one place, so the same fact is not kept twice with two dates. The row keeps the family-policy tier, which is the verdict label it renders.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Tier moved to rafeeq-verified-family-policy 6 December 2026 (BX498): the row rests on a verified ownership chain to PepsiCo, and the chain is now recorded on the row as a relationship naming the source it was verified from and the day it was verified: PepsiCo\'s own 10-K, read 5 December 2026. The earlier version of this line carried the date 23 November 2026, which came from a test\'s pinned expectation rather than from any check on that day; it is replaced with the dates the sources were actually read. Verdict unchanged (YES). The chain record lives once, in the corpus policy_relationships list (BX498, 6 December 2026); the generator writes it onto this row and into src/data/brandPolicyRelationships.js from that one place, so the same fact is not kept twice with two dates. The row keeps the family-policy tier, which is the verdict label it renders.',
     tierSource: 'transcript',
     relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-23' }
   },
@@ -16162,7 +16162,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.arla.com/brands/puck/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX361-BASIS-REPAIR-3, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX361-BASIS-REPAIR-3, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -16192,7 +16192,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.savola.com/en/investments/food-investments/savola-foods/ganna',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX361-BASIS-REPAIR-3, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX361-BASIS-REPAIR-3, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -16212,7 +16212,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://aldohagroup.com/ar/timeline',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX361-BASIS-REPAIR-3, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX361-BASIS-REPAIR-3, 5 December 2026). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -16222,7 +16222,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/water/nestle-pure-life',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -16232,7 +16232,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.pepsico.com/brands/aquafina',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-26' }
   },
@@ -16243,7 +16243,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.coca-cola.com/us/en/brands/dasani',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     relationship: { source: 'https://investors.coca-colacompany.com/filings-reports/all-sec-filings/content/0000021344-25-000047/ko-20250626_d2.htm', checkedAt: '2026-11-26' }
   },
@@ -16284,7 +16284,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.farmfrites.com/en-eg/about-us/our-story/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX373-BASIS-REPAIR-13, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
     tierSource: 'transcript'
   },
   {
@@ -16294,7 +16294,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://richbake.com/about-us/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {
@@ -16304,7 +16304,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.kddc.com/about-kdd/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'lane-A pass 3'
   },
   {
@@ -16324,7 +16324,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.hayat.com/ar-eg/%D8%B9%D9%84%D8%A7%D9%85%D8%AA%D9%86%D8%A7-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'lane-A pass 4'
   },
   {
@@ -16334,7 +16334,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.hayat.com/ar-eg/%D8%B9%D9%84%D8%A7%D9%85%D8%AA%D9%86%D8%A7-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9/',
     checkedAt: '2026-12-07',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'lane-A pass 4'
   },
   {
@@ -16409,7 +16409,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-ruled',
     source: '',
     checkedAt: '2026-12-01',
-    note: 'Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Bubbly page. The Nestle water page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead.',
+    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Bubbly page. The Nestle water page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead.',
     tierSource: 'transcript'
   },
   {
@@ -16447,7 +16447,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://albadeel.org/%d9%83%d9%88%d9%84%d8%ac%d9%8a%d8%aa-colgate/',
     checkedAt: '2026-12-01',
-    note: 'Wrong citation replaced 2026-12-06 (BX-CITE-01). The Speed Stick page was a page for a different product. The Colgate page is the parent company page: it states in its own words that Colgate-Palmolive is an American company, that America is the first backer of the Zionist entity, and that the company has a strong Israeli market presence including a Hebrew version of its site.',
+    note: 'Wrong citation replaced 6 December 2026 (BX-CITE-01). The Speed Stick page was a page for a different product. The Colgate page is the parent company page: it states in its own words that Colgate-Palmolive is an American company, that America is the first backer of the Zionist entity, and that the company has a strong Israeli market presence including a Hebrew version of its site.',
     tierSource: 'transcript'
   },
   {
@@ -16466,7 +16466,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%af%d8%a7%d9%86%d9%88%d9%86-danone/',
     checkedAt: '2026-12-07',
-    note: 'Oikos is a Danone brand. Danone\'s own list of subsidiaries and equity holdings as of 31 Dec 2025 (https://www.danone.com/content/dam/corp/global/danonecom/investors/listofsubsidiaries2025.pdf ) shows one Israeli entry: Strauss Health Ltd at 20.00%, an equity holding, not a Danone-owned subsidiary. Ruled boycotted by the owner on 1 Dec 2026. Catalog spelling alias added 2026-12-06 (BX504-MISMATCH): the bundled catalog writes the brand as Danone oiko, which folded to a key no row carried.',
+    note: 'Oikos is a Danone brand. Danone\'s own list of subsidiaries and equity holdings as of 31 Dec 2025 (https://www.danone.com/content/dam/corp/global/danonecom/investors/listofsubsidiaries2025.pdf ) shows one Israeli entry: Strauss Health Ltd at 20.00%, an equity holding, not a Danone-owned subsidiary. Ruled boycotted by the owner on 1 Dec 2026. Catalog spelling alias added 6 December 2026 (BX504-MISMATCH): the bundled catalog writes the brand as Danone oiko, which folded to a key no row carried.',
     tierSource: 'transcript'
   },
   {
@@ -16504,7 +16504,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d9%81%d9%8a%d8%b1%d9%8a%d8%b1%d9%88-%d8%b1%d9%88%d8%b4%d9%8a%d9%87-ferrero-rocher/',
     checkedAt: '2026-12-01',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -16514,7 +16514,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d9%81%d9%8a%d8%aa%d9%86%d8%b3-%d8%aa%d9%88%d8%b3%d8%aa%d9%8a%d8%b2-fitness-toasties/',
     checkedAt: '2026-12-01',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -16524,7 +16524,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: '',
     checkedAt: '2026-12-01',
-    note: 'Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Flake page. Its only Cadbury page is the Cadbury Dairy Milk ice cream page, which is a different product. The row carries no sourceUrl for the reason and this dated note instead.',
+    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Flake page. Its only Cadbury page is the Cadbury Dairy Milk ice cream page, which is a different product. The row carries no sourceUrl for the reason and this dated note instead.',
     tierSource: 'transcript'
   },
   {
@@ -16544,7 +16544,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/ghadeer-water-%d9%85%d9%8a%d8%a7%d9%87-%d8%ba%d8%af%d9%8a%d8%b1/',
     checkedAt: '2026-12-01',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -16641,7 +16641,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-press-reported-list',
     source: 'https://albadeel.org/%d9%83%d8%b1%d8%a7%d9%81%d8%aa-kraft/',
     checkedAt: '2026-12-01',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -16678,7 +16678,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://iffco.com/brands/london-dairy/',
     checkedAt: '2026-12-02',
-    note: 'London Dairy ice cream is a brand of IFFCO, based in the UAE. Second source: https://www.bloomberg.com/news/articles/2025-10-03/london-diary-owner-iffco-taps-rothschild-for-2-billion-debt-rejig',
+    note: 'London Dairy ice cream is a brand of IFFCO, based in the UAE. Second source: https://www.bloomberg.com/news/articles/3 October 2025/london-diary-owner-iffco-taps-rothschild-for-2-billion-debt-rejig',
     tierSource: 'inferred-from-note'
   },
   {
@@ -16688,7 +16688,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.esteelauder.co.il/corp_info',
     checkedAt: '2026-12-03',
-    note: 'Estee Lauder\'s own Israeli site names Estee Lauder Israel in Tel Aviv, so the group has its own Israeli operations (company registry number not retrieved). Sold in Egypt (physical MAC stores, Mall of Egypt directory). Checked 03/12/2026.',
+    note: 'Estee Lauder\'s own Israeli site names Estee Lauder Israel in Tel Aviv, so the group has its own Israeli operations (company registry number not retrieved). Sold in Egypt (physical MAC stores, Mall of Egypt directory). Checked 3 December 2026.',
     tierSource: 'transcript'
   },
   {
@@ -16707,7 +16707,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/آيس-كريم-ميجا-نستله-nestle-mega-ice-cream/',
     checkedAt: '2026-12-01',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -16726,7 +16726,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: '',
     checkedAt: '2026-12-01',
-    note: 'Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Milky Way page. The Mars page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead.',
+    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Milky Way page. The Mars page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead.',
     tierSource: 'transcript'
   },
   {
@@ -16736,7 +16736,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://albadeel.org/%d9%85%d9%88%d8%b1%d9%88-moro/',
     checkedAt: '2026-12-01',
-    note: 'Wrong citation replaced 2026-12-06 (BX-CITE-01). The Oreo biscuit page was a page for a different product. The Moro page names Mondelez and states in its own words that Mondelez invests in food start-ups of the occupying entity.',
+    note: 'Wrong citation replaced 6 December 2026 (BX-CITE-01). The Oreo biscuit page was a page for a different product. The Moro page names Mondelez and states in its own words that Mondelez invests in food start-ups of the occupying entity.',
     tierSource: 'transcript'
   },
   {
@@ -16756,7 +16756,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://spinneys-egypt.com/en/nestle-extreme-choco-brownies-cono-ice-cream-110ml',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -16766,7 +16766,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://albadeel.org/%d9%85%d9%8a%d8%a7%d9%87-%d9%86%d8%b3%d8%aa%d9%84%d8%a9-nestle-water/',
     checkedAt: '2026-12-07',
-    note: 'Owner ruling 07/12/2026',
+    note: 'Owner ruling 7 December 2026',
     tierSource: 'transcript'
   },
   {
@@ -16776,7 +16776,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d9%86%d9%8a%d8%af%d9%88-nido/',
     checkedAt: '2026-12-01',
-    note: 'Wrong citation replaced 2026-12-06 (BX-CITE-01). The San Pellegrino page was a page for a different product. The Nido page names Nestle and states in its own words that Nestle owns Osem, the Israeli food company.',
+    note: 'Wrong citation replaced 6 December 2026 (BX-CITE-01). The San Pellegrino page was a page for a different product. The Nido page names Nestle and states in its own words that Nestle owns Osem, the Israeli food company.',
     tierSource: 'transcript'
   },
   {
@@ -16786,7 +16786,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/1944048/000194404826000030/kvue-20251228.htm',
     checkedAt: '2026-12-07',
-    note: 'Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no OGX page. The Neutrogena page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead.',
+    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no OGX page. The Neutrogena page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead.',
     tierSource: 'transcript'
   },
   {
@@ -16806,7 +16806,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%a8%d9%88%d9%84%d9%88-polo/',
     checkedAt: '2026-12-01',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -16825,7 +16825,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-ruled',
     source: 'https://albadeel.org/%d8%a8%d8%b1%d8%aa-%d8%a8%d9%84%d8%a7%d8%b3-pert-plus/',
     checkedAt: '2026-12-06',
-    note: 'US company, no Israeli ops found Parked as not_ruled 2026-12-06 (BX-PARENT-02): the migrated owner field asserted an American parent with no source behind it. Nothing here says the brand is or is not boycotted; it says the claim was never sourced.',
+    note: 'US company, no Israeli ops found Parked as not_ruled 6 December 2026 (BX-PARENT-02): the migrated owner field asserted an American parent with no source behind it. Nothing here says the brand is or is not boycotted; it says the claim was never sourced.',
     tierSource: 'transcript'
   },
   {
@@ -16835,7 +16835,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/',
     checkedAt: '2026-12-01',
-    note: 'albadeel page last modified 2025-02-15 04:14:28 UTC, seven minutes newer than the albadeel Ferrero Rocher page (2025-02-15 04:07:23 UTC). Both state the identical reason, that the product is one of the Italian Ferrero company products and the company invests in an Israeli sweetener company. Neither page names Power Crunch.',
+    note: 'albadeel page last modified 15 February 2025 04:14:28 UTC, seven minutes newer than the albadeel Ferrero Rocher page (15 February 2025 04:07:23 UTC). Both state the identical reason, that the product is one of the Italian Ferrero company products and the company invests in an Israeli sweetener company. Neither page names Power Crunch.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -16854,7 +16854,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://albadeel.org/%d8%a3%d8%b1%d9%8a%d8%a7%d9%84-ariel/',
     checkedAt: '2026-12-01',
-    note: 'Wrong citation replaced 2026-12-06 (BX-CITE-01). The Gillette Venus page was a page for a different product. The Ariel page is the parent company page: it states in its own words that P&G is an American company and that its activity with the Zionist entity exceeds two billion dollars a year.',
+    note: 'Wrong citation replaced 6 December 2026 (BX-CITE-01). The Gillette Venus page was a page for a different product. The Ariel page is the parent company page: it states in its own words that P&G is an American company and that its activity with the Zionist entity exceeds two billion dollars a year.',
     tierSource: 'transcript'
   },
   {
@@ -16864,7 +16864,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%a8%d8%b1%d9%88%d8%ac%d8%b1%d8%b3-%d8%a8%d8%b1%d9%88%d9%83%d9%8a%d8%af%d8%b2-progress-kids/',
     checkedAt: '2026-12-01',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -16874,7 +16874,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%a8%d8%b1%d9%88%d9%85%d9%8a%d8%b3-pe-%d8%ac%d9%88%d9%84%d8%af-promise-pe-gold/',
     checkedAt: '2026-12-01',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -16884,7 +16884,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: '',
     checkedAt: '2026-12-01',
-    note: 'Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Puritan\'s Pride page. The Nestle water page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead.',
+    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Puritan\'s Pride page. The Nestle water page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -16894,7 +16894,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle-mena.com/en/brands/food-snacks/quality-street',
     checkedAt: '2026-12-06',
-    note: 'Owner ruling 06/12/2026: Reason page pinned 2026-12-06 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 6 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -16904,7 +16904,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%af%d9%8a%d8%aa%d9%88%d9%84-dettol/',
     checkedAt: '2026-12-01',
-    note: 'Wrong citation replaced 2026-12-06 (BX-CITE-01). The Vanish page was a page for a different product. The Dettol page names Reckitt Benckiser and states in its own words that the company invests in start-ups of the occupation.',
+    note: 'Wrong citation replaced 6 December 2026 (BX-CITE-01). The Vanish page was a page for a different product. The Dettol page names Reckitt Benckiser and states in its own words that the company invests in start-ups of the occupation.',
     tierSource: 'transcript'
   },
   {
@@ -16923,7 +16923,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%b3%d8%a7%d9%86-%d8%a8%d9%8a%d9%84%d9%8a%d8%ac%d8%b1%d9%8a%d9%86%d9%88-s-pellegrino/',
     checkedAt: '2026-12-01',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -16961,7 +16961,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%aa%d9%88%d9%81%d9%88-toffo/',
     checkedAt: '2026-12-01',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -16989,7 +16989,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%af%d9%88%d9%81-dove/',
     checkedAt: '2026-12-01',
-    note: 'Wrong citation replaced 2026-12-06 (BX-CITE-01). The Tresemme page was a page for a different product. The Dove page names Unilever and states in its own words that Unilever holds major stakes in several Israeli companies, including Strauss ice cream.',
+    note: 'Wrong citation replaced 6 December 2026 (BX-CITE-01). The Tresemme page was a page for a different product. The Dove page names Unilever and states in its own words that Unilever holds major stakes in several Israeli companies, including Strauss ice cream.',
     tierSource: 'transcript'
   },
   {
@@ -16999,7 +16999,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-press-reported-list',
     source: 'https://unionaire.com/ar/%d9%86%d8%a8%d8%b0%d8%a9-%d8%b9%d9%86%d8%a7/',
     checkedAt: '2026-11-27',
-    note: ' Unionaire (BX139-003) exists with the opposite verdict; the resemblance between the two names is not evidence that they are one company, and Unionaire\'s own site does not name Union Air, so both rows stay. (BX524-E) Alias kept from the shipped table 2026-12-06 (BX524-KEEP-01): the shipped app answers this name today, and the name-loss guard compares against it, so the row carries it as an alias so the same name reaches the same row after the patch. No verdict change and no new spelling.',
+    note: ' Unionaire (BX139-003) exists with the opposite verdict; the resemblance between the two names is not evidence that they are one company, and Unionaire\'s own site does not name Union Air, so both rows stay. (BX524-E) Alias kept from the shipped table 6 December 2026 (BX524-KEEP-01): the shipped app answers this name today, and the name-loss guard compares against it, so the row carries it as an alias so the same name reaches the same row after the patch. No verdict change and no new spelling.',
     tierSource: 'transcript'
   },
   {
@@ -17009,7 +17009,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: '',
     checkedAt: '2026-12-01',
-    note: 'Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Veet page. The Dettol page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead.',
+    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Veet page. The Dettol page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead.',
     tierSource: 'transcript'
   },
   {
@@ -17019,7 +17019,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.pgcareers.com/global/en/locations/israel',
     checkedAt: '2026-12-01',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -17048,7 +17048,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: '',
     checkedAt: '2026-12-01',
-    note: 'Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Wilkinson page. The Carefree page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead.',
+    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Wilkinson page. The Carefree page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead.',
     tierSource: 'transcript'
   },
   {
@@ -17067,7 +17067,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://albadeel.org/extra-%d8%a7%d9%83%d8%b3%d8%aa%d8%b1%d8%a7/',
     checkedAt: '2026-12-01',
-    note: 'Wrong citation replaced 2026-12-06 (BX-CITE-01). The Extra page is the right page for this row: it names Wrigley in its own text and states that Wrigley is one of Mars’s American companies backing the occupation, which invests in food start-ups of the occupying entity.',
+    note: 'Wrong citation replaced 6 December 2026 (BX-CITE-01). The Extra page is the right page for this row: it names Wrigley in its own text and states that Wrigley is one of Mars’s American companies backing the occupation, which invests in food start-ups of the occupying entity.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -17144,7 +17144,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d8%aa%d9%88%d8%af%d9%8a-today-chocolate/',
     checkedAt: '2026-12-07',
-    note: 'Corrected during the albadeel check of the migrated rows. Old verdict (boycott, albadeel-boycott-list, 2026-12-01) was wrong against its own cited page.',
+    note: 'Corrected during the albadeel check of the migrated rows. Old verdict (boycott, albadeel-boycott-list, 1 December 2026) was wrong against its own cited page.',
     tierSource: 'transcript'
   },
   {
@@ -17154,7 +17154,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://albadeel.org/%d8%aa%d9%8a%d9%81%d8%a7%d9%86%d9%8a-%d8%a8%d8%b1%d9%8a%d9%83-tiffany-break/',
     checkedAt: '2026-12-05',
-    note: 'Corrected during the albadeel check of the migrated rows. Old verdict (boycott, 2026-12-01) was wrong against its own cited page.',
+    note: 'Corrected during the albadeel check of the migrated rows. Old verdict (boycott, 1 December 2026) was wrong against its own cited page.',
     tierSource: 'transcript'
   },
   {
@@ -17184,7 +17184,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://albadeel.org/%d8%a8%d8%b3%d9%83%d9%88%d9%8a%d8%aa-%d8%af%d8%a7%d9%8a%d8%ac%d8%b3%d8%aa%d9%81-digestive-biscuit/',
     checkedAt: '2026-12-07',
-    note: 'Renamed 2026-12-05 from the category name \'Digestive biscuit\' to the brand it is: a shopper typing دايجستف holds some packet of digestives, and one owner\'s verdict must not cover the whole category. The albadeel page cited (2024-10-11) is about McVitie\'s Digestive, owned by Ülker (Turkey). Arabic: ماكفيتيز دايجستف is the name given by Ahmed\'s lane; albadeel\'s own pages spell the brand «مكفيتيز», so both spellings are carried as aliases. Older note: Corrected during the albadeel check of the migrated rows. Old verdict (boycott, 2026-12-01) was wrong against its own cited page.',
+    note: 'Renamed 5 December 2026 from the category name \'Digestive biscuit\' to the brand it is: a shopper typing دايجستف holds some packet of digestives, and one owner\'s verdict must not cover the whole category. The albadeel page cited (11 October 2024) is about McVitie\'s Digestive, owned by Ülker (Turkey). Arabic: ماكفيتيز دايجستف is the name given by Ahmed\'s lane; albadeel\'s own pages spell the brand «مكفيتيز», so both spellings are carried as aliases. Older note: Corrected during the albadeel check of the migrated rows. Old verdict (boycott, 1 December 2026) was wrong against its own cited page.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -17194,7 +17194,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://albadeel.org/%d8%b4%d8%b1%d9%83%d8%a9-%d8%b3%d8%a8%d8%a7%d8%b1%d8%aa%d9%86-%d9%84%d9%84%d8%b5%d9%86%d8%a7%d8%b9%d8%a7%d8%aa-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-spartan-sml/',
     checkedAt: '2026-12-07',
-    note: 'Corrected during the albadeel check of the migrated rows. Old verdict (boycott, 2026-12-01) was wrong against its own cited page. Spartan sml is a company abbreviation, not a brand name (BX524-CLEAN-8).',
+    note: 'Corrected during the albadeel check of the migrated rows. Old verdict (boycott, 1 December 2026) was wrong against its own cited page. Spartan sml is a company abbreviation, not a brand name (BX524-CLEAN-8).',
     tierSource: 'transcript'
   },
   {
@@ -17223,7 +17223,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://en.wikipedia.org/wiki/Unilever_Israel',
     checkedAt: '2026-12-01',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -17243,7 +17243,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-balance-sheet/non-controlling-interests.html',
     checkedAt: '2026-12-01',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {

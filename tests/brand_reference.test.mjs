@@ -13,7 +13,7 @@ test('brand reference rows are sourced, dated, tiered and never say safe', () =>
   // find a page that states its reason - a wrong page was removed rather than kept. The allowance is
   // pinned to the lane's dated no-source note, not to an empty string: the note must carry an ISO
   // date AND say why no page exists, so a row that loses its source by accident still fails here.
-  const NO_SOURCE_NOTE = /\b20\d{2}-\d{2}-\d{2}\b/
+  const NO_SOURCE_NOTE = /\b\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December) 20\d{2}\b/
   const NO_SOURCE_PHRASE = /no page exists|no page states the reason|no sourceUrl/i
   for (const r of BOYCOTT_BRAND_REFERENCE) {
     assert.ok(BOYCOTT_TIERS[r.tier], r.brand)

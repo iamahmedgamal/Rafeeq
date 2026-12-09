@@ -26,6 +26,8 @@ test('owner-ruling renders exactly like an evidence-based boycott row', () => {
   assert.doesNotMatch(reason, /حكم المالك|أحمد|Ahmed|owner ruling/i)
 })
 
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December']
+
 test('every owner-ruling row records the ruling as its basis', () => {
   const rows = BOYCOTT_BRAND_REFERENCE.filter((r) => r.tier === 'owner-ruling')
   assert.ok(rows.length >= 51, `expected at least 51 owner-ruling rows, found ${rows.length}`)
@@ -33,9 +35,13 @@ test('every owner-ruling row records the ruling as its basis', () => {
   // The invariant is that each row carries its own ruling date, not that every row shares one date.
   for (const row of rows) {
     assert.equal(row.tierSource, 'transcript', row.brand)
-    const ruling = row.note.match(/Owner ruling (\d{2})\/(\d{2})\/(\d{4})/, row.brand)
+    // The note spells the day in words (a day a person reads), so the month comes back by name and the machine
+    // checkedAt is rebuilt from it: the row still carries its own ruling date, and it still matches checkedAt.
+    const ruling = row.note.match(/Owner ruling (\d{1,2}) ([A-Z][a-z]+) (\d{4})/, row.brand)
     assert.ok(ruling, `${row.brand}: note does not name the ruling date`)
-    assert.equal(row.checkedAt, `${ruling[3]}-${ruling[2]}-${ruling[1]}`, row.brand)
+    const month = MONTHS.indexOf(ruling[2]) + 1
+    assert.ok(month > 0, `${row.brand}: note names an unknown month`)
+    assert.equal(row.checkedAt, `${ruling[3]}-${String(month).padStart(2, '0')}-${ruling[1].padStart(2, '0')}`, row.brand)
   }
 })
 

@@ -100,7 +100,6 @@ test('the copy that fills the embassy and school screens holds no day as numbers
 // one. Every file below is a batch still to come, named with the reason it is still numeric; a file that becomes
 // clean must leave this list, so the backlog cannot go stale. Ahmed, 9 Dec: one patch per group.
 const DATA_BACKLOG = new Map([
-  ['src/data/boycottBrandReference.js', 'owner-ruling notes still print days as numbers'],
   ['src/data/transportPrices/bus/*.json', 'bus price rows still print days as numbers'],
 ])
 
