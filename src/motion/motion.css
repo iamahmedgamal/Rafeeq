@@ -63,9 +63,13 @@
   }
 
   /* 2. Arrival ------------------------------------------------------------
-     A screen comes from where the user came from. Tab order in RTL runs to
-     the left, so "forward" enters from the left edge, "back" from the right,
-     and a drill-in rises 14px. 300 ms. */
+     A screen comes from where the user came from: forward rises, back settles
+     down, a drill-in rises 14px. 300 ms. The move is vertical only — a
+     horizontal translate widened the document by 6px while it ran, and the
+     fixed tab bar (inset-x-0) stretched to the widened width and clipped its
+     last tab. Ahmed, 9 Dec: docW went 366 -> 360 the moment the horizontal
+     animation was removed. Never put a horizontal offset on a screen
+     arrival; overflow-x:clip on html is not an acceptable cover. */
   .rf-page-enter{
     animation: m-arrive-up var(--m-screen) var(--m-ease-out) both;
   }
@@ -215,8 +219,8 @@ summary:active,
    from inline styles, but they are only attached above when motion is on.
    -------------------------------------------------------------------------- */
 @keyframes m-arrive-up   { from{ opacity:0; transform: translate3d(0,14px,0) scale(.994); } to{ opacity:1; transform:none; } }
-@keyframes m-arrive-fwd  { from{ opacity:0; transform: translate3d(-22px,0,0); }              to{ opacity:1; transform:none; } }
-@keyframes m-arrive-back { from{ opacity:0; transform: translate3d(22px,0,0); }               to{ opacity:1; transform:none; } }
+@keyframes m-arrive-fwd  { from{ opacity:0; transform: translate3d(0,14px,0) scale(.994); }   to{ opacity:1; transform:none; } }
+@keyframes m-arrive-back { from{ opacity:0; transform: translate3d(0,-10px,0) scale(.994); }  to{ opacity:1; transform:none; } }
 @keyframes m-rise        { from{ opacity:0; transform: translate3d(0,8px,0); }                to{ opacity:1; transform:none; } }
 @keyframes m-settle      { from{ transform: scale(.97); }                                     to{ transform: scale(1); } }
 @keyframes m-halo        { 0%{ box-shadow: 0 0 0 0 rgba(45,212,191,.75), 0 0 0 0 rgba(244,185,66,0), inset 0 0 0 1px rgba(255,255,255,.35); } 45%{ box-shadow: 0 0 0 8px rgba(45,212,191,.28), 0 0 18px 2px rgba(45,212,191,.22), inset 0 0 0 1px rgba(255,255,255,.22); } 100%{ box-shadow: 0 0 0 18px rgba(45,212,191,0), 0 0 22px 4px rgba(45,212,191,0), inset 0 0 0 1px rgba(255,255,255,0); } }
