@@ -365,6 +365,12 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
               {/* 8 Dec: «مصروفاتك», «بدّل منتجك» and «فواتيرك بكام؟» were three surfaces stacked in the same
                   column. They are one card now: the spend keeps its number and its filled button, and the other
                   two are compact rows inside the same card, each with its own tap. */}
+              {ask&&<div data-testid="home-ask-card" className={'flex min-h-[104px] flex-col justify-between bg-mint-wash dark:bg-brand/15 '+shell}>
+                  <button type="button" onClick={()=>openPortal('community')} className={'rf-tap '+TAP+' block w-full text-start'}>
+                    <span className="flex items-center gap-2"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/70 text-nile dark:bg-brand/25 dark:text-mint"><AskIcon size={17}/></span><span className="block min-w-0 text-[13px] font-bold text-nile dark:text-mint">{ask.liveTitle||cardTitle(ask)}</span></span>
+                    <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{ask.liveDescription||cardDesc(ask)}</span>
+                  </button>
+                </div>}
               <div data-testid="home-lead-cards" className="space-y-1.5 rounded-[18px] border border-line bg-white p-2.5 text-start dark:border-night-line dark:bg-night-2">
                 {ex&&<div data-testid="home-expenses-row" className="rounded-xl bg-mint-wash p-2.5 dark:bg-brand/15">
                   <div className="flex items-end justify-between gap-2">
@@ -390,12 +396,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                 </button>}
               </div>
               {ask&&<div data-testid="home-more-cards" className="grid grid-cols-1 gap-3">
-                {ask&&<div data-testid="home-ask-card" className={'flex min-h-[104px] flex-col justify-between bg-mint-wash dark:bg-brand/15 '+shell}>
-                  <button type="button" onClick={()=>openPortal('community')} className={'rf-tap '+TAP+' block w-full text-start'}>
-                    <span className="flex items-center gap-2"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/70 text-nile dark:bg-brand/25 dark:text-mint"><AskIcon size={17}/></span><span className="block min-w-0 text-[13px] font-bold text-nile dark:text-mint">{ask.liveTitle||cardTitle(ask)}</span></span>
-                    <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{ask.liveDescription||cardDesc(ask)}</span>
-                  </button>
-                </div>}
+
               {(()=>{const tiles=homeTilesWithDayCard(rest,day,{showFamily});return tiles.length>0&&<div data-testid="home-small-tiles" className="grid grid-cols-3 gap-2.5">{tiles.map(c=>{const Icon=c.I;return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} className="rf-service-card rf-tap flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-[18px] border border-line bg-white px-1.5 py-2.5 text-center dark:border-night-line dark:bg-night-2">
                 <span className="grid h-9 w-9 place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><Icon size={20}/></span>
                 <span className="text-[12px] font-bold leading-tight text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
