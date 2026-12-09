@@ -153,6 +153,9 @@ export default function SourcesPage({ lang = 'ar' }) {
   const transitRows = useMemo(() => transitSourceRows(PRICES), [])
   const transitShown = term ? transitRows.filter(r => [r.covers, r.text, r.url ? hostOf(r.url) : ''].join(' ').toLowerCase().includes(term)) : transitRows
   const visaCount = visaShown.reduce((n, group) => n + group.sources.length, 0)
+  // The empty sentence speaks for the whole page, so the products and brands are counted in it too: a search that
+  // only matches a brand used to print «nothing matches» above the brand it had just found (Ahmed, 9 Dec).
+  const nothingMatches = shown.length === 0 && visaShown.length === 0 && schoolShown.length === 0 && transitShown.length === 0 && abroadShown.length === 0 && prodProducts.length === 0 && prodBrands.length === 0
   const isCataloguePage = r => !!(r.page && catalogueName(hostOf(r.page.url)))
   const totals = rows.reduce((a, r) => ({ lines: a.lines + r.lines.length, fees: a.fees + r.fees.length, bodyPages: a.bodyPages + (r.page && !isCataloguePage(r) ? 1 : 0), cataloguePages: a.cataloguePages + (isCataloguePage(r) ? 1 : 0) }), { lines: 0, fees: 0, bodyPages: 0, cataloguePages: 0 })
   return <div className="space-y-3 text-xs leading-7 text-slate-600 dark:text-slate-300">
@@ -371,6 +374,6 @@ export default function SourcesPage({ lang = 'ar' }) {
         </details>
       </li>)}
     </ul>
-    {shown.length === 0 && visaShown.length === 0 && schoolShown.length === 0 && transitShown.length === 0 && abroadShown.length === 0 && <p data-testid="sources-empty">{en ? 'Nothing matches that search.' : 'مفيش حاجة بالبحث ده.'}</p>}
+    {nothingMatches && <p data-testid="sources-empty">{en ? 'Nothing matches that search.' : 'مفيش حاجة بالبحث ده.'}</p>}
   </div>
 }
