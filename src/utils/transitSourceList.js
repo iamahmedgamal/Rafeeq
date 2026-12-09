@@ -1,4 +1,5 @@
 import { TRANSIT_SOURCES, METRO_FARE_SOURCE } from '../data/transit.js'
+import { CAIRO_BUS_TARIFF_LINES } from '../data/cairoBusTariffLines.js'
 
 // Every transport source the app holds, as rows the sources page prints. A row says what it covers, who it came from,
 // and the day it was read. The day is kept in the form the record gave it: an ISO day stays a day, and a stamp written
@@ -38,6 +39,8 @@ export function transitSourceRows(prices) {
   }
   const sorted = [...days].sort()
   if (sorted.length) rows.push({ id: 'bus-prices', covers: 'أسعار الأتوبيسات', text: 'مواقع شركات الأتوبيس نفسها', url: '', read: sorted[sorted.length - 1], earlier: sorted.slice(0, -1), stamp: '' })
+  const cta = ctaBusLines()
+  if (cta.lines.length) rows.push(cta.document)
   return rows
 }
 
@@ -45,3 +48,34 @@ export function transitSourceRows(prices) {
 export const TRANSIT_DATA_TO_FIX = [
   { id: 'rail', what: 'تاريخ مجموعة أسعار القطارات: ملاحظة الداتا بتقول 2 ديسمبر واتقرأت 30 نوفمبر، وفهرس الأسعار فيه كلام عن 8 ديسمبر. لما يتصلح يتكتب التاريخ.' }
 ]
+
+// The Cairo public bus lines, one row per line, with the fare printed for it. Every one of them comes from the same
+// document, so the source and its two days are said once above the list, not repeated under 149 lines.
+export function ctaBusLines() {
+  const lines = (CAIRO_BUS_TARIFF_LINES || []).map(r => ({
+    no: String(r.lineNo || ''),
+    from: String(r.from || ''),
+    to: String(r.to || ''),
+    fare: Array.isArray(r.tariffValuesEGP) && r.tariffValuesEGP.length ? r.tariffValuesEGP.join(' / ') : String(r.tariff || ''),
+    page: Number.isFinite(r.documentPage) ? r.documentPage : null
+  }))
+  const first = (CAIRO_BUS_TARIFF_LINES || [])[0] || {}
+  return {
+    lines,
+    document: {
+      id: 'cta-bus-lines',
+      covers: 'خطوط الأتوبيس العامة (' + lines.length + ' خط)',
+      text: String(first.sourceDocumentTitle || '') + (first.sourceDocumentIssuer ? ' — ' + first.sourceDocumentIssuer : ''),
+      url: https(first.sourceDocumentUrl || first.source || ''),
+      read: iso(first.reviewedAt) ? String(first.reviewedAt) : '',
+      stamp: arDocStamp(first.sourceDocumentDate)
+    }
+  }
+}
+
+function arDocStamp(isoDay) {
+  const months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDay || ''))
+  if (!m) return ''
+  return Number(m[3]) + ' ' + months[Number(m[2]) - 1] + ' ' + m[1]
+}

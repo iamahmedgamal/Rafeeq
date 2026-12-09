@@ -8,7 +8,7 @@ import { feeSourceHref, feeStateOf } from '../utils/feeState.js'
 import PRICES from '../data/transportPrices.index.json'
 import { abroadSourceRows } from '../utils/abroadSourceList.js'
 import { loadProductSourceRows } from '../utils/productSourceList.js'
-import { transitSourceRows } from '../utils/transitSourceList.js'
+import { transitSourceRows, ctaBusLines } from '../utils/transitSourceList.js'
 import { NEW_VISA_RECORDS } from '../data/visaGuidesNov30.js'
 import { SCHOOLS } from '../data/schools.js'
 
@@ -146,6 +146,8 @@ export default function SourcesPage({ lang = 'ar' }) {
   const matchRow = r => !term || [r.name, r.url ? hostOf(r.url) : ''].join(' ').toLowerCase().includes(term)
   const prodProducts = prod ? prod.products.filter(matchRow) : []
   const prodBrands = prod ? prod.brands.filter(matchRow) : []
+  const cta = useMemo(() => ctaBusLines(), [])
+  const ctaShown = term ? cta.lines.filter(l => [l.no, l.from, l.to].join(' ').toLowerCase().includes(term)) : cta.lines
   const abroadRows = useMemo(() => abroadSourceRows(), [])
   const abroadShown = term ? abroadRows.filter(r => [r.covers, r.text, r.url ? hostOf(r.url) : '', r.check ? r.check.supported : ''].join(' ').toLowerCase().includes(term)) : abroadRows
   const transitRows = useMemo(() => transitSourceRows(PRICES), [])
@@ -248,8 +250,18 @@ export default function SourcesPage({ lang = 'ar' }) {
             </span>
           </li>)}
         </ul>
+        {ctaShown.length > 0 && <details className="border-t border-line p-3 dark:border-night-line">
+          <summary className="min-h-11 cursor-pointer font-bold">{en ? 'Bus lines' : 'خطوط الأتوبيس'} ({ctaShown.length})</summary>
+          <ul data-testid="sources-cta-lines" className="mt-2 space-y-1 text-xs">
+            {ctaShown.map(l => <li key={l.no} className="flex flex-wrap items-center justify-between gap-x-2">
+              <span className="min-w-0">{l.no} · {l.from} – {l.to}</span>
+              <span className="shrink-0 text-slate-500 dark:text-slate-400">{l.fare} {en ? 'EGP' : 'ج.م'}{l.page ? ' · ' + (en ? 'page ' : 'صفحة ') + l.page : ''}</span>
+            </li>)}
+          </ul>
+        </details>}
       </details>
     </section>
+
     <section data-testid="sources-products">
       <details className="rounded-xl border border-line dark:border-night-line" onToggle={openProducts}>
         <summary className="min-h-12 cursor-pointer p-3 font-bold text-nile dark:text-white">{en ? 'Products and brands' : 'المنتجات والعلامات'}</summary>

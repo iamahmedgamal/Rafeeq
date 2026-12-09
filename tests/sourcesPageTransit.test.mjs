@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { transitSourceRows, TRANSIT_TAB_LINES, TRANSIT_DATA_TO_FIX } from '../src/utils/transitSourceList.js'
+import { transitSourceRows, TRANSIT_TAB_LINES, TRANSIT_DATA_TO_FIX, ctaBusLines } from '../src/utils/transitSourceList.js'
 import { METRO_FARE_SOURCE, TRANSIT_SOURCES } from '../src/data/transit.js'
 
 // Ahmed, 9 Dec: every source on the one page. Transport is the third group. A day written in words stays in words, a
@@ -12,9 +12,9 @@ const transit = readFileSync(new URL('../src/components/Transit.jsx', import.met
 const rows = transitSourceRows(prices)
 const row = id => rows.find(r => r.id === id)
 
-test('the transport rows are pinned: 9 sources, 2 with a reading day, the rest say they have none', () => {
-  assert.equal(rows.length, 9)
-  assert.equal(rows.filter(r => r.read).length, 2, 'the metro fares and the bus prices')
+test('the transport rows are pinned: 10 sources, 3 with a reading day, the rest say they have none', () => {
+  assert.equal(rows.length, 10)
+  assert.equal(rows.filter(r => r.read).length, 3, 'the metro fares, the bus prices and the bus-line document')
   assert.equal(rows.filter(r => !r.read).length, 7)
 })
 
@@ -58,4 +58,15 @@ test('the tab lines equal what the transit screen prints, and a line with no pag
   }
   assert.ok(page.includes('data-testid="sources-transit"'))
   assert.ok(page.includes("'مفيش تاريخ قراءة'"))
+})
+
+test('the 149 public bus lines come from one document, said once, with a row per line', () => {
+  const { lines, document: doc } = ctaBusLines()
+  assert.equal(lines.length, 149)
+  assert.equal(doc.read, '2026-12-06', 'the day we read it')
+  assert.equal(doc.stamp, '12 مارس 2026', 'the document own printed day')
+  assert.ok(doc.url.startsWith('https://'))
+  assert.ok(rows.some(r => r.id === 'cta-bus-lines'))
+  assert.ok(lines.every(l => l.fare && l.from && l.to))
+  assert.equal(lines.filter(l => l.fare.includes(' / ')).length, 1, 'one line prints two fares and both are kept')
 })
