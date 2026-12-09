@@ -724,6 +724,10 @@ button:disabled { cursor: not-allowed; }
   overflow-wrap: normal;
   word-break: normal;
 }
+/* The three export buttons name a format and what it holds. A break inside a word («التطعيما / ت») reads as a
+   broken label, so on this card a word may only wrap between words: a too-long label then wraps ugly and shows
+   up in a render instead of splitting quietly (main, 9 Dec). */
+[data-family-export] button { overflow-wrap: normal; word-break: normal; }
 .rf-icon-btn { flex-shrink: 0; min-width: 44px; }
 .rf-home h2 { text-wrap: balance; }
 .rf-service-card { transition: border-color .16s ease, background-color .16s ease, transform .16s ease; }

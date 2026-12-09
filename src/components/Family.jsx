@@ -893,10 +893,10 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
         {!famPro&&<Lock size={14} className="shrink-0 text-brass" aria-label="رفيق برو"/>}
       </div>
       <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-400">{famPro?'سجل أفراد الأسرة والأدوية والجرعات والتطعيمات والحرارة والنمو والتحاليل زي ما اتسجلوا، من غير صور مرفقات التحاليل أو نصيحة طبية. بيانات صحية حساسة وغير مشفّرة، بتتحفظ على جهازك — احفظ الملف في مكان آمن.':'تصدير بيانات الأسرة (CSV وExcel وPDF) ميزة رفيق برو. كل بياناتك الحالية محفوظة زي ما هي، وتقدر تفتحها في أي وقت.'}</p>
-      <div className="mt-2 flex flex-wrap gap-2">{[
+      <div className="mt-2 grid grid-cols-3 gap-2">{[
         ['csv','CSV','ملف CSV لكل الأسرة',exportFamilyCsv],
         ['xlsx','Excel','ملف Excel لكل الأسرة',exportHealth],
-        ['pdf','PDF','تقرير PDF للتطعيمات والنمو',printReport]
+        ['pdf','PDF','تقرير PDF للتطعيمات',printReport]
       ].map(([id,label,desc,run])=><button key={id} type="button" data-family-export-format={id} aria-disabled={!famPro} onClick={()=>{if(!famPro){openProLocked('تصدير بيانات الأسرة');return}run()}} className={'min-h-11 rounded-xl px-3 py-2 text-start text-xs font-bold '+(famPro?'bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint':'bg-paper text-slate-500 dark:bg-night dark:text-slate-400')}>{label}<span className="mt-0.5 block text-xs font-normal opacity-80">{desc}</span></button>)}</div>
       {!famPro&&<p className="mt-2 text-xs font-bold text-brand dark:text-mint">تصدير بيانات الأسرة للبرو — دوس على أي صيغة تشوف المزايا.</p>}
     </section>
