@@ -14,7 +14,9 @@ test('the station picker names the reason it is empty', () => {
 })
 
 test('the intercity list says when the filters leave nothing', () => {
-  assert.match(transit, /!filtered\.length&&<p role="status" data-testid="intercity-empty"/)
+  // 9 Dec: the line became the shared EmptyState so it carries a «امسح البحث» action. The wrapper keeps the
+  // status role and the test id, and the copy still names both reasons, so the guard follows the element.
+  assert.match(transit, /!filtered\.length&&<div role="status" data-testid="intercity-empty">/)
   assert.match(transit, /مفيش خط بالسكة دي/)
 })
 

@@ -161,7 +161,9 @@ test('an action link answers on press, and an inline text link does not', () => 
 
   // The one genuinely silent control the classification found: a div row that opens a service,
   // with no press class of its own, so no selector above can reach it.
-  assert.match(read('src/App.jsx'), /className=\{cardCls\+'[^']*rf-tap/,
+  // 9 Dec: the card is no longer a clickable div. Its one action is the name button, so the press answer moved
+  // there; the requirement is unchanged, only the element that owns it.
+  assert.match(read('src/App.jsx'), /className="rf-tap flex min-h-11[^"]*">\{s\.name\}/,
     'the service row that opens a service has no press class')
 })
 

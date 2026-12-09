@@ -331,7 +331,7 @@ export default function SiteLanding() {
         <div className={'rs-wrap rs-hero-grid'+(showMockups?'':' rs-hero-centered')}>
           <div className="rs-hero-copy">
             <span className="rs-pill"><Sparkles size={14} aria-hidden="true" />{tx('رفيق لأندرويد','Rafeeq for Android')}</span>
-            <h1 className="rs-h1">{copy.landingTitle || <>{titleLine1}<br /><span className="rs-accent">{titleLine2}</span></>}</h1>
+            <h1 className="rs-h1">{copy.landingTitle || <>{titleLine1}{' '}<br /><span className="rs-accent">{titleLine2}</span></>}</h1>
             <p className="rs-sub">{copy.landingSubtitle || landingCopyDefault('landingSubtitle', lang)}</p>
             {(SERVICE_COUNT > 0 || GOVERNORATE_COUNT > 0) && <p className="rs-facts">
               {SERVICE_COUNT > 0 && <span><b data-rs-count={SERVICE_COUNT}>{SERVICE_COUNT}</b> {tx('خدمة', 'services')}</span>}

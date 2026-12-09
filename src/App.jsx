@@ -100,7 +100,7 @@ import {getServiceGovernance} from './data/governance'
 import {hasNearbyBlock} from './utils/serviceNearby'
 import { isStoredUsername } from './utils/usernames'
 import {canReplyToTicket,getTicketStatusMeta,getTicketReceiptKey} from './utils/tickets'
-import {LoadingState,StatusBadge} from './components/ui/StateViews'
+import {LoadingState,StatusBadge, EmptyState, ErrorState} from './components/ui/StateViews'
 import ProGate from './components/ProGate'
 import SubscriptionCard from './components/SubscriptionCard'
 import {ProBanner,ProLockIcon,ProUpsellHost,openProUpsell,requestOpenSubscription,PRO_UPSELL_ENABLED} from './components/ProUpsell'
@@ -263,7 +263,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
           <p className="font-bold">قبل ما تنزل</p>
           <p className={ready?'text-emerald':'text-slate-600 dark:text-slate-300'}>{gone?'فيه حالة اتحذفت من الخدمة. افتحها وراجع الأوراق الأول.':ready?'أوراقك كلها متعلّم عليها. راجع الرسوم قبل الدفع، لأنها بتتغير.':`لسه ناقصك ${n} ${n>10?'ورقة':'ورق'} من الأوراق المطلوبة. التفاصيل تحت.`}</p>
         </section>})()}
-      {!rows.length&&<p className={cardCls+' text-sm text-slate-500'}>مفيش مشاوير لسه. افتح أي مصلحة، اختار اللي عايز تعمله، واضغط "ضيف لمشاويري".</p>}
+      {!rows.length&&<EmptyState title="مفيش مشاوير لسه." description="افتح أي مصلحة، اختار اللي عايز تعمله، واضغط «ضيف لمشاويري»." action={<button type="button" onClick={()=>setView('list')} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand px-4 text-xs font-bold text-white">افتح المصالح</button>}/>}
       {rows.map(({t,s,v})=>{const ds=docsOf(s,v),done=ds.filter((_,i)=>docHave[dk(s,v,i)]).length,f=feesOf(s,v)[t.fee]||feesOf(s,v)[0]
         return <div key={t.k} className={cardCls+' space-y-1.5 text-sm'}>
           <p className="font-bold">{s.name}{v?` — ${v.name}`:''}</p>
@@ -507,15 +507,15 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
         {/* The row used to carry three different jobs at once: your saved trips, the community feed, and the nearest
             office. The two that act on this screen's papers stay together; the community link gets its own row so it
             reads as a way out of the screen, not a third tool. */}
-        <div className="flex flex-wrap items-center gap-2">
-          <button onClick={()=>setView('trips')} className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-brand/15 px-2 text-xs font-bold text-brand-ink dark:text-mint"><ShoppingBag size={14}/>{liveTrips.length?`مشاويري (${liveTrips.length})`:'مشاويري'}</button>
+        <div className="flex flex-col gap-2">
+          <button onClick={()=>setView('trips')} className="inline-flex min-h-11 w-full items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-brand/15 px-2 text-xs font-bold text-brand-ink dark:text-mint"><ShoppingBag size={14}/>{liveTrips.length?`مشاويري (${liveTrips.length})`:'مشاويري'}</button>
           <NearestOffice lang={lang} inline/>
         </div>
         {onOpenCommunity&&<button onClick={onOpenCommunity} className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-line bg-white px-3 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-mint"><span className="inline-flex items-center gap-1.5"><MessageSquare size={14} aria-hidden="true"/>{lang==='en'?'Ask someone who filed it':'اسأل مجرب'}</span><span className="text-xs font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?'People who filed the same paper':'تجارب الناس في نفس الورق'}</span></button>}
       </div>
       {(()=>{const cats=['الكل',...Object.keys(SVC_CATS).filter(c=>HEALTH_FEATURES?true:c!=='صحة')]
         return <div role="group" aria-label="تصنيف الخدمات" className="space-y-1.5">
-          <div className="flex items-center gap-1.5 px-1">
+          <div className="sticky top-0 z-10 flex items-center gap-1.5 bg-paper/95 px-1 py-1 backdrop-blur dark:bg-night/95">
             <span data-testid="service-cat-current" className="min-h-10 whitespace-nowrap rounded-2xl bg-brand px-4 py-2 text-center text-xs font-bold leading-4 text-white">{cat}</span>
             <button type="button" data-testid="service-cats-toggle" aria-expanded={catOpen} aria-controls="service-cats-panel" onClick={()=>setCatOpen(o=>!o)} className="min-h-10 shrink-0 whitespace-nowrap rounded-2xl bg-slate-100 px-4 py-2 text-center text-xs font-bold leading-4 dark:bg-slate-700">التصنيفات ({cats.length})</button>
           </div>
@@ -523,12 +523,10 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
         </div>})()}
     </div>
     {(()=>{
-      const renderRow=s=>{const isFav=favs.includes(s.id);return <div key={s.id} onClick={()=>{setStack([]);setOpenId(s.id)}} className={cardCls+' rf-tap flex w-full cursor-pointer flex-col items-stretch gap-1 text-right font-bold'}>
-      <button type="button" onClick={e=>{e.stopPropagation();setStack([]);setOpenId(s.id)}} className="flex min-h-11 flex-1 items-center text-right font-bold">{s.name}</button>
-      {varsOf(s).length>0&&<p className="text-xs font-normal text-slate-500">{arCount(varsOf(s).length,REQUEST_TYPE_COUNT)}</p>}
-      <div className="flex items-center justify-between gap-1">
+      const renderRow=s=>{const isFav=favs.includes(s.id);return <div key={s.id} className={cardCls+' flex w-full flex-col items-stretch gap-0.5 text-right font-bold'}>
+      <button type="button" onClick={()=>{setStack([]);setOpenId(s.id)}} className="rf-tap flex min-h-11 w-full items-center justify-center rounded-xl bg-slate-50 px-2 py-1 text-center text-sm font-bold text-nile dark:bg-night-2 dark:text-white">{s.name}</button>
+      <div className="flex items-center justify-center">
       <button onClick={e=>toggleFav(e,s.id)} aria-label={isFav?`شيل ${s.name} من المفضلة`:`ثبّت ${s.name} في المفضلة`} aria-pressed={isFav} className={'grid h-11 w-11 shrink-0 place-items-center rounded-lg '+(isFav?'text-gold':'text-slate-500 dark:text-slate-400')}><Star size={16} fill={isFav?'currentColor':'none'}/></button>
-      <span aria-hidden="true" className="rounded-xl bg-emerald/15 px-3 py-1 text-xs text-nile dark:text-mint">افتح</span>
       </div>
     </div>}
       // 32: an empty result used to render nothing at all, so the screen read as if the services had gone. It now
@@ -1231,13 +1229,9 @@ function Support({tickets,listState='loading',retryTickets}){
     </button>)}
     {listState==='loading'&&<p role="status" className={cardCls+' text-sm'}>جاري تحميل سجل المحادثات…</p>}
     {listState==='cached'&&<p role="status" className={cardCls+' text-sm'}>المعروض نسخة محفوظة على الجهاز لو متاحة، ولسه ما اتأكدش من السيرفر. السجل ممكن يكون ناقص.</p>}
-    {listState==='error'&&<div role="status" className={cardCls+' text-sm'}>سجل المحادثات ما اتحمّلش من السيرفر. مفيش تأكيد إن القائمة كاملة.<button onClick={retryTickets} className="ms-2 font-bold text-brand underline">حاول تاني</button></div>}
+    {listState==='error'&&<ErrorState title="سجل المحادثات ما اتحمّلش من السيرفر." description="مفيش تأكيد إن القائمة كاملة. جرّب تحميلها تاني." onRetry={retryTickets}/>}
     {listState==='signed-out'&&<p role="status" className={cardCls+' text-sm'}>سجل المحادثات مش متاح قبل تسجيل الدخول.</p>}
-    {!tickets.length&&!nw&&listState==='ready'&&<div className={cardCls+' flex flex-col items-center gap-2 py-8 text-center'}>
-      <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-2xl bg-paper text-brand dark:bg-night dark:text-mint"><MessageSquare size={20}/></span>
-      <p className="text-sm font-bold text-nile dark:text-white">لسه مفيش محادثات.</p>
-      <p className="max-w-[36ch] text-xs leading-5 text-slate-500 dark:text-slate-400">اضغط «رسالة جديدة» وابعتلنا أي حاجة على بالك.</p>
-    </div>}
+    {!tickets.length&&!nw&&listState==='ready'&&<EmptyState title="لسه مفيش محادثات." description="ابعتلنا أي حاجة على بالك، ورد رفيق بيوصلك هنا." action={<button type="button" onClick={()=>{setSel(null);setNw(true)}} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand px-4 text-xs font-bold text-white">رسالة جديدة</button>}/>}
   </div>
 }
 

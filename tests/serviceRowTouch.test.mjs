@@ -12,6 +12,8 @@ test('the favourite button names the service it belongs to', () => {
 
 test('the row and its favourite button reach the 44px minimum', () => {
   const src = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
-  assert.match(src, /className="flex min-h-11 flex-1 items-center text-right font-bold">\{s\.name\}/)
+  // 9 Dec: the name is the row's only action now, drawn as a filled button, so the class changed. The 44px
+  // minimum and the press answer are still required, and this pins them on the button itself.
+  assert.match(src, /className="rf-tap flex min-h-11[^"]*">\{s\.name\}/)
   assert.match(src, /'grid h-11 w-11 shrink-0 place-items-center rounded-lg '/)
 })

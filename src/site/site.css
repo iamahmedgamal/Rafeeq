@@ -102,7 +102,7 @@
 .rs-play:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, .5); box-shadow: 0 20px 44px -14px rgba(0, 0, 0, .85); }
 .rs-play svg { width: 30px; height: 30px; flex-shrink: 0; }
 .rs-play-text { display: flex; flex-direction: column; align-items: flex-start; }
-.rs-play-top { font-size: 11.5px; font-weight: 600; opacity: .85; }
+.rs-play-top { font-size: 12px; font-weight: 600; opacity: .85; }
 .rs-play-name { font-size: 19px; font-weight: 800; letter-spacing: .2px; }
 .rs-play-sm { padding: 6px 14px 6px 10px; border-radius: 12px; }
 [dir="rtl"] .rs-play-sm { padding: 6px 10px 6px 14px; }
@@ -301,7 +301,7 @@
   display: inline-flex; align-items: center; gap: 5px;
   border-radius: 999px; padding: 4px 13px;
   background: linear-gradient(120deg, var(--rs-brass-2), var(--rs-brass));
-  color: #241a05; font-size: 11.5px; font-weight: 900;
+  color: #241a05; font-size: 12px; font-weight: 900;
 }
 
 /* ---------- FAQ ---------- */
@@ -498,7 +498,7 @@ html:has(.rs-site) { scroll-behavior: smooth; }
   .rs-lead { font-size: 14.5px; }
   .rs-stats-grid { padding-block: 22px; gap: 6px; }
   .rs-stat-num { font-size: 22px; }
-  .rs-stat-label { font-size: 11.5px; }
+  .rs-stat-label { font-size: 12px; }
   .rs-feature-card { padding: 22px; }
   .rs-feature-card h3 { font-size: 22px; }
   .rs-feature-card p { font-size: 15px; }

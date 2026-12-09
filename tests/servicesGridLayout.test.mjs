@@ -18,6 +18,8 @@ test('no service list is a horizontal scroller any more', () => {
 })
 
 test('a grid cell keeps the 44px tap target and its own favourite label', () => {
-  assert.match(app, /flex min-h-11 flex-1 items-center text-right font-bold">\{s\.name\}/)
+  // 9 Dec: same change as serviceRowTouch — the cell's name is a filled button carrying the press answer,
+  // and it still has to reach the 44px minimum.
+  assert.match(app, /className="rf-tap flex min-h-11[^"]*">\{s\.name\}/)
   assert.match(app, /aria-label=\{isFav\?`شيل \$\{s\.name\} من المفضلة`:`ثبّت \$\{s\.name\} في المفضلة`\}/)
 })

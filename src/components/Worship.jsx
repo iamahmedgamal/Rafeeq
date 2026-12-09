@@ -5,7 +5,7 @@ import { orderAdhkarSections } from '../utils/adhkarOrder'
 import { completeDhikr, dhikrRemaining, isSetComplete, resetDhikr, setProgress, stepDhikr } from '../utils/dhikrProgress'
 import { motion } from '../motion/motion.js'
 import { arabicCount, PAGE_COUNT } from '../utils/arabicCount'
-import { SectionSwitch } from './ui/StateViews'
+import { SectionSwitch, EmptyState} from './ui/StateViews'
 import { useModal } from '../utils/useModal'
 import { deviceTimeZone, formatPrayerTime, localDateKey, prayerMethodLabel } from '../utils/prayerCalendar'
 import { inferredPlace, loadPrayerSchedule, readCachedPrayerSchedule, prayerCityPreference, prayerCountryCityPreference, prayerCountryPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
@@ -1670,7 +1670,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   </optgroup>
                 </select>
                 {countryQ.trim() && PRAYER_COUNTRIES.filter(c => c.code !== 'EG' && wordsMatch(c.name, countryQ)).length === 0 && (
-                  <p role="status" className="mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">مفيش دولة بالاسم ده. جرّب حروف أقل.</p>
+                  <EmptyState title="مفيش دولة بالاسم ده." description="جرّب حروف أقل، أو اختار الدولة من القايمة تحت." action={<button type="button" onClick={()=>setCountryQ('')} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand px-4 text-xs font-bold text-white">امسح البحث</button>}/>
                 )}
                 {shownCountry && shownCountry !== 'EG' && prayerCountryCities(shownCountry).length > 0 && (
                   <>

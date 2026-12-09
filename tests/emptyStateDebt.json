@@ -1,1 +1,10 @@
-["src/App.jsx|مفيش مشاوير لسه. افتح أي مصلحة، اخ","src/App.jsx|سجل المحادثات ما اتحمّلش من السيرف","src/App.jsx|لسه مفيش محادثات.","src/App.jsx|مفيش رسائل أو إشعارات دلوقتي.","src/components/BusLiveTrips.jsx|مفيش محطة بالاسم ده في قايمة الشرك","src/components/BusLiveTrips.jsx|شركات مفيش قراءة مباشرة لمصدرها","src/components/EnrDatedSamples.jsx|مفيش جدول حالي هنا.","src/components/TransferTips.jsx|مفيش نصيحة مسجلة للمشوار ده لسه.","src/components/Transit.jsx|مفيش مصدر رسمي للموقف ده لحد الآن،","src/components/Transit.jsx|مفيش خط بالسكة دي. جرّب تمسح البحث","src/components/TransportPrices.jsx|الخط ده مفيش له رحلات مقروءة يوم","src/components/Worship.jsx|مفيش دولة بالاسم ده. جرّب حروف أقل","src/components/Worship.jsx|البلد دي معروضة بمدينتها الأكبر، م"]
+[
+"src/App.jsx|مفيش رسائل أو إشعارات دلوقتي.",
+"src/components/BusLiveTrips.jsx|مفيش محطة بالاسم ده في قايمة الشرك",
+"src/components/BusLiveTrips.jsx|شركات مفيش قراءة مباشرة لمصدرها",
+"src/components/EnrDatedSamples.jsx|مفيش جدول حالي هنا.",
+"src/components/TransferTips.jsx|مفيش نصيحة مسجلة للمشوار ده لسه.",
+"src/components/Transit.jsx|مفيش مصدر رسمي للموقف ده لحد الآن،",
+"src/components/TransportPrices.jsx|الخط ده مفيش له رحلات مقروءة يوم",
+"src/components/Worship.jsx|البلد دي معروضة بمدينتها الأكبر، م"
+]

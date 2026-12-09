@@ -22,7 +22,7 @@ import { BusFare, BusFareDetails, BusRouteDetail, BusDocument, BusProvenanceGrou
 import { METRO_LINE_STYLE as LINE_STYLE } from '../utils/metroPresentation'
 import MetroRouteSummary from './MetroRouteSummary'
 import { normalizeTransitHub, hubMatchesCity, hubMatchesSearch, hubLabelCollisions, hubLabelKey, placeAddsNothing } from '../utils/transitHubs'
-import { SectionSwitch } from './ui/StateViews'
+import { SectionSwitch, EmptyState} from './ui/StateViews'
 import GovTariffCard from './GovTariffCard'
 import { createPortal } from 'react-dom'
 import { useModal } from '../utils/useModal'
@@ -856,7 +856,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
               <h3 className="font-bold text-sm text-nile dark:text-mint">أتوبيسات السفر بين المحافظات</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">كل شركات الأتوبيس بين المحافظات — اختر من وإلى أو ابحث بالشركة</p>
             </div>
-            <span className="rounded-full bg-brand/10 px-2.5 py-1 text-xs font-bold text-brand-ink">{arabicCount(filtered.length,LINE_COUNT)}</span>
+            {!icQ.trim()&&<span className="rounded-full bg-brand/10 px-2.5 py-1 text-xs font-bold text-brand-ink">{arabicCount(filtered.length,LINE_COUNT)}</span>}
           </div>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             <select value={icFrom} onChange={e=>setIcFrom(e.target.value)} className="min-h-11 rounded-xl border border-line bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
@@ -875,7 +875,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           </div>
           {froms.some(f=>f!==ALL&&IC_FROM_KIND[f])&&<p data-testid="intercity-cairo-entrances" className="text-xs leading-5 text-slate-500 dark:text-slate-400">الكلمة اللي بعد اسم المدخل بتقول نوع المكان: موقف (موقف أتوبيسات) · محطة (محطة مترو أو سكة حديد) · ميدان. المدخل اللي من غير كلمة هو نقطة القيام اللي الشركة كتبتها من غير تحديد مدخل، فاتأكد منه قبل التحرك.</p>}
         </div>
-        {!filtered.length&&<p role="status" data-testid="intercity-empty" className="rounded-3xl bg-white p-4 text-center text-xs font-semibold text-slate-500 shadow-sm dark:bg-night-2 dark:text-slate-400">مفيش خط بالسكة دي. جرّب تمسح البحث أو ترجّع الفلاتر على «الكل».</p>}
+        {!filtered.length&&<div role="status" data-testid="intercity-empty"><EmptyState title="مفيش خط بالسكة دي." description="جرّب تمسح البحث أو ترجّع الفلاتر على «الكل»." action={<button type="button" onClick={()=>setIcQ('')} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand px-4 text-xs font-bold text-white">امسح البحث</button>}/></div>}
                 {icGroups.map(g=>{const open=icNarrowed||!!icOpen[g.name];return <section key={g.name} data-testid="intercity-section" className="rounded-3xl bg-white p-3 shadow-sm dark:bg-night-2">
           <button type="button" onClick={()=>{haptic(6);setIcOpen(o=>({...o,[g.name]:!o[g.name]}))}} aria-expanded={open} className="min-h-11 flex w-full items-center justify-between gap-2 px-1 py-1 text-right">
             <span className="text-sm font-extrabold text-nile dark:text-mint">{g.name}</span>

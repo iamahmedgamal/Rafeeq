@@ -141,7 +141,7 @@ export function ErrorState({ title = 'تعذر إتمام الطلب', descripti
       <p className="text-sm font-bold text-ink dark:text-softgray">{title}</p>
       {description && <p className="max-w-xs text-xs leading-6 text-slate-500 dark:text-slate-400">{description}</p>}
       {onRetry && (
-        <button onClick={onRetry} className="mt-1 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">
+        <button onClick={onRetry} className="mt-1 inline-flex min-h-11 items-center justify-center rounded-xl bg-brand px-4 text-xs font-bold text-white">
           إعادة المحاولة
         </button>
       )}
