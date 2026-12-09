@@ -9,6 +9,8 @@ import { isAggressiveOem, isNativeApp, openAppSettings, openExactAlarmSettings, 
 import { announceNotificationPermission, notificationSummary, onNotificationPermission, readNotificationPermission } from '../utils/permissionTruth'
 import { HEALTH_FEATURES } from '../utils/features'
 import { registerNativePushToken } from '../firebase'
+import { askedBefore, markAsked, notifAction } from '../utils/notifAction'
+
 
 function Row({ ok, warn, icon: I, title, note, action, onAction }) {
   const tone = ok ? 'text-brand dark:text-brand-light' : warn ? 'text-amber-600 dark:text-amber-300' : 'text-rose-600 dark:text-rose-300'
@@ -73,10 +75,11 @@ export default function NotificationHealth() {
 
   const allow = async () => {
     // Android shows its dialog only while the permission has never been refused; after that, settings is the only way
-    if (verdict?.needsSettings && native) {
+    if (notifAction({ granted, needsSettings: verdict?.needsSettings, native, asked: askedBefore() }) === 'settings') {
       if (await openNotificationSettings()) { setResult({ key: 'perm', ok: true, msg: 'فعّل «السماح بالإشعارات» وارجع للتطبيق، الكارت هيتحدث لوحده.' }); return }
     }
     run('perm', async () => {
+      markAsked()
       const r = await requestAllNotificationPermissions()
       // same Android permission covers server pushes: link this device right away instead of on the next launch
       if (r.ok && native) await registerNativePushToken(false).catch(() => {})
@@ -115,7 +118,7 @@ export default function NotificationHealth() {
         <ul className="mt-2 divide-y divide-line dark:divide-night-line">
           {(granted || denied) ? <Row ok={granted} icon={BellRing} title="إذن الإشعارات"
             note={granted ? null : denied ? (native ? (v?.appSwitchOff ? 'الإشعارات مقفولة لرفيق من إعدادات أندرويد.' : 'اترفض قبل كده، فأندرويد مش هيسأل تاني. فعّله من الإعدادات.') : 'افتح إعدادات الموقع من علامة القفل جنب الرابط واسمح بالإشعارات.') : 'هيظهرلك طلب من أندرويد، اختار «السماح».'}
-            action={busy === 'perm' ? 'جاري…' : denied && native ? 'افتح الإعدادات' : 'اسمح'} onAction={allow} /> : <li className="py-2"><button type="button" data-testid="notif-allow" onClick={allow} disabled={!!busy} className="min-h-11 w-full rounded-xl border border-line bg-transparent px-4 text-sm font-bold text-brand dark:border-night-line dark:text-mint disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{busy === 'perm' ? 'جاري…' : 'اسمح'}</button></li>}
+            action={busy === 'perm' ? 'جاري…' : notifAction({ granted, needsSettings: denied, native, asked: askedBefore() }) === 'settings' ? 'افتح الإعدادات' : 'اسمح'} onAction={allow} /> : <li className="py-2"><button type="button" data-testid="notif-allow" onClick={allow} disabled={!!busy} className="min-h-11 w-full rounded-xl border border-line bg-transparent px-4 text-sm font-bold text-brand dark:border-night-line dark:text-mint disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{busy === 'perm' ? 'جاري…' : 'اسمح'}</button></li>}
           {native && v?.hasDeviceInfo && v.blockedChannels > 0 && (
             <Row ok={false} icon={Settings2} title={`${blocked} نوع إشعارات مقفول`} note="فيه قنوات إشعار لرفيق مقفولة من الإعدادات (زي الأذان أو العيلة)." action="افتح" onAction={openNotificationSettings} />
           )}
