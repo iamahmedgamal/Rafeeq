@@ -35,7 +35,7 @@ try {
     else if (!readFileSync(committed).equals(readFileSync(path.join(tmp, 'public', rel)))) stale.push(rel)
   }
   if (missing.length || stale.length) {
-    console.error('public/ is out of date with the generators. Run: npm run seo && npm run sources:generate, then commit public/.')
+    console.error('public/ is out of date with the generators. Run: npm run seo && npm run sources:generate && npm run transit:generate, then commit public/.')
     for (const rel of missing.slice(0, SHOWN)) console.error(`  missing ${rel}`)
     for (const rel of stale.slice(0, SHOWN)) console.error(`  stale   ${rel}`)
     const total = missing.length + stale.length
