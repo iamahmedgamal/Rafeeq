@@ -381,7 +381,12 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                 </div>}
               <div data-testid="home-lead-cards" className="space-y-1.5 rounded-[18px] border border-line bg-white p-2.5 text-start dark:border-night-line dark:bg-night-2">
                 {ex&&<div data-testid="home-expenses-row" className="rounded-xl bg-mint-wash p-2.5 dark:bg-brand/15">
-                  <div className="flex items-end justify-between gap-2">
+                  {/* 9 Dec, measured at 320: «مصروف الدورة من 1 ديسمبر · لسه مفيش مصروفات» was 369dp of text
+                      in a 133dp box beside «سجّل مصروف», so it broke into three short ragged lines. The summary
+                      takes the card's whole width now and the button sits under it: 246dp, two lines at 320 and
+                      one line at 360 and 390. The card is 27dp taller and the action is a full-width button, which
+                      is also easier to hit. Nothing is shortened and nothing is clamped. */}
+                  <div className="flex flex-col gap-2">
                     <button type="button" onClick={()=>openPortal('expenses')} className={'rf-tap '+TAP+' block min-w-0 text-start'}>
                       <span className="block text-[13px] font-bold text-nile dark:text-mint">{ex.liveTitle||cardTitle(ex)}</span>
                       <span className="mt-0.5 block text-[19px] font-bold rf-num text-nile dark:text-white">{spent||'0.00 ج.م'}</span>
