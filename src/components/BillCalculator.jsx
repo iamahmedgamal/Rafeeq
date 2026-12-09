@@ -1,6 +1,5 @@
 import { ltrRange } from '../utils/bidi'
 import { trEn } from '../utils/i18nContent'
-import CatalogEvidence from './ui/CatalogEvidence'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import {useState,useEffect} from 'react'
 import {UTILITY_RATES} from '../data/utilityRates'
@@ -51,7 +50,6 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
       <div>
         <h3 className="font-bold text-sm text-nile dark:text-white">{trEn('حاسبة الكهرباء والمياه والغاز', lang)}</h3>
         <p className="text-xs text-slate-500">{tariffSummary}</p>
-        <details className="mt-1 text-xs text-slate-500"><summary className="cursor-pointer select-none">{en?'About the source':'عن المصدر والمراجعة'}</summary><CatalogEvidence record={tariff} lang={lang}/></details>
       </div>
       <div className="inline-flex rounded-2xl bg-paper p-1 dark:bg-night">
         <button onClick={()=>switchMode('elec')} className={'inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold transition-all '+(mode==='elec'?'bg-brand text-white shadow-sm':'text-slate-600 dark:text-slate-300')}>
