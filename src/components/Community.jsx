@@ -791,7 +791,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     <div className="rf-pane-in space-y-3">
             {isAdminUser && (
         <div className="flex items-center justify-between gap-2 rounded-2xl border border-blue-300/60 bg-blue-50 px-3.5 py-2 text-xs font-bold text-blue-900 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-200">
-          <span><ShieldCheck size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> أنت مشرف في اسأل مجرب — يظهر للناس شارة «مشرف اسأل مجرب» بجانب اسمك</span>
+          <span><ShieldCheck size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> أنت مشرف في «اسأل مجرب». تقدر تثبّت وتقفل وتحذف، وتنشر بالحساب الرسمي بتاع رفيق.</span>
         </div>
       )}
       {offline && (
