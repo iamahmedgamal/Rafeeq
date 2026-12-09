@@ -4,7 +4,10 @@ import { acquirePageScrollLock } from './pageScrollLock.js'
 
 const focusable = 'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
-export function useModal(open, onClose) {
+// liveBottom: the sheet keeps the modal stack registration, the page scroll lock and the initial focus, but gives
+// up the Tab trap, so the keyboard can reach a strip that is still live under it (main, 9 Dec). The trap is the
+// only one of the three that stops a person reaching the bottom of the screen; the other two still do their job.
+export function useModal(open, onClose, { liveBottom = false } = {}) {
   const panelRef = useRef(null)
   const closeRef = useRef(onClose)
   closeRef.current = onClose
@@ -26,14 +29,14 @@ export function useModal(open, onClose) {
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
     }
-    panel?.addEventListener('keydown', trap)
+    if (!liveBottom) panel?.addEventListener('keydown', trap)
     return () => {
       cancelAnimationFrame(frame)
-      panel?.removeEventListener('keydown', trap)
+      if (!liveBottom) panel?.removeEventListener('keydown', trap)
       unregister()
       releaseScroll()
       if (previousFocus?.isConnected) previousFocus.focus?.({ preventScroll: true })
     }
-  }, [!!open])
+  }, [!!open, liveBottom])
   return panelRef
 }

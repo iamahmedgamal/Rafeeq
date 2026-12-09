@@ -149,30 +149,40 @@ export default function SectionTutorial({ tab, openSignal = 0 }) {
   const data = base && { ...base, ...Object.fromEntries(['about', 'title', 'subtitle'].filter(f => base[f] !== undefined).map(f => [f, tx(`tour-${tab}-${f}`)])) }
   const [open, setOpen] = useState(false)
 
+  // Two shows at most (main, 9 Dec): the first visit shows the guide, and leaving the section by tapping a tab
+  // is a trip somewhere else, not a refusal, so it shows once more the next time they come back. Leaving the
+  // same way a second time is their answer and it never returns. «فهمت» or the X mean they read it: done at once.
+  // 0 = never shown, 1 = shown once and left by leaving, 2 = done.
+  const seenKey = `rfq_tut_${tab}`
   useEffect(() => {
     if (!data) { setOpen(false); return }
-    try {
-      const seen = localStorage.getItem(`rfq_tut_${tab}`) === '1'
-      setOpen(!seen)
-      // Mark seen on auto-open, not only on explicit dismiss: leaving the section without
-      // dismissing must not make the guide reappear on the next entry.
-      if (!seen) localStorage.setItem(`rfq_tut_${tab}`, '1')
-    } catch { setOpen(false) }
+    let st = 2
+    try { st = Number(localStorage.getItem(seenKey) || '0') } catch {}
+    setOpen(st < 2)
+    try { if (st === 0) localStorage.setItem(seenKey, '1'); else if (st === 1) localStorage.setItem(seenKey, '2') } catch {}
   }, [tab])
 
   useEffect(() => { if (openSignal && data) setOpen(true) }, [openSignal])
 
   const dismiss = () => {
-    try { localStorage.setItem(`rfq_tut_${tab}`, '1') } catch {}
+    try { localStorage.setItem(seenKey, '2') } catch {}
     setOpen(false)
   }
 
-  const panelRef = useModal(!!data && open, dismiss)
+  // The tab bar stays live under the sheet: a person reaching for another section must not have their tap land on
+  // «فهمت». So the sheet stops above the bar, and it gives up the Tab trap with it.
+  const panelRef = useModal(!!data && open, dismiss, { liveBottom: true })
+  const [barH, setBarH] = useState(0)
+  useEffect(() => {
+    if (!open) return
+    const bar = typeof document !== 'undefined' ? document.querySelector('.rf-tabbar') : null
+    setBarH(bar ? Math.round(bar.getBoundingClientRect().height) : 0)
+  }, [open])
 
   if (!data || !open) return null
 
   const modal = (
-    <div className="fixed inset-0 z-[90] flex items-end justify-center bg-black/55 sm:items-center sm:p-4" onClick={dismiss} role="dialog" aria-modal="true" aria-label={data.title}>
+    <div className="fixed inset-x-0 top-0 z-[90] flex items-end justify-center bg-black/55 sm:items-center sm:p-4" style={{ bottom: barH }} onClick={dismiss} role="dialog" aria-label={data.title}>
       <div ref={panelRef} tabIndex={-1} onClick={e=>e.stopPropagation()} className="rf-sheet-surface rf-dialog-panel rf-sheet-up max-h-[55vh] overflow-y-auto w-full max-w-md rounded-t-[26px] bg-white px-5 pb-[calc(env(safe-area-inset-bottom,0px)+20px)] pt-3 sm:rounded-[26px] dark:bg-night-line dark:shadow-2xl dark:ring-1 dark:ring-white/10">
         <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-line dark:bg-night-line" />
         <div className="mb-4 flex items-start justify-between gap-3">
