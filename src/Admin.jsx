@@ -311,7 +311,6 @@ function AdminSession({s}){
 
 
   const [aiDiag,setAiDiag]=useState('')
-  const [dbQ,setDbQ]=useState('')
   const [user360,setUser360]=useState(null)
   const [u360Edit,setU360Edit]=useState(null)
   const [u360SaveStatus,setU360SaveStatus]=useState('')
@@ -699,7 +698,6 @@ function AdminSession({s}){
 
   const top=role==='owner'||role==='superadmin'
   const openCount=d.tickets.filter(x=>x.status==='open').length
-  const answeredCount=d.tickets.filter(x=>x.status==='answered').length
   // Navigation: [key, label, group]. Every page from earlier versions is still here.
   // Six sections, one purpose each: what happened (overview), who is here (users), what the app shows
   // (content), what people are telling us (messages & tickets), what they pay for (Pro & subscriptions),
@@ -821,15 +819,8 @@ function AdminSession({s}){
     await loadStatic(false,['profiles','payments','subs'])
     return isPro?`تم منح/تمديد Pro (${review.addDays} يوم) للمستخدم المحدد.`:'تم سحب اشتراك Pro من المستخدم المحدد.'
   })
-  const dbNeedle=dbQ.trim().toLowerCase()
-  const mergedUsersMap={}
-  ;(d.users||[]).forEach(u=>{if(u?.uid)mergedUsersMap[u.uid]=u})
-  ;(d.cProfs||[]).forEach(cp=>{if(cp?.uid&&!mergedUsersMap[cp.uid])mergedUsersMap[cp.uid]={uid:cp.uid,name:cp.displayName||'',email:cp.email||''}})
-  const dbMatches=dbNeedle?Object.values(mergedUsersMap).filter(u=>{
-    const cp=(d.cProfs||[]).find(c=>c.uid===u.uid)
-    return [u.name,u.email,u.uid,u.device,cp?.username,cp?.displayName].some(v=>String(v||'').toLowerCase().includes(dbNeedle))
-  }).slice(0,15):[]
-
+  // Removed 9 Dec: dbQ/dbNeedle/mergedUsersMap/dbMatches were a user search with no input anywhere,
+  // so it could never run. The console's real user search is src/admin/AdminUsers.jsx:104.
   const curNav=NAV.find(n=>n[0]===selectedTab)||NAV[0]
   const tab=curNav[0]
   const curGroup=(NAV_GROUPS.find(g=>g[0]===curNav[2])||[])[1]
