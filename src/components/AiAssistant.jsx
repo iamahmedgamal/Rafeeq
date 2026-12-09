@@ -78,27 +78,20 @@ function ServiceAnswer({ data, isEn, onOpen }) {
   )
 }
 
-// Ahmed, 9 Dec: «الـR اللي في الهيدر هو نفسه يبقى زرار المساعد - 44×44، بحلقة ومظهر مميز عن لوجو ساكت،
-// وaria-label «اسأل رفيق»». The entry lives with the assistant, so its label comes from the same editable key the
-// assistant already reads, and the bar carries one mark instead of a quiet logo with a second button beside it.
+// Ahmed, 9 Dec (17:11 video): ««اسأل رفيق» لوجو تحت بينبض يفتح المساعد». The assistant's way in is its own mark at
+// the bottom of the screen now, not the R that had borrowed the app bar's logo slot; the app bar carries the logo
+// again and the logo goes home. The entry lives with the assistant, so its label comes from the same editable key
+// the assistant already reads.
 export const ASK_HINT_KEY = 'rfq_ask_hint_done'
 // Read once, at module load, before onboarding can write it: a device that was already onboarded is an existing
 // user and never sees the hint, however long the app has been open.
 const HAD_SESSION = (() => { try { return !!localStorage.getItem('rfq_perms_done') } catch { return true } })()
-export function AskEntry({ onOpen, mark = 28 }) {
+export function AskEntry({ onOpen, mark = 30 }) {
   const tx = uiTextMap(usePublishedConfig('appContent', normalizeAppContent))
-  // Ahmed, 9 Dec: a new user has to find this button, once. The hint sits under the button, never blocks a tap, and
-  // leaves on the first tap anywhere, on a screen change, or after nine seconds - whichever comes first. It waits
-  // for onboarding to finish, because a hint drawn under the intro is a hint nobody reads.
+  // Ahmed, 9 Dec: a new user has to find this button, once. The hint never blocks a tap and leaves on the first
+  // tap anywhere, on a screen change, or after nine seconds - whichever comes first. It waits for onboarding to
+  // finish, because a hint drawn under the intro is a hint nobody reads.
   const [hint, setHint] = useState(false)
-  // The pill lives in the header row, not under the button. Under the button it hung 6dp past a 44dp target into a
-  // header that leaves 8dp before the first card, so it sat on the card's top edge (9 Dec: 17dp of a 169dp card
-  // covered, and a taller font would cover more). The row has 195dp free between the bell and the title at 360dp,
-  // so the pill is anchored to the row's own start edge: it cannot reach the title, the button or the card at any
-  // font size, because nothing about its position depends on their widths.
-  const [hintBar, setHintBar] = useState(null)
-  const [hintOff, setHintOff] = useState(false)
-  const rootRef = useRef(null)
   const clear = () => { setHint(false); try { localStorage.setItem(ASK_HINT_KEY, '1') } catch {} }
   useEffect(() => {
     if (HAD_SESSION) return
@@ -115,38 +108,19 @@ export function AskEntry({ onOpen, mark = 28 }) {
     addEventListener('keydown', clear, { once: true })
     return () => { clearTimeout(t); removeEventListener('pointerdown', clear); removeEventListener('keydown', clear); try { localStorage.setItem(ASK_HINT_KEY, '1') } catch {} }
   }, [hint])
-  useEffect(() => {
-    if (!hint) { setHintBar(null); return }
-    // 9 Dec, second pass: the pill is only drawn where the header row has free space - the home header, whose title
-    // is one short word beside the mark. A sub-screen header fills its row (back arrow, title, mark), so the caller
-    // marks it with data-ask-hint="off" and the pill is skipped there. The decision rides on the DOM, not on a new
-    // prop, so the entry's signature and its call sites stay exactly what they were.
-    try { setHintOff(!!rootRef.current?.closest('[data-ask-hint="off"]')) } catch {}
-    const find = () => { try { return document.querySelector('.rf-appbar') } catch { return null } }
-    const bar = find()
-    if (bar) { setHintBar(bar); return }
-    const id = setTimeout(() => setHintBar(find()), 60)
-    return () => clearTimeout(id)
-  }, [hint])
-  return <span ref={rootRef} className="relative shrink-0">
-    {/* 9 Dec: the disc was the 44dp button itself with a 2dp ring at 30% - twice the height of the 15dp title beside it and
-        the darkest thing in a header that is only a title and two hairlines. The disc is 36dp with a 1.5dp ring at 20%,
-        drawn inside the button, and the button keeps its 44x44 tap target in its own box. The 4dp the title needed came
-        from the row's gap, not from a negative margin on the button: a -4dp margin put the button's hit area over the
-        last 4dp of the title, so pressing the end of «صلاتك ومصحفك» opened the assistant (9 Dec, validator). */}
-    <button type="button" onClick={onOpen} aria-label={tx('ai-ask')} data-testid="assistant-header-entry" className="grid h-11 w-11 shrink-0 place-items-center rounded-full"><span className="grid h-9 w-9 place-items-center rounded-full ring-[1.5px] ring-brand/20 dark:ring-mint/20"><img src="/icon.svg" alt="" width={mark} height={mark} className="rounded-[28%]"/></span></button>
-    {/* 9 Dec, the eye pass: centred in the row, the pill printed «اسألني من هنا» across «صلاتك ومصحفك» on any tab with a
-        long title. Moving it under the row put it on the hero's date line instead - measured at 390: the pill spans
-        64-96dp while the bar ends at 61dp, so it covered the first 32dp of the intro card. The row itself has the free
-        space, but only on the home header, where the title is one short word beside the mark: the sub-screen header
-        fills its row with a back arrow, the title and the mark. So the geometry stays in the row - 4.25rem from the
-        row's end edge, centred on it, which is empty space on home at every font size - and the pill is simply not
-        drawn on the sub-screen header, where a first-run user never starts anyway. */}
-      {hint&&!hintOff&&hintBar&&createPortal(<span role="status" data-testid="assistant-entry-hint" style={{insetInlineEnd:'4.25rem'}} className="pointer-events-none absolute top-1/2 z-40 w-max max-w-[10rem] -translate-y-1/2 rounded-xl bg-nile px-2.5 py-1.5 text-[12px] font-bold leading-5 text-white shadow-lg dark:bg-brand dark:text-white">اسألني من هنا</span>,hintBar)}
+  // The hint is drawn above this button and anchored to it, not to a header row: the entry is fixed at the bottom
+  // of the screen now, and the only free space it owns is the space above itself. It is still one line of text in
+  // a pointer-events-none pill, so it can never take the tap it is pointing at.
+  return <span className="rf-ask-entry">
+    <button type="button" onClick={onOpen} aria-label={tx('ai-ask')} data-testid="assistant-bottom-entry" className="rf-ask-entry-btn rf-tap">
+      <span aria-hidden="true" className="rf-ask-entry-pulse"/>
+      <img src="/icon.svg" alt="" width={mark} height={mark} className="rounded-[28%]"/>
+    </button>
+    {hint&&<span role="status" data-testid="assistant-entry-hint" className="rf-ask-entry-hint">{'اسألني من هنا'}</span>}
   </span>
 }
 
-export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home', autoOpen = false, openService = null }) {
+export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home', autoOpen = false, openService = null, onClosed = null }) {
   const tx = uiTextMap(usePublishedConfig('appContent', normalizeAppContent))
   const isEn = lang === 'en'
   const welcome = { role: 'assistant', text: isEn ? WELCOME_EN : (HEALTH_FEATURES ? tx('ai-welcome-family') : tx('ai-welcome')), welcome: true }
@@ -171,6 +145,14 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
   const available = remoteCfg.aiEnabled !== false
   const visible = open && available
   useEffect(() => { if (autoOpen && available) setOpen(true) }, [autoOpen, available])
+  // Ahmed, 9 Dec (17:11 video): the ask tab no longer draws a page of its own behind the sheet, so closing the
+  // sheet on that tab has to take the person somewhere. The host is told once, after the sheet was open, so a
+  // sheet that never opened cannot pull anyone off the screen they are on.
+  const wasOpen = useRef(false)
+  useEffect(() => {
+    if (open) { wasOpen.current = true; return }
+    if (wasOpen.current) { wasOpen.current = false; onClosed?.() }
+  }, [open])
   useEffect(() => { if (!available) setOpen(false) }, [available])
   const panelRef = useModal(visible, () => setOpen(false))
   useEffect(() => () => abortRef.current?.abort(), [])

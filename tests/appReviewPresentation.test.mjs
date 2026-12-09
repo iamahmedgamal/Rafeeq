@@ -3,23 +3,26 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { UI_TEXT } from '../src/utils/uiText.js'
 const read=p=>fs.readFileSync(new URL('../src/'+p,import.meta.url),'utf8')
-// Ahmed, 9 Dec: «البالونة العايمة تتشال… الـR اللي في الهيدر هو نفسه يبقى زرار المساعد - 44×44، بحلقة ومظهر
-// مميز عن لوجو ساكت، وaria-label «اسأل رفيق»». The entry lives with the assistant and the bar renders it.
-test('assistant entry is a 44px ringed button in the app bar and the floating balloon is gone',()=>{
+// Ahmed, 9 Dec (17:11 video): ««اسأل رفيق» لوجو تحت بينبض يفتح المساعد» - and the logo at the top goes home. The
+// entry that had borrowed the app bar's logo slot is at the bottom of the screen now, on its own mark.
+test('assistant entry is its own pulsing mark at the bottom, and the app bar carries the logo again',()=>{
  const ai=read('components/AiAssistant.jsx')
+ const css=fs.readFileSync(new URL('../src/index.css',import.meta.url),'utf8')
  assert.ok(!ai.includes('assistant-floating-entry'), 'the floating balloon is still in the assistant')
- assert.ok(!ai.includes('rf-ai-entry'), 'the floating balloon styles are still in the assistant')
- const at=ai.indexOf('data-testid="assistant-header-entry"')
- assert.ok(at>0, 'the app bar entry is not rendered by the assistant')
- const entry=ai.slice(Math.max(0,at-320), at+200)
+ assert.ok(!ai.includes('assistant-header-entry'), 'the assistant still draws an entry in the app bar')
+ const at=ai.indexOf('data-testid="assistant-bottom-entry"')
+ assert.ok(at>0, 'the bottom entry is not rendered by the assistant')
+ const entry=ai.slice(Math.max(0,at-320), at+300)
  assert.match(entry,/aria-label=\{tx\('ai-ask'\)\}/)
- assert.match(entry,/h-11 w-11/)
- // 9 Dec: the ring moved off the 44dp button onto a 36dp disc inside it, so the tap target stays 44x44 while the disc
- // is 36dp with a 1.5dp ring at 20%. The requirement (a real 44px tap target, a visibly ringed entry) is unchanged;
- // what changed is where the ring is drawn.
- assert.match(entry,/h-9 w-9/)
- assert.match(entry,/ring-\[1\.5px\] ring-brand\/20/)
- assert.match(read('App.jsx'),/<AskEntry onOpen=\{\(\)=>openPortal\('ask'\)\}/)
+ assert.match(entry,/rf-ask-entry-btn/)
+ assert.match(entry,/rf-ask-entry-pulse/, 'the entry does not pulse')
+ // The pulse is a ring leaving the mark, and it is removed outright for a person who asked the system for less
+ // motion - the entry stays, only the movement goes.
+ assert.match(css,/\.rf-ask-entry-btn\s*\{[^}]*width:\s*52px/, 'the entry is a 52dp round mark')
+ assert.match(css,/\.rf-ask-entry-btn\s*\{[^}]*border-radius:\s*50%/)
+ assert.match(css,/@media \(prefers-reduced-motion: reduce\) \{ \.rf-ask-entry-pulse \{ animation: none/, 'the pulse has no reduced-motion rule')
+ assert.match(read('App.jsx'),/<AskEntry onOpen=\{\(\)=>openPortal\('ask'\)\}\/>/)
+ assert.match(read('App.jsx'),/data-testid="home-logo-home"/, 'the app bar no longer carries the logo home')
  assert.equal(UI_TEXT['ai-ask'], 'اسأل رفيق')
 })
 test('visa citations are available once at the bottom and detailed cost evidence is collapsed',()=>{

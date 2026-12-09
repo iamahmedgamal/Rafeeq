@@ -85,12 +85,12 @@ function useScrollEdgeFade(enabled) {
   return [ref, style]
 }
 
-export function SectionSwitch({ label, value, onChange, options, grid = false, scroll = false, compact = false, wrap = false }) {
+export function SectionSwitch({ label, value, onChange, options, grid = false, scroll = false, compact = false, wrap = false, bare = false }) {
   const [rowRef, rowStyle] = useScrollEdgeFade(scroll)
   // The compact row holds five chips on the worship screen. With gap-1 and px-1.5 chrome it needed 337px inside a
   // 326px box at 360, so the last chip («المسبحة») was cut mid-pill on the commonest phone width. The chrome now
   // costs 12px less and the five fit without scrolling at 360; narrower screens still scroll, with the edge fade.
-  return <div ref={scroll ? rowRef : undefined} style={scroll ? rowStyle : undefined} role="group" aria-label={label} className={(wrap ? "flex flex-wrap gap-1.5 px-1 max-[379px]:flex-nowrap max-[379px]:overflow-x-auto max-[379px]:pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden " : compact ? "flex gap-0.5 overflow-x-auto px-1 pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden " : scroll ? CHIP_ROW_CLS : grid ? "grid auto-rows-fr grid-cols-2 gap-1.5 " : "grid auto-rows-fr grid-cols-[repeat(auto-fit,minmax(5.5rem,1fr))] gap-1.5 ") + "rounded-2xl border border-line bg-paper p-1.5 dark:border-night-line dark:bg-night"}>
+  return <div ref={scroll ? rowRef : undefined} style={scroll ? rowStyle : undefined} role="group" aria-label={label} className={(wrap ? "flex flex-wrap gap-1.5 px-1 max-[379px]:flex-nowrap max-[379px]:overflow-x-auto max-[379px]:pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden " : compact ? "flex gap-0.5 overflow-x-auto px-1 pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden " : scroll ? CHIP_ROW_CLS : grid ? "grid auto-rows-fr grid-cols-2 gap-1.5 " : "grid auto-rows-fr grid-cols-[repeat(auto-fit,minmax(5.5rem,1fr))] gap-1.5 ") + (bare ? "flex flex-wrap gap-1.5 " : "rounded-2xl border border-line bg-paper p-1.5 dark:border-night-line dark:bg-night")}>
     {options.map(([key, name, Icon]) => {
       const selected = key === value
       // An odd last cell spans both columns: seven tabs in a two-column grid otherwise leave one chip
@@ -98,7 +98,11 @@ export function SectionSwitch({ label, value, onChange, options, grid = false, s
       const loneLast = grid && options.length % 2 === 1 && key === options[options.length - 1][0]
       return <button type="button" key={key} aria-pressed={selected} onClick={() => onChange(key)}
         className={(compact ? (scroll ? 'shrink-0 ' : 'flex-1 ') : wrap ? 'grow max-[379px]:shrink-0 ' : scroll ? 'shrink-0 ' : loneLast ? 'col-span-2 ' : grid ? '' : 'flex-1 basis-0 ') + 'rf-press inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl ' + (compact ? 'px-1' : 'px-2.5') + ' py-2 text-xs font-bold transition-colors ' +
-          (selected ? 'bg-nile text-white dark:bg-brand-deep' : 'bg-white text-nile hover:bg-mint-wash dark:bg-night-2 dark:text-slate-200 dark:hover:bg-night-line')}>
+          // 9 Dec (app-screens pass, Ahmed): a selected section says «you are here», not «press me». It used to be a
+          // solid nile pill, which made every screen carry a second accent next to its primary action - on «بيتك» the
+          // selected tile was as loud as «إضافة فرد». It is a white pill with a nile ring and nile bold text now: the
+          // state is still visible by fill and ring, still exposed by aria-pressed, and it no longer competes.
+          (selected ? 'bg-white text-nile font-extrabold ring-1 ring-nile shadow-sm dark:bg-night-2 dark:text-mint dark:ring-mint' : bare ? 'bg-transparent text-slate-600 hover:bg-white/70 dark:text-slate-300' : 'bg-transparent text-slate-600 hover:bg-white/70 dark:text-slate-300 dark:hover:bg-night-line')}>
         {Icon && !compact && <Icon aria-hidden="true" size={15} className="shrink-0" />}
         <span className={scroll || wrap ? "whitespace-nowrap" : "min-w-0 text-center leading-4 [overflow-wrap:anywhere]"}>{name}</span>
       </button>

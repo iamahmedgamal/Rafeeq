@@ -403,10 +403,10 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
     return Number.isFinite(started)&&started+(item.taken||0)*(Number(item.hrs)||0)*3600000<=Date.now()
   })||null
   const birthKnown=!!active?.birthDate&&!calcAge(active.birthDate).invalid
-  const lateVaccine=(active&&isChildMember(active)&&birthKnown)?(()=>{
-    const nx=nextVaccineStage(vaccines,active.birthDate,st=>st.mandatory.filter(v=>!v.supplement&&isVerifiedVaccine(v)).some(v=>!(active.vaccines||[]).includes(v.id)))
-    return nx&&nx.overdue?nx.stage:null
-  })():null
+  // The whole stage result is kept, not just the stage: the opening line needs how many days late it is, and the
+  // number a person acts on is the lateness, not the vaccine's name (9 Dec, app-screens pass).
+  const lateVaccineNx=(active&&isChildMember(active)&&birthKnown)?nextVaccineStage(vaccines,active.birthDate,st=>st.mandatory.filter(v=>!v.supplement&&isVerifiedVaccine(v)).some(v=>!(active.vaccines||[]).includes(v.id))):null
+  const lateVaccine=lateVaccineNx&&lateVaccineNx.overdue?lateVaccineNx.stage:null
   const openFever=mFevers.find(x=>Number(x.temp)>=38&&x.remindAt&&new Date(x.remindAt).getTime()>Date.now())||null
   const lastLab=mLabs.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0]||null
   // A cloud row that carries the id of a bundled row is that question edited: field by field, and only if the result
@@ -422,7 +422,20 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
   const qaFilterOk=qaAge==='الكل'||!qaAges.includes(qaAge)
   const filteredQa=allQa.filter(q=>(qaFilterOk||q.age===qaAge)&&(!qaQ.trim()||q.q.includes(qaQ.trim())||q.a.includes(qaQ.trim())))
 
-  return <div className="space-y-4"><div className="flex flex-wrap items-center gap-2 text-xs leading-5 text-slate-600 dark:text-slate-300"><span className="min-w-0 flex-1">{lang==='en'?"Family records stay on your device, not medical advice":"سجلات أسرتك على جهازك، مش نصيحة طبية"}</span><button type="button" aria-expanded={familyDetailsOpen} aria-controls="family-details-note" onClick={()=>setFamilyDetailsOpen(open=>!open)} className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl border border-line bg-white px-3 text-xs font-bold text-brand shadow-sm active:scale-[0.98] dark:border-night-line dark:bg-night-2 dark:text-mint">{lang==='en'?(familyDetailsOpen?'Hide details':'Details'):(familyDetailsOpen?'إخفاء':'التفاصيل')}<ChevronDown size={14} aria-hidden="true" className={'transition-transform '+(familyDetailsOpen?'rotate-180':'')}/></button></div>{familyDetailsOpen&&<p id="family-details-note" className="text-xs leading-5 text-slate-600 dark:text-slate-400">{lang==='en'?"This section is for organising your family's records and reminders. It is not medical advice. Ask your doctor about any treatment.":'القسم ده لتنظيم سجلات وتذكيرات أسرتك بس، مش نصيحة طبية. اسأل دكتورك في أي علاج. بياناتك محفوظة على جهازك.'}</p>}<ConfirmModal open={!!delMemberId} danger title="حذف فرد من الأسرة" message={`هل تريد حذف ${active?.name||""} وكل بياناته؟`} onCancel={()=>setDelMemberId(null)} onConfirm={()=>{const id=delMemberId;setDelMemberId(null);const rest=members.filter(x=>x.id!==id);const goneMember=members.find(x=>x.id===id);const dropMeds=meds.filter(x=>x.memberId===id);const dropFevers=fevers.filter(x=>x.memberId===id);const dropGrowth=growth.filter(x=>x.memberId===id);const dropLabs=labs.filter(x=>x.memberId===id);const dropVitals=vitals.filter(x=>x.memberId===id);setMembers(rest);setSelId(rest[0]?.id||"");setMeds(meds.filter(x=>x.memberId!==id));setFevers(fevers.filter(x=>x.memberId!==id));setGrowth(growth.filter(x=>x.memberId!==id));setLabs(labs.filter(x=>x.memberId!==id));setVitals(vitals.filter(x=>x.memberId!==id));import('../utils/syncDeletion.js').then(m=>{m.tombstoneNow('family',goneMember?[goneMember]:[],'rfq_fam_members');m.tombstoneNow('meds',dropMeds,'rfq_fam_meds');m.tombstoneNow('family',dropFevers,'rfq_fam_fevers');m.tombstoneNow('family',dropGrowth,'rfq_fam_growth');m.tombstoneNow('family',dropLabs,'rfq_fam_labs');m.tombstoneNow('family',dropVitals,'rfq_fam_vitals')}).catch(()=>{})}}/>
+  return <div className="space-y-4">
+    {/* Ahmed, 9 Dec (app-screens pass): the screen opened on small print, a card of buttons and nine equal tiles,
+        and the one thing a parent opens it for - what is waiting today - was a grey strip inside the member card,
+        drawn only when something existed. It opens on that now. The all-clear line names what it checked, because
+        «كله تمام» alone is a claim the reader cannot audit. A late vaccine carries how late and the next step, not
+        a colour: red on a family screen is what makes people stop opening it. */}
+    {active&&<section key={active.id} data-testid="family-waiting" aria-label="اللي مستني منك" className="rf-pane-in space-y-1 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
+      <p className="text-[13px] font-bold text-nile dark:text-white">اللي مستني منك عند {active.id==='self'||active.relation==='شخصي'?'الأسرة':active.name}</p>
+      {dueDose&&<p className="text-xs leading-6 text-slate-700 dark:text-slate-300">دواء مستحق النهارده · <bdi className="font-extrabold text-nile dark:text-mint">{dueDose.name}</bdi>{dueDose.dose?<span className="text-slate-500"> · {dueDose.dose}</span>:null} · سجّله من «الأدوية والجرعات» لما تاخده</p>}
+      {lateVaccine&&<p className="text-xs leading-6 text-slate-700 dark:text-slate-300">تطعيم <bdi className="font-extrabold text-nile dark:text-mint">{lateVaccine.label}</bdi> فات من <bdi className="rf-num font-extrabold text-nile dark:text-mint">{lateVaccineNx.days}</bdi> يوم · احجزه في الوحدة الصحية وسجّله من «التطعيمات»</p>}
+      {openFever&&<p className="text-xs leading-6 text-slate-700 dark:text-slate-300">حرارة <bdi className="rf-num font-extrabold text-nile dark:text-mint">{openFever.temp}°</bdi> لسه مفتوحة · كمّل القياس من «سجل الحرارة»</p>}
+      {!dueDose&&!lateVaccine&&!openFever&&<p data-testid="family-all-clear" className="text-xs leading-6 text-slate-700 dark:text-slate-300">كله تمام · مفيش جرعة دواء مستحقة النهارده، ولا تطعيم متأخر، ولا حرارة مفتوحة{lastLab?<span> · آخر تحليل <bdi className="font-extrabold text-nile dark:text-mint">{lastLab.name}</bdi>{lastLab.date?<span> من <bdi>{arDate(lastLab.date)}</bdi></span>:null}</span>:null}</p>}
+    </section>}
+    <div className="flex flex-wrap items-center gap-2 text-xs leading-5 text-slate-600 dark:text-slate-300"><span className="min-w-0 flex-1">{lang==='en'?"Family records stay on your device, not medical advice":"سجلات أسرتك على جهازك، مش نصيحة طبية"}</span><button type="button" aria-expanded={familyDetailsOpen} aria-controls="family-details-note" onClick={()=>setFamilyDetailsOpen(open=>!open)} className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl border border-line bg-white px-3 text-xs font-bold text-brand shadow-sm active:scale-[0.98] dark:border-night-line dark:bg-night-2 dark:text-mint">{lang==='en'?(familyDetailsOpen?'Hide details':'Details'):(familyDetailsOpen?'إخفاء':'التفاصيل')}<ChevronDown size={14} aria-hidden="true" className={'transition-transform '+(familyDetailsOpen?'rotate-180':'')}/></button></div>{familyDetailsOpen&&<p id="family-details-note" className="text-xs leading-5 text-slate-600 dark:text-slate-400">{lang==='en'?"This section is for organising your family's records and reminders. It is not medical advice. Ask your doctor about any treatment.":'القسم ده لتنظيم سجلات وتذكيرات أسرتك بس، مش نصيحة طبية. اسأل دكتورك في أي علاج. بياناتك محفوظة على جهازك.'}</p>}<ConfirmModal open={!!delMemberId} danger title="حذف فرد من الأسرة" message={`هل تريد حذف ${active?.name||""} وكل بياناته؟`} onCancel={()=>setDelMemberId(null)} onConfirm={()=>{const id=delMemberId;setDelMemberId(null);const rest=members.filter(x=>x.id!==id);const goneMember=members.find(x=>x.id===id);const dropMeds=meds.filter(x=>x.memberId===id);const dropFevers=fevers.filter(x=>x.memberId===id);const dropGrowth=growth.filter(x=>x.memberId===id);const dropLabs=labs.filter(x=>x.memberId===id);const dropVitals=vitals.filter(x=>x.memberId===id);setMembers(rest);setSelId(rest[0]?.id||"");setMeds(meds.filter(x=>x.memberId!==id));setFevers(fevers.filter(x=>x.memberId!==id));setGrowth(growth.filter(x=>x.memberId!==id));setLabs(labs.filter(x=>x.memberId!==id));setVitals(vitals.filter(x=>x.memberId!==id));import('../utils/syncDeletion.js').then(m=>{m.tombstoneNow('family',goneMember?[goneMember]:[],'rfq_fam_members');m.tombstoneNow('meds',dropMeds,'rfq_fam_meds');m.tombstoneNow('family',dropFevers,'rfq_fam_fevers');m.tombstoneNow('family',dropGrowth,'rfq_fam_growth');m.tombstoneNow('family',dropLabs,'rfq_fam_labs');m.tombstoneNow('family',dropVitals,'rfq_fam_vitals')}).catch(()=>{})}}/>
     {storeWarn&&<div role="alert" className="rounded-2xl border border-amber-400/60 bg-amber-50 p-3 text-xs leading-6 text-amber-950 dark:border-amber-500/40 dark:bg-night-2 dark:text-amber-200">
       <b>مقدرناش نحفظ آخر تغيير على الموبايل.</b> مساحة التطبيق اتملّت، والتغييرات الجديدة مش محفوظة وممكن تضيع لو قفلت التطبيق. صدّر بيانات الأسرة دلوقتي، وبعدها امسح صور تحاليل قديمة عشان الحفظ يرجع.
       <button type="button" onClick={exportHealth} className="mt-2 block rounded-xl bg-brand px-3 py-2 font-bold text-white">صدّر بيانات الأسرة دلوقتي</button>
@@ -435,7 +448,10 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
         <div className="min-w-[160px] flex-1">
           <h2 className="font-bold text-base text-nile dark:text-white">{trEn(tx('family-home-title'), lang)}</h2>
         </div>
-        <button onClick={()=>{setEditId(null);setMName('');setMBirth('');setShowAddMem(!showAddMem)}} className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white shadow-sm"><Plus size={15}/>إضافة فرد</button>
+        {/* One accent per screen (Ahmed, 9 Dec): the action this screen is opened for is recording a dose or a visit, which
+            lives with the records below. Adding a person is setup, done once, so it keeps the same weight as the other
+            quiet controls instead of being a second solid green button competing with it. */}
+        <button onClick={()=>{setEditId(null);setMName('');setMBirth('');setShowAddMem(!showAddMem)}} className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl border border-line px-3 py-2 text-xs font-bold text-nile dark:border-night-line dark:text-mint"><Plus size={15}/>إضافة فرد</button>
       </div>
       {/* The spending line used to be its own full-width box under this card: a second card, saying one thing,
           costing a row of the screen. It belongs to the household it describes, so it lives in the card's own header
@@ -460,12 +476,6 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
       </div>
       {/* Switching member swapped the whole summary in one frame: no sense of which way the card moved. The app's
           own pane rise, keyed by the member, so it reads as the same card changing rather than a new screen. */}
-      {active&&(dueDose||lateVaccine||openFever||lastLab)&&<div key={active.id} className="rf-pane-in space-y-1 rounded-2xl bg-paper p-3 text-xs leading-5 text-slate-700 dark:bg-night dark:text-slate-300">
-        {dueDose&&<p>الجرعة المستحقة · <bdi className="font-extrabold text-nile dark:text-mint">{dueDose.name}</bdi></p>}
-        {lateVaccine&&<p>تطعيم متأخر · <bdi className="font-extrabold text-nile dark:text-mint">{lateVaccine.label}</bdi></p>}
-        {openFever&&<p>آخر حرارة · <bdi className="rf-num font-extrabold text-nile dark:text-mint">{openFever.temp}°C</bdi></p>}
-        {lastLab&&<p>آخر تحليل · <bdi className="font-extrabold text-nile dark:text-mint">{lastLab.name}</bdi></p>}
-      </div>}
       {active&&calcAge(active.birthDate).invalid&&<p role="alert" className="rounded-xl border border-amber-400/60 bg-amber-50 p-2.5 text-xs font-bold leading-6 text-amber-950 dark:border-amber-500/40 dark:bg-night dark:text-amber-200">تاريخ الميلاد المسجّل بعد النهارده، فالتطعيمات مش هتتحسب صح. عدّله من «تعديل بيانات».</p>}
 
       {active&&<div className="space-y-2 text-xs">
@@ -474,7 +484,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
             row at the same weight, which is what made the card read as a wall of buttons rather than a place
             (Ahmed, 8 Dec: «حاسس إن في حاجات محتاجة تنظيم»). They live one tap deeper now, and nothing was removed. */}
         <div className="flex flex-wrap items-center gap-2">
-          <button disabled={locked} onClick={startEdit} className="inline-flex min-h-11 items-center whitespace-nowrap rounded-xl bg-brand px-4 py-2 font-bold text-white shadow-sm disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{(active.id==='self'||active.relation==='شخصي')?'تعديل بياناتي':`تعديل بيانات ${active.name}`}</button>
+          <button disabled={locked} onClick={startEdit} className="inline-flex min-h-11 items-center whitespace-nowrap rounded-xl border border-line px-3 py-2 font-bold text-slate-700 disabled:border-slate-200 disabled:text-slate-400 dark:border-night-line dark:text-slate-200">{(active.id==='self'||active.relation==='شخصي')?'تعديل بياناتي':`تعديل بيانات ${active.name}`}</button>
           <button type="button" aria-expanded={moreOpen} aria-controls="family-member-more" onClick={()=>{if(moreOpen)setCardOptions(false);setMoreOpen(value=>!value)}} className="inline-flex min-h-11 items-center gap-1 whitespace-nowrap rounded-xl border border-line px-3 font-bold text-slate-700 dark:border-night-line dark:text-slate-200">{moreOpen?'أقل':'المزيد'}<ChevronDown size={14} aria-hidden="true" className={'transition-transform '+(moreOpen?'rotate-180':'')}/></button>
         </div>
         {moreOpen&&<div id="family-member-more" className="space-y-2 rounded-2xl bg-paper p-3 dark:bg-night">
@@ -531,8 +541,19 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
         the last thing on a screen holding someone's medications and lab results. */}
     <FamilyHousehold activeChild={locked?null:active} meds={locked?[]:mMeds} isPro={isPro} hasFamilyPro={hasFamilyPro} onNotice={setNotice}/>
 
-    <div className="min-w-0"><SectionSwitch label={tx('family-sections-label')} value={tab} onChange={setTab} scroll
-      options={ [['vaccines',tx('family-tab-vaccines'),Syringe],['meds',tx('family-tab-meds'),Pill],['vitals',tx('family-tab-vitals'),Activity],['emergency',tx('family-tab-emergency'),ShieldCheck],['fever',tx('family-tab-fever'),Thermometer],['growth',tx('family-tab-growth'),TrendingUp],['labs',tx('family-tab-labs'),FlaskConical],['qa',tx('family-tab-qa'),BookOpen],['firstaid',tx('family-tab-firstaid'),ShieldCheck]].filter(([key])=>!isAdultMem(active)||!['vaccines','growth'].includes(key)) }  wrap /></div>
+    {/* Records and emergency are two different errands, and they used to be nine equal tiles in one wall, which is
+        what made this screen read as a settings drawer (Ahmed, 9 Dec: «طوارئ» sitting as a peer of «التحاليل»). The
+        records keep the switch. Emergency gets its own row under a single hairline, with one sentence saying who it is
+        for, and no box around it: space does the grouping. */}
+    <div className="min-w-0 space-y-3">
+      <SectionSwitch label={tx('family-sections-label')} value={tab} onChange={setTab} scroll
+        options={ [['vaccines',tx('family-tab-vaccines'),Syringe],['meds',tx('family-tab-meds'),Pill],['vitals',tx('family-tab-vitals'),Activity],['fever',tx('family-tab-fever'),Thermometer],['growth',tx('family-tab-growth'),TrendingUp],['labs',tx('family-tab-labs'),FlaskConical],['qa',tx('family-tab-qa'),BookOpen]].filter(([key])=>!isAdultMem(active)||!['vaccines','growth'].includes(key)) }  wrap />
+      <div className="border-t border-line pt-3 dark:border-night-line">
+        <p className="mb-1 text-xs leading-5 text-slate-600 dark:text-slate-300">لو حد اتأذى أو محتاج إسعاف دلوقتي</p>
+        <SectionSwitch bare label={tx('family-emergency-label')} value={tab} onChange={setTab}
+          options={[['emergency',tx('family-tab-emergency'),ShieldCheck],['firstaid',tx('family-tab-firstaid'),ShieldCheck]]} wrap />
+      </div>
+    </div>
 
     {/* A household with no child gets one sentence, not a notice, and it sits under the section switch rather than in
         the member card: in the card it pushed the tabs 66px down and the row landed under the tab bar at 320 (9 Dec).

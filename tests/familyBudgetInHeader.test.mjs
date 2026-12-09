@@ -12,7 +12,9 @@ test('the budget line is not a card of its own any more',()=>{
 })
 
 test('it is in the household header, with its amount and its link',()=>{
-  const card=src.slice(src.indexOf("trEn(tx('family-home-title'), lang)"),src.indexOf("trEn(tx('family-home-title'), lang)")+1400)
+  // The window is a character budget, not a rule: 9 Dec added a comment inside the card header (the «إضافة فرد»
+  // button stopped being a second accent), so the same card now needs a wider window. The assertions are unchanged.
+  const card=src.slice(src.indexOf("trEn(tx('family-home-title'), lang)"),src.indexOf("trEn(tx('family-home-title'), lang)")+1900)
   assert.ok(card.includes('budgetLine&&<p'),'the budget sits inside the household card')
   assert.ok(card.indexOf('budgetLine&&<p')<card.indexOf("tx('family-members-label')"),'above the members row, in the card header')
   assert.ok(card.includes('budgetLine.amountText'),'with the amount')

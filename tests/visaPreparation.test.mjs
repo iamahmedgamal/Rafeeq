@@ -14,4 +14,4 @@ test('compound source rows split into individually checkable papers without clai
 // The dollar pill under the card is gone (7 Dec): the rate is the left end of the card's strip, and that end is
 // its own tap target into العملات while the rest of the card opens الصلاة, so the route a person had before
 // tonight is still there. Travel still opens on currencies and gold.
-test('the home rate opens the currency panel, and Travel still starts on currencies and gold',()=>{const h=fs.readFileSync('src/components/HomeHub.jsx','utf8');assert.ok(h.includes('data-testid="home-prayer-strip"'));assert.ok(h.includes("openPortal('abroad',{section:'currency'})"));const a=fs.readFileSync('src/components/Abroad.jsx','utf8');assert.match(a,/initialSection = 'currency'/)})
+test('the home rate opens the currency panel, and Travel still starts on currencies and gold',()=>{const h=fs.readFileSync('src/components/HomeHub.jsx','utf8');assert.ok(h.includes('data-testid="home-thin-line"'));assert.ok(h.includes("openPortal('abroad',{section:'currency'})"));const a=fs.readFileSync('src/components/Abroad.jsx','utf8');assert.match(a,/initialSection = 'currency'/)})

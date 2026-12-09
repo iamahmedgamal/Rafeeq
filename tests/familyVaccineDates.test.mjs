@@ -23,24 +23,24 @@ test('next vaccine stage: upcoming first, missed shown as overdue and never as t
 })
 
 import fs from 'node:fs'
-// Ahmed, 9 Dec: «البالونة العايمة تتشال… الـR اللي في الهيدر هو نفسه يبقى زرار المساعد - 44×44، بحلقة ومظهر
-// مميز عن لوجو ساكت، وaria-label «اسأل رفيق»». The coverage stays the same, the entry moved: every tab still has
-// a named assistant entry, it is 44x44, and the balloon that used to cover the cards is gone.
-test('Ask Rafeeq has a 44px named entry in the app bar on every tab, and no floating balloon', () => {
+// Ahmed, 9 Dec (17:11 video): the assistant's entry is a pulsing mark at the bottom of the screen now, and the app
+// bar carries the logo again. The coverage stays the same: every tab still has one named way into the assistant.
+test('Ask Rafeeq has one named, pulsing entry at the bottom on every tab but its own', () => {
   const ai = fs.readFileSync('src/components/AiAssistant.jsx', 'utf8')
   assert.ok(!ai.includes('assistant-floating-entry'), 'the floating balloon is back')
-  assert.ok(!ai.includes('rf-ai-entry'), 'the floating balloon styles are back')
-  const at = ai.indexOf('data-testid="assistant-header-entry"')
-  assert.ok(at > 0, 'the app bar entry is not rendered by the assistant')
-  const entry = ai.slice(Math.max(0, at - 320), at + 200)
+  assert.ok(!ai.includes('assistant-header-entry'), 'the app bar entry is back')
+  const at = ai.indexOf('data-testid="assistant-bottom-entry"')
+  assert.ok(at > 0, 'the bottom entry is not rendered by the assistant')
+  const entry = ai.slice(Math.max(0, at - 320), at + 300)
   assert.match(entry, /aria-label=\{tx\('ai-ask'\)\}/)
-  assert.match(entry, /h-11 w-11/)
-  // 9 Dec: the ring is on the 36dp disc inside the 44dp button now, not on the button itself.
-  assert.match(entry, /h-9 w-9/)
-  assert.match(entry, /ring-\[1\.5px\] ring-brand\/20/)
+  assert.match(entry, /rf-ask-entry-btn/)
   assert.ok(!entry.includes("tab!=='home'"), 'the entry is withheld on home')
   const app = fs.readFileSync('src/App.jsx', 'utf8')
-  assert.equal((app.match(/<AskEntry onOpen=\{\(\)=>openPortal\('ask'\)\}/g) || []).length, 2, 'the home bar and the sub-screen bar both need the entry')
+  assert.equal((app.match(/<AskEntry onOpen=\{\(\)=>openPortal\('ask'\)\}\/>/g) || []).length, 1, 'one entry, in the assistant host')
+  // Ahmed, 9 Dec: the mark's bottom padding follows the mark, so the render condition moved behind askEntryShown.
+  // The intent is unchanged: the entry is not drawn over the assistant, nor over a keyboard.
+  assert.match(app, /const askEntryShown=liveSection\(live,'ask'\)\.state==='active'&&tab!=='ask'/, 'the entry is not withheld from the assistant tab')
+  assert.match(app, /\{askEntryShown&&!keyboardOpen/, 'the entry is not drawn over the assistant or a keyboard')
 })
 
 test('an upcoming stage does not hide an older overdue stage', async () => {

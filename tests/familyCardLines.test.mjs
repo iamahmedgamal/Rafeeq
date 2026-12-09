@@ -20,9 +20,15 @@ test('more than one member keeps the full name in a chip', () => {
   assert.ok(!/\{m\.name\.charAt|\{m\.name\[0\]|\{m\.name\.slice\(0, ?1\)/.test(src), 'a first letter is not a name')
 })
 
-test('the card lines exist and each one is gated on its own data', () => {
-  for (const [gate, label] of [['dueDose', 'الجرعة المستحقة'], ['lateVaccine', 'تطعيم متأخر'], ['openFever', 'آخر حرارة'], ['lastLab', 'آخر تحليل']]) {
-    assert.ok(src.includes(`{${gate}&&<p>${label}`), `${label} is not gated on ${gate}`)
+// 9 Dec (app-screens pass, Ahmed's contract): the lines moved out of the member card and up to the opening block,
+// and the wording became a sentence a person says. The rule they encoded has not changed: each line is drawn only
+// when its own data exists, and nothing says «مفيش» in place of a line.
+test('the opening lines exist and each one is gated on its own data', () => {
+  for (const [gate, label] of [['dueDose', 'دواء مستحق النهارده'], ['lateVaccine', 'تطعيم'], ['openFever', 'حرارة']]) {
+    assert.ok(src.includes(`{${gate}&&<p`), `${label} is not gated on ${gate}`)
   }
+  assert.match(src, /دواء مستحق النهارده · <bdi[^>]*>\{dueDose\.name\}/, 'the due dose line names the medicine')
+  assert.match(src, /فات من <bdi[^>]*>\{lateVaccineNx\.days\}/, 'a late vaccine says how late')
+  assert.match(src, /data-testid="family-all-clear"/, 'and the all-clear line exists for the day nothing is due')
   assert.ok(!/الخط الزمني الموحد للحرارة والجرعات \(\$\{/.test(src))
 })

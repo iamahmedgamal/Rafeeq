@@ -14,7 +14,9 @@ test('the community screen settles in like the other sections',()=>{
 })
 
 test('switching member in the family card is a change, not a new screen',()=>{
-  assert.match(family,/<div key=\{active\.id\} className="rf-pane-in space-y-1 rounded-2xl bg-paper/,'keyed by the member, so the pane animates on a change of member')
+  // 9 Dec (app-screens pass): the pane that changes with the member is the opening «اللي مستني منك» block now, not
+  // the grey strip inside the card. Same intent: keyed by the member, so switching a member reads as a change.
+  assert.match(family,/<section key=\{active\.id\} data-testid="family-waiting"[^>]*className="rf-pane-in/,'keyed by the member, so the pane animates on a change of member')
 })
 
 test('the animation is the app\'s own, and reduce-motion turns it off',()=>{

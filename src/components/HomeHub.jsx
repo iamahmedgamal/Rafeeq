@@ -19,7 +19,6 @@ import { loadPrayerSchedule, prayerCityPreference, prayerCountryCityPreference, 
 import { clearObsoleteGpsPrayerNotifications, scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { syncAllWidgets } from '../utils/widgets'
 import { expensesCardCaption, expensesWidgetData } from '../utils/expensesStore'
-import { readWirdResume, wirdSurahLabel } from '../utils/wirdResume'
 import HomeSectionsHeader from './HomeSectionsHeader'
 import FitWords from './FitWords'
 import { arCount, MEMBERS_FORMS } from '../utils/arPlural'
@@ -235,7 +234,6 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
     return {member,vaccine:vaccine?.overdue?vaccine:null,med,fever,lab}
   })
   const showFamily=HEALTH_FEATURES&&sectionActive('family')&&famList.length>0&&!editOrder
-  const wird=worshipActive?readWirdResume():null
   // The errand the card offers is read through the same rule the «مشاويري» button counts with
   // (utils/tripBasket.js): a row is a trip only while the catalog answers for its service. Taking the
   // first stored row instead offered a card for a service nothing could open, and no screen could
@@ -278,11 +276,10 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   // line says which kind of date it is: «(تقدير)» is a calculated day, not Dar al-Ifta's statement.
   const hijriEstimated=Boolean(pt)&&isEgyptPlace(pt)&&egyptHijri(todayKey)?.estimated===true
   const hijriTodayText=hijriHomeLabel(hijriToday,hijriEstimated)
-  // The strip's two ends, and whether there is a strip at all: with neither value the card keeps its own
-  // bottom corners instead of ending on an empty band.
+  // The thin line's two ends, and whether there is a line at all: with neither value nothing is drawn under
+  // the card rather than an empty row.
   const stripPlace=worshipActive?prayerPlace:''
   const homeRate=abroadActive&&fx?.rates?.USD?exchangeRateLabel(fx.rates.USD):''
-  const showStrip=Boolean(stripPlace)
   const align=lang==='en'?'text-left':'text-right'
   // Every control on this screen answers a press with the same named answer: 120ms on
   // cubic-bezier(.2,.7,.3,1), a small press-in. Written at the element that uses it so the duration and the
@@ -313,13 +310,11 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       <SearchComponent openPortal={openPortal} openService={openService} sections={searchSections} t={t} lang={lang} remoteCfg={remoteCfg} live={live}/>
     </section>
 
-    {/* The prayer card, 7 Dec: a 134dp body with a strip fused to its bottom edge, then the trip as a bare 34dp
-        row 8dp under it. 8 Dec, from Ahmed's critique of the home screen: the card looked empty underneath and
-        ended on a bare band, so the strip is now a drawn surface (horizon wash and a low skyline) instead of a flat
-        fill, and the dollar rate moved back onto that line, beside the place and the temperature, rather than
-        sitting alone as its own row under the card. */}
+    {/* The prayer card, 7 Dec: a 134dp body with a strip fused to its bottom edge. Ahmed, 9 Dec (17:11 video):
+        «الجيزة» comes out of that green foot, and the place, its temperature and the dollar sit on one thin line
+        under the card instead - so the card ends on its own surface now and the line carries both ends. */}
     <div className="space-y-2">
-      {worshipActive&&<section aria-label="النهارده" className={'rf-prayer-card'+((showStrip||homeRate||(wird&&!editOrder))?'':' rf-no-strip')}>
+      {worshipActive&&<section aria-label="النهارده" className="rf-prayer-card">
         <button onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className={'rf-prayer-body rf-tap '+TAP+' '+align}>
           <div className="flex items-center gap-2 text-[14px] font-normal leading-[18px]">
             <span aria-hidden="true" className="rf-prayer-dot shrink-0"/>
@@ -341,28 +336,25 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
             <div className="rf-prayer-fill h-full rounded-full" style={{width:`${100-prayerProgress.pct}%`,background:'var(--rf-card-amber)'}}/>
           </div>}
         </button>
-          {/* 8 Dec: the ward card was its own 66dp card under the prayer card. It is one line inside the card now,
-              on the same surface, and it keeps its own tap so resuming the Quran is still one press away. */}
-          {wird&&!editOrder&&<button type="button" data-testid="wird-resume" onClick={()=>openPortal('worship',{sub:'quran',page:wird.page})} className={'rf-prayer-wird rf-tap '+TAP}>
-            <span className="shrink-0 font-bold">وردك</span>
-            <span className="rf-num shrink-0 font-bold">{wird.page}</span>
-            <span className="shrink-0 opacity-70">·</span>
-            <span className="min-w-0 truncate">{wirdSurahLabel(wird)}</span>
-            <Chev size={14} className="ms-auto shrink-0 opacity-80" aria-hidden="true"/>
-          </button>}
-          {(showStrip||homeRate)&&<div data-testid="home-prayer-strip" className="rf-prayer-strip">
-          {stripPlace&&<span className="rf-prayer-strip-end"><MapPin size={12} className="shrink-0" aria-hidden="true"/><span>{weather?.temp!=null?`${stripPlace} ${LRI}${weather.temp}°${PDI}`:stripPlace}</span></span>}
-        </div>}
       </section>}
-      {/* 9 Dec, from the video: the currency sat on the prayer card's green. It is its own thin white row
-          below the card now - the same weight as «مشوار قادم», not the prayer card's colour. */}
-      {homeRate&&<button type="button" data-testid="home-rate-row" onClick={()=>openPortal('abroad',{section:'currency'})} className={'rf-trip-row rf-tap '+TAP}>
-        {/* The row read «دولار = 54.09 ج.م» with nothing saying what the number was. The label names it now, in the
-            same 12.5px weight, so the row says a fact instead of leaving an equation fragment on the screen. */}
-        <span className="shrink-0 text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-card-ink)'}}>سعر الدولار النهارده</span>
-        <span className="min-w-0 truncate text-[12.5px] font-normal leading-4 rf-num" style={{color:'rgb(var(--c-brand-ink))'}}>= {LRI}{homeRate}{PDI} ج.م</span>
-        <Chev size={16} className="ms-auto shrink-0" style={{color:'var(--rf-card-2nd-ink)'}} aria-hidden="true"/>
-      </button>}
+      {/* Ahmed, 9 Dec (17:11 video): the place left the card's green foot and the dollar left its own row. One
+          thin line under the card holds both ends of it now - the place and its temperature at one end, the dollar
+          at the other - and each end is its own tap, so nothing on this line is decoration. The ward line («وردك»)
+          is not on this card any more: it lives in the worship tab, where the reading happens. */}
+      {(stripPlace||homeRate)&&<div data-testid="home-thin-line" className="rf-thin-line">
+        {stripPlace&&<button type="button" data-testid="home-place-line" onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className={'rf-thin-line-end rf-tap '+TAP}>
+          <MapPin size={12} className="shrink-0" aria-hidden="true"/>
+          <span className="min-w-0 truncate text-[12.5px] font-semibold leading-4">{stripPlace}</span>
+          {weather?.temp!=null&&<span className="rf-num shrink-0 text-[12.5px] font-normal leading-4" style={{color:'rgb(var(--c-brand-ink))'}}>{LRI}{weather.temp}°{PDI}</span>}
+        </button>}
+        {homeRate&&<button type="button" data-testid="home-rate-row" onClick={()=>openPortal('abroad',{section:'currency'})} className={'rf-thin-line-end rf-thin-line-rate rf-tap '+TAP}>
+          {/* The row read «دولار = 54.09 ج.م» with nothing saying what the number was. The label names it, and it is
+              «الدولار النهارده» rather than «سعر الدولار النهارده» because this end now shares the line with the
+              place: at 320 the longer label left the two ends 2dp of air between them. */}
+          <span className="min-w-0 truncate text-[12.5px] font-semibold leading-4">الدولار النهارده</span>
+          <span className="shrink-0 text-[12.5px] font-normal leading-4 rf-num" style={{color:'rgb(var(--c-brand-ink))'}}>= {LRI}{homeRate}{PDI} ج.م</span>
+        </button>}
+      </div>}
       {nextTrip&&<button type="button" data-testid="home-trip-row" onClick={()=>nextTrip.svc?openService(nextTrip.svc):openPortal('services')} className={'rf-trip-row rf-tap '+TAP}>
         <FileText size={16} className="shrink-0" style={{color:'var(--rf-card-2nd-ink)'}} aria-hidden="true"/>
         <span className="shrink-0 text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-card-ink)'}}>مشوار قادم</span>

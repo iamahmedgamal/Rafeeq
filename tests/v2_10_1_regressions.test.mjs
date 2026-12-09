@@ -65,17 +65,14 @@ test('assistant is a visible named floating button with a real tap target and co
   const fab = read('src/components/AiAssistant.jsx')
   // A negative inline margin pushed the handle off-screen in RTL; it must stay inside the viewport with a real tap target.
   assert.doesNotMatch(fab, /marginInlineStart:\s*-/)
-  // Ahmed, 9 Dec: the entry is the app-bar mark now, still a real 44x44 tap target.
-  assert.match(fab, /export function AskEntry\(\{ onOpen, mark = 28 \}\)/)
-  // 9 Dec: the ring is on a 36dp disc inside the 44dp button, and the tap target is still 44x44.
-  // Requirement changed the same day, from the validator: a -4dp inline margin on the button put its hit area over
-  // the last 4dp of the header title, so pressing the end of «صلاتك ومصحفك» opened the assistant. The 4dp the title
-  // needs comes from the header row's gap now (App.jsx, sub-screen row: gap-1), so the button carries no negative
-  // margin at all and its hit area starts where its own 44dp box starts.
-  assert.match(fab, /className="grid h-11 w-11 shrink-0 place-items-center rounded-full"/)
+  // Ahmed, 9 Dec (17:11 video): the entry is the assistant's own mark at the bottom of the screen now, and it is
+  // still a real tap target: 52dp of button, drawn in the stylesheet, with no negative margin anywhere.
+  assert.match(fab, /export function AskEntry\(\{ onOpen, mark = 30 \}\)/)
+  assert.match(fab, /className="rf-ask-entry-btn rf-tap"/)
+  const sheetCss = read('src/index.css')
+  assert.match(sheetCss, /\.rf-ask-entry-btn \{[^}]*width: 52px; height: 52px/, 'the entry is 52dp, over the 44dp minimum')
   assert.doesNotMatch(fab, /-mx-[0-9]/)
   assert.match(read('src/App.jsx'), /flex min-w-0 flex-1 items-center gap-1"/)
-  assert.match(fab, /h-9 w-9 place-items-center rounded-full ring-\[1\.5px\] ring-brand\/20/)
   assert.doesNotMatch(fab, /rounded-s-none|opacity-90/)
   const rooms = read('src/utils/communityProfile.js')
   for (const label of ['ورقك ومصالحك', 'مواصلاتك', 'بيتك وأسرتك']) assert.ok(rooms.includes(label), label)

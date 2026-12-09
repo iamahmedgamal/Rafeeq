@@ -12,9 +12,11 @@ const header = readFileSync(new URL('../src/components/HomeSectionsHeader.jsx', 
 const home = readFileSync(new URL('../src/components/HomeHub.jsx', import.meta.url), 'utf8')
 const fit = readFileSync(new URL('../src/components/FitWords.jsx', import.meta.url), 'utf8')
 
-test('the trip rows sit 15dp inside the card, on the strip\u2019s own inset', () => {
+test('the trip rows sit 15dp inside the card, on the thin line\u2019s own inset', () => {
   assert.ok(/\.rf-trip-row\s*\{[^}]*padding:\s*0 15px/.test(css), 'trip rows are inset 15dp on both sides')
-  assert.ok(/\.rf-prayer-strip\s*\{[^}]*padding:\s*0 15px/.test(css), 'the strip above them uses the same 15dp inset')
+  // 9 Dec (17:11 video): the green strip that set this inset is gone, and the line that replaced it under the card
+  // keeps the same 15dp, so the rows and the line still line up on one edge.
+  assert.ok(/\.rf-thin-line\s*\{[^}]*padding:\s*0 15px/.test(css), 'the line under the card uses the same 15dp inset')
   assert.ok(/\.rf-trip-row\s*\{[^}]*height:\s*34px/.test(css), 'the row is still 34dp tall')
 })
 

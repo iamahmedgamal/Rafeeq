@@ -10,9 +10,12 @@ const hub = fs.readFileSync(new URL('../src/components/HomeHub.jsx', import.meta
 const app = fs.readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
 
 test('«كمّل وردك» prints its number once: the badge, not the line under it', () => {
-  assert.ok(hub.includes('{wird.page}</span>'), 'the page is the badge')
+  // 9 Dec, the 17:11 video: the ward line left the home card - it lives in the worship tab, where the reading
+  // happens - so the card no longer prints the page at all. The label rules the line used are still the ones the
+  // worship screen prints, and they still never repeat the page number.
+  assert.equal(hub.includes('data-testid="wird-resume"'), false, 'the ward line is back on the home card')
+  assert.equal(hub.includes('{wirdSurahLabel(wird)}'), false, 'the ward line still draws its surah on home')
   assert.equal(hub.includes('wirdResumeLabel'), false, 'the card no longer uses the label that repeats the page')
-  assert.ok(hub.includes('{wirdSurahLabel(wird)}'), 'the line under the title carries the surah')
   assert.equal(wirdSurahLabel({ page: 294, surahName: 'الكهف' }), 'سورة الكهف')
   assert.equal(wirdSurahLabel({ page: 294, surahName: 'سورة الكهف' }), 'سورة الكهف', 'the prefix is not doubled')
   assert.equal(wirdSurahLabel({ page: 294, surahName: '' }), 'تابع من حيث وقفت', 'with no surah the line says what the card is, not the number again')

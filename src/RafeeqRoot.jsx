@@ -16,11 +16,31 @@ const ProductsDirectory = LANDING_ONLY ? null : lazy(() => import('./components/
 const PLAY_BUILD = import.meta.env.VITE_PLAY_BUILD === '1'
 const Admin = LANDING_ONLY || PLAY_BUILD ? null : lazy(() => import('./Admin'))
 
-// The admin preview shows the app as a user first sees it: the app's own default (follow the device), never the
+// The admin preview shows the app as a user first sees it: the app's own default (light since 9 Dec), never the
 // dashboard's saved theme. It also never writes the shared 'theme' key, or opening the preview would change the dashboard.
 const isAdminPreview=()=>{try{return new URLSearchParams(location.search).get('admin_preview')==='1'}catch{return false}}
+// Ahmed, 9 Dec (17:11 video): the app is white now. The first run used to come up dark, and the Nov 30 default
+// followed the phone, so a phone in dark mode turned the intro, the notifications and the assistant sheet dark
+// green. The default is light; 'dark' is still a choice in the theme sheet, and a saved 'dark' is left alone
+// because it is someone's decision rather than the old default.
+const LIGHT_DEFAULT_KEY='rfq_light_default_2026_12_09'
+function firstRunTheme(){
+  if(isAdminPreview())return 'light'
+  const saved=readTheme()
+  try{
+    // One pass over a phone that already has a theme: 'system' was the old default, not a choice, so it goes
+    // light with the default it came from. Nothing else is rewritten, and the pass never runs twice.
+    if(saved&&!localStorage.getItem(LIGHT_DEFAULT_KEY)){
+      localStorage.setItem(LIGHT_DEFAULT_KEY,'1')
+      if(saved==='system'){localStorage.setItem('theme','light');return 'light'}
+    }
+  }catch{}
+  if(saved)return saved
+  try{if(!localStorage.getItem('rfq_theme_intro_done'))localStorage.setItem('rfq_theme_intro_pending','1')}catch{}
+  return 'light'
+}
 function useTheme(){
-  const [theme,setTheme]=useState(()=>{if(isAdminPreview())return 'system';const t=readTheme();if(t)return t;try{if(!localStorage.getItem('rfq_theme_intro_done'))localStorage.setItem('rfq_theme_intro_pending','1')}catch{}return 'dark'})
+  const [theme,setTheme]=useState(firstRunTheme)
   useEffect(()=>{
     const mq=window.matchMedia?.('(prefers-color-scheme: dark)')
     const apply=()=>{
@@ -50,7 +70,8 @@ function LoadingScreen({ admin = false, inline = false }) {
   // The theme class lands in an effect after the first paint, so the loader reads the saved theme itself
   // instead of waiting for it: a dark-mode user must not get a white flash before the first screen.
   const savedTheme = readTheme()
-  const dark = savedTheme === 'dark' || savedTheme === 'amoled' ? true : savedTheme === 'light' ? false : savedTheme ? !!window.matchMedia?.('(prefers-color-scheme: dark)')?.matches : true
+  // 9 Dec: with no saved theme the loader is white too, so the first paint and the app agree.
+  const dark = savedTheme === 'dark' || savedTheme === 'amoled' ? true : savedTheme === 'light' ? false : savedTheme ? !!window.matchMedia?.('(prefers-color-scheme: dark)')?.matches : false
   // Inline: a chunk loading inside a screen that already painted gets one line and a small mark,
   // never the viewport, so opening a lazy screen does not look like the app restarting.
   if (inline) return <div role="status" dir="rtl" className="flex flex-col items-center justify-center gap-2 px-6 py-8 text-center" style={{ color: dark ? '#94a3b8' : '#64748b' }}>

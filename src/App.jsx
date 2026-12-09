@@ -2041,7 +2041,13 @@ export default function SuperApp({theme,setTheme}){
   }
 
 
-  return <div className={"mx-auto max-w-xl pb-[calc(env(safe-area-inset-bottom,0px)+138px)] "+(tab==='products'?'px-2':'px-4')} lang={lang} dir={lang==='en'?'ltr':'rtl'}>
+  // The assistant's mark is fixed above the tab bar, so the scroll container has to end above it: the mark's own
+  // 52dp plus 16dp of air on top of the 138dp the tab bar already needs. Without it the last card of any screen sat
+  // under the mark (9 Dec, validator: «بذل منتجك» at 390, the row under it at 320). The padding does not follow the
+  // keyboard - the mark leaves when the keyboard opens, and a page that shortens under a typing thumb is worse
+  // than 68dp of air.
+  const askEntryShown=liveSection(live,'ask').state==='active'&&tab!=='ask'
+  return <div className={"mx-auto max-w-xl "+(askEntryShown?'pb-[calc(env(safe-area-inset-bottom,0px)+206px)]':'pb-[calc(env(safe-area-inset-bottom,0px)+138px)]')+" "+(tab==='products'?'px-2':'px-4')} lang={lang} dir={lang==='en'?'ltr':'rtl'}>
     <a href="#app-content" onClick={e=>{e.preventDefault();document.getElementById('app-content')?.focus()}} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 dark:focus:bg-night-2">{lang==='en'?'Skip to content':'انتقل إلى المحتوى'}</a>
     {topToast&&<div className="rf-toast-down fixed inset-x-4 top-3 z-50 mx-auto flex max-w-md items-center gap-1 rounded-2xl border border-brand/30 bg-nile text-white shadow-xl">
       <button type="button" onClick={()=>{const pid=topToast.postId||'';const cid=topToast.commentId||'';const isComm=topToast.from==='community_mention'||topToast.from==='community_reply'||topToast.from==='community_like'||!!pid;setTopToast(null);if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}))}openPortal(isComm?'community':'inbox')}} className="flex min-w-0 flex-1 items-center gap-3 px-3 py-3 text-start">
@@ -2059,7 +2065,10 @@ export default function SuperApp({theme,setTheme}){
     <header className={"rf-appbar sticky top-0 z-30 mb-2 flex items-center justify-between gap-2 border-b border-transparent pb-2 pt-[calc(env(safe-area-inset-top,0px)+8px)] dark:border-white/10 "+(tab==='products'?'-mx-2 px-2':'-mx-4 px-4')}>
       {isHome
         ?<div className="flex min-w-0 items-center gap-2.5">
-          {tab!=='emergency'&&['active','maintenance'].includes(liveSection(live,'ask').state)?<AskEntry onOpen={()=>openPortal('ask')} mark={28}/>:<Logo s={34}/>}
+          {/* Ahmed, 9 Dec (17:11 video): «اللوجو فوق يرجع للرئيسية». The mark is the mark again - the assistant
+              stopped borrowing this slot - and pressing it goes home from anywhere. The assistant's way in is the
+              entry at the bottom of the screen now. */}
+          <button type="button" onClick={goHome} aria-label={t('backHome')} data-testid="home-logo-home" className="rf-press shrink-0 rounded-[28%]"><Logo s={34}/></button>
           <div className="min-w-0 leading-tight">
             <p className="text-base font-bold text-nile dark:text-white">{t('appName')}</p>
             {appIsPro&&<p className="text-xs font-semibold text-brass-deep dark:text-brass">{t('proBadge')}</p>}
@@ -2069,7 +2078,7 @@ export default function SuperApp({theme,setTheme}){
           <button onClick={goHome} className="rf-icon-btn" aria-label={t('backHome')}>{lang==='en'?<ArrowLeft size={19}/>:<ArrowRight size={19}/>}</button>
           {/* The brand sits in the mark on a sub-screen, not as a word beside the title: «رفيق» + «فواتيرك بكام؟» read as one
               sentence at 14px/700 next to 15px/700 (Ahmed, 8 Dec). The mark still goes home, and a rule separates it. */}
-          {tab!=='emergency'&&['active','maintenance'].includes(liveSection(live,'ask').state)?<span className="flex shrink-0 items-center" data-ask-hint="off"><AskEntry onOpen={()=>openPortal('ask')} mark={24}/></span>:<span className="flex shrink-0 items-center"><Logo s={22}/></span>}
+          <button type="button" onClick={goHome} aria-label={t('backHome')} className="rf-press flex shrink-0 items-center rounded-[28%]"><Logo s={22}/></button>
           <span aria-hidden="true" className="mx-0.5 h-4 w-px shrink-0 bg-slate-200 dark:bg-night-line"/>
           {/* Measured on a 360 screen (9 Dec): the section title had 123px, and «صلاتك ومصحفك» needs 129px at 15px,
               so it wrapped and the second line sat on the header rule. At 14px it needs 121px and stays on one line;
@@ -2083,7 +2092,11 @@ export default function SuperApp({theme,setTheme}){
       </div>
     </header>
       {tab!=='emergency'&&['active','maintenance'].includes(liveSection(live,'ask').state)&&<div className="flex shrink-0 items-center" data-testid="assistant-floating-host">
-        {liveSection(live,'ask').state==='active'&&<AiAssistant remoteCfg={remoteCfg} lang={lang} tab={tab} autoOpen={tab==='ask'} openService={id=>openPortal('services',{service:id})}/>}
+        {liveSection(live,'ask').state==='active'&&<AiAssistant remoteCfg={remoteCfg} lang={lang} tab={tab} autoOpen={tab==='ask'} openService={id=>openPortal('services',{service:id})} onClosed={()=>{if(tab==='ask')openPortal('home',null,{replace:true})}}/>}
+        {/* Ahmed, 9 Dec (17:11 video): ««اسأل رفيق» لوجو تحت بينبض يفتح المساعد». The entry sits at the bottom of
+            every screen but the assistant's own, above the tab bar and clear of it, and it leaves with the bar when
+            the keyboard is up so it never sits on top of a field. */}
+        {askEntryShown&&!keyboardOpen&&!(permsIntro&&ok&&!themeIntro)&&<AskEntry onOpen={()=>openPortal('ask')}/>}
         {liveSection(live,'ask').state==='maintenance'&&tab!=='ask'&&<button type="button" onClick={()=>openPortal('ask')}  className="mb-3 min-h-[44px] rounded-full bg-nile px-2.5 py-1.5 text-[12px] font-bold text-white">{lang==='en'?'Ask Rafeeq':'اسأل رفيق'}</button>}
       </div>}
 
@@ -2237,7 +2250,10 @@ export default function SuperApp({theme,setTheme}){
       {tab==='emergency'&&<Emergency lang={lang} extra={remoteCfg?.extraEmergency||[]}/>}
       {tab==='inbox'&&<div className="space-y-3"><Inbox msgs={inbox} onOpenMsg={x=>{const pid=x.postId||'';const cid=x.commentId||'';if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}));openPortal('community')}else if(x.targetTab){openPortal(x.targetTab)}else if(String(x.from||'').startsWith('community')){openPortal('community')}}} onLoadOlder={inbox.loadOlder} hasOlder={inbox.hasOlder}/></div>}
       {tab==='suggest'&&<Support tickets={myTickets} listState={ticketSource.state} retryTickets={ticketSource.retry} capped={ticketSource.capped} hasOlder={ticketSource.hasOlder} loadOlder={ticketSource.loadOlder} olderBusy={ticketSource.olderBusy} olderError={ticketSource.olderError}/>}
-      {tab==='ask'&&<section className="space-y-2 rounded-2xl border border-line bg-white p-5 dark:border-night-line dark:bg-night-2"><h1 className="text-lg font-extrabold">{section.title||(lang==='en'?'Ask Rafeeq':'اسأل رفيق')}</h1>{remoteCfg.aiEnabled===false&&<p>{lang==='en'?'The assistant is unavailable right now.':'المساعد غير متاح حاليًا.'}</p>}</section>}
+      {/* Ahmed, 9 Dec (17:11 video): «الصفحة البيضاء «اسأل رفيق» تتشال». The ask tab drew a white card under the
+          sheet for no reason; openPortal('ask') already opens the sheet through autoOpen, and the sheet covers the
+          screen, so nothing is drawn behind it. Closing the sheet on this tab returns to the home screen instead of
+          leaving a blank page under it (onClosed on the assistant host above). */}
       <ProUpsellHost policy={policy} lang={lang} goToAccount={()=>{setTab('profile');ls.set('rfq_last_tab','profile')}}/>{tab==='profile'&&<div className="space-y-4"><Profile openSourcesReq={sourcesReq} accountTools={<><ProBanner lang={lang}/><SubscriptionCard lang={lang} policy={policy}/><RewardsCenter lang={lang}/></>} studioAssets={studio?.assets} rewardGrants={rewardGrants} theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenPermissions={()=>setPermsIntro(true)} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang}/></div>}
       </>}
     </Suspense></div></ErrorBoundary>
