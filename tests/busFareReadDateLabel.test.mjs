@@ -44,12 +44,14 @@ test('the same row prints a read day as a read day and a document date as the do
   const [read, doc] = await renderFares([readRow, documentRow])
 
   assert.match(read, /اتقرأت/, 'a fare read from a page says its day is the day we read it')
-  assert.match(read, /08\/12\/2026/, 'the read day prints in day/month/year')
+  // Decision, 9 Dec: every day a reader sees is written in words, the same formatter the hero uses. The day
+  // still says which day it is; only the shape changed, so the test holds the words rather than being dropped.
+  assert.match(read, /8 ديسمبر 2026/, 'the read day prints in words')
   assert.ok(!/الوثيقة بتاريخ/.test(read), 'a read day never claims to be the document date')
   assert.ok(!/bus-fare-document-date/.test(read), 'a read day never fills the document-date slot')
 
   assert.match(doc, /الوثيقة بتاريخ/, 'a document date says it is the document date')
-  assert.match(doc, /12\/03\/2026/, 'the document date prints in day/month/year')
+  assert.match(doc, /12 مارس 2026/, 'the document date prints in words')
   assert.ok(!/اتقرأت/.test(doc), 'a document date is never labelled as a day we read the page')
 })
 
@@ -68,7 +70,7 @@ test('the kind of day is decided where the day is chosen, not by the field it tr
 test('a reviewed fare prints its review day as a review, never as the document date', async () => {
   const [review] = await renderFares([reviewedRow])
   assert.match(review, /مراجعة/)
-  assert.match(review, /08\/12\/2026/)
+  assert.match(review, /8 ديسمبر 2026/)
   assert.ok(!/اتقرأت/.test(review), 'a review is not a read')
   assert.ok(!/الوثيقة بتاريخ/.test(review), 'a review day is not the document date')
 })
@@ -77,13 +79,15 @@ test('when the document prints its own last-update line, the read day still says
   const [stampRead] = await renderFares([{ ...base, source: stamped, sourceDocumentDate: '', readAt: '2026-12-08' }])
   assert.match(stampRead, /bus-fare-document-date/)
   assert.match(stampRead, /اتقرأت/)
-  assert.match(stampRead, /08\/12\/2026/)
+  assert.match(stampRead, /8 ديسمبر 2026/)
 })
 
 test('the same document day is not printed twice, once as the stamp and once as a bare date', async () => {
   const [stampDoc] = await renderFares([{ ...base, source: stamped, sourceDocumentDate: '2026-03-12', readAt: '' }])
   assert.match(stampDoc, /الوثيقة آخر تحديث/)
-  assert.ok(!/12\/03\/2026/.test(stampDoc), 'the stamp already carries the document day')
+  // The day now prints in words on both the stamp and the date slot, so "not printed twice" is counted rather
+  // than matched against one shape: the document day appears exactly once in the row.
+  assert.equal((stampDoc.match(/12 مارس 2026/g) || []).length, 1, 'the stamp already carries the document day')
   assert.ok(!/اتقرأت/.test(stampDoc), 'the document day is never labelled as a read day')
 })
 

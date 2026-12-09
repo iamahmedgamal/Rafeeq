@@ -13,6 +13,10 @@ import {
   cairoTerminalsWithLines,
 } from '../data/cairoTerminals.js'
 import { trEn } from '../utils/i18nContent'
+import { arDate } from '../utils/dateFormat.js'
+
+// The data carries machine dates; a reader gets words. A range keeps its «إلى» and each end is a day of its own.
+const wordsRange = text => String(text).split(' إلى ').map(arDate).join(' إلى ')
 
 // The printed terminals of Cairo and the lines the survey saw ending at them. The station list is the
 // governorate document; the line counts are a Transport for Cairo survey. Neither is availability: nothing
@@ -27,7 +31,7 @@ export default function CairoTerminalsCard({ lang = 'ar' }) {
     <div data-testid="cairo-terminals" className="space-y-2 rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
       <p className="flex items-center gap-1 font-bold"><MapPin size={14} aria-hidden="true"/> {trEn('المواقف النهائية والخطوط اللي بتخدمها', lang)}</p>
       <p data-testid="cairo-terminals-provenance" className="leading-5 text-slate-600 dark:text-slate-300">
-        {trEn('المحطات من مستند المحافظة «المحطات النهائية بنطاق محافظة القاهرة» المطبوع في', lang)} <bdi dir="ltr">{CTA_TERMINALS_PRINTED}</bdi>. {trEn('وعدد الخطوط اللي بتبدأ أو تنتهي عند الموقف من مسح', lang)} <bdi dir="ltr">{TFC_ATTRIBUTION}</bdi> {trEn('الميداني', lang)} <bdi dir="ltr">{TFC_FIELDWORK}</bdi>، {trEn('منشور برخصة', lang)} <bdi dir="ltr">{TFC_LICENCE}</bdi>، {trEn('نطاق البيانات', lang)} <bdi dir="ltr">{TFC_FEED_PERIOD}</bdi>.
+        {trEn('المحطات من مستند المحافظة «المحطات النهائية بنطاق محافظة القاهرة» المطبوع في', lang)} <bdi dir="ltr">{arDate(CTA_TERMINALS_PRINTED)}</bdi>. {trEn('وعدد الخطوط اللي بتبدأ أو تنتهي عند الموقف من مسح', lang)} <bdi dir="ltr">{TFC_ATTRIBUTION}</bdi> {trEn('الميداني', lang)} <bdi dir="ltr">{TFC_FIELDWORK}</bdi>، {trEn('منشور برخصة', lang)} <bdi dir="ltr">{TFC_LICENCE}</bdi>، {trEn('نطاق البيانات', lang)} <bdi dir="ltr">{wordsRange(TFC_FEED_PERIOD)}</bdi>.
       </p>
       <p className="leading-5 text-amber-800 dark:text-amber-200">
         {trEn('دي بيانات مسح، مش مباشرة: بتقول الخطوط اللي بتخدم كل موقف، ومش بتقول إن فيه مكان فاضي ولا ميعاد الرحلة الجاية.', lang)}

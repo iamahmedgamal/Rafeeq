@@ -126,7 +126,10 @@ function isoParts(value) {
 const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 
 export function arDate(value) {
-  const p = isoParts(value)
+  // A day may arrive as yyyy-mm-dd from the data, or already as dd/mm/yyyy from a field someone typed. Both are
+  // the same day and the reader sees the same words; only the shape of the input differs.
+  const typed = typeof value === 'string' && value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)
+  const p = isoParts(value) || (typed ? [+typed[3], +typed[2], +typed[1]] : null)
   if (!p) return value
   const [y, mo, d] = p
   return `${d} ${AR_MONTHS[mo - 1]} ${y}`

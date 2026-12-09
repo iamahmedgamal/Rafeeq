@@ -2,7 +2,7 @@ import { fareDisplay, fareAmountChunks } from '../utils/fareDisplay'
 import { busProvenanceKey, busProvenanceRowText } from '../utils/provenance.js'
 import { busBadgeNumber } from '../utils/busBadge.js'
 import { printedRouteForBusRow } from '../utils/cairoPrinted.js'
-import { dmy } from '../utils/dateFormat'
+import { arDate } from '../utils/dateFormat'
 
 // An amount that is only digits and separators prints left to right, so «25 - 13» cannot come out
 // as «13 - 25» in an RTL line. An amount with words in it keeps the paragraph's own direction.
@@ -49,7 +49,7 @@ export function BusFare({ row }) {
                 not printed a second time in another shape. */}
             {fare.documentStamp ? <span data-testid="bus-fare-document-date" className="whitespace-nowrap">الوثيقة آخر تحديث {fare.documentStamp}{' '}</span> : null}
             {showFareDate(fare)
-              ? <>{FARE_DATE_LABEL[fare.dateKind] ? <span className="whitespace-nowrap">{FARE_DATE_LABEL[fare.dateKind]}</span> : null}<bdi dir="ltr" className="whitespace-nowrap">{dmy(fare.date)}</bdi>{' '}</>
+              ? <>{FARE_DATE_LABEL[fare.dateKind] ? <span className="whitespace-nowrap">{FARE_DATE_LABEL[fare.dateKind]}</span> : null}<bdi dir="ltr" className="whitespace-nowrap">{arDate(fare.date)}</bdi>{' '}</>
               : null}
             {fare.source ? <a href={fare.source} target="_blank" rel="noreferrer" className="whitespace-nowrap underline">المصدر</a> : null}
           </span>
@@ -113,8 +113,8 @@ export function CompactBusRow({ row }) {
         <p className="mt-1 leading-5 text-slate-500 dark:text-slate-400">
           كما ورد في المستند{page ? <> {'· '}صفحة <bdi dir="ltr">{page}</bdi></> : null}
           {' · '}<a href={row.source} target="_blank" rel="noreferrer" className="underline">المصدر</a>
-          {row.sourceDocumentDate ? <> {'· '}<bdi dir="ltr" className="whitespace-nowrap">{dmy(row.sourceDocumentDate)}</bdi></> : null}
-          {row.readAt ? <> {'· '}اتقرأ <bdi dir="ltr" className="whitespace-nowrap">{dmy(row.readAt)}</bdi></> : null}
+          {row.sourceDocumentDate ? <> {'· '}<bdi dir="ltr" className="whitespace-nowrap">{arDate(row.sourceDocumentDate)}</bdi></> : null}
+          {row.readAt ? <> {'· '}اتقرأ <bdi dir="ltr" className="whitespace-nowrap">{arDate(row.readAt)}</bdi></> : null}
           {' · '}مسار في وثيقة مؤرخة، مش تأكيد تشغيل حالي.
         </p>
       </details>
