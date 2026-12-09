@@ -63,18 +63,25 @@ function compressReceiptImage(file) {
 
 async function readReceipt(file, lang = 'ar') {
   const en = lang === 'en'
-  let data
   if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
     if (file.size > MAX_RECEIPT_PDF_BYTES) throw new Error(en ? 'The PDF is larger than 1 MB. Compress it and try again.' : 'حجم ملف الـPDF أكبر من 1 ميجا. صغّره وجرّب تاني.')
     const bytes = new Uint8Array(await file.arrayBuffer())
     let binary = ''
     for (const chunk of bytes) binary += String.fromCharCode(chunk)
-    data = 'data:application/pdf;base64,'+btoa(binary)
-  } else {
-    if (file.size > 1000000 || !/^image\/(?:jpeg|png|webp|gif|avif|bmp)$/.test(file.type)) throw new Error(en ? 'The receipt image must be under 1 MB. Shrink it and try again.' : 'حجم صورة الإيصال لازم يكون أقل من 1 ميجا. صغّرها وجرّب تاني.')
-    data = await compressReceiptImage(file)
+    const data = 'data:application/pdf;base64,'+btoa(binary)
+    if (!isReceiptPdf(data)) throw new Error(en ? 'The PDF could not be read. Try another file.' : 'الـPDF ما اتقراش. جرّب ملف تاني.')
+    return data
   }
-  if (!isReceiptImage(data) && !isReceiptPdf(data)) throw new Error(en ? 'The receipt could not be read, or it is over the 1 MB limit.' : 'الإيصال ما اتقراش أو حجمه أكبر من 1 ميجا.')
+  if (!/^image\/(?:jpeg|png|webp|gif|avif|bmp)$/.test(file.type)) throw new Error(en ? 'The receipt has to be a JPG/PNG image or a PDF.' : 'الإيصال لازم يكون صورة JPG أو PNG أو PDF.')
+  // A receipt photographed on a phone is 2-4 MB. It is shrunk first, and the size that decides is the one after
+  // that, because that is what is sent and what is stored. Judging the file's own size turned away every real
+  // phone photo before it was ever read.
+  const data = await compressReceiptImage(file)
+  if (!data) throw new Error(en ? 'The receipt could not be read. Try another photo or a PDF.' : 'الإيصال ما اتقراش. جرّب صورة تانية أو PDF.')
+  if (!isReceiptImage(data)) {
+    const kb = Math.round(data.length / 1024)
+    throw new Error(en ? `After shrinking it the receipt is still ${kb} KB, over the limit. Crop the part that shows the transfer and try again.` : `بعد الضغط الإيصال لسه ${kb} كيلو، أكبر من السقف. اقصّ الجزء اللي فيه التحويل وجرّب تاني.`)
+  }
   return data
 }
 

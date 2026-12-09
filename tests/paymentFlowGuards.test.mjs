@@ -34,7 +34,10 @@ test('receipt-only Pro form sends no transaction-number field and keeps a requir
   const promo = read('api/promo.js')
   assert.doesNotMatch(src, /txRef|setTxRef|رقم عملية التحويل|رقم العملية المرجعي/)
   assert.match(src, /if \(!receiptData\)/)
-  assert.match(src, /حجم صورة الإيصال لازم يكون أقل من 1 ميجا/)
+  // The size verdict comes after the shrink, not before it: a phone photo is 2-4 MB and has to be accepted.
+  assert.match(src, /const data = await compressReceiptImage\(file\)/)
+  assert.match(src, /بعد الضغط الإيصال لسه/)
+  assert.doesNotMatch(src, /file\.size > 1000000/)
   assert.match(promo, /if \(!cleanReceipt\).*ارفق صورة إيصال أو PDF صالح/)
   assert.doesNotMatch(promo, /اكتب رقم عملية صحيح من الإيصال/)
   assert.match(src, /لا تنس كتابة حساب إنستا باي المحول منه وإرفاق الإيصال/)
