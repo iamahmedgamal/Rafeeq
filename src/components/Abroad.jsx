@@ -3,6 +3,7 @@ import ShareCardButton from './ShareCardButton'
 import { appPricesCardSpec } from '../utils/shareCardSpecs'
 import RateReport from './RateReport'
 import { addDoc, collection, serverTimestamp } from 'firebase/firestore'
+import { writeTicket } from '../utils/ticketWrite'
 import { db, ensureAuth } from '../firebase'
 import { APP_VERSION, APP_BUILD } from '../utils/updater'
 import { orderedRates } from '../utils/fxLabels'
@@ -61,7 +62,9 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
   // Report goes to the same tickets collection the suggest form uses; buildReport() keeps the payload inside the create rule.
   const submitReport = async (payload) => {
     const u = await ensureAuth()
-    await addDoc(collection(db, 'tickets'), { ...payload, uid: u.uid, status: 'open', lastBy: 'user', updatedAt: serverTimestamp(), ts: serverTimestamp() })
+    // RateReport shows «تم» on the promise this returns, so it only resolves once the server has the
+    // ticket: a queued local write proves nothing (ticketWrite.js).
+    await writeTicket({ db, payload: { ...payload, uid: u.uid, status: 'open', lastBy: 'user', updatedAt: serverTimestamp(), ts: serverTimestamp() } })
   }
   const cur = EMBASSIES[sel]
   const detailsOverride = embassyDetailsFor(appContent?.items, cur.cityEn)

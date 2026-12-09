@@ -13,7 +13,9 @@ test('Abroad wires RateReport to the tickets collection with rule-compliant fiel
   assert.match(s, /import RateReport from '\.\/RateReport'/)
   assert.match(s, /onRateFallback=\{onOpenSupport\}/)
   assert.match(s, /onSubmitReport=\{submitReport\}/)
-  assert.match(s, /addDoc\(collection\(db, 'tickets'\), \{ \.\.\.payload, uid: u\.uid, status: 'open', lastBy: 'user', updatedAt: serverTimestamp\(\), ts: serverTimestamp\(\) \}\)/)
+  // التعاقد اتغير: نفس الحقول بالظبط، بس الكتابة بقت من ticketWrite.js اللي بيأكد من السيرفر
+  // بعد الكتابة، عشان RateReport ما تقولش «تم» على write اتطابور محلياً.
+  assert.match(s, /await writeTicket\(\{ db, payload: \{ \.\.\.payload, uid: u\.uid, status: 'open', lastBy: 'user', updatedAt: serverTimestamp\(\), ts: serverTimestamp\(\) \} \}\)/)
   assert.match(s, /appVersion=\{`v\$\{APP_VERSION\} \(Build \$\{APP_BUILD\}\)`\}/)
 })
 

@@ -3,12 +3,19 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { getTicketReceiptKey } from '../src/utils/tickets.js'
 const source=readFileSync('src/App.jsx','utf8')
+const ticketWrite=readFileSync('src/utils/ticketWrite.js','utf8')
 const start=source.indexOf('function Support(')
 const support=source.slice(start,source.indexOf('\nfunction ',start+1))
+// التعاقد اتغير: الرد بقى بيمر على ticketWrite.js، والملف ده هو اللي بيعمل الـbatch الواحد
+// وبيقرا الرد من السيرفر قبل ما يرجّع نجاح. التست بيقرا الاتنين مع بعض عشان يفضل بيثبت نفس الحاجة.
 test('owner support reply atomically saves the message and reopens the active ticket',()=>{
  const reply=support.slice(support.indexOf('const reply='),support.indexOf('const box='))
- assert.match(reply,/writeBatch\(db\)/);assert.match(reply,/batch\.set\(/);assert.match(reply,/batch\.update\(/)
- assert.match(reply,/await batch\.commit\(\);setDraft\(''\)/)
+ const helper=ticketWrite.slice(ticketWrite.indexOf('export async function writeTicketReply'),ticketWrite.indexOf('export const TICKET_NOT_CONFIRMED'))
+ assert.match(reply,/await writeTicketReply\(\{db,ticketId:cur\.id,text\}\);setDraft\(''\)/)
+ assert.match(helper,/writeBatch\(db\)/);assert.match(helper,/batch\.set\(/);assert.match(helper,/batch\.update\(/)
+ assert.match(helper,/await batch\.commit\(\)/)
+ assert.match(helper,/readBack\(fs, threadRef\)/,'a resolved commit is not proof the thread document exists: the read-back decides')
+ assert.match(ticketWrite,/getDocFromServer/,'and the read-back is a server read, not the cache')
  assert.doesNotMatch(reply,/await addDoc|await updateDoc/)
 })
 test('support creates and replies are locked against rapid repeats and show failed sends without clearing drafts',()=>{
