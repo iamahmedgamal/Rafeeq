@@ -130,6 +130,11 @@ export default function RailJourneyFinder({lang = 'ar', from = '', to = '', date
 
       </div>}
       {!results.length && !pending && <p className="text-sm">{trEn('مفيش نتائج مطابقة في الدليل المحفوظ للبحث ده. امسح البحث أو رجّع الفلاتر على «الكل» وهتشوف كل اللي في الدليل.', lang)}</p>}
+      {/* The panel under the day board is not the rest of that board. It reads the saved catalogue, which is a
+          sample of recorded trains and is not filtered by the day: it carries trains the day's timetable does not
+          run. The line sits under the filters and on top of the results it describes, never above the form, so
+          nobody reads it as a note about results that have not appeared yet. */}
+      <p data-testid="rail-catalogue-note" className="text-xs font-bold leading-6 text-slate-600 dark:text-slate-300">{trEn('دي نتايج من الدليل المحفوظ في التطبيق، مش جدول النهارده: فيه قطارات هنا مش في جدول اليوم اللي فوق، وكل نتيجة بتقول متقراة ليوم كام.', lang)}</p>
       {results.length > 0 && <p data-testid="rail-result-count" className="text-xs font-bold text-slate-600 dark:text-slate-300"><bdi>{results.length}</bdi> {lang === 'en' ? 'journeys' : 'رحلة'}</p>}
       {results.map(journey => {
         const stops = journey.stopsAr?.length > 1 ? journey.stopsAr : [journey.originAr || journey.origin, journey.destinationAr || journey.destination]

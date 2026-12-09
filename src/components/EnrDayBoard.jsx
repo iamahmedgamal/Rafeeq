@@ -150,6 +150,11 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
   // complete and useless at the same time.
   const soldRows = shownRows.filter(row => row.booked)
   const otherRows = shownRows.filter(row => !row.booked)
+  // When not one train of the day is on sale, «مش معروض للبيع دلوقتي» is the same sentence on every card and the
+  // card has nothing else to show for it. Said once above the list, the cards keep the one thing they carry:
+  // the train, its departure, its arrival and how long it takes. The label stays on a card only where it tells
+  // this card apart from the ones above it, which is when part of the day is on sale.
+  const nothingOnSale = Boolean(dayRows) && !soldRows.length
   const clearFilters = () => onClearFilters?.()
   const seatsText = seats => (lang === 'en' ? (seats === 1 ? '1 seat' : `${seats} seats`) : enrSeatsLabel(seats))
   // A route the person picks is their own answer to a station nothing could match, and the answer they were
@@ -264,7 +269,7 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
       {soldRows.length > 0 && <p data-testid="enr-day-sold-head" className="text-xs font-extrabold text-slate-500 dark:text-slate-400">{dayRows ? trEn('معروضة للبيع', lang) : trEn('المعروض للبيع دلوقتي', lang)}</p>}
       {/* When nothing is on sale the day is still the day: say why the cards carry no seat rows instead of
           letting the screen look like it could not reach the railway. */}
-      {dayRows && !soldRows.length && <p data-testid="enr-day-none-on-sale" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{trEn('مفيش رحلات معروضة للبيع دلوقتي على الموقع الرسمي، ودي رحلات اليوم من جدول السكة الحديد.', lang)}</p>}
+      {dayRows && !soldRows.length && <p data-testid="enr-day-none-on-sale" className="text-sm font-bold leading-6 text-slate-700 dark:text-slate-200">{trEn('مفيش رحلات معروضة للبيع دلوقتي على الموقع الرسمي، ودي رحلات اليوم من جدول السكة الحديد.', lang)}</p>}
       {soldRows.map(row => (train => {
         const shown = klass ? train.classes.filter(row => row.name === klass) : train.classes
         const key = `${train.no}|${train.departIso}`
@@ -332,7 +337,7 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
             </div>
             <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600 dark:bg-night dark:text-slate-300">{trEn('قطار', lang)} <bdi dir="ltr">{row.no}</bdi></span>
           </div>
-          <p className="mt-1 text-xs font-bold text-slate-500 dark:text-slate-400">{durationAr(row.durationMin) ? `${durationAr(row.durationMin)} · ` : ''}{trEn('مش معروض للبيع دلوقتي', lang)}</p>
+          <p className="mt-1 text-xs font-bold text-slate-500 dark:text-slate-400">{[durationAr(row.durationMin), nothingOnSale ? '' : trEn('مش معروض للبيع دلوقتي', lang)].filter(Boolean).join(' · ')}</p>
         </article>)}
       </>}
 
