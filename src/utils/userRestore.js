@@ -356,10 +356,13 @@ export function syncFailedLine(failedByCollection, lang = 'ar') {
 
 // The whole pass failed before it could count anything: no network, no permission, a read that threw.
 // No number, because a number here would be made up.
+// Says what actually happened: the app could not reach the account. It does not say an upload
+// failed, because the thing that threw may have been the read, and because on a phone with nothing
+// waiting to upload that sentence describes something that never happened.
 export function syncUnreachableLine(lang = 'ar') {
   return lang === 'en'
-    ? 'Uploading to your account did not go through. Everything on this phone is saved, and the app will try again.'
-    : 'الرفع للحساب ما نجحش دلوقتي. اللي على الموبايل محفوظ وهنحاول تاني.'
+    ? 'Could not reach your account just now. Everything on this phone is unchanged, and the app will try again.'
+    : 'مقدرناش نوصل لحسابك دلوقتي. اللي على الموبايل زي ما هو، وهنحاول تاني.'
 }
 
 // Plan and apply in one call, shaped for the sync result: what came back, per collection, plus the

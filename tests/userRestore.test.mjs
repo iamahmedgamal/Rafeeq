@@ -370,7 +370,7 @@ test('a read that fails leaves the device untouched, the day unmarked, and says 
   try {
     // It reports instead of throwing: a rejected promise used to vanish into a .catch on the caller's
     // side, and the person whose record never left the phone was never told.
-    const result = await runUserDataSync({ user: account, storage, db: {}, api, now: Date.now() })
+    const result = await runUserDataSync({ user: account, storage, db: {}, api, session: { synced: true }, now: Date.now() })
     assert.equal(result.ok, false)
     assert.equal(result.unreachable, 'offline')
     assert.equal(storage.getItem(SYNC_RUN_KEY), null, 'the day stays unmarked, so the next open tries again')

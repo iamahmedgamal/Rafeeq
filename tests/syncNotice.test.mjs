@@ -42,6 +42,24 @@ function fakeFirestore(remote = {}, { failCommit = null } = {}) {
   return { api }
 }
 
+// A store that throws for its first `failures` reads and behaves normally after, so a retry can be
+// told apart from the pass it replaced.
+function flakyFirestore(remote = {}, failures = 1) {
+  const { api } = fakeFirestore(remote)
+  let reads = 0
+  return {
+    api: {
+      ...api,
+      getDocs: async (ref) => {
+        reads += 1
+        if (reads <= failures) throw new Error('offline')
+        return api.getDocs(ref)
+      },
+    },
+    reads: () => reads,
+  }
+}
+
 const withWindow = (run) => {
   const events = []
   globalThis.window = { dispatchEvent: (event) => { events.push(event); return true }, addEventListener() {}, removeEventListener() {} }
@@ -103,7 +121,11 @@ test('a record that never reached the account says so, and says it is still on t
   assert.equal(syncFailedLine({ expenses: 3 }), '3 مصروفات لسه ما اترفعوش. محفوظة على الموبايل وهنحاول تاني.')
   assert.equal(syncFailedLine({ expenses: 1 }), 'مصروف واحد لسه ما اترفعش. محفوظ على الموبايل وهنحاول تاني.')
   assert.equal(syncFailedLine({}), null, 'nothing failed, nothing to say')
-  assert.equal(syncUnreachableLine(), 'الرفع للحساب ما نجحش دلوقتي. اللي على الموبايل محفوظ وهنحاول تاني.')
+  // It may not claim an upload: the thing that threw can be the read, and a phone with nothing
+  // waiting to upload never attempted one.
+  assert.equal(syncUnreachableLine(), 'مقدرناش نوصل لحسابك دلوقتي. اللي على الموبايل زي ما هو، وهنحاول تاني.')
+  assert.ok(!syncUnreachableLine().includes('الرفع'), 'the neutral line must not say the upload failed')
+  assert.ok(!syncUnreachableLine('en').toLowerCase().includes('upload'))
 })
 
 test('a restore that only deletes reports the delete through the store-facing helper', () => {
@@ -146,16 +168,72 @@ test('a record the person just made that fails to upload is reported, not swallo
   })
 })
 
-test('a read that throws is reported instead of vanishing into a catch', async () => {
+test('a throw gets one immediate retry, and a retry that works says nothing at all', async () => {
+  const storage = memoryStorage({ rfq_expenses_v1: JSON.stringify([LOCAL_EXPENSE]) })
+  const flaky = flakyFirestore({}, 1)
+  await withWindow(async (events) => {
+    const result = await runUserDataSync({ user: account, storage, db: {}, api: flaky.api, session: { synced: true }, now: Date.parse('2026-12-08T20:00:00.000Z') })
+    assert.equal(flaky.reads() > 1, true, 'the pass is retried once before anything is reported')
+    assert.equal(result.ok, true, 'the retry is the result that counts')
+    assert.equal(result.failedLine, null, 'a failure the retry survived is not the person\'s problem')
+    assert.equal(result.unreachable, null)
+    assert.equal(events.find((event) => event.type === SYNC_EVENT).detail.failedLine, null)
+  })
+})
+
+test('a read that keeps throwing is reported instead of vanishing into a catch', async () => {
   const storage = memoryStorage({ rfq_expenses_v1: JSON.stringify([LOCAL_EXPENSE]) })
   const api = { collection: () => ({}), doc: () => ({}), getDocs: async () => { throw new Error('offline') } }
   await withWindow(async (events) => {
-    const result = await runUserDataSync({ user: account, storage, db: {}, api, now: Date.parse('2026-12-08T20:00:00.000Z') })
+    // The session has already synced once here, which is the case where the person is owed a word:
+    // the app was working a minute ago and is not now.
+    const result = await runUserDataSync({ user: account, storage, db: {}, api, session: { synced: true }, now: Date.parse('2026-12-08T20:00:00.000Z') })
     assert.equal(result.ok, false)
     assert.equal(result.unreachable, 'offline')
     assert.equal(result.failedLine, syncUnreachableLine())
+    assert.ok(!result.failedLine.includes('الرفع'), 'a failed read is not a failed upload')
     assert.equal(storage.getItem(SYNC_RUN_KEY), null)
     assert.equal(events.find((event) => event.type === SYNC_EVENT).detail.failedLine, syncUnreachableLine())
+  })
+})
+
+test('the first pass of a launch that throws stays quiet, and a later pass that works earns the right to speak', async () => {
+  const storage = memoryStorage({ rfq_expenses_v1: JSON.stringify([LOCAL_EXPENSE]) })
+  // Ten failures: both passes of the first run are down, so it is a real failure and not a blip.
+  const flaky = flakyFirestore({}, 10)
+  await withWindow(async (events) => {
+    const session = { synced: false }
+    const first = await runUserDataSync({ user: account, storage, db: {}, api: flaky.api, session, now: Date.parse('2026-12-08T20:00:00.000Z') })
+    assert.equal(first.unreachable, 'offline')
+    assert.equal(first.failedLine, null, 'opening the app on a bad network is not a sync failure the person caused')
+    assert.equal(events.find((event) => event.type === SYNC_EVENT).detail.failedLine, null)
+    const healthy = fakeFirestore({})
+    const second = await runUserDataSync({ user: account, storage, db: {}, api: healthy.api, session, now: Date.parse('2026-12-08T20:00:00.000Z') })
+    assert.equal(second.ok, true)
+    assert.equal(session.synced, true, 'a clean pass is what allows the next failure to be reported')
+  })
+})
+
+test('a session that keeps failing says so on the second run, and one clean run clears the count', async () => {
+  const storage = memoryStorage({ rfq_expenses_v1: JSON.stringify([LOCAL_EXPENSE]) })
+  const flaky = flakyFirestore({}, 40)
+  await withWindow(async (events) => {
+    const session = { synced: false, failures: 0 }
+    const at = Date.parse('2026-12-08T20:00:00.000Z')
+    const first = await runUserDataSync({ user: account, storage, db: {}, api: flaky.api, session, now: at })
+    assert.equal(first.failedLine, null, 'the first failed run of a launch stays quiet')
+    assert.equal(session.failures, 1)
+    const second = await runUserDataSync({ user: account, storage, db: {}, api: flaky.api, session, now: at })
+    assert.equal(second.failedLine, syncUnreachableLine(), 'a second failed run is not a blip any more')
+    assert.equal(session.failures, 2)
+    const details = events.filter((event) => event.type === SYNC_EVENT).map((event) => event.detail)
+    assert.equal(details[0].failedLine, null)
+    assert.equal(details[1].failedLine, syncUnreachableLine(), 'the screen is told on the run that speaks')
+    const healthy = fakeFirestore({})
+    const third = await runUserDataSync({ user: account, storage, db: {}, api: healthy.api, session, now: at })
+    assert.equal(third.ok, true)
+    assert.equal(session.synced, true)
+    assert.equal(session.failures, 0, 'a clean run clears the count, so one blip later is quiet again')
   })
 })
 

@@ -15,6 +15,9 @@ export const SYNC_RUN_KEY = 'rfq_user_sync_last'
 export const SYNC_DEVICE_KEY = 'rfq_device_id'
 export const SYNC_EVENT = 'rfq-user-sync'
 export const SYNC_INTERVAL_MS = 24 * 60 * 60 * 1000
+// One app launch is one session. It remembers whether this launch ever got through and how many times
+// it failed, which is what decides whether a failure is worth a word on the screen.
+const syncSession = { synced: false, failures: 0 }
 
 const read = (storage, key) => {
   try { return storage?.getItem ? storage.getItem(key) : null } catch { return null }
@@ -39,7 +42,7 @@ export function shouldRunSync(user, storage, now = Date.now()) {
 
 // Runs the first-sign-in upload and the daily catch-up. Returns the plan so a caller can show it;
 // an anonymous or signed-out device gets ok:false and no writes.
-export async function runUserDataSync({ user, storage, db, api, win = null, now = Date.now() }) {
+export async function runUserDataSync({ user, storage, db, api, win = null, now = Date.now(), session = syncSession }) {
   if (!isSyncAccount(user)) return { ok: false, reason: 'not-signed-in', written: 0 }
   if (!shouldRunSync(user, storage, now)) return { ok: true, skipped: true, reason: 'recently-run', written: 0 }
   // A phone that has never synced is a new phone, and an empty basket on it is not the truth about
@@ -53,8 +56,12 @@ export async function runUserDataSync({ user, storage, db, api, win = null, now 
   let adopted = { ok: true, firstRun: false, written: 0 }
   let queued = { ok: true, flushed: 0, remaining: 0 }
   let result = { ok: false, written: 0, trimmed: [], failed: [], failedCount: 0, failedByCollection: {} }
-  let unreachable = null
-  try {
+  // One whole pass, in the order the comments below explain. It is a closure so a throw anywhere in
+  // it can be retried once as a unit, rather than each step guessing about the others. Each step
+  // writes its own result as it lands, so a pass that throws late still reports what the earlier
+  // steps did: a queued delete that went out stays reported, and one that is still queued stays
+  // queued on the screen instead of being described as empty.
+  const pass = async () => {
     // Deletes first, and before anything is pulled down. A tombstone that could not be written when he
     // pressed delete waits in a queue on this device, and a restore that ran ahead of it would put the
     // row he deleted back on his screen while the account kept it.
@@ -69,16 +76,39 @@ export async function runUserDataSync({ user, storage, db, api, win = null, now 
     // it as already on the account and does not send the same record back as a new one.
     restored = await restoreFromAccount({ db, storage, user, api })
     result = await syncDeviceData({ db, storage, user, deviceId, now: new Date(now).toISOString(), api })
-  } catch (error) {
-    // A read or a write that threw is the case a silent sync hides best: the records the person just
-    // made are on the phone, and nothing on the screen says they never left it.
-    unreachable = String(error?.code || error?.message || 'sync-failed')
   }
-  if (result.ok && !unreachable) {
+  let ran = false
+  let attemptError = null
+  try {
+    await pass()
+    ran = true
+  } catch (error) {
+    // One immediate retry before saying anything. Most throws here are a token that has not landed
+    // yet, a phone that has just come back on the network, or a read that raced the sign-in. A second
+    // pass costs one round trip and keeps a transient failure off the screen.
+    attemptError = error
+    try { await pass(); ran = true } catch (retryError) { attemptError = retryError }
+  }
+  const unreachable = ran ? null : String(attemptError?.code || attemptError?.message || 'sync-failed')
+  const ok = Boolean(ran && result.ok)
+  if (ok) {
     try { storage?.setItem?.(SYNC_RUN_KEY, String(now)) } catch {}
+    session.synced = true
+    session.failures = 0
+  } else if (unreachable) {
+    session.failures = (session.failures || 0) + 1
   }
   const failedByCollection = result.failedByCollection || {}
-  const failedLine = unreachable ? syncUnreachableLine() : syncFailedLine(failedByCollection)
+  // A record that did not land is always worth saying: it is on the phone and nowhere else.
+  // A pass that threw is not, not on its first try: the app syncs the moment a signed-in person opens
+  // it, and a banner before they have done anything reads as "the sync is broken" rather than "this
+  // phone is offline right now". So the neutral line waits for a session that has either synced once
+  // already or failed twice: at that point the app has had its chances, and going quiet would leave
+  // them closing the app believing their work was uploaded when it was not.
+  const maySpeak = Boolean(session.synced) || Number(session.failures || 0) >= 2
+  const failedLine = (result.failedCount || 0) > 0
+    ? syncFailedLine(failedByCollection)
+    : (unreachable && maySpeak ? syncUnreachableLine() : null)
   const detail = {
     written: result.written || 0,
     skippedCount: result.skippedCount,
@@ -92,7 +122,7 @@ export async function runUserDataSync({ user, storage, db, api, win = null, now 
     keptOnDevice: result.trimmed || [],
     keptOnDeviceLine: sizeLimitLine(result.trimmed || []),
     failed: result.failed || [],
-    failedCount: unreachable ? 0 : (result.failedCount || 0),
+    failedCount: result.failedCount || 0,
     failedByCollection,
     failedLine,
     unreachable,
