@@ -1,3 +1,6 @@
+import { partialUpdateWrite } from './_firebaseAdmin.js'
+import { memberPointsLedgerWrite } from './_pointsLedger.js'
+
 // A referral bonus is written by claim_referral in the same commit that records the invitation, under a
 // deterministic ledger id: `${inviterUid}_referral_${inviteeUid}`. So a referral row whose ledger row is missing is
 // a claim that recorded the invitation but never credited the inviter — an old row from before the ledger existed,
