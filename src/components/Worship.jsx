@@ -285,6 +285,11 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   // claims a location the user never gave.
   const fallbackPlace = prayers?.gov || 'القاهرة'
   const zoneHint = !country && zoneCountry ? ' حسب توقيت الموبايل' : ''
+  // A fix has a place the device itself named, and the snapshot carries it as gov. The city field shows
+  // that name, so the screen never prints a city the person is not in. When the provider could not name
+  // the place there is nothing to show, and the field says «حسب موقعي» instead of guessing.
+  const deviceCity = prayers?.locationIsGps ? String(prayers?.gov || '').trim() : ''
+  const deviceCityLabel = deviceCity && !/حسب موقع|GPS|موقعك/.test(deviceCity) ? deviceCity : ''
   // One source of truth for "which method is this": the provider's own method for the person's place,
   // named when we know it. The Egyptian authority is only right for a manually chosen Egyptian city.
   // Which country the method is being judged against. A pick names it; a fix does not, so the time
@@ -838,10 +843,14 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       // No fix and nothing picked: the country the phone's own time zone points at, so the times are
       // the user's country instead of Cairo. A pick or a fix always wins over this.
       const inferred = !country && !city && !pos?.ok ? inferredPlace() : { code: '', city: '' }
-      if (!cancelled) { setZoneCountry(inferred.code); setZoneCity(inferred.city) }
       const place = country || inferred.code
       const placeCity = country ? (country !== 'EG' ? countryCity : '') : inferred.city
       const location=prayerLocation(city,pos,place==='EG'?'':place,placeCity,methodOverride)
+      // A fix has a country too, and the picker should name it instead of «حسب موقعي». This is the label
+      // only: the times still come from the coordinates, and the provider picks the country's own method
+      // from them. The hint beside it already says the country came from the phone's time zone.
+      const zoneLabel = !country && !city && pos?.ok ? inferredPlace().code : inferred.code
+      if (!cancelled) { setZoneCountry(zoneLabel); setZoneCity(inferred.city) }
       if(!cancelled)setQiblaTag(location.qiblaCoordTag||'')
       const cache=readPrayerSchedule(location)
       apply(cache)
@@ -1676,7 +1685,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   <>
                     <label htmlFor="rfq-prayer-country-city" className="text-[13px] font-bold text-slate-500 dark:text-slate-400">المدينة</label>
                     <select id="rfq-prayer-country-city" aria-label="مدينة مواقيت الصلاة جوه الدولة" value={shownCountryCity} onChange={e => {const value=e.target.value;setCountryCity(value);ls.set('rafeeq_prayer_country_city',value)}} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
-                      <option value="">{PRAYER_COUNTRIES.find(c => c.code === shownCountry)?.city || ''}</option>
+                      <option value="">{!country && deviceCityLabel ? deviceCityLabel : (PRAYER_COUNTRIES.find(c => c.code === shownCountry)?.city || 'حسب موقعي')}</option>
                       {prayerCountryCities(shownCountry).map(c => (
                         <option key={c.ar} value={c.ar}>{c.ar}</option>
                       ))}
