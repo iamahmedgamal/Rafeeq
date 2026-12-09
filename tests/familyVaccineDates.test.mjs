@@ -23,12 +23,22 @@ test('next vaccine stage: upcoming first, missed shown as overdue and never as t
 })
 
 import fs from 'node:fs'
-test('Ask Rafeeq floating button shows on every tab including home and sits on the physical right', () => {
-  const src = fs.readFileSync('src/components/AiAssistant.jsx', 'utf8')
-  const line = src.split('\n').find(l => l.includes('assistant-floating-entry'))
-  assert.ok(line && !line.includes("tab!=='home'"))
-  const cls = src.split('\n').find(l => l.includes('rf-ai-entry'))
-  assert.ok(cls.includes(' right-3 ') && !cls.includes(' end-3 '))
+// Ahmed, 9 Dec: «البالونة العايمة تتشال… الـR اللي في الهيدر هو نفسه يبقى زرار المساعد - 44×44، بحلقة ومظهر
+// مميز عن لوجو ساكت، وaria-label «اسأل رفيق»». The coverage stays the same, the entry moved: every tab still has
+// a named assistant entry, it is 44x44, and the balloon that used to cover the cards is gone.
+test('Ask Rafeeq has a 44px named entry in the app bar on every tab, and no floating balloon', () => {
+  const ai = fs.readFileSync('src/components/AiAssistant.jsx', 'utf8')
+  assert.ok(!ai.includes('assistant-floating-entry'), 'the floating balloon is back')
+  assert.ok(!ai.includes('rf-ai-entry'), 'the floating balloon styles are back')
+  const at = ai.indexOf('data-testid="assistant-header-entry"')
+  assert.ok(at > 0, 'the app bar entry is not rendered by the assistant')
+  const entry = ai.slice(Math.max(0, at - 320), at + 200)
+  assert.match(entry, /aria-label=\{tx\('ai-ask'\)\}/)
+  assert.match(entry, /h-11 w-11/)
+  assert.match(entry, /ring-2/)
+  assert.ok(!entry.includes("tab!=='home'"), 'the entry is withheld on home')
+  const app = fs.readFileSync('src/App.jsx', 'utf8')
+  assert.equal((app.match(/<AskEntry onOpen=\{\(\)=>openPortal\('ask'\)\}/g) || []).length, 2, 'the home bar and the sub-screen bar both need the entry')
 })
 
 test('an upcoming stage does not hide an older overdue stage', async () => {

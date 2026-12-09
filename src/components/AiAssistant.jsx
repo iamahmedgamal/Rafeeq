@@ -78,6 +78,14 @@ function ServiceAnswer({ data, isEn, onOpen }) {
   )
 }
 
+// Ahmed, 9 Dec: «الـR اللي في الهيدر هو نفسه يبقى زرار المساعد - 44×44، بحلقة ومظهر مميز عن لوجو ساكت،
+// وaria-label «اسأل رفيق»». The entry lives with the assistant, so its label comes from the same editable key the
+// assistant already reads, and the bar carries one mark instead of a quiet logo with a second button beside it.
+export function AskEntry({ onOpen, mark = 28 }) {
+  const tx = uiTextMap(usePublishedConfig('appContent', normalizeAppContent))
+  return <button type="button" onClick={onOpen} aria-label={tx('ai-ask')} data-testid="assistant-header-entry" className="grid h-11 w-11 shrink-0 place-items-center rounded-full ring-2 ring-brand/30 dark:ring-mint/30"><img src="/icon.svg" alt="" width={mark} height={mark} className="rounded-[28%]"/></button>
+}
+
 export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home', autoOpen = false, openService = null }) {
   const tx = uiTextMap(usePublishedConfig('appContent', normalizeAppContent))
   const isEn = lang === 'en'
@@ -228,11 +236,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
 
   return (
     <>
-      {!visible&&<button type="button" data-testid="assistant-floating-entry" onClick={() => setOpen(true)} aria-label={isEn ? 'Ask Rafeeq' : tx('ai-ask')}
-
-        className={`rf-ai-entry rf-ai-invite fixed bottom-[calc(env(safe-area-inset-bottom,0px)+84px)] right-3 z-20 inline-flex h-11 min-h-[44px] w-11 min-w-[44px] items-center justify-center rounded-full bg-nile p-0 text-[12px] font-bold text-white shadow-lg hover:!opacity-100 focus:!opacity-100 dark:bg-brand dark:ring-night ${scrolling ? 'pointer-events-none translate-y-16 opacity-0' : ''}`}>
-        <Avatar size={24} /><span className="sr-only">{isEn ? 'Ask Rafeeq' : tx('ai-ask')}</span>
-      </button>}
+      
 
       {visible && createPortal(
         <div className="fixed inset-0 z-[60] flex items-end justify-center bg-night/45 backdrop-blur-[2px] p-2.5 sm:items-center sm:p-6" onClick={() => setOpen(false)} role="dialog" aria-modal="true" aria-label={isEn ? 'Rafeeq assistant' : tx('ai-title')}>

@@ -3,15 +3,20 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { UI_TEXT } from '../src/utils/uiText.js'
 const read=p=>fs.readFileSync(new URL('../src/'+p,import.meta.url),'utf8')
-test('assistant entry is a floating button above the tab bar and is named اسأل رفيق',()=>{
- const s=read('components/AiAssistant.jsx')
- const entry=s.slice(s.indexOf('data-testid="assistant-floating-entry"'),s.indexOf('{visible && createPortal'))
- assert.match(entry,/fixed bottom-\[calc\(env\(safe-area-inset-bottom,0px\)\+84px\)\]/)
- // The label is a نصوص key now; the guard checks the key the button renders and the text it ships.
- assert.match(entry,/tx\('ai-ask'\)/)
+// Ahmed, 9 Dec: «البالونة العايمة تتشال… الـR اللي في الهيدر هو نفسه يبقى زرار المساعد - 44×44، بحلقة ومظهر
+// مميز عن لوجو ساكت، وaria-label «اسأل رفيق»». The entry lives with the assistant and the bar renders it.
+test('assistant entry is a 44px ringed button in the app bar and the floating balloon is gone',()=>{
+ const ai=read('components/AiAssistant.jsx')
+ assert.ok(!ai.includes('assistant-floating-entry'), 'the floating balloon is still in the assistant')
+ assert.ok(!ai.includes('rf-ai-entry'), 'the floating balloon styles are still in the assistant')
+ const at=ai.indexOf('data-testid="assistant-header-entry"')
+ assert.ok(at>0, 'the app bar entry is not rendered by the assistant')
+ const entry=ai.slice(Math.max(0,at-320), at+200)
+ assert.match(entry,/aria-label=\{tx\('ai-ask'\)\}/)
+ assert.match(entry,/h-11 w-11/)
+ assert.match(entry,/ring-2/)
+ assert.match(read('App.jsx'),/<AskEntry onOpen=\{\(\)=>openPortal\('ask'\)\}/)
  assert.equal(UI_TEXT['ai-ask'], 'اسأل رفيق')
- assert.match(entry,/rf-ai-entry/)
- assert.doesNotMatch(entry,/transition-all|active:scale/); assert.match(entry,/translate-y-16 opacity-0/)
 })
 test('visa citations are available once at the bottom and detailed cost evidence is collapsed',()=>{
  const s=read('components/VisaGuide.jsx')

@@ -65,7 +65,9 @@ test('assistant is a visible named floating button with a real tap target and co
   const fab = read('src/components/AiAssistant.jsx')
   // A negative inline margin pushed the handle off-screen in RTL; it must stay inside the viewport with a real tap target.
   assert.doesNotMatch(fab, /marginInlineStart:\s*-/)
-  assert.match(fab, /min-h-\[44px\][^"]*min-w-\[44px\]/)
+  // Ahmed, 9 Dec: the entry is the app-bar mark now, still a real 44x44 tap target.
+  assert.match(fab, /export function AskEntry\(\{ onOpen, mark = 28 \}\)/)
+  assert.match(fab, /className="grid h-11 w-11 shrink-0 place-items-center rounded-full ring-2/)
   assert.doesNotMatch(fab, /rounded-s-none|opacity-90/)
   const rooms = read('src/utils/communityProfile.js')
   for (const label of ['ورقك ومصالحك', 'مواصلاتك', 'بيتك وأسرتك']) assert.ok(rooms.includes(label), label)

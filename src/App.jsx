@@ -39,7 +39,7 @@ import { parseAppDeepLink,deepLinkRouteFromParams } from './utils/appDeepLinks'
 import { useModal } from './utils/useModal'
 import { dismissActiveModal, hasActiveModal, hasPendingModalBack } from './utils/modalStack'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from './utils/familyCard'
-import AiAssistant from './components/AiAssistant'
+import AiAssistant, { AskEntry } from './components/AiAssistant'
 import { autoScheduleStartupReminders, notifyAppUpdate, requestAllNotificationPermissions } from './utils/notificationPrefs'
 import { dueLiveNotice } from './utils/liveNotices'
 import { readCachedPrayerSchedule } from './utils/prayerSchedule'
@@ -1736,7 +1736,6 @@ export default function SuperApp({theme,setTheme}){
   // The wordmark is the way home from anywhere. It replaces the section in the history instead of
   // pushing home on top of it, so the back gesture goes back to what came before the section and
   // never lands on the screen you just left.
-  const goHomeReplace=()=>openPortal('home',null,{replace:true})
 
   if(!ok){
     const slides=[
@@ -1781,7 +1780,7 @@ export default function SuperApp({theme,setTheme}){
     <header className={"rf-appbar sticky top-0 z-30 mb-2 flex items-center justify-between gap-2 border-b border-transparent pb-2 pt-[calc(env(safe-area-inset-top,0px)+8px)] dark:border-white/10 "+(tab==='products'?'-mx-2 px-2':'-mx-4 px-4')}>
       {isHome
         ?<div className="flex min-w-0 items-center gap-2.5">
-          <Logo s={34}/>
+          {tab!=='emergency'&&['active','maintenance'].includes(liveSection(live,'ask').state)?<AskEntry onOpen={()=>openPortal('ask')} mark={28}/>:<Logo s={34}/>}
           <div className="min-w-0 leading-tight">
             <p className="text-base font-bold text-nile dark:text-white">{t('appName')}</p>
             {appIsPro&&<p className="text-xs font-semibold text-brass-deep dark:text-brass">{t('proBadge')}</p>}
@@ -1791,7 +1790,7 @@ export default function SuperApp({theme,setTheme}){
           <button onClick={goHome} className="rf-icon-btn" aria-label={t('backHome')}>{lang==='en'?<ArrowLeft size={19}/>:<ArrowRight size={19}/>}</button>
           {/* The brand sits in the mark on a sub-screen, not as a word beside the title: «رفيق» + «فواتيرك بكام؟» read as one
               sentence at 14px/700 next to 15px/700 (Ahmed, 8 Dec). The mark still goes home, and a rule separates it. */}
-          <button onClick={goHomeReplace} className="flex shrink-0 items-center" aria-label={lang==='en'?'Rafeeq, back to home':'رفيق، رجوع للرئيسية'}><Logo s={22}/></button>
+          {tab!=='emergency'&&['active','maintenance'].includes(liveSection(live,'ask').state)?<AskEntry onOpen={()=>openPortal('ask')} mark={24}/>:<span className="flex shrink-0 items-center"><Logo s={22}/></span>}
           <span aria-hidden="true" className="mx-0.5 h-4 w-px shrink-0 bg-slate-200 dark:bg-night-line"/>
           <h1 className="min-w-0 break-words text-[15px] font-bold leading-6 text-nile sm:text-[17px] dark:text-white">{section.state==='hidden'?(lang==='en'?'Section unavailable':'القسم غير متاح'):section.title||sectionTitle(tab)}</h1>
         </div>}
