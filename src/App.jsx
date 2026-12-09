@@ -202,6 +202,8 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   // Adding to مشاويري used to show nothing but the button label flipping. The toast says it once and fades.
   const [tripToast,setTripToast]=useState(null),tripToastTimer=useRef(null)
   const [clearAsk,setClearAsk]=useState(false)
+  // Item 20: «أقرب مكتب ليا» asks this component for one office instead of unfolding the offices list.
+  const [nearAsk,setNearAsk]=useState(0)
   const flashTrip=msg=>{setTripToast(msg);clearTimeout(tripToastTimer.current);tripToastTimer.current=setTimeout(()=>setTripToast(null),TRIP_TOAST_MS)}
   useEffect(()=>()=>clearTimeout(tripToastTimer.current),[])
   const toggleFav=(e,id)=>{e?.stopPropagation?.();haptic(8);const next=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];setFavs(next);ls.set('rafeeq_fav_services',JSON.stringify(next))}
@@ -454,8 +456,9 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
          {visibleNote(cur)&&<details data-testid="service-conditions" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">الشروط والتفاصيل من الجهة</summary><p className="mt-2 rounded-2xl bg-paper p-3 text-xs leading-6 text-nile dark:bg-night dark:text-mint"><ClampText text={visibleNote(cur)}/></p></details>}
 
 
-          {hasNearbyBlock(cur.id,appContent.items)&&<button type="button" data-testid="service-nearest-office" onClick={()=>{const d=document.getElementById('svc-places-fold');if(d){d.open=true;setPlacesAsk(n=>n+1);d.scrollIntoView({behavior:'smooth',block:'center'})}}} className="inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white">أقرب مكتب ليا</button>}
-          {hasNearbyBlock(cur.id,appContent.items)&&<details data-testid="service-places-fold" id="svc-places-fold" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">المكاتب والخدمات القريبة</summary><div id="svc-places" className="mt-2"><Places id={cur.id} lang={lang} autoLocate={placesAsk}/><OfficesDirectory id={cur.id} lang={lang}/><div className="mt-2">{tripBtn}</div></div></details>}
+          {hasNearbyBlock(cur.id,appContent.items)&&<button type="button" data-testid="service-nearest-office" onClick={()=>{haptic(6);setNearAsk(k=>k+1)}} className="inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white">أقرب مكتب ليا</button>}
+          {hasNearbyBlock(cur.id,appContent.items)&&<NearestOffice lang={lang} single hideButton ask={nearAsk}/>}
+          {hasNearbyBlock(cur.id,appContent.items)&&<details data-testid="service-places-fold" id="svc-places-fold" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">المكاتب والخدمات القريبة</summary><div id="svc-places" className="mt-2"><Places id={cur.id} lang={lang}/><OfficesDirectory id={cur.id} lang={lang}/><div className="mt-2">{tripBtn}</div></div></details>}
           {!hasNearbyBlock(cur.id,appContent.items)&&tripBtn}
           {tripToastEl}
           {(()=>{

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Compass, MapPin } from 'lucide-react'
 import { PLACES_BY_SERVICE } from '../data/places'
 import { BUILTIN } from '../data/services'
@@ -15,7 +15,11 @@ const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, '
 const SERVICE_NAMES = Object.fromEntries(BUILTIN.map(s => [s.id, s.name]))
 // Cross-service «nearest government office to me» from device GPS (permission-based),
 // straight-line distance over the directory's coordinates, directions via maps URL.
-export default function NearestOffice({ lang = 'ar', inline = false }) {
+// `single` answers one question — which office is closest — instead of ranking three: Ahmed, 10 Dec, item 20,
+// «أقرب مكتب ليا» used to open a list when he asked it for one office. `ask` lets a caller that owns its own
+// button (the service card) trigger the same fix without mounting a second copy of this component, and
+// `hideButton` keeps the card from showing two «أقرب مكتب» buttons.
+export default function NearestOffice({ lang = 'ar', inline = false, single = false, ask = 0, hideButton = false }) {
   const en = lang === 'en'
   const [busy, setBusy] = useState(false)
   const [result, setResult] = useState(null)
@@ -25,16 +29,19 @@ export default function NearestOffice({ lang = 'ar', inline = false }) {
     haptic(10); setBusy(true); setResult(null)
     const res = await getCurrentCoords()
     if (!res.ok) { setResult({ error: res.error }); setBusy(false); return }
-    const hits = nearestAcross([{ kind: 'office', label: en ? 'Office' : 'مكتب', items: allOffices }], res.lat, res.lng, { perKind: 3, total: 3 })
+    const many = single ? { perKind: 1, total: 1 } : { perKind: 3, total: 3 }
+    const hits = nearestAcross([{ kind: 'office', label: en ? 'Office' : 'مكتب', items: allOffices }], res.lat, res.lng, many)
     setResult(hits.length ? { hits } : { error: en ? 'No usable office coordinates to compare yet.' : 'مفيش إحداثيات مكاتب صالحة للمقارنة دلوقتي. ابحث بالاسم والعنوان.' })
     setBusy(false)
   }
+  useEffect(() => { if (ask > 0) locate() }, [ask])
   const Wrap = inline ? 'div' : 'div'
   return <Wrap className={inline ? 'contents' : 'space-y-2'} data-testid="nearest-office">
-    <button type="button" onClick={locate} disabled={busy}
+    {hideButton && busy && <p role="status" data-testid="nearest-office-locating" className="text-xs font-bold text-slate-500 dark:text-slate-400">{en ? 'Locating you…' : 'بنحدد موقعك...'}</p>}
+    {!hideButton && <button type="button" onClick={locate} disabled={busy}
       className={'rf-tap ' + (inline ? 'inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-brand/15 px-2 text-xs font-bold text-brand-ink disabled:opacity-60 dark:text-mint' : 'inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-line bg-white px-3 py-2.5 text-xs font-bold text-brand disabled:opacity-60 dark:border-night-line dark:bg-night-2 dark:text-mint')}>
-      <Compass size={15} aria-hidden="true" />{busy ? (en ? 'Locating you…' : 'بنحدد موقعك...') : inline ? (en ? 'Nearest office' : 'أقرب مكتب') : (en ? 'Nearest offices to me' : 'أقرب مكتب لموقعي دلوقتي')}
-    </button>
+      <Compass size={15} aria-hidden="true" />{busy ? (en ? 'Locating you…' : 'بنحدد موقعك...') : inline ? (en ? 'Nearest office' : 'أقرب مكتب') : single ? (en ? 'Nearest office to me' : 'أقرب مكتب ليا') : (en ? 'Nearest offices to me' : 'أقرب مكتب لموقعي دلوقتي')}
+    </button>}
     {result?.error && <div role="status" className={'rf-page-enter ' + (inline ? 'w-full ' : '') + "rounded-xl bg-amber-50 p-2.5 text-xs font-semibold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200"}>
       <p>{result.error}</p>
       {/* Ahmed, 8 Dec: a failed location fix left the screen with an explanation and nothing to do about it. */}
@@ -43,9 +50,9 @@ export default function NearestOffice({ lang = 'ar', inline = false }) {
         {isNativeApp() && <button type="button" onClick={() => openAppSettings()} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-amber-900/30 px-3 text-xs font-bold text-amber-900 dark:border-amber-200/40 dark:text-amber-200">{en ? 'Open location settings' : 'افتح إعدادات الموقع'}</button>}
       </div>
     </div>}
-    {result?.hits && <div className={'rf-page-enter ' + (inline ? 'w-full ' : '') + "space-y-1.5 rounded-2xl border border-emerald/30 bg-emerald/10 p-2.5"}>
-      <p className="text-xs font-extrabold text-nile dark:text-white">{en ? 'Closest offices' : 'أقرب المكاتب'} <span className="font-semibold text-slate-500 dark:text-slate-400">{en ? '(approximate straight-line distance)' : '(مسافة خط مستقيم تقريبية)'}</span></p>
-      <ul className="space-y-1.5">{result.hits.map((h,hi) => <li key={h.item.id || h.name} {...(hi===0?{'data-m-done':''}:{})} className="flex items-center justify-between gap-2 rounded-xl bg-white/80 px-3 py-2 text-xs dark:bg-night-2/80">
+    {result?.hits && <div data-testid={single ? 'nearest-office-one' : 'nearest-office-list'} className={'rf-page-enter ' + (inline ? 'w-full ' : '') + "space-y-1.5 rounded-2xl border border-emerald/30 bg-emerald/10 p-2.5"}>
+      <p className="text-xs font-extrabold text-nile dark:text-white">{single ? (en ? 'The office closest to you' : 'أقرب مكتب ليك') : (en ? 'Closest offices' : 'أقرب المكاتب')} <span className="font-semibold text-slate-500 dark:text-slate-400">{en ? '(approximate straight-line distance)' : '(مسافة خط مستقيم تقريبية)'}</span></p>
+      <ul className="space-y-1.5">{result.hits.map((h,hi) => <li key={h.item.id || h.name} {...(hi===0?{'data-m-done':''}:{})} className={'flex items-center justify-between gap-2 rounded-xl bg-white/80 px-3 dark:bg-night-2/80 ' + (single ? 'py-2.5 text-sm' : 'py-2 text-xs')}>
         <span className="min-w-0">
           <span className="block break-words font-bold">{h.name}</span>
           <span className="block text-xs font-semibold text-slate-500 dark:text-slate-400">{SERVICE_NAMES[h.item.serviceId] ? SERVICE_NAMES[h.item.serviceId] + ' · ' : ''}<span dir="ltr">{distanceLabel(h.km, lang)}</span></span>
