@@ -147,6 +147,18 @@ export function boardCanShowRows({ focusStation = '', state = '' } = {}) {
 
 // Pure: turn one day answer into what the screen can show.
 // expect = { fromId, toId, date } — the answer must be the journey that was asked for.
+// The one case where the screen may say «مفيش رحلات معروضة للبيع» about the whole day: the booking answer was
+// actually read, it carried no train at all, no filter is narrowing the list, and the day's timetable is in hand.
+// A filter with no matches leaves the list empty while the day still sells trains, and a failed read leaves every
+// row unbooked because nothing was read, not because nothing is on sale. Either one would make the screen state a
+// fact it does not have.
+// «Read» is two states, not one: `ok` is an answer that carried trains, and `empty` is the railway answering that
+// this route and day have none on sale — which is exactly the sentence this guards. `error`, `unlinked` and
+// `invalid` mean we never got an answer.
+const READ_OR_EMPTY = state => state === 'ok' || state === 'empty'
+export const dayHasNothingOnSale = ({ dayRows = null, filtersOn = 0, bookingState = '', soldCount = 0 } = {}) =>
+  Boolean(dayRows) && !filtersOn && READ_OR_EMPTY(bookingState) && soldCount === 0
+
 export function parseEnrDay(routes, expect = {}) {
   if (!Array.isArray(routes)) return { state: 'error', reason: 'not an array' }
   if (routes.length === 0) return { state: 'empty' }

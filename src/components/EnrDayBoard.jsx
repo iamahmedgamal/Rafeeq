@@ -9,7 +9,7 @@ import { fetchEnrSeats } from '../utils/enrSeats.js'
 import { enrStationId } from '../data/enrStations.js'
 import { trEn } from '../utils/i18nContent'
 import {
-  ENR_CLASS_ORDER, cairoReadWords, cairoStamp, enrClassAr, enrPlaceAr, enrSeatsLabel,
+  ENR_CLASS_ORDER, cairoReadWords, cairoStamp, dayHasNothingOnSale, enrClassAr, enrPlaceAr, enrSeatsLabel,
   boardCanShowRows, fetchEnrDay, fetchEnrTimetable, loadEnrStationNames, matchTripStops, timetableRouteTrips,
 } from '../utils/enrDay.js'
 
@@ -150,11 +150,6 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
   // complete and useless at the same time.
   const soldRows = shownRows.filter(row => row.booked)
   const otherRows = shownRows.filter(row => !row.booked)
-  // When not one train of the day is on sale, «مش معروض للبيع دلوقتي» is the same sentence on every card and the
-  // card has nothing else to show for it. Said once above the list, the cards keep the one thing they carry:
-  // the train, its departure, its arrival and how long it takes. The label stays on a card only where it tells
-  // this card apart from the ones above it, which is when part of the day is on sale.
-  const nothingOnSale = Boolean(dayRows) && !soldRows.length
   const clearFilters = () => onClearFilters?.()
   const seatsText = seats => (lang === 'en' ? (seats === 1 ? '1 seat' : `${seats} seats`) : enrSeatsLabel(seats))
   // A route the person picks is their own answer to a station nothing could match, and the answer they were
@@ -226,6 +221,11 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
   const dayPending = canAsk && timetable?.state !== 'ok' && timetable?.state !== 'error'
   const dayFailed = canAsk && timetable?.state === 'error'
   const soldCount = result?.state === 'ok' ? result.trains.length : 0
+  // When not one train of the day is on sale, «مش معروض للبيع دلوقتي» is the same sentence on every card and the
+  // card has nothing else to show for it. Said once above the list, the cards keep the one thing they carry:
+  // the train, its departure, its arrival and how long it takes. The decision itself is in enrDay.js, because a
+  // filter that matched nothing and a booking answer we never read both empty the list without meaning it.
+  const nothingOnSale = dayHasNothingOnSale({ dayRows, filtersOn, bookingState: result?.state, soldCount })
 
   return <section data-testid="enr-day-board" aria-label={trEn('قطارات يوم من الحجز الرسمي', lang)} className="space-y-3 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -269,7 +269,7 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
       {soldRows.length > 0 && <p data-testid="enr-day-sold-head" className="text-xs font-extrabold text-slate-500 dark:text-slate-400">{dayRows ? trEn('معروضة للبيع', lang) : trEn('المعروض للبيع دلوقتي', lang)}</p>}
       {/* When nothing is on sale the day is still the day: say why the cards carry no seat rows instead of
           letting the screen look like it could not reach the railway. */}
-      {dayRows && !soldRows.length && <p data-testid="enr-day-none-on-sale" className="text-sm font-bold leading-6 text-slate-700 dark:text-slate-200">{trEn('مفيش رحلات معروضة للبيع دلوقتي على الموقع الرسمي، ودي رحلات اليوم من جدول السكة الحديد.', lang)}</p>}
+      {nothingOnSale && <p data-testid="enr-day-none-on-sale" className="text-sm font-bold leading-6 text-slate-700 dark:text-slate-200">{trEn('مفيش رحلات معروضة للبيع دلوقتي على الموقع الرسمي، ودي رحلات اليوم من جدول السكة الحديد.', lang)}</p>}
       {soldRows.map(row => (train => {
         const shown = klass ? train.classes.filter(row => row.name === klass) : train.classes
         const key = `${train.no}|${train.departIso}`
