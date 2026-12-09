@@ -26,6 +26,11 @@ import { FAMILY_VACCINES } from '../data/family'
 import { nextVaccineStage, isVerifiedVaccine } from '../utils/familyDates'
 import { isChildMember } from '../utils/entitlements'
 import { mergedTemps } from '../utils/healthMerge'
+import { BUILTIN } from '../data/services'
+import { upcomingTrip } from '../utils/tripBasket'
+// Every service id the app can open. overlayServices only enriches the rows it is given, it never adds an
+// id, so this set is the whole catalog and a row outside it can never be opened.
+const SERVICE_IDS = new Set(BUILTIN.map((row) => row.id))
 
 const ls={
   getJson:(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}},
@@ -215,8 +220,11 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   })
   const showFamily=HEALTH_FEATURES&&sectionActive('family')&&famList.length>0&&!editOrder
   const wird=worshipActive?readWirdResume():null
-  const savedTrips=ls.getJson('rfq_trips',[])
-  const nextTrip=sectionActive('services')&&Array.isArray(savedTrips)&&savedTrips.length?savedTrips[0]:null
+  // The errand the card offers is read through the same rule the «مشاويري» button counts with
+  // (utils/tripBasket.js): a row is a trip only while the catalog answers for its service. Taking the
+  // first stored row instead offered a card for a service nothing could open, and no screen could
+  // reach the errand to remove it.
+  const nextTrip=sectionActive('services')?upcomingTrip(ls.getJson('rfq_trips',[]),id=>SERVICE_IDS.has(id)):null
 
   const calendar=schedule.calendar
   const {next:np,progress:prayerProgress}=getDatedPrayerState(pt,calendar)
@@ -329,7 +337,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
         <span className="min-w-0 truncate text-[12.5px] font-normal leading-4 rf-num" style={{color:'var(--rf-card-2nd-ink)'}}>= {LRI}{homeRate}{PDI} ج.م</span>
         <Chev size={16} className="ms-auto shrink-0" style={{color:'var(--rf-card-2nd-ink)'}} aria-hidden="true"/>
       </button>}
-      {nextTrip&&<button type="button" data-testid="home-trip-row" onClick={()=>openPortal('services')} className={'rf-trip-row rf-tap '+TAP}>
+      {nextTrip&&<button type="button" data-testid="home-trip-row" onClick={()=>nextTrip.svc?openService(nextTrip.svc):openPortal('services')} className={'rf-trip-row rf-tap '+TAP}>
         <FileText size={16} className="shrink-0" style={{color:'var(--rf-card-2nd-ink)'}} aria-hidden="true"/>
         <span className="shrink-0 text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-card-ink)'}}>مشوار قادم</span>
         {nextTrip.name&&<FitWords text={'· '+nextTrip.name} className="min-w-0 flex-1 overflow-hidden whitespace-nowrap text-[12.5px] font-normal leading-4" style={{color:'var(--rf-card-2nd-ink)'}}/>}

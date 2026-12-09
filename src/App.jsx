@@ -74,6 +74,7 @@ import RankInsignia from './components/RankInsignia'
 import RefStatus from './components/RefStatus'
 import {auth,db,enablePush,ensureAuth,log,onForegroundPush,registerNativePushToken,syncUser} from './firebase'
 import {BUILTIN,EMERGENCY} from './data/services'
+import {tripsWithService,orphanTrips} from './utils/tripBasket'
 import {serviceSortKey} from './data/serviceOrder'
 import {VARIANTS as BUILTIN_VARIANTS,VARIANTS_NOTE} from './data/variants'
 import {visibleNote,stepsFor,stepsNotice,docsNotice,docsReadNote} from './utils/servicePapers'
@@ -205,8 +206,18 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const VARIANTS0=useMemo(()=>mergeServiceRequestCases(mergeVariantOverrides(BUILTIN_VARIANTS,appContent.items),itemsBase),[appContent,itemsBase])
   useEffect(()=>{let live=true;import('./data/serviceResearch').then(m=>{if(live)setResearch(m.SERVICE_RESEARCH)}).catch(()=>{});return()=>{live=false}},[])
   const VARIANTS=useMemo(()=>mergeBundledRequestCases(overlayVariants(VARIANTS0,research),SERVICE_REQUEST_CASES),[VARIANTS0,research])
-  const items=useMemo(()=>overlayServices(itemsBase,VARIANTS0,research,cloudFields).filter(row=>serviceVisible(row,HEALTH_FEATURES)),[itemsBase,VARIANTS0,research,cloudFields])
+  const allItems=useMemo(()=>overlayServices(itemsBase,VARIANTS0,research,cloudFields),[itemsBase,VARIANTS0,research,cloudFields])
+  const items=useMemo(()=>allItems.filter(row=>serviceVisible(row,HEALTH_FEATURES)),[allItems])
   const byId=id=>items.find(x=>x.id===id)
+  // «مشاويري» is counted, drawn and previewed from one list, so the number on the button, the rows on
+  // the screen and the card on the home screen cannot disagree. See utils/tripBasket.js.
+  const catalogHas=id=>allItems.some(x=>x.id===id)
+  const liveTrips=tripsWithService(trips,byId)
+  // A row the catalog has never heard of can never be opened or drawn again, so it is taken out of the
+  // phone and out of the account once, with a tombstone, instead of sitting there counting itself.
+  useEffect(()=>{const gone=orphanTrips(trips,catalogHas);if(!gone.length)return
+    const keys=new Set(gone.map(r=>r.k));setTrips(current=>current.filter(r=>!keys.has(r.k)))
+    import('./utils/syncDeletion.js').then(m=>m.tombstoneNow('expenses',gone,'rfq_trips')).catch(()=>{})},[trips,allItems])
   const sorted=[...items].sort((a,b)=>serviceSortKey(a.id)-serviceSortKey(b.id))
   const qWords=searchWords(q)
   const nq=qWords.length>0
@@ -235,7 +246,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     </div>}
 
   if(view==='trips'){
-    const rows=trips.map(t=>({t,s:byId(t.svc)})).filter(r=>r.s).map(r=>({...r,v:varsOf(r.s).find(x=>x.id===r.t.v)||(r.t.v?.startsWith('custom-')?{id:r.t.v,removedVariant:true,name:'حالة إضافية لم تعد متاحة، راجع الخدمة',docs:[],steps:[],fees:[{label:'رسوم الحالة المحذوفة غير معروفة',price:'غير مؤكد',state:'unconfirmed'}]}:undefined)}))
+    const rows=liveTrips.map(t=>({t,s:byId(t.svc)})).map(r=>({...r,v:varsOf(r.s).find(x=>x.id===r.t.v)||(r.t.v?.startsWith('custom-')?{id:r.t.v,removedVariant:true,name:'حالة إضافية لم تعد متاحة، راجع الخدمة',docs:[],steps:[],fees:[{label:'رسوم الحالة المحذوفة غير معروفة',price:'غير مؤكد',state:'unconfirmed'}]}:undefined)}))
     const missing={}
     rows.forEach(({s,v})=>docsOf(s,v).forEach((d,i)=>{const t=docText(d);if(!docHave[dk(s,v,i)]){(missing[t]=missing[t]||[]).push(s)}}))
     const {total,unknown}=tripFeeTotals(rows.map(({t,s,v})=>feesOf(s,v)[t.fee]||feesOf(s,v)[0]),feeNum)
@@ -491,7 +502,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
             office. The two that act on this screen's papers stay together; the community link gets its own row so it
             reads as a way out of the screen, not a third tool. */}
         <div className="flex flex-wrap items-center gap-2">
-          <button onClick={()=>setView('trips')} className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-brand/15 px-2 text-xs font-bold text-brand-ink dark:text-mint"><ShoppingBag size={14}/>{trips.length?`مشاويري (${trips.length})`:'مشاويري'}</button>
+          <button onClick={()=>setView('trips')} className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-brand/15 px-2 text-xs font-bold text-brand-ink dark:text-mint"><ShoppingBag size={14}/>{liveTrips.length?`مشاويري (${liveTrips.length})`:'مشاويري'}</button>
           <NearestOffice lang={lang} inline/>
         </div>
         {onOpenCommunity&&<button onClick={onOpenCommunity} className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-line bg-white px-3 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-mint"><span className="inline-flex items-center gap-1.5"><MessageSquare size={14} aria-hidden="true"/>{lang==='en'?'Ask someone who filed it':'اسأل مجرب'}</span><span className="text-xs font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?'People who filed the same paper':'تجارب الناس في نفس الورق'}</span></button>}
