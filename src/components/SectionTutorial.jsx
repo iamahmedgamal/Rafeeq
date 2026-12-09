@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { HelpCircle, X } from 'lucide-react'
 import { useModal } from '../utils/useModal'
@@ -142,12 +142,22 @@ export const hasTutorial = tab => !!SECTION_TUTORIALS[tab]
 
 // The guide opens automatically on the first visit to a section, and again whenever the
 // help button in the app bar is pressed (openSignal changes). No in-page button any more.
+let suppressNextOpen = false
+
 export default function SectionTutorial({ tab, openSignal = 0 }) {
   const tx = uiTextMap(usePublishedConfig('appContent', normalizeAppContent))
   const base = SECTION_TUTORIALS[tab]
   // Only the fields this section actually carries are resolved, so a section without an about line keeps not having one.
   const data = base && { ...base, ...Object.fromEntries(['about', 'title', 'subtitle'].filter(f => base[f] !== undefined).map(f => [f, tx(`tour-${tab}-${f}`)])) }
   const [open, setOpen] = useState(false)
+  // One gesture, one outcome (main, 9 Dec): a tap on a tab that dismissed the guide must not also open the next
+  // section's guide. The sheet unmounts when the tab changes, so the flag has to outlive the component: it is set
+  // on unmount while the guide was still open, read once by the next section, and cleared there. It therefore
+  // covers exactly that one navigation; a later visit still shows the guide, because the twice-only rule is
+  // untouched.
+  const openRef = useRef(false)
+  openRef.current = open
+  useEffect(() => () => { if (openRef.current) suppressNextOpen = true }, [])
 
   // Two shows at most (main, 9 Dec): the first visit shows the guide, and leaving the section by tapping a tab
   // is a trip somewhere else, not a refusal, so it shows once more the next time they come back. Leaving the
@@ -155,11 +165,16 @@ export default function SectionTutorial({ tab, openSignal = 0 }) {
   // 0 = never shown, 1 = shown once and left by leaving, 2 = done.
   const seenKey = `rfq_tut_${tab}`
   useEffect(() => {
-    if (!data) { setOpen(false); return }
+    if (!data) { suppressNextOpen = false; setOpen(false); return }
     let st = 2
     try { st = Number(localStorage.getItem(seenKey) || '0') } catch {}
-    setOpen(st < 2)
-    try { if (st === 0) localStorage.setItem(seenKey, '1'); else if (st === 1) localStorage.setItem(seenKey, '2') } catch {}
+    // A guide that was suppressed by the tab tap was not shown, so it must not be counted as shown: the writes
+    // happen only when the guide actually opens.
+    const suppressed = suppressNextOpen
+    suppressNextOpen = false
+    const show = st < 2 && !suppressed
+    setOpen(show)
+    try { if (show && st === 0) localStorage.setItem(seenKey, '1'); else if (show && st === 1) localStorage.setItem(seenKey, '2') } catch {}
   }, [tab])
 
   useEffect(() => { if (openSignal && data) setOpen(true) }, [openSignal])
