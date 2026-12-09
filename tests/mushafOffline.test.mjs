@@ -283,7 +283,11 @@ test('the download card renders that sentence and it is silent when the type is 
   assert.ok(w.includes("subscribeConnection(info => setLinkKnown(info.tells))"), 'and it follows the connection')
   const note = fs.readFileSync(new URL('../src/components/MushafLinkNote.jsx', import.meta.url), 'utf8')
   assert.ok(note.includes('if (!show) return null'), 'renders nothing unless it is shown')
-  assert.ok(note.includes('تحميل المصحف كاملاً'), 'names the download control by the label on the button')
+  // The warning must name the card's one primary control, whatever it is called in that state, so it
+  // cannot point at the weaker button underneath it.
+  assert.ok(note.includes('${label}'), 'names the primary control by the label it is given')
+  assert.ok(w.includes('label={mushafPrimaryLabel}'), 'and the card passes that label in')
+  assert.ok(!note.includes('تحميل المصحف كاملاً'), 'never points at the secondary download button')
   assert.ok(note.includes('هتقرأ بعدها من غير نت'), 'says what happens after the download')
   assert.ok(!note.includes('السبب'), 'no separate reason line under it')
   assert.ok(w.includes(": 'هتبدأ من الفاتحة'"), 'with no bookmark the card says where reading starts')

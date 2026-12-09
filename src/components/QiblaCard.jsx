@@ -308,7 +308,10 @@ export default function QiblaCard({ coordTag = '', city = '', country = '', lang
     </div>
 
     <div className="text-center">
-      <p data-testid="qibla-angle" className="text-4xl font-extrabold leading-none text-brand dark:text-mint" dir="ltr">{state.bearing}°</p>
+      {/* leading-none put a 36px glyph in a 36px line box, so the degree sign sat on the edge of its
+          row and read as cut on the narrowest screen. A real line height and a pixel of padding keep
+          the whole number inside its box at every width. */}
+      <p data-testid="qibla-angle" className="py-0.5 text-4xl font-extrabold leading-[1.15] text-brand dark:text-mint" dir="ltr">{state.bearing}°</p>
       <p className="mt-1 text-xs font-bold text-slate-600 dark:text-slate-300">
         {live && state.trueHeading != null
           ? <span>{en ? 'You are facing ' : 'اتجاهك '}<span dir="ltr" className="tabular-nums">{Math.round(state.trueHeading)}°</span></span>
