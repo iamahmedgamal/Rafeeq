@@ -18,9 +18,15 @@ export function fxRefreshDecision(state, now) {
   if (state?.lastAttemptMs !== undefined && (!Number.isFinite(state.lastAttemptMs) || state.lastAttemptMs > now + FUTURE)) return { allow: false, reason: 'clock' }
   const used = state?.month === month ? state.attempts : 0
   if (!Number.isInteger(used) || used < 0 || used >= FX_MONTHLY_CAP) return { allow: false, reason: 'quota' }
-  const next = Math.max((state?.lastAttemptMs || 0) + FX_REFRESH_MS, Number.isFinite(state?.retryAtMs) ? state.retryAtMs : 0)
+  // The hourly window is anchored to the last SUCCESS. An attempt that fails writes no snapshot, so
+  // anchoring on the attempt pushed the next try a full hour out and every caller in between was told
+  // 'waiting' - a healthy-sounding word for a refresh that had in fact failed.
+  const anchor = Number.isFinite(state?.lastSuccessMs) ? state.lastSuccessMs : (state?.lastAttemptMs || 0)
+  const next = Math.max(anchor + FX_REFRESH_MS, Number.isFinite(state?.retryAtMs) ? state.retryAtMs : 0)
   if (now < next) return { allow: false, reason: 'waiting', retryAtMs: next }
-  return { allow: true, month, attempts: used + 1, lastAttemptMs: now, retryAtMs: now + FX_REFRESH_MS }
+  // retryAtMs means one thing only: the provider asked us to come back at a time. Our own hourly
+  // window is derived above and must not be written back as if the provider had set it.
+  return { allow: true, month, attempts: used + 1, lastAttemptMs: now }
 }
 
 function response(snapshot, stale, reason, retryAtMs, now, detail) {
@@ -37,13 +43,16 @@ export async function refreshSharedFx({ read, reserve, finish, upstream, now = D
   const state = row?.state || {}
   if (validStoredFx(state.snapshot, now) && now - Date.parse(state.snapshot.fetchedAt) < FX_REFRESH_MS) return response(state.snapshot, false, 'cache', state.retryAtMs, now)
   const plan = fxRefreshDecision(state, now)
-  if (!plan.allow) return response(state.snapshot, true, plan.reason, plan.retryAtMs || state.retryAtMs, now)
-  const reserved = await reserve(row, { ...state, month: plan.month, attempts: plan.attempts, lastAttemptMs: now, retryAtMs: plan.retryAtMs })
+  // While waiting, carry the last failure instead of a bare 'waiting': a silent wait is indistinguishable
+  // from a healthy one.
+  if (!plan.allow) return response(state.snapshot, true, plan.reason, plan.retryAtMs || state.retryAtMs, now, plan.reason === 'waiting' ? state.lastFailure : undefined)
+  const reserved = await reserve(row, { ...state, month: plan.month, attempts: plan.attempts, lastAttemptMs: now, ...(Number.isFinite(plan.retryAtMs) ? { retryAtMs: plan.retryAtMs } : {}) })
   if (!reserved) {
     const winner = (await read())?.state || {}
     return response(winner.snapshot, true, 'pending', winner.retryAtMs, now)
   }
-  let retryAtMs = plan.retryAtMs
+  const base = Number.isFinite(plan.retryAtMs) ? plan.retryAtMs : 0
+  let retryAtMs = base
   try {
     const result = await upstream()
     if (result.status === 429) {
@@ -60,8 +69,9 @@ export async function refreshSharedFx({ read, reserve, finish, upstream, now = D
     return response(snapshot, false, 'refreshed', retryAtMs, now)
   } catch (error) {
     console.error('fx_refresh_failed', String(error?.message || error).slice(0, 80))
-    if (retryAtMs > plan.retryAtMs) await finish(reserved, { retryAtMs }).catch(() => false)
     const detail = String(error?.message || error).replace(/[^A-Za-z0-9_ :.-]/g, '').slice(0, 40)
+    // Record why it failed on the durable row, so the next caller can say it out loud.
+    await finish(reserved, { lastFailure: detail, lastFailureAt: now, ...(retryAtMs > base ? { retryAtMs } : {}) }).catch(() => false)
     return response(state.snapshot, true, 'unavailable', retryAtMs, now, detail)
   }
 }
