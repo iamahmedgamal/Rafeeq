@@ -199,6 +199,11 @@ service cloud.firestore {
       // the server cannot read any of it. A delete here is a real delete: removing a document in the vault
       // must remove its cloud copy too, so this is the one collection under users/{uid} without tombstones.
       //
+      // updatedAt is the document's own time, and a document saved before it existed has none. A write
+      // has to be able to say "no time" instead of inventing one: an invented stamp would outrank a real
+      // edit made on another phone. So updatedAt is optional here, and when it is present it is still a
+      // short string and nothing else.
+      //
       // Read is the owner's, and it comes from the wildcard above as well as from this block: Firestore
       // rules are OR'd, so this block does not by itself close reads for anyone, and it does not need to
       // (the wildcard is already owner-only). What it closes is writing.
@@ -208,7 +213,7 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['id','createdAt','enc','updatedAt','v'])
           && request.resource.data.id == docId
           && request.resource.data.createdAt is number
-          && str(request.resource.data.updatedAt, 40)
+          && (!('updatedAt' in request.resource.data) || str(request.resource.data.updatedAt, 40))
           && request.resource.data.enc is map
           && request.resource.data.enc.keys().hasOnly(['iv','ct'])
           && request.resource.data.enc.iv is string && request.resource.data.enc.iv.size() <= 64

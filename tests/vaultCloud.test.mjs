@@ -75,10 +75,23 @@ test('a sealed document goes up as ciphertext, at its own path, with no readable
   const [call] = api.calls
   assert.equal(call.op, 'set')
   assert.equal(call.path, `users/${A}/vaultDocs/v_1`)
-  assert.deepEqual(Object.keys(call.data).sort(), ['createdAt', 'enc', 'id', 'updatedAt'])
+  assert.deepEqual(Object.keys(call.data).sort(), ['createdAt', 'enc', 'id'])
   assert.deepEqual(call.data.enc, SEALED.enc)
-  assert.equal(call.data.updatedAt, new Date(1_700_000_100_000).toISOString())
+  assert.equal('updatedAt' in call.data, false, 'a row with no time of its own is not stamped with the moment of upload')
   assert.equal(JSON.stringify(call.data).includes('جواز'), false, 'no title in the clear')
+})
+
+test('a document that says when it was written uploads that time, and a timeless one is written whole', async () => {
+  fresh(); setCloudEnabled(A, true)
+  const api = fakeApi()
+  await pushVaultDoc({ uid: A, row: { ...SEALED, updatedAt: '2026-12-05T09:00:00.000Z' }, scope: A, api })
+  assert.equal(api.calls[0].data.updatedAt, '2026-12-05T09:00:00.000Z', 'the document own time is the one that goes up')
+  assert.deepEqual(api.calls[0].options, { merge: true })
+  // A row with no time of its own is written as the whole document, so a time an older build invented for
+  // it is removed instead of left standing next to an older copy.
+  await pushVaultDoc({ uid: A, row: SEALED, scope: A, api })
+  assert.equal('updatedAt' in api.calls[1].data, false)
+  assert.deepEqual(api.calls[1].options, {}, 'the whole document replaces the copy, stale stamp included')
 })
 
 test('a document that was never sealed is refused, and so is one too big for a Firestore document', async () => {

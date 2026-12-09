@@ -68,6 +68,16 @@ test('the vault backup: the owner stores sealed rows, and nobody else reads or w
     await denied(setDoc(doc(mine, 'users/vault-owner/vaultDocs/v3'), sealedRow('v3', { enc: { iv: 'AAAAAAAAAAAAAAAA', ct: 'x'.repeat(1048001) } })), 'a ciphertext over the document ceiling')
     await denied(setDoc(doc(mine, 'users/vault-owner/vaultDocs/v4'), sealedRow('v4', { id: 'some-other-id' })), 'an id that does not match its path')
 
+    // A document saved before updatedAt existed has no time of its own, and the write has to be able to say
+    // so instead of inventing one: an invented stamp outranks a real edit made on another phone. So the
+    // field is optional, and when it is there it is still a short string and nothing else.
+    const undated = sealedRow('v5')
+    delete undated.updatedAt
+    await assertSucceeds(setDoc(doc(mine, 'users/vault-owner/vaultDocs/v5'), undated))
+    assert.equal('updatedAt' in (await assertSucceeds(getDoc(doc(mine, 'users/vault-owner/vaultDocs/v5')))).data(), false, 'a document with no time of its own is stored without one')
+    await denied(setDoc(doc(mine, 'users/vault-owner/vaultDocs/v6'), sealedRow('v6', { updatedAt: 'x'.repeat(41) })), 'a time longer than forty characters')
+    await denied(setDoc(doc(mine, 'users/vault-owner/vaultDocs/v7'), sealedRow('v7', { updatedAt: 1_700_000_000_000 })), 'a time that is not a string')
+
     // Deleting an entry in the vault has to reach the cloud copy, or a deleted document comes back on
     // the next device that restores.
     await assertSucceeds(deleteDoc(doc(mine, 'users/vault-owner/vaultDocs/v1')))

@@ -2,6 +2,9 @@
 // and the conflict is counted forever. This patch puts a time on the sealed row at save time, carries
 // it up to the cloud, and lets the merge use it: only a strictly later document may replace this one.
 //
+// A document with no time of its own is not given one. The moment of upload is not the moment the
+// document was written, and stamping it there is what let an old copy beat a real edit.
+//
 // Two rules stay exactly as they were. Without a time on both sides, the copy in the hand wins. And an
 // equal time is not "newer", so it never overwrites anything.
 import 'fake-indexeddb/auto'
@@ -37,10 +40,29 @@ test('a document keeps the time it was written, and the upload uses that time ra
   const planned = planCloudDoc(sealed('v_1', 'b25l', EARLIER), Date.parse(LATER))
   assert.equal(planned.ok, true)
   assert.equal(planned.doc.updatedAt, EARLIER, 'a document written yesterday does not become new today')
-  const fallback = planCloudDoc(sealed('v_2', 'dHdv'), Date.parse(LATER))
-  assert.equal(fallback.doc.updatedAt, LATER, 'a document with no time of its own is stamped now')
+  // 9 December 2026: a document with no time of its own is no longer stamped with the moment of upload.
+  // Until this date the line below wrote new Date(now).toISOString(), and that invented stamp outranked a
+  // genuinely newer edit made on another phone: a document saved before updatedAt existed, uploaded on 6
+  // December, replaced a 5 December edit with the older content. The upload now says nothing about when
+  // the document was written, and the merge counts that silence as a conflict instead of a replacement.
+  const undated = planCloudDoc(sealed('v_2', 'dHdv'), Date.parse(LATER))
+  assert.equal('updatedAt' in undated.doc, false, 'a document with no time of its own is uploaded with no time')
   const tooLong = planCloudDoc({ ...sealed('v_3', 'dGhyZWU='), updatedAt: 'x'.repeat(41) }, Date.parse(LATER))
-  assert.equal(tooLong.doc.updatedAt, LATER, 'an unusable time is replaced instead of sent')
+  assert.equal('updatedAt' in tooLong.doc, false, 'an unusable time is left out, not replaced with the upload time')
+})
+
+test('an older copy with no time of its own cannot overwrite a newer edit from another phone', async () => {
+  await fresh()
+  // Phone B edited v_1 at 09:00 on 5 December and the row carries that real updatedAt.
+  await putIn(A, sealed('v_1', 'bmV3ZXI=', LATER))
+  // Phone A holds the same document from the build before updatedAt existed, and uploads it on 6 December.
+  const upload = planCloudDoc(sealed('v_1', 'b2xkZXI='), Date.parse('2026-12-06T09:00:00.000Z'))
+  assert.equal('updatedAt' in upload.doc, false, 'the upload carries no time the document does not have')
+  const result = await mergeCloudIntoVault({ uid: A, scope: A, api: fakeRead({ docs: [upload.doc] }) })
+  assert.deepEqual({ added: result.added, same: result.same, replaced: result.replaced, conflicts: result.conflicts },
+    { added: 0, same: 0, replaced: 0, conflicts: 1 }, 'no time on one side is ambiguous, so it is a conflict')
+  assert.equal((await rowsIn(A))[0].enc.ct, 'bmV3ZXI=', 'the newer edit is still the one on the phone')
+  assert.equal((await rowsIn(A))[0].updatedAt, LATER, 'and it still carries its own time')
 })
 
 test('a document written later on another phone replaces this one', async () => {

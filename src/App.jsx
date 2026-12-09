@@ -107,7 +107,7 @@ import SubscriptionCard from './components/SubscriptionCard'
 import {ProBanner,ProLockIcon,ProUpsellHost,openProUpsell,requestOpenSubscription,PRO_UPSELL_ENABLED} from './components/ProUpsell'
 import {useSubscription} from './utils/pro'
 import {filterMessagesForUser,getOrInitFirstSeenMs,toMillis} from './utils/inboxFilter'
-import {nextScheduledAt,readAnnouncements,refreshAnnouncements} from './utils/inboxAnnouncements'
+import {nextScheduledAt,popupQuery,readAnnouncements,refreshAnnouncements} from './utils/inboxAnnouncements'
 import {appSettingsState,publishAppSettings,publishAppSettingsFailure,subscribeAppSettings} from './utils/appSettingsSignal'
 import {APP_BUILD,APP_VERSION,IS_PLAY_BUILD,applyOtaOrStoreUpdate,checkForAppUpdate,downloadAndInstallApk,installedAppVersion,openUpdateInBrowser} from './utils/updater'
 import {WIDGET_DEFS,buildWidgetSnapshot,syncAllWidgets} from './utils/widgets'
@@ -1163,9 +1163,10 @@ function useInbox(){
     if(u?.uid)refreshAnnouncements({uid:u.uid,signal}).then(copy=>{if(!alive||!copy)return;parts.a=copy.rows;sync();armScheduled()})
     const subs=[]
     // A popup is the one announcement that cannot wait for the owner's signal: it covers the screen and
-    // is meant to be read now. Its own query is bounded to a page, and it rides the composite index
-    // messages(to, kind). Until that index answers, the popup still arrives with the cached list.
-    subs.push(sub('p',query(collection(db,'messages'),where('to','==','all'),where('kind','==','popup'),limit(10))))
+    // is meant to be read now. Its own query is bounded to a page and ordered by ts, so the newest popup
+    // is the one that answers, and it rides the composite index messages(to, kind, ts). Until that index
+    // answers, the popup still arrives with the cached list.
+    subs.push(sub('p',popupQuery(db,{collection,limit,orderBy,query,where})))
     if(u?.email)subs.push(sub('b',query(collection(db,'messages'),where('to','==',u.email.toLowerCase()))))
     if(u?.uid)subs.push(sub('c',query(collection(db,'messages'),where('toUids','array-contains',u.uid))))
     return()=>{alive=false;clearTimeout(timer);subs.forEach(f=>f())}

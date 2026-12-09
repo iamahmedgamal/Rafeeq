@@ -2,8 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
-  ANNOUNCEMENTS_TTL_MS, ANNOUNCEMENTS_NO_SIGNAL_TTL_MS, ANNOUNCEMENTS_BACKOFF_MS, announcementsNeedRefresh,
-  clearAnnouncements, nextScheduledAt, readAnnouncements, refreshAnnouncements, writeAnnouncements,
+  ANNOUNCEMENTS_LIMIT, ANNOUNCEMENTS_PAGE, ANNOUNCEMENTS_TTL_MS, ANNOUNCEMENTS_NO_SIGNAL_TTL_MS, ANNOUNCEMENTS_BACKOFF_MS,
+  POPUP_PAGE, announcementsNeedRefresh, clearAnnouncements, mergeAnnouncementRows, nextScheduledAt, popupQuery,
+  readAnnouncements, refreshAnnouncements, walkAnnouncementPages, writeAnnouncements,
   __resetAnnouncementsForTests,
 } from '../src/utils/inboxAnnouncements.js'
 import {
@@ -168,12 +169,31 @@ test('the inbox no longer listens to the whole messages collection', () => {
   assert.ok(inbox.includes('armScheduled'), 'a scheduled announcement on the device still appears on time')
 })
 
-test('a popup is read live and on its own, bounded to a page', () => {
+test('a popup is read live and on its own, bounded to a page and ordered so the newest answers', () => {
   const src = read('../src/App.jsx')
   const inbox = src.split('function useInbox(){')[1].split('function Support(')[0]
   assert.ok(inbox.includes("sub('p'"), 'the popup has its own listener')
-  assert.ok(inbox.includes("where('kind','==','popup')") && inbox.includes('limit(10)'), 'bounded to a page of popups')
-  assert.ok(inbox.includes("where('to','==','all'),where('kind','==','popup')"), 'the popup query must stay inside what the rules allow')
+  assert.ok(inbox.includes('popupQuery(db'), 'the popup query is the ordered helper, not an unordered page')
+  const util = read('../src/utils/inboxAnnouncements.js')
+  assert.ok(util.includes("where('to', '==', 'all'), where('kind', '==', 'popup'), orderBy('ts', 'desc'), limit(POPUP_PAGE)"), 'the popup query must stay inside what the rules allow and must be ordered')
+})
+
+test('the popup query is ordered by ts, so a newer popup cannot sit outside the page', () => {
+  const calls = []
+  const api = {
+    collection: (db, name) => { calls.push(['collection', name]); return { name } },
+    where: (field, op, value) => { calls.push(['where', field, op, value]); return { constraint: field } },
+    orderBy: (field, direction) => { calls.push(['orderBy', field, direction]); return { constraint: field } },
+    limit: count => { calls.push(['limit', count]); return { constraint: 'limit' } },
+    query: (...parts) => { calls.push(['query']); return parts },
+  }
+  popupQuery({}, api)
+  assert.deepEqual(calls.map(call => call[0]), ['collection', 'where', 'where', 'orderBy', 'limit', 'query'])
+  assert.deepEqual(calls[1], ['where', 'to', '==', 'all'])
+  assert.deepEqual(calls[2], ['where', 'kind', '==', 'popup'])
+  assert.deepEqual(calls[3], ['orderBy', 'ts', 'desc'], 'without this the ten that come back are whichever ten')
+  assert.deepEqual(calls[4], ['limit', POPUP_PAGE])
+  assert.equal(POPUP_PAGE, 10)
 })
 
 test('a refresh reads the newest page when the index answers, and the whole collection when it does not', () => {
@@ -181,8 +201,93 @@ test('a refresh reads the newest page when the index answers, and the whole coll
   assert.ok(src.includes("orderBy('ts', 'desc'), limit(ANNOUNCEMENTS_PAGE)"), 'the indexed read is a page')
   assert.ok(src.includes("limit(ANNOUNCEMENTS_LIMIT)"), 'the fallback is the read the app always made')
   assert.ok(src.includes("!== 'failed-precondition') throw error"), 'only a missing index falls back, nothing else')
-  const load = src.split('async function defaultLoad()')[1]
+  const load = src.split('async function defaultLoad(')[1]
   assert.ok(load.indexOf("orderBy('ts', 'desc')") < load.indexOf('limit(ANNOUNCEMENTS_LIMIT)'), 'the ordered read is tried first')
+})
+
+// A fake ordered read over a fixed set of rows: the newest page first, then the next page, exactly as the
+// composite index answers, with an opaque cursor the walk hands back on the next call.
+function pagedRows(rows) {
+  const calls = []
+  const fetchPage = async cursor => {
+    const start = typeof cursor === 'number' ? cursor : 0
+    const page = rows.slice(start, start + ANNOUNCEMENTS_PAGE)
+    calls.push(page.length)
+    return { rows: page, cursor: page.length ? start + page.length : null }
+  }
+  return { fetchPage, calls }
+}
+
+const announcement = (n, ts) => ({ id: `m${n}`, to: 'all', ts })
+
+test('the ordered read has no ceiling: a real announcement sixty messages old is still read', async () => {
+  const rows = Array.from({ length: 130 }, (_, i) => announcement(130 - i, 1_700_000_000_000 + (130 - i)))
+  const { fetchPage, calls } = pagedRows(rows)
+  const read = await walkAnnouncementPages({ fetchPage, stopAtHeld: false })
+  assert.equal(read.rows.length, 130, 'every announcement is read, not only the newest sixty')
+  assert.equal(read.complete, true, 'the walk reached the end of the collection')
+  assert.deepEqual(read.rows.map(row => row.id), rows.map(row => row.id), 'newest first, in the order the index gave them')
+  assert.equal(calls.length, 3, 'three pages: sixty, sixty, ten')
+})
+
+test('a refresh reads only what is new once the device holds the whole set', async () => {
+  const held = Array.from({ length: 130 }, (_, i) => announcement(i + 1, 1_700_000_000_000 - i))
+  const rows = [announcement(131, 1_700_000_000_100), ...held]
+  const { fetchPage, calls } = pagedRows(rows)
+  const read = await walkAnnouncementPages({ fetchPage, heldIds: new Set(held.map(row => row.id)) })
+  assert.equal(calls.length, 1, 'one page is enough: it already meets a document the device holds')
+  assert.equal(read.complete, false, 'what came back is the new part, not the whole set')
+  const merged = mergeAnnouncementRows(held, read.rows)
+  assert.equal(merged.length, 131, 'and nothing the device already had is lost')
+  assert.equal(merged[0].id, 'm131', 'the new announcement is on top')
+})
+
+test('a burst bigger than one page is read to the end of the burst, not cut at a page', async () => {
+  const held = [announcement(1, 1)]
+  const burst = Array.from({ length: 61 }, (_, i) => announcement(62 - i, 1000 + (61 - i)))
+  const { fetchPage, calls } = pagedRows([...burst, ...held])
+  const read = await walkAnnouncementPages({ fetchPage, heldIds: new Set(['m1']) })
+  assert.equal(calls.length, 2, 'the second page is read because the first was full of new documents')
+  assert.equal(read.rows.length, 62)
+  assert.equal(read.rows.some(row => row.id === 'm2'), true, 'the oldest of the burst is not dropped')
+})
+
+test('the unordered fallback is walked to the end too, so a missing index has no ceiling either', async () => {
+  const rows = Array.from({ length: 300 }, (_, i) => announcement(300 - i, 1_700_000_000_000 + (300 - i)))
+  const calls = []
+  const fetchPage = async cursor => {
+    const start = typeof cursor === 'number' ? cursor : 0
+    const page = rows.slice(start, start + ANNOUNCEMENTS_LIMIT)
+    calls.push(page.length)
+    return { rows: page, cursor: page.length ? start + page.length : null }
+  }
+  const read = await walkAnnouncementPages({ fetchPage, stopAtHeld: false, pageSize: ANNOUNCEMENTS_LIMIT })
+  assert.equal(read.rows.length, 300, 'the unordered read is a page size too, not a ceiling')
+  assert.equal(read.complete, true)
+  assert.deepEqual(calls, [200, 100])
+})
+
+test('a delta read keeps the rows already on the device', async () => {
+  withStorage(fakeStorage()); __resetAnnouncementsForTests()
+  writeAnnouncements('u1', [announcement(1, 10), announcement(2, 5)], { revAt: 1, nowMs: 1000, complete: true })
+  const read = await refreshAnnouncements({ uid: 'u1', signal: ready(500), nowMs: 2000, load: async () => ({ rows: [announcement(3, 20)], complete: false }) })
+  assert.deepEqual(read.rows.map(row => row.id), ['m3', 'm1', 'm2'])
+  assert.equal(read.complete, true, 'the copy still holds the whole set')
+})
+
+test('a copy from before this build is read in full once, so an announcement the old page dropped comes back', async () => {
+  const storage = withStorage(fakeStorage()); __resetAnnouncementsForTests()
+  storage.setItem('rfq_announcements_v1:u1', JSON.stringify({ at: 1000, revAt: 1, rows: [announcement(1, 10)] }))
+  let asked = null
+  const read = await refreshAnnouncements({ uid: 'u1', signal: ready(500), nowMs: 2000, load: async options => {
+    asked = options
+    return { rows: [announcement(1, 10), announcement(61, 1)], complete: true }
+  } })
+  assert.deepEqual(asked, { held: [announcement(1, 10)], full: true }, 'the first read after the upgrade asks for the whole set')
+  assert.deepEqual(read.rows.map(row => row.id), ['m1', 'm61'], 'the announcement that fell past the old page is back')
+  assert.equal(read.complete, true)
+  await refreshAnnouncements({ uid: 'u1', signal: ready(900), nowMs: 3000, load: async options => { asked = options; return { rows: [], complete: false } } })
+  assert.equal(asked.full, false, 'and the next refresh asks only for what is new')
 })
 
 test('the admin send path marks the announcement published', () => {

@@ -59,19 +59,23 @@ export function setCloudEnabled(scope = getVaultScope(), on = false) {
 
 // What a document looks like on its way up: the sealed row and nothing else. A plain document has no
 // `enc`, so it is refused rather than uploaded in the clear.
-export function planCloudDoc(row, now = Date.now()) {
+//
+// The row's own updatedAt is what the document actually says about itself: a document written three
+// days ago and uploaded now must not look newer than one written yesterday on another phone. A row with
+// no usable time of its own goes up with no time at all. The moment of upload is not a time the
+// document has: a document saved before updatedAt existed (sealDoc never wrote one, and every row from
+// an older build has none) would otherwise be stamped "now" by the first upload after this update, and
+// that invented stamp would outrank a genuinely newer edit made on another phone, so the merge would
+// put the older content back. With no time on the row, the merge counts the copy as ambiguous and
+// raises a conflict, exactly as it already does for a local row with no time. Nothing here invents one.
+export function planCloudDoc(row) {
   if (!row || typeof row.id !== 'string' || !row.id) return { ok: false, reason: 'no-id' }
   if (typeof row.createdAt !== 'number') return { ok: false, reason: 'no-created-at' }
   const enc = row.enc
   if (!enc || typeof enc.iv !== 'string' || typeof enc.ct !== 'string') return { ok: false, reason: 'not-sealed' }
-  // The row's own updatedAt is what the document actually says about itself: a document written three
-  // days ago and uploaded now must not look newer than one written yesterday on another phone.
-  const stamp = typeof row.updatedAt === 'string' && row.updatedAt.length <= 40 ? row.updatedAt : new Date(now).toISOString()
-  const doc = {
-    id: row.id, createdAt: row.createdAt,
-    enc: { iv: enc.iv, ct: enc.ct },
-    updatedAt: stamp,
-  }
+  const stamp = typeof row.updatedAt === 'string' && row.updatedAt.length > 0 && row.updatedAt.length <= 40 ? row.updatedAt : ''
+  const doc = { id: row.id, createdAt: row.createdAt, enc: { iv: enc.iv, ct: enc.ct } }
+  if (stamp) doc.updatedAt = stamp
   const bytes = bytesOf(doc)
   if (bytes > MAX_CLOUD_DOC_BYTES) return { ok: false, reason: 'too-large', bytes }
   return { ok: true, doc, bytes }
@@ -122,9 +126,12 @@ export function clearQueue(scope = getVaultScope()) {
 
 const docRef = (fs, db, ...parts) => fs.doc(db, CLOUD_ROOT, ...parts)
 
+// A row with no time of its own is written as the whole document, so a time an older build invented for
+// it is removed instead of left standing: a merge would keep the old field, and that field is exactly
+// the stamp that outranks a newer edit.
 async function writeDoc({ uid, collection, id, doc, api, db }) {
   const fs = api || (await loadFirestore())
-  await fs.setDoc(docRef(fs, db, uid, collection, id), doc, { merge: true })
+  await fs.setDoc(docRef(fs, db, uid, collection, id), doc, typeof doc.updatedAt === 'string' ? { merge: true } : {})
 }
 
 async function removeDoc({ uid, id, api, db }) {
@@ -132,11 +139,11 @@ async function removeDoc({ uid, id, api, db }) {
   await fs.deleteDoc(docRef(fs, db, uid, CLOUD_DOCS, id))
 }
 
-export async function pushVaultDoc({ uid, row, scope = getVaultScope(), api, db, now = Date.now() } = {}) {
+export async function pushVaultDoc({ uid, row, scope = getVaultScope(), api, db } = {}) {
   const account = uid ?? cloudUidFor(scope)
   if (!account) return { ok: false, reason: 'not-signed-in' }
   if (!cloudEnabled(scope)) return { ok: false, reason: 'off' }
-  const plan = planCloudDoc(row, now)
+  const plan = planCloudDoc(row)
   if (!plan.ok) return plan
   try {
     await writeDoc({ uid: account, collection: CLOUD_DOCS, id: plan.doc.id, doc: plan.doc, api, db })
@@ -254,7 +261,8 @@ export async function mergeCloudIntoVault({ uid, scope = getVaultScope(), api, d
   let added = 0, same = 0, replaced = 0, conflicts = 0
   for (const row of pulled.docs) {
     const mine = byId.get(row.id)
-    const theirs = { id: row.id, createdAt: row.createdAt, enc: { iv: row.enc.iv, ct: row.enc.ct }, updatedAt: row.updatedAt }
+    const theirs = { id: row.id, createdAt: row.createdAt, enc: { iv: row.enc.iv, ct: row.enc.ct } }
+    if (typeof row.updatedAt === 'string' && row.updatedAt) theirs.updatedAt = row.updatedAt
     if (!mine) {
       try {
         await vaultTransaction(VAULT_DOCUMENTS, 'readwrite', s => s.put(theirs), scope)
@@ -263,9 +271,10 @@ export async function mergeCloudIntoVault({ uid, scope = getVaultScope(), api, d
     } else if (mine.enc && mine.enc.iv === row.enc.iv && mine.enc.ct === row.enc.ct) same += 1
     else if (newerThan(row.updatedAt, mine.updatedAt)) {
       // Only a document that says it was written later may replace this one, and only when both sides
-      // carry a time. Without a time on either side the copy in the hand stays, as before.
+      // carry a time. A missing time on either side is ambiguous and counts as a conflict, so a copy
+      // with no time of its own can never overwrite a newer edit made on another phone.
       try {
-        await vaultTransaction(VAULT_DOCUMENTS, 'readwrite', s => s.put({ ...theirs, updatedAt: row.updatedAt }), scope)
+        await vaultTransaction(VAULT_DOCUMENTS, 'readwrite', s => s.put(theirs), scope)
         replaced += 1
       } catch { conflicts += 1 }
     } else conflicts += 1
