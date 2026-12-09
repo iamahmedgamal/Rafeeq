@@ -9911,8 +9911,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-08',
     note: 'The row\'s owner line named Abu Auf (Egypt) alone. Abu Auf\'s own page shows it joined Agthia Group in 2022, so the parent is Agthia, and Agthia\'s filing is the nationality leg. This is why the row could not be closed on the Abu Auf page alone.',
     tierSource: 'transcript',
-    prefixes: ['622300631'],
-    prefixBasis: { source: 'data-queue/2.10.51/prefix-candidates.tsv', counts: { '622300631': 6 } }
+    prefixes: ['622300631', '622300169'],
+    prefixBasis: { source: 'data-queue/2.10.51/prefix-candidates.tsv', counts: { '622300169': 2, '622300631': 6 } }
   },
   {
     id: 'BX283-002',

@@ -29962,14 +29962,16 @@
    "tierSource": "transcript",
    "display": "Abu Auf",
    "prefixes": [
-    "622300631"
+    "622300631",
+    "622300169"
    ],
    "ruling_quote": "\"Abu Auf became one of the largest specialty food retailers in Egypt\"; \"with over 300 stores across Egypt and UAE\"; \"Abu Auf opened logistic centers in Cairo and Alexandria\".",
    "ruling_source_page": "Abu Auf, About page, read live",
    "prefixBasis": {
     "source": "data-queue/2.10.51/prefix-candidates.tsv",
     "counts": {
-     "622300631": 6
+     "622300631": 6,
+     "622300169": 2
     }
    }
   },

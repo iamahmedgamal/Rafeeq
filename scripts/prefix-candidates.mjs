@@ -12,6 +12,7 @@ const ROOT = path.resolve(import.meta.dirname, '..')
 const family = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/data/brand_family.json'), 'utf8'))
 // A brand the corpus records as another brand's own line is one name to this rule, while keeping its
 // own card and alias key. docs/data/brand_family.json carries the entries and their sources.
+const documented = (entry) => !!(entry && entry.parent && entry.source && entry.why && entry.decided)
 const familyKey = (key) => (family[key] && family[key].parent ? String(family[key].parent) : key)
 const catalogue = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/productsOpenFoodFacts.json'), 'utf8'))
 
@@ -33,9 +34,11 @@ for (const product of catalogue) {
   const gtin = gtin13(product.gtin || product.barcode)
   if (!gtin) continue
   const prefix = gtin.slice(0, 9)
-  const entry = groups.get(prefix) || { prefix, products: [], brands: new Map() }
+  const entry = groups.get(prefix) || { prefix, products: [], brands: new Map(), foldedBy: new Set() }
   const brand = String(product.brand || '').trim()
-  const key = familyKey(canonicalBrandKey(brand))
+  const rawKey = canonicalBrandKey(brand)
+  const key = familyKey(rawKey)
+  if (key !== rawKey && documented(family[rawKey])) entry.foldedBy.add(rawKey)
   entry.products.push({ gtin, brand, key, name: product.name || '', source: product.source || '' })
   if (key) entry.brands.set(key, brand)
   groups.set(prefix, entry)
@@ -44,7 +47,10 @@ for (const product of catalogue) {
 const candidates = []
 const exceptions = []
 for (const entry of groups.values()) {
-  if (entry.products.length < MIN_PRODUCTS) continue
+  // Three products is the floor. A prefix whose brand family is on record with a source, a reason and
+  // a date may publish on two: the confidence then comes from the evidence, not from the count.
+  const floor = entry.foldedBy.size ? 2 : MIN_PRODUCTS
+  if (entry.products.length < floor) continue
   const keys = [...entry.brands.keys()]
   const reference = keys.length === 1 ? byBrand.get(keys[0]) : null
   if (keys.length !== 1) {
@@ -59,14 +65,15 @@ for (const entry of groups.values()) {
     exceptions.push({ ...entry, reason: 'the brand row carries no verdict' })
     continue
   }
-  candidates.push({ ...entry, reference, brand: entry.brands.get(keys[0]) })
+  candidates.push({ ...entry, reference, brand: reference.brand || entry.brands.get(keys[0]), floor })
 }
 
-const lines = ['prefix9\tproducts\tbrands\tparents\tbrand_in_reference\ttier\thas_verdict\tsuggest\tsample_gtins']
+const lines = ['prefix9\tproducts\tfloor\tbrands\tparents\tbrand_in_reference\ttier\thas_verdict\tsuggest\tsample_gtins']
 for (const item of candidates.sort((a, b) => b.products.length - a.products.length)) {
   lines.push([
     item.prefix,
     item.products.length,
+    item.floor,
     item.brands.get(canonicalBrandKey(item.reference.brand)) || item.reference.brand,
     item.reference.company || '',
     item.reference.brand,

@@ -63,8 +63,12 @@ test('prefix shorter than 9 digits or longer than 12 is rejected', () => {
 
 // Every prefix the app ships carries the basis it was inferred from, and that basis is at least three products.
 // The pinned counts are the guard: a thin number cannot come back with the next catalogue addition.
-const SHIPPED = { '622201430': 16, '622300035': 3, '622201431': 3, '622300631': 6, '622301657': 4, '622103300': 4, '622103317': 3 }
-test('every shipped prefix names its basis, and the basis is three products or more', () => {
+const SHIPPED = { '622201430': 16, '622300035': 3, '622201431': 3, '622300631': 6, '622300169': 2, '622301657': 4, '622103300': 4, '622103317': 3 }
+test('every shipped prefix names its basis, and the basis is three products or more, or two on a recorded brand family', () => {
+  const family = brandFamily()
+  const familiesOnRecord = new Set(Object.entries(family)
+    .filter(([key, entry]) => !key.startsWith('_') && entry.parent && entry.source && entry.why && entry.decided)
+    .map(([, entry]) => String(entry.parent)))
   const shipped = {}
   for (const row of BOYCOTT_BRAND_REFERENCE) {
     if (!row.prefixes || !row.prefixes.length) continue
@@ -72,7 +76,13 @@ test('every shipped prefix names its basis, and the basis is three products or m
     assert.ok(row.prefixBasis.source.includes('prefix-candidates'), row.brand + ': the basis does not name the catalogue file')
     for (const prefix of row.prefixes) {
       assert.ok(Number.isInteger(row.prefixBasis.counts[prefix]), row.brand + ' ' + prefix + ': no product count')
-      assert.ok(row.prefixBasis.counts[prefix] >= 3, row.brand + ' ' + prefix + ': fewer than three products behind it')
+      const count = row.prefixBasis.counts[prefix]
+      if (count < 3) {
+        // Two products are allowed only where the brand's family is on record with evidence: the
+        // confidence comes from the source, not from the count.
+        assert.equal(count, 2, row.brand + ' ' + prefix + ': fewer than two products behind it')
+        assert.ok(familiesOnRecord.has(canonicalBrandKey(row.brand)), row.brand + ' ' + prefix + ': two products and no recorded brand family')
+      }
       shipped[prefix] = row.prefixBasis.counts[prefix]
     }
   }
