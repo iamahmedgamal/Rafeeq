@@ -35,7 +35,9 @@ test('Ask Rafeeq has a 44px named entry in the app bar on every tab, and no floa
   const entry = ai.slice(Math.max(0, at - 320), at + 200)
   assert.match(entry, /aria-label=\{tx\('ai-ask'\)\}/)
   assert.match(entry, /h-11 w-11/)
-  assert.match(entry, /ring-2/)
+  // 9 Dec: the ring is on the 36dp disc inside the 44dp button now, not on the button itself.
+  assert.match(entry, /h-9 w-9/)
+  assert.match(entry, /ring-\[1\.5px\] ring-brand\/20/)
   assert.ok(!entry.includes("tab!=='home'"), 'the entry is withheld on home')
   const app = fs.readFileSync('src/App.jsx', 'utf8')
   assert.equal((app.match(/<AskEntry onOpen=\{\(\)=>openPortal\('ask'\)\}/g) || []).length, 2, 'the home bar and the sub-screen bar both need the entry')

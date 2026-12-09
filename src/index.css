@@ -423,6 +423,10 @@ html.amoled {
    of the card. 15dp in now, the same inset the prayer strip above uses, so the rows line up with it. */
 .rf-reorder-enter { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .rf-tabbar button:focus-visible { outline-offset: -4px; }
+/* 9 Dec, from the live inspector at 360: the six labels take their min-content (the label span is
+   whitespace-nowrap) and the row needed 366 for 360 - «حسابي» sat at x=-6 and lost 6dp off the edge of a phone.
+   Below 380 the buttons give up their 2dp side padding, which returns 24dp to the row; the labels stay one line. */
+@media (max-width: 380px) { .rf-tabbar button { padding-left: 0; padding-right: 0; } }
 .rf-seg { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .rf-seg::-webkit-scrollbar { display: none; }
 

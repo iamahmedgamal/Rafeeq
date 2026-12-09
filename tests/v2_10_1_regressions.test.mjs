@@ -67,7 +67,10 @@ test('assistant is a visible named floating button with a real tap target and co
   assert.doesNotMatch(fab, /marginInlineStart:\s*-/)
   // Ahmed, 9 Dec: the entry is the app-bar mark now, still a real 44x44 tap target.
   assert.match(fab, /export function AskEntry\(\{ onOpen, mark = 28 \}\)/)
-  assert.match(fab, /className="grid h-11 w-11 shrink-0 place-items-center rounded-full ring-2/)
+  // 9 Dec: the ring is on a 36dp disc inside the 44dp button, and the button pulls 4dp in on each side so the
+  // header title keeps its space. The tap target is still 44x44.
+  assert.match(fab, /className="grid h-11 w-11 shrink-0 -mx-1 place-items-center rounded-full"/)
+  assert.match(fab, /h-9 w-9 place-items-center rounded-full ring-\[1\.5px\] ring-brand\/20/)
   assert.doesNotMatch(fab, /rounded-s-none|opacity-90/)
   const rooms = read('src/utils/communityProfile.js')
   for (const label of ['ورقك ومصالحك', 'مواصلاتك', 'بيتك وأسرتك']) assert.ok(rooms.includes(label), label)

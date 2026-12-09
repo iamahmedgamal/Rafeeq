@@ -14,7 +14,11 @@ test('assistant entry is a 44px ringed button in the app bar and the floating ba
  const entry=ai.slice(Math.max(0,at-320), at+200)
  assert.match(entry,/aria-label=\{tx\('ai-ask'\)\}/)
  assert.match(entry,/h-11 w-11/)
- assert.match(entry,/ring-2/)
+ // 9 Dec: the ring moved off the 44dp button onto a 36dp disc inside it, so the tap target stays 44x44 while the disc
+ // is 36dp with a 1.5dp ring at 20%. The requirement (a real 44px tap target, a visibly ringed entry) is unchanged;
+ // what changed is where the ring is drawn.
+ assert.match(entry,/h-9 w-9/)
+ assert.match(entry,/ring-\[1\.5px\] ring-brand\/20/)
  assert.match(read('App.jsx'),/<AskEntry onOpen=\{\(\)=>openPortal\('ask'\)\}/)
  assert.equal(UI_TEXT['ai-ask'], 'اسأل رفيق')
 })
