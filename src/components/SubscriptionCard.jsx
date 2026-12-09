@@ -1,5 +1,5 @@
 import { ENTITLEMENT_DEFAULTS } from '../utils/entitlements'
-import { dmyTime } from '../utils/dateFormat'
+import { dmyTime, arDate } from '../utils/dateFormat'
 import { isReceiptImage, isReceiptPdf, MAX_RECEIPT_PDF_BYTES } from '../utils/receiptImage'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { getProPlans, PLAN_PRICES } from '../utils/planPricing'
@@ -23,10 +23,13 @@ import { PLAY_STORE_URL, buyPlayPlan, isAndroidApp, loadPlayPlans, playProductId
 // Direct APK (not Play): manual InstaPay/PayPal purchase with proof review from the dashboard (Ahmed, 02/12/2026).
 const LEGACY_MANUAL_PAYMENT = !IS_PLAY_BUILD
 
+// 9 Dec: the renewal date printed «18/12/2026» in the middle of an Arabic screen. The day is still the Cairo day
+// (the plan's own clock), but it is said the way every other date in the app is said.
 const fmtDate = iso => {
   if (!iso) return '—'
   try {
-    return new Date(iso).toLocaleDateString('en-GB', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Africa/Cairo' })
+    const day = new Date(iso).toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
+    return arDate(day)
   } catch {
     return iso
   }
