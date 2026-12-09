@@ -2,7 +2,7 @@
 // battery-exemption pointer. Shows once (rfq_perms_done flag) and can be skipped; every grant
 // stays changeable later from the profile. Battery uses a settings deep link only — Play policy
 // forbids the direct battery-exemption system dialog.
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useModal } from '../utils/useModal'
 import { onAuthStateChanged } from 'firebase/auth'
 import { AlarmClock, BatteryCharging, BellRing, CheckCircle2, Loader2, MapPin, User } from 'lucide-react'
@@ -51,6 +51,9 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
   const [acct, setAcct] = useState(() => (auth.currentUser && !auth.currentUser.isAnonymous && auth.currentUser.email) ? 'signed' : 'guest')
   const [acctEmail, setAcctEmail] = useState(() => (auth.currentUser && !auth.currentUser.isAnonymous && auth.currentUser.email) ? (auth.currentUser.email || '') : '')
   const [acctErr, setAcctErr] = useState('')
+  // A failure message below the fold is a message that does not exist: bring it into view.
+  const acctErrRef = useRef(null)
+  useEffect(() => { if (acctErr) acctErrRef.current?.scrollIntoView({ block: 'nearest' }) }, [acctErr])
 
   // The row shows what the device says, not what the last call wished for: a grant with the app's
   // own notification switch off still delivers nothing, so it reads as «needs settings» here.
@@ -172,7 +175,7 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
             </li>
           )}
         </ul>
-        {acctErr && <p role="alert" className="mt-2 text-xs font-bold text-rose-600">{acctErr}</p>}
+        {acctErr && <p ref={acctErrRef} role="alert" className="mt-2 text-xs font-bold text-rose-600">{acctErr}</p>}
         </div>
         <div className="flex items-center justify-between gap-2 border-t border-line px-6 py-3 dark:border-night-line">
           <button type="button" onClick={() => onClose('skip')} className="inline-flex min-h-11 items-center px-2 text-xs font-semibold text-slate-500">{en ? 'Skip for now, open the app' : 'تخطي دلوقتي، افتح التطبيق'}</button>

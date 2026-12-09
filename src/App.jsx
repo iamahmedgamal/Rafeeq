@@ -1434,6 +1434,10 @@ export default function SuperApp({theme,setTheme}){
   const [unameBusy,setUnameBusy]=useState(false)
   // Separate from unameBusy: the save button must not read «جاري الحفظ…» while the person is leaving.
   const [unameCancelBusy,setUnameCancelBusy]=useState(false)
+  // A username step that arrives while the first-run sheet is open waits here instead of opening
+  // underneath it, where nobody can see it.
+  const [unamePending,setUnamePending]=useState(null)
+  const permsSheetOpenRef=useRef(false)
   const feedbackVisible=ok&&rateOpen&&!tour&&!needUname&&!popup
   const feedbackRef=useModal(feedbackVisible||supportChoiceOpen,()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);setSupportChoiceOpen(false);requestAnimationFrame(()=>document.getElementById('app-content')?.focus({preventScroll:true}))})
   useEffect(()=>{if(supportChoiceOpen)feedbackRef.current?.querySelector('button')?.focus({preventScroll:true})},[supportChoiceOpen])
@@ -1448,11 +1452,13 @@ export default function SuperApp({theme,setTheme}){
           ls.set('rfq_has_uname_'+u.uid,'1')
           setNeedUname(null)
         }else if(ls.get('rfq_has_uname_'+u.uid)!=='1'&&ls.get('rfq_skip_uname_'+u.uid)!=='1'){
-          setUnameVal(suggestUsername(u.displayName,u.email,u.uid,Number(remoteCfg?.minUsernameLen)||5))
-          setNeedUname(u)
+          // The first-run sheet paints above this modal (both are fixed inset-0 z-50 siblings), so a
+          // prompt opened while the sheet is up is invisible. Hold it until the sheet is gone.
+          if(permsSheetOpenRef.current)setUnamePending(u)
+          else{setUnameVal(suggestUsername(u.displayName,u.email,u.uid,Number(remoteCfg?.minUsernameLen)||5));setNeedUname(u)}
         }
       }).catch(()=>{})
-    }else setNeedUname(null)
+    }else{setNeedUname(null);setUnamePending(null)}
   }),[])
 
   useEffect(()=>{log(tab)},[tab])
@@ -1574,6 +1580,7 @@ export default function SuperApp({theme,setTheme}){
   const lastBackPressRef=useRef(0)
   const modalRef=useRef({})
   modalRef.current={needUname,tour,permsIntro,rateOpen,popup,seenPop,ok,themeIntro}
+  permsSheetOpenRef.current=!!(ok&&!themeIntro&&permsIntro&&tab==='home')
   // «إلغاء تسجيل الدخول والمتابعة كزائر» has to mean it: sign the account out, restore the anonymous
   // session, and drop the skip flag the old behaviour left behind. If the sign-out fails the modal stays
   // open with the reason, instead of closing on a promise it did not keep.
@@ -1587,15 +1594,23 @@ export default function SuperApp({theme,setTheme}){
     if(!r.signedOut){setUnameErr('مقدرناش نلغي تسجيل الدخول. جرّب تاني.');return}
     setNeedUname(null)
   }
+  // The held username step opens the moment the first-run sheet closes, on its own.
+  useEffect(()=>{
+    if(!unamePending||permsSheetOpenRef.current)return
+    setUnameVal(suggestUsername(unamePending.displayName,unamePending.email,unamePending.uid,Number(remoteCfg?.minUsernameLen)||5))
+    setNeedUname(unamePending)
+    setUnamePending(null)
+  },[unamePending,permsIntro,tab,ok,themeIntro])
   useEffect(()=>{if(needUname){try{history.pushState({rfqModal:'uname'},'')}catch{}}},[!!needUname])
   useEffect(()=>{if(permsIntro&&ok&&!themeIntro){try{history.pushState({rfqModal:'perms'},'')}catch{}}},[permsIntro,ok,themeIntro])
   useEffect(()=>{
     const handleBack=(isCap=false,previousTab)=>{
       if(dismissActiveModal())return true
       const m=modalRef.current
+      // The sheet is painted above the username modal, so back must close what the person can see.
+      if(m.permsIntro&&m.ok&&!m.themeIntro){closePermsIntro('back');return true}
       if(m.needUname){dismissNeedUname();return true}
       if(m.rateOpen){ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);return true}
-      if(m.permsIntro&&m.ok&&!m.themeIntro){closePermsIntro('back');return true}
       if(m.tour){ls.set('tour_done','1');setTour(false);return true}
       if(m.popup){const n=[...m.seenPop,m.popup.id];setSeenPop(n);ls.set('rfq_seen_pop',JSON.stringify(n));return true}
       if(isCap){
@@ -1847,7 +1862,7 @@ export default function SuperApp({theme,setTheme}){
 
     {popup&&!themeIntro&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4"><div className="w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 text-right shadow-xl dark:bg-night-2"><h3 className="font-bold">{popup.title}</h3><p className="text-sm leading-7">{popup.body}</p><button onClick={()=>{const n=[...seenPop,popup.id];setSeenPop(n);ls.set('rfq_seen_pop',JSON.stringify(n))}} className="w-full rounded-2xl bg-brand py-2.5 text-sm font-bold text-white">تمام</button></div></div>}
 
-    {needUname&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 p-4 backdrop-blur-sm">
+    {needUname&&<div className="fixed inset-0 z-[60] flex items-center justify-center bg-navy/70 p-4 backdrop-blur-sm">
       <form onSubmit={async e=>{e.preventDefault();if(unameBusy||unameCancelBusy)return;setUnameErr('');const clean=normalizeUsername(unameVal);const minL=Number(remoteCfg?.minUsernameLen)||5;if(clean.length<minL){setUnameErr(lang==='en'?`At least ${minL} English letters, numbers, or _ without spaces.`:`لازم ${minL} حروف إنجليزي أو أرقام على الأقل بدون مسافات.`);return}setUnameBusy(true);try{const tok=await needUname.getIdToken();const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:needUname.displayName||clean,username:clean,avatarId:unameAvatar||'av_1'})});const j=await r.json().catch(()=>({}));if(r.ok&&j.ok){if(unameRef.trim()){await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'claim_referral',code:unameRef.trim()})}).catch(()=>{})}setNeedUname(null)}else{const alt=suggestUsername(needUname.displayName,needUname.email,needUname.uid,Number(remoteCfg?.minUsernameLen)||5,true);setUnameErr((j.error||(lang==='en'?'Username taken':'الاسم مستخدم بالفعل'))+` — جرب: @${alt}`)}}catch(er){setUnameErr(er.message)}finally{setUnameBusy(false)}}} className={"w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 shadow-2xl dark:bg-night-2 "+(lang==='en'?'text-left':'text-right')}>
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-base font-extrabold text-nile dark:text-mint">{lang==='en'?'Pick Your Avatar & Username':'اختار شخصيتك واسم المستخدم'}</h3>
