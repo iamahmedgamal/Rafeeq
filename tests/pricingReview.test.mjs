@@ -2,15 +2,24 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 const source=fs.readFileSync(new URL('../src/AdminPromos.jsx',import.meta.url),'utf8')
-test('billing settings capture review and fail closed against complete server source, audit atomically',()=>{
+test('billing settings capture review, and the price of record is written by the server for the owner',()=>{
  assert.match(source,/setPricingReview\(\{patch,expected:pricingBaseline\}\)/)
- assert.match(source,/sameService\(fresh.exists\(\)\?fresh.data\(\):null,approved.expected\)/)
- assert.match(source,/runTransaction\(db,async tx=>/)
- assert.match(source,/tx.set\(ref,\{\.\.\.approved.patch/)
- assert.match(source,/tx.set\(auditRef/)
+ assert.match(source,/action:'admin_update_pricing',patch:approved\.patch,expected:approved\.expected/)
+ assert.doesNotMatch(source,/runTransaction\(/)
  assert.doesNotMatch(source,/await setDoc\(/)
  assert.match(source,/pricingError\)return/)
+ // The same document is the price a receipt is checked against, so no client may write it.
+ const rules=fs.readFileSync(new URL('../firestore.rules',import.meta.url),'utf8')
+ assert.ok(rules.includes("'hijriWatch','pricing'")) // )
+ const api=fs.readFileSync(new URL('../api/promo.js',import.meta.url),'utf8')
+ const block=api.slice(api.indexOf("if (action === 'admin_update_pricing')"),api.indexOf("if (action === 'admin_update_code_status')"))
+ assert.ok(block.length>0,'the pricing action must exist')
+ assert.match(block,/staff\.role !== 'owner'/)
+ assert.match(block,/pricingMovedSinceRead\(cur, req\.body\?\.expected, patch\)/)
+ assert.equal((block.match(/partialUpdateWrite\(/g)||[]).length,2,'price and audit row are one commit')
+ assert.ok(block.indexOf('settings/pricing')<block.indexOf(':commit'))
 })
+
 test('billing form and navigation protect dirty draft, unrelated promo reloads skip pricing',()=>{
  assert.match(source,/useAdminDraftProtection\(pricingDirty,pricingSaving\)/)
  assert.match(source,/<fieldset disabled=\{pricingSaving\|\|!!pricingReview\|\|pricingLoad!=='ready'\}/)

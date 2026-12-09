@@ -2,7 +2,7 @@ import {moderationSettingsSnapshot,moderationSettingsDraft} from '../src/admin/m
 import {profilePatchMatches} from '../src/admin/userProfilePatch.js'
 import {validBestAnswerPolicy} from '../src/utils/bestAnswerPolicy.js'
 import {planBestAnswerReward,bestAnswerDeletionWrites} from '../server/_bestAnswerRewards.js'
-import { adminPointsLedgerWrite } from '../server/_pointsLedger.js'
+import { adminPointsLedgerWrite, memberPointsLedgerWrite } from '../server/_pointsLedger.js'
 import { profileCounterPatch, withdrawalPatch } from '../server/_profileCounters.js'
 import {displayNameValue,hasProfileIdentity} from '../src/utils/profileIdentity.js'
 import { prepareOwnPostEdit } from '../server/_postEdits.js'
@@ -64,27 +64,9 @@ export async function loadPointsRules(base, fsHeaders) {
   }
 }
 
-export async function writePointsLedger(base, fsHeaders, { uid, delta, category = 'interaction', reason = '', refId = '', actor = 'system' }) {
-  if (!uid || !delta) return
-  const nowIso = new Date().toISOString()
-  await fetch(`${base}/pointsLedger`, {
-    method: 'POST',
-    headers: fsHeaders,
-    body: JSON.stringify({
-      fields: toFsDoc({
-        uid,
-        delta: Number(delta),
-        category,
-        reason: String(reason || '').slice(0, 200),
-        refId: String(refId || '').slice(0, 120),
-        actor: String(actor || 'system').slice(0, 120),
-        createdAt: nowIso
-      })
-    })
-  }).catch(() => {})
-}
-
-
+// The points ledger row for a member award is built here and committed together with the balance that moved
+// (server/_pointsLedger.js). It used to be a second request after the commit, so a failed write left a balance
+// with no row behind it.
 export { computeEarnedBadges }
 
 export const POST_RATE_MS = 60000
@@ -552,21 +534,26 @@ export default async function handler(req, res) {
       const welcomeBonus = Math.max(0, Number(ptsRules.referralInvitee ?? 5))
       const nextRefPts = (Number(refProf.points) || 0) + refBonus
       const nextMyPts = (Number(curProf.points) || 0) + welcomeBonus
+      const referralWrites = [
+        ownProfileWrite({ referredBy: rcDoc.uid, referredCode: cleanCode, points: nextMyPts, updatedAt: nowIso }),
+        partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${rcDoc.uid}`, { points: nextRefPts, referralsCount: (Number(refProf.referralsCount) || 0) + 1, updatedAt: nowIso }, { updateTime: refRaw.updateTime }),
+        // Referral ledger: one row per invited account (exists:false makes a second claim fail atomically)
+        { currentDocument: { exists: false }, update: { name: `projects/${sa.project_id}/databases/(default)/documents/referrals/${user.uid}`, fields: toFsDoc({ inviteeUid: user.uid, inviterUid: rcDoc.uid, code: cleanCode, status: 'registered', inviterBonus: refBonus, inviteeBonus: welcomeBonus, ts: nowIso }) } }
+      ]
+      // Both balances move here, so both ledger rows travel with them in the same commit.
+      for (const entry of [
+        { uid: rcDoc.uid, delta: refBonus, reason: 'مكافأة دعوة صديق جديد', refId: user.uid, actor: user.uid },
+        { uid: user.uid, delta: welcomeBonus, reason: 'مكافأة الانضمام عبر كود دعوة', refId: rcDoc.uid, actor: rcDoc.uid }
+      ]) {
+        const ledger = memberPointsLedgerWrite({ root: `projects/${sa.project_id}/databases/(default)/documents`, category: 'referral', at: nowIso, ...entry })
+        if (ledger) referralWrites.push(ledger)
+      }
       const wr = await fetch(`${base}:commit`, {
         method: 'POST',
         headers: fsHeaders,
-        body: JSON.stringify({
-          writes: [
-            ownProfileWrite({ referredBy: rcDoc.uid, referredCode: cleanCode, points: nextMyPts, updatedAt: nowIso }),
-            partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${rcDoc.uid}`, { points: nextRefPts, referralsCount: (Number(refProf.referralsCount) || 0) + 1, updatedAt: nowIso }, { updateTime: refRaw.updateTime }),
-            // Referral ledger: one row per invited account (exists:false makes a second claim fail atomically)
-            { currentDocument: { exists: false }, update: { name: `projects/${sa.project_id}/databases/(default)/documents/referrals/${user.uid}`, fields: toFsDoc({ inviteeUid: user.uid, inviterUid: rcDoc.uid, code: cleanCode, status: 'registered', inviterBonus: refBonus, inviteeBonus: welcomeBonus, ts: nowIso }) } }
-          ]
-        })
+        body: JSON.stringify({ writes: referralWrites })
       })
       if (!wr.ok) return res.status(409).json({ error: 'تعذر تفعيل كود الدعوة' })
-      await writePointsLedger(base, fsHeaders, { uid: rcDoc.uid, delta: refBonus, category: 'referral', reason: 'مكافأة دعوة صديق جديد', refId: user.uid, actor: user.uid })
-      await writePointsLedger(base, fsHeaders, { uid: user.uid, delta: welcomeBonus, category: 'referral', reason: 'مكافأة الانضمام عبر كود دعوة', refId: rcDoc.uid, actor: rcDoc.uid })
       return res.status(200).json({ ok: true, points: nextMyPts, welcomeBonus })
     }
 
@@ -667,16 +654,18 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         return res.status(202).json({ok:true,reviewRequired:true,reviewId,message:FILTER_REVIEW_WARNING})
       }
       const profFields = { isPro, proAppearanceUntil, points: nextPoints, dailyActionDate: capP.dailyActionDate, dailyActionPoints: capP.dailyActionPoints, postsCount: nextPosts, badges: nextBadges, updatedAt: nowIso }
+      const postDelta = nextPoints - (Number(curProf.points) || 0)
+      const writes = [
+        { update: { name: `projects/${sa.project_id}/databases/(default)/documents/rateLimits/${postRlId}`, fields: toFsDoc({ uid: user.uid, lastAttemptMs: now, updatedAt: nowIso }) } },
+        { currentDocument: { exists: false }, update: { name: `projects/${sa.project_id}/databases/(default)/documents/communityPosts/${postId}`, fields: Object.fromEntries(Object.entries(postFields).map(([k, v]) => [k, toFsValue(v)])) } },
+        ownProfileWrite(profFields)
+      ]
+      const postLedger = memberPointsLedgerWrite({ root: `projects/${sa.project_id}/databases/(default)/documents`, uid: user.uid, delta: postDelta, category: 'interaction', reason: 'نشر مشاركة في المجتمع', refId: postId, actor: user.uid, at: nowIso })
+      if (postLedger) writes.push(postLedger)
       const r = await fetch(`${base}:commit`, {
         method: 'POST',
         headers: fsHeaders,
-        body: JSON.stringify({
-          writes: [
-            { update: { name: `projects/${sa.project_id}/databases/(default)/documents/rateLimits/${postRlId}`, fields: toFsDoc({ uid: user.uid, lastAttemptMs: now, updatedAt: nowIso }) } },
-            { currentDocument: { exists: false }, update: { name: `projects/${sa.project_id}/databases/(default)/documents/communityPosts/${postId}`, fields: Object.fromEntries(Object.entries(postFields).map(([k, v]) => [k, toFsValue(v)])) } },
-            ownProfileWrite(profFields)
-          ]
-        })
+        body: JSON.stringify({ writes })
       })
       if (!r.ok) {
         const errTxt = await r.text().catch(() => '')
@@ -684,8 +673,6 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         return res.status(500).json({ error: 'تعذر نشر المشاركة، حاول مرة أخرى.' })
       }
       await notifyMentions(sa, base, fsHeaders, `${cleanTitle} ${cleanBody}`, postFields.authorName, user.uid, postId)
-      const postDelta = nextPoints - (Number(curProf.points) || 0)
-      if (postDelta) await writePointsLedger(base, fsHeaders, { uid: user.uid, delta: postDelta, category: 'interaction', reason: 'نشر مشاركة في المجتمع', refId: postId, actor: user.uid })
       return res.status(200).json({ ok: true, post: postFields, points: nextPoints, badges: nextBadges })
     }
 
@@ -782,17 +769,19 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         return res.status(202).json({ok:true,reviewRequired:true,reviewId,message:FILTER_REVIEW_WARNING})
       }
       const profFields = { isPro, proAppearanceUntil, points: nextPoints, dailyActionDate: capC.dailyActionDate, dailyActionPoints: capC.dailyActionPoints, commentsCount: nextComments, badges: nextBadges, updatedAt: nowIso }
+      const commentDelta = nextPoints - (Number(curProf.points) || 0)
+      const writes = [
+        { update: { name: `projects/${sa.project_id}/databases/(default)/documents/rateLimits/${rlId}`, fields: { uid: toFsValue(user.uid), lastAttemptMs: toFsValue(now) } } },
+        { currentDocument: { exists: false }, update: { name: `projects/${sa.project_id}/databases/(default)/documents/communityPosts/${postId}/comments/${commentId}`, fields: Object.fromEntries(Object.entries(cFields).map(([k, v]) => [k, toFsValue(v)])) } },
+        partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/communityPosts/${postId}`, { commentsCount: (Number(post.commentsCount) || 0) + 1, updatedAt: nowIso }, { updateTime: postDoc.updateTime }),
+        ownProfileWrite(profFields)
+      ]
+      const commentLedger = memberPointsLedgerWrite({ root: `projects/${sa.project_id}/databases/(default)/documents`, uid: user.uid, delta: commentDelta, category: 'interaction', reason: 'إضافة تعليق في المجتمع', refId: commentId, actor: user.uid, at: nowIso })
+      if (commentLedger) writes.push(commentLedger)
       const r = await fetch(`${base}:commit`, {
         method: 'POST',
         headers: fsHeaders,
-        body: JSON.stringify({
-          writes: [
-            { update: { name: `projects/${sa.project_id}/databases/(default)/documents/rateLimits/${rlId}`, fields: { uid: toFsValue(user.uid), lastAttemptMs: toFsValue(now) } } },
-            { currentDocument: { exists: false }, update: { name: `projects/${sa.project_id}/databases/(default)/documents/communityPosts/${postId}/comments/${commentId}`, fields: Object.fromEntries(Object.entries(cFields).map(([k, v]) => [k, toFsValue(v)])) } },
-            partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/communityPosts/${postId}`, { commentsCount: (Number(post.commentsCount) || 0) + 1, updatedAt: nowIso }, { updateTime: postDoc.updateTime }),
-            ownProfileWrite(profFields)
-          ]
-        })
+        body: JSON.stringify({ writes })
       })
       if (!r.ok) return res.status(409).json({ error: 'تعذر إضافة التعليق، حاول مرة أخرى' })
       const mentionedUids = await notifyMentions(sa, base, fsHeaders, cleanBody, cFields.authorName, user.uid, postId, commentId)
@@ -813,8 +802,6 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         const onPost = await storedNotification('community_comment', { name: cFields.authorName || 'عضو', text: cleanBody })
         await notifyUserInboxAndPush(sa, base, fsHeaders, post.uid, onPost.title, onPost.body, postId, 'community_reply', commentId)
       }
-      const cDelta = nextPoints - (Number(curProf.points) || 0)
-      if (cDelta) await writePointsLedger(base, fsHeaders, { uid: user.uid, delta: cDelta, category: 'interaction', reason: 'إضافة تعليق في المجتمع', refId: postId, actor: user.uid })
       return res.status(200).json({ ok: true, comment: cFields, points: nextPoints, badges: nextBadges })
     }
 
@@ -1272,8 +1259,15 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
     }
 
     if (action === 'admin_grant_pro') {
+      // Handing out Pro is the owner's decision, exactly as it is for a code (api/promo.js admin_create), an
+      // extension (admin_extend) and a payment review (_paymentReview). The settings permission reaches this
+      // branch, so the role check and the caller's own identity are both checked here: a staffer cannot grant
+      // at all, and nobody can grant to the account they are signed in with. Without the uid comparison a
+      // staffer passed their own uid and gave themselves a year, and the audit row carried their own name.
+      if (staff.role !== 'owner') return res.status(403).json({ error: 'منح Pro محتاج المالك.' })
       const { targetUid, days = 30 } = req.body || {}
       if (!isSafeId(targetUid)) return res.status(400).json({ error: 'targetUid مطلوب' })
+      if (!staff.uid || staff.uid === targetUid) return res.status(403).json({ error: 'مينفعش تمنح Pro لنفسك. اختار حساب تاني.' })
       const d = Math.max(1, Math.min(365, Math.floor(Number(days) || 30)))
       const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(targetUid)}`, { headers: fsHeaders })
       if(!subRes.ok&&subRes.status!==404)return res.status(503).json({error:'تعذر تأكيد الاشتراك الحالي'})
@@ -1301,7 +1295,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
             },subRaw?{updateTime:subRaw.updateTime}:{exists:false}),
             // Only touch isPro on the profile (other profile fields are preserved).
             partialUpdateWrite(docName(`communityProfiles/${targetUid}`), { isPro: true, proAppearanceUntil:expIso, updatedAt: nowIso },{updateTime:profileRaw.updateTime}),
-            {currentDocument:{exists:false},update:{name:docName(`proAuditLogs/${crypto.randomUUID()}`),fields:toFsDoc({action:'admin_grant_pro',uid:targetUid,by:staff.email,days:d,at:nowIso,previousExpiresAt:cur.expiresAt||'',expiresAt:expIso})}}
+            {currentDocument:{exists:false},update:{name:docName(`proAuditLogs/${crypto.randomUUID()}`),fields:toFsDoc({action:'admin_grant_pro',uid:targetUid,by:staff.email,actorUid:staff.uid||'',days:d,at:nowIso,previousExpiresAt:cur.expiresAt||'',expiresAt:expIso})}}
           ]
         })
       })

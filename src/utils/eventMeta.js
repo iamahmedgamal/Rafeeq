@@ -45,6 +45,16 @@ export function eventMeta({ storage, hostname, native = false, userAgent = '' } 
   }
 }
 
+// One row per account per event. The id is fixed by the event, so a second write of the same event lands on the
+// same document instead of appending a row: firestore.rules accepts no other id, and the dashboard's installs number
+// stays a number of accounts rather than a number of writes.
+export const eventDocId = (uid, p) => {
+  if (!uid) return ''
+  if (p === 'install') return `${uid}_install`
+  const version = typeof p === 'string' && p.startsWith('landing_download:') ? p.slice('landing_download:'.length) : ''
+  return version ? `${uid}_dl_${version}` : ''
+}
+
 // One download click per browser per version, kept across sessions. A person clicking twice is one intent to
 // download; counting it twice is how a click count starts looking like a crowd.
 const clickKey = version => `rfq_dl_once_${version}`

@@ -11,9 +11,14 @@ service cloud.firestore {
     function isOwner() { return verified() && (email() == 'iamahmedgamal.ag@gmail.com' || email() == 'rafeeqapp.eg@gmail.com' || email() == 'ahmedgamalhq@gmail.com'); }
     function hasStaff() { return verified() && exists(/databases/$(database)/documents/admins/$(email())); }
     function staffDoc() { return get(/databases/$(database)/documents/admins/$(email())).data; }
-    function isSuper() { return hasStaff() && staffDoc().role == 'superadmin'; }
-    function isStaff() { return isOwner() || hasStaff(); }
-    function can(p) { return isOwner() || isSuper() || (hasStaff() && staffDoc().perms[p] == true); }
+    function staffPerms() { return staffDoc().get('perms', {}); }
+    function isSuper() { return hasStaff() && staffDoc().get('role', '') == 'superadmin'; }
+    // A staff record is a grant, not a badge. An account whose permissions are all empty holds nothing, so a
+    // demotion takes effect on the next request without deleting the record: every read below asks for a
+    // permission rather than for the existence of a document.
+    function holdsAnyPerm() { return hasStaff() && staffPerms().values().hasAny([true]); }
+    function isStaff() { return isOwner() || isSuper() || holdsAnyPerm(); }
+    function can(p) { return isOwner() || isSuper() || (hasStaff() && staffPerms().get(p, false) == true); }
     // Compatibility for the existing explicitly assigned community moderator role only.
     // A tickets-only support account is not a community-history reader.
     function legacyCommunityModerator() {
@@ -21,6 +26,9 @@ service cloud.firestore {
         && staffDoc().get('perms', {}).get('tickets', false) == true
         && staffDoc().get('perms', {}).get('community', true) == true;
     }
+    // Moderation reasons, community reports and the moderation log belong to the account that reviews community
+    // content. They used to be readable by any staff record, which is how a demoted reviewer kept the ban reasons.
+    function canReviewCommunity() { return can('community') || legacyCommunityModerator(); }
     function proTime(value) { return value is timestamp ? value : timestamp.value(value); }
     function hasRenewalGrace(sub) {
       return sub.get('graceUntil', '') is string && sub.get('graceUntil', '') != ''
@@ -109,7 +117,10 @@ service cloud.firestore {
       allow read: if can('settings') || (id in ['app','pricing','entitlements','liveControl','cardTemplates','productCriteria','profileAssets','appContent','siteContent','brandReference'] && (id != 'cardTemplates' || sectionActive('cards')));
       // The hijri documents are written by the API only: it checks the revision and validates the row, and a direct
       // write here would skip both, which is how a wrong month becomes the watcher's baseline.
-      allow write: if !(id in ['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','appContent','siteContent','brandReference','hijriMonths','hijriWatch']) && can('settings');
+      // pricing is written by the API only too, and only for the owner (/api/promo admin_update_pricing): it is the
+      // number a receipt is checked against, and a document a staff member can rewrite from the browser cannot
+      // decide a payment.
+      allow write: if !(id in ['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','appContent','siteContent','brandReference','hijriMonths','hijriWatch','pricing']) && can('settings');
     }
 
     match /settings/{id}/versions/{version} { allow read: if id in ['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','brandReference'] && can('settings'); allow write: if false; }
@@ -163,6 +174,31 @@ service cloud.firestore {
       }
     }
 
+    // The dashboard reads these two fields as fact: firstSeen decides whether an account counts as a user and which
+    // day it signed up, lastSeen decides who was active in the last 30 days. Both were writable with any value, so a
+    // client could move its join date to any day or keep itself "active" for ever. firstSeen is written once and
+    // never moved; lastSeen must be the server's own clock.
+    function firstSeenIsDate() {
+      return request.resource.data.firstSeen is string && request.resource.data.firstSeen.size() <= 40
+        && timestamp.value(request.resource.data.firstSeen) <= request.time;
+    }
+    function firstSeenHeld() {
+      return !request.resource.data.keys().hasAny(['firstSeen'])
+        || (request.method == 'create'
+          ? firstSeenIsDate()
+          : (resource.data.keys().hasAny(['firstSeen'])
+            ? request.resource.data.firstSeen == resource.data.firstSeen
+            : firstSeenIsDate()));
+    }
+    // The activity stamp is either the server's clock or the value already stored, so an update that leaves it alone
+    // still lands while a client-chosen value (ahead of the server, or one it picked itself) does not.
+    function lastSeenNow() {
+      return !request.resource.data.keys().hasAny(['lastSeen'])
+        || request.resource.data.lastSeen == request.time
+        || (request.method != 'create' && resource.data.keys().hasAny(['lastSeen'])
+          && request.resource.data.lastSeen == resource.data.lastSeen);
+    }
+
     match /users/{uid} {
       allow create, update: if authed() && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['email','name','provider','device','platform','appVersion','appBuild','lastIp','firstSeen','lastSeen','push','standalone','native'])
@@ -172,7 +208,9 @@ service cloud.firestore {
         && request.resource.data.get('email', '') in ['', myEmail()]
         && str(request.resource.data.get('name', ''), 80)
         && str(request.resource.data.get('device', ''), 160)
-        && str(request.resource.data.get('lastIp', ''), 64);
+        && str(request.resource.data.get('lastIp', ''), 64)
+        && firstSeenHeld()
+        && lastSeenNow();
       allow read: if can('outbound') || can('tickets') || (authed() && request.auth.uid == uid);
 
       // The user's own records: expenses, budgets, khatma, family, meds. One document per entry,
@@ -276,14 +314,34 @@ service cloud.firestore {
       allow read, delete: if can('outbound') || can('catalog');
       allow update: if false;
     }
+    // Activity events: a closed set of names, stamped with the server clock, and one row per account per event.
+    // The dashboard counts these rows («تثبيتات» is the count of install rows), so the id is fixed by the event: a
+    // second write of the same event collides with the first instead of raising the number, and a name outside the
+    // set is refused. env, platform and deviceId are optional so rows written by an older client still land.
     match /events/{id} {
-      allow create: if signedIn() && request.resource.data.keys().hasOnly(['p','ts','u'])
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['p','ts','u','v','env','platform','deviceId'])
         && request.resource.data.u == request.auth.uid
-        && str(request.resource.data.p, 200);
+        && request.resource.data.ts == request.time
+        && (!request.resource.data.keys().hasAny(['env']) || request.resource.data.env in ['prod','test'])
+        && (!request.resource.data.keys().hasAny(['platform']) || request.resource.data.platform in ['web','android','ios'])
+        && (!request.resource.data.keys().hasAny(['deviceId']) || str(request.resource.data.deviceId, 64))
+        && ((request.resource.data.p == 'install'
+              && !request.resource.data.keys().hasAny(['v'])
+              && id == request.auth.uid + '_install')
+          || (request.resource.data.keys().hasAny(['v'])
+              && request.resource.data.get('v', '') is string
+              && request.resource.data.v.size() <= 20
+              && request.resource.data.v.matches('^[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}$')
+              && request.resource.data.p == 'landing_download:' + request.resource.data.v
+              && id == request.auth.uid + '_dl_' + request.resource.data.v));
       allow read: if isStaff();
+      allow update, delete: if false;
     }
     match /admins/{id} {
-      allow read: if isStaff() || (verified() && id == email());
+      // A staff account may read its own record (the dashboard needs its own role and permissions). Reading the whole
+      // staff list, permissions included, is the owner's and the superadmin's: any staffer used to read every row.
+      allow read: if isOwner() || isSuper() || (verified() && id == email());
       allow create: if isOwner() || (isSuper() && request.resource.data.role in ['admin','moderator'] && id != 'iamahmedgamal.ag@gmail.com' && id != 'rafeeqapp.eg@gmail.com' && id != 'ahmedgamalhq@gmail.com');
       allow update: if isOwner() || (isSuper() && resource.data.role in ['admin','moderator'] && request.resource.data.role in ['admin','moderator']);
       allow delete: if isOwner() || (isSuper() && resource.data.role in ['admin','moderator']);
@@ -447,15 +505,15 @@ service cloud.firestore {
     }
     // Ban reasons and the moderating staff member are staff-only (the public profile keeps only flags).
     match /communityModeration/{uid} {
-      allow read: if isStaff();
+      allow read: if canReviewCommunity();
       allow write: if false;
     }
     match /communityReports/{rid} {
-      allow read: if isStaff();
+      allow read: if canReviewCommunity();
       allow write: if false;
     }
     match /communityModerationLogs/{lid} {
-      allow read: if isStaff();
+      allow read: if canReviewCommunity();
       allow write: if false;
     }
     match /radarQueue/{qid} {
@@ -483,7 +541,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['reporterUid','postId','commentId','reason','status','createdAt'])
         && request.resource.data.status == 'open'
         && str(request.resource.data.get('reason', ''), 100);
-      allow read, update, delete: if isStaff();
+      allow read, update, delete: if canReviewCommunity();
     }
     match /proAuditLogs/{lid} {
       allow read: if can('payments') || can('settings');

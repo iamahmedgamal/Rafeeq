@@ -1,7 +1,7 @@
 import { apiUrl } from './utils/apiBase'
 import { HEALTH_FEATURES } from './utils/features.js'
 import {installedAppVersion} from './utils/updater'
-import {eventMeta} from './utils/eventMeta.js'
+import {eventDocId,eventMeta} from './utils/eventMeta.js'
 import {initializeApp} from 'firebase/app'
 import {browserLocalPersistence,connectAuthEmulator,getAuth,indexedDBLocalPersistence,setPersistence,signInAnonymously,signInWithEmailAndPassword} from 'firebase/auth'
 import {addDoc,collection,connectFirestoreEmulator,deleteDoc,doc,initializeFirestore,memoryLocalCache,persistentLocalCache,persistentMultipleTabManager,runTransaction,serverTimestamp,setDoc} from 'firebase/firestore'
@@ -23,7 +23,10 @@ if(USE_EMULATORS){
 export const ensureAuth=async()=>{try{await auth.authStateReady?.()}catch{};return auth.currentUser||(await signInAnonymously(auth)).user}
 // Every row says which environment, which platform and which browser wrote it, so a count can be read for what it is.
 // The fields are additive: rows written before this carry only p, ts and u and still read.
-export const log=async p=>{try{const u=await ensureAuth();if(u.isAnonymous)return;const meta=eventMeta({storage:globalThis.localStorage,native:Boolean(globalThis.Capacitor?.isNativePlatform?.()),userAgent:globalThis.navigator?.userAgent});await addDoc(collection(db,'events'),{p,ts:serverTimestamp(),u:u.uid,...meta})}catch{}}
+// One row per account per event: the document id is fixed by the event, so a second write of the same event collides
+// with the first instead of raising a counter (firestore.rules accepts no other id). That is what makes the installs
+// number a number of accounts rather than a number of writes.
+export const log=async p=>{try{const u=await ensureAuth();if(u.isAnonymous)return;const id=eventDocId(u.uid,p);if(!id)return;const meta=eventMeta({storage:globalThis.localStorage,native:Boolean(globalThis.Capacitor?.isNativePlatform?.()),userAgent:globalThis.navigator?.userAgent});const row={p,ts:serverTimestamp(),u:u.uid,...meta};if(p!=='install')row.v=p.slice('landing_download:'.length);await setDoc(doc(db,'events',id),row)}catch{}}
 
 let nativePushListeners
 let pendingNativeRegistration

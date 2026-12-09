@@ -7,9 +7,9 @@ import { liveConfiguration, liveSection } from '../utils/liveControl'
 // countdown is stale the day after it was taken.
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, BookOpen, Bot, Check, ChevronDown, Download, Gift, Landmark, Lock, ShieldCheck, Share2, ShoppingBag, Sparkles, Star, Train, Users, X } from 'lucide-react'
-import { addDoc, collection, doc, getDoc, serverTimestamp } from 'firebase/firestore'
+import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore'
 import { auth, db } from '../firebase'
-import { downloadOnce, eventMeta } from '../utils/eventMeta.js'
+import { downloadOnce, eventDocId, eventMeta } from '../utils/eventMeta.js'
 import { APK_URL } from '../config'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 // One hour of landing settings on the device: the two documents behind the pricing block and the download card
@@ -134,13 +134,17 @@ function CountUp({ to, prefix = '' }) {
 
 export function logDownloadClick(version) {
   try {
-    const v = /^\d+\.\d+\.\d+$/.test(version || '') ? version : 'unknown'
+    const v = /^\d+\.\d+\.\d+$/.test(version || '') ? version : ''
+    // A click with no version cannot be tied to a release, and the counter only counts releases: nothing is written.
+    if (!v) return
     // Once per browser per version, across sessions: a person who clicks twice intended one download.
     if (!downloadOnce(globalThis.localStorage, v)) return
     const uid = auth.currentUser?.uid
     if (!uid) return
     const meta = eventMeta({ storage: globalThis.localStorage, userAgent: globalThis.navigator?.userAgent })
-    addDoc(collection(db, 'events'), { p: `landing_download:${v}`, ts: serverTimestamp(), u: uid, ...meta }).catch(() => {})
+    // The id is fixed by the account and the version, so the same click from a second tab or a retry lands on the
+    // same row instead of adding a second one (firestore.rules accepts no other id).
+    setDoc(doc(db, 'events', eventDocId(uid, `landing_download:${v}`)), { p: `landing_download:${v}`, ts: serverTimestamp(), u: uid, ...meta, v }).catch(() => {})
   } catch {}
 }
 

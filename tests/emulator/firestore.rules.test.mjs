@@ -6,7 +6,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing'
-import { doc, setDoc, getDoc, addDoc, collection, deleteDoc, documentId, getDocs, limit, orderBy, query, startAfter, updateDoc, where } from 'firebase/firestore'
+import { doc, setDoc, getDoc, addDoc, collection, deleteDoc, documentId, getDocs, limit, orderBy, query, startAfter, updateDoc, where, serverTimestamp } from 'firebase/firestore'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const [host, port] = (process.env.FIRESTORE_EMULATOR_HOST || '127.0.0.1:8085').split(':')
@@ -72,7 +72,13 @@ test('currency coordination remains server-only for guests,members and staff', a
 })
 
 test('users: the app sync payload (version, build, IP) is accepted', async () => {
-  await assertSucceeds(setDoc(doc(anon, 'users', 'anon1'), { email: '', name: '', device: 'x', platform: 'android', appVersion: '1.2.0', appBuild: 120, lastIp: '1.2.3.4', firstSeen: 'x', lastSeen: 'x', push: false, standalone: false }, { merge: true }))
+  // The join date is a real ISO string the server clock has passed, and the activity stamp is the server's own.
+  await assertSucceeds(setDoc(doc(anon, 'users', 'anon1'), { email: '', name: '', device: 'x', platform: 'android', appVersion: '1.2.0', appBuild: 120, lastIp: '1.2.3.4', firstSeen: new Date(Date.now() - 864e5).toISOString(), lastSeen: serverTimestamp(), push: false, standalone: false }, { merge: true }))
+})
+test('users: a join date the client picked for itself is refused', async () => {
+  await assertFails(setDoc(doc(anon, 'users', 'anon1'), { firstSeen: 'x', lastSeen: serverTimestamp() }, { merge: true }))
+  await assertFails(setDoc(doc(anon, 'users', 'anon1'), { firstSeen: new Date(Date.now() + 864e5).toISOString() }, { merge: true }))
+  await assertFails(setDoc(doc(anon, 'users', 'anon1'), { lastSeen: new Date(Date.now() + 864e5) }, { merge: true }))
 })
 test('users: cannot store somebody else\'s email', async () => {
   await assertFails(setDoc(doc(anon, 'users', 'anon1'), { email: 'iamahmedgamal.ag@gmail.com', name: 'Owner' }))
@@ -108,11 +114,16 @@ test('tickets: injected staff fields rejected, normal ticket accepted', async ()
   // the real app also sends device/location context — these must be accepted
   await assertSucceeds(addDoc(collection(g1, 'tickets'), ticket({ uid: 'g1', country: 'EG', countryName: 'مصر', city: 'Giza', timezone: 'Africa/Cairo', appType: 'APK', appVersion: 'v2.4.0 (Build 240)', deviceModel: 'Android 14', screenRes: '412x915' })))
 })
-test('events: oversized payload and foreign uid rejected', async () => {
-  await assertFails(addDoc(collection(anon, 'events'), { p: 'x'.repeat(5000), ts: 1, u: 'anon1' }))
-  await assertFails(addDoc(collection(anon, 'events'), { p: 'open', ts: 1, u: 'someone-else' }))
-  await assertFails(addDoc(collection(anon, 'events'), { p: 'open', ts: 1, u: 'anon1' }))
-  await assertSucceeds(addDoc(collection(g1, 'events'), { p: 'open', ts: 1, u: 'g1' }))
+test('events: allowlisted names only, one row per account per event, server-stamped', async () => {
+  // The counter is only meaningful if a browser cannot add rows: the id is fixed by the account and the event,
+  // and the stamp is the request time rather than a clock the client picked.
+  await assertFails(setDoc(doc(g1, 'events', 'g1_install'), { p: 'x'.repeat(5000), ts: serverTimestamp(), u: 'g1' }))
+  await assertFails(setDoc(doc(anon, 'events', 'anon1_install'), { p: 'install', ts: serverTimestamp(), u: 'someone-else' }))
+  await assertFails(addDoc(collection(anon, 'events'), { p: 'open', ts: serverTimestamp(), u: 'anon1' }))
+  await assertFails(setDoc(doc(g1, 'events', 'g1_visit'), { p: 'landing_visit', ts: serverTimestamp(), u: 'g1' }))
+  await assertSucceeds(setDoc(doc(g1, 'events', 'g1_install'), { p: 'install', ts: serverTimestamp(), u: 'g1' }))
+  // A second install for the same account is a write to an existing row, and those are closed.
+  await assertFails(setDoc(doc(g1, 'events', 'g1_install'), { p: 'install', ts: serverTimestamp(), u: 'g1' }))
 })
 test('paymentRequests: direct submissions rejected for signed-in and anonymous users', async () => {
   const base = { requestId: 'q1', uid: 'g1', email: 'g1@gmail.com', displayName: 'G', username: 'g', plan: 'شهري', days: 30, method: 'InstaPay', amount: '50 EGP', device: 'ua', status: 'pending', delivered: false, createdAt: 'x' }

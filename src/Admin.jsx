@@ -772,9 +772,13 @@ function AdminSession({s}){
     setU360MsgBody('')
   }
   const changeUserSubscription=action=>run(async()=>{
-    const review=captureSubscriptionAction({uid:user360.u.uid,name:user360.cp?.displayName||user360.u.name||'',email:user360.u.email||'',action,days:u360Days})
+    // Taking Pro away is written down: the reason is part of the record the owner signs off on, and the server
+    // refuses a revocation without one.
+    const reason=action==='admin_revoke_sub'?String(window.prompt('سبب سحب Pro (مطلوب، وبينتسجل في سجل Pro):')||'').trim():''
+    if(action==='admin_revoke_sub'&&reason.length<5)return 'اتلغى سحب الاشتراك: السبب مطلوب (5 حروف على الأقل) وبينتسجل في سجل Pro.'
+    const review=captureSubscriptionAction({uid:user360.u.uid,name:user360.cp?.displayName||user360.u.name||'',email:user360.u.email||'',action,days:u360Days,reason})
     if(!window.confirm(subscriptionActionReview(review)))return 'اتلغى تغيير الاشتراك، مفيش تغيير.'
-    const result=await adminApi('/api/promo',{action:review.action,uid:review.uid,...(review.action==='admin_extend'?{addDays:review.addDays}:{})})
+    const result=await adminApi('/api/promo',{action:review.action,uid:review.uid,...(review.action==='admin_extend'?{addDays:review.addDays}:{reason:review.reason})})
     if(!result.ok)throw Error(result.error||'تعذر تغيير الاشتراك')
     const isPro=review.action==='admin_extend'
     // The panel reads Pro from the subscription record, so the record is what moves here; the profile flag is left to
@@ -904,7 +908,7 @@ function AdminSession({s}){
               })}
             </div>
           </div>
-          {can(s,'settings')&&<div className="space-y-1.5 rounded-xl bg-paper p-2.5 dark:bg-night">
+          {role==='owner'&&<div className="space-y-1.5 rounded-xl bg-paper p-2.5 dark:bg-night">
             <label className="block text-xs font-bold text-slate-500">إدارة اشتراك Pro (حدد عدد الأيام):</label>
             <div className="flex flex-wrap items-center gap-1.5">
               {[7,30,90,365].map(dn=><button type="button" key={dn} onClick={()=>setU360Days(dn)} className={'rounded-lg px-2 py-1 text-xs font-bold '+(Number(u360Days)===dn?'bg-brand text-white':'bg-white dark:bg-night-2')}>{dn} يوم</button>)}
@@ -1045,7 +1049,7 @@ function AdminSession({s}){
           {tab==='radar'&&can(s,'services')&&<AdminRadar canPublishFamily={can(s,'catalog')||can(s,'settings')} canPublishTips={can(s,'outbound')}/>}
           {tab==='automation'&&(can(s,'services')||can(s,'settings'))&&<AdminAutomation canReviewSchools={can(s,'catalog')||can(s,'services')} canReviewCommunity={can(s,'community')} setMsg={setMsg}/>}
           {tab==='transit'&&can(s,'catalog')&&<AdminTransit go={go} publishedBuild={latestBuild}/>}
-          {tab==='promos'&&<AdminPromos canApprove={role==='owner'} managePricing={can(s,'settings')}/>}
+          {tab==='promos'&&<AdminPromos canApprove={role==='owner'} canManagePricing={role==='owner'} managePricing={can(s,'settings')}/>}
           {tab==='tickets'&&can(s,'tickets')&&<AdminDesk onOpenUser={uid=>{const u=d.users.find(x=>x.uid===uid)||{uid,email:'',name:''};openUser360(u.uid||uid)}}/>}
           {tab==='community'&&canUseCommunityAdmin(s)&&<AdminCommunity onInspectUser={openUser360}/>}
           {tab==='msgs'&&can(s,'outbound')&&<div className="space-y-4"><NotifyTools setMsg={setMsg}/><AdminAudience canReadTickets={can(s,'tickets')}/></div>}

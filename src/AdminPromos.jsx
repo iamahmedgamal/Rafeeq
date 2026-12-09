@@ -10,12 +10,11 @@ import { paymentAmount, usageText } from './admin/paymentRowText'
 import { useModal } from './utils/useModal'
 import { apiUrl } from './utils/apiBase'
 import { useEffect, useRef, useState } from 'react'
-import { collection, documentId, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp, startAfter, where } from 'firebase/firestore'
+import { collection, documentId, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import { audit } from './audit'
 import { adminApi } from './admin/api'
 import {promoCreateReview,promoExtendReview} from './admin/promoReview'
-import {sameService} from './admin/serviceEditor'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import { REVIEW_STATES } from './admin/paymentMetrics'
 import {promoInventoryPage,appendPromoInventory} from './admin/promoInventoryPage'
@@ -81,7 +80,7 @@ export function exportPromoCodesCsv(codes = []) {
   a.click()
 }
 
-export default function AdminPromos({ managePricing, canApprove = false }) {
+export default function AdminPromos({ managePricing, canApprove = false, canManagePricing = false }) {
   const [codes, setCodes] = useState([])
   const [codesLoad,setCodesLoad]=useState('loading')
   const [redemptionsLoad,setRedemptionsLoad]=useState('loading')
@@ -226,13 +225,12 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
     pricingLock.current=true;setPricingSaving(true);setMsg('')
     const approved=pricingReview
     try{
-      const ref=doc(db,'settings','pricing'),auditRef=doc(collection(db,'auditLog'))
-      await runTransaction(db,async tx=>{
-        const fresh=await tx.get(ref)
-        if(!sameService(fresh.exists()?fresh.data():null,approved.expected))throw Error('إعدادات الأسعار أو حسابات الاستلام اتغيّرت من نسخة تانية. ألغِ المراجعة وحدّث المصدر قبل المحاولة. مسودتك لسه موجودة.')
-        tx.set(ref,{...approved.patch,updatedAt:new Date().toISOString()},{merge:true})
-        tx.set(auditRef,{action:'pricing_update',target:'settings/pricing',detail:'Reviewed pricing and payment destination settings',by:auth.currentUser?.email||'',ts:serverTimestamp()})
-      })
+      // The price of record is written by the server for the owner only: this document is what a receipt is
+      // checked against, and firestore.rules refuses every client write to settings/pricing.
+      const tok=await auth.currentUser.getIdToken()
+      const res=await fetch(apiUrl('/api/promo'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'admin_update_pricing',patch:approved.patch,expected:approved.expected})})
+      const data=await res.json().catch(()=>({}))
+      if(!res.ok)throw Error(data.error||'تعذر حفظ إعدادات الأسعار.')
       setPricingReview(null);setMsg('تم حفظ إعدادات الأسعار وطرق الاستلام وسجل التدقيق معًا.');await load()
     }catch(err){setPricingError(err.message||'تعذر حفظ إعدادات الأسعار.')}
     finally{pricingLock.current=false;setPricingSaving(false)}
@@ -446,7 +444,8 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
       </div>
 
       {managePricing && <>
-      <form onSubmit={savePricing} className={card + ' space-y-3'}><fieldset disabled={pricingSaving||!!pricingReview||pricingLoad!=='ready'} className="min-w-0 space-y-3">
+      {!canManagePricing&&<p className={card + ' text-xs font-bold'}>الأسعار وطرق الاستلام بيعدّلها المالك بس، لأن نفس الرقم بيتحاسب عليه إيصال الدفع. المعروض هنا للقراءة.</p>}
+      {canManagePricing && <form onSubmit={savePricing} className={card + ' space-y-3'}><fieldset disabled={pricingSaving||!!pricingReview||pricingLoad!=='ready'} className="min-w-0 space-y-3">
         <h2 className="font-bold">خطط الأسعار وإيميلات الاستلام (InstaPay &amp; PayPal)</h2>
         <div className="rf-toggle-row flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
           <label className="flex items-center gap-2 rounded-xl bg-paper px-3 py-1.5 font-bold dark:bg-night">
@@ -474,7 +473,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
         <Button type="submit" variant="primary" disabled={pricingSaving||pricingLoad!=='ready'}>{pricingSaving?'جاري الحفظ…':'مراجعة إعدادات الأسعار'}</Button>
         {pricingLoad==='loading'&&<p role="status" className="text-sm">جاري تحميل إعدادات الأسعار…</p>}
         {pricingLoad==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">إعدادات الأسعار ما اتحمّلتش. <Button size="sm" onClick={reloadPricing}>حاول تاني</Button></p>}
-      </fieldset><Button disabled={pricingSaving||!!pricingReview||pricingLoad==='loading'} onClick={reloadPricing}>تحديث إعدادات الأسعار من الخادم</Button></form>
+      </fieldset><Button disabled={pricingSaving||!!pricingReview||pricingLoad==='loading'} onClick={reloadPricing}>تحديث إعدادات الأسعار من الخادم</Button></form>}
       <ConfirmModal open={!!pricingReview} title="مراجعة الأسعار وطرق الاستلام" confirmText="تأكيد حفظ إعدادات الأسعار" confirmDisabled={pricingSaving||!!pricingError} cancelDisabled={pricingSaving} error={pricingError} onCancel={()=>{if(!pricingSaving)setPricingReview(null)}} onConfirm={confirmPricing} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><span className="block">تغيير الأسعار وحسابات الاستلام يؤثر على المستخدمين. راجع الوجهات والأرقام قبل التأكيد.</span>{pricingReview&&Object.entries(pricingReview.patch).map(([key,value])=><span key={key} className="block border-t pt-1"><b>{({showPlans:'إظهار الخطط',instapayEnabled:'InstaPay مفعّل',paypalEnabled:'PayPal مفعّل',monthlyEgp:'شهري ج.م',quarterlyEgp:'3 شهور ج.م',yearlyEgp:'سنوي ج.م',monthlyUsd:'شهري دولار',quarterlyUsd:'3 شهور دولار',yearlyUsd:'سنوي دولار',instapayHandle:'حساب InstaPay',paypalUrl:'رابط PayPal',paymentEmails:'إيميلات الإثبات',note:'تعليمات الدفع'})[key]||key}</b><span className="block">قبل: <bdi>{typeof pricingReview.expected?.[key]==='boolean'?(pricingReview.expected[key]?'نعم':'لا'):String(pricingReview.expected?.[key]??'غير مسجل')}</bdi></span><span className="block">بعد: <bdi>{typeof value==='boolean'?(value?'نعم':'لا'):String(value)}</bdi></span></span>)}<span className="block">أي تغيير متزامن يوقف الحفظ، والإلغاء يحافظ على المسودة.</span></span>}/>
 
       <ConfirmModal open={!!flagReview} danger={flagReview?.value===true} title="مراجعة تغيير حالة الكود" confirmText="تأكيد تغيير الحالة" confirmDisabled={updatingCode||!!flagError} cancelDisabled={updatingCode} error={flagError} onCancel={()=>{if(!updatingCode)setFlagReview(null)}} onConfirm={confirmFlag} message={<span className="block space-y-2 break-words"><bdi className="block font-bold">{flagReview?.code}</bdi><span className="block">الباقة: {flagReview?.packageName}. المدة: {flagReview?.durationDays} يوم.</span><span className="block">الاستخدامات: {flagReview?.usedCount||0} من {flagReview?.maxUses||1}</span><span className="block">الحالة المعروضة: {flagReview?.expectedFlags.revoked?'ملغي':flagReview?.expectedFlags.paused?'موقوف مؤقتًا':'متاح'}</span><span className="block font-bold">الإجراء: {flagReview?.field==='revoked'?(flagReview?.value?'إلغاء الكود':'التراجع عن إلغاء الكود'):(flagReview?.value?'إيقاف مؤقت':'إعادة التشغيل')}</span><span className="block">لو الحالة اتغيّرت بعد عرضها، العملية هتتوقف. الإلغاء لا يغيّر الكود.</span></span>}/>

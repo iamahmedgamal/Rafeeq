@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { eventEnv, eventPlatform, deviceIdFor, eventMeta, downloadOnce } from '../src/utils/eventMeta.js'
+import { eventEnv, eventPlatform, deviceIdFor, eventMeta, eventDocId, downloadOnce } from '../src/utils/eventMeta.js'
 import { isDownloadClick } from '../src/admin/eventKinds.js'
 
 const firebase = fs.readFileSync(new URL('../src/firebase.js', import.meta.url), 'utf8')
@@ -60,9 +60,20 @@ test('both write paths stamp the row with the meta fields and keep p, ts and u',
   const log = firebase.match(/export const log=async p=>\{[\s\S]*?\}catch\{\}\}/)[0]
   assert.match(log, /\{p,ts:serverTimestamp\(\),u:u\.uid,\.\.\.meta\}/)
   assert.match(log, /eventMeta\(/)
+  // One row per account per event: the write is an addressed setDoc, not an addDoc that appends another row.
+  assert.match(log, /setDoc\(doc\(db,'events',id\)/)
   const click = landing.match(/export function logDownloadClick[\s\S]*?\n\}/)[0]
-  assert.match(click, /\{ p: `landing_download:\$\{v\}`, ts: serverTimestamp\(\), u: uid, \.\.\.meta \}/)
+  assert.match(click, /\{ p: `landing_download:\$\{v\}`, ts: serverTimestamp\(\), u: uid, \.\.\.meta, v \}/)
+  assert.match(click, /setDoc\(doc\(db, 'events', eventDocId\(uid, `landing_download:\$\{v\}`\)\)/)
   assert.match(click, /downloadOnce\(globalThis\.localStorage, v\)/)
+})
+
+test('the event id is fixed by the account and the event, so a repeat cannot raise a counter', () => {
+  assert.equal(eventDocId('u1', 'install'), 'u1_install')
+  assert.equal(eventDocId('u1', 'landing_download:2.10.58'), 'u1_dl_2.10.58')
+  assert.equal(eventDocId('u1', 'landing_visit'), '')
+  assert.equal(eventDocId('', 'install'), '')
+  assert.notEqual(eventDocId('u1', 'install'), eventDocId('u2', 'install'))
 })
 
 // Hundreds of rows already exist with only p, ts and u. If the read needed env, platform or deviceId they would

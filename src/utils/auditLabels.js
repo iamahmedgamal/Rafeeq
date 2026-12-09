@@ -23,6 +23,7 @@ export const AUDIT_ACTION_LABELS = {
   admin_update_code_status: 'تحديث حالة كود',
   admin_update_moderation: 'تحديث إشراف',
   admin_update_payment: 'تحديث طلب دفع',
+  admin_update_pricing: 'تحديث الأسعار وطرق الاستلام',
   admin_update_user: 'تحديث مستخدم',
   ai_conversation_read: 'قراءة محادثة',
   announce_release: 'إعلان إصدار',

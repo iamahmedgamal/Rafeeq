@@ -43,7 +43,7 @@ test('no more than the cap of train notes is read', () => {
 
 test('siteContent and appContent retain public read while direct writes are server-protected', () => {
   const rules = fs.readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8')
-  assert.match(rules, /match \/settings\/\{id\}[\s\S]*allow write: if !\(id in \['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','appContent','siteContent','brandReference','hijriMonths','hijriWatch'\]\) && can\('settings'\)/)
+  assert.match(rules, /match \/settings\/\{id\}[\s\S]*allow write: if !\(id in \['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','appContent','siteContent','brandReference','hijriMonths','hijriWatch','pricing'\]\) && can\('settings'\)/)
   const admin = fs.readFileSync(new URL('../src/admin/AdminSiteContent.jsx', import.meta.url), 'utf8')
   assert.doesNotMatch(admin, /apiKey|password|token|secret/i)
   assert.doesNotMatch(admin, /setDoc|await audit\(/)

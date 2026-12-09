@@ -16,6 +16,41 @@ import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUp
 // and a long code is a decision, not a keystroke: anything past the cap needs the owner to confirm it explicitly.
 export const PROMO_MAX_DAYS = 90
 
+// The pricing document is two things at once: the number the app shows a user, and the number
+// submit_payment_proof checks a receipt against. A document a staff member can rewrite from the browser cannot
+// adjudicate a payment - a settings permission could put the yearly plan at 1 EGP and a 1 EGP receipt would pass.
+// firestore.rules refuses every client write to settings/pricing, and this action is the only writer: the owner's,
+// the same authority that approves a payment.
+export const PRICING_AMOUNT_KEYS = ['monthlyEgp', 'quarterlyEgp', 'yearlyEgp', 'monthlyUsd', 'quarterlyUsd', 'yearlyUsd']
+
+export function cleanPricingPatch(input = {}) {
+  const patch = {}
+  for (const key of PRICING_AMOUNT_KEYS) {
+    const value = Number(input[key])
+    if (!Number.isFinite(value) || value <= 0 || value > 100000) return { error: 'كل الأسعار لازم تكون أرقام موجبة.' }
+    patch[key] = Math.round(value * 100) / 100
+  }
+  patch.showPlans = input.showPlans === true
+  patch.instapayEnabled = input.instapayEnabled !== false
+  patch.paypalEnabled = input.paypalEnabled !== false
+  const text = (value, max) => String(value ?? '').trim().slice(0, max)
+  patch.instapayHandle = text(input.instapayHandle, 120)
+  patch.paymentEmails = text(input.paymentEmails, 300)
+  patch.note = text(input.note, 300)
+  const paypalUrl = text(input.paypalUrl, 300)
+  if (paypalUrl && !/^https:\/\/[^\s]+$/i.test(paypalUrl)) return { error: 'رابط PayPal لازم يبدأ بـ HTTPS ويكون رابط صالح.' }
+  patch.paypalUrl = paypalUrl
+  return { patch }
+}
+
+// The owner edited against a copy they read; anything that moved since then stops the save instead of
+// overwriting a change they never saw.
+export function pricingMovedSinceRead(current, expected, patch) {
+  const before = expected && typeof expected === 'object' ? expected : {}
+  const now = current && typeof current === 'object' ? current : {}
+  return Object.keys(patch).some(key => String(now[key] ?? '') !== String(before[key] ?? ''))
+}
+
 export function promoDaysGuard(days, ownerConfirmed, what = 'الكود') {
   if (!Number.isInteger(days) || days < 1 || days > 365) return 'المدة لازم تكون بين 1 و365 يوم.'
   if (days > PROMO_MAX_DAYS && ownerConfirmed !== true) return `أقصى مدة ${what} من غير تأكيد إضافي ${PROMO_MAX_DAYS} يوم. الأطول محتاج تأكيد المالك صريح.`
@@ -333,6 +368,37 @@ export default async function handler(req, res) {
       return res.status(403).json({ error: 'إنشاء أكواد البرومو وتمديد Pro محتاج المالك.' })
     }
 
+    if (action === 'admin_update_pricing') {
+      // The price of record is the owner's to set (see cleanPricingPatch above). Staff with the settings permission
+      // can still read the plans; only the owner can move a number a payment is checked against.
+      if (staff.role !== 'owner') return res.status(403).json({ error: 'تعديل الأسعار محتاج المالك.' })
+      const cleaned = cleanPricingPatch(req.body?.patch || {})
+      if (cleaned.error) return res.status(400).json({ error: cleaned.error })
+      const patch = cleaned.patch
+      const curRes = await fetch(`${base}/settings/pricing`, { headers: fsHeaders })
+      if (!curRes.ok && curRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الأسعار الحالية' })
+      const curRaw = curRes.ok ? await curRes.json() : null
+      const cur = curRaw ? fromFsDoc(curRaw) : {}
+      if (pricingMovedSinceRead(cur, req.body?.expected, patch)) {
+        return res.status(409).json({ error: 'إعدادات الأسعار أو حسابات الاستلام اتغيّرت من نسخة تانية. ألغِ المراجعة وحدّث المصدر قبل المحاولة.' })
+      }
+      const nowIso = new Date().toISOString()
+      const docPath = `projects/${sa.project_id}/databases/(default)/documents`
+      const auditFields = {}
+      for (const key of Object.keys(patch)) auditFields[key] = { before: cur[key] ?? null, after: patch[key] }
+      const r = await fetch(`${base}:commit`, {
+        method: 'POST', headers: fsHeaders,
+        body: JSON.stringify({ writes: [
+          partialUpdateWrite(`${docPath}/settings/pricing`, { ...patch, updatedAt: nowIso }, curRaw ? { updateTime: curRaw.updateTime } : { exists: false }),
+          partialUpdateWrite(`${docPath}/auditLog/${randomUUID()}`, {
+            action: 'pricing_update', target: 'settings/pricing', by: staff.email, changes: auditFields, ts: nowIso
+          }, { exists: false })
+        ] })
+      })
+      if (!r.ok) return res.status(409).json({ error: 'تعذر حفظ إعدادات الأسعار. حدّث المصدر وجرّب تاني.' })
+      return res.status(200).json({ ok: true, pricing: { ...patch, updatedAt: nowIso } })
+    }
+
     if (action === 'admin_update_code_status') {
       const { code, field, value, expectedFlags } = req.body || {}
       const changed = await updatePromoStatus({ base, projectId: sa.project_id, headers: fsHeaders, staff, code, field, value, expectedFlags })
@@ -469,10 +535,18 @@ export default async function handler(req, res) {
     }
 
     if (action === 'admin_revoke_sub') {
-      const { uid } = req.body || {}
+      // Taking Pro away is the same decision as giving it, so it is the owner's, and it is written down: a
+      // revocation with no stated reason is not something the customer can be shown.
+      if (staff.role !== 'owner') return res.status(403).json({ error: 'سحب Pro محتاج المالك.' })
+      const { uid, reason } = req.body || {}
       if (!isSafeId(uid)) return res.status(400).json({ error: 'uid مطلوب' })
+      const cleanReason = String(reason || '').trim()
+      if (cleanReason.length < 5) return res.status(400).json({ error: 'اكتب سبب سحب الاشتراك (5 حروف على الأقل) وسيتسجّل في سجل Pro.' })
       const nowIso = new Date().toISOString()
       const docPath = `projects/${sa.project_id}/databases/(default)/documents`
+      const curRes = await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, { headers: fsHeaders })
+      if (!curRes.ok && curRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الاشتراك الحالي' })
+      const cur = curRes.ok ? fromFsDoc(await curRes.json()) : {}
       const response = await fetch(`${base}:commit`, {
         method: 'POST', headers: fsHeaders,
         body: JSON.stringify({ writes: [
@@ -481,7 +555,8 @@ export default async function handler(req, res) {
           }, { exists: true }),
           partialUpdateWrite(`${docPath}/communityProfiles/${uid}`, { isPro: false, proAppearanceUntil:'', updatedAt: nowIso }),
           partialUpdateWrite(`${docPath}/proAuditLogs/${randomUUID()}`, {
-            action: 'admin_revoke_sub', uid, by: staff.email, at: nowIso
+            action: 'admin_revoke_sub', uid, by: staff.email, reason: cleanReason.slice(0, 300), at: nowIso,
+            previous: { tier: cur.tier || '', status: cur.status || '', expiresAt: cur.expiresAt || '', packageName: cur.packageName || '' }
           }, { exists: false })
         ] })
       })
