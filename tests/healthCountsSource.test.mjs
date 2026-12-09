@@ -9,12 +9,12 @@ const source = readFileSync(new URL('../src/AdminHealth.jsx', import.meta.url), 
 
 test('each bundled count names its module in Arabic and keeps the path in the title', () => {
   const lines = source.match(/من ملف (الأماكن|المدارس|الخدمات) المدمج · بيانات التطبيق، مش قراءة من السيرفر/g) || []
-  assert.equal(lines.length, 4, 'a count still prints a number with no source line')
+  assert.equal(lines.length, 5, 'a count still prints a number with no source line')
   assert.ok(!/من src\/data/.test(source.replace(/title="[^"]*"/g, '')), 'a code path is still read aloud inside an Arabic sentence')
   for (const path of ['src/data/places.js', 'src/data/schools.js', 'src/data/services.js']) {
     assert.ok(source.includes(`title="من ${path}.`), `${path} is not carried in a title`)
   }
-  assert.equal((source.match(/title="من src\/data\/places\.js\./g) || []).length, 2, 'places feeds two of the four counts')
+  assert.equal((source.match(/title="من src\/data\/places\.js\./g) || []).length, 3, 'places feeds three of the counts')
   assert.match(source, /مفيش قراءة من السيرفر ومفيش تاريخ قراءة/)
 })
 
@@ -26,4 +26,13 @@ test('no read-date wording is borrowed onto a bundled count', () => {
   assert.match(source, /dataQuality\.places\.stats\.totalPlaces/)
   assert.match(source, /dataQuality\.schools\.stats\.schools/)
   assert.match(source, /dataQuality\.services\.stats\.builtin/)
+})
+
+// The 490 line («مكان مواعيده مش منشورة رسميًا») is a bundled-data count too, so it carries the same sentence as the
+// other four instead of standing alone as a bare number.
+test('the recorded-absence count carries the same source line', () => {
+  const line = source.split('\n').find(l => l.includes('recorded-absences')) || ''
+  assert.match(line, /مكان مواعيده مش منشورة رسميًا/, 'the count and its sentence are still there')
+  assert.match(line, /من ملف الأماكن المدمج · بيانات التطبيق، مش قراءة من السيرفر/)
+  assert.match(line, /title="من src\/data\/places\.js\./)
 })
