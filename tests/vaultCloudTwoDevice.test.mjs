@@ -273,3 +273,40 @@ test('when the list cannot be reloaded, the screen offers a refresh instead of g
 
   assert.ok(await waitFor(w, /من السحابة/), `the refresh did not bring the merged document; screen said: ${screenText(w).slice(0, 700)}`)
 })
+
+test('a reload refused once is retried, and the list ends up right without offering a refresh', async () => {
+  const UID = 'accTwoDeviceRetry'
+  const { dom, key } = await phoneWithVault(UID, { title: 'مستندي' })
+  const { sealDoc } = await import('../src/utils/vaultCrypto.js')
+  const { VAULT_KEY_NAMES, vaultKey } = await import('../src/utils/vaultScope.js')
+  const cloudRow = await sealDoc(key, { id: 'v_cloud', createdAt: 2, title: 'من السحابة', cat: 'هوية' })
+  globalThis.__FS__ = { docs: { [`users/${UID}/vaultDocs/v_cloud`]: { ...cloudRow, updatedAt: '2026-12-09T07:00:00.000Z' } } }
+  const { setCloudEnabled } = await import('../src/utils/vaultCloud.js')
+  setCloudEnabled(UID, true)
+
+  const w = await mount(dom.window, { uid: UID })
+  const metaKey = vaultKey(VAULT_KEY_NAMES.meta, UID)
+  const realMeta = w.localStorage.getItem(metaKey)
+
+  // The cloud is slow, so the reload that follows the merge lands in a window this test controls: the
+  // vault's identity is different when it makes its first attempt (refused) and back to normal well
+  // before the retry, so exactly one attempt fails and the second one lands.
+  globalThis.__FS_DELAY__ = 500
+  const field = w.document.querySelector(`input[aria-label="${PIN_FIELD}"]`)
+  assert.ok(field, `no PIN field; screen said: ${screenText(w).slice(0, 400)}`)
+  const setter = Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype, 'value').set
+  setter.call(field, PIN)
+  field.dispatchEvent(new w.Event('input', { bubbles: true }))
+  await new Promise(resolve => setTimeout(resolve, 50))
+  w.document.querySelector('form').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }))
+  await new Promise(resolve => setTimeout(resolve, 250))
+  w.localStorage.setItem(metaKey, JSON.stringify({ v: 2, salt: 'c2FsdA==', iterations: 1000, verifier: { iv: 'aXY=', ct: 'Y3Q=' } }))
+  // The first reload attempt lands with the merge, around the delay above; the retry is 250ms later.
+  // The identity goes back to normal between the two, so the first attempt is refused and the second lands.
+  await new Promise(resolve => setTimeout(resolve, 450))
+  w.localStorage.setItem(metaKey, realMeta)
+  globalThis.__FS_DELAY__ = 0
+
+  assert.ok(await waitFor(w, /من السحابة/), `the retry never brought the document; screen said: ${screenText(w).slice(0, 700)}`)
+  assert.ok(!/حدّث القايمة/.test(screenText(w)), 'a refresh was offered even though the retry had already worked')
+})
