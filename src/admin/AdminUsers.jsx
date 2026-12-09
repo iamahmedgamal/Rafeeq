@@ -5,7 +5,7 @@ import {computeSubscriptionStatus} from '../utils/proLogic.js'
 import UserDirectory from './UserDirectory.jsx'
 import { USER_EXPORT_HEADERS, publicUserRow } from './reportExport'
 import { catalogSearchKey } from '../utils/catalogBrowse'
-import { useMemo, useState } from 'react'
+import { useMemo, useEffect, useRef, useState } from 'react'
 import { Download, Search } from 'lucide-react'
 import { Badge, Button, Card, DataTable, Empty, PageHeader, Segmented, Stat, fmtNum, inputCls } from './ui'
 import { useMetricClock } from './useMetricClock'
@@ -34,9 +34,16 @@ const rel = v => {
 export default function AdminUsers({ d, loading, reload, openUser360, exportCsv, isOwner = false, pageInfo, onLoadMore, paging }) {
   const metricNow = useMetricClock()
   const [q, setQ] = useState('')
-  // Opens on everyone. A provider filter that starts applied makes six Google accounts read as the whole population
-  // while the strip above says 426, and the only hint is a select box. The filter is still one click away.
-  const [prov, setProv] = useState('all')
+  // Opens on Google. Ahmed asked for it: «عايز الديفولت هو جوجل يظهرلي بدال كله». A provider filter that starts
+  // applied makes a handful of Google accounts read as the whole population, so the count line under the toolbar
+  // prints how many Google rows sit inside how many loaded rows, plus the total the server reported, on every
+  // render and whatever the filter is. The number carries the limit; no comment claims a default the screen no
+  // longer has.
+  const [prov, setProv] = useState('google.com')
+  // A provider filter that counts the first page only would print «6 من 50» and read as 12% of the population. While a
+  // provider is selected the screen pages the rest in by itself, up to a guard, so the number under the toolbar is a
+  // count over every loaded record; until it finishes, the line says pages are still missing.
+  const autoLoadRef = useRef(0)
   const { summary, state: summaryState, reload: reloadSummary } = useAdminSummary()
   const [seg, setSeg] = useState('all')
   const profiles = useMemo(() => new Map((d.cProfs || []).map(p => [p.uid, p])), [d.cProfs])
@@ -52,6 +59,13 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
   }), [d.users, profiles, subs, recordsRead])
 
   const usersPage = (pageInfo && pageInfo('users')) || {}
+  useEffect(() => {
+    if (prov === 'all') { autoLoadRef.current = 0; return }
+    if (!onLoadMore || paging || usersPage.done || !usersPage.cursor) return
+    if (autoLoadRef.current >= 40) return
+    autoLoadRef.current += 1
+    onLoadMore('users')
+  }, [prov, onLoadMore, paging, usersPage.done, usersPage.cursor])
   const loadedUsers = (d.users || []).length
   const needle = catalogSearchKey(q)
   const filtered = rows.filter(r => {
@@ -62,20 +76,23 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
     return [r.displayName, r.username, r.email, r.uid, r.device].some(x => catalogSearchKey(x).includes(needle))
   })
   const unreadRecords = rows.filter(r => !r.recordsRead).length
+  // Pro is read from the subscription record, so the filter needs every row on the page read. One unread row means
+  // the list it would filter is missing people, so the filter waits instead of printing a list that leaves them out.
   const proFilterUnavailable = seg === 'pro' && unreadRecords > 0
   const act = activeUsers(d.users || [], metricNow)
   const google = rows.filter(r => r.provider === 'google.com').length
+  const provRows = rows.filter(r => r.provider === prov).length
   // A filter that matched nothing is not an empty database. Say which page the filter ran on and what to try.
   const emptyCopy = usersEmptyCopy({ prov, seg, search: q, loaded: loadedUsers, total: d.st?.usersTotal })
 
   const columns = [
     { key: 'displayName', label: 'الحساب', render: r => { const label = accountLabel(r); return (
       <div className="min-w-0">
-        <button type="button" className="block max-w-full truncate text-start font-semibold text-brand hover:underline dark:text-mint" onClick={event=>{event.stopPropagation();openUser360(r.uid)}}>{label.name}{r.username && <span className="ms-1.5 text-xs font-normal text-brand" dir="ltr">@{r.username}</span>}</button>
+        <button type="button" className="block max-w-full truncate text-start font-semibold text-brand hover:underline dark:text-mint" onClick={event=>{event.stopPropagation();openUser360(r.uid)}}>{label.name}{r.username && <span className="mx-1.5 text-xs font-normal text-brand" dir="ltr">@{r.username}</span>}</button>
         {label.sub && <p className="truncate text-sm text-slate-500 dark:text-slate-400" dir="auto" style={{ textAlign: 'start' }}>{label.sub}</p>}
       </div>) } },
-    { key: 'provider', label: 'طريقة محفوظة', render: r => <Badge tone={providerOf(r) === 'anonymous' ? 'neutral' : 'brand'}>{PROVIDER_LABELS[providerOf(r)] || providerOf(r)}</Badge> },
-    { key: 'platform', label: 'نظام جهاز آخر دخول', render: r => <span className="text-sm">{shownOr(PLATFORM_LABELS[r.platform] || r.platform)}{shownOr(r.appVersion, '') && <span className="ms-1 text-slate-400 rf-num" dir="ltr">v{shownOr(r.appVersion, '')}</span>}</span> },
+    { key: 'provider', label: 'طريقة محفوظة', render: r => <Badge tone={PROVIDER_LABELS[providerOf(r)] && providerOf(r) !== 'anonymous' ? 'brand' : 'neutral'}>{PROVIDER_LABELS[providerOf(r)] || `قيمة غير معروفة: ${providerOf(r)}`}</Badge> },
+    { key: 'platform', label: 'نظام جهاز آخر دخول', render: r => <span className="text-sm">{shownOr(PLATFORM_LABELS[r.platform] || r.platform)}{shownOr(r.appVersion, '') ? ` · v${shownOr(r.appVersion, '')}` : ''}</span> },
     { key: 'isPro', label: 'الباقة', sort: r => (r.pro.isPro ? 1 : 0), render: r => (r.pro.isPro ? <Badge tone="pro">Pro</Badge> : <span className="text-sm text-slate-600 dark:text-slate-400">{r.recordsRead ? (r.sub ? (r.pro.tier === 'expired' ? `منتهي${r.pro.expiresAt ? ' ' + arDateTime(r.pro.expiresAt, { time: false, timeZone: 'Africa/Cairo' }) : ''}` : 'مجاني') : 'مفيش سجل اشتراك') : <span title="سجل الاشتراك لسه ما اتقراش">لسه ما اتقراش</span>}</span>) },
     { key: 'points', label: 'النقاط', align: 'end', render: r => <span className="rf-num">{fmtNum(profiles.has(r.uid)?r.points:null)}</span> },
     { key: 'firstAt', label: 'أول دخول', render: r => <span className="text-sm text-slate-500">{rel(r.firstSeen)}</span> },
@@ -113,6 +130,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
           <Segmented value={seg} onChange={setSeg} options={[['all', 'الكل'], ['active', 'نشط'], ['dormant', 'خامل'], ['pro', 'Pro']]} />
         </div>
         <p className="border-b border-line px-3 py-1.5 text-xs text-slate-500 dark:border-night-line dark:text-slate-400">{PAGE_SEARCH_NOTE} · الفلاتر كمان على المحمّل</p>
+        {prov !== 'all' && <p data-testid="users-count-line" className="border-b border-line px-3 py-1.5 text-xs font-semibold text-slate-600 dark:border-night-line dark:text-slate-300">{`${PROVIDER_LABELS[prov] || prov}: ${fmtNum(provRows)} من ${fmtNum(rows.length)} محمّل${rows.length ? ` · ${fmtNum(Math.round((provRows / rows.length) * 100))}%` : ''} · ${Number.isFinite(d.st?.usersTotal) ? `من ${fmtNum(d.st.usersTotal)} إجمالي` : 'الإجمالي مش متاح دلوقتي'}${usersPage.done ? '' : ' · لسه فيه صفحات مش محمّلة'}`}</p>}
         {d.recordsError&&<p role="alert" className="border-b border-line px-3 py-2 text-xs leading-6 text-amber-700 dark:border-night-line dark:text-amber-300">{sourceMessage(d.recordsError)}</p>}
         {proFilterUnavailable ? <p role="alert" className="p-4 text-sm text-rose-700 dark:text-rose-300">ملفات المجتمع ما اتحمّلتش؛ فلتر Pro مش متاح دلوقتي. حدّث البيانات أو اختار فلتر تاني.</p> : <DataTable label="جدول المستخدمين" columns={columns} rows={filtered} empty={emptyCopy ? <Empty title={emptyCopy.title} body={emptyCopy.body} /> : undefined} onRowClick={r => openUser360(r.uid)} cardRender={r => (
           <div className="flex items-start justify-between gap-3">
@@ -122,7 +140,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{shownOr(PLATFORM_LABELS[r.platform] || r.platform)}{shownOr(r.appVersion, '') ? ` · v${shownOr(r.appVersion, '')}` : ''} · {r.native ? 'التطبيق مثبّت' : 'جلسة ويب'} · آخر ظهور {rel(r.lastSeen || r.firstSeen)}</p>
             </div>
             <div className="flex shrink-0 flex-col items-end gap-1">
-              <Badge tone={providerOf(r) === 'anonymous' ? 'neutral' : 'brand'}>{PROVIDER_LABELS[providerOf(r)] || providerOf(r)}</Badge>
+              <Badge tone={PROVIDER_LABELS[providerOf(r)] && providerOf(r) !== 'anonymous' ? 'brand' : 'neutral'}>{PROVIDER_LABELS[providerOf(r)] || `قيمة غير معروفة: ${providerOf(r)}`}</Badge>
               {r.pro.isPro && <Badge tone="pro">Pro</Badge>}
             </div>
           </div>)} initialSort={{ key: 'lastAt', dir: 'desc' }} pageSize={PAGE_SIZE} />}

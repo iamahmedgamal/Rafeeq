@@ -206,19 +206,35 @@ function AdminSession({s}){
     const need=[...new Set((dataSnapshot.current.users||[]).map(u=>u.uid).filter(uid=>uid&&!known.has(uid)))]
     if(!need.length)return
     recordBusy.current=true
+    let answered=0,failed=0,lastError=null
     try{
       for(let i=0;i<need.length;i+=30){
         const chunk=need.slice(i,i+30)
-        const [p,s]=await Promise.all([getDocsFromServer(query(col('communityProfiles'),where(documentId(),'in',chunk))),getDocsFromServer(query(col('subscriptions'),where(documentId(),'in',chunk)))])
-        const byUid=(rows,fresh)=>[...new Map([...(rows||[]),...fresh].map(row=>[row.uid,row])).values()]
-        const prev=dataSnapshot.current
-        dataSnapshot.current={...prev,cProfs:byUid(prev.cProfs,p.docs.map(x=>({uid:x.id,...x.data()}))),subs:byUid(prev.subs,s.docs.map(x=>({uid:x.id,...x.data()}))),recordUids:[...new Set([...(prev.recordUids||[]),...chunk])],recordsError:''}
+        try{
+          const [p,s]=await Promise.all([getDocsFromServer(query(col('communityProfiles'),where(documentId(),'in',chunk))),getDocsFromServer(query(col('subscriptions'),where(documentId(),'in',chunk)))])
+          const byUid=(rows,fresh)=>[...new Map([...(rows||[]),...fresh].map(row=>[row.uid,row])).values()]
+          const prev=dataSnapshot.current
+          dataSnapshot.current={...prev,cProfs:byUid(prev.cProfs,p.docs.map(x=>({uid:x.id,...x.data()}))),subs:byUid(prev.subs,s.docs.map(x=>({uid:x.id,...x.data()}))),recordUids:[...new Set([...(prev.recordUids||[]),...chunk])],recordsError:''}
+          answered+=1
+          setD(dataSnapshot.current)
+        }catch(e){
+          // One chunk that fails leaves those ids unread - they never enter recordUids, so their own row keeps saying
+          // «لسه ما اتقراش» and the rest of the list stays usable. Stopping the whole loop turned a single bad chunk
+          // into a screen where every person looked unread, and paging 709 people in made 24 chunks out of the 2 the
+          // first page needed.
+          failed+=1
+          lastError=e
+        }
+      }
+    }finally{
+      // A read that returned nothing is a failure the screen must name: with no record read at all there is nothing
+      // for the Pro filter to count, so it closes. A partial read keeps the filter and the unread rows say so.
+      if(failed&&!answered){
+        dataSnapshot.current={...dataSnapshot.current,recordsError:sourceFailure(lastError)}
         setD(dataSnapshot.current)
       }
-    }catch(e){
-      dataSnapshot.current={...dataSnapshot.current,recordsError:sourceFailure(e)}
-      setD(dataSnapshot.current)
-    }finally{recordBusy.current=false}
+      recordBusy.current=false
+    }
   }
   dataSnapshot.current=d
   useEffect(()=>{if(selectedTab==='users'&&d.usersLoaded)void readUserRecords()},[selectedTab,d.users,d.usersLoaded]) // eslint-disable-line react-hooks/exhaustive-deps
