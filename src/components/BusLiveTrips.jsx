@@ -164,7 +164,7 @@ export default function BusLiveTrips({ lang = 'ar' }) {
           type="button"
           onClick={ask}
           disabled={!canAsk || busy}
-          className="min-h-11 w-full rounded-2xl bg-brand px-3 py-2.5 text-xs font-extrabold text-white disabled:opacity-50"
+          className="min-h-11 w-full rounded-2xl bg-brand px-3 py-2.5 text-xs font-extrabold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400"
         >{busy ? 'بنسأل موقع الشركة…' : 'اعرض رحلات اليوم ده'}</button>
         {!canAsk && <p className="text-xs text-slate-500 dark:text-slate-400">اختار محطتين مختلفتين ويوم من النهاردة أو بعده.</p>}
       </div>

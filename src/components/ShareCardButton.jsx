@@ -21,7 +21,7 @@ export default function ShareCardButton({ spec, filename = 'rafeeq-card.png', ti
   return (
     <div className={className}>
       <button type="button" onClick={run} disabled={busy} aria-busy={busy}
-        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-brand px-4 py-2 text-xs font-bold text-white disabled:opacity-60 dark:bg-brand/90">
+        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-brand px-4 py-2 text-xs font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400 dark:bg-brand/90">
         {busy ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : <Share2 size={16} aria-hidden="true" />}
         {busy ? 'جاري تجهيز الكارت…' : label}
       </button>

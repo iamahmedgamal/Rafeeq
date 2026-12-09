@@ -467,7 +467,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
             row at the same weight, which is what made the card read as a wall of buttons rather than a place
             (Ahmed, 8 Dec: «حاسس إن في حاجات محتاجة تنظيم»). They live one tap deeper now, and nothing was removed. */}
         <div className="flex flex-wrap items-center gap-2">
-          <button disabled={locked} onClick={startEdit} className="inline-flex min-h-11 items-center whitespace-nowrap rounded-xl bg-brand px-4 py-2 font-bold text-white shadow-sm disabled:opacity-50">{(active.id==='self'||active.relation==='شخصي')?'تعديل بياناتي':`تعديل بيانات ${active.name}`}</button>
+          <button disabled={locked} onClick={startEdit} className="inline-flex min-h-11 items-center whitespace-nowrap rounded-xl bg-brand px-4 py-2 font-bold text-white shadow-sm disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{(active.id==='self'||active.relation==='شخصي')?'تعديل بياناتي':`تعديل بيانات ${active.name}`}</button>
           <button type="button" aria-expanded={moreOpen} aria-controls="family-member-more" onClick={()=>{if(moreOpen)setCardOptions(false);setMoreOpen(value=>!value)}} className="inline-flex min-h-11 items-center gap-1 whitespace-nowrap rounded-xl border border-line px-3 font-bold text-slate-700 dark:border-night-line dark:text-slate-200">{moreOpen?'أقل':'المزيد'}<ChevronDown size={14} aria-hidden="true" className={'transition-transform '+(moreOpen?'rotate-180':'')}/></button>
         </div>
         {moreOpen&&<div id="family-member-more" className="space-y-2 rounded-2xl bg-paper p-3 dark:bg-night">
@@ -556,7 +556,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
           {confirmPast&&<div className="space-y-2 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs dark:border-amber-500/40 dark:bg-night-2">
             <p className="font-bold">هتتعلّم الجرعات دي على إنها اتاخدت فعلًا. علّم عليها لو متأكد إنها اتاخدت بالفعل، مش لمجرد إن السن عدّى. فيتامين أ والإضافي مش داخلين.</p>
             {pastItems().length===0?<p className="text-slate-500">{tx('family-vac-past-none')}</p>:<ul className="list-disc space-y-0.5 pr-5">{pastItems().map(v=><li key={v.id}>{v.name} <span className="text-slate-500">({v.label})</span></li>)}</ul>}
-            <div className="flex gap-2"><button onClick={tickPastVaccines} disabled={!pastItems().length} className="rounded-full bg-brand px-3 py-1.5 font-bold text-white disabled:opacity-40">أيوه، اتاخدت فعلًا</button><button onClick={()=>setConfirmPast(false)} className="rounded-full border border-slate-300 px-3 py-1.5 font-bold">إلغاء</button></div>
+            <div className="flex gap-2"><button onClick={tickPastVaccines} disabled={!pastItems().length} className="rounded-full bg-brand px-3 py-1.5 font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">أيوه، اتاخدت فعلًا</button><button onClick={()=>setConfirmPast(false)} className="rounded-full border border-slate-300 px-3 py-1.5 font-bold">إلغاء</button></div>
           </div>}
           <div className="flex gap-1.5">
             {[['all',tx('family-vac-filter-all')],['mandatory',tx('family-vac-filter-mandatory')],['optional',tx('family-vac-filter-optional')]].map(([fk,fl])=>(

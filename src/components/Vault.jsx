@@ -562,7 +562,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     <p className="text-xs text-slate-500">{en?'Your documents are encrypted and stored locally.':'مستنداتك محفوظة ومشفّرة بخصوصية تامة.'}</p>
     <form onSubmit={event=>{event.preventDefault();unlockPin()}} className="space-y-3">
       <input type="password" inputMode="numeric" autoComplete="off" value={pinIn} onChange={e=>setPinIn(e.target.value)} aria-label={en?'Vault PIN':'الرقم السري للخزنة'} placeholder={en?"Enter PIN":"أدخل الرقم السري"} className="w-full rounded-xl border border-slate-300 bg-paper p-3 text-center text-base tracking-widest dark:border-night-line dark:bg-night"/>
-      <button disabled={busy||!pinIn.trim()} className="w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white disabled:opacity-60">{busy?(en?'Checking…':'جاري التحقق…'):(en?'Unlock Vault':'فتح الخزنة')}</button>
+      <button disabled={busy||!pinIn.trim()} className="w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{busy?(en?'Checking…':'جاري التحقق…'):(en?'Unlock Vault':'فتح الخزنة')}</button>
     </form>
     {bioId&&<button onClick={unlockBio} className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-100 py-3 text-sm font-bold dark:bg-slate-700"><Fingerprint size={18}/>{en?'Unlock with Biometrics':'فتح ببصمة الجهاز'}</button>}
     {err&&<p role="alert" className="text-xs text-red-600">{err}</p>}
@@ -611,7 +611,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
           <p>لو النسخة مشفرة، اكتب رقمها السري الأصلي هنا على جهازك. النسخة غير المشفرة لا تحتاج رقمًا، ولو خزنتك مقفولة بالفعل هتحتفظ بقفلها الحالي. النسخة المشفرة بتستخدم قفل النسخة الأصلي.</p>
           <label className="block" htmlFor="vault-backup-pin">الرقم السري الأصلي للنسخة المشفرة</label>
           <input id="vault-backup-pin" aria-label="الرقم السري الأصلي للنسخة" type="password" autoComplete="off" disabled={restoreBusy} value={restorePin} onChange={e=>setRestorePin(e.target.value)} className="min-w-0 w-full rounded-xl border border-line p-2 dark:bg-night"/>
-          <div className="flex flex-wrap gap-2"><button type="button" disabled={restoreBusy||loading} onClick={importBackup} className="rounded-xl bg-brand px-3 py-2 font-bold text-white disabled:opacity-50">{restoreBusy?'جاري التحقق والاستيراد…':'تحقق واستورد النسخة'}</button><button disabled={restoreBusy} type="button" onClick={()=>{setRestoreFile(null);setRestorePin('')}} className="rounded-xl border border-line px-3 py-2">إلغاء الاستيراد</button></div>
+          <div className="flex flex-wrap gap-2"><button type="button" disabled={restoreBusy||loading} onClick={importBackup} className="rounded-xl bg-brand px-3 py-2 font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{restoreBusy?'جاري التحقق والاستيراد…':'تحقق واستورد النسخة'}</button><button disabled={restoreBusy} type="button" onClick={()=>{setRestoreFile(null);setRestorePin('')}} className="rounded-xl border border-line px-3 py-2">إلغاء الاستيراد</button></div>
         </div>}
 
       </div>
@@ -651,7 +651,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       </div>
       {loading&&<p role="status" className="text-xs">{en?'You can save within Free limits while we confirm your plan.':'تقدر تحفظ ضمن حدود المجاني لحد ما الباقة تتأكد.'}</p>}
       <div className="flex gap-2">
-        <button disabled={saving||cropBusy} onClick={saveDoc} className="flex-1 rounded-2xl bg-brand py-2.5 font-bold text-white disabled:opacity-50">{saving?(en?'Saving...':'جاري الحفظ...'):(en?'Save to Vault':'حفظ في الخزنة')}</button>
+        <button disabled={saving||cropBusy} onClick={saveDoc} className="flex-1 rounded-2xl bg-brand py-2.5 font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{saving?(en?'Saving...':'جاري الحفظ...'):(en?'Save to Vault':'حفظ في الخزنة')}</button>
         <button onClick={()=>{setAdding(false);setImgs([])}} className="rounded-2xl bg-slate-100 px-4 py-2.5 font-bold dark:bg-slate-700">إلغاء</button>
       </div>
     </div>}

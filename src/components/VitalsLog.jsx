@@ -77,7 +77,7 @@ export default function VitalsLog({ member, adult, ageMonths = null, vitals, set
         <label className="col-span-2 grid gap-1 text-xs font-bold">ملاحظة (اختياري)<input value={form.note ?? ''} maxLength={120} onChange={e => setForm(f => ({ ...f, note: e.target.value }))} className={field} placeholder="مثال: بعد المشي"/></label>
       </fieldset>
       {error && <p role="alert" className="text-xs font-bold text-red-700 dark:text-red-300">{error}</p>}
-      <button type="submit" disabled={readOnly} className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"><Plus size={16} aria-hidden="true"/> حفظ القراءة</button>
+      <button type="submit" disabled={readOnly} className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400"><Plus size={16} aria-hidden="true"/> حفظ القراءة</button>
     </form>
     <div className="space-y-2">
       <h3 className="text-sm font-extrabold text-nile dark:text-white">السجل ({rows.length})</h3>

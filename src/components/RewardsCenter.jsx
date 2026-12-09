@@ -89,7 +89,7 @@ export default function RewardsCenter({ lang='ar' }) {
               if(!(await askConfirm({message:t('تأكد استبدال النقاط بالمكافأة؟','Spend points on this reward?'),confirmText:t('استبدال','Redeem')})))return
               if(!retry.current||retry.current.rewardId!==row.id)retry.current={rewardId:row.id,requestId:crypto.randomUUID()}
               if(await submit({action:'points_redeem',...retry.current}))retry.current=null
-            }} className="rounded-xl bg-brand px-3 py-2 font-bold text-white disabled:opacity-50">{t('استبدال','Redeem')}</button>
+            }} className="rounded-xl bg-brand px-3 py-2 font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{t('استبدال','Redeem')}</button>
           </div>
         })}
       </div>:!message&&<p role="status">{t('جاري تحميل المتجر…','Loading rewards…')}</p>)}

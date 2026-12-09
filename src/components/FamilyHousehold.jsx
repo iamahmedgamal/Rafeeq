@@ -311,11 +311,11 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
               <option value="wife">دوري: الزوجة</option>
               <option value="parent">دوري: ولي أمر</option>
             </select>
-            <button type="button" data-pro-locked="family-sharing" disabled={busy} onClick={()=>{if(!isPro){openProLocked('مشاركة الأسرة');return}createFamily()}} className="rounded-xl bg-brand px-4 py-2 font-bold text-white disabled:opacity-50">{busy ? 'جاري الإنشاء...' : 'إنشاء أسرة مشتركة'}{!isPro&&' · للبرو'}</button>
+            <button type="button" data-pro-locked="family-sharing" disabled={busy} onClick={()=>{if(!isPro){openProLocked('مشاركة الأسرة');return}createFamily()}} className="rounded-xl bg-brand px-4 py-2 font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{busy ? 'جاري الإنشاء...' : 'إنشاء أسرة مشتركة'}{!isPro&&' · للبرو'}</button>
           </div>
           <form onSubmit={acceptInvite} className="flex gap-2">
             <input aria-label="كود دعوة الأسرة" maxLength={10} autoCapitalize="characters" autoComplete="off" value={joinCode} onChange={e => setJoinCode(e.target.value.toUpperCase())} placeholder="أو أدخل كود الدعوة (8 أو 10 حروف)" dir="ltr" className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-paper px-3 py-2 uppercase dark:border-night-line dark:bg-night" />
-            <button type="submit" disabled={busy} className="shrink-0 whitespace-nowrap rounded-xl bg-nile px-4 py-2 font-bold text-white disabled:opacity-50">{busy ? 'جاري الانضمام…' : 'انضمام'}</button>
+            <button type="submit" disabled={busy} className="shrink-0 whitespace-nowrap rounded-xl bg-nile px-4 py-2 font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{busy ? 'جاري الانضمام…' : 'انضمام'}</button>
           </form>
         </div>
       ) : (
@@ -326,7 +326,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
                 <select aria-label="دور الدعوة" value={inviteRole} onChange={e => setInviteRole(e.target.value)} className="min-w-0 w-full max-w-full rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 dark:border-night-line dark:bg-night-2">
                   {Object.entries(FAMILY_ROLES).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
                 </select>
-                <button type="button" disabled={busy} onClick={createInvite} className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white disabled:opacity-50">
+                <button type="button" disabled={busy} onClick={createInvite} className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">
                   <UserPlus size={13} /> إنشاء كود دعوة (24 ساعة)
                 </button>
               </div>
@@ -372,7 +372,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
                   <button disabled={doseBusy || uncertainWrite || logsState !== 'ready' || !familyCurrent} onClick={() => logDose(true)} className="mt-1.5 rounded-lg bg-coral px-3 py-1 font-bold text-white">تأكيد التسجيل رغم ذلك</button>
                 </div>
               )}
-              <button disabled={doseBusy || uncertainWrite || logsState !== 'ready' || !familyCurrent || !hasFamilyPro} onClick={() => logDose(false)} className="w-full disabled:opacity-50 rounded-xl bg-brand py-2 font-bold text-white">{doseBusy ? 'جاري حفظ التسجيل…' : 'تسجيل الجرعة الآن'}</button>
+              <button disabled={doseBusy || uncertainWrite || logsState !== 'ready' || !familyCurrent || !hasFamilyPro} onClick={() => logDose(false)} className="w-full disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400 rounded-xl bg-brand py-2 font-bold text-white">{doseBusy ? 'جاري حفظ التسجيل…' : 'تسجيل الجرعة الآن'}</button>
             </div>
           )}
 

@@ -58,7 +58,7 @@ export default function EmergencyCard({ member, onSave, readOnly = false, lang =
         <select value={hours} onChange={event => setHours(Number(event.target.value))} className={input}>{MEDICAL_DURATIONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
       </label>
       <button type="button" onClick={save} disabled={readOnly} className="inline-flex min-h-11 items-center rounded-xl border border-brand px-4 py-2 text-xs font-bold text-brand disabled:opacity-50">{en ? 'Save the details' : 'حفظ البيانات'}</button>
-      <button type="button" onClick={show} disabled={!hasMedicalData(card)} className="inline-flex min-h-11 items-center rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white disabled:opacity-50">{en ? 'Show the QR code' : 'اعرض رمز QR'}</button>
+      <button type="button" onClick={show} disabled={!hasMedicalData(card)} className="inline-flex min-h-11 items-center rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{en ? 'Show the QR code' : 'اعرض رمز QR'}</button>
     </div>
     {shared && !expired && <div className="space-y-2 rounded-2xl border border-line bg-white p-4 text-center shadow-sm dark:border-night-line dark:bg-night-2">
       <QrSvg text={shared.text} lang={lang}/>

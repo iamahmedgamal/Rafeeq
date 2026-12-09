@@ -67,7 +67,7 @@ export default function EnrSeatCheck({ train, from, to, cardDate, lang = 'ar' })
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <DateInput aria-label={trEn('تاريخ السفر للمقاعد', lang)} value={date} min={earliest} onChange={event => { setDate(event.target.value); setResult(null) }} className="rounded-lg border border-line bg-white px-2 py-1.5 text-xs dark:border-night-line dark:bg-night-2"/>
-          <button type="button" onClick={ask} disabled={busy || !canAsk} className="rounded-lg bg-nile px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50 dark:bg-brand">
+          <button type="button" onClick={ask} disabled={busy || !canAsk} className="rounded-lg bg-nile px-3 py-1.5 text-xs font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400 dark:bg-brand">
             {busy ? trEn('بنسأل الحجز الرسمي…', lang) : trEn('اعرف المقاعد المتاحة', lang)}
           </button>
         </div>

@@ -52,7 +52,7 @@ export default function TrainsSearch({ lang = 'ar', from = '', to = '', date = '
       <DatePicker label={trEn('يوم السفر', lang)} value={date} min={todayIso()} onChange={next => set({ date: next })} className="rounded-xl border border-line bg-paper px-3 py-1.5 text-xs dark:border-night-line dark:bg-night" />
     </div>
     <div className="flex flex-wrap items-center gap-2">
-      <button type="button" onClick={() => onSearch?.()} disabled={!from || !to || from === to || !date} data-testid="trains-search-go" className="min-h-11 rounded-xl bg-nile px-4 text-sm font-bold text-white disabled:opacity-50 dark:bg-brand">{trEn('ابحث', lang)}</button>
+      <button type="button" onClick={() => onSearch?.()} disabled={!from || !to || from === to || !date} data-testid="trains-search-go" className="min-h-11 rounded-xl bg-nile px-4 text-sm font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400 dark:bg-brand">{trEn('ابحث', lang)}</button>
       <button type="button" onClick={() => onOpenFilters?.()} data-testid="trains-filters-open" className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-line px-3 text-xs font-bold text-slate-600 dark:border-night-line dark:text-slate-300"><SlidersHorizontal size={14} aria-hidden="true"/> {trEn('فلاتر', lang)}{filterCount > 0 ? ` (${filterCount})` : ''}</button>
     </div>
     {picker && <div onClick={() => setPicker('')} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">

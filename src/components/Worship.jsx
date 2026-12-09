@@ -1536,7 +1536,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   const end = juzPick < 30 ? JUZ_START_PAGES[juzPick] - 1 : 604
                   startDownload(start, end)
                 }}
-                className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400"
               >
                 <Download size={13} /> تحميل الجزء
               </button>

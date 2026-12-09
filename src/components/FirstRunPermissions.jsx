@@ -25,7 +25,7 @@ function Row({ icon: I, title, note, state, busy, actionLabel, onAction, action 
       <div className="min-w-0 flex-1">
         <p className="text-[14px] font-bold text-nile dark:text-white">{title}</p>
         <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{note}</p>
-        {!granted && state !== 'checking' && (action || <button type="button" disabled={busy} aria-busy={busy || undefined} onClick={onAction} className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-brand/30 bg-mint-wash px-4 text-xs font-bold text-brand-ink transition active:scale-[0.99] disabled:opacity-60 dark:border-brand/40 dark:bg-brand/15 dark:text-brand-light">{busy ? <><Loader2 size={14} className="motion-safe:animate-spin" aria-hidden="true" />{actionLabel}</> : actionLabel}</button>)}
+        {!granted && state !== 'checking' && (action || <button type="button" disabled={busy} aria-busy={busy || undefined} onClick={onAction} className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-brand/30 bg-mint-wash px-4 text-xs font-bold text-brand-ink transition active:scale-[0.99] disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400 dark:border-brand/40 dark:bg-brand/15 dark:text-brand-light">{busy ? <><Loader2 size={14} className="motion-safe:animate-spin" aria-hidden="true" />{actionLabel}</> : actionLabel}</button>)}
       </div>
       {granted && <CheckCircle2 size={18} className="mt-2 shrink-0 text-brand dark:text-brand-light" />}
     </li>

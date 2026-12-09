@@ -50,7 +50,7 @@ export default function RateReport({ rateUrl = '', onRateFallback, onSubmitRepor
             className="w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-sm outline-none focus:border-brand dark:border-slate-600 dark:bg-slate-700" />
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs text-slate-500 dark:text-slate-400" dir="ltr">{text.length}/{REPORT_MAX}</span>
-            <button type="button" onClick={send} disabled={state === 'sending'} className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-brand px-4 text-xs font-bold text-white disabled:opacity-60"><Send size={15} aria-hidden="true" />{state === 'sending' ? t('report-sending-button') : t('report-send-button')}</button>
+            <button type="button" onClick={send} disabled={state === 'sending'} className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-brand px-4 text-xs font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400"><Send size={15} aria-hidden="true" />{state === 'sending' ? t('report-sending-button') : t('report-send-button')}</button>
           </div>
           {state === 'short' && <p role="alert" className="text-xs text-amber-800 dark:text-amber-300">{t('report-short-alert')}</p>}
           {state === 'failed' && <p role="alert" className="text-xs text-red-700 dark:text-red-300">{t('report-failed-alert')}</p>}

@@ -98,7 +98,7 @@ function PaymentReply({ payment, lang }) {
   return <form onSubmit={submit} className="mt-2 space-y-2">
     <label className="block">{en?'Reply to the review':'رد على طلب الاستكمال'}<textarea className="w-full rounded-lg border border-line bg-white p-2 dark:bg-night-2" rows={2} maxLength={600} value={text} onChange={event=>setText(event.target.value)}/></label>
     <label className="block">{en?'Additional receipt (optional)':'إثبات إضافي (اختياري)'}<input type="file" className="block w-full min-w-0" accept="image/*,application/pdf" onChange={event=>setFile(event.target.files?.[0]||null)}/></label>
-    <button type="submit" disabled={busy||!text.trim()&&!file} className="rounded-lg bg-brand px-3 py-2 font-bold text-white disabled:opacity-50">{en?'Send reply':'إرسال الاستكمال'}</button>
+    <button type="submit" disabled={busy||!text.trim()&&!file} className="rounded-lg bg-brand px-3 py-2 font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{en?'Send reply':'إرسال الاستكمال'}</button>
     {status&&<p role="status">{status}</p>}
   </form>
 }
@@ -490,7 +490,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
                   <span>{receiptData ? 'الإيصال مرفق · اضغط للتغيير' : 'ارفق صورة أو PDF للإيصال'}</span>
                   <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/bmp,application/pdf" onChange={onPickReceipt} className="hidden" />
                 </label>
-                <button type="button" onClick={submitDirectProof} disabled={proofBusy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-nile py-2.5 text-xs font-bold text-brass disabled:opacity-50">
+                <button type="button" onClick={submitDirectProof} disabled={proofBusy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-nile py-2.5 text-xs font-bold text-brass disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">
                   <Send size={14} />{proofBusy ? 'جاري إرسال الإثبات...' : 'تأكيد إرسال إثبات الدفع'}
                 </button>
                 <div className="flex gap-2">

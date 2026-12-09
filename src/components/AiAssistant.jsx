@@ -338,7 +338,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
                 <textarea ref={inputRef} rows={1} value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask() } }}
                   placeholder={isEn ? 'Message Rafeeq' : tx('ai-input-placeholder')} maxLength={400}
                   className="max-h-28 min-h-[42px] min-w-0 flex-1 resize-none rounded-[21px] border border-line bg-paper px-4 py-2.5 text-[14px] leading-6 text-ink outline-none focus:border-brand dark:border-night-line dark:bg-night dark:text-white" />
-                <button type="submit" disabled={busy || !q.trim()} aria-label={isEn ? 'Send' : tx('ai-send')} className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-brand text-white disabled:opacity-40"><Send size={17} className={isEn ? '' : '-scale-x-100'} /></button>
+                <button type="submit" disabled={busy || !q.trim()} aria-label={isEn ? 'Send' : tx('ai-send')} className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-brand text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400"><Send size={17} className={isEn ? '' : '-scale-x-100'} /></button>
               </form>
               <p className="mt-1.5 text-center text-xs text-slate-500 dark:text-slate-400">{isEn ? "Chats are saved to improve Rafeeq. Don't share ID numbers or private data." : 'المحادثات بتتحفظ لتحسين رفيق. متكتبش الرقم القومي أو أي بيانات خاصة.'}</p>
             </div>
