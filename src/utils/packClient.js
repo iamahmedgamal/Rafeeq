@@ -1,3 +1,4 @@
+import { apiOrigin } from './apiBase.js'
 import { PACK_CLASSES, validateManifest, readManifest, writeManifest } from './packManifest.js'
 import { readPack, writePack, deletePack, listPackVersions, prunePacks } from './packStore.js'
 
@@ -173,4 +174,6 @@ export function createPackClient(options = {}) {
   return { load, status, subscribe, reset, getManifest }
 }
 
-export const packClient = createPackClient()
+// Same origin as every other API call: the manifest used to be the one request resolved against whatever host
+// served the page, so on the dashboard project it 503'd and content packs fell back to the browser cache.
+export const packClient = createPackClient({ apiBase: apiOrigin() })
