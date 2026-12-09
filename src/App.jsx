@@ -305,6 +305,11 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     // Case first (main, 9 Dec): until a case is picked the page shows the chooser and one line, and the
     // price and the papers stay hidden. The case, the price, the papers is the order he asked for.
     const needCase=vs.length>0&&!v
+    // Item 19: on the passport the cases ARE the age split (أقل من 15 / 15 سنة وأكتر), so the line above the
+    // chooser names it instead of saying «اختار حالتك» to someone who does not yet know the age decides the
+    // papers and the fee. The id card has no under-15 case in its data at all, so it keeps the generic line and
+    // the gap is reported rather than invented here.
+    const ageSplitCase=vs.some(x=>/أقل من 15/.test(String(x.name||'')))&&vs.some(x=>/15 سنة وأكتر/.test(String(x.name||'')))
     // One channel answer for the badge, the fee lines and the papers footnote, so the screen cannot say
     // «حضوري» in one place and «أونلاين» in another.
     const chAll=serviceChannel(cur,v,vs)
@@ -334,7 +339,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
           {vs.map(x=>{const isAct=!!(v&&v.id===x.id);return <button key={x.id} type="button" aria-pressed={isAct} onClick={()=>x.goto?goSvc(x.goto):setVarPick(p=>({...p,[cur.id]:x.id}))} className={'min-h-9 max-w-full rounded-full border px-3 py-1 text-center text-xs font-bold '+(isAct?'border-brand bg-brand/10 text-brand dark:text-mint':'border-slate-200/80 bg-white text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300')}>{x.name}{submissionChannel(cur,x).online&&<span className="ms-1 text-[12px] font-normal opacity-80">· بتتعمل أونلاين</span>}</button>})}
         </div>
       </section>}
-      {needCase&&<p data-testid="service-pick-case" className="rounded-2xl bg-paper px-3 py-2.5 text-xs font-bold leading-6 text-nile dark:bg-night dark:text-slate-200">اختار حالتك فوق الأول، وبعدها تشوف الرسوم والأوراق اللي تخصها.</p>}
+      {needCase&&<p data-testid="service-pick-case" data-age-split={ageSplitCase?'':'no'} className="rounded-2xl bg-paper px-3 py-2.5 text-xs font-bold leading-6 text-nile dark:bg-night dark:text-slate-200">{ageSplitCase?(lang==='en'?'Pick your age first, above: under 15, or 15 and over. The papers and the fee follow from it.':'اختار سنك فوق الأول: أقل من 15 سنة، أو 15 سنة وأكتر. الأوراق والرسوم بتتغير على حسب السن.'):(lang==='en'?'Pick your case above first, then the fee and the papers that belong to it.':'اختار حالتك فوق الأول، وبعدها تشوف الرسوم والأوراق اللي تخصها.')}</p>}
       {!needCase&&<>
           {(()=>{
             const depFees=ds.map((d,i)=>docHave[dk(cur,v,i)]?null:findDep(docText(d),cur.id)?.fees?.[0]).filter(Boolean)
@@ -355,7 +360,14 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
                 if(selDur&&selDur===String(dynDur))return null
                 const fromVariant=!!(v&&v.duration)
                 return <p data-testid="service-duration" className="px-1 text-xs leading-5 text-slate-600 dark:text-slate-300">{lang==='en'?'Estimated time: ':'المدة التقديرية: '}<b>{dynDur}</b>{fromVariant?(lang==='en'?' — from this route':' — من مسار الطلب'):(lang==='en'?' — from the service page':' — من صفحة الخدمة')}{cur.duration&&!durChecked?(lang==='en'?' (the page is not verified)':' (الصفحة مش متحققة)'):''}</p>
-              })()}{(()=>{const opts=normalizeOptions(cur,v,fs),known=opts.filter(o=>o.fee||o.duration),where=(v&&v.where)||cur.where||'',chan=(v&&v.channel)||cur.channel||'unknown',chanNote=(v&&v.channelNote)||cur.channelNote||''
+              })()}{(()=>{// Item 19 (main, 10 Dec): a case whose own fee is not published must not inherit the service tariff.
+              // The passport's under-15 case has no fee row of its own, so the priced options above it (the adult
+              // 705) were printed as if they were the child's. The case says who sets the fee, before any number.
+              if(v?.feeUnpublished)return <section aria-label="الرسم" className="space-y-1.5">
+                <p className="px-1 text-xs font-bold text-slate-500 dark:text-slate-400">{lang==='en'?'The fee':'الرسم'}</p>
+                <p data-testid="service-fee-unpublished" className="rounded-xl bg-paper px-3 py-2 text-xs leading-6 text-nile dark:bg-night dark:text-slate-200">{lang==='en'?'The fee is set by the Passports Department.':(v.feeNote||'الرسم بيتحدد من مصلحة الجوازات')}</p>
+              </section>
+              const opts=normalizeOptions(cur,v,fs),known=opts.filter(o=>o.fee||o.duration),where=(v&&v.where)||cur.where||'',chan=(v&&v.channel)||cur.channel||'unknown',chanNote=(v&&v.channelNote)||cur.channelNote||''
                 // A chip says what the money buys, not only what the form is called. The sector page sells
                 // «مستعجلة» (72 ساعة) beside «عاجلة في نفس اليوم» (305), and two chips reading «مستعجل» and
                 // «عاجل» with only a number apart left the reader guessing which one arrives today: the delivery
