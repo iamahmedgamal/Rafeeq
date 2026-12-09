@@ -17,7 +17,11 @@
   --c-brass: 244 185 66;      /* #F4B942 Pro accent */
   --c-brass-deep: 131 101 41; /* #836529 - was #8A6A2B, which sat at 4.27:1 on the light paper */
   --c-ink: 23 42 46;          /* #172A2E body text */
-  --c-night: 9 29 32;         /* #091D20 */
+  /* 9 Dec, measured at 390: the page sat at 1.14:1 under the cards - the same one-plane problem as light mode. The
+     card is untouched and the page drops to 5 17 19, which is 1.255:1 (6 18 20, the first candidate, only measured
+     1.2456 - it was the rounded figure that made it look like 1.25). Each theme below carries its own night and got
+     the same 0.58 step; AMOLED mode is still the only one that goes to pure black. */
+  --c-night: 5 17 19;
   --c-night-2: 15 41 45;      /* #0F292D deep teal surface */
   --c-night-line: 44 78 84;   /* #2C4E54 dark teal borders, about 13% lighter than the base */
   --rf-grad: linear-gradient(135deg, rgb(var(--c-nile)) 0%, rgb(var(--c-brand)) 100%);
@@ -31,14 +35,14 @@
   --r-card: 20px;
   --r-pill: 9999px;
 }
-[data-theme="royal_gold"]           { --c-brand: 139 94 19;  --c-brand-light: 240 196 110; --c-nile: 32 42 54;  --c-paper: 248 245 238; --c-mint-wash: 246 236 214; --c-mint: 236 216 172; --c-night: 18 22 28; --c-night-2: 28 34 43; --c-night-line: 50 58 70;  --c-brand-ink: 121 82 17;}
-[data-theme="emerald_night"]        { --c-brand: 4 120 87;    --c-brand-light: 110 220 170; --c-nile: 6 78 59;   --c-paper: 240 248 244; --c-mint-wash: 220 244 233; --c-mint: 180 230 205; --c-night: 4 26 20;  --c-night-2: 9 42 33;  --c-night-line: 22 70 56;  --c-brand-ink: 3 103 75;}
-[data-theme="midnight_indigo"]      { --c-brand: 3 105 161;   --c-brand-light: 125 200 245; --c-nile: 30 58 138; --c-paper: 242 246 252; --c-mint-wash: 224 236 252; --c-mint: 190 214 245; --c-night: 10 20 44;  --c-night-2: 17 32 66; --c-night-line: 36 56 100;  --c-brand-ink: 3 93 143;}
-[data-theme="burgundy_velvet"]      { --c-brand: 190 18 60;   --c-brand-light: 250 150 170; --c-nile: 76 5 25;   --c-paper: 250 244 245; --c-mint-wash: 252 228 233; --c-mint: 245 196 206; --c-night: 30 8 15;  --c-night-2: 48 13 26; --c-night-line: 80 28 45;  --c-brand-ink: 169 16 53;}
-[data-theme="royal_violet"]         { --c-brand: 109 40 217;  --c-brand-light: 196 170 250; --c-nile: 59 7 100;  --c-paper: 246 244 252; --c-mint-wash: 236 230 253; --c-mint: 214 202 250; --c-night: 22 9 38;  --c-night-2: 36 15 62; --c-night-line: 62 34 98;  --c-brand-ink: 107 39 213;}
-[data-theme="papyrus_sand"]         { --c-brand: 152 86 23;  --c-brand-light: 246 196 128; --c-nile: 92 52 18;  --c-paper: 250 246 238; --c-line: 232 222 204; --c-mint-wash: 245 235 215; --c-mint: 235 214 176; --c-night: 28 18 10; --c-night-2: 42 28 16; --c-night-line: 74 52 32;  --c-brand-ink: 134 76 20;}
-[data-theme="mediterranean_breeze"] { --c-brand: 0 112 169;   --c-brand-light: 125 211 252; --c-nile: 12 74 110; --c-paper: 242 248 252; --c-line: 216 232 244; --c-mint-wash: 224 242 254; --c-mint: 186 230 253; --c-night: 8 28 44;  --c-night-2: 14 42 66; --c-night-line: 30 68 102;  --c-brand-ink: 0 95 144;}
-[data-theme="nubian_terracotta"]    { --c-brand: 188 63 11;   --c-brand-light: 253 186 116; --c-nile: 124 45 18; --c-paper: 252 246 242; --c-line: 238 220 210; --c-mint-wash: 254 235 224; --c-mint: 254 215 170; --c-night: 32 14 8;  --c-night-2: 48 22 14; --c-night-line: 84 40 26;  --c-brand-ink: 160 54 9;}
+[data-theme="royal_gold"]           { --c-brand: 139 94 19;  --c-brand-light: 240 196 110; --c-nile: 32 42 54;  --c-paper: 231 229 222; --c-line: 205 215 212; --c-mint-wash: 246 236 214; --c-mint: 236 216 172; --c-night: 10 13 16; --c-night-2: 28 34 43; --c-night-line: 50 58 70;  --c-brand-ink: 121 82 17;}
+[data-theme="emerald_night"]        { --c-brand: 4 120 87;    --c-brand-light: 110 220 170; --c-nile: 6 78 59;   --c-paper: 223 230 227; --c-line: 204 214 211; --c-mint-wash: 220 244 233; --c-mint: 180 230 205; --c-night: 2 15 12;  --c-night-2: 9 42 33;  --c-night-line: 22 70 56;  --c-brand-ink: 3 103 75;}
+[data-theme="midnight_indigo"]      { --c-brand: 3 105 161;   --c-brand-light: 125 200 245; --c-nile: 30 58 138; --c-paper: 226 229 235; --c-line: 205 214 212; --c-mint-wash: 224 236 252; --c-mint: 190 214 245; --c-night: 6 12 26;  --c-night-2: 17 32 66; --c-night-line: 36 56 100;  --c-brand-ink: 3 93 143;}
+[data-theme="burgundy_velvet"]      { --c-brand: 190 18 60;   --c-brand-light: 250 150 170; --c-nile: 76 5 25;   --c-paper: 233 227 228; --c-line: 205 214 211; --c-mint-wash: 252 228 233; --c-mint: 245 196 206; --c-night: 17 5 9;  --c-night-2: 48 13 26; --c-night-line: 80 28 45;  --c-brand-ink: 169 16 53;}
+[data-theme="royal_violet"]         { --c-brand: 109 40 217;  --c-brand-light: 196 170 250; --c-nile: 59 7 100;  --c-paper: 230 228 235; --c-line: 205 215 212; --c-mint-wash: 236 230 253; --c-mint: 214 202 250; --c-night: 13 5 22;  --c-night-2: 36 15 62; --c-night-line: 62 34 98;  --c-brand-ink: 107 39 213;}
+[data-theme="papyrus_sand"]         { --c-brand: 152 86 23;  --c-brand-light: 246 196 128; --c-nile: 92 52 18;  --c-paper: 232 228 221; --c-line: 215 206 189; --c-mint-wash: 245 235 215; --c-mint: 235 214 176; --c-night: 16 10 6; --c-night-2: 42 28 16; --c-night-line: 74 52 32;  --c-brand-ink: 134 76 20;}
+[data-theme="mediterranean_breeze"] { --c-brand: 0 112 169;   --c-brand-light: 125 211 252; --c-nile: 12 74 110; --c-paper: 224 230 233; --c-line: 200 215 226; --c-mint-wash: 224 242 254; --c-mint: 186 230 253; --c-night: 5 16 26;  --c-night-2: 14 42 66; --c-night-line: 30 68 102;  --c-brand-ink: 0 95 144;}
+[data-theme="nubian_terracotta"]    { --c-brand: 188 63 11;   --c-brand-light: 253 186 116; --c-nile: 124 45 18; --c-paper: 233 228 224; --c-line: 220 204 194; --c-mint-wash: 254 235 224; --c-mint: 254 215 170; --c-night: 19 8 5;  --c-night-2: 48 22 14; --c-night-line: 84 40 26;  --c-brand-ink: 160 54 9;}
 
 /* Legacy variables used by the landing page and older components */
 :root {
@@ -363,13 +367,14 @@ html.amoled {
 /* The 7dp dot with its 5dp halo at 14% of the same amber, the card's one accent mark. */
 .rf-prayer-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rf-card-amber); box-shadow: 0 0 0 5px var(--rf-card-amber-halo); }
 /* 8 Dec: the strip is the card's drawn foot, not a bare band. Same nile surface, with a horizon wash and a low
-   skyline drawn into it at 15% white, so the card ends on a shape. It is 34dp because it now holds both ends on one
-   line: the place and the temperature at one end, the dollar rate (its own tap target into العملات) at the other.
+   skyline drawn into it at 15% white, so the card ends on a shape. It is 34dp because it holds the place and its
+   temperature on one line. 9 Dec: the rate left this strip - it is a bare row under the card now - so nothing here
+   reserves room for one; the flat end is the drawing's own composition, not a reserved slot.
    The skyline is one drawing authored at the card's own width (358x34) and drawn once: a 160dp tile repeated 2.24
    times across a 358dp strip, so the third repeat was sliced through a dome at the card's right edge and the shapes
    ran under the place label. The drawing carries its ground line the full width and stays flat above it at both
-   ends, so the place and the rate each sit on plain nile; the wash is white at the join and shadow at the foot,
-   which keeps the strip reading as part of the card rather than a separate bar. */
+   ends, so the place sits on plain nile and no shape runs under it; the wash is white at the join and shadow at the
+   foot, which keeps the strip reading as part of the card rather than a separate bar. */
 .rf-prayer-strip { box-sizing: border-box; display: flex; height: 34px; align-items: center;
   justify-content: space-between; gap: 12px; padding: 0 15px; border: 1px solid rgb(var(--c-line));
   border-top: 0; border-radius: 0 0 20px 20px; color: #fff;
@@ -388,16 +393,11 @@ html.amoled {
 /* Keep every descendant legible over the brand surface, even when it has a local text-color utility. */
 .dark .rf-prayer-strip { border-color: rgb(var(--c-night-line)); }
 .rf-prayer-body *, .rf-prayer-strip * { color: #fff !important; }
-/* Each end is one unbroken run: a currency label never separates from its number, at any width. */
-/* Each end is one unbroken run, and the rate's end is its own tap target into العملات while the card opens
-   الصلاة: the strip has two distinct ends, so neither route is lost. */
+/* 9 Dec: the strip has one end - the place and its temperature. The rate's end (the hairline and its label) went
+   with the rate itself when the rate became a row under the card: the markup stopped referencing it, and a style
+   for something that is not drawn reads as a claim that it still is. */
 .rf-prayer-strip-end { display: inline-flex; min-width: 0; align-items: center; gap: 4px; white-space: nowrap;
   margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; }
-/* The rate's end: a hairline between the two stops, so the place and the rate read as two facts on one line and
-   neither can be mistaken for a caption of the other. */
-.rf-prayer-strip-rate { margin-inline-start: auto; gap: 5px; padding-inline-start: 12px;
-  border-inline-start: 1px solid rgb(255 255 255 / .18); }
-.rf-strip-rate-label { opacity: .82; }
 /* The ward's line, 8 Dec: «كمّل وردك» was its own card under the prayer card. It is one line inside the card
    now, on the card's own surface, with its own tap so resuming the Quran is still one press away. */
 /* The tour's way in, 8 Dec: 24dp of ink, but 24dp is under the touch minimum. The target around it is 48dp and
@@ -410,7 +410,10 @@ html.amoled {
 .dark .rf-prayer-wird { border-color: rgb(var(--c-night-line)); }
 .rf-prayer-card.rf-no-strip .rf-prayer-wird { border-bottom: 1px solid rgb(255 255 255 / .18); border-radius: 0 0 20px 20px; }
 .rf-trip-row { display: flex; box-sizing: border-box; width: 100%; height: 34px; align-items: center;
-  gap: 8px; margin-top: 8px; padding: 0; text-align: start; }
+  gap: 8px; margin-top: 8px; padding: 0 15px; text-align: start; }
+/* 9 Dec: the trip rows sat flush on the card's edge - 0 padding, so the chevron that opens a row was the first pixel
+   of the card. 15dp in now, the same inset the prayer strip above uses, so the rows line up with it. */
+.rf-reorder-enter { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .rf-tabbar button:focus-visible { outline-offset: -4px; }
 .rf-seg { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .rf-seg::-webkit-scrollbar { display: none; }
@@ -418,26 +421,26 @@ html.amoled {
 /* v1.4.4 Eye-friendly themes + glowing community CTA */
 [data-theme="emerald_calm"] {
   --c-brand: 15 118 110; --c-brand-light: 94 234 212; --c-nile: 11 79 74;
-  --c-paper: 244 251 249; --c-line: 214 232 226; --c-mint: 153 246 228;
-  --c-mint-wash: 225 247 242; --c-ink: 24 54 51; --c-night: 5 31 30;
+  --c-paper: 224 230 229; --c-line: 196 213 207; --c-mint: 153 246 228;
+  --c-mint-wash: 225 247 242; --c-ink: 24 54 51; --c-night: 3 18 17;
   --c-night-2: 10 45 43; --c-night-line: 32 76 72;
  --c-brand-ink: 13 103 96;}
 [data-theme="nile_mist"] {
   --c-brand: 29 78 216; --c-brand-light: 147 197 253; --c-nile: 30 58 138;
-  --c-paper: 244 247 255; --c-line: 220 228 245; --c-mint: 191 219 254;
-  --c-mint-wash: 232 240 255; --c-ink: 30 41 59; --c-night: 10 20 44;
+  --c-paper: 226 229 237; --c-line: 204 211 227; --c-mint: 191 219 254;
+  --c-mint-wash: 232 240 255; --c-ink: 30 41 59; --c-night: 6 12 26;
   --c-night-2: 17 32 66; --c-night-line: 36 56 100;
  --c-brand-ink: 28 75 207;}
 [data-theme="graphite_slate"] {
   --c-brand: 71 85 105; --c-brand-light: 203 213 225; --c-nile: 30 41 59;
-  --c-paper: 245 246 248; --c-line: 223 227 233; --c-mint: 203 213 225;
-  --c-mint-wash: 232 236 241; --c-ink: 24 30 40; --c-night: 12 14 18;
+  --c-paper: 228 229 231; --c-line: 208 211 217; --c-mint: 203 213 225;
+  --c-mint-wash: 232 236 241; --c-ink: 24 30 40; --c-night: 7 8 10;
   --c-night-2: 20 23 29; --c-night-line: 42 47 58;
  --c-brand-ink: 71 85 105;}
 [data-theme="warm_night"] {
   --c-brand: 174 80 8; --c-brand-light: 253 186 116; --c-nile: 120 53 15;
-  --c-paper: 255 251 242; --c-line: 238 226 207; --c-mint: 253 230 138;
-  --c-mint-wash: 250 240 218; --c-ink: 67 45 28; --c-night: 35 22 13;
+  --c-paper: 232 228 220; --c-line: 216 205 188; --c-mint: 253 230 138;
+  --c-mint-wash: 250 240 218; --c-ink: 67 45 28; --c-night: 20 13 8;
   --c-night-2: 52 33 20; --c-night-line: 91 60 36;
  --c-brand-ink: 151 70 7;}
 @keyframes rfGlowPulse {
@@ -814,7 +817,7 @@ button.rf-a-card:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -1
 #app-content { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
 
 /* Light theme eye comfort (app only, classic theme): off-white cards on a soft grey-green page, no large pure white areas */
-html.rf-app-on[data-theme="classic"]:not(.dark){--c-paper:232 238 234;--c-line:214 223 219;--c-ink:30 43 40;--c-mint-wash:222 236 230;--rf-surface:#F0F4F2}
+html.rf-app-on[data-theme="classic"]:not(.dark){--c-paper:212 220 215;--c-line:197 205 201;--c-ink:30 43 40;--c-mint-wash:222 236 230;--rf-surface:#F0F4F2}
 html.rf-app-on[data-theme="classic"]:not(.dark) .bg-white{background-color:#F0F4F2}
 html.rf-app-on[data-theme="classic"]:not(.dark) body{color:#1E2B28}
 
@@ -825,6 +828,13 @@ html.amoled .rf-home-intro { background: #080808; border-color: #282828; }
 /* AMOLED is a mode, not a dark skin: the page and every card sit at true black, and separation comes from a
    hairline instead of a lighter surface. Outline rather than box-shadow so existing rings and shadows survive. */
 html.amoled .bg-night-2 { outline: 1px solid #1c1c1c; outline-offset: -1px; }
+/* 9 Dec: eight themes sit at 1.12-1.22:1 between their card and their own night page - their card surface is already
+   dark, so the page alone cannot reach 1.25 without going to black, and that kills the colour the theme was picked for.
+   Checked on the live app at 390: those cards are already edged. The card carries `border border-line
+   dark:border-night-line`, so the border itself paints one pixel of --c-night-line against the page - 1.4722:1 at the
+   lowest of the thirteen, 1.6970:1 for the eight. Nothing is added here on purpose: an outline in the same token over
+   that same 1px border left the edge pixels byte-identical, so a second rule would only be a thing to keep in sync.
+   What holds the edge is the border token, and tests/homeThemeSurface.test.mjs pins it. */
 /* A plate behind brand artwork is a surface of its own: light enough for the logo, never pure white on black. */
 .rf-logo-plate { background-color: #FFFFFF; }
 html.dark .rf-logo-plate { background-color: #EDEFEE; }

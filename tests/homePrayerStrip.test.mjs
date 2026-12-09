@@ -61,7 +61,11 @@ test('the two runs are isolated and the currency label cannot separate from its 
   assert.ok(home.includes('`${stripPlace} ${LRI}${weather.temp}°${PDI}`'), 'the temperature is isolated, degree sign U+00B0')
   assert.ok(home.includes('= {LRI}{homeRate}{PDI} ج.م'), 'the rate is isolated and stays one unit')
   assert.ok(/\.rf-prayer-strip-end\s*\{[^}]*white-space:\s*nowrap/.test(css), 'neither end may wrap mid-number')
-  assert.ok(/\.rf-prayer-strip-rate\s*\{[^}]*border-inline-start:\s*1px solid rgb\(255 255 255 \/ \.18\)/.test(css), 'the two ends are separated by a hairline')
+  // 9 Dec: the requirement changed. The strip has one end now - the rate left it for a bare row under the card -
+  // so the hairline that separated two ends has nothing left to separate. Asserted as absent, not just unused in
+  // the markup: a style for something that is not drawn reads as a claim that it still is.
+  assert.equal(/\.rf-prayer-strip-rate/.test(css), false, 'no style claims a rate on the strip')
+  assert.equal(/\.rf-strip-rate-label/.test(css), false, 'and no style for its label either')
 })
 
 test('the dollar rate is its own thin white row under the prayer card, not on its green', () => {

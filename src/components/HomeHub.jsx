@@ -20,6 +20,7 @@ import { syncAllWidgets } from '../utils/widgets'
 import { expensesCardCaption, expensesWidgetData } from '../utils/expensesStore'
 import { readWirdResume, wirdSurahLabel } from '../utils/wirdResume'
 import HomeSectionsHeader from './HomeSectionsHeader'
+import FitWords from './FitWords'
 import { arCount, MEMBERS_FORMS } from '../utils/arPlural'
 import { FAMILY_VACCINES } from '../data/family'
 import { nextVaccineStage, isVerifiedVaccine } from '../utils/familyDates'
@@ -316,7 +317,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       {nextTrip&&<button type="button" data-testid="home-trip-row" onClick={()=>openPortal('services')} className={'rf-trip-row rf-tap '+TAP}>
         <FileText size={16} className="shrink-0" style={{color:'var(--rf-card-2nd-ink)'}} aria-hidden="true"/>
         <span className="shrink-0 text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-card-ink)'}}>مشوار قادم</span>
-        {nextTrip.name&&<span className="min-w-0 truncate text-[12.5px] font-normal leading-4" style={{color:'var(--rf-card-2nd-ink)'}}>· {nextTrip.name}</span>}
+        {nextTrip.name&&<FitWords text={'· '+nextTrip.name} className="min-w-0 flex-1 overflow-hidden whitespace-nowrap text-[12.5px] font-normal leading-4" style={{color:'var(--rf-card-2nd-ink)'}}/>}
         <Chev size={16} className="ms-auto shrink-0" style={{color:'var(--rf-card-2nd-ink)'}} aria-hidden="true"/>
       </button>}
     </div>
