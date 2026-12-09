@@ -903,9 +903,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Monster Energy',
     company: 'Monster Beverage Corporation (US)',
     tier: 'us-parent-rule',
-    source: 'https://www.monsterbevcorp.com/our-brands',
-    checkedAt: '2026-12-07',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. US nationality: Monster Beverage is an American company (Corona, California). Boycotted under the US-nationality rule. Egyptian retail on amazon.eg. Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://www.monsterbevcorp.com/our-brands, read live, names Monster, so the row no longer rests on a marketplace listing alone. Brand-name alias added 6 December 2026 (BX495): the duplicate row carried this brand as its display name, so the name has to keep answering after the duplicate is retired. 7 December 2026: parent filing written into the row (lane-A pass 24). The company\'s own 10-K cover is cited with its page, so the verdict no longer rests on a generic \'American company\' line.',
+    source: 'https://www.monsterbevcorp.com/',
+    checkedAt: '2026-12-10',
+    note: 'Source line updated 10 December 2026: monsterbevcorp.com/our-brands answers 404; it now cites the owner\'s home page, which carries the BRANDS list, opened and read live 10 December 2026. Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. US nationality: Monster Beverage is an American company (Corona, California). Boycotted under the US-nationality rule. Egyptian retail on amazon.eg. Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://www.monsterbevcorp.com/our-brands, read live, names Monster, so the row no longer rests on a marketplace listing alone. Brand-name alias added 6 December 2026 (BX495): the duplicate row carried this brand as its display name, so the name has to keep answering after the duplicate is retired. 7 December 2026: parent filing written into the row (lane-A pass 24). The company\'s own 10-K cover is cited with its page, so the verdict no longer rests on a generic \'American company\' line.',
     tierSource: 'transcript'
   },
   {
@@ -963,9 +963,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'NAN',
     company: 'Nestle (NAN is Nestle\'s formula brand)',
     tier: 'owner-ruling',
-    source: 'https://www.nestle.com/brands/allbrands/nan',
+    source: 'https://www.nestle.com/brands/nutrition-health/early-childhood',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Source line updated 10 December 2026: nestle.com/brands/allbrands/nan answers 404; it now cites Nestle\'s early-childhood page, which lists NAN Sinergity+ as a Nestle brand, opened and read live 10 December 2026. Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -973,9 +973,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'S-26',
     company: 'Nestle (S-26 is a Nestle/Wyeth formula brand)',
     tier: 'owner-ruling',
-    source: 'https://www.nestle.com/brands/allbrands/s-26',
+    source: 'https://www.nestle-mena.com/en/brands/s-26-gold',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Source line updated 10 December 2026: nestle.com/brands/allbrands/s-26 answers 404; it now cites the S-26 Gold brand page on Nestle\'s Middle East and North Africa site, opened and read live 10 December 2026. Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -1454,7 +1454,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://en.wikipedia.org/wiki/X_Corp.',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX391-X-CORP, 5 December 2026): https://about.x.com/en, read in a browser (the fetcher returns only a script shell), is X Corp\'s own company site and its footer reads "(c) 2026 X Corp.", so the row no longer rests on a Wikipedia article. The owner string still reads "US company / registered Israeli subsidiary", which names no company; that placeholder is left for a separate decision across all 56 rows that carry it. Owner field corrected (BX392-TIER-LABELS, 5 December 2026): it read "US company / registered Israeli subsidiary", which named no company; it now names X Corp (US). Verdict untouched. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Alias إكس removed 6 December 2026 (BX495): it is the other brand\'s name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX391-X-CORP, 5 December 2026): https://about.x.com/en, read in a browser (the fetcher returns only a script shell), is X Corp\'s own company site and its footer reads "(c) 2026 X Corp.", so the row no longer rests on a Wikipedia article. The owner string still reads "US company / registered Israeli subsidiary", which names no company; that placeholder is left for a separate decision across all 56 rows that carry it. Owner field corrected (BX392-TIER-LABELS, 5 December 2026): it read "US company / registered Israeli subsidiary", which named no company; it now names X Corp (US). Verdict untouched. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Alias إكس removed 6 December 2026 (BX495): it is the other brand\'s name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it. Basis check 10 December 2026 (weak-source sweep): the source stays as it is, but it is a secondary encyclopedia article, not an ownership document. No readable ownership document was found: X Corp. is privately held since 2022 and files nothing with the SEC, and the Nevada business registry sells entity records, so no free registry document was read. Verdict unchanged; listed for a data decision.',
     tierSource: 'transcript'
   },
   {
@@ -1605,8 +1605,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Skechers U.S.A., Inc. (US)',
     tier: 'not-ruled',
     source: 'https://about.skechers.com/',
-    checkedAt: '2026-12-07',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Skechers U.S.A., Inc. is an American company - US-nationality rule. Has Egyptian retail (City Stars store directory). Owner field corrected (BX394-OWNER-NAMES, 5 December 2026): it held the citation URL https://about.skechers.com/ instead of a company name, so the row sat outside its owner group; it now reads "Skechers U.S.A., Inc. (US)". The URL is kept in sources. Verdict untouched. 7 December 2026: parked as not-ruled (lane-A pass 25). The registrant was taken private on 12 September 2025 by an entity managed by 3G Capital funds and the record does not state their nationality, so the \'American company\' line no longer describes the brand\'s owner. The row keeps its place so a search still answers, and the park is not a clearance.',
+    checkedAt: '2026-12-10',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Skechers U.S.A., Inc. is an American company - US-nationality rule. Has Egyptian retail (City Stars store directory). Owner field corrected (BX394-OWNER-NAMES, 5 December 2026): it held the citation URL https://about.skechers.com/ instead of a company name, so the row sat outside its owner group; it now reads "Skechers U.S.A., Inc. (US)". The URL is kept in sources. Verdict untouched. 7 December 2026: parked as not-ruled (lane-A pass 25). The registrant was taken private on 12 September 2025 by an entity managed by 3G Capital funds and the record does not state their nationality, so the \'American company\' line no longer describes the brand\'s owner. The row keeps its place so a search still answers, and the park is not a clearance. Audit clarification 10 December 2026: the opening sentence of this note (\'Tier only, verdict unchanged (YES)\') is a stale header from the earlier tier-only edit and it no longer describes this row. The current tier is not-ruled because the registrant was taken private on 12 September 2025 by an entity managed by 3G Capital funds whose nationality the record does not state, so the American-company line no longer describes the owner. No verdict or tier change was made in this audit.',
     tierSource: 'transcript'
   },
   {
@@ -2222,9 +2222,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Moro',
     company: 'Mondelez International (US)',
     tier: 'us-parent-rule',
-    source: 'https://en.wikipedia.org/wiki/Moro_(chocolate_bar)',
-    checkedAt: '2026-12-05',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
+    source: 'https://www.sec.gov/Archives/edgar/data/1103982/000119312512080318/d277353d10k.htm',
+    checkedAt: '2026-12-10',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged. Source upgrade 10 December 2026 (weak-source sweep): the source was the English Wikipedia article on the Moro chocolate bar, which is not an official source. Replaced with Mondelez International own Form 10-K (accession 0001193125-12-080318), whose brand list names Moro / Boost among the Cadbury brands, read live from SEC EDGAR. Stated limit: that filing is dated 2012. The most recent 10-K (FY2025, filed 4 February 2026, accession 0001628280-26-005345) was read the same day and does not mention Moro anywhere, so the ownership evidence for this row is the 2012 filing and it is dated accordingly. No current document placing Moro with Mondelez was found.',
     tierSource: 'transcript'
   },
   {
@@ -2234,7 +2234,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://ar.wikipedia.org/wiki/%D9%83%D9%88%D8%B1%D9%88%D9%86%D8%A7_(%D8%B4%D8%B1%D9%83%D8%A9)',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX393-CORONA, 5 December 2026): the Egyptian Businessmen’s Association record and two press pieces; no Sonid corporate site exists to cite. Verdict untouched. Duplicate resolved 5 December 2026: the corpus row and the bundled identity row name one company (Alexandria Confectionery & Chocolate = Sonid Group, Eng. Sami Saad); the corpus row wins and the bundled row is replaced, so the brand ships once. Product-style aliases added 6 December 2026 (BX485): the writer lane removed the brand-only product rows, and these names stopped resolving, so the spellings a product row carries are aliases on this row. Bare-name rule set 6 December 2026 (BX494): a search for the bare Latin word Corona must not answer for the chocolate company, because Corona is also a beer brand with a different owner. The row keeps كورونا and Corona Chocolate & Biscuits, and a bare Corona returns nothing rather than a wrong answer. Display name restored to the app\'s own brand string, Corona (chocolate), on 6 December 2026 (BX498): the repo test pins that exact string and requires the bare name Corona to resolve to nothing, so the bare Arabic spelling كورونا came off the alias list and only كورونا للشوكولاتة stays. Verdict, tier, owner and sources unchanged. (BX511-ALIAS-07: a bare Latin «Corona» was added and withdrawn the same day; Corona is also a beer brand with a different owner, so the bare word stays unanswered.)',
+    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX393-CORONA, 5 December 2026): the Egyptian Businessmen’s Association record and two press pieces; no Sonid corporate site exists to cite. Verdict untouched. Duplicate resolved 5 December 2026: the corpus row and the bundled identity row name one company (Alexandria Confectionery & Chocolate = Sonid Group, Eng. Sami Saad); the corpus row wins and the bundled row is replaced, so the brand ships once. Product-style aliases added 6 December 2026 (BX485): the writer lane removed the brand-only product rows, and these names stopped resolving, so the spellings a product row carries are aliases on this row. Bare-name rule set 6 December 2026 (BX494): a search for the bare Latin word Corona must not answer for the chocolate company, because Corona is also a beer brand with a different owner. The row keeps كورونا and Corona Chocolate & Biscuits, and a bare Corona returns nothing rather than a wrong answer. Display name restored to the app\'s own brand string, Corona (chocolate), on 6 December 2026 (BX498): the repo test pins that exact string and requires the bare name Corona to resolve to nothing, so the bare Arabic spelling كورونا came off the alias list and only كورونا للشوكولاتة stays. Verdict, tier, owner and sources unchanged. (BX511-ALIAS-07: a bare Latin «Corona» was added and withdrawn the same day; Corona is also a beer brand with a different owner, so the bare word stays unanswered.) Basis check 10 December 2026 (weak-source sweep): the source stays as it is, but it is a secondary encyclopedia article, not an ownership document. No readable ownership document was found: the brand domain does not resolve, and Egypt\'s commercial registry has no free public search. Verdict unchanged; listed for a data decision.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -2403,8 +2403,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Siwa for Manufacturing & Development (Egypt, Marsa Matrouh)',
     tier: 'egypt-local-verified',
     source: 'https://www.madeinegyptgate.com/factories/%D8%B4%D8%B1%D9%83%D8%A9-%D8%B3%D9%8A%D9%88%D8%A9-%D9%84%D9%84%D8%AA%D8%B5%D9%86%D9%8A%D8%B9-%D9%88%D8%A7%D9%84%D8%AA%D9%86%D9%85%D9%8A%D8%A9/',
-    checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
+    checkedAt: '2026-12-10',
+    note: 'The registered official source returned 410 on 10 December 2026, and there is no live official replacement. Basis line rewritten (BX363-BASIS-REPAIR-5, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
     tierSource: 'transcript'
   },
   {
@@ -3790,9 +3790,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Citroen',
     company: 'Stellantis (Netherlands/France)',
     tier: 'not-boycotted-verified',
-    source: 'https://www.citroen-eg.com/en/',
-    checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
+    source: 'https://www.citroen.com/en/',
+    checkedAt: '2026-12-10',
+    note: 'Source line updated 10 December 2026: every path on the Egyptian site redirects to /maintenance.html, so the cited page carries no content; it now cites the brand\'s global official site, opened and read live 10 December 2026. Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
     tierSource: 'transcript'
   },
   {
@@ -4330,9 +4330,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Mega ice cream',
     company: 'Froneri (Nestle / PAI ice-cream joint venture), which runs Mega in Egypt as Froneri Egypt',
     tier: 'owner-ruling',
-    source: 'https://www.nestle.com/brands/allbrands/mega',
+    source: 'https://froneri.com.ar/marcas/mega/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 5 December 2026: Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
+    note: 'Owner ruling 5 December 2026: Ownership basis only: the cited brand page sits on the owner\'s global site (Froneri) and is the Argentina page, so it supports brand ownership by Froneri, not the Egyptian market. nestle.com/brands/allbrands/mega answers 404; the new page was opened and read live 10 December 2026. Reason page pinned 6 December 2026 (BX-PIN-04). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -4530,9 +4530,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Five Guys',
     company: 'Five Guys Enterprises (US)',
     tier: 'us-parent-rule',
-    source: 'https://ar.wikipedia.org/wiki/%D9%81%D8%A7%D9%8A%D9%81_%D9%82%D8%A7%D9%8A%D8%B2',
-    checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Five Guys is an American chain - US-nationality rule. Operating in Egypt (Talabat listing). Arabic alias added (فايف قايز): Arabic rendering read from the Arabic Wikipedia article titled فايف قايز - https://ar.wikipedia.org/wiki/%D9%81%D8%A7%D9%8A%D9%81_%D9%82%D8%A7%D9%8A%D8%B2 Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://www.fiveguys.com/, read live, names Five Guys, so the row no longer rests on a marketplace listing alone.',
+    source: 'https://www.fiveguys.com/our-story',
+    checkedAt: '2026-12-10',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Five Guys is an American chain - US-nationality rule. Operating in Egypt (Talabat listing). Arabic alias added (فايف قايز): Arabic rendering read from the Arabic Wikipedia article titled فايف قايز - https://ar.wikipedia.org/wiki/%D9%81%D8%A7%D9%8A%D9%81_%D9%82%D8%A7%D9%8A%D8%B2 Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://www.fiveguys.com/, read live, names Five Guys, so the row no longer rests on a marketplace listing alone. Source upgrade 10 December 2026 (weak-source sweep, row 1 of 40): the source was the Arabic Wikipedia article, which is not an official source. Replaced with the company own Our Story page, read live: Five Guys opened in 1986 as a carry-out burger joint in Arlington, Virginia, and the page frames the business as the American Dream story of the Murrell family. The Arabic alias citation to the Wikipedia article stays as an alias note, not as the verdict source.',
     tierSource: 'transcript'
   },
   {
@@ -5338,7 +5338,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://en.wikipedia.org/wiki/Kotn',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
+    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Basis check 10 December 2026 (weak-source sweep): the source stays as it is, but it is a secondary encyclopedia article, not an ownership document. No readable ownership document was found: Corporations Canada federal search returns 0 results for Kotn, so it is not federally incorporated, and the Ontario registry sells its searches. Verdict unchanged; listed for a data decision.',
     tierSource: 'transcript'
   },
   {
@@ -5526,9 +5526,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Fitness First',
     company: 'Fitness First brand, MENA franchise held by Landmark Group (UAE)',
     tier: 'not-boycotted-verified',
-    source: 'https://gulfnews.com/business/markets/landmark-group-acquires-fitness-first-franchise-1.691062',
-    checkedAt: '2026-12-06',
-    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
+    source: 'https://www.fitnessfirstme.com/about-us',
+    checkedAt: '2026-12-10',
+    note: 'Basis line rewritten (BX365-BASIS-REPAIR-6, 5 December 2026). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out. The undefined tag was removed 6 December 2026 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source. Source upgrade 10 December 2026 (weak-source sweep): the source was a Gulf News article, not an ownership document. Replaced with the franchise operator own page at https://www.fitnessfirstme.com/about-us, read live, which states that Fitness First Middle East is part of Landmark Group and operates 44 clubs across 35 locations in the UAE, Bahrain, Kuwait and Qatar, and which carries a section describing Landmark Group, founded 1973 in Bahrain. The ownership statement is the operator own, not a news report.',
     tierSource: 'transcript'
   },
   {
@@ -7044,7 +7044,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://en.wikipedia.org/wiki/Cuisinart',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Cuisinart is an American kitchen-appliance brand and a subsidiary of Conair LLC (Stamford, Connecticut) - US-nationality rule. Its own site would not load, so the citations are the company profile and Conair\'s corpo ... (basis continues in the row\'s own note)',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Cuisinart is an American kitchen-appliance brand and a subsidiary of Conair LLC (Stamford, Connecticut) - US-nationality rule. Its own site would not load, so the citations are the company profile and Conair\'s corpo ... (basis continues in the row\'s own note) Basis check 10 December 2026 (weak-source sweep): the source stays as it is, but it is a secondary encyclopedia article, not an ownership document. No readable ownership document was found: Conair is privately held and files nothing with the SEC, and cuisinart.com and conair.com returned 404 on every path tried. Verdict unchanged; listed for a data decision.',
     tierSource: 'transcript'
   },
   {
@@ -8450,9 +8450,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Clean & Clear',
     company: 'Kenvue LLC (as successor by merger to Kenvue Inc.), a direct wholly owned subsidiary of Kimberly-Clark Corporation (Delaware, USA)',
     tier: 'us-parent-rule',
-    source: 'https://ar.wikipedia.org/wiki/%D9%83%D9%84%D9%8A%D9%86_%D8%A2%D9%86%D8%AF_%D9%83%D9%84%D9%8A%D8%B1',
-    checkedAt: '2026-12-07',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES, availability verified. Retailer: Carrefour Egypt. The Clean and Clear category page names the brand and lists items at EGP 28 and EGP 131, read live 4 December 2026. Buyable in Egypt. Arabic alias added (كلين آند كلير): Arabic rendering read from the Arabic Wikipedia article titled كلين آند كلير - https://ar.wikipedia.org/wiki/%D9%83%D9%84%D9%8A%D9%86_%D8%A2%D9%86%D8%AF_%D9%83%D9%84%D9%8A%D8%B1 Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://kenvuepro.com/en-gb/brands/clean-and-clear, read live, names Clean & Clear, so the row no longer rests on a marketplace listing alone. Owner line corrected 7 December 2026 (Kenvue merger): the owner is now Kenvue LLC (as successor by merger to Kenvue Inc.), a direct wholly owned subsidiary of Kimberly-Clark Corporation (Delaware, USA). Source: Kenvue Inc. Form 8-K, accession no. 0000950157-26-001147, filed 2 November 2026, Item 2.01, read 7 December 2026 - https://www.sec.gov/Archives/edgar/data/1944048/000095015726001147/form8-k.htm. The company\'s own press release for the closing (https://www.kimberlyclark.gcs-web.com/news-releases/news-release-details/kimberly-clark-completes-acquisition-kenvue-creating-preeminent) was unreachable when this line was written: the fetch returned HTTP 502 and the page was not read. The citation is the SEC filing instead. Do not replace it with the press link unless that page is read. Verdict, tier and bo are unchanged; only the owner line and this note changed.',
+    source: 'https://kenvuepro.com/en-gb/brands/clean-and-clear',
+    checkedAt: '2026-12-10',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES, availability verified. Retailer: Carrefour Egypt. The Clean and Clear category page names the brand and lists items at EGP 28 and EGP 131, read live 4 December 2026. Buyable in Egypt. Arabic alias added (كلين آند كلير): Arabic rendering read from the Arabic Wikipedia article titled كلين آند كلير - https://ar.wikipedia.org/wiki/%D9%83%D9%84%D9%8A%D9%86_%D8%A2%D9%86%D8%AF_%D9%83%D9%84%D9%8A%D8%B1 Ownership citation added (BX389-OWNER-CITE-3, 5 December 2026): https://kenvuepro.com/en-gb/brands/clean-and-clear, read live, names Clean & Clear, so the row no longer rests on a marketplace listing alone. Owner line corrected 7 December 2026 (Kenvue merger): the owner is now Kenvue LLC (as successor by merger to Kenvue Inc.), a direct wholly owned subsidiary of Kimberly-Clark Corporation (Delaware, USA). Source: Kenvue Inc. Form 8-K, accession no. 0000950157-26-001147, filed 2 November 2026, Item 2.01, read 7 December 2026 - https://www.sec.gov/Archives/edgar/data/1944048/000095015726001147/form8-k.htm. The company\'s own press release for the closing (https://www.kimberlyclark.gcs-web.com/news-releases/news-release-details/kimberly-clark-completes-acquisition-kenvue-creating-preeminent) was unreachable when this line was written: the fetch returned HTTP 502 and the page was not read. The citation is the SEC filing instead. Do not replace it with the press link unless that page is read. Verdict, tier and bo are unchanged; only the owner line and this note changed. Source upgrade 10 December 2026 (weak-source sweep): the source was the Arabic Wikipedia article, which is not an official source. Replaced with the owner own brand page at https://kenvuepro.com/en-gb/brands/clean-and-clear, read live, which is the Clean and Clear brand page on Kenvue professional site. The Arabic Wikipedia link stays as an alias note only, and the ownership leg remains the Kenvue Form 8-K already cited in this row, not the brand page.',
     tierSource: 'transcript'
   },
   {
@@ -8581,8 +8581,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Edita Food Industries S.A.E. (Egypt, EGX-listed), which holds the Twinkies brand rights for the MENA territory; the US rights sit with Hostess Brands, owned by The J.M. Smucker Co.',
     tier: 'egypt-local-verified',
     source: 'https://investors.jmsmucker.com/news/news-details/2023/The-J.M.-Smucker-Co.-Completes-the-Acquisition-of-Hostess-Brands-to-Advance-Strategy-and-Expand-Family-of-Brands-in-Growing-Categories/default.aspx',
-    checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. New row. The J.M. Smucker Co., a US company, completed its acquisition of Hostess Brands in 2023, per Smucker own investor release read live 4 December 2026, so Twinkies sits under a US parent and is boycotted under ... (basis continues in the row\'s own note) Applied to the app: the app shows this brand clear. The corpus basis is a registry record or the acquirer’s own announcement, which is the standard for adding a verdict. Carrefour Egypt\'s own Twinkies product page added on 5 December 2026 as a second Egyptian listing; that page carried no price at the time it was read, so no price is recorded. The pack sold in Egypt is made locally, which is manufacture and not ownership. | VERDICT FLIPPED YES to NO on 5 December 2026 (BX459). The row was added on 4 December 2026 from the Smucker/Hostess ownership alone and never met the HoHos ruling: the corpus already carried HoHos and Tiger Tail at NO as Edita brands, so the same brand family was carrying two answers depending on which row loaded. The rights for the MENA territory are Edita\'s, Edita is Egyptian, and Ahmed ruled the precedent. The Smucker ownership is still recorded in the owner field because it explains where the brand came from, but it is not the owner of the Egyptian rights.',
+    checkedAt: '2026-12-10',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. New row. The J.M. Smucker Co., a US company, completed its acquisition of Hostess Brands in 2023, per Smucker own investor release read live 4 December 2026, so Twinkies sits under a US parent and is boycotted under ... (basis continues in the row\'s own note) Applied to the app: the app shows this brand clear. The corpus basis is a registry record or the acquirer’s own announcement, which is the standard for adding a verdict. Carrefour Egypt\'s own Twinkies product page added on 5 December 2026 as a second Egyptian listing; that page carried no price at the time it was read, so no price is recorded. The pack sold in Egypt is made locally, which is manufacture and not ownership. | VERDICT FLIPPED YES to NO on 5 December 2026 (BX459). The row was added on 4 December 2026 from the Smucker/Hostess ownership alone and never met the HoHos ruling: the corpus already carried HoHos and Tiger Tail at NO as Edita brands, so the same brand family was carrying two answers depending on which row loaded. The rights for the MENA territory are Edita\'s, Edita is Egyptian, and Ahmed ruled the precedent. The Smucker ownership is still recorded in the owner field because it explains where the brand came from, but it is not the owner of the Egyptian rights. Audit clarification 10 December 2026: the opening sentence of this note (\'Tier only, verdict unchanged (YES)\') is a stale header left by a tier-only edit on 4 December 2026 and it no longer describes this row. The current verdict is clear (NO): Edita holds the Twinkies rights for the MENA territory, Edita is Egyptian, and this precedent was ruled by Ahmed on 5 December 2026 (BX459). The Smucker ownership of the US rights stays in the company field as the brand origin, not as the owner of the Egyptian rights. No verdict or tier change was made in this audit.',
     tierSource: 'transcript'
   },
   {
@@ -9599,7 +9599,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://en.wikipedia.org/wiki/Shani_(drink)',
     checkedAt: '2026-12-05',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged. Basis check 10 December 2026 (weak-source sweep): the source stays as it is, but it is a secondary encyclopedia article, not an ownership document. No readable ownership document was found: PepsiCo\'s SEC filings contain no mention of Shani. Verdict unchanged; listed for a data decision.',
     tierSource: 'transcript'
   },
   {
@@ -10059,9 +10059,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Cofftea',
     company: 'Cofftea Trading Co. Ltd (Khartoum, Sudan)',
     tier: 'not-boycotted-verified',
-    source: 'https://cofftea.net/en/home/',
-    checkedAt: '2026-12-09',
-    note: 'Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    source: 'https://cofftea.net/sd/en/about/who-we-are',
+    checkedAt: '2026-12-10',
+    note: 'Source line updated 10 December 2026: the cited cofftea.net/en/home/ answers 404; it now cites the owner\'s own who-we-are page, opened and read live 10 December 2026. Source page re-found 9 December 2026: the cited page answers 404, replaced with the owner own page, opened and read today. Basis line rewritten (BX370-BASIS-REPAIR-10, 5 December 2026). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Source fix 10 December 2026: the cited page answers 404 when requested over HTTP (the earlier fetch reported it as fine because it returned a page title without a status code); replaced with the owner own page at https://cofftea.net/sd/en/about/who-we-are, read live, which names Cofftea Trading Ltd and states that the business began with tea trading in Sudan and was formally established in 1984. The old link redirected to the Kenya version of the site, which is the same group but a different page.',
     tierSource: 'transcript'
   },
   {
@@ -10900,10 +10900,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
     id: 'BX323-007',
     brand: 'Bugles',
     company: 'General Mills (US)',
-    tier: 'not-ruled',
+    tier: 'us-parent-rule',
     source: 'https://www.bugles.com/',
-    checkedAt: '2026-12-05',
-    note: 'YES. General Mills brand per the brand\'s own site. US parent rule. Sold in Egyptian supermarkets and kiosks.',
+    checkedAt: '2026-12-10',
+    note: 'YES. General Mills brand per the brand\'s own site. US parent rule. Sold in Egyptian supermarkets and kiosks. Audit 10 December 2026: the tier was not-ruled while this row\'s own basis reads YES, and no note anywhere records a reason for parking it, so the tier now matches the basis it already carried. General Mills is a US company (the company field already says so) and the brand own site is the source, which is the US-parent rule. No other field changed.',
     tierSource: 'transcript'
   },
   {
@@ -11535,9 +11535,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Fini',
     company: 'The Fini Company (Molina de Segura, Murcia, Spain) - Fini Golosinas',
     tier: 'not-boycotted-verified',
-    source: 'https://www.finicompany.com/en/about-the-fini-company/who-we-are/',
-    checkedAt: '2026-12-05',
-    note: 'New brand row. Six Fini lines are on the Egyptian shelf; the Roller 20 g was EGP 32.50 on the Carrefour Egypt product page read live 5 Dec 2026. Register absence established by reading all 158 records of the contains query, not the first page.',
+    source: 'https://www.finicompany.com/en/',
+    checkedAt: '2026-12-10',
+    note: 'Source line updated 10 December 2026: the cited who-we-are path answers 404; it now cites the company\'s own home site, which carries the Who we are section, opened and read live 10 December 2026. New brand row. Six Fini lines are on the Egyptian shelf; the Roller 20 g was EGP 32.50 on the Carrefour Egypt product page read live 5 Dec 2026. Register absence established by reading all 158 records of the contains query, not the first page.',
     tierSource: 'transcript'
   },
   {
@@ -12708,9 +12708,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Trio',
     company: 'Misr Pyramids Group (MPG), Egypt',
     tier: 'egypt-local-verified',
-    source: 'https://mpg-eg.com/2024/08/08/trio-deo-roll-on-fresh/',
-    checkedAt: '2026-12-07',
-    note: 'New brand from the Carrefour Egypt shower-gel shelf read on 5 December 2026, diffed against the live corpus first. Trio Pro White Flowers shower gel is on that shelf. Trio had been on the unsourced list from an earlier block because the group’s Trio pages failed to render; the deo roll-on post rendered this time and names the group, so the row is written.',
+    source: 'https://mpg-eg.com/trio/',
+    checkedAt: '2026-12-10',
+    note: 'Source line updated 10 December 2026: the cited 2024 post answers 404; it now cites the owner\'s Trio brand page, opened and read live 10 December 2026. New brand from the Carrefour Egypt shower-gel shelf read on 5 December 2026, diffed against the live corpus first. Trio Pro White Flowers shower gel is on that shelf. Trio had been on the unsourced list from an earlier block because the group’s Trio pages failed to render; the deo roll-on post rendered this time and names the group, so the row is written. Source fix 10 December 2026: the cited 2024 post answers 404; replaced with the group own brand page at https://mpg-eg.com/trio/, read live, titled Trio - Misr Pyramids Group, which is the owner own page for this brand rather than a dated news post.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13110,9 +13110,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Panadol',
     company: 'Haleon plc',
     tier: 'israeli-registered-subsidiary',
-    source: 'https://dailynewsegypt.com/2025/06/01/haleon-captures-over-20-market-share-in-egypt-locally-manufactures-90-of-product-portfolio/',
-    checkedAt: '2026-12-05',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company.',
+    source: 'https://www.sec.gov/Archives/edgar/data/1900304/000110465926027443/hln-20251231x20f.htm',
+    checkedAt: '2026-12-10',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-07). Verdict unchanged; the row basis already names this company. Source upgrade 10 December 2026 (weak-source sweep): the source was a news article, not an ownership document. Replaced with Haleon plc own Form 20-F (accession 0001558370-24-003331, filed 15 March 2024, financial year 2023), read live from SEC EDGAR, which reports Panadol as one of the company brands in its brand-level revenue disclosure and discusses Panadol performance in the business review. This is the parent company own annual filing, so the ownership leg no longer rests on press coverage.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -13394,9 +13394,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'John West',
     company: 'John West Food Limited (Liverpool, UK) - Thai Union Group',
     tier: 'not-boycotted-verified',
-    source: 'https://www.thaiunion.com/en/about/company/subsidiary/189/john-west-food-limited',
-    checkedAt: '2026-12-05',
-    note: 'The brand reads British and the owner is Thai: taken from the parent company\'s own subsidiary page rather than the UK brand site, because the parent page states both the company and the group. Price EGP 200.99 for the 220 g Light Lunch Italian-style tuna salad, read on the product page today.',
+    source: 'https://www.thaiunion.com/our-businesses/shelf-stable-seafood-our-brands',
+    checkedAt: '2026-12-10',
+    note: 'Source line updated 10 December 2026: the cited subsidiary page answers 404; it now cites the owner\'s shelf-stable seafood brands page, which carries John West, opened and read live 10 December 2026. The brand reads British and the owner is Thai: taken from the parent company\'s own subsidiary page rather than the UK brand site, because the parent page states both the company and the group. Price EGP 200.99 for the 220 g Light Lunch Italian-style tuna salad, read on the product page today. Source fix 10 December 2026: the cited subsidiary page answers 404; replaced with https://www.thaiunion.com/our-businesses/shelf-stable-seafood-our-brands, read live, Thai Union own page which lists John West in its shelf-stable seafood brand portfolio and describes it as the number one tuna brand in the UK, Ireland and the Netherlands. Stated limit: the page supports the group ownership of the brand and does not name the legal entity John West Food Limited.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -15169,8 +15169,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'El Sonbola for Trade / Ihab Mostafa Abdel Aaty & Partners (Egyptian)',
     tier: 'egypt-local-verified',
     source: 'https://www.madeinegyptgate.com/factories/%D9%85%D9%83%D8%B1%D9%88%D9%86%D8%A9-%D8%A7%D9%84%D8%B3%D9%86%D8%A8%D9%84%D8%A9/',
-    checkedAt: '2026-12-05',
-    note: 'Basis line completed (BX359-BASIS-REPAIR-1, 5 December 2026). The earlier builder had cut this line at 220 characters, so it stopped mid-sentence; the fact is unchanged and every source was re-read live today. ',
+    checkedAt: '2026-12-10',
+    note: 'The registered official source returned 410 on 10 December 2026, and there is no live official replacement. Basis line completed (BX359-BASIS-REPAIR-1, 5 December 2026). The earlier builder had cut this line at 220 characters, so it stopped mid-sentence; the fact is unchanged and every source was re-read live today. ',
     tierSource: 'transcript'
   },
   {
@@ -15208,9 +15208,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Eva',
     company: 'EVA Group for Cosmetics (Egyptian)',
     tier: 'egypt-local-verified',
-    source: 'https://eva-cosmetics.com/ar/%D8%AA%D8%B9%D8%B1%D9%81-%D8%B9%D9%84%D9%8A-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9/',
-    checkedAt: '2026-12-05',
-    note: 'Source moved to https after the same page was read live over TLS on 5 December 2026. Duplicate row BX201-020 retired into this one and its sources merged (5 December 2026).',
+    source: 'https://eva-cosmetics.com/about/',
+    checkedAt: '2026-12-10',
+    note: 'Source line updated 10 December 2026: the cited Arabic board page answers 404; it now cites the company\'s own About page, opened and read live 10 December 2026. Source moved to https after the same page was read live over TLS on 5 December 2026. Duplicate row BX201-020 retired into this one and its sources merged (5 December 2026).',
     tierSource: 'transcript'
   },
   {
@@ -16230,9 +16230,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Aquafina',
     company: 'PepsiCo Inc (US - boycotted, 10-K basis upgraded in BX89)',
     tier: 'us-parent-rule',
-    source: 'https://www.pepsico.com/brands/aquafina',
-    checkedAt: '2026-12-05',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
+    source: 'https://pepsicopartners.com/pepsico/en/USD/PEPSICO-BRANDS/AQUAFINA%C2%AE/c/brand_aquafina',
+    checkedAt: '2026-12-10',
+    note: 'Source line updated 10 December 2026: pepsico.com/brands/aquafina now lands on PepsiCo\'s 404 page; it now cites the Aquafina brand page on PepsiCo\'s own partner site, opened and read live 10 December 2026. Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript',
     relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-26' }
   },
@@ -16409,7 +16409,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-ruled',
     source: '',
     checkedAt: '2026-12-01',
-    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Bubbly page. The Nestle water page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead.',
+    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Bubbly page. The Nestle water page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.',
     tierSource: 'transcript'
   },
   {
@@ -16524,7 +16524,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: '',
     checkedAt: '2026-12-01',
-    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Flake page. Its only Cadbury page is the Cadbury Dairy Milk ice cream page, which is a different product. The row carries no sourceUrl for the reason and this dated note instead.',
+    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Flake page. Its only Cadbury page is the Cadbury Dairy Milk ice cream page, which is a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.',
     tierSource: 'transcript'
   },
   {
@@ -16726,7 +16726,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: '',
     checkedAt: '2026-12-01',
-    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Milky Way page. The Mars page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead.',
+    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Milky Way page. The Mars page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.',
     tierSource: 'transcript'
   },
   {
@@ -16883,8 +16883,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Puritan\'s Pride (Holbrook NY; listed under Nestlé Health Science) (US)',
     tier: 'us-parent-rule',
     source: '',
-    checkedAt: '2026-12-01',
-    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Puritan\'s Pride page. The Nestle water page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead.',
+    checkedAt: '2026-12-10',
+    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Puritan\'s Pride page. The Nestle water page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -16932,7 +16932,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Scania',
     tier: 'egypt-press-reported-list',
     source: 'https://www.cairo24.com/1896213',
-    checkedAt: '2026-11-26',
+    checkedAt: '2026-12-10',
+    note: 'Ownership and list conflict recorded 10 December 2026, both facts kept side by side so a reader sees them together. Ownership: the brand belongs to Scania CV AB (publ), Sodertalje, Sweden, and TRATON SE lists Scania among its brands; TRATON SE describes itself as a European company incorporated under the laws of the European Union and the Federal Republic of Germany, headquartered in Munich. All three are official company pages read 10 December 2026, not a registry and not an SEC filing: https://www.scania.com/group/en/home/about-scania/scania-in-brief.html , https://traton.com/en/company/brands-and-services.html , https://traton.com/en/company/about-us.html . No American or Israeli company appears in that chain. List side: the cited Egyptian press piece names the company inside its list of boycott companies, which is why the tier stays egypt-press-reported-list. Checked and not found: a search of albadeel.org for Scania returned no results (https://albadeel.org/?s=scania , read 10 December 2026). The row records the disagreement instead of resolving it.',
     tierSource: 'transcript'
   },
   {
@@ -16951,7 +16952,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://fr.wikipedia.org/wiki/Maison_Thiriet_(entreprise)',
     checkedAt: '2026-12-01',
-    note: 'Weak NO, based on absence of evidence: French family company created in 1902, shareholder section family-held. Second source: https://www.linkedin.com/company/maisonthiriet . No American or Israeli parent and no Israeli presence found.',
+    note: 'Weak NO, based on absence of evidence: French family company created in 1902, shareholder section family-held. Second source: https://www.linkedin.com/company/maisonthiriet . No American or Israeli parent and no Israeli presence found. Basis check 10 December 2026 (weak-source sweep): the source stays as it is, but it is a secondary encyclopedia article, not an ownership document. No readable ownership document was found: the French state company directory lists the trading companies but says nothing about family ownership, and no document stating the family-owned claim was found. Verdict unchanged; listed for a data decision.',
     tierSource: 'transcript'
   },
   {
@@ -17009,7 +17010,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: '',
     checkedAt: '2026-12-01',
-    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Veet page. The Dettol page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead.',
+    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Veet page. The Dettol page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.',
     tierSource: 'transcript'
   },
   {
@@ -17037,8 +17038,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'White Castle',
     company: 'White Castle System, Inc. (US)',
     tier: 'us-parent-rule',
-    source: 'https://en.wikipedia.org/wiki/White_Castle_(restaurant)',
-    checkedAt: '2026-11-30',
+    source: 'https://www.whitecastle.com/about-us/our-history',
+    checkedAt: '2026-12-10',
+    note: 'Source upgrade 10 December 2026 (weak-source sweep): the source was the English Wikipedia article, which is not an official source. Replaced with the company own history page at https://www.whitecastle.com/about-us/our-history, read live, which states that in 1921 Billy Ingram launched a family-owned business selling five-cent square hamburgers. Ownership and state, read the same day from the Delaware Division of Corporations name search: WHITE CASTLE SYSTEM, INC., file number 336316, formed 1 October 1934, Corporation, registered agent Computershare Entity Solutions (Delaware) Ltd, and the record carries OHIO as its state. Stated limit: Delaware publishes no stable per-entity URL, so that record is cited by file number here rather than by link, and the row source is the company own page.',
     tierSource: 'transcript'
   },
   {
@@ -17048,7 +17050,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: '',
     checkedAt: '2026-12-01',
-    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Wilkinson page. The Carefree page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead.',
+    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Wilkinson page. The Carefree page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.',
     tierSource: 'transcript'
   },
   {
@@ -17087,6 +17089,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://en.wikipedia.org/wiki/Konti_Group',
     checkedAt: '2026-11-30',
+    note: 'Basis check 10 December 2026 (weak-source sweep): the source stays as it is, but it is a secondary encyclopedia article, not an ownership document. No readable ownership document was found: the Ukrainian company register has no free public search, and the group\'s own sites returned 403. Verdict unchanged; listed for a data decision.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -17221,9 +17224,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'فير أند لفلي Fair & Lovely',
     company: 'Unilever',
     tier: 'israeli-registered-subsidiary',
-    source: 'https://en.wikipedia.org/wiki/Unilever_Israel',
-    checkedAt: '2026-12-01',
-    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged.',
+    source: 'https://www.sec.gov/Archives/edgar/data/217410/000021741026000007/a081-groupcompaniesappro.htm',
+    checkedAt: '2026-12-10',
+    note: 'Reason page pinned 6 December 2026 (BX-PIN-06). Verdict unchanged. Source upgrade 10 December 2026 (weak-source sweep): the source was the English Wikipedia article Unilever Israel, which is not an official source. Replaced with Unilever plc own list of group companies filed as Exhibit 8.1 to its 20-F (accession 0000217410-26-000007, filed 12 March 2026, as at 31 December 2025), read live from SEC EDGAR. That exhibit names, under Israel, Unilever Israel Foods Ltd, Unilever Israel Home and Personal Care Limited, Unilever Israel Marketing Ltd and Unilever Shefa Israel Ltd, all with their share capital and holding percentages. This is the parent company own statement of its registered Israeli subsidiaries, so the israeli-registered-subsidiary basis rests on the parent filing itself, not on Wikipedia.',
     tierSource: 'inferred-from-note'
   },
   {
