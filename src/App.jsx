@@ -1346,6 +1346,7 @@ function Support({tickets,listState='loading',retryTickets}){
       <div className="min-w-0"><p className="text-sm font-bold">{x.serviceId!=='suggestion'&&x.serviceName?'بلاغ: '+x.serviceName:(x.kind?ticketKindLabel(x.kind):'رسالة')}</p><p className="truncate text-xs text-slate-500">{x.lastBy==='staff'&&x.lastReply?x.lastReply:x.text}</p></div>
       <div className="shrink-0 text-left text-xs text-slate-500">{tAgo(x.updatedAt||x.ts)}{x.unreadUser&&<span className="mr-1 inline-block h-2 w-2 rounded-full bg-red-500"/>}<br/>{x.status==='answered'?'تم الرد':x.status==='closed'?'مقفولة':'قيد المراجعة'}</div>
     </button>)}
+    {tickets.length>=POPUP_PAGE&&<p role="status" className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">بينعرض آخر {POPUP_PAGE} تذاكر بس، والأقدم من كده مش ظاهر هنا.</p>}
     {listState==='loading'&&<p role="status" className={cardCls+' text-sm'}>جاري تحميل سجل المحادثات…</p>}
     {listState==='cached'&&<p role="status" className={cardCls+' text-sm'}>المعروض نسخة محفوظة على الجهاز لو متاحة، ولسه ما اتأكدش من السيرفر. السجل ممكن يكون ناقص.</p>}
     {listState==='error'&&<ErrorState title="سجل المحادثات ما اتحمّلش من السيرفر." description="مفيش تأكيد إن القائمة كاملة. جرّب تحميلها تاني." onRetry={retryTickets}/>}
