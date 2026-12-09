@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react'
-import { isoToDmy } from '../../utils/dateFormat'
+import { arDate } from '../../utils/dateFormat'
 import { monthKey, monthCells, shiftMonth } from '../../utils/monthGrid'
 
 // A real picker instead of a keyboard: tapping the day opens a month grid, and the field never asks anyone to
@@ -21,7 +21,7 @@ export default function DatePicker({ value = '', onChange, min = '', max = '', l
   return <>
     <button type="button" id={id} title={title} disabled={disabled} aria-required={required || undefined} onClick={() => { setView(monthKey(value) || view); setOpen(true) }} aria-label={label} data-testid="date-picker-open" className={`inline-flex min-h-11 items-center justify-center gap-1.5 ${className}`}>
       <CalendarDays size={14} aria-hidden="true" />
-      <bdi dir="ltr" className="font-extrabold">{value ? isoToDmy(value) : 'يوم/شهر/سنة'}</bdi>
+      <bdi dir="ltr" className="font-extrabold">{value ? arDate(value) : 'يوم/شهر/سنة'}</bdi>
     </button>
     {open && <div onClick={() => setOpen(false)} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">
       <div role="dialog" aria-modal="true" aria-label={label} data-testid="date-picker" onClick={event => event.stopPropagation()} className="w-full max-w-sm rounded-t-3xl bg-white p-4 dark:bg-night-2 sm:rounded-3xl">

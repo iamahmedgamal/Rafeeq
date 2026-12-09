@@ -5,6 +5,7 @@ import path from 'node:path'
 import os from 'node:os'
 import { createRequire } from 'node:module'
 import { build } from 'esbuild'
+import { arDate } from '../src/utils/dateFormat.js'
 const require=createRequire(import.meta.url)
 const root=path.resolve(new URL('..',import.meta.url).pathname)
 
@@ -13,7 +14,6 @@ const root=path.resolve(new URL('..',import.meta.url).pathname)
 // the real component and holds it to the card's date.
 
 const todayCairo=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})
-const dmy=iso=>iso.split('-').reverse().join('/')
 const card={train:{no:'903'},from:'CAIRO',to:'ALEXANDRIA'}
 
 async function loadSeat(){
@@ -42,11 +42,12 @@ test('a card dated today or later asks about the card\'s own date',()=>{
   const markup=renderSeat({...card,cardDate:future})
   assert.match(markup,/اعرف المقاعد المتاحة/,'a card that has not passed keeps the check')
   // The day is a picker button now, so it carries the date as the text a person reads rather than an input value.
-  assert.ok(markup.includes(dmy(future)),'the date field starts on the card date, not today')
+  // Decision, 9 Dec: the picker's label is written in words like every other day a reader sees.
+  assert.ok(markup.includes(arDate(future)),'the date field starts on the card date, not today')
 })
 
 test('a card with no date of its own still asks about today',()=>{
   const markup=renderSeat(card)
   assert.match(markup,/اعرف المقاعد المتاحة/)
-  assert.ok(markup.includes(dmy(todayCairo())),'without a card date the field still starts today')
+  assert.ok(markup.includes(arDate(todayCairo())),'without a card date the field still starts today')
 })

@@ -32,9 +32,11 @@ const picker = await (async () => {
   return require(out).r
 })()
 
-test('the day field shows the day as dd/mm/yyyy and opens a picker, with no typing field', () => {
+// Decision, 9 Dec: every day a reader sees is written in words, the picker's own label included. The field is
+// still a button that opens a picker and still asks for no keyboard; only the day's shape changed.
+test('the day field shows the day in words and opens a picker, with no typing field', () => {
   const markup = picker({ value: '2026-12-09', min: '2026-12-09' })
-  assert.match(markup, /09\/12\/2026/, 'the day is written the app way')
+  assert.match(markup, /9 ديسمبر 2026/, 'the day is written in words')
   assert.match(markup, /data-testid="date-picker-open"/, 'it is a button that opens a picker')
   assert.doesNotMatch(markup, /inputMode="numeric"/, 'nothing asks for a numeric keyboard')
   assert.doesNotMatch(markup, /type="date"/, 'and it is not a native date input either')
