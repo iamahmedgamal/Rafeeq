@@ -17,5 +17,9 @@ test('no tappable control in the app is under 44', () => {
 test('the category chips are 44 tall', () => {
   const app = read('src/App.jsx')
   assert.match(app, /rf-tap min-h-11 rounded-2xl/, 'category chips are 44')
-  assert.match(app, /min-h-11 shrink-0 whitespace-nowrap rounded-2xl/, 'the categories toggle is 44')
+  // The toggle's class list changed when the row became a two-up switch (9 Dec: the two pills share the row now),
+  // so this asserts the size contract instead of the whole class string: a 44px floor, a real 44px target.
+  const toggle = app.match(/service-cats-toggle"[\s\S]{0,400}?className="([^"]+)"/)
+  assert.ok(toggle, 'the categories toggle is still on the screen')
+  assert.match(toggle[1], /min-h-11/, 'the categories toggle is 44')
 })
