@@ -1,7 +1,7 @@
 import { COMMENT_PAGE_SIZE, commentPage, commentThreads } from '../utils/communityComments.js'
 import { HEALTH_FEATURES } from '../utils/features.js'
 import { dmyTime } from '../utils/dateFormat.js'
-import { arabicCount, COMMENT_COUNT } from '../utils/arabicCount.js'
+import { arabicCount, COMMENT_COUNT, DAY_COUNT, HOUR_COUNT, MINUTE_COUNT } from '../utils/arabicCount.js'
 import { postEditAllowed } from '../utils/postEditWindow'
 import { SAVED_PAGE_SIZE, readSavedPostPage, mergeSavedPosts } from '../utils/communitySaved.js'
 import { withRequestDeadline } from '../utils/requestDeadline'
@@ -54,7 +54,10 @@ function CommunityTime({ row, lang }) {
     const date=value?.toDate?.()||new Date(value||'')
     if(!Number.isFinite(date.getTime()))return false
     const mins=Math.max(0,Math.round((Date.now()-date.getTime())/60000))
-    const rel=mins<1?(lang==='en'?'just now':'دلوقتي'):mins<60?(lang==='en'?`${mins}m ago`:`من ${mins} دقيقة`):mins<1440?(lang==='en'?`${Math.floor(mins/60)}h ago`:`من ${Math.floor(mins/60)} ساعة`):mins<10080?(lang==='en'?`${Math.floor(mins/1440)}d ago`:`من ${Math.floor(mins/1440)} يوم`):format.format(date)
+    // The count carries its noun: «من 10 دقايق» but «من 15 دقيقة». Same table as every other count in the
+    // app, so the card cannot grow a second Arabic grammar rule. Ahmed, 9 Dec.
+    const ar=(n,forms)=>arabicCount(n,forms,{dropDigitForOneTwo:true})
+    const rel=mins<1?(lang==='en'?'just now':'دلوقتي'):mins<60?(lang==='en'?`${mins}m ago`:`من ${ar(mins,MINUTE_COUNT)}`):mins<1440?(lang==='en'?`${Math.floor(mins/60)}h ago`:`من ${ar(Math.floor(mins/60),HOUR_COUNT)}`):mins<10080?(lang==='en'?`${Math.floor(mins/1440)}d ago`:`من ${ar(Math.floor(mins/1440),DAY_COUNT)}`):format.format(date)
     return <time dateTime={date.toISOString()} title={format.format(date)}>{edited&&(lang==='en'?'Edited ':'اتعدّل ')}{rel}</time>
   }
   return <span className="flex flex-wrap gap-x-2 text-xs text-slate-500 dark:text-slate-300">{render(row.createdAt)}{render(row.editedAt,true)}</span>
@@ -960,7 +963,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                             </span>
                           )}
                           {/* @handle was slate-400 on the card: 2.31:1 at 12px. slate-600 clears 4.5:1 on both card backgrounds. */}
-                          {p.authorUsername && <span dir="ltr" className="min-w-0 truncate text-right font-semibold text-slate-600 dark:text-slate-300">@{p.authorUsername}</span>}
+                          {p.authorUsername && <span dir="ltr" className="min-w-0 truncate text-left font-semibold text-slate-600 dark:text-slate-300">@{p.authorUsername}</span>}
                           {/* A new member has no points, and printing «0 نقطة» beside the medal both tells them
                               they are a beginner and costs a whole line of header. The medal alone carries the rank;
                               the count appears once there is a count. Ahmed, 9 Dec. */}
