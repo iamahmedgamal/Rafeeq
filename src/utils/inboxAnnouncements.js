@@ -7,6 +7,8 @@
 import { toMillis } from './inboxFilter.js'
 
 export const ANNOUNCEMENTS_LIMIT = 200
+// With the index in place a refresh reads the newest page, not the whole collection.
+export const ANNOUNCEMENTS_PAGE = 60
 // A message sent from the Firebase console skips the send path that writes the signal, so a copy is
 // re-read at least this often whatever the signal says.
 export const ANNOUNCEMENTS_TTL_MS = 12 * 3600e3
@@ -76,11 +78,28 @@ let inflight = null
 let failedAt = 0
 export function __resetAnnouncementsForTests() { inflight = null; failedAt = 0 }
 
+// The newest page, ordered. That query needs the composite index messages(to, ts); until it is deployed
+// the read answers failed-precondition, and the app falls back to the unordered read it always used and
+// stops asking for the ordered one for the rest of the session, so a missing index costs one failed
+// request and never an empty inbox.
+let orderedUnavailable = false
+export function __resetOrderedAvailabilityForTests() { orderedUnavailable = false }
+
 async function defaultLoad() {
-  const [{ collection, getDocs, limit, query, where }, { db }] = await Promise.all([
+  const [{ collection, getDocs, limit, orderBy, query, where }, { db }] = await Promise.all([
     import('firebase/firestore'), import('../firebase')
   ])
-  const snapshot = await getDocs(query(collection(db, 'messages'), where('to', '==', 'all'), limit(ANNOUNCEMENTS_LIMIT)))
+  const base = collection(db, 'messages')
+  if (!orderedUnavailable) {
+    try {
+      const ordered = await getDocs(query(base, where('to', '==', 'all'), orderBy('ts', 'desc'), limit(ANNOUNCEMENTS_PAGE)))
+      return ordered.docs.map(doc => ({ ...doc.data(), id: doc.id }))
+    } catch (error) {
+      if (String(error?.code || '') !== 'failed-precondition') throw error
+      orderedUnavailable = true
+    }
+  }
+  const snapshot = await getDocs(query(base, where('to', '==', 'all'), limit(ANNOUNCEMENTS_LIMIT)))
   return snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id }))
 }
 

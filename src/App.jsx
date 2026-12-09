@@ -52,7 +52,7 @@ import { motion } from './motion/motion.js'
 // entering against the one it left, instead of sniffing the tab bar's classes.
 const TAB_ORDER=['home','services','transit','worship','family','profile']
 import {createPortal} from 'react-dom'
-import {addDoc,collection,deleteDoc,doc,getDoc,getDocs,onSnapshot,orderBy,query,serverTimestamp,setDoc,updateDoc,where,writeBatch} from 'firebase/firestore'
+import {addDoc,collection,deleteDoc,doc,getDoc,getDocs,onSnapshot,orderBy,limit,query,serverTimestamp,setDoc,updateDoc,where,writeBatch} from 'firebase/firestore'
 import {onAuthStateChanged} from 'firebase/auth'
 import {googleErrorText,logGoogleSignInFailure,signInWithGoogle,signOutEverywhere} from './utils/googleAuth'
 import {wipeVault} from './utils/vaultCrypto'
@@ -1132,7 +1132,7 @@ function useInbox(){
   const [u,setU]=useState(auth.currentUser),[m,setM]=useState([])
   const [firstSeenMs]=useState(()=>getOrInitFirstSeenMs())
   const [signal,setSignal]=useState(()=>appSettingsState())
-  const pageVisible=usePageVisible(),partsRef=useRef({a:[],b:[],c:[]}),inboxUid=useRef(null)
+  const pageVisible=usePageVisible(),partsRef=useRef({a:[],b:[],c:[],p:[]}),inboxUid=useRef(null)
   useEffect(()=>onAuthStateChanged(auth,setU),[])
   // The owner's signal rides the settings/app document the shell already reads, so asking whether
   // anything was published costs no read of its own.
@@ -1141,9 +1141,11 @@ function useInbox(){
     // A hidden page keeps the list it last showed and drops its listeners; becoming visible re-attaches them.
     // Nothing else changes: each listener still replaces its own rows, and a different account starts from empty.
     if(!pageVisible)return
-    if(inboxUid.current!==(u?.uid||'')){inboxUid.current=u?.uid||'';partsRef.current={a:[],b:[],c:[]}}
+    if(inboxUid.current!==(u?.uid||'')){inboxUid.current=u?.uid||'';partsRef.current={a:[],b:[],c:[],p:[]}}
     const parts=partsRef.current;const sync=()=>{
-      const merged=[...parts.a,...parts.b,...parts.c].sort((x,y)=>toMillis(y.ts)-toMillis(x.ts))
+      const byId=new Map()
+      for(const row of [...parts.p,...parts.a,...parts.b,...parts.c])if(row?.id&&!byId.has(row.id))byId.set(row.id,row)
+      const merged=[...byId.values()].sort((x,y)=>toMillis(y.ts)-toMillis(x.ts))
       setM(filterMessagesForUser(merged.filter(msg=>!msg.scheduledForMs||Number(msg.scheduledForMs)<=Date.now()),firstSeenMs))
     }
     const sub=(k,q)=>onSnapshot(q,s=>{parts[k]=s.docs.map(d=>({...d.data(),id:d.id}));sync()},()=>{})
@@ -1160,6 +1162,10 @@ function useInbox(){
     }
     if(u?.uid)refreshAnnouncements({uid:u.uid,signal}).then(copy=>{if(!alive||!copy)return;parts.a=copy.rows;sync();armScheduled()})
     const subs=[]
+    // A popup is the one announcement that cannot wait for the owner's signal: it covers the screen and
+    // is meant to be read now. Its own query is bounded to a page, and it rides the composite index
+    // messages(to, kind). Until that index answers, the popup still arrives with the cached list.
+    subs.push(sub('p',query(collection(db,'messages'),where('to','==','all'),where('kind','==','popup'),limit(10))))
     if(u?.email)subs.push(sub('b',query(collection(db,'messages'),where('to','==',u.email.toLowerCase()))))
     if(u?.uid)subs.push(sub('c',query(collection(db,'messages'),where('toUids','array-contains',u.uid))))
     return()=>{alive=false;clearTimeout(timer);subs.forEach(f=>f())}

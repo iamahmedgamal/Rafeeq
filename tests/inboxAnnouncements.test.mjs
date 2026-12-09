@@ -161,11 +161,28 @@ test('writing the signal never throws and never blocks a send', async () => {
 test('the inbox no longer listens to the whole messages collection', () => {
   const src = read('../src/App.jsx')
   const inbox = src.split('function useInbox(){')[1].split('function Support(')[0]
-  assert.equal(inbox.includes("where('to','==','all')"), false, 'announcements must not be a live query on the whole collection')
+  assert.equal(inbox.includes("sub('a'"), false, 'announcements must not be a live query on the whole collection')
   assert.ok(inbox.includes('refreshAnnouncements('), 'announcements come from the gated reader')
   assert.ok(inbox.includes('readAnnouncements('), 'the copy on the device is shown first')
   assert.ok(inbox.includes("sub('b'") && inbox.includes("sub('c'"), 'the two personal queries stay live')
   assert.ok(inbox.includes('armScheduled'), 'a scheduled announcement on the device still appears on time')
+})
+
+test('a popup is read live and on its own, bounded to a page', () => {
+  const src = read('../src/App.jsx')
+  const inbox = src.split('function useInbox(){')[1].split('function Support(')[0]
+  assert.ok(inbox.includes("sub('p'"), 'the popup has its own listener')
+  assert.ok(inbox.includes("where('kind','==','popup')") && inbox.includes('limit(10)'), 'bounded to a page of popups')
+  assert.ok(inbox.includes("where('to','==','all'),where('kind','==','popup')"), 'the popup query must stay inside what the rules allow')
+})
+
+test('a refresh reads the newest page when the index answers, and the whole collection when it does not', () => {
+  const src = read('../src/utils/inboxAnnouncements.js')
+  assert.ok(src.includes("orderBy('ts', 'desc'), limit(ANNOUNCEMENTS_PAGE)"), 'the indexed read is a page')
+  assert.ok(src.includes("limit(ANNOUNCEMENTS_LIMIT)"), 'the fallback is the read the app always made')
+  assert.ok(src.includes("!== 'failed-precondition') throw error"), 'only a missing index falls back, nothing else')
+  const load = src.split('async function defaultLoad()')[1]
+  assert.ok(load.indexOf("orderBy('ts', 'desc')") < load.indexOf('limit(ANNOUNCEMENTS_LIMIT)'), 'the ordered read is tried first')
 })
 
 test('the admin send path marks the announcement published', () => {
