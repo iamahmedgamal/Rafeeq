@@ -382,9 +382,10 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                   <Chev size={16} className="shrink-0 text-brand dark:text-mint"/>
                 </button>}
                 {/* 9 Dec, at 360 and 320: the bills line was 297dp of text in a 274dp box at 360 and 234dp at 320, so it
-                  ended in an ellipsis. It wraps to two lines instead - the card grows 17dp and nothing is cut. */}
+                  ended in an ellipsis - and the number is what the card exists to show. It is clamped at two lines
+                  instead: the number stays, the card grows 17dp, and the clamp stops the row growing past two lines. */}
               {billCard&&bill&&<button type="button" onClick={()=>openPortal('bills')} className={'rf-tap '+TAP+' flex w-full items-center gap-2 rounded-xl px-1 py-1.5 text-start'}>
-                  <span className="min-w-0 flex-1"><span className="block text-[13px] font-bold text-nile dark:text-mint">{billCard.liveTitle||cardTitle(billCard)}</span><span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">فواتير الكهرباء والمياه والغاز · تقدير من حاسبتك: {bill} ج.م</span></span>
+                  <span className="min-w-0 flex-1"><span className="block text-[13px] font-bold text-nile dark:text-mint">{billCard.liveTitle||cardTitle(billCard)}</span><span className="mt-0.5 line-clamp-2 text-[12px] text-slate-600 dark:text-slate-300">فواتير الكهرباء والمياه والغاز · تقدير من حاسبتك: {bill} ج.م</span></span>
                   <Chev size={16} className="shrink-0 text-brand dark:text-mint"/>
                 </button>}
               </div>

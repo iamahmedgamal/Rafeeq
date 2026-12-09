@@ -763,7 +763,10 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
             member's own background still wins whenever they have one. */}
         <div className={'relative px-4 pb-4 pt-5 text-white '+(studioBackground?'bg-nile':'bg-gradient-to-br from-nile to-emerald')}>
           {studioBackground&&<img src={studioBackground.image} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"/>}
-          <div className="relative flex items-center gap-3.5">
+          {/* 9 Dec, at 320: «Ahmed Gamal» needed 130dp and the row gave it 122dp, so the name ended in an ellipsis.
+              The 8dp comes from this row's gap, not from the type: 14dp -> 6dp leaves the name 138dp, one line, and
+              the 18px Alexandria stays. Measured at 320 and 360. */}
+          <div className="relative flex items-center gap-1.5">
             <div className="shrink-0"><AvatarSvg avatarId={shownAvatar} frameId={shownFrame} studioAvatar={studioAvatar} studioFrame={studioFrame} isPro={profIsPro} size="md" bareFrame={shownFrame==='default'&&!studioFrame}/></div>
             <div className="min-w-0 flex-1">
               {/* رفيق برو is the first thing the header says: a member reads their plan above their own name,
