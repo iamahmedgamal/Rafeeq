@@ -28,7 +28,7 @@ export default function AdminProfileAssets() {
   const lock=useRef(false),historyLock=useRef(false),historyEpoch=useRef(0)
   const [historyCursor,setHistoryCursor]=useState(null),[historyMore,setHistoryMore]=useState(false),[historyState,setHistoryState]=useState('idle')
   const dirty=JSON.stringify(draft)!==JSON.stringify(assets.find(row=>row.id===draft.id)||empty)
-  useAdminDraftProtection(dirty,busy||loading)
+  useAdminDraftProtection(dirty,busy)
   const abandon=()=>!busy&&!loading&&(!dirty||window.confirm('فيه أصل بمسودة غير محفوظة. تسيب التغييرات دي؟'))
   const choose=row=>{if(abandon())setDraft(row||empty)}
   const refresh=async()=>{

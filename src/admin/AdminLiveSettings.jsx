@@ -43,7 +43,7 @@ export default function AdminLiveSettings({ kind }) {
   const signature=JSON.stringify(draft),dirty=signature!==JSON.stringify(baseline),previewCurrent=preview===signature
   // A limit the server would clamp away must not be published as if it were chosen.
   const limitIssues=kind==='entitlements'?entitlementIssues(draft):[]
-  useAdminDraftProtection(dirty,busy||loading)
+  useAdminDraftProtection(dirty,busy)
   const abandon=()=>!busy&&!loading&&(!dirty||window.confirm('فيه مسودة إعدادات غير منشورة. تستبدلها بالنسخة من الخادم؟'))
   const refresh=async()=>{
     const request=++epoch.current

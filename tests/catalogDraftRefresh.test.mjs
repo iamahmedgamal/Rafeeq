@@ -7,6 +7,8 @@ for(const name of['AdminFamilyGuides','AdminTransitRecords'])test(name+' refresh
  assert.match(s,/if\(lock.current\|\|!append&&!abandon\(\)\)return/)
  assert.match(s,/setState\('ready'\);failedRequest.current=null;if\(!append\)\{setEditing\(null\);setForm\(null\)\}/)
  assert.doesNotMatch(s,/setEditing\(null\);setForm\(null\);load\(false\)/)
- assert.match(s,/useAdminDraftProtection\(dirty\|\|historyReview,busy\|\|state==='loading'\)/)
+ // Re-pinned 09/12/2026: the leave guard takes a real save, not a load; the controls below still lock while loading.
+ assert.match(s,/useAdminDraftProtection\(dirty\|\|historyReview,busy\)/)
+ assert.doesNotMatch(s,/useAdminDraftProtection\(dirty\|\|historyReview,busy\|\|state==='loading'\)/)
  assert.match(s,/disabled=\{historyReview\|\|busy\|\|state==='loading'\|\|!!review\} className="my-4/)
 })

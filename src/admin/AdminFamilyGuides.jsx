@@ -19,7 +19,7 @@ export default function AdminFamilyGuides({canEdit}){
  const lock=useRef(false),failedRequest=useRef(null)
  const[editing,setEditing]=useState(null),[form,setForm]=useState(null),[review,setReview]=useState(null)
  const dirty=!!editing&&JSON.stringify(form)!==JSON.stringify(familyGuideForm(editing.data))
- useAdminDraftProtection(dirty||historyReview,busy||state==='loading')
+ useAdminDraftProtection(dirty||historyReview,busy)
  const abandon=()=>!lock.current&&!busy&&state!=='loading'&&(!dirty||window.confirm('فيه مسودة إرشاد غير محفوظة. تتجاهلها؟'))
  const edit=row=>{if(review||!abandon()||row&&!catalogLookupEditable(row.data,'familyGuides'))return;const next=row||{id:doc(collection(db,'familyGuides')).id,data:null};setEditing(next);setForm(familyGuideForm(next.data));setReview(null);setError('')}
  const propose=()=>{try{setReview({row:editing,after:familyGuideDraft(form,editing.data)});setError('')}catch(e){setError(e.message)}}
