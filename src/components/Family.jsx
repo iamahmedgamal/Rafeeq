@@ -525,7 +525,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
     <FamilyHousehold activeChild={locked?null:active} meds={locked?[]:mMeds} isPro={isPro} hasFamilyPro={hasFamilyPro} onNotice={setNotice}/>
 
     <div className="min-w-0"><SectionSwitch label={tx('family-sections-label')} value={tab} onChange={setTab} scroll
-      options={ [['vaccines',tx('family-tab-vaccines'),Syringe],['meds',tx('family-tab-meds'),Pill],['vitals',tx('family-tab-vitals'),Activity],['emergency',tx('family-tab-emergency'),ShieldCheck],['fever',tx('family-tab-fever'),Thermometer],['growth',tx('family-tab-growth'),TrendingUp],['labs',tx('family-tab-labs'),FlaskConical],['qa',tx('family-tab-qa'),BookOpen],['firstaid',tx('family-tab-firstaid'),ShieldCheck]].filter(([key])=>!isAdultMem(active)||!['vaccines','growth'].includes(key)) } /></div>
+      options={ [['vaccines',tx('family-tab-vaccines'),Syringe],['meds',tx('family-tab-meds'),Pill],['vitals',tx('family-tab-vitals'),Activity],['emergency',tx('family-tab-emergency'),ShieldCheck],['fever',tx('family-tab-fever'),Thermometer],['growth',tx('family-tab-growth'),TrendingUp],['labs',tx('family-tab-labs'),FlaskConical],['qa',tx('family-tab-qa'),BookOpen],['firstaid',tx('family-tab-firstaid'),ShieldCheck]].filter(([key])=>!isAdultMem(active)||!['vaccines','growth'].includes(key)) }  wrap /></div>
 
     {!FAMILY_TOOL_TABS.includes(tab)&&<p role="status" className="rounded-xl bg-paper p-3 text-sm dark:bg-night dark:text-slate-200">القسم ده مش متاح في النسخة الحالية. اختار قسم تاني من فوق، أو ارجع لأقسام الأسرة.</p>}
     {locked&&<p role="status" className="rounded-xl bg-paper p-3 text-sm dark:bg-night">الملف محفوظ للقراءة. اختار الطفل المجاني أو جدّد Pro عشان تعدّل بياناته.</p>}
