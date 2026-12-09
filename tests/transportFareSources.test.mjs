@@ -38,6 +38,9 @@ test('the source date line prints the stamp the source itself gives', () => {
   // ticket page (read 2026-12-09, stamps itself June 2026) and the station count from the tunnels authority
   // (November 2026). A tab read on one day still prints the recorded stamp; a tab read on two days prints each
   // date beside what it belongs to, because a date printed under another source's numbers is a wrong claim.
-  assert.ok(transit.includes('TRANSIT_SOURCES[sub].verifiedAt'), 'a tab with one read still prints the recorded stamp, not a computed date')
+  // Pinned to the JSX expression that prints the date, not to a token that survives the line being deleted.
+  // A tab with one read prints the recorded stamp through this exact expression; deleting the source-date
+  // line from the screen now fails this test.
+  assert.ok(transit.includes("{SOURCE_DATE_BY_TAB[sub]||('آخر تحديث مكتوب على المصدر: '+TRANSIT_SOURCES[sub].verifiedAt+'.')}"), 'the source-date line prints the recorded stamp through this exact expression, not a computed date')
   assert.ok(transit.includes('SOURCE_DATE_BY_TAB={'), 'a tab whose sources were read on different days prints each date beside what it belongs to')
 })
