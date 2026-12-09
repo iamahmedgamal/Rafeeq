@@ -231,17 +231,29 @@ test('income-tax note carries the bracket ladder and says the app does not compu
   const short=r.note.split('\n').filter(l=>l.trim()).filter(l=>l.trim().length<=140)
   assert(short.length>=13,'the ladder lines are too long to render as their own lines')
 })
-test('fuel rows open the ministry page or statement, with a read date, and kerosene stays undated',()=>{
+// 10 Dec 2026 (Ahmed via Main): the automatic pricing committee's statement of 9 Dec 2026 replaced the March
+// figures, so every dated fuel row now opens that statement. The statement does not name kerosene, so its row
+// carries the press-reported figure, is marked as reported rather than published, and opens the press report.
+test('fuel rows open the December statement, and kerosene stays a reported figure',()=>{
   const r=row('fuel-prices')
   assert(r.fees.length>=8,'the eight fuel rows are missing')
   for(const f of r.fees){
-    assert(/petroleum\.gov\.eg/.test(f.source||''),'the row does not open a ministry page: '+f.price)
-    assert.equal(f.sourceKind,'official','the ministry is the source kind')
-    if(/الكيروسين/.test(f.label)){assert.equal(f.state,'undated','kerosene has no dated statement');assert(/HomePage/.test(f.source),'kerosene should open the homepage table')}
-    else assert.equal(f.state,'current','the dated statement makes the row current')
+    if(/الكيروسين/.test(f.label)){
+      // 10 Dec 2026 (Ahmed via Main): the statement does not name kerosene and no official page publishes its
+      // price, so the row keeps its place with no figure at all rather than a guessed or press-only number.
+      assert.equal(f.price,'','kerosene shows no number')
+      assert.equal(f.state,'not_published','kerosene has no published tariff')
+      assert(/مش ذاكر سعر الكيروسين/.test(f.verdictText||''),'the row says why it has no number')
+      assert(/nile\.eg/.test(f.source||''),'the row still opens the statement it was checked against')
+    } else {
+      assert(/nile\.eg/.test(f.source||''),'the row does not open the published statement: '+f.price)
+      assert.equal(f.sourceKind,'official','the ministry statement is the source kind')
+      assert.equal(f.state,'current','the dated statement makes the row current')
+      assert.equal(f.sourceDate,'2026-12-10','the row carries the statement day')
+    }
   }
-  assert(/7 ديسمبر 2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
-  assert.equal(r.checkedAt,'2026-12-07','the record still carries an older read date')
+  assert(/9 ديسمبر 2026/.test(r.fieldProvenance['current-fees']||''),'the statement date is not recorded')
+  assert.equal(r.checkedAt,'2026-12-10','the record still carries an older read date')
 })
 test('gafi rows open the 2026 guide, stay undated, and carry today read date',()=>{
   const r=row('gafi-company')

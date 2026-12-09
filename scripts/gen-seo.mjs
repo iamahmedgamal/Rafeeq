@@ -172,7 +172,12 @@ function feesSection(s) {
   const caveat = rows.some(f => f.state !== 'current')
     ? 'الأرقام دي منشورة على صفحة الجهة، والصفحة نفسها مش مؤرخة، فاتأكد من الرسم عند الجهة قبل الدفع.'
     : 'كل الأرقام دي منشورة على الجهة الرسمية، وأي تغيير معلن بعد كده ومش منشور على موقعها مش داخل فيها.'
-  const withheld = all.length > rows.length ? '<p class="note">فيه بنود تانية على الصفحة من غير رقم منشور، فسأل الجهة عنها.</p>' : ''
+  // 10 Dec 2026: a row can carry a sentence instead of a figure (kerosene: the statement never named it).
+  // Naming the item beats a generic "other items" note, and it keeps the row on the page without a number.
+  const noted = all.filter(f => f && !String(f.price || '').trim() && String(f.verdictText || '').trim())
+  const withheld = noted.length
+    ? `<p class="note">${noted.map(f => `${esc(f.label)}: ${esc(f.verdictText)}`).join(' ')}</p>`
+    : all.length > rows.length ? '<p class="note">فيه بنود تانية على الصفحة من غير رقم منشور، فسأل الجهة عنها.</p>' : ''
   return `<h2>الرسوم</h2><ul>${rows.map(f => `<li>${esc(f.label)}: ${keepWhole(f.price)}</li>`).join('')}</ul>${provenance}<p class="note">${caveat}</p>${withheld}`
 }
 
@@ -181,12 +186,12 @@ for (const s of list) {
   const feesHasSource = feesSectionStatesSource(s)
   const body = `<h1>${esc(s.name)}</h1>
 <p class="note">آخر مراجعة: ${reviewDate(s) ? esc(arDate(reviewDate(s))) : 'مش مسجلة على الصفحة دي'}</p>${dateFacts(s)}
-<p class="card"><strong>مرجع أولي، مش تأكيد حالي:</strong> بعض الأوراق والخطوات من بيانات قديمة أو جزئية. تأكد من الجهة المختصة قبل تجهيز الأوراق أو دفع أي مبلغ. تاريخ إنشاء الصفحة مش تاريخ تحقق جديد من كل بند.</p>
 ${s.online ? `<p>${esc(s.online)}</p>` : ''}
 ${(s.docs || []).length ? `<h2>الأوراق المطلوبة</h2><ul>${(s.docs || []).map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : `<p>لم تُدرج الجهة الأوراق المطلوبة في صفحتها العامة، راجع الخدمة على مصر الرقمية.</p>`}
 ${(s.steps || []).length ? `<h2>الخطوات</h2><ol>${(s.steps || []).map(d => `<li>${esc(d)}</li>`).join('')}</ol>` : `<p>لم تُدرج الجهة الخطوات في صفحتها العامة، راجع الخدمة على مصر الرقمية.</p>`}
 ${feesSection(s)}
-${s.note ? `<p class="card">${esc(s.note)}</p>` : ''}
+<p class="card"><strong>مرجع أولي، مش تأكيد حالي:</strong> بعض الأوراق والخطوات من بيانات قديمة أو جزئية. تأكد من الجهة المختصة قبل تجهيز الأوراق أو دفع أي مبلغ. تاريخ إنشاء الصفحة مش تاريخ تحقق جديد من كل بند.</p>
+${s.note ? `<p class="card"><strong>ملاحظة الخدمة:</strong> ${esc(s.note)}</p>` : ''}
 ${feesHasSource ? '' : `<p class="note">المصدر: ${esc(s.source || '')}${s.checkedAt || s.verifiedAt ? ` · الأرقام اللي جوه المرجع ممكن تكون أقدم من تاريخ المراجعة اللي فوق` : ''}${isValidHttpsUrl(s.sourceUrl || s.link) ? ` · <a href="${esc(s.sourceUrl || s.link)}" rel="nofollow noopener">افتح المصدر</a>` : ''}</p>`}`
   write(p, page({ path: p, title: s.name, desc: `مرجع أولي لأوراق وخطوات ${s.name} في مصر. تأكد من المتطلبات والرسوم من الجهة المختصة قبل أي إجراء.`.slice(0, 160), body }))
   urls.push(p)
