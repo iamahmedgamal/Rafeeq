@@ -182,6 +182,18 @@ export function packSizeGate(counts = {}, cap = PACK_ROW_CAP) {
   return { ok: !over.length && !unread.length, over, unread }
 }
 
+// The count and the read are two reads of the same collection taken a moment apart, and the read is capped at
+// PACK_ROW_CAP. When the two disagree the collection moved in between, and the rows in hand are a slice of it: the
+// truncated pack this file exists to prevent. Unreadable counts are the caller's gate, not this one.
+export function packReadGate(counts = {}, read = {}) {
+  const changed = []
+  for (const name of PACK_COLLECTIONS) {
+    if (counts[name] === undefined || counts[name] === null) continue
+    if (Number(counts[name]) !== Number(read[name])) changed.push({ name, counted: Number(counts[name]), read: Number(read[name]) })
+  }
+  return { ok: !changed.length, changed }
+}
+
 // The index document is the only record of who published. The public manifest must not carry a staff email, so the
 // publisher goes on the stored index and on the response the dashboard reads back, never into what a device fetches.
 export function stampPublisher(manifest, writes, email) {
@@ -215,8 +227,8 @@ export async function handlePublishPacks(req, res, access, { now = () => new Dat
   if (!auth || auth.ok !== true) return res.status(auth?.status || 403).json({ error: auth?.error || 'Forbidden' })
   if (!access || !access.readCollection || !access.readDoc || !access.writeDoc) return readFailure(res)
   // A pack that would be cut at the cap is never written: the whole data or none of it.
+  const counts = {}
   if (typeof access.countCollection === 'function') {
-    const counts = {}
     for (const name of PACK_COLLECTIONS) counts[name] = await access.countCollection(name)
     const gate = packSizeGate(counts)
     if (!gate.ok) return res.status(409).json({ error: 'pack_too_large', cap: PACK_ROW_CAP, over: gate.over, unread: gate.unread })
@@ -227,6 +239,10 @@ export async function handlePublishPacks(req, res, access, { now = () => new Dat
     if (rows === null) return readFailure(res)
     collections[name] = rows
   }
+  // The rows in hand must be the rows that were counted. A collection that grew between the count and the read is
+  // read up to the cap only, so publishing it would store a slice that looks whole. Refuse, and say to run it again.
+  const readGate = packReadGate(counts, Object.fromEntries(PACK_COLLECTIONS.map(name => [name, collections[name].length])))
+  if (!readGate.ok) return res.status(409).json({ error: 'pack_too_large', cap: PACK_ROW_CAP, over: [], unread: [], changed: readGate.changed })
   const documents = {}
   for (const kind of ['appContent', 'brandReference']) {
     const doc = await access.readDoc('settings/' + kind)
