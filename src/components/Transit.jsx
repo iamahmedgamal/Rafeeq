@@ -23,6 +23,7 @@ import { METRO_LINE_STYLE as LINE_STYLE } from '../utils/metroPresentation'
 import MetroRouteSummary from './MetroRouteSummary'
 import { normalizeTransitHub, hubMatchesCity, hubMatchesSearch, hubLabelCollisions, hubLabelKey, placeAddsNothing } from '../utils/transitHubs'
 import { SectionSwitch } from './ui/StateViews'
+import GovTariffCard from './GovTariffCard'
 import { createPortal } from 'react-dom'
 import { useModal } from '../utils/useModal'
 import { generateTransitRouteCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
@@ -385,6 +386,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     <SectionSwitch label={trEn('نوع المواصلة',lang)} value={sub} grid
       onChange={key=>{haptic(8);setSub(key);try{localStorage.setItem('rfq_transit_sub',key)}catch{};if(key==='lrt')setLrtNet('lrt');if(key==='monorail')setLrtNet('monorail_east')}}
       options={ [['metro',trEn('المترو',lang),Navigation],['trains',trEn('القطارات',lang),Search],['intercity',trEn('أتوبيسات السفر',lang),Bus],['community',trEn('خطوط ومواقف',lang),MapPin],['buses',trEn('النقل العام',lang),Bus],['brt',trEn('الأتوبيس الترددي',lang),Bus],['lrt',trEn('قطار العاصمة والمونوريل',lang),Train]] } />
+    <GovTariffCard lang={lang}/>
     {(sub==='community'||sub==='buses')&&<p data-testid="tab-scope-line" className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{sub==='community'?'خطوط مقترحة من الناس ونصايح تحويل، وأتوبيس النيل، ودليل المواقف الكبرى والميكروباصات.':'خطوط النقل العام والخطوط المغذية المسجّلة في القاهرة والجيزة.'}</p>}
     <div className="space-y-2 px-1">
       <div data-testid="transit-mini-actions" className="flex flex-wrap items-center gap-1.5">

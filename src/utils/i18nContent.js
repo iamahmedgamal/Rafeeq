@@ -914,6 +914,12 @@ const EN_UI = {
   'بيظهر': 'Showing',
   'القطار ممكن يتأخر، فاتأكد قبل ما تتحرك.': 'The train can run late, so confirm before you set off.',
   'مفيش محطة بالاسم ده في المحطات اللي الحجز الرسمي بيعرفها. جرّب حروف أقل.': 'No station with that name among the stations the official booking knows. Try fewer letters.',
+  'تعريفة المحافظة': 'Governorate fare',
+  'اختار المحافظة': 'Choose the governorate',
+  'القرار منشور من غير جدول أرقام.': 'The decision is published without a table of numbers.',
+  'مفيش صفحة رسمية منشورة لتعريفة محافظة {gov} لحد الآن، فمفيش أرقام نعرضها.': 'No official page is published for the {gov} governorate fare yet, so there are no numbers to show.',
+  'اتقرأت': 'read',
+  'دي تعريفة المحافظة (قرار المحافظ) — مش سعر موقف معيّن.': "This is the governorate fare (the governor's decision), not a fare for one terminal.",
 }
 
 export function trEn(text, lang = 'ar', values = {}) {

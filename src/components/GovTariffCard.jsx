@@ -1,0 +1,41 @@
+import { useState } from 'react'
+import { Bus } from 'lucide-react'
+import { GOVERNORATE_TARIFFS, governorateTariff } from '../data/governorateTariffs'
+import { arDate } from '../utils/dateFormat.js'
+import { trEn } from '../utils/i18nContent.js'
+
+const GOVS = GOVERNORATE_TARIFFS.map(t => t.gov)
+const STORE_KEY = 'rfq_gov_tariff'
+
+// تعريفة المحافظة قرار محافظ، مش سعر موقف: بتظهر جنب المحافظة في تاب المواصلات، مش جوّه كروت المواقف.
+export default function GovTariffCard({ lang = 'ar' }) {
+  const [gov, setGov] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORE_KEY)
+      return saved && GOVS.includes(saved) ? saved : 'القاهرة'
+    } catch { return 'القاهرة' }
+  })
+  const rec = governorateTariff(gov)
+  const pick = g => { setGov(g); try { localStorage.setItem(STORE_KEY, g) } catch {} }
+
+  return <div data-testid="gov-tariff" className="space-y-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <h3 className="flex items-center gap-1.5 text-sm font-bold text-nile dark:text-white"><Bus size={16} className="text-brand"/>{trEn('تعريفة المحافظة', lang)}</h3>
+      <select aria-label={trEn('اختار المحافظة', lang)} value={gov} onChange={e => pick(e.target.value)} className="min-h-11 rounded-xl border border-line bg-paper px-2 py-1 text-xs font-bold text-nile outline-none focus:border-brand dark:border-night-line dark:bg-night dark:text-slate-200">
+        {GOVS.map(g => <option key={g} value={g}>{g}</option>)}
+      </select>
+    </div>
+
+    {rec && rec.state === 'none' && <p data-testid="gov-tariff-none" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{trEn('مفيش صفحة رسمية منشورة لتعريفة محافظة {gov} لحد الآن، فمفيش أرقام نعرضها.', lang, { gov: rec.gov })}{rec.detail ? ` ${rec.detail}` : ''}</p>}
+
+    {rec && rec.state !== 'none' && <>
+      <p data-testid="gov-tariff-head" className="text-xs font-bold leading-5 text-ink/80 dark:text-white/80">{rec.pageLabel} — <bdi dir="ltr">{arDate(rec.date)}</bdi></p>
+      {rec.values && <div className="flex flex-wrap gap-1.5">{rec.values.map(v => <span key={v.label} className="rounded-xl bg-paper px-2 py-1 text-xs font-semibold text-ink/80 dark:bg-night dark:text-slate-300">{v.label}: <b>{v.fare}</b></span>)}</div>}
+      {rec.state === 'no-numbers' && <p data-testid="gov-tariff-no-numbers" className="text-xs font-bold leading-5 text-amber-800 dark:text-amber-300">{trEn('القرار منشور من غير جدول أرقام.', lang)}</p>}
+      <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{rec.detail}</p>
+      <p className="text-xs leading-5 text-slate-500 dark:text-slate-400"><a href={rec.pageUrl} target="_blank" rel="noreferrer" className="underline">{rec.pageKind}</a> · {trEn('اتقرأت', lang)} <bdi dir="ltr">{arDate(rec.readAt)}</bdi></p>
+    </>}
+
+    <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{trEn('دي تعريفة المحافظة (قرار المحافظ) — مش سعر موقف معيّن.', lang)}</p>
+  </div>
+}
