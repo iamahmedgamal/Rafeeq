@@ -6,7 +6,7 @@ import { splitPlayPurchases, isTestPlayPurchase } from '../src/admin/playPurchas
 const read = path => fs.readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const promo = read('api/promo.js')
 const notify = read('api/notify.js')
-const workflow = read('.github/workflows/play-ack-retry.yml')
+const workflow = read('ci/play-ack-retry.yml')
 const ack = promo.slice(promo.indexOf("if (action === 'play_ack_retry')"))
 
 test('the tickets scope is "not closed", so a status added tomorrow still counts', () => {
