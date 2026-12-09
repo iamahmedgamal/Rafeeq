@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import SourcesLink from './SourcesLink'
 import { Bus, ChevronDown } from 'lucide-react'
 import { GOVERNORATE_TARIFFS, governorateTariff } from '../data/governorateTariffs'
 import { arDate } from '../utils/dateFormat.js'
@@ -39,7 +40,7 @@ export default function GovTariffCard({ lang = 'ar' }) {
         <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 text-xs font-bold text-brand dark:text-mint">{trEn('اقرأ القرار', lang)}<ChevronDown size={14} className="transition-transform group-open:rotate-180" aria-hidden="true"/></summary>
         <div className="space-y-2 pt-1">
           <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{rec.detail}</p>
-          <p className="text-xs leading-5 text-slate-500 dark:text-slate-400"><a href={rec.pageUrl} target="_blank" rel="noreferrer" className="underline">{rec.pageKind}</a> · {trEn('اتقرأت', lang)} <bdi dir="auto">{arDate(rec.readAt)}</bdi></p>
+          <SourcesLink lang={lang} className="text-xs" />
         </div>
       </details>
     </>}

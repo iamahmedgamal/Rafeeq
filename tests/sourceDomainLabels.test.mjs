@@ -18,9 +18,10 @@ test('the bank comparison link prints the host it goes to', () => {
 })
 
 test('no source link in the two screens is a bare name only', () => {
-  // the exchange line and the embassy line build their host from the URL they link to
+  // The exchange line builds its host from the URL it links to. The embassy line left the screen for the sources
+  // page (Ahmed, 9 Dec), so there is no bare-name link left to guard there.
   assert.match(abroad, /\{sourceHost\(rates\.sourceUrl\)\?<> · <bdi dir="ltr">\{sourceHost\(rates\.sourceUrl\)\}<\/bdi><\/>\:null\}/)
-  assert.match(abroad, /new URL\(cur\.url\)\.hostname/)
+  assert.equal(abroad.includes('new URL(cur.url).hostname'), false, 'the embassy source line is gone, not shortened')
 })
 
 test('the provider line on the gold card names its host too', () => {

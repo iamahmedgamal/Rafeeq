@@ -1,4 +1,5 @@
 import { hijriApiToWords, remainingAr } from '../utils/dateFormat'
+import SourcesLink from './SourcesLink'
 import { PRAYER_CITIES, prayerCityLabel, prayerTownGov, prayerTownsFor } from '../utils/prayerCities'
 import { adhkarPeriodFor } from '../utils/adhkarPeriod'
 import { orderAdhkarSections } from '../utils/adhkarOrder'
@@ -1225,7 +1226,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             <p className="py-6 text-center text-xs text-slate-500">تعذر جلب التفسير حالياً — تأكد من الاتصال بالإنترنت لمرة واحدة ليتم حفظه تلقائياً.</p>
           )}
         </div>
-        <p className="text-xs text-slate-400">المصدر: مجمع الملك فهد لطباعة المصحف الشريف عبر AlQuran Cloud API</p>
+        <SourcesLink lang={lang} className="text-xs" />
       </div>
     </div>
   )
@@ -1567,7 +1568,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               </>
             )}
             <MushafLinkNote lang={lang} label={mushafPrimaryLabel} show={mushafLinkNoteShown({ known: linkKnown, cachedPages: cachedCount, busy: dlState.busy })} />
-            <p className="mt-2 text-start text-xs leading-5 text-slate-400">المصدر: مصحف المدينة المنورة برسم عثماني وتلاوة آية بآية من الصفحة الحالية + التفسير الميسر والجلالين.</p>
+            <SourcesLink lang={lang} className="text-xs" />
             {showTools && <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-softgray pt-3 dark:border-night-line">
               <select value={reciter} onChange={e => { setReciter(e.target.value); ls.set('rafeeq_reciter', e.target.value) }} className="flex-1 rounded-xl border border-slate-200 bg-cream px-2.5 py-2 text-xs dark:border-night-line dark:bg-night">
                 {RECITERS.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}

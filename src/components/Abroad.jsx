@@ -10,6 +10,7 @@ import { orderedRates } from '../utils/fxLabels'
 import { rateSourceNote } from '../utils/rateSourceNote'
 import { embassyDetailsFor, embassyMapAllowed } from '../utils/embassyDetails'
 import EmbassySelector from './EmbassySelector'
+import SourcesLink from './SourcesLink'
 import { telHref } from '../utils/telHref'
 import { useEffect, useState } from 'react'
 
@@ -95,6 +96,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
 
   return (
     <div className="space-y-4">
+      <div className="flex justify-end"><SourcesLink lang={lang} className="text-xs" /></div>
       <header className="space-y-3 rounded-3xl bg-white p-4 dark:bg-night-2">
         <div role="tablist" aria-label={trEn('أقسام سفر وفلوس', lang)} onKeyDown={event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const buttons=[...event.currentTarget.querySelectorAll('button')],index=buttons.indexOf(document.activeElement);const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(index+(event.key==='ArrowLeft'?1:-1)+buttons.length)%buttons.length;buttons[next].focus();buttons[next].click()}} className="grid grid-cols-3 gap-2">
           {[['currency',trEn('العملات والدهب', lang),Coins],['visas',trEn('التأشيرات', lang),BookOpen],['embassies',trEn('السفارات', lang),Globe]].map(([id,label,Icon])=><button id={`travel-tab-${id}`} key={id} type="button" role="tab" aria-selected={section===id} tabIndex={section===id?0:-1} aria-controls={`travel-panel-${id}`} onClick={()=>setSection(id)} className={'flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-2 py-3 text-xs font-bold '+(section===id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}><Icon size={18}/>{label}</button>)}
@@ -169,8 +171,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
               {value.docs&&<p className="leading-6 text-slate-600 dark:text-slate-300"><strong>{trEn('الأوراق:', lang)}</strong> {value.docs}</p>}
               {!!value.steps?.length&&<div><b>{trEn('الخطوات:', lang)}</b><ol className="list-decimal space-y-1 ps-5 leading-6">{value.steps.map((text,i)=><li key={i}>{text}</li>)}</ol></div>}
               {value.note&&<p className="text-xs leading-6 text-amber-700 dark:text-amber-300">{value.note}</p>}
-              {!!g.sources?.length&&<details data-testid="consular-guide-original-sources" className="rounded-lg border border-line p-2 text-xs leading-6"><summary className="cursor-pointer font-bold">{override?trEn('مصادر الملخص قبل تعديل الإدارة', lang):trEn('مصادر الملخص ونطاقه', lang)}</summary><ul className="space-y-2 pt-2">{g.sources.map(source=><li key={source.url}><a href={source.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">{source.label}</a> · {source.scope} · {trEn('اتقرا', lang)} <bdi dir="auto">{arDate(source.readAt)}</bdi></li>)}</ul><p>{trEn('تاريخ القراءة مش تاريخ نشر أو تحديث الصفحة. الروابط مش تأكيد إن تعليمات بعثة تنطبق على بعثة تانية.', lang)}</p></details>}
-              {override&&<p data-testid="consular-guide-source" className="border-t border-line pt-2 leading-6">{trEn('الحقول المعدّلة فقط:', lang)} {Object.keys(override.patch).map(k=>({docs:trEn('الأوراق', lang),steps:trEn('الخطوات', lang),note:trEn('الملاحظة', lang)}[k])).join('، ')}. <a href={override.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">{trEn('مصدر التعديل', lang)}</a> {trEn('· اتقرا', lang)} <bdi dir="auto">{arDate(override.sourceDate)}</bdi>{trEn('. باقي النص من ملخص المصادر الأصلية بنطاقها، مش مراجعة جديدة.', lang)}</p>}
+              {override&&<p data-testid="consular-guide-source" className="border-t border-line pt-2 leading-6">{trEn('الحقول المعدّلة فقط:', lang)} {Object.keys(override.patch).map(k=>({docs:trEn('الأوراق', lang),steps:trEn('الخطوات', lang),note:trEn('الملاحظة', lang)}[k])).join('، ')}. {trEn('· اتقرا', lang)} <bdi dir="auto">{arDate(override.sourceDate)}</bdi>{trEn('. باقي النص من ملخص المصادر الأصلية بنطاقها، مش مراجعة جديدة.', lang)}</p>}
             </div>})}
           </div>
         )}
@@ -181,8 +182,8 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
           <h4 className="font-bold">{cur.country} · {cur.name}</h4>
           <p className="text-xs text-slate-500 dark:text-slate-400"><bdi dir="auto">{detail.address || cur.address}</bdi>{(()=>{const ck=EMBASSY_CHECKS[cur.cityEn];return !detail.address&&ck&&!/العنوان|الحي/.test(ck.supported||'')?' (العنوان لم يتأكد)':''})()}</p>
           <p data-testid="embassy-check-date" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{trEn('آخر مراجعة للبيانات', lang)} <bdi dir="auto" className="whitespace-nowrap">{arDate(EMBASSY_CHECKS[cur.cityEn]?.checkedAt || EMBASSY_CHECKED_AT)}</bdi></p>
-          {detailsOverride&&<p data-testid="embassy-details-source" className="rounded-xl border border-brand/20 p-2 text-xs leading-5 text-slate-600 dark:text-slate-300">{trEn('الحقول المعدّلة فقط:', lang)} {Object.keys(detail).map(key=>({address:trEn('العنوان', lang),phone:trEn('الهاتف', lang),hours:trEn('المواعيد', lang),url:trEn('الموقع', lang)}[key])).join('، ')}. <a href={detailsOverride.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-bold text-brand underline">{trEn('المصدر', lang)}</a> {trEn('· اتقرا', lang)} <bdi dir="auto" className="whitespace-nowrap">{arDate(detailsOverride.sourceDate)}</bdi>{trEn('. مش تأكيد لكل بيانات البعثة أو الإحداثيات، واتأكد قبل الزيارة.', lang)}</p>}
-          {(()=>{const n=embassyNoteFor(appContent?.items,cur.cityEn);return n?<p data-testid="embassy-note" className="rounded-xl bg-white p-2 text-xs leading-5 text-slate-700 dark:bg-night-2 dark:text-slate-300">{n.patch.note} <a href={n.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-bold text-brand underline">{trEn('المصدر', lang)}</a> ({trEn('اتقرا', lang)} {arDate(n.sourceDate)}).</p>:null})()}
+          {detailsOverride&&<p data-testid="embassy-details-source" className="rounded-xl border border-brand/20 p-2 text-xs leading-5 text-slate-600 dark:text-slate-300">{trEn('الحقول المعدّلة فقط:', lang)} {Object.keys(detail).map(key=>({address:trEn('العنوان', lang),phone:trEn('الهاتف', lang),hours:trEn('المواعيد', lang),url:trEn('الموقع', lang)}[key])).join('، ')}. {trEn('· اتقرا', lang)} <bdi dir="auto" className="whitespace-nowrap">{arDate(detailsOverride.sourceDate)}</bdi>{trEn('. مش تأكيد لكل بيانات البعثة أو الإحداثيات، واتأكد قبل الزيارة.', lang)}</p>}
+          {(()=>{const n=embassyNoteFor(appContent?.items,cur.cityEn);return n?<p data-testid="embassy-note" className="rounded-xl bg-white p-2 text-xs leading-5 text-slate-700 dark:bg-night-2 dark:text-slate-300">{n.patch.note} ({trEn('اتقرا', lang)} {arDate(n.sourceDate)}).</p>:null})()}
           {detail.address&&<p data-testid="embassy-override-map-note" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{trEn('زر الخريطة مخفي لأن العنوان اتعدّل، والإحداثيات الأصلية مش دليل على مكان العنوان الجديد.', lang)}</p>}
           {!!cur.services?.length && (
             <div className="flex flex-wrap gap-1 pt-1">
@@ -210,7 +211,6 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
             ))}
           </div>
           {(prayerMeta?.methodName||prayerMeta?.methodId)&&<p data-testid="prayer-method" className="mt-2 text-xs text-slate-500 dark:text-slate-400">{trEn('طريقة الحساب:', lang)} <bdi dir="ltr">{prayerMeta.methodId}{prayerMeta.methodName ? ' — ' + prayerMeta.methodName : ''}</bdi></p>}
-          <p data-testid="prayer-source" className="mt-2 text-xs text-slate-500 dark:text-slate-400">{trEn('مصدر المواقيت:', lang)} <a href={ABROAD_META.prayerApi} target="_blank" rel="noreferrer" className="font-bold text-brand underline">AlAdhan API · <bdi dir="ltr">api.aladhan.com</bdi></a></p>
         </div>
       )}
 
@@ -230,11 +230,10 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
       </div>
       </div>
       <p hidden={section==='currency'||section==='visas'} className="text-center text-xs text-slate-500 dark:text-slate-400">
-        {ABROAD_META.note}<br />{trEn('المصدر:', lang)} {footerSource}
+        {ABROAD_META.note}
       </p>
       {section==='embassies'&&<div className="space-y-1 text-center text-xs leading-5 text-slate-500 dark:text-slate-400">
-          <p data-testid="embassy-record-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{trEn('مصدر بيانات البعثة:', lang)} <a href={/^https:\/\//.test(cur.url||'')?cur.url:undefined} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-bold text-brand underline">{(()=>{try{return new URL(cur.url).hostname.replace(/^www\./,'')}catch{return trEn('صفحة البعثة', lang)}})()}</a>{(()=>{const ck=EMBASSY_CHECKS[cur.cityEn];const h=ck?.source?(()=>{try{return new URL(ck.source).hostname.replace(/^www\./,'')}catch{return ''}})():'';return h&&h!==(()=>{try{return new URL(cur.url).hostname.replace(/^www\./,'')}catch{return ''}})()?` · ${en?'and compare with':'ومقارنة مع'} ${h}`:''})()}</p>
-          {(()=>{const ck=EMBASSY_CHECKS[cur.cityEn];if(!ck)return null;const t={matched:trEn('اتطابق مع المصدر', lang),partial:trEn('اتطابق جزئيًا', lang),conflict:trEn('مش محسوم', lang),unconfirmed:trEn('لم يتأكد من مصدر رسمي', lang)}[ck.status];return <p className="text-xs leading-5 text-slate-600 dark:text-slate-400">{detailsOverride?trEn('مراجعة بيانات الدليل الأصلي: ', lang):''}{t} · <a href={ck.source} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-bold text-brand underline">{trEn('المصدر', lang)}</a> <span className="block pt-0.5">{trEn('دي مقارنة مصادر مش توثيق رسمي.', lang)}</span></p>})()}
+          {(()=>{const ck=EMBASSY_CHECKS[cur.cityEn];if(!ck)return null;const t={matched:trEn('اتطابق مع المصدر', lang),partial:trEn('اتطابق جزئيًا', lang),conflict:trEn('مش محسوم', lang),unconfirmed:trEn('لم يتأكد من مصدر رسمي', lang)}[ck.status];return <p className="text-xs leading-5 text-slate-600 dark:text-slate-400">{detailsOverride?trEn('مراجعة بيانات الدليل الأصلي: ', lang):''}{t} <span className="block pt-0.5">{trEn('دي مقارنة مصادر مش توثيق رسمي.', lang)}</span></p>})()}
       </div>}
     </div>
   )

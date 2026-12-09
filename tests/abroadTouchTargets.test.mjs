@@ -13,6 +13,8 @@ test('the currency refresh button is 44px tall', () => {
 test('every source link in the currency and embassy cards is 44px tall', () => {
   assert.match(src, /className="inline-flex min-h-11 items-center underline">\{trEn\('كل البنوك على جنيه'/)
   assert.match(src, /className="inline-flex min-h-11 items-center text-brand underline">\{trEn\('جنيه'/)
-  assert.match(src, /className="inline-flex min-h-11 items-center font-bold text-brand underline">\{\(\(\)=>\{try\{return new URL\(cur\.url\)\.hostname/)
-  assert.equal((src.match(/inline-flex min-h-11 items-center font-bold text-brand underline/g) || []).length, 4, 'the three «المصدر» links and the embassy domain link')
+  // The embassy card's own «مصدر بيانات البعثة» link left the screen for the sources page (Ahmed, 9 Dec), so the
+  // tap-target rule has nothing to cover there: the card must carry no source anchor at all.
+  assert.equal(src.includes('new URL(cur.url).hostname'), false, 'the embassy source link left the card')
+  assert.equal((src.match(/\{trEn\('المصدر', lang\)\}<\/a>/g) || []).length, 0, 'no «المصدر» link is left in the cards')
 })

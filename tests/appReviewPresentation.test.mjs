@@ -25,7 +25,8 @@ test('assistant entry is a 44px ringed button in the app bar and the floating ba
 test('visa citations are available once at the bottom and detailed cost evidence is collapsed',()=>{
  const s=read('components/VisaGuide.jsx')
  assert.match(s,/function Srcs\(\) \{ return null \}/)
- assert.match(s,/\{trEn\('المصادر', lang\)\} \(\{g.sources.length\}\)/)
+ assert.equal(s.includes("{trEn('المصادر', lang)} ({g.sources.length})"), false, 'the sources list left the visa screen')
+ assert.match(s,/<SourcesLink lang=\{lang\} className="text-xs" \/>/, 'one «المصادر» control points at the sources page')
  assert.match(s,/الأرقام والشروط بتتغير/)
  assert.match(s,/تفاصيل الرسم ومصدره/)
  assert.match(s,/عن علامة التجهيز/)

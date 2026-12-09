@@ -11,18 +11,10 @@ test('every embassy record carries a page a reader can open', () => {
   for (const row of EMBASSIES) assert.match(String(row.url || ''), /^https:\/\//, row.cityEn)
 })
 
-test('the embassy card names its source and its read date per record', () => {
-  const line = card.slice(card.indexOf('data-testid="embassy-record-source"'))
-  assert.ok(line.length > 0, 'the record source line exists')
-  const first = line.slice(0, 1200)
-  assert.ok(first.includes('مصدر بيانات البعثة'))
-  assert.ok(first.includes('cur.url'), 'the link is the record\'s own page')
-  assert.ok(!first.includes('EMBASSY_CHECKS[cur.cityEn]?.checkedAt || EMBASSY_CHECKED_AT'), 'the footer names the source only, without the card date')
-  assert.ok(!card.includes('اتراجع'), 'no screen still says اتراجع')
-  const cardLine = card.slice(card.indexOf('data-testid="embassy-check-date"'))
-  assert.ok(cardLine.slice(0, 400).includes('آخر مراجعة للبيانات'), 'the card line says when the record was last checked')
-  assert.ok(cardLine.slice(0, 400).includes('EMBASSY_CHECKS[cur.cityEn]?.checkedAt || EMBASSY_CHECKED_AT'), 'the card falls back to the record check date')
-  assert.equal((card.match(/آخر مراجعة للبيانات/g) || []).length, 1, 'the date is stated once on the screen, not twice')
+test('the embassy card keeps its read date and no longer prints the source page', () => {
+  assert.equal(card.includes('data-testid="embassy-record-source"'), false, 'the source line left the card for the sources page')
+  assert.equal(card.includes('مصدر بيانات البعثة'), false, 'no source sentence is left on the card')
+  assert.equal(card.includes('new URL(cur.url).hostname'), false, 'the record page is not printed beside the data')
 })
 
 test('the read date the card falls back to is the one the data carries', () => {

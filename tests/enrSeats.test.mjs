@@ -74,7 +74,8 @@ test('the official link carries the route and the date, and no train filter', ()
 
 test('rule 1: the panel states the source and the time of the last read', () => {
   const src = fs.readFileSync(new URL('../src/components/EnrSeatCheck.jsx', import.meta.url), 'utf8')
-  assert.match(src, /عدد المقاعد من موقع السكة الحديد الرسمي، آخر قراءة الساعة/)
+  assert.match(src, /آخر قراءة الساعة/, 'the minute of the read still rides the panel')
+  assert.equal(src.includes('موقع السكة الحديد الرسمي'), false, 'the site name left the screen: the sources page carries it')
   assert.equal((src.match(/clockCairo\(result\.readAt\)/g) || []).length >= 3, true, 'the read time rides every state')
   assert.match(src, /fetchEnrSeats/)
   assert.equal(/setInterval|localStorage|sessionStorage/.test(src), false, 'no polling and no cached count')

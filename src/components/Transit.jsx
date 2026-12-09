@@ -20,7 +20,7 @@ import { tripPricesFor } from '../utils/intercityTripPrice'
 import intercityTripPrices from '../data/intercityTripPrices.json'
 import { gizaBusRows } from '../utils/gizaLines'
 import { groupBusRuns } from '../utils/provenance.js'
-import { BusFare, BusRouteDetail, BusDocument, BusProvenanceGroup, BusProvenanceNote, BusBadge, BusOperator, BusPrintedRoute, BusSourceStatus, CompactBusRow } from './BusRowParts'
+import { BusFare, BusRouteDetail, BusProvenanceGroup, BusProvenanceNote, BusBadge, BusOperator, BusPrintedRoute, BusSourceStatus, CompactBusRow } from './BusRowParts'
 import { METRO_LINE_STYLE as LINE_STYLE } from '../utils/metroPresentation'
 import MetroRouteSummary from './MetroRouteSummary'
 import { normalizeTransitHub, hubMatchesCity, hubMatchesSearch, hubLabelCollisions, hubLabelKey, placeAddsNothing } from '../utils/transitHubs'
@@ -746,7 +746,6 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
               {String(b.route||'').trim()&&<p className="text-xs text-slate-600 dark:text-slate-300 leading-5">{b.route}</p>}
               <BusRouteDetail row={b}/>
               <BusPrintedRoute row={b}/>
-              <BusDocument row={b}/>
               {b.note&&<p className="text-xs text-slate-500 dark:text-slate-400">{b.note}</p>}
               {b.contentEdit&&<p data-testid="bus-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · <bdi dir="auto" className="whitespace-nowrap">{arDate(b.contentEdit.sourceDate)}</bdi> · <a href={b.contentEdit.sourceUrl} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المصدر القديم مش تأكيد للمسار الجديد.</p>}
               {b.unconfirmed&&!b.contentEdit&&<p data-testid="bus-unconfirmed" className="text-xs text-amber-800 dark:text-amber-200">بيانات الخط غير مؤكدة رسمياً — اتأكد من التشغيل قبل التحرك.</p>}

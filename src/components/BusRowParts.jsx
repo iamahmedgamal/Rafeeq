@@ -107,19 +107,6 @@ export function BusRouteDetail({ row }) {
 }
 
 // A row that came from a governorate document says which document, and links it.
-export function BusDocument({ row }) {
-  if (!row?.documentRow || !row?.source) return null
-  // Same rule as the fare cell: the parts are separated by space and weight, never by a glyph,
-  // so nothing can strand at a line edge. The source link stays whole.
-  return (
-    <p data-testid="bus-document" className="text-xs text-slate-500 dark:text-slate-400">
-      <span className="me-1">وثيقة محافظة الجيزة</span>{' '}
-      {row.documentTitle ? <span className="block font-medium">{row.documentTitle}</span> : null}
-      {row.company ? <span className="block">{row.company}</span> : null}
-      <a href={row.source} target="_blank" rel="noreferrer" className="whitespace-nowrap underline">المصدر</a>
-    </p>
-  )
-}
 
 // The one sentence a run of cards shares, printed once above the run. It spans the grid so it reads
 // as a heading for what follows rather than as part of one card.

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { ExternalLink, Ticket } from 'lucide-react'
 import DateInput from './ui/DateInput'
 import { ENR_STATIONS, enrStationId } from '../data/enrStations.js'
+import SourcesLink from './SourcesLink'
 import { trEn } from '../utils/i18nContent'
 import { arDate } from '../utils/dateFormat'
 import { enrRouteLink, enrTrainNumber, fetchEnrSeats } from '../utils/enrSeats.js'
@@ -81,7 +82,7 @@ export default function EnrSeatCheck({ train, from, to, cardDate, lang = 'ar' })
               <bdi dir="ltr">{row.name}</bdi>: {row.price === null ? trEn('السعر على الموقع', lang) : <><bdi dir="ltr">{row.price.toLocaleString('en-US')}</bdi> {trEn('ج', lang)}</>} · {!Number.isSafeInteger(row.seats) || row.seats < 0 ? trEn('عدد المقاعد مش معروف', lang) : row.seats === 0 ? <b className="text-red-700 dark:text-red-300">{trEn('التذاكر نفدت', lang)}</b> : <><bdi dir="ltr">{row.seats}</bdi> {trEn('مقعد على الجزء اللي انت مسافر فيه', lang)}</>}
             </p>
           ))}
-          <p data-testid="enr-seat-attribution" className="leading-5 text-slate-600 dark:text-slate-300">{trEn('الأرقام دي على الجزء اللي انت مسافر فيه من', lang)} {fromName} {trEn('لـ', lang)} {toName}، {trEn('في يوم', lang)} <bdi dir="auto">{arDate(date)}</bdi>. {trEn('عدد المقاعد من موقع السكة الحديد الرسمي، آخر قراءة الساعة', lang)} <bdi dir="ltr">{clockCairo(result.readAt)}</bdi>. {trEn('المقاعد ممكن تتغيّر بعد القراءة، فاتأكد على الموقع وقت الحجز.', lang)}</p>
+          <p data-testid="enr-seat-attribution" className="leading-5 text-slate-600 dark:text-slate-300">{trEn('الأرقام دي على الجزء اللي انت مسافر فيه من', lang)} {fromName} {trEn('لـ', lang)} {toName}، {trEn('في يوم', lang)} <bdi dir="auto">{arDate(date)}</bdi>. {trEn('آخر قراءة الساعة', lang)} <bdi dir="ltr">{clockCairo(result.readAt)}</bdi>. {trEn('المقاعد ممكن تتغيّر بعد القراءة، فاتأكد وقت الحجز.', lang)} <SourcesLink lang={lang} className="text-xs" /></p>
         </div>
       )}
 

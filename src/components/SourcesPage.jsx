@@ -267,6 +267,22 @@ export default function SourcesPage({ lang = 'ar' }) {
       </details>
     </section>
 
+    <section data-testid="sources-worship" className="space-y-2">
+      <h3 className="text-sm font-extrabold text-nile dark:text-white">{en ? 'Quran and recitation' : 'المصحف والتلاوة'}</h3>
+      <ul className="space-y-2">
+        <li data-testid="sources-worship-row" className="rounded-xl border border-line p-3 text-xs leading-6 dark:border-night-line">
+          <span className="block font-bold text-nile dark:text-white">{en ? 'The mushaf text' : 'نص المصحف'}</span>
+          <span className="block text-slate-500 dark:text-slate-400">{en ? 'King Fahd Complex for Printing the Holy Quran, through the AlQuran Cloud API' : 'مجمع الملك فهد لطباعة المصحف الشريف عبر AlQuran Cloud API'}</span>
+          <span className="block text-slate-500 dark:text-slate-400">{en ? 'No reading day is recorded for it.' : 'مفيش تاريخ قراءة مسجل ليه.'}</span>
+        </li>
+        <li data-testid="sources-worship-row" className="rounded-xl border border-line p-3 text-xs leading-6 dark:border-night-line">
+          <span className="block font-bold text-nile dark:text-white">{en ? 'The Madinah page' : 'صفحة مصحف المدينة'}</span>
+          <span className="block text-slate-500 dark:text-slate-400">{en ? 'Madinah mushaf in Uthmani script, verse-by-verse recitation from the current page, and the Muyassar and Jalalayn tafsir' : 'مصحف المدينة المنورة برسم عثماني وتلاوة آية بآية من الصفحة الحالية، والتفسير الميسر والجلالين'}</span>
+          <span className="block text-slate-500 dark:text-slate-400">{en ? 'No reading day is recorded for it.' : 'مفيش تاريخ قراءة مسجل ليه.'}</span>
+        </li>
+      </ul>
+    </section>
+
     <section data-testid="sources-products">
       <details className="rounded-xl border border-line dark:border-night-line" onToggle={openProducts}>
         <summary className="min-h-12 cursor-pointer p-3 font-bold text-nile dark:text-white">{en ? 'Products and brands' : 'المنتجات والعلامات'}</summary>

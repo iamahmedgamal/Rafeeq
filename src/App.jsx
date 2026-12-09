@@ -1936,6 +1936,9 @@ export default function SuperApp({theme,setTheme}){
   // single sources page inside «حسابي», which is the only place a citation is printed now.
   const [sourcesReq,setSourcesReq]=useState(0)
   const openSources=()=>{setSourcesReq(x=>x+1);setTab('profile');ls.set('rfq_last_tab','profile')}
+  // Any screen's «المصادر» control asks for the one sources page through this event, so no screen needs the
+  // callback threaded through its parents.
+  useEffect(()=>{const h=()=>openSources();window.addEventListener('rfq:open-sources',h);return()=>window.removeEventListener('rfq:open-sources',h)},[])
 
   const handleDisclaimerAgree=()=>{
     ls.set('disclaimer','1');setOk(true)
