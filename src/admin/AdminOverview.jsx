@@ -143,15 +143,27 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   }
   // The numbers load once per browser session: a staff member opening the dashboard should not meet four empty
   // cards, and moving between tabs must not read again. تحديث still forces a fresh read whenever it is pressed.
+  //
+  // The page opens while the parent is still reading its own sources, and sourceBusy makes every family below
+  // return before it asks a source for anything. A run started in that window delivered nothing and still wrote
+  // the session flag, so the screen stayed on four «لسه ما اتقرأش» cards for the rest of the session. The run now
+  // waits for the parent to go quiet, and the flag is written only after it actually ran: a run that never
+  // happened is not a run.
   useEffect(()=>{
     const key='rfq_overview_autoload_v1'
     let seen=false
     try{seen=sessionStorage.getItem(key)==='1'}catch{}
     if(seen)return
-    try{sessionStorage.setItem(key,'1')}catch{}
-    runAutoLoad()
+    if(sourceBusy||autoBusy.current)return
+    let cancelled=false
+    ;(async()=>{
+      await runAutoLoad()
+      if(cancelled||!mounted.current)return
+      try{sessionStorage.setItem(key,'1')}catch{}
+    })()
+    return()=>{cancelled=true}
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  },[])
+  },[sourceBusy])
 
   const act = useMemo(() => activeUsers(users, metricNow), [users, metricNow])
   const signups = useMemo(() => dailySeries(users, u => u.firstSeen, days, metricNow), [users, days, metricNow])
