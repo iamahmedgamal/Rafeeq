@@ -93,7 +93,12 @@ export async function handleRewards({req,res,action,user,base,root,headers,now,s
     return result.error?error(400,result.error):res.status(200).json({ok:true,...result})
   }
   if(action==='points_visibility'){
-    await commit([partialUpdateWrite(`${root}/leaderboardPreferences/${user.uid}`,{visible:req.body?.visible===true})]).then(ok=>{if(!ok)throw new Error('Preference write unavailable')})
+    // A toggle that did not land must not answer 200: the person comes back to the leaderboard and finds their name
+    // still hidden (or still shown) with nothing telling them the switch did not take. The write's own answer decides,
+    // and the sentence says what did not happen and what to do.
+    if(!await commit([partialUpdateWrite(`${root}/leaderboardPreferences/${user.uid}`,{visible:req.body?.visible===true})])){
+      return error(503,'إعداد الظهور في الترتيب ما اتحفظش. جرّب تاني بعد شوية.')
+    }
     return res.status(200).json({ok:true})
   }
   if(action==='points_store'){
@@ -248,7 +253,10 @@ export async function rewardTargetExpiry(base,headers,uid,kind,target,now) {
   let end=now
   do{
     const response=await fetch(`${base}/rewardGrants/${uid}/items?pageSize=100${pageToken?'&pageToken='+encodeURIComponent(pageToken):''}`,{headers})
-    if(!response.ok)return ''
+    // A grant list that could not be read is not an empty list. Answering '' here says «no reward», and the caller
+    // refuses an avatar or a frame the person already spent points on, with a sentence saying it needs a reward.
+    // The caller is told the read failed instead, and decides what to say.
+    if(!response.ok)throw Object.assign(new Error('Reward grants unavailable'),{status:503,code:'reward_grants_unavailable'})
     const page=await response.json()
     for(const row of page.documents||[]){
       const grant=fromFsDoc(row)

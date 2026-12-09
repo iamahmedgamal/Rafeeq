@@ -465,8 +465,12 @@ export default async function handler(req, res) {
           return res.status(403).json({error:'الأصل مش منشور أو محتاج اشتراك ساري.'})
         }
       }
-      const avatarRewardUntil=requestedAvatar?.proOnly?await rewardTargetExpiry(base,fsHeaders,user.uid,'avatar',avatarId,now):''
-      const frameRewardUntil=requestedFrame?.proOnly?await rewardTargetExpiry(base,fsHeaders,user.uid,'frame',frameId,now):''
+      // null means the grant list could not be read, which is not the same as "no reward": a payer told their reward
+      // does not exist loses something they bought, so an unreadable list stops the save with a sentence instead.
+      const rewardUntil=async(kind,target)=>{try{return await rewardTargetExpiry(base,fsHeaders,user.uid,kind,target,now)}catch{return null}}
+      const avatarRewardUntil=requestedAvatar?.proOnly?await rewardUntil('avatar',avatarId):''
+      const frameRewardUntil=requestedFrame?.proOnly?await rewardUntil('frame',frameId):''
+      if(avatarRewardUntil===null||frameRewardUntil===null)return res.status(503).json({error:'مقدرناش نتأكد إن مكافأة الأصل ده سارية. مفيش تغيير اتحفظ، جرّب تاني.'})
       if(avatarId!==curProf.avatarId&&!isStudioAssetId(avatarId)){
         if(!requestedAvatar){
           const config=validAvatarImage(avatarId)?await fetch(`${base}/settings/app`,{headers:fsHeaders}):null
