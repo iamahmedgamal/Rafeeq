@@ -74,6 +74,27 @@ test('the frame is the text column, so its shape is the column shape', () => {
   assert.ok(Math.abs(w / h - ink.w / ink.h) < 0.01, `frame ${(w / h).toFixed(4)} vs column ${(ink.w / ink.h).toFixed(4)}`)
 })
 
+// The printed frame: a real page carries the surah name across the top left, the juz name beside it and the page
+// number at the foot, each in its own group. Ahmed wants them back («ده اللي بيخلي الصفحة تبان مصحف مش صورة»), at the
+// size the page prints them, while the page's own wide margins still leave the screen.
+const ornamented = () => '<svg viewBox="0 0 382.68 547.09">'
+  + '<g id="md-non-quranic-header-surah-name"><path d="M 27,14 c 0,0 0,0 45,0 c 0,0 0,0 0,15 z"/></g>'
+  + '<g id="md-non-quranic-header-juz-name"><path d="M 268,13 c 0,0 0,0 41,0 c 0,0 0,0 0,15 z"/></g>'
+  + '<g id="md-page-inner" data-rect="0,0,0,0"><g id="md-line-01"><path id="p1" d="M 93,74 c 0,0 0,0 242,0 c 0,0 0,0 0,398 z"/></g></g>'
+  + '<g id="md-non-quranic-page-number"><path d="M 207,516 c 0,0 0,0 15,0 c 0,0 0,0 0,8 z"/></g>'
+  + '</svg>'
+
+test('the surah name, the juz name and the page number come back inside the frame', () => {
+  const svg = ornamented()
+  const [x, y, w, h] = viewBoxOf(cropMushafSvg(svg))
+  assert.ok(x <= 27 && x + w >= 309, `the surah and juz names are inside the frame: ${x.toFixed(1)}..${(x + w).toFixed(1)}`)
+  assert.ok(y <= 13 && y + h >= 524, `the page number is inside the frame: ${y.toFixed(1)}..${(y + h).toFixed(1)}`)
+  // The page's own wide margins still leave the screen, which is what put the text edge to edge on a phone.
+  assert.ok(w < 382.68 * 0.85, `frame ${w.toFixed(1)} still carries the page margins`)
+  // And a page without them is framed exactly as before.
+  assert.ok(viewBoxOf(cropMushafSvg(page(27, 309)))[2] < mushafInkBox(page(27, 309)).w * 1.02)
+})
+
 test('a framed page keeps exactly one preserveAspectRatio, so the file still parses', () => {
   const framed = cropMushafSvg(page(27, 309))
   const rootTag = /<svg\b[^>]*>/.exec(framed)[0]

@@ -112,11 +112,19 @@ export function mushafInkBox(svgText) {
 
 // The marker a page carries once its viewBox has been set, so a page read back from the cache is never framed
 // twice and the frame never creeps.
-// The Quran lines of a page, and nothing else. A page file holds three things besides the text: the surah name,
-// the juz name («الجزء الأول» and friends) and the page number, each in its own named group. Ahmed wants the text
-// alone on screen («مش عايز الحزب الأول والحزب التاني على الجنب»), so the crop is measured from the line group
-// rather than from the page, and the ornaments leave the screen with the margins instead of being guessed at.
+// The Quran lines of a page. A page file holds three things besides the text: the surah name, the juz name
+// («الجزء الأول» and friends) and the page number, each in its own named group. The lines decide where the page's
+// text sits, and the three names come back inside the frame at the size the page prints them: Ahmed wants the
+// printed frame back («ده اللي بيخلي الصفحة تبان مصحف مش صورة»), small and quiet in the margin, not redrawn.
 export const MUSHAF_TEXT_GROUP = 'md-page-inner'
+
+// The three printed names, in the order a page carries them: the surah across the top, the juz beside it, and the
+// page number at the foot.
+export const MUSHAF_ORNAMENT_GROUPS = [
+  'md-non-quranic-header-surah-name',
+  'md-non-quranic-header-juz-name',
+  'md-non-quranic-page-number'
+]
 
 export function mushafTextColumnBox(svgText) {
   if (typeof svgText !== 'string') return null
@@ -124,6 +132,50 @@ export function mushafTextColumnBox(svgText) {
   if (at < 0) return null
   // The line groups are the last thing in the file, so the rest of the document is exactly the Quran text.
   return mushafInkBox(svgText.slice(at))
+}
+
+// The drawn box of one named group, found by walking its own <g> to the matching close. A group that is not on this
+// page (the opening pages carry their headers inside the text block) has no box, which is not an error.
+export function mushafGroupBox(svgText, id) {
+  if (typeof svgText !== 'string' || !id) return null
+  const at = svgText.indexOf(`id="${id}"`)
+  if (at < 0) return null
+  const start = svgText.lastIndexOf('<g', at)
+  if (start < 0) return null
+  let i = start, depth = 0
+  while (i < svgText.length) {
+    const open = svgText.indexOf('<g', i)
+    const close = svgText.indexOf('</g>', i)
+    if (close < 0) return null
+    if (open >= 0 && open < close) { depth++; i = open + 2 } else {
+      depth--; i = close + 4
+      if (depth === 0) return mushafInkBox(svgText.slice(start, i))
+    }
+  }
+  return null
+}
+
+// The box the printed names occupy, or null when a page carries none of them.
+export function mushafOrnamentBox(svgText) {
+  let box = null
+  for (const id of MUSHAF_ORNAMENT_GROUPS) {
+    const part = mushafGroupBox(svgText, id)
+    if (!part) continue
+    if (!box) { box = { ...part }; continue }
+    const x2 = Math.max(box.x + box.w, part.x + part.w)
+    const y2 = Math.max(box.y + box.h, part.y + part.h)
+    box = { x: Math.min(box.x, part.x), y: Math.min(box.y, part.y), w: x2 - Math.min(box.x, part.x), h: y2 - Math.min(box.y, part.y) }
+  }
+  return box
+}
+
+// Two boxes as one, or whichever exists.
+export function mushafUnionBox(a, b) {
+  if (!a) return b ? { ...b } : null
+  if (!b) return { ...a }
+  const x2 = Math.max(a.x + a.w, b.x + b.w)
+  const y2 = Math.max(a.y + a.h, b.y + b.h)
+  return { x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: x2 - Math.min(a.x, b.x), h: y2 - Math.min(a.y, b.y) }
 }
 
 export const MUSHAF_FRAME_MARK = 'data-mushaf-frame'
@@ -139,10 +191,13 @@ export function cropMushafSvg(svgText) {
   const framed = svgText.replace(/viewBox="([\d.\-]+)[\s,]+([\d.\-]+)[\s,]+([\d.\-]+)[\s,]+([\d.\-]+)"/, (_, x, y, w, h) => {
     const nx = Number(x), ny = Number(y), nw = Number(w), nh = Number(h)
     if (!Number.isFinite(nw) || !Number.isFinite(nh) || nw <= 0 || nh <= 0) return _
-    // The frame is the Quran column and nothing else, so the page fills the screen edge to edge: the surah and
-    // juz names at the top, the page number at the bottom and the page's own wide margins all leave the screen.
+    // The frame is the Quran column plus the three names the page prints around it: the surah and juz across the
+    // top margin and the page number at the foot. The page's own wide margins still leave the screen, which is what
+    // put the text edge to edge on a phone, but the printed frame comes back so the screen reads as a mushaf page.
     const column = mushafTextColumnBox(svgText)
-    const ink = column || mushafInkBox(svgText)
+    const ink = column
+      ? mushafUnionBox(column, mushafOrnamentBox(svgText))
+      : mushafInkBox(svgText)
     // A box with no width or height is one stray path, not a page: that page keeps the plain symmetric padding.
     if (ink && ink.w > nw * 0.1 && ink.h > nh * 0.1) {
       const padX = ink.w * 0.004
