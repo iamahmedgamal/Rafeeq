@@ -20,10 +20,12 @@ test('the four national ID prices reach the screen with the delivery time each o
   assert.match(app, /\{o\.duration&&<span[^>]*>\{o\.duration\}<\/span>\}/, 'the option chip does not print the delivery time')
 })
 
-test('the read date under the paper list prints the Egyptian day/month/year, like the sources fold', () => {
+test('the read date under the paper list prints in words, like the sources fold', () => {
   const line = app.split('\n').find(l => l.includes('data-testid="service-docs-read"'))
   assert.ok(line, 'the paper list lost its read line')
-  assert.match(line, /dmy\(n\.readDate\)/, 'the read date prints as yyyy-mm-dd while every other date on the screen prints d/m/y')
+  // The read day prints in words like every other date on the screen (9 Dec, Ahmed). The point of the assertion is
+  // unchanged: the day is formatted, never a raw machine date.
+  assert.match(line, /arDate\(n\.readDate\)/, 'the read date prints as yyyy-mm-dd while every other date on the screen prints in words')
 })
 
 test('every paper on the card names a page that can be opened, and the student certificate keeps the centre page', () => {

@@ -1,6 +1,6 @@
 import {privacyIdentity,privacySections,deletionAttemptMessage} from './privacyCopy.js'
 import {ticketKindLabel} from './utils/ticketLabels.js'
-import {dmy} from './utils/dateFormat.js'
+import {arDate} from './utils/dateFormat.js'
 import { arCount } from './utils/arPlural'
 import { REQUEST_TYPE_COUNT, UNPUBLISHED_TRIP_COUNT, REQUIRED_TRIP_COUNT } from './utils/arabicCount'
 import HolidaysCard from './components/HolidaysCard'
@@ -404,7 +404,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
                   </button>
                 </li>)}
               </ul>
-              {(()=>{const n=docsReadNote(cur.id);return n&&<p data-testid="service-docs-read" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{(lang==='en'?'Read from ':'المصدر: ')}{n.title}{lang==='en'?' on ':' · اتقرأ في '}<bdi dir="ltr">{dmy(n.readDate)}</bdi></p>})()}
+              {(()=>{const n=docsReadNote(cur.id);return n&&<p data-testid="service-docs-read" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{(lang==='en'?'Read from ':'المصدر: ')}{n.title}{lang==='en'?' on ':' · اتقرأ في '}<bdi dir="auto">{arDate(n.readDate)}</bdi></p>})()}
               {extra.length>0&&<details data-testid="service-docs-conditional" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">ورقة زيادة لو حالتك كذا ({extra.length})</summary><ul className="mt-2 divide-y divide-slate-100 dark:divide-night-line">{extra.map(r=><li key={r.key} className="flex items-start gap-2 py-1">
                   <button type="button" aria-pressed={r.checked} onClick={()=>{haptic(6);setDocHave(p=>({...p,[r.key]:!p[r.key]}))}} className="flex min-w-0 flex-1 items-start gap-2 text-right">
                     {r.checked
@@ -458,13 +458,13 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
                     add(v&&v.source,v&&v.sourceSource,(v&&v.checkedAt)||cur.checkedAt)
                     for(const src of (Array.isArray(v?.sources)?v.sources:[]))add(src.label,src.url,(v&&v.checkedAt)||cur.checkedAt)
                     for(const d of ds){const own=docSources(d,cur.id);for(const src of own)add(src.label,src.url,(d&&d.citationDate)||(v&&v.checkedAt)||cur.checkedAt||'')}
-                    return rows.length?<div data-testid="service-source-list" className="space-y-1">{rows.map(r=><p key={r.url} className="break-words"><a href={r.url} target="_blank" rel="noreferrer" className="font-semibold underline">{r.label}</a>{r.date&&<> · قرئ <bdi dir="ltr" className="whitespace-nowrap">{dmy(r.date)}</bdi></>}</p>)}</div>:null})()}
+                    return rows.length?<div data-testid="service-source-list" className="space-y-1">{rows.map(r=><p key={r.url} className="break-words"><a href={r.url} target="_blank" rel="noreferrer" className="font-semibold underline">{r.label}</a>{r.date&&<> · قرئ <bdi dir="auto" className="whitespace-nowrap">{arDate(r.date)}</bdi></>}</p>)}</div>:null})()}
                   {short&&<p>{short}</p>}
                   {keep.map((line,i)=><p key={i}><ClampText text={line}/></p>)}
                   {tplHas&&(()=>{const ov=v&&v.online!==undefined?v.online:null,t=ov!==null?ov:(cur.online?pickLang(cur,'online',lang):'');return t?<p>{t}</p>:null})()}
                   {((v&&v.sourceNote)||cur.sourceNote)&&<p>{(v&&v.sourceNote)||cur.sourceNote}</p>}
                   {(()=>{const st=catalogEvidence(cur).state;return st==='stale'?<p data-testid="service-source-stale">المراجعة قديمة · محتاجة تحديث</p>:null})()}
-                  {cur.contentEdit?.verification==='unconfirmed'&&<p data-testid="service-manual-edit-detail">التعديل اليدوي مسجّل بتاريخ <bdi dir="ltr">{dmy(String(cur.contentEdit.recordedAt||'').slice(0,10))}</bdi>، ومش مراجعة رسمية أو اعتماد للرسوم، والمصدر القديم يخص النسخة السابقة أو الحقول غير المعدّلة.</p>}
+                  {cur.contentEdit?.verification==='unconfirmed'&&<p data-testid="service-manual-edit-detail">التعديل اليدوي مسجّل بتاريخ <bdi dir="auto">{arDate(String(cur.contentEdit.recordedAt||'').slice(0,10))}</bdi>، ومش مراجعة رسمية أو اعتماد للرسوم، والمصدر القديم يخص النسخة السابقة أو الحقول غير المعدّلة.</p>}
                   {sn.map((line,i)=><p key={i}><ClampText text={line}/></p>)}
                   {vs.length>0&&<p>{VARIANTS_NOTE}</p>}
             {Array.isArray(v?.sources)&&<div className="flex flex-col gap-1 text-xs">{v.sources.filter(source=>/^https:\/\//.test(source.url)).map(source=><a key={source.url} href={source.url} target="_blank" rel="noreferrer" className="break-words font-bold text-brand underline dark:text-mint">{source.label}</a>)}</div>}

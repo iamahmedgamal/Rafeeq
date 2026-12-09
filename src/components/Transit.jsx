@@ -605,7 +605,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         <div className="flex flex-wrap gap-1.5">
           {BRT_ROUTE.fares.map(f=><span key={f.label} className="rounded-xl bg-paper px-2.5 py-1 text-xs font-bold dark:bg-night">{f.label}: <span className="text-brand">{f.price}</span></span>)}
           {BRT_ROUTE.faresNote&&<span className="text-xs text-slate-500 dark:text-slate-400">{BRT_ROUTE.faresNote}</span>}
-          {BRT_ROUTE.faresSource&&<p data-testid="brt-fare-source" className="w-full text-xs leading-5 text-slate-500 dark:text-slate-400">التعريفة من <a href={BRT_ROUTE.faresSourceUrl} target="_blank" rel="noreferrer" className="underline">صفحة محافظة القاهرة للأتوبيس الترددي</a>{BRT_ROUTE.faresCheckedAt?<>، اتقرأت <bdi dir="ltr">{arDate(BRT_ROUTE.faresCheckedAt)}</bdi></>:null}.</p>}
+          {BRT_ROUTE.faresSource&&<p data-testid="brt-fare-source" className="w-full text-xs leading-5 text-slate-500 dark:text-slate-400">التعريفة من <a href={BRT_ROUTE.faresSourceUrl} target="_blank" rel="noreferrer" className="underline">صفحة محافظة القاهرة للأتوبيس الترددي</a>{BRT_ROUTE.faresCheckedAt?<>، اتقرأت <bdi dir="auto">{arDate(BRT_ROUTE.faresCheckedAt)}</bdi></>:null}.</p>}
         </div>
         <input value={brtQ} onChange={e=>setBrtQ(e.target.value)} placeholder="ابحث باسم محطة الأتوبيس الترددي (مثال: عدلي منصور، المعادي، المريوطية)..." className="min-h-11 w-full rounded-xl border border-softgray bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
       </div>
@@ -663,8 +663,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         </div>
         {n.fares&&<p className="text-brand font-bold">{n.fares}</p>}
         {n.faresUnannounced&&<p data-testid="lrt-fare-unannounced" className="font-bold text-ink/80 dark:text-white/80">التعريفة مش معلنة على صفحة رسمية.</p>}
-        {n.faresPageUrl&&<p data-testid="lrt-fare-page" className="text-xs leading-5 text-slate-500 dark:text-slate-400">آخر صفحة رسمية اتقرأت: <a href={n.faresPageUrl} target="_blank" rel="noreferrer" className="underline">صفحة المونوريل على بوابة محافظة القاهرة</a>، <bdi dir="ltr">{arDate(n.faresPageReadAt)}</bdi> — بتنشر المحطات ومش بتنشر التعريفة.</p>}
-        {n.faresSourceUrl&&<p data-testid="lrt-fare-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">التعريفة من <a href={n.faresSourceUrl} target="_blank" rel="noreferrer" className="underline">صفحة محافظة القاهرة</a>{n.faresCheckedAt?<>، اتقرأت <bdi dir="ltr">{arDate(n.faresCheckedAt)}</bdi></>:null}.</p>}
+        {n.faresPageUrl&&<p data-testid="lrt-fare-page" className="text-xs leading-5 text-slate-500 dark:text-slate-400">آخر صفحة رسمية اتقرأت: <a href={n.faresPageUrl} target="_blank" rel="noreferrer" className="underline">صفحة المونوريل على بوابة محافظة القاهرة</a>، <bdi dir="auto">{arDate(n.faresPageReadAt)}</bdi> — بتنشر المحطات ومش بتنشر التعريفة.</p>}
+        {n.faresSourceUrl&&<p data-testid="lrt-fare-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">التعريفة من <a href={n.faresSourceUrl} target="_blank" rel="noreferrer" className="underline">صفحة محافظة القاهرة</a>{n.faresCheckedAt?<>، اتقرأت <bdi dir="auto">{arDate(n.faresCheckedAt)}</bdi></>:null}.</p>}
         {n.hours&&<p className="text-ink/80 dark:text-white/80">{n.hours}</p>}
         <div className="flex flex-wrap gap-4">{n.stations.map((s,i)=>{const hasXY=hasCatalogCoordinates(s);const Tag=hasXY?'a':'span';return <Tag key={i} {...(hasXY?{href:`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`,target:'_blank',rel:'noreferrer'}:{})} title={s.hub||s.name} className="relative inline-flex items-center gap-1 rounded-xl bg-paper border border-slate-200 px-2.5 py-1.5 font-semibold after:absolute after:inset-x-0 after:-inset-y-[7px] after:content-[''] dark:bg-night dark:border-night-line"><MapPin size={12} className="text-brand"/><span>{s.name}</span>{s.hub&&<span className="rounded bg-amber-100 px-1 text-xs font-bold text-amber-800">تبادلية</span>}</Tag>})}</div>
       </div>)}
@@ -757,7 +757,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
               <BusDocument row={b}/>
               <BusFareDetails row={b}/>
               {b.note&&<p className="text-xs text-slate-500 dark:text-slate-400">{b.note}</p>}
-              {b.contentEdit&&<p data-testid="bus-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · <bdi dir="ltr" className="whitespace-nowrap">{arDate(b.contentEdit.sourceDate)}</bdi> · <a href={b.contentEdit.sourceUrl} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المصدر القديم مش تأكيد للمسار الجديد.</p>}
+              {b.contentEdit&&<p data-testid="bus-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · <bdi dir="auto" className="whitespace-nowrap">{arDate(b.contentEdit.sourceDate)}</bdi> · <a href={b.contentEdit.sourceUrl} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المصدر القديم مش تأكيد للمسار الجديد.</p>}
               {b.unconfirmed&&!b.contentEdit&&<p data-testid="bus-unconfirmed" className="text-xs text-amber-800 dark:text-amber-200">بيانات الخط غير مؤكدة رسمياً — اتأكد من التشغيل قبل التحرك.</p>}
               <BusSourceStatus row={b}/>
               <BusProvenanceNote row={b} grouped={!!run.groupNote}/>
@@ -897,14 +897,14 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
                   {/* The note prints without its parentheses: a wrapped parenthetical in an RTL line puts the
                       opening bracket at one edge and the closing one at the other, which reads as broken text.
                       A short qualifier and the day it priced need no brackets. */}
-                  <p data-testid="intercity-fare-note" className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{fd.note.replace(/^\(|\)$/g,'')}{isValidHttpsUrl(item.sourceUrl)?null:<>{' '}· اتقرأت <bdi dir="ltr">{arDate(item.fareVerifiedAt)}</bdi></>}</p>
+                  <p data-testid="intercity-fare-note" className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{fd.note.replace(/^\(|\)$/g,'')}{isValidHttpsUrl(item.sourceUrl)?null:<>{' '}· اتقرأت <bdi dir="auto">{arDate(item.fareVerifiedAt)}</bdi></>}</p>
                   {item.fareDetail?<details className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                     <summary className="min-h-11 cursor-pointer font-bold">تفاصيل الدرجات</summary>
                     <p data-testid="intercity-fare-detail" className="mt-1 leading-5">{item.fareDetail}</p>
                   </details>:null}
                 </div>
               : <strong className="text-brand">السعر الحالي غير موثق — راجع موقع الشركة</strong>})()}
-            {item.fareVerifiedAt&&isValidHttpsUrl(item.sourceUrl)&&<a data-testid="intercity-fare-source" href={item.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-bold text-brand underline dark:text-mint">مصدر السعر <bdi dir="ltr">{arDate(item.fareVerifiedAt)}</bdi></a>}
+            {item.fareVerifiedAt&&isValidHttpsUrl(item.sourceUrl)&&<a data-testid="intercity-fare-source" href={item.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-bold text-brand underline dark:text-mint">مصدر السعر <bdi dir="auto">{arDate(item.fareVerifiedAt)}</bdi></a>}
             <span data-testid="intercity-schedule">{scheduleLine(item)}</span>
             {routePriceLabel(item)&&<span data-testid="route-start-price" className="w-full font-bold text-amber-800 dark:text-amber-200">{routePriceLabel(item)}</span>}
             {item.duration&&<span className="inline-flex items-center gap-1"><Clock size={13} aria-hidden="true"/>{item.duration}</span>}

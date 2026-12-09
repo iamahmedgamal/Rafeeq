@@ -1,5 +1,6 @@
 import {useEffect,useRef,useState,useMemo} from 'react'
 import {isValidHttpsUrl} from '../utils/dataValidation'
+import {arDate} from '../utils/dateFormat.js'
 import {OFFICE_CATS_BY_SERVICE,HIDDEN_OFFICE_CATS} from '../utils/officeCats'
 import {usePublishedConfig} from '../utils/publishedConfig'
 import {normalizeAppContent} from '../utils/appContent'
@@ -11,7 +12,8 @@ import {OFFICE_PAGE_LIMIT,OFFICE_SOURCE_TIMEOUT_MS,mergeOfficeRows,officeSliceFi
 
 const CAT_LABEL={civil:'سجلات مدنية',traffic:'مرور',tax:'مأموريات ضرائب',courts:'محاكم'}
 const hostOf=url=>{try{return new URL(url).hostname.replace(/^www\./,'')}catch{return ''}}
-const dmy=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));return m?`${m[3]}/${m[2]}/${m[1]}`:(/^\d{4}$/.test(String(s||''))?'':'')}
+// The rows carry a read day as yyyy-mm-dd. A bare year is not a day, so it prints nothing; a real day prints in words.
+const readDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||''))?arDate(s):''
 
 // A read that takes longer than this is a failed read for the screen, not a spinner that never ends.
 function withTimeout(read, ms = OFFICE_SOURCE_TIMEOUT_MS) {
@@ -100,7 +102,7 @@ export default function OfficesDirectory({id,lang='ar'}){
           {r.address&&<p className="mt-1 break-words">{r.address}</p>}
           {r.hours&&<p className="mt-1">{trEn('المواعيد:', lang)} {r.hours}</p>}
           {r.phone&&<p className="mt-1">{trEn('تليفون:', lang)} <bdi dir="ltr">{r.phone}</bdi></p>}
-          <p className="mt-1 flex flex-wrap gap-x-3 text-xs">{links.map((s,i)=><a key={i} href={s.url} target="_blank" rel="noopener noreferrer" className="underline">{trEn('المصدر', lang)} {i+1}{hostOf(s.url)?` · ${hostOf(s.url)}`:''}{dmy(s.checkedAt)?` (${dmy(s.checkedAt)})`:''}</a>)}</p>{!links.length&&<p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{trEn('مفيش رابط مصدر للمكتب ده. اتأكد قبل ما تروح.', lang)}</p>}
+          <p className="mt-1 flex flex-wrap gap-x-3 text-xs">{links.map((s,i)=><a key={i} href={s.url} target="_blank" rel="noopener noreferrer" className="underline">{trEn('المصدر', lang)} {i+1}{hostOf(s.url)?` · ${hostOf(s.url)}`:''}{arDate(s.checkedAt)?` (${arDate(s.checkedAt)})`:''}</a>)}</p>{!links.length&&<p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{trEn('مفيش رابط مصدر للمكتب ده. اتأكد قبل ما تروح.', lang)}</p>}
         </li>})}
       </ul>
       {shown.length>60&&<button type="button" onClick={()=>setShowAll(v=>!v)} className="min-h-11 w-full rounded-xl border border-slate-300 py-2 font-bold text-brand dark:border-night-line">{showAll?trEn('اعرض أول 60 بس', lang):`${trEn('عرض باقي النتائج', lang)} (${shown.length-60})`}</button>}

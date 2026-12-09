@@ -29,7 +29,7 @@ export const EMBASSY_CHECKS = {
   "status": "matched",
   "supported": "العنوان والتليفون فقط",
   "source": "https://www.mofa.gov.bh/en/foreign-missions-and-accredited-organizations",
-  "note": "عنوان الماحوز ورقم التليفون من دليل خارجية البحرين، اتقرأ 22/11/2026. الإحداثيات وساعات العمل مش متحققة، فزر الخريطة مش ظاهر.",
+  "note": "عنوان الماحوز ورقم التليفون من دليل خارجية البحرين، اتقرأ 22 نوفمبر 2026. الإحداثيات وساعات العمل مش متحققة، فزر الخريطة مش ظاهر.",
   "hideMap": true,
   "hoursUnverified": true
 }

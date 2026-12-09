@@ -15,7 +15,7 @@ import {placePhoneIsSourced} from '../utils/placesSchema'
 import {telHref} from '../utils/telHref'
 import CatalogEvidence from './ui/CatalogEvidence'
 import {MapPin,Phone,ExternalLink,X} from 'lucide-react'
-import {dmy} from '../utils/dateFormat.js'
+import {arDate} from '../utils/dateFormat.js'
 import {trEn} from '../utils/i18nContent'
 export default function Places({id,lang='ar'}){
   const content=usePublishedConfig('appContent',normalizeAppContent)
@@ -62,7 +62,7 @@ export default function Places({id,lang='ar'}){
     setNearest({lat:res.lat,lng:res.lng});setLocBusy(false)
   }
 
-  const textEvidence=record=><>{record?.placeServiceSource&&<p data-testid="place-service-source" className="text-xs leading-5 text-amber-800 dark:text-amber-200">{trEn('ربط المكتب بالخدمة تعديل إداري غير مؤكد رسميًا', lang)} · <bdi dir="ltr">{dmy(record.placeServiceSource.date)}</bdi> · <a href={record.placeServiceSource.url} target="_blank" rel="noreferrer" className="underline">{trEn('مصدر ربط الخدمة', lang)}</a></p>}{record?.placeTextSource&&<p data-testid="place-text-source" className="text-xs leading-5 text-amber-800 dark:text-amber-200">{trEn('تعديل إداري بمصدر للحقول:', lang)} {record.placeTextSource.fields.map(key=>trEn({name:'الاسم',lat:'خط العرض التقريبي',lng:'خط الطول التقريبي',address:'العنوان',hours:'المواعيد',phone:'الهاتف',url:'الموقع'}[key], lang)).join('، ')} · <bdi dir="ltr">{dmy(record.placeTextSource.date)}</bdi> · <a href={record.placeTextSource.url} target="_blank" rel="noreferrer" className="underline">{trEn('مصدر التعديل', lang)}</a>. {trEn('مش تأكيد رسمي أو توثيق للإحداثيات.', lang)}</p>}</>
+  const textEvidence=record=><>{record?.placeServiceSource&&<p data-testid="place-service-source" className="text-xs leading-5 text-amber-800 dark:text-amber-200">{trEn('ربط المكتب بالخدمة تعديل إداري غير مؤكد رسميًا', lang)} · <bdi dir="auto">{arDate(record.placeServiceSource.date)}</bdi> · <a href={record.placeServiceSource.url} target="_blank" rel="noreferrer" className="underline">{trEn('مصدر ربط الخدمة', lang)}</a></p>}{record?.placeTextSource&&<p data-testid="place-text-source" className="text-xs leading-5 text-amber-800 dark:text-amber-200">{trEn('تعديل إداري بمصدر للحقول:', lang)} {record.placeTextSource.fields.map(key=>trEn({name:'الاسم',lat:'خط العرض التقريبي',lng:'خط الطول التقريبي',address:'العنوان',hours:'المواعيد',phone:'الهاتف',url:'الموقع'}[key], lang)).join('، ')} · <bdi dir="auto">{arDate(record.placeTextSource.date)}</bdi> · <a href={record.placeTextSource.url} target="_blank" rel="noreferrer" className="underline">{trEn('مصدر التعديل', lang)}</a>. {trEn('مش تأكيد رسمي أو توثيق للإحداثيات.', lang)}</p>}</>
   const govs=['الكل',...Array.from(new Set(list.map(p=>placeGovernorate(p))))]
   const filteredList=list.filter(p=>{
     if(gov!=='الكل'&&placeGovernorate(p)!==gov)return false

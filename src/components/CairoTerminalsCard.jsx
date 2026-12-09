@@ -31,7 +31,7 @@ export default function CairoTerminalsCard({ lang = 'ar' }) {
     <div data-testid="cairo-terminals" className="space-y-2 rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
       <p className="flex items-center gap-1 font-bold"><MapPin size={14} aria-hidden="true"/> {trEn('المواقف النهائية والخطوط اللي بتخدمها', lang)}</p>
       <p data-testid="cairo-terminals-provenance" className="leading-5 text-slate-600 dark:text-slate-300">
-        {trEn('المحطات من مستند المحافظة «المحطات النهائية بنطاق محافظة القاهرة» المطبوع في', lang)} <bdi dir="ltr">{arDate(CTA_TERMINALS_PRINTED)}</bdi>. {trEn('وعدد الخطوط اللي بتبدأ أو تنتهي عند الموقف من مسح', lang)} <bdi dir="ltr">{TFC_ATTRIBUTION}</bdi> {trEn('الميداني', lang)} <bdi dir="ltr">{TFC_FIELDWORK}</bdi>، {trEn('منشور برخصة', lang)} <bdi dir="ltr">{TFC_LICENCE}</bdi>، {trEn('نطاق البيانات', lang)} <bdi dir="ltr">{wordsRange(TFC_FEED_PERIOD)}</bdi>.
+        {trEn('المحطات من مستند المحافظة «المحطات النهائية بنطاق محافظة القاهرة» المطبوع في', lang)} <bdi dir="auto">{arDate(CTA_TERMINALS_PRINTED)}</bdi>. {trEn('وعدد الخطوط اللي بتبدأ أو تنتهي عند الموقف من مسح', lang)} <bdi dir="ltr">{TFC_ATTRIBUTION}</bdi> {trEn('الميداني', lang)} <bdi dir="ltr">{TFC_FIELDWORK}</bdi>، {trEn('منشور برخصة', lang)} <bdi dir="ltr">{TFC_LICENCE}</bdi>، {trEn('نطاق البيانات', lang)} <bdi dir="ltr">{wordsRange(TFC_FEED_PERIOD)}</bdi>.
       </p>
       <p className="leading-5 text-amber-800 dark:text-amber-200">
         {trEn('دي بيانات مسح، مش مباشرة: بتقول الخطوط اللي بتخدم كل موقف، ومش بتقول إن فيه مكان فاضي ولا ميعاد الرحلة الجاية.', lang)}
@@ -40,7 +40,7 @@ export default function CairoTerminalsCard({ lang = 'ar' }) {
         {trEn('الكارت بيسرد', lang)} <bdi dir="ltr">{join.stations}</bdi> {trEn('محطة نهائية زي ما المستند بيطبعها. المسح غطى', lang)} <bdi dir="ltr">{join.surveyed}</bdi> {trEn('موقف، و', lang)} <bdi dir="ltr">{join.counted}</bdi> {trEn('منهم بس اتطابقوا بالاسم مع محطة مطبوعة، فـ', lang)} <bdi dir="ltr">{join.uncounted}</bdi> {trEn('محطة من غير عدد، وده مش معناه إن مفيش خطوط.', lang)}
       </p>
       <p data-testid="cairo-terminals-coverage" className="leading-5 text-slate-600 dark:text-slate-300">
-        {trEn('التغطية: من', lang)} <bdi dir="ltr">{coverage.terminals}</bdi> {trEn('موقف مطبوع في مستند المحافظة،', lang)} <bdi dir="ltr">{coverage.matched}</bdi> {trEn('لهم شكل مطبوع،', lang)} <bdi dir="ltr">{coverage.candidate}</bdi> {trEn('محتاجين تأكيد، و', lang)} <bdi dir="ltr">{coverage.unmatched}</bdi> {trEn('من غير شكل مطبوع. مبني في', lang)} <bdi dir="ltr">{arDate(coverage.builtAt)}</bdi>، {trEn('ومسح، مش لايف.', lang)} {trEn('وفي', lang)} <bdi dir="ltr">{coverage.printedEndsWithNoTerminal}</bdi> {trEn('نهاية خط مطبوع من غير سجل موقف، فالمطابق مش معناها إن الباقي مش موجود.', lang)}
+        {trEn('التغطية: من', lang)} <bdi dir="ltr">{coverage.terminals}</bdi> {trEn('موقف مطبوع في مستند المحافظة،', lang)} <bdi dir="ltr">{coverage.matched}</bdi> {trEn('لهم شكل مطبوع،', lang)} <bdi dir="ltr">{coverage.candidate}</bdi> {trEn('محتاجين تأكيد، و', lang)} <bdi dir="ltr">{coverage.unmatched}</bdi> {trEn('من غير شكل مطبوع. مبني في', lang)} <bdi dir="auto">{arDate(coverage.builtAt)}</bdi>، {trEn('ومسح، مش لايف.', lang)} {trEn('وفي', lang)} <bdi dir="ltr">{coverage.printedEndsWithNoTerminal}</bdi> {trEn('نهاية خط مطبوع من غير سجل موقف، فالمطابق مش معناها إن الباقي مش موجود.', lang)}
       </p>
       <div className="space-y-1">
         {shown.map(row => (

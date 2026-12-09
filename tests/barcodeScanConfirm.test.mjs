@@ -152,16 +152,19 @@ test('a card with no ruling offers the report before anything was sent', () => {
   assert.match(src, /reportState===''&&<button[^>]*onClick=\{reportUnknown\}/, 'the card has no one-tap report')
 })
 
+// These review dates used to print as numbers while the rest of the app prints days in words. The assertions
+// pinned the numbers; they now pin the words (9 Dec, Ahmed). What they check has not changed: the date is read from
+// the right field and carries its label.
 test('the brand card says when its source was read', () => {
   const src = read('src/components/ProductsDirectory.jsx')
   assert.match(src, /brandReviewedAt/, 'the card never shows when the brand row was last reviewed')
-  assert.match(src, /isoToDmy\(brandHit\?\.checkedAt/, 'the review date is not read from the brand row')
+  assert.match(src, /arDate\(brandHit\?\.checkedAt/, 'the review date is not read from the brand row')
   assert.match(src, /Last reviewed|آخر مراجعة/, 'no label for the review date')
 })
 
 test('the product sheet says when its source was read, the same way the brand card does', () => {
   const src = read('src/components/ProductSheet.jsx')
-  assert.match(src, /isoToDmy\(row\.verifiedAt\)/, 'the sheet does not print the day the record was verified')
+  assert.match(src, /arDate\(row\.verifiedAt\)/, 'the sheet does not print the day the record was verified')
   assert.match(src, /Last reviewed |آخر مراجعة /, 'no label for the review date on the sheet')
 })
 
@@ -171,11 +174,11 @@ test('the scanned product card says when its source was read', () => {
   assert.ok(at > 0, 'the scanned card block is not where this test expects it')
   const block = src.slice(at, at + 1400)
   assert.match(block, /آخر مراجعة /, 'the scanned card prints a source with no review date')
-  assert.match(block, /dmy\(row\.verifiedAt\)/, 'the review date is not read from the record')
+  assert.match(block, /arDate\(row\.verifiedAt\)/, 'the review date is not read from the record')
 })
 
 test('the classification history labels its date in the same Egyptian order as the cards', () => {
   const src = read('src/components/PublicProductHistory.jsx')
-  assert.match(src, /isoToDmy\(productHistoryDate\(row\.at\)\)/, 'the history date is not shown as day/month/year')
+  assert.match(src, /arDate\(productHistoryDate\(row\.at\)\)/, 'the history date is not shown in words')
   assert.match(src, /'التاريخ '|'Date '/, 'the history date carries no label')
 })

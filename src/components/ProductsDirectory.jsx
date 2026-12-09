@@ -12,7 +12,6 @@ import { alternativesFor, codeFromScan, currentProductClassification, displayBar
 import { EGYPT_PRODUCTS_SEED } from '../data/productsSeed'
 import { mergeProductSources } from '../utils/productMerge'
 import { missReportState, reportBarcodeMiss, silentAutoReportState, validMissCode } from '../utils/barcodeMiss'
-import { isoToDmy } from '../utils/dateFormat'
 import { watchBarcode, readWatched } from '../utils/barcodeWatch'
 import { nextScanHold } from '../utils/scanHold'
 import { brandAliasesFor, canonicalBrandKey } from '../data/brandAliases'
@@ -42,7 +41,7 @@ import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent } from '../utils/appContent'
 import { uiTextMap } from '../utils/uiText'
 import { isValidHttpsUrl } from '../utils/dataValidation'
-import { dmy } from '../utils/dateFormat.js'
+import { arDate } from '../utils/dateFormat.js'
 
 const input = 'min-w-0 w-full rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night'
 const action = 'rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white disabled:opacity-50'
@@ -193,7 +192,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
   const brandSourceName = useMemo(() => { try { return new URL(brandHit?.source || '').hostname.replace(/^www\./, '') } catch { return '' } }, [brandHit])
   // A source with no date says nothing about how current the verdict is. The row carries the day it was
   // read, so the card prints it next to the source, as its own field and never inside a sentence.
-  const brandReviewedAt = useMemo(() => isoToDmy(brandHit?.checkedAt || ''), [brandHit])
+  const brandReviewedAt = useMemo(() => arDate(brandHit?.checkedAt || ''), [brandHit])
   // Where the barcode is registered, from the GS1 prefix. It is a fact about the number, not a verdict:
   // the same number can be on a product made anywhere.
   const gs1Hint = useMemo(() => exact ? gs1CountryHint(exact) : null, [exact])
@@ -467,7 +466,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       const facts=[label[classification][en?1:0],policyNote,!inherited&&row.campaign&&classification!=='unknown'?[row.campaign,row.reason].filter(Boolean).join('\n'):'',
         row.alternatives?.length?tr('بدائل لها مصادر: ','Sourced alternatives: ')+row.alternatives.map(item=>item.name).join(' · '):''].filter(Boolean)
       const image=await generateStudioCardPng({title:name,kind:'product',source:row.source,
-        body:facts.join('\n').slice(0,650),attribution:tr('آخر مراجعة: ','Reviewed: ')+dmy(row.verifiedAt)+' · '+new URL(row.source).hostname},'portrait')
+        body:facts.join('\n').slice(0,650),attribution:tr('آخر مراجعة: ','Reviewed: ')+arDate(row.verifiedAt)+' · '+new URL(row.source).hostname},'portrait')
       if(!image)throw new Error('empty card')
       await shareOrDownloadPngBlob(image,'rafeeq-product.png',name,{preview:true})
     }catch{setStatus(tr(tx('products-card-failed'),'The product card could not be generated.'))}
@@ -634,9 +633,9 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
         {!scanView&&<details className="text-xs" open={Boolean(exact)}>
           <summary className="cursor-pointer font-bold text-brand dark:text-mint">{tr(tx('products-details-sources'),'Details & sources')}</summary>
           <div className="mt-2 space-y-2">
-            <p>{row.verifiedAt?<>{tr(tx('products-last-review'),'Last reviewed')} <bdi>{dmy(row.verifiedAt)}</bdi></>:tr(tx('products-review-date-missing'),'Review date unavailable')}</p>
+            <p>{row.verifiedAt?<>{tr(tx('products-last-review'),'Last reviewed')} <bdi>{arDate(row.verifiedAt)}</bdi></>:tr(tx('products-review-date-missing'),'Review date unavailable')}</p>
             {hasSource&&<a className={link} href={row.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr(tx('products-data-source'),'Product source')}</a>}
-            {rawClass==='reviewed'&&row.campaign&&<div><p className="font-semibold">{tr('سجل مراجعة قديم (مش حكم):','Earlier review note (not a verdict):')}</p><p>{row.campaign} · {row.reason} · <bdi>{dmy(row.verifiedAt)}</bdi></p>{isValidHttpsUrl(row.campaignSource)&&<a className={link} href={row.campaignSource} target="_blank" rel="noreferrer">{tr('المصدر','Source')}</a>}</div>}
+            {rawClass==='reviewed'&&row.campaign&&<div><p className="font-semibold">{tr('سجل مراجعة قديم (مش حكم):','Earlier review note (not a verdict):')}</p><p>{row.campaign} · {row.reason} · <bdi>{arDate(row.verifiedAt)}</bdi></p>{isValidHttpsUrl(row.campaignSource)&&<a className={link} href={row.campaignSource} target="_blank" rel="noreferrer">{tr('المصدر','Source')}</a>}</div>}
             {!row.brand&&<p>{tr('هوية العلامة التجارية مش متحققة في السجل ده. تشابه اسم المنتج وحده مش دليل إنه تابع لشركة بنفس الاسم.','This record has no verified brand identity. A matching product name alone does not prove ownership.')}</p>}
             {classification==='unknown'&&<p>{tr('التصنيف محتاج مراجعة حسب المعايير الحالية.','Classification needs review under the current criteria.')}</p>}
             {inherited&&<BrandSourceDetails row={policyReference} tr={tr}/>}
@@ -656,7 +655,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
           {/* The scanned card carried a source with no date, while the same record's details section
               prints one. A source with no date says nothing about how current the record is, so the
               date sits here as its own field, in the Egyptian day/month/year order. */}
-          {hasSource&&row.verifiedAt&&<span className="text-slate-500 dark:text-slate-400">{tr('آخر مراجعة ','Last reviewed ')}<bdi dir="ltr">{dmy(row.verifiedAt)}</bdi></span>}
+          {hasSource&&row.verifiedAt&&<span className="text-slate-500 dark:text-slate-400">{tr('آخر مراجعة ','Last reviewed ')}<bdi dir="auto">{arDate(row.verifiedAt)}</bdi></span>}
           {hasSource&&row.verifiedAt&&<button type="button" disabled={Boolean(sharing)} className={link} onClick={()=>shareProduct(row,classification)}>{sharing===row.id?tr(tx('products-card-preparing'),'Generating card…'):tr(tx('products-card-share'),'Share product card')}</button>}
         </div>}
       </article>

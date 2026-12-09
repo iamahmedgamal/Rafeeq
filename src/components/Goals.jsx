@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Award, CheckCircle2, Circle, Plus, Target, Trash2, Trophy } from 'lucide-react'
 import DateInput from './ui/DateInput.jsx'
-import { dmy } from '../utils/dateFormat'
+import { arDate } from '../utils/dateFormat'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent } from '../utils/appContent'
 import { uiTextMap, UI_TEXT } from '../utils/uiText'
@@ -75,7 +75,7 @@ export default function Goals({ lang = 'ar' }) {
       <div className="mb-3 flex items-center justify-between gap-2"><h3 className="text-sm font-bold">{t('goals-list-title')}</h3><div className="flex rounded-xl bg-paper p-1 text-xs dark:bg-night">{[['all',t('goals-filter-all')],['active',t('goals-filter-active')],['done',t('goals-filter-done')]].map(([k,l])=><button key={k} onClick={() => setFilter(k)} className={'rounded-lg px-2.5 py-1.5 font-semibold '+(filter === k ? 'bg-white text-nile shadow-sm dark:bg-night-2 dark:text-mint' : 'text-slate-500')}>{l}</button>)}</div></div>
       {visible.length ? <div className="space-y-2">{visible.map(x => <div key={x.id} className="flex items-center gap-2 rounded-2xl border border-line p-3 dark:border-night-line">
         <button onClick={() => toggle(x.id)} aria-label={x.done ? t('goals-mark-undone') : t('goals-mark-done')} className="shrink-0 text-brand">{x.done ? <CheckCircle2 size={21}/> : <Circle size={21}/>}</button>
-        <div className="min-w-0 flex-1"><p className={'text-xs font-bold '+(x.done ? 'text-slate-400 line-through' : '')}>{x.title}</p><p className="mt-1 text-xs text-slate-500">{x.category}{x.due ? ` · الموعد ${dmy(x.due)}` : ''}</p></div>
+        <div className="min-w-0 flex-1"><p className={'text-xs font-bold '+(x.done ? 'text-slate-400 line-through' : '')}>{x.title}</p><p className="mt-1 text-xs text-slate-500">{x.category}{x.due ? ` · الموعد ${arDate(x.due)}` : ''}</p></div>
         <button onClick={() => remove(x.id)} aria-label={t('goals-delete')} className="shrink-0 rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600"><Trash2 size={15}/></button>
       </div>)}</div> : <div className="rounded-2xl bg-paper px-4 py-8 text-center dark:bg-night"><Target size={25} className="mx-auto text-brand"/><p className="mt-2 text-xs font-bold">{items.length ? t('goals-empty-filter') : t('goals-empty-none')}</p><p className="mt-1 text-xs text-slate-500">{t('goals-empty-hint')}</p></div>}
     </div>

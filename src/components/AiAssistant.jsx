@@ -1,5 +1,5 @@
 import { createPortal } from 'react-dom'
-import { dmy, dmyTime } from '../utils/dateFormat'
+import { arDate, dmyTime } from '../utils/dateFormat'
 import { HEALTH_FEATURES } from '../utils/features'
 import { useEffect, useRef, useState } from 'react'
 import { useModal } from '../utils/useModal'
@@ -69,7 +69,7 @@ function ServiceAnswer({ data, isEn, onOpen }) {
         </div>)}
       </dl>}
       {data.checkedAt && <p className="mt-2 text-xs leading-4 text-slate-400">
-        {isEn ? 'Last checked ' : 'آخر مراجعة '}{dmy(data.checkedAt)}{data.sourceTitle ? ' · ' + data.sourceTitle : ''}
+        {isEn ? 'Last checked ' : 'آخر مراجعة '}{arDate(data.checkedAt)}{data.sourceTitle ? ' · ' + data.sourceTitle : ''}
       </p>}
       <button type="button" onClick={onOpen} className="mt-2 inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-brand px-3.5 py-1.5 text-[12px] font-bold text-white transition active:scale-95">
         <BookOpen size={13} />{isEn ? 'Open the service in Rafeeq' : tx('ai-open-service')}

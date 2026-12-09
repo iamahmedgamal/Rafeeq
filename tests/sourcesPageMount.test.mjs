@@ -12,7 +12,9 @@ test('a document line names the host, and the page row above it carries the titl
   assert.ok(page.includes('<bdi dir="ltr">{hostOf(src.url)}</bdi>'), 'a line prints the host of the page that prints it')
   assert.ok(!page.includes('src.title || hostOf(src.url)'), 'the long page title is not repeated under every line')
   assert.ok(page.includes('String(row.page.title || hostOf(row.page.url))'), 'the title is on the page row')
-  assert.ok(page.includes("dmy(row.page.readDate)"), 'and the read date sits beside it')
+  // The read date prints in words like every other day on the screen (9 Dec, Ahmed); the assertion still checks that
+  // it is the page row's own read date sitting beside the title.
+  assert.ok(page.includes("arDate(row.page.readDate)"), 'and the read date sits beside it')
 })
 
 test('one undated page gets one sentence, not one per fee read off it', () => {

@@ -41,7 +41,7 @@ import {initialFamilyTab} from '../utils/familyTab'
 import { haptic } from '../utils/haptics'
 import DateInput from './ui/DateInput.jsx'
 import DateTimeInput from './ui/DateTimeInput.jsx'
-import { dmy, dmyTime } from '../utils/dateFormat.js'
+import { arDate, dmyTime } from '../utils/dateFormat.js'
 
 const ls={
   get:(k,fb)=>{try{const r=localStorage.getItem(k);return r?JSON.parse(r):fb}catch{return fb}},
@@ -866,7 +866,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
         <span className="inline-block rounded-full bg-emerald/15 px-2.5 py-0.5 font-bold text-brand-ink">{item.age}</span>
         <h3 className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint">{item.q}</h3>
         <p className="leading-6 text-slate-600 dark:text-slate-300">{item.a}</p>
-        {item.contentEdit?.verification==='unconfirmed'?<p data-testid="family-guide-manual-entry" className="text-xs leading-6 text-amber-700 dark:text-amber-300">اتعدّلت يدويًا ولسه ما اتأكدتش · <bdi>{dmy(item.contentEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(item.contentEdit.sourceUrl||'')?item.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المراجعة تخص النص المعدّل، والمصدر الأصلي مش تأكيد للنص الجديد.</p>:<p className="text-xs text-slate-400">المصدر: {item.source}</p>}
+        {item.contentEdit?.verification==='unconfirmed'?<p data-testid="family-guide-manual-entry" className="text-xs leading-6 text-amber-700 dark:text-amber-300">اتعدّلت يدويًا ولسه ما اتأكدتش · <bdi>{arDate(item.contentEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(item.contentEdit.sourceUrl||'')?item.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المراجعة تخص النص المعدّل، والمصدر الأصلي مش تأكيد للنص الجديد.</p>:<p className="text-xs text-slate-400">المصدر: {item.source}</p>}
       </div>)}
     </div>}
 

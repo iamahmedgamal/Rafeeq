@@ -29,11 +29,11 @@ export default function GovTariffCard({ lang = 'ar' }) {
     {rec && rec.state === 'none' && <p data-testid="gov-tariff-none" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{trEn('مفيش صفحة رسمية منشورة لتعريفة محافظة {gov} لحد الآن، فمفيش أرقام نعرضها.', lang, { gov: rec.gov })}{rec.detail ? ` ${rec.detail}` : ''}</p>}
 
     {rec && rec.state !== 'none' && <>
-      <p data-testid="gov-tariff-head" className="text-xs font-bold leading-5 text-ink/80 dark:text-white/80">{rec.pageLabel} — <bdi dir="ltr">{arDate(rec.date)}</bdi></p>
+      <p data-testid="gov-tariff-head" className="text-xs font-bold leading-5 text-ink/80 dark:text-white/80">{rec.pageLabel} — <bdi dir="auto">{arDate(rec.date)}</bdi></p>
       {rec.values && <div className="flex flex-wrap gap-1.5">{rec.values.map(v => <span key={v.label} className="rounded-xl bg-paper px-2 py-1 text-xs font-semibold text-ink/80 dark:bg-night dark:text-slate-300">{v.label}: <b>{v.fare}</b></span>)}</div>}
       {rec.state === 'no-numbers' && <p data-testid="gov-tariff-no-numbers" className="text-xs font-bold leading-5 text-amber-800 dark:text-amber-300">{trEn('القرار منشور من غير جدول أرقام.', lang)}</p>}
       <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{rec.detail}</p>
-      <p className="text-xs leading-5 text-slate-500 dark:text-slate-400"><a href={rec.pageUrl} target="_blank" rel="noreferrer" className="underline">{rec.pageKind}</a> · {trEn('اتقرأت', lang)} <bdi dir="ltr">{arDate(rec.readAt)}</bdi></p>
+      <p className="text-xs leading-5 text-slate-500 dark:text-slate-400"><a href={rec.pageUrl} target="_blank" rel="noreferrer" className="underline">{rec.pageKind}</a> · {trEn('اتقرأت', lang)} <bdi dir="auto">{arDate(rec.readAt)}</bdi></p>
     </>}
 
     <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{trEn('دي تعريفة المحافظة (قرار المحافظ) — مش سعر موقف معيّن.', lang)}</p>

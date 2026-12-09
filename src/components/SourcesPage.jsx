@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Search } from 'lucide-react'
 import { BUILTIN } from '../data/services.js'
 import MAP from '../data/serviceSourceMap.js'
-import { dmy } from '../utils/dateFormat.js'
+import { arDate } from '../utils/dateFormat.js'
 import { hostOf, catalogueName } from '../utils/officialLinks.js'
 import { feeSourceHref, feeStateOf } from '../utils/feeState.js'
 
@@ -91,7 +91,7 @@ export default function SourcesPage({ lang = 'ar' }) {
             <span className="min-w-0">{row.name}</span>
             <span className="shrink-0 text-end text-xs font-normal text-slate-500 dark:text-slate-400">
               {row.page ? hostOf(row.page.url) : (en ? 'no page' : 'مفيش صفحة')}
-              {row.page && <span data-testid="sources-row-date" className="mt-0.5 block">{row.read ? (en ? 'read ' : 'اتقرأت ') + dmy(row.read) : (en ? 'no read date' : 'مفيش تاريخ قراءة')}</span>}
+              {row.page && <span data-testid="sources-row-date" className="mt-0.5 block">{row.read ? (en ? 'read ' : 'اتقرأت ') + arDate(row.read) : (en ? 'no read date' : 'مفيش تاريخ قراءة')}</span>}
             </span>
           </summary>
           <div className="space-y-2 px-3 pb-3">
@@ -99,14 +99,14 @@ export default function SourcesPage({ lang = 'ar' }) {
               ? <p data-testid="sources-page-line">
                   <a href={row.page.url} target="_blank" rel="noreferrer" className="break-words font-bold text-brand underline dark:text-mint">{String(row.page.title || hostOf(row.page.url))}</a>
                   {' · '}{isCataloguePage(row) ? <>{catalogueName(hostOf(row.page.url))} (<bdi dir="ltr">{hostOf(row.page.url)}</bdi>)</> : <bdi dir="ltr">{hostOf(row.page.url)}</bdi>}
-                  {' · '}{isDate(row.page.readDate) ? (en ? 'read ' : 'اتقرأت ') + dmy(row.page.readDate) : (en ? 'no read date' : 'مفيش تاريخ قراءة')}
+                  {' · '}{isDate(row.page.readDate) ? (en ? 'read ' : 'اتقرأت ') + arDate(row.page.readDate) : (en ? 'no read date' : 'مفيش تاريخ قراءة')}
                 </p>
               : <p data-testid="sources-no-page" className="text-amber-800 dark:text-amber-200">{en ? 'No published page for this service.' : 'مفيش صفحة منشورة للخدمة دي.'}</p>}
             {row.note && <p className="text-slate-500 dark:text-slate-400">{row.note}</p>}
             {row.manual && <p data-testid="sources-manual-edit">
               {en ? 'Manually edited and not confirmed. Input source: ' : 'تعديل يدوي لسه ما اتأكدش. مصدر الإدخال: '}
               {row.manual.url ? <a href={row.manual.url} target="_blank" rel="noreferrer" className="break-words underline"><bdi dir="ltr">{row.manual.url}</bdi></a> : row.manual.note}
-              {row.manual.date ? <> {' · '}{en ? 'recorded ' : 'اتسجل '}<bdi dir="ltr">{dmy(row.manual.date)}</bdi></> : null}
+              {row.manual.date ? <> {' · '}{en ? 'recorded ' : 'اتسجل '}<bdi dir="auto">{arDate(row.manual.date)}</bdi></> : null}
             </p>}
             {row.lines.length > 0 && <div>
               <p className="font-bold">{en ? 'Document lines and the page that prints each one' : 'سطور الأوراق والصفحة اللي بتنشرها'} ({row.lines.length})</p>
@@ -125,7 +125,7 @@ export default function SourcesPage({ lang = 'ar' }) {
                 {row.fees.map((fee, i) => <li key={i} className="flex flex-wrap items-center gap-x-2">
                   <span className="font-bold">{fee.label || (en ? 'fee' : 'رسم')}</span>
                   {fee.url ? <a href={fee.url} target="_blank" rel="noreferrer" className="break-words underline"><bdi dir="ltr">{hostOf(fee.url)}</bdi></a> : <span className="text-amber-800 dark:text-amber-200">{en ? 'no page' : 'مفيش صفحة'}</span>}
-                  {fee.date ? <span className="text-slate-500 dark:text-slate-400">{en ? 'reviewed ' : 'مُراجع '}<bdi dir="ltr">{dmy(fee.date)}</bdi></span> : <span className="text-slate-500 dark:text-slate-400">{en ? 'no date' : 'مفيش تاريخ'}</span>}
+                  {fee.date ? <span className="text-slate-500 dark:text-slate-400">{en ? 'reviewed ' : 'مُراجع '}<bdi dir="auto">{arDate(fee.date)}</bdi></span> : <span className="text-slate-500 dark:text-slate-400">{en ? 'no date' : 'مفيش تاريخ'}</span>}
                   {fee.state && <span className="block text-slate-500 dark:text-slate-400">{fee.state.badge}{' — '}{fee.state.line}</span>}
                 </li>)}
               </ul>

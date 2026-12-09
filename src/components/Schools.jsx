@@ -16,7 +16,7 @@ import { catalogSearchKey, hasCatalogCoordinates, mergeSchoolDirectory, schoolRe
 import { getCurrentCoords } from '../utils/location'
 import { haversineKm } from '../utils/placesSchema'
 import { cachedSchoolPayload, readSchoolSource, schoolBulkPayload, mergeManagedSchoolPage, SCHOOL_MANAGED_LIMIT } from '../utils/schoolSourceRead'
-import { dmy } from '../utils/dateFormat.js'
+import { arDate } from '../utils/dateFormat.js'
 import { trEn } from '../utils/i18nContent'
 import { schoolPortalLabel } from '../utils/officialGovernmentHost'
 
@@ -387,12 +387,12 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
                 <span className="shrink-0 rounded-xl bg-emerald/15 px-2.5 py-1 text-xs font-bold text-brand-ink dark:text-mint">{s.area}</span>
               </div>
               {s.schoolEdit?.verification!=='unconfirmed'&&!Object.keys(schoolFieldEvidence(s)).length && <CatalogEvidence record={s} lang={lang}/>}
-              {s.schoolEdit?.verification==='unconfirmed'&&<p data-testid="school-manual-entry" className="text-xs leading-5 text-amber-700 dark:text-amber-300">{trEn('اتعدّلت يدويًا ولسه ما اتأكدتش ·', lang)} <bdi dir="ltr" className="whitespace-nowrap">{dmy(s.schoolEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(s.schoolEdit.sourceUrl||'')?s.schoolEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">{trEn('مصدر الإدخال', lang)}</a></p>}
+              {s.schoolEdit?.verification==='unconfirmed'&&<p data-testid="school-manual-entry" className="text-xs leading-5 text-amber-700 dark:text-amber-300">{trEn('اتعدّلت يدويًا ولسه ما اتأكدتش ·', lang)} <bdi dir="auto" className="whitespace-nowrap">{arDate(s.schoolEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(s.schoolEdit.sourceUrl||'')?s.schoolEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">{trEn('مصدر الإدخال', lang)}</a></p>}
               {s.address && <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">{s.address}</p>}
               {(schoolStages(s).length > 0 || s.gender) && <p className="mb-2 flex items-start gap-1.5 text-xs text-slate-600 dark:text-slate-300"><Layers size={13} className="mt-0.5 shrink-0" aria-hidden="true" /><span>{[schoolStages(s).join(en?', ':'، '), s.gender].filter(Boolean).join(' · ')}</span></p>}
               {!s.sourceUrl && !s.source && !Object.keys(schoolFieldEvidence(s)).length && (s.address||s.phone||hasCatalogCoordinates(s)) && <p className="mb-2 text-xs text-amber-700 dark:text-amber-300" data-testid="school-contact-unsourced">{trEn('بعض بيانات الدليل قديمة أو غير مؤكدة. أي مراجعة مسجلة تخص حقولها فقط، ومش تأكيد للإحداثيات أو المصروفات. راجع الجهة قبل ما تروح.', lang)}</p>}
               {!!Object.keys(schoolFieldEvidence(s)).length && <div className="mb-2 space-y-1 text-xs leading-5 text-brand dark:text-mint" data-testid="school-field-evidence">
-                {Object.entries(schoolFieldEvidence(s)).filter(([field]) => ['address', 'phone', 'name', 'area'].includes(field)).map(([field, evidence]) => <p key={field}>{({address:trEn('العنوان', lang),phone:trEn('التليفون', lang),name:trEn('الاسم', lang),area:trEn('المنطقة', lang)})[field]}: مراجعة من <a href={evidence.url} target="_blank" rel="noreferrer" className="underline">{trEn('مصدر الجهة', lang)}</a> · <bdi>{dmy(evidence.checkedAt)}</bdi></p>)}
+                {Object.entries(schoolFieldEvidence(s)).filter(([field]) => ['address', 'phone', 'name', 'area'].includes(field)).map(([field, evidence]) => <p key={field}>{({address:trEn('العنوان', lang),phone:trEn('التليفون', lang),name:trEn('الاسم', lang),area:trEn('المنطقة', lang)})[field]}: مراجعة من <a href={evidence.url} target="_blank" rel="noreferrer" className="underline">{trEn('مصدر الجهة', lang)}</a> · <bdi>{arDate(evidence.checkedAt)}</bdi></p>)}
                 <p className="text-amber-700 dark:text-amber-300">{trEn('المراجعة للحقول المذكورة فقط. باقي البيانات، ومنها الإحداثيات والمصروفات، لسه محتاجة تأكيد.', lang)}</p>
               </div>}
               {s.source && <SourceLine s={s} lang={lang} />}
@@ -422,7 +422,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
       <details className="text-xs text-slate-500 dark:text-slate-400"><summary className="cursor-pointer">{trEn('عن مصادر دليل المدارس', lang)}</summary>      <p className="text-center text-xs leading-5 text-slate-500 dark:text-slate-400">
         {SCHOOLS_META.note}<br />
         {trEn('المصدر:', lang)} <a href="https://egyptschools.info/" target="_blank" rel="noreferrer" className="font-bold text-brand underline">{trEn('دليل المدارس المصرية (EgyptSchools.info)', lang)}</a> {trEn('وبوابات وزارة التربية والتعليم', lang)}
-        {typeof syncedSchools?.syncedAt === 'string' && syncedSchools.syncedAt ? ` ${en?'· last synced:':'· آخر مزامنة:'} ${dmy(syncedSchools.syncedAt.slice(0, 10))}` : ` · تاريخ قديم في الدليل (${dmy(SCHOOLS_META.legacyVerifiedAt)}) وده مش تحقق من الصفحات الرسمية، راجع بوابة الجهة قبل التقديم`}
+        {typeof syncedSchools?.syncedAt === 'string' && syncedSchools.syncedAt ? ` ${en?'· last synced:':'· آخر مزامنة:'} ${arDate(syncedSchools.syncedAt.slice(0, 10))}` : ` · تاريخ قديم في الدليل (${arDate(SCHOOLS_META.legacyVerifiedAt)}) وده مش تحقق من الصفحات الرسمية، راجع بوابة الجهة قبل التقديم`}
       </p>
 </details>
 
@@ -459,13 +459,13 @@ function FeeBlock({ f, lang = 'ar' }) {
       <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-bold">
         <Wallet size={14} className="shrink-0" aria-hidden="true" />
         {f.amountText ? <span>{trEn('المصروفات من', lang)} <bdi dir="rtl">{f.amountText}</bdi></span> : <span>{trEn('المصروفات', lang)}</span>}
-        {f.unsure && <span data-testid="school-fee-unsure" className="inline-flex items-center gap-1 rounded-lg bg-amber-200/70 px-1.5 py-0.5 text-xs text-amber-950 dark:bg-amber-900/60 dark:text-amber-100"><AlertTriangle size={11} aria-hidden="true" />{UNCONFIRMED_LABEL}{f.date ? <> · <bdi dir="ltr">{dmy(f.date)}</bdi></> : null}</span>}
+        {f.unsure && <span data-testid="school-fee-unsure" className="inline-flex items-center gap-1 rounded-lg bg-amber-200/70 px-1.5 py-0.5 text-xs text-amber-950 dark:bg-amber-900/60 dark:text-amber-100"><AlertTriangle size={11} aria-hidden="true" />{UNCONFIRMED_LABEL}{f.date ? <> · <bdi dir="auto">{arDate(f.date)}</bdi></> : null}</span>}
       </p>
       <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs opacity-90">
         {f.year && <><CalendarDays size={12} className="shrink-0" aria-hidden="true" />
         <span>{trEn('العام الدراسي', lang)} <bdi dir="ltr">{f.year}</bdi></span></>}
         {f.stale && <span className="font-bold text-red-700 dark:text-red-300">{trEn('قديمة', lang)}</span>}
-        {f.date && <span>{trEn('· آخر تحديث للصفحة', lang)} <bdi dir="ltr">{dmy(f.date)}</bdi></span>}
+        {f.date && <span>{trEn('· آخر تحديث للصفحة', lang)} <bdi dir="auto">{arDate(f.date)}</bdi></span>}
       </p>
       <p className="mt-1 text-xs">
         {trEn('المصدر:', lang)} {f.sourceUrl ? <a href={f.sourceUrl} target="_blank" rel="noreferrer" className="font-bold underline">{f.source || trEn('المصدر', lang)}</a> : trEn('الرقم ده من رصد رفيق، والمدرسة مش ناشرة مصدر على صفحتها', lang)} · {trEn('آخر مصروفات معروفة،', lang)} <b>{trEn('راجع المدرسة', lang)}</b> {en ? 'to confirm' : 'للتأكيد'}
@@ -484,7 +484,7 @@ function FeeBlock({ f, lang = 'ar' }) {
 const FIELD_AR = lang => ({ area: trEn('المنطقة', lang), address: trEn('العنوان', lang), phone: trEn('التليفون', lang), coordinates: trEn('الموقع على الخريطة', lang), languages: trEn('اللغات', lang), stages: trEn('المراحل', lang), fees: trEn('المصروفات', lang) })
 function SourceLine({ s, lang = 'ar' }) {
   const en = lang === 'en'
-  const date = /^\d{4}-\d{2}-\d{2}$/.test(s.sourceUpdatedAt || '') ? dmy(s.sourceUpdatedAt) : ''
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(s.sourceUpdatedAt || '') ? arDate(s.sourceUpdatedAt) : ''
   const open = (Array.isArray(s.unconfirmed) ? s.unconfirmed : []).filter(k => k !== 'fees' || !s.feeInfo).map(k => FIELD_AR(lang)[k]).filter(Boolean)
   return (
     <div data-testid="school-source" className="mb-2 space-y-1 text-xs leading-5 text-slate-500 dark:text-slate-400">

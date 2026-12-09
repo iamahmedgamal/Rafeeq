@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { TRANSFER_TIPS } from '../data/transferTips'
-import { dmy } from '../utils/dateFormat.js'
+import { arDate } from '../utils/dateFormat.js'
 
 const MODE = { metro: 'مترو', microbus: 'ميكروباص', walk: 'مشي', bus: 'أتوبيس' }
 const CONF = { medium: 'ثقة متوسطة', high: 'ثقة عالية', low: 'ثقة ضعيفة' }
@@ -26,7 +26,7 @@ export default function TransferTips() {
             {t.caveats && <p className="text-xs leading-5 text-amber-800 dark:text-amber-200">{t.caveats}</p>}
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
               <span>{CONF[t.confidence] || t.confidence}</span>
-              <span>آخر مراجعة <bdi>{dmy(t.checkedAt)}</bdi></span>
+              <span>آخر مراجعة <bdi>{arDate(t.checkedAt)}</bdi></span>
               {t.evidence.filter(e => /^https:\/\//.test(e.url)).map((e, i) => <a key={i} href={e.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">المصدر</a>)}
             </div>
           </div>

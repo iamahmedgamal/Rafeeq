@@ -49,7 +49,7 @@ export function BusFare({ row }) {
                 not printed a second time in another shape. */}
             {fare.documentStamp ? <span data-testid="bus-fare-document-date" className="whitespace-nowrap">الوثيقة آخر تحديث {fare.documentStamp}{' '}</span> : null}
             {showFareDate(fare)
-              ? <>{FARE_DATE_LABEL[fare.dateKind] ? <span className="whitespace-nowrap">{FARE_DATE_LABEL[fare.dateKind]}</span> : null}<bdi dir="ltr" className="whitespace-nowrap">{arDate(fare.date)}</bdi>{' '}</>
+              ? <>{FARE_DATE_LABEL[fare.dateKind] ? <span className="whitespace-nowrap">{FARE_DATE_LABEL[fare.dateKind]}</span> : null}<bdi dir="auto" className="whitespace-nowrap">{arDate(fare.date)}</bdi>{' '}</>
               : null}
             {fare.source ? <a href={fare.source} target="_blank" rel="noreferrer" className="whitespace-nowrap underline">المصدر</a> : null}
           </span>
@@ -113,8 +113,8 @@ export function CompactBusRow({ row }) {
         <p className="mt-1 leading-5 text-slate-500 dark:text-slate-400">
           كما ورد في المستند{page ? <> {'· '}صفحة <bdi dir="ltr">{page}</bdi></> : null}
           {' · '}<a href={row.source} target="_blank" rel="noreferrer" className="underline">المصدر</a>
-          {row.sourceDocumentDate ? <> {'· '}<bdi dir="ltr" className="whitespace-nowrap">{arDate(row.sourceDocumentDate)}</bdi></> : null}
-          {row.readAt ? <> {'· '}اتقرأ <bdi dir="ltr" className="whitespace-nowrap">{arDate(row.readAt)}</bdi></> : null}
+          {row.sourceDocumentDate ? <> {'· '}<bdi dir="auto" className="whitespace-nowrap">{arDate(row.sourceDocumentDate)}</bdi></> : null}
+          {row.readAt ? <> {'· '}اتقرأ <bdi dir="auto" className="whitespace-nowrap">{arDate(row.readAt)}</bdi></> : null}
           {' · '}مسار في وثيقة مؤرخة، مش تأكيد تشغيل حالي.
         </p>
       </details>

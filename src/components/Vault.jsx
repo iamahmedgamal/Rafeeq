@@ -17,7 +17,7 @@ import {useSubscription} from '../utils/pro'
 import {Lock,Unlock,Plus,Trash2,Share2,Printer,Eye,X,AlertTriangle,Fingerprint} from 'lucide-react'
 import {ATTEMPTS_KEY,checkKey,createVaultMeta,escapeHtml,legacyPinHash,lockoutRemainingMs,openVault,sealDoc,unsealDoc} from '../utils/vaultCrypto'
 import DateInput from './ui/DateInput.jsx'
-import { dmy } from '../utils/dateFormat'
+import { arDate } from '../utils/dateFormat'
 
 const CATS=[
   'بطاقة الرقم القومي (وجه وظهر)',
@@ -351,7 +351,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       daysArr.forEach(off=>{
         const at=new Date(exp.getTime()-Number(off)*86400000)
         if(at.getTime()<=now+2000)return
-        const msg=off===0?`انتهت صلاحية «${d.title}» اليوم!`:off===1?`مستند «${d.title}» هينتهي بكرة (${dmy(d.expiry)})`:`تذكير: «${d.title}» هينتهي خلال ${off} يوم (${dmy(d.expiry)})`
+        const msg=off===0?`انتهت صلاحية «${d.title}» اليوم!`:off===1?`مستند «${d.title}» هينتهي بكرة (${arDate(d.expiry)})`:`تذكير: «${d.title}» هينتهي خلال ${off} يوم (${arDate(d.expiry)})`
         const svcMap={'بطاقة الرقم القومي (وجه وظهر)':'id-card','جواز السفر':'passport','رخصة القيادة':'driving','رخصة السيارة':'car-license-renewal','شهادة الميلاد':'birth-cert'}
         const serviceId=svcMap[d.cat]||''
         items.push({key:`v_${d.id}_${off}`,at,title:'تذكير مستندات الخزنة',body:msg,serviceId,extra:{targetTab:serviceId?'services':'vault',serviceId}})
@@ -631,7 +631,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       <button type="button" onClick={exportBackup} className="mt-2 inline-flex min-h-11 items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><Share2 size={14}/>{en?'Download a backup now':'نزّل نسخة احتياطية الآن'}</button>
     </div>
     {keptCopy&&<div className="rounded-2xl border border-line bg-paper p-3 text-start text-xs leading-6 dark:border-night-line dark:bg-night-2">
-      <p>{en?`An older copy of this vault is still on the phone (${dmy(new Date(keptCopy.at))}). It is encrypted with the same PIN and only this account can open it.`:`فيه نسخة أقدم من الخزنة لسه محفوظة على التليفون (${dmy(new Date(keptCopy.at))}). مشفّرة بنفس الرقم السري، والحساب ده بس اللي يقدر يفتحها.`}</p>
+      <p>{en?`An older copy of this vault is still on the phone (${arDate(new Date(keptCopy.at))}). It is encrypted with the same PIN and only this account can open it.`:`فيه نسخة أقدم من الخزنة لسه محفوظة على التليفون (${arDate(new Date(keptCopy.at))}). مشفّرة بنفس الرقم السري، والحساب ده بس اللي يقدر يفتحها.`}</p>
       <p className="text-slate-500 dark:text-slate-400">{en?`It is removed on its own after ${keptCopy.needsDays} days and ${keptCopy.needsOpens} opened documents (${keptCopy.opened} so far).`:`بتتشال لوحدها بعد ${keptCopy.needsDays} أيام و${keptCopy.needsOpens} مستندات مفتوحة (${keptCopy.opened} لحد دلوقتي).`}</p>
       <button type="button" onClick={async()=>{if(!window.confirm(en?'Delete the older copy now?':'تمسح النسخة القديمة دلوقتي؟'))return;await dropLegacyCopy(scope);setKeptCopy(null)}} className="mt-2 inline-flex min-h-11 items-center gap-1 rounded-xl border border-line px-3 py-1.5 font-bold text-red-600 dark:border-night-line"><Trash2 size={14}/>{en?'Delete the older copy':'امسح النسخة القديمة'}</button>
     </div>}
@@ -671,7 +671,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     </div>
 
     {!!expiring.length&&<div className="rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 dark:bg-amber-900/30 dark:border-amber-700 dark:text-amber-200 flex items-center gap-2">
-      <AlertTriangle size={16} className="shrink-0"/><span>مستندات قربت تنتهي أو انتهت: {expiring.map(d=>`${d.title} (${dmy(d.expiry)})`).join(' · ')}</span>
+      <AlertTriangle size={16} className="shrink-0"/><span>مستندات قربت تنتهي أو انتهت: {expiring.map(d=>`${d.title} (${arDate(d.expiry)})`).join(' · ')}</span>
     </div>}
 
     {adding&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3 text-xs">
@@ -716,7 +716,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       const list=d.images||[d.front,d.back].filter(Boolean)
       return <div key={d.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <div className="flex items-start justify-between gap-2">
-          <div><p className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint">{d.title}</p><p className="text-xs text-slate-500">{d.cat} · {list.length} صورة{d.expiry?` · ينتهي ${dmy(d.expiry)}`:''}</p></div>
+          <div><p className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint">{d.title}</p><p className="text-xs text-slate-500">{d.cat} · {list.length} صورة{d.expiry?` · ينتهي ${arDate(d.expiry)}`:''}</p></div>
           <button onClick={async()=>{if(await askConfirm({message:'حذف المستند من الجهاز؟',confirmText:'حذف',danger:true}))deleteDoc(d.id)}} className="text-slate-400 hover:text-red-600"><Trash2 size={16}/></button>
         </div>
         {locked&&<button type="button" onClick={()=>chooseActive(d.id)} className="rounded-lg border border-line px-3 py-2 text-xs">{en?'Keep active on Free':'اختار كمستند نشط'}</button>}
