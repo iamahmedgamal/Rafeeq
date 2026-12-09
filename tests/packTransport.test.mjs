@@ -62,15 +62,62 @@ test('a class the manifest does not name yet still asks again, because the endpo
   assert.equal(firestore, 2)
 })
 
-test('a pack that throws falls through to Firestore', async () => {
+test('a pack that throws is a server that could not answer, so the database is not read instead', async () => {
   reset()
   let firestore = 0
   const snap = await C.fetchRefSnapshot('services', {
     packLoader: async () => { throw new Error('offline') },
     firestoreLoader: async () => { firestore++; return snapOf([{ id: 'a', name: 'خدمة' }]) }
   })
-  assert.equal(firestore, 1)
-  assert.equal(snap.docs.length, 1)
+  assert.equal(firestore, 0, 'the database that just failed is not asked for a whole collection')
+  assert.equal(snap, null)
+})
+
+test('an answer that says the server cannot serve does not turn into a Firestore read', async () => {
+  reset()
+  let firestore = 0
+  const snap = await C.fetchRefSnapshot('services', {
+    packLoader: async () => ({ source: 'none', reason: 'unavailable' }),
+    firestoreLoader: async () => { firestore++; return snapOf([{ id: 'a' }]) }
+  })
+  assert.equal(firestore, 0)
+  assert.equal(snap, null)
+})
+
+test('inside the backoff neither the pack nor Firestore is asked', async () => {
+  reset()
+  let pack = 0, firestore = 0
+  let clock = 1000000
+  const options = {
+    now: () => clock,
+    packLoader: async () => { pack++; return { source: 'none', reason: 'unavailable' } },
+    firestoreLoader: async () => { firestore++; return snapOf([]) }
+  }
+  await C.fetchRefSnapshot('services', options)
+  clock += 60e3
+  assert.equal(await C.fetchRefSnapshot('services', options), null)
+  assert.equal(pack, 1, 'a minute later the pack is not asked again')
+  assert.equal(firestore, 0)
+  clock += 15 * 60e3
+  await C.fetchRefSnapshot('services', options)
+  assert.equal(pack, 2, 'the window ends and the pack is tried again')
+  assert.equal(firestore, 0)
+})
+
+test('after three failed answers the session allows one full read, and only one', async () => {
+  reset()
+  let firestore = 0
+  let clock = 1000000
+  const options = {
+    now: () => clock,
+    packLoader: async () => ({ source: 'none', reason: 'unavailable' }),
+    firestoreLoader: async () => { firestore++; return snapOf([{ id: 'a' }]) }
+  }
+  for (let i = 0; i < 3; i += 1) { await C.fetchRefSnapshot('services', options); clock += 16 * 60e3 }
+  assert.equal(firestore, 1, 'the third failure buys the one read the session is allowed')
+  clock += 16 * 60e3
+  await C.fetchRefSnapshot('services', options)
+  assert.equal(firestore, 1, 'the session has had its one read')
 })
 
 test('a pack answer with no rows field falls through to Firestore', async () => {

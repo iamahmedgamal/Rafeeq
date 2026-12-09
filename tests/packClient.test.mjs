@@ -120,12 +120,14 @@ test('a failed pack request falls back to the last good copy, not to nothing', a
   const storage = mem()
   const cachesRef = fakeCaches()
   await makeClient({ [MANIFEST_URL]: manifest({ services: V1 }), [packUrl('services', V1)]: packBody('services', V1, [{ id: 'a' }]) }, { storage, cachesRef }).client.load('services')
-  // A new manifest names a version whose pack request fails outright (404 or offline).
+  // A new manifest names a version whose pack request fails outright (404 or offline). That is the endpoint
+  // answering without the pack, not the endpoint being absent, so it is reported as unavailable and the copy
+  // already on the device keeps serving.
   const second = makeClient({ [MANIFEST_URL]: manifest({ services: V2 }, '2026-12-06T14:00:00.000Z') }, { storage, cachesRef, now: () => 1000 + 24 * 3600e3 + 1 })
   const result = await second.client.load('services')
   assert.equal(result.source, 'previous')
   assert.equal(result.version, V1)
-  assert.equal(result.refused, 'network')
+  assert.equal(result.refused, 'unavailable')
 })
 
 test('a failed manifest request keeps the stored manifest working', async () => {

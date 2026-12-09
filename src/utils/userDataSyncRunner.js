@@ -6,7 +6,7 @@
 // can say "5 مصروفات اترفعت" when there is wording for it, and it stays quiet otherwise.
 
 import { isSyncAccount, syncDeviceData, restoreFromAccount, adoptLocalBasket } from './userSyncStore.js'
-import { flushPendingDeletions } from './syncDeletion.js'
+import { flushPendingDeletions, pendingDeletions } from './syncDeletion.js'
 import { sizeLimitLine } from './userSync.js'
 import { syncFailedLine, syncUnreachableLine } from './userRestore.js'
 import { watchVisibility, isVisible } from './pageVisibility.js'
@@ -15,6 +15,12 @@ export const SYNC_RUN_KEY = 'rfq_user_sync_last'
 export const SYNC_DEVICE_KEY = 'rfq_device_id'
 export const SYNC_EVENT = 'rfq-user-sync'
 export const SYNC_INTERVAL_MS = 24 * 60 * 60 * 1000
+// A pass that did not finish leaves the daily marker alone so the next attempt is soon rather than tomorrow. What
+// it must not do is run again on every return to the screen: one collection that keeps failing used to re-run the
+// whole sync each time the app came back, reading every collection again to find out. One attempt per window,
+// whatever the last one did.
+export const SYNC_ATTEMPT_KEY = 'rfq_user_sync_attempt'
+export const SYNC_RETRY_MS = 15 * 60 * 1000
 // One app launch is one session. It remembers whether this launch ever got through and how many times
 // it failed, which is what decides whether a failure is worth a word on the screen.
 const syncSession = { synced: false, failures: 0 }
@@ -35,6 +41,8 @@ export function deviceIdFor(storage, random = Math.random) {
 
 export function shouldRunSync(user, storage, now = Date.now()) {
   if (!isSyncAccount(user)) return false
+  const tried = Number(read(storage, SYNC_ATTEMPT_KEY) || 0)
+  if (Number.isFinite(tried) && tried > 0 && now - tried < SYNC_RETRY_MS) return false
   const last = Number(read(storage, SYNC_RUN_KEY) || 0)
   if (!Number.isFinite(last) || last <= 0) return true
   return now - last >= SYNC_INTERVAL_MS
@@ -44,7 +52,11 @@ export function shouldRunSync(user, storage, now = Date.now()) {
 // an anonymous or signed-out device gets ok:false and no writes.
 export async function runUserDataSync({ user, storage, db, api, win = null, now = Date.now(), session = syncSession }) {
   if (!isSyncAccount(user)) return { ok: false, reason: 'not-signed-in', written: 0 }
-  if (!shouldRunSync(user, storage, now)) return { ok: true, skipped: true, reason: 'recently-run', written: 0 }
+  // A skipped run still answers in the shape a caller expects, including the deletes still waiting on the device:
+  // the screen reads this result, and a partial object would make an untouched queue look like a missing one.
+  if (!shouldRunSync(user, storage, now)) {
+    return { ok: true, skipped: true, reason: 'recently-run', written: 0, pendingDeletions: { ok: true, flushed: 0, remaining: pendingDeletions(storage).length } }
+  }
   // A phone that has never synced is a new phone, and an empty basket on it is not the truth about
   // anything: adopting it would delete every errand on the account. The cleanup therefore only runs
   // where there is a basket worth trusting, which is a device that has synced before. On a new phone
@@ -91,6 +103,9 @@ export async function runUserDataSync({ user, storage, db, api, win = null, now 
   }
   const unreachable = ran ? null : String(attemptError?.code || attemptError?.message || 'sync-failed')
   const ok = Boolean(ran && result.ok)
+  // Reaching this line means the pass was not skipped, so an attempt was made whatever it returned: that is what
+  // the retry window measures, and it is written before the outcome is judged.
+  try { storage?.setItem?.(SYNC_ATTEMPT_KEY, String(now)) } catch {}
   if (ok) {
     try { storage?.setItem?.(SYNC_RUN_KEY, String(now)) } catch {}
     session.synced = true

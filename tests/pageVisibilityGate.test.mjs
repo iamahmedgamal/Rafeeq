@@ -23,18 +23,20 @@ test('the watcher follows visibility, focus and page-show, and stops on detach',
   assert.doesNotThrow(() => watchVisibility(null, () => {})())
 })
 
-test('the ticket and inbox listeners attach only while the page is visible', () => {
+test('the ticket and inbox listeners stay attached across a hidden page', () => {
+  // They unsubscribe when the page hides and re-attach on the way back, which was never free: Firestore releases a
+  // target's resume token when its last listener goes away, so each re-attach downloaded the whole list again.
+  // Keeping the listener attached is what stops that, and it is what these assertions hold the hooks to.
   const src = read('../src/App.jsx')
   const tickets = src.split('function useMyTickets(){')[1].split('function useInbox(){')[0]
-  assert.ok(tickets.includes('usePageVisible()'), 'useMyTickets must read page visibility')
-  assert.ok(tickets.indexOf('if(!pageVisible)return') > -1, 'useMyTickets must skip attaching while hidden')
-  assert.ok(tickets.indexOf('if(!pageVisible)return') < tickets.indexOf('onSnapshot('), 'the gate must come before the listener')
-  assert.ok(tickets.includes('},[u?.uid,revision,pageVisible])'), 'visibility must re-run the ticket effect')
+  assert.equal(tickets.includes('usePageVisible()'), false, 'useMyTickets must not drop its listener when the page hides')
+  assert.equal(tickets.includes('if(!pageVisible)return'), false, 'a hidden page must not unsubscribe the ticket listener')
+  assert.ok(tickets.includes('},[u?.uid,revision])'), 'only a different account or a retry re-runs the ticket effect')
   const inbox = src.split('function useInbox(){')[1].split('function Support(')[0]
-  assert.ok(inbox.includes('usePageVisible()'), 'useInbox must read page visibility')
-  assert.ok(inbox.indexOf('if(!pageVisible)return') < inbox.indexOf('onSnapshot('), 'the inbox gate must come before its listeners')
-  assert.ok(inbox.includes('},[u?.uid,u?.email,pageVisible,signal])'), 'visibility and the owner signal must re-run the inbox effect')
-  assert.ok(!inbox.includes('const parts={a:[],b:[],c:[]}'), 'the rows kept while hidden must survive the re-attach')
+  assert.equal(inbox.includes('usePageVisible()'), false, 'useInbox must not drop its listeners when the page hides')
+  assert.equal(inbox.includes('if(!pageVisible)return'), false, 'a hidden page must not unsubscribe the inbox listeners')
+  assert.ok(inbox.includes('},[u?.uid,u?.email,signal])'), 'only the account and the owner signal re-run the inbox effect')
+  assert.ok(!inbox.includes('const parts={a:[],b:[],c:[]}'), 'the rows must survive a re-attach')
 })
 
 test('the family screen keeps its rows and drops both listeners while hidden', () => {

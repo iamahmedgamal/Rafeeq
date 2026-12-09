@@ -43,6 +43,10 @@ export function createPackClient(options = {}) {
 
   const state = new Map()
   const listeners = new Set()
+  // What the last manifest request actually said. A deployment with no packs (404) and a server that cannot
+  // answer right now (5xx, 429, network) are different facts, and only the first one means the pack path is
+  // gone: the second one means the database behind it is the thing that is unwell, so it must not be read instead.
+  let manifestState = 'unknown'
   let manifestInflight = null
 
   function notify(name, entry) { for (const fn of [...listeners]) { try { fn(name, entry) } catch {} } }
@@ -69,17 +73,20 @@ export function createPackClient(options = {}) {
   async function getManifest({ force = false } = {}) {
     const t = now()
     const stored = readManifest(storage, t)
-    if (!force && stored?.fresh) return stored.manifest
+    if (!force && stored?.fresh) { manifestState = 'fresh'; return stored.manifest }
     if (manifestInflight) return manifestInflight
     manifestInflight = (async () => {
       try {
         const res = await request(manifestUrl())
-        if (!res || res.ok === false) throw new Error('manifest unavailable')
+        if (!res) { manifestState = 'unavailable'; return stored?.manifest || null }
+        if (!res.ok) { manifestState = res.status === 404 ? 'absent' : 'unavailable'; return stored?.manifest || null }
         const manifest = validateManifest(await res.json())
-        if (!manifest) throw new Error('manifest invalid')
+        if (!manifest) { manifestState = 'unavailable'; return stored?.manifest || null }
         writeManifest(storage, manifest, t)
+        manifestState = 'ok'
         return manifest
       } catch {
+        manifestState = 'unavailable'
         return stored?.manifest || null
       } finally { manifestInflight = null }
     })()
@@ -101,7 +108,9 @@ export function createPackClient(options = {}) {
   async function load(name, { accept } = {}) {
     if (!PACK_CLASSES.includes(name)) return record(name, { source: 'none', reason: 'unknown-class' })
     const manifest = await getManifest()
-    if (!manifest) return record(name, { source: 'none', reason: 'no-manifest' })
+    // Only an endpoint that is not there turns the pack path off. Anything else is a server that could not
+    // answer, and saying 'no-manifest' for it is what used to send the device to Firestore for the whole session.
+    if (!manifest) return record(name, { source: 'none', reason: manifestState === 'absent' ? 'no-manifest' : 'unavailable' })
     const version = manifest.packs[name]
     if (!version) return record(name, { source: 'none', reason: 'not-published' })
 
@@ -118,7 +127,8 @@ export function createPackClient(options = {}) {
 
     let failure = null
     const res = await request(packUrl(name, version))
-    if (!res || res.ok === false) failure = 'network'
+    if (!res) failure = 'network'
+    else if (res.ok === false) failure = 'unavailable'
     else {
       let body = null
       try { body = await res.json() } catch { failure = 'unreadable' }
@@ -169,9 +179,9 @@ export function createPackClient(options = {}) {
   }
 
   function subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn) }
-  function reset() { state.clear(); manifestInflight = null; listeners.clear() }
+  function reset() { state.clear(); manifestInflight = null; listeners.clear(); manifestState = 'unknown' }
 
-  return { load, status, subscribe, reset, getManifest }
+  return { load, status, subscribe, reset, getManifest, manifestState: () => manifestState }
 }
 
 // Same origin as every other API call: the manifest used to be the one request resolved against whatever host

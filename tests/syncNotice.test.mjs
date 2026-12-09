@@ -5,7 +5,7 @@ import {
   removalLine, restoreLine, syncFailedLine, syncUnreachableLine, restoreLocalFromAccount,
 } from '../src/utils/userRestore.js'
 import { SYNC_COLLECTIONS, documentIdFor } from '../src/utils/userSync.js'
-import { runUserDataSync, SYNC_EVENT, SYNC_RUN_KEY } from '../src/utils/userDataSyncRunner.js'
+import { runUserDataSync, SYNC_EVENT, SYNC_RUN_KEY, SYNC_RETRY_MS } from '../src/utils/userDataSyncRunner.js'
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8')
 const ARABIC_DIGITS = /[\u0660-\u0669\u06F0-\u06F9]/
@@ -208,7 +208,9 @@ test('the first pass of a launch that throws stays quiet, and a later pass that 
     assert.equal(first.failedLine, null, 'opening the app on a bad network is not a sync failure the person caused')
     assert.equal(events.find((event) => event.type === SYNC_EVENT).detail.failedLine, null)
     const healthy = fakeFirestore({})
-    const second = await runUserDataSync({ user: account, storage, db: {}, api: healthy.api, session, now: Date.parse('2026-12-08T20:00:00.000Z') })
+    // A failed pass now holds the next attempt off for its retry window, so a second run in the same session
+    // means the clock has moved that far: still the same day, still before any daily marker.
+    const second = await runUserDataSync({ user: account, storage, db: {}, api: healthy.api, session, now: Date.parse('2026-12-08T20:00:00.000Z') + SYNC_RETRY_MS })
     assert.equal(second.ok, true)
     assert.equal(session.synced, true, 'a clean pass is what allows the next failure to be reported')
   })
@@ -223,14 +225,14 @@ test('a session that keeps failing says so on the second run, and one clean run 
     const first = await runUserDataSync({ user: account, storage, db: {}, api: flaky.api, session, now: at })
     assert.equal(first.failedLine, null, 'the first failed run of a launch stays quiet')
     assert.equal(session.failures, 1)
-    const second = await runUserDataSync({ user: account, storage, db: {}, api: flaky.api, session, now: at })
+    const second = await runUserDataSync({ user: account, storage, db: {}, api: flaky.api, session, now: at + SYNC_RETRY_MS })
     assert.equal(second.failedLine, syncUnreachableLine(), 'a second failed run is not a blip any more')
     assert.equal(session.failures, 2)
     const details = events.filter((event) => event.type === SYNC_EVENT).map((event) => event.detail)
     assert.equal(details[0].failedLine, null)
     assert.equal(details[1].failedLine, syncUnreachableLine(), 'the screen is told on the run that speaks')
     const healthy = fakeFirestore({})
-    const third = await runUserDataSync({ user: account, storage, db: {}, api: healthy.api, session, now: at })
+    const third = await runUserDataSync({ user: account, storage, db: {}, api: healthy.api, session, now: at + 2 * SYNC_RETRY_MS })
     assert.equal(third.ok, true)
     assert.equal(session.synced, true)
     assert.equal(session.failures, 0, 'a clean run clears the count, so one blip later is quiet again')

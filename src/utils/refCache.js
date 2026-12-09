@@ -106,26 +106,57 @@ async function defaultFirestoreFetch(name) {
   return getDocs(query(collection(db, name), limit(MAX_DOCS)))
 }
 
-// A session whose first answer says the manifest endpoint is not there stops asking. One request per launch is the
-// cost of finding out, and it is not paid again until the app is opened again. A class the manifest simply does not
-// name yet is not that case: the endpoint exists, the owner has not published that pack.
+// A session whose first answer says the manifest endpoint is not there stops asking: that is a fact about the
+// deployment, and one request per launch is the cost of finding out. A server that cannot answer is not that fact.
+// It is the database behind the endpoint being unwell, and the one thing not to do then is read that same database
+// instead: that is how an exhausted quota turned into every device asking Firestore for a whole collection, on the
+// one day it could not serve. So an answer of 5xx, 429, network or an unreadable body buys a backoff rather than a
+// session-long switch, and it never falls through to Firestore in the same call. After three of them one full-size
+// read is allowed for the session, so an endpoint that stays broken all day does not leave the app on built-in data.
+const PACK_BACKOFF_MS = 15 * 60e3
+const PACK_FAILURES_BEFORE_FALLBACK = 3
+const PACK_UNAVAILABLE = new Set(['unavailable', 'network', 'unreadable'])
 let packUnavailable = false
-export function __resetPackAvailabilityForTests() { packUnavailable = false }
+let packRetryAt = 0
+let packFailures = 0
+let sessionFallbackUsed = false
+export function __resetPackAvailabilityForTests() {
+  packUnavailable = false; packRetryAt = 0; packFailures = 0; sessionFallbackUsed = false
+}
 export const rowsToDocs = rows => rows.map(row => ({ id: row.id, data: () => row }))
 
 // Pack first, Firestore second. The fallback is what makes this shippable before the endpoints are deployed: an
 // install that gets no pack reads exactly what it reads today, and one that gets a pack pays no Firestore read.
-export async function fetchRefSnapshot(name, { packLoader, firestoreLoader } = {}) {
+export async function fetchRefSnapshot(name, { packLoader, firestoreLoader, now = Date.now } = {}) {
+  const readFirestore = firestoreLoader || defaultFirestoreFetch
+  // One attempt for the session, at the full bound the Firestore read always used: a partial set that looks
+  // complete is worse than the built-in data it would replace.
+  const oneFullRead = () => { sessionFallbackUsed = true; return readFirestore(name) }
   if (!packUnavailable) {
+    // Inside the backoff the pack is not asked again, and Firestore is not asked either: the last answer said the
+    // database could not serve, so the screen keeps its own data until the window is over.
+    if (now() < packRetryAt) return null
     const pack = packLoader || (n => packClient.load(n, { accept: packRowsAcceptable(n) }))
     try {
       const result = await pack(name)
       const value = result && result.value
-      if (value && Array.isArray(value.rows)) return { empty: value.rows.length === 0, docs: rowsToDocs(value.rows) }
-      if (result && result.reason === 'no-manifest') packUnavailable = true
-    } catch {}
+      if (value && Array.isArray(value.rows)) { packFailures = 0; packRetryAt = 0; return { empty: value.rows.length === 0, docs: rowsToDocs(value.rows) } }
+      const reason = result && result.reason
+      if (reason === 'no-manifest') packUnavailable = true
+      else if (PACK_UNAVAILABLE.has(reason)) {
+        packFailures += 1
+        packRetryAt = now() + PACK_BACKOFF_MS
+        if (packFailures >= PACK_FAILURES_BEFORE_FALLBACK && !sessionFallbackUsed) return oneFullRead()
+        return null
+      }
+    } catch {
+      packFailures += 1
+      packRetryAt = now() + PACK_BACKOFF_MS
+      if (packFailures >= PACK_FAILURES_BEFORE_FALLBACK && !sessionFallbackUsed) return oneFullRead()
+      return null
+    }
   }
-  return (firestoreLoader || defaultFirestoreFetch)(name)
+  return readFirestore(name)
 }
 
 async function defaultFetch(name) { return fetchRefSnapshot(name) }

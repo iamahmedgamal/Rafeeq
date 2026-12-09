@@ -9,7 +9,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { documentIdFor, toDocument } from '../src/utils/userSync.js'
-import { runUserDataSync } from '../src/utils/userDataSyncRunner.js'
+import { runUserDataSync, SYNC_RETRY_MS } from '../src/utils/userDataSyncRunner.js'
 import { noteDeletedEntry } from '../src/utils/syncDeletion.js'
 import { BASKET_ADOPTED_KEY } from '../src/utils/basketAdoption.js'
 
@@ -128,8 +128,9 @@ test('a delete that fails again stays queued instead of being dropped', async ()
   assert.equal(storage.value(PENDING_KEY).length, 1, 'and still on the device')
   assert.equal(documentAt(remote, basketId(removed)).data.deleted === true, false, 'the account still holds the row')
 
-  // The next sync reaches the account.
-  const second = await runUserDataSync({ user: account, storage, db: {}, api, now: at(AT) + 1000 })
+  // The next sync reaches the account. A failed pass holds the next attempt off for its retry window, so the
+  // second attempt is one window later rather than a second later.
+  const second = await runUserDataSync({ user: account, storage, db: {}, api, now: at(AT) + SYNC_RETRY_MS })
   assert.equal(second.pendingDeletions.flushed, 1)
   assert.equal(documentAt(remote, basketId(removed)).data.deleted, true, 'the row is gone from the account')
   assert.equal(storage.value(PENDING_KEY).length, 0, 'and the queue is empty')

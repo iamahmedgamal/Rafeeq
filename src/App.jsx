@@ -32,7 +32,6 @@ import { uiTextMap } from './utils/uiText'
 import { readCommunityProfile } from './utils/communityProfileRead'
 import { publicCardsStudio } from './utils/cardsStudio'
 import { useDailyCardNotifications } from './components/DailyCardHome'
-import { usePageVisible } from './utils/usePageVisible'
 import { entitlementPolicy } from './utils/entitlements'
 import { liveConfiguration, liveSection, LIVE_SECTION_IDS } from './utils/liveControl'
 import { parseAppDeepLink,deepLinkRouteFromParams } from './utils/appDeepLinks'
@@ -1165,20 +1164,21 @@ const tAgo=t=>{const s=tsSecs(t);const d=Date.now()/1000-s;return !s?'':d<60?'د
 
 function useMyTickets(){
   const [u,setU]=useState(auth.currentUser),[source,setSource]=useState({uid:null,state:'loading',items:[]}),[revision,setRevision]=useState(0)
-  const pageVisible=usePageVisible(),liveKey=useRef(null)
+  const liveKey=useRef(null)
   useEffect(()=>onAuthStateChanged(auth,setU),[])
   useEffect(()=>{
     const uid=u?.uid
     if(!uid){liveKey.current=null;setSource({uid:null,state:'signed-out',items:[]});return}
-    // A hidden page keeps the list it last showed and drops the listener; becoming visible re-attaches it, so a ticket
-    // list left open in the background costs no reads. A different account or an explicit retry still starts empty.
-    if(!pageVisible)return
+    // The listener stays attached while the page is hidden. Dropping it and re-attaching on return was never free:
+    // Firestore releases a target's resume token when its last listener goes away, so each return to the screen
+    // downloaded the whole query again. Kept attached, a change costs one read and coming back costs none. A
+    // different account or an explicit retry still starts empty.
     const key=uid+'|'+revision
     if(liveKey.current!==key){liveKey.current=key;setSource({uid,state:'loading',items:[]})}
     return onSnapshot(query(collection(db,'tickets'),where('uid','==',uid)),{includeMetadataChanges:true},snapshot=>{
       setSource({uid,state:snapshot.metadata.fromCache?'cached':'ready',items:snapshot.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>secs(b.updatedAt||b.ts)-secs(a.updatedAt||a.ts))})
     },()=>setSource(previous=>({uid,state:'error',items:previous.uid===uid?previous.items:[]})))
-  },[u?.uid,revision,pageVisible])
+  },[u?.uid,revision])
   const visible=source.uid===u?.uid?source:{uid:u?.uid,state:u?.uid?'loading':'signed-out',items:[]}
   return {...visible,retry:()=>setRevision(value=>value+1)}
 }
@@ -1186,15 +1186,15 @@ function useInbox(){
   const [u,setU]=useState(auth.currentUser),[m,setM]=useState([])
   const [firstSeenMs]=useState(()=>getOrInitFirstSeenMs())
   const [signal,setSignal]=useState(()=>appSettingsState())
-  const pageVisible=usePageVisible(),partsRef=useRef({a:[],b:[],c:[],p:[]}),inboxUid=useRef(null)
+  const partsRef=useRef({a:[],b:[],c:[],p:[]}),inboxUid=useRef(null)
   useEffect(()=>onAuthStateChanged(auth,setU),[])
   // The owner's signal rides the settings/app document the shell already reads, so asking whether
   // anything was published costs no read of its own.
   useEffect(()=>subscribeAppSettings(setSignal),[])
   useEffect(()=>{
-    // A hidden page keeps the list it last showed and drops its listeners; becoming visible re-attaches them.
-    // Nothing else changes: each listener still replaces its own rows, and a different account starts from empty.
-    if(!pageVisible)return
+    // The listeners stay attached while the page is hidden, for the same reason as the ticket list above: an
+    // unsubscribed query loses its resume token, so re-attaching on every return downloaded the whole list again.
+    // Each listener still replaces its own rows, and a different account still starts from empty.
     if(inboxUid.current!==(u?.uid||'')){inboxUid.current=u?.uid||'';partsRef.current={a:[],b:[],c:[],p:[]}}
     const parts=partsRef.current;const sync=()=>{
       const byId=new Map()
@@ -1224,7 +1224,7 @@ function useInbox(){
     if(u?.email)subs.push(sub('b',query(collection(db,'messages'),where('to','==',u.email.toLowerCase()))))
     if(u?.uid)subs.push(sub('c',query(collection(db,'messages'),where('toUids','array-contains',u.uid))))
     return()=>{alive=false;clearTimeout(timer);subs.forEach(f=>f())}
-  },[u?.uid,u?.email,pageVisible,signal])
+  },[u?.uid,u?.email,signal])
   return m
 }
 

@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
   shouldRunSync, runUserDataSync, deviceIdFor, SYNC_RUN_KEY, SYNC_DEVICE_KEY, SYNC_INTERVAL_MS,
+  SYNC_ATTEMPT_KEY, SYNC_RETRY_MS,
 } from '../src/utils/userDataSyncRunner.js'
 
 const memoryStorage = (values = {}) => {
@@ -68,10 +69,16 @@ test('a failed run does not mark the day, so the next open tries again', async (
   const api = { collection: () => ({}), doc: () => ({}), getDocs: async () => { throw new Error('offline') } }
   // It reports the failure instead of rejecting: a rejection used to vanish into the caller's .catch,
   // and nothing told the person whose record never left the phone.
-  const result = await runUserDataSync({ user: account, storage, db: {}, api, now: Date.now() })
+  const at = Date.now()
+  const result = await runUserDataSync({ user: account, storage, db: {}, api, now: at })
   assert.equal(result.ok, false)
   assert.equal(result.unreachable, 'offline')
   assert.equal(storage.getItem(SYNC_RUN_KEY), null)
+  // The attempt itself is remembered, so coming back to the screen a minute later does not run the whole pass
+  // again to learn the same thing. The retry happens on its own clock, not on every visibility flip.
+  assert.equal(storage.getItem(SYNC_ATTEMPT_KEY), String(at))
+  assert.equal(shouldRunSync(account, storage, at + 60 * 1000), false)
+  assert.equal(shouldRunSync(account, storage, at + SYNC_RETRY_MS), true)
 })
 
 test('the device id is made once and stays the same', () => {
