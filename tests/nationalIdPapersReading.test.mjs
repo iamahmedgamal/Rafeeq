@@ -44,8 +44,9 @@ test('the note says the four forms are the ministry page, and that faster press 
 
 // The age is not on the sector page: it stands on the Cairo governorate news item, and the case says so instead of
 // letting the chip's «من 15 سنة» read as the authority's condition.
-test('the first-issue age keeps the governorate page it came from', () => {
+test('the first-issue age keeps the governorate page it came from, and stays out of the title', () => {
   const first = VARIANTS['id-card'].find(v => v.id === 'first')
+  assert.doesNotMatch(first.name, /\d/, 'a news-sourced age rides in the title the reader trusts')
   assert.match(first.note, /15 سنة/)
   assert.match(first.note, /مش من صفحة القطاع/)
 })
