@@ -8,6 +8,7 @@ import { readAdminSource, sourceMessage } from './admin/sourceStatus'
 import CardState from './admin/CardState'
 import { withDeadline } from './admin/queueState'
 import { AUTOMATION_JOBS_CACHE_KEY, jobsKnown, jobsMapFrom, jobsPayload } from './admin/automationJobsStore'
+import { readDocumentNow } from './utils/confirmedWrite'
 import { adminApi } from './admin/api'
 import { Button, Empty, PageHeader } from './admin/ui'
 import {IMPLEMENTED_AUTOMATION_JOBS,MANUAL_ONLY_AUTOMATION_JOBS} from './utils/automationJobs'
@@ -98,7 +99,13 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
     try { localStorage.setItem(AUTOMATION_JOBS_CACHE_KEY, JSON.stringify(next)) } catch {}
     setJobsSave('saving')
     try {
-      await setDoc(doc(db,'settings','automationJobs'),{...jobsPayload(next),updatedAt:serverTimestamp(),updatedBy:auth.currentUser?.email||''},{merge:true})
+      const jobsRef=doc(db,'settings','automationJobs')
+      await setDoc(jobsRef,{...jobsPayload(next),updatedAt:serverTimestamp(),updatedBy:auth.currentUser?.email||''},{merge:true})
+      // A resolved setDoc is a queued write (firebase.js opens Firestore with persistentLocalCache), so
+      // «اتحفظ في إعدادات الخادم» waits for the server's own copy to show the flag. A read that fails
+      // is a failure, and the catch below already flips the card back and says so.
+      const onServer=await readDocumentNow(jobsRef)
+      if(onServer?.jobs?.[id]?.enabled!==next[id].enabled)throw new Error('automation-flag-not-confirmed')
       setJobsSave('saved')
       setMsg?.(`اتحفظ «${AUTOMATION_JOBS.find(job=>job.id===id)?.name||id}» ${next[id].enabled?'مفعّل':'متوقف'} في إعدادات الخادم. ${next[id].enabled?'الجدولة اليومية بتنفّذ المهمة في موعدها.':'والجدولة اليومية بقت بتقرا الإعداد ده، ومش هتنفّذ المهمة طول ما هو متوقف.'}`)
     } catch {

@@ -15,6 +15,7 @@ import { apiUrl } from './utils/apiBase'
 import { useEffect, useRef, useState } from 'react'
 import { CheckCircle2, Eye, Radio, Rocket } from 'lucide-react'
 import { addDoc, collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp, startAfter, documentId } from 'firebase/firestore'
+import { addConfirmed } from './utils/confirmedWrite'
 import { auth, db } from './firebase'
 import { BUILTIN } from './data/services'
 import { buildRadarChangeRecord, RADAR_CATEGORIES, RADAR_REVIEW_STATUSES } from './data/radarSchema'
@@ -279,7 +280,8 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
       previousInfo: form.previousInfo || (svc?.fees?.[0]?.price ? `الرسوم الحالية: ${svc.fees[0].price}` : ''),
       reviewerEmail: auth.currentUser?.email || ''
     })
-    await addDoc(collection(db, 'radarChanges'), rec)
+    // «تم حفظ التغيير» waits for the server's own copy: a queued write proves nothing (confirmedWrite.js).
+    await addConfirmed({ db, path: 'radarChanges', payload: rec })
     await audit('radar_stage', `${rec.serviceName}: ${rec.category}`)
     setForm(f => ({ ...f, previousInfo: '', newInfo: '', userExplanation: '' }))
     setMsg('تم حفظ التغيير في مرحلة «مراجعة» ولن يُنشر للمستخدمين قبل الاعتماد.')

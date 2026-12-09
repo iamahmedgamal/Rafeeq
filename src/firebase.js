@@ -5,6 +5,7 @@ import {eventMeta} from './utils/eventMeta.js'
 import {initializeApp} from 'firebase/app'
 import {browserLocalPersistence,connectAuthEmulator,getAuth,indexedDBLocalPersistence,setPersistence,signInAnonymously,signInWithEmailAndPassword} from 'firebase/auth'
 import {addDoc,collection,connectFirestoreEmulator,deleteDoc,doc,initializeFirestore,memoryLocalCache,persistentLocalCache,persistentMultipleTabManager,runTransaction,serverTimestamp,setDoc} from 'firebase/firestore'
+import { readDocumentNow } from './utils/confirmedWrite'
 // firebase/messaging loads only when push is used, so the landing page and first open skip it.
 const loadMessaging=()=>import('firebase/messaging')
 const app=initializeApp({apiKey:'AIzaSyCXXQBZrHaC0c1Mo6PQqF1cN3Zpk60vut8',authDomain:'rafeeq-22196.firebaseapp.com',projectId:'rafeeq-22196',storageBucket:'rafeeq-22196.firebasestorage.app',messagingSenderId:'734830815787',appId:'1:734830815787:web:3f4352b81a7b3a6a40986e',measurementId:'G-J6B6YKFM8P'})
@@ -144,7 +145,13 @@ export const enablePush=async vapidKey=>{
     const token=await getToken(getMessaging(app),{vapidKey,serviceWorkerRegistration:reg})
     if(token){
       const u=await ensureAuth()
-      await setDoc(doc(db,'fcmTokens',u.uid),{token,email:(u.email||'').toLowerCase(),device:navigator.userAgent.slice(0,120),ts:serverTimestamp()},{merge:true})
+      const tokenRef=doc(db,'fcmTokens',u.uid)
+      await setDoc(tokenRef,{token,email:(u.email||'').toLowerCase(),device:navigator.userAgent.slice(0,120),ts:serverTimestamp()},{merge:true})
+      // A resolved setDoc is a queued write (this file opens Firestore with persistentLocalCache), so the
+      // device is only called linked once the server's own copy holds this token. Otherwise he is told
+      // notifications are on while no push can ever reach the phone.
+      const linked=await readDocumentNow(tokenRef)
+      if(linked?.token!==token)return{ok:false,state:'not-linked',msg:'الإشعارات اتفعّلت على الموبايل، لكن ربط الجهاز بالسيرفر ما اتأكدش. جرّب تاني.'}
       return{ok:true,state:'fcm',msg:'تم تفعيل الإشعارات وربط جهازك بنجاح'}
     }
     return{ok:false,state:'no-token',msg:'تم السماح بالإشعارات لكن تعذر استلام رمز الجهاز، جرب تاني.'}

@@ -28,3 +28,18 @@ export async function addConfirmed({ db, path, payload, api } = {}) {
   if (!(await confirmDocument(fs, ref))) throw new Error(NOT_CONFIRMED)
   return { ok: true, id: ref.id }
 }
+
+// The server's copy of a document, or null when it is not there or could not be read. The screens
+// that flip a switch optimistically use this to check the value the server actually holds before
+// they say it was saved, and api is injectable so the check runs in node against a fake.
+export async function readDocumentNow(ref, api) {
+  const fs = api || (await import('firebase/firestore'))
+  try {
+    const snap = await fs.getDocFromServer(ref)
+    if (!snap) return null
+    if (typeof snap.exists === 'function' && !snap.exists()) return null
+    return typeof snap.data === 'function' ? snap.data() : null
+  } catch {
+    return null
+  }
+}
