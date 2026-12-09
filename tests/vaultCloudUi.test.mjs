@@ -34,7 +34,11 @@ test('turning it on warns what it costs, in words that name the PIN and the loss
 
 test('turning it on uploads what is already in the vault, and the lock, so a new phone can open it', () => {
   const enable = handler('enableCloudCopy')
-  assert.match(enable, /for\(const row of await dbGetAll\(\)\)await pushVaultDoc/)
+  // The loop counts a refused upload instead of ignoring it, so the shape is asserted by what it does:
+  // every row already in the vault goes up, and the lock follows the rows.
+  assert.ok(/for\(const row of await dbGetAll\(\)\)/.test(enable) && enable.includes('pushVaultDoc'), 'every row already in the vault goes up')
+  assert.ok(enable.indexOf('dbGetAll()') < enable.indexOf('pushVaultLock('), 'the rows first, the lock after')
+  assert.ok(enable.includes("reason==='conflict'"), 'and a refused row is counted, not swallowed')
   assert.match(enable, /pushVaultLock\(\{uid:cloudUidFor\(scope\),meta:m,scope\}\)/)
 })
 

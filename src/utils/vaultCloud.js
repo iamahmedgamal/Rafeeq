@@ -126,12 +126,36 @@ export function clearQueue(scope = getVaultScope()) {
 
 const docRef = (fs, db, ...parts) => fs.doc(db, CLOUD_ROOT, ...parts)
 
-// A row with no time of its own is written as the whole document, so a time an older build invented for
-// it is removed instead of left standing: a merge would keep the old field, and that field is exactly
-// the stamp that outranks a newer edit.
+// The write is a transaction, not a blind set: it reads the cloud copy first and refuses when that copy
+// is newer than what this device holds. An edit made offline at 09:00 and flushed at 11:00 must not put
+// the cloud back to 09:00 over a copy another phone edited at 10:00. The rule is the one the pull side
+// already uses: the same ciphertext is nothing to do, both sides carrying a time means only a strictly
+// later one writes, and no usable time on either side is ambiguous, so it refuses instead of writing.
+//
+// The lock is the exception and is still written whole: it carries no time by design (the rules allow
+// only the salt, the iterations and the verifier), so there is nothing to compare, and a lock that
+// refused to update would leave a changed PIN unable to restore anywhere.
 async function writeDoc({ uid, collection, id, doc, api, db }) {
   const fs = api || (await loadFirestore())
-  await fs.setDoc(docRef(fs, db, uid, collection, id), doc, typeof doc.updatedAt === 'string' ? { merge: true } : {})
+  const reference = docRef(fs, db, uid, collection, id)
+  if (collection !== CLOUD_DOCS) {
+    await fs.setDoc(reference, doc, {})
+    return { ok: true }
+  }
+  return await fs.runTransaction(db, async run => {
+    const snapshot = await run.get(reference)
+    const cloud = snapshot && snapshot.exists?.() ? snapshot.data() : null
+    if (cloud) {
+      const same = cloud.enc && typeof cloud.enc.iv === 'string' && typeof cloud.enc.ct === 'string'
+        && cloud.enc.iv === doc.enc.iv && cloud.enc.ct === doc.enc.ct
+      if (same) return { ok: true, same: true }
+      const mine = typeof doc.updatedAt === 'string' && doc.updatedAt ? doc.updatedAt : ''
+      const theirs = typeof cloud.updatedAt === 'string' && cloud.updatedAt.length > 0 && cloud.updatedAt.length <= 40 ? cloud.updatedAt : ''
+      if (!mine || !theirs || mine <= theirs) return { ok: false, reason: 'conflict' }
+    }
+    run.set(reference, doc, typeof doc.updatedAt === 'string' ? { merge: true } : {})
+    return { ok: true }
+  })
 }
 
 async function removeDoc({ uid, id, api, db }) {
@@ -146,7 +170,10 @@ export async function pushVaultDoc({ uid, row, scope = getVaultScope(), api, db 
   const plan = planCloudDoc(row)
   if (!plan.ok) return plan
   try {
-    await writeDoc({ uid: account, collection: CLOUD_DOCS, id: plan.doc.id, doc: plan.doc, api, db })
+    const written = await writeDoc({ uid: account, collection: CLOUD_DOCS, id: plan.doc.id, doc: plan.doc, api, db })
+    // A refusal is not a failure to retry: the cloud copy is newer and the device in the person's hand
+    // keeps its own content, exactly as the pull side does when it counts a conflict.
+    if (!written.ok) return { ok: false, reason: written.reason, id: plan.doc.id }
     return { ok: true, id: plan.doc.id }
   } catch (error) {
     enqueue(scope, { kind: 'put', id: plan.doc.id, doc: plan.doc })
@@ -191,17 +218,22 @@ export async function flushCloudQueue({ uid, scope = getVaultScope(), api, db } 
   if (!account) return { ok: false, reason: 'not-signed-in', sent: 0, left: list.length }
   if (!cloudEnabled(scope)) return { ok: false, reason: 'off', sent: 0, left: list.length }
   if (!list.length) return { ok: true, reason: 'empty', sent: 0, left: 0 }
-  let sent = 0
+  let sent = 0, conflicts = 0
   const left = []
   for (const entry of list) {
     try {
       if (entry.kind === 'del') await removeDoc({ uid: account, id: entry.id, api, db })
-      else await writeDoc({ uid: account, collection: entry.kind === 'lock' ? CLOUD_LOCK : CLOUD_DOCS, id: entry.id, doc: entry.doc, api, db })
+      else {
+        const written = await writeDoc({ uid: account, collection: entry.kind === 'lock' ? CLOUD_LOCK : CLOUD_DOCS, id: entry.id, doc: entry.doc, api, db })
+        // Refused because the cloud copy moved on: it is not kept for another try, and the person hears
+        // about it once, the same way a pull reports what it would not overwrite.
+        if (!written.ok) { conflicts += 1; continue }
+      }
       sent += 1
     } catch { left.push(entry) }
   }
   writeQueue(scope, left)
-  return { ok: left.length === 0, sent, left: left.length }
+  return { ok: left.length === 0, sent, left: left.length, conflicts }
 }
 
 // ---- pulling (item 3) -------------------------------------------------------------------------

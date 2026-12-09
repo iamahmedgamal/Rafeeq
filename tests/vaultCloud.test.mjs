@@ -27,18 +27,35 @@ function memoryStorage(initial = {}) {
 
 // The fake records the exact path and payload of every write, so a test can assert that no readable
 // field ever left the device.
-function fakeApi({ fail = false } = {}) {
+function fakeApi({ fail = false, cloud = {} } = {}) {
   const calls = []
+  const write = (ref, data, options) => {
+    calls.push({ op: 'set', path: ref.path, data, options })
+    cloud[ref.path] = options && options.merge ? { ...(cloud[ref.path] || {}), ...data } : data
+  }
   return {
     calls,
+    cloud,
     doc: (db, ...parts) => ({ path: parts.join('/') }),
     setDoc: async (ref, data, options) => {
       if (fail) throw new Error('network down')
-      calls.push({ op: 'set', path: ref.path, data, options })
+      write(ref, data, options)
     },
     deleteDoc: async ref => {
       if (fail) throw new Error('network down')
       calls.push({ op: 'del', path: ref.path })
+      delete cloud[ref.path]
+    },
+    // A transaction over the same fake state: one read of the document, then at most one write.
+    runTransaction: async (db, run) => {
+      if (fail) throw new Error('network down')
+      return await run({
+        get: async ref => {
+          const data = cloud[ref.path]
+          return { exists: () => Boolean(data), data: () => data }
+        },
+        set: (ref, data, options) => write(ref, data, options),
+      })
     },
   }
 }
@@ -88,10 +105,11 @@ test('a document that says when it was written uploads that time, and a timeless
   assert.equal(api.calls[0].data.updatedAt, '2026-12-05T09:00:00.000Z', 'the document own time is the one that goes up')
   assert.deepEqual(api.calls[0].options, { merge: true })
   // A row with no time of its own is written as the whole document, so a time an older build invented for
-  // it is removed instead of left standing next to an older copy.
-  await pushVaultDoc({ uid: A, row: SEALED, scope: A, api })
+  // it is removed instead of left standing next to an older copy. A document the cloud does not hold yet
+  // has nothing to compare against, so it is created.
+  await pushVaultDoc({ uid: A, row: { ...SEALED, id: 'v_2' }, scope: A, api })
   assert.equal('updatedAt' in api.calls[1].data, false)
-  assert.deepEqual(api.calls[1].options, {}, 'the whole document replaces the copy, stale stamp included')
+  assert.deepEqual(api.calls[1].options, {}, 'the whole document is written, stale stamp included')
 })
 
 test('a document that was never sealed is refused, and so is one too big for a Firestore document', async () => {
@@ -198,6 +216,57 @@ test('a flush while the cloud copy is off sends nothing and keeps the queue', as
   const flushed = await flushCloudQueue({ uid: A, scope: A, api })
   assert.equal(flushed.reason, 'off')
   assert.equal(api.calls.length, 0)
+})
+
+test('an upload is refused when the cloud copy is newer, so a late flush cannot move it backwards', async () => {
+  fresh(); setCloudEnabled(A, true)
+  const path = `users/${A}/vaultDocs/v_1`
+  const cloud = { [path]: { id: 'v_1', createdAt: 1_700_000_000_000, enc: { iv: 'aXY=', ct: 'TkVXRVI=' }, updatedAt: '2026-12-06T10:00:00.000Z' } }
+  const api = fakeApi({ cloud })
+  // The edit made offline at 09:00, flushed after the other phone wrote at 10:00.
+  const refused = await pushVaultDoc({ uid: A, row: { ...SEALED, enc: { iv: 'aXY=', ct: 'T0xERVI=' }, updatedAt: '2026-12-06T09:00:00.000Z' }, scope: A, api })
+  assert.equal(refused.ok, false)
+  assert.equal(refused.reason, 'conflict', 'the newer copy stays where it is')
+  assert.equal(api.calls.length, 0, 'nothing was written')
+  assert.equal(cloud[path].enc.ct, 'TkVXRVI=')
+  assert.equal(queuedCount(A), 0, 'a refusal is not a retry')
+})
+
+test('a document with no time of its own never writes over a copy that has one', async () => {
+  fresh(); setCloudEnabled(A, true)
+  const path = `users/${A}/vaultDocs/v_1`
+  const cloud = { [path]: { id: 'v_1', createdAt: 1_700_000_000_000, enc: { iv: 'aXY=', ct: 'TkVXRVI=' }, updatedAt: '2026-12-05T09:00:00.000Z' } }
+  const api = fakeApi({ cloud })
+  const refused = await pushVaultDoc({ uid: A, row: SEALED, scope: A, api })
+  assert.equal(refused.reason, 'conflict', 'no time on one side is ambiguous, not a licence to write')
+  assert.equal(cloud[path].enc.ct, 'TkVXRVI=')
+})
+
+test('a strictly newer upload writes, and the same ciphertext is nothing to do', async () => {
+  fresh(); setCloudEnabled(A, true)
+  const path = `users/${A}/vaultDocs/v_1`
+  const cloud = { [path]: { id: 'v_1', createdAt: 1_700_000_000_000, enc: { iv: 'aXY=', ct: 'T0xERVI=' }, updatedAt: '2026-12-06T09:00:00.000Z' } }
+  const api = fakeApi({ cloud })
+  const wrote = await pushVaultDoc({ uid: A, row: { ...SEALED, enc: { iv: 'aXY=', ct: 'TkVXRVI=' }, updatedAt: '2026-12-06T10:00:00.000Z' }, scope: A, api })
+  assert.equal(wrote.ok, true)
+  assert.equal(cloud[path].enc.ct, 'TkVXRVI=')
+  const again = await pushVaultDoc({ uid: A, row: { ...SEALED, enc: { iv: 'aXY=', ct: 'TkVXRVI=' }, updatedAt: '2026-12-06T10:00:00.000Z' }, scope: A, api })
+  assert.equal(again.ok, true, 'the same content is not a conflict')
+  assert.equal(api.calls.length, 1, 'and it is not written a second time')
+})
+
+test('a queued offline edit is refused at flush when the cloud copy moved on', async () => {
+  fresh(); setCloudEnabled(A, true)
+  const broken = fakeApi({ fail: true })
+  await pushVaultDoc({ uid: A, row: { ...SEALED, updatedAt: '2026-12-06T09:00:00.000Z' }, scope: A, api: broken })
+  assert.equal(queuedCount(A), 1, 'the offline edit is waiting')
+  const path = `users/${A}/vaultDocs/v_1`
+  const cloud = { [path]: { id: 'v_1', createdAt: 1_700_000_000_000, enc: { iv: 'aXY=', ct: 'TkVXRVI=' }, updatedAt: '2026-12-06T10:00:00.000Z' } }
+  const working = fakeApi({ cloud })
+  const flushed = await flushCloudQueue({ uid: A, scope: A, api: working })
+  assert.deepEqual({ sent: flushed.sent, left: flushed.left, conflicts: flushed.conflicts }, { sent: 0, left: 0, conflicts: 1 })
+  assert.equal(queuedCount(A), 0, 'the refusal is not kept for ever')
+  assert.equal(cloud[path].enc.ct, 'TkVXRVI=', 'the newer cloud copy is untouched')
 })
 
 test('the vault screen wires the three writes, and none of them is awaited inside the save path', () => {

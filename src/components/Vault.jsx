@@ -559,7 +559,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       const raw={...await sealDoc(key,item),updatedAt:new Date().toISOString()}
       assertVaultIdentity();if(epoch!==sessionEpoch.current)throw Error();await saveManagedDocument(raw,{edit:!!editDoc,pro:isPro,selection:freeDocs,policy})
       if(epoch!==sessionEpoch.current)return
-      void pushVaultDoc({uid:cloudUidFor(scope),row:raw,scope})
+      void pushVaultDoc({uid:cloudUidFor(scope),row:raw,scope}).then(r=>{if(r?.reason==='conflict')setCloudConflicts(n=>n+1)})
       assertVaultIdentity();setDocs(old=>editDoc?old.map(row=>row.id===item.id?item:row):[item,...old])
       setAdding(false);setEditDoc(null);setTitle('');setExpiry('');setImgs([])
     }catch(error){setErr(error.message||'تعذر الحفظ على الجهاز.')}
@@ -598,7 +598,9 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     setCloudBusy(true)
     try{
       setCloudEnabled(scope,true);setCloudOn(true)
-      for(const row of await dbGetAll())await pushVaultDoc({uid:cloudUidFor(scope),row,scope})
+      let clashes=0
+      for(const row of await dbGetAll()){const r=await pushVaultDoc({uid:cloudUidFor(scope),row,scope});if(r?.reason==='conflict')clashes+=1}
+      if(clashes)setCloudConflicts(n=>n+clashes)
       const m=readJSON(VK.meta,null);if(m)await pushVaultLock({uid:cloudUidFor(scope),meta:m,scope})
     }finally{setCloudBusy(false)}
   })
