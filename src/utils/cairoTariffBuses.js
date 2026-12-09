@@ -25,9 +25,12 @@ export function cairoTariffBusRows(published, bundled = CAIRO_BUS_TARIFF_LINES) 
     const documentSource = httpsUrl(row.sourceUrl) ? String(row.sourceUrl).trim() : httpsUrl(row.source) ? String(row.source).trim() : ''
     const source = own ? own.source : documentSource
     const readAt = own ? own.checkedAt : day(row.reviewedAt)
-    const printedAt = day(row.sourceDocumentDate)
-    const date = own ? readAt : printedAt
-    if (!source || !date) continue
+    // The document's own date and the day we read it answer different questions, so they live in different
+    // fields. A fare the dashboard published has no document date of its own until the dashboard records one:
+    // putting the read day here dated the document by the day we opened it.
+    const documentDate = own ? '' : day(row.sourceDocumentDate)
+    const fareDate = own ? readAt : documentDate
+    if (!source || !fareDate) continue
     rows.push({
       id: 'cta_' + key,
       no: String(row.no || '').trim() || 'هيئة النقل العام ' + lineNo,
@@ -38,7 +41,7 @@ export function cairoTariffBusRows(published, bundled = CAIRO_BUS_TARIFF_LINES) 
       fare: own ? own.fare : printed + ' ج.م',
       fareSourceLabel: own ? 'قراءة' : 'طبعة',
       source,
-      sourceDocumentDate: date,
+      sourceDocumentDate: documentDate,
       sourceDocumentTitle: row.sourceDocumentTitle || '',
       sourceDocumentIssuer: row.sourceDocumentIssuer || '',
       documentPage: row.documentPage ?? '',

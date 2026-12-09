@@ -94,3 +94,21 @@ test('a printed document is read, not reviewed: the row never claims a human rev
   assert.ok(rows.every(row => !row.reviewedAt && !row.fareVerifiedAt))
   assert.ok(rows.every(row => /^\d{4}-\d{2}-\d{2}$/.test(row.readAt)))
 })
+
+// The document date and the read day answer different questions. A published fare's document prints no date we
+// know, so its document date stays empty; the read day travels in readAt and prints under its own label. Writing
+// the read day into sourceDocumentDate dated the document by the day we opened it.
+test('a published fare keeps the document date empty and prints the read day as a read day', () => {
+  const key = CAIRO_BUS_TARIFF_LINES[0].id
+  const rows = cairoTariffBusRows({ table: 'cairoBusTariff', rows: [{ key, fare: '30 ج.م', source: 'https://www.cairo.gov.eg/media/fares-2027.pdf', checkedAt: '2026-12-08' }] })
+  const row = rows[0]
+  assert.equal(row.sourceDocumentDate, '', 'the read day must not be written as the document date')
+  assert.equal(row.readAt, '2026-12-08')
+  assert.equal(fareDisplay(row).date, '2026-12-08', 'the fare still prints a day, and it is the day it was read')
+  assert.equal(fareDisplay(row).label, 'قراءة')
+  const bundled = cairoTariffBusRows(null)[0]
+  assert.equal(bundled.sourceDocumentDate, CAIRO_BUS_TARIFF_LINES[0].sourceDocumentDate, 'a bundled row keeps its document date')
+  const parts = readFileSync(new URL('../src/components/BusRowParts.jsx', import.meta.url), 'utf8')
+  const compact = parts.slice(parts.indexOf('export function CompactBusRow'))
+  assert.match(compact, /اتقرأ/, 'the read day prints under its own label, never as the document date')
+})

@@ -103,6 +103,7 @@ export function CompactBusRow({ row }) {
           كما ورد في المستند{page ? <> {'· '}صفحة <bdi dir="ltr">{page}</bdi></> : null}
           {' · '}<a href={row.source} target="_blank" rel="noreferrer" className="underline">المصدر</a>
           {row.sourceDocumentDate ? <> {'· '}<bdi dir="ltr" className="whitespace-nowrap">{dmy(row.sourceDocumentDate)}</bdi></> : null}
+          {row.readAt ? <> {'· '}اتقرأ <bdi dir="ltr" className="whitespace-nowrap">{dmy(row.readAt)}</bdi></> : null}
           {' · '}مسار في وثيقة مؤرخة، مش تأكيد تشغيل حالي.
         </p>
       </details>

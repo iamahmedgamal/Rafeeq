@@ -49,7 +49,11 @@ export function fareDocumentDate(row) {
   const fareHasOwnDocument = !!fareSource && !!routeSource && fareSource !== routeSource
   if (fareHasOwnDocument) return isValidIsoDate(ownDate) ? ownDate : ''
   const routeDocumentDate = clean(row?.sourceDocumentDate)
-  return isValidIsoDate(routeDocumentDate) ? routeDocumentDate : ''
+  if (isValidIsoDate(routeDocumentDate)) return routeDocumentDate
+  // A fare the dashboard published carries the day it was read, not a document date: the document it was read
+  // from printed no date we know. The fare still prints a day, and the row says which day it is.
+  const readAt = clean(row?.readAt)
+  return isValidIsoDate(readAt) ? readAt : ''
 }
 
 // A fare prints only with the document and the date it came from, on the row itself:
