@@ -11,4 +11,6 @@ export function arCount(n, forms) {
 }
 
 export const MEMBERS_FORMS = countForms({ zero: 'لا أفراد', one: 'فرد واحد', two: 'فردان', few: 'أفراد', many: 'فردًا' })
+export const PRODUCT_RECORD_FORMS = countForms({ zero: 'لا منتجات مسجّلة', one: 'منتج واحد مسجّل', two: 'منتجان مسجّلان', few: 'منتجات مسجّلة', many: 'منتجًا مسجّلًا' })
+
 export const REQUEST_TYPES_FORMS = countForms({ one: 'نوع طلب واحد', two: 'نوعان', few: 'أنواع من الطلبات', many: 'نوعًا' })

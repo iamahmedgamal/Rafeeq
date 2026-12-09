@@ -1,4 +1,5 @@
 import PublicProductHistory from './PublicProductHistory'
+import { arCount, PRODUCT_RECORD_FORMS } from '../utils/arPlural'
 import ProductSheet from './ProductSheet'
 import { prepareProductImage } from '../utils/productImageUpload'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -653,7 +654,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
             <BrandMark brand={group.brand} size="h-10 w-12"/>
             <span className="min-w-0 flex-1">
               <span dir="auto" className="block text-base font-extrabold text-nile dark:text-white">{!en&&alias?alias:oneLanguageBrand(group.brand)}</span>
-              {group.rows.length>0&&<span className="block text-xs font-semibold text-slate-500 dark:text-slate-400">{group.rows.length===1?tr(tx('products-one-record'),'1 product record'):tr(group.rows.length+' منتجات مسجّلة',group.rows.length+' product records')}</span>}
+              {group.rows.length>0&&<span className="block text-xs font-semibold text-slate-500 dark:text-slate-400">{en?(group.rows.length===1?tr(tx('products-one-record'),'1 product record'):group.rows.length+' product records'):arCount(group.rows.length,PRODUCT_RECORD_FORMS)}</span>}
             </span>
             <span className={'inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold '+BRAND_STATUS_TONES[status.tone]}><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current"/>{tr(status.ar,status.en)}</span>
             <ChevronDown size={16} aria-hidden="true" className="shrink-0 text-slate-400 transition-transform group-open:rotate-180"/>
