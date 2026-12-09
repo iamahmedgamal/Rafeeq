@@ -1,1 +1,3 @@
-/* /index.html 200
+# No rules on purpose. functions/_middleware.js answers every path that is not a listed page with
+# 404.html, and _redirects never runs for a request a Pages Function serves. A catch-all
+# `/* /index.html 200` is dead here, and Cloudflare's parser rejects it as an infinite loop.
