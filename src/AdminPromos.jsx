@@ -429,6 +429,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
               {rq.status==='needs_info'&&<Button onClick={()=>updatePaymentStatus(rq,{status:'processing'})}>رجّع للمراجعة</Button>}
               </>}
                     {rq.status !== 'refunded' && <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { status: 'refunded' })} className="rounded-xl bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-900">سجّل إن المبلغ اترجع</button>}
+                    {rq.status === 'refunded' && rq.refundRevokedDays !== undefined && <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { status: 'activated', undoRefund: true })} className="rounded-xl bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">تراجع عن الاسترداد</button>}
                     <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { isTest: !rq.isTest })} className="rounded-xl bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">{rq.isTest ? 'تحويل لحقيقي' : 'تمييز كتجريبي'}</button>
             </div>
           </div>

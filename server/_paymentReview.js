@@ -28,8 +28,9 @@ export async function reviewPayment({ base, projectId, headers, staff, requestId
   const reference = cleanPaymentReference(verifiedReference)
   const submittedReference = cleanPaymentReference(payment.txRef)
   if (delivered && staff.role !== 'owner') return { status:403, error:'اعتماد التحويل وتفعيل الاشتراك محتاج المالك.' }
-  const receiptDigest = typeof payment.receiptDigest === 'string' && /^[a-f0-9]{64}$/.test(payment.receiptDigest) ? payment.receiptDigest : ''
-  if (delivered && (confirmedTransfer !== true || (!reference && !receiptDigest) || submittedReference && reference !== submittedReference ||
+  // The reference the owner read from the receiving account is the only key: it is required, and a
+  // receipt image is never used instead of it (the same receipt can be re-encoded into a new file).
+  if (delivered && (confirmedTransfer !== true || !reference || submittedReference && reference !== submittedReference ||
     !['InstaPay (EGP)', 'PayPal (USD)'].includes(payment.method) ||
     payment.currency !== (payment.method === 'InstaPay (EGP)' ? 'EGP' : 'USD') || !(Number(payment.amount) > 0))) {
     return { status:400, error:'راجع التحويل الفعلي والمبلغ والعملة، واكتب مرجع العملية المطابق قبل الاعتماد.' }
@@ -49,7 +50,7 @@ export async function reviewPayment({ base, projectId, headers, staff, requestId
     return used.requestId && used.requestId !== requestId ? used.requestId : null
   }
   if (delivered) {
-    referenceKey = createHash('sha256').update(JSON.stringify([payment.method, reference || receiptDigest])).digest('hex')
+    referenceKey = createHash('sha256').update(JSON.stringify([payment.method, reference])).digest('hex')
     const usedBy = await alreadyUsed()
     if (usedBy) return { status: 409, error: `المرجع ده اتعمد قبل كده في طلب تاني (${usedBy}). راجع الطلب ده قبل ما تفعّل.` }
     writes.push(partialUpdateWrite(path('confirmedPaymentReferences', referenceKey), { requestId, matchedAt:nowIso }, { exists:false }))

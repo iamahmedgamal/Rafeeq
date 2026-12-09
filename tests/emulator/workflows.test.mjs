@@ -76,8 +76,9 @@ test('manual payment: protected receipt, owner-only approval, concurrent duplica
   assert.equal(one.code,200,JSON.stringify(one));assert.equal(retry.data.duplicate,true);assert.equal(two.code,200)
   assert.equal((await get('paymentRequests/'+one.data.requestId)).receiptData,undefined)
   assert.equal((await get('paymentReceipts/'+one.data.requestId)).uid,'user_1')
-  const approval=requestId=>({action:'admin_review_payment',requestId,decision:'activate',confirmedTransfer:true,verifiedReference:''})
+  const approval=(requestId,ref='IPN-2026-0041')=>({action:'admin_review_payment',requestId,decision:'activate',confirmedTransfer:true,verifiedReference:ref})
   assert.equal((await call(promo,'reviewer@example.test',approval(one.data.requestId))).code,403)
+  assert.equal((await call(promo,owner,approval(one.data.requestId,''))).code,400)
   const renewed=await call(promo,owner,approval(one.data.requestId))
   assert.equal(renewed.code,200,JSON.stringify(renewed))
   assert.equal(renewed.data.expiresAt,'2099-01-31T00:00:00.000Z')
@@ -87,7 +88,7 @@ test('manual payment: protected receipt, owner-only approval, concurrent duplica
   const secondProof={...body,receiptData:'data:image/jpeg;base64,Yg==',submissionId:'attempt-second-receipt'}
   const attempts=await Promise.all(['one@example.test','two@example.test'].map(email=>call(promo,email,secondProof)))
   assert.ok(attempts.every(attempt=>attempt.code===200))
-  const reviewed=await Promise.all(attempts.map(attempt=>call(promo,owner,approval(attempt.data.requestId))))
+  const reviewed=await Promise.all(attempts.map(attempt=>call(promo,owner,approval(attempt.data.requestId,'IPN-2026-0042'))))
   assert.deepEqual(reviewed.map(attempt=>attempt.code).sort(),[200,409])
 })
 

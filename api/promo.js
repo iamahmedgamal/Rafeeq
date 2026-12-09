@@ -7,6 +7,7 @@ import { isReceiptImage, isReceiptPdf } from '../src/utils/receiptImage.js'
 import { getProPlans } from '../src/utils/planPricing.js'
 import { savePaymentSubmission } from '../server/_paymentSubmission.js'
 import { reviewPayment } from '../server/_paymentReview.js'
+import { refundPlan, reinstatePlan } from '../server/_paymentRefund.js'
 import { updatePromoStatus } from '../server/_promoStatus.js'
 import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
@@ -319,6 +320,8 @@ export default async function handler(req, res) {
       }
       const cleanPayer = String(payerAccount || '').trim().slice(0, 120)
       if (cleanPayer.length < 2) return res.status(400).json({ error: 'اكتب حساب إنستا باي أو إيميل باي بال اللي حوّلت منه' })
+      // The app form is receipt only: the transfer reference is read by the owner at approval, off the
+      // receipt and the receiving account, and it is the key that stops one payment being activated twice.
       const cleanReceipt = isReceiptImage(receiptData) || isReceiptPdf(receiptData) ? receiptData : ''
       if (!cleanReceipt) return res.status(400).json({ error:'ارفق صورة إيصال أو PDF صالح في حدود الحجم المسموح.' })
       if (submissionId && !isSafeId(submissionId)) return res.status(400).json({ error: 'معرّف محاولة الدفع غير صالح' })
@@ -495,13 +498,18 @@ export default async function handler(req, res) {
       }
       if (!reason || String(reason).trim().length < 3) return res.status(400).json({ error: 'يجب كتابة سبب التعديل' })
       const ALLOWED_PAY_STATUS = new Set(['pending', 'processing', 'needs_info', 'completed', 'trial', 'refunded', 'cancelled', 'failed', 'approved', 'rejected'])
-      if (newStatus !== undefined && !ALLOWED_PAY_STATUS.has(newStatus)) return res.status(400).json({ error: 'حالة دفع غير صالحة' })
+      // 'activated' is not a status staff can set; it is only reachable as the undo of a refund, below.
+      if (newStatus !== undefined && !ALLOWED_PAY_STATUS.has(newStatus) && newStatus !== 'activated') return res.status(400).json({ error: 'حالة دفع غير صالحة' })
       const curRes = await fetch(`${base}/paymentRequests/${encodeURIComponent(requestId)}`, { headers: fsHeaders })
       if (!curRes.ok) return res.status(404).json({ error: 'الطلب غير موجود' })
       const raw = await curRes.json()
       const cur = fromFsDoc(raw)
       if(req.body.expectedPayment!==undefined&&!paymentStatusMatches(cur,req.body.expectedPayment))return res.status(409).json({error:'بيانات طلب الدفع اتغيرت بعد المراجعة. حدّث القائمة وراجع الطلب تاني.'})
-      if ((cur.delivered || ['activated', 'code_sent', 'refunded'].includes(cur.status)) && newStatus !== undefined && newStatus !== 'refunded') {
+      // Undoing a mistaken refund is the only way back from a settled request. It restores exactly the
+      // days that refund took (server/_paymentRefund.js) and never adds a fresh term.
+      if (newStatus === 'activated' && cur.status !== 'refunded') return res.status(400).json({ error: 'حالة دفع غير صالحة' })
+      const undoingRefund = newStatus === 'activated' && cur.status === 'refunded'
+      if (!undoingRefund && (cur.delivered || ['activated', 'code_sent', 'refunded'].includes(cur.status)) && newStatus !== undefined && newStatus !== 'refunded') {
         return res.status(409).json({ error: 'لا يمكن إعادة فتح طلب دفع تمت تسويته' })
       }
       if(cur.renewalGraceUntil&&!cur.delivered&&['rejected','cancelled','failed','refunded'].includes(newStatus)){
@@ -517,21 +525,68 @@ export default async function handler(req, res) {
       }
       if (isTest !== undefined) patch.isTest = Boolean(isTest)
       const docPath = `projects/${sa.project_id}/databases/(default)/documents`
+      // A refund returns the money, so the days that payment bought go back with it, in the same commit
+      // as the record change: a request is never marked refunded while its Pro is still running.
+      const refunding = newStatus === 'refunded' && cur.status !== 'refunded' && cur.delivered === true
+      const writes = []
+      let familyExpiry = null
+      if (refunding || undoingRefund) {
+        if (!isSafeId(cur.uid)) return res.status(400).json({ error: 'الطلب مش مربوط بحساب، فمش ممكن نعدّل اشتراكه.' })
+        const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(cur.uid)}`, { headers: fsHeaders })
+        if (!subRes.ok && subRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة اشتراك المستخدم' })
+        const subRaw = subRes.ok ? await subRes.json() : null
+        const sub = subRaw ? fromFsDoc(subRaw) : {}
+        const plan = undoingRefund ? reinstatePlan({ payment: cur, subscription: sub, nowIso }) : refundPlan({ payment: cur, subscription: sub, nowIso })
+        if (undoingRefund && plan.action === 'none') {
+          return res.status(409).json({ error: plan.reason === 'subscription-moved-since-refund'
+            ? 'الاشتراك اتغيّر بعد الاسترداد، فمش آمن نرجّع الأيام تلقائيًا. راجع اشتراك المستخدم ومدّه من «تمديد Pro» بالمدة الصح.'
+            : 'مفيش استرداد مسجّل بأيام على الطلب ده، فمفيش حاجة نرجّعها.' })
+        }
+        if (plan.action !== 'none') {
+          const active = Date.parse(plan.expiresAt) > Date.now()
+          const subPatch = undoingRefund
+            ? { uid: cur.uid, tier: 'pro', status: 'active', expiresAt: plan.expiresAt, updatedAt: nowIso, refundRestoredAt: nowIso }
+            : { expiresAt: plan.expiresAt, updatedAt: nowIso, refundedRequestId: requestId }
+          if (plan.action === 'revoke') { subPatch.tier = 'free'; subPatch.status = 'revoked' }
+          writes.push(partialUpdateWrite(`${docPath}/subscriptions/${cur.uid}`, subPatch, subRaw ? { updateTime: subRaw.updateTime } : { exists: false }))
+          writes.push(partialUpdateWrite(`${docPath}/communityProfiles/${cur.uid}`, { isPro: active, proAppearanceUntil: active ? plan.expiresAt : '', updatedAt: nowIso }))
+          if (refunding) {
+            patch.refundExpiresAt = plan.expiresAt
+            patch.refundPrevExpiresAt = typeof sub.expiresAt === 'string' ? sub.expiresAt : ''
+            patch.refundRevokedDays = plan.revokedDays
+          } else patch.refundUndoneAt = nowIso
+          familyExpiry = { expiresAt: plan.expiresAt, previous: typeof sub.expiresAt === 'string' ? sub.expiresAt : '' }
+        }
+        // A payment that was settled as a code bought a code: if the code was never used, the refund takes it back.
+        if (refunding && cur.sentCode && plan.action === 'none') {
+          const codeRes = await fetch(`${base}/promoCodes/${encodeURIComponent(cur.sentCode)}`, { headers: fsHeaders })
+          if (codeRes.ok) {
+            const codeRaw = await codeRes.json()
+            if (!(Number(fromFsDoc(codeRaw).usedCount) > 0)) {
+              writes.push(partialUpdateWrite(`${docPath}/promoCodes/${cur.sentCode}`, { revoked: true, active: false, revokedBy: staff.email, revokedAt: nowIso }, { updateTime: codeRaw.updateTime }))
+            }
+          }
+        }
+      }
       const history = {
-        action: 'admin_update_payment', requestId, by: staff.email, reason: patch.lastReason,
+        action: undoingRefund ? 'admin_undo_payment_refund' : 'admin_update_payment', requestId, by: staff.email, reason: patch.lastReason,
         prevStatus: cur.status || 'pending', nextStatus: patch.status ?? cur.status ?? 'pending',
-        prevIsTest: Boolean(cur.isTest), nextIsTest: patch.isTest ?? Boolean(cur.isTest), ts: nowIso
+        prevIsTest: Boolean(cur.isTest), nextIsTest: patch.isTest ?? Boolean(cur.isTest),
+        subscriptionExpiresAt: patch.refundExpiresAt || patch.refundPrevExpiresAt || '', refundRevokedDays: patch.refundRevokedDays ?? null, ts: nowIso
       }
       const uRes = await fetch(`${base}:commit`, {
         method: 'POST',
         headers: fsHeaders,
         body: JSON.stringify({ writes: [
           partialUpdateWrite(`${docPath}/paymentRequests/${requestId}`, patch, { updateTime: raw.updateTime }),
-          partialUpdateWrite(`${docPath}/proAuditLogs/${randomUUID()}`, history, { exists: false })
+          partialUpdateWrite(`${docPath}/proAuditLogs/${randomUUID()}`, history, { exists: false }),
+          ...writes
         ] })
       })
       if (!uRes.ok) return res.status(409).json({ error: 'تعذر تحديث الطلب. حدّث القائمة وجرّب تاني.' })
-      return res.status(200).json({ ok: true, requestId, ...patch })
+      let familySynced = true
+      if (familyExpiry) familySynced = (await syncUserFamiliesPro(base, fsHeaders, cur.uid, familyExpiry.expiresAt, familyExpiry.previous)).ok
+      return res.status(200).json({ ok: true, requestId, ...patch, familySynced })
     }
 
     if (action === 'admin_revoke_sub') {

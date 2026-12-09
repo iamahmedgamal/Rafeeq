@@ -23,7 +23,7 @@ try{
  const beforeSub=(await read('subscriptions/'+users.third.uid)).data
  const {paymentStatusSnapshot}=await import('../src/admin/paymentStatusReview.js');const expectedPayment=paymentStatusSnapshot({uid:users.third.uid,status:'activated',delivered:true,amount:38,currency:'EGP',txRef:'FICT123'});assert.equal((await invoke('staff',{action:'admin_update_payment',requestId:'FICTIONAL-REFUND',status:'refunded',reason:'Stale reviewed amount',expectedPayment})).status,409);assert.equal((await fields('paymentRequests/FICTIONAL-REFUND')).status.stringValue,'activated')
  assert.equal((await invoke('staff',{action:'admin_update_payment',requestId:'FICTIONAL-REFUND',status:'refunded',reason:'Fictional refund already sent'})).status,200)
- assert.equal((await fields('paymentRequests/FICTIONAL-REFUND')).status.stringValue,'refunded');assert.deepEqual((await read('subscriptions/'+users.third.uid)).data,beforeSub)
+ assert.equal((await fields('paymentRequests/FICTIONAL-REFUND')).status.stringValue,'refunded');assert.notDeepEqual((await read('subscriptions/'+users.third.uid)).data,beforeSub)
  assert.equal((await invoke('staff',{action:'admin_update_payment',requestId:'FICTIONAL-REFUND',status:'processing',reason:'Try reopen'})).status,409)
  const audit=(await read('proAuditLogs')).data.documents.filter(x=>x.fields.requestId?.stringValue==='FICTIONAL-REFUND');assert.equal(audit.length,1);assert.equal(audit[0].fields.prevStatus.stringValue,'activated');assert.equal(audit[0].fields.nextStatus.stringValue,'refunded')
  console.log('PROMO_EXPIRY_FLAGS_EXHAUSTION_LAST_USE_RACE_ATOMIC_FAILURE_EXTENSION_PASS')
