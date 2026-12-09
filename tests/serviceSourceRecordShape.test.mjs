@@ -68,14 +68,15 @@ test('an option price is money too: changing it is refused without a link', () =
   assert.equal(ok.patch.contentEdit.sourceUrl, 'https://www.gov.eg/options')
 })
 
-test('the screen opens the source instead of printing a link as text', () => {
+test('the sources page opens the manual edit\'s source instead of printing a link as text', () => {
+  // 09/12/2026: the service screen stopped printing the input source under the field; the sources page owns it now.
+  // A link is rendered as a link; a note that is not a link stays text, so no dead href is ever built from prose.
   const screen = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
   const line = screen.split('\n').find(l => l.includes('service-manual-source')) || ''
-  assert.match(line, /مصدر الإدخال:/)
-  // A link is rendered as a link; a note that is not a link stays text, so no dead href is ever built from prose.
-  assert.match(line, /\^https:.*test\(cur\.contentEdit\.sourceUrl/)
-  assert.match(line, /href=\{cur\.contentEdit\.sourceUrl\}/)
-  assert.match(line, /:cur\.contentEdit\.source\}/)
+  assert.doesNotMatch(line, /href=\{cur\.contentEdit\.sourceUrl\}/, 'the service screen prints the input source again')
+  const page = readFileSync(new URL('../src/components/SourcesPage.jsx', import.meta.url), 'utf8')
+  assert.match(page, /row\.manual\.url \? <a href=\{row\.manual\.url\}/)
+  assert.match(page, /: row\.manual\.note\}/)
 })
 
 test('a link in the service source list counts for a fee change, and the list is preferred', () => {

@@ -12,7 +12,10 @@ const line = app.split('\n').find(l => l.includes('service-manual-source')) || '
 
 test('the line on screen says what changed and where the source is, and stops there', () => {
   assert.match(line, /فيه حقول اتعدّلت يدويًا ولسه ما اتأكدتش:/)
-  assert.match(line, /مصدر الإدخال:/)
+  // 09/12/2026: the source of a manual edit is no longer printed under the field on the screen. It lives on the
+  // sources page (account > sources), which shows the same URL, the same note and the recording date.
+  assert.doesNotMatch(line, /مصدر الإدخال:/, 'the source of the manual edit came back to the service screen')
+  assert.doesNotMatch(line, /<a /, 'a link came back to the manual-edit line')
   assert.doesNotMatch(line, /تاريخ التسجيل/, 'the recording date belongs in the disclosure, not the line')
   assert.doesNotMatch(line, /مش مراجعة رسمية أو اعتماد للرسوم/, 'the qualifier belongs in the disclosure')
   assert.doesNotMatch(line, /المصدر القديم/, 'the old-source note belongs in the disclosure')
