@@ -17,6 +17,9 @@ export function shortSpeedLabel(label) {
 }
 // Clear duration only: digits plus unit, or explicit range. Never guessed.
 export function durationFromLabel(label) {
+  // A same-day form prints its waiting time as words, not as a number: the sector page's 305 row says «الاستلام في
+  // نفس اليوم», and a chip that shows no time beside it reads as the slowest option when it is the fastest.
+  if (/نفس اليوم/.test(String(label || ''))) return 'نفس اليوم'
   const m = latin(label).match(/(?:خلال|في|بعد)\s*(\d+)(?:\s*(?:-|–|إلى|الى)\s*(\d+))?\s*(ساعة|ساعات|يوم|أيام|ايام)/)
   if (!m) return ''
   const unit = /ساع/.test(m[3]) ? 'ساعة' : 'يوم'

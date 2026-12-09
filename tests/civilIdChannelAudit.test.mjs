@@ -6,14 +6,22 @@ test('civil ID lists are the sector page lists, one per case, split into what ev
   // never apply to the reader. The always layer is the papers every first-issue applicant brings; the rest sits behind
   // the condition that makes it apply, with nothing deleted.
   const always=r0.docs.filter(d=>!d.if),cond=r0.docs.filter(d=>d.if);
-  assert.equal(always.length,3,'the always layer is three papers, not a list of eleven');
+  // Re-pinned 9 Dec 2026: the always layer is the two papers the sector page lists for everyone. The birth
+  // certificate left it because the page that prints it prints it for a student only («طالب: شهادة ميلاد مختومة من
+  // جهة الدراسة»), and the sector page does not print it at all, so a paper in the layer everyone must bring was
+  // standing on a page that asks for it in one case. It now sits with the student condition and keeps that page.
+  assert.equal(always.length,2,'the always layer is the two papers the sector page lists for everyone');
   assert(always.map(dtx).some(t=>t.includes('استمارة الحصول على بطاقة الرقم القومي')),'the form is the first line');
-  assert(always.map(dtx).some(t=>t.includes('شهادة الميلاد')),'the birth certificate is in the always layer: the sector page does not print it, the services centre does');
-  assert.equal(always.find(d=>dtx(d).includes('شهادة الميلاد')).citationUrl,'https://www.khadamatmisr.gov.eg/node/63','the birth certificate line opens the official page that prints it');
+  assert(!always.map(dtx).some(t=>t.includes('شهادة الميلاد')),'a paper the sector page does not print is not in the layer everyone brings');
+  const studentCert=cond.find(d=>/شهادة ميلاد/.test(dtx(d)));
+  assert(studentCert&&/طالب/.test(studentCert.if),'the birth certificate stands with the student condition that makes it apply');
+  assert.equal(studentCert.citationUrl,'https://www.khadamatmisr.gov.eg/node/63','the birth certificate line opens the official page that prints it');
   assert(always.map(dtx).some(t=>t.includes('حتى الدرجة الرابعة')),'the guarantor line names the fourth degree');
-  assert(cond.length>=8,'the conditional papers are kept, behind their condition');
+  assert(cond.length>=9,'the conditional papers are kept, behind their condition');
   assert(cond.every(d=>d.if&&d.text),'every conditional line says the condition that makes it apply');
-  assert(cond.some(d=>d.if.includes('طالب')&&d.text.includes('اعتماد الاستمارة')),'the student approval is a conditional line, not a flat obligation');
+  // Re-pinned 9 Dec 2026: the line reads as the paper it names («الاستمارة معتمدة من المدرسة أو الجامعة») instead of
+  // the sector page's own noun phrase («اعتماد الاستمارة»), so the assertion follows the sentence, not the old wording.
+  assert(cond.some(d=>d.if.includes('طالب')&&d.text.includes('الاستمارة معتمدة')),'the student approval is a conditional line, not a flat obligation');
   assert(!r0.docs.map(dtx).some(t=>t.includes('للزوجات')),'the Dakahlia and North Sinai lines the sector page does not carry are gone');
   assert.equal(v('id-card','renew').docs.length,0,'the sector page publishes no renewal list, so the case carries none');
   assert(v('id-card','damaged').docs.map(dtx).some(t=>t.includes('بدل تالف')));
