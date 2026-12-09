@@ -437,7 +437,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
           <h2 className="font-bold">إدارة المجتمع وقاعدة بيانات الأعضاء</h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">راجع البوستات والبلاغات والأعضاء، وتحكم فيهم من نفس المكان.</p>
           <button type="button" disabled={dataLoading} onClick={retryAll} className="min-h-11 sm:min-h-9 mt-2 rounded-xl border border-line px-3 py-2 text-xs font-bold text-brand">{dataLoading?'جاري تأكيد بيانات المجتمع...':'تحديث بيانات المجتمع'}</button>
-          <details className="text-xs text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">عن الأرقام وحدودها</summary><p className="mt-1 leading-6">العدادات من السجلات المحمّلة بس: يبدأ التحميل بأحدث 80 منشور له تاريخ، أو نطاق كل السجلات بترتيب الهوية عند اختياره. والبلاغات: 80 بلاغ بترتيب الهوية، بما فيها اللي بدون تاريخ، وأعلى 150 ملف بالنقاط، أو كل الملفات بالهوية عند اختيار نطاق الأعضاء. مش إجمالي المجتمع أو كل البلاغات المفتوحة. سجل الفلتر يبدأ بأحدث 40 ومعاه 50 معلّق، أو كل الحالات بترتيب الهوية عند اختيارها، 50 في الدفعة. تحكم كامل في البوستات، اليوزرنيم، البادجات، التاجات المخصصة، أفاتارات VIP، ومراسلة الأعضاء.</p></details>
+          <details className="text-xs text-slate-500 dark:text-slate-400"><summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">عن الأرقام وحدودها</summary><p className="mt-1 leading-6">العدادات من السجلات المحمّلة بس: يبدأ التحميل بأحدث 80 منشور له تاريخ، أو نطاق كل السجلات بترتيب الهوية عند اختياره. والبلاغات: 80 بلاغ بترتيب الهوية، بما فيها اللي بدون تاريخ، وأعلى 150 ملف بالنقاط، أو كل الملفات بالهوية عند اختيار نطاق الأعضاء. مش إجمالي المجتمع أو كل البلاغات المفتوحة. سجل الفلتر يبدأ بأحدث 40 ومعاه 50 معلّق، أو كل الحالات بترتيب الهوية عند اختيارها، 50 في الدفعة. تحكم كامل في البوستات، اليوزرنيم، البادجات، التاجات المخصصة، أفاتارات VIP، ومراسلة الأعضاء.</p></details>
         </div>
         <div className="flex flex-wrap gap-1.5">
           {[
@@ -554,7 +554,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
               </div>
             </div>
           ))}
-          <details className={card+' space-y-2 text-xs'}><summary className="cursor-pointer font-bold">نسخ سجل بلاغات الأعضاء، المعروض بحد أقصى 30{loadedAt.reports?` (${legacyReports.length})`:''}</summary><p>سجل إضافي للاطلاع فقط، مش بديل لقائمة بلاغات المحتوى فوق. حالة المراجعة والأفعال بتعتمد على بلاغ المحتوى، مش النسخة دي.</p>{legacyReports.map(r=><p key={r.id} className="break-words" dir="auto">{r.reason||'بلاغ بدون سبب مسجل'}{r.postId?' · منشور: '+r.postId:''}{r.commentId?' · تعليق: '+r.commentId:''}</p>)}</details>
+          <details className={card+' space-y-2 text-xs'}><summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">نسخ سجل بلاغات الأعضاء، المعروض بحد أقصى 30{loadedAt.reports?` (${legacyReports.length})`:''}</summary><p>سجل إضافي للاطلاع فقط، مش بديل لقائمة بلاغات المحتوى فوق. حالة المراجعة والأفعال بتعتمد على بلاغ المحتوى، مش النسخة دي.</p>{legacyReports.map(r=><p key={r.id} className="break-words" dir="auto">{r.reason||'بلاغ بدون سبب مسجل'}{r.postId?' · منشور: '+r.postId:''}{r.commentId?' · تعليق: '+r.commentId:''}</p>)}</details>
           {loadedAt.reports&&!reports.length && <p className={card + ' text-xs text-slate-500'}>مفيش بلاغات محتوى في القراءة المؤكدة دي.</p>}
         </div>
       )}
@@ -672,8 +672,8 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
               </div>
               <div className="grid grid-cols-3 gap-2">
                 <input className={inp} placeholder="نص التاج (مثلاً: فريق رفيق)" value={editUser.customTag?.label || ''} onChange={e => setEditUser(x => ({ ...x, customTag: { ...(x.customTag || {}), label: e.target.value } }))} />
-                <input type="color" className="h-9 w-full rounded-xl" value={editUser.customTag?.bg || '#123F46'} onChange={e => setEditUser(x => ({ ...x, customTag: { ...(x.customTag || {}), bg: e.target.value } }))} title="لون الخلفية" />
-                <input type="color" className="h-9 w-full rounded-xl" value={editUser.customTag?.text || '#F4B942'} onChange={e => setEditUser(x => ({ ...x, customTag: { ...(x.customTag || {}), text: e.target.value } }))} title="لون الخط" />
+                <input type="color" className="h-11 w-full rounded-xl sm:h-9" value={editUser.customTag?.bg || '#123F46'} onChange={e => setEditUser(x => ({ ...x, customTag: { ...(x.customTag || {}), bg: e.target.value } }))} title="لون الخلفية" />
+                <input type="color" className="h-11 w-full rounded-xl sm:h-9" value={editUser.customTag?.text || '#F4B942'} onChange={e => setEditUser(x => ({ ...x, customTag: { ...(x.customTag || {}), text: e.target.value } }))} title="لون الخط" />
               </div>
             </div>
 

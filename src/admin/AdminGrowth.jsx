@@ -129,7 +129,7 @@ export function AdminReferrals({ d, openUser360, pageInfo, onLoadMore, paging })
           empty={<Empty title={!d.profilesLoaded?"ملفات أصحاب الأكواد غير متاحة، مش نتيجة فاضية":ledger===null?"سجل الدعوات غير متاح، عدادات الملفات منفصلة":"مفيش أكواد مطابقة في العينة المحمّلة"} body="النتيجة تخص المصادر والعينة الموضحة، مش كل الأعضاء أو تاريخ الدعوات." />}
           initialSort={{ key: 'count', dir: 'desc' }} pageSize={PAGE_SIZE}
           columns={[
-            { key: 'name', label: 'العضو (صاحب الكود)', render: r => <button className="font-semibold text-brand hover:underline" onClick={e => { e.stopPropagation(); openUser360(r.uid) }}>{r.name} <span className="text-xs text-slate-400" dir="ltr">{r.username !== '—' ? `(${r.username})` : ''}</span></button> },
+            { key: 'name', label: 'العضو (صاحب الكود)', render: r => <button className="inline-flex min-h-11 items-center font-semibold text-brand hover:underline sm:min-h-0" onClick={e => { e.stopPropagation(); openUser360(r.uid) }}>{r.name} <span className="text-xs text-slate-400" dir="ltr">{r.username !== '—' ? `(${r.username})` : ''}</span></button> },
             { key: 'code', label: 'كود الدعوة', render: r => r.code === '—' ? <span className="text-xs text-slate-500">مفيش كود</span> : <span className="rounded-lg bg-paper px-2.5 py-1 font-mono text-xs font-bold text-nile dark:bg-night dark:text-mint" dir="ltr">{r.code}</span> },
             { key: 'count', label: 'دعوات في السجل المحمّل', render: r => r.count === null ? <span className="text-xs text-slate-500">مش متاح</span> : <Badge tone={r.count > 0 ? 'good' : 'neutral'}>{fmtNum(r.count)}</Badge> },
             { key: 'profileCount', label: 'عداد الملف المسجل', render: r => r.profileCount === null ? <span className="text-xs text-slate-500">{d.profilesLoaded ? 'مفيش عداد مسجل' : 'مش متاح'}</span> : fmtNum(r.profileCount) },
@@ -146,8 +146,8 @@ export function AdminReferrals({ d, openUser360, pageInfo, onLoadMore, paging })
         {ledger === null ? <div className="p-5 text-sm text-slate-500">{sourceMessage(ledgerState)}</div> :
           <DataTable rows={ledger} empty={<Empty title="مفيش دعوات مسجلة لسه" body="كل كود دعوة يتستخدم من دلوقتي هيظهر هنا." />} initialSort={{ key: 'ts', dir: 'desc' }}
             columns={[
-              { key: 'inviterUid', label: 'الداعي', render: r => <button className="font-semibold text-brand hover:underline" onClick={e => { e.stopPropagation(); openUser360(r.inviterUid) }}>{accountCell(r.inviterUid)}</button> },
-              { key: 'inviteeUid', label: 'الحساب الجديد', render: r => <button className="hover:underline" onClick={e => { e.stopPropagation(); openUser360(r.inviteeUid) }}>{accountCell(r.inviteeUid)}</button> },
+              { key: 'inviterUid', label: 'الداعي', render: r => <button className="inline-flex min-h-11 items-center font-semibold text-brand hover:underline sm:min-h-0" onClick={e => { e.stopPropagation(); openUser360(r.inviterUid) }}>{accountCell(r.inviterUid)}</button> },
+              { key: 'inviteeUid', label: 'الحساب الجديد', render: r => <button className="inline-flex min-h-11 items-center hover:underline sm:min-h-0" onClick={e => { e.stopPropagation(); openUser360(r.inviteeUid) }}>{accountCell(r.inviteeUid)}</button> },
               { key: 'code', label: 'الكود', render: r => <span className="rf-num" dir="ltr">{r.code}</span> },
               { key: 'status', label: 'الحالة', render: r => r.status === 'registered' ? <Badge tone="good">اتسجّل</Badge> : r.status ? <span className="font-mono text-xs" dir="ltr">{r.status}</span> : <span className="text-xs text-slate-500">مفيش حالة مسجلة</span> },
               { key: 'ts', label: 'التاريخ', render: r => <span className="text-xs">{arDateTime(toDate(r.ts),{time:false}) || 'مفيش تاريخ مسجل'}</span> }
