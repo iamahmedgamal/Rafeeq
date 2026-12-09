@@ -67,6 +67,7 @@ const AdminCatalogImport=lazy(()=>import('./admin/AdminCatalogImport'))
 const AdminCoverage=lazy(()=>import('./admin/AdminCoverage'))
 const AdminLiveSettings=lazy(()=>import('./admin/AdminLiveSettings'))
 const AdminBrandReference=lazy(()=>import('./admin/AdminBrandReference'))
+const AdminCairoBusFares=lazy(()=>import('./admin/AdminCairoBusFares'))
 const AdminSiteContent=lazy(()=>import('./admin/AdminSiteContent'))
 const AdminAppContent=lazy(()=>import('./admin/AdminAppContent'))
 const AdminDesk=lazy(()=>import('./AdminDesk'))
@@ -630,6 +631,7 @@ function AdminSession({s}){
     ['schools','المدارس','content',can(s,'catalog')||can(s,'services')],
     ['family','الأسرة والخزنة','content',can(s,'catalog')],
     ['brands','قائمة المقاطعة','content',can(s,'settings')],
+    ['cairoBusFares','أسعار أتوبيس النقل العام','content',can(s,'settings')],
     ['appContent','محتوى التطبيق','content',can(s,'settings')],
     ['siteContent','محتوى الموقع','content',can(s,'settings')],
     ['cards','بطاقات رفيق','content',can(s,'settings')],
@@ -1113,6 +1115,7 @@ function AdminSession({s}){
           {tab==='siteContent'&&<AdminSiteContent/>}
           {tab==='appContent'&&can(s,'settings')&&<AdminAppContent/>}
           {tab==='brands'&&can(s,'settings')&&<AdminBrandReference/>}
+          {tab==='cairoBusFares'&&can(s,'settings')&&<AdminCairoBusFares/>}
           {tab==='live'&&<AdminLiveSettings key="liveControl" kind="liveControl"/>}
           {tab==='packs'&&(can(s,'settings')||can(s,'catalog'))&&<AdminPacks publishedBuild={latestBuild}/>}
           {tab==='entitlements'&&<AdminLiveSettings key="entitlements" kind="entitlements"/>}

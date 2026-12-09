@@ -11,6 +11,8 @@ import { enrStationId } from '../data/enrStations.js'
 import TrainsSearch from './TrainsSearch'
 import TrainsFilters from './TrainsFilters'
 import { mergeBusCatalog } from '../utils/busCatalog'
+import { cairoTariffBusRows } from '../utils/cairoTariffBuses'
+import { normalizeTransitFares } from '../utils/transitFarePublication'
 import { mergeById } from '../utils/refMerge'
 import { rowPasses } from '../utils/packValidation'
 import { intercityFarePasses } from '../utils/intercityFareRule'
@@ -286,7 +288,11 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   const allHubs=mergeById(MICROBUS_HUBS,remoteHubs,{validate:row=>rowPasses('transitData',row)}).map(normalizeTransitHub)
   // Only the rows whose name and stand are shared by another row need their town printed; every other card stays as it is.
   const hubLabelClash=hubLabelCollisions(allHubs)
-  const allBuses=useMemo(()=>[...mergeBusCatalog(PUBLIC_BUSES,remoteTransit),...gizaBusRows()].filter(b=>!b.hidden),[remoteTransit])
+  // The transport authority's 149 printed lines used to sit in the bundle with nobody reading them. They join the
+  // picker here, and the dashboard's published fares replace the printed one line by line; a refused publication
+  // leaves the bundled fare standing.
+  const publishedCtaFares=usePublishedConfig('cairoBusTariff',normalizeTransitFares)
+  const allBuses=useMemo(()=>[...mergeBusCatalog(PUBLIC_BUSES,remoteTransit),...gizaBusRows(),...cairoTariffBusRows(publishedCtaFares)].filter(b=>!b.hidden),[remoteTransit,publishedCtaFares])
   const busQn=busQ.trim().toLowerCase()
   const busMatches=useMemo(()=>allBuses.filter(b=>!busQn||`${b.no} ${b.type} ${b.route}`.toLowerCase().includes(busQn)),[allBuses,busQn])
   // The grid opens on the lines whose fare was read most recently, so the first cards on screen carry a price
