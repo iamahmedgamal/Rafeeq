@@ -20,7 +20,10 @@ public class WidgetBridgePlugin extends Plugin {
       "dhikrTitle","dhikrMain","dhikrSub",
       "medTitle","medMain","medSub",
       "expTitle","expMain","expSub","expToday","expPeriodEnd","expStartDay","expPeriodStart","expSpentNum","expTodayNum",
-      "radioTitle","radioUrl","radioAlts"
+      "radioTitle","radioUrl","radioAlts",
+      "hijriTitle","hijriMain","hijriSub","hijriDate",
+      "tasbihTitle","tasbihLabel","tasbihTarget",
+      "ramadanTitle","ramadanMain","ramadanSub","ramadanDate","ramadanStart"
     };
     for (String k : keys) {
       String v = call.getString(k, null);
@@ -29,7 +32,7 @@ public class WidgetBridgePlugin extends Plugin {
     ed.apply();
     Context ctx = getContext();
     AppWidgetManager mgr = AppWidgetManager.getInstance(ctx);
-    for (Class<?> cls : new Class<?>[]{PrayerWidgetProvider.class, DhikrWidgetProvider.class, MedWidgetProvider.class, ExpensesWidgetProvider.class, RadioWidgetProvider.class}) {
+    for (Class<?> cls : new Class<?>[]{PrayerWidgetProvider.class, DhikrWidgetProvider.class, MedWidgetProvider.class, ExpensesWidgetProvider.class, RadioWidgetProvider.class, HijriWidgetProvider.class, TasbihWidgetProvider.class, RamadanWidgetProvider.class}) {
       int[] ids = mgr.getAppWidgetIds(new ComponentName(ctx, cls));
       if (ids != null && ids.length > 0) {
         Intent i = new Intent(ctx, cls).setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);

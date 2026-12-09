@@ -55,6 +55,11 @@ export const LOCAL_SOURCES = Object.freeze([
   // khatma: which days were read, and how long the plan is
   { key: 'rfq_khatmah_done', collection: 'khatma', kind: 'day-map' },
   { key: 'rfq_khatmah_days', collection: 'khatma', kind: 'khatma-plan' },
+  // The one notification setting that belongs to the account: which adhan this person hears. Notification prefs
+  // stay on the device on purpose (times, quiet hours and tones are about this phone), but the adhan is a choice
+  // about the person, and hearing nothing after a reinstall is the kind of loss nobody reports. Only the chosen
+  // id travels: {sound, perPrayer}, nothing else.
+  { key: 'rfq_adhan_sound_v1', collection: 'budgets', kind: 'adhan-sound' },
   // family: the members and their health records. Health keys exist only in the build that
   // has health features; the Play bundle must not carry these identifiers at all.
   ...(HEALTH_FEATURES ? [
@@ -72,7 +77,7 @@ export const LOCAL_SOURCES = Object.freeze([
 
 // A single-value setting that more than one device can change. Last write wins, and the UI says
 // so, so a number never changes under someone without a trace.
-export const LAST_WRITE_WINS_KINDS = Object.freeze(['monthly-limit', 'bill', 'categories', 'expenses-settings', 'khatma-plan', 'self-role'])
+export const LAST_WRITE_WINS_KINDS = Object.freeze(['monthly-limit', 'bill', 'categories', 'expenses-settings', 'khatma-plan', 'self-role', 'adhan-sound'])
 
 const money = (value) => {
   const n = Number(value)
@@ -109,7 +114,7 @@ const NOT_IDENTITY = Object.freeze([...DOCUMENT_FIELDS, 'id', 'key', 'createdAt'
 // two keys that share a collection cannot land on the same document: rfq_net_bill and rfq_mob_bill
 // both used to become budgets_bill, and the mobile bill was overwritten by the net bill.
 export const SINGLE_DOCUMENT_KINDS = Object.freeze([
-  'expenses-settings', 'categories', 'monthly-limit', 'bill', 'khatma-plan', 'self-role', 'grace',
+  'expenses-settings', 'categories', 'monthly-limit', 'bill', 'khatma-plan', 'self-role', 'grace', 'adhan-sound',
 ])
 
 // The local keys a collection's documents belong to. One collection can hold several (expenses

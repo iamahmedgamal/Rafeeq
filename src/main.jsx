@@ -11,8 +11,14 @@ import {syncEgyptMonths} from './utils/hijriMonthsSync'
 import './index.css'
 import './motion/motion.css'
 import {installChunkReload} from './utils/chunkReload'
+import {setAdhanPlanWriter, setAdhanCapabilityReader} from './utils/notificationPrefs'
+import {writeAdhanPlan, refreshAdhanCapability} from './utils/adhanPlan'
 import {init as initMotion} from './motion/motion.js'
 installChunkReload()
+// The native alarm scheduler keeps the prayer plan; this is the one place it is handed over, so every screen that
+// saves notification preferences ends up with an armed plan.
+setAdhanPlanWriter(writeAdhanPlan)
+setAdhanCapabilityReader(refreshAdhanCapability)
 initMotion()
 const isCapNative=!!(typeof window!=='undefined'&&window.Capacitor?.isNativePlatform?.());
 if(import.meta.env.VITE_LANDING_ONLY==='1'&&'serviceWorker' in navigator)addEventListener('load',()=>Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('rafeeq-')).map(k=>caches.delete(k)))),navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.filter(r=>r.active?.scriptURL.endsWith('/sw.js')).map(r=>r.unregister()))) ]).catch(()=>{}))

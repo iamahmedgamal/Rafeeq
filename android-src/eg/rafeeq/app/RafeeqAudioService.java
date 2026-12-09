@@ -23,7 +23,24 @@ import java.util.Map;
 
 public class RafeeqAudioService extends Service {
   public static final String CH_ID = "rafeeq_media_playback";
+  // The adhan's own channel: silent, because the sound is the recording the service plays, and a channel that
+  // rang as well would put a notification tone under the adhan.
+  public static final String CH_ADHAN = "rafeeq_adhan_playback";
   public static final int NOTIF_ID = 9901;
+  // An adhan is not a recitation: it has no queue, it never resumes, and it is over when the recording ends.
+  public static final String ACT_ADHAN = "eg.rafeeq.app.ADHAN_PLAY";
+  static final String ACT_ADHAN_STATE = "eg.rafeeq.app.ADHAN_STATE";
+  private boolean adhanMode = false;
+  private String adhanSound = "";
+  // A recording that never reports its end (a damaged file, a device that stalls at the last frame) must not
+  // leave a foreground service and a lock-screen card behind it.
+  private final Runnable adhanCap = new Runnable() { @Override public void run() { if (adhanMode) shutdownService(); } };
+
+  /** Whether an adhan is playing right now, for the page and for the plan's own health check. */
+  public static boolean adhanPlaying() {
+    RafeeqAudioService s = instance;
+    return s != null && s.adhanMode && (s.isPlaying || s.preparing);
+  }
   // Where the recitation written down for a restart is kept.
   private static final String RESUME_KEY = "state";
   public static final String ACT_PLAY = "eg.rafeeq.app.AUDIO_PLAY";
@@ -203,6 +220,10 @@ public class RafeeqAudioService extends Service {
       ch.setShowBadge(false);
       NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
       if (nm != null) nm.createNotificationChannel(ch);
+      NotificationChannel adhan = new NotificationChannel(CH_ADHAN, "الأذان", NotificationManager.IMPORTANCE_LOW);
+      adhan.setShowBadge(false);
+      adhan.setSound(null, null);
+      if (nm != null) nm.createNotificationChannel(adhan);
     }
     mediaSession = new MediaSession(this, "RafeeqMediaSession");
     mediaSession.setCallback(new MediaSession.Callback() {
@@ -235,6 +256,10 @@ public class RafeeqAudioService extends Service {
       return restoreResume() ? START_STICKY : START_NOT_STICKY;
     }
     String action = intent.getAction();
+    if (ACT_ADHAN.equals(action)) {
+      startAdhan(intent);
+      return START_NOT_STICKY;
+    }
     if (ACT_STOP.equals(action)) {
       shutdownService();
       return START_NOT_STICKY;
@@ -308,6 +333,47 @@ public class RafeeqAudioService extends Service {
       return START_STICKY;
     }
     return START_NOT_STICKY;
+  }
+
+  // A prayer's adhan: one recording, played through this service so it outlives the screen going off, with a
+  // notification that carries a stop action and a lock-screen card. It is not a recitation: no queue, no resume,
+  // and it is over when the recording ends.
+  private void startAdhan(Intent intent) {
+    String file = intent.getStringExtra("file");
+    if (file == null || file.isEmpty()) { shutdownService(); return; }
+    String label = intent.getStringExtra("label");
+    String title = intent.getStringExtra("title");
+    int seconds = intent.getIntExtra("seconds", 180);
+    if (seconds <= 0 || seconds > 900) seconds = 180;
+    // One adhan at a time: a second prayer arriving while the first still plays replaces it instead of
+    // stacking two recordings over each other.
+    stopPlayerKeepingFocus();
+    queue.clear();
+    queueIndex = 0;
+    liveStream = false;
+    alternatives = new ArrayList<>();
+    adhanMode = true;
+    adhanSound = intent.getStringExtra("sound") == null ? "" : intent.getStringExtra("sound");
+    curUrl = file;
+    curTitle = title != null && !title.isEmpty() ? title : (label != null && !label.isEmpty() ? "أذان " + label : "الأذان");
+    curArtist = label != null && !label.isEmpty() ? "رفيق · أذان " + label : "رفيق · أذان";
+    curSource = "adhan";
+    retryCount = 0;
+    pausedByFocusLoss = false;
+    publishAdhan("playing");
+    updateSessionState();
+    showNotification();
+    startUrl(file);
+    handler.removeCallbacks(adhanCap);
+    handler.postDelayed(adhanCap, (Math.min(seconds, 900) + 20L) * 1000L);
+  }
+
+  private void publishAdhan(String state) {
+    try {
+      sendBroadcast(new Intent(ACT_ADHAN_STATE).setPackage(getPackageName())
+        .putExtra("state", state)
+        .putExtra("sound", adhanSound == null ? "" : adhanSound));
+    } catch (Exception ignored) {}
   }
 
   private boolean requestFocus() {
@@ -414,7 +480,16 @@ public class RafeeqAudioService extends Service {
         .build());
       Map<String, String> headers = new HashMap<>();
       headers.put("User-Agent", "Mozilla/5.0 (Linux; Android 14) Rafeeq/2.8");
-      player.setDataSource(getApplicationContext(), Uri.parse(url), headers);
+      if (adhanMode) {
+        // A recording on this device: raw:<name> is a resource bundled in the app, anything else is an absolute
+        // path in the app's private storage. Neither is an HTTP request, so the header path does not apply.
+        String src = url != null && url.startsWith("raw:")
+          ? "android.resource://" + getPackageName() + "/raw/" + url.substring(4)
+          : (url != null && url.contains("://") ? url : "file://" + url);
+        player.setDataSource(getApplicationContext(), Uri.parse(src));
+      } else {
+        player.setDataSource(getApplicationContext(), Uri.parse(url), headers);
+      }
       preparing = true;
       updateSessionState();
       showNotification();
@@ -434,14 +509,18 @@ public class RafeeqAudioService extends Service {
         if (liveStream) { holdWifi(); lastPos = -1; frozenChecks = 0; handler.removeCallbacks(progressWatchdog); handler.postDelayed(progressWatchdog, 4000); }
         updateSessionState();
         showNotification();
-        persistResume();
-        handler.removeCallbacks(resumeTick);
-        handler.postDelayed(resumeTick, 10000);
-        if (!liveStream) {
-          publishPlayback("playing");
-          armNext();
-          handler.removeCallbacks(armedWatchdog);
-          handler.postDelayed(armedWatchdog, 2500);
+        if (adhanMode) {
+          publishAdhan("playing");
+        } else {
+          persistResume();
+          handler.removeCallbacks(resumeTick);
+          handler.postDelayed(resumeTick, 10000);
+          if (!liveStream) {
+            publishPlayback("playing");
+            armNext();
+            handler.removeCallbacks(armedWatchdog);
+            handler.postDelayed(armedWatchdog, 2500);
+          }
         }
       });
       player.setOnErrorListener((mp, what, extra) -> {
@@ -463,7 +542,9 @@ public class RafeeqAudioService extends Service {
         // the next ayah or surah starts with the screen off and no page running.
         if (queueIndex + 1 < queue.size()) { playQueueItem(queueIndex + 1); return; }
         // Nothing left: tell the page, then take the notification down with the service.
-        try { sendBroadcast(new Intent(ACT_TRACK_ENDED).setPackage(getPackageName())); } catch (Exception ignored) {}
+        if (!adhanMode) {
+          try { sendBroadcast(new Intent(ACT_TRACK_ENDED).setPackage(getPackageName())); } catch (Exception ignored) {}
+        }
         shutdownService();
       });
       trace("mp_start");
@@ -870,9 +951,12 @@ public class RafeeqAudioService extends Service {
 
   private void shutdownService() {
     clearResume();
+    boolean wasAdhan = adhanMode;
+    adhanMode = false;
+    handler.removeCallbacks(adhanCap);
     stopPlayer();
     // The page stops showing the recitation as playing, whatever stopped it.
-    publishPlayback("stopped");
+    if (wasAdhan) publishAdhan("stopped"); else publishPlayback("stopped");
     if (!"failed".equals(radioStatus)) publishRadio("idle");
     if (mediaSession != null) {
       try { mediaSession.setActive(false); } catch (Exception ignored) {}
@@ -909,7 +993,7 @@ public class RafeeqAudioService extends Service {
     try {
       java.util.List<PlaybackSnapshot.Entry> items = new java.util.ArrayList<>();
       for (QueueItem item : queue) items.add(new PlaybackSnapshot.Entry(item.url, item.title, item.meta));
-      String state = PlaybackSnapshot.state(isPlaying, preparing, player != null, curUrl);
+      String state = PlaybackSnapshot.state(isPlaying && !adhanMode, preparing, player != null, curUrl);
       java.util.Map<String, Object> snapshot = PlaybackSnapshot.build(state, curTitle, curUrl, queueIndex, items, curSource);
       for (java.util.Map.Entry<String, Object> field : snapshot.entrySet()) {
         Object value = field.getValue();
@@ -947,6 +1031,21 @@ public class RafeeqAudioService extends Service {
   }
 
   private void updateSessionState() {
+    if (adhanMode) {
+      // The lock screen offers one thing during an adhan: stop. There is nothing to pause, resume or skip to.
+      if (mediaSession != null) {
+        mediaSession.setMetadata(new MediaMetadata.Builder()
+          .putString(MediaMetadata.METADATA_KEY_TITLE, curTitle)
+          .putString(MediaMetadata.METADATA_KEY_ARTIST, curArtist)
+          .build());
+        int adhanState = isPlaying ? PlaybackState.STATE_PLAYING : preparing ? PlaybackState.STATE_BUFFERING : PlaybackState.STATE_STOPPED;
+        mediaSession.setPlaybackState(new PlaybackState.Builder()
+          .setActions(PlaybackState.ACTION_STOP)
+          .setState(adhanState, PlaybackState.PLAYBACK_POSITION_UNKNOWN, isPlaying ? 1.0f : 0.0f)
+          .build());
+      }
+      return;
+    }
     if (liveStream && !"failed".equals(radioStatus)) {
       publishRadio(isPlaying ? "playing" : preparing ? "loading" : "paused");
     }
@@ -980,7 +1079,7 @@ public class RafeeqAudioService extends Service {
 
 
     Notification.Builder b = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
-      ? new Notification.Builder(this, CH_ID)
+      ? new Notification.Builder(this, adhanMode ? CH_ADHAN : CH_ID)
       : new Notification.Builder(this);
     android.graphics.Bitmap art = null;
     try {
@@ -1000,7 +1099,10 @@ public class RafeeqAudioService extends Service {
     // previous / play-pause / next plus a stop that ends it, live radio keeps pause-play and stop. There is one
     // notification, owned by this service, and every state change updates it in place.
     boolean running = isPlaying || preparing;
-    if (liveStream) {
+    if (adhanMode) {
+      // The adhan's card says what it is and offers the one control that matters.
+      b.addAction(new Notification.Action.Builder(android.R.drawable.ic_menu_close_clear_cancel, "إيقاف الأذان", stopPi).build());
+    } else if (liveStream) {
       b.addAction(new Notification.Action.Builder(running ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play, running ? "إيقاف مؤقت" : "تشغيل", pausePi).build());
       b.addAction(new Notification.Action.Builder(android.R.drawable.ic_menu_close_clear_cancel, "إيقاف", stopPi).build());
     } else {
@@ -1014,8 +1116,14 @@ public class RafeeqAudioService extends Service {
     if (art != null) b.setLargeIcon(art);
     if (mediaSession != null) {
       try { mediaSession.setSessionActivity(openPi); } catch (Exception ignored) {}
-      b.setStyle(new Notification.MediaStyle().setMediaSession(mediaSession.getSessionToken())
-        .setShowActionsInCompactView(liveStream ? new int[]{0, 1} : new int[]{0, 1, 2}));
+      if (adhanMode) {
+        // One control fits in the collapsed card, and it is the one that matters: stop.
+        b.setStyle(new Notification.MediaStyle().setMediaSession(mediaSession.getSessionToken())
+          .setShowActionsInCompactView(new int[]{0}));
+      } else {
+        b.setStyle(new Notification.MediaStyle().setMediaSession(mediaSession.getSessionToken())
+          .setShowActionsInCompactView(liveStream ? new int[]{0, 1} : new int[]{0, 1, 2}));
+      }
     }
     Notification n = b.build();
     try {

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:layoutDirection="rtl" android:padding="12dp" android:background="@drawable/wg_bg_ramadan">
+<TextView android:id="@+id/wr_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="رمضان" android:textColor="#F0CF8E" android:textSize="11sp" android:textStyle="bold"/>
+<TextView android:id="@+id/wr_main" android:layout_width="match_parent" android:layout_height="0dp" android:text="—" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" android:layout_weight="1" android:gravity="center_vertical" android:maxLines="1" android:ellipsize="end"/>
+<TextView android:id="@+id/wr_sub" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textColor="#F0CF8E" android:textSize="10sp" android:maxLines="1" android:ellipsize="end"/>
+</LinearLayout>

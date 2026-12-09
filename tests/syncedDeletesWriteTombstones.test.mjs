@@ -94,6 +94,7 @@ const COVERAGE = {
   rfq_khatmah_days: { collection: 'khatma', deletable: false, why: 'the plan length is one number, chosen from a list' },
   rfq_fam_self_role: { collection: 'family', deletable: false, why: 'one label, overwritten in place' },
   rfq_med_grace_end: { collection: 'meds', deletable: false, why: 'one timestamp, overwritten in place' },
+  rfq_adhan_sound_v1: { collection: 'budgets', deletable: false, why: 'one sound choice, overwritten in place' },
   rfq_trip_logs: { collection: 'expenses', deletable: false, why: 'legacy read-only fallback: nothing writes this key any more' },
 }
 
