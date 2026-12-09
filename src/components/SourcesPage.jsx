@@ -5,12 +5,26 @@ import MAP from '../data/serviceSourceMap.js'
 import { arDate } from '../utils/dateFormat.js'
 import { hostOf, catalogueName } from '../utils/officialLinks.js'
 import { feeSourceHref, feeStateOf } from '../utils/feeState.js'
+import { NEW_VISA_RECORDS } from '../data/visaGuidesNov30.js'
 
 // Every source the app holds, in one place. The service screens show the papers, the fees and one link to the
 // authority; where each number and each line came from lives here, so a citation is never printed twice and a
 // missing one is visible as missing instead of being filled with something plausible.
 const SERVICES = (MAP && MAP.services) || {}
 const isDate = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ''))
+// The visa records say what each source is, not when it was read: the reading is one act with one date, so the date
+// sits on the group and each source keeps the kind the record gave it. A kind the page does not know prints nothing
+// rather than a label nobody recorded.
+const SOURCE_KINDS = { official: { ar: 'مصدر رسمي', en: 'official source' }, secondary: { ar: 'مصدر ثانوي', en: 'secondary source' }, news: { ar: 'خبر', en: 'news item' } }
+// The part of a link that tells two pages on the same host apart. Empty for a bare domain, and it never replaces the
+// host: the row still names the site first.
+const urlTail = url => {
+  try {
+    const path = decodeURIComponent(new URL(url).pathname).replace(/^\/+|\/+$/g, '')
+    if (!path) return ''
+    return path.length > 34 ? path.slice(0, 33) + '…' : path
+  } catch { return '' }
+}
 
 function feeSources(service) {
   const out = []
@@ -77,6 +91,31 @@ export default function SourcesPage({ lang = 'ar' }) {
   }) : rows
   // A page on the portal or the service-centre directory is not the body's own page, so it is counted apart
   // and named for what it is on its row, the same way the service screen names it.
+  // Every group keeps the date its record was read, and a group with no date says so: the page never lends a source
+  // a day it does not have.
+  const visaGroups = useMemo(() => (Array.isArray(NEW_VISA_RECORDS) ? NEW_VISA_RECORDS : []).map(rec => ({
+    id: String(rec.id || ''),
+    name: String(rec.country || rec.countryEn || rec.id || ''),
+    read: isDate(rec.readAt) ? String(rec.readAt) : '',
+    // One page listed twice is one source, the same way the services list folds a page reached from two places into
+    // one row. A page whose host repeats keeps enough of its path that two rows never look identical.
+    sources: (Array.isArray(rec.sources) ? rec.sources : []).reduce((out, src) => {
+      const url = /^https:\/\//.test(String(src.url || '')) ? String(src.url) : ''
+      const kind = SOURCE_KINDS[src.kind] ? src.kind : ''
+      const seen = out.find(row => url && row.url === url)
+      if (seen) { if (!seen.kind && kind) seen.kind = kind; return out }
+      out.push({ url, kind, tail: url ? urlTail(url) : '' })
+      return out
+    }, [])
+  })), [])
+  const visaShown = term ? visaGroups.filter(group => {
+    const hay = [group.name, ...group.sources.map(src => hostOf(src.url) + ' ' + (SOURCE_KINDS[src.kind] ? SOURCE_KINDS[src.kind].ar : ''))].join(' ').toLowerCase()
+    return hay.includes(term)
+  }) : visaGroups
+  // One date for the whole section: the latest day any visa record was read. A record with no date adds nothing, and
+  // no date at all prints no line, so the page never shows a day the data does not hold.
+  const visaUpdated = visaGroups.reduce((latest, group) => (group.read && group.read > latest ? group.read : latest), '')
+  const visaCount = visaShown.reduce((n, group) => n + group.sources.length, 0)
   const isCataloguePage = r => !!(r.page && catalogueName(hostOf(r.page.url)))
   const totals = rows.reduce((a, r) => ({ lines: a.lines + r.lines.length, fees: a.fees + r.fees.length, bodyPages: a.bodyPages + (r.page && !isCataloguePage(r) ? 1 : 0), cataloguePages: a.cataloguePages + (isCataloguePage(r) ? 1 : 0) }), { lines: 0, fees: 0, bodyPages: 0, cataloguePages: 0 })
   return <div className="space-y-3 text-xs leading-7 text-slate-600 dark:text-slate-300">
@@ -84,15 +123,37 @@ export default function SourcesPage({ lang = 'ar' }) {
       {en ? 'Every source behind every line, in one place.' : 'كل مصدر وراء كل سطر، في مكان واحد.'}
     </p>
     <p data-testid="sources-totals">
-      {en ? `${totals.bodyPages} services with a page on the body's own site · ${totals.cataloguePages} with a page on a portal or a directory only · ${totals.lines} document lines sourced · ${totals.fees} fees with a page or a date`
-        : `${totals.bodyPages} خدمة ليها صفحة على موقع الجهة · ${totals.cataloguePages} صفحتها على بوابة أو دليل بس · ${totals.lines} سطر موثّق · ${totals.fees} رسم ليه صفحة أو تاريخ`}
+      {en ? `Government services: ${totals.bodyPages} with a page on the body's own site · ${totals.cataloguePages} with a page on a portal or a directory only · ${totals.lines} document lines sourced · ${totals.fees} fees with a page or a date`
+        : `الخدمات الحكومية: ${totals.bodyPages} خدمة ليها صفحة على موقع الجهة · ${totals.cataloguePages} صفحتها على بوابة أو دليل بس · ${totals.lines} سطر موثّق · ${totals.fees} رسم ليه صفحة أو تاريخ`}
     </p>
     <label className="flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-3 dark:border-night-line dark:bg-night-2">
       <Search size={15} aria-hidden="true" />
       <input data-testid="sources-search" value={query} onChange={e => setQuery(e.target.value)} placeholder={en ? 'Search a service, a site or a line' : 'دوّر على خدمة، موقع، أو سطر'}
         className="w-full bg-transparent py-2 text-sm outline-none" />
     </label>
-    <p>{en ? 'A page being linked does not confirm that a fee or a procedure is current. Each line carries the date its page was read.' : 'وجود الرابط مش تأكيد إن الرسم أو الإجراء ساري. كل سطر معاه تاريخ قراءة صفحته.'}</p>
+    <p>{en ? 'A link does not confirm a fee is current.' : 'الرابط مش تأكيد إن الرسم ساري.'}</p>
+    <section data-testid="sources-visas" className="space-y-2">
+      <h2 className="text-sm font-extrabold text-nile dark:text-white">
+        {en ? 'Visas' : 'التأشيرات'}{' '}
+        <span data-testid="sources-visas-count" className="text-xs font-normal text-slate-500 dark:text-slate-400">
+          ({visaShown.length} {en ? 'countries' : 'دولة'} · {visaCount} {en ? 'sources' : 'مصدر'})
+        </span>
+      </h2>
+      {visaUpdated && <p data-testid="sources-visas-updated" className="text-xs text-slate-500 dark:text-slate-400">{(en ? 'Last updated ' : 'آخر تحديث ') + arDate(visaUpdated)}</p>}
+      {visaShown.map(group => <details key={group.id} data-testid={'sources-visa-' + group.id} className="rounded-xl border border-line dark:border-night-line">
+        <summary className="min-h-12 cursor-pointer p-3 font-bold text-nile dark:text-white">{group.name}</summary>
+        <ul className="space-y-1 px-3 pb-3">
+          {group.sources.map((src, i) => <li key={i} className="flex flex-wrap items-center gap-x-2">
+            {src.url
+              ? <a href={src.url} target="_blank" rel="noreferrer" className="break-words underline"><bdi dir="ltr">{hostOf(src.url)}</bdi></a>
+              : <span className="text-amber-800 dark:text-amber-200">{en ? 'no page' : 'مفيش صفحة'}</span>}
+            {src.tail && <bdi dir="ltr" className="break-all text-xs text-slate-400 dark:text-slate-500">{src.tail}</bdi>}
+            {src.kind && <span className="text-slate-500 dark:text-slate-400">{en ? SOURCE_KINDS[src.kind].en : SOURCE_KINDS[src.kind].ar}</span>}
+          </li>)}
+        </ul>
+      </details>)}
+      {visaShown.length === 0 && <p data-testid="sources-visas-empty" className="text-slate-500 dark:text-slate-400">{en ? 'No visa record matches that search.' : 'مفيش سجل تأشيرات بالبحث ده.'}</p>}
+    </section>
     <ul className="space-y-2">
       {shown.map(row => <li key={row.id} className="rounded-xl border border-line dark:border-night-line">
         <details data-testid={'sources-service-' + row.id}>
@@ -153,6 +214,6 @@ export default function SourcesPage({ lang = 'ar' }) {
         </details>
       </li>)}
     </ul>
-    {shown.length === 0 && <p data-testid="sources-empty">{en ? 'Nothing matches that search.' : 'مفيش حاجة بالبحث ده.'}</p>}
+    {shown.length === 0 && visaShown.length === 0 && <p data-testid="sources-empty">{en ? 'Nothing matches that search.' : 'مفيش حاجة بالبحث ده.'}</p>}
   </div>
 }
