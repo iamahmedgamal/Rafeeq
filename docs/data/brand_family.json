@@ -1,0 +1,9 @@
+{
+  "_note": "Brands the corpus records as another brand's own line, so the prefix rule reads them as one name. This is not an alias table: a brand here keeps its own card, its own verdict and its own alias key, and only the prefix rule folds it into the parent. An entry needs a source in which the parent brand's own material names the product, and a brand whose only evidence is a retailer's listing does not belong here. Live Green is deliberately absent: retailers and one marketplace title call it Abu Auf, but Abu Auf's own site never uses the name.",
+  "benson": {
+    "parent": "abuauf",
+    "why": "Abu Auf's own shop sells Jelly Benson, and the corpus already carries Benson as a product of Abu Auf.",
+    "source": "https://www.abuauf.com/en/products/jelly-benson-bears-65-gm",
+    "decided": "2026-12-09"
+  }
+}

@@ -105,7 +105,29 @@ test('screen shows one message for an unknown barcode', () => {
 
 // The strict rule: a prefix stands behind a verdict only when every product carrying it is that brand.
 // An exception that nobody wrote down fails here, so a new product cannot quietly widen a prefix.
+const brandFamily = () => JSON.parse(readFileSync(new URL('../docs/data/brand_family.json', import.meta.url), 'utf8'))
+// The rule reads a brand the corpus records as another brand's own line as one name with its parent,
+// so this check has to fold the same way or it would flag a prefix the rule accepts.
+const folded = (family, key) => (family[key] && family[key].parent ? String(family[key].parent) : key)
+
+test('a brand the corpus records as another brand\'s own line folds to its parent for the prefix rule', () => {
+  const family = brandFamily()
+  assert.equal(folded(family, 'benson'), 'abuauf')
+  const benson = BOYCOTT_BRAND_REFERENCE.find(r => r.brand === 'Benson')
+  assert.ok(benson, 'the reference no longer carries the Benson row the fold names')
+  assert.match(String(benson.company), /Abu Auf/, 'the fold names Abu Auf but the Benson row\'s company does not')
+  assert.ok(BOYCOTT_BRAND_REFERENCE.some(r => r.brand === 'Abu Auf'), 'the fold names a parent the reference does not carry')
+  // Retailers and one marketplace title call Live Green an Abu Auf product; Abu Auf's own site never
+  // uses the name, so the corpus keeps it unjudged and the rule must not fold it on a retailer's word.
+  assert.equal(family.livegreen, undefined, 'Live Green folded on retailer evidence alone')
+  for (const [child, entry] of Object.entries(family)) {
+    if (child.startsWith('_')) continue
+    assert.ok(entry.source && entry.why && entry.decided, child + ': a fold with no source, reason or date')
+  }
+})
+
 test('every shipped prefix is one brand in the catalogue, or the exception is on record', () => {
+  const family = brandFamily()
   const catalogue = JSON.parse(readFileSync(new URL('../src/data/productsOpenFoodFacts.json', import.meta.url), 'utf8'))
   const exceptions = new Set(readFileSync(new URL('../data-queue/2.10.51/prefix-brand-exceptions-2026-12-09.tsv', import.meta.url), 'utf8')
     .split('\n').filter(line => line && !line.startsWith('#') && !line.startsWith('prefix\t')).map(line => line.split('\t')[1]))
@@ -113,12 +135,12 @@ test('every shipped prefix is one brand in the catalogue, or the exception is on
   const problems = []
   for (const row of BOYCOTT_BRAND_REFERENCE) {
     for (const prefix of row.prefixes || []) {
-      const key = canonicalBrandKey(row.brand)
+      const key = folded(family, canonicalBrandKey(row.brand))
       for (const product of catalogue) {
         const gtin = gtin13(product.gtin || product.barcode)
         if (gtin.length !== 13 || !gtin.startsWith(prefix)) continue
         const brand = String(product.brand || '').trim()
-        if (!brand || canonicalBrandKey(brand) === key || exceptions.has(gtin)) continue
+        if (!brand || folded(family, canonicalBrandKey(brand)) === key || exceptions.has(gtin)) continue
         problems.push(prefix + ' ' + gtin + ' ' + brand)
       }
     }

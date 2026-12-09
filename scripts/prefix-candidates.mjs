@@ -9,6 +9,10 @@ import { BOYCOTT_BRAND_REFERENCE } from '../src/data/boycottBrandReference.js'
 
 const MIN_PRODUCTS = 3
 const ROOT = path.resolve(import.meta.dirname, '..')
+const family = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/data/brand_family.json'), 'utf8'))
+// A brand the corpus records as another brand's own line is one name to this rule, while keeping its
+// own card and alias key. docs/data/brand_family.json carries the entries and their sources.
+const familyKey = (key) => (family[key] && family[key].parent ? String(family[key].parent) : key)
 const catalogue = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/productsOpenFoodFacts.json'), 'utf8'))
 
 const byBrand = new Map()
@@ -31,7 +35,7 @@ for (const product of catalogue) {
   const prefix = gtin.slice(0, 9)
   const entry = groups.get(prefix) || { prefix, products: [], brands: new Map() }
   const brand = String(product.brand || '').trim()
-  const key = canonicalBrandKey(brand)
+  const key = familyKey(canonicalBrandKey(brand))
   entry.products.push({ gtin, brand, key, name: product.name || '', source: product.source || '' })
   if (key) entry.brands.set(key, brand)
   groups.set(prefix, entry)

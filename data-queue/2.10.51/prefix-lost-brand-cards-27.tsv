@@ -1,0 +1,28 @@
+barcode	name	prefix	catalogue_brand	brand_per_source	evidence_level	source_url	read_date	note
+6223000758564	دومتي سندوتش جبنة كريمي سادة	622300075	Domty	Domty	brand site, product line match	https://domty.org/product_category/cheese/	2026-12-09	Plain Creamy Cheese / Creamy line on Domty's own site
+6223000758571	Creamy Cheese Sandwich with Roumy Cheese	622300075	Domty	Domty	brand site, product line match	https://domty.org/product_category/cheese/	2026-12-09	Creamy Roumy cheese listed
+6223000756652	Feta Cheese Vegetable Fat	622300075	Domty Plus	Domty	brand site, product page	https://domty.org/product/feta-plus-cheese/	2026-12-09	Feta Plus Cheese; Domty Plus is Domty's line
+6223000750957	دومتي سندوتش جبنة كريمي لايت بخبز الحبة الكاملة	622300075	Domty	Domty	brand site, product line match	https://domty.org/product_category/cheese/	2026-12-09	Light Creamy cheese + whole wheat bread lines
+6223000750964	Whole Grain Toast	622300075	Domty	Domty	brand site, product line match	https://domty.org/product_category/bakery/	2026-12-09	Whole Wheat / toast line
+6223000751039	Whole Grain Fine Bun	622300075	Domty	Domty	brand site, line match only	https://domty.org/product_category/bakery/	2026-12-09	Bun listed as Bun open; fine bun not named
+6223000751091	High Protein Tanour Bread	622300075	Domty Fresh	Domty	catalogue only, page not found		2026-12-09	Domty Fresh is Domty's line; no Tanour product on domty.org
+6223000758281	Light Feta Cheese	622300075	Domty	Domty	brand site, product line match	https://domty.org/product_category/cheese/	2026-12-09	Light Feta Cheese listed by name
+6223000758298	Feta light cheese vegetable fat	622300075	Domty	Domty	brand site, product line match	https://domty.org/product_category/cheese/	2026-12-09	Light Feta Plus Cheese listed
+6223000758397	Boisson kiwi citron menthe	622300075	Domty	Domty	brand site, product line match	https://domty.org/product_category/juice/	2026-12-09	Blends Kiwi Lemon Mint
+6223000753088	Light Creamy Cheese	622300075	Domty	Domty	brand site, product line match	https://domty.org/product_category/cheese/	2026-12-09	Light Creamy cheese listed
+6223000753101	Creamy olive cheese dip	622300075	Domty	Domty	brand site, product line match	https://domty.org/product_category/cheese/	2026-12-09	Creamy cheese with Olives
+6223000756645	Fromage	622300075		unknown	not found		2026-12-09	No Fromage product on domty.org; left without a verdict
+6223000756218	جبنة فيتا	622300075		Domty	brand site, product line match	https://domty.org/product_category/cheese/	2026-12-09	Feta Cheese listed; name matches, catalogue brand field empty
+6223000756546	دومتي برتقال	622300075		Domty	brand site, product line match	https://domty.org/product_category/juice/	2026-12-09	Orange Premium Drink
+6223000756577	دومتي جوافة	622300075		Domty	brand site, product line match	https://domty.org/product_category/juice/	2026-12-09	Guava Premium Drink
+6223000756737	دومتي خوخ	622300075		Domty	brand site, product line match	https://domty.org/product_category/juice/	2026-12-09	Peach Premium Drink
+6223000758366	Mango guava drink	622300075		Domty	brand site, product line match	https://domty.org/product_category/juice/	2026-12-09	Blends Mango Guava
+6223011431104	Lentil Snacks Honey Mustard Flavor	622301143	Abu Auf	Abu Auf	brand site, product page + barcode at retailer	https://www.abuauf.com/en/products/snacks-lentil-honey-mustard-60-gm	2026-12-09	Retail listing carries this exact barcode
+6223011431111	Protein snacks smoked bbq	622301143	Abu auf	Abu Auf	brand site, product page	https://www.abuauf.com/en/products/protein-snacks-smoked-bbq-60-gm	2026-12-09	Name matches; barcode match at aggregator only
+6223011430244	Abu Auf peanut butter	622301143	Abu Auf	Abu Auf	brand site, product page + barcode at retailer	https://www.abuauf.com/en/products/protein-snacks-peanut-butter-35-40-gram	2026-12-09	Retail listing carries this exact barcode
+6223011434815	Abu Auf Popcorn Garlic Butter	622301143	Abu Auf	Abu Auf	brand site line + barcode at retailer	https://www.abuauf.com/products/popcorn-peanut-butter-80-gm	2026-12-09	Retail listing: Abu Auf Popcorn Garlic & Butter 40 g
+6223011433856	Tostino cheese	622301143	Abu auf	Abu Auf	brand site, product page + barcode at retailer	https://www.abuauf.com/en/products/tostino-snacks-sweet-pepper-100-gm	2026-12-09	Tostino is Abu Auf's cracker line
+6223001690900	Date Spread Cinnamon	622300169	Abu Auf	Abu Auf	brand site, product page + barcode at retailer	https://www.abuauf.com/products/date-spread-cinnamon-230-gm	2026-12-09	Retail listing carries this exact barcode
+6223001690047	Candy strawberry	622300169	Benson	Abu Auf (Benson line)	brand site sells Benson + barcode at retailer	https://www.abuauf.com/en/products/jelly-benson-strawberry-65-gm	2026-12-09	Abu Auf's own shop sells Jelly Benson Strawberry 65 g; retailer lists barcode as Benson Jelly Strawberry 65 g
+6223011433764	Pretzels Chili Lemon Falvor	622301143	Live Green	unknown	not confirmed		2026-12-09	Retailers sell Live Green pretzels; one Jumia title attributes it to Abu Auf but abuauf.com never uses the Live Green name. Left without a verdict
+6223000754573	Whole Wheat Toast	622300075	Rich Bake	Rich Bake	brand site, product line match	https://richbake.com/products/	2026-12-09	Rich Bake (Modern Bakeries) is a separate company from Domty
