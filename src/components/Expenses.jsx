@@ -171,7 +171,7 @@ export default function Expenses({ focusAdd = false, lang = 'ar' }){
     <section aria-label={trEn('ملخص الشهر', lang)} className="rounded-[20px] bg-nile p-4 text-white shadow-sm">
       <div className="flex items-start justify-between gap-2">
         <p className="text-[12px] font-semibold text-white/75">{trEn('صرفت الشهر ده', lang)}</p>
-        <button type="button" onClick={()=>setSettings(s=>!s)} aria-expanded={settings} aria-label={trEn('إعدادات بداية الشهر', lang)} className="rf-tap -m-2 flex h-11 w-11 items-center justify-center rounded-full text-white/85"><Settings2 size={19}/></button>
+        <button type="button" onClick={()=>setSettings(s=>!s)} aria-expanded={settings} aria-label={trEn('إعدادات بداية الشهر', lang)} className="rf-tap flex h-11 w-11 items-center justify-center rounded-full text-white/85"><Settings2 size={19}/></button>
       </div>
       <p className="mt-1 flex flex-wrap items-baseline gap-x-2 leading-tight" data-testid="spent-total">
         <span ref={totalRef} className="text-[28px] font-extrabold rf-num min-[360px]:text-[32px]" dir="ltr">{fmtMoney(sum.spent)}</span>

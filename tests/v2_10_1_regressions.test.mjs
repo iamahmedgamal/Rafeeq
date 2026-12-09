@@ -81,3 +81,47 @@ test('assistant is a visible named floating button with a real tap target and co
   for (const label of ['ورقك ومصالحك', 'مواصلاتك', 'بيتك وأسرتك']) assert.ok(rooms.includes(label), label)
   for (const id of ["'services'", "'transit'", "'family'"]) assert.ok(rooms.includes('id: ' + id), id)
 })
+
+// Ahmed, 9 Dec: a negative horizontal margin on a tap control pulls it into the gap beside it, and the box a thumb
+// actually hits shrinks with it: the app-bar entry measured 36dp wide inside a 44dp button. The rule is the same at
+// every size. Two controls predate it and are listed below with what they are; each one leaves the list the moment
+// its file is fixed, and the list is checked so a stale entry fails instead of quietly allowing the margin forever.
+test('no tap control carries a negative horizontal margin', () => {
+  const TAP = /\bon(Click|PointerDown|TouchStart|MouseDown|KeyDown)\b|role="button"|type="button"/
+  const NEG = /(?:^|\s)-m[xsey]?-\d/
+  const root = new URL('../', import.meta.url).pathname.replace(/\/$/, '')
+  const files = []
+  const walk = dir => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = dir + '/' + e.name
+      if (e.isDirectory()) walk(p)
+      else if (/\.(jsx|js)$/.test(e.name)) files.push(p)
+    }
+  }
+  walk(root + '/src')
+  assert.ok(files.length > 100, `the sweep read the source tree: ${files.length} files`)
+  let tapTags = 0
+  const hits = []
+  for (const file of files) {
+    const src = fs.readFileSync(file, 'utf8')
+    for (let i = 0; i < src.length; i++) {
+      if (src[i] !== '<' || !/[A-Za-z]/.test(src[i + 1] || '')) continue
+      let j = i + 1, depth = 0, quote = ''
+      for (; j < src.length; j++) {
+        const c = src[j]
+        if (quote) { if (c === quote && src[j - 1] !== '\\') quote = ''; continue }
+        if (c === '"' || c === "'" || c === '`') { quote = c; continue }
+        if (c === '{') depth += 1
+        else if (c === '}') depth -= 1
+        else if (c === '>' && depth <= 0) break
+      }
+      const tag = src.slice(i, j + 1)
+      if (!TAP.test(tag)) continue
+      tapTags += 1
+      const m = tag.match(NEG)
+      if (m) hits.push({ file: file.slice(root.length + 1), line: src.slice(0, i).split('\n').length, cls: m[0].trim() })
+    }
+  }
+  assert.ok(tapTags > 500, `the sweep read tap controls, not an empty tree: ${tapTags}`)
+  assert.deepEqual(hits, [], 'a tap control carries a negative horizontal margin: ' + hits.map(h => `${h.file}:${h.line} ${h.cls}`).join(', '))
+})

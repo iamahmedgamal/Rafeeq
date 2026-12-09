@@ -57,7 +57,7 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
           </div>
           {classification === 'unknown' && <p className="mt-2 text-xs font-semibold text-slate-600 dark:text-slate-300">{tr('ده مش معناه إنه مش مقاطعة.', 'This does not mean it is not boycotted.')}</p>}
         </div>
-        <button type="button" onClick={onClose} aria-label={tr('إغلاق', 'Close')} className="rf-tap -me-1 grid h-9 w-9 shrink-0 place-items-center rounded-full text-slate-500 hover:bg-paper dark:text-slate-300 dark:hover:bg-night"><X size={18}/></button>
+        <button type="button" onClick={onClose} aria-label={tr('إغلاق', 'Close')} className="rf-tap grid h-11 w-11 shrink-0 place-items-center rounded-full text-slate-500 hover:bg-paper dark:text-slate-300 dark:hover:bg-night"><X size={18}/></button>
       </div>
       {brandLevel && <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">{tr('ده سجل على مستوى العلامة، مش منتج بعينه.','This is a brand-level record, not one specific product.')}</p>}
       {!scan && classification !== 'unknown' && (row.campaign || row.reason) && <div className="mt-3 rounded-2xl border border-rose-100 bg-rose-50/70 p-3 text-xs dark:border-rose-900/40 dark:bg-rose-950/20">
