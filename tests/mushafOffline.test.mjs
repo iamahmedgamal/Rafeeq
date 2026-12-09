@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { canTellLinkType, isOnWifi, readConnection, subscribeConnection } from '../src/utils/mushafWifi.js'
 import { AUTO_OFF_KEY, MUSHAF_PAGES, createMushafRunner, mushafLinkNoteShown } from '../src/utils/mushafOffline.js'
+import { buildQfaZip, zipFetch } from './qfaZipFixture.mjs'
 import { downloadMushafRange } from '../src/utils/mushafCache.js'
 
 const settle = async (n = 6) => {
@@ -209,24 +210,21 @@ test('the real page loop honours the gate and skips stored pages when it resumes
     }
   }
   const calls = []
-  const svg = '<svg viewBox="0 0 100 100">' + '<path d="M0 0h100v100H0z"/>'.repeat(20) + '</svg>'
   globalThis.caches = { open: async () => cache, delete: async () => true }
-  globalThis.fetch = async url => {
-    calls.push(Number(/(\d{3})\.svg/.exec(String(url))[1]))
-    return new Response(svg, { status: 200, headers: { 'Content-Type': 'image/svg+xml' } })
-  }
+  globalThis.fetch = zipFetch(buildQfaZip([1, 2, 3, 4, 5, 6]), calls)
   try {
     let wifi = true
     const first = await downloadMushafRange(1, 6, p => {
       if (p.done === 3) wifi = false
     }, null, { attempts: 1, shouldContinue: () => wifi })
     assert.equal(first.done, 3)
-    assert.deepEqual(calls, [1, 2, 3], 'the loop stopped at the gate')
+    assert.equal(entries.size, 3, 'the loop stopped at the gate, with three pages stored')
+    const afterFirst = calls.length
 
     const second = await downloadMushafRange(1, 6, null, null, { attempts: 1, shouldContinue: () => true })
     assert.equal(second.done, 6)
     assert.equal(second.skipped, 3, 'the three stored pages were skipped, not re-downloaded')
-    assert.deepEqual(calls, [1, 2, 3, 4, 5, 6])
+    assert.ok(calls.length > afterFirst, 'the remaining pages were read from the archive')
     assert.equal(entries.size, 6)
   } finally {
     globalThis.caches = realCaches

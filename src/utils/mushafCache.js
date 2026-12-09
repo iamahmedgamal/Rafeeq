@@ -241,12 +241,143 @@ export function isValidMushafSvg(text) {
   return trimmed.length >= MIN_SVG_BYTES && trimmed.includes('<svg') && trimmed.includes('</svg>')
 }
 
+// ─── Page images from files.quran.app ───────────────────────────────────────────────────────────────
+// The pages Ahmed pointed at are the ones the reference app reads: the Madinah mushaf images published at
+// files.quran.app. They are not served one page at a time. Each script and screen width ships as one zip
+// (width 1280 is 79.6 MB, width 1920 is 124.9 MB) whose entries are width_<w>/pageNNN.png.
+//
+// Downloading 80 MB to open page 3 is not a download, it is a wait. The archive carries a central directory
+// (56.9 KB for 619 entries) at a known offset, so the reader reads that once, then asks for the one member it
+// needs as a byte range and inflates it. Same bytes the app shows, about 125 KB per page, and the page cache
+// keeps working exactly as before: one blob per page, one key per page.
+export const QFA_ZIP_BASE = 'https://files.quran.app/hafs/madani/zips'
+const QFA_INDEX_TTL_MS = 6 * 60 * 60 * 1000
+const qfaIndexCache = new Map()
+
+// The width the archive offers that matches this screen. 1920 on a large high-density display, 1280 everywhere
+// else: both exist at the source, and the smaller one is the same page at half the bytes.
+export function qfaWidth() {
+  try {
+    const screen = typeof window !== 'undefined' ? window.screen : null
+    const dpr = Number((typeof window !== 'undefined' && window.devicePixelRatio) || 1)
+    const long = Math.max(Number(screen?.width) || 0, Number(screen?.height) || 0) * dpr
+    return long >= 1500 ? 1920 : 1280
+  } catch {
+    return 1280
+  }
+}
+// The base can be pointed elsewhere from the page, which is how a local proof serves a same-origin mirror of the
+// archive. On the device nothing sets it and the address below is the one used.
+const qfaBase = () => (typeof window !== 'undefined' && window.__RFQ_QFA_BASE) || QFA_ZIP_BASE
+export const qfaZipUrl = (w = qfaWidth()) => `${qfaBase()}/images_${w}.zip`
+export const qfaEntryName = (page, w = qfaWidth()) => `width_${w}/page${pad3(page)}.png`
+export const qfaCacheKeyUrl = (page, w = qfaWidth()) => `${qfaZipUrl(w)}!/${qfaEntryName(page, w)}`
+export const isQfaCacheKey = url => /\/images_\d+\.zip!\/width_\d+\/page\d{3}\.png$/i.test(String(url || ''))
+
+const qfaU16 = (b, at) => b[at] | (b[at + 1] << 8)
+const qfaU32 = (b, at) => (b[at] | (b[at + 1] << 8) | (b[at + 2] << 16) | (b[at + 3] << 24)) >>> 0
+
+// One byte range, with the offsets the server actually answered. A host that ignores Range answers 200 with the
+// whole archive, and that is treated as a failure: reading 80 MB to get 125 KB is the thing this avoids.
+async function qfaRange(url, from, to, signal) {
+  const res = await fetch(url, { signal, headers: { Range: from === null ? `bytes=-${to}` : `bytes=${from}-${to}` } })
+  if (res.status !== 206) throw new Error('qfa-range-' + res.status)
+  const buf = await res.arrayBuffer()
+  const m = /bytes\s+(\d+)-(\d+)\/(\d+)/i.exec(res.headers.get('content-range') || '')
+  if (!m || !buf.byteLength) throw new Error('qfa-range-header')
+  return { bytes: new Uint8Array(buf), start: Number(m[1]) }
+}
+
+function qfaEndOfDirectory(bytes) {
+  for (let i = bytes.length - 22; i >= 0 && i > bytes.length - 22 - 65536; i--) {
+    if (bytes[i] === 0x50 && bytes[i + 1] === 0x4b && bytes[i + 2] === 0x05 && bytes[i + 3] === 0x06) {
+      return { count: qfaU16(bytes, i + 10), size: qfaU32(bytes, i + 12), offset: qfaU32(bytes, i + 16) }
+    }
+  }
+  return null
+}
+
+function qfaDirectory(bytes, skip) {
+  const pages = new Map()
+  let at = skip
+  while (at + 46 <= bytes.length && qfaU32(bytes, at) === 0x02014b50) {
+    const method = qfaU16(bytes, at + 10)
+    const csize = qfaU32(bytes, at + 20)
+    const nlen = qfaU16(bytes, at + 28)
+    const elen = qfaU16(bytes, at + 30)
+    const clen = qfaU16(bytes, at + 32)
+    const offset = qfaU32(bytes, at + 42)
+    let name = ''
+    for (let i = 0; i < nlen; i++) name += String.fromCharCode(bytes[at + 46 + i])
+    const hit = /page(\d{3})\.png$/i.exec(name)
+    if (hit) pages.set(Number(hit[1]), { offset, csize, method })
+    at += 46 + nlen + elen + clen
+  }
+  return pages
+}
+
+// The archive's own listing, read once and kept for six hours. It is a directory of 604 members, not content.
+export async function qfaIndex(w = qfaWidth(), signal) {
+  const url = qfaZipUrl(w)
+  const hit = qfaIndexCache.get(url)
+  if (hit && Date.now() - hit.at < QFA_INDEX_TTL_MS) return hit.pages
+  const tail = await qfaRange(url, null, 65536, signal)
+  const eocd = qfaEndOfDirectory(tail.bytes)
+  if (!eocd || !eocd.count) throw new Error('qfa-no-directory')
+  let bytes = tail.bytes
+  let start = tail.start
+  if (eocd.offset < tail.start) {
+    const dir = await qfaRange(url, eocd.offset, eocd.offset + eocd.size - 1, signal)
+    bytes = dir.bytes
+    start = dir.start
+  }
+  const pages = qfaDirectory(bytes, eocd.offset - start)
+  if (!pages.size) throw new Error('qfa-empty-directory')
+  qfaIndexCache.set(url, { at: Date.now(), pages })
+  return pages
+}
+
+// One page, as the archive stores it: the local header to find where its bytes start, that byte range, inflate.
+export async function qfaPageBlob(page, signal) {
+  const w = qfaWidth()
+  const pages = await qfaIndex(w, signal)
+  const entry = pages.get(page)
+  if (!entry) throw new Error('qfa-page-missing')
+  const head = await qfaRange(qfaZipUrl(w), entry.offset, entry.offset + 29, signal)
+  if (qfaU32(head.bytes, 0) !== 0x04034b50) throw new Error('qfa-bad-header')
+  const nlen = qfaU16(head.bytes, 26)
+  const elen = qfaU16(head.bytes, 28)
+  const from = entry.offset + 30 + nlen + elen
+  const body = await qfaRange(qfaZipUrl(w), from, from + entry.csize - 1, signal)
+  let bytes = body.bytes
+  if (entry.method === 8) {
+    if (!hasDecompressionStream()) throw new Error('qfa-no-inflate')
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))
+    bytes = new Uint8Array(await new Response(stream).arrayBuffer())
+  } else if (entry.method !== 0) {
+    throw new Error('qfa-method-' + entry.method)
+  }
+  // Every PNG starts with the same eight bytes. Anything else is a truncated range or an error page, and a page
+  // that is not the page is worse than a page that is late.
+  if (bytes.length < 3000 || bytes[0] !== 0x89 || bytes[1] !== 0x50 || bytes[2] !== 0x4e || bytes[3] !== 0x47) {
+    throw new Error('qfa-not-png')
+  }
+  return new Blob([bytes], { type: 'image/png' })
+}
+
 export async function getCachedMushafBlobUrl(page) {
   if (typeof caches === 'undefined') return null
   try {
     const cache = await caches.open(MUSHAF_CACHE_NAME)
     const keyUrl = mushafCacheKeyUrl(page)
     const plainUrl = mushafSvgUrl(page)
+    // The archive page first: it is what a current download stores.
+    const qfaHit = await cache.match(qfaCacheKeyUrl(page))
+    if (qfaHit && qfaHit.ok) {
+      const png = await qfaHit.blob()
+      if (png && png.size > 3000) return URL.createObjectURL(png)
+      await cache.delete(qfaCacheKeyUrl(page)).catch(() => {})
+    }
     let res = await cache.match(keyUrl)
     if (!res || !res.ok) {
       res = await cache.match(plainUrl)
@@ -302,7 +433,9 @@ export async function isMushafPageCached(page) {
   if (typeof caches === 'undefined') return false
   try {
     const cache = await caches.open(MUSHAF_CACHE_NAME)
-    const hit = (await cache.match(mushafCacheKeyUrl(page))) || (await cache.match(mushafSvgUrl(page)))
+    // Only the archive's page counts. An SVG page from an older build is not what the reader shows now, so a
+    // download run has to replace it rather than skip it.
+    const hit = await cache.match(qfaCacheKeyUrl(page))
     return !!(hit && hit.ok)
   } catch {
     return false
@@ -313,42 +446,66 @@ export async function fetchAndCacheMushafPage(page, signal) {
   const url = mushafSvgUrl(page)
   const keyUrl = mushafCacheKeyUrl(page)
   const cached = await getCachedMushafBlobUrl(page)
-  if (cached) return { ok: true, blobUrl: cached, fromCache: true, cachedStored: true }
+  if (cached) return { ok: true, blobUrl: cached, fromCache: true, cachedStored: true, source: 'cache' }
 
-  // Madinah Mushaf SVG (raw GitHub first, jsDelivr second). The old PNG step is gone: its CDN
-  // answers AccessDenied and it is cross-origin, so that branch could only ever fail and waste a request.
+  // The archive page first: it is the page the reference app shows and the one Ahmed asked for.
+  let blob = null
+  let source = 'qfa'
+  let qfaErr = null
+  try {
+    blob = await qfaPageBlob(page, signal)
+  } catch (e) {
+    if (signal?.aborted) throw e
+    qfaErr = e
+  }
+
+  // The SVG mushaf stays as the fallback, and only as that: a host that refuses range requests, a flat link or
+  // a changed archive must not leave the reader on a blank page.
   let text = ''
-  let lastErr = null
-  for (const u of [mushafSvgFallbackUrl(page), url]) {
-    try {
-      const res = await fetch(u, { signal })
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      const t = await res.text()
-      if (!isValidMushafSvg(t)) throw new Error('ملف الصفحة تالف أو غير مكتمل')
-      text = t
-      break
-    } catch (e) {
-      if (signal?.aborted) throw e
-      lastErr = e
+  if (!blob) {
+    source = 'svg'
+    let lastErr = null
+    for (const u of [mushafSvgFallbackUrl(page), url]) {
+      try {
+        const res = await fetch(u, { signal })
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        const t = await res.text()
+        if (!isValidMushafSvg(t)) throw new Error('ملف الصفحة تالف أو غير مكتمل')
+        text = t
+        break
+      } catch (e) {
+        if (signal?.aborted) throw e
+        lastErr = e
+      }
     }
+    if (!text) {
+      throw qfaErr || lastErr || new Error('تعذر تحميل الصفحة')
+    }
+    blob = new Blob([cropMushafSvg(text)], { type: MUSHAF_SVG_TYPE })
   }
-  if (!text) {
-    throw lastErr || new Error('تعذر تحميل الصفحة')
-  }
-  const blob = new Blob([cropMushafSvg(text)], { type: MUSHAF_SVG_TYPE })
+
   let cachedStored = false
   let quotaExceeded = false
   let storeFormat = 'none'
   if (typeof caches !== 'undefined') {
     try {
       const cache = await caches.open(MUSHAF_CACHE_NAME)
-      const packed = await gzipSvgBlob(blob)
-      if (packed) {
-        await cache.put(keyUrl, new Response(packed, { status: 200, headers: { 'Content-Type': MUSHAF_GZIP_TYPE } }))
-        storeFormat = 'gzip'
+      if (source === 'qfa') {
+        // A PNG is already compressed; storing it as it arrived is the whole point.
+        await cache.put(qfaCacheKeyUrl(page), new Response(blob, { status: 200, headers: { 'Content-Type': 'image/png' } }))
+        storeFormat = 'png'
+        // The older SVG copy of this page is dead weight once the archive's own page is stored.
+        await cache.delete(keyUrl).catch(() => {})
+        await cache.delete(url).catch(() => {})
       } else {
-        await cache.put(keyUrl, new Response(blob, { status: 200, headers: { 'Content-Type': MUSHAF_SVG_TYPE } }))
-        storeFormat = 'svg'
+        const packed = await gzipSvgBlob(blob)
+        if (packed) {
+          await cache.put(keyUrl, new Response(packed, { status: 200, headers: { 'Content-Type': MUSHAF_GZIP_TYPE } }))
+          storeFormat = 'gzip'
+        } else {
+          await cache.put(keyUrl, new Response(blob, { status: 200, headers: { 'Content-Type': MUSHAF_SVG_TYPE } }))
+          storeFormat = 'svg'
+        }
       }
       cachedStored = true
     } catch (e) {
@@ -357,7 +514,7 @@ export async function fetchAndCacheMushafPage(page, signal) {
       }
     }
   }
-  return { ok: true, blobUrl: URL.createObjectURL(blob), fromCache: false, cachedStored, quotaExceeded, storeFormat, topSurah: firstSurahInSvg(text) || surahForPage(page) }
+  return { ok: true, blobUrl: URL.createObjectURL(blob), fromCache: false, cachedStored, quotaExceeded, storeFormat, source, topSurah: source === 'qfa' ? surahForPage(page) : (firstSurahInSvg(text) || surahForPage(page)) }
 }
 
 // Downloads a page range. Pages already in the cache are skipped by a key lookup instead of being
@@ -423,11 +580,8 @@ export async function countCachedMushafPages() {
     const pages = new Set()
     for (const req of keys) {
       const u = String(req && req.url ? req.url : req)
-      const svg = /\/(\d{3})\.svg/i.exec(u)
-      if (svg) {
-        pages.add(svg[1])
-        continue
-      }
+      // Only the archive pages are the offline set now; older SVG entries are replaced page by page.
+      if (!isQfaCacheKey(u)) continue
       const png = /page(\d{3})\.png/i.exec(u)
       if (png) pages.add(png[1])
     }
@@ -484,9 +638,9 @@ export async function clearMushafCache() {
 }
 
 
-export function mushafDirectImageCandidates(page) {
-  // Exactly the two URLs fetchAndCacheMushafPage reads, in the same order: the page a reader sees is the page a
-  // download stores. The third-party PNG mirror that used to lead this list is gone (Ahmed, 8 Dec) — it came
-  // from someone else's repository and it was never the page the cache held.
-  return [mushafSvgFallbackUrl(page), mushafSvgUrl(page)]
+export function mushafDirectImageCandidates() {
+  // There is no URL a page image can be painted from any more. The archive's page is a byte range plus an
+  // inflate, so the reader shows the cached blob and a spinner until it exists; pointing an <img> at the SVG
+  // meanwhile would paint the old mushaf first and swap it, which is exactly the flicker this replaces.
+  return []
 }
