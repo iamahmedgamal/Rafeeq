@@ -1013,9 +1013,15 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                   <button aria-label="إعجاب" onClick={() => handleVote('post', p.id, null, 1)} className={'inline-flex min-h-11 items-center gap-1 px-3 font-bold active:scale-95 ' + (myV === 1 ? 'bg-emerald-600 text-white' : 'text-slate-600 dark:text-slate-300')}>
                     <ThumbsUp size={13} />{p.likesCount > 0 && p.likesCount}
                   </button>
-                  <button aria-label="عدم إعجاب" onClick={() => handleVote('post', p.id, null, -1)} className={'inline-flex min-h-11 items-center gap-1 px-3 font-bold active:scale-95 ' + (myV === -1 ? 'bg-rose-600 text-white' : 'text-slate-600 dark:text-slate-300')}>
-                    <ThumbsDown size={13} />{p.dislikesCount > 0 && p.dislikesCount}
-                  </button>
+                  {/* A question is a request for help, so it gets no dislike. The vote carries no point penalty
+                      (api/community.js:183 — authorPointsDelta ignores the dislike), which leaves its only effect a
+                      public negative count on the person who asked. A wrong answer is still disliked below, and a
+                      bad question is reported, not voted on. Ahmed, 9 Dec. */}
+                  {tagObj.id !== 'question' && (
+                    <button aria-label="عدم إعجاب" onClick={() => handleVote('post', p.id, null, -1)} className={'inline-flex min-h-11 items-center gap-1 px-3 font-bold active:scale-95 ' + (myV === -1 ? 'bg-rose-600 text-white' : 'text-slate-600 dark:text-slate-300')}>
+                      <ThumbsDown size={13} />{p.dislikesCount > 0 && p.dislikesCount}
+                    </button>
+                  )}
                   </span>
                   <button onClick={() => toggleComments(p.id)} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-paper px-3.5 font-bold text-nile dark:bg-night dark:text-white">
                     <MessageSquare size={13} />{(p.commentsCount || 0) > 0 ? arabicCount(p.commentsCount, COMMENT_COUNT) : 'اكتب أول تعليق'}
