@@ -2,14 +2,15 @@
 // The old mapping answered a blocked popup, a dropped connection, an unconfigured build and a
 // changed mind with the same «تعذر تسجيل الدخول بجوجل. حاول مرة أخرى.» — and answered a closed
 // popup with nothing at all, so the sheet looked like the tap did nothing. Each cause now has its
-// own sentence plus a short code line under it, so the user knows whether to retry, allow
-// something, or stop, and a report can name what happened.
+// own sentence, so the user knows whether to retry, allow something, or stop. The error code never
+// reaches the screen: it is an identifier nobody can act on, so it goes to the console instead.
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {
   googleErrorText,
   googleErrorDetail,
+  logGoogleSignInFailure,
   googleErrorCause,
   GOOGLE_SIGN_IN_FALLBACK,
   GOOGLE_SIGN_IN_CAUSES,
@@ -55,8 +56,17 @@ test('an unknown or codeless failure still gets a next step, not a shrug', () =>
   assert.equal(googleErrorText(undefined), GOOGLE_SIGN_IN_FALLBACK)
 })
 
-test('a short reason travels with the message', () => {
+test('the code is logged for whoever debugs it, and never becomes the message', () => {
   assert.equal(googleErrorDetail(err('auth/popup-blocked')), 'auth/popup-blocked')
+  const said = []
+  const real = console.warn
+  console.warn = (...a) => said.push(a.join(' '))
+  try { logGoogleSignInFailure(err('auth/popup-blocked')) } finally { console.warn = real }
+  assert.equal(said.length, 1, 'a failed sign-in has to leave a trace somewhere')
+  assert.ok(said[0].includes('auth/popup-blocked'), 'the log does not name the code')
+  assert.ok(said[0].includes('popup-blocked'), 'the log does not name the cause')
+  // nothing a user reads may contain the identifier
+  for (const code of KNOWN) assert.ok(!googleErrorText(err(code)).includes('auth/'), code + ' leaks its code into the message')
   assert.equal(googleErrorDetail(new Error('boom')), 'no-code')
   // the native plugin reports a bad fingerprint as an ApiException with status 10
   const native = Object.assign(new Error('ApiException: 10: DEVELOPER_ERROR'), {})
@@ -73,17 +83,15 @@ test('the causes are ordered so a specific code is never shadowed by a general o
   assert.ok(order.indexOf('popup-blocked') < order.indexOf('environment-unsupported'))
 })
 
-test('both screens show the reason line under the message', () => {
+test('neither screen puts an error code in front of the user', () => {
   const first = fs.readFileSync(new URL('../src/components/FirstRunPermissions.jsx', import.meta.url), 'utf8')
   const app = fs.readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
   for (const src of [first, app]) {
-    assert.ok(src.includes('googleErrorDetail(e)'), 'the screen never asks for the reason')
-    assert.ok(/dir="ltr"/.test(src), 'the reason line is not marked as a code')
+    assert.ok(src.includes('logGoogleSignInFailure(e)'), 'a failed sign-in leaves no trace')
+    assert.ok(!/googleErrorDetail\(e\)/.test(src), 'the screen renders the code helper')
+    assert.ok(!/acctCode|aerrCode|googleErrorDetailLine/.test(src), 'a code line survived on the screen')
   }
+  // the alert is still the thing the sheet scrolls to, so the sentence is never below the fold
   assert.ok(first.includes('ref={acctErrRef} role="alert"'), 'the ref must be on the alert itself')
-  // the reason has to live inside the element the sheet scrolls to, or it lands below the fold
-  const alertStart = first.indexOf('ref={acctErrRef}')
-  const alertBlock = first.slice(alertStart, first.indexOf('</p>', alertStart))
-  assert.ok(alertBlock.includes('acctCode'), 'the scroll target stops short of the reason line')
-  assert.ok(app.includes('{aerr&&aerrCode&&'))
+  assert.ok(first.includes("scrollIntoView({ block: 'nearest' })"))
 })

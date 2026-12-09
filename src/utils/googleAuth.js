@@ -2,9 +2,9 @@ import {GoogleAuthProvider,linkWithCredential,linkWithPopup,signInWithCredential
 import {auth,releaseNativePushToken} from '../firebase'
 import {isNative} from './reminders'
 import {shouldSignInAfterLinkError,isNativeSignInUnavailable} from './authRecovery'
-import {googleErrorText,googleErrorDetail,googleErrorCause} from './googleAuthMessages'
+import {googleErrorText,googleErrorDetail,logGoogleSignInFailure,googleErrorCause} from './googleAuthMessages'
 
-export {googleErrorText,googleErrorDetail,googleErrorCause}
+export {googleErrorText,googleErrorDetail,logGoogleSignInFailure,googleErrorCause}
 
 // Turns a Google credential into a Firebase session. If the user is currently
 // anonymous we try to LINK first, so tickets/messages made before sign-in stay theirs.

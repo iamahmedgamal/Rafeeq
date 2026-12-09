@@ -28,6 +28,12 @@ const ALLOWED = new Map([
   ['src/utils/enrSample.js', 'train sample sentences about the journey and read days they quote']
 ])
 
+// A comment never reaches the reader, so the scan reads the code without them.
+const withoutComments = src => src.split('\n').filter(line => {
+  const s = line.trimStart()
+  return !(s.startsWith('//') || s.startsWith('*') || s.startsWith('/*'))
+}).join('\n')
+
 const isAdmin = file => /(^|\/)admin\//.test(file) || /(^|\/)Admin[A-Za-z]*\.(jsx|js)$/.test(file)
 
 test('no screen prints a day as numbers', () => {
@@ -57,5 +63,41 @@ test('the copy that fills the embassy and school screens holds no day as numbers
     const src = fs.readFileSync(path.join(ROOT, file), 'utf8')
     const days = src.match(dayAsNumbers) || []
     assert.deepEqual(days, [], `${file} prints a day as numbers inside its own copy: ${days.join(', ')}`)
+  }
+})
+
+// The copy that lives in src/data reaches the reader as-is, so a day typed into it reads exactly like a formatted
+// one. Every file below is a batch still to come, named with the reason it is still numeric; a file that becomes
+// clean must leave this list, so the backlog cannot go stale. Ahmed, 9 Dec: one patch per group.
+const DATA_BACKLOG = new Map([
+  ['src/data/services.js', 'service verdicts and notes still print days as numbers'],
+  ['src/data/boycottBrandReference.js', 'owner-ruling notes still print days as numbers'],
+  ['src/data/transportPrices/bus/*.json', 'bus price rows still print days as numbers'],
+])
+
+const dayAsNumbers = /(?<![\d/])\d{1,2}\/\d{1,2}\/20\d{2}(?![\d/])/g
+
+function walkData(dir, out = []) {
+  for (const entry of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
+    const rel = path.posix.join(dir, entry.name)
+    if (entry.isDirectory()) walkData(rel, out)
+    else if (/\.(jsx|js|json)$/.test(entry.name)) out.push(rel)
+  }
+  return out
+}
+
+const globToRegExp = glob => new RegExp('^' + glob.split('*').map(part => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[^/]*') + '$')
+
+test('src/data copy that still prints days as numbers is only the named backlog', () => {
+  const offenders = walkData('src/data').filter(file => {
+    const src = withoutComments(fs.readFileSync(path.join(ROOT, file), 'utf8'))
+    return (src.match(dayAsNumbers) || []).length > 0
+  })
+  const patterns = [...DATA_BACKLOG.keys()].map(globToRegExp)
+  const unlisted = offenders.filter(file => !patterns.some(re => re.test(file)))
+  assert.deepEqual(unlisted, [], 'these data files print a day as numbers and are not in the backlog: ' + unlisted.join(', '))
+  for (const [glob, reason] of DATA_BACKLOG) {
+    const re = globToRegExp(glob)
+    assert.ok(offenders.some(file => re.test(file)), `${glob} holds no day as numbers any more, so drop it from the backlog (${reason})`)
   }
 })

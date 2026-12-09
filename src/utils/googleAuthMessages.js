@@ -78,8 +78,16 @@ export const googleErrorText = e => {
   return hit ? hit.text : GOOGLE_SIGN_IN_FALLBACK
 }
 
-// A short, non-Arabic detail line so the screen can say why without a paragraph of prose.
-// The code itself when the auth SDK gave one, because that is what makes a report actionable.
+// The code is for whoever debugs this, not for the person signing in: an identifier on the screen is
+// something nobody can act on, and it makes the app look unfinished. It goes to the console, where a
+// report or a remote log can pick it up, and the screen keeps only the sentence.
+export const logGoogleSignInFailure = e => {
+  try {
+    console.warn('[rafeeq/google-sign-in]', googleErrorCause(e), googleErrorDetail(e), String(e?.message || '').slice(0, 200))
+  } catch {}
+}
+
+// The raw code, for whoever reads a report. Never rendered on a screen.
 export const googleErrorDetail = e => {
   const code = String(e?.code || '').trim()
   if (code) return code

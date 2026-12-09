@@ -22,7 +22,10 @@ test('first-open permissions screen shows once, is skippable, and sets the once-
   assert.ok(app.includes("localStorage.getItem('rfq_perms_done')!=='1'"))
   assert.ok(app.includes("localStorage.setItem('rfq_perms_done','1')"))
   assert.ok(app.includes('<FirstRunPermissions onClose={closePermsIntro} lang={lang}/>'))
-  assert.ok(first.includes('تخطي دلوقتي، افتح التطبيق'))
+  // The label was shortened to «تخطي» on 9 Dec so both footer buttons stay on one line at 320px
+  // (Ahmed's note on the 320 render). The exit itself is unchanged, so the test follows the words.
+  assert.ok(first.includes("{en ? 'Skip' : 'تخطي'}"))
+  assert.ok(first.includes("onClose('skip')"))
 })
 
 test('battery exemption is a settings deep link only; the direct-dialog intent and manifest permission exist nowhere (Play policy)', () => {

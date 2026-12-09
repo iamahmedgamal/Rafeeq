@@ -16,5 +16,5 @@ test('the community filter row is 44px tall', () => {
 
 test('the skip button in the permissions sheet is 44px tall', () => {
   const src = read('src/components/FirstRunPermissions.jsx')
-  assert.match(src, /className="inline-flex min-h-11 items-center px-2 text-xs font-semibold text-slate-500">\{en \? 'Skip for now, open the app' : 'تخطي دلوقتي، افتح التطبيق'\}/)
+  assert.match(src, /className="inline-flex min-h-11 items-center px-2 text-xs font-semibold text-slate-500">\{en \? 'Skip' : 'تخطي'\}/)
 })

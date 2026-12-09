@@ -93,18 +93,27 @@ const SEARCH_PRICED_NO_PAGE = new Set([
   'ic_gobus_miami',
   'ic_gobus_mashraba',])
 
-test('a search-priced fare names its search and its day instead of carrying a link nobody can read', () => {
-  const priced = rows.filter(r => SEARCH_PRICED_NO_PAGE.has(r.id))
-  assert.equal(priced.length, SEARCH_PRICED_NO_PAGE.size, 'a listed row is gone from the catalog')
-  for (const row of priced) {
-    assert.equal(row.sourceUrl, undefined, `${row.id}: a search-priced row carries no proof link`)
-    assert.ok(row.fareVerifiedAt, `${row.id}: a search-priced row still prints its read date`)
-    assert.match(String(row.fare), /من بحث \d{2}\/\d{2}\/\d{4}/, `${row.id}: the fare must name the search and its day`)
-    assert.ok(/^https:\/\//.test(String(row.url || '')), `${row.id}: the visible operator link stays`)
+test('a line priced only by the operator search keeps no fare, and its trip prices live in their own file', () => {
+  const prices = JSON.parse(readFileSync('src/data/intercityTripPrices.json', 'utf8'))
+  const listed = rows.filter(r => SEARCH_PRICED_NO_PAGE.has(r.id))
+  assert.equal(listed.length, SEARCH_PRICED_NO_PAGE.size, 'a listed row is gone from the catalog')
+  for (const row of listed) {
+    assert.equal(row.fareVerifiedAt, undefined, `${row.id}: a line with no published page keeps no fare`)
+    assert.equal(row.sourceUrl, undefined, `${row.id}: and no proof link for a number it no longer prints`)
+    assert.match(String(row.fare), /مفيش مصدر منشور/, `${row.id}: the row says why it carries no fare`)
+    const entry = prices[row.id]
+    if (!entry) continue
+    assert.match(String(entry.travelDate), /^\d{4}-\d{2}-\d{2}$/, `${row.id}: a trip price carries the day it is for`)
+    assert.ok(Array.isArray(entry.trips) && entry.trips.length > 0, `${row.id}: the trips it prices`)
+    for (const trip of entry.trips) {
+      assert.ok(/^\d{2}:\d{2}$/.test(String(trip.time)), `${row.id}: every departure has its time`)
+      assert.ok(String(trip.class || '').length > 0, `${row.id}: every departure names its class`)
+      assert.ok(Number.isFinite(trip.price) && trip.price > 0, `${row.id}: every departure carries its price`)
+    }
   }
-  // Every documented row is either proved by a page or named as a search price, never neither.
-  const unproved = rows.filter(r => r.fareVerifiedAt && !r.sourceUrl && !SEARCH_PRICED_NO_PAGE.has(r.id))
-  assert.deepEqual(unproved.map(r => r.id), [], 'a documented fare with neither a page nor a named search')
+  // Every documented fare is proved by a page, either its own link or the line page it was read from.
+  const unproved = rows.filter(r => r.fareVerifiedAt && !r.sourceUrl && !SAME_PAGE_PROOF_ALLOWED.has(r.id))
+  assert.deepEqual(unproved.map(r => r.id), [], 'a documented fare with no page behind it')
 })
 
 test('the proof link is rendered, and every fare row proves itself with a page that shows the fare', () => {
@@ -116,6 +125,10 @@ test('the proof link is rendered, and every fare row proves itself with a page t
   assert.ok(fareRows.length > 0, 'the catalog must still carry documented fares')
   for (const row of fareRows) {
     if (SEARCH_PRICED_NO_PAGE.has(row.id)) continue
+    if (SAME_PAGE_PROOF_ALLOWED.has(row.id)) {
+      assert.ok(!isSiteRoot(row.url), `${row.id}: the page that proves it is a line page, not a front door`)
+      continue
+    }
     assert.ok(/^https:\/\//.test(String(row.sourceUrl || '')), `${row.id}: a documented fare with no proof link`)
     assert.ok(!isSiteRoot(row.sourceUrl), `${row.id}: the proof must be a page that carries the fare, not a site root`)
     assert.ok(/^https:\/\//.test(String(row.url || '')), `${row.id}: the visible link must stay the operator page`)
@@ -132,12 +145,12 @@ test('the allowance to prove a row with its own link is closed, and still earns 
   for (const id of SAME_PAGE_PROOF_ALLOWED) {
     const row = rows.find(r => r.id === id)
     assert.ok(row, `${id} is in SAME_PAGE_PROOF_ALLOWED but the catalog no longer has that row`)
-    assert.ok(row.fareVerifiedAt && row.sourceUrl, `${id} is allowed to prove itself but lost its fare or its proof`)
+    assert.ok(row.fareVerifiedAt, `${id} is allowed to prove itself but lost its fare`)
+    assert.ok(row.sourceUrl === undefined || row.sourceUrl === row.url, `${id} carries a proof link that is neither absent nor its own page`)
     assert.ok(!isRoot(row.url), `${id} proves itself with a site root, not a page that shows the fare`)
     assert.ok(new URL(row.url).pathname.split('/').filter(Boolean).length >= 2, `${id} proves itself with something that is not a line page: ${row.url}`)
-    assert.equal(
-      row.sourceUrl,
-      row.url,
+    assert.ok(
+      row.sourceUrl === undefined || row.sourceUrl === row.url,
       `${id} now carries a separate proof link, so take it out of SAME_PAGE_PROOF_ALLOWED`,
     )
   }

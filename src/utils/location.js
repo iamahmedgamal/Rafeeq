@@ -30,7 +30,15 @@ export async function getCurrentCoords() {
       const pos = await Geolocation.getCurrentPosition({ enableHighAccuracy: true, timeout: 10000 })
       return { ok: true, lat: pos.coords.latitude, lng: pos.coords.longitude }
     } catch {
-      return { ok: false, error: 'تعذر تحديد موقعك. تأكد من تشغيل الـ GPS على الموبايل.' }
+      // A refused permission and a phone whose location is switched off fail the same way here, and they
+      // are two different problems with two different fixes: one lives in the app's settings, the other in
+      // the device's. Read the permission again before naming the cause, instead of sending someone to
+      // check a GPS that is already on (Ahmed, 9 Dec: «بيبعت الواحد يدوّر في حاجة شغالة»).
+      const state = await getLocationPermissionState().catch(() => 'unknown')
+      if (state === 'denied') return { ok: false, error: LOCATION_DENIED_HINT }
+      // Never asked, or the read itself failed: say which one it is instead of guessing at the GPS.
+      if (state === 'prompt') return { ok: false, error: 'لسه محتاجين إذن الموقع. اضغط «اسمح بالموقع» وجرّب تاني.' }
+      return { ok: false, error: 'تعذر تحديد موقعك. لو إذن الموقع مرفوض، فعّله من الإعدادات؛ ولو الإذن متاح، اتأكد إن الـ GPS شغال.' }
     }
   }
   if (typeof navigator !== 'undefined' && 'geolocation' in navigator) {

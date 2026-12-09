@@ -129,7 +129,7 @@ export default function VisaGuide({ initialCountry = '', lang = 'ar' }) {
           <summary className="cursor-pointer font-bold">{trEn('تحديث', lang)} <bdi dir="ltr" className="inline-block whitespace-nowrap">30/11/2026</bdi> {trEn('· أرقام من مصادر رسمية', lang)}</summary>
           <p className="py-1 text-slate-600 dark:text-slate-400">{trEn('الأرقام دي من مصادر رسمية اطّلعنا عليها في التاريخ ده، وممكن تختلف عن الأرقام اللي فوق لو القراءة القديمة اتغيرت. راجع المصدر قبل ما تدفع.', lang)}</p>
           {g.supplement.map((s, i) => <div key={i} className="pt-2"><b>{s.type}</b>
-            <ul className="list-disc ps-5">{s.items.map((x, j) => <li key={j}><bdi dir="auto">{x.label}</bdi> <a href={x.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">{trEn('المصدر الرسمي', lang)}</a> {trEn('· اطّلعنا', lang)} <bdi dir="ltr" className="whitespace-nowrap">{x.checked}</bdi></li>)}</ul>
+            <ul className="list-disc ps-5">{s.items.map((x, j) => <li key={j}><bdi dir="auto">{x.label}</bdi> <a href={x.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">{trEn('المصدر الرسمي', lang)}</a> {trEn('· اطّلعنا', lang)} <bdi dir="auto" className="whitespace-nowrap">{x.checked}</bdi></li>)}</ul>
             {s.notes.map((n, j) => <p key={j} className="text-amber-800 dark:text-amber-200">{n}</p>)}</div>)}
         </details>
       )}

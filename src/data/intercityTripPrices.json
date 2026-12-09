@@ -1,0 +1,1417 @@
+{
+ "ic_gobus_alex": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=18&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "00:50",
+    "class": "Super Go D",
+    "price": 220
+   },
+   {
+    "time": "04:30",
+    "class": "Business Class DD",
+    "price": 320
+   },
+   {
+    "time": "06:00",
+    "class": "Elite Business Class M",
+    "price": 350
+   },
+   {
+    "time": "08:30",
+    "class": "Business Class DD",
+    "price": 320
+   },
+   {
+    "time": "09:45",
+    "class": "Super Go D",
+    "price": 280
+   },
+   {
+    "time": "12:30",
+    "class": "Super Go D",
+    "price": 280
+   },
+   {
+    "time": "18:35",
+    "class": "Elite Business Class M",
+    "price": 350
+   },
+   {
+    "time": "21:30",
+    "class": "Super Go D",
+    "price": 220
+   }
+  ]
+ },
+ "ic_gobus_assiut_helaly": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=146&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "00:45",
+    "class": "GoMini",
+    "price": 350
+   },
+   {
+    "time": "01:45",
+    "class": "GoMini",
+    "price": 400
+   },
+   {
+    "time": "03:00",
+    "class": "GoMini",
+    "price": 400
+   },
+   {
+    "time": "04:30",
+    "class": "GoMini",
+    "price": 400
+   },
+   {
+    "time": "07:30",
+    "class": "GoMini",
+    "price": 350
+   },
+   {
+    "time": "09:30",
+    "class": "GoMini-Tawfeer",
+    "price": 400
+   },
+   {
+    "time": "10:30",
+    "class": "GoMini",
+    "price": 400
+   },
+   {
+    "time": "12:45",
+    "class": "GoMini",
+    "price": 350
+   },
+   {
+    "time": "15:00",
+    "class": "GoMini",
+    "price": 400
+   },
+   {
+    "time": "17:00",
+    "class": "GoMini",
+    "price": 400
+   },
+   {
+    "time": "19:45",
+    "class": "GoMini",
+    "price": 350
+   },
+   {
+    "time": "21:45",
+    "class": "GoMini-Tawfeer",
+    "price": 400
+   },
+   {
+    "time": "22:15",
+    "class": "GoMini",
+    "price": 400
+   }
+  ]
+ },
+ "ic_gobus_assiut_moalemin": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=36&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "02:30",
+    "class": "Business Class DD",
+    "price": 550
+   },
+   {
+    "time": "04:15",
+    "class": "Super Go D",
+    "price": 320
+   },
+   {
+    "time": "06:45",
+    "class": "Super Go D",
+    "price": 320
+   },
+   {
+    "time": "11:10",
+    "class": "Super Go D",
+    "price": 320
+   },
+   {
+    "time": "14:15",
+    "class": "Super Go D",
+    "price": 320
+   },
+   {
+    "time": "14:45",
+    "class": "Elite Business Class M",
+    "price": 600
+   },
+   {
+    "time": "17:30",
+    "class": "Business Class DD",
+    "price": 550
+   },
+   {
+    "time": "18:00",
+    "class": "Super Go D",
+    "price": 320
+   },
+   {
+    "time": "22:45",
+    "class": "Business Class DD",
+    "price": 550
+   }
+  ]
+ },
+ "ic_gobus_dahab": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=40&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "00:30",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "00:35",
+    "class": "Elite Business Class M",
+    "price": 1000
+   },
+   {
+    "time": "01:00",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "02:00",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "02:30",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "03:00",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "03:05",
+    "class": "Super Go D",
+    "price": 680
+   },
+   {
+    "time": "05:00",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "06:30",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "08:00",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "09:30",
+    "class": "Elite Business Class M",
+    "price": 1000
+   },
+   {
+    "time": "10:00",
+    "class": "GoMini-Tawfeer",
+    "price": 620
+   },
+   {
+    "time": "13:00",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "13:00",
+    "class": "Business Class DD",
+    "price": 950
+   },
+   {
+    "time": "16:00",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "16:30",
+    "class": "Super Go D",
+    "price": 680
+   },
+   {
+    "time": "19:30",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "20:15",
+    "class": "Super Go D",
+    "price": 680
+   },
+   {
+    "time": "22:00",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "23:00",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "23:00",
+    "class": "Business Class DD",
+    "price": 950
+   },
+   {
+    "time": "23:59",
+    "class": "GoMini",
+    "price": 620
+   }
+  ]
+ },
+ "ic_gobus_gouna": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=7&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "01:00",
+    "class": "Super Go D",
+    "price": 550
+   },
+   {
+    "time": "01:15",
+    "class": "Business Class DD",
+    "price": 850
+   },
+   {
+    "time": "02:00",
+    "class": "GoMini",
+    "price": 700
+   },
+   {
+    "time": "02:00",
+    "class": "Aero First Class",
+    "price": 1000
+   },
+   {
+    "time": "02:15",
+    "class": "Royal",
+    "price": 850
+   },
+   {
+    "time": "03:30",
+    "class": "Super Go D",
+    "price": 550
+   },
+   {
+    "time": "04:00",
+    "class": "Super Go D",
+    "price": 550
+   },
+   {
+    "time": "04:15",
+    "class": "Royal",
+    "price": 850
+   },
+   {
+    "time": "04:30",
+    "class": "Aero First Class",
+    "price": 1000
+   },
+   {
+    "time": "05:30",
+    "class": "Business Class DD",
+    "price": 850
+   },
+   {
+    "time": "07:00",
+    "class": "Super Go D",
+    "price": 550
+   },
+   {
+    "time": "08:00",
+    "class": "Business Class DD",
+    "price": 850
+   },
+   {
+    "time": "09:00",
+    "class": "Super Go D",
+    "price": 550
+   },
+   {
+    "time": "13:00",
+    "class": "Super Go D",
+    "price": 550
+   },
+   {
+    "time": "14:00",
+    "class": "Elite Business Class M",
+    "price": 850
+   },
+   {
+    "time": "16:00",
+    "class": "Business Class DD",
+    "price": 850
+   },
+   {
+    "time": "20:00",
+    "class": "GoMini",
+    "price": 700
+   },
+   {
+    "time": "21:00",
+    "class": "Super Go D",
+    "price": 550
+   },
+   {
+    "time": "23:00",
+    "class": "Elite Business Class M",
+    "price": 850
+   }
+  ]
+ },
+ "ic_gobus_hrg": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=1&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "01:00",
+    "class": "Super Go D",
+    "price": 550
+   },
+   {
+    "time": "01:15",
+    "class": "Business Class DD",
+    "price": 850
+   },
+   {
+    "time": "01:45",
+    "class": "Super Go D",
+    "price": 550
+   },
+   {
+    "time": "02:00",
+    "class": "GoMini",
+    "price": 700
+   },
+   {
+    "time": "02:00",
+    "class": "Aero First Class",
+    "price": 1000
+   },
+   {
+    "time": "02:15",
+    "class": "Royal",
+    "price": 850
+   },
+   {
+    "time": "02:30",
+    "class": "Elite Business Class M",
+    "price": 850
+   },
+   {
+    "time": "03:30",
+    "class": "Super Go D",
+    "price": 550
+   },
+   {
+    "time": "04:00",
+    "class": "Super Go D",
+    "price": 550
+   },
+   {
+    "time": "04:15",
+    "class": "Royal",
+    "price": 850
+   },
+   {
+    "time": "04:30",
+    "class": "Aero First Class",
+    "price": 1000
+   },
+   {
+    "time": "05:30",
+    "class": "Business Class DD",
+    "price": 850
+   },
+   {
+    "time": "07:00",
+    "class": "Super Go D",
+    "price": 550
+   },
+   {
+    "time": "08:00",
+    "class": "Business Class DD",
+    "price": 850
+   },
+   {
+    "time": "09:00",
+    "class": "Super Go D",
+    "price": 550
+   },
+   {
+    "time": "11:00",
+    "class": "Super Go D",
+    "price": 550
+   },
+   {
+    "time": "12:00",
+    "class": "Elite Business Class M",
+    "price": 850
+   },
+   {
+    "time": "13:00",
+    "class": "Super Go D",
+    "price": 550
+   },
+   {
+    "time": "14:00",
+    "class": "Elite Business Class M",
+    "price": 850
+   },
+   {
+    "time": "16:00",
+    "class": "Business Class DD",
+    "price": 850
+   },
+   {
+    "time": "17:30",
+    "class": "Elite Business Class M",
+    "price": 850
+   },
+   {
+    "time": "19:00",
+    "class": "Super Go D",
+    "price": 550
+   },
+   {
+    "time": "20:00",
+    "class": "GoMini",
+    "price": 700
+   },
+   {
+    "time": "21:00",
+    "class": "Super Go D",
+    "price": 550
+   },
+   {
+    "time": "23:00",
+    "class": "Elite Business Class M",
+    "price": 850
+   },
+   {
+    "time": "23:59",
+    "class": "Super Go D",
+    "price": 550
+   }
+  ]
+ },
+ "ic_gobus_luxor": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=57&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "00:28",
+    "class": "Super Go D",
+    "price": 575
+   },
+   {
+    "time": "01:00",
+    "class": "Royal",
+    "price": 1100
+   },
+   {
+    "time": "02:05",
+    "class": "Super Go D",
+    "price": 575
+   },
+   {
+    "time": "10:00",
+    "class": "Super Go D",
+    "price": 575
+   },
+   {
+    "time": "13:30",
+    "class": "Elite Business Class M",
+    "price": 1000
+   },
+   {
+    "time": "17:30",
+    "class": "Elite Business Class V",
+    "price": 1000
+   },
+   {
+    "time": "21:00",
+    "class": "Super Go D",
+    "price": 575
+   },
+   {
+    "time": "22:00",
+    "class": "Business Class DD",
+    "price": 1000
+   },
+   {
+    "time": "22:30",
+    "class": "Business Class DD",
+    "price": 1000
+   },
+   {
+    "time": "23:30",
+    "class": "Business Class DD",
+    "price": 1000
+   }
+  ]
+ },
+ "ic_gobus_makadi": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=21&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "01:45",
+    "class": "Super Go D",
+    "price": 600
+   },
+   {
+    "time": "04:00",
+    "class": "GoMini",
+    "price": 700
+   }
+  ]
+ },
+ "ic_gobus_mallawy": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=105&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "04:30",
+    "class": "Elite Business Class M",
+    "price": 320
+   },
+   {
+    "time": "16:30",
+    "class": "Elite Business Class M",
+    "price": 320
+   },
+   {
+    "time": "21:30",
+    "class": "Super Go D",
+    "price": 275
+   }
+  ]
+ },
+ "ic_gobus_marsaalam": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=23&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "01:30",
+    "class": "Elite Business Class M",
+    "price": 1000
+   },
+   {
+    "time": "23:59",
+    "class": "Super Go D",
+    "price": 850
+   }
+  ]
+ },
+ "ic_gobus_mashraba": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=40&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "00:30",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "00:35",
+    "class": "Elite Business Class M",
+    "price": 1000
+   },
+   {
+    "time": "01:00",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "02:00",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "02:30",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "03:00",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "03:05",
+    "class": "Super Go D",
+    "price": 680
+   },
+   {
+    "time": "05:00",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "06:30",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "08:00",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "09:30",
+    "class": "Elite Business Class M",
+    "price": 1000
+   },
+   {
+    "time": "10:00",
+    "class": "GoMini-Tawfeer",
+    "price": 620
+   },
+   {
+    "time": "13:00",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "13:00",
+    "class": "Business Class DD",
+    "price": 950
+   },
+   {
+    "time": "16:00",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "16:30",
+    "class": "Super Go D",
+    "price": 680
+   },
+   {
+    "time": "19:30",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "20:15",
+    "class": "Super Go D",
+    "price": 680
+   },
+   {
+    "time": "22:00",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "23:00",
+    "class": "GoMini",
+    "price": 620
+   },
+   {
+    "time": "23:00",
+    "class": "Business Class DD",
+    "price": 950
+   },
+   {
+    "time": "23:59",
+    "class": "GoMini",
+    "price": 620
+   }
+  ]
+ },
+ "ic_gobus_miami": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=145&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "02:00",
+    "class": "GoMini",
+    "price": 365
+   },
+   {
+    "time": "06:30",
+    "class": "GoMini",
+    "price": 365
+   },
+   {
+    "time": "08:30",
+    "class": "GoMini-Tawfeer",
+    "price": 355
+   },
+   {
+    "time": "12:15",
+    "class": "GoMini",
+    "price": 365
+   },
+   {
+    "time": "14:15",
+    "class": "GoMini",
+    "price": 365
+   },
+   {
+    "time": "17:30",
+    "class": "GoMini",
+    "price": 365
+   },
+   {
+    "time": "19:00",
+    "class": "GoMini-Tawfeer",
+    "price": 355
+   },
+   {
+    "time": "22:00",
+    "class": "GoMini",
+    "price": 365
+   },
+   {
+    "time": "23:00",
+    "class": "GoMini",
+    "price": 365
+   }
+  ]
+ },
+ "ic_gobus_minya": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=104&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "04:30",
+    "class": "Elite Business Class M",
+    "price": 300
+   },
+   {
+    "time": "16:30",
+    "class": "Elite Business Class M",
+    "price": 300
+   },
+   {
+    "time": "21:30",
+    "class": "Super Go D",
+    "price": 250
+   }
+  ]
+ },
+ "ic_gobus_nabq": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=59&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "00:15",
+    "class": "GoMini",
+    "price": 665
+   },
+   {
+    "time": "01:15",
+    "class": "GoMini",
+    "price": 665
+   },
+   {
+    "time": "02:15",
+    "class": "GoMini",
+    "price": 665
+   },
+   {
+    "time": "03:30",
+    "class": "GoMini",
+    "price": 660
+   },
+   {
+    "time": "05:30",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "07:30",
+    "class": "GoMini",
+    "price": 665
+   },
+   {
+    "time": "09:00",
+    "class": "GoMini",
+    "price": 665
+   },
+   {
+    "time": "13:15",
+    "class": "GoMini",
+    "price": 665
+   },
+   {
+    "time": "16:00",
+    "class": "GoMini",
+    "price": 665
+   },
+   {
+    "time": "19:00",
+    "class": "GoMini",
+    "price": 660
+   },
+   {
+    "time": "21:30",
+    "class": "GoMini",
+    "price": 660
+   },
+   {
+    "time": "23:15",
+    "class": "GoMini",
+    "price": 650
+   }
+  ]
+ },
+ "ic_gobus_nuweiba": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=106&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "20:15",
+    "class": "Super Go D",
+    "price": 800
+   }
+  ]
+ },
+ "ic_gobus_portsaid": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=78&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "07:00",
+    "class": "Super Go D",
+    "price": 240
+   },
+   {
+    "time": "14:00",
+    "class": "Super Go D",
+    "price": 240
+   },
+   {
+    "time": "21:45",
+    "class": "Super Go D",
+    "price": 240
+   }
+  ]
+ },
+ "ic_gobus_qena": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=63&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "00:28",
+    "class": "Super Go D",
+    "price": 550
+   },
+   {
+    "time": "01:00",
+    "class": "Royal",
+    "price": 850
+   },
+   {
+    "time": "02:05",
+    "class": "Super Go D",
+    "price": 550
+   },
+   {
+    "time": "10:00",
+    "class": "Super Go D",
+    "price": 550
+   },
+   {
+    "time": "13:30",
+    "class": "Elite Business Class M",
+    "price": 835
+   },
+   {
+    "time": "17:30",
+    "class": "Elite Business Class V",
+    "price": 835
+   },
+   {
+    "time": "21:00",
+    "class": "Super Go D",
+    "price": 550
+   },
+   {
+    "time": "22:00",
+    "class": "Business Class DD",
+    "price": 835
+   },
+   {
+    "time": "22:30",
+    "class": "Business Class DD",
+    "price": 835
+   },
+   {
+    "time": "23:30",
+    "class": "Business Class DD",
+    "price": 835
+   }
+  ]
+ },
+ "ic_gobus_quseir": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=24&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "01:30",
+    "class": "Elite Business Class M",
+    "price": 715
+   },
+   {
+    "time": "23:59",
+    "class": "Super Go D",
+    "price": 645
+   }
+  ]
+ },
+ "ic_gobus_rowisat": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=3&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "00:15",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "01:15",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "01:30",
+    "class": "Royal",
+    "price": 900
+   },
+   {
+    "time": "02:15",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "02:30",
+    "class": "Business Class DD",
+    "price": 700
+   },
+   {
+    "time": "03:30",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "04:30",
+    "class": "Aero First Class",
+    "price": 850
+   },
+   {
+    "time": "05:30",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "07:30",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "08:31",
+    "class": "Super Go D",
+    "price": 500
+   },
+   {
+    "time": "09:00",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "11:00",
+    "class": "Super Go D",
+    "price": 500
+   },
+   {
+    "time": "13:15",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "16:00",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "19:00",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "21:30",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "22:30",
+    "class": "Super Go D",
+    "price": 500
+   },
+   {
+    "time": "23:15",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "23:30",
+    "class": "Super Go D",
+    "price": 500
+   }
+  ]
+ },
+ "ic_gobus_safaga": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=10&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "01:30",
+    "class": "Elite Business Class M",
+    "price": 695
+   },
+   {
+    "time": "23:59",
+    "class": "Super Go D",
+    "price": 520
+   }
+  ]
+ },
+ "ic_gobus_sahel": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=68&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "00:25",
+    "class": "GoMini",
+    "price": 500
+   },
+   {
+    "time": "00:55",
+    "class": "GoMini",
+    "price": 500
+   },
+   {
+    "time": "02:10",
+    "class": "GoMiniPlus",
+    "price": 490
+   },
+   {
+    "time": "03:30",
+    "class": "GoMini",
+    "price": 500
+   },
+   {
+    "time": "04:40",
+    "class": "GoMiniPlus",
+    "price": 490
+   },
+   {
+    "time": "05:40",
+    "class": "GoMini",
+    "price": 500
+   },
+   {
+    "time": "06:40",
+    "class": "GoMini",
+    "price": 500
+   },
+   {
+    "time": "08:40",
+    "class": "GoMini",
+    "price": 500
+   },
+   {
+    "time": "09:40",
+    "class": "GoMini",
+    "price": 500
+   },
+   {
+    "time": "11:10",
+    "class": "GoMini",
+    "price": 500
+   },
+   {
+    "time": "14:40",
+    "class": "GoMini",
+    "price": 500
+   },
+   {
+    "time": "17:40",
+    "class": "GoMiniPlus",
+    "price": 490
+   },
+   {
+    "time": "20:40",
+    "class": "GoMini",
+    "price": 500
+   }
+  ]
+ },
+ "ic_gobus_sahl": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=22&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "01:45",
+    "class": "Super Go D",
+    "price": 500
+   },
+   {
+    "time": "04:00",
+    "class": "GoMini",
+    "price": 700
+   }
+  ]
+ },
+ "ic_gobus_sharm": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=51&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "00:15",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "00:35",
+    "class": "Elite Business Class M",
+    "price": 800
+   },
+   {
+    "time": "01:15",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "01:30",
+    "class": "Royal",
+    "price": 900
+   },
+   {
+    "time": "02:15",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "02:30",
+    "class": "Business Class DD",
+    "price": 700
+   },
+   {
+    "time": "03:05",
+    "class": "Super Go D",
+    "price": 500
+   },
+   {
+    "time": "03:30",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "04:30",
+    "class": "Aero First Class",
+    "price": 850
+   },
+   {
+    "time": "05:30",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "07:30",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "08:31",
+    "class": "Super Go D",
+    "price": 500
+   },
+   {
+    "time": "09:00",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "09:30",
+    "class": "Elite Business Class M",
+    "price": 800
+   },
+   {
+    "time": "11:00",
+    "class": "Super Go D",
+    "price": 500
+   },
+   {
+    "time": "13:00",
+    "class": "Business Class DD",
+    "price": 700
+   },
+   {
+    "time": "13:15",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "16:00",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "16:30",
+    "class": "Super Go D",
+    "price": 500
+   },
+   {
+    "time": "19:00",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "20:15",
+    "class": "Super Go D",
+    "price": 500
+   },
+   {
+    "time": "21:30",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "22:30",
+    "class": "Super Go D",
+    "price": 500
+   },
+   {
+    "time": "23:00",
+    "class": "Business Class DD",
+    "price": 700
+   },
+   {
+    "time": "23:15",
+    "class": "GoMini",
+    "price": 650
+   },
+   {
+    "time": "23:30",
+    "class": "Super Go D",
+    "price": 500
+   }
+  ]
+ },
+ "ic_gobus_smouha": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=64&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "02:00",
+    "class": "GoMini",
+    "price": 350
+   },
+   {
+    "time": "06:30",
+    "class": "GoMini",
+    "price": 350
+   },
+   {
+    "time": "08:30",
+    "class": "GoMini-Tawfeer",
+    "price": 340
+   },
+   {
+    "time": "12:15",
+    "class": "GoMini",
+    "price": 350
+   },
+   {
+    "time": "14:15",
+    "class": "GoMini",
+    "price": 350
+   },
+   {
+    "time": "17:30",
+    "class": "GoMini",
+    "price": 350
+   },
+   {
+    "time": "19:00",
+    "class": "GoMini-Tawfeer",
+    "price": 340
+   },
+   {
+    "time": "22:00",
+    "class": "GoMini",
+    "price": 350
+   },
+   {
+    "time": "23:00",
+    "class": "GoMini",
+    "price": 350
+   }
+  ]
+ },
+ "ic_gobus_taba": {
+  "travelDate": "2026-12-10",
+  "readAt": "2026-12-09T07:02:21+02:00",
+  "source": "https://go-bus.com/api/getTrips?from=8&to=129&tripDate=10%2F12%2F2026",
+  "trips": [
+   {
+    "time": "20:15",
+    "class": "Super Go D",
+    "price": 755
+   }
+  ]
+ }
+}

@@ -114,11 +114,15 @@ export default function NotificationHealth() {
         </div>
       </div>
 
-      {v?.status !== 'unsupported' && (
+      {v?.status === 'ask' && (
+        <button type="button" data-testid="notif-allow" onClick={allow} disabled={!!busy} className="mt-3 min-h-11 w-full rounded-xl border border-line bg-transparent px-4 text-sm font-bold text-brand dark:border-night-line dark:text-mint disabled:bg-slate-200 dark:disabled:bg-night-line dark:disabled:text-slate-400">{busy === 'perm' ? 'جاري…' : 'اسمح'}</button>
+      )}
+      {denied && (
+        <button type="button" onClick={allow} disabled={!!busy} className="mt-3 min-h-11 w-full rounded-xl border border-line bg-transparent px-4 text-sm font-bold text-brand dark:border-night-line dark:text-mint disabled:bg-slate-200 dark:disabled:bg-night-line dark:disabled:text-slate-400">{busy === 'perm' ? 'جاري…' : 'افتح الإعدادات'}</button>
+      )}
+
+      {v?.status !== 'unsupported' && native && v?.hasDeviceInfo && (v.blockedChannels > 0 || !exactOk || !batteryOk || v.aggressiveOem) && (
         <ul className="mt-2 divide-y divide-line dark:divide-night-line">
-          {(granted || denied) ? <Row ok={granted} icon={BellRing} title="إذن الإشعارات"
-            note={granted ? null : denied ? (native ? (v?.appSwitchOff ? 'الإشعارات مقفولة لرفيق من إعدادات أندرويد.' : 'اترفض قبل كده، فأندرويد مش هيسأل تاني. فعّله من الإعدادات.') : 'افتح إعدادات الموقع من علامة القفل جنب الرابط واسمح بالإشعارات.') : 'هيظهرلك طلب من أندرويد، اختار «السماح».'}
-            action={busy === 'perm' ? 'جاري…' : notifAction({ granted, needsSettings: denied, native, asked: askedBefore() }) === 'settings' ? 'افتح الإعدادات' : 'اسمح'} onAction={allow} /> : <li className="py-2"><button type="button" data-testid="notif-allow" onClick={allow} disabled={!!busy} className="min-h-11 w-full rounded-xl border border-line bg-transparent px-4 text-sm font-bold text-brand dark:border-night-line dark:text-mint disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{busy === 'perm' ? 'جاري…' : 'اسمح'}</button></li>}
           {native && v?.hasDeviceInfo && v.blockedChannels > 0 && (
             <Row ok={false} icon={Settings2} title={`${blocked} نوع إشعارات مقفول`} note="فيه قنوات إشعار لرفيق مقفولة من الإعدادات (زي الأذان أو العيلة)." action="افتح" onAction={openNotificationSettings} />
           )}

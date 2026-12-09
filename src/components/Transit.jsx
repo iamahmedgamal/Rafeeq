@@ -16,6 +16,8 @@ import { normalizeTransitFares } from '../utils/transitFarePublication'
 import { mergeById } from '../utils/refMerge'
 import { rowPasses } from '../utils/packValidation'
 import { intercityFarePasses } from '../utils/intercityFareRule'
+import { tripPricesFor } from '../utils/intercityTripPrice'
+import intercityTripPrices from '../data/intercityTripPrices.json'
 import { gizaBusRows } from '../utils/gizaLines'
 import { groupBusRuns } from '../utils/provenance.js'
 import { BusFare, BusFareDetails, BusRouteDetail, BusDocument, BusProvenanceGroup, BusProvenanceNote, BusBadge, BusOperator, BusPrintedRoute, BusSourceStatus, CompactBusRow } from './BusRowParts'
@@ -57,7 +59,7 @@ import NileBusCard from './NileBusCard'
 import {usePublishedConfig} from '../utils/publishedConfig'
 import {normalizeAppContent,mergeMetroSubscriptionOverrides,mergeMetroLineOverrides,mergeMetroStationOverrides} from '../utils/appContent'
 import {normalizeSiteContent} from '../utils/siteContent'
-import { dmy, arDate, todayIso } from '../utils/dateFormat.js'
+import { arDate, todayIso } from '../utils/dateFormat.js'
 
 // «الكل» is the sentinel every filter in this file starts on and compares against: the state seeds, the
 // option lists and the predicates all use it. It is a value, not copy, so it is named once here. The chips
@@ -905,6 +907,14 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
                 </div>
               : <strong className="text-brand">السعر الحالي غير موثق — راجع موقع الشركة</strong>})()}
             {item.fareVerifiedAt&&isValidHttpsUrl(item.sourceUrl)&&<a data-testid="intercity-fare-source" href={item.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-bold text-brand underline dark:text-mint">مصدر السعر <bdi dir="auto">{arDate(item.fareVerifiedAt)}</bdi></a>}
+          {(()=>{const tp=tripPricesFor(item,intercityTripPrices);if(!tp)return null
+            return <div data-testid="intercity-trip-price" className="w-full rounded-xl border border-line bg-paper p-2 text-xs leading-6 text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300">
+              <p className="font-bold text-nile dark:text-mint">سعر الرحلة · يوم <bdi dir="auto">{arDate(tp.travelDate)}</bdi> · اتقرا <bdi dir="auto">{arDate(String(tp.readAt).slice(0,10))}</bdi>{isValidHttpsUrl(tp.source)&&<> · <a href={tp.source} target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">مصدر سعر الرحلة</a></>}</p>
+              <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
+                {tp.trips.map((t,i)=><li key={`${t.time}-${t.class}-${i}`} className="whitespace-nowrap"><bdi dir="ltr">{t.time}</bdi> · {t.class} · <b className="text-brand">{t.price}</b> ج</li>)}
+              </ul>
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">سعر الرحلة مش أجرة الخط: ده سعر قيام يوم <bdi dir="auto">{arDate(tp.travelDate)}</bdi> من بحث الشركة الرسمي، بيتغير ويتشال أول ما اليوم يعدّي.</p>
+            </div>})()}
             <span data-testid="intercity-schedule">{scheduleLine(item)}</span>
             {routePriceLabel(item)&&<span data-testid="route-start-price" className="w-full font-bold text-amber-800 dark:text-amber-200">{routePriceLabel(item)}</span>}
             {item.duration&&<span className="inline-flex items-center gap-1"><Clock size={13} aria-hidden="true"/>{item.duration}</span>}
