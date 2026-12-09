@@ -443,7 +443,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       {route&&<button type="button" data-testid="route-share-card" onClick={()=>shareTextCard(buildRouteShareCard({title:tier?.name||'مترو القاهرة الكبرى',from:route.from,to:route.to,price:route.fare,sourceLabel:'الهيئة القومية للأنفاق',sourceUrl:'https://www.nat.gov.eg/',date:TRANSIT_SOURCES?.metro?.verifiedAt}),`مسار ${route.from} إلى ${route.to}`)} className="inline-flex min-h-10 items-center justify-center rounded-xl bg-emerald/15 px-3 text-xs font-bold text-brand-ink">شارك المسار على واتساب</button>}
 
       <div className="rounded-3xl bg-white p-3 shadow-sm dark:bg-night-2 space-y-2">
-        <button type="button" onClick={()=>setMetroMapSlide(v=>!v)} className="flex w-full items-center justify-between gap-2 text-right">
+        <button type="button" onClick={()=>setMetroMapSlide(v=>!v)} className="flex min-h-11 w-full items-center justify-between gap-2 text-right">
           <span className="text-xs font-extrabold text-nile dark:text-mint"><MapIcon size={14} className="ml-1 inline" aria-hidden="true"/> خريطة مترو القاهرة</span>
           <span className="rounded-xl bg-brand/10 px-3 py-1 text-xs font-bold text-brand-ink">{metroMapSlide?'إخفاء الخريطة ▲':'عرض الخريطة ▼'}</span>
         </button>

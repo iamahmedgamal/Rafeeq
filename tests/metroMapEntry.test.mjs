@@ -18,3 +18,12 @@ test('metro fullscreen controls retain a 44px minimum touch target',()=>{
  const source=readFileSync('src/components/Transit.jsx','utf8').split('{metroMapOpen&&createPortal')[1].split('onDoubleClick={toggleMetroZoom}')[0]
  assert.equal((source.match(/min-h-11 min-w-11/g)||[]).length,4)
 })
+
+// The map toggle row is the way into the metro map, and it was 24px tall: the whole row is the target, so the
+// row carries the floor, not the small pill inside it.
+test('the metro map toggle row keeps a 44px touch target', () => {
+  const source = readFileSync('src/components/Transit.jsx', 'utf8')
+  const row = /onClick=\{\(\)=>setMetroMapSlide\(v=>!v\)\} className="([^"]+)"/.exec(source)
+  assert.ok(row, 'the map toggle row exists')
+  assert.match(row[1], /\bmin-h-11\b/, 'the row is at least 44px tall so a finger can hit it')
+})
