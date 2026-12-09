@@ -1425,7 +1425,10 @@ export default function SuperApp({theme,setTheme}){
   const VALID_TABS=['home',...LIVE_SECTION_IDS].filter(id=>HEALTH_FEATURES?true:id!=='family')
   const [worshipSub,setWorshipSub]=useState('prayers')
   const [expenseAdd,setExpenseAdd]=useState(false)
-  const [tab,setTab]=useState('home')
+  // 9 Dec: the app always started on home, even though every tab change writes the tab to rfq_last_tab. Ahmed
+  // asked for the trains tab to open on itself. The stored tab is restored only when it is still a live tab,
+  // so a removed section or a first run lands on home as before.
+  const [tab,setTab]=useState(()=>{const last=ls.get('rfq_last_tab');return VALID_TABS.includes(last)?last:'home'})
   // The vault is one store per account, and the scope has to be right before any screen reads it. This
   // used to be set inside Profile, which never renders until its own tab is opened: someone who opened
   // the vault first read the guest store, and the guest store could claim the device's older vault
