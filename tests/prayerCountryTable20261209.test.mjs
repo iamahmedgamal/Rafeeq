@@ -90,3 +90,25 @@ test('the calendar applies the override and marks the day with the country it us
   assert.match(src, /const timings = applyCountryOverride\(day\.timings, override, \{ dateKey, latitude, longitude, timezone \}\)/)
   assert.match(src, /countryTable: countryCode\.toUpperCase\(\)/)
 })
+
+test('a fix with no country picked takes the country from the provider zone, confirmed by the geocode', () => {
+  const src = fs.readFileSync(new URL('../src/utils/prayerSchedule.js', import.meta.url), 'utf8')
+  assert.match(src, /const devicePlace = location\.coordTag \? await resolveDevicePlace\(location\.latitude, location\.longitude\)/)
+  assert.match(src, /const zoneCountry = countryForTimeZone\(days\[0\]\?\.timezone \|\| ''\)/)
+  assert.match(src, /if \(zoneCountry && geoCountry && zoneCountry !== geoCountry\) countryAmbiguous = true/)
+  assert.match(src, /days = days\.map\(day => \(\{ \.\.\.day, countryTable: code,/)
+  assert.match(src, /countryAmbiguous: true/)
+})
+
+test('the geocoder returns the country of the fix, not only the city name', () => {
+  const src = fs.readFileSync(new URL('../src/utils/freeApis.js', import.meta.url), 'utf8')
+  assert.match(src, /export async function resolveDevicePlace\(lat,lng\)/)
+  assert.match(src, /address\?\.country_code/)
+  assert.match(src, /export async function resolveDeviceCity\(lat,lng\) \{\n  const \{ city \} = await resolveDevicePlace/)
+})
+
+test('a fix on a border asks for the country instead of guessing one', () => {
+  const src = fs.readFileSync(new URL('../src/components/Worship.jsx', import.meta.url), 'utf8')
+  assert.match(src, /data-testid="prayer-country-ambiguous"/)
+  assert.match(src, /اختار بلدك من القايمة فوق/)
+})

@@ -1,5 +1,6 @@
 import { deviceTimeZone, fetchPrayerCalendar, localDateKey } from './prayerCalendar.js'
-import { resolveDeviceCity } from './freeApis.js'
+import { resolveDeviceCity, resolveDevicePlace } from './freeApis.js'
+import { applyCountryOverride, countryOverride } from './prayerCountryOverride.js'
 import { PRAYER_CITY_COORDS, prayerCityLabel } from './prayerCities.js'
 import { prayerCountry } from '../data/prayerCountries.js'
 import { prayerCountryCities } from '../data/prayerCountryCities.js'
@@ -133,12 +134,32 @@ export function loadPrayerSchedule(location, now = new Date()) {
         offline: true }
       return { snapshot: offlineSnapshot, calendar: cached.calendar, refreshed: false }
     }
-    const deviceCity=location.coordTag?await resolveDeviceCity(location.latitude,location.longitude):''
-    const current = calendar.find(day => day.dateKey === localDateKey(now, day.timezone))
+    const devicePlace = location.coordTag ? await resolveDevicePlace(location.latitude, location.longitude) : { city:'', country:'' }
+    const deviceCity = devicePlace.city
+    // A fix with no country picked still has a country, and that country's own published table is
+    // what the times follow. The provider's zone for those coordinates names it, and the reverse
+    // geocode confirms it. When the two disagree the fix sits on a border this app cannot settle, so
+    // the times stay the provider's and the screen asks for the country instead of guessing.
+    let days = calendar
+    let countryAmbiguous = false
+    if (!location.countryCode && location.coordTag) {
+      const zoneCountry = countryForTimeZone(days[0]?.timezone || '')
+      const geoCountry = devicePlace.country
+      if (zoneCountry && geoCountry && zoneCountry !== geoCountry) countryAmbiguous = true
+      else {
+        const code = zoneCountry || geoCountry
+        const override = countryOverride(code)
+        if (override) {
+          days = days.map(day => ({ ...day, countryTable: code,
+            timings: applyCountryOverride(day.timings, override, { dateKey: day.dateKey, latitude: location.latitude, longitude: location.longitude, timezone: day.timezone }) }))
+        }
+      }
+    }
+    const current = days.find(day => day.dateKey === localDateKey(now, day.timezone))
     if (!current) throw new Error('Prayer schedule is missing today')
-    const snapshot = { ...current, timezoneVersion: 2,
+    const snapshot = { ...current, timezoneVersion: 2, ...(countryAmbiguous ? { countryAmbiguous: true } : {}),
       ...prayerSnapshotFields(location, countryPlace(location) || (location.coordTag ? (deviceCity || 'حسب موقع الجهاز') : prayerCityLabel(location.city))) }
-    return { snapshot, calendar, refreshed: true }
+    return { snapshot, calendar: days, refreshed: true }
   })().finally(() => requests.delete(key))
   requests.set(key, promise)
   return promise

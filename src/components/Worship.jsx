@@ -1711,6 +1711,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               </div>
             )}
             <p data-testid="prayer-method-line" className="mb-2 text-xs text-slate-600 dark:text-slate-300">{countryTable?countryTableLine:`المواقيت محسوبة عبر AlAdhan ${methodPublished?`بزوايا ${methodPhrase}`:`على طريقة ${methodPhrase}`}${methodAngles?` (${methodAngles})`:''}.`}{esaTableUrl&&<> <a href={esaTableUrl} target="_blank" rel="noreferrer" className="font-bold underline">قارن بجدول الهيئة</a></>}{countryTable&&<> <a href={countryTable.source} target="_blank" rel="noreferrer" className="font-bold underline">جدولها المنشور</a></>}</p>
+            {prayers?.countryAmbiguous&&<p data-testid="prayer-country-ambiguous" className="mb-2 rounded-lg bg-amber-50 px-2 py-1 text-xs font-bold text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">موقعك على حدود بلدين ومش عارفين جدول مين يخصك. اختار بلدك من القايمة فوق والمواقيت هتتبع جدول بلدك.</p>}
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <button type="button" data-testid="prayer-method-change" aria-expanded={methodOpen} onClick={()=>setMethodOpen(v=>!v)} className="min-h-11 rounded-lg border border-softgray px-3 text-xs font-bold text-brand dark:border-night-line dark:text-mint">غيّر الطريقة</button>
             </div>

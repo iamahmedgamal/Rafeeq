@@ -33,7 +33,11 @@ function wmoToArabic(code) {
 }
 
 const placeRequests = new Map()
-export async function resolveDeviceCity(lat,lng) {
+// The city and the country the fix falls in, from one reverse geocode. The country matters for the
+// prayer times: a person who only shares a location still has a country whose published table the
+// times should follow (data/prayerCountryOverrides.js), and the provider's own zone for those
+// coordinates is the second opinion the caller compares against.
+export async function resolveDevicePlace(lat,lng) {
   const key=`${lat.toFixed(2)},${lng.toFixed(2)}`
   if(placeRequests.has(key))return placeRequests.get(key)
   if(placeRequests.size>=12)placeRequests.delete(placeRequests.keys().next().value)
@@ -45,14 +49,20 @@ export async function resolveDeviceCity(lat,lng) {
       if(response.ok){
         const {address}=await response.json()
         const city=address?.city||address?.town||address?.village||address?.state
-        if(typeof city==='string'&&city)return city
+        const country=typeof address?.country_code==='string'?address.country_code.toUpperCase():''
+        if((typeof city==='string'&&city)||country)return { city: typeof city==='string'?city:'', country }
       }
     }catch{}
     placeRequests.delete(key)
-    return ''
+    return { city:'', country:'' }
   })()
   placeRequests.set(key,request)
   return request
+}
+
+export async function resolveDeviceCity(lat,lng) {
+  const { city } = await resolveDevicePlace(lat,lng)
+  return city
 }
 
 export async function fetchLocalWeather(coords = null) {
