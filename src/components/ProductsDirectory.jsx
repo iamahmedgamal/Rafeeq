@@ -649,8 +649,8 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
         const reference=findBrandReference(group.brand), status=brandCardPresentation(reference)
         const alias=brandAliasesFor(group.brand).find(item=>/[\u0600-\u06ff]/.test(item)&&normalizeBrandText(item)!==normalizeBrandText(group.brand))
         return <details data-testid="unified-brand-result" key={brandGroupKey(group.brand)} open={Boolean(exact)} className="group min-w-0 rounded-2xl border border-line bg-white p-3 lg:col-span-2 dark:border-night-line dark:bg-night-2">
-          <summary className="flex cursor-pointer list-none items-center gap-3">
-            <BrandMark brand={group.brand}/>
+          <summary className="flex cursor-pointer list-none items-center gap-2">
+            <BrandMark brand={group.brand} size="h-10 w-12"/>
             <span className="min-w-0 flex-1">
               <span dir="auto" className="block text-base font-extrabold text-nile dark:text-white">{!en&&alias?alias:oneLanguageBrand(group.brand)}</span>
               {group.rows.length>0&&<span className="block text-xs font-semibold text-slate-500 dark:text-slate-400">{group.rows.length===1?tr(tx('products-one-record'),'1 product record'):tr(group.rows.length+' منتجات مسجّلة',group.rows.length+' product records')}</span>}
