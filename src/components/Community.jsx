@@ -838,7 +838,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             <FilterSegment id="status" label={en ? 'Status' : 'الحالة'} value={tagFilter === 'solved' ? (en ? 'Solved' : 'تم الحل') : tagFilter === 'saved' ? (en ? 'Saved' : 'المحفوظات') : ''} openId={openFilter} setOpenId={setOpenFilter}>
               <FilterOption active={tagFilter !== 'solved' && tagFilter !== 'saved'} onClick={() => { setTagFilter('all'); setOpenFilter(null) }}>{en ? 'All' : 'الكل'}</FilterOption>
               <FilterOption active={tagFilter === 'solved'} onClick={() => { setTagFilter('solved'); setOpenFilter(null) }}>تم الحل{(() => { const n = posts.filter(p => !!p.acceptedCommentId).length; return n > 0 ? ` (${n})` : '' })()}</FilterOption>
-              <FilterOption active={tagFilter === 'saved'} onClick={() => { setTagFilter('saved'); setOpenFilter(null) }}>{en ? 'Saved' : 'المحفوظات'}</FilterOption>
+              <FilterOption active={tagFilter === 'saved'} onClick={() => { setTagFilter('saved'); setOpenFilter(null) }}>{en ? 'Saved' : 'المحفوظات'}{savedCount > 0 ? ` (${savedCount})` : ''}</FilterOption>
             </FilterSegment>
           </div>
         )}
