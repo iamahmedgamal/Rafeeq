@@ -68,6 +68,7 @@ import {Wallet,BellOff,Ban,Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Sma
 import {IcWallet,IcBag,IcCard,IcAsk,IcBolt,IcPapers,IcTransit,IcWorship,IcFamily,IcVault,IcSchool,IcEmergency,IcGoals,IcAbroad,IcHome,IcProfile} from './components/homeIcons'
 import {loadRefCollection} from './utils/refCache'
 import {runUserDataSync,startUserDataSync,RESTORED_EVENT} from './utils/userDataSyncRunner'
+import {clearBasketNow} from './utils/basketClear'
 import {markBasketHeld} from './utils/basketAdoption'
 import RankInsignia from './components/RankInsignia'
 import RefStatus from './components/RefStatus'
@@ -186,6 +187,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const [feePick,setFeePick]=useState({})
   // Adding to مشاويري used to show nothing but the button label flipping. The toast says it once and fades.
   const [tripToast,setTripToast]=useState(null),tripToastTimer=useRef(null)
+  const [clearAsk,setClearAsk]=useState(false)
   const flashTrip=msg=>{setTripToast(msg);clearTimeout(tripToastTimer.current);tripToastTimer.current=setTimeout(()=>setTripToast(null),TRIP_TOAST_MS)}
   useEffect(()=>()=>clearTimeout(tripToastTimer.current),[])
   const toggleFav=(e,id)=>{e?.stopPropagation?.();haptic(8);const next=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];setFavs(next);ls.set('rafeeq_fav_services',JSON.stringify(next))}
@@ -238,7 +240,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     rows.forEach(({s,v})=>docsOf(s,v).forEach((d,i)=>{const t=docText(d);if(!docHave[dk(s,v,i)]){(missing[t]=missing[t]||[]).push(s)}}))
     const {total,unknown}=tripFeeTotals(rows.map(({t,s,v})=>feesOf(s,v)[t.fee]||feesOf(s,v)[0]),feeNum)
     return <div className="space-y-3">
-      <div className={cardCls+' flex items-center justify-between gap-2'}><button onClick={()=>setView('list')} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">رجوع</button><h2 className="flex-1 text-sm font-bold">مشاويري</h2></div>
+      <div className={cardCls+' flex items-center justify-between gap-2'}><button onClick={()=>setView('list')} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">رجوع</button><h2 className="flex-1 text-sm font-bold">مشاويري</h2>{!!rows.length&&<button type="button" onClick={async()=>{if(!clearAsk){setClearAsk(true);return}setClearAsk(false);const r=await clearBasketNow();if(r?.ok){setTrips([]);flashTrip('اتفضّت المشاويري')}else flashTrip('مقدرناش نفضّي المشاويري، جرّب تاني')}} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">{clearAsk?'متأكد؟ اضغط تاني':'فضّي المشاويري'}</button>}</div>
       {!!rows.length&&(()=>{const gone=rows.some(r=>r.v?.removedVariant),n=Object.keys(missing).length,ready=!gone&&n===0
         return <section aria-label="قبل ما تنزل" className={cardCls+' space-y-1 text-sm'}>
           <p className="font-bold">قبل ما تنزل</p>
