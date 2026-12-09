@@ -1,12 +1,14 @@
+import { VAULT_KEY_NAMES, getVaultScope, vaultDbName, vaultKey } from './vaultScope.js'
+
 // Vault encryption: documents are encrypted with AES-GCM using a key derived from the user's PIN
 // (PBKDF2-SHA256). The PIN itself is never stored — only a random salt and an encrypted check value.
 const enc = new TextEncoder()
 const dec = new TextDecoder()
 export const PBKDF2_ITERATIONS = 310000
 export const VERIFIER_TEXT = 'rafeeq-vault-ok'
-export const VAULT_META_KEY = 'rfq_vault_v2'
-export const LEGACY_PIN_KEY = 'rfq_vault_pin'
-export const ATTEMPTS_KEY = 'rfq_vault_attempts'
+export const VAULT_META_KEY = VAULT_KEY_NAMES.meta
+export const LEGACY_PIN_KEY = VAULT_KEY_NAMES.legacyPin
+export const ATTEMPTS_KEY = VAULT_KEY_NAMES.attempts
 
 const toB64 = buf => {
   const bytes = new Uint8Array(buf)
@@ -95,11 +97,20 @@ export function escapeHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 }
 
+// The scoped storage key of the account in scope, for a caller that holds only the base name (the local
+// proof harness reads these keys straight out of localStorage).
+export function currentVaultKey(base) {
+  return vaultKey(base, getVaultScope())
+}
+
+// The device-wide database name, kept only so the migration and older tests can name it.
 export const VAULT_DB_NAME = 'rafeeq_vault_db'
-// Wipes every vault document, key and setting on this device (used by account deletion).
-export function wipeVault() {
-  try { for (const k of [VAULT_META_KEY, LEGACY_PIN_KEY, ATTEMPTS_KEY, 'rfq_vault_bio', 'rfq_vault_intro']) localStorage.removeItem(k) } catch {}
+// Wipes one account's vault documents, lock and settings from this device (used by account deletion).
+// Another account's vault on the same device is not touched.
+export function wipeVault(scope = getVaultScope()) {
+  try { for (const name of Object.values(VAULT_KEY_NAMES)) localStorage.removeItem(vaultKey(name, scope)) } catch {}
   return new Promise(res => {
-    try { const r = indexedDB.deleteDatabase(VAULT_DB_NAME); r.onsuccess = r.onerror = r.onblocked = () => res() } catch { res() }
+    try { const r = indexedDB.deleteDatabase(vaultDbName(scope)); r.onsuccess = r.onerror = r.onblocked = () => res() } catch { res() }
   })
 }
+

@@ -56,6 +56,8 @@ import {addDoc,collection,deleteDoc,doc,getDoc,getDocs,onSnapshot,limit,orderBy,
 import {onAuthStateChanged} from 'firebase/auth'
 import {googleErrorText,googleErrorDetail,signInWithGoogle,signOutEverywhere} from './utils/googleAuth'
 import {wipeVault} from './utils/vaultCrypto'
+import {clearDeviceStorageKeepingOtherVaults,setVaultScope,vaultScopeFor} from './utils/vaultScope.js'
+import {dropLegacyCopy,ensureVaultScope} from './utils/vaultMigrate.js'
 import NotificationHealth from './components/NotificationHealth'
 import {openNotificationSettings,getInstallReferrer} from './utils/nativeSystem'
 import {feeEstimate,feeIsUnconfirmed,feeStateTag,formatFeeRange,tripFeeTotals,tripFeeRows,feeShareLine} from './utils/fees'
@@ -716,6 +718,9 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   // The trigger is the app coming back to the screen as well as the account appearing: an Android
   // WebView can stay in memory for a week, and a phone that never restarted never caught up with the
   // other device. The daily marker is still what decides whether anything is read.
+  // An older vault on this device moves to the signed-in account before any screen reads it, whichever
+  // screen that is: the vault tab, the timeline or the delete-account guard.
+  useEffect(()=>{ensureVaultScope(vaultScopeFor(au?.uid)).catch(()=>{})},[au?.uid])
   useEffect(()=>{if(!au?.uid||au.isAnonymous)return;return startUserDataSync({user:au,storage:localStorage,db,doc:typeof document==='undefined'?null:document,win:typeof window==='undefined'?null:window})},[au?.uid])
   const saveCommunityProf=async e=>{
     e.preventDefault();if(!au?.email||cBusy)return
@@ -727,7 +732,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       if(r.ok&&j.ok){setCMsg('تم حفظ ملفك وتحديث منشوراتك بنجاح.');window.dispatchEvent(new CustomEvent('rfq_profile_updated',{detail:j.profile}));setSheet(null)}else setCMsg(j.error||'تعذر الحفظ')
     }catch(err){setCMsg(err.message)}finally{setCBusy(false)}
   }
-  const deleteAccount=async()=>{{/* الخزنة: السبب في utils/vaultWipeGuard.js */}{const {vaultWipeGuard}=await import('./utils/vaultWipeGuard.js');const g=await vaultWipeGuard();if(g&&!window.confirm(g.confirmText)){setCMsg(g.line);return}}setDelOpen(false);setCMsg('جاري حذف الحساب والبيانات…');try{const u=auth.currentUser;if(!u)throw new Error('sign in required');{const tok=await u.getIdToken();const r=await fetch(apiUrl('/api/account'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'delete_account',confirm:true})});if(!r.ok)throw new Error('delete failed');const result=await r.json();if(result?.ok!==true)throw new Error('delete unconfirmed')}await wipeVault();try{localStorage.clear()}catch{};await signOutEverywhere().catch(()=>{});setCMsg(deletionAttemptMessage)}catch{setCMsg('تعذر تأكيد اكتمال الحذف تلقائياً. أرسل لنا طلب متابعة من صفحة حذف الحساب.');window.open(HEALTH_FEATURES?'/delete-account.html':'/delete-account-play.html','_blank')}}
+  const deleteAccount=async()=>{{/* الخزنة: السبب في utils/vaultWipeGuard.js */}{const {vaultWipeGuard}=await import('./utils/vaultWipeGuard.js');const g=await vaultWipeGuard(globalThis.localStorage,vaultScopeFor(auth.currentUser?.uid));if(g&&!window.confirm(g.confirmText)){setCMsg(g.line);return}}setDelOpen(false);setCMsg('جاري حذف الحساب والبيانات…');try{const u=auth.currentUser;if(!u)throw new Error('sign in required');{const tok=await u.getIdToken();const r=await fetch(apiUrl('/api/account'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'delete_account',confirm:true})});if(!r.ok)throw new Error('delete failed');const result=await r.json();if(result?.ok!==true)throw new Error('delete unconfirmed')}await wipeVault(vaultScopeFor(u.uid));try{await dropLegacyCopy(vaultScopeFor(u.uid))}catch{};try{clearDeviceStorageKeepingOtherVaults(globalThis.localStorage,vaultScopeFor(u.uid))}catch{};await signOutEverywhere().catch(()=>{});setCMsg(deletionAttemptMessage)}catch{setCMsg('تعذر تأكيد اكتمال الحذف تلقائياً. أرسل لنا طلب متابعة من صفحة حذف الحساب.');window.open(HEALTH_FEATURES?'/delete-account.html':'/delete-account-play.html','_blank')}}
   const checkUpdates=async()=>{
     if(checkingUpdateRef.current)return
     checkingUpdateRef.current=true
@@ -1359,6 +1364,11 @@ export default function SuperApp({theme,setTheme}){
   const [worshipSub,setWorshipSub]=useState('prayers')
   const [expenseAdd,setExpenseAdd]=useState(false)
   const [tab,setTab]=useState('home')
+  // The vault is one store per account, and the scope has to be right before any screen reads it. This
+  // used to be set inside Profile, which never renders until its own tab is opened: someone who opened
+  // the vault first read the guest store, and the guest store could claim the device's older vault
+  // before the account's scope was known, stranding the documents under the guest name.
+  setVaultScope(auth.currentUser?.uid)
   // بطاقة «ورق ناقص» بتتحسب هنا، من نفس مفاتيح «مشاويري» على الجهاز وبالكتالوج المحمّل، وبتتسلّم لشاشة
   // البطاقات كـprop — الشاشة ما تحمّلش الخدمات تاني، عشان ما يبقاش عندنا نسختين من نفس الحقيقة.
   const cardPersonal=useMemo(()=>{
@@ -1515,6 +1525,7 @@ export default function SuperApp({theme,setTheme}){
   useEffect(()=>{if(supportChoiceOpen)feedbackRef.current?.querySelector('button')?.focus({preventScroll:true})},[supportChoiceOpen])
   const closeSupportChoice=()=>{setSupportChoiceOpen(false);requestAnimationFrame(()=>document.getElementById('app-content')?.focus({preventScroll:true}))}
   useEffect(()=>onAuthStateChanged(auth,u=>{
+    setVaultScope(u?.uid)
     syncUser()
     if(u?.email){
       if(isNative())registerNativePushToken(false).catch(()=>{})

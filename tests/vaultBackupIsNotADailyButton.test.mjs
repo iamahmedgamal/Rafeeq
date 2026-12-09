@@ -11,8 +11,19 @@ const block=src.slice(start,src.indexOf('</details>',start))
 
 test('backup and restore are inside the fold',()=>{
   assert.ok(start>0)
-  assert.match(block,/dbGetAll/,'the backup export is inside')
+  assert.match(block,/onClick=\{exportBackup\}/,'the backup export is inside, through the one export handler')
+  assert.match(src,/const exportBackup=guarded\(async\(\)=>\{const raw=await dbGetAll\(\)/,'and that handler is the one that reads the store')
   assert.match(block,/cursor-pointer inline-flex min-h-11 items-center gap-1 rounded-xl bg-paper/,'the restore picker is inside, and 44px tall')
+})
+
+// The vault lives on this phone only, so a backup is not only a yearly chore: the owner asked for a
+// visible button next to a line that says the files are lost with the app. It sits above the card, and
+// it calls the same handler the fold does.
+test('a visible backup button sits outside the fold, under the warning',()=>{
+  const before=src.slice(0,start)
+  assert.match(before,/الخزنة على التليفون ده بس/,'the warning names the device')
+  assert.match(before,/لو مسحت التطبيق أو غيّرت تليفونك/,'and says what loses the files')
+  assert.match(before,/onClick=\{exportBackup\}/,'with the export button right there')
 })
 
 test('the row says what it holds and is a 44px target',()=>{
@@ -32,3 +43,4 @@ test('it starts closed',()=>{
 test('the primary button on the card is 44px too',()=>{
   assert.match(src,/className="inline-flex min-h-11 items-center gap-1 rounded-2xl bg-brand px-3\.5 py-2 text-xs font-bold text-white"><Plus size=\{15\}\/>/,'adding a document is the primary action and meets the same floor')
 })
+

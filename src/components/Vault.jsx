@@ -2,6 +2,9 @@ import {proLimitMessage} from '../utils/proCopy'
 import ProLimitCard from './ProLimitCard'
 import {recoverVaultRestore,restoreVaultBackup,validateVaultBackup,withVaultRestoreLock,VAULT_RESTORE_JOURNAL} from '../utils/vaultRestore'
 import { openVaultDatabase, vaultTransaction, VAULT_DOCUMENTS as STORE, VAULT_KEYS as KEYS } from '../utils/vaultStorage'
+import { VAULT_KEY_NAMES, getVaultScope, setVaultScope, vaultKey, vaultScopeFor } from '../utils/vaultScope'
+import {auth} from '../firebase'
+import { dropLegacyCopy, ensureVaultScope, legacyCopyState, markLegacyCopyDocumentOpened, sweepLegacyCopy } from '../utils/vaultMigrate'
 import { markVaultBackup } from '../utils/vaultBackupGuard.js'
 import { DEFAULT_DOCUMENT_CORNERS, FULL_DOCUMENT, rotateDocument, scanDocument } from '../utils/documentScan'
 import { ENTITLEMENT_DEFAULTS, selectionWithinLimit } from '../utils/entitlements'
@@ -12,7 +15,7 @@ import {createPortal} from 'react-dom'
 import { askConfirm } from '../utils/askConfirm'
 import {useSubscription} from '../utils/pro'
 import {Lock,Unlock,Plus,Trash2,Share2,Printer,Eye,X,AlertTriangle,Fingerprint} from 'lucide-react'
-import {ATTEMPTS_KEY,LEGACY_PIN_KEY,VAULT_META_KEY,checkKey,createVaultMeta,escapeHtml,legacyPinHash,lockoutRemainingMs,openVault,sealDoc,unsealDoc} from '../utils/vaultCrypto'
+import {ATTEMPTS_KEY,checkKey,createVaultMeta,escapeHtml,legacyPinHash,lockoutRemainingMs,openVault,sealDoc,unsealDoc} from '../utils/vaultCrypto'
 import DateInput from './ui/DateInput.jsx'
 import { dmy } from '../utils/dateFormat'
 
@@ -30,7 +33,7 @@ const dbGetAll=()=>vaultTransaction(STORE,'readonly',s=>s.getAll()).then(r=>(r||
 const dbPut=item=>vaultTransaction(STORE,'readwrite',s=>{s.put(item)})
 const storedBytes=record=>new Blob([JSON.stringify(record)]).size
 async function saveManagedDocument(record,{edit,pro,selection,policy}){
-  if(localStorage.getItem(VAULT_RESTORE_JOURNAL))throw Error('استعادة الخزنة جارية، أعد فتحها بعد اكتمالها.')
+  if(localStorage.getItem(vaultKey(VAULT_RESTORE_JOURNAL,getVaultScope())))throw Error('استعادة الخزنة جارية، أعد فتحها بعد اكتمالها.')
   const db=await openVaultDatabase()
   try {
     await new Promise((resolve,reject)=>{
@@ -174,14 +177,28 @@ function uint8ToBase64(u8) {
 
 export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar'}){
   const {isPro,loading}=useSubscription()
-  const [freeDocs,setFreeDocs]=useState(()=>readJSON('rfq_vault_active',[]))
-  const [meta,setMeta]=useState(()=>readJSON(VAULT_META_KEY,null))
-  const [legacyHash,setLegacyHash]=useState(()=>{try{return localStorage.getItem(LEGACY_PIN_KEY)||''}catch{return ''}})
+  // Which account's vault this screen opens. It is taken from the signed-in user directly rather than
+  // from the shared scope alone: this screen can be the first one rendered, and while the session is
+  // still being restored the shared scope still says «guest». Reading, and worse claiming, the guest
+  // store in that moment is how a signed-in person's vault comes up empty.
+  const scope=vaultScopeFor(auth.currentUser?.uid)
+  const [scopeReady,setScopeReady]=useState(()=>!auth?.authStateReady)
+  useEffect(()=>{
+    let live=true
+    const settle=()=>{if(!live)return;setVaultScope(vaultScopeFor(auth.currentUser?.uid));setScopeReady(true)}
+    if(auth?.authStateReady)auth.authStateReady().then(settle).catch(settle)
+    else settle()
+    return()=>{live=false}
+  },[])
+  const VK={meta:vaultKey(VAULT_KEY_NAMES.meta,scope),pin:vaultKey(VAULT_KEY_NAMES.legacyPin,scope),bio:vaultKey(VAULT_KEY_NAMES.bio,scope),intro:vaultKey(VAULT_KEY_NAMES.intro,scope),active:vaultKey(VAULT_KEY_NAMES.active,scope),journal:vaultKey(VAULT_KEY_NAMES.restoreJournal,scope),backupAt:vaultKey(VAULT_KEY_NAMES.backupAt,scope)}
+  const [freeDocs,setFreeDocs]=useState(()=>readJSON(VK.active,[]))
+  const [meta,setMeta]=useState(()=>readJSON(VK.meta,null))
+  const [legacyHash,setLegacyHash]=useState(()=>{try{return localStorage.getItem(VK.pin)||''}catch{return ''}})
   const hasPin=!!meta||!!legacyHash
-  const [bioId,setBioId]=useState(()=>{try{return localStorage.getItem('rfq_vault_bio')||''}catch{return ''}})
-  const [introDone,setIntroDone]=useState(()=>{try{return !!localStorage.getItem('rfq_vault_intro')||!!localStorage.getItem(VAULT_META_KEY)||!!localStorage.getItem(LEGACY_PIN_KEY)}catch{return true}})
+  const [bioId,setBioId]=useState(()=>{try{return localStorage.getItem(VK.bio)||''}catch{return ''}})
+  const [introDone,setIntroDone]=useState(()=>{try{return !!localStorage.getItem(VK.intro)||!!localStorage.getItem(VK.meta)||!!localStorage.getItem(VK.pin)}catch{return true}})
   const [key,setKey]=useState(null)
-  const [unlocked,setUnlocked]=useState(()=>!readJSON(VAULT_META_KEY,null)&&!(()=>{try{return localStorage.getItem(LEGACY_PIN_KEY)}catch{return ''}})())
+  const [unlocked,setUnlocked]=useState(()=>!readJSON(VK.meta,null)&&!(()=>{try{return localStorage.getItem(VK.pin)}catch{return ''}})())
   const [pinIn,setPinIn]=useState(''),[pinSet,setPinSet]=useState(''),[err,setErr]=useState('')
   const [busy,setBusy]=useState(false)
   const [restoreReady,setRestoreReady]=useState(false)
@@ -193,14 +210,27 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
   const sessionEpoch=useRef(0)
   useEffect(()=>{
     let live=true;
-    (localStorage.getItem(VAULT_RESTORE_JOURNAL)?withVaultRestoreLock(()=>recoverVaultRestore()):Promise.resolve({recovered:false})).then(()=>{
+    // Switching accounts must not leave the previous account's decrypted documents on screen.
+    setKey(null);setDocs([]);setRestoreReady(false)
+    // Nothing is claimed, migrated or swept until the session is settled and this screen knows whose
+    // vault it is looking at.
+    if(!scopeReady)return
+    // An older vault on this device (device-wide, or a guest vault) moves to this account once, before
+    // the screen reads a single key, so a user who updated the app still finds their documents.
+    ensureVaultScope(scope).catch(()=>{}).then(()=>{
+      if(!live)return {recovered:false}
+      return localStorage.getItem(VK.journal)?withVaultRestoreLock(()=>recoverVaultRestore()):Promise.resolve({recovered:false})
+    }).then(()=>{
+      // The copy of an older vault is retired only after a week and three opened documents, not before.
+      sweepLegacyCopy(scope).catch(()=>{}).then(()=>{if(live)setKeptCopy(legacyCopyState(scope))})
       if(!live)return
-      const current=readJSON(VAULT_META_KEY,null)
-      setMeta(current);setLegacyHash(localStorage.getItem(LEGACY_PIN_KEY)||'');setBioId(localStorage.getItem('rfq_vault_bio')||'')
-      setUnlocked(!current&&!localStorage.getItem(LEGACY_PIN_KEY));setRestoreReady(true)
+      const current=readJSON(VK.meta,null)
+      setMeta(current);setLegacyHash(localStorage.getItem(VK.pin)||'');setBioId(localStorage.getItem(VK.bio)||'')
+      setUnlocked(!current&&!localStorage.getItem(VK.pin));setRestoreReady(true)
+      setFreeDocs(readJSON(VK.active,[]));setIntroDone(!!localStorage.getItem(VK.intro)||!!localStorage.getItem(VK.meta)||!!localStorage.getItem(VK.pin))
     }).catch(()=>{if(live){setErr(navigator.locks?.request?'تعذرت تسوية استعادة الخزنة. ملفاتك لم تُحذف. أعد فتح الصفحة، واحتفظ بنسختك الاحتياطية.':'فيه استعادة سابقة محتاجة تسوية. المتصفح ده لا يدعم Web Locks؛ افتح نفس الخزنة في متصفحها أو تطبيقها الداعم بعد تحديثه. لا تمسح بياناته، واحتفظ بنسختك. التعديل متوقف لحماية الملفات.');setRestoreReady(false)}})
     return()=>{live=false}
-  },[])
+  },[scope,scopeReady])
   const importBackup=async()=>{
     if(restoreLock.current||!restoreFile||loading||saving||busy)return
     const epoch=sessionEpoch.current,expected=identity
@@ -224,12 +254,12 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       if(!lockSupported)throw Error('استيراد النسخ يحتاج متصفحًا أحدث يدعم Web Locks. ملفاتك الحالية والقفل متاحين بدون استيراد.')
       await runVaultOperation(()=>restoreVaultBackup(backup,{assertCurrent:assertImportSession}))
       const restoredDocs=backup.meta?await Promise.all(backup.docs.map(row=>unsealDoc(backup.key,row))):backup.docs
-      if(epoch!==sessionEpoch.current||JSON.stringify(readJSON(VAULT_META_KEY,null))!==JSON.stringify(backup.meta))throw Error('حالة الخزنة اتغيرت. أعد فتح الصفحة للتحقق من النسخة المحفوظة.')
+      if(epoch!==sessionEpoch.current||JSON.stringify(readJSON(VK.meta,null))!==JSON.stringify(backup.meta))throw Error('حالة الخزنة اتغيرت. أعد فتح الصفحة للتحقق من النسخة المحفوظة.')
       setMeta(backup.meta);setLegacyHash('');setBioId('');setFreeDocs([]);setKey(backup.key);setUnlocked(true)
       setDocs(restoredDocs)
       setRestoreFile(null);setRestorePin('');setAdding(false);setEditDoc(null)
       setErr(en?'Backup restored on this device.':'تم استيراد كل مستندات النسخة على الجهاز.')
-    }catch(error){setErr(error.message||'تعذر استيراد النسخة. احتفظ بالملف وأعد فتح الخزنة قبل المحاولة من جديد.');if(localStorage.getItem(VAULT_RESTORE_JOURNAL))setRestoreReady(false)}
+    }catch(error){setErr(error.message||'تعذر استيراد النسخة. احتفظ بالملف وأعد فتح الخزنة قبل المحاولة من جديد.');if(localStorage.getItem(VK.journal))setRestoreReady(false)}
     finally{restoreLock.current=false;setRestoreBusy(false)}
   }
 
@@ -259,18 +289,21 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
   },[cropSrc,cropRotation])
   const [saving,setSaving]=useState(false)
 
+  const [keptCopy,setKeptCopy]=useState(null)
   const [view,setView]=useState(null)
   const viewPanelRef=useModal(!!view,()=>setView(null))
+  // Opening a document from the new vault is one of the two signals that retires the older copy.
+  useEffect(()=>{if(view?.id)markLegacyCopyDocumentOpened(scope,view.id)},[view?.id,scope])
   const cropPanelRef=useModal(!!cropSrc,skipScan)
 
   const identity = JSON.stringify([meta,legacyHash,bioId])
-  const currentIdentity = () => JSON.stringify([readJSON(VAULT_META_KEY,null),localStorage.getItem(LEGACY_PIN_KEY)||'',localStorage.getItem('rfq_vault_bio')||''])
+  const currentIdentity = () => JSON.stringify([readJSON(VK.meta,null),localStorage.getItem(VK.pin)||'',localStorage.getItem(VK.bio)||''])
   const lockSupported=!!navigator.locks?.request
-  const assertVaultIdentity=()=>{if(localStorage.getItem(VAULT_RESTORE_JOURNAL)||currentIdentity()!==identity)throw Error('قفل الخزنة اتغير. أعد فتح الصفحة قبل استخدام الملفات.')}
+  const assertVaultIdentity=()=>{if(localStorage.getItem(VK.journal)||currentIdentity()!==identity)throw Error('قفل الخزنة اتغير. أعد فتح الصفحة قبل استخدام الملفات.')}
   const runVaultOperation = async (operation) => {
     const expected=identity,epoch=sessionEpoch.current
     const execute=async()=>{
-      if(localStorage.getItem(VAULT_RESTORE_JOURNAL)||currentIdentity()!==expected||epoch!==sessionEpoch.current)throw Error('قفل الخزنة اتغير في صفحة تانية. أعد فتح الخزنة قبل أي تعديل.')
+      if(localStorage.getItem(VK.journal)||currentIdentity()!==expected||epoch!==sessionEpoch.current)throw Error('قفل الخزنة اتغير في صفحة تانية. أعد فتح الخزنة قبل أي تعديل.')
       return operation()
     }
     if(lockSupported)return withVaultRestoreLock(execute)
@@ -280,7 +313,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
   }
   useEffect(()=>{
     const changed=event=>{
-      if(![VAULT_META_KEY,LEGACY_PIN_KEY,'rfq_vault_bio',VAULT_RESTORE_JOURNAL].includes(event.key))return
+      if(![VK.meta,VK.pin,VK.bio,VK.journal].includes(event.key))return
       sessionEpoch.current++;setKey(null);setDocs([]);setUnlocked(false);setRestoreReady(false)
       setErr('حالة قفل الخزنة اتغيرت في صفحة تانية. أعد فتح الصفحة قبل استخدام الملفات.')
     }
@@ -333,7 +366,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
 
   const unlockPinBody=async()=>{
     const epoch=sessionEpoch.current
-    if(localStorage.getItem(VAULT_RESTORE_JOURNAL))return
+    if(localStorage.getItem(VK.journal))return
     if(busy||!pinIn.trim())return
     setErr('')
     const st=readJSON(ATTEMPTS_KEY,{fails:0,lastFail:0})
@@ -346,7 +379,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       else if(legacyHash&&(await legacyPinHash(pinIn))===legacyHash){
         // One-time upgrade from the old unencrypted vault: derive a real key and encrypt every document.
         const {key:nk,meta:nm}=await createVaultMeta(pinIn.trim())
-        assertVaultIdentity();if(epoch!==sessionEpoch.current)return;localStorage.setItem(VAULT_META_KEY,JSON.stringify(nm));localStorage.removeItem(LEGACY_PIN_KEY)
+        assertVaultIdentity();if(epoch!==sessionEpoch.current)return;localStorage.setItem(VK.meta,JSON.stringify(nm));localStorage.removeItem(VK.pin)
         setMeta(nm);setLegacyHash('');k=nk;upgraded=true
       }
       if(!upgraded)assertVaultIdentity()
@@ -361,13 +394,13 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
 
   const saveNewPinBody=async()=>{
     const epoch=sessionEpoch.current
-    if(localStorage.getItem(VAULT_RESTORE_JOURNAL)||restoreLock.current)return
+    if(localStorage.getItem(VK.journal)||restoreLock.current)return
     const pin=pinSet.trim()
     if(!/^\d{6,}$/.test(pin)){setErr('اختر رقم سري من 6 أرقام على الأقل');return}
     setBusy(true)
     try{
       const {key:k,meta:m}=await createVaultMeta(pin)
-      assertVaultIdentity();if(epoch!==sessionEpoch.current)return;localStorage.setItem(VAULT_META_KEY,JSON.stringify(m));localStorage.removeItem(LEGACY_PIN_KEY)
+      assertVaultIdentity();if(epoch!==sessionEpoch.current)return;localStorage.setItem(VK.meta,JSON.stringify(m));localStorage.removeItem(VK.pin)
       setMeta(m);setLegacyHash('');setKey(k);setPinSet('');setErr('تم تفعيل القفل. المستندات القديمة هتتشفّر على الجهاز.')
     }catch{setErr('تعذر تفعيل القفل')}
     finally{setBusy(false)}
@@ -375,14 +408,14 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
 
   // Turning the lock off decrypts the documents back to plain storage (only possible while unlocked).
   const removePinBody=async()=>{
-    if(localStorage.getItem(VAULT_RESTORE_JOURNAL)||restoreLock.current)return
+    if(localStorage.getItem(VK.journal)||restoreLock.current)return
     if(!key&&meta){setErr(en?'Unlock Vault first':'افتح الخزنة الأول');return}
     if(!(await askConfirm({message:en?'Remove lock? This will decrypt your documents on this device. Are you sure?':'إلغاء القفل هيفك تشفير مستنداتك على الجهاز. متأكد؟',confirmText:en?'Remove lock':'إلغاء القفل',danger:true})))return
     setBusy(true)
     try{
       for(const d of await dbGetAll())if(d.enc){const plain=await unsealDoc(key,d);assertVaultIdentity();await dbPut(plain)}
       assertVaultIdentity()
-      localStorage.removeItem(VAULT_META_KEY);localStorage.removeItem(LEGACY_PIN_KEY);localStorage.removeItem('rfq_vault_bio')
+      localStorage.removeItem(VK.meta);localStorage.removeItem(VK.pin);localStorage.removeItem(VK.bio)
       await keyDel()
       setMeta(null);setLegacyHash('');setBioId('');setKey(null);setErr('')
     }catch{setErr(en?'Failed to remove lock':'تعذر إلغاء القفل')}
@@ -400,7 +433,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
         await BiometricAuth.authenticate({reason:'تفعيل بصمة الأمان لخزنة رفيق',allowDeviceCredential:true})
         assertVaultIdentity();if(epoch!==sessionEpoch.current)throw Error();await keyPut(key)
         if(epoch!==sessionEpoch.current){await keyDel();return}
-        assertVaultIdentity();localStorage.setItem('rfq_vault_bio','native');setBioId('native');setErr('تم ربط بصمة الهاتف بنجاح')
+        assertVaultIdentity();localStorage.setItem(VK.bio,'native');setBioId('native');setErr('تم ربط بصمة الهاتف بنجاح')
         return
       }
       if(!window.PublicKeyCredential){setErr('البصمة متاحة داخل تطبيق الأندرويد أو المتصفحات الداعمة فقط');return}
@@ -415,7 +448,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       assertVaultIdentity();if(epoch!==sessionEpoch.current)throw Error();await keyPut(key)
       if(epoch!==sessionEpoch.current){await keyDel();return}
       assertVaultIdentity();const id=btoa(String.fromCharCode(...new Uint8Array(cred.rawId)))
-      localStorage.setItem('rfq_vault_bio',id);setBioId(id);setErr('تم ربط بصمة الجهاز بنجاح')
+      localStorage.setItem(VK.bio,id);setBioId(id);setErr('تم ربط بصمة الجهاز بنجاح')
     }catch{setErr(en?'Failed to enable biometrics':'لم يتم تفعيل البصمة')}
   }
 
@@ -546,12 +579,12 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
   }
   const unlockPin=guarded(unlockPinBody),saveNewPin=guarded(saveNewPinBody),removePin=guarded(removePinBody),registerBio=guarded(registerBioBody),unlockBio=guarded(unlockBioBody),saveDoc=guarded(saveDocBody)
   const deleteDoc=id=>runVaultOperation(()=>dbDel(id)).then(()=>setDocs(rows=>rows.filter(row=>row.id!==id))).catch(error=>setErr(error.message||'تعذر الحذف.'))
-  if(!restoreReady)return <div role="status" className="rounded-3xl bg-white p-5 text-sm dark:bg-night-2">{err||'بنراجع حالة استعادة الخزنة…'}</div>
+  if(!restoreReady||!scopeReady)return <div role="status" className="rounded-3xl bg-white p-5 text-sm dark:bg-night-2">{err||'بنراجع حالة استعادة الخزنة…'}</div>
 
   if(!introDone)return <div className="mx-auto max-w-md rounded-3xl border border-softgray bg-white p-6 shadow-sm dark:border-night-line dark:bg-night-2 space-y-4 text-right">
     <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand/15 text-brand-ink"><Lock size={26}/></div>
     <div className="text-center"><h2 className="text-lg font-bold text-nile dark:text-white">{en?'Welcome to Local Vault':'أهلاً بيك في الخزنة المحلية'}</h2><p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{en?'A private encrypted space for your documents on this device only':'مكان آمن لحفظ صور مستنداتك المهمة على جهازك فقط'}</p></div>
-    <button onClick={()=>{try{localStorage.setItem('rfq_vault_intro','1')}catch{};setIntroDone(true)}} className="w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white">{en?'Set up Vault':'ابدأ إعداد الخزنة'}</button>
+    <button onClick={()=>{try{localStorage.setItem(VK.intro,'1')}catch{};setIntroDone(true)}} className="w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white">{en?'Set up Vault':'ابدأ إعداد الخزنة'}</button>
     <div className="space-y-2 rounded-2xl bg-paper p-4 text-xs leading-6 text-slate-700 dark:bg-night dark:text-slate-300">
       <p>• احفظ صور البطاقة، جواز السفر، الرخص، وشهادات الميلاد مع تنبيه قبل انتهاء الصلاحية.</p>
       <p>• كل المستندات بتتحفظ محلياً جوه تليفونك ومش بتترفع على أي سيرفر.</p>
@@ -564,6 +597,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald/10 text-brand-ink"><Lock size={26}/></div>
     <h2 className="text-lg font-bold">{en?'Vault Locked':'الخزنة مقفولة'}</h2>
     <p className="text-xs text-slate-500">{en?'Your documents are encrypted and stored locally.':'مستنداتك محفوظة ومشفّرة بخصوصية تامة.'}</p>
+    <p className="rounded-xl bg-amber-50 p-3 text-start text-xs leading-6 text-amber-900 dark:bg-night-2 dark:text-amber-200">{en?'This vault lives on this phone only. Uninstalling the app or changing phones loses the files, and nobody can recover them.':'الخزنة على التليفون ده بس. لو مسحت التطبيق أو غيّرت تليفونك الملفات بتضيع، ومحدش يقدر يسترجعها.'}</p>
     <form onSubmit={event=>{event.preventDefault();unlockPin()}} className="space-y-3">
       <input type="password" inputMode="numeric" autoComplete="off" value={pinIn} onChange={e=>setPinIn(e.target.value)} aria-label={en?'Vault PIN':'الرقم السري للخزنة'} placeholder={en?"Enter PIN":"أدخل الرقم السري"} className="w-full rounded-xl border border-slate-300 bg-paper p-3 text-center text-base tracking-widest dark:border-night-line dark:bg-night"/>
       <button disabled={busy||!pinIn.trim()} className="w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{busy?(en?'Checking…':'جاري التحقق…'):(en?'Unlock Vault':'فتح الخزنة')}</button>
@@ -581,14 +615,26 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
   const activeFree=selectionWithinLimit(docs,freeDocs,policy.freeDocuments)
   const chooseActiveBody=id=>{
     const next=[...freeDocs.filter(chosen=>chosen!==id),id].slice(-policy.freeDocuments)
-    try{localStorage.setItem('rfq_vault_active',JSON.stringify(next))}catch{}
+    try{localStorage.setItem(VK.active,JSON.stringify(next))}catch{}
     setFreeDocs(next)
   }
   const chooseActive=id=>runVaultOperation(()=>chooseActiveBody(id)).catch(error=>setErr(error.message))
   const expiring=docs.filter(d=>d.expiry&&((new Date(d.expiry)-new Date())/86400000)<=60)
 
+  // One export path for both places the button appears: the visible row below and the folded pair.
+  const exportBackup=guarded(async()=>{const raw=await dbGetAll();const meta=readJSON(VK.meta,null);const blob=new Blob([JSON.stringify({v:2,scope,exportedAt:new Date().toISOString(),meta,docs:raw})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`rafeeq-vault-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();markVaultBackup(localStorage,Date.now(),VK.backupAt)/* an export was pressed; this is not proof the file reached storage */})
   return <div className="space-y-4">
     {!lockSupported&&<p role="status" className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">استيراد النسخ متوقف في المتصفح ده لأنه لا يدعم Web Locks. ملفاتك الحالية والقفل والتعديل متاحين. استخدم الخزنة في صفحة واحدة فقط، وافتح متصفحًا أحدث للاستيراد.</p>}
+    <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-start text-xs leading-6 text-amber-900 dark:border-amber-700 dark:bg-night-2 dark:text-amber-200">
+      <p className="font-bold">{en?'This vault lives on this phone only':'الخزنة على التليفون ده بس'}</p>
+      <p>{en?'If you uninstall the app or change phones, the files are gone and nobody can recover them.':'لو مسحت التطبيق أو غيّرت تليفونك، الملفات بتضيع ومحدش يقدر يسترجعها.'}</p>
+      <button type="button" onClick={exportBackup} className="mt-2 inline-flex min-h-11 items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><Share2 size={14}/>{en?'Download a backup now':'نزّل نسخة احتياطية الآن'}</button>
+    </div>
+    {keptCopy&&<div className="rounded-2xl border border-line bg-paper p-3 text-start text-xs leading-6 dark:border-night-line dark:bg-night-2">
+      <p>{en?`An older copy of this vault is still on the phone (${dmy(new Date(keptCopy.at))}). It is encrypted with the same PIN and only this account can open it.`:`فيه نسخة أقدم من الخزنة لسه محفوظة على التليفون (${dmy(new Date(keptCopy.at))}). مشفّرة بنفس الرقم السري، والحساب ده بس اللي يقدر يفتحها.`}</p>
+      <p className="text-slate-500 dark:text-slate-400">{en?`It is removed on its own after ${keptCopy.needsDays} days and ${keptCopy.needsOpens} opened documents (${keptCopy.opened} so far).`:`بتتشال لوحدها بعد ${keptCopy.needsDays} أيام و${keptCopy.needsOpens} مستندات مفتوحة (${keptCopy.opened} لحد دلوقتي).`}</p>
+      <button type="button" onClick={async()=>{if(!window.confirm(en?'Delete the older copy now?':'تمسح النسخة القديمة دلوقتي؟'))return;await dropLegacyCopy(scope);setKeptCopy(null)}} className="mt-2 inline-flex min-h-11 items-center gap-1 rounded-xl border border-line px-3 py-1.5 font-bold text-red-600 dark:border-night-line"><Trash2 size={14}/>{en?'Delete the older copy':'امسح النسخة القديمة'}</button>
+    </div>}
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div><h2 className="font-bold text-base">{en?'Local Vault':'الخزنة المحلية'}</h2><p className="text-xs text-slate-500 dark:text-slate-400">{en?'Stored privately on-device · Never uploaded':'محفوظة بخصوصية تامة · بدون رفع على السيرفر'}</p></div>
@@ -607,7 +653,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
         <details className="w-full text-xs">
           <summary className="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-xl bg-paper px-3 font-bold text-nile dark:bg-night dark:text-slate-200">{en?'Backup and restore':'نسخة احتياطية'}</summary>
           <div className="mt-2 flex flex-wrap items-center gap-2">
-            <button type="button" onClick={guarded(async()=>{const raw=await dbGetAll();const meta=readJSON(VAULT_META_KEY,null);const blob=new Blob([JSON.stringify({v:2,exportedAt:new Date().toISOString(),meta,docs:raw})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`rafeeq-vault-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();markVaultBackup(localStorage)/* an export was pressed; this is not proof the file reached storage */})} className="inline-flex min-h-11 items-center gap-1 rounded-xl bg-brand/10 px-3 py-1.5 font-bold text-brand-ink dark:bg-night dark:text-mint">{hasPin?(en?'Encrypted backup':'نسخة احتياطية مشفّرة'):(en?'Local backup':'نسخة احتياطية محلية')}</button>
+            <button type="button" onClick={exportBackup} className="inline-flex min-h-11 items-center gap-1 rounded-xl bg-brand/10 px-3 py-1.5 font-bold text-brand-ink dark:bg-night dark:text-mint">{hasPin?(en?'Encrypted backup':'نسخة احتياطية مشفّرة'):(en?'Local backup':'نسخة احتياطية محلية')}</button>
             <label className="cursor-pointer inline-flex min-h-11 items-center gap-1 rounded-xl bg-paper px-3 py-1.5 font-bold text-nile dark:bg-night dark:text-slate-200">{en?'Restore Backup':'استيراد نسخة'}<input aria-label="ملف نسخة الخزنة" disabled={restoreBusy||loading||saving||busy} type="file" accept=".json,application/json" className="hidden" onChange={event=>{setRestoreFile(event.target.files?.[0]||null);setRestorePin('');setErr('');event.target.value=''}}/></label>
           </div>
         </details>
@@ -719,4 +765,5 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     </div>, document.body)}
   </div>
 }
+
 

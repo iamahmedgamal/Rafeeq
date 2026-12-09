@@ -1,12 +1,14 @@
-import { VAULT_DB_NAME } from './vaultCrypto.js'
+import { getVaultScope, vaultDbName } from './vaultScope.js'
 
 export const VAULT_DOCUMENTS = 'docs'
 export const VAULT_KEYS = 'keys'
+export const VAULT_DB_VERSION = 3
 
-export function openVaultDatabase() {
+// Opens a vault database by name. The migration needs to open the older, device-wide database, so the
+// name is a parameter here and the scope is only decided in openVaultDatabase below.
+export function openDatabaseNamed(name) {
   return new Promise((resolve, reject) => {
-    // V2 was also opened by quick actions without creating the stores.
-    const request = indexedDB.open(VAULT_DB_NAME, 3)
+    const request = indexedDB.open(name, VAULT_DB_VERSION)
     request.onupgradeneeded = () => {
       const db = request.result
       if (!db.objectStoreNames.contains(VAULT_DOCUMENTS)) db.createObjectStore(VAULT_DOCUMENTS, { keyPath:'id' })
@@ -21,8 +23,13 @@ export function openVaultDatabase() {
   })
 }
 
-export async function vaultTransaction(store, mode, operation) {
-  const db=await openVaultDatabase()
+// The vault of one account: `rafeeq_vault_db__<scope>`. Two accounts on the same device never share it.
+export function openVaultDatabase(scope = getVaultScope()) {
+  return openDatabaseNamed(vaultDbName(scope))
+}
+
+export async function vaultTransaction(store, mode, operation, scope = getVaultScope()) {
+  const db=await openVaultDatabase(scope)
   try {
     return await new Promise((resolve, reject) => {
       const transaction=db.transaction(store,mode)
@@ -33,3 +40,4 @@ export async function vaultTransaction(store, mode, operation) {
     })
   } finally { db.close() }
 }
+

@@ -17,13 +17,13 @@ const read = (storage, key) => {
   try { return storage?.getItem ? storage.getItem(key) : null } catch { return null }
 }
 
-export function lastVaultBackupAt(storage) {
-  const value = Number(read(storage, VAULT_BACKUP_MARK_KEY))
+export function lastVaultBackupAt(storage, key = VAULT_BACKUP_MARK_KEY) {
+  const value = Number(read(storage, key))
   return Number.isFinite(value) && value > 0 ? value : 0
 }
 
-export function markVaultBackup(storage, now = Date.now()) {
-  try { storage?.setItem?.(VAULT_BACKUP_MARK_KEY, String(now)); return true } catch { return false }
+export function markVaultBackup(storage, now = Date.now(), key = VAULT_BACKUP_MARK_KEY) {
+  try { storage?.setItem?.(key, String(now)); return true } catch { return false }
 }
 
 // Ask before erasing when there is something to lose and nothing recent to fall back on. A user with
@@ -57,3 +57,4 @@ export function staleBackupLine({ documents = 0, lastBackupAt = 0, now = Date.no
   if (!shouldWarnBeforeWipe({ documents, lastBackupAt, now, staleDays })) return null
   return 'آخر نسخة احتياطية من الخزنة قديمة. نزّل نسخة جديدة تحسباً لأي حاجة.'
 }
+

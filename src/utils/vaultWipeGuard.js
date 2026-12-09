@@ -14,13 +14,14 @@
 // ever swapped, keep the property that makes this safe: the check runs before wipeVault(), never
 // after, and a "no" returns from deleteAccount without erasing anything.
 import { vaultTransaction, VAULT_DOCUMENTS } from './vaultStorage.js'
+import { VAULT_KEY_NAMES, getVaultScope, vaultKey } from './vaultScope.js'
 import { lastVaultBackupAt, shouldWarnBeforeWipe, wipeWarningLine } from './vaultBackupGuard.js'
 
 // A count that cannot be read is treated as "nothing to lose" only because the caller must never be
 // blocked from deleting an account by a storage error; the wipe itself would fail the same way.
-export async function vaultDocumentCount() {
+export async function vaultDocumentCount(scope = getVaultScope()) {
   try {
-    const count = await vaultTransaction(VAULT_DOCUMENTS, 'readonly', (store) => store.count())
+    const count = await vaultTransaction(VAULT_DOCUMENTS, 'readonly', (store) => store.count(), scope)
     return Number(count) || 0
   } catch {
     return 0
@@ -29,11 +30,12 @@ export async function vaultDocumentCount() {
 
 // What a destructive action should ask before it erases the vault: null when there is nothing to
 // lose or a recent copy exists, otherwise the count and the sentence to put in front of the user.
-export async function vaultWipeGuard(storage = globalThis.localStorage) {
-  const documents = await vaultDocumentCount()
-  if (!shouldWarnBeforeWipe({ documents, lastBackupAt: lastVaultBackupAt(storage) })) return null
+export async function vaultWipeGuard(storage = globalThis.localStorage, scope = getVaultScope()) {
+  const documents = await vaultDocumentCount(scope)
+  if (!shouldWarnBeforeWipe({ documents, lastBackupAt: lastVaultBackupAt(storage, vaultKey(VAULT_KEY_NAMES.backupAt, scope)) })) return null
   const line = wipeWarningLine(documents)
   // The dialog has two buttons and neither of them says what it does, so the text says it for them.
   const confirmText = `${line} موافق: احذف من غير نسخة. إلغاء: ارجع ونزّل النسخة الأول.`
   return { documents, line, confirmText }
 }
+
