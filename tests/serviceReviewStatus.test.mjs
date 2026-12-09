@@ -21,3 +21,16 @@ test('the service card says what its date is, not just the date',()=>{
   assert.equal(legacy.date,'2026-11-16')
   assert.ok(legacy.dateLabel.includes('مش فحص جديد'),'a legacy date is labelled as legacy, not as a review')
 })
+
+test('a field the official site does not publish is counted apart from the open ones, never as a value',()=>{
+  const r=serviceReviewStatus({...scoped,notPublished:{fees:true,docs:false}},now)
+  assert.deepEqual(r.notPublished,['fees'],'only the fields flagged true are counted')
+  assert.deepEqual(serviceReviewStatus(scoped,now).notPublished,[],'a record without the flag counts none')
+  const flagged=BUILTIN.filter(s=>Object.keys(s.notPublished||{}).length)
+  assert.ok(flagged.length>0,'the traffic records carry the flag')
+  for(const s of flagged){
+    const st=serviceReviewStatus(s,now)
+    assert.ok(st.notPublished.length>0,`${s.id}: the screen counts the not-published fields`)
+    for(const f of st.notPublished) assert.ok(!st.unresolvedFields.includes(f),`${s.id}: ${f} is not counted as open`)
+  }
+})
