@@ -1,4 +1,5 @@
 import { CATEGORY_ALTERNATIVES } from '../data/categoryAlternatives.js'
+import { PRODUCT_BRAND_FROM_SOURCE as productBrandFromSource } from '../data/productBrandFromSource.js'
 import { brandAliasesFor, canonicalBrandKey, ambiguousAliases, normalizeBrandAlias } from '../data/brandAliases.js'
 import { brandCardPresentation, findBrandReference } from './brandPresentation.js'
 import { isValidHttpsUrl } from './dataValidation.js'
@@ -181,14 +182,26 @@ export function currentProductClassification(row, criteria) {
     (PRODUCT_CLASSIFICATIONS.includes(row.classification)?row.classification:'unknown') : 'unknown'
 }
 
+// Some catalogue rows carry no brand at all, while the company's own site names the line. Those rows are
+// listed in src/data/productBrandFromSource.js with the company page it was read from and the day, one
+// row per barcode and never a guess: a product missing from that file keeps saying it has no record. The
+// verdict itself, its source and its date come from the brand reference row this name resolves to.
+export function sourcedBrandName(gtin) {
+  const code = String(gtin || '').replace(/^0+/, '')
+  if (!code) return ''
+  const hit = productBrandFromSource.find(row => row.gtin === code)
+  return hit ? hit.brand : ''
+}
+
 // A product row can carry no current verdict of its own - nothing ruled yet, or an older review the
 // app already calls «مراجعة قديمة» - while the maker's row carries a current, sourced one. The sheet has
 // to say what that row says, and say whose verdict it is, instead of printing nothing about the maker.
-// Nothing is inferred from the number here: the brand is the one the record already prints.
+// Nothing is inferred from the number here: the brand is the one the record already prints, or the one a
+// company source named for this barcode.
 export function productBrandFallback(row, criteria) {
   if (!row) return null
   if (currentProductClassification(row, criteria) === 'listed') return null
-  const brand = findBrandReference(row.brand || '')
+  const brand = findBrandReference(row.brand || sourcedBrandName(row.gtin) || '')
   if (!brand) return null
   const card = brandCardPresentation(brand)
   return card && card.tone !== 'unknown' && !card.needsReview ? brand : null

@@ -6,6 +6,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { currentProductClassification, nameLineExtras, productBrandFallback } from '../src/utils/products.js'
+import { findBrandReference } from '../src/utils/brandPresentation.js'
+import { PRODUCT_BRAND_FROM_SOURCE as productBrandFromSource } from '../src/data/productBrandFromSource.js'
 import { brandCardPresentation } from '../src/utils/brandPresentation.js'
 
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8')
@@ -76,4 +78,23 @@ test('the second name line prints only what it adds, and nothing when it adds no
   assert.equal(nameLineExtras('Taw Taw', 'Taw Taw'), '')
   const sheet = read('src/components/ProductSheet.jsx')
   assert.match(sheet, /const secondaryName = nameLineExtras\(displayName,/)
+})
+
+test('a row with no brand takes the brand a company source names for that barcode', () => {
+  for (const row of productBrandFromSource) {
+    const product = { gtin: row.gtin, name: 'x', brand: '', classification: 'unknown' }
+    assert.equal(productBrandFallback(product)?.brand, row.brand, row.gtin)
+  }
+  // The one product no source could place keeps saying it has no record.
+  assert.equal(productBrandFallback({ gtin: '6223000756645', name: 'Fromage', brand: '', classification: 'unknown' }), null)
+})
+
+test('no invented rows: every sourced brand exists in the reference, with a source and a read date', () => {
+  assert.ok(productBrandFromSource.length > 0)
+  for (const row of productBrandFromSource) {
+    assert.match(row.gtin, /^\d{13}$/)
+    assert.match(row.source, /^https:\/\//)
+    assert.match(row.readDate, /^\d{4}-\d{2}-\d{2}$/)
+    assert.ok(findBrandReference(row.brand), 'brand not in the reference: ' + row.brand)
+  }
 })
