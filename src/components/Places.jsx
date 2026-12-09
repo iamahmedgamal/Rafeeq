@@ -139,7 +139,16 @@ export default function Places({id,lang='ar',autoLocate=0}){
           {isValidHttpsUrl(sheet.url)&&<a href={sheet.url} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-1 rounded-2xl bg-paper border border-softgray px-3 py-2.5 text-xs font-bold dark:bg-night dark:border-night-line"><ExternalLink size={14}/>{tx('places-website')}</a>}
           {telHref(sheet.phone)&&!placePhoneIsSourced(sheet)&&<p data-testid="place-phone-unconfirmed" className="w-full text-xs leading-5 text-amber-800 dark:text-amber-200">{trEn('الرقم غير مؤكد، اتصل وتأكد', lang)}</p>}
         </div>
-        <p data-testid="place-coordinate-note" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{sheet.coordinateNote?sheet.coordinateNote+' · ':''}{trEn(placePinVerified(sheet)?'دبوس الإحداثيات له مصدر وتاريخ مستقلان. باقي الحقول مش مؤكدة تلقائيًا.':'الإحداثيات لسه من غير مصدر وتاريخ، فمفيش ودّيني للدبوس ده. راجع المكتب أو اتصل قبل ما تروح.', lang)}</p>
+        {/* Main, 10 Dec (item 21): the unverified pin is 356 of the 1108 rows, and the reader was handed one long
+            sentence that started with a sourcing explanation. The short answer comes first, the office's own note
+            stays available under «ليه؟», and a phone number becomes something to press instead of a wall. */}
+        {placePinVerified(sheet)
+          ?<p data-testid="place-coordinate-note" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{sheet.coordinateNote?sheet.coordinateNote+' · ':''}{trEn('دبوس الإحداثيات له مصدر وتاريخ مستقلان. باقي الحقول مش مؤكدة تلقائيًا.', lang)}</p>
+          :<div className="space-y-1.5">
+            <p data-testid="place-coordinate-unverified" className="text-xs font-semibold leading-5 text-amber-800 dark:text-amber-200">{trEn('الإحداثيات مش متحققة — راجع المكتب أو اتصل قبل ما تروح', lang)}</p>
+            {telHref(sheet.phone)&&<a data-testid="place-call-office" href={telHref(sheet.phone)} className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-softgray bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night"><Phone size={14}/>{trEn('اتصل بالمكتب', lang)}</a>}
+            {sheet.coordinateNote&&<details data-testid="place-coordinate-why" className="text-xs leading-5 text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">{trEn('ليه؟', lang)}</summary><p className="mt-1">{sheet.coordinateNote}</p></details>}
+          </div>}
       </div>
     </div>,document.body)}
   </div>
