@@ -36,7 +36,7 @@ export default function HomeSectionsHeader({title,lang='ar',editOrder=false,hasU
         onContextMenu={e=>e.preventDefault()}
         onClick={e=>{ if(e.detail===0){ setNudge(false); onEnter() } }}
         aria-label={ar?'ترتيب':'Arrange'} title={ar?'ترتيب':'Arrange'}
-        className="rf-tap rf-reorder-enter inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-full border border-line px-2.5 text-[11.5px] font-bold text-slate-600 dark:border-night-line dark:text-slate-300">
+        className="rf-tap rf-reorder-enter inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-full border border-line px-2.5 text-xs font-bold text-slate-600 dark:border-night-line dark:text-slate-300">
         <ArrowUpDown size={13} aria-hidden="true"/><span>{ar?'ترتيب':'Arrange'}</span>
       </button>}
       {editOrder&&<span data-testid="home-reorder-bar" className="flex items-center gap-2">
