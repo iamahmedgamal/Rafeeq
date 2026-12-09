@@ -81,9 +81,36 @@ function ServiceAnswer({ data, isEn, onOpen }) {
 // Ahmed, 9 Dec: «الـR اللي في الهيدر هو نفسه يبقى زرار المساعد - 44×44، بحلقة ومظهر مميز عن لوجو ساكت،
 // وaria-label «اسأل رفيق»». The entry lives with the assistant, so its label comes from the same editable key the
 // assistant already reads, and the bar carries one mark instead of a quiet logo with a second button beside it.
+export const ASK_HINT_KEY = 'rfq_ask_hint_done'
+// Read once, at module load, before onboarding can write it: a device that was already onboarded is an existing
+// user and never sees the hint, however long the app has been open.
+const HAD_SESSION = (() => { try { return !!localStorage.getItem('rfq_perms_done') } catch { return true } })()
 export function AskEntry({ onOpen, mark = 28 }) {
   const tx = uiTextMap(usePublishedConfig('appContent', normalizeAppContent))
-  return <button type="button" onClick={onOpen} aria-label={tx('ai-ask')} data-testid="assistant-header-entry" className="grid h-11 w-11 shrink-0 place-items-center rounded-full ring-2 ring-brand/30 dark:ring-mint/30"><img src="/icon.svg" alt="" width={mark} height={mark} className="rounded-[28%]"/></button>
+  // Ahmed, 9 Dec: a new user has to find this button, once. The hint sits under the button, never blocks a tap, and
+  // leaves on the first tap anywhere, on a screen change, or after nine seconds - whichever comes first. It waits
+  // for onboarding to finish, because a hint drawn under the intro is a hint nobody reads.
+  const [hint, setHint] = useState(false)
+  const clear = () => { setHint(false); try { localStorage.setItem(ASK_HINT_KEY, '1') } catch {} }
+  useEffect(() => {
+    if (HAD_SESSION) return
+    const ready = () => { try { return !!localStorage.getItem('rfq_perms_done') && !localStorage.getItem(ASK_HINT_KEY) } catch { return false } }
+    if (ready()) { setHint(true); return }
+    const id = setInterval(() => { if (ready()) { setHint(true); clearInterval(id) } }, 1000)
+    const stop = setTimeout(() => clearInterval(id), 120000)
+    return () => { clearInterval(id); clearTimeout(stop) }
+  }, [])
+  useEffect(() => {
+    if (!hint) return
+    const t = setTimeout(clear, 9000)
+    addEventListener('pointerdown', clear, { once: true })
+    addEventListener('keydown', clear, { once: true })
+    return () => { clearTimeout(t); removeEventListener('pointerdown', clear); removeEventListener('keydown', clear); try { localStorage.setItem(ASK_HINT_KEY, '1') } catch {} }
+  }, [hint])
+  return <span className="relative shrink-0">
+    <button type="button" onClick={onOpen} aria-label={tx('ai-ask')} data-testid="assistant-header-entry" className="grid h-11 w-11 shrink-0 place-items-center rounded-full ring-2 ring-brand/30 dark:ring-mint/30"><img src="/icon.svg" alt="" width={mark} height={mark} className="rounded-[28%]"/></button>
+    {hint&&<span role="status" data-testid="assistant-entry-hint" className="pointer-events-none absolute start-0 top-[calc(100%+6px)] z-40 w-max max-w-[10rem] rounded-xl bg-nile px-2.5 py-1.5 text-[12px] font-bold leading-5 text-white shadow-lg dark:bg-brand dark:text-white">اسألني من هنا</span>}
+  </span>
 }
 
 export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home', autoOpen = false, openService = null }) {

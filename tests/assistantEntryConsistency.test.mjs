@@ -22,3 +22,19 @@ test('the assistant does not hide itself by tab any more', () => {
   assert.match(ai, /data-testid="assistant-header-entry"/)
   assert.match(app, /<AskEntry onOpen=\{\(\)=>openPortal\('ask'\)\}/)
 })
+
+// Ahmed, 9 Dec: «تلميح مرة واحدة في أول تشغيل يشاور على الـR… يختفي أول ما يدوس أو أول ما يقفل الشاشة - مش بانر
+// دايم ومش مودال بيوقف الشغل. وميظهرش لمستخدم عنده جلسة قديمة.» النص «اسألني من هنا».
+test('the hint points at the app-bar entry once, never blocks a tap, and skips an existing session', () => {
+  assert.match(ai, /const ASK_HINT_KEY = 'rfq_ask_hint_done'/)
+  assert.match(ai, /const HAD_SESSION = \(\(\) => \{ try \{ return !!localStorage\.getItem\('rfq_perms_done'\) \}/)
+  assert.match(ai, /if \(HAD_SESSION\) return/, 'an existing session must never see the hint')
+  assert.match(ai, /if \(ready\(\)\) \{ setHint\(true\); return \}/, 'the hint must wait for onboarding to finish')
+  assert.match(ai, /addEventListener\('pointerdown', clear, \{ once: true \}\)/)
+  assert.match(ai, /addEventListener\('keydown', clear, \{ once: true \}\)/)
+  assert.match(ai, /setTimeout\(clear, 9000\)/)
+  assert.match(ai, /data-testid="assistant-entry-hint"/)
+  assert.match(ai, /pointer-events-none absolute start-0/, 'the hint must not take a tap and must not leave the screen')
+  assert.ok(ai.includes('اسألني من هنا'), 'the hint copy changed without a decision')
+  assert.match(ai, /localStorage\.setItem\(ASK_HINT_KEY, '1'\)/, 'the hint is never marked as shown')
+})
