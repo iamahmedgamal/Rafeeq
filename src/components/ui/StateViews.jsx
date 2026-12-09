@@ -85,8 +85,11 @@ export function SectionSwitch({ label, value, onChange, options, grid = false, s
   return <div ref={scroll ? rowRef : undefined} style={scroll ? rowStyle : undefined} role="group" aria-label={label} className={(wrap ? "flex flex-wrap gap-1.5 px-1 " : compact ? "flex gap-1 overflow-x-auto px-1.5 pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden " : scroll ? CHIP_ROW_CLS : grid ? "grid auto-rows-fr grid-cols-2 gap-1.5 " : "grid auto-rows-fr grid-cols-[repeat(auto-fit,minmax(5.5rem,1fr))] gap-1.5 ") + "rounded-2xl border border-line bg-paper p-1.5 dark:border-night-line dark:bg-night"}>
     {options.map(([key, name, Icon]) => {
       const selected = key === value
+      // An odd last cell spans both columns: seven tabs in a two-column grid otherwise leave one chip
+      // half-width on its own row, which reads as a mistake rather than as a grid.
+      const loneLast = grid && options.length % 2 === 1 && key === options[options.length - 1][0]
       return <button type="button" key={key} aria-pressed={selected} onClick={() => onChange(key)}
-        className={(compact ? 'flex-1 ' : wrap ? 'grow ' : scroll ? 'shrink-0 ' : '') + 'rf-press inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl ' + (compact ? 'px-1.5' : 'px-2.5') + ' py-2 text-xs font-bold transition-colors ' +
+        className={(compact ? 'flex-1 ' : wrap ? 'grow ' : scroll ? 'shrink-0 ' : loneLast ? 'col-span-2 ' : '') + 'rf-press inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl ' + (compact ? 'px-1.5' : 'px-2.5') + ' py-2 text-xs font-bold transition-colors ' +
           (selected ? 'bg-nile text-white dark:bg-brand-deep' : 'bg-white text-nile hover:bg-mint-wash dark:bg-night-2 dark:text-slate-200 dark:hover:bg-night-line')}>
         {Icon && !compact && <Icon aria-hidden="true" size={15} className="shrink-0" />}
         <span className={scroll ? "whitespace-nowrap" : "min-w-0 text-center leading-4 [overflow-wrap:anywhere]"}>{name}</span>
