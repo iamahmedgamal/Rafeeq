@@ -52,6 +52,9 @@ const SAME_PAGE_PROOF_ALLOWED = new Set([
   'ic_bluebus_luxor',
   'ic_bluebus_alex_cai',
   'ic_bluebus_hrg_giza',
+  'ic_bluebus_qena',
+  'ic_bluebus_qus',
+  'ic_bluebus_alex_cairo',
 ])
 
 test('the proof link is rendered, and every fare row proves itself with a page that shows the fare', () => {
@@ -79,6 +82,7 @@ test('the allowance to prove a row with its own link is closed, and still earns 
     const row = rows.find(r => r.id === id)
     assert.ok(row, `${id} is in SAME_PAGE_PROOF_ALLOWED but the catalog no longer has that row`)
     assert.ok(row.fareVerifiedAt && row.sourceUrl, `${id} is allowed to prove itself but lost its fare or its proof`)
+    assert.ok(!isRoot(row.url), `${id} proves itself with a site root, not a page that shows the fare`)
     assert.equal(
       row.sourceUrl,
       row.url,
