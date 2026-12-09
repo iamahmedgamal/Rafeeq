@@ -507,7 +507,7 @@ export const VARIANTS = {
   "docs": [
    {"text":"بطاقة رقم قومي سارية وبياناتها محدّثة","citation":"الداخلية: المستندات اللازمة للحصول على جواز السفر","citationUrl":"https://moi.gov.eg/Passports/home/PassportRequiredPapers"},
    {"text":"شهادة القيد الدراسي للطلبة عن العام الحالي","citation":"الداخلية: المستندات اللازمة للحصول على جواز السفر","citationUrl":"https://moi.gov.eg/Passports/home/PassportRequiredPapers"},
-   {"text":"مستند التجنيد للذكور بداية من مواليد 18 مارس 1941 وما بعدها، ما عدا اللي لسه ما بلغوش 19 سنة","citation":"الداخلية: المستندات اللازمة للحصول على جواز السفر","citationUrl":"https://moi.gov.eg/Passports/home/PassportRequiredPapers"},
+   {"text":"مستند التجنيد للذكور بداية من مواليد 18/3/1941 وما بعدها، ما عدا اللي لسه ما بلغوش 19 سنة","citation":"الداخلية: المستندات اللازمة للحصول على جواز السفر","citationUrl":"https://moi.gov.eg/Passports/home/PassportRequiredPapers"},
    {"text":"3 صور ملونة 4×6 خلفية بيضاء حديثة","citation":"الداخلية: المستندات اللازمة للحصول على جواز السفر","citationUrl":"https://moi.gov.eg/Passports/home/PassportRequiredPapers"},
    {"text":"الأصول مع صورة من كل مستند","citation":"الداخلية: المستندات اللازمة للحصول على جواز السفر","citationUrl":"https://moi.gov.eg/Passports/home/PassportRequiredPapers"}
   ],

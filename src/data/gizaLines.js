@@ -102,7 +102,7 @@ const GIZA_LINES = {
    "currentOperationConfirmed": "false on every row: no document is dated, so no row claims a line runs today"
   },
   "readingRule": "Every name is read from the rendered page, never from the text layer. The text layer is corrupted: الداسة for الماسة, كتيبم, ختيم, الشوربجى, زنين.",
-  "digitsRule": "Stops are stored in ASCII digits; Arabic-Indic digits only where the place name itself is written that way in the document. Known cosmetic difference, decided 6 ديسمبر 2026.",
+  "digitsRule": "Stops are stored in ASCII digits; Arabic-Indic digits only where the place name itself is written that way in the document. Known cosmetic difference, decided 2026-12-06.",
   "faresRule": "Only tariff_midan_giza states a fare, and every row that carries one is in that document. No other document in this set states a fare, and no fare is computed or copied across documents.",
   "correctionLog": {
    "total": 42,
