@@ -106,7 +106,7 @@ import SubscriptionCard from './components/SubscriptionCard'
 import {ProBanner,ProLockIcon,ProUpsellHost,openProUpsell,requestOpenSubscription,PRO_UPSELL_ENABLED} from './components/ProUpsell'
 import {useSubscription} from './utils/pro'
 import {filterMessagesForUser,getOrInitFirstSeenMs,toMillis} from './utils/inboxFilter'
-import {nextScheduledAt,popupQuery,readAnnouncements,refreshAnnouncements} from './utils/inboxAnnouncements'
+import {POPUP_PAGE,nextScheduledAt,popupQuery,readAnnouncements,refreshAnnouncements} from './utils/inboxAnnouncements'
 import {appSettingsState,publishAppSettings,publishAppSettingsFailure,subscribeAppSettings} from './utils/appSettingsSignal'
 import {APP_BUILD,APP_VERSION,IS_PLAY_BUILD,applyOtaOrStoreUpdate,checkForAppUpdate,downloadAndInstallApk,installedAppVersion,openUpdateInBrowser} from './utils/updater'
 import {WIDGET_DEFS,buildWidgetSnapshot,syncAllWidgets} from './utils/widgets'
@@ -1169,7 +1169,10 @@ function useMyTickets(){
     // different account or an explicit retry still starts empty.
     const key=uid+'|'+revision
     if(liveKey.current!==key){liveKey.current=key;setSource({uid,state:'loading',items:[]})}
-    return onSnapshot(query(collection(db,'tickets'),where('uid','==',uid)),{includeMetadataChanges:true},snapshot=>{
+    // The list is capped at the same page the popup listener uses: a listener on every ticket a person ever wrote is
+    // a live target over the whole history. Ordered by `ts` (when the ticket was created), so the newest ten are the
+    // ten that stay — not the ten Firestore happens to return first, which is what a bare limit would give.
+    return onSnapshot(query(collection(db,'tickets'),where('uid','==',uid),orderBy('ts','desc'),limit(POPUP_PAGE)),{includeMetadataChanges:true},snapshot=>{
       setSource({uid,state:snapshot.metadata.fromCache?'cached':'ready',items:snapshot.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>secs(b.updatedAt||b.ts)-secs(a.updatedAt||a.ts))})
     },()=>setSource(previous=>({uid,state:'error',items:previous.uid===uid?previous.items:[]})))
   },[u?.uid,revision])

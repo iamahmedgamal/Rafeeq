@@ -102,12 +102,18 @@ export async function reviewPayment({ base, projectId, headers, staff, requestId
       usedCount: 0, active: true, createdBy: staff.email, createdAt: nowIso, startsAt: nowIso
     }, { exists: false }))
     const message = `تم تأكيد طلب الدفع (${requestId}). كود تفعيل رفيق برو (${days} يوم): ${code}`
-    writes.push(partialUpdateWrite(path('tickets', `payment_${requestId}`), {
+    const ticketNotice = partialUpdateWrite(path('tickets', `payment_${requestId}`), {
       uid, email: payment.email || '', name: payment.displayName || '',
       serviceId: 'admin_dm', serviceName: 'رسالة من إدارة رفيق', kind: 'رسالة من الإدارة',
       text: message, reply: message, lastReply: message, status: 'answered', lastBy: 'staff',
-      unreadUser: true, ts: nowIso, updatedAt: nowIso, sentBy: staff.email
-    }, { exists: false }))
+      unreadUser: true, ts: null, updatedAt: null, sentBy: staff.email
+    }, { exists: false })
+    // The ticket list is ordered by `ts` on the server now, and Firestore sorts a string after every timestamp: an
+    // ISO string here would pin this ticket to the top of the list for good. Write the two fields the app writes with
+    // serverTimestamp() as timestamps.
+    ticketNotice.update.fields.ts = { timestampValue: nowIso }
+    ticketNotice.update.fields.updatedAt = { timestampValue: nowIso }
+    writes.push(ticketNotice)
   }
 
   writes.push(partialUpdateWrite(path('paymentRequests', requestId), patch, { updateTime: raw.updateTime }))
