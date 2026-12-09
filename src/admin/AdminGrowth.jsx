@@ -20,7 +20,7 @@ import { readAdminSource, sourceMessage } from './sourceStatus'
 import { useMetricClock } from './useMetricClock'
 import { ledgerAccountLabel } from './referralLabels'
 import { adminApi } from './api'
-import { notificationAcceptance, releaseFormError, releaseSample, validReleaseManifest, validReleaseSettings } from './releaseMetrics'
+import { notificationAcceptance, releaseFormError, releaseSample, validReleaseManifest, validReleaseSettings, validReleaseSha } from './releaseMetrics'
 import { RELEASE_MODE_LABELS, publishedOf, releaseSaveState } from './releaseReadiness'
 
 export function AdminReferrals({ d, openUser360 }) {
@@ -201,14 +201,19 @@ export function AdminReleases({ d, setMsg }) {
   const syncFromManifest = () => {
     if (!manifest || settingsState !== 'ready') return
     const mfNotes = Array.isArray(manifest.notes) ? manifest.notes.join('\n') : (manifest.notes || '')
+    // The fingerprint is part of the published release, not an optional extra: a release record saved without it is
+    // one the device cannot verify. The sync copies what the server actually serves, and leaves the field alone when
+    // the published release carries no usable fingerprint rather than blanking a value someone typed.
+    const mfSha = validReleaseSha(manifest.apkSha256) ? manifest.apkSha256.trim().toLowerCase() : ''
     setR(p => ({
       ...p,
       latestVersion: manifest.version || APP_VERSION,
       latestBuild: String(manifest.build || APP_BUILD),
       apkUrl: manifest.apkUrl || p.apkUrl || 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk',
+      apkSha256: mfSha || p.apkSha256,
       releaseNotesAr: mfNotes || p.releaseNotesAr
     }))
-    setMsg?.('تمت قراءة الإصدار والجديد تلقائياً من آخر إصدار منشور ✓')
+    setMsg?.(mfSha ? 'تمت قراءة الإصدار والجديد والبصمة من آخر إصدار منشور ✓' : 'تمت قراءة الإصدار والجديد من آخر إصدار منشور ✓ (الإصدار المنشور مش مسجّل ببصمة، فخانة البصمة اتسابت زي ما هي)')
   }
   const set = (k, v) => setR(p => ({ ...p, [k]: v }))
   const sample = useMemo(() => releaseSample(d, r.minSupportedBuild), [d, r.minSupportedBuild])
@@ -216,8 +221,19 @@ export function AdminReleases({ d, setMsg }) {
   // with no next step, so this screen answers the invalid case with the action and the place to look.
   const manifestMessage = manifestState === 'invalid' ? 'الخادم مش بيرجّع بيانات إصدار. اضغط تحديث، ولو فضلت راجع لين البناء.' : sourceMessage(manifestState)
   const publishedRelease = publishedOf(manifest)
+  // The fingerprint the published release serves, if it has a usable one. The form is judged against it, so a save
+  // cannot quietly store a release without the print the server already publishes.
+  const publishedSha = validReleaseSha(manifest?.apkSha256) ? manifest.apkSha256.trim().toLowerCase() : ''
+  // What the server holds right now, kept apart from what the form says. The line under the cards names both,
+  // because a draft that was filled from the published release is not yet the stored value.
+  const serverNumber = Number(releaseBaseline?.latestBuild) > 0 ? Number(releaseBaseline.latestBuild) : null
+  const serverNumberText = serverNumber === null
+    ? 'واللي على الخادم دلوقتي مش مقروء'
+    : serverNumber === Number(r.latestBuild)
+      ? `واللي على الخادم دلوقتي نفس الرقم (بناء ${serverNumber})`
+      : `واللي على الخادم دلوقتي بناء ${serverNumber}، والحفظ هو اللي هيوصّل الفورم ليه`
   const saveState = releaseSaveState({ settingsState, manifestState, manifest, latestBuild: r.latestBuild })
-  const formError = releaseFormError(r, settingsState === 'ready' ? { state: manifestState, build: publishedRelease } : null)
+  const formError = releaseFormError(r, settingsState === 'ready' ? { state: manifestState, build: publishedRelease, apkSha256: publishedSha } : null)
   const sourceLabel = sourceMessage(sample.state)
   const sampleFoot = sample.state === 'ready' ? `من ${sample.count} سجل محمّل، حتى 1000. بناء معروف: ${sample.knownBuilds}؛ بناء غير معروف: ${sample.missingBuilds}. مش إجمالي المستخدمين أو الأجهزة.` : sourceLabel
   const previewState = releasePreview({ latestBuild: r.latestBuild, minSupportedBuild: r.minSupportedBuild, updateMode: r.updateMode, previewBuild })
@@ -281,7 +297,7 @@ export function AdminReleases({ d, setMsg }) {
         return <p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">سجلات البناء: {sentence}</p>
       })()}
 
-      <p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">كل رقم بناء على الشاشة دي معناه مختلف: <b>بناء {APP_BUILD}</b> هو نسخة اللوحة اللي بتقرا منها دلوقتي، {publishedRelease ? <><b>بناء {publishedRelease}</b> هو آخر إصدار منشور، اللي بيتقرا من صفحة الإصدارات</> : <><b>آخر إصدار منشور</b> ما اتقراش لسه، فمفيش رقم بناء ليه في الجملة دي</>}، و<b>بناء {r.latestBuild || 'مفيش'}</b> هو المسودة المحفوظة على الخادم (v{r.latestVersion || 'مفيش'}) اللي هتتنشر لما تحفظ، و<b>بناء {previewCurrentBuild}</b> مجرد افتراض للمعاينة تحت، مش محفوظ ومش منشور.</p>
+      <p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">كل رقم بناء على الشاشة دي معناه مختلف: <b>بناء {APP_BUILD}</b> هو نسخة اللوحة اللي بتقرا منها دلوقتي، {publishedRelease ? <><b>بناء {publishedRelease}</b> هو آخر إصدار منشور، اللي بيتقرا من صفحة الإصدارات</> : <><b>آخر إصدار منشور</b> ما اتقراش لسه، فمفيش رقم بناء ليه في الجملة دي</>}، و<b>بناء {r.latestBuild || 'مفيش'}</b> هو اللي في الفورم دلوقتي (v{r.latestVersion || 'مفيش'}) واللي هيتكتب على الخادم لما تحفظ، {serverNumberText}، و<b>بناء {previewCurrentBuild}</b> مجرد افتراض للمعاينة تحت، مش محفوظ ومش منشور.</p>
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2" title="بيانات الإصدار" subtitle="المحفوظ على الخادم، مش نسخة اللوحة اللي شغالة.">
           <fieldset disabled={settingsState !== 'ready' || saving||!!releaseReview} className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">

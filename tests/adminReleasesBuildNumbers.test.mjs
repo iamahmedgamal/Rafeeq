@@ -22,7 +22,14 @@ test('each build number on the screen is named with what it actually is',()=>{
   assert.ok(panel<published&&published<draft&&draft<preview,'they are named in the order they appear on the screen')
   assert.match(explainer.slice(panel,published),/نسخة اللوحة/,'the first number is the panel reading this')
   assert.match(explainer.slice(published,draft),/آخر إصدار منشور/,'the second is the release published outside the panel, which the save is compared against')
-  assert.match(explainer.slice(draft,preview),/المسودة المحفوظة على الخادم/,'the third is the saved draft, not the published app')
+  // 2026-12-09: the sentence used to call the form value «the draft saved on the server». Reading the published
+  // release into the form made that untrue: the number in the form and the number on the server became two facts,
+  // and a form filled from the published release is not saved yet. The sentence now names the form value as the
+  // form value and names the stored number separately, so the guarantee is unchanged - the reader is told which
+  // number is stored and which is only in the form - and the assertion follows the new wording.
+  assert.match(explainer.slice(draft,preview),/هو اللي في الفورم دلوقتي/,'the third number is the form value, said as the form value')
+  assert.doesNotMatch(explainer.slice(draft,preview),/المسودة المحفوظة على الخادم/,'the form value is not called the stored one')
+  assert.match(growth,/واللي على الخادم دلوقتي/,'and the stored number is named next to it')
   assert.match(explainer.slice(preview),/افتراض للمعاينة/,'the third is only the preview assumption')
   assert.match(explainer.slice(preview),/مش محفوظ ومش منشور/,'and the sentence says it is neither saved nor published')
 })

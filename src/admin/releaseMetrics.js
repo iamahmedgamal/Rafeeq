@@ -4,6 +4,9 @@ export const validReleaseManifest = value => !!value && typeof value === 'object
 export const validAndroidRelease = value => validReleaseManifest(value) && value.packageName === 'eg.rafeeq.app' && (value.publishedAt === undefined || typeof value.publishedAt === 'string' && Number.isFinite(Date.parse(value.publishedAt))) && (value.workflowRunId === undefined || /^\d{1,20}$/.test(value.workflowRunId))
 export const validReleaseSettings = value => !!value && typeof value === 'object' && !Array.isArray(value) && ['latestVersion', 'apkUrl', 'apkSha256', 'updateMode', 'releaseNotesAr', 'releaseNotesEn'].every(key => value[key] === undefined || typeof value[key] === 'string') && ['latestBuild', 'minSupportedBuild'].every(key => value[key] === undefined || typeof value[key] === 'string' || typeof value[key] === 'number' && Number.isFinite(value[key])) && (value.showWhatsNew === undefined || typeof value.showWhatsNew === 'boolean')
 const validBuild = value => (typeof value === 'number' || typeof value === 'string' && /^\d+$/.test(value)) && Number.isSafeInteger(Number(value)) && Number(value) > 0
+// The published release carries the fingerprint of the APK it serves. A form that saves without it writes a release
+// no device can verify, so the shape check lives here and both the sync and the refusal use it.
+export const validReleaseSha = value => typeof value === 'string' && /^[a-fA-F0-9]{64}$/.test(value.trim())
 
 // Firestore user documents are a bounded loaded sample, not an install or person census.
 export function releaseSample(d, minimum) {
@@ -37,6 +40,9 @@ export function releaseFormError(r, published) {
   if (published) {
     if (published.state !== 'ready' || !published.build) return 'الحفظ متوقف لحد ما يتقرا الإصدار المنشور: مش هنقارن بناء المسودة بإصدار مش معروف.'
     if (Number(r.latestBuild) !== Number(published.build)) return `بناء المسودة ${Number(r.latestBuild)}، والبناء المنشور ${Number(published.build)}. الحفظ متوقف لحد ما الرقمين يتفقوا: اللي بيتنشر هو المنشور، فمسودة برقم تاني بتكتب رقم مش مطابق.`
+    // A fingerprint the server already knows must not be dropped by the form. An empty field here is not "no
+    // fingerprint exists"; it is a release record that loses the one the published APK already has.
+    if (published.apkSha256 && !String(r.apkSha256 || '').trim()) return `الإصدار المنشور مسجّل ببصمة (${String(published.apkSha256).slice(0, 12)}…)، والفورم بلا بصمة. الحفظ متوقف: إصدار بلا بصمة معناه جهاز مش قادر يتحقق من الملف. اضغط «قراءة من الإصدار المنشور» عشان تنقل البصمة.`
   }
   return ''
 }
