@@ -279,7 +279,33 @@ const qfaU32 = (b, at) => (b[at] | (b[at + 1] << 8) | (b[at + 2] << 16) | (b[at 
 
 // One byte range, with the offsets the server actually answered. A host that ignores Range answers 200 with the
 // whole archive, and that is treated as a failure: reading 80 MB to get 125 KB is the thing this avoids.
+// The archive host sends no CORS header, so on the device the range is read by the native PageRange plugin. In a
+// browser, and in the tests, the same range goes over fetch. Both answer the same shape.
+const nativeRange = () => {
+  try {
+    return typeof window !== 'undefined' ? window.Capacitor?.Plugins?.PageRange : null
+  } catch {
+    return null
+  }
+}
+
+const base64ToBytes = text => {
+  const binary = atob(text)
+  const bytes = new Uint8Array(binary.length)
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i)
+  return bytes
+}
+
 async function qfaRange(url, from, to, signal) {
+  const plugin = nativeRange()
+  if (plugin && typeof plugin.getRange === 'function' && /^https:\/\/files\.quran\.app\//.test(url)) {
+    const answer = from === null
+      ? await plugin.getRange({ url, suffix: to })
+      : await plugin.getRange({ url, start: from, end: to })
+    const m = /bytes\s+(\d+)-(\d+)\/(\d+)/i.exec(String(answer?.contentRange || ''))
+    if (!m || !answer?.base64) throw new Error('qfa-range-header')
+    return { bytes: base64ToBytes(answer.base64), start: Number(m[1]) }
+  }
   const res = await fetch(url, { signal, headers: { Range: from === null ? `bytes=-${to}` : `bytes=${from}-${to}` } })
   if (res.status !== 206) throw new Error('qfa-range-' + res.status)
   const buf = await res.arrayBuffer()

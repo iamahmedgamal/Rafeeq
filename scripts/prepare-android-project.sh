@@ -118,6 +118,7 @@ public class MainActivity extends BridgeActivity {
   @Override
   public void onCreate(Bundle savedInstanceState) {
     registerPlugin(ApkInstallerPlugin.class);
+    registerPlugin(PageRangePlugin.class);
     registerPlugin(MediaNotifPlugin.class);
     registerPlugin(WidgetBridgePlugin.class);
     registerPlugin(RafeeqSystemPlugin.class);
