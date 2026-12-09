@@ -23,8 +23,9 @@ export const FEE_STATES = {
     line: 'فيه أكتر من رقم من مصادر مختلفة، وكل رقم معروض بتاريخه؛ مفيش رقم واحد نختاره.'
   },
   not_published: {
+    // Ahmed, 9 Dec: a blank beside a fee row reads as neglect. The row says where the amount comes from instead.
     badge: 'مفيش تعريفة منشورة',
-    line: 'الرسم بيتحدد جوه الطلب أو في المكتب.'
+    line: 'الرسم على المنصة الرسمية، وبيظهر قبل الدفع.'
   },
   unconfirmed: {
     badge: 'مصدر واحد',
