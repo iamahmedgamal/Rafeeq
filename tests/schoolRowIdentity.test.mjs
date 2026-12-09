@@ -26,15 +26,23 @@ test('school ids are unique', () => {
   assert.deepEqual([...dupes], [], 'duplicate ids: ' + [...dupes].join(', '))
 })
 
-test('no two rows describe the same school', () => {
-  const byName = new Map()
+// Two rows may share a normalized name - the governorate's licensed tables and the Hadanty directory each list a
+// nursery called «الهدى» or «المسلم الصغير», in different districts and at different addresses, and those are two
+// nurseries, not one entered twice. The same holds inside the governorate's own tables, which list «حضانه الطفل
+// السعيد» twice in 6 أكتوبر at two addresses. What is never true is the same name, district and address twice: that
+// is one nursery entered twice. This replaces an older rule that forbade any shared name, which the two-source merge
+// made false.
+const normalizedDistrict = row => normalizedName(String(row.area || '').replace(/^الجيزة\s*·\s*/, ''))
+
+test('no two rows describe the same school at the same address', () => {
+  const byNameAndDistrict = new Map()
   for (const row of SCHOOLS_RAW) {
-    const key = normalizedName(row.name)
-    if (!byName.has(key)) byName.set(key, [])
-    byName.get(key).push(row.id || '(no id)')
+    const key = normalizedName(row.name) + ' @ ' + normalizedDistrict(row) + ' @ ' + normalizedName(row.address)
+    if (!byNameAndDistrict.has(key)) byNameAndDistrict.set(key, [])
+    byNameAndDistrict.get(key).push(row.id || '(no id)')
   }
-  const pairs = [...byName.entries()].filter(([, ids]) => ids.length > 1)
-  assert.deepEqual(pairs, [], 'same school twice: ' + JSON.stringify(pairs))
+  const pairs = [...byNameAndDistrict.entries()].filter(([, ids]) => ids.length > 1)
+  assert.deepEqual(pairs, [], 'same school twice in one district: ' + JSON.stringify(pairs))
 })
 
 test('the visible directory only shows rows that carry an id', () => {
