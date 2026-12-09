@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
-import { fromFsDoc, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
+import { fromFsDoc, isSafeId, partialUpdateWrite, toFsDoc, updateMaskQuery } from './_firebaseAdmin.js'
+import { notifyOwnersOfProof } from './_paymentAlerts.js'
 import { isReceiptImage, isReceiptPdf } from '../src/utils/receiptImage.js'
 
 export async function submitPaymentReply({base,root,headers,uid,body,now=new Date().toISOString()}) {
@@ -30,7 +31,18 @@ export async function submitPaymentReply({base,root,headers,uid,body,now=new Dat
   ]
   if(attachment)writes.push(partialUpdateWrite(`${root}/paymentReceipts/${id}`,{uid,requestId,data:attachment},{exists:false}))
   const commit=await fetch(base+':commit',{method:'POST',headers,body:JSON.stringify({writes})})
-  if(commit.ok)return {status:200}
+  if(commit.ok){
+    // A member answering a completion request is news: the request moved to processing and only the owner can
+    // finish it. Without this the answer sat until someone happened to open the dashboard.
+    const alert=await notifyOwnersOfProof({base,projectId:String(root).split('/')[1],headers,requestId,round,kind:'reply',
+      email:String(request.email||''),planLabel:String(request.plan||''),amount:request.amount,currency:request.currency})
+    try{
+      await fetch(`${base}/paymentRequests/${requestId}?${updateMaskQuery(['alertedCount','alertedAt'])}`,{
+        method:'PATCH',headers,body:JSON.stringify({fields:toFsDoc({alertedCount:alert.notified,alertedAt:now})})
+      })
+    }catch{}
+    return {status:200}
+  }
   const latest=await fetch(`${base}/paymentRequests/${requestId}`,{headers})
   if(latest.ok&&fromFsDoc(await latest.json()).replies?.some(row=>row.id===id&&row.signature===signature)){
     return {status:200,duplicate:true}
