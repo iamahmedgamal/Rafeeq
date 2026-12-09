@@ -46,11 +46,20 @@ test('the honest totals stay at the top, above the search field, and count the p
   assert.match(page, /catalogueName\(hostOf\(row\.page\.url\)\)/, 'and the row names the portal or the directory instead of showing only its host')
 })
 
-test('a service marked noPage never renders a link, even when its record carries a URL', () => {
+test('a service marked noPage never offers its URL as the service page, and never hides the page it did read', () => {
   const services = readFileSync(new URL('../src/data/services.js', import.meta.url), 'utf8')
   assert.match(page, /const page = !service\.noPage && entry\.page/, 'the flag is checked before the URL is')
-  assert.ok(page.includes('مفيش صفحة منشورة للخدمة دي'), 'and the row says so in words instead of linking')
-  assert.ok(page.includes('مفيش صفحة مسجلة للسطر ده'), 'and so does a document line with no page')
-  assert.match(services, /"id": "real-estate-tax",\n\s*"noPage": true/, 'the exception sits on the service record itself')
-  assert.match(services, /"noPageNote":/, 'with the sentence that explains it beside the service')
+  assert.ok(page.includes('مفيش صفحة مسجلة للسطر ده'), 'a document line with no page says so')
+  // 9 Dec: the row said «مفيش صفحة منشورة للخدمة دي» over five fees that each linked their own page, and the page
+  // the record had read was hidden while the note quoted its read date. The absence sentence now names what is
+  // missing, the page that was read is shown as what it is, and a row with no page never claims a source it has.
+  assert.ok(page.includes('مفيش صفحة منشورة بتشرح الخدمة دي. كل رقم تحت معاه الصفحة اللي اتقرأ منها.'), 'the absence sentence is scoped to the service page')
+  assert.ok(page.includes('data-testid="sources-read-page"'), 'the page that was read is still shown')
+  assert.ok(page.includes('sourced: lines.some(l => l.sources.length > 0) || fees.some(f => f.url)'), 'the row knows whether it shows a source of its own')
+  assert.ok(!services.includes('"noPage": true'), 'no service carries the flag while its record holds a page or sourced fees')
+  const map = JSON.parse(readFileSync(new URL('../src/data/serviceSourceMap.json', import.meta.url), 'utf8'))
+  const row = map.services['real-estate-tax']
+  assert.equal(row.page.url, 'https://www.rta.gov.eg/', 'the real-estate-tax row points at the authority page that was read')
+  assert.match(row.page.readDate, /^\d{4}-\d{2}-\d{2}$/, 'with the day it was read')
+  assert.ok(!row.noPublishedPage, 'and no longer claims the service has no published page')
 })

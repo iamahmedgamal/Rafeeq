@@ -3422,9 +3422,9 @@ export default {
   },
   "real-estate-tax": {
    "page": {
-    "url": "https://www.rta.gov.eg/coming-soon?id=4",
-    "title": "الدفع الإلكتروني | مصلحة الضرائب العقارية",
-    "readDate": "2026-12-08"
+    "url": "https://www.rta.gov.eg/",
+    "title": "الرئيسية | مصلحة الضرائب العقارية",
+    "readDate": "2026-12-09"
    },
    "kept": [],
    "removed": [
@@ -3435,8 +3435,7 @@ export default {
     }
    ],
    "fallback": false,
-   "noPublishedPage": true,
-   "screenKept": "مفيش صفحة منشورة للخدمة؛ الجملة في note والسطور اللي على الشاشة بتفضل زي ما هي"
+   "screenKept": "صفحة الدفع الإلكتروني على موقع المصلحة لسه معلّمة «قريباً» (اتقرأت 8 ديسمبر 2026)، والصفحة الرئيسية اللي اتقرأت 9 ديسمبر بتنشر مواعيد الاستحقاق والأقساط. قائمة المستندات مش منشورة على الموقع."
   },
   "power-bill-installment": {
    "page": {

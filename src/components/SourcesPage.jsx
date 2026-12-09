@@ -44,13 +44,22 @@ export default function SourcesPage({ lang = 'ar' }) {
     // A page the map marks noPage was checked and does not back the service - a «قريباً» page is not a source,
     // so it is named in the note and never offered as a link.
     const page = !service.noPage && entry.page && /^https:\/\//.test(String(entry.page.url || '')) ? entry.page : null
+    // A page the flag rules out is still a page somebody read on a day: hiding it left the note quoting a read date
+    // for a page the row never showed, and the absence sentence then read as "no source at all" while the fees
+    // under it each carried their own page. It is named as what it is instead of disappearing.
+    const readPage = !page && entry.page && /^https:\/\//.test(String(entry.page.url || '')) ? entry.page : null
     const lines = (Array.isArray(entry.kept) ? entry.kept : []).map(k => ({ text: String(k.text || ''), sources: Array.isArray(k.sources) ? k.sources : [] }))
+    const fees = feeSources(service)
     return {
       id: service.id,
       name: service.name,
       page,
+      readPage,
       lines,
-      fees: feeSources(service),
+      fees,
+      // Whether the row shows a source of its own somewhere below: a missing service page must not be printed as
+      // "this service has no source" when a fee or a document line right under it names its page.
+      sourced: lines.some(l => l.sources.length > 0) || fees.some(f => f.url),
       note: String(service.noPage ? (service.noPageNote || entry.screenKept || '') : (service.sourceNote || entry.screenKept || '')),
       manual: service.contentEdit && service.contentEdit.verification === 'unconfirmed'
         ? { url: /^https:\/\//.test(String(service.contentEdit.sourceUrl || '')) ? service.contentEdit.sourceUrl : '', note: String(service.contentEdit.source || ''), date: isDate(String(service.contentEdit.recordedAt || '').slice(0, 10)) ? String(service.contentEdit.recordedAt).slice(0, 10) : '' }
@@ -101,7 +110,17 @@ export default function SourcesPage({ lang = 'ar' }) {
                   {' · '}{isCataloguePage(row) ? <>{catalogueName(hostOf(row.page.url))} (<bdi dir="ltr">{hostOf(row.page.url)}</bdi>)</> : <bdi dir="ltr">{hostOf(row.page.url)}</bdi>}
                   {' · '}{isDate(row.page.readDate) ? (en ? 'read ' : 'اتقرأت ') + arDate(row.page.readDate) : (en ? 'no read date' : 'مفيش تاريخ قراءة')}
                 </p>
-              : <p data-testid="sources-no-page" className="text-amber-800 dark:text-amber-200">{en ? 'No published page for this service.' : 'مفيش صفحة منشورة للخدمة دي.'}</p>}
+              : <p data-testid="sources-no-page" className="text-amber-800 dark:text-amber-200">
+                  {row.sourced
+                    ? (en ? 'No published page explains this service. Every row below carries the page its figure was read from.' : 'مفيش صفحة منشورة بتشرح الخدمة دي. كل رقم تحت معاه الصفحة اللي اتقرأ منها.')
+                    : (en ? 'No published page for this service, and no other source in the record.' : 'مفيش صفحة منشورة للخدمة دي، ومفيش مصدر تاني في السجل.')}
+                </p>}
+            {row.readPage && <p data-testid="sources-read-page" className="text-slate-500 dark:text-slate-400">
+              {en ? 'The page that was read: ' : 'الصفحة اللي اتقرأت: '}
+              <a href={row.readPage.url} target="_blank" rel="noreferrer" className="break-words underline"><bdi dir="ltr">{hostOf(row.readPage.url)}</bdi></a>
+              {isDate(row.readPage.readDate) ? <> {' · '}{en ? 'read ' : 'اتقرأت '}{arDate(row.readPage.readDate)}</> : <> {' · '}{en ? 'no read date' : 'مفيش تاريخ قراءة'}</>}
+              {' — '}{en ? 'it does not explain this service.' : 'مش بتشرح الخدمة دي.'}
+            </p>}
             {row.note && <p className="text-slate-500 dark:text-slate-400">{row.note}</p>}
             {row.manual && <p data-testid="sources-manual-edit">
               {en ? 'Manually edited and not confirmed. Input source: ' : 'تعديل يدوي لسه ما اتأكدش. مصدر الإدخال: '}
