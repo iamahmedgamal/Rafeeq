@@ -212,6 +212,9 @@ export function AdminReleases({ d, setMsg }) {
   }
   const set = (k, v) => setR(p => ({ ...p, [k]: v }))
   const sample = useMemo(() => releaseSample(d, r.minSupportedBuild), [d, r.minSupportedBuild])
+  // A dead release read has to say what to do next. The generic «المصدر رجّع بيانات غير متوقعة» left the editor
+  // with no next step, so this screen answers the invalid case with the action and the place to look.
+  const manifestMessage = manifestState === 'invalid' ? 'الخادم مش بيرجّع بيانات إصدار. اضغط تحديث، ولو فضلت راجع لين البناء.' : sourceMessage(manifestState)
   const publishedRelease = publishedOf(manifest)
   const saveState = releaseSaveState({ settingsState, manifestState, manifest, latestBuild: r.latestBuild })
   const formError = releaseFormError(r, settingsState === 'ready' ? { state: manifestState, build: publishedRelease } : null)
@@ -260,12 +263,12 @@ export function AdminReleases({ d, setMsg }) {
           ? <>آخر نسخة نزلت للناس: <bdi dir="ltr">v{manifest.version}</bdi> (بناء {manifest.build}).</>
           : manifestState === 'loading'
             ? 'بنقرا آخر نسخة نزلت للناس من GitHub دلوقتي.'
-            : <>مش قادرين نقرا آخر نسخة نزلت للناس، فمش هنكتب رقم: {sourceMessage(manifestState)}.</>}
+            : <>مش قادرين نقرا آخر نسخة نزلت للناس. {manifestMessage}</>}
         {' '}اللوحة اللي بتقرا منها دلوقتي شغالة على <bdi dir="ltr">v{APP_VERSION}</bdi> (بناء {APP_BUILD}).
       </p>
       <div className="grid grid-cols-2 gap-3">
         <Stat label="نسخة لوحة التحكم" value={`v${APP_VERSION}`} foot={`بناء ${APP_BUILD}`} icon={Rocket} />
-        <Stat label="آخر إصدار منشور" value={manifest ? `v${manifest.version}` : manifestState === 'loading' ? 'جاري' : manifestState === 'not_requested' ? 'لسه' : 'مش متاح'} foot={manifest ? `بناء ${manifest.build} · من إصدار GitHub الحالي` : manifestState === 'loading' ? 'بنقرا الإصدار من GitHub دلوقتي.' : manifestState === 'not_requested' ? 'اضغط «إعادة قراءة إعدادات الإصدار» عشان يتقرا الإصدار المنشور.' : sourceMessage(manifestState)} />
+        <Stat label="آخر إصدار منشور" value={manifest ? `v${manifest.version}` : manifestState === 'loading' ? 'جاري' : manifestState === 'not_requested' ? 'لسه' : 'مش متاح'} foot={manifest ? `بناء ${manifest.build} · من إصدار GitHub الحالي` : manifestState === 'loading' ? 'بنقرا الإصدار من GitHub دلوقتي.' : manifestState === 'not_requested' ? 'اضغط «إعادة قراءة إعدادات الإصدار» عشان يتقرا الإصدار المنشور.' : manifestMessage} />
       </div>
       {(() => {
         // One line for the build-sample card the parent asked to fold away: the count when it is known, and
