@@ -6,7 +6,7 @@ export function placePinVerified(place,now=Date.now()){
 }
 export function placeMapUrl(place){
  if(placePinVerified(place))return `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`
- return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([place?.name,place?.address,place?.area,place?.gov].filter(Boolean).join(' '))}`
+ return null
 }
 // The offices list has a count above it and the rows under it. A governorate chip narrows the rows, so the count
 // states the rows the view actually holds and, when a filter hides some, the total it was narrowed from. A count

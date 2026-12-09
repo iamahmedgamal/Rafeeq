@@ -21,7 +21,10 @@ test('the side with nothing left stops fading', () => {
   assert.match(views, /if \(max <= 2\) \{ setFade/)
 })
 
-test('the country search says when nothing matches', () => {
-  assert.match(worship, /مفيش دولة بالاسم ده/)
-  assert.match(worship, /PRAYER_COUNTRIES\.filter\(c => c\.code !== 'EG' && wordsMatch\(c\.name, countryQ\)\)\.length === 0/)
+// Decision (main, 9 Dec, item 23 of Ahmed's list): the country search box is gone, so there is no
+// «nothing matches» state to describe. The picker is «حسب موقعي», Egypt, then one group for the rest.
+test('the country search box and its empty state are gone', () => {
+  assert.ok(!worship.includes('مفيش دولة بالاسم ده'))
+  assert.ok(!worship.includes('countryQ'))
+  assert.match(worship, /<option value="">حسب موقعي<\/option>/)
 })

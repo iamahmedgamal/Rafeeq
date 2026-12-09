@@ -53,7 +53,7 @@ export default function NearestOffice({ lang = 'ar', inline = false }) {
             ? <a data-testid="nearest-office-source" href={h.item.sourceUrl || h.item.url} target="_blank" rel="noreferrer" className="block text-xs font-bold text-brand underline dark:text-mint">{en ? 'Source' : 'المصدر'} · <bdi dir="ltr">{hostOf(h.item.sourceUrl || h.item.url)}</bdi></a>
             : <span data-testid="nearest-office-no-source" className="block text-xs font-semibold text-slate-500 dark:text-slate-400">{en ? 'No source link for this office. Confirm before you go.' : 'مفيش رابط مصدر للمكتب ده. اتأكد قبل ما تروح.'}</span>}
         </span>
-        <a href={placeMapUrl(h.item)} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><MapPin size={13} aria-hidden="true" />{en ? 'Directions' : 'ودّيني'}</a>
+        {placeMapUrl(h.item)&&<a href={placeMapUrl(h.item)} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><MapPin size={13} aria-hidden="true" />{en ? 'Directions' : 'ودّيني'}</a>}
       </li>)}</ul>
       <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{en ? 'Coordinates are approximate, not live status. Confirm before you go.' : 'الإحداثيات تقريبية ومش حالة تشغيل حية. اتأكد من المكتب قبل ما تتحرك.'}</p>
     </div>}

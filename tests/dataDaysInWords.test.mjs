@@ -24,6 +24,7 @@ const VISIBLE_BACKLOG = new Map([
 ])
 
 const MACHINE = new Map([
+  ['src/data/officialOfficePlaces.js', 970],
   ['src/data/abroad.js', 11],
   ['src/data/assistantInfo.js', 2],
   ['src/data/boycottBrandReference.js', 1685],
@@ -51,7 +52,7 @@ const MACHINE = new Map([
   ['src/data/nileBus.js', 1],
   ['src/data/nurseriesGiza.js', 525],
   ['src/data/officesDirectory.js', 3646],
-  ['src/data/places.js', 13],
+  ['src/data/places.js', 42],
   ['src/data/prayerCountryOverrides.js', 3],
   ['src/data/productBrandFromSource.js', 5],
   ['src/data/productsSeed.js', 375],

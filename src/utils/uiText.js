@@ -105,8 +105,6 @@ export const UI_TEXT = Object.freeze({
   'places-fav-on': '★ محفوظ في المفضلة',
   'places-fav-off': '☆ حفظ في المفضلة',
   'places-route': 'ابدأ المسار',
-  'places-search-map': 'ابحث في الخريطة',
-  'places-search-name': 'ابحث بالاسم والعنوان',
   'places-website': 'الموقع',
   'offices-load-error': 'القائمة ما اتحمّلتش. جرّب تاني.',
   'offices-loading': 'جاري التحميل…',

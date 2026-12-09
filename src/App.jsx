@@ -193,7 +193,7 @@ function ClampText({text,limit=220}){
   return <>{open?full:full.slice(0,limit).trimEnd()+'… '}<button type="button" onClick={()=>setOpen(v=>!v)} className="font-bold text-brand dark:text-mint">{open?'اقفل':'اقرا الباقي'}</button></>
 }
 function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='ar'}){
-  const [itemsBase,setItems]=useState(BUILTIN),[research,setResearch]=useState(null),[openId,setOpenId]=useState(initialId||null),[stack,setStack]=useState([]),[view,setView]=useState('list')
+  const [itemsBase,setItems]=useState(BUILTIN),[research,setResearch]=useState(null),[openId,setOpenId]=useState(initialId||null),[stack,setStack]=useState([]),[view,setView]=useState('list'),[placesAsk,setPlacesAsk]=useState(0)
   const [cloudFields,setCloudFields]=useState({})
   const [q,setQ]=useState(''),[cat,setCat]=useState('الكل'),[catOpen,setCatOpen]=useState(false)
   const [favs,setFavs]=useState(()=>{const v=ls.getJson('rafeeq_fav_services',[]);return Array.isArray(v)?v:[]})
@@ -299,6 +299,9 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     const vs=varsOf(cur),v=curVarOf(cur)
     const ds=docsRaw(cur,v),fs=feesOf(cur,v),st=stepsOf(cur,v),pf=fs[feePick[cur.id]||0]||fs[0]
     const tplHas=normalizeOptions(cur,v,fs).some(o=>o.fee||o.duration)
+    // Case first (main, 9 Dec): until a case is picked the page shows the chooser and one line, and the
+    // price and the papers stay hidden. The case, the price, the papers is the order he asked for.
+    const needCase=vs.length>0&&!v
     // One channel answer for the badge, the fee lines and the papers footnote, so the screen cannot say
     // «حضوري» in one place and «أونلاين» in another.
     const chAll=serviceChannel(cur,v,vs)
@@ -328,6 +331,8 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
           {vs.map(x=>{const isAct=!!(v&&v.id===x.id);return <button key={x.id} type="button" aria-pressed={isAct} onClick={()=>x.goto?goSvc(x.goto):setVarPick(p=>({...p,[cur.id]:x.id}))} className={'min-h-9 max-w-full rounded-full border px-3 py-1 text-center text-xs font-bold '+(isAct?'border-brand bg-brand/10 text-brand dark:text-mint':'border-slate-200/80 bg-white text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300')}>{x.name}{submissionChannel(cur,x).online&&<span className="ms-1 text-[12px] font-normal opacity-80">· بتتعمل أونلاين</span>}</button>})}
         </div>
       </section>}
+      {needCase&&<p data-testid="service-pick-case" className="rounded-2xl bg-paper px-3 py-2.5 text-xs font-bold leading-6 text-nile dark:bg-night dark:text-slate-200">اختار حالتك فوق الأول، وبعدها تشوف الرسوم والأوراق اللي تخصها.</p>}
+      {!needCase&&<>
           {(()=>{
             const depFees=ds.map((d,i)=>docHave[dk(cur,v,i)]?null:findDep(docText(d),cur.id)?.fees?.[0]).filter(Boolean)
             const est=feeEstimate(pf,depFees),feeUnconfirmed=feeIsUnconfirmed(pf),extraRange=est.extra,totalRange=est.total,extraDocsFee=extraRange.max
@@ -448,8 +453,8 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
          {visibleNote(cur)&&<details data-testid="service-conditions" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">الشروط والتفاصيل من الجهة</summary><p className="mt-2 rounded-2xl bg-paper p-3 text-xs leading-6 text-nile dark:bg-night dark:text-mint"><ClampText text={visibleNote(cur)}/></p></details>}
 
 
-          {hasNearbyBlock(cur.id,appContent.items)&&<button type="button" data-testid="service-nearest-office" onClick={()=>{const d=document.getElementById('svc-places-fold');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}}} className="inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white">أقرب مكتب ليا</button>}
-          {hasNearbyBlock(cur.id,appContent.items)&&<details data-testid="service-places-fold" id="svc-places-fold" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">المكاتب والخدمات القريبة</summary><div id="svc-places" className="mt-2"><Places id={cur.id} lang={lang}/><OfficesDirectory id={cur.id} lang={lang}/><div className="mt-2">{tripBtn}</div></div></details>}
+          {hasNearbyBlock(cur.id,appContent.items)&&<button type="button" data-testid="service-nearest-office" onClick={()=>{const d=document.getElementById('svc-places-fold');if(d){d.open=true;setPlacesAsk(n=>n+1);d.scrollIntoView({behavior:'smooth',block:'center'})}}} className="inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white">أقرب مكتب ليا</button>}
+          {hasNearbyBlock(cur.id,appContent.items)&&<details data-testid="service-places-fold" id="svc-places-fold" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">المكاتب والخدمات القريبة</summary><div id="svc-places" className="mt-2"><Places id={cur.id} lang={lang} autoLocate={placesAsk}/><OfficesDirectory id={cur.id} lang={lang}/><div className="mt-2">{tripBtn}</div></div></details>}
           {!hasNearbyBlock(cur.id,appContent.items)&&tripBtn}
           {tripToastEl}
           {(()=>{
@@ -464,7 +469,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
             const short=(cur.id==='driving'||cur.id==='driving-renew')?'الرسوم والتفاصيل تختلف من مرور لمرور، اتأكد من وحدتك.':passportFee?(/فاقد|ضائع|تالف|مسروق/.test(vname)?'ابلّغ عن الفقد في قسم الشرطة وجهّز صور البطاقة، واسأل الجوازات عن الرسم.':`الرسوم المنشورة: ${passportSummary}. راجع الجوازات قبل الدفع.`):''
             const g=getServiceGovernance(cur.id)
             return <>
-              <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">{String((v&&v.warning)||cur.warning||'').slice(0,80)||papersFootnote(chAll.online)}</p>
+              <p className="rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-nile dark:bg-night dark:text-slate-200">{String((v&&v.warning)||cur.warning||'').slice(0,80)||papersFootnote(chAll.online)}</p>
               <details data-testid="service-source-row" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">تفاصيل وملاحظات</summary>
                 <div className="mt-2 space-y-2 leading-5 text-slate-600 dark:text-slate-300">
                   {(()=>{const ch=chAll;return !ch.online&&ch.unsettled?<p data-testid="service-channel-unsettled" className="font-bold text-nile dark:text-white">{UNSETTLED_LINE}</p>:null})()}
@@ -487,6 +492,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
             </>
           })()}
       </div>
+      </>}
       {(()=>{const ol=serviceOfficialLinks(cur),en=lang==='en',cls='inline-flex min-h-9 items-center justify-center gap-1 rounded-lg px-2 py-1 text-xs font-bold text-brand underline dark:text-mint',mutedCls='inline-flex min-h-9 items-center justify-center gap-1 rounded-lg px-2 py-1 text-xs font-bold text-slate-500 dark:text-slate-400';return <div data-testid="service-official-links" className="mt-4 space-y-2">
         {!ol.authority&&!ol.portal&&<p className="text-xs leading-6 text-amber-800 dark:text-amber-200">المصدر الحكومي المباشر غير متاح أو غير مصنف. راجع الجهة المختصة قبل الاعتماد على البيانات.</p>}
         {(ol.authority||ol.portal||ol.other||ol.directory)&&<div className="flex flex-wrap gap-2">

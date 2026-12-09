@@ -28,7 +28,9 @@ test('the conditions and the offices fold, and stay in the app', () => {
   const offices = tagAt('service-places-fold')
   guardBefore(offices.open, /hasNearbyBlock\(cur\.id,appContent\.items\)\s*&&\s*$/, 'the offices fold is rendered only when one of the two blocks inside it has something to draw')
   assert.ok(app.includes('id="svc-places"'), 'the offices block still renders')
-  assert.ok(app.includes('<Places id={cur.id} lang={lang}/>') && app.includes('<OfficesDirectory id={cur.id} lang={lang}/>'))
+  // Decision (main, 9 Dec, items 19+20): the offices fold lives behind the case gate, and Places now takes
+  // the autoLocate signal that «أقرب مكتب ليا» raises, so it lands on the nearest office instead of a list.
+  assert.ok(app.includes('<Places id={cur.id} lang={lang} autoLocate={placesAsk}/>') && app.includes('<OfficesDirectory id={cur.id} lang={lang}/>'))
   assert.ok(app.includes('الشروط والتفاصيل من الجهة') && app.includes('المكاتب والخدمات القريبة'))
 })
 
