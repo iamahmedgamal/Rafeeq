@@ -65,7 +65,7 @@
 .dark .text-brand, .dark .text-emerald { color: rgb(var(--c-brand-light)); }
 /* in dark the tint sits on night, so the ink becomes the light brand: one variable, both modes */
 html.dark { --c-brand-ink: var(--c-brand-light); }
-.dark .text-slate-500:not([class*="dark:text-"]) { color: #94a3b8; }
+.dark .text-slate-500:not([class*="dark:text-"]) { color: #8FA8AC; }
 .dark { --rf-brand-text: var(--c-brand-light); }
 /* Muted body text sat at 4.41:1 on white, just under AA; one step darker keeps the hierarchy and clears it */
 .text-slate-500 { color: #5B6B7D; }
@@ -1266,3 +1266,31 @@ html.dark .rf-admin-shell .rf-admin-main table thead th {
   color: rgb(148 163 184) !important;
   line-height: 1.7;
 }
+
+/* --------------------------------------------------------------------------
+   The dark greys and the lit chips, 9 Dec. Two things were still light on a
+   night screen. Neither is a taste call, both are measured on the home and the
+   account sheet at 390 dark.
+   1. The cool greys. slate-300 and slate-400 were the only cold colours on a
+      screen that is otherwise one teal family, and on #051113 they are what
+      reads as the light greys that hurt the eye at night. Same tier, the app's
+      own teal-grey, and the step between the tiers is kept:
+        slate-300  #CBD5E1  luminance .657  12.90:1 on the page -> #A7BCBF .479  9.66:1
+        slate-400  #94A3B8  luminance .360   7.47:1 on the page -> #8FA8AC .368  7.63:1
+      14 pieces of text on the home sat in these two, 5 and 9.
+      The !important is load-bearing: Tailwind emits the dark: variant utilities
+      (.dark\:text-slate-300:is(.dark *)) after this file at the same specificity,
+      so an unprefixed rule here loses the tie.
+   2. The avatar chips. Each chip paints its own pastel fill inline (av.bg), so
+      on a #051113 page ten of them are ten lit dots: #FEF3C7 at luminance .893
+      and 17.2:1 against the page, #E4F2EE at .862, #EDE9FE at .834. The fill is
+      an inline style, which is the one case !important is the right tool: the
+      chip takes the app's own night-2 surface and a night-line ring, and every
+      child of it, the character art included, is left exactly as it was. A veil
+      was tried first and rejected: it dimmed the art with the fill.
+   Light mode is untouched: every rule is under html.dark.
+   -------------------------------------------------------------------------- */
+html.dark .text-slate-300, html.dark .dark\:text-slate-300 { color: #A7BCBF !important; }
+html.dark .text-slate-400, html.dark .dark\:text-slate-400 { color: #8FA8AC !important; }
+html.dark .text-slate-500 { color: #8FA8AC !important; }
+html.dark [data-av-chip] { background-color: rgb(var(--c-night-2)) !important; box-shadow: inset 0 0 0 1px rgb(var(--c-night-line)); }
