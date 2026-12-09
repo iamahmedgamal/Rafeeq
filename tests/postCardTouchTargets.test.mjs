@@ -57,7 +57,7 @@ test('the filters are one row of three segments, not rows of chips', () => {
 
 test('the logged-out sample questions are open, with the chevron beside the title', () => {
   const at = src.indexOf('community-sample-questions-details')
-  const gate = src.slice(src.lastIndexOf('<details', at), src.indexOf('تسجيل الدخول بحساب Google'))
+  const gate = src.slice(src.lastIndexOf('<details', at), src.indexOf('تسجيل الدخول بجوجل للمتابعة'))
   assert.match(gate, /<details open=\{samplesOpen\}/, 'the accordion starts closed')
   assert.ok(!gate.includes('justify-between'), 'the chevron is pushed to the far edge again')
 })
@@ -80,4 +80,20 @@ test('the rank medal is a picture, not a tap target', () => {
 test('the comment hint fits the field', () => {
   assert.match(src, /placeholder="اكتب تعليقك\.\.\."/)
   assert.ok(!src.includes('منشن @username'), 'the long mention hint is back')
+})
+
+
+test('the sample questions read as quoted text, not as tappable pills', () => {
+  const at = src.indexOf('data-testid="community-sample-questions"')
+  const block = src.slice(at, src.indexOf('</ul>', at))
+  assert.ok(!block.includes('bg-paper'), 'a sample is a filled pill again, so it reads as a button that does nothing')
+  assert.ok(!block.includes('<button'), 'a sample became a control')
+  assert.equal((block.match(/<li /g) || []).length, 3, 'three examples')
+})
+
+test('the sign-in button is Arabic only, with no Latin word breaking the line', () => {
+  const at = src.indexOf('rf-grad-btn inline-flex items-center justify-center gap-2 rounded-2xl')
+  const button = src.slice(at, src.indexOf('</button>', at))
+  assert.ok(!/Google/.test(button), 'a Latin word is back inside the Arabic sign-in line')
+  assert.ok(button.includes('تسجيل الدخول بجوجل للمتابعة'))
 })

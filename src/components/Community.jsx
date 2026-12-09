@@ -748,10 +748,13 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             <ChevronDown size={16} className={'shrink-0 text-slate-400 transition-transform ' + (samplesOpen ? 'rotate-180' : '')} aria-hidden="true" />
           </summary>
           <section aria-label="أمثلة على الأسئلة" data-testid="community-sample-questions" className="mt-2 space-y-2">
-          <ul className="space-y-1.5 text-xs leading-5 text-slate-700 dark:text-slate-200">
-            <li className="rounded-xl bg-paper px-3 py-2 dark:bg-night">أسهل طريقة أطلع بدل فاقد للبطاقة من الجيزة؟</li>
-            <li className="rounded-xl bg-paper px-3 py-2 dark:bg-night">أنهي خط مواصلات أسرع من المعادي للتحرير الصبح؟</li>
-            <li className="rounded-xl bg-paper px-3 py-2 dark:bg-night">حد جرّب يجدد رخصة العربية من غير ما يروح المرور؟</li>
+          {/* Ahmed, 9 Dec: as filled pills these three read as buttons a visitor could tap, and nothing
+              happened when they did. They are quoted examples, so they are set as quoted text: a start rule,
+              no fill, no radius, nothing that looks tappable. */}
+          <ul className="space-y-2 text-xs leading-5 text-slate-600 dark:text-slate-300">
+            <li className="border-s-2 border-softgray ps-2.5 dark:border-night-line">أسهل طريقة أطلع بدل فاقد للبطاقة من الجيزة؟</li>
+            <li className="border-s-2 border-softgray ps-2.5 dark:border-night-line">أنهي خط مواصلات أسرع من المعادي للتحرير الصبح؟</li>
+            <li className="border-s-2 border-softgray ps-2.5 dark:border-night-line">حد جرّب يجدد رخصة العربية من غير ما يروح المرور؟</li>
           </ul>
             <p className="text-xs text-slate-500 dark:text-slate-400">أمثلة فقط.</p>
           </section>
@@ -765,7 +768,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             سجّل دخولك بجوجل عشان تسأل وتشارك.
           </p>
           <button onClick={() => signInWithGoogle().catch(e => setMsg(googleErrorText(e)))} className="rf-grad-btn inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3 text-xs font-bold shadow-sm">
-            تسجيل الدخول بحساب Google للمتابعة
+            تسجيل الدخول بجوجل للمتابعة
           </button>
           {msg && <p className="text-xs font-bold text-red-600">{msg}</p>}
         </div>
