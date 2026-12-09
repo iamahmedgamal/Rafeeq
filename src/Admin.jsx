@@ -36,7 +36,7 @@ function proStatusOf(sub){
 import { recentPresenceCount } from './admin/analytics'
 import { customTagText, customTagPatch } from './admin/userProfileEditor'
 import { validAvatarImage } from './utils/cosmetics'
-import { Button, Card, DataTable, PageHeader, Segmented } from './admin/ui'
+import { Button, Card, DataTable, Field, PageHeader, Segmented } from './admin/ui'
 import { LANDING_COPY_KEYS } from './site/settings'
 import { landingCopyDefault } from './site/landingCopy'
 import { dashboardReport, publicPaymentRow, publicTicketRow, publicUserRow } from './admin/reportExport'
@@ -1228,7 +1228,7 @@ function AdminSession({s}){
               <div><label className="mb-1 block text-xs font-bold">رابط Google Play (عند النشر يتحول زر الموقع تلقائياً)</label><input className={inp} dir="ltr" value={playUrl} onChange={e=>setPlayUrl(e.target.value)} placeholder="https://play.google.com/store/apps/details?id=eg.rafeeq.app"/></div>
               <div><label className="mb-1 block text-xs font-bold">رسالة تنبيه عامة أعلى التطبيق (اختياري)</label><input className={inp} value={notice} onChange={e=>setNotice(e.target.value)} placeholder="اتركه فارغاً لإخفاء التنبيه"/></div>
               <p className="text-xs font-bold text-brand">بناء اللوحة اللي بتقرا منها: v{APP_VERSION} (Build {APP_BUILD})</p>
-              <p className="text-xs">{publishedRelease?<>آخر بناء منشور (من release API): <bdi dir="ltr">v{publishedRelease.version||'—'} · Build {publishedRelease.build}</bdi>{Number(latestBuild||0)!==publishedRelease.build&&<> · المخزّن <bdi dir="ltr">{latestBuild||'—'}</bdi> متأخر عنه</>}</>:'آخر بناء منشور: لسه ما اتقرأش'}</p><div className="grid grid-cols-1 gap-2 sm:grid-cols-2"><input className={inp} dir="ltr" type="number" value={latestBuild} onChange={e=>setLatestBuild(e.target.value)} placeholder="أحدث رقم بناء OTA (مثال: 175)"/></div>
+              <p className="text-xs">{publishedRelease?<>آخر بناء منشور (من release API): <bdi dir="ltr">v{publishedRelease.version||'—'} · Build {publishedRelease.build}</bdi>{Number(latestBuild||0)!==publishedRelease.build&&<> · المخزّن <bdi dir="ltr">{latestBuild||'—'}</bdi> متأخر عنه</>}</>:'آخر بناء منشور: لسه ما اتقرأش'}</p><div className="grid grid-cols-1 gap-2 sm:grid-cols-2"><Field label="أحدث رقم بناء OTA المنشور" hint="الرقم اللي اللوحة بتقارن بيه نسخة المستخدم. بيتغير لما تحفظ الإعدادات."><input className={inp} dir="ltr" type="number" value={latestBuild} onChange={e=>setLatestBuild(e.target.value)} placeholder="مثال: 175"/></Field></div>
               <div className="space-y-2 rounded-xl border border-line p-3 dark:border-night-line">
                 <h4 className="text-sm font-bold">مصادر تعريفات المرافق</h4>
                 <p className="text-xs">سجّل رابط التعريفة المطابقة للأرقام في الحاسبة وتاريخ مراجعتها. لو المصدر مفقود، الحاسبة هتعرض إن الأرقام محتاجة مراجعة.</p>

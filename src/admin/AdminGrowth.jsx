@@ -284,14 +284,12 @@ export function AdminReleases({ d, setMsg }) {
         <Button className="mt-2" onClick={saveState === 'build-mismatch' ? syncFromManifest : () => setReloadRelease(value => value + 1)}>{saveState === 'build-mismatch' ? 'استخدم أرقام الإصدار المنشور' : 'إعادة قراءة إعدادات الإصدار'}</Button>
       </div>}
       {settingsState === 'ready' && formError && !saveState && <p role="alert" className="mb-3 text-sm text-amber-700 dark:text-amber-300">{formError}</p>}
-      <p className="mb-3 text-sm leading-6">
-        {manifest
-          ? <>آخر نسخة نزلت للناس: <bdi dir="ltr">v{manifest.version}</bdi> (بناء {manifest.build}).</>
-          : manifestState === 'loading'
-            ? 'بنقرا آخر نسخة نزلت للناس من GitHub دلوقتي.'
-            : <>مش قادرين نقرا آخر نسخة نزلت للناس. {manifestMessage}</>}
-        {' '}اللوحة اللي بتقرا منها دلوقتي شغالة على <bdi dir="ltr">v{APP_VERSION}</bdi> (بناء {APP_BUILD}).
-      </p>
+      <div className="mb-3 rounded-2xl border border-line bg-paper p-4 dark:border-night-line dark:bg-night">
+        <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">اللي شغال للناس دلوقتي</p>
+        <p className="mt-1 text-xl font-bold text-nile dark:text-white">{manifest ? <><bdi dir="ltr">v{manifest.version}</bdi> · بناء {manifest.build}</> : manifestState === 'loading' ? 'بنقرا آخر نسخة نزلت للناس من GitHub دلوقتي.' : 'مش قادرين نقرا آخر نسخة نزلت للناس.'}</p>
+        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">اللوحة اللي بتقرا منها دلوقتي: <bdi dir="ltr">v{APP_VERSION}</bdi> · بناء {APP_BUILD}</p>
+        {!manifest && manifestState !== 'loading' && <p className="mt-1 text-xs text-amber-700 dark:text-amber-300">{manifestMessage}</p>}
+      </div>
       <div className="grid grid-cols-2 gap-3">
         <Stat label="نسخة لوحة التحكم" value={`v${APP_VERSION}`} foot={`بناء ${APP_BUILD}`} icon={Rocket} />
         <Stat label="آخر إصدار منشور" value={manifest ? `v${manifest.version}` : manifestState === 'loading' ? 'جاري' : manifestState === 'not_requested' ? 'لسه' : 'مش متاح'} foot={manifest ? `بناء ${manifest.build} · من إصدار GitHub الحالي` : manifestState === 'loading' ? 'بنقرا الإصدار من GitHub دلوقتي.' : manifestState === 'not_requested' ? 'اضغط «إعادة قراءة إعدادات الإصدار» عشان يتقرا الإصدار المنشور.' : manifestMessage} />
@@ -307,7 +305,8 @@ export function AdminReleases({ d, setMsg }) {
         return <p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">سجلات البناء: {sentence}</p>
       })()}
 
-      <p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">كل رقم بناء على الشاشة دي معناه مختلف: <b>بناء {APP_BUILD}</b> هو نسخة اللوحة اللي بتقرا منها دلوقتي، {publishedRelease ? <><b>بناء {publishedRelease}</b> هو آخر إصدار منشور، اللي بيتقرا من صفحة الإصدارات</> : <><b>آخر إصدار منشور</b> ما اتقراش لسه، فمفيش رقم بناء ليه في الجملة دي</>}، و<b>بناء {r.latestBuild || 'مفيش'}</b> هو اللي في الفورم دلوقتي (v{r.latestVersion || 'مفيش'}) واللي هيتكتب على الخادم لما تحفظ، {serverNumberText}، و<b>بناء {previewCurrentBuild}</b> مجرد افتراض للمعاينة تحت، مش محفوظ ومش منشور.</p>
+      <details className="mt-2"><summary className="cursor-pointer text-xs font-bold text-brand dark:text-mint">إيه معنى الأرقام اللي فوق؟</summary>
+      <p className="mt-1 text-xs leading-6 text-slate-500 dark:text-slate-400">كل رقم بناء على الشاشة دي معناه مختلف: <b>بناء {APP_BUILD}</b> هو نسخة اللوحة اللي بتقرا منها دلوقتي، {publishedRelease ? <><b>بناء {publishedRelease}</b> هو آخر إصدار منشور، اللي بيتقرا من صفحة الإصدارات</> : <><b>آخر إصدار منشور</b> ما اتقراش لسه، فمفيش رقم بناء ليه في الجملة دي</>}، و<b>بناء {r.latestBuild || 'مفيش'}</b> هو اللي في الفورم دلوقتي (v{r.latestVersion || 'مفيش'}) واللي هيتكتب على الخادم لما تحفظ، {serverNumberText}، و<b>بناء {previewCurrentBuild}</b> مجرد افتراض للمعاينة تحت، مش محفوظ ومش منشور.</p></details>
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2" title="بيانات الإصدار" subtitle="المحفوظ على الخادم، مش نسخة اللوحة اللي شغالة.">
           <fieldset disabled={settingsState !== 'ready' || saving||!!releaseReview} className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
