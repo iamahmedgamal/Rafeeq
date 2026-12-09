@@ -425,8 +425,12 @@ html.amoled {
 .rf-tabbar button:focus-visible { outline-offset: -4px; }
 /* 9 Dec, from the live inspector at 360: the six labels take their min-content (the label span is
    whitespace-nowrap) and the row needed 366 for 360 - «حسابي» sat at x=-6 and lost 6dp off the edge of a phone.
-   Below 380 the buttons give up their 2dp side padding, which returns 24dp to the row; the labels stay one line. */
-@media (max-width: 380px) { .rf-tabbar button { padding-left: 0; padding-right: 0; } }
+   The buttons give up their 2dp side padding, which returns 24dp to the row; the labels stay one line.
+   The band is 430, not 380: the row has to hold from 320 to 430, and a breakpoint that stops at 380 leaves the
+   widths between 381 and 430 with no slack at all. Measured on d7839057 at 320/360/390/430: the nav's scrollWidth
+   equals its clientWidth at every one of them (six equal buttons, 53/60/65/72), so this rule is slack, not the cure,
+   at 390 - it only bites where the labels' min-content actually runs out. */
+@media (max-width: 430px) { .rf-tabbar button { padding-left: 0; padding-right: 0; } }
 .rf-seg { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .rf-seg::-webkit-scrollbar { display: none; }
 

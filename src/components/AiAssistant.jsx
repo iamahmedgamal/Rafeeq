@@ -110,9 +110,10 @@ export function AskEntry({ onOpen, mark = 28 }) {
   return <span className="relative shrink-0">
     {/* 9 Dec: the disc was the 44dp button itself with a 2dp ring at 30% - twice the height of the 15dp title beside it and
         the darkest thing in a header that is only a title and two hairlines. The disc is 36dp with a 1.5dp ring at 20%,
-        drawn inside the button; the button keeps its 44x44 tap target and pulls 4dp in on each side, so the row gains
-        the 8dp the title was short of. */}
-    <button type="button" onClick={onOpen} aria-label={tx('ai-ask')} data-testid="assistant-header-entry" className="grid h-11 w-11 shrink-0 -mx-1 place-items-center rounded-full"><span className="grid h-9 w-9 place-items-center rounded-full ring-[1.5px] ring-brand/20 dark:ring-mint/20"><img src="/icon.svg" alt="" width={mark} height={mark} className="rounded-[28%]"/></span></button>
+        drawn inside the button, and the button keeps its 44x44 tap target in its own box. The 4dp the title needed came
+        from the row's gap, not from a negative margin on the button: a -4dp margin put the button's hit area over the
+        last 4dp of the title, so pressing the end of «صلاتك ومصحفك» opened the assistant (9 Dec, validator). */}
+    <button type="button" onClick={onOpen} aria-label={tx('ai-ask')} data-testid="assistant-header-entry" className="grid h-11 w-11 shrink-0 place-items-center rounded-full"><span className="grid h-9 w-9 place-items-center rounded-full ring-[1.5px] ring-brand/20 dark:ring-mint/20"><img src="/icon.svg" alt="" width={mark} height={mark} className="rounded-[28%]"/></span></button>
     {hint&&<span role="status" data-testid="assistant-entry-hint" className="pointer-events-none absolute start-0 top-[calc(100%+6px)] z-40 w-max max-w-[10rem] rounded-xl bg-nile px-2.5 py-1.5 text-[12px] font-bold leading-5 text-white shadow-lg dark:bg-brand dark:text-white">اسألني من هنا</span>}
   </span>
 }

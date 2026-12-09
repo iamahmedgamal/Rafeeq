@@ -67,9 +67,14 @@ test('assistant is a visible named floating button with a real tap target and co
   assert.doesNotMatch(fab, /marginInlineStart:\s*-/)
   // Ahmed, 9 Dec: the entry is the app-bar mark now, still a real 44x44 tap target.
   assert.match(fab, /export function AskEntry\(\{ onOpen, mark = 28 \}\)/)
-  // 9 Dec: the ring is on a 36dp disc inside the 44dp button, and the button pulls 4dp in on each side so the
-  // header title keeps its space. The tap target is still 44x44.
-  assert.match(fab, /className="grid h-11 w-11 shrink-0 -mx-1 place-items-center rounded-full"/)
+  // 9 Dec: the ring is on a 36dp disc inside the 44dp button, and the tap target is still 44x44.
+  // Requirement changed the same day, from the validator: a -4dp inline margin on the button put its hit area over
+  // the last 4dp of the header title, so pressing the end of «صلاتك ومصحفك» opened the assistant. The 4dp the title
+  // needs comes from the header row's gap now (App.jsx, sub-screen row: gap-1), so the button carries no negative
+  // margin at all and its hit area starts where its own 44dp box starts.
+  assert.match(fab, /className="grid h-11 w-11 shrink-0 place-items-center rounded-full"/)
+  assert.doesNotMatch(fab, /-mx-[0-9]/)
+  assert.match(read('src/App.jsx'), /flex min-w-0 flex-1 items-center gap-1"/)
   assert.match(fab, /h-9 w-9 place-items-center rounded-full ring-\[1\.5px\] ring-brand\/20/)
   assert.doesNotMatch(fab, /rounded-s-none|opacity-90/)
   const rooms = read('src/utils/communityProfile.js')

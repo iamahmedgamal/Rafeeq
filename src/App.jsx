@@ -569,7 +569,7 @@ function Emergency({lang='ar',extra=[]}){
         two lines at 360 (measured: 88dp wide, 12/16.5, each one two lines). Removing break-words alone did not stop the
         mid-word cut: the clamp trims the last visible line to make room for its own ellipsis, so a word can still lose
         its tail («الأموم…» for «الأمومة»). A note that fits in two lines never reaches that trim. */}
-    <div className="grid grid-cols-2 gap-2 min-[500px]:grid-cols-3">{rest.map(([n,p,d,src])=>{const enE=lang==='en'?EN_EMERGENCY[p]:null;const nm=enE?enE.n:n,ds=enE?enE.d:d,long=p.length>7;return <div key={p} className="flex min-h-[104px] min-w-0 flex-col items-center justify-between gap-1 rounded-3xl bg-white p-2 text-center shadow-sm ring-1 ring-emerald/20 dark:bg-night-2"><a href={'tel:'+p} aria-label={nm+' '+p} className="rf-press flex min-h-[44px] w-full min-w-0 flex-1 flex-col items-center justify-end gap-1"><span className="line-clamp-2 w-full break-words text-xs font-bold leading-tight text-brand-ink dark:text-mint">{nm}</span>{ds&&<span className="line-clamp-2 w-full text-xs leading-snug text-slate-500 dark:text-slate-400">{ds}</span>}<span className={'flex w-full items-center justify-center gap-1 font-black leading-none text-brand dark:text-mint '+(long?'text-xs tracking-tight':'text-lg')} dir="ltr">{p}</span></a>{sourceLink(src)}</div>})}</div>
+    <div className="grid grid-cols-2 gap-2 min-[500px]:grid-cols-3">{rest.map(([n,p,d,src])=>{const enE=lang==='en'?EN_EMERGENCY[p]:null;const nm=enE?enE.n:n,ds=enE?enE.d:d,long=p.length>7;return <div key={p} className="flex min-h-[104px] min-w-0 flex-col items-center justify-between gap-1 rounded-3xl bg-white p-2 text-center shadow-sm ring-1 ring-emerald/20 dark:bg-night-2"><a href={'tel:'+p} aria-label={nm+' '+p} className="rf-press flex min-h-[44px] w-full min-w-0 flex-1 flex-col items-center justify-end gap-1"><span className="line-clamp-2 w-full break-words text-xs font-bold leading-tight text-brand-ink dark:text-mint">{nm}</span>{ds&&<span className="w-full text-xs leading-snug text-slate-500 dark:text-slate-400">{ds}</span>}<span className={'flex w-full items-center justify-center gap-1 font-black leading-none text-brand dark:text-mint '+(long?'text-xs tracking-tight':'text-lg')} dir="ltr">{p}</span></a>{sourceLink(src)}</div>})}</div>
   </div>
 }
 
@@ -1816,7 +1816,7 @@ export default function SuperApp({theme,setTheme}){
             {appIsPro&&<p className="text-xs font-semibold text-brass-deep dark:text-brass">{t('proBadge')}</p>}
           </div>
         </div>
-        :<div className="flex min-w-0 flex-1 items-center gap-1.5">
+        :<div className="flex min-w-0 flex-1 items-center gap-1">
           <button onClick={goHome} className="rf-icon-btn" aria-label={t('backHome')}>{lang==='en'?<ArrowLeft size={19}/>:<ArrowRight size={19}/>}</button>
           {/* The brand sits in the mark on a sub-screen, not as a word beside the title: «رفيق» + «فواتيرك بكام؟» read as one
               sentence at 14px/700 next to 15px/700 (Ahmed, 8 Dec). The mark still goes home, and a rule separates it. */}

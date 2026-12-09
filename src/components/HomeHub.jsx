@@ -289,7 +289,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
               <p className="rf-num shrink-0 whitespace-nowrap text-[34px] font-bold leading-[34px]">{prayerClock}{prayerPeriod?<span className="ms-[3px] text-[16px] font-semibold leading-none">{prayerPeriod}</span>:null}</p>
             </div>
             :<p className="mt-2 text-[18px] font-bold leading-[22px]">{t('tapForPrayer')}</p>}
-          {fr&&<p data-testid="home-fasting-reminder" className="mt-2 whitespace-nowrap text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-fasting-ink)'}}>{fr.title} · {fr.detail}</p>}
+          {fr&&<p data-testid="home-fasting-reminder" className="mt-2 text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-fasting-ink)',textWrap:'balance'}}>{fr.title} · {fr.detail}</p>}
           {np&&prayerProgress&&<div role="progressbar" aria-label={`الوقت الباقي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={100-prayerProgress.pct} className="mt-auto h-1 w-full overflow-hidden rounded-full" style={{background:'var(--rf-card-amber-track)'}}>
             <div className="h-full rounded-full" style={{width:`${100-prayerProgress.pct}%`,background:'var(--rf-card-amber)'}}/>
           </div>}
