@@ -60,9 +60,9 @@ test('prayer screen shows the visible method line, not a verified claim', () => 
   // A method is printed as the country's only when a published body names that country for it;
   // otherwise the line says it is a default. Same single phrase feeds the line and the sources block.
   assert.match(src, /const methodPublished = Boolean\(methodCountry\) && isPublishedForCountry\(methodCountry, shownMethodId\)/)
-  assert.match(src, /const methodPhrase = methodPublished \? prayerMethodLabel\(prayers\?\.method\) : 'افتراضية \(مفيش جهة منشورة لبلدك\)'/)
+  assert.match(src, /const methodPhrase = methodPublished \? prayerMethodLabel\(prayers\?\.method\) : 'افتراضية \(مفيش طريقة منشورة لبلدك عند AlAdhan\)'/)
   assert.match(src, /prayer-method-line[\s\S]{0,200}\{methodPhrase\}/)
-  assert.equal((src.match(/\{methodPhrase\}/g) || []).length, 2, 'method line and sources block read one phrase')
+  assert.equal((src.match(/\{methodPhrase\}/g) || []).length, 4, 'method line and sources block read one phrase, in the published and the default wording')
   assert.doesNotMatch(src, /تم التحقق من المواقيت/)
 })
 
