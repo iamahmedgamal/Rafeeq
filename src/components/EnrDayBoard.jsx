@@ -206,7 +206,10 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
   return <section data-testid="enr-day-board" aria-label={trEn('قطارات يوم من الحجز الرسمي', lang)} className="space-y-3 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h3 className="flex items-center gap-1 text-base font-extrabold text-nile dark:text-white"><Ticket size={16} aria-hidden="true"/> {trEn('قطارات الخط من الحجز الرسمي', lang)}</h3>
-      <p className="text-xs font-bold text-slate-500 dark:text-slate-400">{['ok', 'empty', 'error'].includes(result?.state) && result.readAt && <>{trEn('آخر قراءة', lang)} <bdi dir="auto">{cairoReadWords(result.readAt)}</bdi></>}</p>
+      <div className="flex items-center gap-1.5">
+        <p className="text-xs font-bold text-slate-500 dark:text-slate-400">{['ok', 'empty', 'error'].includes(result?.state) && result.readAt && <>{trEn('آخر قراءة', lang)} <bdi dir="auto">{cairoReadWords(result.readAt)}</bdi></>}</p>
+        {['ok', 'empty', 'error'].includes(result?.state) && <button type="button" onClick={clearBoard} data-testid="enr-day-clear" className="min-h-11 shrink-0 rounded-xl border border-line px-3 text-xs font-bold text-slate-600 dark:border-night-line dark:text-slate-300">{trEn('امسح النتيجة', lang)}</button>}
+      </div>
     </div>
 
     {pastDate && <p role="alert" className="text-xs leading-6 text-amber-800 dark:text-amber-200">{trEn('اختار النهارده أو يوم بعده.', lang)}</p>}
