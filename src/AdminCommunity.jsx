@@ -9,7 +9,7 @@ import { useModal } from './utils/useModal'
 import { adminApi } from './admin/api'
 import { apiUrl } from './utils/apiBase'
 import { useEffect, useRef, useState } from 'react'
-import { collection, documentId, disableNetwork, enableNetwork, doc, getDocFromServer as getDoc, getDocsFromServer as getDocs, limit, orderBy, query, setDoc, startAfter, where } from 'firebase/firestore'
+import { collection, documentId, disableNetwork, enableNetwork, doc, getCountFromServer, getDocFromServer as getDoc, getDocsFromServer as getDocs, limit, orderBy, query, setDoc, startAfter, where } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import { AVATAR_FRAMES, AVATARS, BADGE_DEFS, canGrantBadgeManually, getTierForPoints, PRO_NAME_COLORS, SPECIAL_EMOTES, STAFF_TAG_SUGGESTIONS } from './utils/communityProfile'
 import { DEFAULT_BLOCKED_WORDS, REVIEW_WORD_ADDITIONS } from './utils/profanityFilter'
@@ -69,7 +69,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
   const [profiles, setProfiles] = useState([])
   const [profileScope,setProfileScope]=useState('points'),[profileCursor,setProfileCursor]=useState(null),[profileMore,setProfileMore]=useState(false),[profileBusy,setProfileBusy]=useState(false),[profilePageError,setProfilePageError]=useState('')
   const profileReadLock=useRef(false),profileScopeRef=useRef('points')
-  const readProfiles=async(scope=profileScopeRef.current,append=false)=>{if(profileReadLock.current||dataLoading)return;profileReadLock.current=true;setProfileBusy(true);setProfilePageError('');const revision=dataRevision.current;try{const snapshot=await getDocs(query(collection(db,'communityProfiles'),scope==='all'?orderBy(documentId()):orderBy('points','desc'),...(append&&profileCursor?[startAfter(profileCursor)]:[]),limit(151))),page=snapshot.docs.slice(0,150);if(revision!==dataRevision.current)return;profileScopeRef.current=scope;setProfileScope(scope);setProfiles(old=>append?[...new Map([...old,...page.map(d=>({...d.data(),id:d.id}))].map(row=>[row.id,row])).values()]:page.map(d=>({...d.data(),id:d.id})));setProfileCursor(page.at(-1)||null);setProfileMore(snapshot.size>150)}catch{if(revision===dataRevision.current)setProfilePageError('دفعة الأعضاء ما اتأكدتش. النتائج والنطاق والمؤشر السابق محفوظين.')}finally{profileReadLock.current=false;setProfileBusy(false)}}
+  const readProfiles=async(scope=profileScopeRef.current,append=false)=>{if(profileReadLock.current||dataLoading)return;profileReadLock.current=true;setProfileBusy(true);setProfilePageError('');const revision=dataRevision.current;try{const snapshot=await getDocs(query(collection(db,'communityProfiles'),scope==='all'?orderBy(documentId()):orderBy('points','desc'),...(append&&profileCursor?[startAfter(profileCursor)]:[]),limit(151))),page=snapshot.docs.slice(0,150);if(revision!==dataRevision.current)return;profileScopeRef.current=scope;setProfileScope(scope);setProfiles(old=>append?[...new Map([...old,...page.map(d=>({...d.data(),id:d.id}))].map(row=>[row.id,row])).values()]:page.map(d=>({...d.data(),id:d.id})));setProfileCursor(page.at(-1)||null);setProfileMore(snapshot.size>150);void readAccounts(page)}catch{if(revision===dataRevision.current)setProfilePageError('دفعة الأعضاء ما اتأكدتش. النتائج والنطاق والمؤشر السابق محفوظين.')}finally{profileReadLock.current=false;setProfileBusy(false)}}
   const [reviewScope,setReviewScope]=useState('pending'),[reviewError,setReviewError]=useState('')
   const reviewReadLock=useRef(false),reviewScopeRef=useRef('pending'),reviewRetryRef=useRef({scope:'pending',append:false})
   const [reviewCursor,setReviewCursor]=useState(null),[reviewMore,setReviewMore]=useState(false),[reviewLoading,setReviewLoading]=useState(false)
@@ -101,7 +101,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
     return Object.keys(profilePatch(editUser.baseline,after,editUser.profile).after)
   }
   const profileForm=profile=>({displayName:profile.displayName||'',username:profile.username||'',avatarId:profile.avatarId||'av_1',points:profile.points??0,manualBadges:profile.manualBadges||[],customTag:profile.customTag||null,nameColor:profile.nameColor||''})
-  const openMemberEditor=async uid=>{if(profileOpenLock.current)return;profileOpenLock.current=true;try{const accountUid=auth.currentUser?.uid,snapshot=await getDoc(doc(db,'communityProfiles',uid));if(!snapshot.exists()||accountUid!==auth.currentUser?.uid)throw Error();const profile=snapshot.data(),form=profileForm(profile);setEditUser({...form,uid,profile,baseline:form,accountUid});setProfileError('')}catch{setMsg('ملف العضو ما اتأكدش من الخادم. مفيش مسودة قديمة اتفتحت.')}finally{profileOpenLock.current=false}}
+  const openMemberEditor=async uid=>{if(profileOpenLock.current)return;profileOpenLock.current=true;try{const accountUid=auth.currentUser?.uid,[snapshot,acct]=await Promise.all([getDoc(doc(db,'communityProfiles',uid)),getDoc(doc(db,'users',uid))]);if(!snapshot.exists()||accountUid!==auth.currentUser?.uid)throw Error();const profile=snapshot.data(),form=profileForm(profile);setEditUser({...form,uid,profile,baseline:form,accountUid});if(acct.exists())setUsersMap(old=>({...old,[uid]:acct.data()}));setProfileError('')}catch{setMsg('ملف العضو ما اتأكدش من الخادم. مفيش مسودة قديمة اتفتحت.')}finally{profileOpenLock.current=false}}
   const [dmReview,setDmReview]=useState(null),[dmSaving,setDmSaving]=useState(false),[dmError,setDmError]=useState('')
   const dmLock=useRef(false)
   const [grantReview,setGrantReview]=useState(null),[grantSaving,setGrantSaving]=useState(false),[grantError,setGrantError]=useState('')
@@ -117,52 +117,77 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
 
   const [dataLoading,setDataLoading]=useState(false),[dataLoaded,setDataLoaded]=useState(false),[dataError,setDataError]=useState('')
   const dataRevision=useRef(0)
-  const loadAll = async (replaceLists=false) => {
-    const revision=++dataRevision.current
+  // Opening this tab used to read eight lists at once: 585 reads before the screen drew anything, every single time.
+  // Counts are what the tab strip and the headings need, and four count aggregations cost about four reads. Each list
+  // is read when its own sub-tab is opened, one page of 50, and kept for five minutes with the «آخر قراءة · من الكاش»
+  // line. A count is a total and says so; a page says «محمّل» and how much of the total it is.
+  const [counts,setCounts]=useState(null),[countsAt,setCountsAt]=useState(0)
+  const [loadedAt,setLoadedAt]=useState({})
+  const SUB_TTL=5*60*1000
+  const subStale=k=>!loadedAt[k]||Date.now()-loadedAt[k]>SUB_TTL
+  const markLoaded=k=>setLoadedAt(old=>({...old,[k]:Date.now()}))
+  const loadCounts=async()=>{
     setDataLoading(true);setDataError('')
     let timeout
-    try {
+    try{
       await auth.authStateReady?.()
       if(!auth.currentUser)throw new Error('No authenticated session')
-      const [pSnap, rSnap, prSnap, uSnap, mSnap, mlSnap, pendingSnap, legacySnap] = await Promise.race([Promise.all([
-        getDocs(query(collection(db, 'communityPosts'), postScopeRef.current==='all'?orderBy(documentId()):orderBy('createdAt', 'desc'), limit(81))),
-        getDocs(query(collection(db, 'communityReports'), orderBy(documentId()), limit(81))),
-        getDocs(query(collection(db, 'communityProfiles'), profileScopeRef.current==='all'?orderBy(documentId()):orderBy('points', 'desc'), limit(151))),
-        getDocs(query(collection(db, 'users'), limit(150))),
-        getDoc(doc(db, 'settings', 'moderation')),
-        getDocs(query(collection(db, 'communityModerationLogs'), orderBy('ts', 'desc'), limit(40))),
-        getDocs(query(collection(db,'communityModerationLogs'),...(reviewScopeRef.current==='pending'?[where('status','==','pending')]:[]),orderBy(documentId()),limit(51))),
-        getDocs(query(collection(db,'userReports'),limit(30)))
+      const [postsN,openN,membersN,pendingN]=await Promise.race([Promise.all([
+        getCountFromServer(collection(db,'communityPosts')),
+        getCountFromServer(query(collection(db,'communityReports'),where('status','==','open'))),
+        getCountFromServer(collection(db,'communityProfiles')),
+        getCountFromServer(query(collection(db,'communityModerationLogs'),where('status','==','pending')))
       ]),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('Community read timeout')),15000)})])
-      if(revision!==dataRevision.current)return false
-      setDataLoaded(true)
-      setPosts(pSnap.docs.slice(0,80).map(d => ({ ...d.data(), id: d.id })))
-      setPostCursor(pSnap.docs.slice(0,80).at(-1)||null)
-      setPostMore(pSnap.size>80);setPostError('')
-      setLegacyReports(legacySnap.docs.map(d=>({...d.data(),id:d.id})))
-      setReports(rSnap.docs.slice(0,80).map(d => ({ ...d.data(), id: d.id })));setReportCursor(rSnap.docs.slice(0,80).at(-1)||null);setReportMore(rSnap.size>80);setReportError('')
-      setProfiles(prSnap.docs.slice(0,150).map(d => ({ ...d.data(), id: d.id })));setProfileCursor(prSnap.docs.slice(0,150).at(-1)||null);setProfileMore(prSnap.size>150);setProfilePageError('')
-      const um = {}
-      uSnap.docs.forEach(d => { um[d.id] = d.data() })
-      setUsersMap(um)
-      if(!listsDirtyRef.current||replaceLists){
-        const md=mSnap.exists()?mSnap.data():{},text={blocked:Array.isArray(md.blockedWords)?[...new Set([...md.blockedWords,...REVIEW_WORD_ADDITIONS])].join(', '):DEFAULT_BLOCKED_WORDS.join(', '),white:Array.isArray(md.whitelistWords)?md.whitelistWords.join(', '):'',reserved:Array.isArray(md.reservedUsernames)?[...new Set([...RESERVED_USERNAMES,...md.reservedUsernames])].join(', '):RESERVED_USERNAMES.join(', ')}
-        setListsBaseline(moderationSettingsSnapshot(md));setListsLoadedText(text);setBlockedText(text.blocked);setWhitelistText(text.white);setReservedText(text.reserved)
-      }
-      setModLogs([...new Map([...pendingSnap.docs.slice(0,50),...(reviewScopeRef.current==='pending'?mlSnap.docs:[])].map(d=>[d.id,{...d.data(),id:d.id}])).values()])
-      setReviewCursor(pendingSnap.docs.slice(0,50).at(-1)||null);setReviewMore(pendingSnap.size>50);setReviewError('')
-      return true
-    } catch (error) {console.warn('Community server refresh failed',error?.code||'timeout-or-offline');if(revision===dataRevision.current)setDataError('بيانات المجتمع ما اتأكدتش من الخادم. المعروض، لو موجود، آخر نسخة اتحمّلت. حدّث وجرب تاني.');return false}
-    finally {clearTimeout(timeout);if(revision===dataRevision.current)setDataLoading(false)}
+      setCounts({posts:postsN.data().count,openReports:openN.data().count,members:membersN.data().count,pendingReviews:pendingN.data().count})
+      setCountsAt(Date.now());setDataLoaded(true)
+    }catch{setDataError('عدادات المجتمع ما اتقرأتش من الخادم. اللي معروض آخر قراءة محفوظة.')}
+    finally{clearTimeout(timeout);setDataLoading(false)}
   }
-
+  // The moderation lists are one settings document, read when that sub-tab is opened.
+  const readLists=async(force=false)=>{
+    if(listsDirtyRef.current&&!force)return
+    try{const mSnap=await getDoc(doc(db,'settings','moderation'))
+      const md=mSnap.exists()?mSnap.data():{},text={blocked:Array.isArray(md.blockedWords)?[...new Set([...md.blockedWords,...REVIEW_WORD_ADDITIONS])].join(', '):DEFAULT_BLOCKED_WORDS.join(', '),white:Array.isArray(md.whitelistWords)?md.whitelistWords.join(', '):'',reserved:Array.isArray(md.reservedUsernames)?[...new Set([...RESERVED_USERNAMES,...md.reservedUsernames])].join(', '):RESERVED_USERNAMES.join(', ')}
+      setListsBaseline(moderationSettingsSnapshot(md));setListsLoadedText(text);setBlockedText(text.blocked);setWhitelistText(text.white);setReservedText(text.reserved)
+    }catch{}
+  }
+  const readReportsFirst=async()=>{
+    if(reportLock.current||dataLoading)return
+    reportLock.current=true;setReportBusy(true);setReportError('');const revision=dataRevision.current
+    try{const [snapshot,legacySnap]=await Promise.all([
+      getDocs(query(collection(db,'communityReports'),orderBy(documentId()),limit(81))),
+      getDocs(query(collection(db,'userReports'),limit(30)))
+    ]);if(revision!==dataRevision.current)return
+      setReports(snapshot.docs.slice(0,80).map(d=>({...d.data(),id:d.id})));setReportCursor(snapshot.docs.slice(0,80).at(-1)||null);setReportMore(snapshot.size>80)
+      setLegacyReports(legacySnap.docs.map(d=>({...d.data(),id:d.id})))
+    }catch{if(revision===dataRevision.current)setReportError('دفعة البلاغات ما اتحمّلتش. جرّب تاني.')}
+    finally{reportLock.current=false;setReportBusy(false)}
+  }
+  // Account records (the email column) for the members on screen only. The old open read 150 of them to show 50.
+  const readAccounts=async rows=>{
+    const uids=[...new Set(rows.map(r=>r.uid||r.id).filter(Boolean))]
+    const found={}
+    for(let i=0;i<uids.length;i+=30){
+      try{const snap=await getDocs(query(collection(db,'users'),where(documentId(),'in',uids.slice(i,i+30))))
+        snap.docs.forEach(d=>{found[d.id]=d.data()})}catch{}
+    }
+    if(Object.keys(found).length)setUsersMap(old=>({...old,...found}))
+  }
+  const openSub=async(key=sub,force=false)=>{
+    try{
+      if(key==='posts'&&(force||subStale('posts'))){await resetPostScope(postScopeRef.current);markLoaded('posts');return}
+      if(key==='reports'&&(force||subStale('reports'))){await readReportsFirst();markLoaded('reports');return}
+      if(key==='users'&&(force||subStale('users'))){await readProfiles(profileScopeRef.current);markLoaded('users');return}
+      if(key==='moderation'){await readLists(force);if(force||subStale('moderation')){await readReviews(reviewScopeRef.current);markLoaded('moderation')}}
+    }catch{}
+  }
   const refreshLock=useRef(false)
   const retryAll=async()=>{
     if(refreshLock.current||postReadLock.current||profileReadLock.current||reviewReadLock.current)return
     if(editId||editComment){setMsg('اقفل مسودة النص أو احفظها قبل تحديث المجتمع.');return}
     if(listsDirtyRef.current){setDiscardAsk({kind:'lists',run:()=>{listsDirtyRef.current=false;retryAll()}});return}
     refreshLock.current=true;setDataLoading(true)
-    try{await disableNetwork(db);await enableNetwork(db);return await loadAll(true)}
+    try{await disableNetwork(db);await enableNetwork(db);await loadCounts();return await openSub(sub,true)}
     catch{setDataError('تعذر تجديد الاتصال. آخر بيانات اتحمّلت لسه محفوظة، جرّب تاني لما الاتصال يرجع.');setDataLoading(false);return false}
     finally{refreshLock.current=false}
   }
@@ -205,7 +230,8 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
 
   const editUserRef=useModal(!!editUser,()=>{if(profileSaving||profileReview)return;if(!memberDraftKeys().length){setEditUser(null);return}setDiscardAsk({kind:'member',run:()=>setEditUser(null)})})
   const dmRef=useModal(!!dmTarget,()=>{if(dmSaving||dmReview)return;if(!dmTarget?.body?.trim()){setDmTarget(null);return}setDiscardAsk({kind:'dm',run:()=>setDmTarget(null)})})
-  useEffect(() => { loadAll();return()=>{dataRevision.current++} }, [])
+  useEffect(() => { loadCounts().then(()=>openSub()) ;return()=>{dataRevision.current++} }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if(sub&&sub!=='posts')openSub(sub) }, [sub]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const callAdmin = async payload => {
     setMsg('')
@@ -218,7 +244,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
       })
       const j = await r.json().catch(() => ({}))
       if (!r.ok || !j.ok) { setMsg(j.error || 'فشل التنفيذ'); return false }
-      await loadAll()
+      await loadCounts();await openSub(sub,true)
       return true
     } catch (e) {
       setMsg(e.message)
@@ -415,10 +441,10 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
         </div>
         <div className="flex flex-wrap gap-1.5">
           {[
-            ['posts', `البوستات${dataLoaded?` (${posts.length} محمّل)`:''}`],
-            ['reports', `البلاغات${dataLoaded?` (${reports.filter(r => r.status === 'open').length} مفتوح محمّل)`:''}`],
-            ['users', `الأعضاء${dataLoaded?` (${profiles.length} محمّل)`:''}`],
-            ['moderation', `الفلاتر والمحجوز${dataLoaded?` (${modLogs.length} محمّل)`:''}`]
+            ['posts', `البوستات${counts?` (${counts.posts} إجمالي)`:''}`],
+            ['reports', `البلاغات${counts?` (${counts.openReports} مفتوح)`:''}`],
+            ['users', `الأعضاء${counts?` (${counts.members} إجمالي)`:''}`],
+            ['moderation', `الفلاتر والمحجوز${counts?` (${counts.pendingReviews} معلّق)`:''}`]
           ].map(([k, l]) => (
             <button key={k} onClick={() => setSub(k)} className={'min-h-11 sm:min-h-9 rounded-xl px-3 py-1.5 text-xs font-bold ' + (sub === k ? 'bg-brand text-white' : 'bg-slate-100 dark:bg-night')}>{l}</button>
           ))}
@@ -498,15 +524,15 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
               </section>}
             </div>
           ))}
-          {dataLoaded&&!filteredPosts.length&&<p className={card + ' text-xs text-slate-500'}>{posts.length?'مفيش منشور مطابق للبحث أو الفلتر الحالي. جرّب «كل البوستات» أو امسح البحث.':'مفيش منشورات في القراءة المؤكدة دي. اضغط «تحديث بيانات المجتمع» فوق، أو غيّر نطاق السجل لـ«كل السجلات بترتيب الهوية».'}</p>}
-          <p className="text-xs text-slate-500">البحث والفلاتر في المنشورات المحمّلة: {dataLoaded?posts.length:'لسه ما اتقرأتش'}. {postScope==='all'?'بترتيب الهوية، يشمل بدون تاريخ والمحذوف.':'الأحدث أولًا للسجلات المؤرخة، بما فيها المحذوفة.'}</p>
+          {loadedAt.posts&&!filteredPosts.length&&<p className={card + ' text-xs text-slate-500'}>{posts.length?'مفيش منشور مطابق للبحث أو الفلتر الحالي. جرّب «كل البوستات» أو امسح البحث.':'مفيش منشورات في القراءة المؤكدة دي. اضغط «تحديث بيانات المجتمع» فوق، أو غيّر نطاق السجل لـ«كل السجلات بترتيب الهوية».'}</p>}
+          <p className="text-xs text-slate-500">البحث والفلاتر في المنشورات المحمّلة: {loadedAt.posts?posts.length:'لسه ما اتقرأتش'}. {postScope==='all'?'بترتيب الهوية، يشمل بدون تاريخ والمحذوف.':'الأحدث أولًا للسجلات المؤرخة، بما فيها المحذوفة.'}</p>
           {postMore&&<button type="button" disabled={postBusy} onClick={loadOlderPosts} className="min-h-11 sm:min-h-9 rounded-xl border border-line px-4 py-2 text-sm font-bold">{postBusy?'جاري التحميل…':(postScope==='all'?'تحميل 80 منشور تالي بالهوية':'تحميل منشورات أقدم')}</button>}
         </div>
       )}
 
       {sub === 'reports' && (
         <div className="space-y-2.5">
-          <div className={card+' space-y-2 text-xs'}>{dataLoaded&&<p title="80 في الدفعة بترتيب الهوية مش الأحدث، بما فيها السجلات بدون تاريخ. العدد فوق للمفتوح في المحمّل فقط. الدفعات مش لقطة ثابتة.">محمّل {reports.length} بلاغ محتوى</p>}{reportMore&&<button type="button" disabled={reportBusy||dataLoading} onClick={loadMoreReports} className="min-h-11 sm:min-h-9 rounded-xl border border-line px-3 py-2 font-bold">تحميل 80 بلاغ تالي</button>}{reportBusy&&<p role="status">جاري قراءة دفعة البلاغات…</p>}{reportError&&<p role="alert">{reportError}</p>}</div>
+          <div className={card+' space-y-2 text-xs'}>{loadedAt.reports&&<p title="80 في الدفعة بترتيب الهوية مش الأحدث، بما فيها السجلات بدون تاريخ. العدد فوق للمفتوح في المحمّل فقط. الدفعات مش لقطة ثابتة.">محمّل {reports.length} بلاغ محتوى</p>}{reportMore&&<button type="button" disabled={reportBusy||dataLoading} onClick={loadMoreReports} className="min-h-11 sm:min-h-9 rounded-xl border border-line px-3 py-2 font-bold">تحميل 80 بلاغ تالي</button>}{reportBusy&&<p role="status">جاري قراءة دفعة البلاغات…</p>}{reportError&&<p role="alert">{reportError}</p>}</div>
           {reports.map(r => (
             <div key={r.id} className={card + ' space-y-2 text-xs'}>
               <div className="flex items-center justify-between">
@@ -528,8 +554,8 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
               </div>
             </div>
           ))}
-          <details className={card+' space-y-2 text-xs'}><summary className="cursor-pointer font-bold">نسخ سجل بلاغات الأعضاء، المعروض بحد أقصى 30{dataLoaded?` (${legacyReports.length})`:''}</summary><p>سجل إضافي للاطلاع فقط، مش بديل لقائمة بلاغات المحتوى فوق. حالة المراجعة والأفعال بتعتمد على بلاغ المحتوى، مش النسخة دي.</p>{legacyReports.map(r=><p key={r.id} className="break-words" dir="auto">{r.reason||'بلاغ بدون سبب مسجل'}{r.postId?' · منشور: '+r.postId:''}{r.commentId?' · تعليق: '+r.commentId:''}</p>)}</details>
-          {dataLoaded&&!reports.length && <p className={card + ' text-xs text-slate-500'}>مفيش بلاغات محتوى في القراءة المؤكدة دي.</p>}
+          <details className={card+' space-y-2 text-xs'}><summary className="cursor-pointer font-bold">نسخ سجل بلاغات الأعضاء، المعروض بحد أقصى 30{loadedAt.reports?` (${legacyReports.length})`:''}</summary><p>سجل إضافي للاطلاع فقط، مش بديل لقائمة بلاغات المحتوى فوق. حالة المراجعة والأفعال بتعتمد على بلاغ المحتوى، مش النسخة دي.</p>{legacyReports.map(r=><p key={r.id} className="break-words" dir="auto">{r.reason||'بلاغ بدون سبب مسجل'}{r.postId?' · منشور: '+r.postId:''}{r.commentId?' · تعليق: '+r.commentId:''}</p>)}</details>
+          {loadedAt.reports&&!reports.length && <p className={card + ' text-xs text-slate-500'}>مفيش بلاغات محتوى في القراءة المؤكدة دي.</p>}
         </div>
       )}
 
@@ -580,7 +606,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
               </div>
             )
           })}
-          {dataLoaded&&!filteredProfiles.length && <p className={card + ' text-xs text-slate-500'}>لا يوجد أعضاء مطابقون للبحث.</p>}
+          {loadedAt.users&&!filteredProfiles.length && <p className={card + ' text-xs text-slate-500'}>لا يوجد أعضاء مطابقون للبحث.</p>}
           {profileMore&&<button type="button" disabled={profileBusy} onClick={()=>readProfiles(profileScope,true)} className="min-h-11 sm:min-h-9 rounded-xl border border-line px-4 py-2 text-sm font-bold">{profileBusy?'جاري تحميل الأعضاء…':'تحميل 150 عضو تالي'}</button>}
         </div>
       )}
@@ -599,7 +625,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
             <button disabled={listsSaving||!!listsReview||!listsBaseline} onClick={planModerationWords} className="min-h-11 sm:min-h-9 rounded-xl bg-brand px-4 py-2 font-bold text-white">حفظ القوائم</button>
           </div>
           <div className={card + ' space-y-2 text-xs'}>
-            <h3 className="font-bold text-sm">نصوص محتاجة مراجعة وسجل الفلتر{dataLoaded?`، المعروض (${modLogs.length})`:''}</h3>
+            <h3 className="font-bold text-sm">نصوص محتاجة مراجعة وسجل الفلتر{loadedAt.moderation?`، المعروض (${modLogs.length})`:''}</h3>
             <p className="text-slate-500">التشابه اللفظي مش مخالفة مؤكدة. النصوص المقترحة مش ظاهرة للناس، وتعديلات المنشورات ما بتبدلش النسخة المنشورة إلا بعد الموافقة. القرار يدوي، من غير حظر أو إنذار عقابي أو نقاط تلقائية.</p>
             <label className="block font-bold">نطاق سجل الفلتر<select aria-label="نطاق سجل الفلتر" className={inp} value={reviewScope} disabled={reviewLoading||dataLoading} onChange={e=>readReviews(e.target.value)}><option value="pending">المعلق، مع أحدث سجل عند التحديث</option><option value="all">كل الحالات بالهوية، يشمل بدون تاريخ</option></select></label>
             <p className="text-slate-500" title="50 في الدفعة. العدد للمعروض بس، مش إجمالي السجل.">{reviewScope==='all'?'كل الحالات بترتيب الهوية، مش الأحدث، ويشمل السجلات بدون تاريخ.':'دفعات المعلق بترتيب الهوية، والتحديث يضيف أحدث 40 سجل مؤرخ من باقي الحالات.'}</p>
@@ -615,7 +641,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
               </div>
             ))}
             {reviewMore&&<button type="button" disabled={reviewLoading||dataLoading} onClick={()=>readReviews(reviewScope,true)} className="min-h-11 sm:min-h-9 rounded-xl border border-line px-3 py-2 font-bold text-brand">{reviewLoading?'تحميل المراجعات...':'تحميل 50 سجل فلتر إضافي'}</button>}
-            {dataLoaded&&!modLogs.length && <p className="text-slate-500">لا يوجد سجل مراجعة متاح.</p>}
+            {loadedAt.moderation&&!modLogs.length && <p className="text-slate-500">لا يوجد سجل مراجعة متاح.</p>}
           </div>
         </div>
       )}

@@ -13,11 +13,11 @@ test('every button on the community screen states a 44 floor', () => {
 })
 
 // A number next to a tab name reads as a total. These are counts of what is loaded, and the line says so.
-test('the tab counts say they are what is loaded', () => {
-  assert.match(src, /البوستات\$\{dataLoaded\?` \(\$\{posts\.length\} محمّل\)`/, 'posts')
-  assert.match(src, /البلاغات\$\{dataLoaded\?` \(\$\{reports\.filter\(r => r\.status === 'open'\)\.length\} مفتوح محمّل\)`/, 'open reports')
-  assert.match(src, /الأعضاء\$\{dataLoaded\?` \(\$\{profiles\.length\} محمّل\)`/, 'members')
-  assert.match(src, /الفلاتر والمحجوز\$\{dataLoaded\?` \(\$\{modLogs\.length\} محمّل\)`/, 'moderation log')
+test('the tab strip shows server totals, each named as what it counts', () => {
+  assert.match(src, /البوستات\$\{counts\?` \(\$\{counts\.posts\} إجمالي\)`/, 'posts total')
+  assert.match(src, /البلاغات\$\{counts\?` \(\$\{counts\.openReports\} مفتوح\)`/, 'open reports')
+  assert.match(src, /الأعضاء\$\{counts\?` \(\$\{counts\.members\} إجمالي\)`/, 'members total')
+  assert.match(src, /الفلاتر والمحجوز\$\{counts\?` \(\$\{counts\.pendingReviews\} معلّق\)`/, 'pending reviews')
 })
 
 // The member-edit review printed each value through JSON.stringify, so the reviewer read quotes and nulls.
@@ -81,4 +81,39 @@ test('an untouched member editor closes without a question', () => {
   assert.match(src, /return Object\.keys\(profilePatch\(editUser\.baseline,after,editUser\.profile\)\.after\)/, 'it measures with the save path\'s own patch')
   const silent = (src.match(/if\(!memberDraftKeys\(\)\.length\)\{setEditUser\(null\);return\}/g) || []).length
   assert.equal(silent, 2, 'escape/backdrop and the cancel button both close silently when nothing changed')
+})
+
+// This tab used to read eight lists on mount: 585 reads before it drew anything, every time it was opened. Opening it
+// now reads four counts (about four reads) and each list is read when its own sub-tab is opened.
+test('opening the community tab reads counts, not lists', () => {
+  assert.ok(!/loadAll/.test(src), 'the eight-read open is gone')
+  assert.match(src, /const loadCounts=async\(\)=>\{/, 'counts are read on their own')
+  assert.match(src, /useEffect\(\(\) => \{ loadCounts\(\)\.then\(\(\)=>openSub\(\)\)/, 'mount reads counts, then the open sub-tab only')
+  assert.match(src, /getCountFromServer\(collection\(db,'communityPosts'\)\)/, 'posts count')
+  assert.match(src, /getCountFromServer\(query\(collection\(db,'communityReports'\),where\('status','==','open'\)\)\)/, 'open reports count')
+  assert.match(src, /getCountFromServer\(collection\(db,'communityProfiles'\)\)/, 'members count')
+  assert.match(src, /getCountFromServer\(query\(collection\(db,'communityModerationLogs'\),where\('status','==','pending'\)\)\)/, 'pending count')
+  const mount = src.split('\n').find(l => l.includes('loadCounts().then'))
+  assert.ok(mount && !/limit\(/.test(mount), 'the mount effect reads no list')
+})
+
+// Each list is read on demand, one page, and kept for five minutes so a tab switch does not pay again.
+test('each list is read when its sub-tab opens and cached for five minutes', () => {
+  assert.match(src, /const SUB_TTL=5\*60\*1000/, 'five minute cache')
+  assert.match(src, /const subStale=k=>!loadedAt\[k\]\|\|Date\.now\(\)-loadedAt\[k\]>SUB_TTL/, 'staleness is per list')
+  for (const [k, loader] of [['posts', 'resetPostScope'], ['reports', 'readReportsFirst'], ['users', 'readProfiles']]) {
+    assert.ok(src.includes(`key==='${k}'&&(force||subStale('${k}'))`), `${k} reads only when stale`)
+    assert.ok(src.includes(loader), `${k} has its own loader`)
+  }
+  assert.ok(src.includes("key==='moderation'){await readLists(force);if(force||subStale('moderation'))"), 'moderation reads its lists and its log only when stale')
+  assert.match(src, /useEffect\(\(\) => \{ if\(sub&&sub!=='posts'\)openSub\(sub\) \}, \[sub\]\)/, 'switching sub-tab opens that list')
+})
+
+// The email column used to cost 150 user records on open. It now reads the accounts of the members on the page.
+test('account records are read for the members on screen only', () => {
+  assert.match(src, /const readAccounts=async rows=>\{/, 'a page-scoped account reader exists')
+  assert.match(src, /where\(documentId\(\),'in',uids\.slice\(i,i\+30\)\)/, 'accounts are read in chunks of 30 ids')
+  assert.match(src, /void readAccounts\(page\)/, 'the members page reads accounts for its own rows')
+  assert.ok(!/getDocs\(query\(collection\(db, ?'users'\), ?limit\(150\)\)\)/.test(src), 'the eager 150-record read is gone')
+  assert.match(src, /\[snapshot,acct\]=await Promise\.all\(\[getDoc\(doc\(db,'communityProfiles',uid\)\),getDoc\(doc\(db,'users',uid\)\)\]/, 'the member editor reads its own account record')
 })
