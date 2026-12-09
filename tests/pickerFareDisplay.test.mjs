@@ -155,3 +155,18 @@ test('a row with no price prints a statement, never a number, and a priced row a
   }
   assert.ok(priced > 0 && unpriced > 0)
 })
+
+// The public-bus catalog carried the document's year inside the fare string, so a row printed the year
+// but never the day it was read. The amount now prints alone, with the read day and the document's link
+// beside it, and the label moves out of the amount to the row's «عن المصدر» note.
+test('a catalog fare read from a document prints the day it was read and the document link', () => {
+  const rows = PUBLIC_BUSES.filter(row => /وثيقة محافظة القاهرة/.test(String(row?.fare || '')))
+  assert.ok(rows.length > 0, 'the catalog still carries its governorate document label')
+  for (const row of rows) {
+    const fare = fareDisplay(row)
+    assert.equal(fare.state, 'reviewed', `${row.no}: a row read from a document still prints its fare`)
+    assert.equal(/وثيقة/.test(fare.amount), false, `${row.no}: the document label is not part of the amount`)
+    assert.match(String(fare.date), /^\d{4}-\d{2}-\d{2}$/, `${row.no}: the row prints the day it was read`)
+    assert.match(String(fare.source), /^https:\/\//, `${row.no}: the row links the document it came from`)
+  }
+})

@@ -75,6 +75,13 @@ export function fareDisplay(row, { showDatedSourceFares = SHOW_DATED_SOURCE_FARE
     return { state: 'reviewed', text: fare, fare, amount, note, date: reviewedAt, dateMissing: false, label, source: sourceUrl }
   }
   if (!showDatedSourceFares) return { state: 'unverified', text: 'الأجرة غير موثقة حالياً', ...hidden }
+  // A row read from a document on a recorded day, with no staff review and no document date. The day it
+  // was read is the only date it honestly has, so that is what prints beside the document's link. It is
+  // never dressed up as the document's own date: a date under a number belongs to that number's source.
+  const readAt = clean(row?.reviewedAt)
+  if (isValidIsoDate(readAt) && isValidHttpsUrl(sourceUrl)) {
+    return { state: 'reviewed', text: fare, fare, amount, note, date: readAt, dateMissing: false, label, source: sourceUrl }
+  }
   if (fareHasOwnDocument && isValidHttpsUrl(sourceUrl)) {
     return { state: 'sourced', text: fare, fare, amount, note, date, dateMissing: !date, label, source: sourceUrl }
   }
