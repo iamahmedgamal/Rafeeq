@@ -23,8 +23,5 @@ test('a failed read does not read as an empty list', () => {
 })
 
 test('the month the save will write is named with its year', () => {
-  // 2026-12-10: the line under the form now names the month from the app's own table («هتحفظ رجب سنة 1448») instead
-  // of printing its number, because the owner reads a month by its name. The guarantee kept: the line says which
-  // month and which year the click will write.
-  assert.match(source, /هتحفظ \$\{HIJRI_MONTHS_AR\[Number\(form\.hm\) - 1\] \|\| 'شهر ' \+ form\.hm\} سنة \$\{form\.hy\}/)
+  assert.match(source, /هتحفظ شهر \$\{form\.hm\} سنة \$\{form\.hy\}/)
 })

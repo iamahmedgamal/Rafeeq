@@ -3,7 +3,7 @@ import { doc, getDocFromServer } from 'firebase/firestore'
 import { db } from '../firebase'
 import { adminApi } from './api'
 import { Button, Card, PageHeader, inputCls } from './ui'
-import { dmy, arDateTime, dmyToIso, maskDmy, HIJRI_MONTHS_AR } from '../utils/dateFormat.js'
+import { dmy, arDateTime, dmyToIso, maskDmy } from '../utils/dateFormat.js'
 import { mergeMonthRows, monthRow, HIJRI_MONTHS_DOC } from '../utils/hijriMonths.js'
 import { REVISION_UNREAD, saveBlockedReason } from './hijriSaveGate.js'
 import CardState from './CardState'
@@ -17,9 +17,6 @@ const NEXT = (hy, hm) => (hm === 12 ? { hy: hy + 1, hm: 1 } : { hy, hm: hm + 1 }
 export default function AdminHijri() {
   const [rows, setRows] = useState([])
   const [revision, setRevision] = useState(null)
-  // True only when the server says the month document has never been written, which is the one case a null
-  // revision may be sent as the base of a save.
-  const [firstWrite, setFirstWrite] = useState(false)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
@@ -52,11 +49,9 @@ export default function AdminHijri() {
     try {
       const head = await adminApi('/api/account', { action: 'hijri_month_revision' })
       setRevision(head.ok ? head.revision || null : null)
-      setFirstWrite(head.ok && head.firstWrite === true)
       setWatch(head.ok ? head.watch || null : null)
     } catch {
       setRevision(null)
-      setFirstWrite(false)
       setWatch(null)
     }
     if (!loaded) return
@@ -76,7 +71,7 @@ export default function AdminHijri() {
 
   const startIso = dmyToIso(form.start)
 
-  const gate = saveBlockedReason(revision, startIso, firstWrite)
+  const gate = saveBlockedReason(revision, startIso)
 
   const save = async () => {
     if (busy) return
@@ -87,9 +82,6 @@ export default function AdminHijri() {
     const result = await adminApi('/api/account', { action: 'hijri_month_save', hy: Number(form.hy), hm: Number(form.hm), start: startIso, source: form.source.trim(), baseRevision: revision })
     setBusy(false)
     if (!result.ok) { setError(result.error || 'تعذر الحفظ.'); return }
-    // The server answers the revision it just wrote, so the next save on this page has a real base instead of a
-    // reload, and the store never sits in the «no revision» state after a successful first write.
-    if (result.revision) setRevision(result.revision)
     setMessage('اتحفظ. التطبيقات هتشوف الشهر من غير تحديث.')
     await load()
   }
@@ -141,21 +133,14 @@ export default function AdminHijri() {
             text={loadState === 'loading' ? 'جاري تحميل الشهور من الخادم…' : loadState === 'error' ? 'الشهور مش مقروءة من الخادم. القائمة فاضية لأن القراءة فشلت، مش لأن مفيش شهور.' : 'مفيش شهور محفوظة لحد الآن.'}
             next={loadState === 'error' ? 'حدّث الصفحة وجرّب تاني.' : 'أول شهر بتحفظه من الفورم اللي تحت هيظهر هنا.'}
           />
-          {rows.map(row => {
-            // The owner reads a month by its name, not by «7/1448». The name comes from the same table the app uses,
-            // and a stored name from the statement still wins over it.
-            const monthName = row.monthName || HIJRI_MONTHS_AR[Number(row.hm) - 1] || ''
-            return (
-              <div key={`${row.hy}-${row.hm}`} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
-                <span>{monthName ? `${monthName} ${row.hy}` : `${row.hm}/${row.hy}`}</span>
-                <span>{dmy(row.start)}</span>
-                {/* The statement link is stored with the row and was never shown, so nobody could check where a month came from. */}
-                {row.source && /^https?:\/\//.test(row.source) && <a className="text-brand underline" href={row.source} target="_blank" rel="noreferrer">البيان</a>}
-                <span className="text-slate-500">{row.sourceKind === 'manual' ? 'تحديد يدوي' : 'بيان دار الإفتاء'}</span>
-                <span className="text-slate-500 dark:text-slate-400">بواسطة <bdi>{row.confirmedBy || 'مش مسجّل'}</bdi></span>
-              </div>
-            )
-          })}
+          {rows.map(row => (
+            <div key={`${row.hy}-${row.hm}`} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
+              <span>{`${row.hm}/${row.hy}`}{row.monthName ? ` — ${row.monthName}` : ''}</span>
+              <span>{dmy(row.start)}</span>
+              <span className="text-slate-500">{row.sourceKind === 'manual' ? 'تحديد يدوي' : 'بيان دار الإفتاء'}</span>
+              <span className="text-slate-500 dark:text-slate-400">بواسطة <bdi>{row.confirmedBy || 'مش مسجّل'}</bdi></span>
+            </div>
+          ))}
         </div>
       </Card>
       <Card title="الشهر">
@@ -168,8 +153,8 @@ export default function AdminHijri() {
           <Button onClick={save} disabled={busy || !!gate}>احفظ الشهر</Button>
           {selected && selected.sourceKind === 'manual' && <Button variant="secondary" onClick={revert} disabled={busy}>رجّع لبيان دار الإفتاء</Button>}
         </div>
-        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{form.hm && form.hy ? `هتحفظ ${HIJRI_MONTHS_AR[Number(form.hm) - 1] || 'شهر ' + form.hm} سنة ${form.hy}.` : 'الشهر والسنة لسه مش متحددين.'}</p>
-        {loadState === 'ready' && !revision && !firstWrite && <p className="mt-1 text-xs font-bold text-amber-700 dark:text-amber-300">{REVISION_UNREAD}</p>}
+        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{form.hm && form.hy ? `هتحفظ شهر ${form.hm} سنة ${form.hy}.` : 'الشهر والسنة لسه مش متحددين.'}</p>
+        {loadState === 'ready' && !revision && <p className="mt-1 text-xs font-bold text-amber-700 dark:text-amber-300">{REVISION_UNREAD}</p>}
         {message && <p className="mt-3 text-sm text-emerald-700">{message}</p>}
         {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
       </Card>
