@@ -15,5 +15,8 @@ test('the row and its favourite button reach the 44px minimum', () => {
   // 9 Dec: the name is the row's only action now, drawn as a filled button, so the class changed. The 44px
   // minimum and the press answer are still required, and this pins them on the button itself.
   assert.match(src, /className="rf-tap flex min-h-11[^"]*">\{s\.name\}/)
-  assert.match(src, /'grid h-11 w-11 shrink-0 place-items-center rounded-lg '/)
+  // 9 Dec 3:38: he moved the star out of the row into the card's end corner so the name gets the full card
+  // width. The rule this pins is the 44px target, not where the button sits, so h-11 w-11 stays pinned and the
+  // position classes are free. A star smaller than 44px, or one squeezed into the corner, still fails here.
+  assert.match(src, /'[^']*\bh-11 w-11\b[^']*place-items-center rounded-lg '/)
 })

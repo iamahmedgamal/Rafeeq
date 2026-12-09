@@ -535,10 +535,11 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
     {(()=>{
       // 9 Dec, the eye pass: the cell stacked the name on its own filled box with the star on a second row under
       // it, so a two-word service made a card half empty and the titles sat at different heights. One surface now:
-      // the name on the card itself, the star in a 44px column beside it, and the height follows the words.
-      const renderRow=s=>{const isFav=favs.includes(s.id);return <div key={s.id} className={'flex w-full items-center gap-0.5 rounded-3xl bg-white p-1.5 text-right font-bold shadow-sm dark:bg-night-2'}>
-      <button type="button" onClick={()=>{setStack([]);setOpenId(s.id)}} className="rf-tap flex min-h-11 flex-1 items-center rounded-2xl px-2.5 py-1 text-start text-sm font-bold leading-6 text-nile dark:text-white">{s.name}</button>
-      <button onClick={e=>toggleFav(e,s.id)} aria-label={isFav?`شيل ${s.name} من المفضلة`:`ثبّت ${s.name} في المفضلة`} aria-pressed={isFav} className={'grid h-11 w-11 shrink-0 place-items-center rounded-lg '+(isFav?'text-gold':'text-slate-400 dark:text-slate-500')}><Star size={16} fill={isFav?'currentColor':'none'}/></button>
+      // the name on the card itself and the height follows the words. 3:26, his call: the star leaves the row and
+      // sits in the card's end corner, still a 44px target, so the name gets the full card width and never truncates.
+      const renderRow=s=>{const isFav=favs.includes(s.id);return <div key={s.id} className={'relative flex w-full items-center rounded-3xl bg-white p-1.5 text-right font-bold shadow-sm dark:bg-night-2'}>
+      <button type="button" onClick={()=>{setStack([]);setOpenId(s.id)}} className="rf-tap flex min-h-11 w-full items-center rounded-2xl ps-1 pe-12 py-1 text-start text-[13.5px] font-bold leading-5 text-nile dark:text-white">{s.name}</button>
+      <button onClick={e=>toggleFav(e,s.id)} aria-label={isFav?`شيل ${s.name} من المفضلة`:`ثبّت ${s.name} في المفضلة`} aria-pressed={isFav} className={'absolute end-0.5 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-lg '+(isFav?'text-gold':'text-slate-400 dark:text-slate-500')}><Star size={16} fill={isFav?'currentColor':'none'}/></button>
     </div>}
       // 32: an empty result used to render nothing at all, so the screen read as if the services had gone. It now
       // says so and offers the closest rows to the query instead of a blank page.
