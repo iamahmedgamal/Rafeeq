@@ -43,8 +43,31 @@ test('the official-account checkboxes are 44px rows', () => {
   assert.equal(count(/flex min-h-11 items-center gap-(?:2|1\.5) text-xs font-bold text-nile dark:text-mint/g), 3)
 })
 
-test('the feed sort row is 44px', () => {
-  assert.equal(count(/inline-flex min-h-11 items-center rounded-lg px-2\.5 py-0\.5 font-bold /g), 2, 'latest and most helpful')
+test('the two sort options are one control of the same shape', () => {
+  assert.match(src, /role="group" aria-label=\{en \? 'Sort posts' : 'ترتيب المشاركات'\} className="inline-flex items-center gap-1 rounded-xl border border-softgray bg-white p-0\.5/)
+  assert.equal(count(/inline-flex min-h-11 items-center rounded-lg px-2\.5 font-bold /g), 2, 'latest and most helpful')
+  assert.ok(!src.includes("bg-white dark:bg-night-2')}>الأكثر فائدة"), 'one sort option is a bare white pill again')
+})
+
+test('the filters are one row of three segments, not rows of chips', () => {
+  assert.equal(count(/<FilterSegment /g), 3, 'area, type, status')
+  assert.ok(!src.includes('overflow-x-auto'), 'a filter row scrolls sideways again, so a chip gets cut')
+  assert.match(src, /className="relative flex items-stretch gap-1\.5"/, 'the three segments share one row')
+})
+
+test('the logged-out sample questions are open, with the chevron beside the title', () => {
+  const at = src.indexOf('community-sample-questions-details')
+  const gate = src.slice(src.lastIndexOf('<details', at), src.indexOf('تسجيل الدخول بحساب Google'))
+  assert.match(gate, /<details open=\{samplesOpen\}/, 'the accordion starts closed')
+  assert.ok(!gate.includes('justify-between'), 'the chevron is pushed to the far edge again')
+})
+
+test('the logged-out gate says how the product works in three quiet steps', () => {
+  const at = src.indexOf('community-how-it-works')
+  assert.ok(at > 0, 'the how-it-works strip is gone')
+  const block = src.slice(at, src.indexOf('</ol>', at))
+  assert.equal((block.match(/<li /g) || []).length, 3, 'three steps')
+  assert.ok(!block.includes('<button'), 'the steps are not controls')
 })
 
 test('the rank medal is a picture, not a tap target', () => {

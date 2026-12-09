@@ -129,9 +129,11 @@ test('a control that paints its own background still answers, and keeps its grad
   assert.match(darkRule, /rgba\(255,255,255,\.\d+\)/, 'dark themes need a light overlay; a dark one is invisible on the gradient')
   assert.match(darkRule, /var\(--rf-grad\)/, 'the dark press answer drops the gradient')
 
-  // Eleven sites use it. If the class is renamed the rules above stop matching silently.
+  // Ten sites use it. If the class is renamed the rules above stop matching silently.
+  // 9 Dec: the two tag chips that carried it became options in the new filter segments, so the count
+  // went 11 -> 10 while the segment's active option took the class.
   const used = ['src/App.jsx', 'src/components/Community.jsx'].map(read).join('\n')
-  assert.equal((used.match(/rf-grad-btn/g) || []).length, 11, 'the gradient button class moved or was renamed, so its press answer no longer applies')
+  assert.equal((used.match(/rf-grad-btn/g) || []).length, 10, 'the gradient button class moved or was renamed, so its press answer no longer applies')
 })
 
 // Pressed with a real mouse press in Chrome, three themes, current main against this rule:

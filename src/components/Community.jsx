@@ -60,6 +60,35 @@ function CommunityTime({ row, lang }) {
   return <span className="flex flex-wrap gap-x-2 text-xs text-slate-500 dark:text-slate-300">{render(row.createdAt)}{render(row.editedAt,true)}</span>
 }
 
+// One filter segment: a 44px button that names its filter and shows the value it holds, with the
+// options in a panel under the row. The panel spans the row so a long label cannot push it off screen.
+function FilterSegment({ id, label, value, openId, setOpenId, children }) {
+  const open = openId === id
+  return (
+    <div className="min-w-0 flex-1">
+      <button type="button" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpenId(open ? null : id)}
+        className={'flex min-h-11 w-full items-center justify-between gap-1 rounded-xl border px-2.5 text-xs font-bold ' + (open || value ? 'border-brand bg-white text-brand dark:border-brass dark:bg-night-2 dark:text-mint' : 'border-softgray bg-white text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300')}>
+        <span className="truncate">{value || label}</span>
+        <ChevronDown size={13} className={'shrink-0 transition-transform ' + (open ? 'rotate-180' : '')} aria-hidden="true" />
+      </button>
+      {open && (
+        <div role="menu" className="absolute inset-x-0 top-full z-30 mt-1 max-h-72 overflow-y-auto rounded-xl border border-line bg-white p-1 shadow-lg dark:border-night-line dark:bg-night-2">
+          {children}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function FilterOption({ active, onClick, children }) {
+  return (
+    <button type="button" role="menuitemradio" aria-checked={active} onClick={onClick}
+      className={'flex min-h-11 w-full items-center rounded-lg px-2.5 text-start text-xs font-bold ' + (active ? 'rf-grad-btn text-white' : 'text-slate-600 hover:bg-paper dark:text-slate-300 dark:hover:bg-night')}>
+      {children}
+    </button>
+  )
+}
+
 export default function Community({ initialRoom = 'services', remoteCfg = {}, lang = 'ar', studioAssets=[] }) {
   const en = lang === 'en'
   const { isPro } = useSubscription()
@@ -70,6 +99,11 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   const [profile, setProfile] = useState(null)
   const [room, setRoom] = useState(initialRoom || 'services')
   const [tagFilter, setTagFilter] = useState('all')
+  // The logged-out gate is mostly empty; it opens on the real questions we already ship instead of
+  // asking a visitor to tap a closed row to find them (Ahmed, 9 Dec).
+  const [samplesOpen, setSamplesOpen] = useState(true)
+  // Which filter segment has its options open: 'room' | 'type' | 'status' | null.
+  const [openFilter, setOpenFilter] = useState(null)
   const [roomFilter, setRoomFilter] = useState('all')
   const [viewMode, setViewMode] = useState('feed')
   const [posts, setPosts] = useState([])
@@ -706,10 +740,10 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   if (!user?.email) {
     return (
       <div className="rf-pane-in space-y-3">
-        <details data-testid="community-sample-questions-details" className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
-          <summary className="flex min-h-11 cursor-pointer select-none items-center justify-between gap-2 text-sm font-extrabold text-nile dark:text-white">
+        <details open={samplesOpen} data-testid="community-sample-questions-details" className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
+          <summary onClick={e => { e.preventDefault(); setSamplesOpen(v => !v) }} className="flex min-h-11 cursor-pointer select-none items-center gap-1.5 text-sm font-extrabold text-nile dark:text-white">
             أمثلة على أسئلة بيسألها الناس هنا
-            <ChevronDown size={16} className="shrink-0 text-slate-400" aria-hidden="true" />
+            <ChevronDown size={16} className={'shrink-0 text-slate-400 transition-transform ' + (samplesOpen ? 'rotate-180' : '')} aria-hidden="true" />
           </summary>
           <section aria-label="أمثلة على الأسئلة" data-testid="community-sample-questions" className="mt-2 space-y-2">
           <ul className="space-y-1.5 text-xs leading-5 text-slate-700 dark:text-slate-200">
@@ -732,6 +766,17 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             تسجيل الدخول بحساب Google للمتابعة
           </button>
           {msg && <p className="text-xs font-bold text-red-600">{msg}</p>}
+        </div>
+        {/* Ahmed, 9 Dec: a first-time visitor still met 40% empty screen under the sign-in card. Three
+            lines on how the product works, in the product's own terms - not invented content, and not
+            a control. */}
+        <div data-testid="community-how-it-works" className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
+          <p className="text-sm font-extrabold text-nile dark:text-white">إزاي بيمشي</p>
+          <ol className="mt-1.5 space-y-1 text-xs leading-6 text-slate-600 dark:text-slate-300">
+            <li className="flex gap-2"><span className="shrink-0 font-bold text-slate-400">1</span><span>تسأل سؤالك في القسم اللي يخصه.</span></li>
+            <li className="flex gap-2"><span className="shrink-0 font-bold text-slate-400">2</span><span>اللي جرّبوا نفس الحاجة بيردوا عليك.</span></li>
+            <li className="flex gap-2"><span className="shrink-0 font-bold text-slate-400">3</span><span>الردود المفيدة بتجيبلك نقاط وترفع رتبتك.</span></li>
+          </ol>
         </div>
       </div>
     )
@@ -764,25 +809,27 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
         </div>
 
         {viewMode === 'feed' && (
-          <div className="space-y-2">
-          <div className="-mx-1 flex gap-1.5 overflow-x-auto px-2 pb-1 [mask-image:linear-gradient(to_right,transparent,black_36px,black_calc(100%-36px),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>button]:shrink-0 [&>button]:whitespace-nowrap" role="group" aria-label={en ? 'Community areas' : 'أقسام اسأل مجرب'}>
-            <button type="button" aria-pressed={roomFilter === 'all'} onClick={() => setRoomFilter('all')} className={'min-h-[36px] rounded-full px-2.5 py-1.5 text-center text-xs font-bold ' + (roomFilter === 'all' ? 'bg-nile text-white dark:bg-brass dark:text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{en ? 'All areas' : 'كل الأقسام'}</button>
-            {COMMUNITY_ROOMS.map(r => (
-              <button type="button" key={r.id} aria-pressed={roomFilter === r.id} onClick={() => setRoomFilter(r.id)} className={'min-h-[36px] rounded-full px-2.5 py-1.5 text-center text-xs font-bold ' + (roomFilter === r.id ? 'bg-nile text-white dark:bg-brass dark:text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{getRoomLabel(r)}</button>
-            ))}
-          </div>
-          <div className="-mx-1 flex gap-1.5 overflow-x-auto px-2 pb-1 [mask-image:linear-gradient(to_right,transparent,black_36px,black_calc(100%-36px),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>button]:shrink-0 [&>button]:whitespace-nowrap">
-            <button onClick={() => setTagFilter('all')} className={'inline-flex min-h-11 items-center rounded-full px-2.5 py-1 text-xs font-bold ' + (tagFilter === 'all' ? 'rf-grad-btn' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{en ? 'All' : 'الكل'}</button>
-            {activeTags.map(tg => (
-              <button key={tg.id} onClick={() => setTagFilter(tg.id)} className={'inline-flex min-h-11 items-center rounded-full px-2.5 py-1 text-xs font-bold ' + (tagFilter === tg.id ? 'rf-grad-btn' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{tg.label}</button>
-            ))}
-            <button onClick={() => setTagFilter('solved')} className={'inline-flex min-h-11 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ' + (tagFilter === 'solved' ? 'bg-emerald-600 text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>
-              تم الحل{(() => { const n = posts.filter(p => !!p.acceptedCommentId).length; return n > 0 ? ` (${n})` : '' })()}
-            </button>
-            <button onClick={() => setTagFilter('saved')} className={'inline-flex min-h-11 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ' + (tagFilter === 'saved' ? 'bg-brass text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>
-              <Bookmark size={11} />المحفوظات
-            </button>
-          </div>
+          <div className="relative flex items-stretch gap-1.5">
+            {/* Four rows of chips above the feed read as a ladder. One row, three segments, each one
+                opening the options for that filter and showing the value it holds (Ahmed, 9 Dec). */}
+            {openFilter && <div className="fixed inset-0 z-20" onClick={() => setOpenFilter(null)} aria-hidden="true" />}
+            <FilterSegment id="room" label={en ? 'Area' : 'القسم'} value={roomFilter === 'all' ? '' : getRoomLabel(COMMUNITY_ROOMS.find(r => r.id === roomFilter) || { id: roomFilter, label: roomFilter })} openId={openFilter} setOpenId={setOpenFilter}>
+              <FilterOption active={roomFilter === 'all'} onClick={() => { setRoomFilter('all'); setOpenFilter(null) }}>{en ? 'All areas' : 'كل الأقسام'}</FilterOption>
+              {COMMUNITY_ROOMS.map(r => (
+                <FilterOption key={r.id} active={roomFilter === r.id} onClick={() => { setRoomFilter(r.id); setOpenFilter(null) }}>{getRoomLabel(r)}</FilterOption>
+              ))}
+            </FilterSegment>
+            <FilterSegment id="type" label={en ? 'Type' : 'النوع'} value={(activeTags.find(tg => tg.id === tagFilter) || {}).label || ''} openId={openFilter} setOpenId={setOpenFilter}>
+              <FilterOption active={tagFilter === 'all'} onClick={() => { setTagFilter('all'); setOpenFilter(null) }}>{en ? 'All types' : 'كل الأنواع'}</FilterOption>
+              {activeTags.map(tg => (
+                <FilterOption key={tg.id} active={tagFilter === tg.id} onClick={() => { setTagFilter(tg.id); setOpenFilter(null) }}>{tg.label}</FilterOption>
+              ))}
+            </FilterSegment>
+            <FilterSegment id="status" label={en ? 'Status' : 'الحالة'} value={tagFilter === 'solved' ? (en ? 'Solved' : 'تم الحل') : tagFilter === 'saved' ? (en ? 'Saved' : 'المحفوظات') : ''} openId={openFilter} setOpenId={setOpenFilter}>
+              <FilterOption active={tagFilter !== 'solved' && tagFilter !== 'saved'} onClick={() => { setTagFilter('all'); setOpenFilter(null) }}>{en ? 'All' : 'الكل'}</FilterOption>
+              <FilterOption active={tagFilter === 'solved'} onClick={() => { setTagFilter('solved'); setOpenFilter(null) }}>تم الحل{(() => { const n = posts.filter(p => !!p.acceptedCommentId).length; return n > 0 ? ` (${n})` : '' })()}</FilterOption>
+              <FilterOption active={tagFilter === 'saved'} onClick={() => { setTagFilter('saved'); setOpenFilter(null) }}>{en ? 'Saved' : 'المحفوظات'}</FilterOption>
+            </FilterSegment>
           </div>
         )}
         {viewMode === 'feed' && (
@@ -852,8 +899,10 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-paper px-3 py-2 text-xs dark:bg-night">
             <span className="w-full text-xs leading-5 text-slate-600 dark:text-slate-300">قواعد اسأل مجرب: الاحترام المتبادل، عدم نشر بيانات شخصية، والالتزام بالموضوع. تقدر تبلّغ عن أي منشور أو تحظر صاحبه من الزر جنب المنشور، أو تراسلنا على rafeeqapp.eg@gmail.com.</span>
             <div className="flex w-full flex-wrap items-center gap-1.5">
-              <button type="button" onClick={() => setSortBy('latest')} className={"inline-flex min-h-11 items-center rounded-lg px-2.5 py-0.5 font-bold " + (sortBy === 'latest' ? 'bg-brand text-white' : 'bg-white dark:bg-night-2')}>الأحدث</button>
-              <button type="button" onClick={() => setSortBy('helpful')} className={"inline-flex min-h-11 items-center rounded-lg px-2.5 py-0.5 font-bold " + (sortBy === 'helpful' ? 'bg-brand text-white' : 'bg-white dark:bg-night-2')}>الأكثر فائدة</button>
+              <div role="group" aria-label={en ? 'Sort posts' : 'ترتيب المشاركات'} className="inline-flex items-center gap-1 rounded-xl border border-softgray bg-white p-0.5 dark:border-night-line dark:bg-night-2">
+                <button type="button" aria-pressed={sortBy === 'latest'} onClick={() => setSortBy('latest')} className={"inline-flex min-h-11 items-center rounded-lg px-2.5 font-bold " + (sortBy === 'latest' ? 'bg-brand text-white' : 'text-slate-600 dark:text-slate-300')}>الأحدث</button>
+                <button type="button" aria-pressed={sortBy === 'helpful'} onClick={() => setSortBy('helpful')} className={"inline-flex min-h-11 items-center rounded-lg px-2.5 font-bold " + (sortBy === 'helpful' ? 'bg-brand text-white' : 'text-slate-600 dark:text-slate-300')}>الأكثر فائدة</button>
+              </div>
               {tagFilter !== 'saved' && <button type="button" disabled={loading || busy} onClick={() => loadFeed(true)} className="ms-auto inline-flex min-h-11 items-center gap-1 rounded-lg px-2 py-0.5 font-bold text-brand dark:text-mint"><RefreshCw size={12} aria-hidden="true" />{en ? 'Refresh feed from start' : 'تحديث'}</button>}
               {blockedUids.length > 0 && <button type="button" onClick={unblockAll} className="inline-flex min-h-11 items-center rounded-lg bg-rose-50 px-2.5 py-0.5 font-bold text-rose-700">إلغاء حظر الجميع ({blockedUids.length})</button>}
             </div>
@@ -895,7 +944,8 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                           )}
                         </div>
                         <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-400">
-                          {p.authorUsername && <span dir="ltr" className="max-w-full break-all font-semibold">@{p.authorUsername}</span>}
+                          {/* @handle was slate-400 on the card: 2.31:1 at 12px. slate-600 clears 4.5:1 on both card backgrounds. */}
+                          {p.authorUsername && <span dir="ltr" className="max-w-full break-all font-semibold text-slate-600 dark:text-slate-300">@{p.authorUsername}</span>}
                           {/* A new member has no points, and printing «0 نقطة» beside the medal both tells them
                               they are a beginner and costs a whole line of header. The medal alone carries the rank;
                               the count appears once there is a count. Ahmed, 9 Dec. */}
@@ -908,10 +958,10 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                     </button>
                     <div className="flex shrink-0 items-center justify-between gap-1 sm:flex-col sm:items-end">
                       <div className="flex items-center gap-0.5">
-                      <button onClick={() => toggleBookmark(p.id)} disabled={savedLoading} aria-label="حفظ" className={'flex min-h-11 min-w-11 items-center justify-center rounded-lg ' + (isSaved ? 'text-brass' : 'text-slate-400 hover:text-brand')}>
+                      <button onClick={() => toggleBookmark(p.id)} disabled={savedLoading} aria-label="حفظ" className={'flex h-11 w-11 min-h-11 min-w-11 items-center justify-center rounded-lg ' + (isSaved ? 'text-brass' : 'text-slate-400 hover:text-brand')}>
                         <Bookmark size={14} fill={isSaved ? 'currentColor' : 'none'} />
                       </button>
-                      <details className="relative"><summary aria-label="المزيد" className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-lg text-lg font-extrabold text-slate-500 dark:text-slate-300">⋯</summary><div className="absolute start-0 z-20 mt-1 flex gap-1 rounded-xl border border-line bg-white p-1 shadow-lg dark:border-night-line dark:bg-night-2">
+                      <details className="relative"><summary aria-label="المزيد" className="flex h-11 w-11 min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-lg text-lg font-extrabold text-slate-500 dark:text-slate-300">⋯</summary><div className="absolute start-0 z-20 mt-1 flex gap-1 rounded-xl border border-line bg-white p-1 shadow-lg dark:border-night-line dark:bg-night-2">
                       {isOwner && !isPro && !postEditAllowed(p.createdAt, isPro) && <span className="self-center px-1 text-xs text-slate-500 dark:text-slate-400">{en ? 'Editing is open for 15 minutes' : 'التعديل متاح أول 15 دقيقة'}</span>}
                       {isOwner && postEditAllowed(p.createdAt, isPro) && <button disabled={busy} onClick={() => setEditingPost({ id: p.id, title: p.title || '', body: p.body || '', tag: p.tag || 'question', expectedBody:p.body || '', expectedTitle:p.title || '' })} aria-label="تعديل" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-brand"><Edit3 size={14} /></button>}
                       {(isOwner || isAdminUser) && <button onClick={() => requestDelete('post', p.id, undefined, p.title || p.body)} aria-label="حذف المنشور" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-red-500"><Trash2 size={14} /></button>}
