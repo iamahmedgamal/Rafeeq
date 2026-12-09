@@ -143,11 +143,10 @@ test('V1.8.0 Full Suite: Automation Center (8 jobs), Controlled Radar Workflow, 
 
 test('V1.8.0 Polish: Mushaf Direct Image Candidates & Long-Press, Say Expense Parser, APK versionCode 201, SuperJet & EgyptSchools', () => {
   const cands = mushafDirectImageCandidates(1)
-  // 8 Dec: the third-party PNG mirror that used to lead this chain is gone. The chain is now the same two
-  // URLs the downloader reads, in the same order — our own fork's SVG, raw first and jsDelivr second.
-  assert.equal(cands.length, 2)
-  assert.ok(cands[0].includes('001.svg') && cands[1].includes('001.svg'))
-  assert.ok(cands[0].includes('raw.githubusercontent.com') && cands[1].includes('cdn.jsdelivr.net'))
+  // 9 Dec, mushaf 0001 (commit 342b7382): the SVG candidate chain is gone on purpose. A page image is now a byte
+  // range out of the files.quran.app archive plus an inflate, so there is no URL an <img> can be pointed at and
+  // the function returns nothing. The pin moved with the intended behaviour; it was not loosened.
+  assert.deepEqual(cands, [])
   assert.equal(cands.some(u => u.includes('govarjabbar')), false, 'no third-party account in the reader path')
 
   const worshipSrc = fs.readFileSync(new URL('../src/components/Worship.jsx', import.meta.url), 'utf8')

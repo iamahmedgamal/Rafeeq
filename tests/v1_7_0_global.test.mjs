@@ -37,7 +37,9 @@ test('V1.7.0 Mushaf fixes: non-clipping viewBox padding, PNG/SVG MIME separation
     // Floor, not an exact count: this list grows when we add real data, and an exact number
   // makes the suite red for the best possible reason. (Count sweep, 2026-12-06.)
   assert.ok(RECITERS.length >= 8, 'reciters: ' + RECITERS.length)
-  assert.equal(Object.keys(EVERYAYAH_FOLDERS).length, 8)
+  // 9 Dec, mushaf 0003 (commit e5d76c97): the curated table from quranicaudio and everyayah is 39 entries, one
+  // folder each. The pin moved with the intended behaviour; it was not loosened.
+  assert.equal(Object.keys(EVERYAYAH_FOLDERS).length, 39)
   const urls = buildEveryAyahUrls('ar.husary', 2, 256)
   assert.equal(urls[0], 'https://everyayah.com/data/Husary_128kbps/002256.mp3')
   assert.equal(urls[1], 'https://mirrors.quranicaudio.com/everyayah/Husary_128kbps/002256.mp3')
