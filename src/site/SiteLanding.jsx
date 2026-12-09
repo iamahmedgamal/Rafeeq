@@ -7,9 +7,9 @@ import { liveConfiguration, liveSection } from '../utils/liveControl'
 // countdown is stale the day after it was taken.
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, BookOpen, Bot, Check, ChevronDown, Download, Gift, Landmark, Lock, ShieldCheck, Share2, ShoppingBag, Sparkles, Star, Train, Users, X } from 'lucide-react'
-import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore'
+import { doc, getDoc, getDocFromServer, serverTimestamp, setDoc } from 'firebase/firestore'
 import { auth, db } from '../firebase'
-import { downloadOnce, eventDocId, eventMeta } from '../utils/eventMeta.js'
+import { downloadOnce, eventDocId, eventMeta, forgetDownloadClick } from '../utils/eventMeta.js'
 import { APK_URL } from '../config'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 // One hour of landing settings on the device: the two documents behind the pricing block and the download card
@@ -144,7 +144,26 @@ export function logDownloadClick(version) {
     const meta = eventMeta({ storage: globalThis.localStorage, userAgent: globalThis.navigator?.userAgent })
     // The id is fixed by the account and the version, so the same click from a second tab or a retry lands on the
     // same row instead of adding a second one (firestore.rules accepts no other id).
-    setDoc(doc(db, 'events', eventDocId(uid, `landing_download:${v}`)), { p: `landing_download:${v}`, ts: serverTimestamp(), u: uid, ...meta, v }).catch(() => {})
+    //
+    // setDoc answers when the row is queued on this device, not when the server has it, so the click is counted only
+    // after the server's own copy is read back. The read is tried twice, and when the row is still not there the
+    // «once» mark is released: the next click retries the same document instead of the click vanishing quietly.
+    const landed = async () => {
+      try {
+        const snap = await getDocFromServer(doc(db, 'events', eventDocId(uid, `landing_download:${v}`)))
+        return typeof snap?.exists === 'function' ? snap.exists() : Boolean(snap)
+      } catch { return false }
+    }
+    ;(async () => {
+      try {
+        await setDoc(doc(db, 'events', eventDocId(uid, `landing_download:${v}`)), { p: `landing_download:${v}`, ts: serverTimestamp(), u: uid, ...meta, v })
+        if (await landed()) return
+        if (await landed()) return
+        forgetDownloadClick(globalThis.localStorage, v)
+      } catch {
+        forgetDownloadClick(globalThis.localStorage, v)
+      }
+    })()
   } catch {}
 }
 

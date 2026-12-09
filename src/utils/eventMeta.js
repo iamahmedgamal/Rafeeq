@@ -58,6 +58,13 @@ export const eventDocId = (uid, p) => {
 // One download click per browser per version, kept across sessions. A person clicking twice is one intent to
 // download; counting it twice is how a click count starts looking like a crowd.
 const clickKey = version => `rfq_dl_once_${version}`
+// A click mark is only honest once the server has the row. When the write never landed the mark is released, so the
+// person's next click tries again instead of the count being lost for good.
+export const forgetDownloadClick = (storage, version) => {
+  try {
+    storage?.removeItem(clickKey(version))
+  } catch {}
+}
 export const downloadOnce = (storage, version) => {
   try {
     const key = clickKey(version)
