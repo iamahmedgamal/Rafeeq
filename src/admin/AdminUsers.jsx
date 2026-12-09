@@ -7,13 +7,14 @@ import { USER_EXPORT_HEADERS, publicUserRow } from './reportExport'
 import { catalogSearchKey } from '../utils/catalogBrowse'
 import { useMemo, useState } from 'react'
 import { Download, Search } from 'lucide-react'
-import { Badge, Button, Card, DataTable, PageHeader, Segmented, Stat, fmtNum, inputCls } from './ui'
+import { Badge, Button, Card, DataTable, Empty, PageHeader, Segmented, Stat, fmtNum, inputCls } from './ui'
 import { useMetricClock } from './useMetricClock'
 import { useAdminSummary } from './useAdminSummary.js'
 import { isStale } from './summaryModel.js'
 import { PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, providerOf, toDate, userActivitySegment } from './analytics'
 import { accountLabel, shownOr } from './userRowLabel'
 import { PAGE_SEARCH_NOTE, PAGE_SIZE, countContradiction, pageFootText } from './pagedSources'
+import { usersEmptyCopy } from './usersEmptyState.js'
 import FootLine from './FootLine'
 
 const rel = v => {
@@ -64,6 +65,8 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
   const proFilterUnavailable = seg === 'pro' && unreadRecords > 0
   const act = activeUsers(d.users || [], metricNow)
   const google = rows.filter(r => r.provider === 'google.com').length
+  // A filter that matched nothing is not an empty database. Say which page the filter ran on and what to try.
+  const emptyCopy = usersEmptyCopy({ prov, seg, search: q, loaded: loadedUsers, total: d.st?.usersTotal })
 
   const columns = [
     { key: 'displayName', label: 'الحساب', render: r => { const label = accountLabel(r); return (
@@ -71,7 +74,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
         <button type="button" className="block max-w-full truncate text-start font-semibold text-brand hover:underline dark:text-mint" onClick={event=>{event.stopPropagation();openUser360(r.uid)}}>{label.name}{r.username && <span className="ms-1.5 text-xs font-normal text-brand" dir="ltr">@{r.username}</span>}</button>
         {label.sub && <p className="truncate text-sm text-slate-500 dark:text-slate-400" dir="auto" style={{ textAlign: 'start' }}>{label.sub}</p>}
       </div>) } },
-    { key: 'provider', label: 'طريقة محفوظة', render: r => <Badge tone={r.provider === 'anonymous' ? 'neutral' : 'brand'}>{PROVIDER_LABELS[r.provider] || r.provider}</Badge> },
+    { key: 'provider', label: 'طريقة محفوظة', render: r => <Badge tone={providerOf(r) === 'anonymous' ? 'neutral' : 'brand'}>{PROVIDER_LABELS[providerOf(r)] || providerOf(r)}</Badge> },
     { key: 'platform', label: 'نظام جهاز آخر دخول', render: r => <span className="text-sm">{shownOr(PLATFORM_LABELS[r.platform] || r.platform)}{shownOr(r.appVersion, '') && <span className="ms-1 text-slate-400 rf-num" dir="ltr">v{shownOr(r.appVersion, '')}</span>}</span> },
     { key: 'isPro', label: 'الباقة', sort: r => (r.pro.isPro ? 1 : 0), render: r => (r.pro.isPro ? <Badge tone="pro">Pro</Badge> : <span className="text-sm text-slate-600 dark:text-slate-400">{r.recordsRead ? (r.sub ? (r.pro.tier === 'expired' ? `منتهي${r.pro.expiresAt ? ' ' + arDateTime(r.pro.expiresAt, { time: false, timeZone: 'Africa/Cairo' }) : ''}` : 'مجاني') : 'مفيش سجل اشتراك') : <span title="سجل الاشتراك لسه ما اتقراش">لسه ما اتقراش</span>}</span>) },
     { key: 'points', label: 'النقاط', align: 'end', render: r => <span className="rf-num">{fmtNum(profiles.has(r.uid)?r.points:null)}</span> },
@@ -111,7 +114,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
         </div>
         <p className="border-b border-line px-3 py-1.5 text-xs text-slate-500 dark:border-night-line dark:text-slate-400">{PAGE_SEARCH_NOTE} · الفلاتر كمان على المحمّل</p>
         {d.recordsError&&<p role="alert" className="border-b border-line px-3 py-2 text-xs leading-6 text-amber-700 dark:border-night-line dark:text-amber-300">{sourceMessage(d.recordsError)}</p>}
-        {proFilterUnavailable ? <p role="alert" className="p-4 text-sm text-rose-700 dark:text-rose-300">ملفات المجتمع ما اتحمّلتش؛ فلتر Pro مش متاح دلوقتي. حدّث البيانات أو اختار فلتر تاني.</p> : <DataTable label="جدول المستخدمين" columns={columns} rows={filtered} onRowClick={r => openUser360(r.uid)} cardRender={r => (
+        {proFilterUnavailable ? <p role="alert" className="p-4 text-sm text-rose-700 dark:text-rose-300">ملفات المجتمع ما اتحمّلتش؛ فلتر Pro مش متاح دلوقتي. حدّث البيانات أو اختار فلتر تاني.</p> : <DataTable label="جدول المستخدمين" columns={columns} rows={filtered} empty={emptyCopy ? <Empty title={emptyCopy.title} body={emptyCopy.body} /> : undefined} onRowClick={r => openUser360(r.uid)} cardRender={r => (
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
               <p className="truncate font-semibold text-brand dark:text-mint">{accountLabel(r).name}</p>
@@ -119,7 +122,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{shownOr(PLATFORM_LABELS[r.platform] || r.platform)}{shownOr(r.appVersion, '') ? ` · v${shownOr(r.appVersion, '')}` : ''} · {r.native ? 'التطبيق مثبّت' : 'جلسة ويب'} · آخر ظهور {rel(r.lastSeen || r.firstSeen)}</p>
             </div>
             <div className="flex shrink-0 flex-col items-end gap-1">
-              <Badge tone={r.provider === 'anonymous' ? 'neutral' : 'brand'}>{PROVIDER_LABELS[r.provider] || r.provider}</Badge>
+              <Badge tone={providerOf(r) === 'anonymous' ? 'neutral' : 'brand'}>{PROVIDER_LABELS[providerOf(r)] || providerOf(r)}</Badge>
               {r.pro.isPro && <Badge tone="pro">Pro</Badge>}
             </div>
           </div>)} initialSort={{ key: 'lastAt', dir: 'desc' }} pageSize={PAGE_SIZE} />}
