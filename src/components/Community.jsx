@@ -920,7 +920,6 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
           </div>}
           {!(tagFilter === 'saved' ? savedLoading || savedError || savedMore : loading || feedError) && !visiblePosts.length && <div role="status" className="flex flex-col items-center gap-1 rounded-3xl bg-white p-6 text-center dark:bg-night-2"><span className="mb-1 grid h-12 w-12 place-items-center rounded-2xl bg-brand/10 text-brand-ink dark:bg-mint/10 dark:text-mint">{tagFilter==='saved'?<Bookmark size={22} />:<MessageSquare size={22} />}</span><p className="text-sm font-extrabold text-ink dark:text-white">{tagFilter==='saved'?'مفيش محفوظات لسه':'لسه مفيش مشاركات هنا'}</p><p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{tagFilter==='saved'?'احفظ أي مشاركة بعلامة الحفظ وهتلاقيها هنا.':'ابدأ بأول سؤال أو نصيحة، أو جرّب قسم تاني.'}</p>{tagFilter!=='all'&&<button type="button" onClick={()=>setTagFilter('all')} className="mt-2 min-h-11 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">اعرض كل المشاركات</button>}</div>}
           {visiblePosts.map(rawP => { const p = resolveAuthor(rawP)
-            const tr = getTierForPoints(p.authorPoints || 0)
             const tagObj = activeTags.find(t => t.id === (p.tag || 'question')) || POST_TAGS.find(t => t.id === (p.tag || 'question')) || activeTags[0] || POST_TAGS[0]
             const myV = myVotes[`post_${p.id}`] || 0
             const isOwner = user?.uid === p.uid
@@ -936,28 +935,38 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                     <button onClick={() => openUserModal(p.uid, p.authorName, p.authorAvatar, p.authorIsPro, p.isOfficialRafeeq)} className="flex min-w-0 flex-1 items-start gap-2.5 text-right">
                       <AvatarSvg still avatarId={p.authorAvatar} frameId={p.authorFrame} studioAvatar={visibleProfileAsset(studioAssets,p.authorAvatar,'avatar',p.authorIsPro)} studioFrame={visibleProfileAsset(studioAssets,p.authorFrame,'frame',p.authorIsPro)} isOfficial={p.isOfficialRafeeq} isPro={p.authorIsPro} size="sm" />
                       <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-                          <span className={'max-w-full break-words text-sm font-extrabold hover:underline ' + (p.authorIsPro && p.authorNameColor ? 'rf-glow-name' : '')} style={p.authorIsPro && p.authorNameColor ? { color: p.authorNameColor } : undefined}>{p.authorName}</span>
-                          {(p.isOfficialRafeeq || p.authorVerified) && <BadgeCheck size={14} className="shrink-0 fill-sky-500 text-white" aria-label="حساب موثّق" />}
+                        {/* One line for identity: PRO, then the name, then its verified tick. The name is the only
+                            thing that gives way. It wraps rather than truncates: a name is an identity, and
+                            tests/v2_10_1_regressions.test.mjs guards the name against truncation. Ahmed, 9 Dec:
+                            PRO first, name after it, no line of its own for the name. */}
+                        <div className="flex items-center gap-x-1.5">
                           {/* The Pro pill shimmers on a loop. In a feed that is one more thing moving beside the
                               name, so the badge keeps its colours and drops the sweep; the profile sheet keeps it. */}
                           {HEALTH_FEATURES && !p.isOfficialRafeeq && p.authorIsPro && <span className={`shrink-0 whitespace-nowrap rounded-full bg-nile font-extrabold text-brass ${badgeCls}`}>PRO</span>}
+                          <span className={'min-w-0 max-w-full break-words text-sm font-extrabold hover:underline ' + (p.authorIsPro && p.authorNameColor ? 'rf-glow-name' : '')} style={p.authorIsPro && p.authorNameColor ? { color: p.authorNameColor } : undefined}>{p.authorName}</span>
+                          {(p.isOfficialRafeeq || p.authorVerified) && <BadgeCheck size={14} className="shrink-0 fill-sky-500 text-white" aria-label="حساب موثّق" />}
+                        </div>
+                        {/* One row for the role chip, handle, rank and time. Everything is shrink-0 except the
+                            handle, the only item allowed to give way, so the row never becomes a third line.
+                            Ahmed, 9 Dec. */}
+                        <div className="mt-0.5 flex items-center gap-x-1.5 text-xs text-slate-400">
+                          {/* The card shows the first word of the role («مشرف», not «مشرف المجتمع»). The full label
+                              needs 105px and the row only has 256: it was pushing @handle down to 67px against the
+                              85 it needs, and the handle is the person's identity. The sheet shows it in full.
+                              Ahmed, 9 Dec. */}
                           {p.authorCustomTag?.label && (
                             <span className={`shrink-0 whitespace-nowrap rounded-full font-extrabold ${badgeCls}`} style={{ backgroundColor: p.authorCustomTag.bg || '#123F46', color: p.authorCustomTag.text || '#F4B942' }}>
-                              {p.authorCustomTag.label}
+                              {p.authorCustomTag.label.split(' ')[0]}
                             </span>
                           )}
-                        </div>
-                        <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-400">
                           {/* @handle was slate-400 on the card: 2.31:1 at 12px. slate-600 clears 4.5:1 on both card backgrounds. */}
-                          {p.authorUsername && <span dir="ltr" className="max-w-full break-all font-semibold text-slate-600 dark:text-slate-300">@{p.authorUsername}</span>}
+                          {p.authorUsername && <span dir="ltr" className="min-w-0 flex-1 truncate text-right font-semibold text-slate-600 dark:text-slate-300">@{p.authorUsername}</span>}
                           {/* A new member has no points, and printing «0 نقطة» beside the medal both tells them
                               they are a beginner and costs a whole line of header. The medal alone carries the rank;
                               the count appears once there is a count. Ahmed, 9 Dec. */}
-                          {!p.isOfficialRafeeq && <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full font-bold ${badgeCls} ${tr.bg} ${tr.text}`}><RankInsignia rankId={tr.id} size={18} still/>{p.authorPoints > 0 && <span>{formatPoints(p.authorPoints)} نقطة</span>}</span>}
                           {p.pinned && <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-900"><Pin size={9} />مثبت</span>}
                           {p.locked && <span className="inline-flex items-center gap-0.5 whitespace-nowrap rounded-full bg-slate-200 px-1.5 py-0.5 text-xs font-bold text-slate-700"><Lock size={9} />مغلق</span>}
-                          <CommunityTime row={p} lang={lang}/>
+                          <span className="shrink-0"><CommunityTime row={p} lang={lang}/></span>
                         </div>
                       </div>
                     </button>
@@ -973,7 +982,6 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                       <button onClick={() => setReportTarget({ targetType: 'post', postId: p.id, targetUid: p.uid })} aria-label="إبلاغ" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-slate-400 hover:text-amber-600"><Flag size={14} /></button>
                       </div></details>
                       </div>
-                      <button type="button" onClick={() => setTagFilter(tagFilter === tagObj.id ? 'all' : tagObj.id)} className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-2 text-xs font-bold transition hover:opacity-80 ${tagObj.color}`}>#{tagObj.label}</button>
                     </div>
                   </div>
                 </div>
@@ -997,15 +1005,20 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                 <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
                   <span className="inline-flex items-center overflow-hidden rounded-full bg-paper dark:bg-night">
                   <button aria-label="إعجاب" onClick={() => handleVote('post', p.id, null, 1)} className={'inline-flex min-h-11 items-center gap-1 px-3 font-bold active:scale-95 ' + (myV === 1 ? 'bg-emerald-600 text-white' : 'text-slate-600 dark:text-slate-300')}>
-                    <ThumbsUp size={13} />{p.likesCount || 0}
+                    <ThumbsUp size={13} />{p.likesCount > 0 && p.likesCount}
                   </button>
                   <button aria-label="عدم إعجاب" onClick={() => handleVote('post', p.id, null, -1)} className={'inline-flex min-h-11 items-center gap-1 px-3 font-bold active:scale-95 ' + (myV === -1 ? 'bg-rose-600 text-white' : 'text-slate-600 dark:text-slate-300')}>
-                    <ThumbsDown size={13} />{p.dislikesCount || 0}
+                    <ThumbsDown size={13} />{p.dislikesCount > 0 && p.dislikesCount}
                   </button>
                   </span>
                   <button onClick={() => toggleComments(p.id)} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-paper px-3.5 font-bold text-nile dark:bg-night dark:text-white">
                     <MessageSquare size={13} />{(p.commentsCount || 0) > 0 ? arabicCount(p.commentsCount, COMMENT_COUNT) : 'اكتب أول تعليق'}
                   </button>
+                  {/* The tag says what the post is about, not who wrote it, so it sits with the post's own counters
+                      instead of in the author's tools column, where it inherited that row's height and rendered as a
+                      block. As a chip it is one line of 12px text. It is still a button, so the ::before keeps a 44px
+                      touch target under a 28px chip. Ahmed, 9 Dec. */}
+                  <button type="button" onClick={() => setTagFilter(tagFilter === tagObj.id ? 'all' : tagObj.id)} className={`relative inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] font-bold leading-5 transition before:absolute before:-inset-y-2 before:inset-x-0 before:content-[''] hover:opacity-80 ${tagObj.color}`}>#{tagObj.label}</button>
                   {p.acceptedCommentId && <span className="inline-flex items-center gap-1 rounded-full bg-emerald/15 px-2.5 py-1 text-xs font-bold text-brand-ink"><Award size={12} />محلولة ✓</span>}
                 </div>
 
@@ -1184,7 +1197,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
           <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3" onClick={e => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-3">
-                <AvatarSvg avatarId={shownModal.avatarId} frameId={shownModal.frameId} studioAvatar={visibleProfileAsset(studioAssets,shownModal.avatarId,'avatar',shownModal.isPro)} studioFrame={visibleProfileAsset(studioAssets,shownModal.frameId,'frame',shownModal.isPro)} isOfficial={shownModal.isOfficial} isPro={shownModal.isPro} size="lg" />
+                <AvatarSvg still avatarId={shownModal.avatarId} frameId={shownModal.frameId} studioAvatar={visibleProfileAsset(studioAssets,shownModal.avatarId,'avatar',shownModal.isPro)} studioFrame={visibleProfileAsset(studioAssets,shownModal.frameId,'frame',shownModal.isPro)} isOfficial={shownModal.isOfficial} isPro={shownModal.isPro} size="lg" />
                 <div>
                   <h3 className="flex flex-wrap items-center gap-1.5 text-sm font-bold">
                     <span className={HEALTH_FEATURES && shownModal.isPro && shownModal.nameColor ? 'rf-glow-name' : ''} style={HEALTH_FEATURES && shownModal.isPro && shownModal.nameColor ? { color: shownModal.nameColor } : undefined}>{shownModal.displayName || 'مستخدم رفيق'}</span>

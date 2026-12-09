@@ -21,8 +21,11 @@ test('every avatar on the feed screen holds still, the composer one included', (
   ]) assert.match(community, shape, 'an avatar in the feed lost its still flag')
 })
 
-test('the profile sheet keeps its motion, so freezing the feed did not freeze the avatar itself', () => {
-  assert.match(community, /<AvatarSvg avatarId=\{shownModal\.avatarId\}/, 'the profile sheet avatar should still move')
+test('the profile sheet holds still too, so one avatar never moves in front of a post that does not', () => {
+  // Ahmed, 9 Dec: «خلّيه still في شيت البروفايل كمان». The card was frozen and the sheet was not, so the
+  // same avatar was a picture in the feed and a breathing character one tap later. Consistency wins over
+  // the intent behind the loop; the picker is where a Pro member still sees their avatar move.
+  assert.match(community, /<AvatarSvg still avatarId=\{shownModal\.avatarId\}/, 'the profile sheet avatar should hold still')
 })
 
 test('still drops the entrance as well as the loop', () => {
@@ -50,9 +53,11 @@ test('the Pro pill keeps its colours but not its sweep in the feed', () => {
   assert.ok(community.includes('rf-pro-shimmer rounded bg-nile'), 'the profile sheet PRO pill keeps its sweep')
 })
 
-test('the rank medal does not shine on its own in the feed', () => {
-  // The 3 s sheen fires the first time a post scrolls into view: still movement, still unasked for.
-  assert.match(community, /<RankInsignia rankId=\{tr\.id\} size=\{18\} still\/>/, 'the post header medal should not shine')
+test('no rank medal in the feed at all, and the profile sheet keeps its shine', () => {
+  // The 3 s sheen fires the first time a post scrolls into view: still movement, still unasked for. The
+  // medal left the post header entirely on 9 Dec (Ahmed: «شيل الميدالية من سطر 1»), so the strongest form
+  // of "it does not shine" is that the card renders none.
+  assert.ok(!/<RankInsignia rankId=\{tr\.id\} size=\{18\}/.test(community), 'the post header has no medal to shine')
   assert.match(community, /<RankInsignia rankId=\{tr\.id\} size=\{28\}\/>/, 'the profile sheet keeps its shine')
   assert.match(rank, /\{!still && <path className="rf-rank-sheen"/)
 })

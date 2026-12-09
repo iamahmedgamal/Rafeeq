@@ -17,9 +17,13 @@ test('the post header icons are 44px', () => {
   assert.equal(count(/min-h-11 min-w-11/g), 5, 'bookmark, ⋯ and the three menu items')
 })
 
-test('the ⋯ menu items and the tag chip are 44px', () => {
+test('the ⋯ menu items are 44px, and the tag chip is a one-line chip in the counters row', () => {
   assert.equal(count(/inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg/g), 3, 'edit, delete, report')
-  assert.match(src, /inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-2 text-xs font-bold/)
+  // The tag chip left the tools column for the counters row and became a real chip: 12px text, one line.
+  // It is still a button, so it draws at 28px and keeps a 44px touch target through a ::before that
+  // stretches 8px above and below it. The target is not optional; only the drawn size changed.
+  assert.match(src, /inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2\.5 py-1 text-\[12px\] font-bold leading-5/)
+  assert.match(src, /relative inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2\.5 py-1 text-\[12px\] font-bold leading-5 transition before:absolute before:-inset-y-2 before:inset-x-0 before:content-\[''\]/, 'the 28px chip still carries a 44px hit area')
 })
 
 test('the post actions row is 44px', () => {
