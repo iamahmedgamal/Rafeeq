@@ -6,6 +6,7 @@ import { arDate } from '../utils/dateFormat.js'
 import { hostOf, catalogueName } from '../utils/officialLinks.js'
 import { feeSourceHref, feeStateOf } from '../utils/feeState.js'
 import PRICES from '../data/transportPrices.index.json'
+import { loadProductSourceRows } from '../utils/productSourceList.js'
 import { transitSourceRows } from '../utils/transitSourceList.js'
 import { NEW_VISA_RECORDS } from '../data/visaGuidesNov30.js'
 import { SCHOOLS } from '../data/schools.js'
@@ -134,6 +135,16 @@ export default function SourcesPage({ lang = 'ar' }) {
     return { id: String(sc.id || sc.name), name: String(sc.name || ''), area: String(sc.area || ''), url: own || dir, own: !!own, read: isDate(sc.checkedAt) ? String(sc.checkedAt) : '' }
   }), [])
   const schoolShown = term ? schoolRows.filter(r => [r.name, r.area, r.url ? hostOf(r.url) : ''].join(' ').toLowerCase().includes(term)) : schoolRows
+  // Products and brands load when the group is opened: the sets are large and nothing else on the page needs them.
+  const [prod, setProd] = useState(null)
+  const [prodErr, setProdErr] = useState(false)
+  const openProducts = e => {
+    if (!e.target.open || prod || prodErr) return
+    loadProductSourceRows(() => import('../data/productsOpenFoodFacts.json')).then(setProd).catch(() => setProdErr(true))
+  }
+  const matchRow = r => !term || [r.name, r.url ? hostOf(r.url) : ''].join(' ').toLowerCase().includes(term)
+  const prodProducts = prod ? prod.products.filter(matchRow) : []
+  const prodBrands = prod ? prod.brands.filter(matchRow) : []
   const transitRows = useMemo(() => transitSourceRows(PRICES), [])
   const transitShown = term ? transitRows.filter(r => [r.covers, r.text, r.url ? hostOf(r.url) : ''].join(' ').toLowerCase().includes(term)) : transitRows
   const visaCount = visaShown.reduce((n, group) => n + group.sources.length, 0)
@@ -213,6 +224,46 @@ export default function SourcesPage({ lang = 'ar' }) {
             </span>
           </li>)}
         </ul>
+      </details>
+    </section>
+    <section data-testid="sources-products">
+      <details className="rounded-xl border border-line dark:border-night-line" onToggle={openProducts}>
+        <summary className="min-h-12 cursor-pointer p-3 font-bold text-nile dark:text-white">{en ? 'Products and brands' : 'المنتجات والعلامات'}</summary>
+        <div className="space-y-2 p-3">
+          {prodErr && <p>{en ? 'Could not load. Try again.' : 'مش قادر يحمّل. جرّب تاني.'}</p>}
+          {!prod && !prodErr && <p>{en ? 'Loading…' : 'بيحمّل…'}</p>}
+          {prod && <>
+            <p data-testid="sources-off">
+              Open Food Facts · {prod.offSummary.count} {en ? 'products, each with its own page' : 'منتج، لكل منتج صفحته'}
+              {prod.offSummary.read ? ' · ' + (en ? 'last read ' : 'آخر قراءة: ') + arDate(prod.offSummary.read) : ''}
+              {prod.offSummary.earlier.length > 0 ? ' · ' + (en ? 'earlier: ' : 'قراءات سابقة: ') + joinDays(prod.offSummary.earlier) : ''}
+            </p>
+            <details className="rounded-lg border border-line dark:border-night-line">
+              <summary className="min-h-11 cursor-pointer p-2 font-bold">{en ? 'Products' : 'منتجات'} ({prodProducts.length})</summary>
+              <ul data-testid="sources-product-list" className="space-y-1 p-2">
+                {prodProducts.map(r => <li key={r.id} className="flex flex-wrap items-center justify-between gap-x-2">
+                <span className="min-w-0">{r.name}</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">
+                  {r.url ? <a href={r.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(r.url)}</bdi></a> : (en ? 'no page' : 'مفيش صفحة')}
+                  {' · '}{r.read ? arDate(r.read) : (en ? 'no date' : 'مفيش تاريخ')}
+                </span>
+              </li>)}
+              </ul>
+            </details>
+            <details className="rounded-lg border border-line dark:border-night-line">
+              <summary className="min-h-11 cursor-pointer p-2 font-bold">{en ? 'Brands' : 'علامات'} ({prodBrands.length})</summary>
+              <ul data-testid="sources-brand-list" className="space-y-1 p-2">
+                {prodBrands.map(r => <li key={r.id} className="flex flex-wrap items-center justify-between gap-x-2">
+                <span className="min-w-0">{r.name}</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">
+                  {r.url ? <a href={r.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(r.url)}</bdi></a> : (en ? 'no page' : 'مفيش صفحة')}
+                  {' · '}{r.read ? arDate(r.read) : (en ? 'no date' : 'مفيش تاريخ')}
+                </span>
+              </li>)}
+              </ul>
+            </details>
+          </>}
+        </div>
       </details>
     </section>
     <ul className="space-y-2">
