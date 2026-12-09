@@ -1,6 +1,6 @@
 // Countries whose own published table sets the times differently from the provider's computation.
 //
-// The rule (the user's decision, 09/12/2026): a country with a published table wins over a more
+// The rule (the user's decision, 9 ديسمبر 2026): a country with a published table wins over a more
 // accurate astronomical computation. A person fasts and prays on the adhan of their own country, so
 // being ten minutes ahead of that adhan is the error that matters, even when the arithmetic behind
 // it is the better one. "More precise" is not "more correct" here.
@@ -49,19 +49,19 @@ export const PRAYER_OVERRIDES = {
   },
 }
 
-// Measured on 09/12/2026 and deliberately left without a row: Kazakhstan.
+// Measured on 9 ديسمبر 2026 and deliberately left without a row: Kazakhstan.
 //
-// The body's own monthly table (https://www.muftyat.kz/kk/namaz_times/, Astana 09/12/2026) puts Asr
+// The body's own monthly table (https://www.muftyat.kz/kk/namaz_times/, Astana 9 ديسمبر 2026) puts Asr
 // at 14:26 where the provider's Shafi computation puts it at 13:50: the Kazakh body counts Asr with
 // the Hanafi shadow (twice the object's shadow). The rest of its row is not reproducible from angles
 // either: the best fit over five published days leaves 3.3 minutes unexplained, and the same body's
 // own prayer site (namaz.muftyat.kz) answers 06:03/08:05/12:06/13:50/16:07/18:03 for the same city
 // and day, which is the plain provider computation, not the published table. Two official surfaces
 // 36 minutes apart are a school difference, not an astronomy one, and this screen computes one
-// method for all five prayers with no school setting (Ahmed's ruling, 05/12/2026). A row here would
+// method for all five prayers with no school setting (Ahmed's ruling, 5 ديسمبر 2026). A row here would
 // be half a table, so the 36-minute Asr gap stays written down instead of guessed at.
 
-// Checked on 09/12/2026 and left without a row: Bahrain.
+// Checked on 9 ديسمبر 2026 and left without a row: Bahrain.
 //
 // The Sunni Waqf's own page (https://www.sunniwaqf.com/online/شؤون-المساجد/Prayertime) names the method
 // the kingdom uses, «روزنامة الزبارة والبحرين» adopted in 1783, but publishes no times table on it: the

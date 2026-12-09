@@ -1,7 +1,7 @@
 // Cities offered under a chosen country, so a user outside Egypt is not limited to one city per
 // country. Provenance and the rules the list was built with:
 //   - Population ranking, English names and coordinates: GeoNames cities15000 (feature class P,
-//     PPLX excluded), top three per country on 06/12/2026. The country row's own city is excluded,
+//     PPLX excluded), top three per country on 6 ديسمبر 2026. The country row's own city is excluded,
 //     so every country listed here keeps its row and gains three more choices.
 //   - Arabic names: the Arabic Wikipedia article title of the same item where one exists, else the
 //     Wikidata Arabic label. Labels that read as administrative units (بلدية/محافظة/جامعة/مقاطعة/

@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { walkDataFiles, scanText } from '../scripts/dataDays.mjs'
+import path from 'node:path'
+import { walkDataFiles, scanText, PROVENANCE_KEYS } from '../scripts/dataDays.mjs'
 
 // Two counters, because src/data holds two kinds of day and only one of them may disappear.
 //
@@ -20,56 +21,18 @@ import { walkDataFiles, scanText } from '../scripts/dataDays.mjs'
 // Written 9 Dec 2026 (Ahmed), after the boycott brand notes were spelled out.
 const VISIBLE_BACKLOG = new Map([
   ['src/data/assistantInfo.js', 1, 'days in reader text are still numbers'],
-  ['src/data/brandLogosBatch2.js', 25, 'days in reader text are still numbers'],
-  ['src/data/brandLogosCommons.js', 40, 'days in reader text are still numbers'],
-  ['src/data/brandLogosCompanies.js', 12, 'days in reader text are still numbers'],
-  ['src/data/brandLogosFirstParty.js', 24, 'days in reader text are still numbers'],
-  ['src/data/busFareCoverage.js', 4, 'days in reader text are still numbers'],
-  ['src/data/cairoBusTariffLines.js', 597, 'days in reader text are still numbers'],
-  ['src/data/cairoCtaRoutes.js', 69, 'days in reader text are still numbers'],
   ['src/data/cairoPrintedStopKinds.js', 1, 'days in reader text are still numbers'],
   ['src/data/cairoTerminalCoverage.js', 1, 'days in reader text are still numbers'],
-  ['src/data/cairoTerminals.js', 7, 'days in reader text are still numbers'],
-  ['src/data/cairoTerminalStations.js', 134, 'days in reader text are still numbers'],
-  ['src/data/ctaPrintedRoutes.js', 2, 'days in reader text are still numbers'],
+  ['src/data/cairoTerminals.js', 4, 'days in reader text are still numbers'],
   ['src/data/dailyCardDeck.js', 1, 'days in reader text are still numbers'],
-  ['src/data/datasets.js', 4, 'days in reader text are still numbers'],
-  ['src/data/egyptHolidays.js', 5, 'days in reader text are still numbers'],
   ['src/data/embassyChecks.js', 1, 'days in reader text are still numbers'],
-  ['src/data/enrDatedReads.js', 3, 'days in reader text are still numbers'],
-  ['src/data/enrSampleFares.js', 14, 'days in reader text are still numbers'],
-  ['src/data/enrStations.js', 1, 'days in reader text are still numbers'],
-  ['src/data/enrTimeConflicts.js', 4, 'days in reader text are still numbers'],
-  ['src/data/gizaLines.js', 698, 'days in reader text are still numbers'],
-  ['src/data/governance.js', 13, 'days in reader text are still numbers'],
-  ['src/data/governorateTariffs.js', 22, 'days in reader text are still numbers'],
+  ['src/data/enrDatedReads.js', 2, 'days in reader text are still numbers'],
+  ['src/data/gizaLines.js', 2, 'days in reader text are still numbers'],
   ['src/data/hijriEgyptStarts.js', 4, 'days in reader text are still numbers'],
-  ['src/data/nileBus.js', 1, 'days in reader text are still numbers'],
-  ['src/data/officesDirectory.js', 774, 'days in reader text are still numbers'],
-  ['src/data/officialOfficePlaces.js', 5, 'days in reader text are still numbers'],
-  ['src/data/places.js', 7, 'days in reader text are still numbers'],
-  ['src/data/prayerCountryCities.js', 1, 'days in reader text are still numbers'],
-  ['src/data/prayerCountryOverrides.js', 8, 'days in reader text are still numbers'],
-  ['src/data/prayerMethodScope.js', 1, 'days in reader text are still numbers'],
-  ['src/data/productBrandFromSource.js', 5, 'days in reader text are still numbers'],
-  ['src/data/schools.js', 42, 'days in reader text are still numbers'],
-  ['src/data/schoolsEgyptSchoolsInfo.js', 2390, 'days in reader text are still numbers'],
-  ['src/data/serviceOrder.js', 1, 'days in reader text are still numbers'],
-  ['src/data/serviceRequestCases.js', 59, 'days in reader text are still numbers'],
-  ['src/data/serviceResearch.js', 5, 'days in reader text are still numbers'],
-  ['src/data/services.js', 174, 'days in reader text are still numbers'],
-  ['src/data/serviceSourceMap.js', 112, 'days in reader text are still numbers'],
-  ['src/data/servicesRemoved.js', 1, 'days in reader text are still numbers'],
-  ['src/data/superjetSample.js', 2, 'days in reader text are still numbers'],
-  ['src/data/superjetSample24.js', 2, 'days in reader text are still numbers'],
-  ['src/data/timeZoneCountries.js', 1, 'days in reader text are still numbers'],
-  ['src/data/transit.js', 521, 'days in reader text are still numbers'],
-  ['src/data/utilityRates.js', 1, 'days in reader text are still numbers'],
+  ['src/data/transit.js', 23, 'days in reader text are still numbers'],
   ['src/data/vaccineEvidence.js', 1, 'days in reader text are still numbers'],
-  ['src/data/variants.js', 6, 'days in reader text are still numbers'],
-  ['src/data/visaGuides.js', 28, 'days in reader text are still numbers'],
-  ['src/data/visaGuidesNov30.js', 10, 'days in reader text are still numbers'],
-  ['src/data/worship.js', 2, 'days in reader text are still numbers'],
+  ['src/data/variants.js', 1, 'days in reader text are still numbers'],
+  ['src/data/visaGuides.js', 3, 'days in reader text are still numbers'],
 ])
 
 const MACHINE = new Map([
@@ -77,29 +40,62 @@ const MACHINE = new Map([
   ['src/data/assistantInfo.js', 1],
   ['src/data/boycottBrandReference.js', 1685],
   ['src/data/brandPolicyRelationships.js', 15],
+  ['src/data/busFareCoverage.js', 2],
+  ['src/data/cairoBusTariffLines.js', 298],
+  ['src/data/cairoCtaRoutes.js', 69],
+  ['src/data/cairoTerminalStations.js', 134],
   ['src/data/companyIdentityReference.js', 1],
   ['src/data/ctaPrintedRoutes.js', 1],
   ['src/data/dailyCardDeck.js', 1],
   ['src/data/egyptHolidays.js', 8],
+  ['src/data/enrDatedReads.js', 1],
+  ['src/data/enrSampleFares.js', 8],
+  ['src/data/enrTimeConflicts.js', 2],
   ['src/data/family.js', 20],
-  ['src/data/gizaLines.js', 2],
-  ['src/data/governance.js', 40],
-  ['src/data/governorateTariffs.js', 14],
+  ['src/data/gizaLines.js', 641],
+  ['src/data/governance.js', 46],
+  ['src/data/governorateTariffs.js', 36],
   ['src/data/nileBus.js', 1],
   ['src/data/officesDirectory.js', 3646],
   ['src/data/places.js', 13],
+  ['src/data/prayerCountryOverrides.js', 3],
+  ['src/data/productBrandFromSource.js', 5],
   ['src/data/productsSeed.js', 375],
-  ['src/data/schools.js', 155],
-  ['src/data/schoolsEgyptSchoolsInfo.js', 821],
-  ['src/data/serviceResearch.js', 229],
-  ['src/data/services.js', 130],
-  ['src/data/serviceSourceMap.js', 1],
+  ['src/data/schools.js', 175],
+  ['src/data/schoolsEgyptSchoolsInfo.js', 2426],
+  ['src/data/serviceRequestCases.js', 59],
+  ['src/data/serviceResearch.js', 230],
+  ['src/data/services.js', 281],
+  ['src/data/serviceSourceMap.js', 113],
+  ['src/data/superjetSample.js', 1],
+  ['src/data/superjetSample24.js', 2],
   ['src/data/transferTips.js', 36],
-  ['src/data/transit.js', 1774],
+  ['src/data/transit.js', 2151],
   ['src/data/utilityRates.js', 7],
-  ['src/data/variants.js', 37],
-  ['src/data/visaGuides.js', 36],
+  ['src/data/variants.js', 38],
+  ['src/data/visaGuides.js', 61],
+  ['src/data/visaGuidesNov30.js', 8],
   ['src/data/worship.js', 1],
+])
+
+// PROVENANCE is a day the data keeps and nothing reads: no file under src, api, server or scripts mentions the key,
+// so it is neither text a person sees nor a machine date the code compares. Like MACHINE this is a register, not a
+// ceiling: each file's count is recorded, growth and drop both fail until the number is updated, and a key that
+// gains a reader moves to MACHINE_KEYS in the same patch with that reader named.
+const PROVENANCE = new Map([
+  ['src/data/brandLogosBatch2.js', 25],
+  ['src/data/brandLogosCommons.js', 40],
+  ['src/data/brandLogosCompanies.js', 12],
+  ['src/data/brandLogosFirstParty.js', 24],
+  ['src/data/ctaPrintedRoutes.js', 1],
+  ['src/data/datasets.js', 4],
+  ['src/data/gizaLines.js', 1],
+  ['src/data/governance.js', 6],
+  ['src/data/places.js', 3],
+  ['src/data/services.js', 22],
+  ['src/data/superjetSample.js', 1],
+  ['src/data/transit.js', 27],
+  ['src/data/variants.js', 4],
 ])
 
 const files = walkDataFiles('src/data')
@@ -121,7 +117,7 @@ test('a day in text a person reads is spelled, so the visible backlog only shrin
   const stale = [...VISIBLE_BACKLOG.keys()].filter(f => !found.has(f))
   assert.deepEqual(stale, [], 'these files hold no numeric day in reader text any more, so drop them from the backlog: ' + stale.join(', '))
   const total = [...found.values()].reduce((a, list) => a + list.length, 0)
-  assert.ok(total <= 5847, `reader-text days went up: ${total} > 5847`)
+  assert.ok(total <= 45, `reader-text days went up: ${total} > 45`)
 })
 
 test('the machine dates in src/data are registered and written as days', () => {
@@ -149,4 +145,50 @@ test('the machine dates in src/data are registered and written as days', () => {
   assert.deepEqual(stale, [], 'these files hold no machine date any more, so drop them from the register: ' + stale.join(', '))
   assert.deepEqual(drifted, [], 'these files changed their machine-date count, so set the register to the new number: ' + drifted.join(', '))
   console.log(`machine dates in src/data: ${total} across ${seen.size} files (report only, no ceiling)`)
+})
+
+function sourceFilesUnder(dir) {
+  const out = []
+  if (!fs.existsSync(dir)) return out
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, entry.name)
+    if (entry.isDirectory()) {
+      if (p.split(path.sep).join('/') === 'src/data') continue
+      out.push(...sourceFilesUnder(p))
+    } else if (/\.(js|jsx|mjs)$/.test(entry.name)) out.push(p)
+  }
+  return out
+}
+
+test('a provenance date is a day nothing reads, and its register cannot grow', () => {
+  const source = ['src', 'api', 'server', 'scripts']
+    .flatMap(sourceFilesUnder)
+    .filter(f => f.split(path.sep).join('/') !== 'scripts/dataDays.mjs') // the register names every key; it reads none
+    .map(f => [f, fs.readFileSync(f, 'utf8')])
+  const read = []
+  for (const key of PROVENANCE_KEYS) {
+    const pattern = new RegExp('\\b' + key + '\\b')
+    for (const [file, text] of source) if (pattern.test(text)) read.push(`${key} read in ${file}`)
+  }
+  assert.deepEqual(read, [], 'a provenance key must have no reader under src/api/server/scripts, so move it to MACHINE_KEYS and name its reader: ' + read.join(', '))
+
+  const unlisted = []
+  const stale = []
+  const drifted = []
+  const seen = new Set()
+  let total = 0
+  for (const file of files) {
+    const { provenance } = scanText(fs.readFileSync(file, 'utf8'))
+    if (!provenance) continue
+    seen.add(file)
+    total += provenance
+    const recorded = PROVENANCE.get(file)
+    if (recorded === undefined) unlisted.push(`${file}: ${provenance}`)
+    else if (recorded !== provenance) drifted.push(`${file}: registered ${recorded}, now ${provenance}`)
+  }
+  for (const file of PROVENANCE.keys()) if (!seen.has(file)) stale.push(file)
+  assert.deepEqual(unlisted, [], 'these data files hold a provenance date and are not registered: ' + unlisted.join(', '))
+  assert.deepEqual(stale, [], 'these files hold no provenance date any more, so drop them from the register: ' + stale.join(', '))
+  assert.deepEqual(drifted, [], 'these files changed their provenance-date count, so set the register to the new number: ' + drifted.join(', '))
+  console.log(`provenance dates in src/data: ${total} across ${seen.size} files (report only, no ceiling)`)
 })

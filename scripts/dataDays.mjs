@@ -17,6 +17,49 @@ export const MACHINE_KEYS = new Set([
   'checkedAt', 'publishedAt', 'updatedAt', 'verifiedAt', 'fareVerifiedAt', 'checked', 'updated', 'verified',
   'source', 'sourceUrl', 'url', 'href', 'id', 'tierSource', 'contentSource',
   'at', 'date', 'from', 'to', 'since', 'until',
+  // Provenance dates: a person never reads one of these as a day. Each has a consumer that compares it or
+  // formats it, named on its line, so it stays a machine date. Added 9 Dec 2026 (Ahmed: read the consumer
+  // before adding a key; a key with no consumer stays out and is still counted as reader text).
+  'sourceUpdatedAt',    // src/components/Schools.jsx:487 - arDate(s.sourceUpdatedAt)
+  'pageLastUpdated',    // src/utils/schoolFees.js:21 - the date schoolFees formats, falls back to sourceUpdatedAt
+  'sourceCheckedAt',    // src/utils/gizaLines.js:40 - copied into checkedAt
+  'reviewedAt',         // src/utils/liveControl.js:59 - isDate() and compared with today()
+  'sourceDocumentDate', // src/components/BusRowParts.jsx:116 - arDate(row.sourceDocumentDate)
+  'readAt',             // src/Admin.jsx:871 - arDateTime(new Date(user360.readAt))
+  'sampleDate',         // src/utils/trainSampleRows.js:26 - dates used as map keys
+  'readDate',           // src/components/SourcesPage.jsx:96 - isDate(page.readDate)
+  'sourceDate',         // src/components/SourcesPage.jsx:46 - isDate(f.sourceDate)
+  'feesReadAt',         // scripts/gen-seo.mjs:157 - the date the SEO meta is built from
+  'effectiveFrom',      // scripts/gen-seo.mjs:116 - arDate(s.effectiveFrom)
+  'ratesAsOf',          // scripts/gen-seo.mjs:117 - arDate(s.ratesAsOf)
+  'stepsAsOf',          // scripts/gen-seo.mjs:118 - arDate(s.stepsAsOf)
+  'legacyVerifiedAt',   // src/utils/dataValidation.js:126 - read when the service is validated
+  'lastVerified',       // src/utils/catalogEvidence.js:8 - the review date the evidence panel formats
+  'tripDate',           // src/utils/enrSample.js:42 - carried into the sample row the board formats
+  'readOn',             // src/components/EnrDatedSamples.jsx:111 - the read date the panel prints
+  'observedOn',         // src/components/Transit.jsx:938 - dmyAge(m.observedOn)
+  'travelDate',         // src/components/Transit.jsx:926 - arDate(tp.travelDate)
+  'sourcePublishedAt',  // src/utils/gizaLines.js:43 - becomes documentDate, a machine date
+])
+
+// A provenance date is a day the data keeps and nothing reads: no file under src, api, server or scripts mentions
+// the key, so it is neither a day a person reads nor a day the code compares. It stays a number and it gets its own
+// register, which may not grow: a key that gains a reader is moved to MACHINE_KEYS with that reader named, and the
+// test proves the absence of a reader on every run. Added 9 Dec 2026 (Ahmed: the proof is the test, not the comment).
+export const PROVENANCE_KEYS = new Set([
+  'citationDate',          // no reader in src/api/server/scripts (checked 9 Dec 2026)
+  'retrievedAt',           // no reader
+  'withheldAt',            // no reader
+  'nextReview',            // no reader
+  'govReadAt',             // no reader
+  'fileMetadataCreatedAt', // no reader
+  'fareCheckedAt',         // no reader
+  'hoursEffectiveFrom',    // no reader
+  'lastModified',          // no reader
+  'tiersSource',           // no reader
+  'lastUpdated',           // no reader
+  'queriedAt',             // no reader
+  'settledAt',             // no reader
 ])
 
 const KEY = /([A-Za-z_][A-Za-z0-9_]*|"[a-zA-Z]+")\s*:/g
@@ -28,6 +71,7 @@ export function scanText(text) {
   const visible = []
   // Where each machine day sits, so a test can check its form (yyyy-mm-dd) and not only count it.
   const machineList = []
+  const provenanceList = []
   let machine = 0
   const lines = text.split('\n')
   for (let i = 0; i < lines.length; i++) {
@@ -42,10 +86,11 @@ export function scanText(text) {
       if (urls.some(([a, b]) => a <= at && at < b)) { machine += 1; machineList.push({ line: i + 1, token: token[0], key: 'url' }); continue }
       const owner = keys.filter(k => k.at < at).pop()
       if (owner && MACHINE_KEYS.has(owner.key)) { machine += 1; machineList.push({ line: i + 1, token: token[0], key: owner.key }) }
+      else if (owner && PROVENANCE_KEYS.has(owner.key)) provenanceList.push({ line: i + 1, token: token[0], key: owner.key })
       else visible.push({ line: i + 1, token: token[0] })
     }
   }
-  return { visible, machine, machineList }
+  return { visible, machine, machineList, provenance: provenanceList.length, provenanceList }
 }
 
 export function walkDataFiles(root) {

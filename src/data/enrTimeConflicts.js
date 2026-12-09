@@ -1,6 +1,6 @@
 // Dated conflicts between the app's recorded train times and the official ENR booking portal, one signed-out read.
 // Source: https://obs.enr.gov.eg/o-city/obs/enr/railway/en/booktickets (public booking search, no login, no booking).
-// Travel date 2026-11-24, read 2026-11-22. Independent research batch, enr-app-43-row-audit.json (appIndex kept in the key order).
+// Travel date 24 نوفمبر 2026, read 22 نوفمبر 2026. Independent research batch, enr-app-43-row-audit.json (appIndex kept in the key order).
 // An entry is kept when the portal departure OR arrival differs from the app after 12h/24h normalization (arrival-only gaps are kept and worded as such).
 // This is a single date. A different day can have a different timetable, so these notes never replace the app's times.
 // Key: trainNo|app departure text. Value: [portal departure 24h, portal arrival 24h, portal type, [[class, fareEGP], ...]]

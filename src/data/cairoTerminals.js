@@ -6,7 +6,7 @@
 //      stations, and that file owns the list. This file keeps no second copy of it.
 //   2. The line count comes from the Transport for Cairo GTFS feed "gtfs_gcr_bronze"
 //      (https://static.transport-data.org/@tfc/tfc-cairo-gtfs-for-public-road-transport), CC BY 4.0,
-//      feed validity 2025-01-01 to 2025-12-31, fieldwork between 2019 and 2023, downloaded 2026-12-08.
+//      feed validity 1 يناير 2025 to 31 ديسمبر 2025, fieldwork between 2019 and 2023, downloaded 8 ديسمبر 2026.
 //      The feed covers 40 terminals that lines end at, with the number of distinct lines ending there.
 //
 // The join is exact or nothing. A survey terminal reaches a printed station only when the feed's own Arabic

@@ -1,4 +1,4 @@
-// Other household prices (research 30/11/2026). state: official = read on the official page, estimate = press/people only.
+// Other household prices (research 30 نوفمبر 2026). state: official = read on the official page, estimate = press/people only.
 export const UTILITY_RATES = [
   { id: 'electricity', title: 'شرائح الكهرباء المنزلية', state: 'official', checkedAt: '2026-11-30',
     lines: ['آخر جدول رسمي منشور (أبريل 2026)، بالقرش للكيلووات: 0 إلى 50 = 68، 51 إلى 100 = 78، 101 إلى 200 = 95، 201 إلى 350 = 155، 351 إلى 650 = 195، 651 إلى 1000 = 210، أكتر من 1000 = 258', 'رسوم خدمة العملاء في الشهر: 1، 2، 6، 11، 15، 25، 40 جنيه'],

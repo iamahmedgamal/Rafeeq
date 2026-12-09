@@ -1,4 +1,4 @@
-// Records taken out of the catalogue on 2026-12-07 by Ahmed's decision (كل حاجة غير محدد = فاكس).
+// Records taken out of the catalogue on 7 ديسمبر 2026 by Ahmed's decision (كل حاجة غير محدد = فاكس).
 // Kept only so a future fill knows the page existed. Not rendered anywhere.
 // mergedInto: the curated record that now carries its sourced facts (null = nothing to merge).
 // redirectTo: where a page that merged nothing still sends a reader. The services index, never a 404: the link

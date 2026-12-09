@@ -1,6 +1,6 @@
 // Which country a phone's own time zone belongs to, used for the prayer times when there is no
 // location fix and no country picked, so a user in Riyadh is not shown Cairo times.
-// Generated, not typed. Sources, read 07/12/2026: IANA zone.tab
+// Generated, not typed. Sources, read 7 ديسمبر 2026: IANA zone.tab
 // (https://raw.githubusercontent.com/eggert/tz/main/zone.tab) for the country each zone belongs to,
 // IANA backward links plus moment-timezone packed data (2026f,
 // https://raw.githubusercontent.com/moment/moment-timezone/develop/data/packed/latest.json) for the

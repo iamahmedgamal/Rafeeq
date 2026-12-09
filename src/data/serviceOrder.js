@@ -1,4 +1,4 @@
-// Services display order proposal, 2026-11-28 (Africa/Cairo). Data only: category + priority per service id, no row content changes.
+// Services display order proposal, 28 نوفمبر 2026 (Africa/Cairo). Data only: category + priority per service id, no row content changes.
 // Rule: everyday civil documents and passport first, then vehicles, legal, social, business, utilities last. Order inside a category = priority (most requested first).
 // Judgment call (mine, not sourced): placement and priority. Writer: apply as a sort key (categoryOrder, priority) or reorder BUILTIN; keep ids unchanged.
 export const SERVICE_CATEGORIES = [

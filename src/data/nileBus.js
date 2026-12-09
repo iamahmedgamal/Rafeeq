@@ -1,4 +1,4 @@
-// Nile bus (الأتوبيس النهري), sourced from 2026 press (read 29/11/2026). No fares and no coordinates are stored:
+// Nile bus (الأتوبيس النهري), sourced from 2026 press (read 29 نوفمبر 2026). No fares and no coordinates are stored:
 // sources conflict on the Qanater fare and nothing official gives landing coordinates.
 export const NILE_BUS = {
   mode: 'الأتوبيس النهري',

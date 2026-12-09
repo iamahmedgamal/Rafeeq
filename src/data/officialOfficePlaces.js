@@ -1,4 +1,4 @@
-// Official offices with the official site's own coordinates. Insurance: nosi.gov.eg office list. Traffic: traffic.moi.gov.eg unit map. Neither list publishes opening hours, so the hours field records that absence instead of staying empty (recorded 2026-12-08). Fetched 2026-11-30.
+// Official offices with the official site's own coordinates. Insurance: nosi.gov.eg office list. Traffic: traffic.moi.gov.eg unit map. Neither list publishes opening hours, so the hours field records that absence instead of staying empty (recorded 8 ديسمبر 2026). Fetched 30 نوفمبر 2026.
 export const OFFICIAL_INSURANCE_OFFICES=[
 {"id":"office-946","name":"وسط القاهره - قطاع حكومي و3 أقسام أخرى في نفس المبنى","gov":"القاهرة","area":"الازبكيه","address":"3 ش الألفى – القاهرة","lat":30.05417,"lng":31.245763,"hours":"غير معلنة في مصدر رسمي — تُراجع قبل الزيارة","phone":"02- 25927818 02- 25911625 / 02- 25937942 / 02-25911692","sourceUrl":"https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx","sectors":["وسط القاهره - قطاع حكومي","شمال القاهره - قطاع حكومي","المركز الرئيسى للقطاع العام والخاص","الزمالك - قطاع عام وخاص"],"phonesAll":["02- 25927818 02- 25911625","02- 25937942","02-25911692","02-25929267"],"addresses":["3 ش الألفى – القاهرة","3 ش الألفى - القاهرة","3 شارع الالفى القاهرة"]},
 {"id":"office-949","name":"ديوان منطقه جنوب القاهره - قطاع عام وخاص","gov":"القاهرة","area":"الازبكيه","address":"1 شارع 26 يوليو عمارة ماردينى","lat":30.0526943,"lng":31.2459621,"hours":"غير معلنة في مصدر رسمي — تُراجع قبل الزيارة","phone":"02-25908798 02-25900420","sourceUrl":"https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx"},
@@ -482,7 +482,7 @@ export const OFFICIAL_TRAFFIC_UNITS=[
 {"id":"office-1661","name":"نخل","gov":"شمال سيناء","lat":29.5424,"lng":33.4505,"hours":"غير معلنة في مصدر رسمي — تُراجع قبل الزيارة","sourceUrl":"https://traffic.moi.gov.eg/Arabic/Pages/default.aspx"}
 ]
 
-// Courts from the MOJ portal courts-locator (official addresses + portal coordinates, fetched 2026-12-01). 9 labor-court rows had transposed lat/lng on the portal; swapped back (addresses confirm the governorate complex). Same-pin complexes merged. Not wired to service pages yet.
+// Courts from the MOJ portal courts-locator (official addresses + portal coordinates, fetched 1 ديسمبر 2026). 9 labor-court rows had transposed lat/lng on the portal; swapped back (addresses confirm the governorate complex). Same-pin complexes merged. Not wired to service pages yet.
 export const OFFICIAL_COURTS=[
 {"id":"office-1688","name":"محكمة شمال القاهرة الابتدائية","gov":"القاهرة","address":"العباسية، عباسية، الوايلى، محافظة القاهرة‬","lat":30.072396209526467,"lng":31.287902923285852,"hours":"","sourceUrl":"https://moj.gov.eg/court/محكمة-شمال-القاهرة-الابتدائية"},
 {"id":"office-1689","name":"مجمع محاكم مصر الجديدة","gov":"القاهرة","address":"شارع الحجاز ميدان المحكمه مع تقاطع شارع ابو بكر الصديق مصر الجديده","lat":30.104666667288935,"lng":31.32966708465522,"hours":"","sourceUrl":"https://moj.gov.eg/"},
@@ -842,7 +842,7 @@ export const OFFICIAL_COURTS=[
 {"id":"office-2176","name":"محكمة أسوان العمالية","gov":"أسوان","address":"الطابق الثاني العلوي بمبنى مجمع محاكم أسوان - شارع كورنيش النيل - ميدان مجدي يعقوب.","lat":24.08562687886285,"lng":32.891839475000246,"hours":"","sourceUrl":"https://moj.gov.eg/court/محكمة-أسوان-العمالية"}
 ]
 
-// Real-estate tax offices with official coordinates from rta.gov.eg (102 of 396 rows; the rest are in OFFICES_DIRECTORY as cat rta). Fetched 2026-12-01. Not wired to service pages yet.
+// Real-estate tax offices with official coordinates from rta.gov.eg (102 of 396 rows; the rest are in OFFICES_DIRECTORY as cat rta). Fetched 1 ديسمبر 2026. Not wired to service pages yet.
 export const OFFICIAL_RTA_OFFICES=[
 {"id":"office-2203","name":"مأمورية شرم الشيخ ( مبانى - ملاهى )","gov":"جنوب سيناء","address":"شرم - حى النور - بجوار محكمة شرم الشيخ","lat":27.8831679,"lng":34.2952992,"hours":"","sourceUrl":"https://rta.gov.eg/offices-addresses/49"},
 {"id":"office-2208","name":"مأمورية دهب ( مبانى - ملاهى )","gov":"جنوب سيناء","address":"مجمع المصالح الحكومية بدهب","lat":28.486659,"lng":34.4945735,"hours":"","sourceUrl":"https://rta.gov.eg/offices-addresses/49"},
@@ -942,7 +942,7 @@ export const OFFICIAL_RTA_OFFICES=[
 {"id":"office-2596","name":"مأمورية سمسطا ( مبانى - اطيان )","gov":"بني سويف","address":"مركز سمسطا - شارع الجيش","lat":28.9274309,"lng":30.8541883,"hours":"","sourceUrl":"https://rta.gov.eg/offices-addresses/37"}
 ]
 
-// Water company offices with official coordinates from hcww.com.eg (subsidiaries + customer-service centers). Fetched 2026-12-01. Not wired to service pages yet.
+// Water company offices with official coordinates from hcww.com.eg (subsidiaries + customer-service centers). Fetched 1 ديسمبر 2026. Not wired to service pages yet.
 export const OFFICIAL_WATER_OFFICES=[
 {"id":"office-2598","name":"شركة مياه الشرب بالقاهرة","gov":"القاهرة","address":"42 ش رمسيس - القاهرة - امام مسجد الفتح","lat":30.0601622,"lng":31.2453109,"hours":"","phone":"25757416 - 25757828 - 25757325","sourceUrl":"https://www.cairo.gov.eg/ar/governorate-entities/companies/"},
 {"id":"office-2599","name":"شركة الصرف الصحى بالقاهرة","gov":"القاهرة","address":"32 ش رمسيس القاهرة","lat":30.05853307,"lng":31.24323205,"hours":"","phone":"0225779293 - 0225769239","sourceUrl":"http://www.gcsdc.com.eg/client-services.html"},

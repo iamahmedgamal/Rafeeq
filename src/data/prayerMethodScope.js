@@ -1,6 +1,6 @@
 // Which calculation methods a country may use, and which of them is its default.
 //
-// Where every row comes from: https://api.aladhan.com/v1/methods (read 09/12/2026) names the
+// Where every row comes from: https://api.aladhan.com/v1/methods (read 9 ديسمبر 2026) names the
 // issuing authority and the angles of each method id, and https://aladhan.com/calculation-methods
 // says a method belongs to the place of the authority that issues it. So a method is listed for a
 // country only when its published scope names that country. A country whose own body is not in the

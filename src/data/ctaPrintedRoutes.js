@@ -1,7 +1,7 @@
 // Cairo Transport Authority printed route table.
 // Source: the CTA route PDF at https://www.cairo.gov.eg/media/lezbftso/bus.pdf (18 pages, md5
 // c94d6aec38ce4f74798567c7eb2ec902). The file is a Word export whose metadata says it was created
-// 2021-12-27; that is file metadata, not a date printed on a page, so it is recorded as metadata and
+// 27 ديسمبر 2021; that is file metadata, not a date printed on a page, so it is recorded as metadata and
 // not used as a publication date. No page carries a printed date.
 //
 // How it was read: every row was taken from the page geometry, not from a guess about the layout. The

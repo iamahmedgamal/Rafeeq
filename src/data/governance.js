@@ -1,7 +1,7 @@
 // The record a service gets when nobody has entered one. It carries no source label, no source, no date and no
 // review promise, because a service that has not been looked at has none of those, and a fallthrough row that
 // inherited them would print evidence nobody earned: the card would name the Digital Egypt portal as the source of
-// a page no one opened, and the source block would print 2026-11-01 as the day it was reviewed. Every field the
+// a page no one opened, and the source block would print 1 نوفمبر 2026 as the day it was reviewed. Every field the
 // screens read off governance is deliberately empty here, so an unentered service shows nothing rather than a
 // plausible claim. status says what is true of it: it needs a review.
 export const GOV_META_DEFAULT = {

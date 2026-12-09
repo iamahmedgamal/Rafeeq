@@ -1,4 +1,4 @@
-// ENR station ids, read from the official booking API on 2026-12-08:
+// ENR station ids, read from the official booking API on 8 ديسمبر 2026:
 // GET https://obs.enr.gov.eg/api/v1/serviceTripPoints/stations?type=0&prefix=enr&project=enr
 // The booking engine knows only these stations. A stop outside this list has no id, so the live
 // seat check cannot ask about it and the screen offers the official link instead.

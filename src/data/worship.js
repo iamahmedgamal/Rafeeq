@@ -156,13 +156,13 @@ export const ADHKAR_CATS = [
   'الرقية والأدعية النبوية'
 ]
 
-// Adhkar policy (decided 05/12/2026, settled by the user): a dhikr stays in the set if it is sahih or
+// Adhkar policy (decided 5 ديسمبر 2026, settled by the user): a dhikr stays in the set if it is sahih or
 // hasan, and it does not go in if it is da'if or mawdu'. The line is "accepted narration", not the
 // single word "sahih": read strictly, "sahih only" would throw out the three-times mu'awwidhat, which
 // is hasan per al-Albani and which every morning and evening collection carries. Grading is never shown
 // to the reader; an item that does not pass is simply left out, so nobody has to weigh a chain while
 // using the app as worship.
-// Worked examples, all checked live on sunnah.com / dorar.net on 05/12/2026:
+// Worked examples, all checked live on sunnah.com / dorar.net on 5 ديسمبر 2026:
 // - «اللهم إني أصبحت أشهدك» (Abu Dawud 5069) is da'if per al-Albani, so it is not in the set.
 // - The seven-times «حسبي الله لا إله إلا هو عليه توكلت» (Abu Dawud 5081) is mawdu' per al-Albani, so
 //   it is out of both sets. The verse it quotes is Qur'an 9:129; what was fabricated is the
