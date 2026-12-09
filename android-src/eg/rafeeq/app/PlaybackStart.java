@@ -2,17 +2,20 @@ package eg.rafeeq.app;
 
 // Who asked for sound to start, what kind of stream it is, and whether there is anything to play.
 //
-// «لوحده على فكرة بيسمع القرآن... ما أعرفش بيسمع لوحده إزاي». Two different things can start sound in the service: a
-// recitation, which is something a listener wants back after a phone call interrupted it, and a live radio stream,
-// which has nothing to resume - the stream has moved on - so starting one again is a fresh start, and a fresh start
-// that nobody asked for is a phone playing the Quran in someone's pocket. The service needs one rule, and it needs to
-// be provable, so the rule lives here with no Android types: the build compiles this class and runs it, and the
-// service only asks it.
+// «لوحده على فكرة بيسمع القرآن... ما أعرفش بيسمع لوحده إزاي». Sound started in this app with nobody pressing play.
+// The service is asked to start by five different callers, and only two of them are a person: the page's own play
+// command and the notification's play button. A car, a headset, the system's media card and audio focus coming back
+// are requests the phone makes on its own, and each of them has played the Quran in someone's pocket or on a desk in
+// a quiet room. So the rule is one line: nothing starts unless a person pressed play. What was interrupted comes back
+// with a press too, which is the only way a person can tell the difference between a call that ended and a service
+// the system restarted an hour later.
+//
+// The rule needs to be provable, so it lives here with no Android types: the build compiles this class and runs it,
+// and the service only asks it.
 //
 // Every argument is its own type, and none of them is a boolean. Three booleans-in-a-row cannot be told apart at a
 // call site: mayResume(loaded, live, origin) with two of them swapped compiles without a word and silently inverts the
-// rule - a live stream starting from a system restart, a recitation refusing to come back. The enums make the swap a
-// compile error, which is the only kind of protection a refactor cannot quietly undo.
+// rule. The enums make the swap a compile error, which is the only kind of protection a refactor cannot quietly undo.
 public final class PlaybackStart {
   private PlaybackStart() {}
 
@@ -41,17 +44,18 @@ public final class PlaybackStart {
     return origin == Origin.APP || origin == Origin.NOTIFICATION;
   }
 
-  // Whether a stream of this kind may be started by a request from this origin. A recitation may come back from
-  // anything, because a call that ended should give the recitation back. A live stream may only be started by a
-  // person pressing play.
+  // Whether a stream of this kind may be started by a request from this origin. Nothing starts sound unless a person
+  // pressed play in this app or on its notification: a car, a headset, the media card and audio focus coming back are
+  // requests the phone makes on its own. StreamKind stays in the signature because a live stream has nothing to resume
+  // and a caller that cannot say which it holds is a caller that has not decided what it is playing.
   public static boolean mayStart(StreamKind kind, Origin origin) {
     if (kind == null) return false;
-    if (kind != StreamKind.LIVE) return true;
     return isUserInitiated(origin);
   }
 
   // The whole decision the service makes before it touches a player: there has to be something to play at all, and
-  // then the origin has to be allowed to start it.
+  // then the origin has to be a person. Both halves are needed - a press with nothing loaded must not make the service
+  // invent a track out of a URL it remembers, and a loaded queue must not start because a headset asked.
   public static boolean mayResume(StreamKind kind, LoadedState loaded, Origin origin) {
     if (loaded != LoadedState.LOADED) return false;
     return mayStart(kind, origin);

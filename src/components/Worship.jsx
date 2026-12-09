@@ -1043,7 +1043,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               artist: 'بث مباشر · تطبيق رفيق',
               artwork: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }]
             })
-            navigator.mediaSession.setActionHandler('play', () => { webRadioCtl.current.resume?.() })
+            // The radio's play is not offered to the media session: a car or a headset asking for play is the phone
+            // starting a live stream in someone's pocket. Pause and stop stay, because they only take sound away.
             navigator.mediaSession.setActionHandler('pause', () => { webRadioCtl.current.pause?.() })
             navigator.mediaSession.setActionHandler('stop', () => { radioRef.current?.pause(); setRadioOn(false); syncMediaPlaybackNotif(false) })
           } catch {}

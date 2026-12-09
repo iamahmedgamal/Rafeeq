@@ -731,9 +731,9 @@ public class RafeeqAudioService extends Service {
   }
 
   // origin says who asked for sound to start. The rule itself lives in PlaybackStart, which carries no Android types
-  // so the build can compile and run it: a recitation comes back from any origin, a live radio stream only from a
-  // press in the app or its notification. Restarting a live stream by itself is the sound that embarrasses a user in
-  // a public place, and a live stream has nothing to resume anyway.
+  // so the build can compile and run it: only a press in the app or on its notification starts anything. A car, a
+  // headset, the media card, audio focus coming back and a service the system restarted are all the phone asking, and
+  // each of them has played the Quran with nobody in the room asking for it.
   private void resumePlayback(PlaybackStart.Origin origin) {
     if (preparing || exo != null) return;
     // Nothing is loaded, so nothing may be resumed. A play request that does not come from the app — a media button,
@@ -848,14 +848,16 @@ public class RafeeqAudioService extends Service {
     liveStream = false;
     pausedByFocusLoss = false;
     retryCount = 0;
-    preparing = true;
-    // Applied once the entry is prepared: seeking before it is ready is a no-op.
+    // Nothing starts here. The system restarting the service is the phone asking, not a person: a recitation that
+    // comes back by itself is the same complaint as a radio that does, and the person who left the room is not there
+    // to stop it. The queue is restored so the notification and the page say what was playing, and one press picks it
+    // up where it stopped.
     pendingSeekMs = state.positionMs;
     trace("resume_restore:" + queueIndex + "/" + queue.size());
     publishRadio("idle");
+    publishPlayback("paused");
     updateSessionState();
     showNotification();
-    startUrl(curUrl);
     return true;
   }
 

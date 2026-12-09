@@ -143,7 +143,9 @@ function setWebMediaSession(title, artist) {
       album: 'رفيق',
       artwork: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }]
     })
-    navigator.mediaSession.setActionHandler('play', () => resumeRecitation())
+    // No 'play' handler on purpose. The media session's play comes from a car, a headset or the system's media card,
+    // and a request the phone makes on its own must not start the recitation: the person presses play in the app, and
+    // pause/stop from anywhere are always safe because they only ever take sound away.
     navigator.mediaSession.setActionHandler('pause', () => pauseRecitation())
     navigator.mediaSession.setActionHandler('stop', () => stopRecitation())
   } catch {}

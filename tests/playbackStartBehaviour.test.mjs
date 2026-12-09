@@ -8,9 +8,10 @@ import { fileURLToPath } from 'node:url'
 import { jdk } from './helpers/jdk.mjs'
 
 // These tests run the rule the audio service asks before it starts anything, instead of reading the line that asks
-// it. The case that matters is a live radio stream: it has nothing to resume, so any play request that did not come
-// from a person pressing play would be a fresh start nobody asked for, which is a phone playing the Quran in a
-// pocket. A recitation is the opposite case - after a call it should come back - and that has to keep working.
+// it. The case that matters is sound nobody asked for: a car, a headset, the media card, audio focus coming back and
+// the system restarting the service all ask the service to play, and every one of them has played the Quran in a
+// quiet room. Only the page's play command and the notification's play button are a person, and the rule refuses the
+// rest for a recitation exactly as it does for a live stream.
 //
 // PlaybackStart has no Android types on purpose, so this is the shipped class, compiled and run by javac.
 
@@ -48,14 +49,14 @@ test('a live stream starts only from a press in the app or its notification', (t
   assert.equal(got.live_null, '0', 'an origin that is not there is not a person')
 })
 
-test('a recitation still comes back from anything that asks for it', (t) => {
+test('a recitation starts only from a press, like everything else', (t) => {
   const got = run()
   if (!got) { t.skip('no JDK on this machine: the rule is a Java class, and it runs where one exists'); return }
   assert.equal(got.recitation_app, '1')
   assert.equal(got.recitation_notification, '1')
-  assert.equal(got.recitation_media_session, '1', 'a car play button gives the recitation back')
-  assert.equal(got.recitation_audio_focus, '1', 'a call that ended gives the recitation back')
-  assert.equal(got.recitation_system_restart, '1')
+  assert.equal(got.recitation_media_session, '0', 'a car or a headset does not start the recitation')
+  assert.equal(got.recitation_audio_focus, '0', 'a call that ended does not start it back by itself')
+  assert.equal(got.recitation_system_restart, '0', 'a service the system restarted does not start it back')
 })
 
 test('nothing loaded starts nothing, whoever asked', (t) => {
