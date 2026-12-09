@@ -77,6 +77,8 @@ import {auth,db,enablePush,ensureAuth,log,onForegroundPush,registerNativePushTok
 import {BUILTIN,EMERGENCY} from './data/services'
 import {tripsWithService,orphanTrips} from './utils/tripBasket'
 import {docKey,missingTripDocs,tripDocs,tripRows} from './utils/tripPapers'
+import {tripPapersCard} from './utils/dailyCardPersonal'
+import {cairoDay} from './utils/dailyCards'
 import {serviceSortKey} from './data/serviceOrder'
 import {VARIANTS as BUILTIN_VARIANTS,VARIANTS_NOTE} from './data/variants'
 import {visibleNote,stepsFor,stepsNotice,docsNotice,docsReadNote} from './utils/servicePapers'
@@ -241,6 +243,13 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     if(!added)import('./utils/syncDeletion.js').then(m=>m.tombstoneNow('expenses',[row],'rfq_trips')).catch(()=>{})
     flashTrip(tripToastText(added,s.name))}
   const tripToastEl=tripToast&&<div role="status" aria-live="polite" data-testid="trip-toast" className="rf-toast-down fixed inset-x-4 bottom-24 z-50 mx-auto max-w-md rounded-2xl bg-nile px-4 py-2.5 text-center text-xs font-bold text-white shadow-xl">{tripToast}</div>
+  // بطاقة «ورق ناقص» بتتحسب هنا، حيث الخدمات وحالاتها موجودة، وتتسلّم لشاشة البطاقات كـprop — الشاشة
+  // ما تحمّلش الخدمات تاني، عشان ما يبقاش عندنا نسختين من نفس الحقيقة.
+  const cardPersonal=useMemo(()=>{
+    const rows=tripRows(liveTrips,byId,varsOf)
+    const card=tripPapersCard(rows,docHave,cairoDay())
+    return card?[card]:[]
+  },[trips,docHave,items,VARIANTS])
   const doc=(t,i,have,s,v)=>{const key=dk(s,v,i),dep=findDep(docText(t),s.id)
     return <div key={key} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 px-3 py-2 dark:border-night-line">
       <button onClick={()=>setDocHave(p=>({...p,[key]:!p[key]}))} className="flex items-center gap-2 text-right">{docHave[key]?<CheckSquare size={18} className="text-emerald"/>:<Square size={18}/>}<span className={docHave[key]?'line-through opacity-60':''}>{t}</span></button>
@@ -1995,7 +2004,7 @@ export default function SuperApp({theme,setTheme}){
       {tab==='expenses'&&<Expenses focusAdd={expenseAdd} lang={lang}/>}
       {tab==='community'&&<Community studioAssets={studio?.assets} initialRoom={communityRoom} onOpenProfile={()=>openPortal('profile')} remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='vault'&&<Vault policy={policy} remoteCfg={remoteCfg} lang={lang}/>}
-      {tab==='cards'&&<CardsGallery key={cardId} initialId={cardId} lang={lang} title={section.title}/>}
+      {tab==='cards'&&<CardsGallery key={cardId} initialId={cardId} lang={lang} title={section.title} personal={cardPersonal}/>}
       {tab==='products'&&<ProductsDirectory lang={lang} title={section.title} initialQuery={productQuery} onConsumeInitialQuery={()=>setProductQuery('')}/>}
       {tab==='schools'&&<Schools onOpenService={id=>openPortal('services',{service:id})} lang={lang} initialQuery={schoolQuery} onConsumeInitialQuery={()=>setSchoolQuery('')}/>}
       {tab==='abroad'&&<Abroad lang={lang} initialSection={abroadSection} initialCountry={visaCountry} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined}/>}

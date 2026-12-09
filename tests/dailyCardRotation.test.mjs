@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { DEVOTIONAL_EVERY, SOURCE_CAP, isDevotionalDay, pickRotationCard, readLabel, rotationPool, withReadLabel } from '../src/utils/dailyCardRotation.js'
 import { budgetCard, goalCard, personalCards, transitCard } from '../src/utils/dailyCardPersonal.js'
@@ -66,7 +67,7 @@ test('مصروف الشهر والمشاوير من الصفوف المحفوظ�
     { id: 'tr_3', label: 'أتوبيس', cost: 10, at: '2026-11-20T08:00:00Z' }
   ], '2026-12-09')
   assert.equal(transit.id, 'me-transit-month')
-  assert.match(transit.body, /2 مشوار/)
+  assert.match(transit.body, /مشوارين/)
   assert.match(transit.body, /30/)
   assert.equal(budgetCard([]), null, 'مفيش صف مفيش بطاقة')
   assert.equal(transitCard([], '2026-12-09'), null)
@@ -80,9 +81,58 @@ test('أقرب هدف هو اللي بيطلع، وفاضل كام يوم بيت
     { id: 'g3', title: 'فات', category: 'شخصي', due: '2026-12-01' }
   ]
   const card = goalCard(goals, '2026-12-09')
-  assert.match(card.title, /الختمة/, 'الهدف الأقرب هو اللي بيطلع')
-  assert.match(card.body, /فاضل 2 يوم/)
+  assert.equal(card.title, 'هدفك القريب', 'عنوان الكارت ثابت ومقروء')
+  assert.match(card.body, /الختمة/, 'الهدف الأقرب هو اللي بيطلع، واسمه بيفتح السطر')
+  assert.match(card.body, /فاضل يومين/)
   const all = personalCards({ budget: [{ id: 'm_' + Date.parse('2026-12-05T10:00:00Z'), month: 'ديسمبر 2026', total: 900 }], transit: [{ id: 'tr_1', cost: 15, at: '2026-12-08T08:00:00Z' }], goals }, '2026-12-09')
   assert.equal(all.length, 3, 'التلاتة بيطلعوا مع بعض لما بياناتهم موجودة')
   assert.ok(all.every(card => card.kind === 'personal' && card.verifiedOn && card.attribution.includes('قراءة')))
+})
+
+test('ورق ناقص في مشوار محفوظ: البطاقة بتسمّي الناقص والخدمة، وبتختفي لما مفيش ناقص', async () => {
+  const { tripPapersCard } = await import('../src/utils/dailyCardPersonal.js')
+  const { tripRows } = await import('../src/utils/tripPapers.js')
+  const service = { id: 'passport', name: 'جواز السفر', docs: ['صورة البطاقة', 'شهادة الميلاد'], documentKeys: ['photo', 'birth'] }
+  const rows = tripRows([{ k: 'passport.x', svc: 'passport', v: null }], id => (id === 'passport' ? service : null), () => [])
+  const card = tripPapersCard(rows, {}, '2026-12-09')
+  assert.ok(card, 'فيه ناقص فالبطاقة بتطلع')
+  assert.equal(card.id, 'me-trip-papers')
+  assert.match(card.body, /جواز السفر/, 'بتسمّي الخدمة')
+  assert.match(card.body, /صورة البطاقة/, 'وبتسمّي الورقة الناقصة')
+  assert.equal(card.verifiedOn, '2026-12-09')
+  assert.equal(tripPapersCard(rows, { 'passport.x.photo': true, 'passport.x.birth': true }, '2026-12-09'), null, 'كل أوراقه جاهزة مفيش بطاقة')
+  assert.equal(tripPapersCard([], {}, '2026-12-09'), null, 'مفيش مشاوير مفيش بطاقة')
+})
+
+test('البطاقة بتوصل لشاشة البطاقات من App كـprop، مش بحساب تاني جوه الشاشة', () => {
+  const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
+  const gallery = readFileSync(new URL('../src/components/CardsGallery.jsx', import.meta.url), 'utf8')
+  assert.match(app, /tripPapersCard\(rows,docHave,cairoDay\(\)\)/, 'الحساب في App')
+  assert.match(app, /personal=\{cardPersonal\}/, 'والنتيجة بتتسلّم للشاشة')
+  assert.match(gallery, /personal=\[\]/, 'الشاشة بتاخد البطاقات كـprop')
+  assert.match(gallery, /\.\.\.\(personal\|\|\[\]\)/, 'وبتدمجها مع بطاقات الجهاز')
+  assert.doesNotMatch(gallery, /from '\.\.\/data\/services/, 'الشاشة ما بتحمّلش الخدمات تاني')
+})
+
+test('فاتورة آخر شهر سجّلته: الأرقام من صف له تاريخ، ولو مفيش صف مفيش بطاقة', async () => {
+  const { billCard } = await import('../src/utils/dailyCardPersonal.js')
+  const card = billCard([{ id: 'm_' + Date.parse('2026-12-05T10:00:00Z'), month: 'ديسمبر 2026', total: 900, elec: 320, water: 90, gas: 40 }])
+  assert.ok(card, 'فيه صف فالبطاقة بتطلع')
+  assert.equal(card.id, 'me-bill-month')
+  assert.match(card.body, /ديسمبر 2026 — كهربا 320/, 'الشهر والأرقام بينهم شرطة، مش نقطتين بيتفرقوا')
+  assert.match(card.body, /كهربا 320/)
+  assert.match(card.body, /مياه 90/)
+  assert.equal(card.verifiedOn, '2026-12-05', 'تاريخ الصف هو تاريخ القراءة')
+  assert.equal(billCard([]), null)
+  assert.equal(billCard([{ id: 'm_' + Date.parse('2026-12-05T10:00:00Z'), month: 'ديسمبر', total: 900 }]), null, 'من غير فواتير مفيش بطاقة')
+})
+
+test('ورد الختمة: عدد الأيام المعلّمة في آخر 7 أيام، وما بيتعدّاش أسبوع', async () => {
+  const { khatmahCard } = await import('../src/utils/dailyCardPersonal.js')
+  const done = { '2026-12-09': true, '2026-12-08': true, '2026-12-03': true, '2026-11-30': true }
+  const card = khatmahCard(done, '2026-12-09')
+  assert.equal(card.id, 'me-khatmah-week')
+  assert.match(card.body, /علّمت 3 من آخر 7 أيام/, 'تلات أيام في آخر 7 بس، واللي قبل كده ما بيتحسبش')
+  assert.equal(khatmahCard({ '2026-11-30': true }, '2026-12-09'), null, 'مفيش ورد الأسبوع ده مفيش بطاقة')
+  assert.equal(khatmahCard({ '2026-12-09': false }, '2026-12-09'), null, 'اليوم اللي اتشال ما بيتحسبش')
 })
