@@ -96,7 +96,8 @@ test('the number on screen is the number on the pack, not the padded GTIN-14', (
   assert.equal(displayBarcode(null), '')
   const dir = read('src/components/ProductsDirectory.jsx')
   assert.match(dir, /\{displayBarcode\(scanHold\.code\)\}/)
-  assert.match(dir, /brandHit\?brandHit\.brand:displayBarcode\(exact\)/)
+  // The heading is words now, and the pack's number prints once, in the barcode line below it.
+  assert.match(dir, /\{exact\?\(brandHit\?brandHit\.brand:tr\('منتج غير معروف','Unknown product'\)\)/)
   assert.match(dir, /<bdi>\{displayBarcode\(exact\)\}<\/bdi>/)
   assert.match(dir, /const barcodeDigits=displayBarcode\(row\.gtin\)/)
 })

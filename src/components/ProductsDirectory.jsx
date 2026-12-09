@@ -182,6 +182,13 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
   const brandRows = getBrandReferenceRows()
   const brandHit = useMemo(() => exact && !match ? brandForBarcode(exact, brandRows) : null, [exact, match, brandRows])
   const brandHitVerdict = brandHit ? brandCardPresentation(brandHit) : null
+  // A chip may only print a verdict somebody gave, and it has to say whose verdict it is: on this card the
+  // judgement is the brand's, and the scanned product has no record of its own. A brand nobody ruled on, and a
+  // barcode with no brand, both say the true thing we know - there is no record - rather than «no verdict»,
+  // which reads as if we looked and came up short.
+  const brandRuled = !!brandHit && brandHitVerdict.tone !== 'unknown' && !brandHitVerdict.needsReview
+  const noRecordLabel = en ? 'Not in our records' : 'منتج مش مسجّل عندنا'
+  const brandSourceName = useMemo(() => { try { return new URL(brandHit?.source || '').hostname.replace(/^www\./, '') } catch { return '' } }, [brandHit])
   // Where the barcode is registered, from the GS1 prefix. It is a fact about the number, not a verdict:
   // the same number can be on a product made anywhere.
   const gs1Hint = useMemo(() => exact ? gs1CountryHint(exact) : null, [exact])
@@ -507,13 +514,12 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
     </div>}
     {empty&&<section className="space-y-2 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2" role="status">
       <PackageSearch size={24} className="text-brand dark:text-mint" aria-hidden="true"/>
-      <h2 dir="auto" className="text-base font-bold text-nile dark:text-white">{exact?(brandHit?brandHit.brand:displayBarcode(exact)):narrowed?tr(tx('products-no-match'),'No matching products'):tr(tx('products-none-published'),'No products published yet')}</h2>
-      {exact&&brandHit&&<p className="text-xs font-medium text-slate-500 dark:text-slate-400">{tr('باركود ','Barcode ')}<bdi>{displayBarcode(exact)}</bdi></p>}
-      {exact&&<span className={'inline-block rounded-full px-2.5 py-0.5 text-xs font-bold '+(brandHit?BRAND_STATUS_TONES[brandHitVerdict.tone]:label.unknown[2])}>{brandHit?(en?brandHitVerdict.en:brandHitVerdict.ar):(en?label.unknown[1]:label.unknown[0])}</span>}
-      {exact&&brandHit&&<p className="text-xs font-semibold text-slate-600 dark:text-slate-300">{tr(tx('products-not-added'),'This product is not added yet')}</p>}
-      {exact&&brandHit&&<p className="text-xs font-semibold text-slate-600 dark:text-slate-300">{tr('ده سجل على مستوى العلامة، مش منتج بعينه.','This is a brand-level record, not one specific product.')}</p>}
-      {exact&&brandHit&&brandHit.prefixBasis&&<p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{en?'The prefix behind this number is inferred from the product catalogue, not from the brand page: ':'البريفيکس اللي ورا الرقم ده مستنتج من كتالوج المنتجات، مش من صفحة العلامة: '}<bdi dir="ltr">{Object.entries(brandHit.prefixBasis.counts).map(([prefix,count])=>`${prefix} (${count}${en?(count===1?' product':' products'):(count>=3&&count<=10?' منتجات':' منتج')})`).join(en?', ':'، ')}</bdi></p>}
-      {exact&&brandHit&&isValidHttpsUrl(brandHit.source)&&<div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs"><a className={link} href={brandHit.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr('المصدر','Source')}</a></div>}
+      <h2 dir="auto" className="text-base font-bold text-nile dark:text-white">{exact?(brandHit?brandHit.brand:tr('منتج غير معروف','Unknown product')):narrowed?tr(tx('products-no-match'),'No matching products'):tr(tx('products-none-published'),'No products published yet')}</h2>
+      {exact&&<p className="text-xs font-medium text-slate-500 dark:text-slate-400">{tr('باركود ','Barcode ')}<bdi>{displayBarcode(exact)}</bdi></p>}
+      {exact&&<span className={'inline-block rounded-full px-2.5 py-0.5 text-xs font-bold '+(brandRuled?BRAND_STATUS_TONES[brandHitVerdict.tone]:label.unknown[2])}>{brandRuled?(en?'Brand: '+brandHitVerdict.en:'العلامة '+brandHitVerdict.ar):noRecordLabel}</span>}
+      {exact&&brandHit&&<p className="text-xs font-semibold text-slate-600 dark:text-slate-300">{tr(tx('products-not-added'),'The product itself has no record with us; the verdict above is the brand’s.')}</p>}
+      {exact&&brandHit&&brandHit.prefixBasis&&<p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{en?'The prefix behind this number is inferred from the product catalogue, not from the brand page: ':'البريفيکس اللي ورا الرقم ده مستنتج من كتالوج المنتجات، مش من صفحة العلامة: '}<bdi>{Object.entries(brandHit.prefixBasis.counts).map(([prefix,count],index,all)=><span key={prefix} className="inline-block whitespace-nowrap" dir="ltr">{`${prefix} (${count}${en?(count===1?' product':' products'):(count>=3&&count<=10?' منتجات':' منتج')})`}{index<all.length-1?(en?',\u00A0':'، '):''}</span>)}</bdi></p>}
+      {exact&&brandHit&&isValidHttpsUrl(brandHit.source)&&<div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs"><a className={link} href={brandHit.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/><bdi dir="ltr">{brandSourceName||tr('المصدر','Source')}</bdi></a></div>}
       {exact&&!brandHit&&<p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{tr('ده مش معناه إنه مش مقاطعة.','This does not mean it is not boycotted.')}</p>}
       {exact&&!brandHit&&gs1Hint&&<p className="text-xs font-semibold leading-5 text-slate-600 dark:text-slate-300">{en?'Barcode registered in '+gs1Hint.en:'الباركود ده مسجّل في '+gs1Hint.ar}</p>}
       {!exact&&<p className="text-sm leading-6 text-slate-600 dark:text-slate-300">{narrowed?tr('جرّب اسم تاني أو امسح الفلاتر.','Try another name or clear the filters.'):tr('تقدر تبعت اسم منتج ورابط مصدره لرادار، ويتضاف للدليل بعد المراجعة والنشر.','Send a product name and its source to Radar for review and publication.')}</p>}

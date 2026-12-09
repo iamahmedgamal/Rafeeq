@@ -196,7 +196,7 @@ export const UI_TEXT = Object.freeze({
   'products-watch-already': 'إنت متابع الباركود ده خلاص، هتوصلك رسالة أول ما يتضاف.',
   'products-watch-failed': 'التسجيل ما تمّش. جرّب تاني بعد شوية.',
   'products-clear-search': 'امسح البحث والفلاتر',
-  'products-not-added': 'المنتج ده لسه مضافش',
+  'products-not-added': 'المنتج نفسه ملوش سجل عندنا، والحكم فوق على العلامة.',
   'products-none-published': 'لسه مفيش منتجات منشورة',
   'products-no-match': 'مفيش نتائج مطابقة',
   'products-retry': 'جرّب تاني',

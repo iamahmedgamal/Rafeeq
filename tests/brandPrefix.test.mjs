@@ -98,6 +98,6 @@ test('screen shows one message for an unknown barcode', () => {
   assert.ok(!s.includes("مش في بياناتنا"))
   // The empty-state sentence is a نصوص key now; assert the key renders and the text it ships.
   assert.match(s, /tx\('products-not-added'\)/)
-  assert.equal(UI_TEXT['products-not-added'], 'المنتج ده لسه مضافش')
+  assert.equal(UI_TEXT['products-not-added'], 'المنتج نفسه ملوش سجل عندنا، والحكم فوق على العلامة.')
   assert.match(s, /brandForBarcode\(exact, brandRows\)/)
 })
