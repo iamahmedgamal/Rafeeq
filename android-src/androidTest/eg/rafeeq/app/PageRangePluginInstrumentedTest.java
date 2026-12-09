@@ -34,6 +34,16 @@ public class PageRangePluginInstrumentedTest {
     return new JSONArray("[" + out.get() + "]").getString(0);
   }
 
+  /** The page can finish loading after the plugin is already visible; a load wipes window globals. */
+  private void awaitLoaded(ActivityScenario<MainActivity> sc) throws Exception {
+    for (int i = 0; i < 30; i++) {
+      String state = eval(sc, "(function(){try{return document.readyState}catch(e){return 'err'}})()", 10000);
+      if ("complete".equals(state)) { Log.i(TAG, "document complete after " + i + " polls"); return; }
+      Thread.sleep(500);
+    }
+    fail("document.readyState never reached complete");
+  }
+
   private JSONObject call(ActivityScenario<MainActivity> sc, String args) throws Exception {
     // evaluateJavascript does not await a promise: start the call, park the outcome on window.__qfa,
     // then poll that global. Polling is what makes this the same call the reader makes.
@@ -48,13 +58,21 @@ public class PageRangePluginInstrumentedTest {
       + "catch(th){window.__qfa={state:'throw',getRangeType:t,err:String((th&&(th.message||th))||th)};}"
       + "return 'started'})()";
     long t0 = System.currentTimeMillis();
+    awaitLoaded(sc);
     eval(sc, kick, 20000);
     String raw = null;
+    boolean rekicked = false;
     for (int i = 0; i < 120; i++) {
       raw = eval(sc, "JSON.stringify(window.__qfa)", 20000);
       // "null" (the global not set yet) must not end the wait: only a settled state does.
       if (raw != null && (raw.contains("\"state\":\"ok\"") || raw.contains("\"state\":\"err\"")
         || raw.contains("\"state\":\"throw\""))) break;
+      // The global never appeared (or a load wiped it): kick once more and say so in the log.
+      if (!rekicked && (raw == null || "null".equals(raw)) && i >= 2) {
+        Log.i(TAG, "REKICK __qfa missing after " + (i + 1) + " polls raw=" + raw + " args=" + args);
+        eval(sc, kick, 20000);
+        rekicked = true;
+      }
       Thread.sleep(500);
     }
     long ms = System.currentTimeMillis() - t0;
