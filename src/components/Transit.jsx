@@ -409,12 +409,16 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-11 gap-2 items-center">
           <button onClick={()=>{haptic(6);setStQ('');setStLine('all');setPicker('from')}} className="sm:col-span-5 flex items-center justify-between rounded-2xl border border-softgray bg-paper px-3.5 py-2.5 text-right dark:border-night-line dark:bg-night">
-            <div><span className="block text-xs text-slate-600 dark:text-slate-400">محطة الركوب</span><span className={'text-xs font-extrabold '+(fromSt?'':'text-slate-600 font-semibold dark:text-slate-400')}>{fromSt||'اختار محطة الركوب'}</span></div>
+            {fromSt
+              ?<div><span className="block text-xs text-slate-600 dark:text-slate-400">محطة الركوب</span><span className="text-xs font-extrabold">{fromSt}</span></div>
+              :<span className="text-xs font-semibold text-slate-500 dark:text-slate-400">اختار محطة الركوب</span>}
             <Search size={14} className="text-brand"/>
           </button>
           <button onClick={()=>{haptic(8);const t=fromSt;setFromSt(toSt);setToSt(t)}} className="mx-auto my-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 dark:bg-night active:scale-95 transition-transform sm:col-span-1 sm:my-0 sm:h-auto sm:w-auto sm:rounded-xl sm:p-2.5" aria-label="تبديل"><ArrowUpDown size={15}/></button>
           <button onClick={()=>{haptic(6);setStQ('');setStLine('all');setPicker('to')}} className="sm:col-span-5 flex items-center justify-between rounded-2xl border border-softgray bg-paper px-3.5 py-2.5 text-right dark:border-night-line dark:bg-night">
-            <div><span className="block text-xs text-slate-600 dark:text-slate-400">محطة النزول</span><span className={'text-xs font-extrabold '+(toSt?'':'text-slate-600 font-semibold dark:text-slate-400')}>{toSt||'اختار محطة النزول'}</span></div>
+            {toSt
+              ?<div><span className="block text-xs text-slate-600 dark:text-slate-400">محطة النزول</span><span className="text-xs font-extrabold">{toSt}</span></div>
+              :<span className="text-xs font-semibold text-slate-500 dark:text-slate-400">اختار محطة النزول</span>}
             <Search size={14} className="text-brand"/>
           </button>
         </div>
