@@ -22,7 +22,7 @@ import { uiTextMap } from '../utils/uiText'
 import ConfirmModal from './ui/ConfirmModal'
 import {useEffect,useState} from 'react'
 import {Plus,Trash2,Syringe,Pill,TrendingUp,FlaskConical,BookOpen,Bell,Check,Thermometer,Camera,ShieldCheck, Stethoscope, ClipboardList, AlertTriangle, Phone, Clock, Activity, Download, Lock, ChevronDown } from 'lucide-react'
-import {ensurePermission,isNative,syncGroup,takeMissed} from '../utils/reminders'
+import {ensurePermission,isNative,reminderSyncMessage,syncBlocked,syncGroup,takeMissed} from '../utils/reminders'
 import { collection, getDocs } from 'firebase/firestore'
 import { db } from '../firebase'
 import { loadRefCollection } from '../utils/refCache'
@@ -175,7 +175,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
       ls.set('rfq_med_grace_end',end);setLegacyGrace(end)
     }
     const items=reminderEntitlements({items:buildFamilyItems(members,meds,fevers,showNames,vaccines),members,meds,selected:freeChildren,pro:famPro,expiresAt,graceEndsAt:end,policy})
-    syncGroup('fam',remOn?items:[]).then(n=>{setRemCount(n);setRemMsg(remOn?(n>0?`تمت جدولة ${arabicCount(n, REMINDER_COUNT, { dropDigitForOneTwo: true })} على الجهاز.`:'مفيش مواعيد مسجلة للتذكير. أضف موعد دواء أو تطعيم.'):'')}).catch(e=>{setRemMsg(e.message||'تعذر جدولة التذكيرات. راجع إعدادات الإشعارات.')})
+    syncGroup('fam',remOn?items:[]).then(n=>{setRemCount(n);setRemMsg(remOn?reminderSyncMessage({count:n,blocked:syncBlocked('fam'),native:isNative(),countText:arabicCount(n, REMINDER_COUNT, { dropDigitForOneTwo: true })}):'')}).catch(e=>{setRemMsg(e.message||'تعذر جدولة التذكيرات. راجع إعدادات الإشعارات.')})
   },[members,meds,fevers,remOn,showNames,freeChildren,famPro,expiresAt,loading,policy,legacyGrace])
   useEffect(()=>{const m=takeMissed('fam');if(m.length)setNotice(`فاتك ${arabicCount(m.length, REMINDER_COUNT, { dropDigitForOneTwo: true })} والتطبيق كان مقفول. راجع الأدوية والتطعيمات.`)},[])
   const toggleRem=async()=>{if(remOn){setRemOn(false);setRemMsg('التذكيرات اتوقفت.');return}const r=await ensurePermission();setRemMsg(r.msg);if(r.ok)setRemOn(true)}

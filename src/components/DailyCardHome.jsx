@@ -44,6 +44,17 @@ export default function DailyCardHome({config,lang='ar',openCard,titleHidden=fal
   const [working,setWorking]=useState(false)
   const [needSettings,setNeedSettings]=useState(false)
   const [quiet,setQuiet]=useState(()=>getNotifPrefs().quietHours||{enabled:false,from:'23:00',to:'07:00'})
+  // «اقفل تذكير البطاقة» بيقول إن التذكير شغال. لو أندرويد رافض الإشعارات، الكلمة دي غلط، فبنسأل النظام
+  // الحقيقة وبنقولها بدل ما الزرار يوعد بتنبيه مستحيل يوصل.
+  const [permBlocked,setPermBlocked]=useState(false)
+  useEffect(()=>{
+    if(!isNative())return
+    const read=()=>{LocalNotifications.checkPermissions().then(p=>setPermBlocked(p?.display!=='granted')).catch(()=>{})}
+    read()
+    document.addEventListener('visibilitychange',read)
+    window.addEventListener('rfq_notification_prefs',read)
+    return()=>{document.removeEventListener('visibilitychange',read);window.removeEventListener('rfq_notification_prefs',read)}
+  },[])
   useEffect(()=>{
     const update=()=>setDay(cairoDay())
     const timer=setInterval(update,60000)
@@ -74,6 +85,7 @@ export default function DailyCardHome({config,lang='ar',openCard,titleHidden=fal
     finally{setWorking(false)}
   }
   const label=en?'Open the card':'افتح البطاقة'
+  const blockedReminder=!!(openCard&&enabled&&isNative()&&permBlocked)
   const updateQuiet=next=>{setQuiet(next);saveNotifPrefs({...getNotifPrefs(),quietHours:next})}
   const wrap = titleHidden ? 'flex flex-wrap items-center justify-start gap-3' : 'rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2'
   return <section className={wrap}>
@@ -91,7 +103,8 @@ export default function DailyCardHome({config,lang='ar',openCard,titleHidden=fal
           <label>{en?'Until':'لحد'} <input className="min-h-11" dir="ltr" type="time" value={quiet.to} onChange={event=>updateQuiet({...quiet,to:event.target.value})}/></label></>}
       </div>
     </details>}
+    {blockedReminder&&<p role="status" className="mt-2 text-sm font-semibold text-amber-700 dark:text-amber-300">{en?'Notifications are refused, so this reminder will not arrive. Allow them in Android settings.':'الإشعارات مرفوضة، فالتذكير ده مش هيوصلك. اسمح بيها من إعدادات أندرويد.'}</p>}
     {message&&<p role="status" className="mt-2 text-sm">{message}</p>}
-    {needSettings&&<button type="button" onClick={()=>openAppSettings()} className="mt-2 inline-flex min-h-11 items-center justify-center rounded-xl border border-line px-3 text-sm font-bold">{en?'Open Android settings':'افتح إعدادات أندرويد'}</button>}
+    {(needSettings||blockedReminder)&&<button type="button" onClick={()=>openAppSettings()} className="mt-2 inline-flex min-h-11 items-center justify-center rounded-xl border border-line px-3 text-sm font-bold">{en?'Open Android settings':'افتح إعدادات أندرويد'}</button>}
   </section>
 }

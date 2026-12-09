@@ -16,9 +16,14 @@ export function StatusBadge({ label, tone = 'neutral' }) {
   )
 }
 
-export function FreshnessBadge({ status = 'fresh', label = 'محدّث' }) {
+// No default status and no default label. A green «محدّث» chip that nothing measured is the same lie as a
+// red «مقفلة» chip over working notifications, so a badge with no status renders nothing at all.
+export function FreshnessBadge({ status, label }) {
+  if (!status) return null
   const tone = status === 'fresh' ? 'emerald' : status === 'aging' ? 'gold' : status === 'stale' ? 'coral' : 'neutral'
-  return <StatusBadge label={label} tone={tone} />
+  const text = label || (status === 'fresh' ? 'محدّث' : status === 'aging' ? 'محتاج تحديث' : status === 'stale' ? 'قديم' : '')
+  if (!text) return null
+  return <StatusBadge label={text} tone={tone} />
 }
 
 export function OfflineBanner({ message = 'أنت تعمل الآن بدون اتصال — يتم عرض البيانات المحفوظة محلياً.' }) {

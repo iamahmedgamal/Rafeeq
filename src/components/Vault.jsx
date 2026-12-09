@@ -6,7 +6,7 @@ import { markVaultBackup } from '../utils/vaultBackupGuard.js'
 import { DEFAULT_DOCUMENT_CORNERS, FULL_DOCUMENT, rotateDocument, scanDocument } from '../utils/documentScan'
 import { ENTITLEMENT_DEFAULTS, selectionWithinLimit } from '../utils/entitlements'
 import { useModal } from '../utils/useModal'
-import { syncGroup } from '../utils/reminders'
+import { syncBlocked, syncGroup } from '../utils/reminders'
 import {useEffect,useRef,useState} from 'react'
 import {createPortal} from 'react-dom'
 import { askConfirm } from '../utils/askConfirm'
@@ -303,8 +303,11 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
     assertVaultIdentity();if(epoch!==sessionEpoch.current)return;setDocs(out)
   }
   useEffect(()=>{if(restoreReady&&unlocked)loadDocs(key).catch(error=>setErr(error.message||'تعذر قراءة الخزنة.'))},[unlocked,key,restoreReady])
+  // A document with an expiry and no reminder is the same silent gap as a refused permission: the person is
+  // never told the alert will not come. This state carries that answer to the card.
+  const [remBlocked,setRemBlocked]=useState(false)
   useEffect(()=>{
-    if(!docs.length)return
+    if(!docs.length){setRemBlocked(false);return}
     const daysArr=Array.isArray(remoteCfg?.vaultAlertDays)&&remoteCfg.vaultAlertDays.length?remoteCfg.vaultAlertDays:[30,15,1,0]
     const items=[]
     const now=Date.now()
@@ -321,7 +324,8 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
         items.push({key:`v_${d.id}_${off}`,at,title:'تذكير مستندات الخزنة',body:msg,serviceId,extra:{targetTab:serviceId?'services':'vault',serviceId}})
       })
     })
-    if(items.length)syncGroup('vault',items).catch(()=>{})
+    if(!items.length){setRemBlocked(false);return}
+    syncGroup('vault',items).then(()=>{const b=syncBlocked('vault');setRemBlocked(b==='denied'||b==='prompt')}).catch(()=>setRemBlocked(true))
   },[docs,remoteCfg?.vaultAlertDays])
 
   const finishUnlock=k=>{setKey(k);setUnlocked(true);setPinIn('');setErr('');try{localStorage.removeItem(ATTEMPTS_KEY)}catch{}}
@@ -590,6 +594,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
         <div><h2 className="font-bold text-base">{en?'Local Vault':'الخزنة المحلية'}</h2><p className="text-xs text-slate-500 dark:text-slate-400">{en?'Stored privately on-device · Never uploaded':'محفوظة بخصوصية تامة · بدون رفع على السيرفر'}</p></div>
         <button onClick={()=>{setEditDoc(null);setTitle('');setExpiry('');setImgs([]);setAdding(!adding);setErr('')}} className="inline-flex min-h-11 items-center gap-1 rounded-2xl bg-brand px-3.5 py-2 text-xs font-bold text-white"><Plus size={15}/>{en?'Add Document':'إضافة مستند'}</button>
       </div>
+      {remBlocked&&<p role="status" className="text-xs font-semibold leading-5 text-amber-700 dark:text-amber-300">{en?'Notifications are refused, so document-expiry reminders will not arrive. Allow them from «App permissions».':'الإشعارات مرفوضة، فتذكيرات انتهاء المستندات مش هتوصلك. اسمح بيها من «أذونات التطبيق».'}</p>}
       <div className="flex flex-wrap items-center gap-2 text-xs">
         {!hasPin?<div className="flex w-full min-w-0 gap-2"><input type="password" inputMode="numeric" value={pinSet} onChange={e=>setPinSet(e.target.value)} placeholder="عيّن رقم سري للخزنة (6+ أرقام)" className="min-w-0 flex-1 rounded-xl border-2 border-navy bg-white px-3 py-2 font-bold dark:border-mint dark:bg-night"/><button onClick={saveNewPin} className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-xl border border-navy px-3 py-1.5 font-bold text-navy dark:border-mint dark:text-mint">حفظ القفل</button></div>
         :<><button onClick={lock} className="inline-flex min-h-11 items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Lock size={13}/>{en?'Lock':'قفل الآن'}</button>

@@ -8,6 +8,18 @@ const lsGet = (k, f) => { try { const v = JSON.parse(localStorage.getItem(k)); r
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} }
 const hash = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (Math.abs(h) % 2000000000) + 1 }
 const timers = {}
+// Why the last sync for a group scheduled nothing. A bare count cannot tell «nothing to schedule» from
+// «the OS would not let us schedule», and the family sheet was telling people who do have meds that they
+// had no appointments whenever notifications were refused.
+const lastBlock = {}
+export function syncBlocked(group) { return lastBlock[group] || null }
+
+// The reminders line, built from the sync result instead of a guess about it.
+export function reminderSyncMessage({ count = 0, blocked = null, native = false, countText = '' }) {
+  if (count > 0) return native ? `تمت جدولة ${countText} على الجهاز.` : `هتوصلك ${countText} وانت فاتح التطبيق.`
+  if (blocked === 'denied' || blocked === 'prompt') return 'الإشعارات مش مسموحة، فمفيش تذكير اتجدول. اسمح بيها من «أذونات التطبيق» وأنا هجدولها.'
+  return 'مفيش مواعيد مسجلة للتذكير. أضف موعد دواء أو تطعيم.'
+}
 // never `await` the plugin object: it is a thenable Proxy and the await would hang on Android
 const ln = () => LocalNotifications
 
@@ -81,13 +93,14 @@ export async function syncGroup(group, items) {
   const prefs = lsGet('rfq_notif_prefs', {})
   const groupEnabled = group === 'fam' ? prefs.family !== false : group === 'vault' ? prefs.general !== false : true
   const list = (groupEnabled && Array.isArray(items) ? items : []).filter(i => i?.at instanceof Date && Number.isFinite(i.at.getTime()) && i.at.getTime() > now + 2000).sort((a, b) => a.at - b.at).slice(0, 150)
+  lastBlock[group] = list.length === 0 ? 'empty' : null
   if (isNative()) {
     const p = ln()
     const prev = lsGet('rfq_rem_ids', {})
     const saveIds = ids => lsSet('rfq_rem_ids', { ...lsGet('rfq_rem_ids', {}), [group]: ids })
     try { if (prev[group]?.length) await p.cancel({ notifications: prev[group].map(id => ({ id })) }) } catch {}
     const perm = await p.checkPermissions().catch(() => ({}))
-    if (perm?.display !== 'granted') { saveIds([]); return 0 }
+    if (perm?.display !== 'granted') { saveIds([]); lastBlock[group] = perm?.display === 'denied' ? 'denied' : 'prompt'; return 0 }
     await ensureFamilyChannels(p)
     let canExact = true
     try { const ex = await p.checkExactNotificationSetting?.(); if (ex?.exact_alarm && ex.exact_alarm !== 'granted') canExact = false } catch {}
