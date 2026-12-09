@@ -905,7 +905,12 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             </div>
           )}
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-paper px-3 py-2 text-xs dark:bg-night">
-            <span className="w-full text-xs leading-5 text-slate-600 dark:text-slate-300">قواعد اسأل مجرب: الاحترام المتبادل، عدم نشر بيانات شخصية، والالتزام بالموضوع. تقدر تبلّغ عن أي منشور أو تحظر صاحبه من الزر جنب المنشور، أو تراسلنا على rafeeqapp.eg@gmail.com.</span>
+            {/* 174 characters, 4 lines, 80px above the first post, and the same three rules plus a reporting
+                instruction and a support address in one sentence. Rules that sit above the content permanently
+                are skipped after the first visit, and the address already lives where payments and support are.
+                What is left is the three rules and the one thing a reader can act on: the menu on the post.
+                Ahmed, 9 Dec. */}
+            <span className="w-full text-xs leading-5 text-slate-600 dark:text-slate-300">قواعد اسأل مجرب: احترم غيرك، متشاركش بيانات حد، والتزم بالموضوع. تقدر تبلّغ أو تحظر من زر ⋯ جنب المنشور.</span>
             <div className="flex w-full flex-wrap items-center gap-1.5">
               <div role="group" aria-label={en ? 'Sort posts' : 'ترتيب المشاركات'} className="inline-flex items-center gap-1 rounded-xl border border-softgray bg-white p-0.5 dark:border-night-line dark:bg-night-2">
                 <button type="button" aria-pressed={sortBy === 'latest'} onClick={() => setSortBy('latest')} className={"inline-flex min-h-11 items-center rounded-lg px-2.5 font-bold " + (sortBy === 'latest' ? 'bg-brand text-white' : 'text-slate-600 dark:text-slate-300')}>الأحدث</button>
