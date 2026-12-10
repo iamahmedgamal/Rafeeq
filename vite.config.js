@@ -134,12 +134,11 @@ export default defineConfig({
   build: {
     target: 'es2017',
     chunkSizeWarningLimit: 900,
+    // WebView 91 never resolves a dynamic import into its own chunk reliably, so the app ships as
+    // one chunk: no lazy chunk to fetch, nothing to resolve across a boundary.
     rollupOptions: {
       output: {
-        manualChunks: {
-          firebase: ['firebase/app', 'firebase/auth', 'firebase/firestore'],
-          icons: ['lucide-react']
-        }
+        inlineDynamicImports: true
       }
     }
   }

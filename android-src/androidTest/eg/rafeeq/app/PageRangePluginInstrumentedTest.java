@@ -34,7 +34,7 @@ public class PageRangePluginInstrumentedTest {
     return new JSONArray("[" + out.get() + "]").getString(0);
   }
 
-  private JSONObject call(ActivityScenario<MainActivity> sc, String args) throws Exception {
+  private JSONObject callOnce(ActivityScenario<MainActivity> sc, String args) throws Exception {
     // evaluateJavascript does not await a promise: start the call, park the outcome on window.__qfa,
     // then poll that global. Polling is what makes this the same call the reader makes.
     String kick = "(function(){window.__qfa={state:'pending'};"
@@ -51,18 +51,55 @@ public class PageRangePluginInstrumentedTest {
     }
     long ms = System.currentTimeMillis() - t0;
     Log.i(TAG, "args=" + args + " ms=" + ms + " result=" + raw);
-    JSONObject o = new JSONObject(raw);
+    JSONObject o = raw == null ? new JSONObject() : new JSONObject(raw);
+    if (raw == null) o.put("state", "lost");
     o.put("ms", ms);
     return o;
   }
 
-  private void awaitPlugin(ActivityScenario<MainActivity> sc) throws Exception {
-    for (int i = 0; i < 30; i++) {
-      String ready = eval(sc, "(function(){try{return (window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.PageRange)?'yes':'no'}catch(e){return 'err'}})()", 10000);
-      if ("yes".equals(ready)) { Log.i(TAG, "plugin visible in WebView after " + i + " polls"); return; }
-      Thread.sleep(1000);
+  /**
+   * A call can land while the bridge is being torn down (the page reloads, the plugin's executor is
+   * shut down). That is not an answer, so it is retried once the plugin is visible again, and the
+   * test then fails on the last state instead of taking the app process down.
+   */
+  private JSONObject call(ActivityScenario<MainActivity> sc, String args) throws Exception {
+    JSONObject last = null;
+    for (int attempt = 1; attempt <= 3; attempt++) {
+      last = callOnce(sc, args);
+      String state = last.optString("state");
+      String err = last.optString("err");
+      boolean retryable = "lost".equals(state) || "pending".equals(state) || err.contains("PLUGIN_SHUTDOWN");
+      Log.i(TAG, "attempt=" + attempt + " state=" + state + " err=" + err + " retryable=" + retryable);
+      if (!retryable) {
+        last.put("attempts", attempt);
+        return last;
+      }
+      if (attempt < 3) {
+        awaitPlugin(sc);
+        Thread.sleep(1000);
+      }
     }
-    fail("window.Capacitor.Plugins.PageRange never appeared in the WebView");
+    last.put("attempts", 3);
+    fail("range call never reached a live plugin in 3 attempts: " + last);
+    return last;
+  }
+
+  private void awaitPlugin(ActivityScenario<MainActivity> sc) throws Exception {
+    // The plugin object exists as soon as the bridge registers it, which can be before the page is
+    // done loading. Two agreeing polls on a loaded page mean the bridge is up and staying up.
+    int streak = 0;
+    for (int i = 0; i < 40; i++) {
+      String ready = eval(sc, "(function(){try{var c=window.Capacitor;var p=c&&c.Plugins&&c.Plugins.PageRange;"
+        + "return (p&&document.readyState==='complete')?'yes':'no'}catch(e){return 'err'}})()", 10000);
+      if ("yes".equals(ready)) {
+        streak++;
+        if (streak >= 2) { Log.i(TAG, "plugin visible on a loaded page after " + i + " polls"); return; }
+      } else {
+        streak = 0;
+      }
+      Thread.sleep(500);
+    }
+    fail("window.Capacitor.Plugins.PageRange never appeared on a loaded page");
   }
 
   @Test

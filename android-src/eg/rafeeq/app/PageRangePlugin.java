@@ -76,56 +76,62 @@ public class PageRangePlugin extends Plugin {
     final URL target = url;
     final long from = tail ? 0 : start;
     final long to = tail ? 0 : end;
-    worker.execute(() -> {
-      HttpURLConnection conn = null;
-      try {
-        conn = (HttpURLConnection) target.openConnection();
-        conn.setRequestMethod("GET");
-        conn.setInstanceFollowRedirects(false);
-        conn.setConnectTimeout(15000);
-        conn.setReadTimeout(30000);
-        conn.setRequestProperty("Range", tail ? ("bytes=-" + suffix) : ("bytes=" + from + "-" + to));
-        conn.setRequestProperty("Accept-Encoding", "identity");
-        int code = conn.getResponseCode();
-        if (code != 206) {
-          call.reject("HTTP_" + code);
-          return;
-        }
-        String contentRange = conn.getHeaderField("Content-Range");
-        if (contentRange == null || contentRange.isEmpty()) {
-          call.reject("NO_CONTENT_RANGE");
-          return;
-        }
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        try (InputStream in = conn.getInputStream()) {
-          byte[] buffer = new byte[16384];
-          long total = 0;
-          int read;
-          while ((read = in.read(buffer)) > 0) {
-            total += read;
-            if (total > MAX_SPAN) {
-              call.reject("RANGE_TOO_LARGE");
-              return;
-            }
-            out.write(buffer, 0, read);
+    try {
+      worker.execute(() -> {
+        HttpURLConnection conn = null;
+        try {
+          conn = (HttpURLConnection) target.openConnection();
+          conn.setRequestMethod("GET");
+          conn.setInstanceFollowRedirects(false);
+          conn.setConnectTimeout(15000);
+          conn.setReadTimeout(30000);
+          conn.setRequestProperty("Range", tail ? ("bytes=-" + suffix) : ("bytes=" + from + "-" + to));
+          conn.setRequestProperty("Accept-Encoding", "identity");
+          int code = conn.getResponseCode();
+          if (code != 206) {
+            call.reject("HTTP_" + code);
+            return;
           }
+          String contentRange = conn.getHeaderField("Content-Range");
+          if (contentRange == null || contentRange.isEmpty()) {
+            call.reject("NO_CONTENT_RANGE");
+            return;
+          }
+          ByteArrayOutputStream out = new ByteArrayOutputStream();
+          try (InputStream in = conn.getInputStream()) {
+            byte[] buffer = new byte[16384];
+            long total = 0;
+            int read;
+            while ((read = in.read(buffer)) > 0) {
+              total += read;
+              if (total > MAX_SPAN) {
+                call.reject("RANGE_TOO_LARGE");
+                return;
+              }
+              out.write(buffer, 0, read);
+            }
+          }
+          if (out.size() == 0) {
+            call.reject("EMPTY");
+            return;
+          }
+          JSObject result = new JSObject();
+          result.put("base64", Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP));
+          result.put("contentRange", contentRange);
+          result.put("status", code);
+          result.put("bytes", out.size());
+          call.resolve(result);
+        } catch (Exception failure) {
+          call.reject("NETWORK", String.valueOf(failure.getMessage()));
+        } finally {
+          if (conn != null) conn.disconnect();
         }
-        if (out.size() == 0) {
-          call.reject("EMPTY");
-          return;
-        }
-        JSObject result = new JSObject();
-        result.put("base64", Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP));
-        result.put("contentRange", contentRange);
-        result.put("status", code);
-        result.put("bytes", out.size());
-        call.resolve(result);
-      } catch (Exception failure) {
-        call.reject("NETWORK", String.valueOf(failure.getMessage()));
-      } finally {
-        if (conn != null) conn.disconnect();
-      }
-    });
+      });
+    } catch (java.util.concurrent.RejectedExecutionException gone) {
+      // The bridge tore the plugin down while this call was being dispatched; say so instead of
+      // throwing on the bridge thread, which would take the whole app down.
+      call.reject("PLUGIN_SHUTDOWN");
+    }
   }
 
   @Override
