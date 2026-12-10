@@ -12,6 +12,8 @@ import { loadProductSourceRows } from '../utils/productSourceList.js'
 import { transitSourceRows, ctaBusLines } from '../utils/transitSourceList.js'
 import { NEW_VISA_RECORDS } from '../data/visaGuidesNov30.js'
 import { SCHOOLS } from '../data/schools.js'
+import { OFFICIAL_INSURANCE_OFFICES, OFFICIAL_TRAFFIC_UNITS, OFFICIAL_COURTS, OFFICIAL_RTA_OFFICES, OFFICIAL_WATER_OFFICES } from '../data/officialOfficePlaces.js'
+import { OFFICES_DIRECTORY } from '../data/officesDirectory.js'
 import { fixHamza } from '../utils/arabicHamza'
 import { UI_TEXT } from '../utils/uiText'
 
@@ -19,6 +21,27 @@ import { UI_TEXT } from '../utils/uiText'
 // authority; where each number and each line came from lives here, so a citation is never printed twice and a
 // missing one is visible as missing instead of being filled with something plausible.
 const SERVICES = (MAP && MAP.services) || {}
+// 10 Dec, Ahmed (item 13): the office card carried its own «المصدر» link, which is the one thing his rule keeps off
+// every row. The links moved here instead: one row per site the office addresses and coordinates were read from,
+// with how many offices that site covers. Built once at module load from the same two lists the offices screen reads.
+const OFFICE_SOURCE_ROWS = (() => {
+  const official = [].concat(OFFICIAL_INSURANCE_OFFICES, OFFICIAL_TRAFFIC_UNITS, OFFICIAL_COURTS, OFFICIAL_RTA_OFFICES, OFFICIAL_WATER_OFFICES)
+  const byHost = new Map()
+  const add = (url, officeId) => {
+    if (!/^https:\/\//i.test(String(url || ''))) return
+    const host = hostOf(url)
+    if (!host) return
+    const row = byHost.get(host) || { host, url, pages: new Set(), offices: new Set() }
+    row.pages.add(String(url))
+    if (officeId) row.offices.add(officeId)
+    byHost.set(host, row)
+  }
+  for (const o of official) add(o.sourceUrl || o.coordinateSourceUrl, o.id)
+  for (const o of OFFICES_DIRECTORY) for (const src of (o.sources || [])) add(src.url, o.id)
+  const hosts = [...byHost.values()].sort((a, b) => b.offices.size - a.offices.size)
+  const total = official.length + OFFICES_DIRECTORY.length
+  return { hosts, pages: hosts.reduce((n, h) => n + h.pages.size, 0), offices: hosts.reduce((n, h) => n + h.offices.size, 0), missing: total - hosts.reduce((n, h) => n + h.offices.size, 0) }
+})()
 const isDate = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ''))
 // The visa records say what each source is, not when it was read: the reading is one act with one date, so the date
 // sits on the group and each source keeps the kind the record gave it. A kind the page does not know prints nothing
@@ -279,6 +302,25 @@ export default function SourcesPage({ lang = 'ar' }) {
             </li>)}
           </ul>
         </details>}
+      </details>
+    </section>
+
+    <section data-testid="sources-offices" className="space-y-2">
+      <details className="rounded-xl border border-line dark:border-night-line">
+        <summary className="min-h-12 cursor-pointer p-3 font-bold text-nile dark:text-white">
+          {en ? 'Offices' : 'المكاتب'}{' '}
+          <span data-testid="sources-offices-count" className="text-xs font-normal text-slate-500 dark:text-slate-400">
+            ({OFFICE_SOURCE_ROWS.hosts.length} {en ? 'sites' : 'موقع'} · {OFFICE_SOURCE_ROWS.offices} {en ? 'offices' : 'مكتب'})
+          </span>
+        </summary>
+        <p className="px-3 text-xs text-slate-500 dark:text-slate-400">{en ? 'Where each office address and its coordinates were read from.' : 'منين اتقرأ عنوان كل مكتب وإحداثياته.'}</p>
+        {OFFICE_SOURCE_ROWS.missing > 0 && <p data-testid="sources-offices-missing" className="px-3 text-xs text-slate-500 dark:text-slate-400">{OFFICE_SOURCE_ROWS.missing}{en ? ' offices have no page of their own: check with the office before you go.' : ' مكتب من غير صفحة مصدر خاصة بيه — اتأكد من المكتب قبل ما تروح.'}</p>}
+        <ul className="space-y-1 p-3">
+          {OFFICE_SOURCE_ROWS.hosts.map(row => <li key={row.host} data-testid="sources-office-row" className="flex flex-wrap items-center justify-between gap-x-2 text-xs">
+            <a href={row.url} target="_blank" rel="noreferrer" className="break-words underline"><bdi dir="ltr">{row.host}</bdi></a>
+            <span className="text-slate-500 dark:text-slate-400">{row.offices.size} {en ? 'offices' : 'مكتب'}</span>
+          </li>)}
+        </ul>
       </details>
     </section>
 

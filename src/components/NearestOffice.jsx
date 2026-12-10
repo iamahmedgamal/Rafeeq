@@ -12,7 +12,6 @@ import { fixHamza } from '../utils/arabicHamza'
 import { officesFor } from '../utils/nearestOffices'
 import { normalizeAppContent } from '../utils/appContent'
 import { usePublishedConfig } from '../utils/publishedConfig'
-const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, '') } catch { return '' } }
 
 const SERVICE_NAMES = Object.fromEntries(BUILTIN.map(s => [s.id, s.name]))
 // Cross-service «nearest government office to me» from device GPS (permission-based),
@@ -60,9 +59,6 @@ export default function NearestOffice({ lang = 'ar', inline = false, single = fa
           <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{SERVICE_NAMES[h.item.serviceId] ? SERVICE_NAMES[h.item.serviceId] + ' · ' : ''}<span dir="ltr">{distanceLabel(h.km, lang)}</span></p>
           {single && h.item.hours && <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{h.item.hours}</p>}
           {single && h.item.address && <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{en ? 'Address: ' : 'العنوان: '}{h.item.address}</p>}
-          {/^https:\/\//i.test(h.item.sourceUrl || h.item.url || '')
-            ? <a data-testid="nearest-office-source" href={h.item.sourceUrl || h.item.url} target="_blank" rel="noreferrer" className="block text-xs font-bold text-brand underline dark:text-mint">{en ? 'Source' : 'المصدر'} · <bdi dir="ltr">{hostOf(h.item.sourceUrl || h.item.url)}</bdi></a>
-            : <span data-testid="nearest-office-no-source" className="block text-xs font-semibold text-slate-500 dark:text-slate-400">{en ? 'No source link for this office. Confirm before you go.' : 'مفيش رابط مصدر للمكتب ده. اتأكد قبل ما تروح.'}</span>}
         </div>
         <div className={'flex flex-wrap items-center gap-1.5 ' + (single ? '' : 'shrink-0')}>
           {single && telHref(h.item.phone) && <a href={telHref(h.item.phone)} dir="ltr" className="inline-flex items-center gap-1 rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs font-bold dark:border-night-line dark:bg-night"><Phone size={13} aria-hidden="true"/>{h.item.phone}</a>}
