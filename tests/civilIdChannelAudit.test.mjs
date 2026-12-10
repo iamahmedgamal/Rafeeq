@@ -244,10 +244,10 @@ test('fuel rows open the December statement, and kerosene stays a reported figur
       assert.equal(f.price,'','kerosene shows no number')
       assert.equal(f.state,'not_published','kerosene has no published tariff')
       assert(/مش ذاكر سعر الكيروسين/.test(f.verdictText||''),'the row says why it has no number')
-      assert(/nile\.eg/.test(f.source||''),'the row still opens the statement it was checked against')
+      assert(/maspero\.eg/.test(f.source||''),'the row still opens the statement it was checked against')
     } else {
-      assert(/nile\.eg/.test(f.source||''),'the row does not open the published statement: '+f.price)
-      assert.equal(f.sourceKind,'official','the ministry statement is the source kind')
+      assert(/maspero\.eg/.test(f.source||''),'the row does not open the published statement: '+f.price)
+      assert.equal(f.sourceKind,'news','the statement is published through the press and the official gazette')
       assert.equal(f.state,'current','the dated statement makes the row current')
       assert.equal(f.sourceDate,'2026-12-10','the row carries the statement day')
     }
