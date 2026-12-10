@@ -9,19 +9,24 @@ const info = (id, source) => ({ id, kind: 'information', source, title: id, body
 const verse = id => ({ id, kind: 'devotional', source: `https://quran.com/${id}`, title: id, body: 'b', attribution: 'قرآن · قراءة 2026-12-08', verifiedOn: '2026-12-08', sourceName: 'quran.com', palette: 'sand' })
 const days = n => Array.from({ length: n }, (_, i) => new Date(Date.parse('2026-12-09T00:00:00Z') + i * 86400000).toISOString().slice(0, 10))
 
-test('القرآن يوم من كل خمسة بالظبط، ولو الديك كبر أو صغر', () => {
+test('أربعة أيام من كل خمسة بطاقة دينية، ويوم واحد خدمة — ولو الديك كبر أو صغر', () => {
   const pool = [...Array.from({ length: 12 }, (_, i) => verse('q' + i)), ...Array.from({ length: 40 }, (_, i) => info('i' + i, 'https://a'))]
   const picked = days(100).map(day => pickRotationCard(day, pool))
   const devotional = picked.filter(card => card.kind === 'devotional').length
-  assert.equal(devotional, 20, `القرآن طلع ${devotional} من 100 — المفروض واحد من خمسة`)
+  assert.equal(devotional, 80, `الديني طلع ${devotional} من 100 — المفروض أربعة من خمسة`)
   const week = days(5).map(day => isDevotionalDay(day))
-  assert.equal(week.filter(Boolean).length, 1, 'في أي 5 أيام ورا بعض فيه يوم قرآن واحد بس')
+  assert.equal(week.filter(Boolean).length, 4, 'في أي 5 أيام ورا بعض فيه 4 أيام بطاقة دينية ويوم خدمة')
 })
 
 test('بطاقة المستخدم بتيجي في مكانها وما بتقعد يومين ورا بعض، والديك بيفضل يمشي كل يوم', () => {
-  const pool = [info('i1', 'https://a'), info('i2', 'https://b'), info('i3', 'https://c'), info('i4', 'https://d'), verse('q1')]
+  // أربع آيات مقابل أربع بطاقات معلومات: النسبة الجديدة (٤ ديني : ١ خدمة) بتحتاج ديك ديني كفاية
+  // عشان اختبار «مفيش بطاقة تتكرر يومين ورا بعض» يفضل معناه حقيقي.
+  const pool = [info('i1', 'https://a'), info('i2', 'https://b'), info('i3', 'https://c'), info('i4', 'https://d'),
+    verse('q1'), verse('q2'), verse('q3'), verse('q4'), verse('q5')]
   const mine = [{ id: 'me-1', kind: 'personal' }, { id: 'me-2', kind: 'personal' }]
-  const week = days(120)
+  // بند 10: بطاقة المستخدم بتيجي في يوم خدمة (واحد من خمسة) وكل ١٤ يوم خدمة، فالنافذة لازم تكون أوسع
+  // عشان تشوف البطاقتين بتلف بينهم.
+  const week = days(400)
   const withMine = week.map(day => pickRotationCard(day, pool, mine))
   for (const day of week.filter(day => isDevotionalDay(day))) assert.equal(pickRotationCard(day, pool, mine).kind, 'devotional', `${day}: يوم قرآن واتغيّر بوجود بيانات المستخدم`)
   // الوعد «كل يوم بطاقة جديدة» بيقف على ده: مفيش بطاقة بترجع في اليوم اللي بعده، لا من الديك ولا من بيانات المستخدم.

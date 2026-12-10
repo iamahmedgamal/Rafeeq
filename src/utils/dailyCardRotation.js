@@ -62,12 +62,14 @@ export function interleaveFamilies(cards) {
 
 export const isDevotional = card => card?.kind === 'devotional'
 
-// يوم من كل خمسة قرآن، والأربعة اللي قبله من بطاقات التطبيق. النسبة بتتحسب من رقم اليوم مش من طول
-// الديك، فمهما كبر الديك أو صغر تفضل واحد من خمس.
+// قرار أحمد، 10 ديسمبر (بند 10): أربعة أيام من كل خمسة بطاقة دينية من المصحف أو الأذكار، ويوم واحد
+// بطاقة خدمة. قبل كده كانت النسبة معكوسة (يوم قرآن من كل خمسة)، فالكارت اللي المستخدم بيفتحه كل يوم
+// كان ورقة مطلوبة أو رسم. النسبة بتتحسب من رقم اليوم مش من طول الديك، فمهما كبر الديك أو صغر تفضل
+// أربعة من خمسة.
 export function isDevotionalDay(day, every = DEVOTIONAL_EVERY) {
   const index = ordinal(day)
   if (!Number.isFinite(index)) return false
-  return ((index % every) + every) % every === every - 1
+  return ((index % every) + every) % every !== every - 1
 }
 
 export const PERSONAL_EVERY = 14
@@ -83,8 +85,10 @@ export function pickRotationCard(day, pool, personal = []) {
   const devotional = list.filter(isDevotional)
   const information = list.filter(card => !isDevotional(card))
   const mine = (personal || []).filter(Boolean)
-  const devotionalIndex = Math.floor(index / DEVOTIONAL_EVERY)
-  const informationIndex = index - Math.floor((index + 1) / DEVOTIONAL_EVERY)
+  // عدّاد لكل نوع: أيام الخدمة اللي عدّت، وأيام البطاقة الدينية اللي عدّت. الاتنين محسوبين من رقم اليوم.
+  const serviceDays = Math.floor(index / DEVOTIONAL_EVERY)
+  const devotionalIndex = index - serviceDays
+  const informationIndex = serviceDays
   if (isDevotionalDay(day) && devotional.length) {
     return devotional[devotionalIndex % devotional.length]
   }

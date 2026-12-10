@@ -83,6 +83,7 @@ test('الترتيب الجديد ما شالَش ولا بطاقة ولا غي�
   assert.equal(DAILY_CARD_DECK.length, 129, 'عدد البطاقات اتغيّر')
   const devotional = DAILY_CARD_DECK.filter(card => card.kind === 'devotional').length
   assert.equal(devotional, 24, 'عدد الآيات اتغيّر')
+  // بند 10 (10 ديسمبر): أربعة أيام من كل خمسة بطاقة دينية، ويوم واحد خدمة.
   const verses = days(200).filter(day => isDevotionalDay(day)).length
-  assert.equal(verses, 40, 'وتيرة الآيات اتغيّرت')
+  assert.equal(verses, 160, 'وتيرة الأيام الدينية اتغيّرت')
 })
