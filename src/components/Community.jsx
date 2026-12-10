@@ -34,6 +34,11 @@ import { playLikeSound, playPostSound, playReplySound } from '../utils/soundFx'
 import { haptic } from '../utils/haptics'
 import AvatarSvg from './AvatarSvg'
 
+// A public post or comment may not carry a national ID (14 digits starting with 2 or 3) or a personal phone
+// number. The same rule guards both, so a comment cannot slip past what a post is refused for.
+const PRIVATE_DIGITS = /\b[23]\d{13}\b|\b01[0125]\d{8}\b/
+const PRIVATE_DIGITS_MSG = 'لحماية خصوصيتك، يمنع نشر الرقم القومي (14 رقماً) أو أرقام الهواتف الشخصية في المجتمع العام.'
+
 const REPORT_REASONS = [
   ['spam', 'إعلان أو سبام'],
   ['abuse', 'ألفاظ غير لائقة أو إساءة'],
@@ -502,8 +507,8 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       setMsg(`اكتب تفاصيل واضحة للمشاركة (4 أحرف على الأقل — الحالي ${bLen}).`)
       return
     }
-    if (/\b[23]\d{13}\b/.test(newBody + ' ' + newTitle) || /\b01[0125]\d{8}\b/.test(newBody + ' ' + newTitle)) {
-      setMsg('لحماية خصوصيتك، يمنع نشر الرقم القومي (14 رقماً) أو أرقام الهواتف الشخصية في المجتمع العام.')
+    if (PRIVATE_DIGITS.test(newBody + ' ' + newTitle)) {
+      setMsg(PRIVATE_DIGITS_MSG)
       return
     }
     const operation = { scope: savedState.current, draft: postDraft }
@@ -599,6 +604,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     const key = parentId ? `reply_${parentId}` : postId
     const original = commentDraft[key] || '', body = original.trim()
     if (body.length < 2) { setMsg('اكتب تعليقاً لا يقل عن حرفين.'); return }
+    if (PRIVATE_DIGITS.test(body)) { setMsg(PRIVATE_DIGITS_MSG); return }
     if (busy || commentWrite.current) return
     const operation = { scope: savedState.current }
     commentWrite.current = operation
