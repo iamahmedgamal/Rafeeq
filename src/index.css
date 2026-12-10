@@ -1354,8 +1354,11 @@ html.dark [data-av-chip] { background-color: rgb(var(--c-night-2)) !important; b
 
 /* Sidebar: six groups, each with a quiet header, ten items at most before a disclosure. */
 .rf-admin-sidebar .rf-nav-group-head{
-  margin: 18px 0 6px; padding: 0 10px;
-  font-size: 12px; font-weight: 700; letter-spacing: .04em;
+  margin: 18px 0 6px; padding: 0 10px; width: 100%;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: transparent; border: 0; border-radius: 0; font-family: inherit; text-align: start; cursor: pointer;
+  /* A section name is a step above the screen names under it, not the same size in a different colour. */
+  font-size: 14.5px; font-weight: 800; letter-spacing: 0;
   color: #BDE5D9 !important;
   border-top: 0 !important;
 }

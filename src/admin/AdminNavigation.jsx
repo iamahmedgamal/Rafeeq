@@ -10,6 +10,13 @@ import { setPendingContentSearch } from './contentSearchHandoff'
 export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], NAV, NAV_GROUPS, SECTIONS, TAB_ICONS, tab, go, user, role, onSignOut }) {
   const [search,setSearch]=useState('')
   const [openGroups,setOpenGroups]=useState({})
+  // A section header is a door, not a label: the section holding the current screen starts open and the rest start
+  // closed, so the sidebar opens as six short lines instead of thirty-eight. A search opens everything it matches.
+  const [toggledGroups,setToggledGroups]=useState({})
+  const activeGroup=(NAV.find(([key])=>key===tab)||[])[2]
+  // Sections are drawn by label, and one section can hold several group ids, so the open-by-default section is the
+  // one whose ids include the group of the current screen.
+  const activeSection=((SECTIONS||NAV_GROUPS.map(([g,gl])=>[gl,[g]])).find(([,ids])=>ids.includes(activeGroup))||[])[0]
   const [app,setApp]=useState(()=>readAdminApp())
   const appId=useId()
   const searchId=useId()
@@ -46,10 +53,13 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], NAV
         const whole=NAV.filter(n=>ids.includes(n[2]));const selfNamed=whole.length===1&&whole[0][1]===gl;
         // Eight entries at most per group, the rest behind a disclosure that still names the group and the count.
         const open=!!openGroups[gl]||!!needle;const shown=open?items:items.slice(0,8);const rest=items.length-shown.length;
+        // Collapsed by default except the section the reader is standing in. A single-screen section named after
+        // itself has no header to open, so its one row is always drawn.
+        const expanded=sidebarCollapsed||!!needle||selfNamed||(toggledGroups[gl]??(gl===activeSection));
         return <div key={gl}>
-        {!sidebarCollapsed&&!selfNamed&&<p className="rf-nav-group-head mb-1 border-t border-white/10 px-2.5 pt-2 text-xs font-medium -mx-2.5">{gl}</p>}
-        <ul className="rf-nav-list">{shown.map(([k,l,,,badge])=>{const Icon=TAB_ICONS[k]||LayoutDashboard;const on=tab===k;return <li key={k}><button type="button" title={l} aria-label={l} onClick={()=>go(k)} aria-current={on?'page':undefined} className={sidebarCollapsed?'justify-center':''}><Icon size={16} aria-hidden="true" className={'shrink-0 '+(on?'text-brand-light':'text-white/50')}/>{!sidebarCollapsed&&<span className="min-w-0 flex-1 whitespace-normal break-words text-start leading-5">{l}</span>}{!sidebarCollapsed&&badge>0&&<span className="rounded-md bg-brass/90 px-1.5 text-xs font-bold text-nile rf-num">{badge}</span>}</button></li>})}</ul>
-        {!sidebarCollapsed&&rest>0&&<button type="button" className="rf-nav-more" aria-expanded={open} onClick={()=>setOpenGroups(o=>({...o,[gl]:!o[gl]}))}>{open?'أقل ▲':'باقي القسم ('+rest+') ▼'}</button>}
+        {!sidebarCollapsed&&!selfNamed&&<button type="button" aria-expanded={expanded} onClick={()=>setToggledGroups(o=>({...o,[gl]:!expanded}))} className="rf-nav-group-head mb-1 flex w-full items-center justify-between gap-2 border-t border-white/10 px-2.5 pt-2 text-start text-sm font-extrabold">{gl}<span aria-hidden="true" className="text-xs opacity-70">{expanded?'▾':'▸'}</span></button>}
+        {expanded&&<ul className="rf-nav-list">{shown.map(([k,l,,,badge])=>{const Icon=TAB_ICONS[k]||LayoutDashboard;const on=tab===k;return <li key={k}><button type="button" title={l} aria-label={l} onClick={()=>go(k)} aria-current={on?'page':undefined} className={sidebarCollapsed?'justify-center':''}><Icon size={16} aria-hidden="true" className={'shrink-0 '+(on?'text-brand-light':'text-white/50')}/>{!sidebarCollapsed&&<span className="min-w-0 flex-1 whitespace-normal break-words text-start leading-5">{l}</span>}{!sidebarCollapsed&&badge>0&&<span className="rounded-md bg-brass/90 px-1.5 text-xs font-bold text-nile rf-num">{badge}</span>}</button></li>})}</ul>}
+        {expanded&&!sidebarCollapsed&&rest>0&&<button type="button" className="rf-nav-more" aria-expanded={open} onClick={()=>setOpenGroups(o=>({...o,[gl]:!o[gl]}))}>{open?'أقل ▲':'باقي القسم ('+rest+') ▼'}</button>}
       </div>})}
     </div>
     <div className="border-t border-white/10 p-2.5">
