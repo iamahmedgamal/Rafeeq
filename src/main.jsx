@@ -11,14 +11,16 @@ import {syncEgyptMonths} from './utils/hijriMonthsSync'
 import './index.css'
 import './motion/motion.css'
 import {installChunkReload} from './utils/chunkReload'
-import {setAdhanPlanWriter, setAdhanCapabilityReader} from './utils/notificationPrefs'
-import {writeAdhanPlan, refreshAdhanCapability} from './utils/adhanPlan'
 import {init as initMotion} from './motion/motion.js'
 installChunkReload()
 // The native alarm scheduler keeps the prayer plan; this is the one place it is handed over, so every screen that
-// saves notification preferences ends up with an armed plan.
-setAdhanPlanWriter(writeAdhanPlan)
-setAdhanCapabilityReader(refreshAdhanCapability)
+// saves notification preferences ends up with an armed plan. Both modules are loaded after the first paint on
+// purpose: importing them here put the whole notification-prefs module (every city and every Arabic string) inside
+// the entry chunk, and nothing on the first screen reads it. Until the wiring lands the writer is a no-op, so a
+// screen that saves before it does not throw - it just saves again once the plan can be armed.
+const wireAdhanPlan=()=>Promise.all([import('./utils/notificationPrefs'),import('./utils/adhanPlan')])
+  .then(([prefs,plan])=>{const {writeAdhanPlan,refreshAdhanCapability}=plan;prefs.setAdhanPlanWriter(writeAdhanPlan);prefs.setAdhanCapabilityReader(refreshAdhanCapability)})
+  .catch(()=>{})
 initMotion()
 const isCapNative=!!(typeof window!=='undefined'&&window.Capacitor?.isNativePlatform?.());
 if(import.meta.env.VITE_LANDING_ONLY==='1'&&'serviceWorker' in navigator)addEventListener('load',()=>Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('rafeeq-')).map(k=>caches.delete(k)))),navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.filter(r=>r.active?.scriptURL.endsWith('/sw.js')).map(r=>r.unregister()))) ]).catch(()=>{}))
@@ -29,4 +31,5 @@ if(import.meta.env.VITE_LANDING_ONLY!=='1'&&!isCapNative&&'serviceWorker' in nav
 const root=createRoot(document.getElementById('root'))
 const paint=()=>root.render(<RafeeqRoot/>)
 paint()
+if(typeof requestIdleCallback==='function')requestIdleCallback(wireAdhanPlan);else setTimeout(wireAdhanPlan,0)
 syncEgyptMonths().then(result=>{if(result.updated)paint()}).catch(()=>{})

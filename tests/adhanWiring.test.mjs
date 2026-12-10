@@ -27,7 +27,10 @@ test('a prayer that plays an adhan is not also scheduled as a notification', () 
 
 test('the plan writer is handed over once, from the app entry', () => {
   assert.match(main, /setAdhanPlanWriter\(writeAdhanPlan\)/)
-  assert.match(main, /import \{setAdhanPlanWriter, setAdhanCapabilityReader\} from '\.\/utils\/notificationPrefs'/)
+  // The module is loaded on idle, not imported at the top: a static import here put the whole notification-prefs
+  // module inside the entry chunk (+49% on first load), so the wiring is deferred and the writer stays a no-op
+  // until it lands.
+  assert.match(main, /import\('\.\/utils\/notificationPrefs'\)/)
   // The capability reader travels with it: an adhan may only stand in for the notification when Android will
   // wake the app on the minute.
   assert.match(main, /setAdhanCapabilityReader\(refreshAdhanCapability\)/)
