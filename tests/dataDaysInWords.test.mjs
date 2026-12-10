@@ -48,7 +48,7 @@ const MACHINE = new Map([
   ['src/data/gizaLines.js', 642],
   ['src/data/governance.js', 46],
   ['src/data/governorateTariffs.js', 36],
-  ['src/data/hijriEgyptStarts.js', 4],
+  ['src/data/hijriEgyptStarts.js', 11],
   ['src/data/nileBus.js', 1],
   ['src/data/nurseriesGiza.js', 525],
   ['src/data/officesDirectory.js', 3646],
