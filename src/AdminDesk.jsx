@@ -77,7 +77,6 @@ export default function AdminDesk({onOpenUser}){
   }
   const older=()=>readTickets(true)
   // التذاكر: اللي محتاجة رد الأول، وبعدها المتردود عليها، وآخر حاجة المغلقة.
-  const orderedList = orderByPriority(list, { statusOf: x => x.status || 'open', ranks: { open: 0, answered: 1, closed: 2 } })
   useEffect(()=>{
     if(!pageVisible)return
     const epoch=++threadEpoch.current;threadCursor.current=null;threadLock.current=false;threadStarted.current=false
@@ -106,6 +105,7 @@ export default function AdminDesk({onOpenUser}){
   const cnt=k=>rows.filter(x=>(x.status||'open')===k).length
   const nq=catalogSearchKey(q)
   const list=rows.filter(x=>(f==='all'||(x.status||'open')===f)&&(!nq||[x.text,x.email,x.name,x.serviceName].some(v=>catalogSearchKey(v).includes(nq)))).sort((a,b)=>scope==='all'?a.id.localeCompare(b.id):((b.updatedAt||b.ts)?.seconds||0)-((a.updatedAt||a.ts)?.seconds||0))
+  const orderedList = orderByPriority(list, { statusOf: x => x.status || 'open', ranks: { open: 0, answered: 1, closed: 2 } })
   const cur=rows.find(x=>x.id===sel)
   const history=cur?rows.filter(x=>x.uid===cur.uid):[]
   const change=async work=>{
