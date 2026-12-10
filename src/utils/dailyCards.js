@@ -3,12 +3,33 @@ import { pickRotationCard, rotationPool } from './dailyCardRotation.js'
 export { readDailyCardLog, recordDailyCard, dailyCardHistory, DAILY_CARD_LOG_KEY, DAILY_CARD_LOG_LIMIT } from './dailyCardLog.js'
 
 const dayMs=86400000
-const cairoDate=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'})
-const cairoOffset=new Intl.DateTimeFormat('en',{timeZone:'Africa/Cairo',timeZoneName:'longOffset'})
+// WebView 91 = Chrome 91، وما بيعرفش timeZoneName:'longOffset' (نزل في Chrome 95): كان بيرمي RangeError وقت تحميل
+// الموديول، فالتطبيق كله كان بيطلع شاشة بيضا على الأجهزة القديمة قبل أي رسم. مفيش فورماتير بيتعمل على مستوى
+// الموديول من غير حماية، والمنطقة الزمنية بتتقري في الشكلين: 'GMT+02:00' من longOffset و'GMT+2' من shortOffset.
+function cairoFormatter(locale, options, fallbacks) {
+  for (const candidate of [options].concat(fallbacks || [])) {
+    try { return new Intl.DateTimeFormat(locale, candidate) } catch {}
+  }
+  return null
+}
+const cairoDate=cairoFormatter('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'})
+const cairoOffset=cairoFormatter('en',{timeZone:'Africa/Cairo',timeZoneName:'longOffset'},[
+  {timeZone:'Africa/Cairo',timeZoneName:'shortOffset'},
+  {timeZone:'Africa/Cairo',timeZoneName:'short'},
+  {timeZone:'Africa/Cairo'}
+])
+// 'GMT+02:00' و'GMT+2' و'GMT+02' كلهم بيرجعوا '+02:00'. لو الشكل مش مفهوم، بيرجع فاضي والمنادي بيتعامل معاه.
+function zoneOffset(parts) {
+  const name=((parts||[]).find(part=>part.type==='timeZoneName')||{}).value||''
+  const hit=name.match(/([+-])(\d{1,2})(?::?(\d\d))?/)
+  if(!hit)return ''
+  return hit[1]+String(Number(hit[2])).padStart(2,'0')+':'+(hit[3]||'00')
+}
 const dayString=day=>new Date(day*dayMs).toISOString().slice(0,10)
 const ordinal=date=>Math.floor(Date.parse(date+'T00:00:00Z')/dayMs)
 
 export function cairoDay(now=Date.now()) {
+  if(!cairoDate)return new Date(now).toISOString().slice(0,10)
   const fields=Object.fromEntries(cairoDate.formatToParts(now).map(part=>[part.type,part.value]))
   return `${fields.year}-${fields.month}-${fields.day}`
 }
@@ -79,7 +100,8 @@ export function dailyCardReminders(config,now,isQuiet=()=>false) {
   return Array.from({length:7},(_,i)=>start+i).filter(day=>day%interval===0).flatMap(day=>{
     const date=dayString(day)
     const local=`${date}T${String(hour).padStart(2,'0')}:00:00`
-    const offset=cairoOffset.formatToParts(new Date(local+'Z')).find(part=>part.type==='timeZoneName')?.value.slice(3)
+    if(!cairoOffset)return []
+    const offset=zoneOffset(cairoOffset.formatToParts(new Date(local+'Z')))
     if(!/^[+-]\d\d:\d\d$/.test(offset||''))return []
     const at=new Date(local+offset)
     const card=dailyCardOn(config,date)

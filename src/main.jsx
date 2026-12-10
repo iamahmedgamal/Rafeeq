@@ -1,3 +1,5 @@
+// أول import في الملف: بيحط الـshims قبل أي موديول تاني، لأن أي موديول بيستخدم API ناقصة بيرمي وقت التحميل.
+import './utils/webview91'
 import React from 'react'
 import {createRoot} from 'react-dom/client'
 import '@fontsource/alexandria/arabic-400.css'

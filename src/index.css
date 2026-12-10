@@ -737,8 +737,9 @@ button:disabled { cursor: not-allowed; }
   .rf-service-card:hover { border-color: rgb(var(--c-brand) / .55); background: rgb(var(--c-mint-wash) / .45); }
   .dark .rf-service-card:hover { background: rgb(var(--c-brand) / .12); }
 }
-.rf-dialog-panel { max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; }
-.rf-admin-shell { min-height: 100dvh; }
+/* WebView 91 (Chrome 91) ما بيعرفش dvh، فالـcalc كلها كانت بتترمي: سطر vh قبله بيدي نفس النتيجة على الشاشات القديمة. */
+.rf-dialog-panel { max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; }
+.rf-admin-shell { min-height: 100vh; min-height: 100dvh; }
 .rf-admin-main table { width: 100%; border-collapse: collapse; }
 .rf-admin-main th { text-align: start; white-space: nowrap; }
 .rf-admin-main th, .rf-admin-main td { padding: 12px 14px; vertical-align: middle; }
