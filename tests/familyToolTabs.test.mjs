@@ -24,9 +24,17 @@ test('a tab with no section says so instead of rendering nothing', () => {
   assert.ok(/القسم ده مش متاح في النسخة الحالية/.test(source))
 })
 
-test('the medications tab opens with the add action as its empty state', () => {
-  const block = source.slice(source.indexOf("tab==='meds'"), source.indexOf("tab==='meds'") + 400)
-  assert.ok(block.includes('إضافة دواء أو مكمل'), 'the meds tab leads with the add button')
+// 10 Dec (app-screens pass, Ahmed): the meds section used to open with the biggest green button on the screen before
+// saying anything about what is recorded. It opens with a line that says how many medicines are recorded and when the
+// next dose is, and the add action moved to the end of the section. The requirement kept: a person with nothing
+// recorded still has one obvious way to add the first medicine.
+test('the medications tab says what is recorded first, and ends with the add action', () => {
+  const start = source.indexOf("tab==='meds'")
+  const summary = source.indexOf('family-meds-summary', start)
+  const add = source.indexOf('إضافة دواء أو مكمل', start)
+  assert.ok(summary > 0, 'the section opens with a line saying what is recorded')
+  assert.ok(add > summary, 'the add action comes after that line, not before it')
+  assert.match(source.slice(start, start + 6000), /مفيش أدوية مسجّلة/, 'and the empty case still names the next step')
 })
 
 test('the Pro sharing card sits above the records, not under them', () => {

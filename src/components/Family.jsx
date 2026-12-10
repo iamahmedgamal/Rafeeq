@@ -673,7 +673,6 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
 
     {/* 2. Medications (Manual reminder entry, no clinical presets) */}
     {tab==='meds'&&<div className="space-y-4">
-      {!medFormOpen&&<button type="button" onClick={()=>setMedFormOpen(true)} className="rf-tap flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-2xl bg-brand text-sm font-extrabold text-white"><Plus size={16}/> إضافة دواء أو مكمل</button>}
       {medFormOpen&&<form onSubmit={addMed} className="space-y-4 rounded-3xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-bold text-base text-nile dark:text-white">{tx('family-med-form-title')}</h3>
@@ -702,6 +701,13 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
         </div>
         <button type="submit" className="w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">{tx('family-med-save')}</button>
       </form>}
+      {/* Ahmed, 9 Dec (app-screens pass): the section used to open with the biggest green button on the screen, before
+          saying anything about what is already recorded. The screen's opening block says what is due; this line says
+          what the list holds and when the next dose is, with the count and the period, and the action moved to the end
+          where a person is after reading. */}
+      {!medFormOpen&&<p data-testid="family-meds-summary" className="text-xs leading-6 text-slate-700 dark:text-slate-300">{mMeds.length
+        ? <>{arabicCount(mMeds.length, DOSE_COUNT, { dropDigitForOneTwo: true })} مسجّلة على {active?.name||'الأسرة'} · أقرب جرعة <bdi className="font-extrabold text-nile dark:text-mint">{(()=>{const t=mMeds.map(m=>nextDoseOf(m)).filter(Boolean).sort((a,b)=>a-b)[0];return t?hm(t):'—'})()}</bdi> النهارده</>
+        : <>مفيش أدوية مسجّلة على {active?.name||'الأسرة'} · أول ما تضيف دواء هنفكّرك بمواعيده</>}</p>}
       <div className="space-y-2.5">
         {mMeds.map(m=>{
           const pct=m.ongoing?100:Math.min(100,Math.round((m.taken/m.total)*100))
@@ -734,6 +740,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
           </div>
         })}
       </div>
+      {!medFormOpen&&<button type="button" onClick={()=>setMedFormOpen(true)} className="rf-tap flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-2xl bg-brand text-sm font-extrabold text-white"><Plus size={16}/> إضافة دواء أو مكمل</button>}
     </div>}
 
     {/* 2b. Unified Fever & Medicine Timeline (Inspired by Jojo: Child Health Records) */}
