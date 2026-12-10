@@ -5,7 +5,11 @@
 // It is deliberately NOT the kill-switch. A section the owner withdraws because it is wrong must not wait up to a
 // day for the next manifest fetch; that path is liveControlClient.js with its own minutes-long TTL.
 export const PACK_CLASSES = Object.freeze(['appContent', 'brandReference', 'services', 'transitData', 'intercityData', 'familyGuides'])
-export const MANIFEST_TTL_MS = 24 * 3600e3
+// Five minutes, not a day. The owner edits a price in the dashboard and the promise is that the reader sees it
+// in minutes; a manifest cached for a day turned that promise into «tomorrow». The endpoint already answers with
+// `Cache-Control` for MANIFEST_CACHE_SECONDS = 300 (server/_packs.js), so asking this often costs the database a
+// read per edge window, not per device, and the answer is a few hundred bytes of hashes.
+export const MANIFEST_TTL_MS = 5 * 60e3
 // Past this age the manifest is not just old, it is unusable: a week-old hash can point at a pack the server no
 // longer serves, and the app would spend a launch failing to fetch instead of using the copy it has.
 export const MANIFEST_MAX_AGE_MS = 7 * 24 * 3600e3

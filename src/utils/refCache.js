@@ -86,13 +86,13 @@ export function readRefCache(name, now = Date.now()) {
     const raw = s.getItem(PREFIX + name); if (!raw) return null
     const o = JSON.parse(raw)
     if (!o || typeof o.at !== 'number' || o.at > now + 60000 || !validateRefDocs(o.docs)) { s.removeItem(PREFIX + name); return null }
-    return { docs: o.docs, at: o.at, fresh: now - o.at < REF_TTL_MS[name] }
+    return { docs: o.docs, at: o.at, v: typeof o.v === 'string' ? o.v : null, fresh: now - o.at < REF_TTL_MS[name] }
   } catch { try { s.removeItem(PREFIX + name) } catch {} return null }
 }
 
-function writeRefCache(name, docs, now) {
+function writeRefCache(name, docs, now, v = null) {
   const s = store(); if (!s) return
-  try { const txt = JSON.stringify({ at: now, docs }); if (txt.length <= MAX_BYTES) s.setItem(PREFIX + name, txt) } catch {}
+  try { const txt = JSON.stringify({ at: now, docs, ...(typeof v === 'string' ? { v } : {}) }); if (txt.length <= MAX_BYTES) s.setItem(PREFIX + name, txt) } catch {}
 }
 
 export function invalidateRefCache(name) {
@@ -140,7 +140,7 @@ export async function fetchRefSnapshot(name, { packLoader, firestoreLoader, now 
     try {
       const result = await pack(name)
       const value = result && result.value
-      if (value && Array.isArray(value.rows)) { packFailures = 0; packRetryAt = 0; return { empty: value.rows.length === 0, docs: rowsToDocs(value.rows) } }
+      if (value && Array.isArray(value.rows)) { packFailures = 0; packRetryAt = 0; return { empty: value.rows.length === 0, docs: rowsToDocs(value.rows), version: typeof result.version === 'string' ? result.version : null } }
       const reason = result && result.reason
       if (reason === 'no-manifest') packUnavailable = true
       else if (PACK_UNAVAILABLE.has(reason)) {
@@ -159,13 +159,35 @@ export async function fetchRefSnapshot(name, { packLoader, firestoreLoader, now 
   return readFirestore(name)
 }
 
+// Which pack version the server says is current, without downloading a pack. Null means "no answer": offline, no
+// manifest endpoint, or inside the backoff after a failure - and in every one of those cases the copy on the device
+// is the best answer there is, so the caller keeps it instead of falling through to a Firestore read.
+let versionLoader = null
+export function __setPackVersionLoaderForTests(fn) { versionLoader = fn }
+async function currentPackVersion(name, now) {
+  if (now() < packRetryAt) return null
+  const read = versionLoader || (n => packClient.version(n))
+  try {
+    const v = await read(name)
+    return typeof v === 'string' && v ? v.toLowerCase() : null
+  } catch { return null }
+}
+
 async function defaultFetch(name) { return fetchRefSnapshot(name) }
 
 // Returns docs [{id,...data}] or null (caller keeps its built-in data). Never throws.
 export async function loadRefCollection(name, { fetcher, now = () => Date.now(), force = false, timeoutMs = REF_READ_TIMEOUT_MS } = {}) {
   if (!REF_CACHE_COLLECTIONS.includes(name)) return null
   const cached = readRefCache(name, now())
-  if (cached?.fresh && !force) return cached.docs
+  if (cached?.fresh && !force) {
+    // A fresh copy used to be the end of the story: a price edited in the dashboard waited out REF_TTL_MS, a day for
+    // services and transit. It is now the cheap half of the answer. The manifest says which version is current (a few
+    // hundred bytes, cached five minutes and cached again at the edge), and only a version that differs from the one
+    // this copy came from buys a download. A copy with no version on it - written before this change, or read from
+    // Firestore - is replaced once, and carries its version from then on.
+    const current = await currentPackVersion(name, now)
+    if (!current || current === cached.v) return cached.docs
+  }
   const lastFail = failedAt.get(name)
   if (lastFail && now() - lastFail < REF_BACKOFF_MS) return cached ? cached.docs : null
   const lastEmpty = emptyAt.get(name)
@@ -191,7 +213,7 @@ export async function loadRefCollection(name, { fetcher, now = () => Date.now(),
       const droppedRows = dropped + checked.dropped
       // Nothing usable survived: refuse the whole read rather than publish an empty set over a good one.
       if (!checked.docs.length) { failedAt.set(name, now()); lastError.set(name, 1); return cached ? cached.docs : null }
-      failedAt.delete(name); lastError.delete(name); emptyAt.delete(name); if (droppedRows) lastError.set(name, 1); writeRefCache(name, checked.docs, now()); return checked.docs
+      failedAt.delete(name); lastError.delete(name); emptyAt.delete(name); if (droppedRows) lastError.set(name, 1); writeRefCache(name, checked.docs, now(), snap && typeof snap.version === 'string' ? snap.version : null); return checked.docs
     } catch {
       if(!current())return null
       failedAt.set(name, now()); lastError.set(name, 1); return cached ? cached.docs : null
@@ -211,4 +233,4 @@ export async function refreshRefCollection(name, opts = {}) {
   return { ok: !failedAt.has(name), docs }
 }
 
-export function __resetRefCacheForTests() { inflight.clear(); generations.clear(); failedAt.clear(); emptyAt.clear(); forcedAt.clear(); lastError.clear(); listeners.clear() }
+export function __resetRefCacheForTests() { inflight.clear(); generations.clear(); failedAt.clear(); emptyAt.clear(); forcedAt.clear(); lastError.clear(); listeners.clear(); versionLoader = null; packUnavailable = false; packRetryAt = 0; packFailures = 0; sessionFallbackUsed = false }
