@@ -52,9 +52,11 @@ test('native RafeeqSystem plugin ships with the APK and the APK version follows 
   assert.ok(read('src/utils/nativeSystem.js').includes("registerPlugin('RafeeqSystem')"))
 })
 
+// 10 Dec, main: the mode picker left «حسابي» with the rest of the light-only change («سيب فاتح بس»), so the
+// "['system'," marker this test used to require is gone with the row it belonged to.
 test('profile: grouped settings, sheets rendered in a portal, all account actions kept', () => {
   const app = read('src/App.jsx')
-  for (const s of ['function PfSheet', 'createPortal(', 'function PfGroup', 'function PfRow', 'المتابعة بجوجل', 'تواصل معانا والرسائل', 'حذف حسابي وبياناتي', 'تسجيل خروج', 'كود الدعوة بتاعك', 'ثيمات الألوان', 'التحقق من التحديثات', '<NotificationHealth/>', "['system',"]) assert.ok(app.includes(s), s)
+  for (const s of ['function PfSheet', 'createPortal(', 'function PfGroup', 'function PfRow', 'المتابعة بجوجل', 'تواصل معانا والرسائل', 'حذف حسابي وبياناتي', 'تسجيل خروج', 'كود الدعوة بتاعك', 'ثيمات الألوان', 'التحقق من التحديثات', '<NotificationHealth/>']) assert.ok(app.includes(s), s)
 })
 
 test('AI chats: every conversation is stored (guests too) and staff can search and page through them', () => {

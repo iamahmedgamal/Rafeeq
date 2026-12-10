@@ -3,6 +3,7 @@ import { dayCardTileTitle, homeTilesWithDayCard } from '../utils/homeTiles'
 import { hijriHomeLabel } from '../utils/hijriEgypt'
 import { dayTimesUsable } from '../utils/highLatitude'
 import { hijriLineForDay } from '../utils/dailyEvents'
+import { arDateTime, hijriWords, weekdayAr, remainingAr, arDate, todayIso } from '../utils/dateFormat'
 import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -280,7 +281,6 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const todayCalendarDay=calendar?.find?.(d=>d?.dateKey===todayKey)||(pt?.dateKey===todayKey?pt:null)
   const hijriTodayText=hijriLineForDay({ dateKey: todayKey, calendarDay: todayCalendarDay, snapshot: pt })
     ||hijriHomeLabel(hijriWords(new Date(),homeZone),false)
-  const hijriTodayText=hijriHomeLabel(hijriToday,hijriEstimated)
   // The thin line's two ends, and whether there is a line at all: with neither value nothing is drawn under
   // the card rather than an empty row.
   const stripPlace=worshipActive?prayerPlace:''

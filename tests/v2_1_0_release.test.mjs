@@ -94,14 +94,14 @@ test('notifications: the profile card shows the real state and offers no test en
   assert.ok(read('src/App.jsx').includes('<NotificationHealth/>'))
 })
 
-test('appearance: dark mode and follow-system themes', () => {
+test('appearance: the app is light only, with no mode picker left', () => {
   const app = read('src/App.jsx'), css = read('src/index.css')
-  // 9 Dec, the eye pass: Ahmed asked for «أسود» and «غامق» to be one choice - two dark options read as a
-  // distinction nobody could see. The picker offers three now, and a phone that already saved amoled still
-  // resolves to it and still paints true black, so nothing that was on is taken away.
-  assert.ok(app.includes("['system',"), 'follow-system is still offered')
-  assert.equal(app.includes("['amoled',"), false, 'the separate black option is gone from the picker')
-  assert.ok(css.includes('html.amoled') && css.includes('--c-night: 0 0 0'), 'and black is still painted for a saved amoled')
+  // 10 Dec, main: «شيل فاتح/غامق/تلقائي وسيب فاتح بس» - one setting in one place, and no choice that leads to a
+  // theme that is not built. This supersedes the 9 Dec eye pass above, which had settled on a three-way picker.
+  assert.equal(app.includes("['system',"), false, 'follow-system is no longer offered')
+  assert.equal(app.includes("['dark',"), false, 'no dark choice is offered anywhere in the app')
+  assert.equal(app.includes("['amoled',"), false, 'the separate black option is gone')
+  assert.ok(css.includes('html.amoled') && css.includes('--c-night: 0 0 0'), 'the paint for a stored amoled still exists until it is migrated')
 })
 
 test('dashboard: new pages are registered and AI conversation reads are audited', () => {

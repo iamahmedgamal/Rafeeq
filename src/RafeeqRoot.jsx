@@ -21,9 +21,12 @@ const Admin = LANDING_ONLY || PLAY_BUILD ? null : lazy(() => import('./Admin'))
 const isAdminPreview=()=>{try{return new URLSearchParams(location.search).get('admin_preview')==='1'}catch{return false}}
 // Ahmed, 9 Dec (17:11 video): the app is white now. The first run used to come up dark, and the Nov 30 default
 // followed the phone, so a phone in dark mode turned the intro, the notifications and the assistant sheet dark
-// green. The default is light; 'dark' is still a choice in the theme sheet, and a saved 'dark' is left alone
-// because it is someone's decision rather than the old default.
+// green. The default is light.
+// 10 Dec, main: «شيل فاتح/غامق/تلقائي وسيب فاتح بس» - one setting in one place. The mode picker is gone from the
+// first-run sheet and from «حسابي», so a stored dark is no longer someone's live choice: it would strand them in a
+// mode they cannot leave. It goes light once, under its own key, next to the old auto default.
 const LIGHT_DEFAULT_KEY='rfq_light_default_2026_12_09'
+const LIGHT_ONLY_KEY='rfq_light_only_2026_12_10'
 function firstRunTheme(){
   if(isAdminPreview())return 'light'
   const saved=readTheme()
@@ -33,6 +36,11 @@ function firstRunTheme(){
     if(saved&&!localStorage.getItem(LIGHT_DEFAULT_KEY)){
       localStorage.setItem(LIGHT_DEFAULT_KEY,'1')
       if(saved==='system'){localStorage.setItem('theme','light');return 'light'}
+    }
+    if(saved&&saved!=='light'&&!localStorage.getItem(LIGHT_ONLY_KEY)){
+      localStorage.setItem(LIGHT_ONLY_KEY,'1')
+      localStorage.setItem('theme','light')
+      return 'light'
     }
   }catch{}
   if(saved)return saved
