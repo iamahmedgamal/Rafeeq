@@ -22,10 +22,19 @@ import { summarizeDataWarnings, dataWarningSentence, recordedAbsences } from './
 
 const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const timeout=(ms)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal}
+
+// كل تكامل في صف، وكل صف بيتفحص لوحده كمان: الصف بيقول حالة تكامل واحد، فالزرار اللي جنبه بيعيد فحصه هو بس.
+const PROBES = tok => [
+  ['طقس القاهرة',async()=>{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=30.04&longitude=31.23&current=temperature_2m',{signal:timeout(6000)});if(!r.ok)throw new Error('الخادم رد بكود '+r.status);return 'شغال'}],
+  ['أسعار الصرف',async()=>{const r=await fetch('https://open.er-api.com/v6/latest/USD',{signal:timeout(6000)});if(!r.ok)throw new Error('الخادم رد بكود '+r.status);return 'شغال'}],
+  ['رادار الأخبار',async()=>{const r=await fetch(apiUrl('/api/radar'),{headers:{Authorization:tok},signal:timeout(15000)});if(!r.ok)throw new Error('الخادم رد بكود '+r.status);const j=await r.json();return (j.items?.length||0)+' خبر'}],
+  ['الإشعارات',async()=>{const r=await fetch(apiUrl('/api/health'),{headers:{Authorization:tok},signal:timeout(8000)});if(!r.ok)throw new Error('الخادم رد بكود '+r.status);const j=await r.json();if(!j.pushConfigured)throw new Error('مفتاح الإرسال مش مضبوط على الخادم');return 'الإرسال مضبوط'}],
+]
 const auditDate=value=>{try{return toDate(value)}catch{return null}}
 
 export default function AdminHealth(){
   const [checks,setChecks]=useState([]),[busy,setBusy]=useState(false),[log,setLog]=useState([])
+  const [retrying,setRetrying]=useState('')
   const [logState,setLogState]=useState('loading'),[logCursor,setLogCursor]=useState(null),[logMore,setLogMore]=useState(false),[logError,setLogError]=useState('')
   const logLock=useRef(false),logScopeRef=useRef('dated'),logRevision=useRef(0),logRetry=useRef({append:false,scope:'dated'})
   const [logScope,setLogScope]=useState('dated'),[logSearch,setLogSearch]=useState('')
@@ -82,12 +91,18 @@ export default function AdminHealth(){
     try{
     const tok='Bearer '+await auth.currentUser.getIdToken()
     const probe=async(name,fn)=>{const t0=Date.now();try{const note=await fn();out.push({name,ok:true,ms:Date.now()-t0,note})}catch(e){out.push({name,ok:false,ms:Date.now()-t0,note:e.message||'فشل'})}setChecks([...out])}
-    await probe('طقس القاهرة',async()=>{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=30.04&longitude=31.23&current=temperature_2m',{signal:timeout(6000)});if(!r.ok)throw new Error('الخادم رد بكود '+r.status);return 'شغال'})
-    await probe('أسعار الصرف',async()=>{const r=await fetch('https://open.er-api.com/v6/latest/USD',{signal:timeout(6000)});if(!r.ok)throw new Error('الخادم رد بكود '+r.status);return 'شغال'})
-    await probe('رادار الأخبار',async()=>{const r=await fetch(apiUrl('/api/radar'),{headers:{Authorization:tok},signal:timeout(15000)});if(!r.ok)throw new Error('الخادم رد بكود '+r.status);const j=await r.json();return (j.items?.length||0)+' خبر'})
-    await probe('الإشعارات',async()=>{const r=await fetch(apiUrl('/api/health'),{headers:{Authorization:tok},signal:timeout(8000)});if(!r.ok)throw new Error('الخادم رد بكود '+r.status);const j=await r.json();if(!j.pushConfigured)throw new Error('مفتاح الإرسال مش مضبوط على الخادم');return 'الإرسال مضبوط'})
+    const probes=PROBES(tok)
+    for(const [name,fn] of probes)await probe(name,fn)
     }catch{setChecks([{name:'جلسة المشرف',ok:false,ms:0,note:'سجّل الدخول تاني وحاول مرة تانية.'}])}
     finally{setBusy(false)}
+  }
+  const probeOne=async(name,fn)=>{const t0=Date.now();let row;try{const note=await fn();row={name,ok:true,ms:Date.now()-t0,note}}catch(e){row={name,ok:false,ms:Date.now()-t0,note:e.message||'فشل'}}setChecks(previous=>previous.map(c=>c.name===name?row:c))}
+  const rerun=async name=>{
+    if(busy||retrying)return
+    setRetrying(name)
+    try{const tok='Bearer '+await auth.currentUser.getIdToken();const entry=PROBES(tok).find(([n])=>n===name);if(entry)await probeOne(entry[0],entry[1])}
+    catch{setChecks(previous=>previous.map(c=>c.name===name?{...c,ok:false,ms:0,note:'سجّل الدخول تاني وحاول مرة تانية.'}:c))}
+    finally{setRetrying('')}
   }
   const dataQuality=useMemo(()=>runAllDataValidations({placesByService:PLACES_BY_SERVICE,publicStations:PUBLIC_HOSPITALS_AND_STATIONS,schools:SCHOOLS,portals:SCHOOL_PORTALS,builtinServices:BUILTIN,emergencyServices:EMERGENCY,transit:{METRO_STATIONS,BRT_ROUTE,LRT_AND_MONORAIL,TRAINS,TRAIN_STATIONS,TRANSIT_SOURCES}}),[])
   const dataIssues=[...dataQuality.places.errors,...dataQuality.schools.errors,...dataQuality.services.errors,...dataQuality.transit.errors]
@@ -103,7 +118,7 @@ export default function AdminHealth(){
   return <div className="space-y-3">
     <div className={card+' space-y-2'}>
       <div className="flex items-center justify-between"><h2 className="font-bold">التكاملات والسجل</h2><button disabled={busy} onClick={run} className="min-h-11 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white disabled:opacity-50 sm:min-h-9">{busy?'بيفحص...':'افحص الآن'}</button></div>
-      {checks.map(c=><div key={c.name} className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-night-line p-2.5 text-sm"><span>{c.name}</span><span className={c.ok?'font-bold text-emerald-700':'font-bold text-red-600'}>{c.ok?'شغال':'مشكلة'} · <bdi>{c.ms}</bdi> م.ث{c.note&&c.note!=='شغال'?` · ${c.note}`:''}</span></div>)}
+      {checks.map(c=><div key={c.name} className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-night-line p-2.5 text-sm"><span className="min-w-0 truncate">{c.name}</span><span className="flex min-w-0 items-center gap-2"><span className={c.ok?'font-bold text-emerald-700':'font-bold text-red-600'}>{c.ok?'شغال':'مشكلة'} · <bdi>{c.ms}</bdi> م.ث{c.note&&c.note!=='شغال'?` · ${c.note}`:''}</span><Button className="min-h-9 shrink-0 px-2 py-1 text-xs" disabled={busy||!!retrying} onClick={()=>rerun(c.name)}>{retrying===c.name?'بيفحص…':'أعد الفحص'}</Button></span></div>)}
       {!checks.length&&<p className="text-xs text-slate-500 dark:text-slate-400">اضغط "افحص الآن" عشان تتأكد إن الخدمات الخارجية شغالة. مصدر صور المصحف بيتفحص من شاشة المصحف نفسها.</p>}
     </div>
     <Card title="حالة مراجعة المدفوعات" actions={<Button onClick={checkAgedPayments} disabled={agedPayments.state==='loading'}>تحديث</Button>}>
