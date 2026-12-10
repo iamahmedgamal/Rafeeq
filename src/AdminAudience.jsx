@@ -9,12 +9,17 @@ import { adminApi } from './admin/api'
 import { Button, PageHeader } from './admin/ui'
 import { catalogSearchKey } from './utils/catalogBrowse'
 import {useEffect,useRef,useState} from 'react'
-import {doc,writeBatch,collection,getCountFromServer,getDocsFromServer,documentId,limit,orderBy,query,startAfter,serverTimestamp} from 'firebase/firestore'
+import {doc,writeBatch,collection,getCountFromServer,getDocsFromServer,documentId,limit,orderBy,query,startAfter,serverTimestamp,where} from 'firebase/firestore'
 
 // 2026-12-10: the audience picker asked Firestore for a thousand-and-one users on every open to show a thousand-row list, so opening
 // «الإشعارات والحملات» cost that many reads before anyone typed anything: 8 openings a day was 8,008 reads, and the
 // free quota was at 60%. The page is what the screen shows, and the total is its own aggregation.
 const AUDIENCE_PAGE = 50
+// Same rule for the two other lists this screen read on every open: the support tickets were a flat 500 documents
+// and the token collection was read whole, so an open cost 500 reads plus one per token before anyone picked a
+// recipient. A page is what the screen shows, and the reach number is a count over the collection, not a read of it.
+const TICKET_PAGE = 50
+const TOKEN_ID_BATCH = 30
 import {markAnnouncementPublished} from './utils/inboxSignalWrite'
 import {readDocumentNow} from './utils/confirmedWrite'
 import {auth,db} from './firebase'
@@ -39,33 +44,57 @@ export default function AdminAudience({ canReadTickets }){
   const sendLock=useRef(false),mounted=useRef(true)
   const [sendError,setSendError]=useState('')
   useAdminDraftProtection(!!m.title||!!m.body,sending)
-  const loadRevision=useRef(0),audienceLock=useRef(false),audienceScopeRef=useRef('recent'),audienceRetry=useRef({scope:'recent',append:false})
+  const loadRevision=useRef(0),audienceLock=useRef(false),audienceScopeRef=useRef('recent'),audienceRetry=useRef({scope:'recent',append:false}),ticketLock=useRef(false)
   const [audienceScope,setAudienceScope]=useState('recent'),[audienceCursor,setAudienceCursor]=useState(null),[audienceMore,setAudienceMore]=useState(false),[audienceBusy,setAudienceBusy]=useState(false),[audienceError,setAudienceError]=useState(''),[audienceTotal,setAudienceTotal]=useState(null),[audienceCountState,setAudienceCountState]=useState('idle')
+  const [ticketCursor,setTicketCursor]=useState(null),[ticketMore,setTicketMore]=useState(false),[ticketBusy,setTicketBusy]=useState(false),[ticketError,setTicketError]=useState('')
+  const [pushTotal,setPushTotal]=useState(null),[pushCountState,setPushCountState]=useState('idle')
   const metricNow=useMetricClock()
   const load=async()=>{
     if(audienceLock.current)return
     const revision=++loadRevision.current
-    setSources(previous=>({...previous,tickets:undefined,tokens:undefined}));setTickets([]);setTokens({});loadHistory(false);loadAudience(audienceScopeRef.current,false)
+    setSources(previous=>({...previous,tickets:undefined,tokens:undefined}));setTickets([]);setTokens({});loadHistory(false);loadAudience(audienceScopeRef.current,false);loadTickets(false)
     // The total is one indexed count, not a document per user. When it cannot be read the box says so: a count that
     // failed is not zero users, and the old screen would have shown the list size as if it were the whole thing.
     setAudienceCountState('counting')
     getCountFromServer(query(collection(db,'users'))).then(result=>{if(!mounted.current||revision!==loadRevision.current)return;setAudienceTotal(result.data().count);setAudienceCountState('ready')}).catch(()=>{if(mounted.current&&revision===loadRevision.current)setAudienceCountState('error')})
-    await Promise.all([
-      ['tokens',collection(db,'fcmTokens'),rows=>setTokens(Object.fromEntries(rows.filter(row=>row.token).map(row=>[row.id,true])))],
-      ...(canReadTickets?[['tickets',query(collection(db,'tickets'),orderBy('ts','desc'),limit(500)),setTickets]]:[])
-    ].map(async ([key,ref,update])=>{
-      try{
-        const snapshot=await getDocsFromServer(ref)
-        if(revision!==loadRevision.current)return
-        update(snapshot.docs.map(row=>({...row.data(),id:row.id,uid:row.data().uid||row.id})))
-        setSources(previous=>({...previous,[key]:'ready'}))
-      }catch{if(revision===loadRevision.current)setSources(previous=>({...previous,[key]:'error'}))}
-    }))
+    // Push reach is a count over the token collection, not a read of it. The per-user flag comes from the ids of the
+    // audience page that is actually on screen (loadTokenFlags), so an open costs one page instead of every token.
+    setPushCountState('counting')
+    getCountFromServer(query(collection(db,'fcmTokens'))).then(result=>{if(!mounted.current||revision!==loadRevision.current)return;setPushTotal(result.data().count);setPushCountState('ready')}).catch(()=>{if(mounted.current&&revision===loadRevision.current)setPushCountState('error')})
+  }
+  // Which of the users on this page have a token record. Two chunks of 30 (the `in` limit) instead of the whole
+  // collection: the screen only ever asks the flag for users it is showing.
+  const loadTokenFlags=async(ids,append=false)=>{
+    if(!ids.length){setSources(previous=>({...previous,tokens:'ready'}));return}
+    const revision=loadRevision.current
+    try{
+      const found=[]
+      for(let i=0;i<ids.length;i+=TOKEN_ID_BATCH){
+        const snapshot=await getDocsFromServer(query(collection(db,'fcmTokens'),where(documentId(),'in',ids.slice(i,i+TOKEN_ID_BATCH))))
+        found.push(...snapshot.docs.filter(row=>row.data().token).map(row=>row.id))
+      }
+      if(!mounted.current||revision!==loadRevision.current)return
+      setTokens(previous=>append?{...previous,...Object.fromEntries(found.map(id=>[id,true]))}:Object.fromEntries(found.map(id=>[id,true])))
+      setSources(previous=>({...previous,tokens:'ready'}))
+    }catch{if(mounted.current&&revision===loadRevision.current)setSources(previous=>({...previous,tokens:previous.tokens==='ready'?'ready':'error'}))}
+  }
+  const loadTickets=async(append=false)=>{
+    if(!canReadTickets||ticketLock.current||append&&!ticketMore)return
+    ticketLock.current=true;setTicketBusy(true);setTicketError('');const revision=loadRevision.current
+    try{
+      const snapshot=await getDocsFromServer(query(collection(db,'tickets'),orderBy('ts','desc'),...(append&&ticketCursor?[startAfter(ticketCursor)]:[]),limit(TICKET_PAGE+1)))
+      const page=snapshot.docs.slice(0,TICKET_PAGE),rows=page.map(row=>({...row.data(),id:row.id,uid:row.data().uid||row.id}))
+      if(!mounted.current||revision!==loadRevision.current)return
+      setTickets(previous=>append?[...new Map([...previous,...rows].map(row=>[row.id,row])).values()]:rows)
+      setTicketCursor(page.at(-1)||null);setTicketMore(snapshot.size>TICKET_PAGE)
+      setSources(previous=>({...previous,tickets:'ready'}))
+    }catch{if(mounted.current&&revision===loadRevision.current){setTicketError('دفعة التذاكر ما اتحمّلتش. التذاكر المحمّلة والمؤشر السابق محفوظين.');setSources(previous=>({...previous,tickets:previous.tickets==='ready'?'ready':'error'}))}}
+    finally{ticketLock.current=false;if(mounted.current)setTicketBusy(false)}
   }
   const loadAudience=async(scope=audienceScopeRef.current,append=false)=>{
     if(audienceLock.current||append&&!audienceMore)return
     audienceLock.current=true;audienceRetry.current={scope,append};setAudienceBusy(true);setAudienceError('');const revision=loadRevision.current
-    try{const snapshot=await getDocsFromServer(query(collection(db,'users'),...(scope==='all'?[orderBy(documentId())]:[orderBy('lastSeen','desc')]),...(append&&audienceCursor?[startAfter(audienceCursor)]:[]),limit(AUDIENCE_PAGE+1))),page=snapshot.docs.slice(0,AUDIENCE_PAGE),rows=page.map(row=>({...row.data(),id:row.id,uid:row.id}));if(!mounted.current||revision!==loadRevision.current)return;setUsers(previous=>append?[...new Map([...previous,...rows].map(row=>[row.id,row])).values()]:rows);setAudienceCursor(page.at(-1)||null);setAudienceMore(snapshot.size>AUDIENCE_PAGE);audienceScopeRef.current=scope;setAudienceScope(scope);setSources(previous=>({...previous,users:'ready'}))}
+    try{const snapshot=await getDocsFromServer(query(collection(db,'users'),...(scope==='all'?[orderBy(documentId())]:[orderBy('lastSeen','desc')]),...(append&&audienceCursor?[startAfter(audienceCursor)]:[]),limit(AUDIENCE_PAGE+1))),page=snapshot.docs.slice(0,AUDIENCE_PAGE),rows=page.map(row=>({...row.data(),id:row.id,uid:row.id}));if(!mounted.current||revision!==loadRevision.current)return;setUsers(previous=>append?[...new Map([...previous,...rows].map(row=>[row.id,row])).values()]:rows);setAudienceCursor(page.at(-1)||null);setAudienceMore(snapshot.size>AUDIENCE_PAGE);audienceScopeRef.current=scope;setAudienceScope(scope);setSources(previous=>({...previous,users:'ready'}));loadTokenFlags(rows.map(row=>row.id),append)}
     catch{if(mounted.current&&revision===loadRevision.current){setAudienceError('دفعة الجمهور ما اتحمّلتش. النطاق والنتائج والمؤشر السابق محفوظين.');setSources(previous=>({...previous,users:previous.users||'error'}))}}
     finally{audienceLock.current=false;if(mounted.current)setAudienceBusy(false)}
   }
@@ -83,11 +112,12 @@ export default function AdminAudience({ canReadTickets }){
   const match=u=>(flt.auth==='any'||(flt.auth==='yes'?isGoogle(u):providerOf(u)==='anonymous'))&&(flt.push==='any'||!!tokens[u.id])&&(flt.platform==='any'||u.platform===flt.platform)&&(flt.active==='any'||days(u.lastSeen,metricNow)<=+flt.active)&&(flt.installed==='any'||!!u.standalone)
   const matches=mode==='all'?[]:mode==='filter'?users.filter(match):users.filter(u=>picked.includes(u.id))
   const targets=matches.slice(0,CAMPAIGN_GROUP_LIMIT)
-  const pushCount=mode==='all'?Object.keys(tokens).length:targets.filter(u=>tokens[u.id]).length
+  const pushCount=mode==='all'?(pushTotal??0):targets.filter(u=>tokens[u.id]).length
 
   const planSend=()=>{
     if(!m.body.trim()){setSt('اكتب نص الرسالة.');return}
     if(mode!=='all'&&audienceError){setSt('جمهور قديم محفوظ للمراجعة فقط. أعد قراءة ناجحة قبل الإرسال.');return}
+    if(mode==='all'&&m.push&&pushCountState!=='ready'){setSt(pushCountState==='error'?'عدد سجلات ربط الإشعارات مش مقروء من الخادم، فمش هنأكد وصول Push. جرّب تحديث الحالة.':'استنى ما نقرا عدد سجلات ربط الإشعارات قبل المراجعة.');return}
     if(audienceBusy){setSt('استنى اكتمال قراءة الجمهور قبل المراجعة.');return}
     if(mode!=='all'&&(sources.users!=='ready'||!targets.length||(mode==='filter'&&flt.push!=='any'&&sources.tokens!=='ready'))){setSt('حمّل البيانات واختار مستلمين قبل الإرسال.');return}
     const reach=m.push?pushCount:(mode==='all'?users.length:targets.length)
@@ -154,6 +184,9 @@ export default function AdminAudience({ canReadTickets }){
         {sources.users==='error'&&<p role="alert" className="text-xs">قائمة المستخدمين ما اتحمّلتش.</p>}
         {!sources.users&&<p role="status" className="text-xs">جاري تحميل المستخدمين…</p>}
         {sources.users==='ready'&&!shown.length&&<p className="text-xs text-slate-500 dark:text-slate-400">مفيش مستخدمين مطابقين للبحث.</p>}</div>
+      {canReadTickets&&<p className="text-xs text-slate-500 dark:text-slate-400">{sources.tickets==='ready'?`محمّل ${tickets.length} تذكرة (${TICKET_PAGE} في الدفعة، الأحدث أولاً).`:(sources.tickets==='error'?'قراءة التذاكر فشلت، فمفيش عدّاد لكل مستخدم.':'جاري تحميل التذاكر…')}</p>}
+      {ticketError&&<p role="alert" className="text-xs text-rose-600">{ticketError}</p>}
+      {ticketMore&&<button type="button" disabled={ticketBusy} onClick={()=>loadTickets(true)} className="rounded-xl border border-line p-2 text-xs">تحميل {TICKET_PAGE} تذكرة إضافية</button>}
       {o&&<div className="space-y-1.5 rounded-xl bg-slate-50 dark:bg-night p-3 text-xs">
         <p className="text-sm font-bold">{o.name||'زائر'}</p>
         <p dir="ltr" className="text-slate-600">{o.email||'غير مسجل'} · {o.platform} · أول زيارة {arDateTime(toDate(o.firstSeen),{time:false})||'مش مسجلة'} · آخر ظهور {ago(o.lastSeen)}</p>
@@ -171,7 +204,7 @@ export default function AdminAudience({ canReadTickets }){
         <Sel v={flt.active} set={v=>setFlt({...flt,active:v})} opts={[['any','النشاط: أي وقت'],['1','آخر يوم'],['7','آخر 7 أيام'],['30','آخر 30 يوم']]}/>
         <Sel v={flt.installed} set={v=>setFlt({...flt,installed:v})} opts={[['any','التثبيت: الكل'],['yes','مثبّت كتطبيق']]}/></div>}
       {mode==='selected'&&<p className="text-xs text-slate-500 dark:text-slate-400">اختار عملاء من القائمة فوق بزرار "ضيفه لمجموعة الإرسال". {picked.length>0&&<button className="underline" onClick={()=>setPicked([])}>مسح الكل</button>}</p>}
-      <p className="rounded-xl bg-emerald/10 px-3 py-2 text-xs font-semibold">الجمهور: {mode==='all'?'كل المستخدمين (الشاشة مش عارفة إجمالي المستخدمين)':(sources.users==='ready'?`${targets.length} من العينة`:'العينة لسه ما اتقرأتش')}{mode!=='all'&&sources.users==='ready'&&matches.length>targets.length?` · الحد ${CAMPAIGN_GROUP_LIMIT}: ${matches.length} مطابق، ${matches.length-targets.length} مش هيوصلهم حاجة`:''} · سجلات ربط إشعارات، مش إذن أو وصول مؤكد: {sources.tokens==='ready'?pushCount:(sources.tokens==='error'?'القراءة فشلت':'لسه ما اتقرأتش')}{matches.length>CAMPAIGN_GROUP_LIMIT?` · الحد الأقصى للمجموعة ${CAMPAIGN_GROUP_LIMIT}.`:''}</p>
+      <p className="rounded-xl bg-emerald/10 px-3 py-2 text-xs font-semibold">الجمهور: {mode==='all'?'كل المستخدمين (الشاشة مش عارفة إجمالي المستخدمين)':(sources.users==='ready'?`${targets.length} من العينة`:'العينة لسه ما اتقرأتش')}{mode!=='all'&&sources.users==='ready'&&matches.length>targets.length?` · الحد ${CAMPAIGN_GROUP_LIMIT}: ${matches.length} مطابق، ${matches.length-targets.length} مش هيوصلهم حاجة`:''} · سجلات ربط إشعارات، مش إذن أو وصول مؤكد: {mode==='all'?(pushCountState==='ready'?pushTotal:(pushCountState==='error'?'القراءة فشلت':'لسه بتتقرا')):(sources.tokens==='ready'?pushCount:(sources.tokens==='error'?'القراءة فشلت':'لسه ما اتقرأتش'))}{matches.length>CAMPAIGN_GROUP_LIMIT?` · الحد الأقصى للمجموعة ${CAMPAIGN_GROUP_LIMIT}.`:''}</p>
       <p className="text-xs text-slate-500 dark:text-slate-400">علامة التثبيت بتتسجل وقت الزيارة لما تكون من تطبيق مثبّت، مش كشف حالي بكل التطبيقات المثبتة. وعداد الربط بيعدّ سجلات ربط الإشعارات، مش أجهزة فريدة ولا توكنات صالحة.</p>
       <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3">
         {[['push','Push عبر FCM للمتصفحات المدعومة','inbox',true],['popup','تنبيه شاشة داخل التطبيق','popup',false],['silent','صامت في صندوق الوارد','inbox',false]].map(([id,lbl,kd,ps])=>{
