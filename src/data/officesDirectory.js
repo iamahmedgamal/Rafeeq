@@ -16,11 +16,6 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
-      {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
         "checkedAt": "undated"
@@ -40,11 +35,6 @@ export const OFFICES_DIRECTORY = [
     "official": false,
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
-      {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
@@ -66,11 +56,6 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
-      {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
         "checkedAt": "undated"
@@ -90,11 +75,6 @@ export const OFFICES_DIRECTORY = [
     "official": false,
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
-      {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
@@ -116,11 +96,6 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
-      {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
         "checkedAt": "undated"
@@ -140,11 +115,6 @@ export const OFFICES_DIRECTORY = [
     "official": false,
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
-      {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
@@ -166,11 +136,6 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
-      {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
         "checkedAt": "undated"
@@ -190,11 +155,6 @@ export const OFFICES_DIRECTORY = [
     "official": false,
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
-      {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
@@ -216,11 +176,6 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
-      {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
         "checkedAt": "undated"
@@ -240,11 +195,6 @@ export const OFFICES_DIRECTORY = [
     "official": false,
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
-      {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
@@ -266,11 +216,6 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
-      {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
         "checkedAt": "undated"
@@ -290,11 +235,6 @@ export const OFFICES_DIRECTORY = [
     "official": false,
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
-      {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
@@ -316,11 +256,6 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
-      {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
         "checkedAt": "undated"
@@ -340,11 +275,6 @@ export const OFFICES_DIRECTORY = [
     "official": false,
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
-      {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
@@ -366,11 +296,6 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
-      {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
         "checkedAt": "undated"
@@ -390,11 +315,6 @@ export const OFFICES_DIRECTORY = [
     "official": false,
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
-      {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
@@ -416,11 +336,6 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
-      {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
         "checkedAt": "undated"
@@ -440,11 +355,6 @@ export const OFFICES_DIRECTORY = [
     "official": false,
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
-      {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
@@ -466,11 +376,6 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
-      {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
         "checkedAt": "undated"
@@ -490,11 +395,6 @@ export const OFFICES_DIRECTORY = [
     "official": false,
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
-      {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
@@ -516,11 +416,6 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
-      {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
         "checkedAt": "undated"
@@ -540,11 +435,6 @@ export const OFFICES_DIRECTORY = [
     "official": false,
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
-      {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
@@ -566,11 +456,6 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
-      {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
         "checkedAt": "undated"
@@ -590,11 +475,6 @@ export const OFFICES_DIRECTORY = [
     "official": false,
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
-      {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
@@ -616,11 +496,6 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
-      {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
         "checkedAt": "undated"
@@ -640,11 +515,6 @@ export const OFFICES_DIRECTORY = [
     "official": false,
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
-      {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
@@ -666,11 +536,6 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
-      {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
         "checkedAt": "undated"
@@ -690,11 +555,6 @@ export const OFFICES_DIRECTORY = [
     "official": false,
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
-      {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
@@ -716,11 +576,6 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
-      {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
         "checkedAt": "undated"
@@ -741,11 +596,6 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
-      {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
         "checkedAt": "undated"
@@ -765,11 +615,6 @@ export const OFFICES_DIRECTORY = [
     "official": false,
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
-      {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
-        "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
-      },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
         "kind": "directory:khidmatyai",
@@ -1219,11 +1064,6 @@ export const OFFICES_DIRECTORY = [
         "url": "https://www.vetogate.com/5754247",
         "kind": "news:vetogate",
         "checkedAt": "2026-10-21"
-      },
-      {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
-        "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
       }
     ]
   },
@@ -1243,11 +1083,6 @@ export const OFFICES_DIRECTORY = [
         "url": "https://www.vetogate.com/5754247",
         "kind": "news:vetogate",
         "checkedAt": "2026-10-21"
-      },
-      {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
-        "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
       }
     ]
   },
@@ -1267,11 +1102,6 @@ export const OFFICES_DIRECTORY = [
         "url": "https://www.vetogate.com/5754247",
         "kind": "news:vetogate",
         "checkedAt": "2026-10-21"
-      },
-      {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
-        "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
       }
     ]
   },
@@ -1291,11 +1121,6 @@ export const OFFICES_DIRECTORY = [
         "url": "https://www.vetogate.com/5754247",
         "kind": "news:vetogate",
         "checkedAt": "2026-10-21"
-      },
-      {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
-        "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
       }
     ]
   },
@@ -1315,11 +1140,6 @@ export const OFFICES_DIRECTORY = [
         "url": "https://www.vetogate.com/5754247",
         "kind": "news:vetogate",
         "checkedAt": "2026-10-21"
-      },
-      {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
-        "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
       }
     ]
   },
@@ -1339,11 +1159,6 @@ export const OFFICES_DIRECTORY = [
         "url": "https://www.vetogate.com/5754247",
         "kind": "news:vetogate",
         "checkedAt": "2026-10-21"
-      },
-      {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
-        "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
       }
     ]
   },
@@ -1363,11 +1178,6 @@ export const OFFICES_DIRECTORY = [
         "url": "https://www.vetogate.com/5754247",
         "kind": "news:vetogate",
         "checkedAt": "2026-10-21"
-      },
-      {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
-        "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
       }
     ]
   },
@@ -1387,11 +1197,6 @@ export const OFFICES_DIRECTORY = [
         "url": "https://www.vetogate.com/5754247",
         "kind": "news:vetogate",
         "checkedAt": "2026-10-21"
-      },
-      {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
-        "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
       }
     ]
   },
@@ -1411,11 +1216,6 @@ export const OFFICES_DIRECTORY = [
         "url": "https://www.vetogate.com/5754247",
         "kind": "news:vetogate",
         "checkedAt": "2026-10-21"
-      },
-      {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
-        "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
       }
     ]
   },
@@ -1435,11 +1235,6 @@ export const OFFICES_DIRECTORY = [
         "url": "https://www.vetogate.com/5754247",
         "kind": "news:vetogate",
         "checkedAt": "2026-10-21"
-      },
-      {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
-        "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
       }
     ]
   },
@@ -1459,11 +1254,6 @@ export const OFFICES_DIRECTORY = [
         "url": "https://www.vetogate.com/5754247",
         "kind": "news:vetogate",
         "checkedAt": "2026-10-21"
-      },
-      {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
-        "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
       }
     ]
   },
@@ -1483,11 +1273,6 @@ export const OFFICES_DIRECTORY = [
         "url": "https://www.vetogate.com/5754247",
         "kind": "news:vetogate",
         "checkedAt": "2026-10-21"
-      },
-      {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
-        "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
       }
     ]
   },
@@ -1507,11 +1292,6 @@ export const OFFICES_DIRECTORY = [
         "url": "https://www.vetogate.com/5754247",
         "kind": "news:vetogate",
         "checkedAt": "2026-10-21"
-      },
-      {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
-        "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
       }
     ]
   },

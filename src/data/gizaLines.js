@@ -2650,7 +2650,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 1,
         "printedRowNo": 1,
@@ -2691,7 +2691,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 1,
         "printedRowNo": 2,
@@ -2744,7 +2744,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 1,
         "printedRowNo": 3,
@@ -2789,7 +2789,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 1,
         "printedRowNo": 4,
@@ -2829,7 +2829,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 1,
         "printedRowNo": 5,
@@ -2864,7 +2864,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 1,
         "printedRowNo": 6,
@@ -2922,7 +2922,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 1,
         "printedRowNo": 7,
@@ -2983,7 +2983,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 1,
         "printedRowNo": 8,
@@ -3062,7 +3062,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 2,
         "printedRowNo": 1,
@@ -3100,7 +3100,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 2,
         "printedRowNo": 2,
@@ -3138,7 +3138,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 2,
         "printedRowNo": 3,
@@ -3153,7 +3153,7 @@ const GIZA_LINES = {
        },
        "routeCorrection2": {
         "readAt": "2026-12-05",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "evidence": "printed page: كتيبم; stored copy had ختيم"
        }
       },
@@ -3192,7 +3192,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 2,
         "printedRowNo": 4,
@@ -3232,7 +3232,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 2,
         "printedRowNo": 5,
@@ -3281,7 +3281,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 2,
         "printedRowNo": 6,
@@ -3338,7 +3338,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 2,
         "printedRowNo": 7,
@@ -3407,7 +3407,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 3,
         "printedRowNo": 8,
@@ -3456,7 +3456,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 3,
         "printedRowNo": 9,
@@ -3500,7 +3500,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 3,
         "printedRowNo": 10,
@@ -3538,7 +3538,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 3,
         "printedRowNo": 11,
@@ -3590,7 +3590,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 3,
         "printedRowNo": 12,
@@ -3673,7 +3673,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 4,
         "printedRowNo": 17,
@@ -3753,7 +3753,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 4,
         "printedRowNo": 18,
@@ -3819,7 +3819,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 4,
         "printedRowNo": 19,
@@ -3836,7 +3836,7 @@ const GIZA_LINES = {
        "toCorrectedFrom": "العتبه",
        "routeCorrection": {
         "readAt": "2026-12-05",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "evidence": "sharekat.pdf page 4 row 19, rendered at 300 dpi and read visually (/downloads/giza2/sk-p4-mid.png): the printed route ends المنهل – التبه. العتبه would also be out of order, since the corridor runs عباسيه - رابعه - عباس العقاد - مصطفى النحاس - المنهل, which is مدينة نصر side."
        },
        "nameCorrections": [
@@ -3876,7 +3876,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 4,
         "printedRowNo": 20,
@@ -3911,7 +3911,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 4,
         "printedRowNo": 21,
@@ -3947,7 +3947,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 4,
         "printedRowNo": 22,
@@ -3983,7 +3983,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 4,
         "printedRowNo": 23,
@@ -4023,7 +4023,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 4,
         "printedRowNo": 24,
@@ -4078,7 +4078,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 4,
         "printedRowNo": 25,
@@ -4172,7 +4172,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 5,
         "printedRowNo": 26,
@@ -4189,7 +4189,7 @@ const GIZA_LINES = {
        },
        "routeCorrection2": {
         "readAt": "2026-12-05",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "evidence": "printed page: جامع ابو الهنا; stored copy had جامع ابو الحنا"
        },
        "nameCorrections": [
@@ -4242,7 +4242,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 5,
         "printedRowNo": 27,
@@ -4298,7 +4298,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 5,
         "printedRowNo": 28,
@@ -4377,7 +4377,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 5,
         "printedRowNo": 29,
@@ -4394,7 +4394,7 @@ const GIZA_LINES = {
        },
        "routeCorrection2": {
         "readAt": "2026-12-05",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "evidence": "printed page: جامع ابو الهنا; stored copy had جامع ابو الحنا"
        },
        "nameCorrections": [
@@ -4455,7 +4455,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 5,
         "printedRowNo": 30,
@@ -4505,7 +4505,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 5,
         "printedRowNo": 31,
@@ -4545,7 +4545,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 5,
         "printedRowNo": 32,
@@ -4585,7 +4585,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 5,
         "printedRowNo": 33,
@@ -4625,7 +4625,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 5,
         "printedRowNo": 34,
@@ -4666,7 +4666,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 5,
         "printedRowNo": 35,
@@ -4708,7 +4708,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 6,
         "printedRowNo": 36,
@@ -4751,7 +4751,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 6,
         "printedRowNo": 37,
@@ -4794,7 +4794,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 6,
         "printedRowNo": 38,
@@ -4835,7 +4835,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 6,
         "printedRowNo": 39,
@@ -4875,7 +4875,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 6,
         "printedRowNo": 40,
@@ -4928,7 +4928,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 6,
         "printedRowNo": 41,
@@ -4972,7 +4972,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 6,
         "printedRowNo": 42,
@@ -5025,7 +5025,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 6,
         "printedRowNo": 43,
@@ -5078,7 +5078,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 6,
         "printedRowNo": 44,
@@ -5148,7 +5148,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 6,
         "printedRowNo": 45,
@@ -5255,7 +5255,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 6,
         "printedRowNo": 46,
@@ -5306,7 +5306,7 @@ const GIZA_LINES = {
      "titleCorrectedFrom": "شركة الاهليه للنقل الجماعى",
      "labelCorrection": {
       "readAt": "2026-12-05",
-      "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+      "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
       "evidence": "sharekat.pdf page 2, the printed header above the table, rendered at 300 dpi and read visually (/downloads/giza2/sk-p2-label2.png): it reads الشركة الانجليزية للنقل الجماعى. This resolves the label conflict in favour of my read."
      }
     },
@@ -5384,7 +5384,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 7,
         "printedRowNo": 1,
@@ -5454,7 +5454,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 7,
         "printedRowNo": 2,
@@ -5531,7 +5531,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 7,
         "printedRowNo": 3,
@@ -5622,7 +5622,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 7,
         "printedRowNo": 1,
@@ -5670,7 +5670,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 8,
         "printedRowNo": 2,
@@ -5727,7 +5727,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 8,
         "printedRowNo": 3,
@@ -5798,7 +5798,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 8,
         "printedRowNo": 1,
@@ -5863,7 +5863,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 8,
         "printedRowNo": 2,
@@ -5918,7 +5918,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 8,
         "printedRowNo": 3,
@@ -5964,7 +5964,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 8,
         "printedRowNo": 4,
@@ -6039,7 +6039,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 8,
         "printedRowNo": 1,
@@ -6100,7 +6100,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 8,
         "printedRowNo": 2,
@@ -6145,7 +6145,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 8,
         "printedRowNo": 3,
@@ -6207,7 +6207,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 8,
         "printedRowNo": 4,
@@ -6251,7 +6251,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 9,
         "printedRowNo": 5,
@@ -6319,7 +6319,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 9,
         "printedRowNo": 1,
@@ -6360,7 +6360,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 9,
         "printedRowNo": 2,
@@ -6403,7 +6403,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 9,
         "printedRowNo": 3,
@@ -6443,7 +6443,7 @@ const GIZA_LINES = {
        "stopsSource": {
         "document": "sharekat",
         "documentTitle": "شركات النقل الجماعي المتعاقدة مع محافظة الجيزة",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sharekat.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "sourceMd5": "fdf2e646c0a8ffd80944e04570b24e87",
         "page": 9,
         "printedRowNo": 4,
@@ -10478,7 +10478,7 @@ const GIZA_LINES = {
        "routeCorrectedFrom": "ميدان الجيزه-امبايه",
        "routeCorrection": {
         "readAt": "2026-12-05",
-        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/sierfis.pdf",
+        "source": "http://giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D9%84%D8%A9%20%D8%AF%D8%A7%D8%AE%D9%84%20%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.pdf",
         "evidence": "sierfis.pdf page 1 row 4, rendered at 200 dpi and read visually (/downloads/giza2/sfm-1.png): the page prints امبابه"
        }
       },
