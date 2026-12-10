@@ -15,11 +15,10 @@ const AUDITED = {
   m_asbahna: ['صحيح', 'مسلم'],
   m_bika_asbahna: ['صحيح', 'الترمذي'],
   m_sayyid: ['صحيح', 'البخاري'],
-  m_raditu: ['حسن', 'الترمذي'],
+  m_raditu: ['حسّنه بعض أهل العلم، وضعّفه الألباني', 'الترمذي'],
   m_afiya: ['حسن', 'أبو داود'],
   m_bismillah: ['صحيح', 'أبو داود'],
   m_hayyu: ['حسن', 'الترمذي'],
-  m_ilman: ['صحيح', 'ابن ماجه'],
   m_subhan: ['صحيح', 'مسلم'],
   m_kalimat: ['صحيح', 'مسلم'],
   m_fitra: ['صحيح', 'أحمد'],
@@ -34,7 +33,7 @@ const AUDITED = {
   e_bismillah: ['صحيح', 'أبو داود'],
   e_tahlil: ['صحيح', 'متفق'],
   e_afwa: ['صحيح', 'أبو داود'],
-  e_raditu: ['حسن', 'الترمذي'],
+  e_raditu: ['حسّنه بعض أهل العلم، وضعّفه الألباني', 'الترمذي'],
   e_afiya: ['حسن', 'أبو داود'],
   e_subhan: ['صحيح', 'مسلم'],
   e_fitra: ['صحيح', 'أحمد'],
@@ -56,7 +55,8 @@ const REMOVED = {
   m_ma_asbah: 'Abu Dawud 5073 — da‘if per al-Albani',
   e_ma_amsa: 'Abu Dawud 5073 — da‘if per al-Albani',
   m_salawat: 'tenfold salawat — da‘if (Silsilah Da‘ifa 5788, al-Albani retracted his hasan)',
-  d_enter_home: 'Abu Dawud 5096 — da‘if per al-Albani (entering the house)'
+  d_enter_home: 'Abu Dawud 5096 — da‘if per al-Albani (entering the house)',
+  m_ilman: 'Ibn Majah 925 — weak isnad (10 Dec 2026); the policy above ADHKAR keeps da‘if out of the set'
 }
 
 test('every audited dhikr is present, and its ref names the source it was verified against', () => {
@@ -85,6 +85,11 @@ test('the morning and evening endings of the same du‘a are not swapped', () =>
 test('a disputed grading is named in the row, not resolved silently', () => {
   const kursi = ADHKAR.find(entry => entry.id === 'p_kursi')
   assert.ok(kursi && kursi.ref.includes('ضعّفه الألباني') && kursi.ref.includes('حسّنه'), `p_kursi should name both sides: ${kursi && kursi.ref}`)
+  // Tirmidhi 3389 is hasan to some of the scholars and da'if to al-Albani, so both rows name both sides.
+  for (const id of ['m_raditu', 'e_raditu']) {
+    const row = ADHKAR.find(entry => entry.id === id)
+    assert.ok(row && row.ref.includes('حسّنه بعض أهل العلم') && row.ref.includes('ضعّفه الألباني'), `${id} should name both sides: ${row && row.ref}`)
+  }
   const market = ADHKAR.find(entry => entry.id === 'tr_market')
   assert.ok(market && market.ref.includes('ضعّفه الألباني') && market.ref.includes('صحّحه آخرون'), `tr_market should name both sides: ${market && market.ref}`)
 })

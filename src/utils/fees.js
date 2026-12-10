@@ -75,6 +75,19 @@ export function parseFeeRange(price, label = '') {
   return out
 }
 
+// One shape for a published amount on screen: a whole pound stays whole, a fraction keeps one decimal.
+// The tariff page prints 225, 523.6 and 673.79 for the same licence, and a list that mixes «225» with
+// «673.79» reads as three different kinds of number. The stored figure never changes; this is only what
+// the row prints, and a number that is already whole is returned untouched.
+export function formatAmountText(text) {
+  return String(text ?? '').replace(/\d+(?:\.\d+)?/g, (m) => {
+    const n = Number(m)
+    if (!Number.isFinite(n)) return m
+    if (Number.isInteger(n)) return m.includes('.') ? String(n) : m
+    return String(Math.round(n * 10) / 10)
+  })
+}
+
 export function addRanges(...ranges) {
   return ranges.filter(Boolean).reduce((acc, r) => ({ min: acc.min + r.min, max: acc.max + r.max, ...((acc.openEnded || r.openEnded) ? { openEnded: true } : {}) }), { min: 0, max: 0 })
 }
