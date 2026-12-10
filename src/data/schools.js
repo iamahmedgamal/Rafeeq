@@ -170,7 +170,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 29.95619,
     "lng": 30.92769,
     "url": "https://nes.moe.gov.eg/",
-    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
+    "sourceNote": "قُرئت 10 ديسمبر 2026 في المتصفح: صفحة الفرع الرسمية (nes.moe.gov.eg/Branches/BranchProfile?branch=1010) بتسمّي الفرع «6th of October Branch» ومحافظة GIZA وتليفون 01007402675 / 01151406211 — الاسم مطابق.",
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -196,7 +196,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 30.04506,
     "lng": 30.96606,
     "url": "https://nes.moe.gov.eg/",
-    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
+    "sourceNote": "قُرئت 10 ديسمبر 2026 في المتصفح: صفحة الفروع الرسمية (nes.moe.gov.eg/Branches) بتسمّي الفرع «Zayed» في محافظة Giza، وبيانات الفروع على الموقع بتدي تليفون 01026399446 / 01554204721 — الاسم والرقم مطابقين للصف.",
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -226,7 +226,7 @@ const SCHOOLS_BASE_ROWS = [
     "lng": null,
     "coordinatesUnavailable": true,
     "url": "https://nes.moe.gov.eg/",
-    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
+    "sourceNote": "قُرئت 10 ديسمبر 2026 في المتصفح: صفحة الفروع الرسمية (nes.moe.gov.eg/Branches) بتسمّي الفرع «Al Shorouk» في محافظة Cairo، وبيانات الفروع على الموقع بتدي تليفون 01115726764 / 0220307244 / 0220307883 — الاسم والرقم مطابقين للصف.",
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -281,7 +281,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 29.981961,
     "lng": 30.8825492,
     "url": "https://ejs4students.moe.gov.eg/",
-    "sourceNote": "الصفحة (ejs4students.moe.gov.eg) بترفض القراءة الآلية (403) لما فتحناها 10 ديسمبر 2026، فمفيش قراءة جديدة؛ المصدر لسه هو الرابط ده",
+    "sourceNote": "الصفحة (ejs4students.moe.gov.eg) اتفتحت في المتصفح 10 ديسمبر 2026، لكنها صفحة تعريف بالنظام (الرئيسية وصفحة «عن المدارس») ومفيش عليها أسماء فروع ولا عناوين، فالاسم مش مطابق ومفيش قراءة للصف.",
     "coordinatesNote": "صُححت 27 نوفمبر 2026: العنوان من بوابة المدارس المصرية اليابانية الرسمية (الحي 11 - الشماليات - المنطقة الصناعية). الإحداثيات من دبوس خرائط جوجل للمدرسة (OPERATIONAL) وكانت القديمة أبعد جنوبًا بحوالي 5.5 كم.",
     "fieldSources": {
       "phone": {
@@ -409,7 +409,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 30.2321,
     "lng": 31.4712,
     "url": "https://nes.moe.gov.eg/",
-    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
+    "sourceNote": "قُرئت 10 ديسمبر 2026 في المتصفح: صفحة الفروع الرسمية (nes.moe.gov.eg/Branches) بتسمّي الفرع «Obour» في محافظة Qalyubia، وبيانات الفروع على الموقع بتدي تليفون 01007189791 / 01147216988 — الاسم والرقم مطابقين للصف.",
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -496,7 +496,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 30.0681,
     "lng": 31.4256,
     "url": "https://www.cesegypt.com/",
-    "sourceNote": "الصفحة (cesegypt.com) بترفض القراءة الآلية (403) لما فتحناها 10 ديسمبر 2026، فمفيش قراءة جديدة؛ المصدر لسه هو الرابط ده",
+    "sourceNote": "قُرئت 10 ديسمبر 2026 في المتصفح: صفحة الاتصال الرسمية (cesegypt.com/about/contact-information) بتسمّي «Cairo English School» والعنوان «Mirage City, New Cairo» وتليفون +(202) 2249 0200 — الاسم مطابق.",
     "fieldSources": {
       "phone": {
         "url": "https://www.cesegypt.com/about/contact-information",
@@ -567,7 +567,9 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 30.0561,
     "lng": 31.3392,
     "url": "https://mhischool.net/",
-    "sourceNote": "الصفحة (mhischool.net) اتفتحت 10 ديسمبر 2026 بس النص اللي فيها مش بيطابق اسم المدرسة، فالصف لسه من غير قراءة مؤكدة",
+    "sourceUrl": "https://mhischool.net/",
+    "checkedAt": "2026-12-10",
+    "sourceNote": "قُرئت 10 ديسمبر 2026 في المتصفح: الصفحة الرسمية (mhischool.net) بتكتب «Manaret Heliopolis International School» وعنوان «Hazem Salah Street, Ext. Mostafa El Nahas, Nasr City, 11351 Cairo» وتليفونات (+2) 224 71 33 32 / (+2) 224 70 04 07 — الاسم والعنوان والأرقام مطابقة للصف.",
     "fieldSources": {
       "address": {
         "url": "https://mhischool.net/contact/",
@@ -712,7 +714,9 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 30.0589,
     "lng": 31.3371,
     "url": "https://www.stfatima.edu.eg/",
-    "sourceNote": "الصفحة (stfatima.edu.eg) اتفتحت 10 ديسمبر 2026 بس النص اللي فيها مش بيطابق اسم المدرسة، فالصف لسه من غير قراءة مؤكدة",
+    "sourceUrl": "https://www.stfatima.edu.eg/",
+    "checkedAt": "2026-12-10",
+    "sourceNote": "قُرئت 10 ديسمبر 2026 في المتصفح: الصفحة الرسمية (stfatima.edu.eg) عنوانها «St Fatima Schools – Nasr City» وبتكتب «66 Ismail El Kabbany St. First District, Nasr City» وتليفون +20 2 22600961 / 22600963 / 22600965 — الاسم والعنوان والأرقام مطابقة للصف.",
     "fieldSources": {
       "address": {
         "url": "https://www.stfatima.edu.eg/british/contact/",
@@ -824,7 +828,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 29.9766385,
     "lng": 31.3308915,
     "url": "https://www.tiba.school/",
-    "sourceNote": "الصفحة (tiba.school) اتفتحت 10 ديسمبر 2026 بس النص اللي فيها مش بيطابق اسم المدرسة، فالصف لسه من غير قراءة مؤكدة",
+    "sourceNote": "الصفحة (tiba.school) اتفتحت في المتصفح 10 ديسمبر 2026: العنوان «TIBA International School» بس مفيش عليها عنوان ولا تليفون ولا ذكر للمعادي، وصفحة /contact بترجع 404، فالصف لسه من غير قراءة مؤكدة.",
     "fieldSources": {
       "url": {
         "url": "https://www.tiba.school/",
@@ -916,7 +920,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 29.9674355,
     "lng": 32.4872839,
     "url": "https://moe.gov.eg/",
-    "sourceNote": "الصفحة (moe.gov.eg) بترفض القراءة الآلية (403) لما فتحناها 10 ديسمبر 2026، فمفيش قراءة جديدة؛ المصدر لسه هو الرابط ده",
+    "sourceNote": "الصفحة (moe.gov.eg) اتفتحت في المتصفح 10 ديسمبر 2026، بس مفيش عليها ذكر لمدرسة WE السويس، فالاسم مش مطابق ومفيش قراءة للصف.",
     "coordinatesNote": "صُححت 27 نوفمبر 2026: موقع مدارس WE للتكنولوجيا التطبيقية يذكر عنوان فرع السويس: مدينة الشهداء - عتاقة. الإحداثيات من دبوس خرائط جوجل لمدرسة WE بالسويس (OPERATIONAL، السمد - عتاقة) بدل 'حي فيصل'. تقريبية.",
     "sourceUrl": "https://we-ats.com/school-locations/"
   },
@@ -932,7 +936,7 @@ const SCHOOLS_BASE_ROWS = [
     "address": "أبتاون كايرو (إعمار مصر)، المقطم، القاهرة",
     "phone": "+20226174002",
     "url": "https://www.aisegypt.com/",
-    "sourceNote": "الصفحة (aisegypt.com) بترفض القراءة الآلية (403) لما فتحناها 10 ديسمبر 2026، فمفيش قراءة جديدة؛ المصدر لسه هو الرابط ده",
+    "sourceNote": "قُرئت 10 ديسمبر 2026 في المتصفح: صفحة الاتصال الرسمية (aisegypt.com/about/contact-us) بتكتب «The American International School in Egypt, Uptown Cairo, Al Mokattam, Cairo» — الاسم مطابق.",
     "coordinatesNote": "صُححت 27 نوفمبر 2026: موقع المدرسة الرسمي يذكر أن الحرم الرئيسي انتقل من القاهرة الجديدة إلى حرم أبتاون كايرو (إعمار مصر) وافتُتح في سبتمبر 2025، والعنوان البريدي: أبتاون كايرو، المقطم. الإحداثيات من دبوس خرائط جوجل للمدرسة (OPERATIONAL، محور العروبة بالمقطم)، وكانت القديمة في التجمع الخامس. الهاتف في الصف لم يُراجع.",
     "sourceUrl": "https://www.aisegypt.com/admissions/uptown"
   },
@@ -1102,7 +1106,7 @@ const SCHOOLS_BASE_ROWS = [
     "lng": 31.4798889,
     "address": "القاهرة الجديدة، جاردينيا هايتس (أبو الهول سابقًا)، جنينة المستثمرين الجنوبية، التجمع الخامس، خلف سور الغابة المتحجرة",
     "url": "https://ejs4students.moe.gov.eg/",
-    "sourceNote": "الصفحة (ejs4students.moe.gov.eg) بترفض القراءة الآلية (403) لما فتحناها 10 ديسمبر 2026، فمفيش قراءة جديدة؛ المصدر لسه هو الرابط ده",
+    "sourceNote": "الصفحة (ejs4students.moe.gov.eg) اتفتحت في المتصفح 10 ديسمبر 2026، لكنها صفحة تعريف بالنظام (الرئيسية وصفحة «عن المدارس») ومفيش عليها أسماء فروع ولا عناوين، فالاسم مش مطابق ومفيش قراءة للصف.",
     "coordinatesNote": "صُححت 27 نوفمبر 2026: العنوان من بوابة المدارس المصرية اليابانية الرسمية (جاردينيا هايتس، خلف سور الغابة المتحجرة) بدل 'حي النرجس'. الإحداثيات من دبوس خرائط جوجل (OPERATIONAL) وكانت القديمة أبعد بحوالي 4 كم. تقريبية على مستوى المبنى.",
     "sourceUrl": "https://ejs4students.moe.gov.eg/programs/"
   },
@@ -1146,7 +1150,7 @@ const SCHOOLS_BASE_ROWS = [
     "lng": 31.0728064,
     "address": "القرية الكونية، حدائق أكتوبر، الجيزة",
     "url": "https://moe.gov.eg/stem/",
-    "sourceNote": "الصفحة (moe.gov.eg) بترفض القراءة الآلية (403) لما فتحناها 10 ديسمبر 2026، فمفيش قراءة جديدة؛ المصدر لسه هو الرابط ده",
+    "sourceNote": "الصفحة (moe.gov.eg/stem/) اتفتحت في المتصفح 10 ديسمبر 2026، وهي صفحة الإدارة العامة لمدارس المتفوقين من غير أسماء مدارس ولا عناوين، فالاسم مش مطابق.",
     "coordinatesNote": "صُححت 27 نوفمبر 2026: المدرسة مدرجة في قائمة وزارة التربية والتعليم باسم 6 أكتوبر بنين، وعنوانها المنشور القرية الكونية أمام جامعة زويل (حدائق أكتوبر). الإحداثيات من دبوس خرائط جوجل 'STEM High School for Boys - 6th of October' (OPERATIONAL، حدائق أكتوبر) على بعد حوالي 1.5 كم من مدينة زويل. كانت القديمة أبعد غربًا بحوالي 4 كم. تقريبية.",
     "sourceUrl": "https://exls.emis.gov.eg/stem.pdf"
   },
@@ -1213,7 +1217,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 28.08904,
     "lng": 30.77592,
     "url": "https://nes.moe.gov.eg/",
-    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
+    "sourceNote": "قُرئت 10 ديسمبر 2026 في المتصفح: صفحة الفروع الرسمية (nes.moe.gov.eg/Branches) بتسمّي الفرع «Minya» في محافظة Minya، وبيانات الفروع على الموقع بتدي تليفون 01094920777 / 0862322300 / 0862332277 — الاسم والرقم مطابقين للصف.",
     "fieldSources": {
       "phone": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -1253,7 +1257,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 30.37431,
     "lng": 30.51686,
     "url": "https://nes.moe.gov.eg/",
-    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
+    "sourceNote": "قُرئت 10 ديسمبر 2026 في المتصفح: صفحة الفروع الرسمية (nes.moe.gov.eg/Branches) بتسمّي الفرع «El Sadat» في محافظة Monufia، وبيانات الفروع على الموقع بتدي تليفون 01275931480 — الاسم والرقم مطابقين للصف.",
     "fieldSources": {
       "phone": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -1279,7 +1283,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 27.27236,
     "lng": 31.27898,
     "url": "https://nes.moe.gov.eg/",
-    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
+    "sourceNote": "قُرئت 10 ديسمبر 2026 في المتصفح: صفحة الفروع الرسمية (nes.moe.gov.eg/Branches) بتسمّي الفرع «New Asyut» في محافظة Asyut، وبيانات الفروع على الموقع بتدي تليفون 01013557229 / 01029533872 / 0882048044 — الاسم والرقم مطابقين للصف.",
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -1306,7 +1310,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 31.25249,
     "lng": 32.27108,
     "url": "https://nes.moe.gov.eg/",
-    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
+    "sourceNote": "قُرئت 10 ديسمبر 2026 في المتصفح: صفحة الفروع الرسمية (nes.moe.gov.eg/Branches) بتسمّي الفرع «Port Saeed» في محافظة Port Said، وبيانات الفروع على الموقع بتدي تليفون 01112684869 — الاسم والرقم مطابقين للصف.",
     "fieldSources": {
       "phone": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -1332,7 +1336,7 @@ const SCHOOLS_BASE_ROWS = [
     "lat": 26.18684,
     "lng": 32.75236,
     "url": "https://nes.moe.gov.eg/",
-    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
+    "sourceNote": "قُرئت 10 ديسمبر 2026 في المتصفح: صفحة الفروع الرسمية (nes.moe.gov.eg/Branches) بتسمّي الفرع «Qena» في محافظة Qena، وبيانات الفروع على الموقع بتدي تليفون 01153533455 — الاسم والرقم مطابقين للصف.",
     "fieldSources": {
       "phone": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -1356,7 +1360,7 @@ const SCHOOLS_BASE_ROWS = [
     "address": "384 شارع جعفر بن أبي طالب، أول القاهرة الجديدة، الياسمين 4",
     "phone": "+201099549682",
     "url": "https://nes.moe.gov.eg/",
-    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
+    "sourceNote": "قُرئت 10 ديسمبر 2026 في المتصفح: صفحة الفروع الرسمية (nes.moe.gov.eg/Branches) بتسمّي الفرع «Jasmine» في محافظة Cairo، وبيانات الفروع على الموقع بتدي تليفون 01099549682 / 01033924458 / 01115726786 — الاسم والرقم مطابقين للصف.",
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -1383,7 +1387,7 @@ const SCHOOLS_BASE_ROWS = [
     "address": "حي الأندلس، التجمع الخامس، بجوار كمبوند ميفيدا",
     "phone": "+201144251891",
     "url": "https://nes.moe.gov.eg/",
-    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
+    "sourceNote": "قُرئت 10 ديسمبر 2026 في المتصفح: صفحة الفروع الرسمية (nes.moe.gov.eg/Branches) بتسمّي الفرع «Andalus» في محافظة Cairo، وبيانات الفروع على الموقع بتدي تليفون 01144251891 / 01006345249 / 01144251898 — الاسم والرقم مطابقين للصف.",
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -1410,7 +1414,7 @@ const SCHOOLS_BASE_ROWS = [
     "address": "طيبة الجديدة، 620 فدان، الإسكان الاجتماعي، حي الزهور",
     "phone": "+20952210988",
     "url": "https://nes.moe.gov.eg/",
-    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
+    "sourceNote": "قُرئت 10 ديسمبر 2026 في المتصفح: صفحة الفروع الرسمية (nes.moe.gov.eg/Branches) بتسمّي الفرع «New Tiba» في محافظة Luxor، وبيانات الفروع على الموقع بتدي تليفون 01060302980 / 0952210988 — الاسم والرقم مطابقين للصف.",
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -1437,7 +1441,7 @@ const SCHOOLS_BASE_ROWS = [
     "address": "أسوان الجديدة، الشارع الخامس بجوار كلية الدراسات الإسلامية للبنات",
     "phone": "+201095910496",
     "url": "https://nes.moe.gov.eg/",
-    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
+    "sourceNote": "قُرئت 10 ديسمبر 2026 في المتصفح: صفحة الفروع الرسمية (nes.moe.gov.eg/Branches) بتسمّي الفرع «New Aswan» في محافظة Aswan، وبيانات الفروع على الموقع بتدي تليفون 01095910496 — الاسم والرقم مطابقين للصف.",
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
@@ -1461,23 +1465,23 @@ const SCHOOLS_BASE_ROWS = [
     "type": "مدارس النيل",
     "area": "دمياط الجديدة",
     "address": "شارع البحر، حي المتميز، أمام البوابة الجنوبية لدار مصر، دمياط الجديدة",
-    "phone": "+201001946694",
+    "phone": "+201002725062",
     "url": "https://nes.moe.gov.eg/",
-    "sourceNote": "صفحة مدارس النيل (nes.moe.gov.eg) مش بتنشر نص قابل للقراءة بدون متصفح، فمقدرناش نطابق الصف عليها 10 ديسمبر 2026",
+    "sourceNote": "قُرئت 10 ديسمبر 2026 في المتصفح: صفحة الفروع الرسمية (nes.moe.gov.eg/Branches) بتسمّي الفرع «NEW Damietta» في محافظة Damietta، وبيانات الفروع على الموقع بتدي تليفون 01002725062. الرقم القديم المسجّل 01001946694 اتغيّر من صفحة الفروع الرسمية في 10 ديسمبر 2026.",
     "fieldSources": {
       "address": {
         "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
         "checkedAt": "2026-11-28"
       },
       "phone": {
-        "url": "https://nes.moe.gov.eg/NIES/Home/Accredited",
-        "checkedAt": "2026-11-28"
+        "url": "https://nes.moe.gov.eg/Branches",
+        "checkedAt": "2026-12-10"
       }
     },
     "fees": "مصروفات الصف والسنة غير مؤكدة؛ راجع المدرسة",
     "coordinatesUnavailable": true,
     "phones": [
-      "+201001946694"
+      "+201002725062"
     ],
     "email": "info.damietta@nes.moe.edu.eg"
   },
