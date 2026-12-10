@@ -31,7 +31,11 @@ async function readDoc(fs, name) {
 async function writeDoc(fs, name, value, revision) {
   const write = partialUpdateWrite(`${fs.root}/settings/${name}`, value, revision ? { updateTime: revision } : { exists: false })
   const response = await fetch(`${fs.base}:commit`, { method: 'POST', headers: fs.headers, body: JSON.stringify({ writes: [write] }) })
-  return response.ok
+  if (!response.ok) return { ok: false, revision: null }
+  // The commit answers the updateTime it just wrote. Handing it back is what gives a first write a revision both
+  // sides know, instead of leaving the document created and the screen still holding null.
+  const body = await response.json().catch(() => null)
+  return { ok: true, revision: body?.writeResults?.[0]?.updateTime || null }
 }
 
 // The published rows, newest document revision, and whether anything has ever been published.
@@ -53,7 +57,8 @@ export async function saveWatchState(state) {
   const fs = await firestore()
   if (!fs) return false
   const { revision } = await readDoc(fs, WATCH_DOC)
-  return writeDoc(fs, WATCH_DOC, state, revision)
+  const written = await writeDoc(fs, WATCH_DOC, state, revision)
+  return written.ok
 }
 
 // One write of the whole row set, conditional on the revision the caller read. Returns { ok, conflict } so the
@@ -62,7 +67,8 @@ export async function saveMonthRows(rows, revision, { by = '', action = '' } = {
   const fs = await firestore()
   if (!fs) return { ok: false, unavailable: true }
   const value = hijriMonthsDocument(rows)
-  const ok = await writeDoc(fs, MONTHS_DOC, value, revision)
+  const written = await writeDoc(fs, MONTHS_DOC, value, revision)
+  const ok = written.ok
   let auditFailed = false
   if (ok && by) {
     const audit = partialUpdateWrite(`${fs.root}/auditLog/${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, { action: action || 'save_hijri_months', detail: MONTHS_DOC, ts: value.updatedAt, by }, { exists: false })
@@ -71,7 +77,7 @@ export async function saveMonthRows(rows, revision, { by = '', action = '' } = {
     const written = await fetch(`${fs.base}:commit`, { method: 'POST', headers: fs.headers, body: JSON.stringify({ writes: [audit] }) }).catch(() => null)
     auditFailed = !(written && written.ok)
   }
-  return { ok, conflict: !ok, rows: value.rows, updatedAt: value.updatedAt, auditFailed }
+  return { ok, conflict: !ok, rows: value.rows, revision: written.revision || null, updatedAt: value.updatedAt, auditFailed }
 }
 
 // The row set with one month set by hand. The published statement it replaces rides along inside the row.
