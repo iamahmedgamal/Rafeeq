@@ -24,6 +24,8 @@ export async function refreshSharedGold({read,reserve,finish,upstream,now=Date.n
   return result(snapshot,now,false,retryAtMs,now)
  }catch(error){console.error('gold_refresh_failed',String(error?.message||error).slice(0,80));if(retryAtMs>now+GOLD_REFRESH_MS)await finish(version,{retryAtMs}).catch(()=>false);const detail=String(error?.message||error).replace(/[^A-Za-z0-9_ :.-]/g,'').slice(0,40);return result(state.snapshot,now,true,retryAtMs,state.lastSuccessMs,detail)}
 }
+// Same fix as _exchangeRates: name the operation and the status, so 'storage' alone never reaches the log.
+const fsFail = (op, r) => { throw Error(`storage ${op} ${r.status}`) }
 async function goldStorageDependencies() {
   const account = getServiceAccount()
   if (!account) throw Error('configuration')
@@ -35,7 +37,7 @@ async function goldStorageDependencies() {
   const commit = async (fields, precondition) => {
     const r = await fetch(base + ':commit', { method: 'POST', headers, signal: AbortSignal.timeout(6000), body: JSON.stringify({ writes: [partialUpdateWrite(name, fields, precondition)] }) })
     if (r.status === 409 || r.status === 412) return null
-    if (!r.ok) throw Error('storage')
+    if (!r.ok) fsFail('commit', r)
     const result = await r.json()
     return result.writeResults?.[0]?.updateTime || null
   }
@@ -43,9 +45,9 @@ async function goldStorageDependencies() {
     read: async () => {
       const r = await fetch(base + '/internalFx/daleelakGold', { headers, signal: AbortSignal.timeout(6000) })
       if (r.status === 404) return null
-      if (!r.ok) throw Error('storage')
+      if (!r.ok) fsFail('read', r)
       const doc = await r.json()
-      if (!doc.updateTime) throw Error('storage')
+      if (!doc.updateTime) throw Error('storage read no updateTime')
       return { state: fromFsDoc(doc), version: doc.updateTime }
     },
     reserve: (row, fields) => commit(fields, row ? { updateTime: row.version } : { exists: false }),

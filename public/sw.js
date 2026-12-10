@@ -36,6 +36,7 @@ self.addEventListener('fetch', e => {
   // Mushaf SVG/PNG pages: cache-first, kept for offline reading.
   if (
     (url.hostname === 'cdn.jsdelivr.net' && url.pathname.includes('MushafDatabase-Ligature-Based-SVG')) ||
+    (url.hostname === 'files.quran.app' && url.pathname.includes('/hafs/madani/width_')) ||
     (url.hostname === 'cdn.islamic.network' && url.pathname.includes('/quran/images/'))
   ) {
     e.respondWith(

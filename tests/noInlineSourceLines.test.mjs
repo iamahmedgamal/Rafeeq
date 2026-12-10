@@ -40,7 +40,7 @@ test('each cleaned screen carries exactly one «المصادر» control', () =>
 test('the sources page carries the Quran group the worship screen used to print', () => {
   const page = read('SourcesPage.jsx')
   assert.match(page, /data-testid="sources-worship"/, 'the group exists')
-  assert.equal((page.match(/data-testid="sources-worship-row"/g) || []).length, 2, 'both Quran sources have a row')
+  assert.equal((page.match(/data-testid="sources-worship-row"/g) || []).length, 3, 'the text, the Madinah page and the page images each have a row')
   assert.match(page, /مجمع الملك فهد/, 'the mushaf text names the complex')
   assert.match(page, /مصحف المدينة المنورة/, 'the Madinah page is named')
 })
@@ -98,7 +98,6 @@ const KNOWN = new Map([
     ['Abroad.jsx', 1],
     ['BrandReference.jsx', 3],
     ['LocalGold.jsx', 1],
-    ['NearestOffice.jsx', 1],
     ['OfficesDirectory.jsx', 1],
     ['OfficialSources.jsx', 1],
     ['ProductSheet.jsx', 1],

@@ -76,6 +76,10 @@ export async function refreshSharedFx({ read, reserve, finish, upstream, now = D
   }
 }
 
+// A failed Firestore call used to surface as the word 'storage' alone, so the cron log could not say
+// whether it was a 429, a 403 or a 500. The operation and the HTTP status travel in the message now.
+const fsFail = (op, r) => { throw Error(`storage ${op} ${r.status}`) }
+
 async function storageDependencies(key) {
   const account = getServiceAccount()
   if (!account) throw Error('configuration')
@@ -87,7 +91,7 @@ async function storageDependencies(key) {
   const commit = async (fields, precondition) => {
     const r = await fetch(base + ':commit', { method: 'POST', headers, signal: AbortSignal.timeout(6000), body: JSON.stringify({ writes: [partialUpdateWrite(name, fields, precondition)] }) })
     if (r.status === 409 || r.status === 412) return null
-    if (!r.ok) throw Error('storage')
+    if (!r.ok) fsFail('commit', r)
     const result = await r.json()
     return result.writeResults?.[0]?.updateTime || null
   }
@@ -95,9 +99,9 @@ async function storageDependencies(key) {
     read: async () => {
       const r = await fetch(base + '/internalFx/genehCbeSell', { headers, signal: AbortSignal.timeout(6000) })
       if (r.status === 404) return null
-      if (!r.ok) throw Error('storage')
+      if (!r.ok) fsFail('read', r)
       const doc = await r.json()
-      if (!doc.updateTime) throw Error('storage')
+      if (!doc.updateTime) throw Error('storage read no updateTime')
       return { state: fromFsDoc(doc), version: doc.updateTime }
     },
     reserve: (row, fields) => commit(fields, row ? { updateTime: row.version } : { exists: false }),

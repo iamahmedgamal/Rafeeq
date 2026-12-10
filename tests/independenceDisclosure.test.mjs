@@ -58,7 +58,8 @@ test('banner is wired on the four public-info tabs, the service detail, transpor
   const tp = read('src/components/TransportPrices.jsx')
   assert.match(tp, /<IndependenceBanner compact/); assert.match(tp, /obs\.enr\.gov\.eg/); assert.match(tp, /go-bus\.com/); assert.match(tp, /superjet\.com\.eg/)
   const no = read('src/components/NearestOffice.jsx')
-  assert.match(no, /nearest-office-source/); assert.match(no, /nearest-office-no-source/)
+  // 10 Dec (item 13): the office card carries no source link any more - the office sources live on the sources page.
+  assert.ok(!/nearest-office-source/.test(no)); assert.ok(!/nearest-office-no-source/.test(no))
 })
 
 test('the note is small and calm: footnote style, no amber box, no large bold text, and the neutral labels replaced the government wording', () => {

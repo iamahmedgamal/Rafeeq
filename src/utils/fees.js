@@ -75,6 +75,14 @@ export function parseFeeRange(price, label = '') {
   return out
 }
 
+// One shape for a published amount on screen: the same currency word everywhere, and no trailing zeros
+// («1.40» prints as «1.4», «50.00» as «50»). It never rounds: 22.75 for a litre of 80-octane and 2.74 for a
+// kilowatt are published figures, and a display that turns them into 22.8 and 2.7 changes a price the user
+// will read as the one they pay. The stored figure is not touched either way.
+export function formatAmountText(text) {
+  return String(text ?? '').replace(/\d+\.\d+/g, (m) => m.replace(/\.?0+$/, ''))
+}
+
 export function addRanges(...ranges) {
   return ranges.filter(Boolean).reduce((acc, r) => ({ min: acc.min + r.min, max: acc.max + r.max, ...((acc.openEnded || r.openEnded) ? { openEnded: true } : {}) }), { min: 0, max: 0 })
 }

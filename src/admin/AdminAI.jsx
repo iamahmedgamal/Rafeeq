@@ -190,7 +190,11 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
   // Three states again: the list was never read, it was read and no row carries a confirmed counter, or a number.
   // A dash in a value slot reads as zero. Until the counts land the cell says so; once they do it prints the number,
   // or names the cell that has no confirmed counter.
-  const convCount = field => conversationCounts == null ? 'لسه ما اتقرأش' : conversationCounts[field] == null ? 'مفيش عدّاد مؤكد' : fmtNum(conversationCounts[field])
+  // A stat value is a number or a short state word; a sentence does not fit the cell and, on a 390px screen, pushes
+  // the card and the page sideways. The reason for a missing counter goes in the foot, where the screen already
+  // explains its numbers.
+  const convCount = field => conversationCounts == null ? 'لسه' : conversationCounts[field] == null ? 'مفيش' : fmtNum(conversationCounts[field])
+  const convCountFoot = (field, normal) => conversationCounts == null ? 'لسه ما اتقرأش من الخادم' : conversationCounts[field] == null ? 'مفيش عدّاد مؤكد في السجل المحمّل' : normal
 
   const usage = useMemo(() => stats || (logs ? { ...summarizeAiWindow(logs, metricNow), source: 'browser-sample', sampleLimit: PAGE_SIZE, partial: logs.length >= PAGE_SIZE } : null), [stats, logs, metricNow])
   const perDay = useMemo(() => dailySeries(logs || [], row => row.ts, 14, metricNow), [logs, metricNow])
@@ -211,10 +215,10 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
 
       {view === 'chats' && <>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Stat label="محادثات محمّلة" value={convCount('conversations')} icon={MessageSquare} foot="العينة المحمّلة فقط، مش إجمالي السجل" />
-          <Stat label="معرّفات في العينة" value={convCount('identifiers')} icon={User} foot="معرّفات مختلفة، مش أشخاص فريدين" />
-          <Stat label="رسائل مستخدم محفوظة" value={convCount('questions')} icon={Bot} foot={conversationCounts?.unknownQuestions ? `مجموع المتاح؛ ${conversationCounts.unknownQuestions} محادثة من غير عدّاد مؤكد` : 'من نافذة الرسائل المحفوظة، من غير تقدير'} />
-          <Stat label="محادثات باحتياطي مسجّل" value={convCount('fallbackConversations')} tone="warn" foot={conversationCounts?.unknownFallbacks ? `${conversationCounts.unknownFallbacks} محادثة من غير عدّاد مؤكد` : 'السبب مش مؤكد من العدّاد وحده'} />
+          <Stat label="محادثات محمّلة" value={convCount('conversations')} icon={MessageSquare} foot={convCountFoot('conversations', 'العينة المحمّلة فقط، مش إجمالي السجل')} />
+          <Stat label="معرّفات في العينة" value={convCount('identifiers')} icon={User} foot={convCountFoot('identifiers', 'معرّفات مختلفة، مش أشخاص فريدين')} />
+          <Stat label="رسائل مستخدم محفوظة" value={convCount('questions')} icon={Bot} foot={convCountFoot('questions', conversationCounts?.unknownQuestions ? `مجموع المتاح؛ ${conversationCounts.unknownQuestions} محادثة من غير عدّاد مؤكد` : 'من نافذة الرسائل المحفوظة، من غير تقدير')} />
+          <Stat label="محادثات باحتياطي مسجّل" value={convCount('fallbackConversations')} tone="warn" foot={convCountFoot('fallbackConversations', conversationCounts?.unknownFallbacks ? `${conversationCounts.unknownFallbacks} محادثة من غير عدّاد مؤكد` : 'السبب مش مؤكد من العدّاد وحده')} />
         </div>
         <p className="mt-3 rounded-xl border border-line p-3 text-xs leading-6" role="status" title={`${convScope==='all'?'نطاق كل السجلات بالهوية، يشمل اللي بدون تاريخ تحديث. 20 في الدفعة. البحث في المحمّل فقط لما الخادم مش متاح. تصفية المعرّف ليها دفعات مستقلة.':'القائمة بترجع 20 محادثة في الصفحة. البحث الشامل على الخادم؛ في القراءة المباشرة بيفحص 20 محادثة كل دفعة.'} كل محادثة بتحتفظ بآخر 60 رسالة فقط، مش كل تاريخها.`}>{convs === null ? 'المصدر غير مؤكد؛ الأرقام مش صفر.' : convScope==='all'?'المصدر: قراءة مؤكدة مباشرة من قاعدة البيانات.':direct ? 'المصدر: قراءة مؤكدة من قاعدة البيانات بعد تعذر الخادم.' : 'المصدر: استجابة الخادم.'} {conversationCounts?.unknownIdentity > 0 ? `${conversationCounts.unknownIdentity} محادثة نوع الحساب فيها غير معروف، ومش محسوبة كمسجلين أو زوار.` : ''}</p>
         {convErr && <p className="mt-2 rounded-xl border border-amber-300 p-3 text-xs" role="alert">تعذر تأكيد آخر قراءة: {convErr}. أي أرقام باقية هي من العينة المحمّلة قبل المحاولة.<button type="button" disabled={busy} onClick={()=>convRetry.current&&loadConvs(convRetry.current)} className="ms-2 underline">إعادة محاولة المحادثات</button></p>}

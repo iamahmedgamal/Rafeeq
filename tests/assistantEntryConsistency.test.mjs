@@ -72,6 +72,7 @@ test('the hint points at the bottom entry once, never blocks a tap, and skips an
   assert.match(ai, /\{hint&&<span role="status" data-testid="assistant-entry-hint" className="rf-ask-entry-hint">/)
   assert.match(css, /\.rf-ask-entry-hint \{[^}]*pointer-events: none/, 'the hint must not take a tap')
   assert.match(css, /\.rf-ask-entry-hint \{[^}]*bottom: calc\(100% \+ 8px\)/, 'the hint sits above the entry it points at')
-  assert.ok(ai.includes('اسألني من هنا'), 'the hint copy changed without a decision')
+  // 10 Dec: the owner decided the hint names the assistant, not the gesture («اسأل رفيق», not «اسألني من هنا»).
+  assert.ok(ai.includes('اسأل رفيق'), 'the hint copy changed without a decision')
   assert.match(ai, /localStorage\.setItem\(ASK_HINT_KEY, '1'\)/, 'the hint is never marked as shown')
 })

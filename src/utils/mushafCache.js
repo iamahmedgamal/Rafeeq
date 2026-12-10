@@ -272,6 +272,12 @@ const qfaBase = () => (typeof window !== 'undefined' && window.__RFQ_QFA_BASE) |
 export const qfaZipUrl = (w = qfaWidth()) => `${qfaBase()}/images_${w}.zip`
 export const qfaEntryName = (page, w = qfaWidth()) => `width_${w}/page${pad3(page)}.png`
 export const qfaCacheKeyUrl = (page, w = qfaWidth()) => `${qfaZipUrl(w)}!/${qfaEntryName(page, w)}`
+// The same host also serves every page as its own PNG, and an <img> needs no permission to show it. The archive
+// needs a byte range, and a browser cannot ask for one: files.quran.app sends no CORS header, so the request is
+// refused before it leaves. This address is what a browser reads, and the service worker keeps it for offline.
+export const QFA_PAGE_BASE = 'https://files.quran.app/hafs/madani'
+export const qfaPngUrl = (page, w = qfaWidth()) => `${QFA_PAGE_BASE}/width_${w}/page${pad3(page)}.png`
+export const isQfaPngUrl = url => /^https:\/\/files\.quran\.app\/hafs\/madani\/width_\d+\/page\d{3}\.png$/i.test(String(url || ''))
 export const isQfaCacheKey = url => /\/images_\d+\.zip!\/width_\d+\/page\d{3}\.png$/i.test(String(url || ''))
 
 const qfaU16 = (b, at) => b[at] | (b[at + 1] << 8)
@@ -398,6 +404,9 @@ export async function getCachedMushafBlobUrl(page) {
     const keyUrl = mushafCacheKeyUrl(page)
     const plainUrl = mushafSvgUrl(page)
     // The archive page first: it is what a current download stores.
+    // A browser stores the page as the host's own PNG, keyed by the address the <img> asks for.
+    const pngHit = await cache.match(qfaPngUrl(page))
+    if (pngHit) return qfaPngUrl(page)
     const qfaHit = await cache.match(qfaCacheKeyUrl(page))
     if (qfaHit && qfaHit.ok) {
       const png = await qfaHit.blob()
@@ -462,7 +471,8 @@ export async function isMushafPageCached(page) {
     // Only the archive's page counts. An SVG page from an older build is not what the reader shows now, so a
     // download run has to replace it rather than skip it.
     const hit = await cache.match(qfaCacheKeyUrl(page))
-    return !!(hit && hit.ok)
+    if (hit && hit.ok) return true
+    return !!(await cache.match(qfaPngUrl(page)))
   } catch {
     return false
   }
@@ -483,6 +493,27 @@ export async function fetchAndCacheMushafPage(page, signal) {
   } catch (e) {
     if (signal?.aborted) throw e
     qfaErr = e
+  }
+
+  // A browser cannot read the archive at all (no CORS header on the host), so the page comes from the address the
+  // host serves it at: one PNG, the whole page, no cropping. The service worker keeps it for offline reading, and
+  // the cache entry is the address itself, so a second open never touches the network.
+  if (!blob && !nativeRange()) {
+    try {
+      const pngUrl = qfaPngUrl(page)
+      const cache = typeof caches !== 'undefined' ? await caches.open(MUSHAF_CACHE_NAME) : null
+      const hit = cache ? await cache.match(pngUrl) : null
+      if (hit) {
+        return { ok: true, blobUrl: pngUrl, fromCache: true, cachedStored: true, source: 'qfa-png', topSurah: surahForPage(page) }
+      }
+      const res = await fetch(pngUrl, { mode: 'no-cors', signal })
+      if (res && (res.type === 'opaque' || res.ok)) {
+        if (cache) await cache.put(pngUrl, res.clone()).catch(() => {})
+        return { ok: true, blobUrl: pngUrl, fromCache: false, cachedStored: !!cache, source: 'qfa-png', topSurah: surahForPage(page) }
+      }
+    } catch (e) {
+      if (signal?.aborted) throw e
+    }
   }
 
   // The SVG mushaf stays as the fallback, and only as that: a host that refuses range requests, a flat link or

@@ -325,11 +325,17 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
    bar on a phone with no safe-area inset. The pulse is one ring leaving the mark and fading, slow enough to read as
    an invitation and not an alarm, and it is removed outright under prefers-reduced-motion - the entry stays, only
    the movement goes. */
-.rf-ask-entry { position: fixed; inset-inline-end: 14px; bottom: calc(env(safe-area-inset-bottom, 0px) + 86px); z-index: 31; display: block; }
+/* 10 Dec: the mark sat 6px above the tab bar and a tap on its lower half landed on the tab underneath it, so the
+   assistant opened the profile screen. It now clears the bar by a full button height and sits above the nav. */
+.rf-ask-entry { position: fixed; inset-inline-end: 14px; bottom: calc(env(safe-area-inset-bottom, 0px) + 104px); z-index: 45; display: block; }
 .rf-ask-entry-btn { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
   border: 1px solid rgb(var(--c-line)); background: #fff; box-shadow: 0 8px 20px rgb(18 63 70 / .18); }
 .dark .rf-ask-entry-btn { border-color: rgb(var(--c-night-line)); background: rgb(var(--c-night-2)); }
 @keyframes rf-ask-pulse { 0% { transform: scale(1); opacity: .55; } 70%, 100% { transform: scale(1.45); opacity: 0; } }
+/* 10 Dec, Ahmed: the ask mark floats above the tab bar with a slow ring that grows and fades, so it reads as a
+   live door and not a badge. It stops with the same reduced-motion switch as the inner pulse. */
+@keyframes rf-ask-fab { 0% { box-shadow: 0 0 0 0 rgb(var(--c-brand) / .45); } 70%, 100% { box-shadow: 0 0 0 14px rgb(var(--c-brand) / 0); } }
+.rf-ask-fab { animation: rf-ask-fab 2.8s cubic-bezier(.2,.7,.3,1) infinite; }
 .rf-ask-entry-pulse { position: absolute; inset: -1px; border-radius: 50%; border: 2px solid rgb(var(--c-brand) / .55);
   opacity: 0; pointer-events: none; animation: rf-ask-pulse 2.6s cubic-bezier(.2,.7,.3,1) infinite; }
 /* Inside the shelf the mark is laid out, not floating: static position, and the hint sits beside it on the start
@@ -413,7 +419,10 @@ html.amoled {
    filling more of the card with colour, and brass stays the one rare highlight it is meant to be.
    9 Dec, the 17:11 video: there is no second half any more - the place and the rate left the card for one thin
    line under it - so the body is the whole card and rounds all four corners. */
-.rf-prayer-body { box-sizing: border-box; display: flex; width: 100%; height: 134px; flex-direction: column;
+/* 10 Dec: the height was fixed at 134px, so when the fasting line took a second line the flex column
+   squeezed the progress bar to 0px and the bar disappeared. min-height keeps the designed 134dp when the
+   card has room and lets it grow instead of crushing the bar. */
+.rf-prayer-body { box-sizing: border-box; display: flex; width: 100%; min-height: 134px; flex-direction: column;
   padding: 14px 16px; border: 1px solid rgb(var(--c-line)); border-bottom: 1px solid rgb(var(--c-brass) / .55); border-radius: 20px;
   background: rgb(var(--c-nile)); color: #fff; }
 .dark .rf-prayer-body { border-color: rgb(var(--c-night-line)); border-bottom-color: rgb(var(--c-brass) / .45); }
@@ -728,8 +737,9 @@ button:disabled { cursor: not-allowed; }
   .rf-service-card:hover { border-color: rgb(var(--c-brand) / .55); background: rgb(var(--c-mint-wash) / .45); }
   .dark .rf-service-card:hover { background: rgb(var(--c-brand) / .12); }
 }
-.rf-dialog-panel { max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; }
-.rf-admin-shell { min-height: 100dvh; }
+/* WebView 91 (Chrome 91) ما بيعرفش dvh، فالـcalc كلها كانت بتترمي: سطر vh قبله بيدي نفس النتيجة على الشاشات القديمة. */
+.rf-dialog-panel { max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; }
+.rf-admin-shell { min-height: 100vh; min-height: 100dvh; }
 .rf-admin-main table { width: 100%; border-collapse: collapse; }
 .rf-admin-main th { text-align: start; white-space: nowrap; }
 .rf-admin-main th, .rf-admin-main td { padding: 12px 14px; vertical-align: middle; }
@@ -1346,9 +1356,15 @@ html.dark [data-av-chip] { background-color: rgb(var(--c-night-2)) !important; b
   font-feature-settings: "tnum" 1, "lnum" 1;
   letter-spacing: -.01em;
 }
-.rf-admin-shell .rf-a-stat-num{
+/* Two fixed steps, as the stat component sets them: 30px for a number, 19px for a state word. This rule used to
+   force 30px on every value, which sized a state word like a figure and made a long one overflow its cell. */
+.rf-admin-shell .rf-a-stat-num:not(.rf-a-stat-text){
   color: rgb(var(--rf-ink-1)) !important;
   font-size: 30px !important; line-height: 1.05 !important; font-weight: 700 !important;
+}
+.rf-admin-shell .rf-a-stat-num.rf-a-stat-text{
+  color: rgb(var(--rf-ink-1)) !important;
+  font-size: 19px !important; line-height: 1.35 !important; font-weight: 700 !important;
 }
 .rf-admin-shell .rf-a-stat-num bdi{ color: inherit !important; -webkit-text-fill-color: currentColor !important; background: none !important; }
 .rf-admin-shell .rf-a-stat-label{ color: rgb(var(--rf-ink-2)) !important; font-size: 13.5px !important; font-weight: 500 !important; line-height: 1.4 !important; }
@@ -1398,3 +1414,19 @@ html.dark [data-av-chip] { background-color: rgb(var(--c-night-2)) !important; b
   background: transparent !important; border: 0; border-radius: 8px;
 }
 .rf-admin-sidebar .rf-nav-more:hover{ background: rgb(255 255 255 / .06) !important; color: #fff !important; }
+
+/* ── WebView 91 (Chrome 91، أرضية minSdk 24) ما بيعرفش dvh: كل كلاسات Tailwind اللي فيها dvh
+   بتترمي بالكامل، فالارتفاعات كانت بتضيع (الشيت ياخد طوله الطبيعي، والجذر ميفضلش 100%). 
+   هنا نفس الكلاسات بقيم vh جوّه @supports، فمفيش أي أثر على متصفح حديث. 
+   الاختبار tests/dvhFallback.test.mjs بيفشل لو كلاس dvh جديد اتضاف في الـJSX من غير سطر هنا. */
+@supports not (max-height: 1dvh) {
+  html .h-\[76dvh\] { height: 76vh; }
+  html .h-\[100dvh\] { height: 100vh; }
+  html .min-h-\[100dvh\] { min-height: 100vh; }
+  html .max-h-\[45dvh\] { max-height: 45vh; }
+  html .max-h-\[50dvh\] { max-height: 50vh; }
+  html .max-h-\[52dvh\] { max-height: 52vh; }
+  html .max-h-\[55dvh\] { max-height: 55vh; }
+  html .max-h-\[90dvh\] { max-height: 90vh; }
+  html .max-h-\[calc\(100dvh-32px\)\] { max-height: calc(100vh - 32px); }
+}

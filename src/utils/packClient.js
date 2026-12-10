@@ -179,9 +179,17 @@ export function createPackClient(options = {}) {
   }
 
   function subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn) }
+  // The version the server names for one class, from the manifest alone: no pack body is fetched. A caller that
+  // already holds a copy uses this to find out whether its copy is still the current one.
+  async function version(name) {
+    if (!PACK_CLASSES.includes(name)) return null
+    const manifest = await getManifest()
+    return manifest && manifest.packs ? (manifest.packs[name] || null) : null
+  }
+
   function reset() { state.clear(); manifestInflight = null; listeners.clear(); manifestState = 'unknown' }
 
-  return { load, status, subscribe, reset, getManifest, manifestState: () => manifestState }
+  return { load, version, status, subscribe, reset, getManifest, manifestState: () => manifestState }
 }
 
 // Same origin as every other API call: the manifest used to be the one request resolved against whatever host
