@@ -456,7 +456,6 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
           ))}
         </div>}
       </div>
-      <p className="mt-4 text-center text-xs leading-5 text-slate-600 dark:text-slate-400">{trEn('مصدر جزء من البيانات: موقع egyptschools.info. المصروفات والتفاصيل تتغير، راجع المدرسة مباشرة.', lang)}</p>
     </div>
   )
 }

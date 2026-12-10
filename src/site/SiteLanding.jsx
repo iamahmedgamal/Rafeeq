@@ -517,10 +517,11 @@ export default function SiteLanding() {
               <li><a href="/help/">{tx('المساعدة','Help')}</a></li>
               <li><a href="/about/">{tx('عن رفيق','About Rafeeq')}</a></li>
               <li><a href="/install.html">{tx('خطوات التثبيت','Install steps')}</a></li>
-              <li><a href={HEALTH_FEATURES?"/privacy.html":"/privacy-play.html"}>{tx('سياسة الخصوصية', 'Privacy policy')}</a></li>
+              {/* The public site always serves the full policy: the Play copy hides the health sections a website visitor can read about (decision 8 Dec 2026). */}
+              <li><a href="/privacy.html">{tx('سياسة الخصوصية', 'Privacy policy')}</a></li>
               <li><a href="/official-sources">{tx('المصادر الحكومية', 'Government references')}</a></li>
               <li><a href="/terms.html">{tx('شروط الاستخدام', 'Terms of use')}</a></li>
-              <li><a href={HEALTH_FEATURES?"/delete-account.html":"/delete-account-play.html"}>{tx('حذف الحساب', 'Delete account')}</a></li>
+              <li><a href="/delete-account.html">{tx('حذف الحساب', 'Delete account')}</a></li>
               <li><a href="mailto:rafeeqapp.eg@gmail.com" dir="ltr">rafeeqapp.eg@gmail.com</a></li>
               {cfg.landingShowSupport !== false && (pricing?.instapayEnabled !== false || pricing?.paypalEnabled !== false) && <li><a href="/support/">{tx('ادعمنا','Support us')}</a></li>}
             </ul>
