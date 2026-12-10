@@ -394,6 +394,8 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
   }
   const mGrowth=mergedGrowth(growth,vitals).filter(x=>x.memberId===active?.id)
   const mLabs=labs.filter(x=>x.memberId===active?.id)
+  // «على أنا» was not Arabic. A self record is the reader's own account; anyone else is named (10 Dec).
+  const selfOrName=(active?.id==='self'||active?.relation==='شخصي')?'حسابك':(active?.name||'الأسرة')
   // The card's data lines (Ahmed, 8 Dec): only what exists — a dose that is due now, a vaccine that is late, a
   // temperature while a fever is still open, the last lab. No line is drawn without data, and nothing says «مفيش».
   // Same rules as the home card so the two surfaces never disagree.
@@ -611,7 +613,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
       </details>}
       {vaccines.map(st=><div key={st.stage} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <div className="flex items-center justify-between border-b border-slate-200 pb-2 dark:border-night-line">
-          <h3 className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint">{st.label}</h3>
+          <h3 className="text-sm font-bold leading-6 text-nile dark:text-white">{st.label}</h3>
         </div>
         <div className="space-y-2">
           <p className="rounded-xl border border-coral/30 bg-coral/10 p-2.5 text-xs leading-5 text-ink dark:text-softgray">تنبيه طبي: الجداول هنا استرشادية، ومواعيد الأدوية تتبع ما تسجله أنت أو يحدده الطبيب المختص. تطعيمات وزارة الصحة إجبارية ومجانية بمكاتب الصحة.</p>
@@ -706,8 +708,8 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
           what the list holds and when the next dose is, with the count and the period, and the action moved to the end
           where a person is after reading. */}
       {!medFormOpen&&<p data-testid="family-meds-summary" className="text-xs leading-6 text-slate-700 dark:text-slate-300">{mMeds.length
-        ? <>{arabicCount(mMeds.length, DOSE_COUNT, { dropDigitForOneTwo: true })} مسجّلة على {active?.name||'الأسرة'} · أقرب جرعة <bdi className="font-extrabold text-nile dark:text-mint">{(()=>{const t=mMeds.map(m=>nextDoseOf(m)).filter(Boolean).sort((a,b)=>a-b)[0];return t?hm(t):'—'})()}</bdi> النهارده</>
-        : <>مفيش أدوية مسجّلة على {active?.name||'الأسرة'} · أول ما تضيف دواء هنفكّرك بمواعيده</>}</p>}
+        ? <>{arabicCount(mMeds.length, DOSE_COUNT, { dropDigitForOneTwo: true })} مسجّلة على {selfOrName} · أقرب جرعة <bdi className="font-extrabold text-nile dark:text-mint">{(()=>{const t=mMeds.map(m=>nextDoseOf(m)).filter(Boolean).sort((a,b)=>a-b)[0];return t?hm(t):'—'})()}</bdi> النهارده</>
+        : <>مفيش أدوية مسجّلة على {selfOrName} · أول ما تضيف دواء هنفكّرك بمواعيده</>}</p>}
       <div className="space-y-2.5">
         {mMeds.map(m=>{
           const pct=m.ongoing?100:Math.min(100,Math.round((m.taken/m.total)*100))
@@ -748,7 +750,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
       <form onSubmit={addFever} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h3 className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint"><Thermometer size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> تسجيل درجة الحرارة ({active?.name})</h3>
+            <h3 className="text-sm font-bold leading-6 text-nile dark:text-white"><Thermometer size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> تسجيل درجة الحرارة ({active?.name})</h3>
             <p className="text-xs text-slate-500">سجل قراءات الحرارة مع جرعات الأدوية في خط زمني موحد لمتابعتها مع الطبيب (للحفظ فقط دون تشخيص).</p>
           </div>
         </div>
@@ -837,7 +839,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
     {/* 4. Labs (Record-Only, Strictly NO Medical Advice + Lab Autocomplete & Local Photo) */}
     {tab==='labs'&&<div className="space-y-4">
       <form onSubmit={addLab} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
-        <h3 className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint">تسجيل نتيجة تحليل (للحفظ فقط — استشر طبيبك لتفسير النتائج)</h3>
+        <h3 className="text-sm font-bold leading-6 text-nile dark:text-white">تسجيل نتيجة تحليل (للحفظ فقط — استشر طبيبك لتفسير النتائج)</h3>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <input type="text" value={labName} onChange={e=>setLabName(e.target.value)} placeholder="اسم التحليل (مثال: CBC / Hb / CRP)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
           <input type="text" value={labVal} onChange={e=>setLabVal(e.target.value)} placeholder="النتيجة كما في التقرير" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
@@ -906,7 +908,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
       {!filteredQa.length&&<p role="status" className="rounded-xl bg-paper p-3 text-xs text-slate-600 dark:bg-night dark:text-slate-300">{tx('family-qa-empty')}</p>}
       {filteredQa.map(item=><div key={item.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
         <span className="inline-block rounded-full bg-emerald/15 px-2.5 py-0.5 font-bold text-brand-ink">{item.age}</span>
-        <h3 className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint">{item.q}</h3>
+        <h3 className="text-sm font-bold leading-6 text-nile dark:text-white">{item.q}</h3>
         <p className="leading-6 text-slate-600 dark:text-slate-300">{item.a}</p>
         {item.contentEdit?.verification==='unconfirmed'?<p data-testid="family-guide-manual-entry" className="text-xs leading-6 text-amber-700 dark:text-amber-300">اتعدّلت يدويًا ولسه ما اتأكدتش · <bdi>{arDate(item.contentEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(item.contentEdit.sourceUrl||'')?item.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المراجعة تخص النص المعدّل، والمصدر الأصلي مش تأكيد للنص الجديد.</p>:<p className="text-xs text-slate-400">المصدر: {item.source}</p>}
       </div>)}
