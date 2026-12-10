@@ -231,6 +231,12 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
           options={ [['wizard',trEn('خطوات التقديم', lang)],['portals',trEn('بوابات التقديم', lang)],['dir',egyptState === 'ready' ? `دليل المدارس (${list.length})` : 'دليل المدارس']] } />
       </div>
 
+      {/* Main, 10 Dec (item 24): a nursery in Giza and 6 October took three filters to reach inside the directory.
+          One entry on the first screen opens it already filtered. */}
+      <div className="flex flex-wrap gap-2">
+        <button type="button" data-testid="schools-nursery-entry" onClick={()=>{setSub('dir');setStage(trEn('الحضانة', lang));setRegion(trEn('الجيزة و6 أكتوبر', lang))}} className="rf-tap inline-flex min-h-11 items-center rounded-full border border-brand px-3 text-xs font-bold text-brand dark:border-mint dark:text-mint">{trEn('حضانة في الجيزة وأكتوبر', lang)}</button>
+      </div>
+
       {sub === 'wizard' && (
         <div className="rf-pane-in space-y-3">
           <div className="rounded-3xl bg-white p-4 dark:bg-night-2 space-y-2.5">
