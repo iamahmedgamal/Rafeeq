@@ -424,7 +424,7 @@ export default async function handler(req, res) {
         receiptData: cleanReceipt, createdAt: nowIso
       } })
       if (result.error) return res.status(result.status).json({ error: result.error })
-      return res.status(200).json({ ok: true, requestId: result.requestId, duplicate: !!result.duplicate })
+      return res.status(200).json({ ok: true, requestId: result.requestId, duplicate: !!result.duplicate, previousStatus: result.previousStatus || '' })
     }
 
     if(action==='admin_grant_renewal_grace'){

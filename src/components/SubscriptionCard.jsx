@@ -19,6 +19,7 @@ import { InstaPayLogo, PayPalLogo } from './PayBrandLogos'
 import { IS_PLAY_BUILD } from '../utils/updater'
 import { OPEN_SUBSCRIPTION_EVENT, consumeOpenSubscription } from './ProUpsell'
 import { PLAY_STORE_URL, buyPlayPlan, isAndroidApp, loadPlayPlans, playProductIds, restorePlayPurchase } from '../utils/playBilling'
+import { duplicateProofText } from '../utils/paymentDuplicateText'
 
 // Play build: Pro is bought only through Google Play Billing, nothing manual is visible.
 // Direct APK (not Play): manual InstaPay/PayPal purchase with proof review from the dashboard (Ahmed, 02/12/2026).
@@ -345,7 +346,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
       setLastProofText(bodyText)
       setPayerAccount('')
       setReceiptData('')
-      setMsg({ type: 'ok', text: j.duplicate ? `الطلب (${j.requestId}) متسجل بالفعل. تابع حالته من طلباتي.` : `اتسجل طلب الدفع (${j.requestId}) للمراجعة. المراجعة يدوية، وهنبعتلك أول ما تخلص. إيميل الدعم: ${recipients}` })
+      setMsg({ type: 'ok', text: j.duplicate ? duplicateProofText({ requestId: j.requestId, previousStatus: j.previousStatus }) : `اتسجل طلب الدفع (${j.requestId}) للمراجعة. المراجعة يدوية، وهنبعتلك أول ما تخلص. إيميل الدعم: ${recipients}` })
     } catch (err) {
       setMsg({ type: 'err', text: failureText(err, lang, lang==='en'?'The payment request was not saved. Try again.':'طلب الدفع ما اتسجلش. جرّب تاني.') })
     } finally {
@@ -559,4 +560,5 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     </div>
   )
 }
+
 

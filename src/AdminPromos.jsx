@@ -26,6 +26,7 @@ import { arDateTime, dmy } from './utils/dateFormat.js'
 import { orderByPriority, orderLine } from './admin/listOrder'
 import { paymentDestination } from './utils/paymentLinks.js'
 import { INSTAPAY, PAYPAL } from './config'
+import { familySyncNotice, serverFailureLine } from './utils/adminNotice'
 
 // The day a request arrived, in Ahmed's order (dd/mm/yyyy). The record stores a Firestore timestamp, and the
 // row used to show the user, the plan and the amount without ever showing when it came in.
@@ -114,7 +115,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
     instapayHandle: INSTAPAY,
     paypalUrl: PAYPAL,
     paymentEmails: 'rafeeqapp.eg@gmail.com, iamahmedgamal.ag@gmail.com',
-    note: 'حوّل قيمة الباقة ثم أرسل إثبات الدفع بالإيميل مع إرفاق صورة الإيصال.'
+    note: 'حوّل قيمة الباقة على InstaPay أو PayPal، وبعدها ارفع صورة الإيصال من هنا في التطبيق — مفيش داعي تبعت حاجة على الإيميل.'
   })
   const [msg, setMsg] = useState('')
   const [reviewing, setReviewing] = useState('')
@@ -159,7 +160,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
         if(skipPricing)return
         const pSnap=await readPromoSource(()=>getDocFromServer(doc(db,'settings','pricing')))
         if(revision!==loadRevision.current)return
-        const next={showPlans:false,...PLAN_PRICES,instapayHandle:INSTAPAY,paypalUrl:PAYPAL,paymentEmails:'rafeeqapp.eg@gmail.com, iamahmedgamal.ag@gmail.com',note:'حوّل قيمة الباقة ثم أرسل إثبات الدفع بالإيميل مع إرفاق صورة الإيصال.',...(pSnap.data()||{})}
+        const next={showPlans:false,...PLAN_PRICES,instapayHandle:INSTAPAY,paypalUrl:PAYPAL,paymentEmails:'rafeeqapp.eg@gmail.com, iamahmedgamal.ag@gmail.com',note: 'حوّل قيمة الباقة على InstaPay أو PayPal، وبعدها ارفع صورة الإيصال من هنا في التطبيق — مفيش داعي تبعت حاجة على الإيميل.',...(pSnap.data()||{})}
         setPricingBaseline(pSnap.exists()?pSnap.data():null);setPricing(next);setPricingLoaded(next)
         setPricingLoad('ready')
       }catch{if(revision===loadRevision.current)setPricingLoad('error')}})()
@@ -258,7 +259,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
       const data = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(data.error || 'تعذر حفظ قرار المراجعة')
       if(data.graceUntil)setMsg('مهلة التجديد اتسجلت لحد '+data.graceUntil.slice(0,10)+'.')
-      else setMsg({ activated: 'تم تفعيل رفيق برو.', code_sent: 'تم إرسال كود التفعيل عبر الدعم.', rejected: 'تم رفض الطلب.' }[data.status])
+      else setMsg(({ activated: 'تم تفعيل رفيق برو.', code_sent: 'تم إرسال كود التفعيل عبر الدعم.', rejected: 'تم رفض الطلب.' }[data.status] || 'تم حفظ قرار المراجعة.') + familySyncNotice(data.familySynced))
     } catch (err) {
       setMsg(failureText(err,'ar','قرار المراجعة ما اتسجلش. جرّب تاني.'))
     } finally {
@@ -303,9 +304,9 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
       })
       const j = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(j.error || 'فشل التحديث')
-      setMsg('تم تحديث حالة الطلب بنجاح ✓')
+      setMsg('تم تحديث حالة الطلب بنجاح ✓' + familySyncNotice(j.familySynced))
     } catch (e) {
-      setMsg('خطأ: ' + e.message)
+      setMsg(serverFailureLine(e, 'تحديث حالة الطلب ما تمش. جرّب تاني.'))
     } finally {
       refreshPayments()
       reviewLock.current = false

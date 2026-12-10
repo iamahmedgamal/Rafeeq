@@ -51,7 +51,7 @@ export async function savePaymentSubmission({ base, headers, proof, fetcher = fe
     if (fields.uid === proof.uid && fields.days === proof.days && fields.amount === proof.amount &&
         fields.payerAccount?.toLowerCase() === proof.payerAccount.toLowerCase() &&
         fields.txRef?.toLowerCase() === proof.txRef.toLowerCase() && !fields.accountDeletedAt) {
-      return { status:200, requestId, duplicate:true }
+      return { status:200, requestId, duplicate:true, previousStatus: String(fields.status || '') }
     }
     return { status:409, error:'المرجع ده مرتبط بطلب سابق. راجع الطلبات أو كلم الدعم قبل الإرسال تاني.' }
   }
