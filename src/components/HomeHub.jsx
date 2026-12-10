@@ -40,6 +40,10 @@ const ls={
   setJson:(key,val)=>{try{localStorage.setItem(key,JSON.stringify(val))}catch{}}
 }
 
+// The governorate the prayer schedule already falls back to (prayerCityPreference defaults to Cairo), so the
+// weather line can be named for it instead of being left empty on a first launch.
+const HOME_FALLBACK_CITY='Cairo'
+
 export default function HomeHub({live,cards,SearchComponent,searchSections=[],openPortal,openService,visited,recent=[],openTour,onAddExpense=()=>{},disabledTabs=[],setWorshipSub=()=>{},t=(k=>k),lang='ar',remoteCfg={},dayCard=null}){
   const sectionActive=id=>liveSection(live,id).state==='active'
   const worshipActive=sectionActive('worship')
@@ -89,10 +93,14 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       const pos=await getCoordsIfAllowed().catch(()=>({ok:false}))
       const savedCity=prayerCityPreference()
       const savedCoords=PRAYER_CITY_COORDS[savedCity]
-      // GPS when it is already allowed, otherwise the governorate the person picked. With neither we show no
-      // weather at all rather than Cairo's, because that would read as the person's own location.
+      // GPS when it is already allowed, otherwise the governorate the person picked. With neither, the app's own
+      // default governorate - the one the prayer times on this screen already use - is read and named on the line:
+      // 10 Dec, Ahmed (item 3) asked for «المكان + الحرارة» on the thin line, and a first launch had neither GPS
+      // nor a chosen governorate, so the line showed no temperature at all.
+      const fallbackCity=savedCity||HOME_FALLBACK_CITY
+      const fallbackCoords=savedCoords||PRAYER_CITY_COORDS[fallbackCity]
       const coords=pos?.ok&&Number.isFinite(pos.lat)&&Number.isFinite(pos.lng)?{lat:pos.lat,lng:pos.lng}
-        :savedCoords?{lat:savedCoords[0],lng:savedCoords[1],city:prayerCityLabel(savedCity)}:null
+        :fallbackCoords?{lat:fallbackCoords[0],lng:fallbackCoords[1],city:prayerCityLabel(fallbackCity)}:null
       fetchLocalWeather(coords).then(w=>{if(live)setWeather(w||null)}).catch(()=>{})
       if(!worshipActive||!live)return
       const cleared=await clearObsoleteGpsPrayerNotifications()
