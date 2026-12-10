@@ -3413,6 +3413,13 @@ export const BUILTIN=[
         "state": "undated",
         "source": "https://portal.eta.gov.eg/sites/default/files/2025-08/guide.of_.the_.egyptian.tax_.authority.services.second%20edition.pdf",
         "sourceKind": "official"
+      },
+      {
+        "label": "رسم تجديد البطاقة الضريبية أو بدل فاقد أو تالف: الدليل بيقول مفيش رسوم (دليل مصلحة الضرائب، الطبعة الثانية، ملف أغسطس 2025، خدمة 1/4)",
+        "price": "بدون رسوم",
+        "state": "undated",
+        "source": "https://portal.eta.gov.eg/sites/default/files/2025-08/guide.of_.the_.egyptian.tax_.authority.services.second%20edition.pdf",
+        "sourceKind": "official"
       }
     ],
     "link": "https://portal.eta.gov.eg/ar/home",

@@ -127,11 +127,14 @@ test('the real water-tariff row keeps its thirteen rows, undated states and all'
 })
 
 test('a real zero fee is a priced row, so a verdict cannot erase it', () => {
+  // 10 Dec 2026: the tax-card row carries two zero-fee rows now, issue (service 1/1) and renewal or replacement
+  // (service 1/4), both from the Tax Authority services guide. The count follows the data; the guarantee does not:
+  // every one of them is a priced row and no verdict may hide any of them.
   const base=REAL_CATALOG.find(row=>row.id==='tax-card-extract')
-  assert.equal(base.fees.length,1)
-  assert.equal(base.fees[0].price,'بدون رسوم')
+  assert.equal(base.fees.length,2)
+  assert.ok(base.fees.every(fee=>fee.price==='بدون رسوم'))
   const merged=mergeServiceCatalog([base],[{id:'tax-card-extract',fees:[verdict()]}]).find(row=>row.id==='tax-card-extract')
-  assert.equal(merged.fees.length,1)
-  assert.equal(merged.fees[0].price,'بدون رسوم')
+  assert.equal(merged.fees.length,2)
+  assert.ok(merged.fees.every(fee=>fee.price==='بدون رسوم'))
   assert.equal(merged.feesRefused.reason,'no-priced-row')
 })
