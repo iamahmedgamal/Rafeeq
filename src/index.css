@@ -1414,3 +1414,19 @@ html.dark [data-av-chip] { background-color: rgb(var(--c-night-2)) !important; b
   background: transparent !important; border: 0; border-radius: 8px;
 }
 .rf-admin-sidebar .rf-nav-more:hover{ background: rgb(255 255 255 / .06) !important; color: #fff !important; }
+
+/* ── WebView 91 (Chrome 91، أرضية minSdk 24) ما بيعرفش dvh: كل كلاسات Tailwind اللي فيها dvh
+   بتترمي بالكامل، فالارتفاعات كانت بتضيع (الشيت ياخد طوله الطبيعي، والجذر ميفضلش 100%). 
+   هنا نفس الكلاسات بقيم vh جوّه @supports، فمفيش أي أثر على متصفح حديث. 
+   الاختبار tests/dvhFallback.test.mjs بيفشل لو كلاس dvh جديد اتضاف في الـJSX من غير سطر هنا. */
+@supports not (max-height: 1dvh) {
+  html .h-\[76dvh\] { height: 76vh; }
+  html .h-\[100dvh\] { height: 100vh; }
+  html .min-h-\[100dvh\] { min-height: 100vh; }
+  html .max-h-\[45dvh\] { max-height: 45vh; }
+  html .max-h-\[50dvh\] { max-height: 50vh; }
+  html .max-h-\[52dvh\] { max-height: 52vh; }
+  html .max-h-\[55dvh\] { max-height: 55vh; }
+  html .max-h-\[90dvh\] { max-height: 90vh; }
+  html .max-h-\[calc\(100dvh-32px\)\] { max-height: calc(100vh - 32px); }
+}
