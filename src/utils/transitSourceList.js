@@ -1,4 +1,4 @@
-import { TRANSIT_SOURCES, METRO_FARE_SOURCE } from '../data/transit.js'
+import { TRANSIT_SOURCES, METRO_FARE_SOURCE, INTERCITY_BUSES } from '../data/transit.js'
 import { CAIRO_BUS_TARIFF_LINES } from '../data/cairoBusTariffLines.js'
 
 // Every transport source the app holds, as rows the sources page prints. A row says what it covers, who it came from,
@@ -18,8 +18,16 @@ export const TRANSIT_TAB_LINES = [
 ]
 
 // `prices` is transportPrices.index.json, passed in so this file stays plain JS for node and the bundler alike.
-export function transitSourceRows(prices) {
+export function transitSourceRows(prices, tripPrices = {}) {
   const rows = []
+  // 10 Dec 2026 (Ahmed, item 13): a trip price row no longer prints the search it came from, so that search is listed
+  // here instead - the route, the travel day the price was for, the page it was read from and the day it was read.
+  const routeOf = new Map((INTERCITY_BUSES || []).map(b => [b.id, b.route]))
+  for (const [id, tp] of Object.entries(tripPrices || {})) {
+    if (!https(tp?.source)) continue
+    const read = String(tp.readAt || '').slice(0, 10)
+    rows.push({ id: 'trip-price-' + id, covers: 'أسعار رحلات بين المدن: ' + (routeOf.get(id) || id), text: 'صفحة الشركة', url: https(tp.source), read: iso(read) ? read : '' })
+  }
   const fare = METRO_FARE_SOURCE || {}
   if (https(fare.url)) {
     rows.push({ id: 'metro-fares', covers: 'المترو: أسعار التذاكر', text: 'بوابة محافظة القاهرة', url: https(fare.url), read: iso(fare.checkedAt) ? String(fare.checkedAt) : '', stamp: String(fare.sourceStamp || '') })

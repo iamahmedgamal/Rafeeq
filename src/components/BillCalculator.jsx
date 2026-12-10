@@ -137,7 +137,7 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
         {UTILITY_RATES.map(r=><div key={r.id}>
           <p className="font-bold">{r.title}{r.state==='estimate'&&<span className="mr-1 rounded-md bg-amber-100 px-1.5 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">{trEn('تقدير', lang)}</span>}</p>
           <ul className="list-disc pr-4">{r.lines.map((l,i)=><li key={i}>{l}</li>)}</ul>
-          <p className="text-slate-500 dark:text-slate-400">{r.note} {trEn('آخر مراجعة', lang)} <bdi dir="auto">{arDate(r.checkedAt)}</bdi>.{r.source&&<> <a href={r.source} target="_blank" rel="noreferrer" className="underline">{trEn('المصدر', lang)}</a></>}</p>
+          <p className="text-slate-500 dark:text-slate-400">{r.note} {trEn('آخر مراجعة', lang)} <bdi dir="auto">{arDate(r.checkedAt)}</bdi>.{r.source&&<> </>}</p>
         </div>)}
       </div>
     </details>

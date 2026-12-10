@@ -510,7 +510,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
           {mergeMetroSubscriptionOverrides(METRO_SUBSCRIPTIONS, appContent?.items).map(g => (
             <div key={g.group} className="rounded-2xl bg-paper p-2.5 dark:bg-night space-y-1">
               <p className="font-extrabold text-xs text-brand">{g.group}</p>
-              {g.items.map(it => <div key={it.label} className="text-xs"><div className="flex justify-between"><span>{it.label}</span><span className="font-bold">{it.price}</span></div>{(it.note||it.contentSource)&&<p className="text-sm font-bold">{it.note}{it.contentSource&&<> <a href={it.contentSource.url} target="_blank" rel="noreferrer" className="font-bold underline">المصدر ↗</a> <bdi dir="ltr">{it.contentSource.date}</bdi></>}</p>}</div>)}
+              {g.items.map(it => <div key={it.label} className="text-xs"><div className="flex justify-between"><span>{it.label}</span><span className="font-bold">{it.price}</span></div>{(it.note||it.contentSource)&&<p className="text-sm font-bold">{it.note}{it.contentSource&&<>  <bdi dir="ltr">{it.contentSource.date}</bdi></>}</p>}</div>)}
             </div>
           ))}
         </div>
@@ -713,7 +713,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
                 {h.verification&&h.verification.source&&h.lat&&h.lng&&<a href={`https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}`} target="_blank" rel="noreferrer" className="shrink-0 whitespace-nowrap font-bold text-brand underline">الاتجاهات ↗</a>}
               </div>
               {h.unconfirmed&&!(h.verification&&h.verification.status==='official')&&!(sharedSource&&h.verification&&h.verification.source===sharedSource.source)&&<p data-testid="hub-unconfirmed" className="text-xs text-amber-800 dark:text-amber-200">بيانات الموقف غير مؤكدة رسمياً — اتأكد من تشغيل الخطوط قبل التحرك.</p>}
-              {h.contentEdit&&<p data-testid="hub-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · {arDate(h.contentEdit.sourceDate)} · <a href={h.contentEdit.sourceUrl} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. مش تأكيد تشغيل الخطوط.</p>}
+              {h.contentEdit&&<p data-testid="hub-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · {arDate(h.contentEdit.sourceDate)}. مش تأكيد تشغيل الخطوط.</p>}
               {h.note&&h.verification&&h.verification.source&&!(sharedSource&&h.verification.source===sharedSource.source)&&<p className="text-xs text-slate-400">{h.note}</p>}
             </div></Fragment>)}
           </div>
@@ -749,7 +749,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
               <BusRouteDetail row={b}/>
               <BusPrintedRoute row={b}/>
               {b.note&&<p className="text-xs text-slate-500 dark:text-slate-400">{b.note}</p>}
-              {b.contentEdit&&<p data-testid="bus-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · <bdi dir="auto" className="whitespace-nowrap">{arDate(b.contentEdit.sourceDate)}</bdi> · <a href={b.contentEdit.sourceUrl} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المصدر القديم مش تأكيد للمسار الجديد.</p>}
+              {b.contentEdit&&<p data-testid="bus-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · <bdi dir="auto" className="whitespace-nowrap">{arDate(b.contentEdit.sourceDate)}</bdi>. المصدر القديم مش تأكيد للمسار الجديد.</p>}
               {b.unconfirmed&&!b.contentEdit&&<p data-testid="bus-unconfirmed" className="text-xs text-amber-800 dark:text-amber-200">بيانات الخط غير مؤكدة رسمياً — اتأكد من التشغيل قبل التحرك.</p>}
               <BusSourceStatus row={b}/>
               <BusProvenanceNote row={b} grouped={!!run.groupNote}/>
@@ -883,7 +883,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
             <span className="font-extrabold text-sm text-nile dark:text-white">{item.company}</span>
             <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-brand/15">{item.badge}</span>
           </div>
-          <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{item.route}</p>{item.contentEdit?.verification==='unconfirmed'?<p data-testid="intercity-manual-entry" className="text-xs leading-6 text-amber-800 dark:text-amber-200">اتعدّلت يدويًا ولسه ما اتأكدتش · <bdi>{arDate(item.contentEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(item.contentEdit.sourceUrl||'')?item.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. مش تأكيد سعر أو مقاعد أو جدول دائم.</p>:null}{item.catalogBatch&&<p className="text-xs text-amber-800 dark:text-amber-200">نص مسار من استيراد إداري مراجع، مش تأكيد جدول دائم أو سعر أو مقاعد.</p>}
+          <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{item.route}</p>{item.contentEdit?.verification==='unconfirmed'?<p data-testid="intercity-manual-entry" className="text-xs leading-6 text-amber-800 dark:text-amber-200">اتعدّلت يدويًا ولسه ما اتأكدتش · <bdi>{arDate(item.contentEdit.sourceDate)}</bdi>. مش تأكيد سعر أو مقاعد أو جدول دائم.</p>:null}{item.catalogBatch&&<p className="text-xs text-amber-800 dark:text-amber-200">نص مسار من استيراد إداري مراجع، مش تأكيد جدول دائم أو سعر أو مقاعد.</p>}
           <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
             {/* The number leads and its provenance sits under it in grey: a person reads «كام» first, then
                 where the number came from. The note prints on the card, never behind a tap. */}
@@ -902,7 +902,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
               : <strong className="text-brand">السعر الحالي غير موثق — راجع موقع الشركة</strong>})()}
           {(()=>{const tp=tripPricesFor(item,intercityTripPrices);if(!tp)return null
             return <div data-testid="intercity-trip-price" className="w-full rounded-xl border border-line bg-paper p-2 text-xs leading-6 text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300">
-              <p className="font-bold text-nile dark:text-mint">سعر الرحلة · يوم <bdi dir="auto">{arDate(tp.travelDate)}</bdi> · اتقرا <bdi dir="auto">{arDate(String(tp.readAt).slice(0,10))}</bdi>{isValidHttpsUrl(tp.source)&&<> · <a href={tp.source} target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">مصدر سعر الرحلة</a></>}</p>
+              <p className="font-bold text-nile dark:text-mint">سعر الرحلة · يوم <bdi dir="auto">{arDate(tp.travelDate)}</bdi> · اتقرا <bdi dir="auto">{arDate(String(tp.readAt).slice(0,10))}</bdi></p>
               <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
                 {tp.trips.map((t,i)=><li key={`${t.time}-${t.class}-${i}`} className="whitespace-nowrap"><bdi dir="ltr">{t.time}</bdi> · {t.class} · <b className="text-brand">{t.price}</b> ج</li>)}
               </ul>

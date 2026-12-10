@@ -7,6 +7,7 @@ import { BUS_FARE_COVERAGE } from '../data/busFareCoverage'
 import CairoTerminalsCard from './CairoTerminalsCard'
 import { BUS_HANDOFFS, BUS_LIVE_OPERATORS, busClasses, busRouteStops, fareLine, fetchBusPlaces, fetchBusSeats, fetchBusTrips, seatCountsLine, seatsLine } from '../utils/liveBusTrips'
 import { fixHamza } from '../utils/arabicHamza'
+import SourcesLink from './SourcesLink'
 
 const todayCairo = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
 const clockLabel = value => {
@@ -137,6 +138,7 @@ export default function BusLiveTrips({ lang = 'ar' }) {
 
   return (
     <div data-testid="bus-live" className="w-full min-w-0 space-y-3">
+      <div className="flex justify-end"><SourcesLink lang={lang} className="text-xs" /></div>
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <div>
           <h3 className="text-sm font-bold text-nile dark:text-mint">{trEn('أتوبيسات السفر — قراءة مباشرة من الشركة', lang)}</h3>
@@ -229,7 +231,6 @@ export default function BusLiveTrips({ lang = 'ar' }) {
                       {seatAnswer.state === 'ok' && seatAnswer.readAt
                         ? `اتقرأ ${clockLabel(seatAnswer.readAt)} — المقاعد بتتغير، اسأل تاني قبل ما تنزل. `
                         : 'مقدرناش نقرا المقاعد دلوقتي، واللي فوق مش بديل عن السؤال. '}
-                      {seatAnswer.state === 'ok' && seatAnswer.source && <a href={seatAnswer.source} target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">مصدر القراءة</a>}
                     </p>
                   </div>
                 )}
@@ -247,7 +248,6 @@ export default function BusLiveTrips({ lang = 'ar' }) {
               </div>
             )
           })}
-          {answer.source && <a href={answer.source} target="_blank" rel="noreferrer" className="inline-block text-xs text-slate-500 underline dark:text-slate-400">المصدر اللي اتقرأ</a>}
         </div>
       )}
 

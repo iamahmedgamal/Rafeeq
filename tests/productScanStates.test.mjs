@@ -19,8 +19,17 @@ test('a brand-level record prints its own barcode line above the brand caveat', 
   assert.ok(!dir.includes("{exact&&brandHit&&<p className=\"text-xs font-semibold text-slate-600 dark:text-slate-300\">{tr('ده سجل على مستوى العلامة"))
 })
 
-test('a brand-level verdict carries its own source link, in the shape a real verdict uses', () => {
-  assert.match(dir, /\{exact&&brandHit&&isValidHttpsUrl\(brandHit\.source\)&&<div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs"><a className=\{link\} href=\{brandHit\.source\}/)
+test('a brand-level verdict keeps its source, on the sources page instead of the card', () => {
+  // 10 Dec 2026 (Ahmed, item 13): the card and the sheet stopped printing the brand source link; the source is still
+  // read for its name and is listed with its day on the sources page. The test holds both ends, so a source that is
+  // dropped instead of moved still fails.
+  assert.ok(!dir.includes('href={brandHit.source}'), 'the scan card prints no brand source link any more')
+  assert.match(sheet, /const brandHost = \(\(\) => \{ try \{ return new URL\(brandSource\)\.hostname/, 'the source is still read for its name')
+  assert.ok(!sheet.includes('href={brandSource}'), 'and the sheet prints no link of its own')
+  const sourcesPage = readFileSync(new URL('../src/components/SourcesPage.jsx', import.meta.url), 'utf8')
+  assert.match(sourcesPage, /data-testid="sources-brand-list"/, 'the sources page lists brands')
+  assert.match(sourcesPage, /<bdi dir="ltr">\{hostOf\(r\.url\)\}<\/bdi>/, 'with the source name and not the word «المصدر»')
+  assert.match(sourcesPage, /r\.read \? arDate\(r\.read\)/, 'and the day it was read')
 })
 
 test('the uncertainty sentence belongs to the state with no verdict, not to every unknown', () => {
@@ -47,9 +56,12 @@ test('the chip names the brand as its subject, and an unruled brand gets no verd
   assert.match(dir, /brandRuled\?BRAND_STATUS_TONES\[brandHitVerdict\.tone\]:label\.unknown\[2\]/)
 })
 
-test('the source link prints the source name, not the word «المصدر»', () => {
-  assert.match(dir, /<bdi dir="ltr">\{brandSourceName\|\|tr\('المصدر','Source'\)\}<\/bdi>/)
-  assert.ok(dir.includes("new URL(brandHit?.source || '').hostname.replace(/^www\\./, '')"), 'the link label comes from the source host')
+test('the source name is printed from the source host, never as the word «المصدر»', () => {
+  // 10 Dec 2026 (Ahmed, item 13): the name is printed by the sheet and the sources page now; both derive it from the
+  // source host rather than printing a bare word.
+  assert.ok(sheet.includes("new URL(brandSource).hostname.replace(/^www\\./, '')"), 'the source name comes from the source host')
+  const sourcesPage = readFileSync(new URL('../src/components/SourcesPage.jsx', import.meta.url), 'utf8')
+  assert.match(sourcesPage, /<bdi dir="ltr">\{hostOf\(r\.url\)\}<\/bdi>/, 'the sources page prints the host, not the word «المصدر»')
 })
 
 test('each prefix and its count is one unbreakable box', () => {

@@ -10,7 +10,7 @@ export default function VaccineEvidence({itemId,hasOverride=false}){
    {hasOverride&&<p className="text-amber-700 dark:text-amber-300">المراجعة دي تخص البند الأصلي «{evidence.title}»، مش اعتماد طبي للاسم أو المكان المعدّل من لوحة الإدارة.</p>}
    <p>{evidence.summary}</p><p className="text-amber-700 dark:text-amber-300">{evidence.limit}</p>
    <ul className="space-y-1">{evidence.sources.map(source=><li key={source.url}><a href={source.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">{source.title}</a></li>)}</ul>
-   {evidence.contentSource&&<p className="text-slate-500"><a href={evidence.contentSource.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر التعديل المنشور</a> · <bdi dir="ltr">{evidence.contentSource.date}</bdi></p>}
+   {evidence.contentSource&&<p className="text-slate-500"><bdi dir="ltr">{evidence.contentSource.date}</bdi></p>}
    <p className="text-slate-500">تاريخ قراءة المصادر الأصلية: <bdi dir="ltr">{vaccineCheckedAt}</bdi>. تقارير تقييم منتجات، مش جدول قومي للتطعيمات الاختيارية ولا تأكيد سعر أو مخزون.</p>
   </div>
  </details>

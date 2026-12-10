@@ -42,6 +42,7 @@ import { haptic } from '../utils/haptics'
 import DateInput from './ui/DateInput.jsx'
 import DateTimeInput from './ui/DateTimeInput.jsx'
 import { arDate, arDateTime } from '../utils/dateFormat.js'
+import SourcesLink from './SourcesLink'
 
 const ls={
   get:(k,fb)=>{try{const r=localStorage.getItem(k);return r?JSON.parse(r):fb}catch{return fb}},
@@ -425,6 +426,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
   const filteredQa=allQa.filter(q=>(qaFilterOk||q.age===qaAge)&&(!qaQ.trim()||q.q.includes(qaQ.trim())||q.a.includes(qaQ.trim())))
 
   return <div className="space-y-4">
+    <div className="flex justify-end"><SourcesLink lang={lang} className="text-xs" /></div>
     {/* Ahmed, 9 Dec (app-screens pass): the screen opened on small print, a card of buttons and nine equal tiles,
         and the one thing a parent opens it for - what is waiting today - was a grey strip inside the member card,
         drawn only when something existed. It opens on that now. The all-clear line names what it checked, because
@@ -627,7 +629,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
               return <div key={v.id} className={'rounded-2xl p-2.5 text-xs border space-y-1.5 '+(ok?'bg-emerald/10 border-emerald/40':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
                 <label className="flex items-start gap-2.5 cursor-pointer">
                   <input type="checkbox" checked={ok} onChange={()=>toggleVac(v.id)} className="mt-0.5 accent-brand"/>
-                  <div><p className="font-bold">{v.name}</p><p className="text-slate-500">{v.method}</p>{!isVerifiedVaccine(v)&&<p className="text-amber-700 dark:text-amber-300">التوقيت والجرعة بانتظار التحقق من مصدر رسمي. اسأل الجهة أو الطبيب.</p>}{v.contentSource&&<p className="text-xs"><a href={v.contentSource.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر النص المعدّل</a> · <bdi dir="ltr">{v.contentSource.date}</bdi></p>}{v.supplement&&<p className="text-amber-700 dark:text-amber-300">مكمّل مش تطعيم، ومش داخل في «تحديد السابقة».</p>}</div>
+                  <div><p className="font-bold">{v.name}</p><p className="text-slate-500">{v.method}</p>{!isVerifiedVaccine(v)&&<p className="text-amber-700 dark:text-amber-300">التوقيت والجرعة بانتظار التحقق من مصدر رسمي. اسأل الجهة أو الطبيب.</p>}{v.contentSource&&<p className="text-xs"><bdi dir="ltr">{v.contentSource.date}</bdi></p>}{v.supplement&&<p className="text-amber-700 dark:text-amber-300">مكمّل مش تطعيم، ومش داخل في «تحديد السابقة».</p>}</div>
                 </label>
                 {ok&&<div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pr-6 pt-1">
                   <DateInput  value={vMeta.date||''} onChange={e=>updateVacMeta(v.id,'date',e.target.value)} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs dark:border-night-line dark:bg-night-2" title="تاريخ أخذ التطعيم"/>
@@ -658,7 +660,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
               return <div key={v.id} className={'rounded-2xl p-2.5 text-xs border space-y-1.5 '+(ok?'bg-emerald/10 border-emerald/40':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
                 <label className="flex items-start gap-2.5 cursor-pointer">
                   <input type="checkbox" checked={ok} onChange={()=>toggleVac(v.id)} className="mt-0.5 accent-brand"/>
-                  <div><p className="font-bold">{String(v.name).replace(/\s*-\s*الجرعة (الأولى|الثانية|الثالثة)/,'')}</p><p className="text-slate-500">{v.place}</p>{v.contentSource&&<p className="text-xs"><a href={v.contentSource.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر النص المعدّل</a> · <bdi dir="ltr">{v.contentSource.date}</bdi></p>}{!isVerifiedVaccine(v)&&<p className="text-amber-700 dark:text-amber-300">التوقيت والجرعة بانتظار التحقق من مصدر رسمي. اسأل الجهة أو الطبيب.</p>}</div>
+                  <div><p className="font-bold">{String(v.name).replace(/\s*-\s*الجرعة (الأولى|الثانية|الثالثة)/,'')}</p><p className="text-slate-500">{v.place}</p>{v.contentSource&&<p className="text-xs"><bdi dir="ltr">{v.contentSource.date}</bdi></p>}{!isVerifiedVaccine(v)&&<p className="text-amber-700 dark:text-amber-300">التوقيت والجرعة بانتظار التحقق من مصدر رسمي. اسأل الجهة أو الطبيب.</p>}</div>
                 </label>
                 <VaccineEvidence itemId={v.id} hasOverride={!!v.contentSource}/>
                 {ok&&<div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pr-6 pt-1">
@@ -910,7 +912,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
         <span className="inline-block rounded-full bg-emerald/15 px-2.5 py-0.5 font-bold text-brand-ink">{item.age}</span>
         <h3 className="text-sm font-bold leading-6 text-nile dark:text-white">{item.q}</h3>
         <p className="leading-6 text-slate-600 dark:text-slate-300">{item.a}</p>
-        {item.contentEdit?.verification==='unconfirmed'?<p data-testid="family-guide-manual-entry" className="text-xs leading-6 text-amber-700 dark:text-amber-300">اتعدّلت يدويًا ولسه ما اتأكدتش · <bdi>{arDate(item.contentEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(item.contentEdit.sourceUrl||'')?item.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المراجعة تخص النص المعدّل، والمصدر الأصلي مش تأكيد للنص الجديد.</p>:<p className="text-xs text-slate-400">المصدر: {item.source}</p>}
+        {item.contentEdit?.verification==='unconfirmed'?<p data-testid="family-guide-manual-entry" className="text-xs leading-6 text-amber-700 dark:text-amber-300">اتعدّلت يدويًا ولسه ما اتأكدتش · <bdi>{arDate(item.contentEdit.sourceDate)}</bdi>. المراجعة تخص النص المعدّل، والمصدر الأصلي مش تأكيد للنص الجديد.</p>:<p className="text-xs text-slate-400">المصدر: {item.source}</p>}
       </div>)}
     </div>}
 

@@ -28,7 +28,16 @@ test('the block is its own field, named as a trip price, with the travel day and
   assert.match(ui, /سعر الرحلة/, 'it is named a trip price, never a fare')
   assert.match(ui, /tp\.travelDate/, 'the travel day is printed')
   assert.match(ui, /tp\.readAt/, 'the read day is printed beside it')
-  assert.match(ui, /مصدر سعر الرحلة/, 'and the search it came from')
+  // 10 Dec 2026 (Ahmed, item 13): the search a price came from left the row and is listed on the sources page, so the
+  // block keeps the price and both days and prints no source link, and the sources page carries every trip price that
+  // has one. The test holds both ends: nothing removed, only moved.
+  assert.ok(!ui.includes('href={tp.source}'), 'the trip price row prints no source link any more')
+  assert.ok(!ui.includes('isValidHttpsUrl(tp.source)&&<></>'), 'and leaves no empty fragment where the link was')
+  const sourcesPage = readFileSync('src/components/SourcesPage.jsx', 'utf8')
+  assert.match(sourcesPage, /data-testid="sources-transit-count"/, 'the sources page counts its transport sources')
+  const transitList = readFileSync('src/utils/transitSourceList.js', 'utf8')
+  assert.match(transitList, /tripPrices/, 'the trip price records feed the sources page')
+  assert.match(transitList, /أسعار رحلات بين المدن/, 'and are listed as trip prices, not as a fare')
   assert.equal(ui.split('tripPricesFor(').length - 1, 1, 'the trip prices are read in one place only, the trip block')
 })
 

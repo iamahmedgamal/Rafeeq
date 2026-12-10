@@ -52,3 +52,87 @@ test('the control opens the one sources page inside «حسابي»', () => {
   const link = read('SourcesLink.jsx')
   assert.match(link, /rfq:open-sources/, 'the control dispatches the request')
 })
+
+// 10 Dec (item 13): the same rule was still broken on the screens that print a price, a fee or a reading:
+// every one of them linked the row to its source. The citation, its host and its reading day belong on the
+// sources page, and the screen keeps one «المصادر» control.
+test('no screen links a row to its source', () => {
+  const exempt = new Set(['SourcesPage.jsx', 'OfficialSources.jsx', 'SourcesLink.jsx'])
+  const pattern = /(contentSource|contentEdit\.sourceUrl|\.source\b|sourceUrl|campaignSource|seatAnswer\.source|answer\.source|esaTableUrl|tp\.source)/
+  const offenders = []
+  for (const f of fs.readdirSync(dir)) {
+    if (!f.endsWith('.jsx') || exempt.has(f)) continue
+    const src = read(f)
+    for (const m of src.matchAll(/<a\b[^>]*href=\{([^}]*)\}[^>]*>/g)) {
+      if (!pattern.test(m[1])) continue
+      // Kept on purpose: these open the official page or the school's own site (an action the reader asked for),
+      // not the citation for the numbers beside it.
+      const action = /^officialHref\(/.test(m[1]) || /^h\.item\.sourceUrl \|\| h\.item\.url$/.test(m[1]) ||
+        /^s\.url \|\| s\.sourceUrl$/.test(m[1]) || /^row\.campaignSource$/.test(m[1]) || /^rates\.sourceUrl$/.test(m[1])
+      if (!action) offenders.push(f + ': ' + m[1].slice(0, 70))
+    }
+  }
+  assert.deepEqual(offenders, [], 'a screen still links a row to its source; that link lives on the sources page')
+})
+
+test('the screens cleaned for item 13 carry their «المصادر» control', () => {
+  for (const f of ['BusLiveTrips.jsx', 'Schools.jsx', 'Family.jsx', 'ProductsDirectory.jsx', 'ProductSheet.jsx']) {
+    const src = read(f)
+    assert.ok((src.match(/<SourcesLink/g) || []).length >= 1, f + ': the screen points at the sources page')
+    assert.ok(src.includes("from './SourcesLink'"), f + ': the control is imported')
+  }
+})
+
+
+// 10 Dec 2026 (Ahmed, item 13): the rule above names fields, and a link whose href is a variable walked past it. This
+// one looks at the shape instead: a link inside a block that says «المصدر» or «Source», or that points at a source
+// host, is a source line on a screen whatever the variable is called. Links that are an action (a map, a call, a
+// report) are not part of this rule.
+//
+// The shape rule found more than the field list did: these screens still print a link of their own. Every one of them
+// needs a decision - is this debt, or is the link the screen's job? - before anything is removed. OfficialSources is
+// the sources page itself, and VaccineEvidence and TransferTips cite an official source inside medical and transport
+// copy; those are not the same as a source beside every row. A count may only go down, a file that reaches zero
+// leaves the list, and a screen that is not on this list must print nothing.
+const KNOWN = new Map([
+    ['Abroad.jsx', 1],
+    ['BrandReference.jsx', 3],
+    ['LocalGold.jsx', 1],
+    ['NearestOffice.jsx', 1],
+    ['OfficesDirectory.jsx', 1],
+    ['OfficialSources.jsx', 1],
+    ['ProductSheet.jsx', 1],
+    ['ProductsDirectory.jsx', 2],
+    ['PublicProductHistory.jsx', 1],
+    ['Schools.jsx', 1],
+    ['TariffRow.jsx', 1],
+    ['TransferTips.jsx', 1],
+    ['VaccineEvidence.jsx', 1]
+])
+test('no screen prints a link to a source beside a row, whatever the field is called', () => {
+  const files = fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isFile() && /\.jsx$/.test(e.name)).map(e => e.name)
+  const leaks = []
+  for (const f of files) {
+    const src = read(f)
+    for (const m of src.matchAll(/<a\b[\s\S]{0,320}?<\/a>/g)) {
+      const tag = m[0]
+      if (/href=\{(?:telHref|placeMapUrl|mailto|`https:\/\/www\.google\.com\/maps)/.test(tag)) continue
+      const href = tag.match(/href=\{([^}]*)\}/)
+      const named = href && /[Ss]ource|brandHost|sourceHost/.test(href[1])
+      const worded = /(?:^|[^\w])(?:المصدر|Source)(?:[^\w]|$)/.test(tag.replace(/<[^>]*>/g, '')) || /brandHost|sourceHost/.test(tag)
+      if (named || worded) leaks.push(f + ': ' + tag.slice(0, 90).replace(/\s+/g, ' '))
+    }
+  }
+  const seen = new Map()
+  const unlisted = []
+  for (const leak of leaks) {
+    const file = leak.split(':')[0]
+    seen.set(file, (seen.get(file) || 0) + 1)
+    if (!KNOWN.has(file)) unlisted.push(leak)
+  }
+  assert.deepEqual(unlisted, [], 'a screen that was clean now prints a link to a source beside a row')
+  const grew = [...seen].filter(([f, n]) => n > (KNOWN.get(f) || 0)).map(([f, n]) => `${f}: ${KNOWN.get(f)} -> ${n}`)
+  assert.deepEqual(grew, [], 'these screens gained a source link beside a row')
+  const stale = [...KNOWN.keys()].filter(f => !seen.has(f))
+  assert.deepEqual(stale, [], 'these screens hold no source link any more, so drop them from the list')
+})

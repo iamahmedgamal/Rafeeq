@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { ExternalLink, Flag, Share2, X } from 'lucide-react'
+import { Flag, Share2, X } from 'lucide-react'
 import { alternativesFor, currentProductClassification, isValidProductImage, nameLineExtras, PRODUCT_CATEGORIES, productBrandFallback } from '../utils/products'
 import { brandCardPresentation } from '../utils/brandPresentation.js'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { reportBarcodeMiss } from '../utils/barcodeMiss'
 import { CPA_COMPLAINT_URL, rightsChecklist, changeReportTarget, sendProductReport, takeChangeReportSlot } from '../utils/productRights'
 import { arDate } from '../utils/dateFormat.js'
+import SourcesLink from './SourcesLink'
 
 // Bottom sheet shown when a product is tapped or a barcode is scanned.
 // Same record the directory card uses; everything the record holds is on one screen.
@@ -83,7 +84,9 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
         <p className="font-bold text-nile dark:text-white">{tr('العلامة ', 'Brand ')}<bdi>{brandRow.brand}</bdi>: <span>{en ? brandVerdict.en : brandVerdict.ar}</span></p>
         <p className="mt-1 font-semibold text-slate-600 dark:text-slate-300">{tr('الحكم ده على العلامة، مش على المنتج ده.', "This verdict is the brand's, not this product's.")}</p>
         {brandSource && <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-          <a className={link} href={brandSource} target="_blank" rel="noreferrer"><ExternalLink size={13}/><bdi dir="ltr">{brandHost || tr('المصدر', 'Source')}</bdi></a>
+          {/* 10 Dec 2026 (Ahmed, item 13): the brand verdict prints where it came from, not a link to it; the page
+              and its reading day are listed on the sources page. */}
+          <bdi dir="ltr">{brandHost || tr('المصدر', 'Source')}</bdi>
           {brandReviewedAt && <span className="text-slate-500 dark:text-slate-400">{tr('آخر مراجعة ', 'Last reviewed ')}<bdi dir="auto">{brandReviewedAt}</bdi></span>}
         </div>}
       </div>}
@@ -97,14 +100,14 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
       {!scan && classification !== 'unknown' && !!alternativesFor(row).items.length && <div className="mt-3 rounded-2xl bg-emerald-50/70 p-3 text-xs dark:bg-emerald-950/20">
         <p className="font-bold text-emerald-900 dark:text-emerald-200">{alternativesFor(row).categoryLevel ? tr('بدائل مصرية في نفس القسم:', 'Egyptian alternatives in the same category:') : tr('بدائل مذكورة في سجل المراجعة (مش تقييم حالي):', 'Alternatives named in the review record (not a current assessment):')}</p>
         <ul className="mt-1.5 space-y-1.5">{alternativesFor(row).items.map(item => <li key={item.name + item.source}>
-          <a className={link} href={item.source} target="_blank" rel="noreferrer">{item.name}</a>
+
           {item.reason && <span className="text-slate-600 dark:text-slate-300"> — {item.reason}</span>}
         </li>)}</ul>
       </div>}
       {/* When the maker's record is the one on the card, the product's own source and its older review
           date come off: two sources and two dates for one card is a page arguing with itself. */}
       {!brandRuled && <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600 dark:text-slate-300">
-        {hasSource && <a className={link} href={row.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr('المصدر', 'Source')}</a>}
+        <SourcesLink lang={lang} className="text-xs" />
         {/* A source with no date says nothing about how current the record is. The record carries the day
             it was verified, so the sheet prints it next to the source as its own field, never inside a
             sentence, in words, like every other date on the screen. */}

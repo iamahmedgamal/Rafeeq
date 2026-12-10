@@ -6,12 +6,14 @@ import { arDate } from '../utils/dateFormat.js'
 import { hostOf, catalogueName } from '../utils/officialLinks.js'
 import { feeSourceHref, feeStateOf } from '../utils/feeState.js'
 import PRICES from '../data/transportPrices.index.json'
+import TRIP_PRICES from '../data/intercityTripPrices.json'
 import { abroadSourceRows } from '../utils/abroadSourceList.js'
 import { loadProductSourceRows } from '../utils/productSourceList.js'
 import { transitSourceRows, ctaBusLines } from '../utils/transitSourceList.js'
 import { NEW_VISA_RECORDS } from '../data/visaGuidesNov30.js'
 import { SCHOOLS } from '../data/schools.js'
 import { fixHamza } from '../utils/arabicHamza'
+import { UI_TEXT } from '../utils/uiText'
 
 // Every source the app holds, in one place. The service screens show the papers, the fees and one link to the
 // authority; where each number and each line came from lives here, so a citation is never printed twice and a
@@ -154,7 +156,7 @@ export default function SourcesPage({ lang = 'ar' }) {
   const ctaShown = term ? cta.lines.filter(l => [l.no, l.from, l.to].join(' ').toLowerCase().includes(term)) : cta.lines
   const abroadRows = useMemo(() => abroadSourceRows(), [])
   const abroadShown = term ? abroadRows.filter(r => [r.covers, r.text, r.url ? hostOf(r.url) : '', r.check ? r.check.supported : ''].join(' ').toLowerCase().includes(term)) : abroadRows
-  const transitRows = useMemo(() => transitSourceRows(PRICES), [])
+  const transitRows = useMemo(() => transitSourceRows(PRICES, TRIP_PRICES), [])
   const transitShown = term ? transitRows.filter(r => [r.covers, r.text, r.url ? hostOf(r.url) : ''].join(' ').toLowerCase().includes(term)) : transitRows
   const visaCount = visaShown.reduce((n, group) => n + group.sources.length, 0)
   // The empty sentence speaks for the whole page, so the products and brands are counted in it too: a search that
@@ -296,7 +298,9 @@ export default function SourcesPage({ lang = 'ar' }) {
           {!prod && !prodErr && <p>{en ? 'Loading…' : 'بيحمّل…'}</p>}
           {prod && <>
             <p data-testid="sources-off">
-              Open Food Facts · {prod.offSummary.count} {en ? 'products, each with its own page' : 'منتج، لكل منتج صفحته'}
+              {/* 10 Dec 2026 (Ahmed, item 13): a product row no longer names where its data came from, so the label
+                  that names it is printed here, on the page that holds every source. */}
+              {UI_TEXT['products-data-source']}{' · '}Open Food Facts · {prod.offSummary.count} {en ? 'products, each with its own page' : 'منتج، لكل منتج صفحته'}
               {prod.offSummary.read ? ' · ' + (en ? 'last read ' : 'آخر قراءة: ') + arDate(prod.offSummary.read) : ''}
               {prod.offSummary.earlier.length > 0 ? ' · ' + (en ? 'earlier: ' : 'قراءات سابقة: ') + joinDays(prod.offSummary.earlier) : ''}
             </p>

@@ -21,12 +21,12 @@ export default function NileBusCard() {
             {r.returns && <p className="text-xs leading-5">العودة: {r.returns}</p>}
             <p className="text-xs leading-5">المدة: {r.duration||MISSING}</p>
             <div className="flex flex-wrap gap-x-3 text-xs">{r.sources.map((u, i) => <a key={i} href={u} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر {i + 1}</a>)}</div>
-            {r.contentSource&&<p className="text-slate-500"><a href={r.contentSource.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر التعديل</a> · <bdi>{arDate(r.contentSource.date)}</bdi></p>}
+            {r.contentSource&&<p className="text-slate-500"><bdi>{arDate(r.contentSource.date)}</bdi></p>}
           </div>
         ))}
       </div>
       <p className="text-xs leading-5 text-amber-800 dark:text-amber-200">{n.caveats}</p>
-      {n.contentSource?<p className="text-xs text-slate-500"><a href={n.contentSource.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر تعديل الملاحظة</a> · <bdi>{arDate(n.contentSource.date)}</bdi></p>:null}
+      {n.contentSource?<p className="text-xs text-slate-500"><bdi>{arDate(n.contentSource.date)}</bdi></p>:null}
       <p className="text-xs text-slate-500">مراجعة البيانات الأصلية <bdi>{arDate(n.verifiedAt)}</bdi></p>
     </div>
   )

@@ -20,11 +20,15 @@ test('every shipped string is a real sentence with a key the dashboard can addre
 
 // Which screen owns each key, by prefix. A key whose screen does not read it is a key nobody can see change.
 const OWNERS = { report: 'src/components/RateReport.jsx', tour: 'src/components/SectionTutorial.jsx', goals: 'src/components/Goals.jsx', cards: 'src/components/CardsGallery.jsx', places: 'src/components/Places.jsx', offices: 'src/components/OfficesDirectory.jsx', family: 'src/components/Family.jsx', ai: 'src/components/AiAssistant.jsx', products: 'src/components/ProductsDirectory.jsx', ct: 'src/components/CommunityTransit.jsx', walkthrough: 'src/App.jsx', logo: 'src/App.jsx' }
+
+// 10 Dec 2026 (Ahmed, item 13): a product row stopped printing where its data came from, and the label that names the
+// source is read by the sources page now. Every other products- key is still the directory screen's copy.
+const OWNER_OVERRIDES = { 'products-data-source': 'src/components/SourcesPage.jsx' }
 test('every key the dashboard can edit is a string its own screen actually reads', () => {
   const sources = {}
   for (const key of uiTextKeys) {
     const prefix = key.split('-')[0]
-    const owner = OWNERS[prefix]
+    const owner = OWNER_OVERRIDES[key] || OWNERS[prefix]
     assert.ok(owner, `${key} has no owning screen`)
     sources[owner] ??= readFileSync(new URL('../' + owner, import.meta.url), 'utf8')
     assert.ok(sources[owner].includes(`'${key}'`), `${key} is not read by ${owner}`)

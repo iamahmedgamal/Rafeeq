@@ -20,6 +20,7 @@ import { arDate } from '../utils/dateFormat.js'
 import { trEn } from '../utils/i18nContent'
 import { fixHamza } from '../utils/arabicHamza'
 import { schoolPortalLabel } from '../utils/officialGovernmentHost'
+import SourcesLink from './SourcesLink'
 
 const SCHOOLS_CACHE_KEY = 'rfq_schools_sync_cache_v1'
 const PAGE_SIZE = 25
@@ -223,6 +224,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
 
   return (
     <div className="space-y-4">
+      <div className="flex justify-end"><SourcesLink lang={lang} className="text-xs" /></div>
       {/* The section bar keeps its tiles but loses the box border: the line under it read as a divider. */}
       {/* Ahmed: the line under the section bar has no purpose. Drop the bar's own box border and background. */}
       <div className="rf-tabs-bare">
@@ -275,7 +277,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
                         {done ? <CheckSquare size={15} className="shrink-0 text-brand" /> : <Square size={15} className="shrink-0 text-slate-400" />}
                         <span className={done ? 'line-through text-slate-400' : 'font-semibold'}>{d.label}</span>
                       </button>}
-                      {d.contentSource&&<p className="w-full text-xs leading-6">{trEn('تعديل هذا البند فقط، مش تأكيد اكتمال الملف أو فتح التقديم.', lang)} <a className="underline" href={d.contentSource.url} target="_blank" rel="noreferrer">{trEn('مصدر بند المدرسة', lang)}</a> · <bdi>{d.contentSource.date}</bdi></p>}
+                      {d.contentSource&&<p className="w-full text-xs leading-6">{trEn('تعديل هذا البند فقط، مش تأكيد اكتمال الملف أو فتح التقديم.', lang)} <bdi>{d.contentSource.date}</bdi></p>}
                       {!done && d.classification!=='guidance' && d.serviceId && onOpenService && (
                         <button onClick={() => onOpenService(d.serviceId)} className="rounded-lg bg-emerald/15 px-2.5 py-1 text-xs font-bold text-brand-ink underline dark:text-mint">
                           {trEn('أستخرجها منين؟', lang)}
@@ -395,7 +397,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
                 <span className="shrink-0 rounded-xl bg-emerald/15 px-2.5 py-1 text-xs font-bold text-brand-ink dark:text-mint">{s.area}</span>
               </div>
               {s.schoolEdit?.verification!=='unconfirmed'&&!Object.keys(schoolFieldEvidence(s)).length && <CatalogEvidence record={s} lang={lang}/>}
-              {s.schoolEdit?.verification==='unconfirmed'&&<p data-testid="school-manual-entry" className="text-xs leading-5 text-amber-700 dark:text-amber-300">{trEn('اتعدّلت يدويًا ولسه ما اتأكدتش ·', lang)} <bdi dir="auto" className="whitespace-nowrap">{arDate(s.schoolEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(s.schoolEdit.sourceUrl||'')?s.schoolEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">{trEn('مصدر الإدخال', lang)}</a></p>}
+              {s.schoolEdit?.verification==='unconfirmed'&&<p data-testid="school-manual-entry" className="text-xs leading-5 text-amber-700 dark:text-amber-300">{trEn('اتعدّلت يدويًا ولسه ما اتأكدتش ·', lang)} <bdi dir="auto" className="whitespace-nowrap">{arDate(s.schoolEdit.sourceDate)}</bdi></p>}
               {s.address && <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">{fixHamza(s.address)}</p>}
               {(schoolStages(s).length > 0 || s.gender) && <p className="mb-2 flex items-start gap-1.5 text-xs text-slate-600 dark:text-slate-300"><Layers size={13} className="mt-0.5 shrink-0" aria-hidden="true" /><span>{[schoolStages(s).join(en?', ':'، '), s.gender].filter(Boolean).join(' · ')}</span></p>}
               {!s.sourceUrl && !s.source && !Object.keys(schoolFieldEvidence(s)).length && (s.address||s.phone||hasCatalogCoordinates(s)) && <p className="mb-2 text-xs text-amber-700 dark:text-amber-300" data-testid="school-contact-unsourced">{trEn('بعض بيانات الدليل قديمة أو غير مؤكدة. أي مراجعة مسجلة تخص حقولها فقط، ومش تأكيد للإحداثيات أو المصروفات. راجع الجهة قبل ما تروح.', lang)}</p>}
@@ -455,7 +457,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
   )
 }
 
-function SchoolTextEvidence({row, lang='ar'}){const en=lang==='en';return <p data-testid="school-text-source" className="text-xs leading-6 text-brand">{trEn('تعديل إداري بمصدر وتاريخ، مش تأكيد فتح التقديم أو اكتمال الشروط.', lang)} <a href={row.contentSource.url} target="_blank" rel="noreferrer" className="underline">{trEn('مصدر التعديل', lang)}</a> · <bdi dir="ltr">{row.contentSource.date}</bdi>. {trEn('المراجعة تخص:', lang)} {row.contentSource.fields.map(key=>({age:(en?"Age conditions":"شروط السن"),steps:(en?"Steps":"الخطوات"),title:(en?"Address":"العنوان"),points:"النقاط"})[key]).join("، ")}. باقي النصوص والأوراق مش مراجَعة تلقائيًا.</p>}
+function SchoolTextEvidence({row, lang='ar'}){const en=lang==='en';return <p data-testid="school-text-source" className="text-xs leading-6 text-brand">{trEn('تعديل إداري بمصدر وتاريخ، مش تأكيد فتح التقديم أو اكتمال الشروط.', lang)} <bdi dir="ltr">{row.contentSource.date}</bdi>. {trEn('المراجعة تخص:', lang)} {row.contentSource.fields.map(key=>({age:(en?"Age conditions":"شروط السن"),steps:(en?"Steps":"الخطوات"),title:(en?"Address":"العنوان"),points:"النقاط"})[key]).join("، ")}. باقي النصوص والأوراق مش مراجَعة تلقائيًا.</p>}
 
 function FeeBlock({ f, lang = 'ar' }) {
   const en = lang === 'en'
@@ -474,7 +476,7 @@ function FeeBlock({ f, lang = 'ar' }) {
         {f.date && <span>{trEn('· آخر تحديث للصفحة', lang)} <bdi dir="auto">{arDate(f.date)}</bdi></span>}
       </p>
       <p className="mt-1 text-xs">
-        {trEn('المصدر:', lang)} {f.sourceUrl ? <a href={f.sourceUrl} target="_blank" rel="noreferrer" className="font-bold underline">{f.source || trEn('المصدر', lang)}</a> : trEn('الرقم ده من رصد رفيق، والمدرسة مش ناشرة مصدر على صفحتها', lang)} · {trEn('آخر مصروفات معروفة،', lang)} <b>{trEn('راجع المدرسة', lang)}</b> {en ? 'to confirm' : 'للتأكيد'}
+        {f.sourceUrl ? trEn('المصدر على صفحة المصادر.', lang) : trEn('الرقم ده من رصد رفيق، والمدرسة مش ناشرة مصدر على صفحتها', lang)} · {trEn('آخر مصروفات معروفة،', lang)} <b>{trEn('راجع المدرسة', lang)}</b> {en ? 'to confirm' : 'للتأكيد'}
       </p>
       {(f.byGrade.length > 0 || f.notes.length > 0) && (
         <details className="mt-1.5 text-xs">

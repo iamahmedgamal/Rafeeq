@@ -43,6 +43,7 @@ import { uiTextMap } from '../utils/uiText'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { arDate } from '../utils/dateFormat.js'
 import { failureText } from '../utils/failureText'
+import SourcesLink from './SourcesLink'
 
 const input = 'min-w-0 w-full rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night'
 const action = 'rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white disabled:opacity-50'
@@ -191,7 +192,6 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
   // which reads as if we looked and came up short.
   const brandRuled = !!brandHit && brandHitVerdict.tone !== 'unknown' && !brandHitVerdict.needsReview
   const noRecordLabel = en ? 'Not in our records' : 'منتج مش مسجّل عندنا'
-  const brandSourceName = useMemo(() => { try { return new URL(brandHit?.source || '').hostname.replace(/^www\./, '') } catch { return '' } }, [brandHit])
   // A source with no date says nothing about how current the verdict is. The row carries the day it was
   // read, so the card prints it next to the source, as its own field and never inside a sentence.
   const brandReviewedAt = useMemo(() => arDate(brandHit?.checkedAt || ''), [brandHit])
@@ -476,6 +476,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
   }
 
   return <div className="w-full min-w-0 space-y-3">
+    <div className="flex justify-end"><SourcesLink lang={lang} className="text-xs" /></div>
     <div className="rf-field flex items-center gap-2 rounded-2xl border border-line bg-white px-3 dark:border-night-line dark:bg-night-2"><Search className="shrink-0 text-brand dark:text-mint" size={18} aria-hidden="true"/><input className="min-h-12 min-w-0 flex-1 bg-transparent text-sm" type="search" value={search} maxLength={PRODUCT_SEARCH_MAX} onChange={event=>setSearch(event.target.value)} aria-label={tr(tx('products-search-placeholder'), 'Product, company or barcode')} placeholder={tr(tx('products-search-placeholder'),'Product, company or barcode')}/></div>
     {browsing&&<div className="space-y-3 rounded-2xl border border-line p-4 dark:border-night-line">
       <div className="flex flex-wrap gap-2">
@@ -549,7 +550,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       {exact&&<span className={'inline-block rounded-full px-2.5 py-0.5 text-xs font-bold '+(brandRuled?BRAND_STATUS_TONES[brandHitVerdict.tone]:label.unknown[2])}>{brandRuled?(en?'Brand: '+brandHitVerdict.en:'العلامة '+brandHitVerdict.ar):noRecordLabel}</span>}
       {exact&&brandHit&&<p className="text-xs font-semibold text-slate-600 dark:text-slate-300">{tr(tx('products-not-added'),'The product itself has no record with us; the verdict above is the brand’s.')}</p>}
       {exact&&brandHit&&brandHit.prefixBasis&&<p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{en?'The prefix behind this number is inferred from the product catalogue, not from the brand page: ':'البريفيکس اللي ورا الرقم ده مستنتج من كتالوج المنتجات، مش من صفحة العلامة: '}<bdi>{Object.entries(brandHit.prefixBasis.counts).map(([prefix,count],index,all)=><span key={prefix} className="inline-block whitespace-nowrap" dir="ltr">{`${prefix} (${count}${en?(count===1?' product':' products'):(count>=3&&count<=10?' منتجات':' منتج')})`}{index<all.length-1?(en?',\u00A0':'، '):''}</span>)}</bdi></p>}
-      {exact&&brandHit&&isValidHttpsUrl(brandHit.source)&&<div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs"><a className={link} href={brandHit.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/><bdi dir="ltr">{brandSourceName||tr('المصدر','Source')}</bdi></a>{brandReviewedAt&&<span className="text-slate-500 dark:text-slate-400">{en?'Last reviewed ':'آخر مراجعة '}<bdi dir="ltr">{brandReviewedAt}</bdi></span>}</div>}
+      {exact&&brandHit&&isValidHttpsUrl(brandHit.source)&&<div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs">{brandReviewedAt&&<span className="text-slate-500 dark:text-slate-400">{en?'Last reviewed ':'آخر مراجعة '}<bdi dir="ltr">{brandReviewedAt}</bdi></span>}</div>}
       {exact&&!brandHit&&<p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{tr('ده مش معناه إنه مش مقاطعة.','This does not mean it is not boycotted.')}</p>}
       {exact&&!brandHit&&gs1Hint&&<p className="text-xs font-semibold leading-5 text-slate-600 dark:text-slate-300">{en?'Barcode registered in '+gs1Hint.en:'الباركود ده مسجّل في '+gs1Hint.ar}</p>}
       {!exact&&<p className="text-sm leading-6 text-slate-600 dark:text-slate-300">{narrowed?tr('جرّب اسم تاني أو امسح الفلاتر.','Try another name or clear the filters.'):tr('تقدر تبعت اسم منتج ورابط مصدره لرادار، ويتضاف للدليل بعد المراجعة والنشر.','Send a product name and its source to Radar for review and publication.')}</p>}
@@ -629,20 +630,19 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
             {!scanView&&PRODUCT_CATEGORIES[row.category]&&<p className="text-xs font-medium text-slate-500">{PRODUCT_CATEGORIES[row.category][en?1:0]}</p>}
           </div>
         </button>
-        
+
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className={'inline-block rounded-full px-2.5 py-0.5 font-bold '+tone}>{en?english:ar}</span>
           {!scanView&&row.brand&&!brandDuplicatesName&&<span className="font-semibold text-slate-600 dark:text-slate-300">{row.brand}</span>}
         </div>
         {scanView&&classification==='unknown'&&<p className="text-xs font-semibold text-slate-600 dark:text-slate-300">{tr('ده مش معناه إنه مش مقاطعة.','This does not mean it is not boycotted.')}</p>}
         {!scanView&&!!facts.length&&<dl className="grid grid-cols-2 gap-2 rounded-xl bg-paper p-2.5 text-xs dark:bg-night">{facts.map(([name,value])=><div key={name}><dt className="font-semibold">{name}</dt><dd className="break-words">{value}</dd></div>)}</dl>}
-        {!scanView&&classification!=='unknown'&&!!alternativesFor(row).items.length&&<div className="rounded-xl bg-emerald-50/70 p-2.5 text-xs dark:bg-emerald-950/20"><p className="font-bold text-emerald-900 dark:text-mint">{alternativesFor(row).categoryLevel?tr(tx('products-egyptian-alternatives'),'Egyptian alternatives in the same category:'):tr('بدائل مذكورة في سجل المراجعة (مش تقييم حالي):','Alternatives named in the review record (not a current assessment):')}</p><ul className="mt-1 space-y-1">{alternativesFor(row).items.map(item=><li key={item.name+item.source}><a className={link} href={item.source} target="_blank" rel="noreferrer">{item.name}</a>{item.reason&&<span className="text-slate-600 dark:text-slate-300"> — {item.reason}</span>}</li>)}</ul></div>}
+        {!scanView&&classification!=='unknown'&&!!alternativesFor(row).items.length&&<div className="rounded-xl bg-emerald-50/70 p-2.5 text-xs dark:bg-emerald-950/20"><p className="font-bold text-emerald-900 dark:text-mint">{alternativesFor(row).categoryLevel?tr(tx('products-egyptian-alternatives'),'Egyptian alternatives in the same category:'):tr('بدائل مذكورة في سجل المراجعة (مش تقييم حالي):','Alternatives named in the review record (not a current assessment):')}</p><ul className="mt-1 space-y-1">{alternativesFor(row).items.map(item=><li key={item.name+item.source}>{item.reason&&<span className="text-slate-600 dark:text-slate-300"> — {item.reason}</span>}</li>)}</ul></div>}
         {!scanView&&variants.length>0&&<div className="rounded-xl bg-paper p-2.5 text-xs dark:bg-night"><p className="font-bold">{tr(tx('products-same-brand'),'More products from this brand, with more detail:')}</p><ul className="mt-1 space-y-1">{variants.map(item=><li key={item.id}><button type="button" className={link} onClick={()=>setSearch(item.gtin||item.id)}>{((en?item.nameEn:item.name)||item.name||item.nameEn||'').trim()}</button>{item.gtin&&<bdi className="text-slate-500 dark:text-slate-400"> · {item.gtin}</bdi>}</li>)}</ul></div>}
         {!scanView&&<details className="text-xs" open={Boolean(exact)}>
           <summary className="cursor-pointer font-bold text-brand dark:text-mint">{tr(tx('products-details-sources'),'Details & sources')}</summary>
           <div className="mt-2 space-y-2">
             <p>{row.verifiedAt?<>{tr(tx('products-last-review'),'Last reviewed')} <bdi>{arDate(row.verifiedAt)}</bdi></>:tr(tx('products-review-date-missing'),'Review date unavailable')}</p>
-            {hasSource&&<a className={link} href={row.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr(tx('products-data-source'),'Product source')}</a>}
             {rawClass==='reviewed'&&row.campaign&&<div><p className="font-semibold">{tr('سجل مراجعة قديم (مش حكم):','Earlier review note (not a verdict):')}</p><p>{row.campaign} · {row.reason} · <bdi>{arDate(row.verifiedAt)}</bdi></p>{isValidHttpsUrl(row.campaignSource)&&<a className={link} href={row.campaignSource} target="_blank" rel="noreferrer">{tr('المصدر','Source')}</a>}</div>}
             {!row.brand&&<p>{tr('هوية العلامة التجارية مش متحققة في السجل ده. تشابه اسم المنتج وحده مش دليل إنه تابع لشركة بنفس الاسم.','This record has no verified brand identity. A matching product name alone does not prove ownership.')}</p>}
             {classification==='unknown'&&<p>{tr('التصنيف محتاج مراجعة حسب المعايير الحالية.','Classification needs review under the current criteria.')}</p>}
@@ -650,7 +650,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
             {classification==='listed'&&!inherited&&<p className="font-semibold">{tr('الذكر ده على مستوى العلامة أو الشركة في المصدر، مش حكم على المنتج ده بالذات.','The source names the brand or company, not this specific product.')}</p>}
             {classification!=='unknown'&&row.campaign&&<div><p>{row.campaign} · {row.reason}</p><a className={link} href={row.campaignSource} target="_blank" rel="noreferrer">{tr(tx('products-campaign-source'),'Campaign source')}</a></div>}
             {classification!=='unknown'&&Object.entries(row.evidence||{}).filter(([key])=>key!=='campaign').map(([key,item])=>
-              <p className="break-words" key={key}>{PRODUCT_REVIEW_DIMENSIONS[key]} · {item.reason} · <bdi>{item.date}</bdi> · <a className={link} target="_blank" rel="noreferrer" href={item.source}>{tr('المصدر','Source')}</a></p>)}
+              <p className="break-words" key={key}>{PRODUCT_REVIEW_DIMENSIONS[key]} · {item.reason} · <bdi>{item.date}</bdi></p>)}
             <div className="flex flex-wrap gap-3 pt-1">
               <button type="button" className={link} onClick={()=>setHistory(current=>current===row.id?null:row.id)}>{tr(tx('products-view-record'),'Show classification history')}</button>
               {hasSource&&row.verifiedAt&&<button type="button" disabled={Boolean(sharing)} className={link} onClick={()=>shareProduct(row,classification)}>{sharing===row.id?tr(tx('products-card-preparing'),'Generating card…'):tr(tx('products-card-share'),'Share product card')}</button>}
@@ -659,7 +659,6 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
         </details>}
         {history===row.id&&<PublicProductHistory key={row.id} productId={row.id} lang={lang}/>}
         {scanView&&<div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs">
-          {hasSource&&<a className={link} href={row.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr('المصدر','Source')}</a>}
           {/* The scanned card carried a source with no date, while the same record's details section
               prints one. A source with no date says nothing about how current the record is, so the
               date sits here as its own field, in the Egyptian day/month/year order. */}
