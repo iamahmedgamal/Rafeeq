@@ -134,11 +134,21 @@ export default defineConfig({
   build: {
     target: 'es2017',
     chunkSizeWarningLimit: 900,
-    // WebView 91 never resolves a dynamic import into its own chunk reliably, so the app ships as
-    // one chunk: no lazy chunk to fetch, nothing to resolve across a boundary.
+    // Everything loads eagerly now, so the split has to keep every file under Cloudflare Pages' 25 MiB
+    // asset cap: one chunk per heavy area instead of one chunk for the whole app.
     rollupOptions: {
       output: {
-        inlineDynamicImports: true
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('firebase')) return 'firebase'
+            if (id.includes('lucide-react')) return 'icons'
+            return 'vendor'
+          }
+          if (id.includes('/src/data/')) return 'data'
+          if (id.includes('/src/components/')) return 'components'
+          if (id.includes('/src/admin/')) return 'admin'
+          return undefined
+        }
       }
     }
   }
