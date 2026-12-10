@@ -129,8 +129,10 @@ export default defineConfig({
   // build when a vaccine name reaches any asset, and a static import keeps the module in the graph even when the
   // code that reads it is stripped. Aliasing the module to an empty stub keeps every importer unchanged.
   ...(playBuild||landingOnly?{resolve:{alias:[{find:/^\.\.\/data\/family(\.js)?$/,replacement:resolve(process.cwd(),'src/data/family.play-stub.js')}]}}:{}),
+  esbuild:{target:'es2017'},
   define:{'import.meta.env.VITE_PREVIEW_READONLY':JSON.stringify(previewReadonly?'1':''),'import.meta.env.VITE_RAFEEQ_WEB_BUILD':JSON.stringify(webBuild),'import.meta.env.VITE_LANDING_ONLY':JSON.stringify(landingOnly?'1':''),'__RAFEEQ_SERVICE_COUNT__':JSON.stringify(BUILTIN.length),'__RAFEEQ_GOVERNORATE_COUNT__':JSON.stringify(PRAYER_CITIES.length)},
   build: {
+    target: 'es2017',
     chunkSizeWarningLimit: 900,
     rollupOptions: {
       output: {

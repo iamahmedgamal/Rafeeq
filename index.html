@@ -37,6 +37,13 @@
 </head>
 <body>
   <div id="root"></div>
+  <script>/* webview91-shims: Chrome 91 / WebView 91 lacks these, the bundle uses them */
+  (function(){
+    if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)};
+    if(typeof structuredClone!=='function')window.structuredClone=function(v){try{return JSON.parse(JSON.stringify(v))}catch(e){return v}};
+    if(!Array.prototype.at)Array.prototype.at=function(i){i=Math.trunc(i)||0;if(i<0)i+=this.length;return (i<0||i>=this.length)?undefined:this[i]};
+    if(!String.prototype.at)String.prototype.at=function(i){i=Math.trunc(i)||0;if(i<0)i+=this.length;return (i<0||i>=this.length)?undefined:this[i]};
+  })();</script>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>
