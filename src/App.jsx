@@ -113,8 +113,6 @@ import {mergeTicketPages,olderPageExhausted} from './utils/ticketPages'
 import {appSettingsState,publishAppSettings,publishAppSettingsFailure,subscribeAppSettings} from './utils/appSettingsSignal'
 import {APP_BUILD,APP_VERSION,IS_PLAY_BUILD,applyOtaOrStoreUpdate,checkForAppUpdate,downloadAndInstallApk,installedAppVersion,openUpdateInBrowser} from './utils/updater'
 import {WIDGET_DEFS,buildWidgetSnapshot,syncAllWidgets} from './utils/widgets'
-const BillCalculator=lazy(()=>import('./components/BillCalculator'))
-const Expenses=lazy(()=>import('./components/Expenses'))
 import {getPlaceStatus,getGovernorate} from './utils/placeStatus'
 import {haptic,HAPTIC_LEVELS,getHapticLevel,setHapticLevel} from './utils/haptics'
 import {playNotificationChime,playReplySound} from './utils/soundFx'
@@ -139,16 +137,20 @@ import {pushRecentSection} from './utils/recentSections'
 import { normalizePlace, haversineKm } from './utils/placesSchema'
 import { fillInviteCode } from './utils/inviteMessage'
 import {InstaPayLogo,PayPalLogo} from './components/PayBrandLogos'
-const Vault=lazy(()=>import('./components/Vault'))
-const RewardsCenter=lazy(()=>import('./components/RewardsCenter'))
-const Family=HEALTH_FEATURES?lazy(()=>import('./components/Family')):null
-const Community=lazy(()=>import('./components/Community'))
-const Transit=lazy(()=>import('./components/Transit'))
-const Worship=lazy(()=>import('./components/Worship'))
-const Schools=lazy(()=>import('./components/Schools'))
-const Abroad=lazy(()=>import('./components/Abroad'))
-const Goals=lazy(()=>import('./components/Goals'))
-
+import BillCalculator from './components/BillCalculator'
+import Expenses from './components/Expenses'
+import Vault from './components/Vault'
+import RewardsCenter from './components/RewardsCenter'
+import Community from './components/Community'
+import Transit from './components/Transit'
+import Worship from './components/Worship'
+import Schools from './components/Schools'
+import Abroad from './components/Abroad'
+import Goals from './components/Goals'
+import CardsGallery from './components/CardsGallery'
+import ProductsDirectory from './components/ProductsDirectory'
+import FamilyScreen from './components/Family'
+const Family=HEALTH_FEATURES?FamilyScreen:null
 const ls={
   get:k=>{try{return localStorage.getItem(k)}catch{return null}},
   set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},
@@ -1503,8 +1505,6 @@ function Tour({onClose}){
   </div>
 }
 
-const CardsGallery=lazy(()=>import('./components/CardsGallery'))
-const ProductsDirectory=lazy(()=>import('./components/ProductsDirectory'))
 const HOME_CARDS=[
   {id:'community',t:'اسأل مجرب',d:'غرف نقاش ونقاط وبادجات',I:IcAsk,core:false},
   {id:'expenses',t:'مصروفاتك',d:'سجّل مصروفك في ثواني',I:IcWallet,core:false},
