@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { BUILTIN } from '../data/services'
-import { serviceOfficialLinks } from '../utils/officialLinks'
+import { serviceOfficialLinks, hasRegisteredLink } from '../utils/officialLinks'
 import { serviceVisible } from '../utils/playContent'
 import { Card, Stat, Button } from './ui'
 
@@ -8,7 +8,6 @@ import { Card, Stat, Button } from './ui'
 // directory (psm, khadamatmisr). A directory link is a link the app shows, so the admin must not report that service
 // as having nothing. `other` is any remaining https link and is shown, but it is not a reference on its own.
 const shownLink = links => links.authority || links.portal || links.directory || links.other || null
-const referenceLink = links => links.authority || links.portal || links.directory || null
 
 // Static bundle evidence only: no Firestore requests, no AI and no assertion of live link validity.
 export default function GovernmentQuality({lang='ar'}){
@@ -18,7 +17,7 @@ export default function GovernmentQuality({lang='ar'}){
   const [filter,setFilter]=useState('missing')
   const hiddenCount=useMemo(()=>BUILTIN.filter(row=>!serviceVisible(row,false)).length,[])
   const playCount=useMemo(()=>BUILTIN.filter(row=>serviceVisible(row,false)).length,[])
-  const rows=useMemo(()=>BUILTIN.filter(row=>serviceVisible(row,view==='full')).map(row=>{const links=serviceOfficialLinks(row);return {...row,links,shown:shownLink(links),hasReference:!!referenceLink(links)}}),[view])
+  const rows=useMemo(()=>BUILTIN.filter(row=>serviceVisible(row,view==='full')).map(row=>{const links=serviceOfficialLinks(row);return {...row,links,shown:shownLink(links),hasReference:hasRegisteredLink(row)}}),[view])
   const missing=rows.filter(row=>!row.hasReference)
   const listed=(filter==='missing'?missing:rows).slice(0,25)
   return <Card className="mb-4" title={t('جودة البيانات والامتثال','Data quality & compliance')} subtitle={t('المراجع المدمجة فقط · لا تتطلب قراءات Firebase','Bundled references only · zero Firebase reads')} actions={<div className="flex gap-2"><Button size="sm" variant={view==='play'?'primary':'secondary'} onClick={()=>setView('play')}>Play</Button><Button size="sm" variant={view==='full'?'primary':'secondary'} onClick={()=>setView('full')}>APK</Button></div>}>

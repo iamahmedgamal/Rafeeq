@@ -14,8 +14,10 @@ const DIRECTORY_HOSTS = ['psm.gov.eg', 'khadamatmisr.gov.eg']
 const hostOf = url => { try { return new URL(url).hostname.replace(/^www\./, '').toLowerCase() } catch { return '' } }
 
 test('the screen reads the directory bucket and counts it as a reference', () => {
-  assert.match(panel, /const referenceLink = links => links\.authority \|\| links\.portal \|\| links\.directory \|\| null/)
-  assert.match(panel, /hasReference:!!referenceLink\(links\)/)
+  // A registered link of any kind counts as a reference: the bucket (authority/portal/directory/other) is
+  // presentation, not the condition for the count. Only a row with no link registered at all is missing a source.
+  assert.match(panel, /hasReference:hasRegisteredLink\(row\)/)
+  assert.ok(!panel.includes('referenceLink'), 'the old bucket-only condition is gone')
   assert.ok(!panel.includes('row.links.authority||row.links.portal||row.links.other'), 'the old chain that ignored the directory is gone')
 })
 

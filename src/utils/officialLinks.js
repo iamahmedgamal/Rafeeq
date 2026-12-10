@@ -49,6 +49,11 @@ export const catalogueName = host => CATALOGUES[catalogueOf(host)] || ''
 const catalogueOf = host => Object.keys(CATALOGUES).find(c => host === c || host.endsWith('.' + c)) || ''
 // A bare domain root, or a listing page, does not explain a service. It cannot back a line, so it is not a link.
 const hasPath = url => { try { const u = new URL(url); if (u.pathname.replace(/\/+$/, '') !== '') return true; return [...u.searchParams.keys()].some(k => !/^(utm_|fbclid|gclid)/i.test(k)) } catch { return false } }
+// A row that registers any link is not a service with no source. Whether that link can be presented as the
+// service's own page (a bare domain root cannot) is a separate question, answered by serviceOfficialLinks.
+export const hasRegisteredLink = (row = {}) =>
+  [row.link, row.sourceUrl, ...(Array.isArray(row.extraSources) ? row.extraSources : [])]
+    .some(u => typeof u === 'string' && u.trim() !== '')
 export function serviceOfficialLinks(row = {}) {
   const urls = [row.link, row.sourceUrl, ...(Array.isArray(row.extraSources) ? row.extraSources : [])].filter(isHttps)
   let portal = null, authority = null, other = null, directory = null
