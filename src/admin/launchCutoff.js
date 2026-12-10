@@ -4,7 +4,9 @@
 export const LAUNCH_CUTOFF_ISO = '2026-12-02T19:43:00.000Z'
 export const LAUNCH_CUTOFF_MS = Date.parse(LAUNCH_CUTOFF_ISO)
 export const LAUNCH_CUTOFF_DATE = new Date(LAUNCH_CUTOFF_MS)
-export const LAUNCH_LABEL = 'من الإطلاق'
+// The label carries the date on purpose: a number under it has to state its range in the same line,
+// and «من الإطلاق» alone left the reader to guess which day. Date comes from LAUNCH_CUTOFF_ISO above.
+export const LAUNCH_LABEL = 'من الإطلاق (2 ديسمبر 2026)'
 // Downloads are counted per release file, and GitHub cannot split downloads of one
 // file before and after launch night. The launch-night build is v2.10.50, published
 // 2026-12-02T17:11:06Z, so downloads count from that release onward.

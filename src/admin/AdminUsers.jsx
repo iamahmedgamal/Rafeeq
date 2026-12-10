@@ -109,14 +109,13 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
     <div>
       <PageHeader title="المستخدمون" subtitle="كل سجلات الحساب: المسجّلين والزوار بدون حساب. اضغط على أي صف لعرض ملفه."
         actions={<><Button onClick={reload} disabled={loading}>تحديث البيانات</Button><details className="relative"><summary className="inline-flex min-h-11 cursor-pointer select-none items-center px-1 text-xs font-bold text-brand underline-offset-4 hover:underline dark:text-mint sm:min-h-0">المزيد</summary><div className="absolute end-0 z-20 min-w-48 rounded-xl border border-line bg-white p-2 shadow-lg dark:border-night-line dark:bg-night-2"><Button disabled={proFilterUnavailable} onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, USER_EXPORT_HEADERS, filtered.map(publicUserRow))}><Download size={14} />تصدير الملخص (CSV)</Button></div></details></>} />
-      {/* The four numbers are the question this screen answers, so they come first, each carrying the scope it was
-          counted on. A figure read off the loaded page says «عينة من» at its own size, never in the small print. */}
-      <div className="mt-4 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-4">
+      {/* Only the two numbers counted on the whole set get a card. Google and 30-day activity are read off the loaded
+          page, so they sit together on one sample line that says so, instead of wearing a card that reads as a total. */}
+      <div className="mt-4 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
         <Stat label="سجلات محمّلة" value={fmtNum(rows.length)} foot={totalFoot(sourceHasData(d.sources?.usersTotal), d.st?.usersTotal, fmtNum)} />
-        <Stat label="حسابات Google" value={fmtNum(google)} sample={`${fmtNum(rows.length)} سجل`} foot={loadedShareFoot(rows.length, google, fmtNum)} />
-        <Stat label="نشطين 30 يوم" value={fmtNum(act.mau)} sample={`${fmtNum(rows.length)} سجل`} foot={`يومي ${fmtNum(act.dau)} · آخر ظهور مسجل`} />
         <Stat label="اشتراكات Pro فعّالة" value={fmtNum(Number.isFinite(d.st?.subsCount) ? d.st.subsCount : null)} foot={Number.isFinite(d.st?.subsCount) ? 'رقم من السيرفر: الحسابات المسجّلة pro وحالتها active، من غير مراجعة تاريخ الانتهاء' : sourceMessage(d.sources?.subsCount) || 'لسه ما اتقرأتش'} />
       </div>
+      <p className="mt-3 rounded-xl border border-dashed border-slate-300 px-3 py-2 text-xs leading-6 text-slate-600 dark:border-slate-600 dark:text-slate-300" role="status">أرقام الصفحة المحمّلة ({fmtNum(rows.length)} سجل): حسابات Google {fmtNum(google)} ({loadedShareFoot(rows.length, google, fmtNum)}) · نشطين آخر 30 يوم {fmtNum(act.mau)} · نشطين النهاردة {fmtNum(act.dau)}. دي على الصفحة اللي اتحمّلت، مش إجمالي السجلات.</p>
       <Card className="mt-4" pad={false}>
         {summary && <p className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2 text-xs text-slate-600 dark:border-night-line dark:text-slate-300" role="status">
           <span>{summary.live ? 'الملخص العام: قراءة حالية من الخادم' : 'الملخص العام: أرقام محفوظة من قراءة سابقة'} · آخر تحديث {arDateTime(summary.asOf) || 'مفيش وقت مسجل'}{!summary.live && isStale(summary) ? ' · قديم' : ''}</span>
