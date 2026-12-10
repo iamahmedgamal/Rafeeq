@@ -1,6 +1,6 @@
 import AdminAudio from './admin/AdminAudio'
 import {ticketStatusLabel} from './utils/ticketLabels.js'
-import {LAUNCH_CUTOFF_DATE,LAUNCH_CUTOFF_ISO,sinceLaunch} from './admin/launchCutoff.js'
+import {LAUNCH_CUTOFF_DATE,LAUNCH_CUTOFF_ISO} from './admin/launchCutoff.js'
 import { inviteCodeText, matchedInvitesText } from './admin/user360Copy.js'
 import {requireMetricCount} from './admin/metricCounts'
 import { readAdminApp } from './admin/adminApps'
@@ -179,7 +179,7 @@ function AdminSession({s}){
     const field={users:'users',profiles:'cProfs',subs:'subs',ai:'ai',payments:'payReqs'}[key]
     const map={users:x=>({...x.data(),uid:x.id}),profiles:x=>({uid:x.id,...x.data()}),subs:x=>({uid:x.id,...x.data()}),ai:x=>x.data(),payments:x=>({id:x.id,...x.data()})}[key]
     const build={
-      users:()=>query(col('users'),where('firstSeen','>=',LAUNCH_CUTOFF_ISO),orderBy('firstSeen','desc'),startAfter(state.cursor),limit(PAGE_SIZE)),
+      users:()=>query(col('users'),orderBy(documentId()),startAfter(state.cursor),limit(PAGE_SIZE)),
       profiles:()=>query(col('communityProfiles'),startAfter(state.cursor),limit(PAGE_SIZE)),
       subs:()=>query(col('subscriptions'),startAfter(state.cursor),limit(PAGE_SIZE)),
       ai:()=>query(col('aiUsageLogs'),orderBy('ts','desc'),startAfter(state.cursor),limit(PAGE_SIZE)),
@@ -550,13 +550,13 @@ function AdminSession({s}){
       settings:async()=>{const snapshot=await getDocFromServer(doc(db,'settings','app'));return snapshot.data()??null},
       eventsTotal:()=>cnt(query(col('events'),where('ts','>=',LAUNCH_CUTOFF_DATE))),
       installs:()=>cnt(query(col('events'),where('p','==','install'),where('ts','>=',LAUNCH_CUTOFF_DATE))),
-      usersTotal:canReadUsers?()=>cnt(query(col('users'),where('firstSeen','>=',LAUNCH_CUTOFF_ISO))):null,
+      usersTotal:canReadUsers?()=>cnt(query(col('users'))):null,
       // staff used to be read here (the admins collection) and no screen ever consumed d.staff: the staff tab renders
       // AdminStaff from Auth, not from this. Third dead reader in this file; the reachability test now has no exceptions.
       // Every record registered since launch is read directly (no top-400 sample), so figures computed from
       // it (active in 30 days, platform, guests) are exact. One page of 50 is read; «حمّل 50 كمان» continues it with a
       // cursor, and the foot names how many of how many are loaded.
-      users:canReadUsers?async()=>(await readPage('users',query(col('users'),where('firstSeen','>=',LAUNCH_CUTOFF_ISO),orderBy('firstSeen','desc'),limit(PAGE_SIZE)),x=>({...x.data(),uid:x.id}),force)).filter(u=>sinceLaunch(u.firstSeen)):null,
+      users:canReadUsers?async()=>(await readPage('users',query(col('users'),orderBy(documentId()),limit(PAGE_SIZE)),x=>({...x.data(),uid:x.id}),force)):null,
       // Exact whole-collection numbers by server-side count aggregation (about 1 read per 1000 entries).
       // TYPES MATTER: users.firstSeen is an ISO STRING but users.lastSeen is a Firestore TIMESTAMP. A string filter on
       // lastSeen returns a silent 0, so lastSeen is filtered with Timestamp only. Launch AND active-30 together would

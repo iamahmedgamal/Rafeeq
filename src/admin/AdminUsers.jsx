@@ -31,6 +31,26 @@ const rel = v => {
   return dd < 60 ? (dd === 1 ? 'من يوم' : dd === 2 ? 'من يومين' : `من ${dd} ${dd <= 10 ? 'أيام' : 'يوم'}`) : arDateTime(d, { time: false })
 }
 
+// The read pages the whole collection by document id, so the table would otherwise open in id order. The admin wants
+// the most recently active accounts first: sort on the client by lastSeen, newest first, and keep the records that
+// have no lastSeen at the end. Sorting here never drops a record the way an orderBy on that field would.
+const lastSeenMs = row => {
+  const value = row?.lastSeen
+  if (value == null) return null
+  if (typeof value === 'number') return value
+  if (typeof value.toMillis === 'function') return value.toMillis()
+  if (typeof value.seconds === 'number') return value.seconds * 1000
+  const parsed = Date.parse(value)
+  return Number.isFinite(parsed) ? parsed : null
+}
+const byLastSeen = (a, b) => {
+  const left = lastSeenMs(a), right = lastSeenMs(b)
+  if (left == null && right == null) return 0
+  if (left == null) return 1
+  if (right == null) return -1
+  return right - left
+}
+
 export default function AdminUsers({ d, loading, reload, openUser360, exportCsv, isOwner = false, pageInfo, onLoadMore, paging }) {
   const metricNow = useMetricClock()
   const [q, setQ] = useState('')
@@ -56,7 +76,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
   const rows = useMemo(() => (d.users || []).map(u => {
     const cp = profiles.get(u.uid) || {}
     return { ...u, id: u.uid, displayName: cp.displayName || u.name || '', username: cp.username || '', sub: subs.get(u.uid) || null, recordsRead: recordsRead.has(u.uid), pro: computeSubscriptionStatus(subs.get(u.uid)), points: Number(cp.points || 0), referrals: Number(cp.referralsCount || 0), provider: providerOf(u), firstAt: toDate(u.firstSeen)?.getTime() || 0, lastAt: toDate(u.lastSeen || u.firstSeen)?.getTime() || 0 }
-  }), [d.users, profiles, subs, recordsRead])
+  }).sort(byLastSeen), [d.users, profiles, subs, recordsRead])
 
   const usersPage = (pageInfo && pageInfo('users')) || {}
   useEffect(() => {
@@ -158,7 +178,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
         </div>
         {countContradiction({ loaded: loadedUsers, total: d.st?.usersTotal }) && <p role="alert" className="border-t border-line px-3 py-2 text-xs leading-6 text-amber-700 dark:border-night-line dark:text-amber-300">العدّاد رجع {fmtNum(d.st?.usersTotal)} والصفوف المحمّلة {fmtNum(loadedUsers)}: العدّاد أقل من المحمّل، وده تناقض مش رقم بيتعرض كأنه صح.</p>}
       </Card>
-      <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">عن الأرقام وحدودها</summary><p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">بيتحمّل 50 سجل في المرة بأول ظهور بعد تاريخ الإطلاق؛ «حمّل 50 كمان» بيجيب اللي بعده. السجلات الأقدم من الإطلاق مش في الجدول. الطريقة المحفوظة مش كل طرق حسابات الدخول. اضغط على أي صف لعرض ملفه.</p></details>
+      <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">عن الأرقام وحدودها</summary><p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">بيتحمّل 50 سجل في المرة على كل الكولكشن بترتيب معرّف السجل، و«حمّل 50 كمان» بيكمّل من نفس المكان لحد آخر سجل — فمفيش سجل مستثنى، لا قديم ولا من غير تاريخ أول ظهور. الترتيب على الشاشة بالأحدث نشاطًا (آخر ظهور)، واللي من غير تاريخ ظهور بييجي في الآخر. الطريقة المحفوظة مش كل طرق حسابات الدخول. اضغط على أي صف لعرض ملفه.</p></details>
       {isOwner&&<details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line" data-testid="users-advanced"><summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">أدوات متقدمة</summary><div className="mt-3"><UserDirectory onOpen={openUser360}/></div></details>}
     </div>
   )
