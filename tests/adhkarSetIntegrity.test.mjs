@@ -37,12 +37,14 @@ test('the istikhara du\'a is in one set, and it is the one that explains how',()
 })
 
 // «الحمد لله الذي أطعمني» was in «أذكار اليوم والليلة» and again in «أذكار السفر والمنزل والطعام», the second
-// with the fuller isnad (أبو داود والترمذي against أبو داود). The set that names الطعام keeps it.
+// with the fuller citation. The set that names الطعام keeps it. The citation is Ibn Majah 3285 (hasan): the
+// Abu Dawud 3850 and Tirmidhi 3457 routes the row used to name are both weak.
 test('the du\'a after eating is in one set, with the fuller citation',()=>{
   const hits=ADHKAR.filter(i=>i.text.includes('الَّذِي أَطْعَمَنِي هَذَا'))
   assert.equal(hits.length,1)
   assert.equal(hits[0].cat,'أذكار السفر والمنزل والطعام')
-  assert.match(hits[0].ref,/الترمذي/)
+  assert.match(hits[0].ref,/ابن ماجه/)
+  assert.match(hits[0].ref,/3285/)
 })
 
 // The sleep set had one row whose count said 33 and whose text held three adhkar — «سبحان الله (33)، والحمد

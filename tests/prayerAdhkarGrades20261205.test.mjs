@@ -111,7 +111,7 @@ test('the counts that the narrations pin down are the counts the app shows', () 
     m_muawwidhat: 3, // three times, morning and evening — Abu Dawud 5082
     m_afiya: 3, // three times, morning and evening — Abu Dawud 5090
     m_bismillah: 3, // three times — Abu Dawud 5088
-    m_kalimat: 3, // three times — Muslim 2709 and the Ahmad wording
+    m_kalimat: 3, // three times — Muslim 2708 and the Ahmad wording
     m_subhan: 100, // a hundred times, morning and evening — Muslim 2692
     e_subhan: 100,
     e_tahlil: 100, // a hundred times in a day — Bukhari 6403, Muslim 2691
