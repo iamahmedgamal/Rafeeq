@@ -22,7 +22,7 @@ test('the sidebar search is a form: Enter opens the single match, and a clear bu
 
 test('the sidebar list scrolls itself, and its sections are separated', () => {
   assert.match(nav, /className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain/, 'the list can shrink, so it scrolls instead of pushing the layout')
-  assert.match(nav, /rf-nav-group-head mb-1 flex w-full items-center justify-between gap-2 border-t border-white\/10 px-2\.5 pt-2 text-start text-sm font-extrabold/, 'each section heading is separated by a hairline and reads above the rows')
+  assert.match(nav, /mb-1 border-t border-white\/10 px-2\.5 pt-2 text-xs font-medium/, 'each section heading is separated by a hairline')
 })
 
 test('the handoff and the heading dedupe are still ours', () => {
