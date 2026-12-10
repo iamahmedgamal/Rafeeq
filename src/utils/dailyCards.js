@@ -16,8 +16,13 @@ export function cairoDay(now=Date.now()) {
 export function normalizeDailyCards(raw, templates) {
   const {pin='',from='',through='',hour=12,interval=1,notices=false}=raw||{}
   const valid=date=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&Number.isFinite(ordinal(date))&&dayString(ordinal(date))===date
-  if(typeof notices!=='boolean'||!Number.isInteger(hour)||hour<7||hour>21||![1,2,3,7].includes(interval)||
-    (pin&&(!templates.some(row=>row.id===pin&&row.published)||!valid(from)||!valid(through)||ordinal(through)-ordinal(from)>30||from>through)))return null
+  if(typeof notices!=='boolean'||!Number.isInteger(hour)||hour<7||hour>21||![1,2,3,7].includes(interval))return null
+  // A pin to a card that is not published (or no longer exists) is still refused: it would put a draft on the user's screen.
+  if(pin&&!templates.some(row=>row.id===pin&&row.published))return null
+  // A pin with no dates at all is not a broken window, it is "no pin": the deck rotates instead of the whole snapshot
+  // being rejected, which used to lock every save in the studio. A window that is present but wrong stays refused.
+  if(pin&&!from&&!through)return {pin:'',from:'',through:'',hour,interval,notices}
+  if(pin&&(!valid(from)||!valid(through)||ordinal(through)-ordinal(from)>30||from>through))return null
   return {pin,from:pin?from:'',through:pin?through:'',hour,interval,notices}
 }
 

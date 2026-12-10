@@ -44,7 +44,11 @@ export default function AdminCardsStudio(){
       ])
       const id=head.data()?.version||''
       const saved=versions.rows
-      const config=await resolveStudioSnapshot(head.exists()?head.data():null,saved,async version=>(await getDocFromServer(doc(db,'settings','cardTemplates','versions',version))).data()?.value,cardsStudio)
+      // A stored snapshot the validator refuses must not take the studio down with it: the head row still names a
+      // version, and with the version kept the save path stays open instead of locking for the rest of the session.
+      let config=null
+      try{config=await resolveStudioSnapshot(head.exists()?head.data():null,saved,async version=>(await getDocFromServer(doc(db,'settings','cardTemplates','versions',version))).data()?.value,cardsStudio)}
+      catch{config=cardsStudio(head.exists()?head.data():null)||null}
       setTemplates(head.exists()?(config?.templates||[]):STARTER_CARDS)
       const nextDaily=config?.daily||normalizeDailyCards(null,[])
       setDaily(nextDaily);setDailyBase(nextDaily)
@@ -119,6 +123,7 @@ export default function AdminCardsStudio(){
       <label className="mt-3 grid gap-1 text-sm">النص العام<textarea name="body" className={inputCls} maxLength={700} rows={5} value={draft.body} onChange={change}/></label>
       <label className="my-3 flex items-start gap-2 text-sm accent-brand"><input name="published" type="checkbox" checked={draft.published} onChange={change}/> انشر البطاقة للعامة بعد مراجعة المصدر والنص</label>
       <div className="flex flex-wrap gap-2"><Button onClick={inspect}>معاينة</Button><Button variant="primary" disabled={!preview||busy||version===null} onClick={()=>propose()}>حفظ النسخة</Button></div>
+      {(!preview||version===null)&&<p role="status" className="mt-2 text-xs font-bold text-amber-700 dark:text-amber-300">{version===null?'الحفظ مقفول: إعدادات البطاقات ما اتحمّلتش من الخادم. اضغط «تحديث» فوق وبعدها جرّب تاني.':'الحفظ محتاج معاينة الأول: اضغط «معاينة» عشان نتحقق من البطاقة، وبعدها الزر بيفتح لوحده.'}</p>}
       {preview&&<div className="mt-3"><CardPreview template={preview}/></div>}
       {message&&<p role="status" className="mt-3 text-sm">{message}</p>}
     </Card>
