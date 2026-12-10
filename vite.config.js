@@ -144,7 +144,7 @@ export default defineConfig({
             if (id.includes('lucide-react')) return 'icons'
             return 'vendor'
           }
-          return 'app'
+          return undefined
         }
       }
     }
