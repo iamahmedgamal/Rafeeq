@@ -14,7 +14,10 @@ export function shortSpeedLabel(label) {
   if (/مستعجل/.test(t)) return 'مستعجل'
   if (/(3|ثلاث)\s*(أيام|ايام)/.test(latin(t))) return 'في 3 أيام'
   if (/^\s*(عادي|عادية)/.test(t)) return 'عادي'
-  return t.length > 44 ? t.slice(0, 43) + '…' : t
+  // A label is the row's own sentence, and the part that tells two rows apart sits at its end: the insurance
+  // screen lost «من يناير 2026» and «لمن أحيل للتقاعد» to a 44-character cut, which left four chips reading
+  // «الحد الأدنى لأجر الاشتراك التأميني من يناير…». The chip wraps now, so the label is returned whole.
+  return t
 }
 // Clear duration only: digits plus unit, or explicit range. Never guessed.
 export function durationFromLabel(label) {

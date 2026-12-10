@@ -2098,7 +2098,7 @@ export default function SuperApp(){
           <button type="button" onClick={goHome} aria-label={t('backHome')} data-testid="home-logo-home" className="rf-press shrink-0 rounded-[28%]"><Logo s={34}/></button>
           <div className="min-w-0 leading-tight">
             <p className="text-base font-bold text-nile dark:text-white">{t('appName')}</p>
-            {appIsPro&&<p className="text-xs font-semibold text-brass-deep dark:text-brass">{t('proBadge')}</p>}
+            {appIsPro&&<p data-pro-badge="appbar" className="text-xs font-semibold text-mint">{t('proBadge')}</p>}
           </div>
         </div>
         :<div className="flex min-w-0 flex-1 items-center gap-1">
