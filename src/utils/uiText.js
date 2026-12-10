@@ -77,6 +77,7 @@ export const UI_TEXT = Object.freeze({
   'goals-empty-hint': 'ابدأ بهدف صغير، وكل خطوة هتفرق.',
   'goals-achievements': 'إنجازاتك',
   'cards-preview-failed': 'المعاينة ما اتجهّزتش.',
+  'cards-font-fallback': 'الخط الرسمي مش متاح دلوقتي، فالبطاقة اترسمت بخط النظام.',
   'cards-preview-generating': 'جاري تجهيز المعاينة',
   'cards-export-failed': 'البطاقة ما اتصدّرتش.',
   'cards-title': 'بطاقة اليوم',

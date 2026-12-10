@@ -84,7 +84,13 @@ export async function generateStudioCardPng(template, format='square', { skin=''
   // الخط القرآني لازم يكون محمّل قبل ما الكانفس يرسم حرف واحد، وإلا الصورة تطلع بمربعات فاضية.
   if(devotional&&!(await ensureQuranFont(template.body))) return null
   const logo=await officialLogo()
-  await Promise.all([document.fonts?.load(`700 44px ${font}`,template.body),document.fonts?.load(`500 32px ${font}`,template.body)])
+  // قرار 10 ديسمبر 2026: فشل تحميل خط Alexandria (أول تشغيل، نت بطيء، أو ملف الخط نفسه) ما يوقفش البطاقة.
+  // ${font} فيه system-ui في آخره، فالكانفس بيرسم بخط النظام لو الخط مش متحمّل. بنمسك الرفض وبنرفع علم
+  // صغير عشان شاشة المعاينة تقول للمستخدم إن ده خط بديل، بدل ما الصورة كلها تفشل.
+  let fontFallback=false
+  try {
+    await Promise.all([document.fonts?.load(`700 44px ${font}`,template.body),document.fonts?.load(`500 32px ${font}`,template.body)])
+  } catch { fontFallback=true }
   const canvas=document.createElement('canvas')
   canvas.width=w
   canvas.height=h
@@ -189,5 +195,7 @@ export async function generateStudioCardPng(template, format='square', { skin=''
   ctx.font=`500 20px ${font}`
   // البطاقة بتتحفظ وتتبعت كصورة لحد بره التطبيق، فالمكتوب عليها لازم يكون اسم رفيق مش دومين استضافة.
   // الاسم واللوجو على اليمين كفاية.
-  return new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
+  const png=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
+  if(png&&fontFallback)png.fontFallback=true
+  return png
 }

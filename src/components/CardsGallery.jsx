@@ -20,6 +20,7 @@ const firstSkin=()=>darkSurface()?'dark':''
 export function CardPreview({ template, format='square', lang='ar', skin='', isPro=false }) {
   const tx = uiTextMap(usePublishedConfig('appContent', normalizeAppContent))
   const [image,setImage]=useState(null)
+  const [fontFallback,setFontFallback]=useState(false)
   const en=lang==='en'
   const [width,height]=CARD_FORMATS[format]||CARD_FORMATS.square
   useEffect(()=>{
@@ -28,7 +29,7 @@ export function CardPreview({ template, format='square', lang='ar', skin='', isP
     setImage(null)
     generateStudioCardPng(template,format,{skin,isPro}).then(blob=>{
       if(!blob)throw new Error('empty image')
-      if(active){url=URL.createObjectURL(blob);setImage(url)}
+      if(active){url=URL.createObjectURL(blob);setImage(url);setFontFallback(!!blob.fontFallback)}
     }).catch(()=>{if(active)setImage(false)})
     return()=>{active=false;if(url)URL.revokeObjectURL(url)}
   },[template,format,skin,isPro])
@@ -37,6 +38,7 @@ export function CardPreview({ template, format='square', lang='ar', skin='', isP
     {image?<img src={image} alt={template.body} width={width} height={height} className="mx-auto h-auto max-h-[72vh] w-auto max-w-full rounded-2xl shadow-sm"/>:
       image===false?<p role="status">{en?'Preview could not be generated.':tx('cards-preview-failed')}</p>:
       <div className="rf-skeleton mx-auto w-full max-w-80 rounded-2xl" style={{aspectRatio:`${width}/${height}`}} role="status" aria-label={en?'Generating preview':tx('cards-preview-generating')}/>}
+    {image&&fontFallback?<p role="status" className="text-center text-[11px] leading-4 text-amber-700 dark:text-amber-400">{en?'The brand font is unavailable right now, so this card uses the system font.':tx('cards-font-fallback')}</p>:null}
     {/* Ahmed, 9 Dec, item 12: «مفيش مصدر جوه الكارت». A «المصدر» link sat under the card image, so the card
         carried a source of its own. Every source in the app lives on «مصادر المعلومات», and the card shows
         only the card. The template's own source line stays inside the generated image, where it is part of
