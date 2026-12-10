@@ -138,7 +138,10 @@ export default defineConfig({
       output: {
         manualChunks: {
           firebase: ['firebase/app', 'firebase/auth', 'firebase/firestore'],
-          icons: ['lucide-react']
+          icons: ['lucide-react'],
+          // The offices directory is 1.6 MB of records; it is fetched by the screens that need it and never
+          // belongs in the entry bundle.
+          offices: ['src/data/officesDirectory.js']
         }
       }
     }

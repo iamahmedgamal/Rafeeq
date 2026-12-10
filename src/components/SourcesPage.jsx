@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Search } from 'lucide-react'
 import { BUILTIN } from '../data/services.js'
 import MAP from '../data/serviceSourceMap.js'
@@ -13,7 +13,6 @@ import { transitSourceRows, ctaBusLines } from '../utils/transitSourceList.js'
 import { NEW_VISA_RECORDS } from '../data/visaGuidesNov30.js'
 import { SCHOOLS } from '../data/schools.js'
 import { OFFICIAL_INSURANCE_OFFICES, OFFICIAL_TRAFFIC_UNITS, OFFICIAL_COURTS, OFFICIAL_RTA_OFFICES, OFFICIAL_WATER_OFFICES } from '../data/officialOfficePlaces.js'
-import { OFFICES_DIRECTORY } from '../data/officesDirectory.js'
 import { fixHamza } from '../utils/arabicHamza'
 import { UI_TEXT } from '../utils/uiText'
 
@@ -24,7 +23,9 @@ const SERVICES = (MAP && MAP.services) || {}
 // 10 Dec, Ahmed (item 13): the office card carried its own «المصدر» link, which is the one thing his rule keeps off
 // every row. The links moved here instead: one row per site the office addresses and coordinates were read from,
 // with how many offices that site covers. Built once at module load from the same two lists the offices screen reads.
-const OFFICE_SOURCE_ROWS = (() => {
+// The directory is 1.6 MB of records, and this page is the only screen that needs every row's sources at once, so
+// it is fetched when the page opens instead of riding in the app bundle.
+function officeSourceRows(directory) {
   const official = [].concat(OFFICIAL_INSURANCE_OFFICES, OFFICIAL_TRAFFIC_UNITS, OFFICIAL_COURTS, OFFICIAL_RTA_OFFICES, OFFICIAL_WATER_OFFICES)
   const byHost = new Map()
   const add = (url, officeId) => {
@@ -37,11 +38,12 @@ const OFFICE_SOURCE_ROWS = (() => {
     byHost.set(host, row)
   }
   for (const o of official) add(o.sourceUrl || o.coordinateSourceUrl, o.id)
-  for (const o of OFFICES_DIRECTORY) for (const src of (o.sources || [])) add(src.url, o.id)
+  const list = Array.isArray(directory) ? directory : []
+  for (const o of list) for (const src of (o.sources || [])) add(src.url, o.id)
   const hosts = [...byHost.values()].sort((a, b) => b.offices.size - a.offices.size)
-  const total = official.length + OFFICES_DIRECTORY.length
+  const total = official.length + list.length
   return { hosts, pages: hosts.reduce((n, h) => n + h.pages.size, 0), offices: hosts.reduce((n, h) => n + h.offices.size, 0), missing: total - hosts.reduce((n, h) => n + h.offices.size, 0) }
-})()
+}
 const isDate = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ''))
 // The visa records say what each source is, not when it was read: the reading is one act with one date, so the date
 // sits on the group and each source keeps the kind the record gave it. A kind the page does not know prints nothing
@@ -95,6 +97,15 @@ function feeSources(service) {
 export default function SourcesPage({ lang = 'ar' }) {
   const [query, setQuery] = useState('')
   const en = lang === 'en'
+  const [officeDirectory, setOfficeDirectory] = useState(null)
+  useEffect(() => {
+    let live = true
+    import('../data/officesDirectory.js')
+      .then(m => { if (live) setOfficeDirectory(m.OFFICES_DIRECTORY) })
+      .catch(() => { if (live) setOfficeDirectory([]) })
+    return () => { live = false }
+  }, [])
+  const OFFICE_SOURCE_ROWS = useMemo(() => officeSourceRows(officeDirectory), [officeDirectory])
   const rows = useMemo(() => BUILTIN.map(service => {
     const entry = SERVICES[service.id] || {}
     // A page the map marks noPage was checked and does not back the service - a «قريباً» page is not a source,
