@@ -114,12 +114,12 @@ export function AskEntry({ onOpen, mark = 30, inline = false }) {
   // Two places, one button (10 Dec): fixed above the tab bar on screens that have no shelf, and inline inside the
   // shelf where the layout reserves its space. The hint is a pill above it when it floats, and sits beside it when
   // the shelf holds it, because above it there is only the card the shelf exists to keep clear.
-  return <span className={'rf-ask-entry'+(inline?' rf-ask-entry-inline':'')}>
+  return <span className={'rf-ask-entry'+(inline?' rf-ask-entry-inline':' rf-ask-fab')} data-testid={inline?undefined:'assistant-fab'}>
     <button type="button" onClick={onOpen} aria-label={tx('ai-ask')} data-testid="assistant-bottom-entry" className="rf-ask-entry-btn rf-tap">
       <span aria-hidden="true" className="rf-ask-entry-pulse"/>
       <img src="/icon.svg" alt="" width={mark} height={mark} className="rounded-[28%]"/>
     </button>
-    {hint&&<span role="status" data-testid="assistant-entry-hint" className="rf-ask-entry-hint">{'اسألني من هنا'}</span>}
+    {hint&&<span role="status" data-testid="assistant-entry-hint" className="rf-ask-entry-hint">{'اسأل رفيق'}</span>}
   </span>
 }
 

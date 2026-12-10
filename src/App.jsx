@@ -516,7 +516,6 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
           {ol.authority&&<a data-testid="service-authority-link" className={cls} href={ol.authority.url} target="_blank" rel="noreferrer">{ol.authority.official===false?<>{ol.authority.label} · <bdi dir="ltr" className="shrink-0 whitespace-nowrap">{ol.authority.host}</bdi></>:<>{en?'Official site: ':'الموقع الرسمي: '}{ol.authority.label}</>}<ExternalLink size={14}/></a>}
           {ol.directory&&<a data-testid="service-directory-link" className={mutedCls} href={ol.directory.url} target="_blank" rel="noreferrer">{ol.directory.label}<ExternalLink size={14}/></a>}
           {ol.portal&&<a data-testid="service-portal-link" className={cls} href={ol.portal.url} target="_blank" rel="noreferrer">{ol.portal.label}<ExternalLink size={14}/></a>}
-          {ol.other&&<a data-testid="service-source-link" className={(ol.authority||ol.portal)?mutedCls:cls} href={ol.other.url} target="_blank" rel="noreferrer">{ol.other.label}<ExternalLink size={14}/></a>}
         </div>}
       </div>})()}
           <div className="flex items-center justify-between gap-3 text-xs">

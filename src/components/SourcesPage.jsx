@@ -209,6 +209,14 @@ export default function SourcesPage({ lang = 'ar' }) {
           </span>
         </summary>
         <p className="px-3 text-xs text-slate-500 dark:text-slate-400">{en ? 'Each school’s data: its own page, or the directory.' : 'بيانات كل مدرسة: صفحتها، أو الدليل.'}</p>
+        {/* 10 Dec, Ahmed (item 25): the register said how many schools and how many were dated, and never named the
+            directory most of them come from. The rows with no page of their own are the directory's, so it is named. */}
+        <p data-testid="sources-schools-directory" className="px-3 text-xs text-slate-500 dark:text-slate-400">
+          {en ? 'Directory: ' : 'الدليل: '}<a href="https://egyptschools.info/" target="_blank" rel="noreferrer" className="underline">Egypt Schools</a>{' '}
+          <bdi dir="ltr" className="whitespace-nowrap">(egyptschools.info)</bdi>
+          {' — '}{schoolShown.filter(r => /egyptschools\.info/i.test(String(r.url || ''))).length}{en ? ' schools' : ' مدرسة'}
+          {en ? ' with no page of their own.' : ' ملهاش صفحة خاصة.'}
+        </p>
         <ul className="space-y-1 p-3">
           {schoolShown.map(r => <li key={r.id} data-testid="sources-school-row" className="flex flex-wrap items-center justify-between gap-x-2">
             <span className="min-w-0">{r.name}</span>
