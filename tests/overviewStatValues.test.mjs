@@ -10,9 +10,12 @@ test('the four headline counters name an unread source instead of printing a das
   // 2026-12-09: the first card became «اشتراكات Pro فعّالة» by decision (the four numbers were agreed with the
   // owner); the monthly-active card is no longer on the first screen. The guarantee is the same one: an unread
   // source names its state instead of printing a dash, so the Pro card carries it here.
-  assert.ok(src.includes("value={proUsersLoaded&&Number.isFinite(proUsersCount)?fmtNum(proUsersCount):'لسه ما اتقرأش'}"))
-  assert.ok(src.includes("value={Number.isFinite(uc?.all)?fmtNum(uc.all):'لسه ما اتقرأش'}"))
-  assert.ok(src.includes("value={Number.isFinite(uc?.active30)?fmtNum(uc.active30):'لسه ما اتقرأش'}"))
+  // 2026-12-10: the parent's rule for a stat value is a short status word, with the sentence moved to the foot line
+  // under the number (the same change r22 made on the ai tab). The guarantee stays: an unread source never prints a
+  // dash or a zero, it prints that it is not read yet.
+  assert.ok(src.includes("value={proUsersLoaded&&Number.isFinite(proUsersCount)?fmtNum(proUsersCount):'لسه'}"))
+  assert.ok(src.includes("value={Number.isFinite(uc?.all)?fmtNum(uc.all):'لسه'}"))
+  assert.ok(src.includes("value={Number.isFinite(uc?.active30)?fmtNum(uc.active30):'لسه'}"))
   // 2026-12-09: the queue counter takes its value from queueCardState(), which is tested by rendering the card
   // (tests/overviewQueueCardRenders.test.mjs). The other three counters are unchanged and still checked here.
   assert.ok(src.includes("value={typeof queueCard.value==='number'?fmtNum(queueCard.value):queueCard.value}"))
