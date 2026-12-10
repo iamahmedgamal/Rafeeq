@@ -15,6 +15,7 @@ import { AVATAR_FRAMES, AVATARS, BADGE_DEFS, canGrantBadgeManually, getTierForPo
 import { DEFAULT_BLOCKED_WORDS, REVIEW_WORD_ADDITIONS } from './utils/profanityFilter'
 import AvatarSvg from './components/AvatarSvg'
 import { failureText } from './utils/failureText'
+import { orderByPriority, orderLine } from './admin/listOrder'
 
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const inp = 'min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-navy dark:border-night-line dark:bg-night dark:text-line'
@@ -66,6 +67,12 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
   const [legacyReports,setLegacyReports]=useState([])
   const [reports, setReports] = useState([])
   const [reportCursor,setReportCursor]=useState(null),[reportMore,setReportMore]=useState(false),[reportBusy,setReportBusy]=useState(false),[reportError,setReportError]=useState('')
+  const [reportPage,setReportPage]=useState(1)
+  // بلاغات المجتمع: المفتوح الأول لأنه مستني إجراء، وبعده المقفول.
+  const orderedReports = orderByPriority(reports, {
+    statusOf: r => r.status,
+    ranks: { open: 0, resolved: 1, dismissed: 1, superseded: 2 }
+  })
   const reportLock=useRef(false)
   const [profiles, setProfiles] = useState([])
   const [profileScope,setProfileScope]=useState('points'),[profileCursor,setProfileCursor]=useState(null),[profileMore,setProfileMore]=useState(false),[profileBusy,setProfileBusy]=useState(false),[profilePageError,setProfilePageError]=useState('')
@@ -159,7 +166,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
       getDocs(query(collection(db,'communityReports'),orderBy(documentId()),limit(81))),
       getDocs(query(collection(db,'userReports'),limit(30)))
     ]);if(revision!==dataRevision.current)return
-      setReports(snapshot.docs.slice(0,80).map(d=>({...d.data(),id:d.id})));setReportCursor(snapshot.docs.slice(0,80).at(-1)||null);setReportMore(snapshot.size>80)
+      setReports(snapshot.docs.slice(0,80).map(d=>({...d.data(),id:d.id})));setReportCursor(snapshot.docs.slice(0,80).at(-1)||null);setReportMore(snapshot.size>80);setReportPage(1)
       setLegacyReports(legacySnap.docs.map(d=>({...d.data(),id:d.id})))
     }catch{if(revision===dataRevision.current)setReportError('دفعة البلاغات ما اتحمّلتش. جرّب تاني.')}
     finally{reportLock.current=false;setReportBusy(false)}
@@ -202,7 +209,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
   const loadMoreReports=async()=>{
     if(reportLock.current||dataLoading||!reportMore||!reportCursor)return
     reportLock.current=true;setReportBusy(true);setReportError('');const revision=dataRevision.current
-    try{const snapshot=await getDocs(query(collection(db,'communityReports'),orderBy(documentId()),startAfter(reportCursor),limit(81)));if(revision!==dataRevision.current)return;const page=snapshot.docs.slice(0,80);setReports(previous=>[...new Map([...previous,...page.map(row=>({...row.data(),id:row.id}))].map(row=>[row.id,row])).values()]);setReportCursor(page.at(-1)||null);setReportMore(snapshot.size>80)}
+    try{const snapshot=await getDocs(query(collection(db,'communityReports'),orderBy(documentId()),startAfter(reportCursor),limit(81)));if(revision!==dataRevision.current)return;const page=snapshot.docs.slice(0,80);setReportPage(n=>n+1);setReports(previous=>[...new Map([...previous,...page.map(row=>({...row.data(),id:row.id}))].map(row=>[row.id,row])).values()]);setReportCursor(page.at(-1)||null);setReportMore(snapshot.size>80)}
     catch{if(revision===dataRevision.current)setReportError('دفعة البلاغات ما اتحمّلتش. النتائج السابقة والمؤشر محفوظين، جرّب تاني.')}
     finally{reportLock.current=false;setReportBusy(false)}
   }
@@ -534,7 +541,8 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
       {sub === 'reports' && (
         <div className="space-y-2.5">
           <div className={card+' space-y-2 text-xs'}>{loadedAt.reports&&<p title="80 في الدفعة بترتيب الهوية مش الأحدث، بما فيها السجلات بدون تاريخ. العدد فوق للمفتوح في المحمّل فقط. الدفعات مش لقطة ثابتة.">محمّل {reports.length} بلاغ محتوى</p>}{reportMore&&<button type="button" disabled={reportBusy||dataLoading} onClick={loadMoreReports} className="min-h-11 sm:min-h-9 rounded-xl border border-line px-3 py-2 font-bold">تحميل 80 بلاغ تالي</button>}{reportBusy&&<p role="status">جاري قراءة دفعة البلاغات…</p>}{reportError&&<p role="alert">{reportError}</p>}</div>
-          {reports.map(r => (
+          {loadedAt.reports&&reports.length>0&&<p className="text-xs text-slate-500 dark:text-slate-400">{orderLine({ page: reportPage, count: orderedReports.length, more: reportMore })}</p>}
+          {orderedReports.map(r => (
             <div key={r.id} className={card + ' space-y-2 text-xs'}>
               <div className="flex items-center justify-between">
                 <span className="font-bold text-red-600"><span title={r.reason||''}>{r.reason?codeLabel(REPORT_REASON_LABELS,r.reason):'بلاغ'}</span> · ({r.targetType==='comment'?'تعليق':r.targetType==='post'?'منشور':r.targetType})</span>

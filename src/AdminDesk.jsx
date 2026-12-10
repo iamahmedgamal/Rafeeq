@@ -14,6 +14,7 @@ import {useEffect,useRef,useState} from 'react'
 import {collection,doc,documentId,getDocFromServer,getDocsFromServer,limit,onSnapshot,orderBy,query,runTransaction,serverTimestamp,startAfter} from 'firebase/firestore'
 import {auth,db} from './firebase'
 import { failureText } from './utils/failureText'
+import { orderByPriority, orderLine } from './admin/listOrder'
 
 const slaBadge=t=>{if(!t?.ts?.seconds)return 'تاريخ الإنشاء مش متاح، مفيش تقييم SLA';const hrs=(Date.now()/1000-t.ts.seconds)/3600;return hrs>48?'تأخير +48س':hrs>24?'تنبيه +24س':'SLA ممتاز'}
 const when=t=>{const s=t?.seconds;if(!s)return '';const d=Date.now()/1000-s;if(d<60)return 'دلوقتي';if(d<3600)return Math.floor(d/60)+' د';if(d<86400)return Math.floor(d/3600)+' س';return arDateTime(new Date(s*1000),{time:false})}
@@ -43,6 +44,7 @@ export default function AdminDesk({onOpenUser}){
   const [pageVisible,setPageVisible]=useState(()=>document.visibilityState!=='hidden')
   useEffect(()=>{const changed=()=>setPageVisible(document.visibilityState!=='hidden');document.addEventListener('visibilitychange',changed);return()=>document.removeEventListener('visibilitychange',changed)},[])
   const [scope,setScope]=useState('dated'),scopeRef=useRef('dated'),mounted=useRef(true),listRetry=useRef({append:false,scope:'dated'})
+  const [listPage,setListPage]=useState(1)
   const [pageCursor,setPageCursor]=useState(null),[pageMore,setPageMore]=useState(false),[pageBusy,setPageBusy]=useState(false),[pageError,setPageError]=useState('')
   const replyDirty=!!draft.trim()||!!editing&&editing.text!==editing.expectedText
   useAdminDraftProtection(replyDirty||!!replyReview||!!stateReview||!!editReview,busy)
@@ -66,13 +68,16 @@ export default function AdminDesk({onOpenUser}){
       const size=append||nextScope==='all'?100:DESK_PAGE
       const snap=await getDocsFromServer(query(collection(db,'tickets'),...(nextScope==='all'?[orderBy(documentId(),'asc')]:[orderBy('ts','desc'),orderBy('__name__','desc')]),...(append?[startAfter(pageCursor)]:[]),limit(size+1))),page=snap.docs.slice(0,size),incoming=page.map(d=>({...d.data(),id:d.id}))
       if(!mounted.current||epoch!==pageEpoch.current)return
-      if(!append){pageEpoch.current++;scopeRef.current=nextScope;setScope(nextScope);setListReload(value=>value+1);setRawRows(incoming);setSel(null);setDraft('');setEditing(null);setMsg('')}
+      if(!append){setListPage(1);pageEpoch.current++;scopeRef.current=nextScope;setScope(nextScope);setListReload(value=>value+1);setRawRows(incoming);setSel(null);setDraft('');setEditing(null);setMsg('')}
       else setRawRows(previous=>[...new Map([...(nextScope==='all'?[...previous,...incoming]:[...incoming,...previous])].map(row=>[row.id,row])).values()])
+      if(append)setListPage(n=>n+1)
       setPageCursor(page.at(-1)||null);setPageMore(snap.docs.length>size);pageStarted.current=true;setListState('ready')
     }catch{if(mounted.current&&epoch===pageEpoch.current)setPageError('قراءة نطاق أو دفعة التذاكر ما اتأكدتش. القائمة والنطاق والمؤشر والمسودة السابقين محفوظين؛ أعد نفس المحاولة.')}
     finally{pageLock.current=false;if(mounted.current)setPageBusy(false)}
   }
   const older=()=>readTickets(true)
+  // التذاكر: اللي محتاجة رد الأول، وبعدها المتردود عليها، وآخر حاجة المغلقة.
+  const orderedList = orderByPriority(list, { statusOf: x => x.status || 'open', ranks: { open: 0, answered: 1, closed: 2 } })
   useEffect(()=>{
     if(!pageVisible)return
     const epoch=++threadEpoch.current;threadCursor.current=null;threadLock.current=false;threadStarted.current=false
@@ -163,9 +168,10 @@ export default function AdminDesk({onOpenUser}){
       <Card title="فتح تذكرة بالهوية"><p className="text-xs">افتح تذكرة معروفة خارج الصفحات أو بدون تاريخ. بنقرأها من الخادم قبل فتح المحادثة، من غير تغيير الهوية.</p><label className="grid gap-1 text-xs">هوية التذكرة<input aria-label="هوية التذكرة للفتح" dir="ltr" className={inp} disabled={busy} value={lookupId} onChange={e=>setLookupId(e.target.value)}/></label><Button disabled={busy||!lookupId.trim()} onClick={()=>selectTicket(lookupId.trim())}>فتح التذكرة من الخادم</Button></Card>
       <input type="search" aria-label="البحث في التذاكر" className={inp} placeholder="بحث بالاسم أو البريد أو النص..." value={q} onChange={e=>setQ(e.target.value)}/>
       <p role="status" className="text-xs">{listState==='ready'?<>محمّل {datedCount} {datedWord(datedCount)} مؤرّخة{undatedCount?` و${undatedCount} بدون تاريخ ضمن المحمّل`:""}. المطابق {list.length}. </>:'عدد التذاكر لسه ما اتقرأش. '}{scope==='all'?'نطاق الهوية من غير تحديث مباشر.':'التذاكر القديمة المحمّلة مش باشتراك مباشر.'}</p>
+      {orderedList.length>0&&<p className="text-xs text-slate-500 dark:text-slate-400">{orderLine({ page: listPage, count: orderedList.length, more: pageMore })}</p>}
       {pageMore&&<Button disabled={busy||pageBusy} onClick={older}>{scope==='all'?'تحميل 100 تذكرة بالهوية':'تحميل 100 تذكرة أقدم'}</Button>}
       <div className="max-h-[70vh] space-y-1.5 overflow-y-auto">
-        {list.map(x=>{const st=ST[x.status||'open']||ST.open;return <button key={x.id} disabled={busy} onClick={()=>selectTicket(x.id)} className={'w-full rounded-2xl p-3 text-right shadow-sm '+(sel===x.id?'bg-emerald/10 ring-1 ring-brand dark:bg-brand/20':'bg-white dark:bg-night-2')}>
+        {orderedList.map(x=>{const st=ST[x.status||'open']||ST.open;return <button key={x.id} disabled={busy} onClick={()=>selectTicket(x.id)} className={'w-full rounded-2xl p-3 text-right shadow-sm '+(sel===x.id?'bg-emerald/10 ring-1 ring-brand dark:bg-brand/20':'bg-white dark:bg-night-2')}>
           <div className="flex items-center justify-between gap-2"><span className="truncate text-sm font-bold">{x.name||x.email||'زائر'}</span><span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">{when(x.updatedAt||x.ts)}</span></div>
           <p className="truncate text-xs text-slate-500 dark:text-slate-400">{subj(x)}</p>
           <p className="truncate text-xs">{x.lastBy==='staff'?'أنت: ':''}{x.lastReply&&x.lastBy==='staff'?x.lastReply:x.text}</p>

@@ -23,6 +23,7 @@ import {readPromoSource} from './admin/promoSourceRead'
 import DateInput from './components/ui/DateInput.jsx'
 import PlayPurchasesSection from './admin/PlayPurchasesSection'
 import { arDateTime, dmy } from './utils/dateFormat.js'
+import { orderByPriority, orderLine } from './admin/listOrder'
 import { paymentDestination } from './utils/paymentLinks.js'
 import { INSTAPAY, PAYPAL } from './config'
 
@@ -213,6 +214,10 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
 
   const refreshPayments = () => setPaymentRefresh(n => n + 1)
 
+  // طلبات الدفع: اللي مستني إجراء مننا الأول، وبعده اللي مستني رد العميل، وبعده الشغل الجاري، وآخر حاجة المغلقة.
+  const PAY_RANKS = { pending: 0, processing: 1, needs_info: 2, code_sent: 3, rejected: 4, refunded: 5 }
+  const orderedPayReqs = orderByPriority(payReqs, { statusOf: rq => rq.status, ranks: PAY_RANKS })
+
   const savePricing = async e => {
     e.preventDefault()
     if (pricingLock.current || pricingLoad !== 'ready') return
@@ -379,7 +384,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
             ))}
           </div>
         </div>
-        {paymentLoad === 'ready' && payReqs.map(rq => (
+        {paymentLoad === 'ready' && orderedPayReqs.map(rq => (
           <div key={rq.id} className="rounded-xl border border-slate-200 p-3 text-xs space-y-2 dark:border-night-line dark:bg-night">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -439,6 +444,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
         {paymentLoad === 'loading' && <p role="status" className="text-sm">جاري تحميل طلبات الدفع…</p>}
         {paymentLoad === 'error' && <p role="status" className="text-sm">طلبات الدفع ما اتحمّلتش. <button type="button" onClick={refreshPayments} className="font-bold underline">جرّب تاني</button></p>}
         {paymentLoad === 'ready' && payReqs.length === 0 && <p className="text-sm">{`مفيش طلبات دفع في تبويب ${(PAYMENT_TABS.find(([key]) => key === reqFilter) || [null, 'الكل'])[1]}.`}</p>}
+        {paymentLoad === 'ready' && orderedPayReqs.length > 0 && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{orderLine({ page: cursors.length + 1, count: orderedPayReqs.length, more: !!nextCursor })}</p>}
         {paymentLoad === 'ready' && (cursors.length > 0 || nextCursor) && <div className="flex items-center justify-between gap-3 text-sm">
           <button type="button" disabled={!cursors.length} className="font-bold text-brand disabled:opacity-40" onClick={() => {setPaymentLoad('loading');setCursors(value => value.slice(0, -1))}}>السابق</button>
           <span>صفحة {cursors.length + 1}</span>

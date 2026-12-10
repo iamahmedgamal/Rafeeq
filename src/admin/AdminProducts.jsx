@@ -15,6 +15,7 @@ import { Button, Card, PageHeader, inputCls } from './ui'
 import { readAdminSource, sourceMessage } from './sourceStatus'
 import { productReviewBatch, PRODUCT_REVIEW_LEADS } from '../utils/productReviewBatch'
 import { dmy } from '../utils/dateFormat.js'
+import { orderByPriority, orderLine, ATTENTION_ORDER } from './listOrder'
 
 const fields = {name:'اسم عربي',nameEn:'اسم إنجليزي',gtin:'الباركود',brand:'العلامة التجارية',parent:'الشركة الأم',origin:'بلد المنشأ',manufacture:'بلد التصنيع',ownership:'بلد الملكية',source:'مصدر بيانات المنتج HTTPS',verifiedAt:'تاريخ التحقق',campaign:'الحملة أو قائمة الحملات المراجعة',campaignSource:'مصدر الحملة HTTPS',reason:'السبب أو نطاق المراجعة'}
 // A count in a sentence is a claim about a read: it prints only when the read landed.
@@ -171,6 +172,11 @@ export default function AdminProducts({ canSetCriteria=false, canClearWatchers =
     }finally{setBusy(false)}
   }
   const products = result.products?.value || []
+  // سجلات المنتجات مفيش عليها حقل status، فالمستني هنا هو اللي مش قادرين نفتحه للمراجعة أصلاً.
+  const orderedProducts = orderByPriority(products, {
+    statusOf: row => (productLookupRecord({ id: row.id, data: row }) ? 'ready' : 'needs_attention'),
+    ranks: { needs_attention: 0, ready: 1 }
+  })
   const suggestions = (result.pending?.value || []).filter(row=>row.status==='pending')
   return <div className="space-y-4">
     <PageHeader title="دليل المنتجات والبدائل" subtitle="انشر السجلات بعد مراجعة المصدر والترخيص. الإيقاف العام للنشر في التحكم المباشر." actions={<Button disabled={busy||pendingBusy||listBusy} onClick={()=>{if(abandon()){pick();setBatchText('');setBatchPreview(null);refresh();loadCriteria()}}}>تحديث</Button>}/>
@@ -204,10 +210,11 @@ export default function AdminProducts({ canSetCriteria=false, canClearWatchers =
       <CatalogExactLookup key={JSON.stringify(draft)} collectionName="products" disabled={busy||listBusy||imageBusy||preview} renderResult={row=>{const value=productLookupRecord(row);return <><p className="break-words text-sm font-bold">{productLookupLabel(row.data)}</p>{value?<Button disabled={busy||listBusy} onClick={()=>{if(abandon())pick(value)}}>فتح المنتج للمراجعة</Button>:<p className="text-xs text-amber-800 dark:text-amber-200">السجل بصيغة غير مدعومة للمحرر. لم يتم تغييره أو إضافة قيم بديلة.</p>}</>}}/>
 
       <p role="status" className="text-sm">{result.products ? sourceMessage(result.products.state):'لسه ما اتقرأتش: المنتجات.'}</p>
-      <div className="flex flex-wrap gap-2"><Button onClick={()=>{if(abandon())pick()}} disabled={busy}>إضافة منتج</Button>{products.map(row=><Button key={row.id} onClick={()=>{if(abandon())pick(productLookupRecord({id:row.id,data:row}))}} disabled={busy||!productLookupRecord({id:row.id,data:row})}><span dir="auto">{productLookupLabel(row)}{!productLookupRecord({id:row.id,data:row})?' · صيغة غير مدعومة':!row.listed?' · غير منشور':currentProductClassification(row,criteria)==='unknown'?' · محتاج مراجعة':''}</span></Button>)}</div>      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2"><Button onClick={()=>{if(abandon())pick()}} disabled={busy}>إضافة منتج</Button>{orderedProducts.map(row=><Button key={row.id} onClick={()=>{if(abandon())pick(productLookupRecord({id:row.id,data:row}))}} disabled={busy||!productLookupRecord({id:row.id,data:row})}><span dir="auto">{productLookupLabel(row)}{!productLookupRecord({id:row.id,data:row})?' · صيغة غير مدعومة':!row.listed?' · غير منشور':currentProductClassification(row,criteria)==='unknown'?' · محتاج مراجعة':''}</span></Button>)}</div>      <div className="mt-3 flex flex-wrap gap-2">
         {cursor&&<Button disabled={busy||listBusy} onClick={async()=>{if(listLock.current)return;listLock.current=true;const epoch=listEpoch.current;setListBusy(true);try{const page=await pageProducts(cursor);if(epoch!==listEpoch.current)return;setCursor(page.next);setPageNumber(n=>n+1);setResult(current=>({...current,products:{state:page.rows.length?'ready':'empty',value:page.rows}}));setMessage('')}catch{setMessage('الصفحة التالية ما اتحمّلتش. الصفحة الحالية ومؤشرها محفوظين، جرّب تاني.')}finally{listLock.current=false;setListBusy(false)}}}>الصفحة التالية (50 سجل)</Button>}
         <Button disabled={busy||indexDone} onClick={runIndex}>{indexDone?'الفهرسة اكتملت':indexCursor?'كمّل فهرسة السجلات':'فهرس السجلات القديمة'}</Button>
       </div>
+      {readLanded(result.products?.state)&&orderedProducts.length>0&&<div className="mt-2 space-y-1"><p className="text-xs text-slate-500 dark:text-slate-400">{orderLine({ label: ATTENTION_ORDER, page: pageNumber, count: orderedProducts.length, more: !!cursor })}</p><p className="text-xs text-slate-500 dark:text-slate-400">اللي مش قادرين نفتحه للمراجعة بيظهر الأول.</p></div>}
     </Card>
     {draft.id&&<ProductHistory key={draft.id} productId={draft.id} disabled={busy}/> }
     <Card title={suggestion?'مراجعة اقتراح '+suggestion.title:draft.id?'تعديل المنتج':'سجل جديد'}>
