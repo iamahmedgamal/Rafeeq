@@ -20,6 +20,7 @@ import { syncAllWidgets } from '../utils/widgets'
 import { onReconnect } from '../utils/reconnect'
 import { generateDhikrCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import { getCoordsIfAllowed, getCurrentCoords, getLocationPermissionState } from '../utils/location'
+import { hijriLineForDay } from '../utils/dailyEvents'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, Square, ArrowRight, Radio, Sparkles, CheckCircle2, Circle, X, Camera, ChevronDown, Sun, Moon, SunMedium } from 'lucide-react'
@@ -1187,6 +1188,12 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const nextPrayer = timesUsable ? dated.next : null
   const prayerProg = timesUsable ? dated.progress : null
   const fasting = getFastingReminder(prayerToday?.hijri, prayerClock, prayers?.timezone)
+  // The date on this screen is the same date the home header shows: Egypt's announced month row when the place
+  // is in Egypt, the provider's own date only when there is no row for the day. The provider and Dar al-Ifta
+  // disagree by a day at the start of some months, and one screen must not say a different day than the other.
+  const hijriLine = prayerToday?.dateKey
+    ? hijriLineForDay({ dateKey: prayerToday.dateKey, calendarDay: prayerToday, snapshot: prayers })
+    : hijriApiToWords(prayerToday?.hijri || '')
 
   const filteredSurahs = SURAHS.filter(s => !searchQ || s[1].includes(searchQ.trim()))
   const prayerNames = [['Fajr', 'الفجر'], ['Sunrise', 'الشروق'], ['Dhuhr', 'الظهر'], ['Asr', 'العصر'], ['Maghrib', 'المغرب'], ['Isha', 'العشاء']]
@@ -1800,7 +1807,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             {loadingPrayers && !prayers && <p className="text-sm text-slate-500">جاري تحديث المواقيت...</p>}
             {prayerToday?.timings && (
               <div className="space-y-2">
-                {prayerToday.hijri && <p className="text-xs text-slate-500 dark:text-slate-400">{hijriApiToWords(prayerToday.hijri)} · {/^\d{4}-\d{2}-\d{2}$/.test(prayerToday.dateKey||'')?new Date(prayerToday.dateKey+'T12:00:00Z').toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):prayerToday.date}</p>}
+                {hijriLine && <p data-testid="prayer-hijri-date" className="text-xs text-slate-500 dark:text-slate-400">{hijriLine} · {/^\d{4}-\d{2}-\d{2}$/.test(prayerToday.dateKey||'')?new Date(prayerToday.dateKey+'T12:00:00Z').toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):prayerToday.date}</p>}
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {prayerNames.map(([k, label]) => (
                     <div key={k} className={'flex items-center justify-between rounded-2xl px-3 py-2.5 text-xs ' + (nextPrayer?.dateKey === prayerToday.dateKey && nextPrayer?.key === k ? 'border border-brand/40 bg-mint-wash dark:bg-brand/20' : 'bg-cream dark:bg-night')}>

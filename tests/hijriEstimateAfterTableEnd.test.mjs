@@ -64,6 +64,7 @@ test('سطر الهجري في الرئيسية بيعلّم التقدير، و
 
 test('الرئيسية بتستخدم نفس السطر المعلّم، مش سطر تاني', () => {
   const home = readFileSync(new URL('../src/components/HomeHub.jsx', import.meta.url), 'utf8')
-  assert.match(home, /hijriHomeLabel\(hijriToday,hijriEstimated\)/, 'السطر اللي بيترسم هو اللي اتختبر')
+  assert.match(home, /hijriLineForDay\(\{ dateKey: todayKey, calendarDay: todayCalendarDay, snapshot: pt \}\)/, 'السطر اللي بيترسم بيقرا نفس الجدول')
+  assert.match(home, /hijriHomeLabel\(hijriWords\(new Date\(\),homeZone\),false\)/, 'وأول تشغيل قبل أي جدول لسه على تقويم الجهاز')
   assert.match(home, /data-testid="home-hijri-date"[^>]*min-h-\[18px\]/, 'والارتفاع ثابت عشان مفيش قفزة في التخطيط')
 })

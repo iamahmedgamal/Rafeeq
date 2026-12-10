@@ -34,14 +34,18 @@ test('Intl Umm al-Qura words match the Aladhan API on boundary dates (verified 2
   assert.equal(hijriWords(new Date(2026, 11, 3, 12)), '23 جمادى الآخرة 1448')
   assert.ok(!/هـ/.test(hijriWords(new Date())), 'no era suffix in output')
 })
-test('prayers screen formats the API Hijri with named months', () => {
-  assert.match(worSrc, /hijriApiToWords\(prayerToday\.hijri\)/)
+test('prayers screen formats the Hijri with named months, Egypt\'s announced row first', () => {
+  // 10 Dec 2026: the provider and Dar al-Ifta disagreed on the day, so the screen reads the announced month row
+  // through the shared resolver (prayerHijriDateEgypt20261210) and only falls back to the provider's number.
+  assert.match(worSrc, /hijriLineForDay\(\{ dateKey: prayerToday\.dateKey, calendarDay: prayerToday, snapshot: prayers \}\)/)
+  assert.match(worSrc, /hijriApiToWords\(prayerToday\?\.hijri \|\| ''\)/)
 })
 test('home header shows named Hijri on the left beside the Gregorian date', () => {
   assert.match(homeSrc, /data-testid="home-hijri-date"/)
-  // One calendar: the cached AlAdhan date for today first, the snapshot second, the device only before anything loaded.
-  assert.match(homeSrc, /const todayHijri=calendar\?\.find\?\.\(d=>d\?\.dateKey===todayKey\)\?\.hijri\|\|\(pt\?\.dateKey===todayKey\?pt\?\.hijri:''\)/)
-  assert.match(homeSrc, /const hijriToday=todayHijri\?hijriApiToWords\(todayHijri\):hijriWords\(new Date\(\),homeZone\)/)
+  // One calendar: Egypt's announced row for today through the shared resolver, the device only before anything loaded.
+  assert.match(homeSrc, /const todayCalendarDay=calendar\?\.find\?\.\(d=>d\?\.dateKey===todayKey\)\|\|\(pt\?\.dateKey===todayKey\?pt:null\)/)
+  assert.match(homeSrc, /hijriLineForDay\(\{ dateKey: todayKey, calendarDay: todayCalendarDay, snapshot: pt \}\)/)
+  assert.match(homeSrc, /hijriHomeLabel\(hijriWords\(new Date\(\),homeZone\),false\)/)
   assert.doesNotMatch(homeSrc, /pt\?\.dateKey===todayKey&&pt\.hijri\?hijriApiToWords/)
 })
 test('home header dates follow the prayer location, not Cairo', () => {

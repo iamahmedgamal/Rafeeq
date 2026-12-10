@@ -9,8 +9,9 @@
 // Times come from the prayer times the app already computed, so they follow the season and the city.
 
 import { prayerInstant } from './prayerCalendar.js'
-import { egyptHijri, isEgyptPlace } from './hijriEgypt.js'
+import { egyptHijri, isEgyptPlace, HIJRI_ESTIMATE_MARK } from './hijriEgypt.js'
 import { getFastingReminder } from './worshipHelpers.js'
+import { hijriApiToWords } from './dateFormat.js'
 
 // The evening before a fast: after Isha, before sleep.
 export const FASTING_AT = '21:00'
@@ -38,6 +39,17 @@ export function hijriForDay(dateKey, { calendarDay = null, egypt = false } = {})
   }
   const api = String(calendarDay?.hijri || '')
   return { date: api, resolved: /^\d{1,2}-\d{1,2}-\d{4}$/.test(api) }
+}
+
+// The Hijri date a screen prints for one day, in words: Egypt's announced row when the place is in Egypt, the
+// provider's own date everywhere else. Two screens reading the same day must not answer differently, so the
+// prayer tab and the home header both come through here. A day the announcement does not settle still gets a
+// date, marked as an estimate, so a calculated day is never printed as the authority's statement.
+export function hijriLineForDay({ dateKey = '', calendarDay = null, snapshot = null } = {}) {
+  const day = hijriForDay(dateKey, { calendarDay, egypt: isEgyptPlace(snapshot) })
+  const words = hijriApiToWords(day.date)
+  if (!words) return ''
+  return day.estimated ? `${words} ${HIJRI_ESTIMATE_MARK}` : words
 }
 
 // The reminder that goes out on the evening of `dateKey` about `tomorrowKey`. Null on an ordinary

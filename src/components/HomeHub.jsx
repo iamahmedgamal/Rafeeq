@@ -1,8 +1,8 @@
 import { prayerCityLabel, PRAYER_CITY_COORDS } from '../utils/prayerCities'
 import { dayCardTileTitle, homeTilesWithDayCard } from '../utils/homeTiles'
-import { egyptHijri, hijriHomeLabel, isEgyptPlace } from '../utils/hijriEgypt'
+import { hijriHomeLabel } from '../utils/hijriEgypt'
 import { dayTimesUsable } from '../utils/highLatitude'
-import { arDateTime, hijriApiToWords, hijriWords, weekdayAr, remainingAr, arDate, todayIso } from '../utils/dateFormat'
+import { hijriLineForDay } from '../utils/dailyEvents'
 import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -272,14 +272,14 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   // Home dates follow the prayer location; with no cached schedule they follow the phone's own zone, never Cairo.
   const homeZone=pt?.timezone||(typeof Intl!=='undefined'?Intl.DateTimeFormat().resolvedOptions().timeZone:'')
   const todayStr=`${weekdayAr(new Date(),homeZone)} ${arDate(todayIso(new Date(),homeZone))}`
-  // One Hijri calendar everywhere: the date AlAdhan returns with the cached timings, so the header and the
-  // prayer card can never disagree and the date survives offline. The device's Umm al-Qura calendar is the
-  // first-run case only, before any schedule has ever loaded.
-  const todayHijri=calendar?.find?.(d=>d?.dateKey===todayKey)?.hijri||(pt?.dateKey===todayKey?pt?.hijri:'')
-  const hijriToday=todayHijri?hijriApiToWords(todayHijri):hijriWords(new Date(),homeZone)
-  // The announced month table can run out before the next month is published. The date still shows, and the
-  // line says which kind of date it is: «(تقدير)» is a calculated day, not Dar al-Ifta's statement.
-  const hijriEstimated=Boolean(pt)&&isEgyptPlace(pt)&&egyptHijri(todayKey)?.estimated===true
+  // One Hijri calendar everywhere: Egypt's announced month row for the day when the place is in Egypt, the
+  // provider's own date everywhere else, resolved in one place so the header and the prayer card cannot print
+  // two different days. The device's Umm al-Qura calendar is the first-run case only, before any schedule has
+  // ever loaded. The announced table can also run out before the next month is published: the date still shows
+  // and says which kind of date it is, «(تقدير)» being a calculated day and not Dar al-Ifta's statement.
+  const todayCalendarDay=calendar?.find?.(d=>d?.dateKey===todayKey)||(pt?.dateKey===todayKey?pt:null)
+  const hijriTodayText=hijriLineForDay({ dateKey: todayKey, calendarDay: todayCalendarDay, snapshot: pt })
+    ||hijriHomeLabel(hijriWords(new Date(),homeZone),false)
   const hijriTodayText=hijriHomeLabel(hijriToday,hijriEstimated)
   // The thin line's two ends, and whether there is a line at all: with neither value nothing is drawn under
   // the card rather than an empty row.
