@@ -10,11 +10,12 @@ const iso = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ''))
 
 test('the school counts are pinned to the data: every school is a row, and only the dated ones are counted dated', () => {
   assert.equal(SCHOOLS.length, 466, 'the built-in directory holds 466 rows: 133 schools, 141 Hadanty nurseries and 192 licensed nursery rows')
-  // 10 Dec: 13 of the undated rows were opened and matched to their own page, so they carry a reading day now
-  // (424 + 13 = 437) and 8 of them gained the page they were read from (102 + 8 = 110).
-  assert.equal(SCHOOLS.filter(s => iso(s.checkedAt)).length, 437, '437 carry a reading day')
-  assert.equal(SCHOOLS.filter(s => !iso(s.checkedAt)).length, 29, 'and 29 have none')
-  assert.equal(SCHOOLS.filter(s => /^https:\/\//.test(String(s.sourceUrl || ''))).length, 110, '110 have a page of their own')
+  // 10 Dec: 15 of the undated rows were opened in a browser and matched to their own page, so they carry a reading day
+  // now (424 + 15 = 439) and 10 of them gained the page they were read from (102 + 10 = 112). Two of the fifteen are
+  // English-titled schools whose own page names them and prints the address the row already holds (MHIS, St Fatima).
+  assert.equal(SCHOOLS.filter(s => iso(s.checkedAt)).length, 439, '439 carry a reading day')
+  assert.equal(SCHOOLS.filter(s => !iso(s.checkedAt)).length, 27, 'and 27 have none')
+  assert.equal(SCHOOLS.filter(s => /^https:\/\//.test(String(s.sourceUrl || ''))).length, 112, '112 have a page of their own')
   // The governorate serves its licensed-nursery tables over http only, and that page is the authority for the licence
   // on those rows - so it is the one host allowed to be http. Every other row still needs an https page.
   const HTTP_OK = ['giza.gov.eg']
