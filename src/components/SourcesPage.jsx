@@ -295,6 +295,15 @@ export default function SourcesPage({ lang = 'ar' }) {
           <span className="block text-slate-500 dark:text-slate-400">{en ? 'Madinah mushaf in Uthmani script, verse-by-verse recitation from the current page, and the Muyassar and Jalalayn tafsir' : 'مصحف المدينة المنورة برسم عثماني وتلاوة آية بآية من الصفحة الحالية، والتفسير الميسر والجلالين'}</span>
           <span className="block text-slate-500 dark:text-slate-400">{en ? 'No reading day is recorded for it.' : 'مفيش تاريخ قراءة مسجل ليه.'}</span>
         </li>
+        {/* 10 Dec (Muse comparison): the page images the reader actually sees had no row here - only the text and the
+            Madinah page. The images come from the files.quran.app archive, and their origin is the King Fahd Complex,
+            whose digital copy is published for free use in websites and software. Shown unmodified. */}
+        <li data-testid="sources-worship-row" className="rounded-xl border border-line p-3 text-xs leading-6 dark:border-night-line">
+          <span className="block font-bold text-nile dark:text-white">{en ? 'The mushaf page images' : 'صور صفحات المصحف'}</span>
+          <span className="block text-slate-500 dark:text-slate-400">{en ? 'Madinah mushaf pages from the files.quran.app archive, the same archive Quran.com and Quran for Android read.' : 'صور مصحف المدينة المنورة من أرشيف files.quran.app، نفس الأرشيف اللي بيقراه Quran.com وQuran for Android.'}</span>
+          <span className="block text-slate-500 dark:text-slate-400">{en ? 'Published by the King Fahd Glorious Quran Printing Complex, which releases a complete digital copy of the Madinah mushaf for free use in websites and software. The pages are shown unmodified.' : 'الأصل لمجمع الملك فهد لطباعة المصحف الشريف، واللي بينشر نسخة رقمية كاملة للاستخدام المجاني في المواقع والبرامج. الصور بتتعرض زي ما هي من غير أي تعديل.'}</span>
+          <span className="block text-slate-500 dark:text-slate-400">{en ? 'No reading day is recorded for it.' : 'مفيش تاريخ قراءة مسجل ليه.'}</span>
+        </li>
       </ul>
     </section>
 

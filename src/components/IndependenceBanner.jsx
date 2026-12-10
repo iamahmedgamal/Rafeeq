@@ -6,7 +6,10 @@ import {usePublishedIndependence} from '../utils/publishedAreas'
 export default function IndependenceBanner({ lang = 'ar', compact = false, className = '' }) {
   const copy = usePublishedIndependence()
   const en = lang === 'en'
-  const base = 'border-t border-slate-200/80 pt-3 text-xs font-medium leading-6 text-slate-600 dark:border-night-line dark:text-slate-300 '
+  // Item 2 (Muse comparison, 10 Dec): the footnote was a paragraph in the reader's way. Quieter now: pt-2 instead of
+  // pt-3 and leading-5 instead of leading-6. The size stays text-xs because the repo's own 12px floor holds on every
+  // app screen (tests/typeScaleFloor.test.mjs) - this is the sentence that says the app is not the authority.
+  const base = 'border-t border-slate-200/80 pt-2 text-xs font-medium leading-5 text-slate-600 dark:border-night-line dark:text-slate-300 '
   if (compact) return (
     <p role="note" data-testid="independence-banner" dir={en ? 'ltr' : 'rtl'} className={base + className}>{en ? copy.textEn : copy.textAr}</p>
   )

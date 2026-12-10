@@ -57,7 +57,10 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
   const [sub, setSub] = useState(() => String(initialQuery || '').trim() ? 'dir' : 'wizard')
   // The application guide is reference reading that sat under every Schools pane; it folds here.
   const [guideOpen, setGuideOpen] = useState(false)
-  const [flowId, setFlowId] = useState(SCHOOL_FLOWS[0].id)
+  // Item 19 (Muse comparison, 10 Dec): the screen used to answer a question the reader had not asked yet - it
+  // opened on the first flow, so steps and papers for a government first-time applicant were on screen before
+  // anyone said which case they are in. The status is chosen first; the steps wait for it.
+  const [flowId, setFlowId] = useState(null)
   const [filter, setFilter] = useState('الكل')
   const [region, setRegion] = useState('الكل')
   const [areaFilter, setAreaFilter] = useState('الكل')
@@ -198,7 +201,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
 
   const flows=useMemo(()=>mergeSchoolDocumentOverrides(mergeSchoolTextOverrides(SCHOOL_FLOWS,appContent.items,'schoolFlow'),appContent.items),[appContent])
   const educationGuide=useMemo(()=>mergeSchoolTextOverrides(EDUCATION_GUIDE,appContent.items,'schoolGuide'),[appContent])
-  const curFlow = flows.find(f => f.id === flowId) || flows[0]
+  const curFlow = flowId ? (flows.find(f => f.id === flowId) || null) : null
   const toggleDoc = key => setCheckedDocs(p => ({ ...p, [key]: !p[key] }))
 
   // Search key and region are computed once per data change, not on every keystroke.
@@ -252,7 +255,8 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
             </div>
           </div>
 
-          <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2 space-y-3">
+          {!curFlow && <p data-testid="schools-pick-status" className="rounded-3xl border border-line bg-white p-5 text-xs leading-6 text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300">{trEn('اختار حالتك من فوق الأول، وبعدها تظهر الخطوات والأوراق.', lang)}</p>}
+          {curFlow && <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2 space-y-3">
             {/* 9 Dec, Ahmed: the flow name is a sentence («أول مرة — مدرسة حكومية / تجريبية لغات»), and it was
                 laid out as a 40×40 icon badge, so the text spilled out of its box and painted over the age box
                 below it and over the «خطوات التقديم» line. It is a heading: it takes its own height. */}
@@ -288,7 +292,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
                 })}
               </div>
             </div>
-          </div>
+          </div>}
         </div>
       )}
 
