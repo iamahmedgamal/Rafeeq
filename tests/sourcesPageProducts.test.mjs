@@ -15,7 +15,7 @@ test('the product and brand counts are pinned to the data', () => {
   assert.equal(data.products.filter(r => r.read).length, 375)
   assert.equal(data.brands.length, 1667)
   assert.equal(data.brands.filter(r => r.read).length, 1667)
-  assert.equal(data.brands.filter(r => !r.url).length, 6, 'six brands have no page and say so')
+  assert.equal(data.brands.filter(r => !r.url).length, 5, 'five brands have no page and say so')
   assert.equal(data.offSummary.count, 2562)
   assert.equal(data.offSummary.read, '2026-12-01')
   assert.deepEqual(data.offSummary.earlier, ['2026-11-21', '2026-11-22', '2026-11-26'])

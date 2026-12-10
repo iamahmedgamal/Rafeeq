@@ -33,7 +33,14 @@ test('no unruled tone reaches the card face as a clearance', () => {
   }
 
   // A floor, not an exact count: this class grows whenever a row is added that we have not ruled on.
-  assert.ok(unruled.length >= 7, 'expected unruled rows in the live table, found ' + unruled.length)
+  assert.ok(unruled.length >= 4, 'expected unruled rows in the live table, found ' + unruled.length)
+  // Named, not only counted: the five rows that are still unruled today are checked by name, so a future sweep
+  // that settles one of them is reported by name instead of slipping under the floor.
+  const baseName = (name) => name.replace(/\s*\(.*\)$/, '')
+  const unruledBases = unruled.map(baseName)
+  for (const name of ['Enjoy', 'Hugo', 'Kraft', 'Scania', 'Union Air']) {
+    assert.ok(unruledBases.includes(name), name + ' is still expected to be unruled, and it no longer is')
+  }
   assert.deepEqual(offenders, [], `unruled rows showing a clearance: ${offenders.join(', ')}`)
 })
 

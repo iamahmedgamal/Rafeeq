@@ -1530,7 +1530,7 @@ export const BRAND_ALIASES = {
   'giorgioarmaniچورچيوارماني': ['Giorgio Armani', 'Giorgio Armani چورچيو أرماني'],
   'haier': ['هاير'],
   'hisense': ['هايسنس'],
-  'hugo': ['هوجو'],
+  'hugoقايمه2023مشhugoboss': ['Hugo', 'هوجو'],
   'johnsonjohnson': ['جونسون اند جونسون', 'جونسون وجونسون', 'johnson johnson'],
   'kraft': ['كرافت'],
   'lapoire': ['لابوار', 'la poire'],

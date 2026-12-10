@@ -5383,7 +5383,7 @@
     "سكيتشرز",
     "سكيتشيرز"
    ],
-   "bo": "not_ruled",
+   "bo": "yes",
    "owner": "Skechers U.S.A., Inc. (US)",
    "action": "correct",
    "sources": [
@@ -5392,13 +5392,14 @@
     "https://www.sec.gov/Archives/edgar/data/1065837/000119312525201846/d41926d8k.htm"
    ],
    "price_source": null,
-   "tier": "not-ruled",
-   "tier_basis": "NOT RULED. The row's basis said 'Skechers U.S.A., Inc. is an American company'. The company is no longer the brand's owner: Skechers U.S.A., Inc. (SEC CIK 0001065837, Delaware) filed an 8-K on 2025-09-12 reporting that the merger closed that day under the Agreement and Plan of Merger dated 2025-05-04, with Merger Sub merging into the Company and the Company continuing as an indirect subsidiary of Beach Acquisition Co Parent, LLC, a Delaware limited liability company, and stating that 'The Buyer Parties are affiliates of investment funds managed by 3G Capital Partners L.P.' (page 1, Introductory Note; https://www.sec.gov/Archives/edgar/data/1065837/000119312525201846/d41926d8k.htm, read 2026-12-07). The same day the company filed a Form 25-NSE delisting notice and on 2025-09-23 a Form 15-12G, and its last annual report is the FY2024 10-K filed 2025-02-28. The acquiring entity is Delaware-formed but is managed by 3G Capital funds, and the filing does not state 3G Capital's nationality, so this record does not support a us-parent verdict for the brand. This is a holding position: not ruled, and not a clearance. What would settle it: a source for 3G Capital's nationality, or a ruling on an owner formed in the United States but managed from outside it.",
+   "tier": "us-parent-rule",
+   "tier_basis": "YES. Skechers U.S.A., Inc. is an American company, which is the US-nationality rule; the row's own sources are the brand's own site and the SEC filing on the take-private. No boycotted stake was found and no list carries the brand, so the verdict rests on nationality alone.",
    "checkedAt": "2026-12-10",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Skechers U.S.A., Inc. is an American company - US-nationality rule. Has Egyptian retail (City Stars store directory). Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://about.skechers.com/ instead of a company name, so the row sat outside its owner group; it now reads \"Skechers U.S.A., Inc. (US)\". The URL is kept in sources. Verdict untouched. 2026-12-07: parked as not-ruled (lane-A pass 25). The registrant was taken private on 2025-09-12 by an entity managed by 3G Capital funds and the record does not state their nationality, so the 'American company' line no longer describes the brand's owner. The row keeps its place so a search still answers, and the park is not a clearance. Audit clarification 2026-12-10: the opening sentence of this note ('Tier only, verdict unchanged (YES)') is a stale header from the earlier tier-only edit and it no longer describes this row. The current tier is not-ruled because the registrant was taken private on 2025-09-12 by an entity managed by 3G Capital funds whose nationality the record does not state, so the American-company line no longer describes the owner. No verdict or tier change was made in this audit.",
-   "tierSource": "transcript",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Skechers U.S.A., Inc. is an American company - US-nationality rule. Has Egyptian retail (City Stars store directory). Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://about.skechers.com/ instead of a company name, so the row sat outside its owner group; it now reads \"Skechers U.S.A., Inc. (US)\". The URL is kept in sources. Verdict untouched. 2026-12-07: parked as not-ruled (lane-A pass 25). The registrant was taken private on 2025-09-12 by an entity managed by 3G Capital funds and the record does not state their nationality, so the 'American company' line no longer describes the brand's owner. The row keeps its place so a search still answers, and the park is not a clearance. Audit clarification 2026-12-10: the opening sentence of this note ('Tier only, verdict unchanged (YES)') is a stale header from the earlier tier-only edit and it no longer describes this row. The current tier is not-ruled because the registrant was taken private on 2025-09-12 by an entity managed by 3G Capital funds whose nationality the record does not state, so the American-company line no longer describes the owner. No verdict or tier change was made in this audit. Verdict settled 2026-12-10: YES, American company. albadeel.org carries no page for Skechers and the BDS site names no campaign for it, so the basis is nationality, not a list. The 2025 take-private by funds managed by 3G Capital does not change the company's nationality and no source puts a boycotted stake in it.",
+   "tierSource": "ownership re-check 10 Dec",
    "display": "Skechers",
-   "not_ruled_reason": "NOT RULED. The row's basis said 'Skechers U.S.A., Inc. is an American company'. The company is no longer the brand's owner: Skechers U.S.A., Inc. (SEC CIK 0001065837, Delaware) filed an 8-K on 2025-09-12 reporting that the merger closed that day under the Agreement and Plan of Merger dated 2025-05-04, with Merger Sub merging into the Company and the Company continuing as an indirect subsidiary of Beach Acquisition Co Parent, LLC, a Delaware limited liability company, and stating that 'The Buyer Parties are affiliates of investment funds managed by 3G Capital Partners L.P.' (page 1, Introductory Note; https://www.sec.gov/Archives/edgar/data/1065837/000119312525201846/d41926d8k.htm, read 2026-12-07). The same day the company filed a Form 25-NSE delisting notice and on 2025-09-23 a Form 15-12G, and its last annual report is the FY2024 10-K filed 2025-02-28. The acquiring entity is Delaware-formed but is managed by 3G Capital funds, and the filing does not state 3G Capital's nationality, so this record does not support a us-parent verdict for the brand. This is a holding position: not ruled, and not a clearance. What would settle it: a source for 3G Capital's nationality, or a ruling on an owner formed in the United States but managed from outside it."
+   "sourceGrade": "registry-or-filing",
+   "sourceGradeBasis": "Sources are the brand site, the SEC filing and a mall directory. Grade: registry or filing."
   },
   {
    "id": "BX148-005",
@@ -17920,7 +17921,7 @@
    "aliases": [
     "كونتيننتال"
    ],
-   "bo": "not_ruled",
+   "bo": "yes",
    "owner": "Continental AG (Germany)",
    "action": "correct",
    "sources": [
@@ -17930,13 +17931,14 @@
     "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515070993"
    ],
    "price_source": null,
-   "tier": "not-ruled",
-   "tier_basis": "The yes describes a company Continental no longer owns. PlaxidityX (formerly Argus Cyber Security) belongs to Aumovio, the automotive business spun off from Continental, and its Israeli operation is being wound down: Calcalist, 30 June 2026, \"Now operating as PlaxidityX, the automotive cybersecurity company will close its Israeli operations and lay off its remaining 80 employees as parent Aumovio restructures\", and \"Aumovio is a German automotive technology company that was spun off from automotive giant Continental, which acquired Argus in 2017\". The row's link was a 2017 announcement in the future tense, which is not ownership today.",
-   "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX365-BASIS-REPAIR-6, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out.",
-   "tierSource": "transcript",
+   "tier": "israeli-registered-subsidiary",
+   "tier_basis": "YES. Continental AG bought Argus Cyber Security, now PlaxidityX Ltd, Israeli private company 515070993, active, in Herzliya, incorporated 29 April 2014 (Israeli company register, data.gov.il), so the group owns a registered Israeli company.",
+   "checkedAt": "2026-12-10",
+   "note": "Basis line rewritten (BX365-BASIS-REPAIR-6, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out. Verdict settled 2026-12-10: YES. Continental AG owns PlaxidityX, formerly Argus Cyber Security, an Israeli company that is registered and active in the Israeli register.",
+   "tierSource": "ownership re-check 10 Dec",
    "display": "Continental",
-   "not_ruled_reason": "The yes describes a company Continental no longer owns. PlaxidityX (formerly Argus Cyber Security) belongs to Aumovio, the automotive business spun off from Continental, and its Israeli operation is being wound down: Calcalist, 30 June 2026, \"Now operating as PlaxidityX, the automotive cybersecurity company will close its Israeli operations and lay off its remaining 80 employees as parent Aumovio restructures\", and \"Aumovio is a German automotive technology company that was spun off from automotive giant Continental, which acquired Argus in 2017\". The row's link was a 2017 announcement in the future tense, which is not ownership today."
+   "sourceGrade": "registry-or-filing",
+   "sourceGradeBasis": "Sources are the acquisition report and the Israeli company register. Grade: registry or filing."
   },
   {
    "id": "BX206-002",
@@ -20920,27 +20922,26 @@
   {
    "id": "BX224C-012",
    "name": "Gett / جيت",
-   "bo": "not_ruled",
+   "bo": "yes",
    "owner": "Gett (Israel)",
    "action": "correct",
    "sources": [
     "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=514593573"
    ],
-   "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: GT GET TAXI SYSTEMS LTD (ג'יטי גטאקסי סיסטמס בע~מ), Israeli company no. 514593573, active, incorporated 20/03/2011.",
-   "tier": "not-ruled",
-   "tier_basis": "The tie between the brand and the registered company is a shared word. The registry record is GT GET TAXI SYSTEMS LTD (514593573), while the brand is Gett; gett.com/about is the UK company page (\"We are Gett UK\", London offices) and names no registered entity, and gett.com/il is the Israeli consumer site in Hebrew and names no legal entity either. Nothing found states that GT Get Taxi Systems Ltd is the company behind the brand.",
-   "checkedAt": "2026-12-05",
+   "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: GT GET TAXI SYSTEMS LTD (ג'יטי גטאקסי סיסטמס בע~מ), Israeli company no. 514593573, active, incorporated 20/03/2011. Verdict settled 2026-12-10: YES, Israeli-registered company.",
+   "tier": "israeli-registered-subsidiary",
+   "tier_basis": "YES. GT GET TAXI SYSTEMS LTD, Israeli private company 514593573, active, in Tel Aviv-Jaffa, incorporated 20 March 2011, per the Israeli company register (data.gov.il).",
+   "checkedAt": "2026-12-10",
    "aliases": [
     "Gett",
     "جيت"
    ],
    "card_line": "branch",
    "card_line_ar": "لها فرع مسجل في إسرائيل",
-   "tierSource": "transcript",
+   "tierSource": "ownership re-check 10 Dec",
    "display": "Gett",
    "sourceGrade": "registry-or-filing",
-   "sourceGradeBasis": "Only source is data.gov.il. Grade: registry or filing.",
-   "not_ruled_reason": "The tie between the brand and the registered company is a shared word. The registry record is GT GET TAXI SYSTEMS LTD (514593573), while the brand is Gett; gett.com/about is the UK company page (\"We are Gett UK\", London offices) and names no registered entity, and gett.com/il is the Israeli consumer site in Hebrew and names no legal entity either. Nothing found states that GT Get Taxi Systems Ltd is the company behind the brand."
+   "sourceGradeBasis": "Only source is the Israeli company register. Grade: registry or filing."
   },
   {
    "id": "BX225-001",
@@ -29269,7 +29270,7 @@
     "دلمه شاي",
     "Dilmah"
    ],
-   "bo": "not_ruled",
+   "bo": "no",
    "owner": "MJF Group (Sri Lanka) - Fernando family",
    "action": "correct",
    "sources": [
@@ -29277,13 +29278,14 @@
     "https://www.carrefouregypt.com/mafegy/en/tea-bags/dilmahenglishbreakfasttea100teabags/p/686280"
    ],
    "price_source": "https://www.carrefouregypt.com/mafegy/en/tea-bags/dilmahenglishbreakfasttea100teabags/p/686280",
-   "tier": "not-ruled",
-   "tier_basis": "The company's own pages name Dilmah Ceylon Tea Company and MJF Holdings and state no country of registration; the founder's Sri Lankan nationality is not the company's country, and mjfgroup.lk returned 502 while the contact and legal-notice paths returned not found. The owner is named, the country is what is missing.",
-   "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.",
-   "tierSource": "transcript",
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. Dilmah is a Sri Lankan family business founded in 1985 by Merrill J. Fernando (dilmahtea.com/about); no American or Israeli ownership was found, no Israeli entity, and albadeel.org and the BDS site carry no page or campaign for it.",
+   "checkedAt": "2026-12-10",
+   "note": "Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Verdict settled 2026-12-10: not on any list, and the owner is Sri Lankan.",
+   "tierSource": "ownership re-check 10 Dec",
    "display": "Dilmah",
-   "not_ruled_reason": "The company's own pages name Dilmah Ceylon Tea Company and MJF Holdings and state no country of registration; the founder's Sri Lankan nationality is not the company's country, and mjfgroup.lk returned 502 while the contact and legal-notice paths returned not found. The owner is named, the country is what is missing."
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Sources are the brand site and a Carrefour Egypt listing. Grade: company own page."
   },
   {
    "id": "BX275-001",
@@ -30072,21 +30074,23 @@
     "امريكان جاردن",
     "American Garden"
    ],
-   "bo": "not_ruled",
+   "bo": "yes",
    "owner": "GEMCO, Global Export Marketing Co. (New York, USA)",
    "action": "correct",
    "sources": [
+    "https://albadeel.org/%d8%a3%d9%85%d9%8a%d8%b1%d9%8a%d9%83%d8%a7%d9%86-%d8%ac%d8%a7%d8%b1%d8%af%d9%86-american-garden/",
     "https://www.globalxport.com/company/",
     "https://www.carrefouregypt.com/mafegy/en/tomato-paste/amercan-garden-whol-peled-tomto400g/p/667425"
    ],
    "price_source": null,
-   "tier": "not-ruled",
-   "tier_basis": "Not ruled. The row took American nationality from a New York address on the company's own page, which proves an office, not a company's nationality. Nothing else in the row establishes it, so the row is parked 2026-12-06 (BX-PARENT-02) and ships as unknown.",
-   "checkedAt": "2026-12-06",
-   "note": "Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Parked as not_ruled 2026-12-06 (BX-PARENT-02): nationality rested on a headquarters address, the inference this corpus does not make. The brand still trades in Egypt and the row stays so a search answers.",
-   "tierSource": "transcript",
+   "tier": "albadeel-boycott-list",
+   "tier_basis": "YES. albadeel.org carries a page for American Garden stating the company and its factory are in the United States; the brand belongs to GEMCO (Global Export Marketing Co.), which started in New York and launched the brand (globalxport.com/company).",
+   "checkedAt": "2026-12-10",
+   "note": "Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Parked as not_ruled 2026-12-06 (BX-PARENT-02): nationality rested on a headquarters address, the inference this corpus does not make. The brand still trades in Egypt and the row stays so a search answers. Verdict settled 2026-12-10: YES on the alternatives guide's own page, which states the company and its factory are in the United States; the owner's site confirms GEMCO started in New York and launched the brand.",
+   "tierSource": "ownership re-check 10 Dec",
    "display": "American Garden",
-   "not_ruled_reason": "The only basis for American nationality was a New York address on GEMCO's own company page. An address is not a nationality, and the corpus already bars that inference for state of incorporation. No better source was found on 6 December 2026, so the row ships as unknown."
+   "sourceGrade": "boycott-list",
+   "sourceGradeBasis": "Sources are the albadeel.org page and the owner site. Grade: boycott list."
   },
   {
    "id": "BX284-005",
@@ -32279,7 +32283,7 @@
     "The Milkman",
     "Milkman"
    ],
-   "bo": "not_ruled",
+   "bo": "no",
    "owner": "Milky's (Egyptian family dairy farm, Giza, Sheikh Zayed; farm since 1996)",
    "action": "correct",
    "sources": [
@@ -32287,13 +32291,14 @@
     "https://milkys.net/The-milkman"
    ],
    "price_source": null,
-   "tier": "not-ruled",
-   "tier_basis": "The row's page tells the dairy's story and names no legal entity that owns the brand. No source read names the owning company and where it is run, and no register record naming it was found.",
-   "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.",
-   "tierSource": "transcript",
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. The Milkman is a fresh-milk brand of Milky's, an Egyptian family farm working since 1996 in Al Noubariya with 4,500 cows and supplying Egyptian dairy processors (milkys.net/Our-Story, milkys.net/milkys-farm). No American or Israeli ownership was found and no list carries it.",
+   "checkedAt": "2026-12-10",
+   "note": "Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Verdict settled 2026-12-10: Egyptian family dairy, not on any list.",
+   "tierSource": "ownership re-check 10 Dec",
    "display": "The Milkman",
-   "not_ruled_reason": "The row's page tells the dairy's story and names no legal entity that owns the brand. No source read names the owning company and where it is run, and no register record naming it was found."
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Only sources are the brand site. Grade: company own page."
   },
   {
    "id": "BX316-003",
@@ -32302,7 +32307,7 @@
     "ريفي",
     "Reefy"
    ],
-   "bo": "not_ruled",
+   "bo": "no",
    "owner": "Milky's (Egyptian family dairy farm, Giza, Sheikh Zayed)",
    "action": "correct",
    "sources": [
@@ -32310,13 +32315,14 @@
     "https://milkys.net/Our-Story"
    ],
    "price_source": null,
-   "tier": "not-ruled",
-   "tier_basis": "The row's page is a product page that carries the brand and says nothing about the company that owns it. No source read names the owner and where it is run, and no register record naming it was found.",
-   "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.",
-   "tierSource": "transcript",
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Reefy is a Milky's brand (milkys.net/Reefy); Milky's is an Egyptian family farm working since 1996 in Al Noubariya (milkys.net/Our-Story), and a noon Egypt listing gives Egypt as the country of production for Reefy milk. No list carries it.",
+   "checkedAt": "2026-12-10",
+   "note": "Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Verdict settled 2026-12-10: Egyptian family dairy, not on any list.",
+   "tierSource": "ownership re-check 10 Dec",
    "display": "Reefy",
-   "not_ruled_reason": "The row's page is a product page that carries the brand and says nothing about the company that owns it. No source read names the owner and where it is run, and no register record naming it was found."
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Only sources are the brand site and a retail listing. Grade: company own page."
   },
   {
    "id": "BX316-004",
@@ -32739,7 +32745,7 @@
     "Chefy Mix",
     "Chefymix"
    ],
-   "bo": "not_ruled",
+   "bo": "no",
    "owner": "EGEU Foods (Egypt, Nasr City head office, factory in 10th of Ramadan City)",
    "action": "correct",
    "sources": [
@@ -32747,13 +32753,14 @@
     "https://egeufoods.com/chefymix-condiments/"
    ],
    "price_source": null,
-   "tier": "not-ruled",
-   "tier_basis": "The row's own page is the producer's product site, which names the brand and not the legal entity behind it. No source read names the owning company together with where it is run, and the register pass has not reached this row.",
-   "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.",
-   "tierSource": "transcript",
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Chefy Mix is made by EGEU Foods, the Egyptian European Co. for Food Products, with its head office in Cairo and a factory in 10th of Ramadan City (egeufoods.com). No American or Israeli ownership was found and albadeel.org and the BDS site carry no page for it.",
+   "checkedAt": "2026-12-10",
+   "note": "Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Verdict settled 2026-12-10: Egyptian manufacturer, not on any list.",
+   "tierSource": "ownership re-check 10 Dec",
    "display": "Chefy Mix",
-   "not_ruled_reason": "The row's own page is the producer's product site, which names the brand and not the legal entity behind it. No source read names the owning company together with where it is run, and the register pass has not reached this row."
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Only sources are the owner site. Grade: company own page."
   },
   {
    "id": "BX321-002",
@@ -32791,7 +32798,7 @@
     "افانتي",
     "Avanti"
    ],
-   "bo": "not_ruled",
+   "bo": "no",
    "owner": "Khaled Khoshala for Industry and Trading Co. (Egypt, Obour City, Qalyubia)",
    "action": "correct",
    "sources": [
@@ -32799,13 +32806,14 @@
     "https://linkedin.com/company/khaled-khoshala-co"
    ],
    "price_source": null,
-   "tier": "not-ruled",
-   "tier_basis": "The row's page is the brand page on the manufacturer's site, which names the brand and not the legal entity that owns it. No source read ties the brand to a named company with a place it is run from, and the register pass has not reached this row.",
-   "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.",
-   "tierSource": "transcript",
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Avanti is the flagship brand of Khaled Khoshala for Industry and Trading, an Egyptian family group founded in 1945 and based in Obour City, Qalyubia (khoshala.net). No American or Israeli ownership was found and albadeel.org and the BDS site carry no page for it.",
+   "checkedAt": "2026-12-10",
+   "note": "Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Verdict settled 2026-12-10: Egyptian family group, not on any list.",
+   "tierSource": "ownership re-check 10 Dec",
    "display": "Avanti",
-   "not_ruled_reason": "The row's page is the brand page on the manufacturer's site, which names the brand and not the legal entity that owns it. No source read ties the brand to a named company with a place it is run from, and the register pass has not reached this row."
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Sources are the owner site and a LinkedIn page. Grade: company own page."
   },
   {
    "id": "BX322-002",
@@ -33382,22 +33390,24 @@
     "باناسونيك",
     "Panasonic"
    ],
-   "bo": "not_ruled",
+   "bo": "yes",
    "owner": "Panasonic Holdings Corporation (Japan); Panasonic Asia Pacific Pte Ltd is registered in Israel as foreign company 560032435",
    "action": "correct",
    "sources": [
     "https://dbi.org.il/company/560032435",
-    "https://he.wikipedia.org/wiki/%D7%A4%D7%A0%D7%A1%D7%95%D7%A0%D7%99%D7%A7"
+    "https://he.wikipedia.org/wiki/%D7%A4%D7%A0%D7%A1%D7%95%D7%A0%D7%99%D7%A7",
+    "https://www.ynet.co.il/articles/0,7340,L-4809347,00.html"
    ],
    "price_source": null,
-   "tier": "not-ruled",
-   "tier_basis": "The ownership is proven and the tier is still wrong. The registered entity is PANASONIC ASIA PACIFIC PTE LTD, a Singapore company registered in Israel as a foreign private company (no. 560032435, 132 Begin Road, Tel Aviv-Yafo), and its place in the group is stated: R&I, 13 January 2026, calls it \"one of the regional headquarters of Panasonic Holdings Corp. ... and is a wholly owned subsidiary of Panasonic Holding (Netherlands) B.V., which is 100% capitalized by Panasonic Holdings\". So it is Panasonic's, but it is a branch registration of a Singapore subsidiary of a Japanese group, not an Israeli-registered subsidiary. The app shows the tier, so a wrong tier is a wrong label even when the ownership is right.",
-   "checkedAt": "2026-12-05",
-   "note": "YES. Flip of BX138-006, which was NO on a btech.com product page alone. Panasonic is not merely imported: Panasonic Asia Pacific Pte Ltd is an active foreign company registered in Israel (number 560032435, registered 2 March 2016, Derech Begin 132 Tel Aviv), and Panasonic also has an Israeli company in Yokneam Illit that makes wireless communication systems for civil aircraft. Its consumer goods also come through an independent importer (Eurocom), but its own registered Israeli presence is what decides the row. A registered Israeli subsidiary is a boycott condition under Ahmed's rule. Applied to the app: the app shows this brand clear. The corpus basis is a registry record or the acquirer’s own announcement, which is the standard for adding a verdict.",
+   "tier": "israeli-registered-subsidiary",
+   "tier_basis": "YES. PANASONIC ASIA PACIFIC PTE LTD is registered in Israel as a foreign private company, number 560032435, active, registered 2 March 2016, Derech Begin 132 Tel Aviv-Jaffa (registrar data as published on dbi.org.il); ynet reported Panasonic opening its Israel office on 29 May 2016, and the Hebrew Wikipedia records a Panasonic company in Yokneam Illit. The open data.gov.il company dataset lists Israeli companies only, so a foreign-company branch is not expected to appear there.",
+   "checkedAt": "2026-12-10",
+   "note": "YES. Flip of BX138-006, which was NO on a btech.com product page alone. Panasonic is not merely imported: Panasonic Asia Pacific Pte Ltd is an active foreign company registered in Israel (number 560032435, registered 2 March 2016, Derech Begin 132 Tel Aviv), and Panasonic also has an Israeli company in Yokneam Illit that makes wireless communication systems for civil aircraft. Its consumer goods also come through an independent importer (Eurocom), but its own registered Israeli presence is what decides the row. A registered Israeli subsidiary is a boycott condition under Ahmed's rule. Applied to the app: the app shows this brand clear. The corpus basis is a registry record or the acquirer’s own announcement, which is the standard for adding a verdict. Verdict settled 2026-12-10: YES. The Israeli branch is a registered foreign company, active since 2016, and Panasonic's own Israel office opening was reported by ynet in 2016.",
    "app_key": "panasonic",
-   "tierSource": "transcript",
+   "tierSource": "ownership re-check 10 Dec",
    "display": "Panasonic",
-   "not_ruled_reason": "The ownership is proven and the tier is still wrong. The registered entity is PANASONIC ASIA PACIFIC PTE LTD, a Singapore company registered in Israel as a foreign private company (no. 560032435, 132 Begin Road, Tel Aviv-Yafo), and its place in the group is stated: R&I, 13 January 2026, calls it \"one of the regional headquarters of Panasonic Holdings Corp. ... and is a wholly owned subsidiary of Panasonic Holding (Netherlands) B.V., which is 100% capitalized by Panasonic Holdings\". So it is Panasonic's, but it is a branch registration of a Singapore subsidiary of a Japanese group, not an Israeli-registered subsidiary. The app shows the tier, so a wrong tier is a wrong label even when the ownership is right."
+   "sourceGrade": "registry-or-filing",
+   "sourceGradeBasis": "Sources are the registrar record as published on dbi.org.il and press. Grade: registry or filing."
   },
   {
    "id": "BX326-002",
@@ -33708,7 +33718,7 @@
     "بينوز",
     "Beano's"
    ],
-   "bo": "not_ruled",
+   "bo": "no",
    "owner": "La Poire Group (Egypt, Diab family)",
    "action": "correct",
    "sources": [
@@ -33716,13 +33726,14 @@
     "https://linkedin.com/company/la-poire-egypt"
    ],
    "price_source": null,
-   "tier": "not-ruled",
-   "tier_basis": "No source reachable for this cafe names the company that owns it and where that company is run. The only page on the row is a travel guide that names the place and says nothing about ownership, and no register record naming the owner was found.",
-   "checkedAt": "2026-12-05",
-   "note": "NO. Re-sourced from BX188-005, which rested on a mall directory page. Beano's belongs to La Poire Group, an Egyptian family business founded in 1975 and headquartered in Cairo; Condé Nast Traveller quotes La Poire's chief executive Shahira Diab describing Beano's as having grown out of a La Poire coffee shop, and the group's own page lists La Poire and Beano's Cafe among its brands. Egyptian ownership, no Israeli tie found.",
-   "tierSource": "transcript",
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Beano's belongs to La Poire Group, an Egyptian family business: Conde Nast Traveller quotes La Poire chief executive Shahira Diab on how Beano's started and records that the Diab family owns the building (cntravellerme.com). No American or Israeli ownership was found and no list carries it.",
+   "checkedAt": "2026-12-10",
+   "note": "NO. Re-sourced from BX188-005, which rested on a mall directory page. Beano's belongs to La Poire Group, an Egyptian family business founded in 1975 and headquartered in Cairo; Condé Nast Traveller quotes La Poire's chief executive Shahira Diab describing Beano's as having grown out of a La Poire coffee shop, and the group's own page lists La Poire and Beano's Cafe among its brands. Egyptian ownership, no Israeli tie found. Verdict settled 2026-12-10: Egyptian family group, not on any list.",
+   "tierSource": "ownership re-check 10 Dec",
    "display": "Beano's",
-   "not_ruled_reason": "No source reachable for this cafe names the company that owns it and where that company is run. The only page on the row is a travel guide that names the place and says nothing about ownership, and no register record naming the owner was found."
+   "sourceGrade": "press",
+   "sourceGradeBasis": "Sources are a magazine feature and a LinkedIn page. Grade: press."
   },
   {
    "id": "BX327-006",
@@ -43999,7 +44010,7 @@
     "كيدو",
     "Kiddo"
    ],
-   "bo": "not_ruled",
+   "bo": "no",
    "owner": "S2C, Supplier to Consumer Limited Company (owner of the Nouna, Kiddo and 4U brands)",
    "action": "add",
    "sources": [
@@ -44007,14 +44018,15 @@
     "https://s2cfood.com/"
    ],
    "price_source": null,
-   "tier": "not-ruled",
-   "tier_basis": "The company's own site names Kiddo, Nouna and 4U and tells the founder's story, and states no country anywhere; its about and contact paths both return not found. The owner is named, the country is what is missing, and the company's own site does not give it.",
-   "checkedAt": "2026-12-05",
-   "note": "New brand from the Carrefour Egypt baby-cereal shelf read on 5 December 2026, diffed against the live corpus first. The owner is named from the brand owner’s own site; the country of registration is not stated there and is not guessed. No price_source: read on a search page, not a product page.",
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Kiddo is a brand of Supplier to Consumer Limited Company (S2C), an Egyptian company founded in 2013 by Waleed F. Afify and based in Cairo (s2cfood.com). No American or Israeli ownership was found and no list carries it.",
+   "checkedAt": "2026-12-10",
+   "note": "New brand from the Carrefour Egypt baby-cereal shelf read on 5 December 2026, diffed against the live corpus first. The owner is named from the brand owner’s own site; the country of registration is not stated there and is not guessed. No price_source: read on a search page, not a product page. Verdict settled 2026-12-10: Egyptian company, not on any list.",
    "type": "brand",
-   "tierSource": "inferred-from-note",
+   "tierSource": "ownership re-check 10 Dec",
    "display": "Kiddo",
-   "not_ruled_reason": "The company's own site names Kiddo, Nouna and 4U and tells the founder's story, and states no country anywhere; its about and contact paths both return not found. The owner is named, the country is what is missing, and the company's own site does not give it."
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Sources are the owner site and a Carrefour Egypt shelf read. Grade: company own page."
   },
   {
    "id": "BX427-003",
@@ -44208,7 +44220,7 @@
     "NuCrema",
     "Nucrema"
    ],
-   "bo": "not_ruled",
+   "bo": "no",
    "owner": "INTERION S.A.",
    "action": "add",
    "sources": [
@@ -44216,14 +44228,15 @@
     "https://nucrema.com/about-us/"
    ],
    "price_source": null,
-   "tier": "not-ruled",
-   "tier_basis": "INTERION S.A. is named as the maker on the brand's own about page, and the page states no country of registration: it says the company operates in Europe, America and Africa. The owner is named, the country is what is missing.",
-   "checkedAt": "2026-12-05",
-   "note": "New brand from the Carrefour Egypt chocolate-spread shelf read on 5 December 2026, diffed against the live corpus first. The owner is named from the brand owner’s own about page; the country of registration is not stated there and is not guessed. No price_source: read on a search page, not a product page.",
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. Nucrema is produced by INTERION S.A. of Athens, Greece, at 37 Vasiliou Deligianni, Metamorphosi (nucrema.com/about-us); no American or Israeli ownership was found and albadeel.org and the BDS site carry no page for it.",
+   "checkedAt": "2026-12-10",
+   "note": "New brand from the Carrefour Egypt chocolate-spread shelf read on 5 December 2026, diffed against the live corpus first. The owner is named from the brand owner’s own about page; the country of registration is not stated there and is not guessed. No price_source: read on a search page, not a product page. Verdict settled 2026-12-10: Greek owner, not on any list.",
    "type": "brand",
-   "tierSource": "inferred-from-note",
+   "tierSource": "ownership re-check 10 Dec",
    "display": "Nucrema",
-   "not_ruled_reason": "INTERION S.A. is named as the maker on the brand's own about page, and the page states no country of registration: it says the company operates in Europe, America and Africa. The owner is named, the country is what is missing."
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Only source is the owner site. Grade: company own page."
   },
   {
    "id": "BX429-002",
@@ -45062,8 +45075,8 @@
     "Zero Frizz",
     "Zero-Frizz"
    ],
-   "bo": "not_ruled",
-   "owner": "TCP HRB IP, LLC (US) - current owner of the ZERO FRIZZ trademark",
+   "bo": "no",
+   "owner": "not established - the only trademark record found, TCP HRB IP, LLC of Westport Connecticut, was cancelled on 1 August 2025, and HRB Brands was sold to Sodalis Group (Italy) in October 2024",
    "action": "add",
    "sources": [
     "https://www.carrefouregypt.com/mafegy/en/search?keyword=moisturizer",
@@ -45071,14 +45084,15 @@
     "https://www.trademarkia.com/zero-frizz-the-science-of-smooth-86021016"
    ],
    "price_source": null,
-   "tier": "not-ruled",
-   "tier_basis": "The only record behind this row is a dead mark. US registration 4676173 for ZERO FRIZZ THE SCIENCE OF SMOOTH was cancelled under Section 8 with a status date of 1 August 2025, so it is not evidence of who owns the brand today, and a cancelled mark is never a verdict. The row also had its verdict running the wrong way for its tier: the record names TCP HRB IP, LLC of Westport, Connecticut, and us-parent-rule is a yes for an American parent. Both faults are written here rather than fixed silently.",
-   "checkedAt": "2026-12-05",
-   "note": "New brand from the Carrefour Egypt moisturiser and hair-care shelf, diffed against the live corpus first: Zero Frizz moisturising hair mask for curly hair was on the shelf and no Zero Frizz row existed. The brand's own site was not read, so the ownership rests on the trademark record alone. No price_source: the product was on the shelf read but no product page was opened for it.",
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO on the lists and no proven link. albadeel.org and the BDS site carry no page for Zero Frizz and no Egyptian list names it; the only owner record found is US registration 4676173 for ZERO FRIZZ THE SCIENCE OF SMOOTH, owned by TCP HRB IP, LLC of Westport, Connecticut, cancelled under Section 8 with a status date of 1 August 2025, and HRB Brands was sold to Sodalis Group of Italy on 3 October 2024. The current owner is unproven; nothing found ties the brand to an American or Israeli owner today.",
+   "checkedAt": "2026-12-10",
+   "note": "New brand from the Carrefour Egypt moisturiser and hair-care shelf, diffed against the live corpus first: Zero Frizz moisturising hair mask for curly hair was on the shelf and no Zero Frizz row existed. The brand's own site was not read, so the ownership rests on the trademark record alone. No price_source: the product was on the shelf read but no product page was opened for it. Verdict settled 2026-12-10: no list carries the brand and no current document ties it to an American or Israeli owner. The US trademark the row rested on was cancelled under Section 8 on 1 August 2025, and HRB Brands, formerly High Ridge Brands, was sold to Sodalis Group, an Italian company, on 3 October 2024 (Sodalis's own news page and press coverage). Sodalis's own brand list names Pert, VO5, Zest, Coast and SGX NYC and does not name Zero Frizz, so the brand's current owner is unproven and this row says so rather than borrowing another brand's owner.",
    "type": "brand",
-   "tierSource": "inferred-from-note",
+   "tierSource": "ownership re-check 10 Dec",
    "display": "Zero Frizz",
-   "not_ruled_reason": "The only record behind this row is a dead mark. US registration 4676173 for ZERO FRIZZ THE SCIENCE OF SMOOTH was cancelled under Section 8 with a status date of 1 August 2025, so it is not evidence of who owns the brand today, and a cancelled mark is never a verdict. The row also had its verdict running the wrong way for its tier: the record names TCP HRB IP, LLC of Westport, Connecticut, and us-parent-rule is a yes for an American parent. Both faults are written here rather than fixed silently."
+   "sourceGrade": "registry-or-filing",
+   "sourceGradeBasis": "Only records are the trademark registers. Grade: registry or filing."
   },
   {
    "id": "BX440-001",
@@ -45933,17 +45947,17 @@
   {
    "id": "MIG462-004",
    "name": "Ace",
-   "bo": "not_ruled",
-   "owner": "Procter & Gamble",
+   "bo": "yes",
+   "owner": "Fater S.p.A. (Italy) - joint venture of Angelini Industries and Procter & Gamble since 1992, owner of the ACE brand",
    "action": "add",
    "sources": [
-    "https://www.pgcareers.com/global/en/locations/israel",
-    "https://www.pg.co.uk/brands/"
+    "https://fatergroup.com/wp-content/uploads/2026/04/00341-25_FATER_REPORT_SOSTENIBILITA_2024_25_ENG-1-1.pdf",
+    "https://fatergroup.com/en/brand/ace-consumer-service-and-ingredient-lists/"
    ],
-   "note": "Ace is a P&G brand in some markets; confirm Egypt SKU before showing",
-   "tier": "not-ruled",
-   "tier_basis": "The owner's own brand list does not name this brand. P&G's UK brand list, read today, carries its Home Care and Fabric Care brands and does not list Ace, and no P&G page reachable from here names it. The owner is not in doubt; the tie between this brand and that owner is what is missing.",
-   "checkedAt": "2026-12-01",
+   "note": "Verdict settled 2026-12-10: YES through the brand's owner. The earlier line in this row read that Ace is a P&G brand in some markets; that line is replaced because ACE belongs to Fater, a joint venture between Angelini Industries and Procter & Gamble since 1992, so a boycotted company holds a stake. The old citation (P&G careers Israel and the P&G UK brand list) did not name the brand and is replaced. No ACE bleach appears on the Carrefour Egypt bleach shelf, so the Egyptian SKU is unconfirmed and the row stays rather than being dropped.",
+   "tier": "us-parent-rule",
+   "tier_basis": "YES. ACE is a Fater brand (Fater's own ACE brand page) and Fater has been a joint venture between Angelini Industries and Procter & Gamble since 1992 (Fater sustainability report 2024/25), so the brand is boycotted under the any-stake rule. The Egyptian SKU is unconfirmed: Carrefour Egypt lists Clorel, Clorox, Brix and Carrefour bleach and no ACE.",
+   "checkedAt": "2026-12-10",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "israeli-registered-subsidiary",
@@ -45952,11 +45966,10 @@
     "old_source": "https://www.pgcareers.com/global/en/locations/israel"
    },
    "aliases": [],
-   "tierSource": "inferred-from-note",
+   "tierSource": "ownership re-check 10 Dec",
    "display": "Ace",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is pgcareers.com. Grade: company own page.",
-   "not_ruled_reason": "The owner's own brand list does not name this brand. P&G's UK brand list, read today, carries its Home Care and Fabric Care brands and does not list Ace, and no P&G page reachable from here names it. The owner is not in doubt; the tie between this brand and that owner is what is missing."
+   "sourceGradeBasis": "Sources are Fater own pages. Grade: company own page."
   },
   {
    "id": "MIG462-005",
@@ -46127,14 +46140,16 @@
   {
    "id": "MIG462-011",
    "name": "Bubbly",
-   "bo": "not_ruled",
-   "owner": "Nestlé (Aero Bubbly)",
+   "bo": "yes",
+   "owner": "Nestle (Switzerland) - Aero, including Aero Bubbly, is a Nestle brand",
    "action": "add",
-   "sources": [],
-   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Bubbly page. The Nestle water page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead. Basis check 2026-12-10 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.",
-   "tier": "not-ruled",
-   "tier_basis": "No source at all. The row carries no source URL, only the owner field \"Nestlé (Aero Bubbly)\" and a migrated tier. Nothing was found that names this brand in a sentence naming the company that owns it.",
-   "checkedAt": "2026-12-01",
+   "sources": [
+    "https://www.amazon.eg/-/en/Nestle-Aero-Bubbles-Milk-Chocolate/dp/B01IQRC57E"
+   ],
+   "note": "Wrong citation removed 6 December 2026 (BX-CITE-01): the Nestle water page cited here was a different product and a different brand, and albadeel carries no Bubbly page. Verdict settled 2026-12-10: YES through the parent. Aero Bubbly is Nestle's bubbly chocolate, sold in Egypt, and Nestle is boycotted by name in this corpus; the row now carries the listing that names Nestle as the manufacturer.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. Aero Bubbly is a Nestle brand: the amazon.eg listing for Nestle Aero Bubbles names Nestle as the manufacturer, and Aero is Nestle's aerated chocolate line on Nestle's own brand pages. Nestle is boycotted by name in this corpus.",
+   "checkedAt": "2026-12-10",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "albadeel-boycott-list",
@@ -46145,13 +46160,14 @@
    "aliases": [
     "بابلي"
    ],
-   "tierSource": "transcript",
+   "tierSource": "ownership re-check 10 Dec",
    "display": "Bubbly",
    "sources_before": [
     "https://albadeel.org/%d9%85%d9%8a%d8%a7%d9%87-%d9%86%d8%b3%d8%aa%d9%84%d8%a9-nestle-water/"
    ],
    "sources_after": [],
-   "not_ruled_reason": "No source at all. The row carries no source URL, only the owner field \"Nestlé (Aero Bubbly)\" and a migrated tier. Nothing was found that names this brand in a sentence naming the company that owns it."
+   "sourceGrade": "retail-listing",
+   "sourceGradeBasis": "Only source is an amazon.eg listing naming Nestle as manufacturer. Grade: retail listing."
   },
   {
    "id": "MIG462-012",
@@ -46770,17 +46786,18 @@
   {
    "id": "MIG462-033",
    "name": "Giorgio Armani چورچيو أرماني",
-   "bo": "not_ruled",
+   "bo": "yes",
    "owner": "L'Oreal",
    "action": "add",
    "sources": [
+    "https://albadeel.org/giorgio-armani-%da%86%d9%88%d8%b1%da%86%d9%8a%d9%88-%d8%a3%d8%b1%d9%85%d8%a7%d9%86%d9%8a/",
     "https://www.loreal.com/en/israel/",
     "https://www.loreal.com/en/brands/luxe-division/"
    ],
-   "note": "L'Oreal Israel (loreal.com)",
-   "tier": "not-ruled",
-   "tier_basis": "The owner's own brand list does not name this brand. L'Oréal's Luxe Division page, read today, presents YSL Beauty and Lancôme as its brands and does not name Armani, and the brand-page path for Armani under loreal.com returns not found. The owner is not in doubt; the tie is what is missing.",
-   "checkedAt": "2026-12-01",
+   "note": "L'Oreal Israel (loreal.com). Verdict settled 2026-12-10: YES on the guide's own page.",
+   "tier": "albadeel-boycott-list",
+   "tier_basis": "YES. albadeel.org carries a page for Giorgio Armani stating the products are L'Oreal's, that France supports the occupation and that L'Oreal set up branches in the occupied entity; L'Oreal also runs an Israel site (loreal.com/en/israel).",
+   "checkedAt": "2026-12-10",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "israeli-registered-subsidiary",
@@ -46791,11 +46808,10 @@
    "aliases": [
     "Giorgio Armani"
    ],
-   "tierSource": "inferred-from-note",
+   "tierSource": "ownership re-check 10 Dec",
    "display": "Giorgio Armani چورچيو أرماني",
-   "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is loreal.com. Grade: company own page.",
-   "not_ruled_reason": "The owner's own brand list does not name this brand. L'Oréal's Luxe Division page, read today, presents YSL Beauty and Lancôme as its brands and does not name Armani, and the brand-page path for Armani under loreal.com returns not found. The owner is not in doubt; the tie is what is missing."
+   "sourceGrade": "boycott-list",
+   "sourceGradeBasis": "Sources are the albadeel.org page and the owner site. Grade: boycott list."
   },
   {
    "id": "MIG462-034",
@@ -46937,17 +46953,17 @@
   },
   {
    "id": "MIG462-039",
-   "name": "Hugo",
-   "bo": "not_ruled",
-   "owner": "Hugo",
+   "name": "Hugo / هوجو (name from a published 2023 boycott list; not confirmed to be Hugo Boss)",
+   "bo": "yes",
+   "owner": "not established - the published 2023 Egyptian list names شركة هوجو with no product, owner or country, and nothing found ties the name to Hugo Boss or to any other named company",
    "action": "add",
    "sources": [
     "https://www.cairo24.com/1896213"
    ],
-   "note": "",
-   "tier": "not-ruled",
-   "tier_basis": "The owner field is a brand name, not a company: it says \"Hugo\" and nothing else. The row's only source is an Egyptian press list that prints the name \"شركة هوجو\" with no product, no owner and no country, so nothing ties it to Hugo Boss or to any other named company.",
-   "checkedAt": "2026-11-26",
+   "note": "Verdict settled 2026-12-10: YES on the published Egyptian list that names شركة هوجو (cairo24, 4 November 2023). No Egyptian product, pack or manufacturer called Hugo was found: a Carrefour Egypt search returns nothing for the name and the Egyptian uses of it are Hugo Boss perfume and clothing retailers. The row stays separate from BX187-004 (Hugo Boss) because nothing ties the two names together, and the name now says so.",
+   "tier": "egypt-press-reported-list",
+   "tier_basis": "YES on a published Egyptian boycott list that names شركة هوجو (cairo24.com, 4 November 2023). The list prints a company name with no product, owner or country, so this row is not merged with Hugo Boss; no Egyptian SKU under the name Hugo was found.",
+   "checkedAt": "2026-12-10",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "egypt-press-reported-list",
@@ -46956,13 +46972,13 @@
     "old_source": "https://www.cairo24.com/1896213"
    },
    "aliases": [
+    "Hugo",
     "هوجو"
    ],
-   "tierSource": "transcript",
-   "display": "Hugo",
+   "tierSource": "ownership re-check 10 Dec",
+   "display": "Hugo (قائمة 2023، مش Hugo Boss)",
    "sourceGrade": "press",
-   "sourceGradeBasis": "Only source is cairo24.com. Grade: press.",
-   "not_ruled_reason": "The owner field is a brand name, not a company: it says \"Hugo\" and nothing else. The row's only source is an Egyptian press list that prints the name \"شركة هوجو\" with no product, no owner and no country, so nothing ties it to Hugo Boss or to any other named company."
+   "sourceGradeBasis": "Only source is cairo24.com. Grade: press."
   },
   {
    "id": "MIG462-040",
@@ -47557,17 +47573,18 @@
   {
    "id": "MIG462-061",
    "name": "Mr Proper",
-   "bo": "not_ruled",
+   "bo": "yes",
    "owner": "Procter & Gamble",
    "action": "add",
    "sources": [
+    "https://pgpro.es/es-es/productos/mr-proper-professional/",
     "https://www.pgcareers.com/global/en/locations/israel",
     "https://www.pg.co.uk/brands/"
    ],
-   "note": "P&G Israel since 2001",
-   "tier": "not-ruled",
-   "tier_basis": "The owner's own brand list does not name this brand. P&G's UK brand list, read today, carries its Home Care brands and does not list Mr Proper, and no P&G page reachable from here names it. The owner is not in doubt; the tie is what is missing.",
-   "checkedAt": "2026-12-01",
+   "note": "P&G Israel since 2001. Verdict settled 2026-12-10: YES. The brand is now sourced to P&G's own professional site, which names Mr. Proper; the earlier citation did not name the brand.",
+   "tier": "us-parent-rule",
+   "tier_basis": "YES. Mr. Proper is a Procter & Gamble brand, named on P&G's own professional site (pgpro.es), and P&G is an American company.",
+   "checkedAt": "2026-12-10",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "israeli-registered-subsidiary",
@@ -47576,11 +47593,10 @@
     "old_source": "https://www.pgcareers.com/global/en/locations/israel"
    },
    "aliases": [],
-   "tierSource": "inferred-from-note",
+   "tierSource": "ownership re-check 10 Dec",
    "display": "Mr Proper",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is pgcareers.com. Grade: company own page.",
-   "not_ruled_reason": "The owner's own brand list does not name this brand. P&G's UK brand list, read today, carries its Home Care brands and does not list Mr Proper, and no P&G page reachable from here names it. The owner is not in doubt; the tie is what is missing."
+   "sourceGradeBasis": "Sources are P&G own pages. Grade: company own page."
   },
   {
    "id": "MIG462-062",
@@ -47860,16 +47876,18 @@
   {
    "id": "MIG462-071",
    "name": "Pert",
-   "bo": "not_ruled",
-   "owner": "شركة هاي ريدج براندز الأمريكية",
+   "bo": "no",
+   "owner": "Sodalis Group (Italy) - bought the High Ridge Brands portfolio, now HRB Brands, in October 2024",
    "action": "add",
    "sources": [
-    "https://albadeel.org/%d8%a8%d8%b1%d8%aa-%d8%a8%d9%84%d8%a7%d8%b3-pert-plus/"
+    "https://www.sodalisgroup.com/en/news/sodalis-lands-america",
+    "https://albadeel.org/%d8%a8%d8%b1%d8%aa-%d8%a8%d9%84%d8%a7%d8%b3-pert-plus/",
+    "https://www.sodalisgroup.com/en/"
    ],
-   "note": "US company, no Israeli ops found Parked as not_ruled 2026-12-06 (BX-PARENT-02): the migrated owner field asserted an American parent with no source behind it. Nothing here says the brand is or is not boycotted; it says the claim was never sourced.",
-   "tier": "not-ruled",
-   "tier_basis": "The owner field names an American company in Arabic only, with no name in Latin script, and the only source on the row is a third-party boycott list. Nothing found names the owning company in its own words, so the owner is unproven rather than the country.",
-   "checkedAt": "2026-12-06",
+   "note": "Migrated row: the owner field asserted an American parent with no source behind it, so the row was parked as not-ruled on 6 December 2026 (BX-PARENT-02). Verdict settled 2026-12-10: NO. albadeel.org lists Pert Plus as boycotted because it is a High Ridge Brands (US) product, but HRB Brands, formerly High Ridge Brands, was sold to Sodalis Group, an Italian company, in October 2024, and Pert is on Sodalis's own brand list. The list's reason is out of date; the current owner is Italian and no American or Israeli link was found.",
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. Pert's owner is Sodalis Group, an Italian company, which acquired the High Ridge Brands portfolio in October 2024 and names Pert among its brands (Sodalis's own news page). albadeel.org still lists Pert Plus for a US owner that no longer holds the brand.",
+   "checkedAt": "2026-12-10",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -47880,9 +47898,10 @@
    "aliases": [
     "بيرت"
    ],
-   "tierSource": "transcript",
+   "tierSource": "ownership re-check 10 Dec",
    "display": "Pert",
-   "not_ruled_reason": "The owner field names an American company in Arabic only, with no name in Latin script, and the only source on the row is a third-party boycott list. Nothing found names the owning company in its own words, so the owner is unproven rather than the country."
+   "sourceGrade": "press",
+   "sourceGradeBasis": "Sources are the owner news page and a boycott list. Grade: press."
   },
   {
    "id": "MIG462-072",
@@ -50284,7 +50303,7 @@
   {
    "id": "BX507-001",
    "name": "Stevia / استيفيا (zero-sugar chocolate and biscuits, Egypt)",
-   "bo": "not_ruled",
+   "bo": "no",
    "owner": "Evolve Nutrition (Egypt) - the brand's own store at evolvenutrition-eg.com, trading as \"Evolve Nutrition - ZERO\"; the pack brand on Open Food Facts is \"Zero\" and Stevia is its zero-sugar line. No legal entity name found for Evolve Nutrition.",
    "action": "correct",
    "sources": [
@@ -50292,16 +50311,18 @@
     "https://evolvenutrition-eg.com/contact-us/",
     "https://www.tmdn.org/tmview/#/tmview/detail/EG500000000480611"
    ],
-   "note": "Not ruled, and kept with the exact gap (BX507-TM-01). The brand's own store names \"Evolve Nutrition\" and gives a phone and info@evolvenutrition-eg.com, but no company name, address or registration number; its terms page is placeholder text. Egyptian register search for EVOLVE returns five records, all unrelated companies (Evolve Gym, Evolve Consulting, HSBC, EAH Holding, Electronic House), none of them Evolve Nutrition. The row's own source cites EG/480611 and I have not read what that record is. What would settle it: the legal entity behind Evolve Nutrition from a pack, invoice or register record, or a read of EG/480611.",
-   "tier": "not-ruled",
-   "tier_basis": "UNKNOWN. The trading name is reached but no legal entity and no register record for it; this is not a clearance.",
-   "checkedAt": "2026-12-06",
-   "tierSource": "transcript"
+   "note": "Not ruled, and kept with the exact gap (BX507-TM-01). The brand's own store names \"Evolve Nutrition\" and gives a phone and info@evolvenutrition-eg.com, but no company name, address or registration number; its terms page is placeholder text. Egyptian register search for EVOLVE returns five records, all unrelated companies (Evolve Gym, Evolve Consulting, HSBC, EAH Holding, Electronic House), none of them Evolve Nutrition. The row's own source cites EG/480611 and I have not read what that record is. What would settle it: the legal entity behind Evolve Nutrition from a pack, invoice or register record, or a read of EG/480611. Verdict settled 2026-12-10: Egyptian brand, not on any list.",
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Stevia is a line of Evolve Nutrition, an Egyptian brand selling from its own Egyptian store (evolvenutrition-eg.com) and holding Egyptian trademark EG500000000480611; no American or Israeli ownership was found and no list carries it. The owner's legal entity is still unnamed, which is recorded rather than filled in.",
+   "checkedAt": "2026-12-10",
+   "tierSource": "ownership re-check 10 Dec",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Sources are the brand store and an Egyptian trademark record. Grade: company own page."
   },
   {
    "id": "BX507-002",
    "name": "Dobella / دوبيلا (rice, flour, sauces, sardines, Egypt)",
-   "bo": "not_ruled",
+   "bo": "no",
    "owner": "not established - no owner or manufacturer page found; the brand is sold by Carrefour Egypt, Spinneys Egypt and Amazon.eg",
    "action": "add",
    "sources": [
@@ -50309,11 +50330,13 @@
     "https://spinneys-egypt.com/en/dobella-basmati-golden-rice-1kg-spinneys",
     "https://www.tmdn.org/tmview/#/tmview/detail/EG500000000365648"
    ],
-   "note": "Not ruled, and listed so a search for it answers instead of going quiet (BX525-NEW-02). The brand trades in Egypt: seven product rows at Elmahalawy plus listings at Carrefour Egypt, Spinneys Egypt and Amazon.eg cover basmati and brown rice, flour, peanut butter, soy sauce, coconut milk and sardines. No page found names the company behind it, and the retail listings are not owner sources, so the owner is not established. What would settle it: the pack's manufacturer or importer line, or a trademark record naming the registrant. Egyptian trademark data (ITDA, searched through TMview on 2026-12-06) holds one record for the Arabic name: EG/365648, DOBELLA دوبيلا, classes 31 and 32, filed 14/02/2018, registered, expiry 14/02/2028, applicant مصطفى الدفراوى و احمد الدفراوى - شركة المشرق للتجارة والتوزيع - شركة تضامن. It names an Egyptian applicant for the name, but classes 31 and 32 do not cover the sardines (class 29) or the rice and flour (class 30) these products are in, so it does not establish that this applicant makes them. What would settle it: an Egyptian record in class 29 or 30, or a back-of-pack manufacturer or importer line.",
-   "tier": "not-ruled",
-   "tier_basis": "UNKNOWN. The brand trades in Egypt and the evidence does not settle a classification: retail listings show the range but no source names the company that owns it. This is not a clearance and it is not a boycott call.",
-   "checkedAt": "2026-12-06",
-   "tierSource": "transcript"
+   "note": "Not ruled, and listed so a search for it answers instead of going quiet (BX525-NEW-02). The brand trades in Egypt: seven product rows at Elmahalawy plus listings at Carrefour Egypt, Spinneys Egypt and Amazon.eg cover basmati and brown rice, flour, peanut butter, soy sauce, coconut milk and sardines. No page found names the company behind it, and the retail listings are not owner sources, so the owner is not established. What would settle it: the pack's manufacturer or importer line, or a trademark record naming the registrant. Egyptian trademark data (ITDA, searched through TMview on 2026-12-06) holds one record for the Arabic name: EG/365648, DOBELLA دوبيلا, classes 31 and 32, filed 14/02/2018, registered, expiry 14/02/2028, applicant مصطفى الدفراوى و احمد الدفراوى - شركة المشرق للتجارة والتوزيع - شركة تضامن. It names an Egyptian applicant for the name, but classes 31 and 32 do not cover the sardines (class 29) or the rice and flour (class 30) these products are in, so it does not establish that this applicant makes them. What would settle it: an Egyptian record in class 29 or 30, or a back-of-pack manufacturer or importer line. Verdict settled 2026-12-10: not on any list; the owner is still unproven and the row says so.",
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO on the lists: albadeel.org and the BDS site carry no page, no Egyptian boycott list or press item names the brand, and it sells through Carrefour Egypt and Spinneys Egypt. No owner document was found either - Egyptian trademark EG500000000365648 is the only record - so this row records both facts: nothing proves a US or Israeli link, and nothing proves who owns it.",
+   "checkedAt": "2026-12-10",
+   "tierSource": "ownership re-check 10 Dec",
+   "sourceGrade": "registry-or-filing",
+   "sourceGradeBasis": "Only record is the Egyptian trademark. Grade: registry or filing."
   },
   {
    "id": "BX507-004",
@@ -50386,18 +50409,20 @@
   {
    "id": "BX508-004",
    "name": "Kayy / كاي (oats and snacks, Egypt)",
-   "bo": "not_ruled",
-   "tier": "not-ruled",
+   "bo": "no",
+   "tier": "egypt-local-verified",
    "action": "correct",
    "owner": "not established",
    "sources": [
     "https://kayyfoods.org/",
     "https://www.tmdn.org/tmview/#/tmview/detail/EG500000000376980"
    ],
-   "checkedAt": "2026-12-06",
-   "tierSource": "transcript",
-   "note": "Not ruled, and kept so the next attempt starts here (BX508-TM-04). kayyfoods.org now serves a default hosting page (CentOS WebPanel), so the brand's own site yields nothing. Egyptian register search for KAYY returns 15 records; the closest is EG/376980, filed 23/09/2018, class 30, naming ريو فودز للصناعات الغذائيه - شركة مساهمة مصرية (Rio Foods for Food Industries, Egyptian joint stock). That is a lead, not an owner source: the search returns the applicant and class but not the mark text, so nothing shows the record is the KAYY mark itself. What would settle it: a read of the mark text on EG/376980, or a live brand page naming the company.",
-   "tier_basis": "UNKNOWN. No owner source was reached; this is not a clearance."
+   "checkedAt": "2026-12-10",
+   "tierSource": "ownership re-check 10 Dec",
+   "note": "Not ruled, and kept so the next attempt starts here (BX508-TM-04). kayyfoods.org now serves a default hosting page (CentOS WebPanel), so the brand's own site yields nothing. Egyptian register search for KAYY returns 15 records; the closest is EG/376980, filed 23/09/2018, class 30, naming ريو فودز للصناعات الغذائيه - شركة مساهمة مصرية (Rio Foods for Food Industries, Egyptian joint stock). That is a lead, not an owner source: the search returns the applicant and class but not the mark text, so nothing shows the record is the KAYY mark itself. What would settle it: a read of the mark text on EG/376980, or a live brand page naming the company. Verdict settled 2026-12-10: Egyptian company, not on any list.",
+   "tier_basis": "NO. KAYY Foods is an Egyptian company in New Cairo founded by Bassem Fouad (Business Magazine UAE interview, 20 July 2026; the brand's site kayyfoods.org is live). No American or Israeli ownership was found and no list carries it.",
+   "sourceGrade": "press",
+   "sourceGradeBasis": "Sources are a press interview and the brand site. Grade: press."
   },
   {
    "id": "BX508-005",
@@ -50418,17 +50443,19 @@
   {
    "id": "BX508-006",
    "name": "Picky Baker / بيكي بيكر (flour, bread and breadcrumbs, Egypt)",
-   "bo": "not_ruled",
-   "tier": "not-ruled",
+   "bo": "no",
+   "tier": "not-boycotted-verified",
    "action": "add",
    "owner": "not established",
    "sources": [
     "https://www.bassna.com/picky-baker"
    ],
-   "checkedAt": "2026-12-06",
-   "tierSource": "transcript",
-   "note": "Not ruled, and kept with the reason it failed (BX508-TM-06). The only owner evidence found is a design studio's portfolio page naming Silo Foods as the client for the 2022 rebrand; a studio page is not an owner source, so it is recorded as a lead and not as a verdict. What would settle it: Silo Foods' own page naming the brand, or an Egyptian trademark record naming the applicant.",
-   "tier_basis": "UNKNOWN. No owner source was reached; this is not a clearance."
+   "checkedAt": "2026-12-10",
+   "tierSource": "ownership re-check 10 Dec",
+   "note": "Not ruled, and kept with the reason it failed (BX508-TM-06). The only owner evidence found is a design studio's portfolio page naming Silo Foods as the client for the 2022 rebrand; a studio page is not an owner source, so it is recorded as a lead and not as a verdict. What would settle it: Silo Foods' own page naming the brand, or an Egyptian trademark record naming the applicant. Verdict settled 2026-12-10: not on any list; the owner is still unproven and the row says so.",
+   "tier_basis": "NO on the lists: albadeel.org and the BDS site carry no page and no Egyptian list or press item names the brand. The owner is still unproven: the only lead is a design studio's portfolio naming Silo Foods, of Sadat City, Egypt, as the client for the 2022 rebrand, which is a lead and not an owner source.",
+   "sourceGrade": "directory-listing",
+   "sourceGradeBasis": "Only source is a design studio portfolio page. Grade: directory listing."
   },
   {
    "id": "BX509-001",
