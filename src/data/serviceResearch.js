@@ -5771,7 +5771,7 @@ export const SERVICE_RESEARCH = {
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "https://www.youm7.com/story/2026/10/19/7585112",
+     "source": "https://www.youm7.com/story/2026/10/19/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%B3%D8%B1%D9%8A%D8%B9%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%82-%D9%83%D9%8A%D9%81-%D8%AA%D8%B3%D8%AA%D8%AE%D8%B1%D8%AC-%D9%88%D8%AB%D8%A7%D8%A6%D9%82-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9-%D9%85%D9%86/7585112",
      "checkedAt": "2026-11-30"
     }
    ],
@@ -5790,7 +5790,7 @@ export const SERVICE_RESEARCH = {
     },
     {
      "label": "مصدر 2",
-     "url": "https://www.youm7.com/story/2026/10/19/7585112"
+     "url": "https://www.youm7.com/story/2026/10/19/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%B3%D8%B1%D9%8A%D8%B9%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%82-%D9%83%D9%8A%D9%81-%D8%AA%D8%B3%D8%AA%D8%AE%D8%B1%D8%AC-%D9%88%D8%AB%D8%A7%D8%A6%D9%82-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9-%D9%85%D9%86/7585112"
     }
    ]
   }

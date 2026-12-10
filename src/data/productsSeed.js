@@ -1602,7 +1602,7 @@ export const EGYPT_PRODUCTS_SEED = [
   {
     "name": "بيريل",
     "nameEn": "Birell",
-    "source": "https://food.gudq.com/p/6223000083758.html",
+    "source": "https://world.openfoodfacts.org/product/6223000083758/birell",
     "verifiedAt": "2026-12-01",
     "gtin": "06223000083758",
     "id": "06223000083758",
@@ -1628,7 +1628,7 @@ export const EGYPT_PRODUCTS_SEED = [
   {
     "name": "مياه حياة",
     "nameEn": "Hayat Water",
-    "source": "https://food.gudq.com/p/6223000716021.html",
+    "source": "https://world.openfoodfacts.org/product/6223000716021/%d9%85%d9%8a%d8%a7%d9%87-%d9%85%d8%b9%d8%af%d9%86%d9%8a%d8%a9-%d8%ad%d9%8a%d8%a7%d8%a9-hayat",
     "verifiedAt": "2026-12-01",
     "gtin": "06223000716021",
     "id": "06223000716021",

@@ -16,9 +16,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -41,9 +41,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -66,9 +66,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -91,9 +91,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -116,9 +116,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -141,9 +141,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -166,9 +166,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -191,9 +191,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -216,9 +216,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -241,9 +241,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -266,9 +266,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -291,9 +291,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -316,9 +316,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -341,9 +341,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -366,9 +366,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -391,9 +391,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -416,9 +416,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -441,9 +441,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -466,9 +466,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -491,9 +491,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -516,9 +516,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -541,9 +541,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -566,9 +566,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -591,9 +591,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -616,9 +616,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -641,9 +641,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -666,9 +666,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -691,9 +691,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -716,9 +716,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -741,9 +741,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -766,9 +766,9 @@ export const OFFICES_DIRECTORY = [
     "coordinatesNote": "المصدر الرسمي مش بينشر إحداثي",
     "sources": [
       {
-        "url": "https://www.youm7.com/story/2024/10/11/6735115",
+        "url": "https://www.youm7.com/story/2024/10/11/%D9%84%D9%88-%D8%B9%D8%A7%D9%8A%D8%B2-%D8%AA%D8%AC%D8%AF%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%AA%D9%83-%D8%B9%D9%86%D8%A7%D9%88%D9%8A%D9%86-%D9%88%D8%AA%D9%84%D9%8A%D9%81%D9%88%D9%86%D8%A7%D8%AA-%D8%AC%D9%85%D9%8A%D8%B9-%D8%B3%D8%AC%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/6735115",
         "kind": "news:youm7",
-        "checkedAt": "2024-10-11"
+        "checkedAt": "2026-12-10"
       },
       {
         "url": "https://khidmatyai.com/offices/civil/dqhlya.html",
@@ -1221,9 +1221,9 @@ export const OFFICES_DIRECTORY = [
         "checkedAt": "2026-10-21"
       },
       {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
+        "url": "https://www.youm7.com/story/2026/9/30/%D8%A3%D9%85%D8%A7%D9%83%D9%86-%D9%88%D8%AD%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A7%D8%AA-%D8%A8%D8%B9%D8%AF-%D9%82%D8%B1%D8%A7%D8%B1-%D8%A5%D9%84%D8%BA%D8%A7%D8%A1-%D8%B4%D8%B1%D8%B7-%D9%85%D8%B9%D8%AF%D8%A7%D8%AA/7563184",
         "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
+        "checkedAt": "2026-12-10"
       }
     ]
   },
@@ -1245,9 +1245,9 @@ export const OFFICES_DIRECTORY = [
         "checkedAt": "2026-10-21"
       },
       {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
+        "url": "https://www.youm7.com/story/2026/9/30/%D8%A3%D9%85%D8%A7%D9%83%D9%86-%D9%88%D8%AD%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A7%D8%AA-%D8%A8%D8%B9%D8%AF-%D9%82%D8%B1%D8%A7%D8%B1-%D8%A5%D9%84%D8%BA%D8%A7%D8%A1-%D8%B4%D8%B1%D8%B7-%D9%85%D8%B9%D8%AF%D8%A7%D8%AA/7563184",
         "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
+        "checkedAt": "2026-12-10"
       }
     ]
   },
@@ -1269,9 +1269,9 @@ export const OFFICES_DIRECTORY = [
         "checkedAt": "2026-10-21"
       },
       {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
+        "url": "https://www.youm7.com/story/2026/9/30/%D8%A3%D9%85%D8%A7%D9%83%D9%86-%D9%88%D8%AD%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A7%D8%AA-%D8%A8%D8%B9%D8%AF-%D9%82%D8%B1%D8%A7%D8%B1-%D8%A5%D9%84%D8%BA%D8%A7%D8%A1-%D8%B4%D8%B1%D8%B7-%D9%85%D8%B9%D8%AF%D8%A7%D8%AA/7563184",
         "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
+        "checkedAt": "2026-12-10"
       }
     ]
   },
@@ -1293,9 +1293,9 @@ export const OFFICES_DIRECTORY = [
         "checkedAt": "2026-10-21"
       },
       {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
+        "url": "https://www.youm7.com/story/2026/9/30/%D8%A3%D9%85%D8%A7%D9%83%D9%86-%D9%88%D8%AD%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A7%D8%AA-%D8%A8%D8%B9%D8%AF-%D9%82%D8%B1%D8%A7%D8%B1-%D8%A5%D9%84%D8%BA%D8%A7%D8%A1-%D8%B4%D8%B1%D8%B7-%D9%85%D8%B9%D8%AF%D8%A7%D8%AA/7563184",
         "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
+        "checkedAt": "2026-12-10"
       }
     ]
   },
@@ -1317,9 +1317,9 @@ export const OFFICES_DIRECTORY = [
         "checkedAt": "2026-10-21"
       },
       {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
+        "url": "https://www.youm7.com/story/2026/9/30/%D8%A3%D9%85%D8%A7%D9%83%D9%86-%D9%88%D8%AD%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A7%D8%AA-%D8%A8%D8%B9%D8%AF-%D9%82%D8%B1%D8%A7%D8%B1-%D8%A5%D9%84%D8%BA%D8%A7%D8%A1-%D8%B4%D8%B1%D8%B7-%D9%85%D8%B9%D8%AF%D8%A7%D8%AA/7563184",
         "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
+        "checkedAt": "2026-12-10"
       }
     ]
   },
@@ -1341,9 +1341,9 @@ export const OFFICES_DIRECTORY = [
         "checkedAt": "2026-10-21"
       },
       {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
+        "url": "https://www.youm7.com/story/2026/9/30/%D8%A3%D9%85%D8%A7%D9%83%D9%86-%D9%88%D8%AD%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A7%D8%AA-%D8%A8%D8%B9%D8%AF-%D9%82%D8%B1%D8%A7%D8%B1-%D8%A5%D9%84%D8%BA%D8%A7%D8%A1-%D8%B4%D8%B1%D8%B7-%D9%85%D8%B9%D8%AF%D8%A7%D8%AA/7563184",
         "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
+        "checkedAt": "2026-12-10"
       }
     ]
   },
@@ -1365,9 +1365,9 @@ export const OFFICES_DIRECTORY = [
         "checkedAt": "2026-10-21"
       },
       {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
+        "url": "https://www.youm7.com/story/2026/9/30/%D8%A3%D9%85%D8%A7%D9%83%D9%86-%D9%88%D8%AD%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A7%D8%AA-%D8%A8%D8%B9%D8%AF-%D9%82%D8%B1%D8%A7%D8%B1-%D8%A5%D9%84%D8%BA%D8%A7%D8%A1-%D8%B4%D8%B1%D8%B7-%D9%85%D8%B9%D8%AF%D8%A7%D8%AA/7563184",
         "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
+        "checkedAt": "2026-12-10"
       }
     ]
   },
@@ -1389,9 +1389,9 @@ export const OFFICES_DIRECTORY = [
         "checkedAt": "2026-10-21"
       },
       {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
+        "url": "https://www.youm7.com/story/2026/9/30/%D8%A3%D9%85%D8%A7%D9%83%D9%86-%D9%88%D8%AD%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A7%D8%AA-%D8%A8%D8%B9%D8%AF-%D9%82%D8%B1%D8%A7%D8%B1-%D8%A5%D9%84%D8%BA%D8%A7%D8%A1-%D8%B4%D8%B1%D8%B7-%D9%85%D8%B9%D8%AF%D8%A7%D8%AA/7563184",
         "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
+        "checkedAt": "2026-12-10"
       }
     ]
   },
@@ -1413,9 +1413,9 @@ export const OFFICES_DIRECTORY = [
         "checkedAt": "2026-10-21"
       },
       {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
+        "url": "https://www.youm7.com/story/2026/9/30/%D8%A3%D9%85%D8%A7%D9%83%D9%86-%D9%88%D8%AD%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A7%D8%AA-%D8%A8%D8%B9%D8%AF-%D9%82%D8%B1%D8%A7%D8%B1-%D8%A5%D9%84%D8%BA%D8%A7%D8%A1-%D8%B4%D8%B1%D8%B7-%D9%85%D8%B9%D8%AF%D8%A7%D8%AA/7563184",
         "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
+        "checkedAt": "2026-12-10"
       }
     ]
   },
@@ -1437,9 +1437,9 @@ export const OFFICES_DIRECTORY = [
         "checkedAt": "2026-10-21"
       },
       {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
+        "url": "https://www.youm7.com/story/2026/9/30/%D8%A3%D9%85%D8%A7%D9%83%D9%86-%D9%88%D8%AD%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A7%D8%AA-%D8%A8%D8%B9%D8%AF-%D9%82%D8%B1%D8%A7%D8%B1-%D8%A5%D9%84%D8%BA%D8%A7%D8%A1-%D8%B4%D8%B1%D8%B7-%D9%85%D8%B9%D8%AF%D8%A7%D8%AA/7563184",
         "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
+        "checkedAt": "2026-12-10"
       }
     ]
   },
@@ -1461,9 +1461,9 @@ export const OFFICES_DIRECTORY = [
         "checkedAt": "2026-10-21"
       },
       {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
+        "url": "https://www.youm7.com/story/2026/9/30/%D8%A3%D9%85%D8%A7%D9%83%D9%86-%D9%88%D8%AD%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A7%D8%AA-%D8%A8%D8%B9%D8%AF-%D9%82%D8%B1%D8%A7%D8%B1-%D8%A5%D9%84%D8%BA%D8%A7%D8%A1-%D8%B4%D8%B1%D8%B7-%D9%85%D8%B9%D8%AF%D8%A7%D8%AA/7563184",
         "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
+        "checkedAt": "2026-12-10"
       }
     ]
   },
@@ -1485,9 +1485,9 @@ export const OFFICES_DIRECTORY = [
         "checkedAt": "2026-10-21"
       },
       {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
+        "url": "https://www.youm7.com/story/2026/9/30/%D8%A3%D9%85%D8%A7%D9%83%D9%86-%D9%88%D8%AD%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A7%D8%AA-%D8%A8%D8%B9%D8%AF-%D9%82%D8%B1%D8%A7%D8%B1-%D8%A5%D9%84%D8%BA%D8%A7%D8%A1-%D8%B4%D8%B1%D8%B7-%D9%85%D8%B9%D8%AF%D8%A7%D8%AA/7563184",
         "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
+        "checkedAt": "2026-12-10"
       }
     ]
   },
@@ -1509,9 +1509,9 @@ export const OFFICES_DIRECTORY = [
         "checkedAt": "2026-10-21"
       },
       {
-        "url": "https://www.youm7.com/story/2026/9/30/7563184",
+        "url": "https://www.youm7.com/story/2026/9/30/%D8%A3%D9%85%D8%A7%D9%83%D9%86-%D9%88%D8%AD%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A7%D8%AA-%D8%A8%D8%B9%D8%AF-%D9%82%D8%B1%D8%A7%D8%B1-%D8%A5%D9%84%D8%BA%D8%A7%D8%A1-%D8%B4%D8%B1%D8%B7-%D9%85%D8%B9%D8%AF%D8%A7%D8%AA/7563184",
         "kind": "news:youm7",
-        "checkedAt": "2026-09-30"
+        "checkedAt": "2026-12-10"
       }
     ]
   },

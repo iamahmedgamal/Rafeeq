@@ -394,8 +394,8 @@ export const BATCH2_BRAND_LOGOS = {
   "tornado": {
     "src": "/brand-logos/batch2-tornado.png",
     "title": "TORNADO",
-    "source": "https://ik.imagekit.io/Elarabygroup/Brands/12/Tornado-logo.svg",
-    "identitySource": "https://ik.imagekit.io/",
+    "source": "https://www.elarabygroup.com/en",
+    "identitySource": "https://www.elarabygroup.com/en",
     "provenance": "first-party",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
@@ -412,7 +412,7 @@ export const BATCH2_BRAND_LOGOS = {
     "src": "/brand-logos/batch2-panda.png",
     "title": "Panda",
     "source": "https://savola.blob.core.windows.net/website/docs/default-source/custom-azure-uploads/panda-logo.png?sfvrsn=2c6bdcd7_1&Status=Master",
-    "identitySource": "https://savola.blob.core.windows.net/",
+    "identitySource": "https://www.savola.com/",
     "provenance": "first-party",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
