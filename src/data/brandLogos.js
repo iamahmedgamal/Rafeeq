@@ -39,7 +39,7 @@ const SIMPLE_ICONS_BRAND_LOGOS = {
   "carrefour": {
     "src": "/brand-logos/carrefour.svg",
     "title": "Carrefour",
-    "source": "https://www.carrefour.com/en",
+    "source": "https://en.wikipedia.org/wiki/File:Carrefour_logo_no_tag.svg",
     "license": null,
     "guidelines": null,
     "packageVersion": "16.38.1"
@@ -111,15 +111,15 @@ const SIMPLE_ICONS_BRAND_LOGOS = {
   "expedia": {
     "src": "/brand-logos/expedia.svg",
     "title": "Expedia",
-    "source": "https://www.expediagroup.com/",
+    "source": "https://brandfolder.com/portals/brand-expedia",
     "license": null,
-    "guidelines": "https://www.expediagroup.com/",
+    "guidelines": "https://brandfolder.com/portals/brand-expedia",
     "packageVersion": "16.38.1"
   },
   "kfc": {
     "src": "/brand-logos/kfc.svg",
     "title": "KFC",
-    "source": "https://global.kfc.com/",
+    "source": "https://global.kfc.com/asset-library/",
     "license": null,
     "guidelines": null,
     "packageVersion": "16.38.1"

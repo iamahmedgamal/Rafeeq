@@ -5771,6 +5771,7 @@ export const SERVICE_RESEARCH = {
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
+     "source": "https://www.youm7.com/story/2026/10/19/7585112",
      "checkedAt": "2026-11-30"
     }
    ],
@@ -5786,6 +5787,10 @@ export const SERVICE_RESEARCH = {
     {
      "label": "مصدر 1",
      "url": "https://www.vetogate.com/5756380"
+    },
+    {
+     "label": "مصدر 2",
+     "url": "https://www.youm7.com/story/2026/10/19/7585112"
     }
    ]
   }

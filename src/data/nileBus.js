@@ -15,7 +15,7 @@ export const NILE_BUS = {
       departs: 'تجمع 9:00 صباحًا من المظلات، ورحلات متتالية كل ساعتين تقريبًا. رحلة إمبابة تجمع 7:00 وتنطلق 7:30',
       returns: 'من 3:00 لـ 4:00 عصرًا',
       duration: 'من ساعتين لـ 4 ساعات ذهابًا وعودة، مع توقف من ساعتين لـ 3 ساعات في القناطر',
-      sources: ['https://www.almasryalyoum.com/news/details/4242915', 'https://www.algomhor.com/415140']
+      sources: ['https://www.almasryalyoum.com/news/details/4242915', 'https://www.youm7.com/story/2026/3/20/7348283', 'https://www.algomhor.com/415140']
     },
     {
       id: 'nb_short',

@@ -395,7 +395,7 @@ export const BATCH2_BRAND_LOGOS = {
     "src": "/brand-logos/batch2-tornado.png",
     "title": "TORNADO",
     "source": "https://ik.imagekit.io/Elarabygroup/Brands/12/Tornado-logo.svg",
-    "identitySource": "https://www.elarabygroup.com/en",
+    "identitySource": "https://ik.imagekit.io/",
     "provenance": "first-party",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
