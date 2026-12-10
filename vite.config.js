@@ -144,6 +144,7 @@ export default defineConfig({
             if (id.includes('lucide-react')) return 'icons'
             return 'vendor'
           }
+          if (id.includes('/src/data/transportPrices/')) return 'data-transport'
           if (id.includes('/src/data/')) return 'data'
           if (id.includes('/src/components/')) return 'components'
           if (id.includes('/src/admin/')) return 'admin'
