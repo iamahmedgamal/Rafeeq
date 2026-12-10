@@ -45,8 +45,14 @@ export function hijriForDay(dateKey, { calendarDay = null, egypt = false } = {})
 // provider's own date everywhere else. Two screens reading the same day must not answer differently, so the
 // prayer tab and the home header both come through here. A day the announcement does not settle still gets a
 // date, marked as an estimate, so a calculated day is never printed as the authority's statement.
+// The Hijri day itself, resolved once for anything that reads it: the date line and the fasting reminder both
+// come through here, so a month-start disagreement cannot put one part of the screen a day away from another.
+export function dayHijri({ dateKey = '', calendarDay = null, snapshot = null } = {}) {
+  return hijriForDay(dateKey, { calendarDay, egypt: isEgyptPlace(snapshot) })
+}
+
 export function hijriLineForDay({ dateKey = '', calendarDay = null, snapshot = null } = {}) {
-  const day = hijriForDay(dateKey, { calendarDay, egypt: isEgyptPlace(snapshot) })
+  const day = dayHijri({ dateKey, calendarDay, snapshot })
   const words = hijriApiToWords(day.date)
   if (!words) return ''
   return day.estimated ? `${words} ${HIJRI_ESTIMATE_MARK}` : words

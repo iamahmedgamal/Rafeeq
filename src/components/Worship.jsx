@@ -20,7 +20,7 @@ import { syncAllWidgets } from '../utils/widgets'
 import { onReconnect } from '../utils/reconnect'
 import { generateDhikrCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import { getCoordsIfAllowed, getCurrentCoords, getLocationPermissionState } from '../utils/location'
-import { hijriLineForDay } from '../utils/dailyEvents'
+import { dayHijri, hijriLineForDay } from '../utils/dailyEvents'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, Square, ArrowRight, Radio, Sparkles, CheckCircle2, Circle, X, Camera, ChevronDown, Sun, Moon, SunMedium } from 'lucide-react'
@@ -1187,7 +1187,13 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const prayerToday = dated.today
   const nextPrayer = timesUsable ? dated.next : null
   const prayerProg = timesUsable ? dated.progress : null
-  const fasting = getFastingReminder(prayerToday?.hijri, prayerClock, prayers?.timezone)
+  // The fasting reminder reads the same day the date line prints: Egypt's announced row in Egypt, the provider's
+  // date elsewhere. On a day no announcement settles it says only that the day may be the edge of the month,
+  // instead of suggesting a fast that could land on Eid.
+  const todayHijri = prayerToday?.dateKey
+    ? dayHijri({ dateKey: prayerToday.dateKey, calendarDay: prayerToday, snapshot: prayers })
+    : { date: prayerToday?.hijri || '', resolved: false }
+  const fasting = getFastingReminder(todayHijri.date, prayerClock, prayers?.timezone, { unresolved: !todayHijri.resolved })
   // The date on this screen is the same date the home header shows: Egypt's announced month row when the place
   // is in Egypt, the provider's own date only when there is no row for the day. The provider and Dar al-Ifta
   // disagree by a day at the start of some months, and one screen must not say a different day than the other.

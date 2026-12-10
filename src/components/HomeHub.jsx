@@ -2,7 +2,7 @@ import { prayerCityLabel, PRAYER_CITY_COORDS } from '../utils/prayerCities'
 import { dayCardTileTitle, homeTilesWithDayCard } from '../utils/homeTiles'
 import { hijriHomeLabel } from '../utils/hijriEgypt'
 import { dayTimesUsable } from '../utils/highLatitude'
-import { hijriLineForDay } from '../utils/dailyEvents'
+import { dayHijri, hijriLineForDay } from '../utils/dailyEvents'
 import { arDateTime, hijriWords, weekdayAr, remainingAr, arDate, todayIso } from '../utils/dateFormat'
 import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useRef, useState } from 'react'
@@ -243,6 +243,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const nextTrip=sectionActive('services')?upcomingTrip(ls.getJson('rfq_trips',[]),id=>SERVICE_IDS.has(id)):null
 
   const calendar=schedule.calendar
+  const todayCalendarDay=calendar?.find?.(d=>d?.dateKey===todayKey)||(pt?.dateKey===todayKey?pt:null)
   // A day whose times the app cannot stand behind has no next prayer to count down to: the card keeps its place
   // and drops the clock, and the prayer screen carries the reason.
   const dated=getDatedPrayerState(pt,calendar)
@@ -254,7 +255,10 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
         pt.gov&&!/GPS|موقعك الحالي/.test(pt.gov)?pt.gov:'حسب موقع الجهاز')
     : prayerCityLabel(pt?.city||pt?.gov)
 
-  const fr=pt?.dateKey===todayKey&&pt.hijri?getFastingReminder(pt.hijri,new Date(),pt.timezone):null
+  // The fasting line reads the same resolved day as the date above it, and an unsettled day is passed as
+  // unsettled so it can only say that the month edge is near.
+  const todayHijriDay=pt?.dateKey===todayKey?dayHijri({dateKey:todayKey,calendarDay:todayCalendarDay,snapshot:pt}):null
+  const fr=todayHijriDay?.date?getFastingReminder(todayHijriDay.date,new Date(),pt.timezone,{unresolved:!todayHijriDay.resolved}):null
   // The day of the next prayer, and only when it is not today: a countdown and a clock time say the rest.
   const npDay=np?.dateKey?prayerDayLabel(np.dateKey,todayKey,lang):''
   const hrs=np?Math.floor(np.minsLeft/60):0
@@ -278,7 +282,6 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   // two different days. The device's Umm al-Qura calendar is the first-run case only, before any schedule has
   // ever loaded. The announced table can also run out before the next month is published: the date still shows
   // and says which kind of date it is, «(تقدير)» being a calculated day and not Dar al-Ifta's statement.
-  const todayCalendarDay=calendar?.find?.(d=>d?.dateKey===todayKey)||(pt?.dateKey===todayKey?pt:null)
   const hijriTodayText=hijriLineForDay({ dateKey: todayKey, calendarDay: todayCalendarDay, snapshot: pt })
     ||hijriHomeLabel(hijriWords(new Date(),homeZone),false)
   // The thin line's two ends, and whether there is a line at all: with neither value nothing is drawn under
