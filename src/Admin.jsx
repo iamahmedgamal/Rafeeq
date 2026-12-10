@@ -965,7 +965,7 @@ function AdminSession({s}){
           {role==='owner'&&<div className="space-y-1.5 rounded-xl bg-paper p-2.5 dark:bg-night">
             <label className="block text-xs font-bold text-slate-500">إدارة اشتراك Pro (حدد عدد الأيام):</label>
             <div className="flex flex-wrap items-center gap-1.5">
-              {[7,30,90,365].map(dn=><button type="button" key={dn} onClick={()=>setU360Days(dn)} className={'min-h-11 sm:min-h-9 rounded-lg px-2 py-1 text-xs font-bold '+(Number(u360Days)===dn?'bg-brand text-white':'bg-white dark:bg-night-2')}>{dn} يوم</button>)}
+              {[7,30,90,365].map(dn=><button type="button" key={dn} onClick={()=>setU360Days(dn)} className={'min-h-11 sm:min-h-9 rounded-lg px-2 py-1 text-xs font-bold '+(Number(u360Days)===dn?'bg-brand/15 text-brand ring-1 ring-brand/40 dark:text-mint':'bg-white dark:bg-night-2')}>{dn} يوم</button>)}
               <input type="number" min="1" max="365" value={u360Days} onChange={e=>setU360Days(Math.max(1,Math.min(365,Number(e.target.value)||1)))} className="w-16 rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-bold dark:border-night-line dark:bg-night-2"/>
             </div>
             <div className="grid grid-cols-1 gap-2 pt-1 sm:grid-cols-2">
@@ -1247,7 +1247,7 @@ function AdminSession({s}){
                 </div>
                 <div className="rf-admin-subtabs flex flex-wrap gap-1.5">
                   {[['app','التطبيق والتحديثات'],['ui','المظهر والأقسام'],['content','الذكاء والأدوات'],['community','المجتمع والهاشتاجات']].map(([sk,sl])=>(
-                    <button key={sk} type="button" onClick={()=>setSetSub(sk)} className={'min-h-11 sm:min-h-9 shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold '+(setSub===sk?'bg-brand text-white':'bg-slate-100 text-slate-700 dark:bg-night dark:text-slate-200')}>{sl}</button>
+                    <button key={sk} type="button" onClick={()=>setSetSub(sk)} className={'min-h-11 sm:min-h-9 shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold '+(setSub===sk?'bg-brand/15 text-brand ring-1 ring-brand/40 dark:text-mint':'bg-slate-100 text-slate-700 dark:bg-night dark:text-slate-200')}>{sl}</button>
                   ))}
                 </div>
               </div>
@@ -1259,7 +1259,7 @@ function AdminSession({s}){
               <div><label className="mb-1 block text-xs font-bold">رابط Google Play (عند النشر يتحول زر الموقع تلقائياً)</label><input className={inp} dir="ltr" value={playUrl} onChange={e=>setPlayUrl(e.target.value)} placeholder="https://play.google.com/store/apps/details?id=eg.rafeeq.app"/></div>
               <div><label className="mb-1 block text-xs font-bold">رسالة تنبيه عامة أعلى التطبيق (اختياري)</label><input className={inp} value={notice} onChange={e=>setNotice(e.target.value)} placeholder="اتركه فارغاً لإخفاء التنبيه"/></div>
               <p className="text-xs font-bold text-brand">بناء اللوحة اللي بتقرا منها: v{APP_VERSION} (Build {APP_BUILD})</p>
-              <p className="text-xs">{publishedRelease?<>آخر بناء منشور (من release API): <bdi dir="ltr">v{publishedRelease.version||'—'} · Build {publishedRelease.build}</bdi>{Number(latestBuild||0)!==publishedRelease.build&&<> · المخزّن <bdi dir="ltr">{latestBuild||'—'}</bdi> متأخر عنه</>}</>:'آخر بناء منشور: لسه ما اتقرأش'}</p><div className="grid grid-cols-1 gap-2 sm:grid-cols-2"><Field label="أحدث رقم بناء OTA المنشور" hint="الرقم اللي اللوحة بتقارن بيه نسخة المستخدم. بيتغير لما تحفظ الإعدادات."><input className={inp} dir="ltr" type="number" value={latestBuild} onChange={e=>setLatestBuild(e.target.value)} placeholder="مثال: 175"/></Field></div>
+              <p className="text-xs">{publishedRelease?<>آخر بناء منشور (من release API): <bdi dir="ltr">v{publishedRelease.version||'—'} · Build {publishedRelease.build}</bdi>{latestBuild!==''&&Number(latestBuild)!==publishedRelease.build&&<> · المخزّن <bdi dir="ltr">{latestBuild}</bdi> متأخر عنه</>}</>:'آخر بناء منشور: لسه ما اتقرأش'}</p><div className="grid grid-cols-1 gap-2 sm:grid-cols-2"><Field label="أحدث رقم بناء OTA المنشور" hint="الرقم اللي اللوحة بتقارن بيه نسخة المستخدم. بيتغير لما تحفظ الإعدادات."><input className={inp} dir="ltr" type="number" value={latestBuild} onChange={e=>setLatestBuild(e.target.value)} placeholder="مثال: 175"/></Field></div>
               <div className="space-y-2 rounded-xl border border-line p-3 dark:border-night-line">
                 <h4 className="text-sm font-bold">مصادر تعريفات المرافق</h4>
                 <p className="text-xs">سجّل رابط التعريفة المطابقة للأرقام في الحاسبة وتاريخ مراجعتها. لو المصدر مفقود، الحاسبة هتعرض إن الأرقام محتاجة مراجعة.</p>

@@ -447,7 +447,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
             ['users', `الأعضاء${counts?` (${counts.members} إجمالي)`:''}`],
             ['moderation', `الفلاتر والمحجوز${counts?` (${counts.pendingReviews} معلّق)`:''}`]
           ].map(([k, l]) => (
-            <button key={k} onClick={() => setSub(k)} className={'min-h-11 sm:min-h-9 rounded-xl px-3 py-1.5 text-xs font-bold ' + (sub === k ? 'bg-brand text-white' : 'bg-slate-100 dark:bg-night')}>{l}</button>
+            <button key={k} onClick={() => setSub(k)} className={'min-h-11 sm:min-h-9 rounded-xl px-3 py-1.5 text-xs font-bold ' + (sub === k ? 'bg-brand/15 text-brand ring-1 ring-brand/40 dark:text-mint' : 'bg-slate-100 dark:bg-night')}>{l}</button>
           ))}
         </div>
       </div>

@@ -1334,6 +1334,13 @@ html.dark [data-av-chip] { background-color: rgb(var(--c-night-2)) !important; b
 .rf-admin-shell .rf-a-stat::after{ display: none !important; }
 .rf-admin-shell .rf-a-stat{ padding-bottom: 16px !important; overflow: visible !important; }
 .rf-admin-shell .rf-num,
+/* Four text steps and one number face. Every dashboard string snaps to 12 / 13.5 / 16 / 20, and a counter is
+   30. The 13px and 14px utilities collapse into the 13.5 step, so a screen cannot grow a fifth size by accident. */
+.rf-admin-shell .text-xs{ font-size: 12px !important; line-height: 1.5 !important; }
+.rf-admin-shell .text-sm{ font-size: 13.5px !important; line-height: 1.55 !important; }
+.rf-admin-shell .text-base{ font-size: 16px !important; line-height: 1.5 !important; }
+.rf-admin-shell .text-lg, .rf-admin-shell .text-xl, .rf-admin-shell .text-2xl{ font-size: 20px !important; line-height: 1.35 !important; }
+.rf-admin-shell [class*="text-[13px]"], .rf-admin-shell [class*="text-[13.5px]"], .rf-admin-shell [class*="text-[14px]"]{ font-size: 13.5px !important; }
 .rf-admin-shell .rf-a-stat-num{
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "tnum" 1, "lnum" 1;
@@ -1344,9 +1351,9 @@ html.dark [data-av-chip] { background-color: rgb(var(--c-night-2)) !important; b
   font-size: 30px !important; line-height: 1.05 !important; font-weight: 700 !important;
 }
 .rf-admin-shell .rf-a-stat-num bdi{ color: inherit !important; -webkit-text-fill-color: currentColor !important; background: none !important; }
-.rf-admin-shell .rf-a-stat-label{ color: rgb(var(--rf-ink-2)) !important; font-size: 13px !important; font-weight: 500 !important; line-height: 1.4 !important; }
+.rf-admin-shell .rf-a-stat-label{ color: rgb(var(--rf-ink-2)) !important; font-size: 13.5px !important; font-weight: 500 !important; line-height: 1.4 !important; }
 .rf-admin-shell .rf-a-stat-foot{ color: rgb(var(--rf-ink-3)) !important; font-size: 12px !important; line-height: 1.55 !important; }
-.rf-admin-shell h2.rf-card-title{ font-size: 14px !important; font-weight: 600 !important; color: rgb(var(--rf-ink-1)) !important; }
+.rf-admin-shell h2.rf-card-title{ font-size: 16px !important; font-weight: 600 !important; color: rgb(var(--rf-ink-1)) !important; }
 .rf-admin-shell .rf-card-sub{ color: rgb(var(--rf-ink-3)) !important; font-size: 12px !important; }
 /* Space groups things; a border on every edge groups nothing. */
 .rf-admin-main > section + section,
