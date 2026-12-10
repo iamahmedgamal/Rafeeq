@@ -1346,9 +1346,15 @@ html.dark [data-av-chip] { background-color: rgb(var(--c-night-2)) !important; b
   font-feature-settings: "tnum" 1, "lnum" 1;
   letter-spacing: -.01em;
 }
-.rf-admin-shell .rf-a-stat-num{
+/* Two fixed steps, as the stat component sets them: 30px for a number, 19px for a state word. This rule used to
+   force 30px on every value, which sized a state word like a figure and made a long one overflow its cell. */
+.rf-admin-shell .rf-a-stat-num:not(.rf-a-stat-text){
   color: rgb(var(--rf-ink-1)) !important;
   font-size: 30px !important; line-height: 1.05 !important; font-weight: 700 !important;
+}
+.rf-admin-shell .rf-a-stat-num.rf-a-stat-text{
+  color: rgb(var(--rf-ink-1)) !important;
+  font-size: 19px !important; line-height: 1.35 !important; font-weight: 700 !important;
 }
 .rf-admin-shell .rf-a-stat-num bdi{ color: inherit !important; -webkit-text-fill-color: currentColor !important; background: none !important; }
 .rf-admin-shell .rf-a-stat-label{ color: rgb(var(--rf-ink-2)) !important; font-size: 13.5px !important; font-weight: 500 !important; line-height: 1.4 !important; }
