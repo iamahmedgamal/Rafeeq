@@ -7,7 +7,7 @@ import { apiUrl } from '../utils/apiBase'
 import { adminApi } from './api'
 import { Button, Card, PageHeader } from './ui'
 import ConfirmModal from '../components/ui/ConfirmModal'
-import { packRows, packDiffers, packVersionText, publishedAtText, publisherText, publishResultText, countText, sizeBlockText, packLabel, packReaderLine, PACK_ROW_CAP } from './packPublishText'
+import { packRows, packDiffers, packVersionText, publishedAtText, publisherText, publishResultText, countText, sizeBlockText, packLabel, packReaderLine, droppedText, PACK_ROW_CAP } from './packPublishText'
 
 // The server has had a staff-only `publish_packs` action and no screen calling it, so the pack channel was empty and
 // every device kept using whatever it had. This is the door: it shows how many rows each class would publish, blocks
@@ -155,6 +155,7 @@ export default function AdminPacks({ publishedBuild = null }) {
         {blockText
           ? <p role="alert" className="mt-3 rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-800 dark:bg-rose-950/40 dark:text-rose-200">{blockText}</p>
           : <p className="mt-3 text-sm leading-6">كل الأقسام تحت الحد. النشر هيكتب باكدج لكل قسم باسم بصمة محتواه؛ اللي ما اتغيرش بياخد نفس البصمة، فالأجهزة مش هتنزّل حاجة.</p>}
+        {droppedText(preview?.dropped) && <p role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{droppedText(preview?.dropped)}</p>}
       </>}
       <p className="mt-3 text-sm leading-6">{readerLine}</p>
     </Card>
@@ -177,11 +178,12 @@ export default function AdminPacks({ publishedBuild = null }) {
             </tr>)}</tbody>
           </table>
         </div>
+        {droppedText(index?.dropped) && <p className="mt-3 rounded-xl bg-amber-50 p-3 text-sm font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">آخر نشر: {droppedText(index?.dropped)}</p>}
         <p className="mt-3 text-xs leading-6 text-slate-600 dark:text-slate-300">اللي الخادم بيخدّمه هو المانيفست اللي الأجهزة بتقراه، وبيتخزن على الحافة خمس دقايق، فممكن يتأخر عن آخر نشر بالوقت ده.</p>
       </>}
       {status && <p role="status" className="mt-3 text-sm font-bold">{status}</p>}
       {error && <p role="alert" className="mt-3 text-sm text-rose-700 dark:text-rose-300">{error}</p>}
     </Card>
-    <ConfirmModal open={confirm} title="تأكيد نشر الباكدجات" message={`هيتقرا كل قسم حي ويتكتب باكدج باسم بصمة محتواه، وبعدها يتكتب المانيفست. كل الأقسام تحت حد ${PACK_ROW_CAP} سجل. مش هيتبني ولا هيتدبلوي حاجة. تحب تنشر؟`} confirmText="انشر" confirmDisabled={busy} cancelDisabled={busy} error={error} onConfirm={publish} onCancel={() => { if (!busy) setConfirm(false) }} />
+    <ConfirmModal open={confirm} title="تأكيد نشر الباكدجات" message={`هيتقرا كل قسم حي ويتكتب باكدج باسم بصمة محتواه، وبعدها يتكتب المانيفست. كل الأقسام تحت حد ${PACK_ROW_CAP} سجل. مش هيتبني ولا هيتدبلوي حاجة.${droppedText(preview?.dropped) ? ` ${droppedText(preview?.dropped)}` : ''} تحب تنشر؟`} confirmText="انشر" confirmDisabled={busy} cancelDisabled={busy} error={error} onConfirm={publish} onCancel={() => { if (!busy) setConfirm(false) }} />
   </div>
 }

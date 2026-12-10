@@ -11,6 +11,11 @@
 // failed read, so the caller keeps its last good copy or its bundled floor.
 
 export const MAX_ROW_STRING = 600
+// A note is prose the owner writes for the reader, not a label, so it gets a longer ceiling than every other string.
+// The ceiling still exists: a field with no bound is a field that can quietly fill a pack document. 600 was shorter
+// than the notes the dashboard already holds, so a sourced note was being cut to fit the validator instead.
+export const LONG_TEXT_KEYS = Object.freeze(['note'])
+export const MAX_LONG_TEXT = 1200
 export const MAX_ROW_DEPTH = 3
 const BAD_TEXT = /<[^>]*>|javascript:|data:text/i
 
@@ -19,10 +24,24 @@ const BAD_TEXT = /<[^>]*>|javascript:|data:text/i
 // out on purpose. An allowlist of required fields fails open; this fails closed.
 export const OPTIONAL_BLANK = Object.freeze(['link', 'sourceUrl', 'sourceDate', 'source', 'notes'])
 
+// A blank price is allowed only where the row answers with a verdict instead of a number: a verdict row («مفيش تعريفة
+// منشورة») carries state and verdictText and no figure, and an empty price is how the whole app spells that row. Any
+// other blank price is a service the reader meets with no number at all, so it stays required and the row is dropped.
+// The condition is on the row, not on the field: 'price' is not in OPTIONAL_BLANK.
+export const VERDICT_STATES = Object.freeze(['not_published'])
+const filled = value => typeof value === 'string' && value.trim().length > 0
+const blankPrice = value => typeof value === 'string' && value.trim().length === 0
+export function rowHasVerdict(row) {
+  if (!row || typeof row !== 'object' || Array.isArray(row)) return false
+  if (VERDICT_STATES.includes(String(row.state || ''))) return true
+  return filled(row.verdictText) || filled(row.verdict)
+}
+
 export function usableValue(value, depth = 0, key = '') {
   if (value === null || value === undefined) return false
   if (typeof value === 'string') {
-    if (value.length > MAX_ROW_STRING || BAD_TEXT.test(value)) return false
+    const ceiling = LONG_TEXT_KEYS.includes(key) ? MAX_LONG_TEXT : MAX_ROW_STRING
+    if (value.length > ceiling || BAD_TEXT.test(value)) return false
     return value.trim().length > 0 || OPTIONAL_BLANK.includes(key)
   }
   if (typeof value === 'number') return Number.isFinite(value)
@@ -30,13 +49,19 @@ export function usableValue(value, depth = 0, key = '') {
   if (typeof value !== 'object') return false
   if (depth >= MAX_ROW_DEPTH) return false
   if (Array.isArray(value)) return value.every(v => usableValue(v, depth + 1, key))
-  return Object.entries(value).every(([k, v]) => usableValue(v, depth + 1, k))
+  // A nested row (a fee inside a service) follows the same rule as the top-level one: a blank price is allowed only
+  // where the object that carries it also carries the verdict that stands in for the number.
+  return Object.entries(value).every(([k, v]) => (k === 'price' && blankPrice(v) ? rowHasVerdict(value) : usableValue(v, depth + 1, k)))
 }
 
 export function rowUsable(row) {
   if (!row || typeof row !== 'object' || Array.isArray(row)) return false
   if (typeof row.id !== 'string' || !row.id) return false
-  return Object.entries(row).every(([key, value]) => usableValue(value, 0, key))
+  for (const [key, value] of Object.entries(row)) {
+    if (key === 'price' && blankPrice(value)) continue
+    if (!usableValue(value, 0, key)) return false
+  }
+  return !(blankPrice(row.price) && !rowHasVerdict(row))
 }
 
 // What the transit screen actually switches on (Transit.jsx): a hub, a managed train, a metro entry. Anything else
@@ -79,16 +104,36 @@ export const ROW_RULES = Object.freeze({
 
 export const PACK_CLASSES_WITH_RULES = Object.freeze(Object.keys(ROW_RULES))
 
-export function rowPasses(name, row) {
-  if (!rowUsable(row)) return false
+// Why a row was refused, in the row's own terms: the field that failed, so the publisher can name the row instead of
+// counting it. Null means the row passes.
+export function rowProblem(name, row) {
+  if (!row || typeof row !== 'object' || Array.isArray(row)) return 'shape'
+  if (typeof row.id !== 'string' || !row.id) return 'no-id'
+  for (const [key, value] of Object.entries(row)) {
+    if (key === 'price' && blankPrice(value)) continue
+    if (!usableValue(value, 0, key)) return `field:${key}`
+  }
+  if (blankPrice(row.price) && !rowHasVerdict(row)) return 'field:price'
   const rule = ROW_RULES[name]
-  return rule ? rule(row) === true : true
+  return rule && rule(row) !== true ? 'rule' : null
 }
 
+export function rowPasses(name, row) {
+  return rowProblem(name, row) === null
+}
+
+// A dropped row is a fact about the publish, not a detail to swallow: the caller gets the id and the reason and says
+// them out loud. `dropped` stays the count so every existing caller keeps working.
 export function sanitizeRows(name, rows) {
-  if (!Array.isArray(rows)) return { docs: [], dropped: 0 }
-  const kept = rows.filter(row => rowPasses(name, row))
-  return { docs: kept, dropped: rows.length - kept.length }
+  if (!Array.isArray(rows)) return { docs: [], dropped: 0, droppedRows: [] }
+  const docs = []
+  const droppedRows = []
+  for (const row of rows) {
+    const problem = rowProblem(name, row)
+    if (problem) droppedRows.push({ id: typeof row?.id === 'string' ? row.id : '', name: typeof row?.name === 'string' ? row.name : '', reason: problem })
+    else docs.push(row)
+  }
+  return { docs, dropped: droppedRows.length, droppedRows }
 }
 
 // The predicate a pack client hands to `accept`: the envelope has already been checked by the client, so this only

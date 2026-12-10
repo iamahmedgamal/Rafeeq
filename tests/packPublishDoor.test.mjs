@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { packLabel, packVersionText, publishedAtText, publisherText, packRows, packDiffers, publishResultText, PACK_LABELS, countText, sizeBlockText, PACK_ROW_CAP } from '../src/admin/packPublishText.js'
+import { packLabel, packVersionText, publishedAtText, publisherText, packRows, packDiffers, publishResultText, droppedText, PACK_LABELS, countText, sizeBlockText, PACK_ROW_CAP } from '../src/admin/packPublishText.js'
 import { stampPublisher, renderPacks, PACK_INDEX_PATH, packSizeGate, PACK_COLLECTIONS } from '../server/_packs.js'
 import { PACK_CLASSES } from '../src/utils/packManifest.js'
 
@@ -47,6 +47,15 @@ test('a publish result counts the classes it wrote, and refuses to claim a publi
   const text = publishResultText({ manifest })
   assert.match(text, /النشر رجع بدون أي باكدج/)
   assert.match(publishResultText({ manifest: { packs: {} } }), /بدون أي باكدج/)
+})
+
+test('a publish that refuses rows says which rows, before and after the press', () => {
+  const text = droppedText([{ class: 'services', id: 'fuel-prices', reason: 'field:note' }])
+  assert.match(text, /1 صف مش هيتنشر/)
+  assert.match(text, /fuel-prices/)
+  assert.equal(droppedText([]), '')
+  assert.equal(droppedText(undefined), '')
+  assert.match(publishResultText({ manifest: { packs: { services: 'a'.repeat(32) } }, dropped: [{ class: 'services', id: 'x' }] }), /1 صف مش هيتنشر/)
 })
 
 test('the publisher is stamped on the stored index and on the response, never inside the public manifest body', () => {

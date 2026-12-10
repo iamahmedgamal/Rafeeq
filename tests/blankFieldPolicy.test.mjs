@@ -35,6 +35,15 @@ test('an empty required field drops the row', () => {
   assert.equal(rowUsable(row({ state: '' })), false)
 })
 
+test('a blank price passes only when the row carries a verdict instead of a number', () => {
+  assert.equal(rowUsable(row({ price: '', state: 'not_published' })), true)
+  assert.equal(rowUsable(row({ price: '', state: 'reported', verdictText: 'مفيش تعريفة منشورة' })), true)
+  assert.equal(rowUsable(row({ price: '', state: 'reported', verdictText: '   ' })), false)
+  assert.equal(rowUsable(row({ price: '   ' })), false)
+  assert.equal(sanitizeRows('services', [row({ price: '', state: 'not_published' })]).docs.length, 1)
+  assert.equal(sanitizeRows('services', [row({ price: '' })]).dropped, 1)
+})
+
 test('markup, over-long, null and a missing id are still refused', () => {
   assert.equal(rowUsable(row({ link: '<script>x</script>' })), false)
   assert.equal(rowUsable(row({ link: 'ا'.repeat(601) })), false)

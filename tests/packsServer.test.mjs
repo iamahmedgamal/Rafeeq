@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
   MANIFEST_CACHE_SECONDS, PACK_CACHE_SECONDS, LIVE_CONTROL_CACHE_SECONDS, PACK_INDEX_PATH, packDocPath,
-  packHash, etagOf, cacheControl, ifNoneMatch, notModified,
+  packHash, stableJson, etagOf, cacheControl, ifNoneMatch, notModified,
   buildManifest, buildPack, buildPackDocument, buildLiveControl, renderPacks,
   handlePackManifest, handlePack, handleLiveControl
 } from '../server/_packs.js'
@@ -199,10 +199,40 @@ test('the pack body carries the envelope the client checks', () => {
   assert.equal(body.class, 'services')
   assert.equal(body.version, version)
   assert.equal(body.publishedAt, '2026-12-07T00:00:00.000Z')
-  assert.equal(version, packHash(JSON.stringify(body.rows)))
+  assert.equal(version, packHash(stableJson(body.rows)))
   const doc = buildPackDocument('appContent', { schemaVersion: 1, items: [] }, fixedNow())
   assert.equal(doc.body.class, 'appContent')
   assert.deepEqual(doc.body.document, { schemaVersion: 1, items: [] })
+})
+
+test('a verdict fee row with an empty price survives the pack', () => {
+  const fees = [{ label: 'الكيروسين (لتر)', price: '', state: 'not_published', verdictText: 'مفيش تعريفة منشورة', source: 'https://www.maspero.eg/x' }]
+  const { body, droppedRows } = buildPack('services', [{ id: 'fuel-prices', name: 'أسعار البنزين', fees }], fixedNow())
+  assert.equal(droppedRows.length, 0)
+  assert.equal(body.rows.length, 1)
+  assert.equal(body.rows[0].fees[0].price, '')
+})
+
+test('a long note is kept, and a note past the ceiling is refused by name', () => {
+  const kept = buildPack('services', [{ id: 'a', name: 'خدمة', note: 'س'.repeat(900) }], fixedNow())
+  assert.equal(kept.body.rows.length, 1)
+  const { body, droppedRows } = buildPack('services', [{ id: 'b', name: 'خدمة', note: 'س'.repeat(1300) }], fixedNow())
+  assert.equal(body.rows.length, 0)
+  assert.deepEqual(droppedRows.map(row => [row.id, row.reason]), [['b', 'field:note']])
+})
+
+test('a refused row is named in the publish, not just counted', () => {
+  const { dropped } = renderPacks({ collections: { services: [{ id: 'bad', name: null }, { id: 'ok', name: 'خدمة' }] }, documents: {}, now: fixedNow })
+  assert.deepEqual(dropped.map(row => [row.class, row.id, row.reason]), [['services', 'bad', 'field:name']])
+})
+
+test('key order is not content: the same row keeps its version', () => {
+  const one = buildPack('services', [{ id: 'a', name: 'خدمة' }], fixedNow())
+  const two = buildPack('services', [{ name: 'خدمة', id: 'a' }], fixedNow())
+  assert.equal(one.version, two.version)
+  const docOne = buildPackDocument('appContent', { schemaVersion: 1, items: [] }, fixedNow())
+  const docTwo = buildPackDocument('appContent', { items: [], schemaVersion: 1 }, fixedNow())
+  assert.equal(docOne.version, docTwo.version)
 })
 
 test('an unreadable kill-switch document falls back to "nothing withdrawn", not to a broken switch', () => {

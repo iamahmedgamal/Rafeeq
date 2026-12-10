@@ -34,6 +34,17 @@ export const packDocPath = (name, version) => `packs/${name}_${version}`
 const VERSION = /^[a-f0-9]{16,64}$/i
 
 export const packHash = text => createHash('sha256').update(String(text), 'utf8').digest('hex').slice(0, 32)
+// A version is a promise that the content changed, and JSON.stringify does not keep that promise: Firestore returns
+// map fields in a different order from one read to the next, so the same document hashed twice produced two versions
+// and every device re-downloaded a pack that said exactly what it already had. Key order is not content.
+export function stableJson(value) {
+  if (Array.isArray(value)) return '[' + value.map(stableJson).join(',') + ']'
+  if (value && typeof value === 'object') {
+    const keys = Object.keys(value).sort()
+    return '{' + keys.map(key => JSON.stringify(key) + ':' + stableJson(value[key])).join(',') + '}'
+  }
+  return JSON.stringify(value === undefined ? null : value)
+}
 export const etagOf = text => '"' + packHash(text) + '"'
 
 export function cacheControl(seconds, { immutable = false } = {}) {
@@ -75,13 +86,13 @@ export function buildManifest(packs, publishedAt) {
 }
 
 export function buildPack(name, rows, publishedAt) {
-  const { docs } = sanitizeRows(name, Array.isArray(rows) ? rows : [])
-  const version = packHash(JSON.stringify(docs))
-  return { version, body: { schemaVersion: 1, class: name, version, publishedAt, rows: docs } }
+  const { docs, droppedRows } = sanitizeRows(name, Array.isArray(rows) ? rows : [])
+  const version = packHash(stableJson(docs))
+  return { version, body: { schemaVersion: 1, class: name, version, publishedAt, rows: docs }, droppedRows }
 }
 
 export function buildPackDocument(name, document, publishedAt) {
-  const version = packHash(JSON.stringify(document))
+  const version = packHash(stableJson(document))
   return { version, body: { schemaVersion: 1, class: name, version, publishedAt, document } }
 }
 
@@ -149,8 +160,11 @@ export function renderPacks({ collections = {}, documents = {}, now = () => new 
   const publishedAt = now()
   const packs = {}
   const writes = []
+  // Rows the device would refuse, named rather than counted: a publish that quietly drops a row publishes a lie.
+  const dropped = []
   for (const name of PACK_COLLECTIONS) {
-    const { version, body } = buildPack(name, collections[name] || [], publishedAt)
+    const { version, body, droppedRows } = buildPack(name, collections[name] || [], publishedAt)
+    for (const row of droppedRows || []) dropped.push({ class: name, id: row.id, name: row.name, reason: row.reason })
     // An empty pack says nothing. Left in the manifest it costs every install one fetch, and it makes a class that has
     // no rows look like a class the owner emptied on purpose. A class the manifest does not name is already handled on
     // the device: packClient answers 'not-published' and the read falls through to Firestore and then the built-ins.
@@ -167,7 +181,7 @@ export function renderPacks({ collections = {}, documents = {}, now = () => new 
   }
   const manifest = buildManifest(packs, publishedAt)
   writes.push({ path: PACK_INDEX_PATH, data: { schemaVersion: 1, publishedAt, packs: manifest.packs } })
-  return { manifest, writes }
+  return { manifest, writes, dropped }
 }
 
 // A count that could not be read is not a count under the cap: unreadable blocks the publish just as a large one does.
@@ -212,12 +226,22 @@ export async function handlePackPreview(req, res, access) {
   const counts = {}
   for (const name of PACK_COLLECTIONS) counts[name] = await access.countCollection(name)
   const gate = packSizeGate(counts)
+  // The screen has to name the rows a publish would refuse before anyone presses it, so the preview reads the rows it
+  // is about to judge with the same reader and the same rules the publish uses. Nothing is written here.
+  const dropped = []
+  if (typeof access.readCollection === 'function') {
+    for (const name of PACK_COLLECTIONS) {
+      const rows = await access.readCollection(name, { limit: PACK_ROW_CAP })
+      if (rows === null) return readFailure(res)
+      for (const row of sanitizeRows(name, rows).droppedRows) dropped.push({ class: name, id: row.id, name: row.name, reason: row.reason })
+    }
+  }
   const documents = []
   for (const name of PACK_DOCUMENTS) {
     const doc = await access.readDoc('settings/' + name).catch(() => null)
     documents.push({ name, present: Boolean(doc && doc.ok === true && doc.data) })
   }
-  return res.status(200).json({ ok: true, cap: PACK_ROW_CAP, collections: PACK_COLLECTIONS.map(name => ({ name, rows: counts[name] })), documents, gate })
+  return res.status(200).json({ ok: true, cap: PACK_ROW_CAP, collections: PACK_COLLECTIONS.map(name => ({ name, rows: counts[name] })), documents, gate, dropped })
 }
 
 // Staff only. Renders every pack from the live collections and stores it keyed by its own content hash, then points
@@ -248,13 +272,17 @@ export async function handlePublishPacks(req, res, access, { now = () => new Dat
     const doc = await access.readDoc('settings/' + kind)
     if (doc && doc.ok === true && doc.data) documents[kind] = doc.data
   }
-  const { manifest, writes } = renderPacks({ collections, documents, now })
+  const { manifest, writes, dropped } = renderPacks({ collections, documents, now })
   const stamped = stampPublisher(manifest, writes, auth.email)
+  // The dropped rows are kept on the stored index beside the publisher: a screen that says "these rows were not
+  // published" is only worth reading if the server kept the same list.
+  const indexWrite = writes.find(write => write.path === PACK_INDEX_PATH)
+  if (indexWrite && dropped.length) indexWrite.data = { ...indexWrite.data, dropped: dropped.slice(0, 200) }
   for (const write of writes) {
     const result = await access.writeDoc(write.path, write.data)
     if (!result || result.ok !== true) return res.status(503).json({ error: 'write_failed', path: write.path })
   }
-  return res.status(200).json({ ok: true, manifest: stamped, written: writes.length })
+  return res.status(200).json({ ok: true, manifest: stamped, written: writes.length, dropped })
 }
 
 // ---------- Firestore adapter ----------

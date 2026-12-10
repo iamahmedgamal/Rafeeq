@@ -69,9 +69,20 @@ export function packReaderLine({ releaseState = 'error', releaseBuild = 0, store
   return `${head} آخر بناء منشور ${build}${lag}${tail}`
 }
 
+// A publish that refuses rows says which ones, by id, before and after the press: a row that disappears without a
+// word is the one failure this screen exists to prevent.
+export function droppedText(dropped) {
+  const list = Array.isArray(dropped) ? dropped.filter(row => row && typeof row === 'object') : []
+  if (!list.length) return ''
+  const named = list.slice(0, 6).map(row => `${packLabel(row.class)} · ${row.id || row.name || 'بدون هوية'}`)
+  const rest = list.length > named.length ? ` وغيرهم ${list.length - named.length}` : ''
+  return `${list.length} صف مش هيتنشر لأن التطبيق هيرفضه: ${named.join('، ')}${rest}. الصفوف دي مش هتدخل الباكدج، والتطبيق هيستخدم نسخته المدمجة منها.`
+}
+
 export function publishResultText(result) {
   const packs = result?.manifest?.packs && typeof result.manifest.packs === 'object' ? result.manifest.packs : {}
   const count = Object.keys(packs).length
-  if (!count) return 'النشر رجع بدون أي باكدج. اقرأ الحالة تاني قبل ما تعيد.'
-  return `اتنشر ${count} باكدج من ${PACK_CLASSES.length}. المانيفست اتحدّث، والأجهزة هتشوفه في أول قراءة بعد انتهاء الكاش.`
+  const dropped = droppedText(result?.dropped)
+  if (!count) return `النشر رجع بدون أي باكدج. اقرأ الحالة تاني قبل ما تعيد.${dropped ? ` ${dropped}` : ''}`
+  return `اتنشر ${count} باكدج من ${PACK_CLASSES.length}. المانيفست اتحدّث، والأجهزة هتشوفه في أول قراءة بعد انتهاء الكاش.${dropped ? ` ${dropped}` : ''}`
 }
