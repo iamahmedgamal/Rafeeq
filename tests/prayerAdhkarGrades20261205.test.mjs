@@ -15,7 +15,6 @@ const AUDITED = {
   m_asbahna: ['صحيح', 'مسلم'],
   m_bika_asbahna: ['صحيح', 'الترمذي'],
   m_sayyid: ['صحيح', 'البخاري'],
-  m_raditu: ['حسّنه بعض أهل العلم، وضعّفه الألباني', 'الترمذي'],
   m_afiya: ['حسن', 'أبو داود'],
   m_bismillah: ['صحيح', 'أبو داود'],
   m_hayyu: ['حسن', 'الترمذي'],
@@ -33,10 +32,8 @@ const AUDITED = {
   e_bismillah: ['صحيح', 'أبو داود'],
   e_tahlil: ['صحيح', 'متفق'],
   e_afwa: ['صحيح', 'أبو داود'],
-  e_raditu: ['حسّنه بعض أهل العلم، وضعّفه الألباني', 'الترمذي'],
   e_afiya: ['حسن', 'أبو داود'],
   e_subhan: ['صحيح', 'مسلم'],
-  e_fitra: ['صحيح', 'أحمد'],
   e_alim_ghayb: ['حسن', 'الترمذي'],
   e_hayyu: ['حسن', 'الترمذي'],
   // Added 05/12/2026 from the approved block, each read off its own page that evening.
@@ -56,7 +53,13 @@ const REMOVED = {
   e_ma_amsa: 'Abu Dawud 5073 — da‘if per al-Albani',
   m_salawat: 'tenfold salawat — da‘if (Silsilah Da‘ifa 5788, al-Albani retracted his hasan)',
   d_enter_home: 'Abu Dawud 5096 — da‘if per al-Albani (entering the house)',
-  m_ilman: 'Ibn Majah 925 — weak isnad (10 Dec 2026); the policy above ADHKAR keeps da‘if out of the set'
+  m_ilman: 'Ibn Majah 925 — weak isnad (10 Dec 2026); the policy above ADHKAR keeps da‘if out of the set',
+  // Taken out on 10 Dec 2026 after the ninety-row source audit, each with its own reason.
+  tr_market: 'Tirmidhi 3428 / Ibn Majah — da‘if per Darussalam and al-Albani; no replacement was added',
+  m_raditu: 'Tirmidhi 3389 — hasan gharib to al-Tirmidhi, da‘if to al-Albani; disputed, so it is out',
+  e_raditu: 'Tirmidhi 3389 — same narration as m_raditu, disputed grading, out with it',
+  e_fitra: 'the evening wording «أمسينا» is the shadhdh addition al-Albani rejected (Silsilah Sahihah 6/1230); the morning row m_fitra (Ahmad 15360) stays',
+  ist_dayn: 'ref named al-Tirmidhi with no number and no grade; no connected isnad was established, so it is out until one is found'
 }
 
 test('every audited dhikr is present, and its ref names the source it was verified against', () => {
@@ -85,13 +88,8 @@ test('the morning and evening endings of the same du‘a are not swapped', () =>
 test('a disputed grading is named in the row, not resolved silently', () => {
   const kursi = ADHKAR.find(entry => entry.id === 'p_kursi')
   assert.ok(kursi && kursi.ref.includes('ضعّفه الألباني') && kursi.ref.includes('حسّنه'), `p_kursi should name both sides: ${kursi && kursi.ref}`)
-  // Tirmidhi 3389 is hasan to some of the scholars and da'if to al-Albani, so both rows name both sides.
-  for (const id of ['m_raditu', 'e_raditu']) {
-    const row = ADHKAR.find(entry => entry.id === id)
-    assert.ok(row && row.ref.includes('حسّنه بعض أهل العلم') && row.ref.includes('ضعّفه الألباني'), `${id} should name both sides: ${row && row.ref}`)
-  }
-  const market = ADHKAR.find(entry => entry.id === 'tr_market')
-  assert.ok(market && market.ref.includes('ضعّفه الألباني') && market.ref.includes('صحّحه آخرون'), `tr_market should name both sides: ${market && market.ref}`)
+  // The rows whose grading is disputed (Tirmidhi 3389, Tirmidhi 3428) are out of the set as of 10 Dec 2026
+  // and are listed in REMOVED above, so a re-added row fails the test above instead of this one.
 })
 
 test('the clothing du‘a carries its number, the second half of Abu Dawud 4023', () => {
@@ -115,8 +113,6 @@ test('the counts that the narrations pin down are the counts the app shows', () 
     m_subhan: 100, // a hundred times, morning and evening — Muslim 2692
     e_subhan: 100,
     e_tahlil: 100, // a hundred times in a day — Bukhari 6403, Muslim 2691
-    m_raditu: 3,
-    e_raditu: 3
   }
   for (const [id, count] of Object.entries(expected)) {
     const item = ADHKAR.find(entry => entry.id === id)
@@ -142,16 +138,14 @@ test('what is narrated for both times is in both sets', () => {
   }
 })
 
-test('the fitra dhikr opens with the time it is said at, not with the other one', () => {
-  // Same narration, and it switches its first word with the time of day. An evening reader given
-  // «أصبحنا» repeats the morning words at night, which is worse than not having the row at all.
+test('the fitra dhikr opens with the time it is said at, and only that time is in the set', () => {
+  // Ahmad 15360 is narrated in the morning wording «أصبحنا». The evening rendering is the shadhdh
+  // addition al-Albani rejected (Silsilah Sahihah 6/1230), so the evening row is out as of 10 Dec 2026
+  // (see REMOVED above) rather than repeating the morning words at night.
   const morning = ADHKAR.find(entry => entry.id === 'm_fitra')
-  const evening = ADHKAR.find(entry => entry.id === 'e_fitra')
-  assert.ok(morning && evening)
+  assert.ok(morning)
   assert.match(morning.text, /^أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ/, `morning should open with أصبحنا: ${morning.text.slice(0, 30)}`)
-  assert.match(evening.text, /^أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ/, `evening should open with أمسينا: ${evening.text.slice(0, 30)}`)
-  assert.ok(!evening.text.includes('أَصْبَحْنَا'), 'the evening row still carries the morning wording')
-  assert.equal(evening.text.replace(/^أَمْسَيْنَا/, ''), morning.text.replace(/^أَصْبَحْنَا/, ''), 'the rest of the wording must be identical')
+  assert.ok(!ADHKAR.some(entry => entry.text.includes('أَمْسَيْنَا عَلَى فِطْرَةِ')), 'an evening fitra row is back in the set')
 })
 
 test('the morning and evening sets each carry a hundred-times tasbih', () => {
