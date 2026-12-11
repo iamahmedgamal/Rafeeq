@@ -16,3 +16,14 @@ Rule:
    (a main push can fire the Android workflow).
 4. The app's update check reads /api/account?action=android_release. Static /version.json is a pinned stale
    floor: leave it, and do not press the dashboard button that fills release settings from it.
+
+## The dashboard's API is the main site's, not its own origin (12/12/2026)
+
+`ijimmy` and `rafeeq-panel` serve the same build, but their own `/api` has no secrets: measured on 12/12/2026,
+`ijimmy` carried only `VITE_ANDROID_RELEASE_BUILD` and `VITE_ANDROID_RELEASE_VERSION`, while `rafeeq-eg` carried the
+nine secret values (`FIREBASE_SERVICE_ACCOUNT` among them). A relative `/api/...` call made from the panel therefore
+returns `503 service_unavailable`, and it does so quietly - the screen just shows an error state.
+
+So dashboard code never fetches a relative `/api` path. It goes through `adminApi(...)` or `apiUrl(...)`, which route
+panel hosts to `PROD_API_ORIGIN` (`src/utils/apiBase.js`, `src/utils/panelHosts.js`). Reading `/api/account?action=pack_manifest`
+on the panel's own origin is not a check of anything; it tests a path nothing calls.
