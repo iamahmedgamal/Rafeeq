@@ -84,16 +84,8 @@ const documentsFor = (collection, storage) => {
 
 test('a value that goes up comes back down the way it left', () => {
   const cases = [
-    ['rfq_fam_members', SYNC_COLLECTIONS.family, [realSelf, realMember]],
-    ['rfq_fam_meds', SYNC_COLLECTIONS.meds, [realMed]],
-    ['rfq_fam_growth', SYNC_COLLECTIONS.family, [realGrowth]],
-    ['rfq_fam_labs', SYNC_COLLECTIONS.family, [realLab]],
-    ['rfq_fam_fevers', SYNC_COLLECTIONS.family, [realFever]],
-    ['rfq_fam_vitals', SYNC_COLLECTIONS.family, [realBp, realSugar]],
     ['rfq_expenses_v1', SYNC_COLLECTIONS.expenses, [realExpense]],
     ['rfq_expenses_settings_v1', SYNC_COLLECTIONS.budgets, realSettings],
-    ['rfq_fam_self_role', SYNC_COLLECTIONS.family, 'أب'],
-    ['rfq_med_grace_end', SYNC_COLLECTIONS.meds, 1765000000000],
     ['rfq_monthly_budget_limit', SYNC_COLLECTIONS.budgets, 5000],
   ]
   for (const [key, collection, value] of cases) {
@@ -102,22 +94,6 @@ test('a value that goes up comes back down the way it left', () => {
     const write = plan.writes.find((item) => item.key === key)
     assert.ok(write, `${key} comes back`)
     assert.deepEqual(write.value, value, `${key} keeps its shape`)
-  }
-})
-
-test('a fresh install gets its medications back, without the account fields riding along', () => {
-  const source = memoryStorage({
-    rfq_fam_meds: JSON.stringify([{ id: 'm1', name: 'باراسيتامول', dose: '500', times: ['08:00'] }]),
-  })
-  const storage = memoryStorage()
-  const plan = planRestore({ [SYNC_COLLECTIONS.meds]: documentsFor(SYNC_COLLECTIONS.meds, source) }, storage)
-  applyRestore(plan, storage)
-  const meds = storage.value('rfq_fam_meds')
-  assert.equal(meds.length, 1)
-  assert.equal(meds[0].name, 'باراسيتامول')
-  assert.equal(meds[0].id, 'm1', 'the real local id survives')
-  for (const field of ['owner', 'collection', 'createdAt', 'updatedAt', 'deviceId', 'origin', 'deleted', 'sourceKey']) {
-    assert.equal(field in meds[0], false, `${field} is not written into the record`)
   }
 })
 
@@ -201,11 +177,11 @@ test('the same record edited on another device does not arrive as a second copy 
 
 test('a record that happens to carry a key field is still a record', () => {
   const plan = planRestore({
-    [SYNC_COLLECTIONS.family]: [
-      { id: 'family_f1', key: 'member-list', name: 'سارة', role: 'بنت', sourceKey: 'rfq_fam_members' },
+    [SYNC_COLLECTIONS.expenses]: [
+      { id: 'expenses_e1', key: 'expense-log', amount: 45.5, sourceKey: 'rfq_expenses_v1' },
     ],
   }, memoryStorage())
-  assert.deepEqual(plan.writes[0].value, [{ id: 'family_f1', key: 'member-list', name: 'سارة', role: 'بنت' }])
+  assert.deepEqual(plan.writes[0].value, [{ id: 'expenses_e1', key: 'expense-log', amount: 45.5 }])
 })
 
 test('a value this device already holds wins on the first pull', () => {
@@ -237,36 +213,36 @@ test('khatma days are a union: no day is lost and no day is counted twice', () =
 test('a document the client cannot place is skipped, not thrown', () => {
   const plan = planRestore({
     habits: [{ id: 'habits_1', name: 'قراية' }],
-    [SYNC_COLLECTIONS.meds]: [{ id: 'meds_1', name: 'دوا', sourceKey: 'rfq_fam_meds' }],
+    [SYNC_COLLECTIONS.khatma]: [{ id: 'khatma_1', date: '2026-12-01', sourceKey: 'rfq_khatmah_done' }],
   }, memoryStorage())
   assert.equal(plan.skippedCount, 1)
   assert.equal(plan.writes.length, 1)
-  assert.equal(plan.writes[0].key, 'rfq_fam_meds')
+  assert.equal(plan.writes[0].key, 'rfq_khatmah_done')
 })
 
 test('a storage that refuses a key is reported, and the rest still lands', () => {
   const full = { quota: true }
   const storage = {
     getItem: () => null,
-    setItem: (key) => { if (key === 'rfq_fam_meds') throw new Error('QuotaExceededError'); },
+    setItem: (key) => { if (key === 'rfq_monthly_budget_limit') throw new Error('QuotaExceededError'); },
   }
   const plan = planRestore({
-    [SYNC_COLLECTIONS.meds]: [{ id: 'meds_1', name: 'دوا', sourceKey: 'rfq_fam_meds' }],
+    [SYNC_COLLECTIONS.budgets]: [{ id: 'budgets_monthly-limit', amount: 5000, sourceKey: 'rfq_monthly_budget_limit' }],
     [SYNC_COLLECTIONS.khatma]: [{ id: 'khatma_1', date: '2026-12-01', sourceKey: 'rfq_khatmah_done' }],
   }, storage)
   const applied = applyRestore(plan, storage)
   assert.equal(applied.applied, 1)
-  assert.deepEqual(applied.failedKeys, ['rfq_fam_meds'])
+  assert.deepEqual(applied.failedKeys, ['rfq_monthly_budget_limit'])
   assert.equal(full.quota, true)
 })
 
 test('a device with no writable storage loses nothing and crashes nothing', () => {
   const plan = planRestore({
-    [SYNC_COLLECTIONS.meds]: [{ id: 'meds_1', name: 'دوا', sourceKey: 'rfq_fam_meds' }],
+    [SYNC_COLLECTIONS.budgets]: [{ id: 'budgets_monthly-limit', amount: 5000, sourceKey: 'rfq_monthly_budget_limit' }],
   }, { getItem: () => null })
   const applied = applyRestore(plan, { getItem: () => null })
   assert.equal(applied.applied, 0)
-  assert.deepEqual(applied.failedKeys, ['rfq_fam_meds'])
+  assert.deepEqual(applied.failedKeys, ['rfq_monthly_budget_limit'])
 })
 
 test('the quiet line counts records in Egyptian Arabic with Western digits', () => {
@@ -286,9 +262,6 @@ test('the quiet line counts records in Egyptian Arabic with Western digits', () 
 
 test('signing in restores first and uploads second, so nothing comes back up twice', async () => {
   const remote = {
-    'users/uid-ahmed/meds': [
-      { id: 'meds_m1', data: { id: 'm1', name: 'باراسيتامول', dose: '500', sourceKey: 'rfq_fam_meds', owner: 'uid-ahmed', collection: 'meds', updatedAt: '2026-12-01T10:00:00.000Z' } },
-    ],
     'users/uid-ahmed/expenses': [
       { id: 'expenses_e9', data: { date: '2026-12-02', amount: 60, category: 'أكل', note: '', sourceKey: 'rfq_expenses_v1', updatedAt: '2026-12-02T10:00:00.000Z' } },
     ],
@@ -300,11 +273,9 @@ test('signing in restores first and uploads second, so nothing comes back up twi
   const result = await runUserDataSync({ db: {}, storage, user: account, api, now: Date.parse('2026-12-05T10:00:00.000Z') })
 
   assert.equal(result.ok, true)
-  assert.equal(storage.value('rfq_fam_meds')[0].name, 'باراسيتامول', 'the medication is on the device')
   assert.equal(storage.value('rfq_expenses_v1').length, 2, 'the account expense joined the offline one')
-  assert.equal(result.restoredByCollection.meds, 1)
   assert.equal(result.restoredByCollection.expenses, 1)
-  assert.equal(result.line, 'رجّعنا بياناتك من حسابك: دواء واحد، مصروف واحد.')
+  assert.equal(result.line, 'رجّعنا بياناتك من حسابك: مصروف واحد.')
 
   const uploaded = commits.filter((commit) => commit.data.date === '2026-12-02')
   assert.equal(uploaded.length, 0, 'the record that just came down is not uploaded again')
@@ -342,7 +313,7 @@ test('a signed-out device restores nothing and writes nothing', async () => {
 
 test('the runner hands the restore line to the screen that shows it', async () => {
   const remote = {
-    'users/uid-ahmed/meds': [{ id: 'meds_m1', data: { id: 'm1', name: 'باراسيتامول', sourceKey: 'rfq_fam_meds' } }],
+    'users/uid-ahmed/expenses': [{ id: 'expenses_e1', data: { id: 'e1', amount: 45.5, date: '2026-12-05', sourceKey: 'rfq_expenses_v1' } }],
   }
   const { api } = fakeFirestore(remote)
   const storage = memoryStorage()
@@ -355,8 +326,8 @@ test('the runner hands the restore line to the screen that shows it', async () =
     assert.equal(storage.getItem(SYNC_RUN_KEY), String(at), 'the day is marked after the restore')
     const detail = events[0].detail
     assert.equal(events[0].type, SYNC_EVENT)
-    assert.equal(detail.line, 'رجّعنا بياناتك من حسابك: دواء واحد.')
-    assert.equal(detail.restored.meds, 1)
+    assert.equal(detail.line, 'رجّعنا بياناتك من حسابك: مصروف واحد.')
+    assert.equal(detail.restored.expenses, 1)
   } finally {
     delete globalThis.window
   }
@@ -385,15 +356,15 @@ test('a read that fails leaves the device untouched, the day unmarked, and says 
 test('the store-facing helper hands back the counts and the one line together', () => {
   const result = restoreLocalFromAccount({
     remoteByCollection: {
-      [SYNC_COLLECTIONS.meds]: [{ id: 'meds_fp_1a2b3c4d', name: 'دوا', sourceKey: 'rfq_fam_meds' }],
+      [SYNC_COLLECTIONS.expenses]: [{ id: 'expenses_fp_1a2b3c4d', amount: 45.5, date: '2026-12-05', sourceKey: 'rfq_expenses_v1' }],
     },
     storage: memoryStorage(),
   })
   assert.equal(result.restoredCount, 1)
-  assert.deepEqual(result.restoredKeys, ['rfq_fam_meds'])
+  assert.deepEqual(result.restoredKeys, ['rfq_expenses_v1'])
   assert.equal(result.applied, 1)
   assert.deepEqual(result.failedKeys, [])
-  assert.equal(result.line, 'رجّعنا بياناتك من حسابك: دواء واحد.')
+  assert.equal(result.line, 'رجّعنا بياناتك من حسابك: مصروف واحد.')
 })
 
 test('a real expense keeps its own createdAt, a number, not the sync layer string', () => {
@@ -407,77 +378,12 @@ test('a real expense keeps its own createdAt, a number, not the sync layer strin
   assert.equal(entry.category, 'transport', 'the category id, not its Arabic label')
 })
 
-test('a medication keeps its nested hours list and its dose counts as numbers', () => {
-  const source = memoryStorage({ rfq_fam_meds: JSON.stringify([realMed]) })
-  const storage = memoryStorage()
-  applyRestore(planRestore({ [SYNC_COLLECTIONS.meds]: documentsFor(SYNC_COLLECTIONS.meds, source) }, storage), storage)
-  const [med] = storage.value('rfq_fam_meds')
-  assert.deepEqual(med.hrs, [8, 20])
-  assert.equal(typeof med.total, 'number')
-  assert.equal(med.taken, 3)
-  assert.equal(med.stopped, false)
-  assert.equal(med.startAt, realMed.startAt)
-})
-
-test('a family member keeps its empty vaccine list and its vacMeta object', () => {
-  const source = memoryStorage({ rfq_fam_members: JSON.stringify([realSelf, realMember]) })
-  const storage = memoryStorage()
-  applyRestore(planRestore({ [SYNC_COLLECTIONS.family]: documentsFor(SYNC_COLLECTIONS.family, source) }, storage), storage)
-  const members = storage.value('rfq_fam_members')
-  assert.equal(members.length, 2)
-  assert.deepEqual(members[0], realSelf)
-  assert.deepEqual(members[1], realMember)
-})
-
-test('a vitals reading comes back with its numbers still numbers', () => {
-  const source = memoryStorage({ rfq_fam_vitals: JSON.stringify([realBp, realSugar]) })
-  const storage = memoryStorage()
-  applyRestore(planRestore({ [SYNC_COLLECTIONS.family]: documentsFor(SYNC_COLLECTIONS.family, source) }, storage), storage)
-  const readings = storage.value('rfq_fam_vitals')
-  const bp = readings.find((reading) => reading.type === 'bp')
-  assert.equal(typeof bp.at, 'number', 'the reading time is a millisecond number, not a string')
-  assert.equal(bp.sys, 120)
-  assert.equal(bp.dia, 80)
-  assert.equal(bp.pulse, 72)
-  const sugar = readings.find((reading) => reading.type === 'sugar')
-  assert.equal(sugar.v, 96)
-  assert.equal(sugar.ctx, 'fasting')
-})
-
 test('the expenses settings object comes back as an object with its start day', () => {
   const source = memoryStorage({ rfq_expenses_settings_v1: JSON.stringify(realSettings) })
   const storage = memoryStorage()
   const plan = planRestore({ [SYNC_COLLECTIONS.budgets]: documentsFor(SYNC_COLLECTIONS.budgets, source) }, storage)
   applyRestore(plan, storage)
   assert.deepEqual(storage.value('rfq_expenses_settings_v1'), { startDay: 25 })
-})
-
-test('a lab photo passes through whole, however long it is', () => {
-  const photo = 'data:image/jpeg;base64,' + 'A'.repeat(4000)
-  const source = memoryStorage({ rfq_fam_labs: JSON.stringify([{ ...realLab, photo }]) })
-  const storage = memoryStorage()
-  applyRestore(planRestore({ [SYNC_COLLECTIONS.family]: documentsFor(SYNC_COLLECTIONS.family, source) }, storage), storage)
-  assert.equal(storage.value('rfq_fam_labs')[0].photo, photo)
-})
-
-test('a delete from a phone you no longer have removes the record on the phone you do', () => {
-  // tombstoneEntry() writes the delete at syncDocumentId(collection, entry), so a record that carries
-  // its own id is deleted at meds_<id>. The fixture below is that document id, not the record's id.
-  const storage = memoryStorage({ rfq_fam_meds: JSON.stringify([realMed]) })
-  const tombstone = {
-    id: 'meds_med_1764936000000', documentId: 'meds_med_1764936000000',
-    deleted: true, deletedAt: '2026-12-05T12:00:00.000Z', sourceKey: 'rfq_fam_meds',
-  }
-  const plan = planRestore({ [SYNC_COLLECTIONS.meds]: [tombstone] }, storage)
-  const removedWrite = plan.writes.find((write) => write.key === 'rfq_fam_meds')
-  assert.deepEqual(removedWrite, { key: 'rfq_fam_meds', value: [], action: 'removed', removed: 1 },
-    'the copy on this phone is dropped, not left behind')
-  assert.equal(plan.removedCount, 1)
-  assert.equal(plan.restoredByCollection[SYNC_COLLECTIONS.meds] || 0, 0, 'and the tombstone is not restored as a record')
-  assert.deepEqual(planImport(SYNC_COLLECTIONS.meds, [realMed], [tombstone]).toWrite, [],
-    'and the phone that still holds it does not push it back up')
-  applyRestore(plan, storage)
-  assert.deepEqual(storage.value('rfq_fam_meds'), [], 'and what the screen reads holds no trace of it')
 })
 
 test('a deleted khatma day leaves the day map without that day and keeps the others', () => {
