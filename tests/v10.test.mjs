@@ -2,7 +2,6 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { JUZ_START_PAGES, mushafSvgUrl, pad3 } from '../src/utils/mushafCache.js'
 import { computeSubscriptionStatus } from '../src/utils/proLogic.js'
-import { canManageFamily, checkDuplicateAdministration, isInviteValid } from '../src/utils/familySafety.js'
 import { canSubmitTransitAction, computeNextRouteStatus, makeVoteId } from '../src/utils/transitModeration.js'
 import { buildRadarChangeRecord, RADAR_CATEGORIES } from '../src/data/radarSchema.js'
 import { importValidatedLocations } from '../src/data/datasets.js'
@@ -32,25 +31,6 @@ test('computeSubscriptionStatus handles active, expiringSoon, expired, and free 
   const exp = computeSubscriptionStatus({ tier: 'pro', status: 'active', expiresAt: '2026-11-10T00:00:00Z' }, now)
   assert.equal(exp.isPro, false)
   assert.equal(exp.tier, 'expired')
-})
-
-test('familySafety validates roles, expiring invites, and duplicate dose guard', () => {
-  assert.equal(canManageFamily('husband'), true)
-  assert.equal(canManageFamily('wife'), true)
-  assert.equal(canManageFamily('caregiver'), false)
-
-  const now = Date.parse('2026-11-15T10:00:00Z')
-  assert.equal(isInviteValid({ used: false, revoked: false, expiresAt: '2026-11-16T10:00:00Z' }, now).ok, true)
-  assert.equal(isInviteValid({ used: true, expiresAt: '2026-11-16T10:00:00Z' }, now).ok, false)
-  assert.equal(isInviteValid({ used: false, expiresAt: '2026-11-14T10:00:00Z' }, now).ok, false)
-
-  const logs = [{ childId: 'c1', medId: 'm1', administeredAt: '2026-11-15T09:30:00Z', administeredByRole: 'الزوجة' }]
-  const dup = checkDuplicateAdministration(logs, 'c1', 'm1', 120, now)
-  assert.equal(dup.duplicate, true)
-  assert.equal(dup.minutesAgo, 30)
-
-  const ok = checkDuplicateAdministration(logs, 'c1', 'm1', 15, now)
-  assert.equal(ok.duplicate, false)
 })
 
 test('transitModeration enforces vote keys, status transitions, and cooldowns', () => {

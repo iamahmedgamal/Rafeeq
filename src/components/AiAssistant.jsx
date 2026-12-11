@@ -12,7 +12,7 @@ import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent } from '../utils/appContent'
 import { uiTextMap } from '../utils/uiText'
 
-const WELCOME_EN = "Hi, I'm Rafeeq. Ask me about government services, metro and transit routes.")
+const WELCOME_EN = "Hi, I'm Rafeeq. Ask me about government services, metro and transit routes."
 export const CLIENT_TIMEOUT_MS = 25000
 // A smart answer that has not landed by now is not worth making someone stare at: show the saved directory answer instead.
 export const SOFT_WAIT_MS = 9000

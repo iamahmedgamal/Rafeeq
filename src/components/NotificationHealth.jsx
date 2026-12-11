@@ -100,7 +100,7 @@ export default function NotificationHealth() {
   const batteryOk = !v || v.batteryUnrestricted
   const blocked = v?.blockedChannels || 0
   const label = v ? v.label : 'بنتأكد…'
-  const summary = v ? notificationSummary(v, { blockedChannels: blocked, 'عشان توصلك أوقات الصلاة وتجديد أوراقك، صلّح البنود اللي تحت.' }) : ''
+  const summary = v ? notificationSummary(v, { blockedChannels: blocked, fixNote: 'عشان توصلك أوقات الصلاة وتجديد أوراقك، صلّح البنود اللي تحت.' }) : ''
   const tone = granted ? 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-brand-light' : denied ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300' : 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200'
 
   return (
@@ -127,7 +127,7 @@ export default function NotificationHealth() {
           )}
           {native && v?.hasDeviceInfo && (
             <Row ok={exactOk} warn icon={AlarmClock} title="المنبهات والتذكيرات"
-              note={exactOk ? null : 'من غيرها أندرويد ممكن يأخر الأذان والتذكيرات دقايق.')} action="فعّلها" onAction={async () => { await openExactAlarmSettings() }} />
+              note={exactOk ? null : 'من غيرها أندرويد ممكن يأخر الأذان والتذكيرات دقايق.'} action="فعّلها" onAction={async () => { await openExactAlarmSettings() }} />
           )}
           {native && v?.hasDeviceInfo && (!batteryOk || v.aggressiveOem) && (
             <Row ok={batteryOk && !v.aggressiveOem} warn icon={BatteryCharging} title="توفير البطارية"

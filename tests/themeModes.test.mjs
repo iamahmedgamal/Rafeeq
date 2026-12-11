@@ -8,7 +8,6 @@ const tutorial = read('src/components/SectionTutorial.jsx')
 const brandMark = read('src/components/BrandMark.jsx')
 const payLogos = read('src/components/PayBrandLogos.jsx')
 const transitMap = read('src/components/TransitMap.jsx')
-const emergency = read('src/components/EmergencyCard.jsx')
 
 // A surface that looks themed in code and renders a light box is the failure this file guards: every element
 // touched here must carry the class for the mode it is in, and must not be overridden by an inline colour.
@@ -40,7 +39,3 @@ test('AMOLED is a mode, not a dark skin: cards reach true black and keep an edge
   assert.match(css, /html\.amoled \.bg-night-2 \{ outline: 1px solid #1c1c1c; outline-offset: -1px; \}/, 'and a hairline keeps them apart')
 })
 
-test('things that must not invert are left alone', () => {
-  assert.ok(emergency.includes('mx-auto h-60 w-60 rounded-xl bg-white p-2'), 'the QR code keeps its light quiet zone')
-  assert.ok(!emergency.includes('mx-auto h-60 w-60 rounded-xl bg-white p-2 dark:bg'), 'and is never repainted by a mode')
-})

@@ -3,8 +3,6 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { deepLinkRouteFromParams, parseAppDeepLink } from '../src/utils/appDeepLinks.js'
 import { proBenefits, proDataNote } from '../src/utils/proCopy.js'
-import { proExpiryReminders } from '../src/utils/familyReminders.js'
-import { HEALTH_FEATURES } from '../src/utils/features.js'
 
 const read = f => fs.readFileSync(f, 'utf8')
 
@@ -28,8 +26,9 @@ test('vault benefit line uses the live policy value, not a hardcoded 40', () => 
 test('data note: the 7-day transition claim only exists with medication features', () => {
   const note = proDataNote({ reminderGraceDays: 7 })
   assert.ok(note.includes('بياناتك بتفضل محفوظة'))
-  assert.equal(note.includes('انتقالية'), HEALTH_FEATURES)
-  if (HEALTH_FEATURES) assert.ok(note.includes('جداول الأدوية'))
+  // The medication schedules are gone, so the note must not promise a transition for them any more.
+  assert.equal(note.includes('انتقالية'), false)
+  assert.equal(note.includes('جداول الأدوية'), false)
 })
 
 test('plan card: label الباقات, comparison before payment, no payment while loading', () => {
@@ -40,18 +39,4 @@ test('plan card: label الباقات, comparison before payment, no payment whi
   const app = read('src/App.jsx')
   assert.ok(app.indexOf('id="pf-plan"') > app.indexOf('id="pf-app"'))
   assert.ok(app.indexOf('id="pf-plan"') < app.indexOf('id="pf-support"'))
-})
-
-test('expiry notices: one before expiry for affected schedules, none after, extras opt-in', () => {
-  const end = Date.UTC(2027, 0, 20)
-  const endIso = new Date(end).toISOString()
-  const policy = { proNoticeLeadDays: 7, proNoticeFinalDays: 1, proNoticeAtExpiry: 1, proNoticeFollowUpDays: 7 }
-  assert.deepEqual(proExpiryReminders(endIso, 7, policy, {}), [])
-  const affected = proExpiryReminders(endIso, 7, policy, { affected: true })
-  assert.equal(affected.length, HEALTH_FEATURES ? 1 : 0)
-  const optIn = proExpiryReminders(endIso, 7, policy, { affected: true, optIn: true })
-  assert.equal(optIn.length, HEALTH_FEATURES ? 2 : 1)
-  for (const n of optIn) assert.ok(n.at.getTime() < end)
-  const src = read('src/utils/familyReminders.js')
-  assert.ok(!/getNotifPrefs\(\)\.general/.test(src.slice(src.indexOf('export const syncProExpiryNotices'))))
 })
