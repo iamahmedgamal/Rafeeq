@@ -18,8 +18,8 @@ test('the widget list offers the three cards', () => {
   for (const id of ['hijri', 'tasbih', 'ramadan']) {
     assert.match(widgets, new RegExp(`\\{ id: '${id}',`), id)
   }
-  // The nine «مواقيت» widgets are not what was asked for: the list stays the app's own five plus these three.
-  assert.equal((widgets.match(/\{ id: '/g) || []).length >= 8, true)
+  // The nine «مواقيت» widgets are not what was asked for: the list stays the app's own four plus these three.
+  assert.equal((widgets.match(/\{ id: '/g) || []).length >= 7, true) // the medication card left with the health section
 })
 
 test('the snapshot carries today\'s Hijri date from the same table the app prints', () => {
