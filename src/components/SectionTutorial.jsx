@@ -5,6 +5,7 @@ import { useModal } from '../utils/useModal'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent } from '../utils/appContent'
 import { UI_TEXT, uiTextMap } from '../utils/uiText'
+import { entitlementPolicy } from '../utils/entitlements'
 
 // The heading, the summary line and the card label of each guide are dashboard strings (see uiText.js). The
 // numbered steps below stay in code: a step that carries a figure, a plan name or a promise must not be rewritable.
@@ -95,7 +96,7 @@ export const SECTION_TUTORIALS = {
     subtitle: 'مستنداتك على جهازك فقط',
     steps: [
       'احفظ صور البطاقة، الباسبور، أو عقودك محلياً برقم سري أو بصمة الموبايل.',
-      'الخزنة بتاخد مستند واحد على الباقة المجانية. مع Pro لحد 40 مستند، وتقدر تنزّل أو تحذف أي مستند محفوظ.',
+      p => `الخزنة بتاخد ${p.freeDocuments} مستند على الباقة المجانية. مع Pro لحد ${p.proDocuments} مستند، وتقدر تنزّل أو تحذف أي مستند محفوظ.`,
       'كل الملفات تبقى على جهازك. لو فعّلت النسخة السحابية المشفّرة بنفسك، بتترفع مشفّرة على حسابك.'
     ]
   },
@@ -134,6 +135,8 @@ let suppressNextOpen = false
 
 export default function SectionTutorial({ tab, openSignal = 0 }) {
   const tx = uiTextMap(usePublishedConfig('appContent', normalizeAppContent))
+  // A step that carries a figure takes it from the published entitlement policy, so the guide cannot drift from the limits.
+  const policy = usePublishedConfig('entitlements', entitlementPolicy)
   const base = SECTION_TUTORIALS[tab]
   // Only the fields this section actually carries are resolved, so a section without an about line keeps not having one.
   const data = base && { ...base, ...Object.fromEntries(['about', 'title', 'subtitle'].filter(f => base[f] !== undefined).map(f => [f, tx(`tour-${tab}-${f}`)])) }
@@ -196,10 +199,10 @@ export default function SectionTutorial({ tab, openSignal = 0 }) {
           <button type="button" onClick={dismiss} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-paper text-slate-600 dark:bg-night dark:text-slate-200" aria-label="إغلاق"><X size={18} /></button>
         </div>
         <ol className="space-y-3 text-[13px] leading-6 text-ink dark:text-slate-200">
-          {data.steps.map((s, idx) => (
+          {data.steps.map((step, idx) => (
             <li key={idx} className="flex items-start gap-3">
               <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-mint-wash text-xs font-bold text-brand dark:bg-brand/20">{idx + 1}</span>
-              <span>{s}</span>
+              <span>{typeof step === 'function' ? step(policy) : step}</span>
             </li>
           ))}
         </ol>
