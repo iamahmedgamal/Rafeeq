@@ -98,8 +98,9 @@ function PlayBadge({ href, top, name, size = '' }) {
     <svg viewBox="0 0 24 24" aria-hidden="true">{PLAY_PATHS.map(p => <path key={p.fill} d={p.d} fill={p.fill} />)}</svg>
     <span className="rs-play-text"><span className="rs-play-top">{top}</span><span className="rs-play-name">{name}</span></span>
   </>
-  // Not public yet: a plain line, not a button and not a link.
-  if (!href) return <span className="rs-play-line">{top} {name}</span>
+  // No listing yet: say nothing. The install page states plainly that Rafeeq is not on Play, so the site
+  // cannot advertise a store the app is not in.
+  if (!href) return null
   return (
     <a href={href} target="_blank" rel="noreferrer" className={cls}>{inner}</a>
   )
@@ -238,7 +239,8 @@ export default function SiteLanding() {
   })
 
   const { showMockups, copy, customFaqs, playStoreUrl } = resolveLandingSettings(cfg, pricing, lang, APK_URL)
-  const dlUrl = androidRelease?.apkUrl || ''
+  // The release fetch can fail on the landing build; the download link still points at the published file.
+  const dlUrl = androidRelease?.apkUrl || cfg.apkUrl || APK_URL
   const dlLabel = copy.landingCta || landingCopyDefault('landingCta', lang)
   const [titleLine1, titleLine2] = landingCopyLines('landingTitle', lang)
   // «نقرات تحميل» (download clicks, not downloads or installs): at most one per version per browser session.
