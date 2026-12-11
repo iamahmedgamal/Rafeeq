@@ -1465,117 +1465,8 @@ export default {
    "fallback": true,
    "fallbackText": "المصدر لسه مش متأكد"
   },
-  "state-treatment": {
-   "page": {
-    "url": "https://www.smcegy.com/site/Services/Details.aspx?id=860",
-    "title": "الإدارة العامة للمجالس الطبية المتخصصة : كفية عمل قرار علاج على نفقة الدولة",
-    "readDate": "2026-12-08"
-   },
-   "kept": [
-    {
-     "n": 1,
-     "text": "صورة بطاقة إثبات الشخصية، بحسب رد المجالس الطبية.",
-     "basis": "page-body",
-     "sources": [
-      {
-       "url": "https://www.smcegy.com/site/Services/Details.aspx?id=860",
-       "title": "الإدارة العامة للمجالس الطبية المتخصصة : كفية عمل قرار علاج على نفقة الدولة"
-      }
-     ]
-    },
-    {
-     "n": 2,
-     "text": "تقرير لجنة ثلاثية بالحالة يتضمن التشخيص والعلاج المطلوب.",
-     "basis": "page-body",
-     "sources": [
-      {
-       "url": "https://www.smcegy.com/site/Services/Details.aspx?id=860",
-       "title": "الإدارة العامة للمجالس الطبية المتخصصة : كفية عمل قرار علاج على نفقة الدولة"
-      }
-     ]
-    },
-    {
-     "n": 3,
-     "text": "الأبحاث الدالة على التشخيص وبيان الموقف من التأمين الصحي، بحسب الجهة.",
-     "basis": "page-body",
-     "sources": [
-      {
-       "url": "https://www.smcegy.com/site/Services/Details.aspx?id=860",
-       "title": "الإدارة العامة للمجالس الطبية المتخصصة : كفية عمل قرار علاج على نفقة الدولة"
-      }
-     ]
-    }
-   ],
-   "removed": [],
-   "fallback": false
-  },
-  "universal-health": {
-   "page": {
-    "url": "https://uhia.gov.eg/%d8%a7%d9%84%d8%aa%d8%b3%d8%ac%d9%8a%d9%84-%d8%a8%d8%a7%d9%84%d9%86%d8%b8%d8%a7%d9%85/",
-    "title": "التسجيل بالنظام - هيئة التأمين الصحي الشامل",
-    "readDate": "2026-12-08"
-   },
-   "kept": [
-    {
-     "n": 1,
-     "text": "صور بطاقات الرقم القومي السارية للعائل وأفراد الأسرة، الوجهين، حسب قائمة الهيئة المنشورة.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://uhia.gov.eg/%d8%a7%d9%84%d8%aa%d8%b3%d8%ac%d9%8a%d9%84-%d8%a8%d8%a7%d9%84%d9%86%d8%b8%d8%a7%d9%85/",
-       "title": "التسجيل بالنظام - هيئة التأمين الصحي الشامل"
-      }
-     ]
-    },
-    {
-     "n": 2,
-     "text": "شهادات ميلاد مميكنة للأبناء تحت 15 سنة حسب القائمة؛ راجع استثناء حديثي الولادة في الملاحظة.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://uhia.gov.eg/%d8%a7%d9%84%d8%aa%d8%b3%d8%ac%d9%8a%d9%84-%d8%a8%d8%a7%d9%84%d9%86%d8%b8%d8%a7%d9%85/",
-       "title": "التسجيل بالنظام - هيئة التأمين الصحي الشامل"
-      }
-     ]
-    },
-    {
-     "n": 3,
-     "text": "صورة وثيقة الزواج المميكنة، وقيد عائلي إن تطلب الأمر.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://uhia.gov.eg/%d8%a7%d9%84%d8%aa%d8%b3%d8%ac%d9%8a%d9%84-%d8%a8%d8%a7%d9%84%d9%86%d8%b8%d8%a7%d9%85/",
-       "title": "التسجيل بالنظام - هيئة التأمين الصحي الشامل"
-      }
-     ]
-    },
-    {
-     "n": 4,
-     "text": "إثبات الدخل ومستندات الحالة الخاصة بحسب وضع الأسرة، مش كل مستند مطلوب من الجميع.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://uhia.gov.eg/%d8%a7%d9%84%d8%aa%d8%b3%d8%ac%d9%8a%d9%84-%d8%a8%d8%a7%d9%84%d9%86%d8%b8%d8%a7%d9%85/",
-       "title": "التسجيل بالنظام - هيئة التأمين الصحي الشامل"
-      }
-     ]
-    },
-    {
-     "n": 5,
-     "text": "في الحالات الخاصة: استمارة س51 أو إفادة من القوات المسلحة بأن العائل وأسرته لا ينتفعون بالخدمات الطبية بالقوات المسلحة.",
-     "basis": "docs-section",
-     "sources": [
-      {
-       "url": "https://uhia.gov.eg/%d8%a7%d9%84%d8%aa%d8%b3%d8%ac%d9%8a%d9%84-%d8%a8%d8%a7%d9%84%d9%86%d8%b8%d8%a7%d9%85/",
-       "title": "التسجيل بالنظام - هيئة التأمين الصحي الشامل"
-      }
-     ],
-     "pageWording": "استمارة س51 أو إفادة من القوات المسلحة بأن العائل وأسرته لا ينتفعون بالخدمات الطبية بالقوات المسلحة"
-    }
-   ],
-   "removed": [],
-   "fallback": false
-  },
+  
+  
   "tax-card": {
    "page": {
     "url": "https://portal.eta.gov.eg/sites/default/files/2025-08/guide.of_.the_.egyptian.tax_.authority.services.second%20edition.pdf",
@@ -3722,29 +3613,7 @@ export default {
    "numbersOnly": true,
    "screenKept": "الأرقام منشورة على صفحة الجهة، ومفيش سطور مستندات ليها في الخريطة؛ السطور اللي على الشاشة بتفضل زي ما هي"
   },
-  "marriage-health-cert": {
-   "page": {
-    "url": "https://100millionseha.eg/marriage/question-answer",
-    "title": "فحص المقبلين على الزواج",
-    "readDate": "2026-12-08"
-   },
-   "kept": [],
-   "removed": [
-    {
-     "origN": 1,
-     "text": "الحضور الشخصي للفحص مطلوب بحسب الأسئلة الشائعة.",
-     "reason": "مفيش صفحة رسمية بتسند السطر"
-    },
-    {
-     "origN": 2,
-     "text": "قائمة مستندات الهوية والصور المطلوبة لم تظهر في الصفحة المقروءة؛ راجع الوحدة أو 15335 قبل الزيارة.",
-     "reason": "مفيش صفحة رسمية بتسند السطر"
-    }
-   ],
-   "fallback": false,
-   "noPublishedPage": true,
-   "screenKept": "مفيش صفحة منشورة للخدمة؛ الجملة في note والسطور اللي على الشاشة بتفضل زي ما هي"
-  },
+  
   "post-services": {
    "page": {
     "url": "https://egyptpost.gov.eg/ar-eg/home/information-services/%D8%AE%D8%AF%D9%85%D8%A9-%D8%A7%D9%84%D8%A7%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/",
@@ -3998,29 +3867,7 @@ export default {
    "numbersOnly": true,
    "screenKept": "الأرقام منشورة على صفحة الجهة، ومفيش سطور مستندات ليها في الخريطة؛ السطور اللي على الشاشة بتفضل زي ما هي"
   },
-  "poison-centers": {
-   "page": {
-    "url": "https://eao.gov.eg/home",
-    "title": "EAOApp",
-    "readDate": "2026-12-08"
-   },
-   "kept": [
-    {
-     "n": 1,
-     "text": "لم تتحقق قائمة مستندات مطلوبة للطوارئ؛ لا تنتظر استكمال أوراق قبل طلب الإسعاف.",
-     "basis": "page-has-no-documents-list",
-     "sources": [
-      {
-       "url": "https://eao.gov.eg/home",
-       "title": "EAOApp"
-      }
-     ],
-     "notADocument": true
-    }
-   ],
-   "removed": [],
-   "fallback": false
-  },
+  
   "iscore-bounced-cheques": {
    "page": {
     "url": "https://digital.gov.eg/categories/terms/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D8%A7%D9%84%D8%B4%D9%8A%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D8%AA%D8%AF%D8%A9",
