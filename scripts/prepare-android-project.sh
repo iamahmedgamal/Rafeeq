@@ -76,7 +76,6 @@ cp android-src/androidTest/eg/rafeeq/app/*.java android/app/src/androidTest/java
 # the capacitor template ships an ExampleInstrumentedTest that asserts com.getcapacitor.myapp and always fails here
 rm -f android/app/src/androidTest/java/com/getcapacitor/myapp/ExampleInstrumentedTest.java
 echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHBhdGhzPjxleHRlcm5hbC1maWxlcy1wYXRoIG5hbWU9ImFwa19kb3dubG9hZHMiIHBhdGg9IkRvd25sb2FkLyIgLz48Y2FjaGUtcGF0aCBuYW1lPSJhcGtfY2FjaGUiIHBhdGg9Ii4iIC8+PC9wYXRocz4K" | base64 -d > $R/xml/file_paths.xml
-cp android-src/eg/rafeeq/app/ApkInstallerPlugin.java android/app/src/main/java/eg/rafeeq/app/ApkInstallerPlugin.java
 python3 - << 'PYEOF'
 import glob, pathlib
 mp = pathlib.Path('android/app/src/main/AndroidManifest.xml')
@@ -130,7 +129,6 @@ import com.getcapacitor.WebViewListener;
 public class MainActivity extends BridgeActivity {
   @Override
   public void onCreate(Bundle savedInstanceState) {
-    registerPlugin(ApkInstallerPlugin.class);
     registerPlugin(PageRangePlugin.class);
     registerPlugin(MediaNotifPlugin.class);
     registerPlugin(WidgetBridgePlugin.class);

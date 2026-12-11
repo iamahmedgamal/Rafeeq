@@ -1,5 +1,11 @@
 # How an installed build learns that an update exists
 
+> **2026-12-11: the in-app update path is retired.** The app no longer fetches this manifest and no longer installs
+> an APK: Google Play forbids an app it distributes from updating itself outside the store, and the site build is
+> the same code. `downloadAndInstallApk`, `checkForAppUpdate` and the `ApkInstaller` plugin are deleted, and
+> `REQUEST_INSTALL_PACKAGES` is no longer added to the manifest. The manifest below still exists and still matters:
+> the install page and the dashboard read it. Updates arrive through the store.
+
 Three files carry a version number, and they are not the same fact. Getting them confused
 is how a release line goes wrong without anyone noticing.
 

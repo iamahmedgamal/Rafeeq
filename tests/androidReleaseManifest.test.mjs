@@ -1,7 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { buildAndroidReleaseManifest, releaseManifestProblems, apkUrlFor } from '../scripts/android-release-manifest.mjs'
-import { checkForAppUpdate } from '../src/utils/updater.js'
 
 const repo = 'iamahmedgamal/Rafeeq-eg'
 // The numbers of the release published on Dec 8 2026 (v2.10.56, build 398).
@@ -24,22 +23,6 @@ const withoutApkUrl = (() => {
 
 const olderBuild = { version: '2.10.53', build: 388 }
 
-async function withInstalledBuild(installed, run) {
-  const previousWindow = globalThis.window
-  const previousFetch = globalThis.fetch
-  globalThis.window = { Capacitor: { Plugins: { App: { getInfo: async () => installed } } } }
-  try {
-    return await run({
-      serve: manifest => {
-        globalThis.fetch = async () => new Response(JSON.stringify(manifest), { status: 200, headers: { 'content-type': 'application/json' } })
-      }
-    })
-  } finally {
-    globalThis.window = previousWindow
-    globalThis.fetch = previousFetch
-  }
-}
-
 test('the manifest carries the pinned apkUrl the app compares against', () => {
   const manifest = buildAndroidReleaseManifest(published)
   assert.equal(manifest.apkUrl, 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/download/v2.10.56/rafeeq.apk')
@@ -47,29 +30,12 @@ test('the manifest carries the pinned apkUrl the app compares against', () => {
   assert.deepEqual(releaseManifestProblems(manifest, { version: '2.10.56', size: published.size, repo }), [])
 })
 
-test('the app updater accepts the file this writer produces', async () => {
-  const manifest = buildAndroidReleaseManifest(published)
-  const result = await withInstalledBuild(olderBuild, ({ serve }) => {
-    serve(manifest)
-    return checkForAppUpdate('https://rafeeq-eg.pages.dev/api/account?action=android_release')
-  })
-  assert.ok(result, 'checkForAppUpdate returned null for a manifest this writer produced')
-  assert.equal(result.apkUrl, manifest.apkUrl)
-  assert.equal(result.build, 398)
-  assert.equal(result.apkSha256, published.apkSha256)
-})
-
-test('the app updater rejects the shape that shipped without apkUrl', async () => {
-  const result = await withInstalledBuild(olderBuild, async ({ serve }) => {
-    serve(withoutApkUrl)
-    try {
-      await checkForAppUpdate('https://rafeeq-eg.pages.dev/api/account?action=android_release')
-      return 'accepted'
-    } catch (error) {
-      return error.code || error.message
-    }
-  })
-  assert.equal(result, 'invalid_update_manifest')
+test('a manifest published without the pinned apkUrl is rejected by the release check', () => {
+  // 2026-12-11: the app no longer fetches this manifest (the in-app install path is deleted), so the check that
+  // matters is the one the publisher runs. The old shape - same fields, no apkUrl - must still be named as a
+  // problem, because the install page and the dashboard read the same file.
+  const problems = releaseManifestProblems(withoutApkUrl, { version: published.version, size: published.size, repo })
+  assert.ok(problems.some(problem => problem.startsWith('apkUrl=')), 'the missing pinned apkUrl is named: ' + problems.join(', '))
 })
 
 test('the writer rejects a manifest whose apkUrl points at another tag', () => {
