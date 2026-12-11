@@ -48,12 +48,13 @@ test('the stored document takes the code, an optional name, and nothing else', (
   assert.doesNotMatch(payload, /uid|deviceId|email|phone/)
   const rules = fs.readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8')
   const block = rules.slice(rules.indexOf('match /barcodeMisses/{id}'), rules.indexOf('match /barcodeWatchers/{id}'))
-  assert.match(block, /hasOnly\(\['gtin','name','ts'\]\)/)
+  // The native build adds its app version to the same document; nothing identifying joins it.
+  assert.match(block, /hasOnly\(\['gtin','name','ts','appVersion'\]\)/)
   assert.match(block, /request\.resource\.data\.name\.size\(\) <= 80/)
   assert.match(block, /!\(\'name\' in request\.resource\.data\)/)
   assert.match(block, /allow update: if false/)
   assert.match(block, /allow read, delete: if can\('catalog'\)/)
-  assert.doesNotMatch(block, /uid/)
+  assert.doesNotMatch(block, /uid|deviceId|email|phone/)
 })
 
 test('the card reports the product it is showing: its barcode and the name it printed', async () => {

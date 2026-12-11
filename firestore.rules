@@ -325,10 +325,15 @@ service cloud.firestore {
       allow read: if isStaff();
     }
     match /barcodeMisses/{id} {
-      allow create: if signedIn() && request.resource.data.keys().hasOnly(['gtin','name','ts'])
+      // appVersion (2026-12-11) is the one field the native app adds: a barcode it could not place, with the build
+      // that missed it. Bounded like the rest, optional so the web client keeps writing the three fields it always
+      // did, and it does not widen what a document can hold.
+      allow create: if signedIn() && request.resource.data.keys().hasOnly(['gtin','name','ts','appVersion'])
         && request.resource.data.gtin is string && request.resource.data.gtin.matches('^[0-9]{8,14}$')
         && (!('name' in request.resource.data) || (request.resource.data.name is string
           && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 80))
+        && (!('appVersion' in request.resource.data) || (request.resource.data.appVersion is string
+          && request.resource.data.appVersion.matches('^[0-9A-Za-z.+_-]{1,24}$')))
         && request.resource.data.ts == request.time;
       allow read, delete: if can('catalog') || can('services');
       allow update: if false;

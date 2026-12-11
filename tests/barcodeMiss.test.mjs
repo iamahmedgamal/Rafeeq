@@ -36,7 +36,10 @@ test('firestore rule allows create-only with gtin and ts', async () => {
   const { readFileSync } = await import('node:fs')
   const rules = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8')
   const block = rules.slice(rules.indexOf('match /barcodeMisses/{id}'), rules.indexOf('match /barcodeWatchers/{id}'))
-  assert.match(block, /hasOnly\(\['gtin','name','ts'\]\)/)
+  // 2026-12-11: appVersion is the one field the native build adds; everything else about the rule is unchanged.
+  assert.match(block, /hasOnly\(\['gtin','name','ts','appVersion'\]\)/)
+  assert.match(block, /appVersion is string/)
+  assert.match(block, /appVersion\.matches\('\^\[0-9A-Za-z\.\+_-\]\{1,24\}\$'\)/)
   assert.match(block, /allow update: if false/)
   assert.match(block, /allow read, delete: if can\('catalog'\)/)
   assert.doesNotMatch(block, /uid/)
