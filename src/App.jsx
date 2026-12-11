@@ -25,7 +25,6 @@ import { profileAssets, visibleProfileAsset } from './utils/profileAssets'
 import { cosmeticTargets, SEASONAL_BADGES } from './utils/cosmetics'
 import { syncProExpiryNotices } from './utils/proNotices'
 import { retireFamilyReminders } from './utils/retireFamilyReminders'
-import { HEALTH_FEATURES } from './utils/features'
 import { useRewardGrants } from './utils/rewardGrants'
 import { usePublishedConfig } from './utils/publishedConfig'
 import { uiTextMap } from './utils/uiText'
@@ -1720,7 +1719,7 @@ export default function SuperApp(){
         const found=BUILTIN.find(x=>x.id===extra.serviceId)
         if(found){setTargetSvc(found.id);setTab('services');ls.set('rfq_last_tab','services');return}
       }
-      const target=extra?.targetTab||(/صلاة|أذان|الفجر|الظهر|العصر|المغرب|العشاء|الأذكار|القرآن|مصحف|الكهف|استخارة/.test(txt)?'worship':HEALTH_FEATURES&&/دواء|جرعة|تطعيم|حرارة|أسرتك|بيتك|طفل/.test(txt)?'family':/رد جديد من فريق رفيق|تذكرة|الدعم/.test(txt)?'support':/ذكرك|منشن|علق على منشورك|المجتمع|إعجاب جديد/.test(txt)?'community':extra?.tab||'')
+      const target=extra?.targetTab||(/صلاة|أذان|الفجر|الظهر|العصر|المغرب|العشاء|الأذكار|القرآن|مصحف|الكهف|استخارة/.test(txt)?'worship':/رد جديد من فريق رفيق|تذكرة|الدعم/.test(txt)?'support':/ذكرك|منشن|علق على منشورك|المجتمع|إعجاب جديد/.test(txt)?'community':extra?.tab||'')
       // the support chat lives on the 'suggest' tab; 'support' alone would open an empty screen
       const dest=target==='support'?'suggest':target
       if(dest&&VALID_TABS.includes(dest)){

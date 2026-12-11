@@ -3,7 +3,6 @@
 import { catalogSearchKey } from './catalogBrowse.js'
 import { liveSection } from './liveControl.js'
 import { pickLang } from './i18nContent.js'
-import { HEALTH_FEATURES } from './features.js'
 import { BUILTIN, EMERGENCY } from '../data/services.js'
 import { PLACES_BY_SERVICE } from '../data/places.js'
 import { VARIANTS as BUILTIN_VARIANTS } from '../data/variants.js'

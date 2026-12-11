@@ -1,6 +1,5 @@
 import { SITE_NAV } from '../data/siteNav.js'
 import { usePublishedConfig } from '../utils/publishedConfig'
-import { HEALTH_FEATURES } from '../utils/features'
 import { liveConfiguration, liveSection } from '../utils/liveControl'
 // Public marketing site (rafeeq web root). App screenshots live in /public/landing/screens. The build does
 // not re-capture them: each one is a single moment, so a screen showing the date, the exchange rate or a
@@ -251,7 +250,6 @@ export default function SiteLanding() {
     { id: 'services', icon: Landmark, title: tx('المصالح الحكومية', 'Government services'), body: tx('أدلة للأوراق والخطوات والرسوم المتاحة، مع مصادر وتواريخ مراجعة حيث تتوفر. اتأكد من الجهة الرسمية قبل ما تروح.', 'Guides to available papers, steps and fees, with sources and review dates where available. Check with the official authority before visiting.'), points: [tx('أوراق الأحوال المدنية والمرور والشهر العقاري وغيرها', 'Civil status, traffic, notary services and more'), tx('الرسوم المتاحة بتاريخ مراجعتها، وغير المؤكدة معلّمة بوضوح', 'Available fees with review dates; unconfirmed clearly flagged'), tx('شارك المطلوب مع أي حد على واتساب', 'Share the checklist on WhatsApp')] },
     { id: 'transit', icon: Train, title: tx('المواصلات', 'Getting around'), body: tx('أروح إزاي؟ المترو والمونوريل والترددي والقطارات ومواقف المحافظات، في شاشة واحدة.', 'Metro, monorail, BRT, trains and regional hubs in one screen.'), points: [tx('محطات المترو والتحويلات وأسعار التذاكر', 'Metro stations, transfers and fares'), tx('أقرب محطة لموقعك', 'Nearest station to you'), tx('خطوط يقترحها الناس ويراجعها فريق رفيق', 'Community-suggested routes, reviewed by the team')] },
     { id: 'worship', icon: BookOpen, title: tx('الصلاة والمصحف', 'Prayer & Quran'), body: tx('مواقيت الصلاة لمحافظتك بتنبيه صوتي، وصفحات المصحف المحفوظة للقراءة أوفلاين، والأذكار والمسبحة.', 'Prayer times with audio alerts, saved Mushaf pages for offline reading, adhkar and tasbih.'), points: [tx('احفظ صفحات المصحف للقراءة من غير نت', 'Save Mushaf pages to read offline'), tx('تنبيه لكل صلاة تختار صوته', 'Per-prayer alert with your chosen sound'), tx('منظم ختمة', 'Khatma planner')] },
-    ...(HEALTH_FEATURES?[{ id: 'family', siteOnly: true, icon: Users, title: tx('بيتك وولادك', 'Family care'), body: tx('تطعيمات الأطفال ومواعيد الأدوية في مكان واحد، مع تذكيرات حسب إعدادات جهازك.', 'Vaccines and medicine schedules with reminders based on your device settings.'), points: [tx('متابعة تطعيمات كل طفل مع توضيح حدود التحقق', 'Track each child’s vaccines with verification limits shown'), tx('تذكير الأدوية بالمعاد', 'Medicine reminders on time'), tx('خزنة لصور أوراقك على موبايلك بس', 'A vault for your documents, on your phone only')] }]:[]),
     { id:'cards', icon:Share2, title:tx('بطاقات رفيق','Rafeeq cards'), body:tx('بطاقات معلومات مختصرة بروابط جاهزة للمشاركة مع أهلك وصحابك.','Short info cards with links ready to share with family and friends.'), points:[tx('بطاقات بمحتوى من أقسام رفيق','Cards with content from Rafeeq sections'),tx('مشاركة برابط في ثوانٍ','Share by link in seconds')] },
     { id: 'products', icon: ShoppingBag, title: tx('بدّل منتجك','Products & alternatives'), body: tx('دليل للمنتجات وبدائلها بالمصادر وتواريخ المراجعة حيث تتوفر.','A directory of products and their alternatives with sources and review dates where available.'), points: [tx('بحث بالاسم أو الباركود','Search by name or barcode'),tx('بدائل محلية موثقة بالمصادر','Local alternatives documented with sources')] },
     { id: 'ai', icon: Bot, title: tx('مساعد رفيق الذكي', 'Rafeeq assistant'), body: tx('اسأل بالمصري زي ما بتتكلم: «أطلع فيش إزاي؟» أو «أقرب مترو لرمسيس؟» ويرد عليك من بيانات رفيق.', 'Ask in plain Egyptian Arabic and get answers grounded in Rafeeq’s data.'), points: [tx('بيفتكر المحادثة وتكمّل عليها', 'Remembers the conversation'), tx('يرجع لبيانات رفيق، ومش بديل للمصدر الرسمي', 'Uses Rafeeq data and does not replace official sources'), tx('مجاني بعدد أسئلة يومي', 'Free daily questions')] }
@@ -385,16 +383,17 @@ export default function SiteLanding() {
         </div>
       </section>
 
-      {HEALTH_FEATURES&&<section className="rs-channel-section" aria-label={tx('اختار النسخة المناسبة','Choose your edition')}>
+      {/* One edition, one button: the site serves the APK while the Play listing is not live yet, and the same
+          button becomes the Play listing once it is. The two-edition split existed only for the health features. */}
+      <section className="rs-channel-section" aria-label={tx('نزّل رفيق','Get Rafeeq')}>
         <div className="rs-wrap">
-          <div className="rs-channel-heading"><p className="rs-eyebrow">{tx('نسختان من رفيق','Two editions')}</p><h2>{tx('نفس التجربة الأساسية، اختار اللي يناسبك','The same core experience, choose your edition')}</h2></div>
           <div className="rs-channel-grid">
-            <article className="rs-channel-card rs-channel-full"><span className="rs-channel-kicker">{tx('تحميل مباشر · APK','Direct download · APK')}</span><h3>{tx('رفيق — نسخة الموقع الكاملة','Rafeeq — full website edition')}</h3><p>{tx('الدليل الحكومي والمواصلات والصلاة والمصحف والأدوات، بالإضافة إلى قسم بيتك وولادك والتذكيرات الأسرية. تُثبت مباشرة على أندرويد.', 'Government guides, transit, prayer, Quran and tools, plus the family section and reminders. Install directly on Android.')}</p><DownloadLink {...download} big/></article>
-            <article className="rs-channel-card"><span className="rs-channel-kicker">Google Play</span><h3>{tx('رفيق — نسخة المتجر','Rafeeq — store edition')}</h3><p>{tx('الميزات اليومية الأساسية، بدون قسم الأسرة والأدوية والتطعيمات والميزات الطبية. التثبيت والتحديث عن طريق Google Play عند توفرها.', 'Core daily features, without the family, medication, vaccination and medical features. Install and update through Google Play when available.')}</p><PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg"/></article>
+            {playStoreUrl
+              ? <article className="rs-channel-card"><PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg"/></article>
+              : <article className="rs-channel-card rs-channel-full"><DownloadLink {...download} big/></article>}
           </div>
-          <p className="rs-channel-foot">{tx('لا تحتاج لتنزيل النسختين؛ اختر قناة التوزيع المناسبة لك. قبل تغيير القناة تحقق من توافق التوقيع واحفظ بياناتك المحلية.', 'Choose one distribution channel. Before switching, check signing compatibility and back up local data.')}</p>
         </div>
-      </section>}
+      </section>
 
       <section className="rs-stats" aria-label={tx('رفيق في لمحة', 'Rafeeq at a glance')}>
         <div className="rs-wrap rs-stats-grid">

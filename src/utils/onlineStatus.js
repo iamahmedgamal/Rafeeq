@@ -1,4 +1,3 @@
-import { HEALTH_FEATURES } from './features.js'
 // Connectivity state plus the offline essentials contract: which sections keep
 // working from on-device data when there is no network, and which need the net.
 // Pure logic + one React hook; unit-testable with node --test.
@@ -35,7 +34,7 @@ export const OFFLINE_ESSENTIALS = Object.freeze([
   { id: 'products', tab: 'products', ar: 'دليل المنتجات والبدائل',                   en: 'Products and alternatives directory' },
   { id: 'schools',  tab: 'schools',  ar: 'دليل المدارس',                            en: 'Schools directory' },
   { id: 'bills',    tab: 'bills',    ar: 'حاسبة الفواتير',                          en: 'Bill calculator' },
-  { id: 'local',    tab: 'expenses', ar: 'بياناتك على الموبايل: مصروفاتك والخزنة', en: (HEALTH_FEATURES?'On-device data: expenses, vault and family':'On-device data: expenses and vault') }
+  { id: 'local',    tab: 'expenses', ar: 'بياناتك على الموبايل: مصروفاتك والخزنة', en: 'On-device data: expenses and vault' }
 ])
 
 // Features that genuinely need a connection.

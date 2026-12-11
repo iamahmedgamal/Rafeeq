@@ -1,4 +1,3 @@
-import { HEALTH_FEATURES } from './features.js'
 export const COMMUNITY_ROOMS = [
   { id: 'services', label: 'ورقك ومصالحك', desc: 'الأوراق والرسوم وخطوات المكاتب والخدمات الحكومية وتجارب الناس فيها' },
   { id: 'transit', label: 'مواصلاتك', desc: 'مترو وقطارات وسوبر جيت وميكروباص: الطرق والزحمة والأسعار والتحديثات' },
@@ -80,14 +79,14 @@ export const AVATARS = [
   { id: 'av_29', label: 'طبيب العائلة', gender: 'unspecified', bg: '#CCFBF1', fg: '#115E59', accent: '#0D9488', shape: 'doctor_care', proOnly: true },
   { id: 'av_30', label: 'مهندس البناء', gender: 'unspecified', bg: '#FFEDD5', fg: '#9A3412', accent: '#EA580C', shape: 'engineer_helmet', proOnly: true },
   // 8 Animated Pro-exclusive avatars — own art since Dec 5 2026 (royal/glow accessories, their own motion)
-  { id: 'av_pro_1', label: HEALTH_FEATURES ? 'أمير النيل (Pro)' : 'أمير النيل', gender: 'male', bg: '#0B3B36', fg: '#F4B942', accent: '#34D399', shape: 'pro_1', proOnly: true },
-  { id: 'av_pro_2', label: HEALTH_FEATURES ? 'رائدة النور (Pro)' : 'رائدة النور', gender: 'female', bg: '#1B2A4A', fg: '#FDE68A', accent: '#38BDF8', shape: 'pro_2', proOnly: true },
-  { id: 'av_pro_3', label: HEALTH_FEATURES ? 'مبدع رفيق (Pro)' : 'مبدع رفيق', gender: 'male', bg: '#101A2E', fg: '#7DD3FC', accent: '#F4B942', shape: 'pro_3', proOnly: true },
-  { id: 'av_pro_4', label: HEALTH_FEATURES ? 'نجمة المجتمع (رفيق برو)' : 'نجمة المجتمع', gender: 'female', bg: '#3B0A2A', fg: '#FBCFE8', accent: '#F59E0B', shape: 'pro_4', proOnly: true },
-  { id: 'av_pro_5', label: HEALTH_FEATURES ? 'حكيم العائلة (Pro)' : 'حكيم العائلة', gender: 'male', bg: '#122B22', fg: '#FDE68A', accent: '#34D399', shape: 'pro_5', proOnly: true },
-  { id: 'av_pro_6', label: HEALTH_FEATURES ? 'ست الكل (Pro)' : 'ست الكل', gender: 'female', bg: '#1E1B4B', fg: '#FDE68A', accent: '#A5B4FC', shape: 'pro_6', proOnly: true },
-  { id: 'av_pro_7', label: HEALTH_FEATURES ? 'فارس الأناقة (Pro)' : 'فارس الأناقة', gender: 'male', bg: '#2A1035', fg: '#FDE047', accent: '#C084FC', shape: 'pro_7', proOnly: true },
-  { id: 'av_pro_8', label: HEALTH_FEATURES ? 'رفيقة الأسرة (Pro)' : 'رفيقة الأسرة', gender: 'female', bg: '#3A1020', fg: '#FDE68A', accent: '#FB7185', shape: 'pro_8', proOnly: true },
+  { id: 'av_pro_1', label: 'أمير النيل (Pro)', gender: 'male', bg: '#0B3B36', fg: '#F4B942', accent: '#34D399', shape: 'pro_1', proOnly: true },
+  { id: 'av_pro_2', label: 'رائدة النور (Pro)', gender: 'female', bg: '#1B2A4A', fg: '#FDE68A', accent: '#38BDF8', shape: 'pro_2', proOnly: true },
+  { id: 'av_pro_3', label: 'مبدع رفيق (Pro)', gender: 'male', bg: '#101A2E', fg: '#7DD3FC', accent: '#F4B942', shape: 'pro_3', proOnly: true },
+  { id: 'av_pro_4', label: 'نجمة المجتمع (رفيق برو)', gender: 'female', bg: '#3B0A2A', fg: '#FBCFE8', accent: '#F59E0B', shape: 'pro_4', proOnly: true },
+  { id: 'av_pro_5', label: 'حكيم العائلة (Pro)', gender: 'male', bg: '#122B22', fg: '#FDE68A', accent: '#34D399', shape: 'pro_5', proOnly: true },
+  { id: 'av_pro_6', label: 'ست الكل (Pro)', gender: 'female', bg: '#1E1B4B', fg: '#FDE68A', accent: '#A5B4FC', shape: 'pro_6', proOnly: true },
+  { id: 'av_pro_7', label: 'فارس الأناقة (Pro)', gender: 'male', bg: '#2A1035', fg: '#FDE047', accent: '#C084FC', shape: 'pro_7', proOnly: true },
+  { id: 'av_pro_8', label: 'رفيقة الأسرة (Pro)', gender: 'female', bg: '#3A1020', fg: '#FDE68A', accent: '#FB7185', shape: 'pro_8', proOnly: true },
   // Animated additions (Dec 2026): variety of Egyptian characters; one more free (av_31), the rest Pro
   { id: 'av_31', label: 'بنت بفيونكة', gender: 'female', bg: '#FEF3C7', fg: '#123F46', accent: '#EC4899', shape: 'h_girl_bow', proOnly: false },
   { id: 'av_32', label: 'شاب بدقن', gender: 'male', bg: '#FFEDD5', fg: '#123F46', accent: '#EA580C', shape: 'h_man_beard', proOnly: true },
@@ -123,13 +122,13 @@ export const BADGE_DEFS = {
   best_answer: { id: 'best_answer', label: 'إجابة معتمدة', color: 'bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200' },
   liked_10: { id: 'liked_10', label: 'محبوب المجتمع', color: 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200' },
   top_expert: { id: 'top_expert', label: 'مرشد 200+', color: 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200' },
-  pro_supporter: { id: 'pro_supporter', label: HEALTH_FEATURES ? 'رفيق برو' : 'عضو مميز', color: 'bg-nile text-brass dark:bg-brass dark:text-nile' },
+  pro_supporter: { id: 'pro_supporter', label: 'رفيق برو', color: 'bg-nile text-brass dark:bg-brass dark:text-nile' },
   vip_founder: { id: 'vip_founder', label: 'VIP مميز', color: 'bg-gradient-to-r from-amber-500 to-rose-500 text-white' },
   organized: { id: 'organized', label: 'منظم', color: 'bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200' },
   family_companion: { id: 'family_companion', label: 'رفيق الأسرة', color: 'bg-emerald/15 text-brand dark:text-mint' },
   explorer: { id: 'explorer', label: 'مستكشف', color: 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200' },
-  pro_leader: { id: 'pro_leader', label: HEALTH_FEATURES ? 'قائد ملهم Pro' : 'قائد ملهم', proOnly: true, color: 'bg-gradient-to-r from-teal-700 to-amber-600 text-white' },
-  pro_impact: { id: 'pro_impact', label: HEALTH_FEATURES ? 'صانع أثر Pro' : 'صانع أثر', proOnly: true, color: 'bg-gradient-to-r from-emerald-700 to-teal-900 text-amber-200' }
+  pro_leader: { id: 'pro_leader', label: 'قائد ملهم Pro', proOnly: true, color: 'bg-gradient-to-r from-teal-700 to-amber-600 text-white' },
+  pro_impact: { id: 'pro_impact', label: 'صانع أثر Pro', proOnly: true, color: 'bg-gradient-to-r from-emerald-700 to-teal-900 text-amber-200' }
 }
 
 export const POINTS_RULES = {
@@ -209,8 +208,8 @@ export const AVATAR_FRAMES = [
   { id: 'default', label: 'كلاسيكي', ring: 'ring-1 ring-slate-200 dark:ring-night-line', proOnly: false, vipOnly: false },
   { id: 'emerald', label: 'زمردي', ring: 'ring-2 ring-brand', proOnly: false, vipOnly: false },
   { id: 'achievement', label: 'إطار الإنجاز', ring: 'ring-2 ring-[#4F46E5] ring-offset-2 ring-offset-white dark:ring-offset-[#103238]', proOnly: false, vipOnly: false },
-  { id: 'gold', label: HEALTH_FEATURES ? 'إطار ذهبي Pro' : 'إطار ذهبي', ring: 'ring-2 ring-brass', proOnly: true, vipOnly: false },
-  { id: 'flame', label: HEALTH_FEATURES ? 'متوهج Pro' : 'متوهج', ring: 'ring-2 ring-amber-500 rf-av-pulse', proOnly: true, vipOnly: false },
+  { id: 'gold', label: 'إطار ذهبي Pro', ring: 'ring-2 ring-brass', proOnly: true, vipOnly: false },
+  { id: 'flame', label: 'متوهج Pro', ring: 'ring-2 ring-amber-500 rf-av-pulse', proOnly: true, vipOnly: false },
   { id: 'vip_royal', label: 'إطار VIP مخفي', ring: 'ring-2 ring-violet-500 rf-av-flame', proOnly: true, vipOnly: true }
 ]
 
@@ -222,7 +221,7 @@ export const SPECIAL_EMOTES = [
   { id: 'none', label: 'بدون إيموت', icon: '', proOnly: false, vipOnly: false },
   { id: 'star', label: 'نجمة', icon: '★', proOnly: false, vipOnly: false },
   { id: 'crown', label: 'ذهبي Pro', icon: '♛', proOnly: true, vipOnly: false },
-  { id: 'flame', label: HEALTH_FEATURES ? 'شعلة Pro' : 'شعلة', icon: '✦', proOnly: true, vipOnly: false },
+  { id: 'flame', label: 'شعلة Pro', icon: '✦', proOnly: true, vipOnly: false },
   { id: 'vip_gem', label: 'جوهرة VIP (مخفي)', icon: '◆', proOnly: true, vipOnly: true },
   { id: 'vip_shield', label: 'درع المؤسس (مخفي)', icon: '⛨', proOnly: true, vipOnly: true }
 ]
