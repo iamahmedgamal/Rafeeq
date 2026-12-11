@@ -55,7 +55,7 @@ test('الرئيسية بتاخد بطاقة النهارده من App وبتع�
 })
 
 test('كل بطاقة في الديك ليها عنوان قصير للمربّع، مش مقصوص ومش مبهم', () => {
-  assert.equal(DAILY_CARD_DECK.length, 129, 'الديك اتغيّر من غير ما حد يراجع العناوين القصيرة')
+  assert.equal(DAILY_CARD_DECK.length, 127, 'الديك اتغيّر من غير ما حد يراجع العناوين القصيرة')
   const problems = []
   for (const card of DAILY_CARD_DECK) {
     const tile = String(card.tile || '').trim()

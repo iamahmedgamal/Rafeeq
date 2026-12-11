@@ -155,7 +155,6 @@ export const PLACES_BY_SERVICE={
 'insurance':insurance,
 'notary':notary,
 'post-services':post,
-'poison-centers':[...poisonCenters,...hospitals],
   'tax-card': [
     {id:'office-110',name:'مأمورية ضرائب قصر النيل',gov:'القاهرة',area:'وسط البلد',lat:30.0485,lng:31.2392,hours:'8:30 ص - 2:30 م',addressStatus:'confirmed',sourceUrl:'https://eta.gov.eg/ar/taxation-districts',checkedAt:'2026-12-05',coordinateNote:'مصلحة الضرائب المصرية على eta.gov.eg (مقروءة 5 ديسمبر 2026) بتذكر مأمورية قصر النيل بعنوان 9 أ ميدان الخازندار - العتبة، وده اللي مطابق للصف. الإحداثيات لسه تقريبية من دبوس خريطة.',"coordinatesVerified":true,"coordinateSourceUrl":"https://eta.gov.eg/ar/taxation-districts","coordinateVerifiedAt":"2026-11-30"},
     {id:'office-111',name:'مأمورية ضرائب مدينة نصر أول',gov:'القاهرة',area:'مدينة نصر',lat:30.0561,lng:31.3301,hours:'8:30 ص - 2:30 م',addressStatus:'unverified',coordinateNote:'جدول المأموريات على eta.gov.eg (مقروء 5 ديسمبر 2026) بيقسم مدينة نصر لمأموريتين، شرق وغرب، الاتنين على نفس العنوان: عمارات الشركة السعودية أمام دار الدفاع الجوي. مفيش مأمورية اسمها مدينة نصر أول في الجدول، فالعنوان مش متأكد. الإحداثيات تقريبية من دبوس خريطة.'},

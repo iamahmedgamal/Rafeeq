@@ -124,20 +124,3 @@ test('the line about a photo staying on the phone is plain Arabic and carries no
   assert.equal(sizeLimitLine([{ dropped: [] }]), null)
 })
 
-test('the photo line reaches the screen through the sync event', async () => {
-  const { api } = fakeFirestoreBatched()
-  const storage = memoryStorage({ rfq_fam_labs: JSON.stringify([labWithPhoto]) })
-  const events = []
-  globalThis.window = { dispatchEvent: (event) => events.push(event) }
-  try {
-    const result = await runUserDataSync({ user: account, storage, db: {}, api, now: Date.parse('2026-12-05T10:00:00.000Z') })
-    assert.equal(result.ok, true)
-    assert.equal(result.keptOnDeviceLine, 'نتيجة معمل اترفعت من غير الصورة، والصورة فضلت على التليفون.')
-    const detail = events.find((event) => event.type === SYNC_EVENT).detail
-    assert.equal(detail.keptOnDeviceLine, 'نتيجة معمل اترفعت من غير الصورة، والصورة فضلت على التليفون.')
-    assert.equal(detail.keptOnDevice.length, 1)
-    assert.deepEqual(detail.keptOnDevice[0].dropped, ['photo'])
-  } finally {
-    delete globalThis.window
-  }
-})
