@@ -9,8 +9,8 @@ const originsOf = s => idx.buses.sets[s.date].origins
 const rowsOf = s => originsOf(s).flatMap(o => JSON.parse(readFileSync(`src/data/transportPrices/bus/${o.file}`, 'utf8')))
 const all = sets.flatMap(rowsOf)
 
-test('buses are three dated sets, one per travel date, each carrying its own origins', () => {
-  assert.deepEqual(sets.map(s => s.date), ['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-12'])
+test('buses are one dated set per travel date, each carrying its own origins', () => {
+  assert.deepEqual(sets.map(s => s.date), ['2026-12-07', '2026-12-12'])
   for (const s of sets) {
     assert.equal(s.travelDate, s.date)
     assert.ok(originsOf(s).length > 0, s.date)
@@ -25,8 +25,16 @@ test('a row is filed under the travel date it was read for, never another day', 
 })
 
 test('every imported row carries the Arabic names its own operator published', () => {
-  const imported = all.filter(r => !r.id.startsWith('gobus-') && !r.id.startsWith('superjet-'))
-  assert.ok(imported.length >= 1500, 'imported rows: ' + imported.length)
+  // The gobus- rows are the Go Bus API import and carry the same published fields as the page imports, so they
+  // are checked here too: their page rows lived in the 12-08 and 12-09 sets, and those expired on 11 Dec.
+  const imported = all.filter(r => !r.id.startsWith('superjet-'))
+  assert.ok(imported.length >= 550, 'imported rows: ' + imported.length)
+  // The total can hold while one travel date goes empty, so the floor alone cannot see a set that stopped
+  // importing. Every set the index carries has to bring imported rows of its own.
+  for (const s of sets) {
+    const own = rowsOf(s).filter(r => !r.id.startsWith('superjet-'))
+    assert.ok(own.length >= 1, s.date + ' contributes no imported row')
+  }
   for (const r of imported) {
     assert.ok(r.originAr && r.destinationAr, r.id)
     assert.ok(r.operator, r.id)

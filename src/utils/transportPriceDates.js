@@ -26,9 +26,12 @@ export function priceSets (index) {
   const meta = (index && index.meta) || {}
   const sets = meta.sets || {}
   const dated = busSets(index)
-  // Buses fall back to the scalar pair: the scalar pair IS the first bus set's pair.
-  const buses = dated.length
-    ? { travelDate: dated[0].travelDate, fetchedAt: dated[0].fetchedAt, fetchedFrom: dated[0].fetchedFrom, fetchedTo: dated[0].fetchedTo }
+  // The default bus set is the newest travel date the index holds, not the first in the list:
+  // a screen that opens on the oldest day we still keep shows the stalest price it has.
+  // The scalar pair IS the newest bus set's pair.
+  const newest = dated.length ? dated.reduce((a, b) => (a.date >= b.date ? a : b)) : null
+  const buses = newest
+    ? { travelDate: newest.travelDate, fetchedAt: newest.fetchedAt, fetchedFrom: newest.fetchedFrom, fetchedTo: newest.fetchedTo }
     : pair(sets.buses).travelDate
       ? pair(sets.buses)
       : { travelDate: str(meta.travelDateBuses || meta.travelDate), fetchedAt: str(meta.fetchedAtBuses || meta.fetchedAt), fetchedFrom: '', fetchedTo: '' }
@@ -40,7 +43,7 @@ export function priceSets (index) {
   return { buses, trains, disagree: !same(buses, trains), busesDates: dated }
 }
 
-// travelDate picks one of the bus sets. Without it the first set is the answer, so every existing
+// travelDate picks one of the bus sets. Without it the newest set is the answer, so every existing
 // caller keeps working; a date the index does not carry is ignored rather than rendered as blank.
 export function priceDatesFor (index, kind, travelDate) {
   const sets = priceSets(index)

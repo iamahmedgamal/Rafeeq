@@ -49,6 +49,13 @@ test('the read range matches the read dates actually in each set\'s own chunks',
   }
 })
 
+test('the bus section opens on the newest travel date the index holds, not the first in the list', () => {
+  const newest = idx.buses.dates.slice().sort().slice(-1)[0]
+  assert.equal(priceDatesFor(idx, 'bus').travelDate, newest)
+  assert.equal(priceSets(idx).buses.travelDate, newest)
+  assert.equal(idx.meta.sets.buses.travelDate, newest)
+})
+
 test('a single-dated set prints one date, never a range of one', () => {
   const one = { meta: { sets: { buses: { travelDate: '2026-12-02', fetchedAt: '2026-11-30' } } } }
   const rr = readRange(priceDatesFor(one, 'bus'))
@@ -57,7 +64,7 @@ test('a single-dated set prints one date, never a range of one', () => {
 })
 
 test('the 07/12 bus set is read across two days, so it says a range and not one date', () => {
-  const rr = readRange(priceDatesFor(idx, 'bus'))
+  const rr = readRange(priceDatesFor(idx, 'bus', '2026-12-07'))
   assert.equal(rr.single, false)
   assert.equal(rr.from, '2026-12-05')
   assert.equal(rr.to, '2026-12-06')

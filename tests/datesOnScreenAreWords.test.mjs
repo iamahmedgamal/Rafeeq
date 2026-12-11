@@ -99,9 +99,7 @@ test('the copy that fills the embassy and school screens holds no day as numbers
 // The copy that lives in src/data reaches the reader as-is, so a day typed into it reads exactly like a formatted
 // one. Every file below is a batch still to come, named with the reason it is still numeric; a file that becomes
 // clean must leave this list, so the backlog cannot go stale. Ahmed, 9 Dec: one patch per group.
-const DATA_BACKLOG = new Map([
-  ['src/data/transportPrices/bus/*.json', 'bus price rows still print days as numbers'],
-])
+const DATA_BACKLOG = new Map([])
 
 const dayAsNumbers = /(?<![\d/])\d{1,2}\/\d{1,2}\/20\d{2}(?![\d/])/g
 
