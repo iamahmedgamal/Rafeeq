@@ -6,7 +6,7 @@ import { arabicCount, DAY_COUNT, SCHEDULE_COUNT } from '../utils/arabicCount'
 import { METRO_STATIONS } from '../data/transit'
 import { getCurrentCoords } from '../utils/location'
 import { useModal } from '../utils/useModal'
-import { mergeFamilyVaccineOverrides, mergeMetroStationOverrides, normalizeAppContent } from '../utils/appContent'
+import { mergeMetroStationOverrides, normalizeAppContent } from '../utils/appContent'
 import { usePublishedConfig } from '../utils/publishedConfig'
 
 function readJson(key, fb) {
