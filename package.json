@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run licences && vite build",
+    "build": "npm run generate:pages && npm run licences && vite build",
     "build:apk": "npm run build && npm run build:check",
     "preview": "vite preview",
     "cap:sync": "npm run build && node scripts/check-apk-assets.mjs dist && npx cap sync android",
@@ -20,6 +20,7 @@
     "play:preflight": "node scripts/play-preflight.mjs",
     "sources:generate": "node scripts/gen-government-sources.mjs",
     "transit:generate": "node scripts/gen-transit-pages.mjs",
+    "generate:pages": "npm run seo && npm run sources:generate && npm run transit:generate",
     "brand:generate": "node scripts/generate-brand-reference.mjs --corpus docs/data/boycott-corpus-2026-12-06.json",
     "brand:check": "node scripts/generate-brand-reference.mjs --corpus docs/data/boycott-corpus-2026-12-06.json --check",
     "release:check": "node scripts/check-release-version.mjs",
