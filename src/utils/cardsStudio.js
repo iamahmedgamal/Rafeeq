@@ -1,6 +1,7 @@
 import { isValidHttpsUrl } from './dataValidation.js'
 import { toLatinDigits } from './fees.js'
 import { SITE_ORIGIN } from '../site/siteOrigin.js'
+import { DAILY_CARD_DECK } from '../data/dailyCardDeck.js'
 import { normalizeDailyCards } from './dailyCards.js'
 
 export const CARD_PALETTES = Object.freeze({
@@ -46,6 +47,13 @@ export const STARTER_CARDS = [
   {id:'discover-rafeeq',title:'رفيق معاك في مشاويرك',body:'دليل الخدمات والمواصلات والبطاقات في مكان واحد. افتح رفيق وشوف اللي ينفعك النهاردة.',source:'https://rafeeq-eg.pages.dev/',kind:'promo',palette:'nile',published:true}
 ]
 
+// سقف عدد البطاقات في المستند الواحد. اترفع من 20 لـ200 عشان البطاقة اليومية تفضل تزيد كل يوم من غير ما
+// المستند يتقفل؛ بعد كده الحد الفعلي هو حد مستند فايرستور نفسه (1 ميجابايت)، واختبار السعة بيقيس الحجم.
+export const CARD_TEMPLATE_LIMIT=200
+// The bundled deck is frozen in the APK and merged at render time; it is never the published document. The ceiling
+// alone used to keep it out (129 cards against a 20-card cap), and raising the cap took that away, so the deck's own
+// ids are refused here instead: a published document may not carry a single one of them.
+const DECK_IDS=new Set(DAILY_CARD_DECK.map(card=>card.id))
 export const publicCardsStudio=raw=>raw===null?{schemaVersion:1,templates:STARTER_CARDS}:cardsStudio(raw)
 
 // 11 Dec 2026: a field with Arabic-Indic digits used to come back empty, so an optional field (the source line
@@ -61,7 +69,8 @@ export function studioCardCopy(template) {
 }
 
 export function cardsStudio(raw) {
-  if (raw?.schemaVersion!==1 || !Array.isArray(raw.templates) || raw.templates.length>20) return null
+  if (raw?.schemaVersion!==1 || !Array.isArray(raw.templates) || raw.templates.length>CARD_TEMPLATE_LIMIT) return null
+  if (raw.templates.some(template=>DECK_IDS.has(String(template?.id||'')))) return null
   const ids=new Set()
   const templates=[]
   for (const template of raw.templates) {

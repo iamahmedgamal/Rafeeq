@@ -130,8 +130,8 @@ test('the daily reminder routes to the same card the screen shows', () => {
 })
 
 test('the deck stays bundled and never becomes the published cardTemplates document', () => {
-  // settings/cardTemplates has a 20-card ceiling (src/utils/cardsStudio.js and the server validator). The deck is
-  // deliberately bigger, so it must stay in the APK and be merged at render time, never published as templates.
+  // The deck is frozen in the APK and merged at render time, never published as templates. The 20-card ceiling used to
+  // keep it out by size; the ceiling is 200 now, so src/utils/cardsStudio.js refuses the deck's own ids instead.
   assert.equal(cardsStudio({ schemaVersion: 1, templates: DAILY_CARD_DECK }), null, 'the deck is not a publishable document')
   assert.equal(dailyCardLibrary({ templates: [] }).length, DAILY_CARD_DECK.length, 'the deck still renders with an empty published doc')
   const admin = fs.readFileSync(new URL('../src/admin/AdminCardsStudio.jsx', import.meta.url), 'utf8')

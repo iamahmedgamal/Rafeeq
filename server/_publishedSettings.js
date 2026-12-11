@@ -3,7 +3,7 @@ import { handleSiteContentPublication } from './_siteContentPublication.js'
 import { handleAppContentPublication } from './_appContentPublication.js'
 import { profileAssets, ASSET_SIZES, isStudioAssetId } from '../src/utils/profileAssets.js'
 import { productCriteria, PRODUCT_REVIEW_DIMENSIONS } from '../src/utils/products.js'
-import { cardsStudio, CARD_PALETTES, CARD_KINDS } from '../src/utils/cardsStudio.js'
+import { cardsStudio, CARD_PALETTES, CARD_KINDS, CARD_TEMPLATE_LIMIT } from '../src/utils/cardsStudio.js'
 import { normalizeTransitFares } from '../src/utils/transitFarePublication.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
 import { BOYCOTT_BRAND_REFERENCE, BOYCOTT_TIERS } from '../src/data/boycottBrandReference.js'
@@ -128,7 +128,7 @@ function profileAssetsProblem(input) {
 function cardTemplatesProblem(input) {
   if (input?.schemaVersion !== 1) return refuse('الحقل schemaVersion في بطاقات رفيق لازم يكون 1.')
   if (!Array.isArray(input.templates)) return refuse('الحقل templates في بطاقات رفيق لازم يكون مصفوفة.')
-  if (input.templates.length > 20) return refuse(`عدد البطاقات ${input.templates.length} أكتر من الحد 20.`)
+  if (input.templates.length > CARD_TEMPLATE_LIMIT) return refuse(`عدد البطاقات ${input.templates.length} أكتر من الحد ${CARD_TEMPLATE_LIMIT}.`)
   const seen = new Set()
   for (let i = 0; i < input.templates.length; i++) {
     const template = input.templates[i] || {}
