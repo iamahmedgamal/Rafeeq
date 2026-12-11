@@ -15,6 +15,11 @@ const subscribeConfig=createPublishedConfigSubscriptions({
 // Content documents that change rarely: read once per ONE_SHOT_TTL_MS instead of holding a live listener (free-tier reads).
 export const ONE_SHOT_KINDS = Object.freeze(['appContent', 'siteContent', 'productCriteria', 'brandReference', 'cairoBusTariff', 'cardTemplates', 'profileAssets'])
 export const ONE_SHOT_TTL_MS = 6 * 3600e3
+// A foreground check is a real request when the manifest cache has expired, so it gets a floor as well as a trigger:
+// however many focus, pageshow, online and visibility events a device fires, a packed document is asked for at most
+// once in this window. The check that matters - the first one after the app comes back - is never lost to it.
+export const PACK_RECHECK_FLOOR_MS = 5 * 60e3
+const lastPackCheck = new Map()
 export function oneShotFresh(kind, now = Date.now()) {
   if (!ONE_SHOT_KINDS.includes(kind)) return false
   try { const at = Number(localStorage.getItem('rfq_config_at_' + kind)); return at > 0 && at <= now + 60000 && now - at < ONE_SHOT_TTL_MS && localStorage.getItem('rfq_config_' + kind) !== null } catch { return false }
@@ -87,6 +92,7 @@ export function usePublishedConfig(kind, normalize, withStatus=false) {
       // A pack first: it is the only path that needs no Firestore read on the device. When no pack answers - no
       // endpoint deployed, or nothing published for this kind - the document read below runs exactly as it did, and
       // when a pack did answer the freshness mark it just set skips that read.
+      lastPackCheck.set(kind,Date.now())
       readPackDocument(kind).then(packed=>{
         if(!active||!packed)return
         if(apply(snapshotOf(packed.document)))try{localStorage.setItem('rfq_config_at_'+kind,String(Date.now()))}catch{}
@@ -101,6 +107,9 @@ export function usePublishedConfig(kind, normalize, withStatus=false) {
       const recheckPack=()=>{
         if(!active)return
         try{if(document.visibilityState==='hidden')return}catch{}
+        const at=Date.now(),last=lastPackCheck.get(kind)||0
+        if(at-last<PACK_RECHECK_FLOOR_MS)return
+        lastPackCheck.set(kind,at)
         readPackDocument(kind).then(packed=>{
           if(!active||!packed)return
           if(apply(snapshotOf(packed.document)))try{localStorage.setItem('rfq_config_at_'+kind,String(Date.now()))}catch{}

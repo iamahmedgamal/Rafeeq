@@ -77,3 +77,19 @@ test('the app re-checks packed documents when it comes back to the foreground', 
   assert.equal(MANIFEST_KEY.length > 0, true)
   assert.equal(PACK_TTL_MS.appContent, 6 * 3600e3)
 })
+
+test('a device may not re-check more than once every five minutes, however many events it fires', () => {
+  const source = readFileSync(new URL('../src/utils/publishedConfig.js', import.meta.url), 'utf8')
+  // publishedConfig pulls React and the Firebase client in, so the floor is read from the source rather than imported.
+  assert.ok(source.includes('export const PACK_RECHECK_FLOOR_MS = 5 * 60e3'), 'the floor is five minutes')
+  const at = source.indexOf('const recheckPack=()=>{')
+  const body = source.slice(at, source.indexOf('const detachPackTriggers', at))
+  // The floor is read before the request, and the request only happens when the floor has passed.
+  assert.ok(/const at=Date\.now\(\),last=lastPackCheck\.get\(kind\)\|\|0/.test(body), 'the re-check reads when it last asked')
+  assert.ok(/if\(at-last<PACK_RECHECK_FLOOR_MS\)return/.test(body), 'an event inside the floor does nothing')
+  assert.ok(body.indexOf('PACK_RECHECK_FLOOR_MS') < body.indexOf('readPackDocument(kind)'), 'the floor is checked before the read')
+  // The first read marks the floor as used, so opening the app and focusing it in the same second asks once.
+  const first = source.indexOf('lastPackCheck.set(kind,Date.now())')
+  const initial = source.indexOf('readPackDocument(kind).then(packed=>{')
+  assert.ok(first > 0 && first < initial, 'the launch read marks the floor before it reads')
+})
