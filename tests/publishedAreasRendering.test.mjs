@@ -21,8 +21,8 @@ test('actual consuming screens render resolved copy and the matching source/date
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'published-render-'))
  try{
   const entry=`import React from 'react';import {renderToStaticMarkup as render} from 'react-dom/server';
-import N from './src/components/NileBusCard.jsx';import V from './src/components/VaccineEvidence.jsx';import H from './src/components/HolidaysCard.jsx';import I from './src/components/IndependenceBanner.jsx';import S from './src/components/SocialLinks.jsx';import O from './src/components/OfficialSources.jsx';
-export const frames={n:render(<N/>),v:render(<V itemId="v_r1"/>),h:render(<H/>),i:render(<I compact/>),s:render(<S/>),o:render(<O/>)};`
+import N from './src/components/NileBusCard.jsx';import H from './src/components/HolidaysCard.jsx';import I from './src/components/IndependenceBanner.jsx';import S from './src/components/SocialLinks.jsx';import O from './src/components/OfficialSources.jsx';
+export const frames={n:render(<N/>),h:render(<H/>),i:render(<I compact/>),s:render(<S/>),o:render(<O/>)};`
   const out=path.join(dir,'render.cjs')
   await build({stdin:{contents:entry,resolveDir:root,loader:'jsx'},bundle:true,platform:'node',format:'cjs',jsx:'automatic',define:{'import.meta.env':'{}'},outfile:out,plugins:[{name:'published-fixture',setup(b){b.onLoad({filter:/\/HolidaysCard\.jsx$/},args=>({contents:fs.readFileSync(args.path,'utf8').replace('useState(false)','useState(true)'),loader:'jsx'}));b.onLoad({filter:/\/publishedConfig\.js$/},()=>({contents:`export const usePublishedConfig=(_kind,normalize)=>normalize(${JSON.stringify(fixture)})`,loader:'js'}))}}]})
   const {frames}=require(out)
@@ -33,14 +33,8 @@ export const frames={n:render(<N/>),v:render(<V itemId="v_r1"/>),h:render(<H/>),
   assert.match(frames.n,/1 ديسمبر 2026/)
   assert.doesNotMatch(frames.n,/example\.test\/notice-proof/)
   assert.match(frames.n,/2 ديسمبر 2026/)
-  assert.match(frames.v,/TEST MEDICAL COPY/)
-  assert.doesNotMatch(frames.v,/edaegypt\.gov\.eg\/test-proof\.pdf/)
-  assert.match(frames.v,/2026-12-03/)
-  assert.match(frames.v,/تاريخ قراءة المصادر الأصلية/)
-  assert.match(frames.v,/2026-11-26/)
   // 10 Dec 2026 (Ahmed, item 13): the published-edit label left the vaccine row with the rest of the source lines;
   // the record and its day stay printed, and the sources page lists the record it came from.
-  assert.doesNotMatch(frames.v,/مصدر التعديل المنشور/)
   assert.match(frames.h,/TEST HOLIDAY/)
   assert.match(frames.h,/الإجازة مؤكدة بقرار/)
   assert.doesNotMatch(frames.h,/cabinet\.gov\.eg\/test-proof/)

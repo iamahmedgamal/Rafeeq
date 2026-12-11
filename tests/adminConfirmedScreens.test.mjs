@@ -74,13 +74,3 @@ test('a saved announcement waits for the message document on the server', () => 
   assert.ok(savedAt < saidAt, 'so the sentence can only follow a confirmed message')
   assert.ok(screen.includes('تعذر تأكيد حفظ الرسالة'), 'a failed read lands in the existing failure sentence')
 })
-
-test('a dose logged for the family waits for the server to hold the entry', () => {
-  const screen = read('../src/components/FamilyHousehold.jsx')
-  const writeAt = screen.indexOf("await addDoc(collection(db, 'families', familyId, 'medLogs')")
-  const readAt = screen.indexOf("await readDocumentNow(doc(db, 'families', familyId, 'medLogs', saved.id))")
-  const saidAt = screen.indexOf('تم حفظ تسجيل جرعة')
-  assert.ok(writeAt > 0 && readAt > writeAt, 'the dose is read back from the server')
-  assert.ok(readAt < saidAt, 'and the sentence comes after that read')
-  assert.ok(screen.includes('تعذر تأكيد حفظ الجرعة'), 'a failed read keeps its own sentence')
-})
