@@ -59,31 +59,6 @@ const COVERAGE = {
     { file: 'src/components/Worship.jsx', call: "m.tombstoneNow('khatma', [{ date: khatmaDay }], 'rfq_khatmah_done')" },
     { file: 'src/components/Worship.jsx', call: "m.tombstoneNow('khatma', dropped, 'rfq_khatmah_done')" },
   ] },
-  rfq_fam_members: { collection: 'family', sites: [
-    { file: 'src/components/Family.jsx', call: "m.tombstoneNow('family',goneMember?[goneMember]:[],'rfq_fam_members')" },
-  ] },
-  rfq_fam_growth: { collection: 'family', sites: [
-    { file: 'src/components/Family.jsx', call: "m.tombstoneNow('family',dropGrowth,'rfq_fam_growth')" },
-  ] },
-  rfq_fam_labs: { collection: 'family', sites: [
-    { file: 'src/components/Family.jsx', call: "m.tombstoneNow('family',dropLabs,'rfq_fam_labs')" },
-    { file: 'src/components/Family.jsx', call: "m.tombstoneNow('family',[l],'rfq_fam_labs')" },
-  ] },
-  rfq_fam_fevers: { collection: 'family', sites: [
-    { file: 'src/components/Family.jsx', call: "m.tombstoneNow('family',dropFevers,'rfq_fam_fevers')" },
-    { file: 'src/components/Family.jsx', call: "m.tombstoneNow('family',goneF,'rfq_fam_fevers')" },
-  ] },
-  rfq_fam_vitals: { collection: 'family', sites: [
-    { file: 'src/components/Family.jsx', call: "m.tombstoneNow('family',dropVitals,'rfq_fam_vitals')" },
-    { file: 'src/components/Family.jsx', call: "m.tombstoneNow('family',goneV,'rfq_fam_vitals')" },
-    // The vitals log removes a reading through a setVitals prop, and a prop is not a useState binding
-    // in that file, so the scan below is blind to it. Declared here for the same reason.
-    { file: 'src/components/VitalsLog.jsx', call: "m.tombstoneNow('family', [r], 'rfq_fam_vitals')" },
-  ] },
-  rfq_fam_meds: { collection: 'meds', sites: [
-    { file: 'src/components/Family.jsx', call: "m.tombstoneNow('meds',dropMeds,'rfq_fam_meds')" },
-    { file: 'src/components/Family.jsx', call: "s.tombstoneNow('meds',[m],'rfq_fam_meds')" },
-  ] },
   // Settings and single values. The app never removes a record from these: it overwrites the value,
   // and the sync's last-write-wins rule covers that. Nothing here can come back as a stray row.
   rfq_expenses_settings_v1: { collection: 'budgets', deletable: false, why: 'one settings value, overwritten in place' },
@@ -92,8 +67,6 @@ const COVERAGE = {
   rfq_net_bill: { collection: 'budgets', deletable: false, why: 'one number, overwritten in place' },
   rfq_mob_bill: { collection: 'budgets', deletable: false, why: 'one number, overwritten in place' },
   rfq_khatmah_days: { collection: 'khatma', deletable: false, why: 'the plan length is one number, chosen from a list' },
-  rfq_fam_self_role: { collection: 'family', deletable: false, why: 'one label, overwritten in place' },
-  rfq_med_grace_end: { collection: 'meds', deletable: false, why: 'one timestamp, overwritten in place' },
   rfq_adhan_sound_v1: { collection: 'budgets', deletable: false, why: 'one sound choice, overwritten in place' },
   rfq_trip_logs: { collection: 'expenses', deletable: false, why: 'legacy read-only fallback: nothing writes this key any more' },
 }

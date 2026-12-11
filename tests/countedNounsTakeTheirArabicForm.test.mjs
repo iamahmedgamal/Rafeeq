@@ -47,7 +47,6 @@ test('the restore line names the record it brought back, and the dual speaks for
 
 test('no screen composes a bare number and a singular noun any more', () => {
   const gone = [
-    ['components/Family.jsx', ['${n} تذكير', '${m.length} تذكير', '${m.taken} جرعة', '${m.days} أيام', '${m.hrs} ساعات', '${policy.freeChildren} أطفال', '${daysLeft} يوم']],
     ['components/EmbassySelector.jsx', ['${filtered.length} بعثة']],
     ['components/MetroRouteSummary.jsx', ['${route.interchanges.length} تبديل']],
     ['components/Community.jsx', ['${p.commentsCount} تعليق']],

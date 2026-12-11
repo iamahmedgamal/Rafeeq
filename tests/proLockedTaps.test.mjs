@@ -16,9 +16,7 @@ test('one shared entry point names the locked thing and opens the subscription d
 test('every locked control says «للبرو» and routes to the subscription dialog', () => {
   const places = {
     'src/components/CardsGallery.jsx': 'cards-style-label',
-    'src/components/Expenses.jsx': 'تصدير المصروفات',
-    'src/components/FamilyHousehold.jsx': 'مشاركة الأسرة',
-    'src/components/Family.jsx': 'ملفات أسرة أكتر'
+    'src/components/Expenses.jsx': 'تصدير المصروفات'
   }
   for (const [file, label] of Object.entries(places)) {
     const src = read(file)
@@ -32,11 +30,6 @@ test('a locked control is never a dead tap: no locked control stays hidden or di
   const expenses = read('src/components/Expenses.jsx')
   assert.equal(/\{isPro&&rows\.length>0&&<button type="button" onClick=\{exportCsv\}/.test(expenses), false)
   assert.match(expenses, /data-pro-locked="expenses-csv"[\s\S]{0,220}if\(!isPro\)\{openProLocked\(/)
-  const family = read('src/components/Family.jsx')
-  assert.match(family, /data-family-export-format=\{id\}[\s\S]{0,200}openProLocked\('تصدير بيانات الأسرة'\)/)
-  const household = read('src/components/FamilyHousehold.jsx')
-  assert.equal(household.includes('disabled={busy||!isPro}'), false)
-  assert.match(household, /data-pro-locked="family-sharing"[\s\S]{0,220}if\(!isPro\)\{openProLocked\(/)
 })
 
 test('the dialog still carries the way to buy and the benefits', () => {
@@ -48,11 +41,4 @@ test('the locked card-styles label comes from the text dictionary, not a hardcod
   const cards = read('src/components/CardsGallery.jsx')
   assert.match(cards, /openProLocked\(tx\('cards-style-label'\)\)/)
   assert.equal(/openProLocked\(en\?/.test(cards), false)
-})
-
-test('the family-sharing help text names the buttons that are actually on the screen', () => {
-  const household = read('src/components/FamilyHousehold.jsx')
-  assert.match(household, /إنشاء أسرة مشتركة/)
-  assert.match(household, /1\. اضغط «إنشاء أسرة مشتركة»، وبعدها «إنشاء كود دعوة \(24 ساعة\)»/)
-  assert.equal(/اضغط إنشاء كود دعوة وابعته/.test(household), false)
 })

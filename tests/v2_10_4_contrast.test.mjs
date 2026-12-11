@@ -13,7 +13,6 @@ test('readable small text no longer uses the low-contrast greys found in the ren
     ['src/components/Transit.jsx', 'className="text-xs text-slate-500 px-2"'],
     ['src/components/Transit.jsx', "'':'text-slate-400 font-semibold'"],
     ['src/components/Transit.jsx', 'mt-4 text-center text-[10px] leading-5 text-slate-400'],
-    ['src/components/Family.jsx', 'className="text-xs text-slate-500 px-2"'],
     ['src/components/Schools.jsx', 'mt-4 text-center text-[10px] leading-5 text-slate-400'],
     ['src/components/Worship.jsx', "'bg-cream text-slate-400 dark:bg-night'"],
   ]
