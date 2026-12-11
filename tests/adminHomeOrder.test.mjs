@@ -44,7 +44,9 @@ test('the context counters moved into «مؤشرات تانية» instead of off
     'سجلات من تاريخ الإطلاق (2 ديسمبر)',
     'أقسام فيها شغل مستني'
   ]
-  for (const label of labels) assert.ok(details.includes(`label="${label}"`), label + ' left the screen entirely')
+  // 2026-12-11: the Pro count sits in the usage rows rather than on a tile of its own, so the check is that the label
+  // is still inside the section - not which attribute carries it.
+  for (const label of labels) assert.ok(details.includes(label), label + ' left the screen entirely')
 })
 
 test('the usage strip is gone from the home tab, and the three numbers only it carried moved with the indicators', () => {
@@ -74,9 +76,9 @@ test('the trend is one continuous line, and it sits above the page detail rather
 test('the version split sits beside the chart instead of in the bottom row of cards', () => {
   const chart = at("title={chartView === 'first' ? (serverFirst ? 'أول فتح للتطبيق يومياً'")
   const versions = at('title="إصدارات التطبيق المستخدمة"')
-  const platformCard = at('title="نظام جهاز آخر دخول"')
+  const deviceCard = at('title="نظام جهاز آخر دخول"')
   assert.ok(chart < versions, 'the version split follows the chart')
-  assert.ok(versions < platformCard, 'and it is no longer in the bottom row')
+  assert.ok(versions < deviceCard, 'and it is no longer in the bottom row of cards')
 })
 
 test('the refresh control is above the blocks it refreshes', () => {
@@ -86,7 +88,9 @@ test('the refresh control is above the blocks it refreshes', () => {
 
 test('the headline numbers come from one shared mapping, not from arithmetic written in the markup', () => {
   assert.ok(src.includes("import { headlineNumbers } from './homeHeadline.js'"))
-  assert.ok(src.includes('const headline = headlineNumbers({ downloads, versionCompare })'))
+  // 2026-12-11: the mapping also receives the published release and the newest build, so the call is matched by its
+  // shape rather than by the exact argument list.
+  assert.match(src, /const headline = headlineNumbers\(\{ downloads, versionCompare/)
   // A tile that could print a dash instead of a state would be the defect this screen keeps being fixed for.
   for (const tile of ['headline.downloads', 'headline.latest', 'headline.previous']) {
     assert.ok(src.includes(`value={${tile} == null ? 'لسه' : fmtNum(${tile})}`), tile + ' names an unread count')

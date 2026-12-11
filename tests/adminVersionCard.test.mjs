@@ -14,7 +14,10 @@ test('the version card and its foot read installs from one userCounts load', () 
   assert.ok(counts.includes('webVersions:'))
   const card = overview()
   assert.ok(card.includes('uc.nativeVersions'))
-  assert.ok(card.includes('versionCompare.installs'))
+  // 2026-12-11: the install total moved into the shared mapping that feeds the lead tiles, so the card no longer
+  // names it inline. What the test owns is unchanged: the card's numbers and the tiles' numbers come from one load.
+  assert.match(card, /headlineNumbers\(\{ downloads, versionCompare/)
+  assert.ok(fs.readFileSync('src/admin/homeHeadline.js', 'utf8').includes('versionCompare?.installs'))
   assert.ok(!card.includes('total={uc.native}'))
 })
 
@@ -33,7 +36,14 @@ test('a reported version that no release published stays visible on the card', (
 
 test('a missing published release or a missing count reads as unrecorded, never as zero', () => {
   const card = overview()
-  assert.ok(card.includes("versionCompare.latestCount == null ? '—'"))
-  assert.ok(card.includes('مش مسجل في العينة'))
-  assert.ok(card.includes("'مش محمّل'"))
+  // 2026-12-11: the two install counts moved to the lead row of the home screen, so the card stopped repeating them.
+  // The guarantee follows them: an unread count is the tile's «لسه», never a dash and never a zero.
+  for (const tile of ['headline.latest', 'headline.previous']) {
+    assert.ok(card.includes(`value={${tile} == null ? 'لسه' : fmtNum(${tile})}`), tile + ' names an unread count')
+  }
+  // What the card keeps is what the tiles cannot say: the web sessions are a separate number, and they are named.
+  assert.ok(card.includes('جلسات الويب (native false) مش محسوبة هنا'))
+  assert.ok(card.includes('webLatest'))
+  // And the card no longer prints the two counts a second time under the tiles.
+  assert.equal(card.includes('data-testid="version-compare"'), false)
 })

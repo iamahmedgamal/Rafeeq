@@ -1,7 +1,8 @@
 // The three numbers the home screen leads with. The owner asked for them in one order: total downloads since launch,
 // how many installs are on the latest published build, how many are on the build before it. What is tested here is
-// the decision, not the markup: a count nobody read stays null (the tile says «لسه»), a share is never computed over
-// an unread denominator, and a missing previous version is not a zero.
+// the decision, not the markup: a count nobody read stays null (the tile says «لسه»), a published build the count
+// sample does not list is a measured zero rather than an unread count, a share is never computed over an unread
+// denominator, and a missing previous version is not a zero.
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { headlineNumbers, DOWNLOADS_FOOT } from '../src/admin/homeHeadline.js'
@@ -30,12 +31,37 @@ test('a count that was not read is null, never a zero, and the tile is told so',
   assert.equal(out.previousFoot, 'مفيش إصدار أقدم مسجل')
 })
 
-test('an unread latest count is not "nobody is on it": the installs total is named, the gap is named', () => {
-  const out = read({ value: null }, { latestV: '2.10.58', latestCount: null, previous: null, installs: 500 })
-  assert.equal(out.latest, null)
+test('a published build the count sample does not list is zero installs on it, and the foot says which build', () => {
+  const out = read({ value: null }, { latestV: '2.10.56', latestCount: null, previous: { v: '2.10.55', n: 199 }, installs: 500 })
+  assert.equal(out.latest, 0, 'a read count that does not list the published build is a zero, not an unread count')
+  assert.match(out.latestFoot, /مفيش سجل مثبّت على آخر إصدار منشور/)
   assert.match(out.latestFoot, /من 500 سجل مثبّت عليه التطبيق/)
-  assert.match(out.latestFoot, /آخر إصدار مش مسجل في العدّ/)
   assert.doesNotMatch(out.latestFoot, /0%/)
+  assert.equal(out.previous, 199)
+})
+
+test('the published version and the newest build are named, so a test build is never read as the published one', () => {
+  const out = headlineNumbers({
+    downloads: { value: 89 },
+    versionCompare: { latestV: '2.10.56', latestCount: null, previous: { v: '2.10.55', n: 199 }, installs: 930 },
+    published: { version: '2.10.56', tag: 'v2.10.56' },
+    newestBuild: { tag: 'v2.10.73-test433', prerelease: true }
+  })
+  assert.equal(out.latest, 0)
+  assert.match(out.latestFoot, /مفيش سجل مثبّت على آخر إصدار منشور \(v2\.10\.56\)/)
+  assert.match(out.latestFoot, /من 930 سجل مثبّت عليه التطبيق/)
+  assert.match(out.latestFoot, /أحدث بناء على GitHub v2\.10\.73-test433 \(تجريبي\)/)
+  assert.doesNotMatch(out.latestFoot, /%/)
+})
+
+test('a newest build that is not a pre-release is named without the test-build note', () => {
+  const out = headlineNumbers({
+    versionCompare: { latestCount: null, installs: 10 },
+    published: { version: '2.10.56' },
+    newestBuild: { tag: 'v2.10.56', prerelease: false }
+  })
+  assert.match(out.latestFoot, /أحدث بناء على GitHub v2\.10\.56$/)
+  assert.doesNotMatch(out.latestFoot, /تجريبي/)
 })
 
 test('a share is only printed when both sides were read', () => {

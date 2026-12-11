@@ -13,8 +13,12 @@ test('the four headline counters name an unread source instead of printing a das
   // 2026-12-10: the parent's rule for a stat value is a short status word, with the sentence moved to the foot line
   // under the number (the same change r22 made on the ai tab). The guarantee stays: an unread source never prints a
   // dash or a zero, it prints that it is not read yet.
-  assert.ok(src.includes("value={proUsersLoaded&&Number.isFinite(proUsersCount)?fmtNum(proUsersCount):'لسه'}"))
-  assert.ok(src.includes("value={Number.isFinite(uc?.all)?fmtNum(uc.all):'لسه'}"))
+  // 2026-12-11: the Pro count is a usage row again rather than a tile (the parent's call: the owner's numbers stay
+  // together). The guarantee is unchanged: an unread read prints «لسه», never a dash and never a zero.
+  assert.ok(src.includes("value: proUsersLoaded?proUsersCount:null, text: proUsersLoaded?null:'لسه'"))
+  // 2026-12-11: the summary's usersTotal was read and thrown away; it is now the fallback when the collection count
+  // has not landed, and the tile still ends in «لسه» rather than a dash.
+  assert.ok(src.includes("value={Number.isFinite(uc?.all)?fmtNum(uc.all):Number.isFinite(total)?fmtNum(total):'لسه'}"))
   assert.ok(src.includes("value={Number.isFinite(uc?.active30)?fmtNum(uc.active30):'لسه'}"))
   // 2026-12-09: the queue counter takes its value from queueCardState(), which is tested by rendering the card
   // (tests/overviewQueueCardRenders.test.mjs). The other three counters are unchanged and still checked here.

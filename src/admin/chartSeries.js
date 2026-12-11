@@ -27,3 +27,10 @@ export const seriesForRange = (series, days) => Array.isArray(series) && Number.
 
 // Same shape the chart already takes: [{ x: '2026-12-02', y: 12 }].
 export const seriesPoints = (rows, key) => (Array.isArray(rows) ? rows.map(row => ({ x: row.date, y: row[key] })) : [])
+
+// A line drawn over a handful of days is a picture of noise, not a trend. Under five days that carry a number the
+// screen shows the number itself and says where clean counting starts; the line comes back by itself once the series
+// has enough days, so nobody has to remember to switch it back on.
+export const MIN_LINE_DAYS = 5
+export const daysWithData = (rows, key) => (Array.isArray(rows) ? rows.filter(row => Number.isFinite(row?.[key]) && row[key] > 0).length : 0)
+export const canDrawLine = (rows, key) => daysWithData(rows, key) >= MIN_LINE_DAYS
