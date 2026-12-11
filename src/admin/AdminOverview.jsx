@@ -10,7 +10,7 @@ import {EVENTS_SAMPLE_LIGHT,EVENTS_SAMPLE_LARGE,largeSampleLabel,canRefresh,afte
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { collection, getCountFromServer, getDocsFromServer, limit, orderBy, query, where } from 'firebase/firestore'
 import { db } from '../firebase'
-import { Activity, AlertTriangle, Bell, BellRing, Crown, Download, History, LifeBuoy, RefreshCw, Smartphone, Sparkles, UserPlus, Users } from 'lucide-react'
+import { Activity, AlertTriangle, Bell, BellRing, Crown, Download, History, LifeBuoy, RefreshCw, Smartphone, Sparkles, Users } from 'lucide-react'
 import { BarList, Button, Card, Empty, PageHeader, Segmented, Skeleton, Stat, fmtNum } from './ui'
 import { LineChart } from './LineChart'
 import { queueStateLabel, withDeadline } from './queueState'
@@ -184,10 +184,27 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const seriesIsProd = !!storedSeries?.prod
   const serverFirst = serverRows ? seriesPoints(serverRows, 'firstOpens') : null
   const serverActivity = serverRows ? seriesPoints(serverRows, 'events') : null
+  // The server summary the old usage strip rendered. Its numbers that existed nowhere else - first opens, the unsplit
+  // legacy accounts, the password accounts, Google and the guests - now sit with the other indicators instead of on
+  // their own card at the bottom of the page. One call per open, the same one the strip made. It is read before the
+  // provider split because that split prefers it over the loaded page.
+  const { summary } = useAdminSummary()
+  // Where a number exists on the server, the server wins over the 50 records this browser loaded. The order is Auth
+  // (linked methods, the most accurate), then the server summary (the sign-up method written on every record), and the
+  // loaded page only when neither has landed. A share of 50 records is not the collection's share.
+  const summarySplit = summary && Number.isFinite(summary.usersGoogle) && Number.isFinite(summary.usersAnonymous) && Number.isFinite(summary.usersUnsplit)
+  // One card, one source, one number per way of signing up. Auth answers with linked methods when it has been read;
+  // otherwise the server summary answers with the method written on every record; the loaded page is the last resort and
+  // says so. The rows carry the count and the share together, so no number is printed twice on this screen.
   const providers = useMemo(() => {
     if (authStats?.byProvider) return Object.entries(authStats.byProvider).map(([k, v]) => ({ label: PROVIDER_LABELS[k] || k, value: v }))
+    if (summarySplit) return [
+      { label: 'حسابات مسجلة بـ Google', value: summary.usersGoogle },
+      { label: 'زوار بدون حساب', value: summary.usersAnonymous },
+      { label: 'غير محدد', value: summary.usersUnsplit }
+    ]
     return breakdown(users, providerOf, PROVIDER_LABELS)
-  }, [authStats, users])
+  }, [authStats, summarySplit, summary, users])
   const platforms = useMemo(() => breakdown(users, u => u.platform, PLATFORM_LABELS), [users])
   const uc = d.st?.userCounts
   // Every figure below that is counted in the browser covers the page this screen loaded, not the collection. The
@@ -230,10 +247,6 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   // cannot disagree. The mapping lives in homeHeadline.js and is tested without React: what counts as unread, and what
   // a share over an unread denominator must not become, are decisions rather than markup.
   const headline = headlineNumbers({ downloads, versionCompare, published: publishedRelease, newestBuild })
-  // The server summary the old usage strip rendered. Its three numbers that existed nowhere else - first opens, the
-  // unsplit legacy accounts and the password accounts - now sit with the other indicators instead of on their own card
-  // at the bottom of the page. One call per open, the same one the strip made.
-  const { summary } = useAdminSummary()
   // A version people report that no release ever published. The release list this screen already fetches decides it,
   // and the row stays visible on the card instead of shrinking into a footnote.
   const unpublishedVersion = useMemo(() => {
@@ -247,10 +260,13 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     const install = (uc.nativeVersions || []).find(r => r.v === top.v)
     return { v: top.v, n: top.n, web: web ? web.n : null, installs: install ? install.n : null }
   }, [uc, publishedTags])
-  const sampleCount = provider => d.usersLoaded ? users.filter(u => providerOf(u) === provider).length : null
-  const providerCount = provider => authStats?.byProvider ? authStats.byProvider[provider] ?? 0 : sampleCount(provider)
-  const googleAccountsCount = providerCount('google.com')
-  const guestsCount = sampleCount('anonymous')
+  // The people card's source, named on the card itself: Auth when it was read, the server summary otherwise, and the
+  // loaded page only when neither has landed.
+  const peopleFoot = authStats
+    ? `${authStats.truncated ? 'عينة محدودة من نظام الدخول' : 'من نظام الدخول'} · طرق مرتبطة، مش تاريخ التسجيل`
+    : summarySplit
+      ? 'من ملخص السيرفر: الطريقة المحفوظة في كل سجل، مش عينة السجلات المحمّلة'
+      : d.usersLoaded ? scopeFoot(userScope, 'الطريقة المحفوظة في كل سجل مسجل من الإطلاق', 'مش كل الحسابات') : status('users')
   const queue = QUEUES.filter(item => allowedTabs.includes(item.tab))
   // A queue is listed when it has work above zero, or when it was never read: an unread queue carries a dashed
   // pill, never a number, so it cannot be mistaken for a count. Queues read at zero drop out of the list.
@@ -272,7 +288,6 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const queueShown = visibleQueue.length > 0 || canReadTickets
   const sources = d.sources || {}
   const status = key => sourceMessage(sources[key] || 'not_requested')
-  const googleFoot = authStats ? `${authStats.truncated ? 'عينة محدودة من نظام الدخول' : 'من نظام الدخول'} · طرق مرتبطة، مش تاريخ التسجيل` : d.usersLoaded ? scopeFoot(userScope, 'الطريقة المحفوظة في كل سجل مسجل من الإطلاق', 'مش كل الحسابات') : status('users')
   const aiFallbackPct = pct(aiStats?.fallback || 0, aiStats?.total || 0)
   const lastRefresh = Math.max(0, ...Object.values(familyStates).map(row => row?.asOf || 0)) || null
   // The line rule: under five days that carry a number there is no trend to draw, so the screen shows the number and
@@ -359,19 +374,12 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
               {versionCompare && <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">جلسات الويب (native false) مش محسوبة هنا{versionCompare.webLatest != null ? `: على آخر إصدار ${fmtNum(versionCompare.webLatest)} جلسة` : ''}.</p>}</Card>
       </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Card title="طرق الدخول المسجلة" subtitle={authStats ? 'طرق مرتبطة في Auth. الحساب متعدد الطرق يظهر في أكتر من صف؛ المجموع مش عدد الحسابات.' : `الطريقة المحفوظة بكل سجل، مش كل الطرق المرتبطة · ${userScope.label}`}>
-          {authStats || d.usersLoaded ? <BarList items={providers} total={authStats?.total ?? users.length} scaleToTotal /> : <Empty title={status('users')} />}
-          {authStats && <p className="mt-3 text-xs leading-6 text-slate-500">{authStats.truncated?'تحميل محدود: ':''}{fmtNum(authStats.total)} حساب محمّل · {fmtNum(authStats.linkedMultiple)} متعدد الطرق. النسب من الحسابات المحمّلة، وممكن مجموعها يعدّي 100%. غياب الطريقة مش دليل إنه زائر.</p>}
+      <div className="mt-4">
+        <Card title="الناس" subtitle="كل طريقة تسجيل في صف واحد: العدد ونسبته من كل السجلات. الحساب المسجّل بـ Google وزائر بدون حساب هما نفس السجل بطريقتين، فمفيش رقم بيتكرر في كارت تاني.">
+          {authStats || summarySplit || d.usersLoaded ? <BarList items={providers} total={authStats?.total ?? (summarySplit ? summary.usersTotal : users.length)} scaleToTotal /> : <Empty title={status('users')} />}
+          <p className="mt-3 text-xs leading-6 text-slate-500 dark:text-slate-400">{peopleFoot}</p>
+          {authStats && <p className="mt-2 text-xs leading-6 text-slate-500">{authStats.truncated?'تحميل محدود: ':''}{fmtNum(authStats.total)} حساب محمّل · {fmtNum(authStats.linkedMultiple)} متعدد الطرق. النسب من الحسابات المحمّلة، وممكن مجموعها يعدّي 100%. غياب الطريقة مش دليل إنه زائر.</p>}
           {!authStats && authErr && <p className="mt-3 rounded-lg bg-paper px-3 py-2 text-xs leading-5 text-slate-500 dark:bg-night dark:text-slate-400"><AlertTriangle size={12} className="me-1 inline" />الأرقام الدقيقة من نظام الدخول غير متاحة: {authErr}</p>}
-        </Card>
-        <Card title="الناس" subtitle="أربع طرق لتقسيم السجلات المسجلة: نوع الحساب، طريقة التسجيل، حسابات جوجل، والزوار. كل رقم بيقول تحت منه إيه اللي اتحسب.">
-          <div className="grid grid-cols-2 gap-3">
-            <Stat label="حسابات مش محددة النوع" value={Number.isFinite(summary?.usersUnsplit) ? fmtNum(summary.usersUnsplit) : 'لسه'} icon={Users} foot={summary ? 'سجلات قديمة قبل ما يتسجل نوع الحساب. داخلة في «كل سجلات المستخدمين» تحت' : 'ملخص السيرفر لسه ما اتقراش'} />
-            <Stat label="بريد وكلمة سر" value={Number.isFinite(summary?.usersPassword) ? fmtNum(summary.usersPassword) : 'لسه'} icon={Users} foot={summary ? 'طريقة التسجيل المسجلة في السجل، مش طرق الدخول المرتبطة' : 'ملخص السيرفر لسه ما اتقراش'} />
-            <Stat label="حسابات مسجلة بـ Google" value={googleAccountsCount == null ? 'لسه' : fmtNum(googleAccountsCount)} icon={Users} foot={googleFoot} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
-            <Stat label="زوار بدون حساب" value={guestsCount == null ? 'لسه' : fmtNum(guestsCount)} icon={UserPlus} foot={d.usersLoaded ? scopeFoot(userScope,'من كل السجلات المسجلة من الإطلاق','مش كل الزوار') : status('users')} />
-          </div>
         </Card>
       </div>
 
@@ -397,7 +405,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Stat label="أول فتح للتطبيق" value={Number.isFinite(summary?.installsProd ?? summary?.installs) ? fmtNum(summary.installsProd ?? summary.installs) : 'لسه'} icon={Smartphone} foot={Number.isFinite(summary?.installsProd) ? 'من ملخص السيرفر: أول فتح، وبيئة الإنتاج بس (من 2.10.55)' : (summary ? 'ملخص السيرفر لسه ما حسبش عدّ الإنتاج لوحده' : 'ملخص السيرفر لسه ما اتقراش')} />
           <Stat label="كل سجلات المستخدمين" value={Number.isFinite(uc?.all)?fmtNum(uc.all):Number.isFinite(total)?fmtNum(total):'لسه'} icon={Users} foot={uc ? 'عدّ سجلات مميزة على الخادم في كولكشن المستخدمين كله، من غير أي فلتر، مش حسابات دخول' : Number.isFinite(total) ? 'من ملخص السيرفر: كل سجلات المستخدمين. عدّ الكولكشن الكامل مش مقروء المرة دي' : status('userCounts')} />
-          <Stat label="نشطين آخر 30 يوم" value={Number.isFinite(uc?.active30)?fmtNum(uc.active30):'لسه'} icon={Activity} foot={uc ? 'عدّ سجلات مميزة على الخادم حسب آخر ظهور (lastSeen) خلال 30 يوم في الكولكشن كله — مش مجموع نشاط يومي ومش اتصال حي' : status('userCounts')} />
+          <Stat label="نشطين آخر 7 أيام" value={Number.isFinite(uc?.active7)?fmtNum(uc.active7):'لسه'} icon={Activity} foot={uc ? 'من الخادم: سجلات اتفتح فيها التطبيق خلال آخر 7 أيام. lastSeen بيتكتب مع كل فتح أو دخول، فده «فتح التطبيق» مش دقايق استخدام ومش اتصال حي' : status('userCounts')} />
           <Stat label="سجلات من تاريخ الإطلاق (2 ديسمبر)" value={Number.isFinite(uc?.launch)?fmtNum(uc.launch):'لسه'} icon={Users} foot={uc ? 'عدّ سجلات مميزة فيها تاريخ أول ظهور (firstSeen) بعد تاريخ الإطلاق؛ السجلات الأقدم اللي من غير firstSeen مش داخلة هنا وداخلة في كارت «كل سجلات المستخدمين»' : status('userCounts')} />
             </div>
           </section>

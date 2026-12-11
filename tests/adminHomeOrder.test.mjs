@@ -40,7 +40,6 @@ test('the context counters moved into «مؤشرات تانية» instead of off
   const labels = [
     'اشتراكات Pro فعّالة',
     'كل سجلات المستخدمين',
-    'نشطين آخر 30 يوم',
     'سجلات من تاريخ الإطلاق (2 ديسمبر)',
     'أقسام فيها شغل مستني'
   ]
@@ -52,9 +51,12 @@ test('the context counters moved into «مؤشرات تانية» instead of off
 test('the usage strip is gone from the home tab, and the three numbers only it carried moved with the indicators', () => {
   assert.equal(admin.includes('<HomeSummary/>'), false, 'the strip is no longer mounted on the home tab')
   assert.equal(admin.includes("import('./admin/HomeSummary')"), false, 'and its lazy import went with it')
-  for (const label of ['أول فتح للتطبيق', 'حسابات مش محددة النوع', 'بريد وكلمة سر']) {
-    assert.ok(src.includes(`label="${label}"`), label + ' disappeared with the strip')
-  }
+  // 2026-12-11: the strip's numbers moved on again by the owner's call. First opens is still a tile; the unsplit
+  // accounts are a row in the «الناس» card («غير محدد», with its share); the password count is no longer drawn - it is
+  // zero on the server summary and the owner asked for the three ways of signing up (Google, guest, unsplit).
+  assert.ok(src.includes('label="أول فتح للتطبيق"'))
+  assert.ok(src.includes("{ label: 'غير محدد', value: summary.usersUnsplit }"))
+  assert.equal(src.includes('بريد وكلمة سر'), false, 'the password row is not drawn')
   // The numbers come from the same server summary the strip read, so nothing was re-counted and nothing invented.
   assert.ok(src.includes('const { summary } = useAdminSummary()'))
 })

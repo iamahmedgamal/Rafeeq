@@ -558,14 +558,18 @@ function AdminSession({s}){
       users:canReadUsers?async()=>(await readPage('users',query(col('users'),orderBy(documentId()),limit(PAGE_SIZE)),x=>({...x.data(),uid:x.id}),force)):null,
       // Exact whole-collection numbers by server-side count aggregation (about 1 read per 1000 entries).
       // TYPES MATTER: users.firstSeen is an ISO STRING but users.lastSeen is a Firestore TIMESTAMP. A string filter on
-      // lastSeen returns a silent 0, so lastSeen is filtered with Timestamp only. Launch AND active-30 together would
-      // need a composite index, deliberately not added: that number is read from the since-launch documents instead.
+      // lastSeen returns a silent 0, so lastSeen is only ever filtered with Timestamp (the seed read below orders by it).
+      // 2026-12-11: the active-in-30-days count went, because a 30-day window over a collection whose oldest record is the
+      // launch (nine days old) counted every record that has a lastSeen at all: 1,235 of 1,236, read as engagement. The
+      // owner asked for a window shorter than the app has existed: active7 counts records whose lastSeen is in the last
+      // seven days. lastSeen is written by syncUser() on every auth-state change (app open, sign-in), so this is "opened
+      // the app this week", not usage minutes.
       // Per-version counts: Firestore has no group-by, so the 100 most recently active records only NAME the versions
       // to count (they never supply a number); each named version is then counted on the server. Versions seen in
       // none of those 100 land in "other" = records with a version minus the counted ones.
       userCounts:canReadUsers?async()=>{
-        const since30=Timestamp.fromMillis(Date.now()-30*86400000)
-        const [all,launch,active30,withVer,native,seed]=await Promise.all([cnt(query(col('users'))),cnt(query(col('users'),where('firstSeen','>=',LAUNCH_CUTOFF_ISO))),cnt(query(col('users'),where('lastSeen','>=',since30))),cnt(query(col('users'),where('appVersion','>=',''))),cnt(query(col('users'),where('native','==',true))),rows(query(col('users'),orderBy('lastSeen','desc'),limit(100)),x=>x.data().appVersion)])
+        const since7=Timestamp.fromMillis(Date.now()-7*86400000)
+        const [all,launch,active7,withVer,native,seed]=await Promise.all([cnt(query(col('users'))),cnt(query(col('users'),where('firstSeen','>=',LAUNCH_CUTOFF_ISO))),cnt(query(col('users'),where('lastSeen','>=',since7))),cnt(query(col('users'),where('appVersion','>=',''))),cnt(query(col('users'),where('native','==',true))),rows(query(col('users'),orderBy('lastSeen','desc'),limit(100)),x=>x.data().appVersion)])
         const names=[...new Set(seed.filter(v=>typeof v==='string'&&v))].slice(0,12)
         const counted=await Promise.all(names.map(async v=>({v,n:await cnt(query(col('users'),where('appVersion','==',v)))})))
         // Installs are users.native (!!window.Capacitor?.isNativePlatform?.()), never platform: platform is parsed from the
@@ -576,7 +580,7 @@ function AdminSession({s}){
         // can be an install with a desktop user agent (62 of the 64 records on v2.10.48 are exactly that), and calling
         // those web sessions would put a false number on the screen.
         const webCounted=await Promise.all(names.map(async v=>({v,n:await cnt(query(col('users'),where('native','==',false),where('appVersion','==',v)))})))
-        return {all,launch,active30,withVer,native,versions:counted.filter(r=>r.n>0).sort((a,b)=>b.n-a.n),nativeVersions:nativeCounted.filter(r=>r.n>0).sort((a,b)=>b.n-a.n),webVersions:webCounted.filter(r=>r.n>0).sort((a,b)=>b.n-a.n)}
+        return {all,launch,active7,withVer,native,versions:counted.filter(r=>r.n>0).sort((a,b)=>b.n-a.n),nativeVersions:nativeCounted.filter(r=>r.n>0).sort((a,b)=>b.n-a.n),webVersions:webCounted.filter(r=>r.n>0).sort((a,b)=>b.n-a.n)}
       }:null,
       // events used to be read here (200 rows) and nothing ever requested it: the overview reads events with its own
       // reader and cache, and the events family lists no sources. A reader nothing asks for is a trap for the next tab.
