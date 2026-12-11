@@ -1,0 +1,94 @@
+// The home screen's order is a product decision, not a detail of the markup, so it is pinned here the way the other
+// screen-order guards in this suite are: by reading the source and comparing positions. What the guards protect:
+// what is waiting still comes first (the owner's decision on 9 December), the three numbers he asked for lead the row
+// under it, the trend and the version split sit directly below those numbers, the context counters stay on the screen
+// one click away instead of pushing the trend down a phone, and no number is printed twice.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+
+const src = readFileSync(new URL('../src/admin/AdminOverview.jsx', import.meta.url), 'utf8')
+const admin = readFileSync(new URL('../src/Admin.jsx', import.meta.url), 'utf8')
+const at = needle => {
+  const i = src.indexOf(needle)
+  assert.ok(i >= 0, 'missing from AdminOverview.jsx: ' + needle)
+  return i
+}
+const count = needle => src.split(needle).length - 1
+
+test('what is waiting still leads visually, and the numbers row still follows it', () => {
+  // The order is carried by the flex order classes, not by source order: order-1 is the waiting card, order-2 the
+  // row of numbers, and both live inside the same flex column so nothing can slip between them.
+  const flex = at('<div className="mb-4 flex flex-col gap-4">')
+  const grid = at('className="order-2 grid grid-cols-1 gap-3')
+  const queue = at('{queueShown&&<div className="order-1 min-w-0">')
+  assert.ok(flex < grid && flex < queue)
+  assert.ok(at('<Card title="محتاج انتباهك"', queue) > queue)
+})
+
+test('the lead row holds exactly the three numbers the owner asked for, in his order', () => {
+  const gridStart = at('className="order-2 grid grid-cols-1 gap-3')
+  const gridEnd = src.indexOf('      </div>\n', gridStart)
+  const row = src.slice(gridStart, gridEnd)
+  assert.equal((row.match(/<Stat /g) || []).length, 3, 'three tiles, not eight: a phone reached the trend after eight cards')
+  assert.ok(row.indexOf('label={`تنزيلات APK ${LAUNCH_LABEL}`}') < row.indexOf('label="التطبيق على آخر إصدار منشور"'))
+  assert.ok(row.indexOf('label="التطبيق على آخر إصدار منشور"') < row.indexOf('label="التطبيق على الإصدار اللي قبله"'))
+})
+
+test('the context counters moved into «مؤشرات تانية» instead of off the screen', () => {
+  const details = src.slice(at('>مؤشرات تانية</summary>'))
+  const labels = [
+    'اشتراكات Pro فعّالة',
+    'كل سجلات المستخدمين',
+    'نشطين آخر 30 يوم',
+    'سجلات من تاريخ الإطلاق (2 ديسمبر)',
+    'أقسام فيها شغل مستني'
+  ]
+  for (const label of labels) assert.ok(details.includes(`label="${label}"`), label + ' left the screen entirely')
+})
+
+test('the usage strip is gone from the home tab, and the three numbers only it carried moved with the indicators', () => {
+  assert.equal(admin.includes('<HomeSummary/>'), false, 'the strip is no longer mounted on the home tab')
+  assert.equal(admin.includes("import('./admin/HomeSummary')"), false, 'and its lazy import went with it')
+  for (const label of ['أول فتح للتطبيق', 'حسابات مش محددة النوع', 'بريد وكلمة سر']) {
+    assert.ok(src.includes(`label="${label}"`), label + ' disappeared with the strip')
+  }
+  // The numbers come from the same server summary the strip read, so nothing was re-counted and nothing invented.
+  assert.ok(src.includes('const { summary } = useAdminSummary()'))
+})
+
+test('each number is printed once: the downloads tile left the collapsed block it used to hide in', () => {
+  assert.equal(count('تنزيلات APK ${LAUNCH_LABEL}'), 1)
+  assert.equal(count('title="إصدارات التطبيق المستخدمة"'), 1)
+})
+
+test('the trend is one continuous line, and it sits above the page detail rather than under it', () => {
+  assert.ok(src.includes('<LineChart data={serverFirst}'), 'the daily series is drawn as a line')
+  assert.ok(!src.includes('ColumnChart'), 'no bar-per-day chart on this screen')
+  const chart = at("title={chartView === 'first' ? (serverFirst ? 'أول فتح للتطبيق يومياً'")
+  assert.ok(chart < at("GovernmentQuality lang={lang}"), 'the chart comes before the government-data card')
+  assert.ok(chart < at('>مؤشرات تانية</summary>'), 'the chart comes before the collapsed extra metrics')
+  assert.ok(chart < at('<ManualPresence />'), 'the chart comes before the presence card')
+})
+
+test('the version split sits beside the chart instead of in the bottom row of cards', () => {
+  const chart = at("title={chartView === 'first' ? (serverFirst ? 'أول فتح للتطبيق يومياً'")
+  const versions = at('title="إصدارات التطبيق المستخدمة"')
+  const platformCard = at('title="نظام جهاز آخر دخول"')
+  assert.ok(chart < versions, 'the version split follows the chart')
+  assert.ok(versions < platformCard, 'and it is no longer in the bottom row')
+})
+
+test('the refresh control is above the blocks it refreshes', () => {
+  assert.ok(at('onClick={runAutoLoad}') < at("title={chartView === 'first' ? (serverFirst ? 'أول فتح للتطبيق يومياً'"))
+  assert.ok(at('onClick={runAutoLoad}') < at('>مؤشرات تانية</summary>'))
+})
+
+test('the headline numbers come from one shared mapping, not from arithmetic written in the markup', () => {
+  assert.ok(src.includes("import { headlineNumbers } from './homeHeadline.js'"))
+  assert.ok(src.includes('const headline = headlineNumbers({ downloads, versionCompare })'))
+  // A tile that could print a dash instead of a state would be the defect this screen keeps being fixed for.
+  for (const tile of ['headline.downloads', 'headline.latest', 'headline.previous']) {
+    assert.ok(src.includes(`value={${tile} == null ? 'لسه' : fmtNum(${tile})}`), tile + ' names an unread count')
+  }
+})
