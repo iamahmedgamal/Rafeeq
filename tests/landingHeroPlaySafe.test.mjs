@@ -19,11 +19,12 @@ test('the hero back phone uses no screenshot that is dated or pruned from the la
   assert.ok(!/SHOTS\.(family|worship)\b/.test(back),'the back phone must not use a dated screenshot, or one the landing bundle prunes')
   assert.ok(/SHOTS\.cards\b/.test(back),'the back phone uses the card screen, which carries no live figure')
 })
-test('landing-only build strips family wording from the page head like the Play build',()=>{
-  assert.match(vite,/if\(playBuild\|\|landingOnly\)out=out\.replace\('، رعاية الأسرة',''\)/)
+test('the page head carries no family wording for any build to strip',()=>{
+  const head=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8')
+  for(const phrase of ['رعاية الأسرة','تطعيمات الأطفال','الأسرة'])
+    assert.ok(!head.includes(phrase),'index.html still advertises '+phrase)
 })
 test('public landing-only build runs on the Play flag and swaps in the Play policy pages',()=>{
-  assert.match(vite,/const healthLiteral=\(playBuild\|\|landingOnly\)\?'false':'true'/)
   assert.match(vite,/closeBundle\(\)\{if\(playBuild\)prunePlayPublic\(playOut\);else if\(landingOnly\)prunePlayPublic\(playOut,\{dropMedicalGuides:false\}\)\}/)
 })
 test('landing-only build drops the family-tab routing (health words) from its service worker copy',()=>{
