@@ -6,7 +6,6 @@ import { APP_THEMES, AVATARS, getAvatarById } from '../src/utils/communityProfil
 import { buildEveryAyahUrls, EVERYAYAH_FOLDERS, RECITERS, TAFSIR_EDITIONS } from '../src/data/worship.js'
 import { cropMushafSvg, isValidMushafSvg, mushafCacheKeyUrl, mushafPngUrl } from '../src/utils/mushafCache.js'
 import { LRT_AND_MONORAIL, METRO_SUBSCRIPTIONS, solveBrtRoute, solveLrtOrMonorailRoute, TRAIN_CLASSES, TRAIN_STATIONS, TRAINS } from '../src/data/transit.js'
-import { FAMILY_VACCINES, PARENTING_QA } from '../src/data/family.js'
 import { CURATED_TRAIN_EXTRACTS, CURATED_TRANSIT_EXTRACTS, extractStructuredWebItems, VERIFIED_SOURCES } from '../api/radar.js'
 import { APP_TONES, LEGACY_NOTIFICATION_CHANNELS, PRAYER_VOICES } from '../src/utils/notificationPrefs.js'
 
@@ -74,20 +73,6 @@ test('V1.7.0 Transit enrichment from Eslek: 12 LRT stations, 22 East Monorail, 1
   assert.ok(TRAIN_STATIONS.length >= 20)
   assert.ok(TRAIN_CLASSES.length >= 6)
   assert.ok(TRAINS.length >= 35)
-})
-
-test('V1.7.0 Family & Child Health enrichment from Jojo: Fever & Medicine timeline, manual medication, ongoing mode, Lab photo & Vaccine meta', () => {
-  assert.ok(PARENTING_QA.length >= 30)
-    // Floor, not an exact count: this list grows when we add real data, and an exact number
-  // makes the suite red for the best possible reason. (Count sweep, 2026-12-06.)
-  assert.ok(FAMILY_VACCINES.length >= 7, 'vaccines: ' + FAMILY_VACCINES.length)
-
-  const famJsx = fs.readFileSync('src/components/Family.jsx', 'utf8')
-  assert.ok(famJsx.includes('unifiedTimeline'))
-  assert.ok(famJsx.includes('medOngoing'))
-  assert.ok(famJsx.includes('medDoctor'))
-  assert.ok(famJsx.includes('updateVacMeta'))
-  assert.ok(famJsx.includes('handleLabPhotoPick'))
 })
 
 test('V1.7.0 Dashboard Web Data Extraction Studio & Brand Identity v2.0', () => {

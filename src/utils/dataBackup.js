@@ -1,11 +1,9 @@
 import { randomSaltB64, deriveVaultKey, encryptJSON, decryptJSON } from './vaultCrypto.js'
-import { HEALTH_FEATURES } from './features.js'
 import { EXPENSES_KEY, EXPENSES_SETTINGS_KEY } from './expensesStore.js'
 
-// Encrypted on-device backup of Family (full build only) and Expenses data, so people can move to a new phone.
+// Encrypted on-device backup of Expenses data, so people can move to a new phone.
 // Nothing is uploaded. The vault has its own backup and is not included here.
 export const BACKUP_KEYS = Object.freeze([
-  ...(HEALTH_FEATURES ? ['rfq_fam_members', 'rfq_fam_meds', 'rfq_fam_growth', 'rfq_fam_labs', 'rfq_fam_fevers', 'rfq_fam_vitals', 'rfq_fam_self_role'] : []),
   EXPENSES_KEY, EXPENSES_SETTINGS_KEY
 ])
 const FORMAT = 'rafeeq-data-backup'

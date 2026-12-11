@@ -20,8 +20,6 @@ test('the limits read the same way in both columns', () => {
   const rows = proComparisonRows(policy, 'ar')
   const byId = Object.fromEntries(rows.map(r => [r.id, r]))
   assert.equal(byId.documents.free, '1'); assert.equal(byId.documents.pro, '40')
-  assert.equal(byId.meds.free, '2'); assert.equal(byId.meds.pro, '30')
-  assert.equal(byId.members.free, '1'); assert.equal(byId.members.pro, '12')
   for (const row of rows) assert.ok(!row.pro.includes('لحد'), 'a Pro cell still says «لحد»: ' + row.pro)
 })
 

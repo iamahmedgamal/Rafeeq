@@ -48,11 +48,9 @@ test('the nearest-office screen reads the published place keys rather than the c
   assert.doesNotMatch(source, /const ALL_OFFICES/, 'no module-level list built once from the compiled data')
 })
 
-test('the life timeline reads the merged vaccines and metro stations', () => {
+test('the life timeline reads the merged metro stations', () => {
   const source = read('src/components/LifeTimeline.jsx')
-  assert.match(source, /mergeFamilyVaccineOverrides\(FAMILY_VACCINES, content\?\.items\)/)
   assert.match(source, /mergeMetroStationOverrides\(METRO_STATIONS, content\?\.items\)/)
-  assert.match(source, /for \(const st of vaccines\)/, 'the pending-vaccine list walks the merged stages')
   assert.match(source, /Object\.entries\(metroCoords\)/, 'the nearest station uses the merged coordinates')
   assert.doesNotMatch(source, /METRO_STATION_COORDS/, 'the compiled coordinate map is no longer read directly')
 })

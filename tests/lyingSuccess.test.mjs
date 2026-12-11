@@ -83,31 +83,3 @@ const fakeFirestore = ({ serverMemberUids, offline = false }) => {
   }
   return { api, calls }
 }
-
-test('a member is not reported as removed while the server still lists them', async () => {
-  const { revokeFamilyMember } = await load('../src/utils/familyRevoke.js')
-  const { api, calls } = fakeFirestore({ serverMemberUids: ['owner-uid', 'member-uid'] })
-  await assert.rejects(
-    () => revokeFamilyMember({ db: {}, familyId: 'fam-1', uid: 'member-uid', myUid: 'owner-uid', api }),
-    /لسه مفتوحة/,
-    'the write resolved locally; the server copy is what decides what the owner is told',
-  )
-  assert.equal(calls.filter((call) => call[0] === 'updateDoc').length, 1, 'the write is still attempted')
-})
-
-test('an offline device cannot confirm a removal, so it reports failure', async () => {
-  const { revokeFamilyMember } = await load('../src/utils/familyRevoke.js')
-  const { api } = fakeFirestore({ serverMemberUids: ['owner-uid'], offline: true })
-  await assert.rejects(() => revokeFamilyMember({ db: {}, familyId: 'fam-1', uid: 'member-uid', myUid: 'owner-uid', api }), /unavailable/)
-})
-
-test('a removal the server confirms is reported as done', async () => {
-  const { revokeFamilyMember } = await load('../src/utils/familyRevoke.js')
-  const { api, calls } = fakeFirestore({ serverMemberUids: ['owner-uid'] })
-  const result = await revokeFamilyMember({ db: {}, familyId: 'fam-1', uid: 'member-uid', myUid: 'owner-uid', api, now: '2026-12-09T00:00:00.000Z' })
-  assert.deepEqual(result, { ok: true, memberUids: ['owner-uid'] })
-  assert.equal(calls.filter((call) => call[0] === 'addDoc').length, 1, 'the audit line is written with it')
-  const screen = read('../src/components/FamilyHousehold.jsx')
-  assert.ok(screen.includes('await revokeFamilyMember('), 'the screen must wait for the confirmed removal')
-  assert.ok(screen.indexOf('await revokeFamilyMember(') < screen.indexOf("'تم إلغاء صلاحية العضو.'"), 'and only then say it')
-})

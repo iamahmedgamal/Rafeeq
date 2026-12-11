@@ -5,7 +5,6 @@ import { readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { prunePlayPublic } from './scripts/play-public-boundary.mjs'
 import { webBuildStamp } from './scripts/web-build-stamp.mjs'
-import { serviceVisible } from './src/utils/playContent.js'
 import { BUILTIN, EMERGENCY } from './src/data/services.js'
 import { VARIANTS, VARIANTS_NOTE } from './src/data/variants.js'
 import { SERVICE_RESEARCH } from './src/data/serviceResearch.js'
@@ -53,7 +52,6 @@ const webBuildStampPlugin=webBuildStamp({defaults,webBuild})
 // Play flavour: replace the HEALTH_FEATURES constant with a literal in every source file, so the minifier removes
 // health-only branches and strings in every chunk (a shared constant is not folded across chunks).
 const playBuild=process.env.VITE_PLAY_BUILD==='1'
-const healthLiteral=(playBuild||landingOnly)?'false':'true'
 let playOut
 const playPrune={
   name:'rafeeq-play-public-boundary',
@@ -62,29 +60,6 @@ const playPrune={
   // The Play artifact drops the medical guides; the website keeps them, because it is not the Play app.
   closeBundle(){if(playBuild)prunePlayPublic(playOut);else if(landingOnly)prunePlayPublic(playOut,{dropMedicalGuides:false})}
 }
-// Omit known medical catalogue rows and their research/variants at compile time, not only from navigation.
-const visibleServiceId=id=>serviceVisible(BUILTIN.find(row=>row.id===id)||{id},false)
-const playCatalog={
-  name:'rafeeq-play-catalogue',
-  enforce:'pre',
-  transform(code,id){
-    if(!playBuild)return null
-    const filename=id.replace(/\\/g,'/').split('?')[0]
-    if(filename.endsWith('/src/data/services.js'))return {code:`export const BUILTIN=${JSON.stringify(BUILTIN.filter(row=>serviceVisible(row,false)))};export const EMERGENCY=${JSON.stringify(EMERGENCY)};`,map:null}
-    if(filename.endsWith('/src/data/variants.js'))return {code:`export const VARIANTS_NOTE=${JSON.stringify(VARIANTS_NOTE)};export const VARIANTS=${JSON.stringify(Object.fromEntries(Object.entries(VARIANTS).filter(([id])=>visibleServiceId(id)).map(([id,rows])=>[id,Array.isArray(rows)?rows.filter(row=>!row.goto||visibleServiceId(row.goto)):rows])))};`,map:null}
-    if(filename.endsWith('/src/data/serviceResearch.js'))return {code:`export const SERVICE_RESEARCH=${JSON.stringify(Object.fromEntries(Object.entries(SERVICE_RESEARCH).filter(([id])=>visibleServiceId(id))))};`,map:null}
-    return null
-  }
-}
-const healthFold={
-  name:'rafeeq-health-flag',
-  enforce:'pre',
-  transform(code,id){
-    if(!/[\\/]src[\\/]/.test(id)||/[\\/]utils[\\/]features\.js$/.test(id)||!code.includes('HEALTH_FEATURES'))return null
-    const out=code.split('\n').map(line=>/^\s*import\b/.test(line)?line:line.replace(/\bHEALTH_FEATURES\b/g,healthLiteral)).join('\n')
-    return out===code?null:{code:out,map:null}
-  }
-}
 
 // index.html carries %SITE_ORIGIN%, so the canonical, og:url, og:image, twitter:image and the
 // app JSON-LD all follow the one origin in src/site/siteOrigin.js.
@@ -92,7 +67,6 @@ const siteOrigin={
   name:'rafeeq-site-origin',
   transformIndexHtml(html){
     let out=html.split('%SITE_ORIGIN%').join(SITE_ORIGIN)
-    if(playBuild||landingOnly)out=out.replace('، رعاية الأسرة','').replace(' تطعيمات الأطفال,','').replaceAll('، الأسرة','')
     if(landingOnly)out=out.replace(/<link rel="manifest"[^>]*>/,'')
     else if(dashboardOnly)out=out.replace('href="/manifest.json"','href="/dashboard-manifest.json"')
     return out
@@ -111,7 +85,7 @@ const installMeta={
 }
 
 export default defineConfig({
-  plugins: [playCatalog,healthFold,react(),siteOrigin,webBuildStampPlugin,landingPrune,playPrune,installMeta,{
+  plugins: [react(),siteOrigin,webBuildStampPlugin,landingPrune,playPrune,installMeta,{
     name:'rafeeq-web-worker-isolation',
     closeBundle(){
       if(landingOnly)writeFileSync(join(process.cwd(),'dist/sw.js'),`self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('rafeeq-'))await caches.delete(key);await self.registration.unregister()})()));`)
@@ -125,10 +99,6 @@ export default defineConfig({
   // of the real SDK (otherwise it would re-export itself). It lives inside the plugin list on purpose: spreading a
   // `plugins` key into this object would replace the whole array and drop react() and every page pass.
   ...(previewReadonly?[{name:'rafeeq-preview-readonly',enforce:'pre',resolveId(source,importer){if(source!=='firebase/firestore')return null;if(importer&&importer.includes('preview/firestoreReadonly.js'))return null;return resolve(process.cwd(),'src/preview/firestoreReadonly.js')}}]:[])],
-  // The Play and landing builds must not ship the family health data at all: the Play health sentinel fails the
-  // build when a vaccine name reaches any asset, and a static import keeps the module in the graph even when the
-  // code that reads it is stripped. Aliasing the module to an empty stub keeps every importer unchanged.
-  ...(playBuild||landingOnly?{resolve:{alias:[{find:/^\.\.\/data\/family(\.js)?$/,replacement:resolve(process.cwd(),'src/data/family.play-stub.js')}]}}:{}),
   esbuild:{target:'es2017'},
   define:{'import.meta.env.VITE_PREVIEW_READONLY':JSON.stringify(previewReadonly?'1':''),'import.meta.env.VITE_RAFEEQ_WEB_BUILD':JSON.stringify(webBuild),'import.meta.env.VITE_LANDING_ONLY':JSON.stringify(landingOnly?'1':''),'__RAFEEQ_SERVICE_COUNT__':JSON.stringify(BUILTIN.length),'__RAFEEQ_GOVERNORATE_COUNT__':JSON.stringify(PRAYER_CITIES.length)},
   build: {

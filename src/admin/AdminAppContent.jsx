@@ -25,7 +25,6 @@ import VariantLogisticsEditor from './VariantLogisticsEditor'
 import { useAdminDraftProtection } from './useAdminDraftProtection'
 import { createPortal } from 'react-dom'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { FAMILY_VACCINES } from '../data/family'
 import { VARIANTS } from '../data/variants'
 import { EMBASSIES, CONSULAR_SERVICES_GUIDE, ABROAD_SERVICES } from '../data/abroad'
 import { VISA_GUIDES } from '../data/visaGuides'
@@ -41,7 +40,6 @@ const PUBLISH_ENABLED = true
 const NOTE_KINDS = [
  {kind:'placeDetails',title:'المكاتب: اسم وموقع وتواصل',subtitle:'تصحيح مكتب موجود بنفس هويته بمصدر وتاريخ. الإحداثيات تتكتب كزوج، وتفضل تقريبية غير موثقة. مفيش إنشاء هوية أو تغيير خدمات المكتب أو منح حالة تحقق. ترك الإحداثيين فاضيين يرجع لإحداثيات الدليل الأساسي. مراجعة قبل النشر بتعرض التعديل السحابي الكامل.',label:'المكتب المستهدف',fields:[{key:'name',label:'اسم المكتب حسب المصدر'},{key:'lat',label:'خط العرض (latitude)'},{key:'lng',label:'خط الطول (longitude)'},{key:'address',label:'عنوان المكتب'},{key:'hours',label:'مواعيد المكتب حسب المصدر'},{key:'phone',label:'هاتف المكتب'},{key:'url',label:'موقع المكتب (HTTPS)'}],options:EDITABLE_PLACES.map(row=>({id:row.id,label:row.name+' · '+row.id,base:row})),keys:id=>({itemId:id})},
   { kind: 'embassyDetails', title: 'بيانات البعثات: عنوان وتواصل ومواعيد', subtitle: 'نفس البعثات الموجودة، بمصدر وتاريخ لكل حزمة. لا تعديل إحداثيات أو هوية أو حالة تحقق. اكتب الحقول المطلوب استبدالها فقط.', label: 'بيانات البعثة', fields: [{ key: 'address', label: 'عنوان البعثة' }, { key: 'phone', label: 'هاتف البعثة' }, { key: 'hours', label: 'مواعيد البعثة حسب المصدر' }, { key: 'url', label: 'موقع البعثة (HTTPS)' }], options: EMBASSIES.map(e => ({ id: e.cityEn, label: e.name })), keys: id => ({ cityId: embassyCityId(id) }) },
-  { kind: 'familyVaccines', title: 'بيانات اللقاحات: اسم وطريقة ومكان', subtitle: 'تعديل نصوص بمصدر فقط. مفيش تغيير للأعمار أو عدد الجرعات أو حالة التحقق أو سجلات الأسرة.', label: 'بند اللقاح', fields: [{ key: 'name', label: 'الاسم' }, { key: 'method', label: 'طريقة الإعطاء' }, { key: 'place', label: 'المكان' }], options: FAMILY_VACCINES.flatMap(stage => [...stage.mandatory, ...stage.optional].map(row => ({ id: row.id, label: stage.label + ' / ' + row.name, base: row }))), keys: id => ({ itemId: id }) },
   { kind: 'emergencyNumbers', title: 'أرقام الطوارئ: الاسم والوصف', subtitle: 'مصدر حكومي رسمي (gov.eg) فقط. الرقم نفسه مش بيتغيّر من هنا، وأي رقم تاني داخل النص بيتم رفضه.', label: 'رقم الطوارئ', fields: [{ key: 'name', label: 'اسم الجهة' }, { key: 'note', label: 'وصف الخدمة' }], options: EMERGENCY.map(row => ({ id: emergencyRowId(row[1]), label: row[0] + ' · ' + row[1], base: { name: row[0], note: row[2] } })), keys: id => ({ itemId: id }) },
   { kind: 'schoolPortal', title: 'بوابات التقديم للمدارس: الاسم والرابط', subtitle: 'الرابط الجديد HTTPS ومن موقع حكومي gov.eg أو نفس موقع الرابط الحالي.', label: 'البوابة', fields: [{ key: 'name', label: 'اسم البوابة' }, { key: 'url', label: 'رابط البوابة (HTTPS)' }], options: SCHOOL_PORTALS.map(row => ({ id: schoolPortalRowId(row.url), label: row.name, base: row })), keys: id => ({ itemId: id }) },
   { kind: 'abroadService', title: 'روابط المصريين بالخارج: الاسم والرابط', subtitle: 'الرابط الجديد HTTPS ومن موقع حكومي gov.eg أو دومين قنصليات رسمي أو نفس موقع الرابط الحالي.', label: 'الرابط الرسمي', fields: [{ key: 'name', label: 'اسم الخدمة' }, { key: 'url', label: 'الرابط (HTTPS)' }], options: ABROAD_SERVICES.map(row => ({ id: abroadServiceRowId(row.url), label: row.name, base: row })), keys: id => ({ itemId: id }) },
@@ -71,7 +69,6 @@ function itemTitle(item) {
   if (item.kind === 'metroSubscription') { for (const group of METRO_SUBSCRIPTIONS) { const row = group.items.find(r => metroSubscriptionRowId(group.group, r.label) === item.itemId); if (row) return group.group + ' / ' + row.label } return item.itemId }
   if (item.kind === 'metroLine') return METRO_LINES[item.itemId]?.name || item.itemId
   if (item.kind === 'metroStation') return METRO_STATIONS.find(row => metroStationRowId(row.name) === item.itemId)?.name || item.itemId
-  if (item.kind === 'familyVaccines') return FAMILY_VACCINES.flatMap(stage => [...stage.mandatory, ...stage.optional]).find(row => row.id === item.itemId)?.name || item.itemId
   const guide = VISA_GUIDES.find(row => row.id === item.countryId)
   if(item.kind==='travelOverview')return guide?.country||item.countryId
   if(item.kind==='travelCenter'){const row=[...(guide?.medicalCenters||[]),...(guide?.visaCenters||[])].find(r=>r.id===item.centerId);return `${guide?.country||item.countryId} / ${row?.name||item.centerId} / ${item.centerId}`}

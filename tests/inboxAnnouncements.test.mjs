@@ -327,13 +327,11 @@ test('the admin send path marks the announcement published', () => {
   assert.ok(src.indexOf('await batch.commit()') < src.indexOf('markAnnouncementPublished(db)'), 'the message lands first, the signal after it')
 })
 
-test('community routes read one page, and the family log reads a recent window', () => {
+test('community routes read one page', () => {
   const transit = read('../src/components/CommunityTransit.jsx')
   assert.ok(transit.includes('limit(routeLimit)'), 'the routes query must be a page')
   assert.equal(transit.includes('limit(100))'), false)
   assert.ok(transit.includes('ROUTE_LIMIT_FIRST') && transit.includes('setRouteLimit'), 'more routes stay one tap away')
-  const family = read('../src/components/FamilyHousehold.jsx')
-  assert.ok(family.includes("orderBy('administeredAt', 'desc'), limit(20))"))
   const grants = read('../src/utils/rewardGrants.js')
   assert.ok(grants.includes('limit(50)'), 'the grants read stays one page')
   // The list rides the app shell, so a listener here re-downloaded up to 50 documents on every launch and every

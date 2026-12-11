@@ -23,9 +23,9 @@ test('no hard-coded legacy brand hex classes remain in components', () => {
 
 test('every section that existed in v1.3.0 is still rendered and reachable', () => {
   const rendered = new Set([...app.matchAll(/\{(?:HEALTH_FEATURES&&)?tab==='(\w+)'&&</g)].map(m => m[1]))
-  for (const k of ['home', 'services', 'transit', 'family', 'worship', 'bills', 'community', 'vault', 'schools', 'abroad', 'goals', 'emergency', 'inbox', 'suggest', 'profile']) assert.ok(rendered.has(k), k)
+  for (const k of ['home', 'services', 'transit', 'worship', 'bills', 'community', 'vault', 'schools', 'abroad', 'goals', 'emergency', 'inbox', 'suggest', 'profile']) assert.ok(rendered.has(k), k)
   const cards = [...app.matchAll(/\{id:'(\w+)',t:'/g)].map(m => m[1])
-  assert.deepEqual(cards, ['community', 'expenses', 'cards', 'products', 'services', 'transit', 'worship', 'family', 'bills', 'vault', 'schools', 'emergency', 'goals', 'abroad'])
+  assert.deepEqual(cards, ['community', 'expenses', 'cards', 'products', 'services', 'transit', 'worship', 'bills', 'vault', 'schools', 'emergency', 'goals', 'abroad'])
 })
 
 test('app shell: docked tab bar, section title + help in the app bar', () => {
@@ -39,11 +39,4 @@ test('hooks are declared before the onboarding early return (no hook-order crash
   assert.ok(onb > 0)
   assert.ok(app.indexOf('const [topToast,setTopToast]=useState(null)') < onb)
   assert.ok(app.indexOf('const [helpSignal,setHelpSignal]=useState(0)') < onb)
-})
-
-test('family page leads with the family data; sharing and reminders follow', () => {
-  const fam = read('src/components/Family.jsx')
-  const switcher = fam.indexOf('{/* Family Switcher */}')
-  assert.ok(switcher >= 0)
-  assert.ok(switcher < fam.indexOf('<FamilyHousehold '))
 })

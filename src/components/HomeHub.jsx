@@ -13,7 +13,6 @@ import { useExchangeRates } from '../utils/useExchangeRates'
 import { exchangeRateLabel } from '../utils/exchangeDisplay'
 import { createHoldTimer } from '../utils/pressHold'
 import { getDatedPrayerState, getFastingReminder, prayerDayLabel } from '../utils/worshipHelpers'
-import { HEALTH_FEATURES } from '../utils/features'
 import { getCoordsIfAllowed, getLocationPermissionState, LOCATION_DENIED_HINT, onLocationPermission } from '../utils/location'
 import { haptic } from '../utils/haptics'
 import { formatPrayerTime, localDateKey } from '../utils/prayerCalendar'
@@ -24,10 +23,7 @@ import { expensesCardCaption, expensesWidgetData } from '../utils/expensesStore'
 import HomeSectionsHeader from './HomeSectionsHeader'
 import FitWords from './FitWords'
 import { arCount, MEMBERS_FORMS } from '../utils/arPlural'
-import { FAMILY_VACCINES } from '../data/family'
-import { nextVaccineStage, isVerifiedVaccine } from '../utils/familyDates'
 import { isChildMember } from '../utils/entitlements'
-import { mergedTemps } from '../utils/healthMerge'
 import { BUILTIN } from '../data/services'
 import { upcomingTrip } from '../utils/tripBasket'
 import { usePageVisible } from '../utils/usePageVisible'
@@ -146,7 +142,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const [userOrder,setUserOrder]=useState(()=>{const v=ls.getJson('rfq_home_order',null);return Array.isArray(v)?v.filter(x=>typeof x==='string'):null})
   const [editOrder,setEditOrder]=useState(false)
   const saveOrder=next=>{setUserOrder(next);if(next)ls.setJson('rfq_home_order',next);else{try{localStorage.removeItem('rfq_home_order')}catch{}}}
-  const baseItems=(live?.cards?.length?applyLiveCards(orderedCards,live,lang):['expenses','products','community','bills','cards','services','transit','worship','family','vault','schools','goals','emergency','abroad'].map(id=>orderedCards.find(c=>c.id===id))).filter(c=>c&&!(disabledTabs||[]).includes(c.id))
+  const baseItems=(live?.cards?.length?applyLiveCards(orderedCards,live,lang):['expenses','products','community','bills','cards','services','transit','worship','vault','schools','goals','emergency','abroad'].map(id=>orderedCards.find(c=>c.id===id))).filter(c=>c&&!(disabledTabs||[]).includes(c.id))
   const userOrderedCards=userOrder?[...userOrder.map(id=>baseItems.find(c=>c.id===id)).filter(Boolean),...baseItems.filter(c=>!userOrder.includes(c.id))]:baseItems
   const moveCard=(id,dir)=>{const ids=userOrderedCards.map(c=>c.id),i=ids.indexOf(id),j=i+dir;if(i<0||j<0||j>=ids.length)return;[ids[i],ids[j]]=[ids[j],ids[i]];saveOrder(ids)}
   // Long-press drag reordering (pointer events; no dependency). Arrows stay as the keyboard fallback.
@@ -223,27 +219,6 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
 
   useEffect(()=>{if(!editOrder)finishDrag(true)},[editOrder])
 
-  const famMeds=HEALTH_FEATURES?ls.getJson('rfq_fam_meds',[]):[]
-  const famMembers=HEALTH_FEATURES?ls.getJson('rfq_fam_members',[]):[]
-  const famVitals=HEALTH_FEATURES?ls.getJson('rfq_fam_vitals',[]):[]
-  const famFevers=HEALTH_FEATURES?ls.getJson('rfq_fam_fevers',[]):[]
-  const famLabs=HEALTH_FEATURES?ls.getJson('rfq_fam_labs',[]):[]
-  const famTemps=mergedTemps(famFevers,famVitals)
-  // بيتك: the members the app actually holds. With no members there is no face stack, and the family tile
-  // stays in the grid instead, so the section is never an empty decoration.
-  const famList=(HEALTH_FEATURES&&Array.isArray(famMembers)?famMembers:[]).filter(m=>m&&String(m.name||'').trim())
-  const familySummary=famList.map(member=>{
-    const vaccine=isChildMember(member)?nextVaccineStage(FAMILY_VACCINES,member.birthDate,stage=>stage.mandatory.filter(item=>!item.supplement&&isVerifiedVaccine(item)).some(item=>!(member.vaccines||[]).includes(item.id))):null
-    const med=(Array.isArray(famMeds)?famMeds:[]).find(item=>{
-      if(item.memberId!==member.id||item.stopped||(!item.ongoing&&(item.taken||0)>=(item.total||1)))return false
-      const started=new Date(item.startAt||Number(String(item.id).replace(/\D/g,''))||Date.now()).getTime()
-      return Number.isFinite(started)&&started+(item.taken||0)*(Number(item.hrs)||0)*3600000<=Date.now()
-    })
-    const fever=famTemps.find(item=>item.memberId===member.id&&Number(item.temp)>=38&&item.remindAt&&new Date(item.remindAt).getTime()>Date.now())
-    const lab=(Array.isArray(famLabs)?famLabs:[]).filter(item=>item.memberId===member.id&&String(item.name||'').trim()).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0]
-    return {member,vaccine:vaccine?.overdue?vaccine:null,med,fever,lab}
-  })
-  const showFamily=HEALTH_FEATURES&&sectionActive('family')&&famList.length>0&&!editOrder
   // The errand the card offers is read through the same rule the «مشاويري» button counts with
   // (utils/tripBasket.js): a row is a trip only while the catalog answers for its service. Taking the
   // first stored row instead offered a card for a service nothing could open, and no screen could
@@ -386,7 +361,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
     <section className="space-y-2.5">
       <HomeSectionsHeader title={t('mainSections')} lang={lang} editOrder={editOrder} hasUserOrder={Boolean(userOrder)} onDone={()=>{haptic(8);setEditOrder(false)}} onReset={()=>saveOrder(null)} onEnter={()=>{haptic(8);setEditOrder(true)}}/>
       {(userOrder?[{title:lang==='en'?'My order':'ترتيبي',ids:userOrder}]:live?.cards?.length?[{title:lang==='en'?'Explore Rafeeq':'أقسام رفيق',ids:LIVE_CARD_IDS}]:[
-        { title: '', ids: ['expenses','products','community','bills','cards','services','transit','worship','family','vault','schools','goals','emergency','abroad'] }
+        { title: '', ids: ['expenses','products','community','bills','cards','services','transit','worship','vault','schools','goals','emergency','abroad'] }
       ]).map(grp=>{
         const items=(userOrder?userOrderedCards:live?.cards?.length?applyLiveCards(orderedCards,live,lang):grp.ids.map(id=>orderedCards.find(c=>c.id===id))).filter(c=>c&&!(disabledTabs||[]).includes(c.id))
         if(!items.length)return null
@@ -460,23 +435,12 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
               </div>
               {ask&&<div data-testid="home-more-cards" className="grid grid-cols-1 gap-3">
 
-              {(()=>{const tiles=homeTilesWithDayCard(rest,day,{showFamily});return tiles.length>0&&<div data-testid="home-small-tiles" className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">{tiles.map((c,i)=>{const Icon=c.I,isDay=c.id==='cards';return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} style={{animationDelay:`${i*20}ms`}} className={'rf-service-card rf-tile-in rf-tap flex min-h-[76px] flex-col items-center justify-center rounded-[18px] border border-line bg-white px-1.5 text-center dark:border-night-line dark:bg-night-2 '+(isDay?'gap-1 py-1.5':'gap-1.5 py-2.5')}>
+              {(()=>{const tiles=homeTilesWithDayCard(rest,day);return tiles.length>0&&<div data-testid="home-small-tiles" className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">{tiles.map((c,i)=>{const Icon=c.I,isDay=c.id==='cards';return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} style={{animationDelay:`${i*20}ms`}} className={'rf-service-card rf-tile-in rf-tap flex min-h-[76px] flex-col items-center justify-center rounded-[18px] border border-line bg-white px-1.5 text-center dark:border-night-line dark:bg-night-2 '+(isDay?'gap-1 py-1.5':'gap-1.5 py-2.5')}>
                 <span className={'grid place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint '+(isDay?'h-8 w-8':'h-9 w-9')}><Icon size={20}/></span>
                 {/* مربّع بطاقة اليوم بيقول عنوان بطاقة النهارده (العنوان القصير)، عشان ما يتقصّرش بنقط */}
                 <span className={'text-nile dark:text-white '+(isDay?'line-clamp-2 text-[12px] font-bold leading-[15px]':'text-[12px] font-bold leading-tight')}>{isDay?dayCardTileTitle(dayCard,c.liveTitle||cardTitle(c)):(c.liveTitle||cardTitle(c))}</span>
               </button>})}</div>})()}
               </div>}
-              {showFamily&&<section aria-label="بيتك">
-                {/* 8 Dec, from the critique: «بيتك» was a heading, a row of member chips and up to four lines of
-                    summaries. It is one row now - the count, then the two things actually due - and the row opens
-                    the family screen, where every member and every due item still lives. */}
-                <button type="button" onClick={()=>openPortal('family')} className={'rf-tap '+TAP+' flex w-full items-center gap-2 rounded-[18px] border border-line bg-white px-3.5 py-2.5 text-start dark:border-night-line dark:bg-night-2'}>
-                  <span className="shrink-0 text-[13px] font-bold text-nile dark:text-white">بيتك</span>
-                  <span className="shrink-0 text-[12px] font-semibold text-slate-500 dark:text-slate-400">{arCount(famList.length,MEMBERS_FORMS)}</span>
-                  <span className="min-w-0 flex-1 truncate text-[12px] text-slate-600 dark:text-slate-300">{(()=>{const due=familySummary.flatMap(({member,vaccine,med,fever,lab})=>[med&&`${member.name}: ${med.name}`,vaccine&&`${member.name}: ${vaccine.stage.label}`,fever&&`${member.name}: ${fever.temp}°C`,lab&&`${member.name}: ${lab.name}`].filter(Boolean)).slice(0,2);return due.length?due.join(' · '):'مفيش حاجة مستحقة'})()}</span>
-                  <Chev size={16} className="shrink-0 text-brand dark:text-mint"/>
-                </button>
-              </section>}
             </>})()
           ):(
           <div className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3">

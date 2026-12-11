@@ -14,7 +14,7 @@ test('every deep link any home-screen widget opens still routes in the app', () 
     for (const m of src.matchAll(/eg\.rafeeq\.app:\/\/open\?([^"'\s]+)/g)) links.add(m[1])
   }
   assert.ok(providers.length >= 5, 'providers found: ' + providers.join(','))
-  assert.ok(links.size >= 5, 'widget links found: ' + [...links].join(' '))
+  assert.ok(links.size >= 4, 'widget links found: ' + [...links].join(' '))
   for (const q of links) {
     const route = parseAppDeepLink('eg.rafeeq.app://open?' + q)
     assert.ok(route && route.targetTab, `widget link no longer routes: ${q}`)

@@ -15,7 +15,7 @@ test('V12.3 uses 5-tab bottom bar (home, services, worship, family, profile) and
   const app = readFileSync('src/App.jsx', 'utf8')
   // The bar icons come from the home icon family (src/components/homeIcons.jsx) since 7 Dec 2026, when the
   // owner approved the icon set for the home screen and the bar together. Same five tabs, same order.
-  assert.ok(app.includes("['home',lbl('home',t('home')),IcHome],['services',lbl('services',t('services')),IcPapers],['transit',lbl('transit',t('transit')),IcTransit],['worship',lbl('worship',t('worship')),IcWorship],...(HEALTH_FEATURES?[['family',lbl('family',t('family')),IcFamily]]:[]),['profile',lbl('profile',t('profile')),IcProfile]"))
+  assert.ok(app.includes("['home',lbl('home',t('home')),IcHome],['services',lbl('services',t('services')),IcPapers],['transit',lbl('transit',t('transit')),IcTransit],['worship',lbl('worship',t('worship')),IcWorship],['profile',lbl('profile',t('profile')),IcProfile]"))
   assert.ok(app.includes('تواصل معانا والرسائل'))
 })
 

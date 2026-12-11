@@ -959,97 +959,6 @@ export const SERVICE_RESEARCH = {
    ]
   }
  ],
- "universal-health": [
-  {
-   "type": "تسجيل أسرة جديدة",
-   "channel": "both",
-   "where": "وحدات الصحة ومراكز طب الأسرة ومكاتب الهيئة في محافظات التطب…",
-   "warning": "",
-   "sourceNote": "النسب من الأسئلة الشائعة الرسمية للهيئة. بعض الفئات لها استثناءات (غير القادرين تتحمل الدولة اشتراكهم).",
-   "options": [
-    {
-     "label": "رسم التسجيل نفسه",
-     "feeEgp": null,
-     "feeState": "not_published",
-     "feeRangeEgp": null,
-     "duration": "",
-     "durationState": "unconfirmed",
-     "durationNote": "صفحة الهيئة مش منزّلة مدة تسجيل، واللي فيها إن البطاقة بتصدر لمدة 12 شهر.",
-     "channel": "both",
-     "source": "https://uhia.gov.eg/%d8%a7%d9%84%d8%aa%d8%b3%d8%ac%d9%8a%d9%84-%d8%a8%d8%a7%d9%84%d9%86%d8%b8%d8%a7%d9%85/",
-     "checkedAt": "2026-11-30"
-    },
-    {
-     "label": "اشتراك موظف أعزب",
-     "feeEgp": null,
-     "feeState": "official",
-     "feeRangeEgp": null,
-     "duration": "",
-     "durationState": "unconfirmed",
-     "durationNote": "صفحة الهيئة مش منزّلة مدة تسجيل، واللي فيها إن البطاقة بتصدر لمدة 12 شهر.",
-     "channel": "both",
-     "source": "https://uhia.gov.eg/%d8%a7%d9%84%d8%a3%d8%b3%d8%a6%d9%84%d8%a9-%d8%a7%d9%84%d8%b4%d8%a7%d8%a6%d8%b9%d8%a9/",
-     "checkedAt": "2026-11-30"
-    },
-    {
-     "label": "اشتراك موظف متزوج من غير عاملة",
-     "feeEgp": null,
-     "feeState": "official",
-     "feeRangeEgp": null,
-     "duration": "",
-     "durationState": "unconfirmed",
-     "durationNote": "صفحة الهيئة مش منزّلة مدة تسجيل، واللي فيها إن البطاقة بتصدر لمدة 12 شهر.",
-     "channel": "both",
-     "source": "https://uhia.gov.eg/%d8%a7%d9%84%d8%a3%d8%b3%d8%a6%d9%84%d8%a9-%d8%a7%d9%84%d8%b4%d8%a7%d8%a6%d8%b9%d8%a9/",
-     "checkedAt": "2026-11-30"
-    },
-    {
-     "label": "اشتراك أعمال حرة",
-     "feeEgp": null,
-     "feeState": "official",
-     "feeRangeEgp": null,
-     "duration": "",
-     "durationState": "unconfirmed",
-     "durationNote": "صفحة الهيئة مش منزّلة مدة تسجيل، واللي فيها إن البطاقة بتصدر لمدة 12 شهر.",
-     "channel": "both",
-     "source": "https://uhia.gov.eg/%d8%a7%d9%84%d8%a3%d8%b3%d8%a6%d9%84%d8%a9-%d8%a7%d9%84%d8%b4%d8%a7%d8%a6%d8%b9%d8%a9/",
-     "checkedAt": "2026-11-30"
-    },
-    {
-     "label": "اشتراك صاحب معاش",
-     "feeEgp": null,
-     "feeState": "official",
-     "feeRangeEgp": null,
-     "duration": "",
-     "durationState": "unconfirmed",
-     "durationNote": "صفحة الهيئة مش منزّلة مدة تسجيل، واللي فيها إن البطاقة بتصدر لمدة 12 شهر.",
-     "channel": "both",
-     "source": "https://uhia.gov.eg/%d8%a7%d9%84%d8%a3%d8%b3%d8%a6%d9%84%d8%a9-%d8%a7%d9%84%d8%b4%d8%a7%d8%a6%d8%b9%d8%a9/",
-     "checkedAt": "2026-11-30"
-    }
-   ],
-   "docs": [
-    "بطاقة الرقم القومي للعائل وأسرته",
-    "شهادة ميلاد مميكنة للأبناء",
-    "وثيقة الزواج مميكنة",
-    "مستند الدخل"
-   ],
-   "steps": [
-    "اذهب لأقرب وحدة صحية أو مكتب خدمة للتسجيل والفحص",
-    "استلم كارت التأمين بعد استكمال البيانات"
-   ],
-   "sources": [
-    {
-     "label": "مصدر 1",
-     "url": "https://uhia.gov.eg/%d8%a7%d9%84%d8%aa%d8%b3%d8%ac%d9%8a%d9%84-%d8%a8%d8%a7%d9%84%d9%86%d8%b8%d8%a7%d9%85/"
-    },
-    {
-     "label": "مصدر 2",
-     "url": "https://uhia.gov.eg/%d8%a7%d9%84%d8%a3%d8%b3%d8%a6%d9%84%d8%a9-%d8%a7%d9%84%d8%b4%d8%a7%d8%a6%d8%b9%d8%a9/"
-    }
-   ]
-  }
- ],
  "tax-card-extract": [
   {
    "type": "إصدار بطاقة ضريبية جديدة",
@@ -4581,46 +4490,6 @@ export const SERVICE_RESEARCH = {
    ]
   }
  ],
- "state-treatment": [
-  {
-   "type": "استخراج قرار علاج على نفقة الدولة",
-   "channel": "office",
-   "where": "أقرب مستشفى حكومي أو جامعي، والمتابعة بموقع المجالس الطبية…",
-   "warning": "الخدمة لغير المشمولين بالتأمين الصحي ممن يثبت عدم القدرة على تحمل التكاليف",
-   "sourceNote": "مدة صدور القرار تختلف حسب الحالة ولا يوجد رقم رسمي منشور",
-   "options": [
-    {
-     "label": "مجانًا",
-     "feeEgp": null,
-     "feeState": "not_published",
-     "feeRangeEgp": null,
-     "duration": "",
-     "durationState": "unconfirmed",
-     "durationNote": "الخبر عن الأوراق والخطوات، ومفيش مدة إصدار منشورة.",
-     "channel": "office",
-     "source": "https://gate.ahram.org.eg/News/5643370.aspx",
-     "checkedAt": "2026-11-30"
-    }
-   ],
-   "docs": [
-    "صورة بطاقة الرقم القومي سارية",
-    "تقرير طبي حديث بالتشخيص وخطة العلاج",
-    "تقرير اللجنة الثلاثية من المستشفى",
-    "الفحوصات والأشعة والتحاليل الداعمة",
-    "للأطفال: شهادة الميلاد وعدم القيد الدراسي"
-   ],
-   "steps": [
-    "توجه لمستشفى حكومي أو جامعي للفحص وإعداد تقرير اللجنة الثلاثية",
-    "ترفع المستشفى الطلب إلكترونيًا ويصدر القرار وتستلمه من قسم قرارات العلاج"
-   ],
-   "sources": [
-    {
-     "label": "مصدر 1",
-     "url": "https://gate.ahram.org.eg/News/5643370.aspx"
-    }
-   ]
-  }
- ],
  "car-poa": [
   {
    "type": "تحرير توكيل بيع سيارة",
@@ -5178,87 +5047,6 @@ export const SERVICE_RESEARCH = {
    ]
   }
  ],
- "poison-centers": [
-  {
-   "type": "طوارئ التسمم والإسعاف",
-   "channel": "both",
-   "where": "مراكز السموم بمستشفيات وزارة الصحة والمستشفيات الجامعية بال…",
-   "warning": "",
-   "sourceNote": "",
-   "options": [
-    {
-     "label": "إسعاف هيئة الإسعاف المصرية - اتصل 123",
-     "feeEgp": null,
-     "feeState": "not_published",
-     "feeRangeEgp": null,
-     "duration": "",
-     "durationState": "unconfirmed",
-     "durationNote": "الصفحات عن أرقام الطوارئ، ومفيش مدة إصدار فيها.",
-     "channel": "both",
-     "source": "https://www.elwatannews.com/news/details/7610436",
-     "checkedAt": "2026-11-30"
-    },
-    {
-     "label": "الخط الساخن لطوارئ وزارة الصحة 137",
-     "feeEgp": null,
-     "feeState": "not_published",
-     "feeRangeEgp": null,
-     "duration": "",
-     "durationState": "unconfirmed",
-     "durationNote": "الصفحات عن أرقام الطوارئ، ومفيش مدة إصدار فيها.",
-     "channel": "online",
-     "source": "https://www.elwatannews.com/news/details/8264509",
-     "checkedAt": "2026-11-30"
-    },
-    {
-     "label": "خط مراكز السموم والتسمم الغذائي 16474",
-     "feeEgp": null,
-     "feeState": "not_published",
-     "feeRangeEgp": null,
-     "duration": "",
-     "durationState": "unconfirmed",
-     "durationNote": "الصفحات عن أرقام الطوارئ، ومفيش مدة إصدار فيها.",
-     "channel": "online",
-     "source": "https://www.elwatannews.com/news/details/8264509",
-     "checkedAt": "2026-11-30"
-    },
-    {
-     "label": "علاج الطوارئ ومراكز السموم بالمستشفيات الحكومية",
-     "feeEgp": null,
-     "feeState": "not_published",
-     "feeRangeEgp": null,
-     "duration": "",
-     "durationState": "unconfirmed",
-     "durationNote": "الصفحات عن أرقام الطوارئ، ومفيش مدة إصدار فيها.",
-     "channel": "office",
-     "source": "https://www.elnabaa.net/1049389",
-     "checkedAt": "2026-11-30"
-    }
-   ],
-   "docs": [
-    "لا مستندات في الحالات الطارئة",
-    "بطاقة الرقم القومي عند توفرها للتسجيل"
-   ],
-   "steps": [
-    "اتصل فورًا بـ123 أو 137 أو 16474 واذكر الحالة والعنوان",
-    "أو توجه لأقرب مستشفى حكومي بها مركز سموم"
-   ],
-   "sources": [
-    {
-     "label": "مصدر 1",
-     "url": "https://www.elwatannews.com/news/details/7610436"
-    },
-    {
-     "label": "مصدر 2",
-     "url": "https://www.elwatannews.com/news/details/8264509"
-    },
-    {
-     "label": "مصدر 3",
-     "url": "https://www.elnabaa.net/1049389"
-    }
-   ]
-  }
- ],
  "insurance": [
   {
    "type": "الاستعلام عن الرقم التأميني",
@@ -5707,45 +5495,6 @@ export const SERVICE_RESEARCH = {
     {
      "label": "مصدر 1",
      "url": "https://www.masrtimes.com/773707"
-    }
-   ]
-  }
- ],
- "marriage-health-cert": [
-  {
-   "type": "الفحص الطبي وإصدار الشهادة",
-   "channel": "both",
-   "where": "أكثر من 300 مركز ووحدة صحية بالجمهورية؛ الحجز عبر 100millio…",
-   "warning": "",
-   "sourceNote": "",
-   "options": [
-    {
-     "label": "فحص شامل بمراكز المبادرة (للفرد)",
-     "feeEgp": null,
-     "feeState": "not_published",
-     "feeRangeEgp": null,
-     "duration": "",
-     "durationState": "unconfirmed",
-     "durationNote": "الخبر عن الرسوم والمراكز، ومفيش مدة إصدار منشورة.",
-     "channel": "office",
-     "source": "https://www.egypttelegraph.com/article/236998/",
-     "checkedAt": "2026-11-30"
-    }
-   ],
-   "docs": [
-    "أصل بطاقة الرقم القومي وصورة منها",
-    "صورة بطاقة الرقم القومي للطرف الآخر",
-    "صورة شخصية 4×6",
-    "جواز السفر أو وثيقة اللجوء (لغير المصريين)"
-   ],
-   "steps": [
-    "احجز أقرب مركز من موقع 100 مليون صحة أو اتصل 15335",
-    "أجرِ التحاليل بالمركز واستلم الشهادة بعد النتائج"
-   ],
-   "sources": [
-    {
-     "label": "مصدر 1",
-     "url": "https://www.egypttelegraph.com/article/236998/"
     }
    ]
   }

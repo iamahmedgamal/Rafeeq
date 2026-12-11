@@ -29,7 +29,6 @@ export const CONTENT_KINDS = Object.freeze({
   visaDocument: { fields: { text: 'string', classification: 'string', issuerText: 'string', issuerUrl: 'string', issuerDirectoryUrl: 'string' }, key: ['countryId', 'typeId', 'rowId'] },
   visaProcedure: { fields: { steps: 'stringList', where: 'stringList' }, key: ['countryId', 'typeId'] },
   visaNote: { fields: { note: 'string' }, key: ['countryId', 'typeId'] },
-  familyVaccines: { fields: { name: 'string', method: 'string', place: 'string' }, key: ['itemId'] },
   // Official lists. Ids are derived from built-in row content (see the *RowId helpers); built-in data files are not changed.
   emergencyNumbers: { fields: { name: 'string', note: 'string' }, key: ['itemId'] },
   schoolPortal: { fields: { name: 'string', url: 'string' }, key: ['itemId'] },
@@ -287,18 +286,6 @@ export function validateAppContentPublication(input) {
   if (contentContradictions(items).length) return null
   if (new TextEncoder().encode(JSON.stringify({ schemaVersion: 1, items })).length > 750 * 1024) return null
   return { schemaVersion: 1, items }
-}
-
-// Only descriptive vaccine fields change. IDs, ages, dose counts, optional flags and saved ticks stay intact.
-export function mergeFamilyVaccineOverrides(stages, items = []) {
-  const hits = new Map(items.filter(row => row.kind === 'familyVaccines').map(row => [row.itemId, row]))
-  const merge = row => {
-    const hit = hits.get(row.id)
-    if (!hit) return row
-    const patch = Object.fromEntries(Object.entries(hit.patch).filter(([key]) => ['name', 'method', 'place'].includes(key)))
-    return { ...row, ...patch, contentSource: { url: hit.sourceUrl, date: hit.sourceDate } }
-  }
-  return stages.map(stage => ({ ...stage, mandatory: stage.mandatory.map(merge), optional: stage.optional.map(merge) }))
 }
 
 // Procedure-only override. Checklist identities, eligibility, fees and medical claims remain built-in.

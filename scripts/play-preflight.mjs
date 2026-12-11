@@ -2,7 +2,6 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import { BUILTIN } from '../src/data/services.js'
-import { serviceVisible } from '../src/utils/playContent.js'
 import { serviceOfficialLinks } from '../src/utils/officialLinks.js'
 const read=f=>fs.readFileSync(f,'utf8')
 const pkg=JSON.parse(read('package.json')), lock=JSON.parse(read('package-lock.json')), ver=JSON.parse(read('public/version.json'))
@@ -17,7 +16,7 @@ for(const lang of ['ar','en']){
   assert.ok(full.includes('/official-sources-play.html'))
   assert.doesNotMatch(full,/التطعيمات|الأدوية|قسم الأسرة|vaccination|medication|family hub/i)
 }
-const rows=BUILTIN.filter(row=>serviceVisible(row,false))
+const rows=BUILTIN
 // A record whose only URLs are a bare root now says "no published page" instead of linking a homepage. The list is
 // pinned, so a record that loses its page by accident still fails this gate.
 const NO_PAGE=['smart-electricity-meter']

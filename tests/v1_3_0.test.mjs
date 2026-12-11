@@ -22,15 +22,11 @@ test('v1.3.0 adds 8 Egyptian/Arab character avatars (38 total) and circular fram
   assert.equal(getFrameById('emerald').id, 'emerald')
 })
 
-test('v1.3.0 supports Family Pro inheritance across api/family.js, pro.js, and Family.jsx', () => {
+test('v1.3.0 supports Family Pro inheritance across api/family.js and pro.js', () => {
   const famApi = fs.readFileSync('api/family.js', 'utf8')
   const proJs = fs.readFileSync('src/utils/pro.js', 'utf8')
-  const famJsx = fs.readFileSync('src/components/Family.jsx', 'utf8')
-  const hhJsx = fs.readFileSync('src/components/FamilyHousehold.jsx', 'utf8')
   assert.ok(famApi.includes('resolveFamilyProExpiry') && famApi.includes('create_family') && famApi.includes('sync_pro'))
   assert.ok(proJs.includes('proExpiresAt') && proJs.includes('rfq_family_changed'))
-  assert.ok(!famJsx.includes('{isPro?<FamilyHousehold'))
-  assert.ok(hhJsx.includes('اشتراك Pro لصاحب الأسرة'))
 })
 
 test('v1.3.0 supports clickable @mentions, FCM push on mentions/replies, compact SubscriptionCard, and calm Home/Services UI', () => {

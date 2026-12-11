@@ -6,16 +6,12 @@ import { ENTITLEMENT_DEFAULTS as P } from '../src/utils/entitlements.js'
 test('comparison rows use the live policy numbers', () => {
   const rows = proComparisonRows({ ...P, proDocuments: 30 })
   assert.equal(rows.find(r => r.id === 'documents').pro, '30')
-  assert.equal(rows.find(r => r.id === 'members').free, String(P.freeChildren))
-  assert.equal(proComparisonRows(P, 'en')[0].label, 'Family profiles')
+  assert.equal(proComparisonRows(P, 'en')[0].label, 'Vault documents')
 })
 test('limit messages name both limits and reassure that data stays', () => {
-  for (const kind of ['child', 'medication', 'document']) {
-    const m = proLimitMessage(kind, P)
-    assert.match(m, /رفيق برو/)
-    assert.ok(/محفوظة/.test(m) || kind === 'medication')
-  }
-  assert.match(proLimitMessage('child', P, 'ar', true), /وصلت لحد ملفات الأسرة في باقتك/)
+  const m = proLimitMessage('document', P)
+  assert.match(m, /رفيق برو/)
+  assert.ok(/محفوظة/.test(m))
   assert.ok(!PRO_BENEFITS_AR.some(line => line.includes('خزنة مفتوحة')))
 })
 import { shouldShowPayment } from '../src/utils/proCopy.js'
@@ -29,10 +25,8 @@ test('payment UI hidden for active Pro, shown for Free, expired, grace and near 
   const src = readFileSync('src/components/SubscriptionCard.jsx', 'utf8')
   assert.ok(src.includes('{showPayment && <>') && src.includes('if (!expanded || !showPayment || !LEGACY_MANUAL_PAYMENT) return'))
 })
-test('inline upsell card is wired to family and vault limits for Free only', () => {
-  const fam = readFileSync(new URL('../src/components/Family.jsx', import.meta.url), 'utf8')
+test('inline upsell card is wired to the vault limit for Free only', () => {
   const vault = readFileSync(new URL('../src/components/Vault.jsx', import.meta.url), 'utf8')
-  assert(fam.includes('<ProLimitCard') && fam.includes('setLimitHit(!famPro)'))
   assert(vault.includes('<ProLimitCard') && vault.includes('!isPro&&err===proLimitMessage'))
 })
 test('PRO badge shimmer respects reduced motion', () => {

@@ -39,12 +39,6 @@ test('visa citations are available once at the bottom and detailed cost evidence
 test('school source audit stays available but not in the default reading flow',()=>{
  const s=read('components/Schools.jsx');assert.match(s,/المواعيد بتتغير كل سنة/);assert.match(s,/<summary[^>]*>\{trEn\('عن مصادر دليل المدارس', lang\)\}<\/summary>/)
 })
-test('family emergency tab has a short readable label and standalone service tile has no developer label',()=>{
- // The label comes from the editable kind now, so the guard is about what the tab shows, not about
- // the literal sitting in the source: the tab must read its label from the kind, and the kind's
- // shipped text must stay short enough for the tab bar.
- assert.match(read('components/Family.jsx'),/\['emergency',tx\('family-tab-emergency'\),ShieldCheck\]/)
- const label=UI_TEXT['family-tab-emergency']
- assert.ok(label && label.trim()===label && label.length<=12, 'the emergency tab label must stay short: '+label)
+test('standalone service tile has no developer label',()=>{
  assert.doesNotMatch(read('App.jsx'),/>صفحة مستقلة<\/span>/)
 })

@@ -33,12 +33,6 @@ test('without a day card the row is left exactly as it was', () => {
   assert.deepEqual(homeTilesWithDayCard(row, undefined), row)
 })
 
-test('the family tile keeps its own section and stays out of the row', () => {
-  const withFamily = [...row, tile('family')]
-  assert.equal(homeTilesWithDayCard(withFamily, day, { showFamily: true }).some(c => c.id === 'family'), false)
-  assert.equal(homeTilesWithDayCard(withFamily, day, { showFamily: false }).some(c => c.id === 'family'), true)
-})
-
 test('bad input does not throw and does not invent tiles', () => {
   assert.deepEqual(homeTilesWithDayCard(null, null), [])
   assert.deepEqual(homeTilesWithDayCard(null, day), [day], 'an empty row still shows the card, it does not hide it')

@@ -3,7 +3,6 @@ import {PRAYER_CITY_COORDS} from './prayerCities'
 import { ADHKAR, WORSHIP_META } from '../data/worship'
 import { getDatedPrayerState } from './worshipHelpers'
 import { expensesWidgetData } from './expensesStore'
-import { HEALTH_FEATURES } from './features'
 import { drainWidgetExpenses } from './widgetExpenseQueue'
 import { egyptHijri, widgetHijriRows } from './hijriEgypt'
 import { HIJRI_MONTHS_AR } from './dateFormat'
@@ -12,7 +11,6 @@ import { localDateKey } from './prayerCalendar'
 export const WIDGET_DEFS = [
   { id: 'prayer', title: '🕌 الصلاة القادمة', desc: 'يعرض اسم ووقت الصلاة القادمة والمحافظة على الشاشة الرئيسية' },
   { id: 'dhikr', title: '📿 ذكر اليوم', desc: 'يعرض ذكر أو دعاء يومي متجدد من حصن المسلم' },
-  ...(HEALTH_FEATURES ? [{ id: 'med', title: '💊 متابعة الأدوية', desc: 'يعرض أقرب دواء مسجل للأسرة أو الأطفال' }] : []),
   { id: 'expenses', title: '💸 مصروفاتك', desc: 'صرفت كام الشهر ده، وزرار تسجّل مصروف بسرعة' },
   { id: 'radio', title: 'إذاعة القرآن', desc: 'اضغط يشتغل البث واضغط تاني يوقف، من غير ما تفتح التطبيق' },
   { id: 'hijri', title: '🌙 التاريخ الهجري', desc: 'تاريخ النهارده الهجري من نفس الجدول اللي التطبيق بيستخدمه، ويتحدّث لوحده' },
@@ -65,29 +63,6 @@ export function buildWidgetSnapshot() {
   const dhikrMain = String(dItem.text || '').slice(0, 72)
   const dhikrSub = dItem.cat || 'أذكار المسلم'
 
-  let medMain = ''
-  let medSub = ''
-  if (HEALTH_FEATURES) try {
-    medMain = 'لا توجد أدوية مسجلة'
-    medSub = 'أضف دواءك من التطبيق'
-    const meds = JSON.parse(localStorage.getItem('rfq_fam_meds') || '[]')
-    if (Array.isArray(meds) && meds.length) {
-      const active = meds.filter(m => !m.stopped)
-      if (!active.length) {
-        medMain = 'كل الأدوية متوقفة'
-        medSub = ''
-      } else {
-        const m = active.find(m => m.ongoing) || active.find(m => (m.taken||0) < (m.total||1))
-        if (m) {
-          medMain = `${m.name || 'دواء'}${m.dose ? ' · ' + m.dose : ''}`
-          medSub = m.ongoing ? 'دواء مستمر' : (m.hrs ? `كل ${m.hrs} ساعات` : 'تذكير يومي')
-        } else {
-          medMain = 'تم أخذ كل جرعات اليوم'
-          medSub = ''
-        }
-      }
-    }
-  } catch {}
 
   let prayerLat='',prayerLng=''
   try{const sn=readCachedPrayerSchedule().snapshot;const m=String(sn?.coordTag||'').match(/^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/);if(m){prayerLat=m[1];prayerLng=m[2]}else if(sn){const c=PRAYER_CITY_COORDS[sn.city];if(c){prayerLat=String(c[0]);prayerLng=String(c[1])}}}catch{}
@@ -147,7 +122,6 @@ export function buildWidgetSnapshot() {
     dhikrTitle: '📿 ذكر اليوم',
     dhikrMain,
     dhikrSub,
-    ...(HEALTH_FEATURES ? { medTitle: '💊 متابعة الأدوية', medMain, medSub } : {}),
     ...safeExpenses(),
     ...radioWidgetData()
   }

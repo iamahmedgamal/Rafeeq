@@ -7,7 +7,6 @@
 // anyone else: sharing is a separate decision the owner makes explicitly, and a sync layer is the
 // last place to start making exceptions to it.
 
-import { HEALTH_FEATURES } from './features.js'
 
 export const SYNC_SCHEMA_VERSION = 1
 
@@ -60,19 +59,6 @@ export const LOCAL_SOURCES = Object.freeze([
   // about the person, and hearing nothing after a reinstall is the kind of loss nobody reports. Only the chosen
   // id travels: {sound, perPrayer}, nothing else.
   { key: 'rfq_adhan_sound_v1', collection: 'budgets', kind: 'adhan-sound' },
-  // family: the members and their health records. Health keys exist only in the build that
-  // has health features; the Play bundle must not carry these identifiers at all.
-  ...(HEALTH_FEATURES ? [
-  { key: 'rfq_fam_members', collection: 'family', kind: 'member-list' },
-  { key: 'rfq_fam_growth', collection: 'family', kind: 'record-list' },
-  { key: 'rfq_fam_labs', collection: 'family', kind: 'record-list' },
-  { key: 'rfq_fam_fevers', collection: 'family', kind: 'record-list' },
-  { key: 'rfq_fam_vitals', collection: 'family', kind: 'record-list' },
-  { key: 'rfq_fam_self_role', collection: 'family', kind: 'self-role' },
-  // meds: the medication list and the grace period of each dose
-  { key: 'rfq_fam_meds', collection: 'meds', kind: 'med-list' },
-  { key: 'rfq_med_grace_end', collection: 'meds', kind: 'grace' },
-  ] : []),
 ])
 
 // A single-value setting that more than one device can change. Last write wins, and the UI says

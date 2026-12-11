@@ -7,7 +7,6 @@ import { isAllowedOrigin } from '../server/_cors.js'
 import { buildSafeGeminiPrompt, guestKeyFromReq } from '../api/ai.js'
 import { POINTS, referralCodeForUid } from '../api/community.js'
 import { INTERCITY_BUSES } from '../src/data/transit.js'
-import { PARENTING_TIPS } from '../src/data/family.js'
 import { checkProfanity } from '../src/utils/profanityFilter.js'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -58,7 +57,6 @@ test('v1.5.0: Intercity SuperJet buses, Parenting tips, expanded profanity, OLED
   assert.ok(INTERCITY_BUSES.some(b => b.company.includes('جو باص')))
   assert.ok(INTERCITY_BUSES.some(b => b.company.includes('بلو باص')))
   assert.ok(INTERCITY_BUSES.some(b => b.company.includes('سوبر جيت')))
-  assert.ok(PARENTING_TIPS.length >= 5)
   assert.equal(checkProfanity('كود شحن مجاني').ok, false)
   assert.equal(checkProfanity('شرمطة').ok, false)
   assert.ok(fs.existsSync(path.join(ROOT, 'public/robots.txt')))

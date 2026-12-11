@@ -1,41 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { isAdultFamilyMember } from '../src/utils/familyCard.js'
 import { releaseNotes, decideUpdateUi } from '../src/utils/releases.js'
 import { APP_VERSION, APP_BUILD, APP_RELEASE_NOTES } from '../src/utils/updater.js'
 import { MICROBUS_HUBS, INTERCITY_BUSES, PUBLIC_BUSES, TRAINS } from '../src/data/transit.js'
 import { SCHOOLS } from '../src/data/schools.js'
 import { trEn } from '../src/utils/i18nContent.js'
-
-test('v2.2.0 Family Health Card: hides vaccinations for adults and shows them for children', () => {
-  const calcAge = (birthDate) => {
-    if (!birthDate) return null
-    const d = new Date(birthDate)
-    const months = Math.floor((Date.now() - d.getTime()) / (1000 * 60 * 60 * 24 * 30.4375))
-    return { months, text: months < 24 ? `${months} شهر` : `${Math.floor(months / 12)} سنة` }
-  }
-  assert.equal(isAdultFamilyMember({ name: 'أحمد', relation: 'شخصي' }, calcAge), true)
-  assert.equal(isAdultFamilyMember({ name: 'سارة', relation: 'الزوجة' }, calcAge), true)
-  assert.equal(isAdultFamilyMember({ name: 'والدي', relation: 'أب' }, calcAge), true)
-  assert.equal(isAdultFamilyMember({ name: 'عمر', relation: 'ابن', birthDate: '2000-01-01' }, calcAge), true)
-  assert.equal(isAdultFamilyMember({ name: 'ياسين', relation: 'طفل', birthDate: '2025-05-01' }, calcAge), false)
-  assert.equal(isAdultFamilyMember({ name: 'ليلى', relation: 'ابنة', birthDate: '2022-05-01' }, calcAge), false)
-})
-
-test('v2.2.0 Branded Image Cards wired across Family, Services, Transit, Schools, Bills, and Admin', () => {
-  for (const file of [
-    'src/components/Family.jsx',
-    'src/App.jsx',
-    'src/components/Transit.jsx',
-    'src/components/Schools.jsx',
-    'src/components/BillCalculator.jsx',
-    'src/Admin.jsx'
-  ]) {
-    const src = fs.readFileSync(file, 'utf8')
-    assert.ok(src.includes('familyCard'), `${file} should import from familyCard.js`)
-  }
-})
 
 test('v2.2.0 Mushaf keeps full page image and supports long-press + bottom Ayah strip recitation', () => {
   const worship = fs.readFileSync('src/components/Worship.jsx', 'utf8')
@@ -85,5 +55,4 @@ test('v2.2.0 Expanded Egyptian transit & schools datasets and complete English t
   assert.ok(TRAINS.length >= 36)
   assert.ok(SCHOOLS.length >= 50)
   assert.equal(trEn('+ اقترح خط مواصلات', 'en'), '+ Suggest Transit Route')
-  assert.equal(trEn('بطاقة الأسرة (صورة)', 'en'), 'Family Health Card (Image)')
 })

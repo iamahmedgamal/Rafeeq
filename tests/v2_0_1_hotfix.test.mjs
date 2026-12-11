@@ -97,7 +97,7 @@ test('V2.4.0: Adhkar encyclopedia includes Istikhara, Travel/Home/Food, and 70+ 
 
 test('V2.4.0: Smart Notifications engine & 3-state preferences are exported and configured', async () => {
   const { SMART_NOTIF_CATEGORIES, DEFAULT_SMART_TEMPLATES, DEFAULT_NOTIF_PREFS, scheduleSmartNotifications } = await import('../src/utils/notificationPrefs.js')
-  assert.equal(SMART_NOTIF_CATEGORIES.length, 5)
+  assert.equal(SMART_NOTIF_CATEGORIES.length, 4) // the family-health category left with the health section
   assert.ok(DEFAULT_SMART_TEMPLATES.length >= 8)
   assert.equal(DEFAULT_NOTIF_PREFS.smartAdhkar, 'silent') // v2.10: advice is quiet by default
   assert.equal(typeof scheduleSmartNotifications, 'function')

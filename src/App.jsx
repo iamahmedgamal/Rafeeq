@@ -15,7 +15,6 @@ import {mergeServiceRequestCases,mergeBundledRequestCases} from './utils/service
 import {SERVICE_REQUEST_CASES} from './data/serviceRequestCases'
 import Places from './components/Places'
 import OfficesDirectory from './components/OfficesDirectory'
-import {serviceVisible} from './utils/playContent.js'
 import {mergeServiceCatalog,remoteServiceFields} from './utils/serviceCatalog'
 import {dynamicDuration} from './utils/feeDuration'
 import {normalizeOptions,channelBadge,docText,docIf,docCondition,docCitation,docCitationUrl,sourceLabelWithDomain,channelLinkLabel,overlayVariants,overlayServices} from './utils/serviceTemplate'
@@ -24,8 +23,8 @@ import {catalogEvidence} from './utils/catalogEvidence'
 import {feeStateOf,feeSourceHref,feeRowsForReader} from './utils/feeState'
 import { profileAssets, visibleProfileAsset } from './utils/profileAssets'
 import { cosmeticTargets, SEASONAL_BADGES } from './utils/cosmetics'
-import { loadLocalFamilySchedule,syncProExpiryNotices } from './utils/familyReminders'
-import { HEALTH_FEATURES } from './utils/features'
+import { syncProExpiryNotices } from './utils/proNotices'
+import { retireFamilyReminders } from './utils/retireFamilyReminders'
 import { useRewardGrants } from './utils/rewardGrants'
 import { usePublishedConfig } from './utils/publishedConfig'
 import { uiTextMap } from './utils/uiText'
@@ -49,7 +48,7 @@ import { syncWithService } from './utils/quranPlayer'
 import { motion } from './motion/motion.js'
 // Explicit tab order for arrival direction: the screen compares the tab it is
 // entering against the one it left, instead of sniffing the tab bar's classes.
-const TAB_ORDER=['home','services','transit','worship','family','profile']
+const TAB_ORDER=['home','services','transit','worship','profile']
 import {createPortal} from 'react-dom'
 import {addDoc,collection,deleteDoc,doc,getDoc,getDocs,onSnapshot,orderBy,limit,query,serverTimestamp,setDoc,updateDoc,where,writeBatch,Timestamp} from 'firebase/firestore'
 import {onAuthStateChanged} from 'firebase/auth'
@@ -142,7 +141,6 @@ import { fillInviteCode } from './utils/inviteMessage'
 import {InstaPayLogo,PayPalLogo} from './components/PayBrandLogos'
 const Vault=lazy(()=>import('./components/Vault'))
 const RewardsCenter=lazy(()=>import('./components/RewardsCenter'))
-const Family=HEALTH_FEATURES?lazy(()=>import('./components/Family')):null
 const Community=lazy(()=>import('./components/Community'))
 const Transit=lazy(()=>import('./components/Transit'))
 const Worship=lazy(()=>import('./components/Worship'))
@@ -166,13 +164,12 @@ const NAME_ON_DARK={'#D97706':'#FBBF24','#0D9488':'#5EEAD4','#0284C7':'#7DD3FC',
 function Logo({s=56}){const tx=uiTextMap(usePublishedConfig('appContent',normalizeAppContent));return <img src="/icon.svg" width={s} height={s} alt={tx('logo-alt')} className="shrink-0 rounded-[28%] border border-transparent dark:border-night-line"/>}
 
 // Legacy list kept for tests/serviceGroups.test.mjs; display order now comes from data/serviceOrder.js
-export const SVC_PRIORITY=['id-card','birth-cert','passport','driving','car-license-renewal','criminal-record','marriage-doc','military-cert','ration-card','insurance','work-stub','tax-card','notary','case-data-inquiry','smart-electricity-meter','takaful','traffic-fines','poison-centers']
+export const SVC_PRIORITY=['id-card','birth-cert','passport','driving','car-license-renewal','criminal-record','marriage-doc','military-cert','ration-card','insurance','work-stub','tax-card','notary','case-data-inquiry','smart-electricity-meter','takaful','traffic-fines']
 const SVC_CATS={
   'أحوال مدنية':['id-card','birth-cert','family-record','marriage-doc','death-cert','id-lost','address-change','criminal-record','marriage-cert','marriage-doc-copy','divorce-doc-mechanized','divorce-doc-copy','cairo-giza-civil-malls'],
   'مرور ومركبات':['driving','driving-renew','lost-driving-license','car-license-renewal','vehicle-inspection-renew','vehicle-license-lost','vehicle-first-license','vehicle-data-certificate','vehicle-ownership-transfer','traffic-fines','cairo-giza-traffic-units'],
   'جوازات وتجنيد':['passport','passport-renew','military-cert','travel-permit','travel-movements-cert','travel-declaration-family','cairo-giza-passport-offices'],
   'تأمينات وتموين':['insurance','work-stub','ration-card','integrated-card','post-services','poison-centers','ration-card-service','social-insurance-print','work-stub-profession-change','work-stub-verify','takaful'],
-  'صحة':['universal-health','state-treatment','marriage-health-cert'],
   'توثيق وتوكيلات':['notary','legal-aid-notary','car-poa','marital-affairs-poa','notary-appointment-booking','property-dispositions-cert','mfa-attestation','civil-case-filing-lawyer','case-inquiries-lawyer','case-data-inquiry'],
   'ضرائب وأعمال':['tax-card','tax-card-extract','commercial-reg','gafi-company','e-invoice-receipt','work-permit','practice-license','skill-measure-cert','real-estate-tax'],
   'عدادات وفواتير':['smart-electricity-meter','power-bill-installment','water-meter-install']
@@ -185,7 +182,7 @@ const feeTag=feeStateTag
 const feeNum=p=>{const n=parseInt(String(p).replace(/[^\d]/g,''),10);return isNaN(n)?null:n}
 const cardCls='rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2'
 
-const SVC_GROUPS={'id-card':['id-lost','address-change','cairo-giza-civil-malls'],'birth-cert':['family-record','death-cert','post-services'],passport:['passport-renew','cairo-giza-passport-offices','travel-movements-cert'],driving:['driving-renew','lost-driving-license','cairo-giza-traffic-units'],'car-license-renewal':['vehicle-inspection-renew','vehicle-license-lost','vehicle-first-license','vehicle-ownership-transfer','vehicle-data-certificate','car-poa'],'marriage-doc':['marriage-health-cert','marriage-cert','marriage-doc-copy','divorce-doc-mechanized','divorce-doc-copy','marital-affairs-poa'],'military-cert':['travel-permit'],'ration-card':['ration-card-service'],insurance:['social-insurance-print','universal-health'],'work-stub':['work-stub-profession-change','work-stub-verify','work-permit','skill-measure-cert','practice-license'],'tax-card':['tax-card-extract','e-invoice-receipt','commercial-reg','gafi-company','real-estate-tax'],notary:['legal-aid-notary','notary-appointment-booking','property-dispositions-cert','travel-declaration-family','mfa-attestation'],'case-data-inquiry':['civil-case-filing-lawyer','case-inquiries-lawyer'],'smart-electricity-meter':['power-bill-installment','water-meter-install'],takaful:['state-treatment','integrated-card']}
+const SVC_GROUPS={'id-card':['id-lost','address-change','cairo-giza-civil-malls'],'birth-cert':['family-record','death-cert','post-services'],passport:['passport-renew','cairo-giza-passport-offices','travel-movements-cert'],driving:['driving-renew','lost-driving-license','cairo-giza-traffic-units'],'car-license-renewal':['vehicle-inspection-renew','vehicle-license-lost','vehicle-first-license','vehicle-ownership-transfer','vehicle-data-certificate','car-poa'],'marriage-doc':['marriage-cert','marriage-doc-copy','divorce-doc-mechanized','divorce-doc-copy','marital-affairs-poa'],'military-cert':['travel-permit'],'ration-card':['ration-card-service'],insurance:['social-insurance-print'],'work-stub':['work-stub-profession-change','work-stub-verify','work-permit','skill-measure-cert','practice-license'],'tax-card':['tax-card-extract','e-invoice-receipt','commercial-reg','gafi-company','real-estate-tax'],notary:['legal-aid-notary','notary-appointment-booking','property-dispositions-cert','travel-declaration-family','mfa-attestation'],'case-data-inquiry':['civil-case-filing-lawyer','case-inquiries-lawyer'],'smart-electricity-meter':['power-bill-installment','water-meter-install'],takaful:['integrated-card']}
 const SVC_GROUPED=new Set(Object.values(SVC_GROUPS).flat())
 // The authority's conditions text can run to several thousand characters. The screen shows its opening and
 // lets the reader open the rest, rather than printing a wall of text in the conditions block or the source panel.
@@ -224,7 +221,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   useEffect(()=>{let live=true;import('./data/serviceResearch').then(m=>{if(live)setResearch(m.SERVICE_RESEARCH)}).catch(()=>{});return()=>{live=false}},[])
   const VARIANTS=useMemo(()=>mergeBundledRequestCases(overlayVariants(VARIANTS0,research),SERVICE_REQUEST_CASES),[VARIANTS0,research])
   const allItems=useMemo(()=>overlayServices(itemsBase,VARIANTS0,research,cloudFields),[itemsBase,VARIANTS0,research,cloudFields])
-  const items=useMemo(()=>allItems.filter(row=>serviceVisible(row,HEALTH_FEATURES)),[allItems])
+  const items=useMemo(()=>allItems,[allItems])
   const byId=id=>items.find(x=>x.id===id)
   // «مشاويري» is counted, drawn and previewed from one list, so the number on the button, the rows on
   // the screen and the card on the home screen cannot disagree. See utils/tripBasket.js.
@@ -547,7 +544,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
         </div>
         {onOpenCommunity&&<button onClick={onOpenCommunity} className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-line bg-white px-3 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-mint"><span className="inline-flex items-center gap-1.5"><MessageSquare size={14} aria-hidden="true"/>{lang==='en'?'Ask someone who filed it':'اسأل مجرب'}</span><span className="text-xs font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?'People who filed the same paper':'تجارب الناس في نفس الورق'}</span></button>}
       </div>
-      {(()=>{const cats=['الكل',...Object.keys(SVC_CATS).filter(c=>HEALTH_FEATURES?true:c!=='صحة')]
+      {(()=>{const cats=['الكل',...Object.keys(SVC_CATS).filter(c=>true)]
         return <div role="group" aria-label="تصنيف الخدمات" className="space-y-1.5">
           {/* The current category and the toggle sat bunched at the start of a full-width strip, leaving 115px of empty
               dark band on a 360 screen, so the row read as a broken control. They now share the row like a two-up switch. */}
@@ -804,7 +801,7 @@ function Profile({appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,u
       if(r.ok&&j.ok){setCMsg('تم حفظ ملفك وتحديث منشوراتك بنجاح.');window.dispatchEvent(new CustomEvent('rfq_profile_updated',{detail:j.profile}));setSheet(null)}else setCMsg(j.error||'تعذر الحفظ')
     }catch(err){setCMsg(failureText(err, 'ar'))}finally{setCBusy(false)}
   }
-  const deleteAccount=async()=>{{/* الخزنة: السبب في utils/vaultWipeGuard.js */}{const {vaultWipeGuard}=await import('./utils/vaultWipeGuard.js');const g=await vaultWipeGuard(globalThis.localStorage,vaultScopeFor(auth.currentUser?.uid));if(g&&!window.confirm(g.confirmText)){setCMsg(g.line);return}}setDelOpen(false);setCMsg('جاري حذف الحساب والبيانات…');try{const u=auth.currentUser;if(!u)throw new Error('sign in required');{const tok=await u.getIdToken();const r=await fetch(apiUrl('/api/account'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'delete_account',confirm:true})});if(!r.ok)throw new Error('delete failed');const result=await r.json();if(result?.ok!==true)throw new Error('delete unconfirmed')}await wipeVault(vaultScopeFor(u.uid));try{await dropLegacyCopy(vaultScopeFor(u.uid))}catch{};try{clearDeviceStorageKeepingOtherVaults(globalThis.localStorage,vaultScopeFor(u.uid))}catch{};await signOutEverywhere().catch(()=>{});setCMsg(deletionAttemptMessage)}catch{setCMsg('تعذر تأكيد اكتمال الحذف تلقائياً. أرسل لنا طلب متابعة من صفحة حذف الحساب.');window.open(HEALTH_FEATURES?'/delete-account.html':'/delete-account-play.html','_blank')}}
+  const deleteAccount=async()=>{{/* الخزنة: السبب في utils/vaultWipeGuard.js */}{const {vaultWipeGuard}=await import('./utils/vaultWipeGuard.js');const g=await vaultWipeGuard(globalThis.localStorage,vaultScopeFor(auth.currentUser?.uid));if(g&&!window.confirm(g.confirmText)){setCMsg(g.line);return}}setDelOpen(false);setCMsg('جاري حذف الحساب والبيانات…');try{const u=auth.currentUser;if(!u)throw new Error('sign in required');{const tok=await u.getIdToken();const r=await fetch(apiUrl('/api/account'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'delete_account',confirm:true})});if(!r.ok)throw new Error('delete failed');const result=await r.json();if(result?.ok!==true)throw new Error('delete unconfirmed')}await wipeVault(vaultScopeFor(u.uid));try{await dropLegacyCopy(vaultScopeFor(u.uid))}catch{};try{clearDeviceStorageKeepingOtherVaults(globalThis.localStorage,vaultScopeFor(u.uid))}catch{};await signOutEverywhere().catch(()=>{});setCMsg(deletionAttemptMessage)}catch{setCMsg('تعذر تأكيد اكتمال الحذف تلقائياً. أرسل لنا طلب متابعة من صفحة حذف الحساب.');window.open('/delete-account.html','_blank')}}
   const checkUpdates=async()=>{
     if(checkingUpdateRef.current)return
     checkingUpdateRef.current=true
@@ -1071,7 +1068,7 @@ function Profile({appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,u
           <PfSegment value={nprefs.vibration!==false?'on':'off'} onChange={v=>updPref({...nprefs,vibration:v==='on'})} options={[['on','مفعّل'],['off','بدون هزاز']]}/>
         </div>
         <div className={APP_TONES.filter(t=>!(remoteCfg?.disabledTones||[]).includes(t.id)||t.id==='default').length>1?'':'hidden'}>
-          <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">{(HEALTH_FEATURES?'نغمة الأدوية والأسرة والرسائل':'نغمة التذكيرات والرسائل')}</p>
+          <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">{'نغمة التذكيرات والرسائل'}</p>
             {(nprefs.appTone||'default')!=='default'&&<button type="button" onClick={async()=>{const ok=await previewRafeeqChime(nprefs.appTone||'default');setTestMsg(ok?'تم تشغيل نغمة الإشعار':'تأكد من رفع صوت الموبايل.')}} className="shrink-0 whitespace-nowrap flex items-center gap-1 rounded-lg bg-mint-wash px-2.5 py-1 text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint"><Volume2 size={13}/>اسمع</button>}
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -1119,7 +1116,7 @@ function Profile({appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,u
           <button type="button" onClick={()=>openNotificationSettings()} className="rf-press mt-2 rounded-lg bg-brand px-3 py-1.5 text-xs font-bold text-white">افتح إعدادات الإشعارات</button>
         </div>}
         <div>
-          <p className="mb-2 text-[12px] font-semibold text-slate-500">{(HEALTH_FEATURES?'تذكيرات الأدوية والأسرة والوثائق اللي ضبطتها':'تذكيرات الوثائق والخدمات اللي ضبطتها')}</p>
+          <p className="mb-2 text-[12px] font-semibold text-slate-500">{'تذكيرات الوثائق والخدمات اللي ضبطتها'}</p>
           <PfSegment value={nprefs.family!==false&&nprefs.general!==false?'on':'off'} onChange={v=>updPref({...nprefs,family:v==='on',general:v==='on'})} options={[['on','شغّالة'],['off','متوقفة']]}/>
         </div>
         <div>
@@ -1158,7 +1155,7 @@ function Profile({appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,u
       <div className="space-y-4 text-xs leading-7 text-slate-600 dark:text-slate-300">
         <p className="rounded-2xl bg-mint-wash/60 p-3 font-bold text-nile dark:bg-brand/15 dark:text-mint">{privacyIdentity}</p>
         {privacySections.map(section=><section key={section.title} className="space-y-2"><h3 className="text-sm font-extrabold text-nile dark:text-white">{section.title}</h3>{section.paragraphs.map(text=><p key={text}>{text}</p>)}</section>)}
-        <a href={HEALTH_FEATURES?"/privacy.html":"/privacy-play.html"} target="_blank" rel="noreferrer" className="block break-words font-bold text-brand underline">سياسة الخصوصية في المتصفح</a>
+        <a href="/privacy.html" target="_blank" rel="noreferrer" className="block break-words font-bold text-brand underline">سياسة الخصوصية في المتصفح</a>
         <button type="button" onClick={closeSheet} className="mt-2 w-full rounded-xl bg-brand py-2.5 text-center text-xs font-extrabold text-white">رجوع لحسابي</button>
       </div>
     </PfSheet>
@@ -1479,7 +1476,7 @@ const TOUR_STEPS=[
   {t:'خلص ورقك ومشاويرك',d:'أوراق أكتر من 60 خدمة حكومية، أقرب مكتب على الخريطة، وطرق المترو والترددي والقطارات.'},
   {t:'صلاتك ومصحفك أوفلاين',d:'مصحف كامل، بيحمّل الصفحات وقت القراءة، مواقيت الصلاة، صوت مؤذن وإشعار أذان مخصص، وإذاعة القرآن بعدة سيرفرات.'},
   {t:'اسأل مجرب بحسابك',d:'اختار اسم مستخدم فريد (@username)، شارك تجاربك، ورد على التعليقات بالمنشن مع نقاط وبادجات.'},
-  {t:(HEALTH_FEATURES?'بيتك وولادك وحساباتك':'حساباتك ومستنداتك'),d:(HEALTH_FEATURES?'متابعة التطعيمات ونمو الطفل، حاسبة فواتير الكهرباء والمياه، وخزنة مستنداتك المحلية.':'حاسبة فواتير الكهرباء والمياه، وخزنة مستنداتك المحلية.')},
+  {t:'حساباتك ومستنداتك',d:'حاسبة فواتير الكهرباء والمياه، وخزنة مستنداتك المحلية.'},
   {t:'خصّص شكل تطبيقك',d:'6 ثيمات ألوان متناسقة، وضع نهاري وليلي، وقابلية تعديل ملفك وإشعاراتك في أي وقت من حسابك.'}
 ]
 
@@ -1514,7 +1511,6 @@ const HOME_CARDS=[
   {id:'services',t:'خلّص ورقك',d:'الأوراق والرسوم وأقرب مكتب',I:IcPapers,core:true},
   {id:'transit',t:'أروح إزاي؟',d:'مترو، ترددي، وقطارات',I:IcTransit,core:true},
   {id:'worship',t:'صلاتك ومصحفك',d:'مصحف بيحمّل الصفحات وقت القراءة، مواقيت، وأذكار',I:IcWorship,core:true},
-  ...(HEALTH_FEATURES?[{id:'family',t:'بيتك وولادك',d:'تطعيمات، أدوية، ونمو',I:IcFamily,core:true}]:[]),
   {id:'bills',t:'فاتورتك بكام؟',d:'حاسبة شرائح الكهرباء والمياه',I:IcBolt,core:false},
   {id:'vault',t:'الخزنة',d:'مستنداتك بقفل',I:IcVault,core:false},
   {id:'schools',t:'مدارس ولادك',d:'بوابات ومواقع',I:IcSchool,core:false},
@@ -1551,7 +1547,7 @@ export default function SuperApp(){
   const effectiveTheme=preferredTheme&&(!preferredThemeIsPaid||appIsPro||rewardGrants.some(item=>item.kind==='theme'&&item.target===appTheme))?appTheme:'classic'
   useEffect(()=>{document.documentElement.setAttribute('data-theme',effectiveTheme);try{localStorage.setItem('rfq_app_theme',appTheme||'classic')}catch{}},[appTheme,effectiveTheme])
   const {lang,t}=useAppLang()
-  const VALID_TABS=['home',...LIVE_SECTION_IDS].filter(id=>HEALTH_FEATURES?true:id!=='family')
+  const VALID_TABS=['home',...LIVE_SECTION_IDS]
   const [worshipSub,setWorshipSub]=useState('prayers')
   const [expenseAdd,setExpenseAdd]=useState(false)
   // 9 Dec: the app always started on home, even though every tab change writes the tab to rfq_last_tab. Ahmed
@@ -1614,7 +1610,6 @@ export default function SuperApp(){
     const syncNotices=()=>syncProExpiryNotices(proExpiry,policy).catch(()=>{})
     syncNotices()
     window.addEventListener('rfq_renewal_pref',syncNotices)
-    if(HEALTH_FEATURES&&tab!=='family')loadLocalFamilySchedule({isPro:appIsPro,expiresAt:proExpiry},policy).catch(()=>{})
     return()=>window.removeEventListener('rfq_renewal_pref',syncNotices)
   },[appIsPro,proExpiry,entitlementLoading,policy])
   const [appUpdate,setAppUpdate]=useState(null)
@@ -1770,7 +1765,7 @@ export default function SuperApp(){
         const found=BUILTIN.find(x=>x.id===extra.serviceId)
         if(found){setTargetSvc(found.id);setTab('services');ls.set('rfq_last_tab','services');return}
       }
-      const target=extra?.targetTab||(/صلاة|أذان|الفجر|الظهر|العصر|المغرب|العشاء|الأذكار|القرآن|مصحف|الكهف|استخارة/.test(txt)?'worship':HEALTH_FEATURES&&/دواء|جرعة|تطعيم|حرارة|أسرتك|بيتك|طفل/.test(txt)?'family':/رد جديد من فريق رفيق|تذكرة|الدعم/.test(txt)?'support':/ذكرك|منشن|علق على منشورك|المجتمع|إعجاب جديد/.test(txt)?'community':extra?.tab||'')
+      const target=extra?.targetTab||(/صلاة|أذان|الفجر|الظهر|العصر|المغرب|العشاء|الأذكار|القرآن|مصحف|الكهف|استخارة/.test(txt)?'worship':/رد جديد من فريق رفيق|تذكرة|الدعم/.test(txt)?'support':/ذكرك|منشن|علق على منشورك|المجتمع|إعجاب جديد/.test(txt)?'community':extra?.tab||'')
       // the support chat lives on the 'suggest' tab; 'support' alone would open an empty screen
       const dest=target==='support'?'suggest':target
       if(dest&&VALID_TABS.includes(dest)){
@@ -1793,6 +1788,7 @@ export default function SuperApp(){
       else await handle.remove()
     }
     if(isNative()){
+      retireFamilyReminders().catch(()=>{})
       autoScheduleStartupReminders().catch(()=>{})
       registerNativePushToken(false).catch(()=>{})
       syncAllWidgets().catch(()=>{})
@@ -2004,7 +2000,7 @@ export default function SuperApp(){
   }
 
   const lbl=(k,fb)=>liveSection(live,k,lang).title||(lang==='ar'&&remoteCfg?.labels?.[k]?.trim())||fb
-  const tabs=[['home',lbl('home',t('home')),IcHome],['services',lbl('services',t('services')),IcPapers],['transit',lbl('transit',t('transit')),IcTransit],['worship',lbl('worship',t('worship')),IcWorship],...(HEALTH_FEATURES?[['family',lbl('family',t('family')),IcFamily]]:[]),['profile',lbl('profile',t('profile')),IcProfile]].filter(([id])=>visible(id))
+  const tabs=[['home',lbl('home',t('home')),IcHome],['services',lbl('services',t('services')),IcPapers],['transit',lbl('transit',t('transit')),IcTransit],['worship',lbl('worship',t('worship')),IcWorship],['profile',lbl('profile',t('profile')),IcProfile]].filter(([id])=>visible(id))
   const isHome=tab==='home'
   const [topToast,setTopToast]=useState(null)
   const seenToastIdsRef=useRef(null)
@@ -2038,7 +2034,7 @@ export default function SuperApp(){
   if(!ok){
     const slides=[
       {t:'خلص ورقك ومشاويرك',d:'أوراق ورسوم عشرات المصالح الحكومية، أقرب مكتب، وخطوط المترو والترددي.'},
-      {t:(HEALTH_FEATURES?'بيتك وأسرتك بأمان':'مستنداتك بأمان'),d:(HEALTH_FEATURES?'تطعيمات وأدوية الأولاد، وخزنة مستندات محفوظة محلياً على جهازك لخصوصيتك.':'خزنة مستندات محفوظة محلياً على جهازك لخصوصيتك.')},
+      {t:'مستنداتك بأمان',d:'خزنة مستندات محفوظة محلياً على جهازك لخصوصيتك.'},
       {t:'صلاتك ومصحفك أوفلاين',d:'مصحف كامل، بيحمّل الصفحات وقت القراءة، مواقيت الصلاة والأذان، وإذاعة القرآن.'}
     ]
     const curSlide=slides[onbStep]||slides[0]
@@ -2178,7 +2174,7 @@ export default function SuperApp(){
 
     {pushPrompt&&pushAllowed&&!themeIntro&&tab==='worship'&&<div className="mb-4 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
       <h3 className="mb-1 flex items-center gap-2 font-bold"><Bell size={17} className="text-emerald"/>خليك على علم — من غير ما تفتح رفيق</h3>
-      <p className="mb-3 text-xs leading-6 text-slate-600 dark:text-slate-300">{HEALTH_FEATURES?'الإشعارات هي اللي بتوصلك وانت مش فاتح التطبيق: تنبيه الصلاة، أذكار الصباح والمساء، وتذكير صيام بكرة، وتذكيرات الأدوية والتطعيمات، ولو نزل تحديث جديد. مش هتوصلك إعلانات ولا رسائل تقولك «افتح التطبيق»، وكل نوع تقدر تقفله لوحده من حسابي.':'الإشعارات هي اللي بتوصلك وانت مش فاتح التطبيق: تنبيه الصلاة، أذكار الصباح والمساء، وتذكير صيام بكرة، ولو نزل تحديث جديد. مش هتوصلك إعلانات ولا رسائل تقولك «افتح التطبيق»، وكل نوع تقدر تقفله لوحده من حسابي.'}</p>
+      <p className="mb-3 text-xs leading-6 text-slate-600 dark:text-slate-300">'الإشعارات هي اللي بتوصلك وانت مش فاتح التطبيق: تنبيه الصلاة، أذكار الصباح والمساء، وتذكير صيام بكرة، ولو نزل تحديث جديد. مش هتوصلك إعلانات ولا رسائل تقولك «افتح التطبيق»، وكل نوع تقدر تقفله لوحده من حسابي.'</p>
       <div className="flex gap-2">
         <button disabled={pushBusy} onClick={askSystemPush} className="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{pushBusy?'جاري التفعيل...':'اسمح بالإشعارات'}</button>
         <button disabled={pushBusy} onClick={()=>{setPushPrompt(false);ls.set('push_prompt_snooze',String(Date.now()+7*86400000));ls.set('push_prompt_shown','')}} className="rounded-xl bg-slate-100 px-4 py-2 text-xs font-semibold dark:bg-slate-700 disabled:opacity-60">مش دلوقتي</button>
@@ -2263,7 +2259,6 @@ export default function SuperApp(){
       {tab==='home'&&<HomeHub dayCard={dayCard} live={live} cards={HOME_CARDS} SearchComponent={GlobalSearch} searchSections={HOME_CARDS.map(x=>({id:x.id,title:lang==='en'?(t('card_'+x.id+'_t')||x.t):x.t,desc:x.t+' '+x.d}))} setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>openPortal('services',{service:id})} visited={visited} recent={recentTabs} openTour={()=>setTour(true)} onAddExpense={()=>{openPortal('expenses');setExpenseAdd(true)}} disabledTabs={(remoteCfg?.disabledTabs||[]).filter(id=>!live?.cards?.some(row=>row.id===id&&row.state))} t={t} lang={lang} remoteCfg={remoteCfg}/>}
       {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)} remoteCfg={remoteCfg} onOpenCommunity={()=>openCommunityRoom('services')} lang={lang}/>}
       {tab==='transit'&&<Transit onOpenCommunity={()=>openCommunityRoom('transit')} onOpenSources={openSources} remoteCfg={remoteCfg} lang={lang} focus={transitFocus} onConsumeFocus={()=>setTransitFocus(null)}/>}
-      {HEALTH_FEATURES&&tab==='family'&&<Family policy={policy} onOpenCommunity={()=>openCommunityRoom('family')} onOpenExpenses={()=>{setTab('expenses');ls.set('rfq_last_tab','expenses')}} lang={lang}/>}
       {tab==='worship'&&<Worship remoteCfg={remoteCfg} initialSub={worshipSub} lang={lang}/>}
       {tab==='bills'&&<BillCalculator remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='expenses'&&<Expenses focusAdd={expenseAdd} lang={lang}/>}

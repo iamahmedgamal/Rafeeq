@@ -115,7 +115,6 @@ export const RETIRED_SERVICE_IDS = [
   "dg-52da0fe7",
   "dg-d967aa1f",
   "dg-47fd7d19",
-  "dg-986907c4",
   "dg-c5008051",
   "dg-f2c13c94",
   "dg-e866b22d",

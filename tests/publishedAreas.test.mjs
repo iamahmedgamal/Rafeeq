@@ -61,7 +61,7 @@ test('a social profile can be repointed, and a link that is not HTTPS is ignored
 
 // The point of the change: the component reads the key rather than only the compiled file.
 test('each consuming component uses the resolved boundary, not a compiled default import', () => {
-  for (const name of ['IndependenceBanner','OfficialSources','SocialLinks','NileBusCard','VaccineEvidence','HolidaysCard']) {
+  for (const name of ['IndependenceBanner','OfficialSources','SocialLinks','NileBusCard','HolidaysCard']) {
     const source=read('src/components/'+name+'.jsx')
     assert.match(source,/usePublished[A-Z]\w+\(/)
     assert.doesNotMatch(source,/from ['"][^'"]*(?:data\/|independenceText)/)

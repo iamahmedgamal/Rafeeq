@@ -302,47 +302,6 @@ test('work-stub variants follow the labour-office portal pages, not an employer-
   assert.ok(v.find(x => x.id === 'copy').note && /غير مؤكد|ما اتأكدناش/.test(v.find(x => x.id === 'copy').note))
 })
 
-test('vitamin A is a labelled supplement, never at 9 months, and legacy v_va1 / v_ob meaning is not reused (2.10.7)', async () => {
-  const { FAMILY_VACCINES } = await import('../src/data/family.js')
-  const st = m => FAMILY_VACCINES.find(x => x.months === m)
-  const all = FAMILY_VACCINES.flatMap(s => [...s.mandatory, ...s.optional])
-  assert.ok(!st(9).mandatory.some(v => /فيتامين/.test(v.name)))
-  assert.ok(!all.some(v => v.id === 'v_va1'))
-  for (const [m, id] of [[6, 'v_va6'], [12, 'v_va12'], [18, 'v_va18']]) assert.ok(st(m).mandatory.some(v => v.id === id && /مش تطعيم/.test(v.name)))
-  assert.ok(!all.some(v => /الحمى الشوكية نمط B|Hib/.test(v.name)))
-  const ids = all.map(v => v.id)
-  assert.equal(new Set(ids).size, ids.length)
-})
-
-test('legacy vaccine ids keep their original text and are not reused (2.10.7)', async () => {
-  const { FAMILY_VACCINES, LEGACY_VACCINE_RECORDS } = await import('../src/data/family.js')
-  const all = FAMILY_VACCINES.flatMap(s => [...s.mandatory, ...s.optional]).map(v => v.id)
-  for (const id of ['v_va1', 'v_ob']) {
-    assert.ok(LEGACY_VACCINE_RECORDS[id].name && LEGACY_VACCINE_RECORDS[id].note)
-    assert.ok(!all.includes(id))
-  }
-  assert.match(LEGACY_VACCINE_RECORDS.v_ob.name, /فيتامين/)
-})
-
-test('optional vaccine slots carry sourced placements and supplements are flagged (2.10.7)', async () => {
-  const { FAMILY_VACCINES } = await import('../src/data/family.js')
-  for (const st of FAMILY_VACCINES) for (const v of st.optional) assert.ok(!v.unverified, v.id)
-  const sup = FAMILY_VACCINES.flatMap(s => s.mandatory).filter(v => /مش تطعيم/.test(v.name))
-  assert.ok(sup.length >= 3)
-  for (const v of sup) assert.equal(v.supplement, true, v.id)
-})
-
-test('supplements are excluded from the home card overdue vaccine summary', async () => {
-  const fs = await import('node:fs')
-  const home = fs.readFileSync(new URL('../src/components/HomeHub.jsx', import.meta.url), 'utf8')
-  assert.match(home, /nextVaccineStage\(FAMILY_VACCINES/)
-  assert.match(home, /!item\.supplement&&isVerifiedVaccine\(item\)/)
-  const {nextVaccineStage}=await import('../src/utils/familyDates.js')
-  const stages=[{months:0,label:'عند الولادة',mandatory:[{id:'vit',supplement:true,verified:true},{id:'vax',verified:true}]}]
-  const result=nextVaccineStage(stages,'2020-01-01',stage=>stage.mandatory.filter(item=>!item.supplement).some(item=>true),Date.now())
-  assert.equal(result.stage.label,'عند الولادة')
-})
-
 test('held public read times out without discarding saved copy, late resolution cannot overwrite',async()=>{
  reset();let t=1000;const now=()=>t
  await C.loadRefCollection('services',{now,fetcher:async()=>snapOf([{id:'saved',v:1}])})

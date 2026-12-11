@@ -5,16 +5,12 @@ import { onAuthStateChanged } from 'firebase/auth'
 import { auth, db, ensureAuth } from '../firebase'
 import { computeSubscriptionStatus } from './proLogic.js'
 import { assertPromoActivation } from './promoActivation.js'
-import { HEALTH_FEATURES } from './features.js'
 
 export { computeSubscriptionStatus }
 
+// The family share id is gone with the health hub; Pro is decided from the account alone.
 function readFamilyId() {
-  try {
-    return HEALTH_FEATURES ? (localStorage.getItem('rfq_family_id') || '') : ''
-  } catch {
-    return ''
-  }
+  return ''
 }
 
 export function useSubscription() {

@@ -1,6 +1,5 @@
 import { ANDROID_NOTIFICATION_BRAND } from './notificationBrand.js'
 import { APP_TONES } from './notificationPrefs.js'
-import { HEALTH_FEATURES } from './features.js'
 import { LocalNotifications } from '@capacitor/local-notifications'
 // محرك التذكيرات: أوفلاين كامل داخل تطبيق الأندرويد (Capacitor)، ومؤقتات أثناء فتح التطبيق على الويب.
 export const isNative = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())
@@ -44,14 +43,14 @@ async function ensureFamilyChannels(p) {
     for (const vib of [true, false]) {
       const sfx = vib ? '' : '_novib'
       const lbl = vib ? '' : ' (بدون هزاز)'
-      await p.createChannel({ id: 'rafeeq_family_v1' + sfx, name: (HEALTH_FEATURES?'تذكيرات الأسرة (نغمة الجهاز)':'تذكيرات رفيق (نغمة الجهاز)') + lbl, description: 'تنبيهات عالية الأهمية بنغمة الجهاز', importance: 5, visibility: 1, vibration: vib })
+      await p.createChannel({ id: 'rafeeq_family_v1' + sfx, name: 'تذكيرات رفيق (نغمة الجهاز)' + lbl, description: 'تنبيهات عالية الأهمية بنغمة الجهاز', importance: 5, visibility: 1, vibration: vib })
       await p.createChannel({ id: 'rafeeq_family_default_v2' + sfx, name: 'إشعارات رفيق (افتراضي)' + lbl, description: 'يستخدم نغمة النظام الافتراضية', importance: 4, visibility: 1, vibration: vib })
       // Only the tones the picker still offers get a channel: creating one for a pruned tone would
       // point at an audio file that no longer ships and would re-create a channel we just deleted.
       for (const tone of APP_TONES) {
         if (!tone.raw) continue
         const n = tone.id.replace('tone', '')
-        await p.createChannel({ id: tone.channelId + sfx, name: (HEALTH_FEATURES?`تذكيرات الأسرة (نغمة ${n})${lbl}`:`تذكيرات رفيق (نغمة ${n})${lbl}`), description: `تنبيهات بنغمة ${n}`, importance: 5, visibility: 1, sound: tone.raw, vibration: vib })
+        await p.createChannel({ id: tone.channelId + sfx, name: `تذكيرات رفيق (نغمة ${n})${lbl}`, description: `تنبيهات بنغمة ${n}`, importance: 5, visibility: 1, sound: tone.raw, vibration: vib })
       }
     }
   } catch {}

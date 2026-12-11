@@ -77,9 +77,8 @@ test('native save uses scoped storage, correct MIME, pending-file cleanup and an
   assert.ok(!source.includes('getExternalStoragePublicDirectory'))
 })
 
-test('widgets select dated tables and medication storage matches the Family page', () => {
+test('widgets select dated tables', () => {
   const source=read('src/utils/widgets.js'),native=read('android-src/eg/rafeeq/app/PrayerWidgetProvider.java')
-  assert.ok(source.includes("getItem('rfq_fam_meds')"))
   assert.ok(source.includes('${nxt.label}'))
   assert.ok(!source.includes('${nxt.name}'))
   assert.ok(native.includes('day.optJSONObject("timings")'))
@@ -90,7 +89,7 @@ test('widgets select dated tables and medication storage matches the Family page
   const workflow=read('.github/workflows/android-apk.yml')
   for (const f of ["res/layout/wg_prayer_full.xml","res/layout/wg_prayer_compact.xml","res/layout/wg_dhikr_card.xml","res/xml/widget_prayer_info.xml"]) assert.ok(fs.existsSync("android-src/"+f), f)
   assert.ok(fs.readFileSync("android-src/res/xml/widget_prayer_info.xml","utf8").includes("previewLayout"))
-  for (const k of ['Dhikr','Med']) assert.ok(read('android-src/eg/rafeeq/app/'+k+'WidgetProvider.java').includes('onAppWidgetOptionsChanged'), k)
+  assert.ok(read('android-src/eg/rafeeq/app/DhikrWidgetProvider.java').includes('onAppWidgetOptionsChanged'), 'Dhikr')
 })
 
 test('production Android publication never silently substitutes a debug APK', () => {

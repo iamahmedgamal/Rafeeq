@@ -6,7 +6,7 @@ const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8')
 // The panel's floor is 44. The app had ten controls sitting at 40, which is the same defect one surface over: a chip
 // you have to aim at. This holds the floor on the app side so it cannot drift back.
 test('no tappable control in the app is under 44', () => {
-  const files = ['src/App.jsx', 'src/components/Schools.jsx', 'src/components/Family.jsx', 'src/components/RewardsCenter.jsx', 'src/components/EnrDatedSamples.jsx']
+  const files = ['src/App.jsx', 'src/components/Schools.jsx', 'src/components/RewardsCenter.jsx', 'src/components/EnrDatedSamples.jsx']
   for (const f of files) {
     const src = read(f)
     assert.ok(!/min-h-10\b/.test(src), `${f}: no 40px tap target left`)

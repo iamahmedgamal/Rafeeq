@@ -54,7 +54,7 @@ test('V13.2 Admin.jsx declares tariffsUpdatedAt state, AdminCommunity has HOLD f
 test('V13.2 SectionTutorial covers all core sections', () => {
   const tutSrc = fs.readFileSync('src/components/SectionTutorial.jsx', 'utf8')
   const appSrc = fs.readFileSync('src/App.jsx', 'utf8')
-  for (const sec of ['services', 'transit', 'family', 'worship', 'community', 'abroad', 'schools', 'vault', 'bills', 'goals', 'emergency']) {
+  for (const sec of ['services', 'transit', 'worship', 'community', 'abroad', 'schools', 'vault', 'bills', 'goals', 'emergency']) {
     assert.ok(tutSrc.includes(`${sec}:`))
   }
   assert.ok(!appSrc.includes('<LandingMockups'))

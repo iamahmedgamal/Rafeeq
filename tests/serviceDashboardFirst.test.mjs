@@ -91,7 +91,7 @@ test('every researched service either moves with an https source or stays in the
 // the overlay was applying, and the dashboard-first rule then reads them back.
 test('seeding a researched row leaves the rendered service byte for byte the same', () => {
   const targets = Object.keys(R).filter(id => researchServiceRecord(R[id]) && !(VARIANTS[id] || []).length)
-  assert.equal(targets.length, 31)
+  assert.equal(targets.length, 27)
   for (const id of targets) {
     const base = BUILTIN.find(s => s.id === id)
     const before = overlayServices([{ ...base }], {}, R)[0]

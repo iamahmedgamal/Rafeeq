@@ -13,12 +13,6 @@ test('Services defines showCalc state and Bell routes to inbox tab',()=>{
   assert.ok(app.includes('@capacitor/app'))
 })
 
-test('Family defaults to personal profile without default baby',()=>{
-  const fam=readFileSync('src/components/Family.jsx','utf8')
-  assert.ok(!fam.includes("name:'الطفل الأول'"))
-  assert.ok(fam.includes("active?.relation==='طفل'&&<InfantTracker"))
-})
-
 test('Vault uses native BiometricAuth and Transit includes 30-station BRT',()=>{
   const vlt=readFileSync('src/components/Vault.jsx','utf8')
   assert.ok(vlt.includes('@aparajita/capacitor-biometric-auth'))

@@ -126,12 +126,6 @@ test('the sync reports the delete and tells the screens that hold the record', a
 
 test('the screens that can delete a synced record all record the delete on the account', () => {
   // التعاقد اتغير: الحذف بقى يتطابور بدل ما يضيع
-  const family = read('../src/components/Family.jsx')
-  assert.ok(family.includes("m.tombstoneNow('family',goneMember?[goneMember]:[],'rfq_fam_members')"), 'deleting a member must tombstone the member')
-  assert.ok(family.includes("m.tombstoneNow('meds',dropMeds,'rfq_fam_meds')"), 'deleting a member must tombstone their medications')
-  assert.ok(family.includes("m.tombstoneNow('family',dropGrowth,'rfq_fam_growth')"), 'deleting a member must tombstone their records')
-  assert.ok(family.includes("s.tombstoneNow('meds',[m],'rfq_fam_meds')"), 'deleting one medication must tombstone it')
-
   const worship = read('../src/components/Worship.jsx')
   assert.ok(worship.includes("m.tombstoneNow('khatma', [{ date: khatmaDay }], 'rfq_khatmah_done')"), 'un-ticking a khatma day must tombstone that day')
   assert.ok(worship.includes('const removed = Boolean(next[khatmaDay])'), 'the un-tick has to be told apart from the tick')

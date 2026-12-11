@@ -1,6 +1,5 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { PLAY_MEDICAL_IDS } from '../src/utils/playContent.js'
 
 // The Play boundary for a public web bundle: family art, the Play policy pages and the Play wording.
 // dropMedicalGuides is a separate switch because only the Play artifact must omit the medical guides.
@@ -8,7 +7,7 @@ import { PLAY_MEDICAL_IDS } from '../src/utils/playContent.js'
 // paperwork pages: vite.config.js passes false for it and leaves the default for the Play build.
 export function prunePlayPublic(out,{dropMedicalGuides=true}={}){
   const p=rel=>path.join(out,rel)
-  const medical=dropMedicalGuides?PLAY_MEDICAL_IDS:[]
+  const medical=[]
   const removed=['landing/screens/family.webp',...medical.map(id=>`services/${id}`)]
   for(const item of removed)fs.rmSync(p(item),{recursive:true,force:true})
   if(medical.length&&fs.existsSync(p('sitemap.xml')))fs.writeFileSync(p('sitemap.xml'),fs.readFileSync(p('sitemap.xml'),'utf8').split('\n').filter(line=>!medical.some(id=>line.includes(`/services/${id}/`))).join('\n'))

@@ -76,7 +76,7 @@ test('no screen links a row to its source', () => {
 })
 
 test('the screens cleaned for item 13 carry their «المصادر» control', () => {
-  for (const f of ['BusLiveTrips.jsx', 'Schools.jsx', 'Family.jsx', 'ProductsDirectory.jsx', 'ProductSheet.jsx']) {
+  for (const f of ['BusLiveTrips.jsx', 'Schools.jsx', 'ProductsDirectory.jsx', 'ProductSheet.jsx']) {
     const src = read(f)
     assert.ok((src.match(/<SourcesLink/g) || []).length >= 1, f + ': the screen points at the sources page')
     assert.ok(src.includes("from './SourcesLink'"), f + ': the control is imported')
@@ -106,7 +106,6 @@ const KNOWN = new Map([
     ['Schools.jsx', 1],
     ['TariffRow.jsx', 1],
     ['TransferTips.jsx', 1],
-    ['VaccineEvidence.jsx', 1]
 ])
 test('no screen prints a link to a source beside a row, whatever the field is called', () => {
   const files = fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isFile() && /\.jsx$/.test(e.name)).map(e => e.name)

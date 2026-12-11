@@ -108,7 +108,4 @@ test('and the app shows that failure instead of swallowing it', () => {
   const card = readFileSync('src/components/SubscriptionCard.jsx', 'utf8')
   assert.match(card, /r\?\.familySynced === false/, 'the promo screen reads it')
   assert.match(card, /صلاحية الأسرة ما اتزامنتش/, 'and says so in words')
-
-  const household = readFileSync('src/components/FamilyHousehold.jsx', 'utf8')
-  assert.match(household, /syncFamilyPro\(familyId\)/, 'opening the family screen retries it, which is what that sentence promises')
 })
