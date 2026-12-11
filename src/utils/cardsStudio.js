@@ -1,4 +1,5 @@
-import { hasArabicIndicDigits, isValidHttpsUrl } from './dataValidation.js'
+import { isValidHttpsUrl } from './dataValidation.js'
+import { toLatinDigits } from './fees.js'
 import { SITE_ORIGIN } from '../site/siteOrigin.js'
 import { normalizeDailyCards } from './dailyCards.js'
 
@@ -47,7 +48,11 @@ export const STARTER_CARDS = [
 
 export const publicCardsStudio=raw=>raw===null?{schemaVersion:1,templates:STARTER_CARDS}:cardsStudio(raw)
 
-const text=(value,max)=>typeof value==='string'&&!hasArabicIndicDigits(value)?value.trim().slice(0,max):''
+// 11 Dec 2026: a field with Arabic-Indic digits used to come back empty, so an optional field (the source line
+// printed on the card) vanished without a word and the card published without its credit. Ahmed's rule is that a
+// number on a screen is Latin digits, not that the panel refuses the text, so the digits are converted here - the
+// one place every card field passes through - and nothing is dropped.
+const text=(value,max)=>typeof value==='string'?toLatinDigits(value).trim().slice(0,max):''
 export function studioCardCopy(template) {
   const signature=value=>value.normalize('NFKD').replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().toLowerCase()
   const body=template.body.trim()
