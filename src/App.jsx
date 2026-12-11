@@ -24,7 +24,8 @@ import {catalogEvidence} from './utils/catalogEvidence'
 import {feeStateOf,feeSourceHref,feeRowsForReader} from './utils/feeState'
 import { profileAssets, visibleProfileAsset } from './utils/profileAssets'
 import { cosmeticTargets, SEASONAL_BADGES } from './utils/cosmetics'
-import { loadLocalFamilySchedule,syncProExpiryNotices } from './utils/familyReminders'
+import { syncProExpiryNotices } from './utils/familyReminders'
+import { retireFamilyReminders } from './utils/retireFamilyReminders'
 import { HEALTH_FEATURES } from './utils/features'
 import { useRewardGrants } from './utils/rewardGrants'
 import { usePublishedConfig } from './utils/publishedConfig'
@@ -49,7 +50,7 @@ import { syncWithService } from './utils/quranPlayer'
 import { motion } from './motion/motion.js'
 // Explicit tab order for arrival direction: the screen compares the tab it is
 // entering against the one it left, instead of sniffing the tab bar's classes.
-const TAB_ORDER=['home','services','transit','worship','family','profile']
+const TAB_ORDER=['home','services','transit','worship','profile']
 import {createPortal} from 'react-dom'
 import {addDoc,collection,deleteDoc,doc,getDoc,getDocs,onSnapshot,orderBy,limit,query,serverTimestamp,setDoc,updateDoc,where,writeBatch,Timestamp} from 'firebase/firestore'
 import {onAuthStateChanged} from 'firebase/auth'
@@ -141,7 +142,6 @@ import { fillInviteCode } from './utils/inviteMessage'
 import {InstaPayLogo,PayPalLogo} from './components/PayBrandLogos'
 const Vault=lazy(()=>import('./components/Vault'))
 const RewardsCenter=lazy(()=>import('./components/RewardsCenter'))
-const Family=HEALTH_FEATURES?lazy(()=>import('./components/Family')):null
 const Community=lazy(()=>import('./components/Community'))
 const Transit=lazy(()=>import('./components/Transit'))
 const Worship=lazy(()=>import('./components/Worship'))
@@ -1488,7 +1488,6 @@ const HOME_CARDS=[
   {id:'services',t:'خلّص ورقك',d:'الأوراق والرسوم وأقرب مكتب',I:IcPapers,core:true},
   {id:'transit',t:'أروح إزاي؟',d:'مترو، ترددي، وقطارات',I:IcTransit,core:true},
   {id:'worship',t:'صلاتك ومصحفك',d:'مصحف بيحمّل الصفحات وقت القراءة، مواقيت، وأذكار',I:IcWorship,core:true},
-  ...(HEALTH_FEATURES?[{id:'family',t:'بيتك وولادك',d:'تطعيمات، أدوية، ونمو',I:IcFamily,core:true}]:[]),
   {id:'bills',t:'فاتورتك بكام؟',d:'حاسبة شرائح الكهرباء والمياه',I:IcBolt,core:false},
   {id:'vault',t:'الخزنة',d:'مستنداتك بقفل',I:IcVault,core:false},
   {id:'schools',t:'مدارس ولادك',d:'بوابات ومواقع',I:IcSchool,core:false},
@@ -1525,7 +1524,7 @@ export default function SuperApp(){
   const effectiveTheme=preferredTheme&&(!preferredThemeIsPaid||appIsPro||rewardGrants.some(item=>item.kind==='theme'&&item.target===appTheme))?appTheme:'classic'
   useEffect(()=>{document.documentElement.setAttribute('data-theme',effectiveTheme);try{localStorage.setItem('rfq_app_theme',appTheme||'classic')}catch{}},[appTheme,effectiveTheme])
   const {lang,t}=useAppLang()
-  const VALID_TABS=['home',...LIVE_SECTION_IDS].filter(id=>HEALTH_FEATURES?true:id!=='family')
+  const VALID_TABS=['home',...LIVE_SECTION_IDS]
   const [worshipSub,setWorshipSub]=useState('prayers')
   const [expenseAdd,setExpenseAdd]=useState(false)
   // 9 Dec: the app always started on home, even though every tab change writes the tab to rfq_last_tab. Ahmed
@@ -1588,7 +1587,6 @@ export default function SuperApp(){
     const syncNotices=()=>syncProExpiryNotices(proExpiry,policy).catch(()=>{})
     syncNotices()
     window.addEventListener('rfq_renewal_pref',syncNotices)
-    if(HEALTH_FEATURES&&tab!=='family')loadLocalFamilySchedule({isPro:appIsPro,expiresAt:proExpiry},policy).catch(()=>{})
     return()=>window.removeEventListener('rfq_renewal_pref',syncNotices)
   },[appIsPro,proExpiry,entitlementLoading,policy])
   const cfgLoaded=useRef(false)
@@ -1746,6 +1744,7 @@ export default function SuperApp(){
       else await handle.remove()
     }
     if(isNative()){
+      retireFamilyReminders().catch(()=>{})
       autoScheduleStartupReminders().catch(()=>{})
       registerNativePushToken(false).catch(()=>{})
       syncAllWidgets().catch(()=>{})
@@ -1955,7 +1954,7 @@ export default function SuperApp(){
   }
 
   const lbl=(k,fb)=>liveSection(live,k,lang).title||(lang==='ar'&&remoteCfg?.labels?.[k]?.trim())||fb
-  const tabs=[['home',lbl('home',t('home')),IcHome],['services',lbl('services',t('services')),IcPapers],['transit',lbl('transit',t('transit')),IcTransit],['worship',lbl('worship',t('worship')),IcWorship],...(HEALTH_FEATURES?[['family',lbl('family',t('family')),IcFamily]]:[]),['profile',lbl('profile',t('profile')),IcProfile]].filter(([id])=>visible(id))
+  const tabs=[['home',lbl('home',t('home')),IcHome],['services',lbl('services',t('services')),IcPapers],['transit',lbl('transit',t('transit')),IcTransit],['worship',lbl('worship',t('worship')),IcWorship],['profile',lbl('profile',t('profile')),IcProfile]].filter(([id])=>visible(id))
   const isHome=tab==='home'
   const [topToast,setTopToast]=useState(null)
   const seenToastIdsRef=useRef(null)
@@ -2195,7 +2194,6 @@ export default function SuperApp(){
       {tab==='home'&&<HomeHub dayCard={dayCard} live={live} cards={HOME_CARDS} SearchComponent={GlobalSearch} searchSections={HOME_CARDS.map(x=>({id:x.id,title:lang==='en'?(t('card_'+x.id+'_t')||x.t):x.t,desc:x.t+' '+x.d}))} setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>openPortal('services',{service:id})} visited={visited} recent={recentTabs} openTour={()=>setTour(true)} onAddExpense={()=>{openPortal('expenses');setExpenseAdd(true)}} disabledTabs={(remoteCfg?.disabledTabs||[]).filter(id=>!live?.cards?.some(row=>row.id===id&&row.state))} t={t} lang={lang} remoteCfg={remoteCfg}/>}
       {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)} remoteCfg={remoteCfg} onOpenCommunity={()=>openCommunityRoom('services')} lang={lang}/>}
       {tab==='transit'&&<Transit onOpenCommunity={()=>openCommunityRoom('transit')} onOpenSources={openSources} remoteCfg={remoteCfg} lang={lang} focus={transitFocus} onConsumeFocus={()=>setTransitFocus(null)}/>}
-      {HEALTH_FEATURES&&tab==='family'&&<Family policy={policy} onOpenCommunity={()=>openCommunityRoom('family')} onOpenExpenses={()=>{setTab('expenses');ls.set('rfq_last_tab','expenses')}} lang={lang}/>}
       {tab==='worship'&&<Worship remoteCfg={remoteCfg} initialSub={worshipSub} lang={lang}/>}
       {tab==='bills'&&<BillCalculator remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='expenses'&&<Expenses focusAdd={expenseAdd} lang={lang}/>}
