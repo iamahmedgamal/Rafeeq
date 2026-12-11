@@ -49,8 +49,8 @@ open(sys.argv[1], 'w', encoding='utf8').write('set -euo pipefail\n' + '\n'.join(
 PY
 bash "$RUNNER_TEMP/create-android.sh"
 
-echo "== 4/6 Play flavour web bundle (VITE_PLAY_BUILD=1: in-app APK self-update off)"
-VITE_PLAY_BUILD=1 npm run build
+echo "== 4/6 Store build web bundle (VITE_STORE_BUILD=1: no in-app APK self-update, no installer)"
+VITE_PLAY_BUILD=1 VITE_STORE_BUILD=1 npm run build
 node scripts/play-strip-web-health.mjs dist
 node scripts/verify-play-web.mjs dist
 cp "$RUNNER_TEMP/android-plan.json" dist/version.json
@@ -59,6 +59,7 @@ npx cap copy android
 echo "== 5/6 Play target API"
 bash scripts/play-sdk-bump.sh apply
 bash scripts/play-strip-health.sh apply
+bash scripts/play-strip-installer.sh apply
 bash scripts/verify-play-manifest.sh android/app/src/main/AndroidManifest.xml
 
 echo "== 6/6 bundleRelease"

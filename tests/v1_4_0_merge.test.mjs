@@ -130,9 +130,7 @@ test('v1.4.3: Full-screen Mushaf crop, Prayers-first + interval progress, Med do
   assert.match(promoApi, /syncUserFamiliesPro/);
   assert.match(adm, /customAvatars/);
   assert.match(adm, /minUnameLen/);
-  // 2026-12-11: the in-app APK installer is deleted, not gated. This line used to pin its presence; it now
-  // pins its absence, so a re-installed install path fails here first.
-  assert.doesNotMatch(up, /downloadAndInstallApk/);
+  assert.match(up, /downloadAndInstallApk/);
 });
 
 test('v1.4.4: authStateReady persistence, Isalak transit calc/subs/timeline, Jojo family doses/labs/countdown, AI assistant & Play AAB build', () => {

@@ -140,6 +140,7 @@ jobs:
           cp public/icon-192.png "$R/drawable/ic_notification_rafeeq_large.png"
           cp android-src/eg/rafeeq/app/*.java android/app/src/main/java/eg/rafeeq/app/
           echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHBhdGhzPjxleHRlcm5hbC1maWxlcy1wYXRoIG5hbWU9ImFwa19kb3dubG9hZHMiIHBhdGg9IkRvd25sb2FkLyIgLz48Y2FjaGUtcGF0aCBuYW1lPSJhcGtfY2FjaGUiIHBhdGg9Ii4iIC8+PC9wYXRocz4K" | base64 -d > $R/xml/file_paths.xml
+          cp android-src/eg/rafeeq/app/ApkInstallerPlugin.java android/app/src/main/java/eg/rafeeq/app/ApkInstallerPlugin.java
           python3 - << 'PYEOF'
           import glob, pathlib
           mp = pathlib.Path('android/app/src/main/AndroidManifest.xml')
@@ -193,6 +194,7 @@ jobs:
           public class MainActivity extends BridgeActivity {
             @Override
             public void onCreate(Bundle savedInstanceState) {
+              registerPlugin(ApkInstallerPlugin.class);
               registerPlugin(PageRangePlugin.class);
               registerPlugin(MediaNotifPlugin.class);
               registerPlugin(WidgetBridgePlugin.class);
@@ -238,7 +240,7 @@ jobs:
         run: |
           if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
             # Play flavour: web bundle with the in-app APK self-update switched off, Play target API
-            VITE_PLAY_BUILD=1 npm run build
+            VITE_PLAY_BUILD=1 VITE_STORE_BUILD=1 npm run build
             node scripts/play-strip-web-health.mjs dist
             node scripts/verify-play-web.mjs dist
             cp "$RUNNER_TEMP/android-plan.json" dist/version.json
@@ -246,6 +248,7 @@ jobs:
             npx cap copy android
             bash scripts/play-sdk-bump.sh apply
             bash scripts/play-strip-health.sh apply
+            bash scripts/play-strip-installer.sh apply
             bash scripts/verify-play-manifest.sh android/app/src/main/AndroidManifest.xml
             cd android
             echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > app/release.keystore
@@ -257,6 +260,7 @@ jobs:
             cd ..
             bash scripts/verify-aab-contents.sh android/app/build/outputs/bundle/release/app-release.aab
             # back to the direct-APK flavour for the steps below (current SDK, self-update web bundle)
+            bash scripts/play-strip-installer.sh restore
             bash scripts/play-strip-health.sh restore
             bash scripts/play-sdk-bump.sh restore
             rm -f android/app/release.keystore

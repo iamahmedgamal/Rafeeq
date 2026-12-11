@@ -10,9 +10,7 @@ const text=readFileSync(new URL('../src/utils/independenceText.js',import.meta.u
 
 test('the account screen ends with the app\'s own disclaimer',()=>{
   const banner=app.indexOf('<IndependenceBanner lang={lang} />')
-  // 2026-12-11: the version line reads the build constants directly now that the profile no longer fetches the
-// installed build for an update check. Same line, same place.
-  const version=app.indexOf('Rafeeq v{APP_VERSION}')
+  const version=app.indexOf('Rafeeq v{installed.version}')
   assert.ok(banner>0,'the banner renders in the profile')
   assert.ok(version>banner,'it sits above the version line, at the end of the menu')
 })

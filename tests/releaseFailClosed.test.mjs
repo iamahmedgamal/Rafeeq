@@ -29,17 +29,11 @@ test('a readable config with the same minimum behaves exactly as before', () => 
   }), 'none')
 })
 
-test('there is no update screen left to be a dead end: the app never installs an update itself', () => {
-  // 2026-12-11: the in-app APK install path is deleted, not gated (Google Play forbids an app installed from the
-  // store from updating itself from outside it). So the question this test used to ask - can the blocking screen
-  // leave someone with nowhere to go - has no screen to ask it about. What it pins now is that the path cannot
-  // come back: no prompt, no install call, and no request to the release endpoint that used to feed them.
+test('the blocking screen is never a dead end', () => {
   const src = fs.readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
-  const updater = fs.readFileSync(new URL('../src/utils/updater.js', import.meta.url), 'utf8')
-  assert.ok(!src.includes("appUpdate.mode==='mandatory'"), 'no blocking update screen')
-  assert.ok(!src.includes('downloadAndInstallApk'), 'no in-app install call')
-  assert.ok(!src.includes('checkForAppUpdate'), 'and the app does not ask the release endpoint for an update')
-  assert.ok(!/export (async )?function (downloadAndInstallApk|checkForAppUpdate)/.test(updater), 'the install path is gone from the updater')
-  assert.ok(updater.includes('export function openPlayListing'), 'what is left only opens the store listing')
-  assert.ok(!updater.includes('apkUrl'), 'and no caller can hand it a download URL')
+  assert.equal(UPDATE_FALLBACK_URL, 'https://rafeeq-eg.pages.dev/install')
+  assert.ok(src.includes('if(!appUpdate?.apkUrl){openUpdateInBrowser(UPDATE_FALLBACK_URL);return}'),
+    'with no APK link the button opens the install page')
+  assert.ok(!src.includes('if(!remoteVersion){setAppUpdate(null);return}'),
+    'the manifest no longer gates the prompt')
 })

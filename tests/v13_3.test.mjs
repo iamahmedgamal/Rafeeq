@@ -121,10 +121,7 @@ test('V1.0.0 Official Launch version sync in Dashboard & subtle update check in 
   const up = fs.readFileSync('src/utils/updater.js', 'utf8')
   assert.ok(up.includes(`|| '${REL.version}'`) && up.includes(`|| ${REL.build}`))
   assert.ok(ad.includes('APP_VERSION') && ad.includes('APP_BUILD'))
-  // 2026-12-11: the profile's update row is deleted with the in-app install path, so what this pins now is that
-  // the version is still shown and that the install path has not come back.
-  assert.ok(ap.includes('Rafeeq v{APP_VERSION}'))
-  assert.ok(!ap.includes('downloadAndInstallApk') && !ap.includes('checkForAppUpdate'))
+  assert.ok(ap.includes('التحقق من التحديثات') && ap.includes('APP_VERSION'))
 })
 
 test('V1.0.0 P0 Security, Store Pages, Egyptian Naming, Community 2.0 & Admin 2.0', () => {

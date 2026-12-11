@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { publishedAndroidRelease } from '../server/_androidRelease.js'
+import { checkForAppUpdate } from '../src/utils/updater.js'
 import { cardsStudio, publicCardsStudio, STARTER_CARDS, studioCardCopy } from '../src/utils/cardsStudio.js'
 import { codeFromBarcodeDetection, productBrowseKey, productBrowseKeys, productSearchKeys } from '../src/utils/products.js'
 import { profileAssets } from '../src/utils/profileAssets.js'
@@ -45,6 +46,29 @@ test('an unfinalized public alias keeps serving the prior verified manifest',asy
   const found=await publishedAndroidRelease(link=>Promise.resolve(Response.json(link.endsWith('/latest')?pending:[pending,previous])))
   assert.equal(found.build,280)
   assert.equal(found.apkUrl,oldUrl)
+})
+
+test('updater reads the installed native build and ignores unverified website metadata',async t=>{
+  const saved=globalThis.window
+  t.after(()=>{if(saved===undefined)delete globalThis.window;else globalThis.window=saved})
+  let installed=280
+  globalThis.window={Capacitor:{Plugins:{App:{getInfo:async()=>({version:'2.8',build:String(installed)})}}}}
+  const mock=t.mock.method(globalThis,'fetch',async()=>Response.json({build:281,apkUrl:url+'rafeeq.apk'}))
+  assert.equal(await checkForAppUpdate(),null)
+  mock.mock.mockImplementation(async()=>Response.json({...record,apkUrl:url+'rafeeq.apk'}))
+  assert.equal((await checkForAppUpdate()).build,281)
+  installed=281
+  assert.equal(await checkForAppUpdate(),null)
+})
+
+test('updater rejects malformed published metadata with a visible validation failure, never offering its URL',async t=>{
+ const saved=globalThis.window
+ t.after(()=>{if(saved===undefined)delete globalThis.window;else globalThis.window=saved})
+ globalThis.window={Capacitor:{Plugins:{App:{getInfo:async()=>({version:'2.8.0',build:280})}}}}
+ const mock=t.mock.method(globalThis,'fetch',async()=>Response.json({...record,apkUrl:url+'rafeeq-not-the-pinned.apk'}))
+ await assert.rejects(checkForAppUpdate(),error=>error?.code==='invalid_update_manifest')
+ mock.mock.mockImplementation(async()=>Response.json({...record,apkSha256:'bad'}))
+ await assert.rejects(checkForAppUpdate(),error=>error?.code==='invalid_update_manifest')
 })
 
 test('starter cards validate and an explicitly empty publication stays empty',()=>{
