@@ -111,7 +111,7 @@ import {filterMessagesForUser,getOrInitFirstSeenMs,toMillis} from './utils/inbox
 import {nextScheduledAt,popupQuery,readAnnouncements,refreshAnnouncements} from './utils/inboxAnnouncements'
 import {mergeTicketPages,olderPageExhausted} from './utils/ticketPages'
 import {appSettingsState,publishAppSettings,publishAppSettingsFailure,subscribeAppSettings} from './utils/appSettingsSignal'
-import {APP_BUILD,APP_VERSION,IS_PLAY_BUILD,installedAppVersion,openUpdateInBrowser} from './utils/updater'
+import {APP_BUILD,APP_VERSION,IS_PLAY_BUILD,installedAppVersion,openPlayListing} from './utils/updater'
 import {WIDGET_DEFS,buildWidgetSnapshot,syncAllWidgets} from './utils/widgets'
 const BillCalculator=lazy(()=>import('./components/BillCalculator'))
 const Expenses=lazy(()=>import('./components/Expenses'))
@@ -1704,7 +1704,7 @@ export default function SuperApp(){
     const routeFromNotif=(extra,title='',body='')=>{
       const txt=`${title} ${body}`
       // update pushes carry the Play listing; only play.google.com links open externally
-      if(extra?.openUrl&&/^https:\/\/play\.google\.com\//.test(String(extra.openUrl))){openUpdateInBrowser(String(extra.openUrl));return}
+      if(extra?.openUrl&&/^https:\/\/play\.google\.com\//.test(String(extra.openUrl))){openPlayListing();return}
       if(extra?.billsSub==='expenses'||extra?.targetTab==='expenses'){setExpenseAdd(!!extra.expenseAdd);setTab('expenses');ls.set('rfq_last_tab','expenses');return}
       if(extra?.worshipIntent){
         queueWorshipIntent(extra.worshipIntent)

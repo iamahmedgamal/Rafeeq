@@ -35,7 +35,9 @@ test('update pushes get their own low-priority channel', () => {
 })
 test('tap opens only a play.google.com listing, nothing else external', () => {
   assert.match(app, /extra\?\.openUrl&&\/\^https:\\\/\\\/play\\.google\\.com\\\/\//)
-  assert.match(app, /openUpdateInBrowser\(String\(extra\.openUrl\)\)/)
+  // 2026-12-11: the opener takes no URL from the payload any more - it opens the store listing or nothing.
+  assert.match(app, /openPlayListing\(\)/)
+  assert.doesNotMatch(app, /openUpdateInBrowser/)
 })
 test('sign-out still tears down everything (unregister removes the topic)', () => {
   assert.match(fb, /PushNotifications\.unregister\(\)/)

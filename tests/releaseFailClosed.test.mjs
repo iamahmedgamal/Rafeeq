@@ -40,5 +40,6 @@ test('there is no update screen left to be a dead end: the app never installs an
   assert.ok(!src.includes('downloadAndInstallApk'), 'no in-app install call')
   assert.ok(!src.includes('checkForAppUpdate'), 'and the app does not ask the release endpoint for an update')
   assert.ok(!/export (async )?function (downloadAndInstallApk|checkForAppUpdate)/.test(updater), 'the install path is gone from the updater')
-  assert.ok(updater.includes('export function openUpdateInBrowser'), 'what is left only opens a link')
+  assert.ok(updater.includes('export function openPlayListing'), 'what is left only opens the store listing')
+  assert.ok(!updater.includes('apkUrl'), 'and no caller can hand it a download URL')
 })

@@ -20,8 +20,13 @@ export async function installedAppVersion() {
 // There is no in-app update path. A published app may not install an APK from outside the store it came from
 // (Google Play: Device and Network Abuse), and the site build ships the same code, so the branch that downloaded
 // and installed an APK is deleted rather than gated: an install path that only runs when a build flag is off is one
-// forgotten flag away from shipping. Updates arrive through the store; the only thing left here opens a link.
-export function openUpdateInBrowser(url) {
-  if (!url) return false
-  try { window.open(url, '_blank', 'noopener,noreferrer'); return true } catch { return false }
+// forgotten flag away from shipping. Updates arrive through the store.
+//
+// The one thing left is a link opener, and it is pinned to the store listing: it takes no URL from a caller, so a
+// push payload or a stale constant cannot turn it back into a download. Anything that is not the Play listing for
+// this package is refused, not opened.
+export const PLAY_LISTING_URL = 'https://play.google.com/store/apps/details?id=eg.rafeeq.app'
+export function openPlayListing(url = PLAY_LISTING_URL) {
+  if (String(url || '') !== PLAY_LISTING_URL) return false
+  try { window.open(PLAY_LISTING_URL, '_blank', 'noopener,noreferrer'); return true } catch { return false }
 }
