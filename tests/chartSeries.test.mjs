@@ -48,10 +48,15 @@ test('the cache reader says whether the series is production-only', () => {
   assert.equal(cachedSeriesInfo({ getItem: () => null }), null)
 })
 
-test('the overview names what the chart counts and shows a not-current line for an unfiltered series', () => {
+// 2026-12-11: the amber banner over the chart is gone. It repeated on every visit until the server learned to count
+// production rows on its own, and a warning that never clears teaches people to ignore warnings. The fact stays on the
+// screen as one clause in the line that already says where the chart came from - the same news, once, quietly.
+test('the overview names what the chart counts, and an unfiltered series is said once in the footnote', () => {
   const src = fs.readFileSync(new URL('../src/admin/AdminOverview.jsx', import.meta.url), 'utf8')
-  assert.ok(src.includes('serverRows && !seriesIsProd'))
-  assert.ok(src.includes('الرقم ده مش محدّث: الرسم بيشمل تسجيلات من نسخ تجريبية'))
+  assert.ok(src.includes('seriesIsProd'))
+  assert.ok(src.includes('بيشمل تسجيلات من نسخ تجريبية'), 'the unfiltered window is still stated')
+  assert.ok(!src.includes('الرقم ده مش محدّث'), 'no warning banner over the chart')
+  assert.ok(!src.includes('text-amber-700 dark:text-amber-300">الرقم ده'), 'and nothing amber says it')
   assert.ok(src.includes('بيئة الإنتاج بس'))
   assert.ok(src.includes("e.env === 'prod'"), 'the client-sample fallback keeps only rows that say they are production')
 })
