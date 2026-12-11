@@ -1,4 +1,4 @@
-import { DAILY_CARD_DECK } from '../data/dailyCardDeck.js'
+import { DAILY_CARD_DECK, DAILY_CARD_ROTATION } from '../data/dailyCardDeck.js'
 import { pickRotationCard, rotationPool } from './dailyCardRotation.js'
 export { readDailyCardLog, recordDailyCard, dailyCardHistory, DAILY_CARD_LOG_KEY, DAILY_CARD_LOG_LIMIT } from './dailyCardLog.js'
 
@@ -52,7 +52,7 @@ export function normalizeDailyCards(raw, templates) {
 // بترجع تاني بعد ما الدورة (طول الديك) تخلص. اللوحة تقدر تثبّت بطاقة لفترة بحد أقصى ٣٠ يوم.
 // الدورة بتلف على كتالوج مسقوف المصدر (٤ من كل صفحة)، والبطاقة اللي بتتحسب من بيانات المستخدم بتيجي
 // قبل الثابتة في الأيام العادية. الكتالوج نفسه ما بينقصش: كل بطاقة لسه في المعرض والبحث.
-const ROTATION_POOL=rotationPool(DAILY_CARD_DECK)
+const ROTATION_POOL=rotationPool(DAILY_CARD_ROTATION)
 
 // البطاقة المثبّتة من اللوحة لازم يكون معاها نص. صف منشور بعنوان وجسم فاضيين هو بطاقة بيضا على شاشة
 // المستخدم، فبنتعامل معاه كأنه مش موجود ونكمّل بالدورة بدل ما نعرضه.
@@ -61,7 +61,7 @@ const hasCopy=row=>!!row&&String(row.title||'').trim()!==''&&String(row.body||''
 // آخر سكة: الديك المحمّل نفسه. بطاقة حقيقية بمصدرها وتاريخ قراءتها، ومحسوبة من رقم اليوم، فاليوم بيفضل
 // له بطاقته هو — مش بطاقة عامة بتتكرر ولا شاشة فاضية.
 function dayCardFallback(day){
-  const deck=DAILY_CARD_DECK
+  const deck=DAILY_CARD_ROTATION
   if(!deck.length)return null
   const index=ordinal(day)
   return deck[((index%deck.length)+deck.length)%deck.length]

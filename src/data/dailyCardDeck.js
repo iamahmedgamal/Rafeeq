@@ -325,3 +325,10 @@ const TILE_TITLES = {
 }
 
 export const DAILY_CARD_DECK = Object.freeze(mixed.map((card, index) => ({ ...card, tile: TILE_TITLES[card.id] || card.title, palette: paletteAt(index) })))
+
+// بطاقة اليوم مش أخبار (أحمد، 10 ديسمبر 2026): البطاقة اللي بتتحفظ وتتشارك آية أو دعاء أو نصيحة عامة.
+// بطاقات الرسوم والأوراق الحكومية بتفضل في الكتالوج — بتتفتح من المعرض والبحث — لكنها مش بتدور كبطاقة
+// اليوم، فمفيش يوم بيطلع فيه «الحد الأدنى لأجر الاشتراك» أو «الأوراق المطلوبة».
+const ROTATION_EXCLUDED = new Set(['fee', 'doc'])
+export const dailyRotationEligible = card => !ROTATION_EXCLUDED.has(String(card?.id || '').split('-')[0])
+export const DAILY_CARD_ROTATION = Object.freeze(DAILY_CARD_DECK.filter(dailyRotationEligible))

@@ -2,7 +2,7 @@
 // والسجل بيقرا أيام حقيقية بس. الملف ده بيقفل التلاتة: الاختيار اليومي، المصدر، والسجل.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { DAILY_CARD_DECK } from '../src/data/dailyCardDeck.js'
+import { DAILY_CARD_DECK, DAILY_CARD_ROTATION } from '../src/data/dailyCardDeck.js'
 import { cairoDay, dailyCardById, dailyCardLibrary, dailyCardOn, dailyCardReminders, normalizeDailyCards } from '../src/utils/dailyCards.js'
 import { dailyCardHistory, readDailyCardLog, recordDailyCard } from '../src/utils/dailyCardLog.js'
 import { rotationPool } from '../src/utils/dailyCardRotation.js'
@@ -18,22 +18,24 @@ const memory = () => {
 }
 const shift = (day, by) => new Date(Date.parse(day + 'T00:00:00Z') + by * 86400000).toISOString().slice(0, 10)
 
-test('the bundled deck covers weeks and mixes Rafeeq data with a smaller share of Quran', () => {
-  assert.ok(DAILY_CARD_DECK.length >= 50, 'the deck needs to cover weeks, not a week')
-  // الدورة بتلف على كتالوج مسقوف المصدر: كل بطاقة في الدورة بتطلع مرة قبل أي تكرار، والكتالوج بيفضل كامل.
-  const pool = rotationPool(DAILY_CARD_DECK)
+test('the daily rotation carries only shareable cards, while the catalogue keeps every sourced card', () => {
+  // أحمد، 10 ديسمبر 2026: «بطاقة اليوم مش أخبار». البطاقة اللي الناس بتحفظها وبتنزّلها ستوري آية أو دعاء أو
+  // نصيحة عامة. بطاقات الرسوم والأوراق الحكومية بتفضل في الكتالوج (المعرض والبحث) وبتخرج من الدورة،
+  // فمفيش يوم بيطبع «الحد الأدنى لأجر الاشتراك» ولا «الأوراق المطلوبة».
+  assert.ok(DAILY_CARD_DECK.length >= 50, 'the catalogue still covers weeks, not a week')
+  const pool = rotationPool(DAILY_CARD_ROTATION)
+  assert.ok(pool.length > 0, 'the rotation is not empty')
+  for (const card of pool) {
+    assert.ok(!/^(fee|doc)-/.test(card.id), `${card.id} is a data card and must not rotate`)
+    assert.notEqual(card.kind, 'information', `${card.id} is an information card and must not rotate`)
+  }
   const seen = new Set()
   for (let i = 0; i < pool.length * 5; i += 1) seen.add(dailyCardOn(null, shift('2026-12-01', i)).id)
   assert.deepEqual([...seen].sort(), pool.map(card => card.id).sort(), 'كل بطاقة في الدورة بتطلع، ومفيش بطاقة من برة الدورة')
-  assert.ok(pool.length < DAILY_CARD_DECK.length, 'the source cap took the extra cards out of the rotation')
-  const quran = pool.filter(card => /^https:\/\/quran\.com\//.test(card.source)).length
-  const share = quran / pool.length
-  assert.ok(share >= 0.15 && share <= 0.25, `the rotation is ${Math.round(share * 100)}% Quran; it stays one in five, never above a quarter`)
-  assert.ok(pool.length - quran >= 30, 'most cards come from the app data itself')
-  const perSource = new Map()
-  for (const card of pool) perSource.set(card.source, (perSource.get(card.source) || 0) + 1)
-  assert.ok([...perSource.values()].every(n => n <= 4), 'no page feeds the rotation more than four cards')
-  assert.equal(dailyCardLibrary(null).length, DAILY_CARD_DECK.length, 'the catalogue keeps every card')
+  // الكتالوج نفسه ما بينقصش: بطاقات الرسوم والأوراق لسه بتتفتح من المعرض والبحث.
+  const catalogue = dailyCardLibrary(null)
+  assert.equal(catalogue.length, DAILY_CARD_DECK.length, 'the catalogue keeps every card')
+  assert.ok(catalogue.filter(card => /^(fee|doc)-/.test(card.id)).length >= 100, 'the data cards stay in the catalogue')
 })
 
 test('every deck card names a published page and the date it was read, and no card carries a bare figure', () => {

@@ -89,8 +89,10 @@ export function pickRotationCard(day, pool, personal = []) {
   const serviceDays = Math.floor(index / DEVOTIONAL_EVERY)
   const devotionalIndex = index - serviceDays
   const informationIndex = serviceDays
+  // لما الدورة تبقى آيات ونصايح بس (بطاقة اليوم مش أخبار) مفيش أيام خدمة، فاليوم بيمشي في الدورة واحدة
+  // واحدة. من غير ده يوم الخدمة بيرجع لـindex % الطول وبيلاقي نفس بطاقة اليوم اللي قبله.
   if (isDevotionalDay(day) && devotional.length) {
-    return devotional[devotionalIndex % devotional.length]
+    return devotional[(information.length ? devotionalIndex : index) % devotional.length]
   }
   // يوم قرآن ومفيش آيات في الدورة (ديك قديم أو كتالوج مسقوف طلع منه القرآن): اليوم ما يقفش، بنكمل ببطاقة
   // معلومات من نفس اليوم. الاختيار لسه محسوب من رقم اليوم، فكل يوم له بطاقته.
@@ -103,7 +105,9 @@ export function pickRotationCard(day, pool, personal = []) {
     return information[((deckIndex % information.length) + information.length) % information.length]
   }
   if (mine.length) return mine[informationIndex % mine.length]
-  return devotional.length ? devotional[devotionalIndex % devotional.length] : null
+  // دورة كلها آيات ونصايح (بطاقة اليوم مش أخبار): اليوم بيلف على البطاقات واحدة واحدة. الحساب القديم
+  // كان بياخد devotionalIndex اللي بيتغيّر كل خمسة أيام، فالبطاقة كانت بتتكرر خمس أيام ورا بعض.
+  return devotional.length ? devotional[((index % devotional.length) + devotional.length) % devotional.length] : null
 }
 
 export function readAgeDays(verifiedOn, today) {
