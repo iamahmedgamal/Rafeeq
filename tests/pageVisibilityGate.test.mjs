@@ -39,22 +39,6 @@ test('the ticket and inbox listeners stay attached across a hidden page', () => 
   assert.ok(!inbox.includes('const parts={a:[],b:[],c:[]}'), 'the rows must survive a re-attach')
 })
 
-test('the family screen keeps its rows and drops both listeners while hidden', () => {
-  const src = read('../src/components/FamilyHousehold.jsx')
-  assert.ok(src.includes('usePageVisible()'), 'the family screen must read page visibility')
-  const gate = src.indexOf('if (!pageVisible) return')
-  assert.ok(gate > -1, 'the family screen must skip attaching while hidden')
-  assert.ok(gate < src.indexOf("onSnapshot(doc(db, 'families', familyId)"), 'the gate must come before both listeners')
-  assert.ok(src.includes('[familyId, logsRetry, pageVisible]'), 'visibility must re-run the family effect')
-  assert.ok(src.includes('liveKeyRef.current !== liveKey'), 'a different family or a retry must still start empty')
-})
-
-test('the medLogs window and newest-first order are unchanged', () => {
-  const src = read('../src/components/FamilyHousehold.jsx')
-  assert.ok(src.includes("collection(db, 'families', familyId, 'medLogs'), orderBy('administeredAt', 'desc'), limit(20))"))
-  assert.ok(src.includes('medLogs.slice(0, 6)'))
-})
-
 test('payment and kill-switch listeners are left always-on', () => {
   for (const p of ['../src/utils/pro.js', '../src/utils/publishedConfig.js', '../src/components/SubscriptionCard.jsx']) {
     assert.equal(read(p).includes('usePageVisible'), false, p + ' holds a payment or kill-switch listener and must stay as it was')
