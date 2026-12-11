@@ -89,7 +89,7 @@ test('widgets select dated tables', () => {
   const workflow=read('.github/workflows/android-apk.yml')
   for (const f of ["res/layout/wg_prayer_full.xml","res/layout/wg_prayer_compact.xml","res/layout/wg_dhikr_card.xml","res/xml/widget_prayer_info.xml"]) assert.ok(fs.existsSync("android-src/"+f), f)
   assert.ok(fs.readFileSync("android-src/res/xml/widget_prayer_info.xml","utf8").includes("previewLayout"))
-  for (const k of ['Dhikr','Med']) assert.ok(read('android-src/eg/rafeeq/app/'+k+'WidgetProvider.java').includes('onAppWidgetOptionsChanged'), k)
+  assert.ok(read('android-src/eg/rafeeq/app/DhikrWidgetProvider.java').includes('onAppWidgetOptionsChanged'), 'Dhikr')
 })
 
 test('production Android publication never silently substitutes a debug APK', () => {

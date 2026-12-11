@@ -271,7 +271,6 @@ const SERVICE_REDIRECTS = new Map([
   ["dg-b58303ac", "notary"],
   ["dg-d967aa1f", "notary"],
   ["dg-47fd7d19", "insurance"],
-  ["dg-986907c4", "universal-health"],
   ["dg-1acd4187", "/services"],
   ["dg-1b6af0db", "/services"],
   ["dg-34f22803", "/services"],

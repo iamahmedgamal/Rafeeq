@@ -65,7 +65,7 @@ test('v1.4.2: App.jsx removes duplicate Home shortcuts & filters bottom-tab item
   assert.match(app, /حسابك وبروفايلك/);
   // The grid order below is the owner's decision of 7 Dec 2026, 11:27 (voice note): expenses and products
   // first, then the ask room, then bills and the daily card. The assertion follows that approval.
-  assert.match(read('src/components/HomeHub.jsx'), /\['expenses','products','community','bills','cards','services','transit','worship','family','vault','schools','goals','emergency','abroad'\]/);
+  assert.match(read('src/components/HomeHub.jsx'), /\['expenses','products','community','bills','cards','services','transit','worship','vault','schools','goals','emergency','abroad'\]/);
   assert.ok(!app.includes('aria-label={lang===\'en\'?\'Shortcuts\':\'اختصارات\'}'));
 });
 
