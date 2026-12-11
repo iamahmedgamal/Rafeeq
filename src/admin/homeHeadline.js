@@ -14,24 +14,34 @@ export const fmtHeadline = v => (v == null ? '—' : nf.format(Math.round(v)))
 export const DOWNLOADS_FOOT = 'إصدارات GitHub المنشورة بعد الإطلاق فقط. التنزيلات اللي حصلت بعد الإطلاق لإصدار أقدم مش محسوبة، والعداد بيشمل تنزيلاتك'
 
 // `versionCompare` is the same object the version card uses (uc.nativeVersions against the published version), so the
-// headline and the card are two readings of one field set and cannot disagree.
-export function headlineNumbers({ downloads, versionCompare } = {}) {
+// headline and the card are two readings of one field set and cannot disagree. `published` is the newest release that
+// is not a draft and not a pre-release, read from GitHub; `newestBuild` is the newest build of any kind, so a test
+// build is never read as the published one.
+export function headlineNumbers({ downloads, versionCompare, published, newestBuild } = {}) {
   const downloaded = num(downloads?.value)
   const installs = num(versionCompare?.installs)
-  const latest = num(versionCompare?.latestCount)
+  const counted = num(versionCompare?.latestCount)
+  // A published version the count sample does not list is zero installs on it, not a read that has not landed: the
+  // version came from GitHub and the count came from the server, so the zero is measured. An unread count stays null.
+  const latest = counted != null ? counted : installs == null ? null : 0
   const prevCount = num(versionCompare?.previous?.n)
   const previous = prevCount == null ? null : { v: String(versionCompare.previous.v || ''), n: prevCount }
   // Share of installs sitting on the published build. Only when both sides were read: a share over an unread
-  // denominator is a number nobody measured.
-  const share = latest != null && installs ? Math.round((latest / installs) * 100) : null
+  // denominator is a number nobody measured, and a share of a zero is not a reading either.
+  const share = counted != null && installs ? Math.round((counted / installs) * 100) : null
+  const publishedName = published?.version ? ` (v${published.version})` : ''
+  const newestLine = newestBuild?.tag ? ` · أحدث بناء على GitHub ${newestBuild.tag}${newestBuild.prerelease ? ' (تجريبي)' : ''}` : ''
   return {
     downloads: downloaded,
     downloadsFoot: DOWNLOADS_FOOT,
     latest,
-    // An unread install count is not "nobody is on the latest build": it is a count that has not landed yet.
-    latestFoot: latest == null
-      ? (installs == null ? 'العدّ لسه ما اتقراش' : `من ${fmtHeadline(installs)} سجل مثبّت عليه التطبيق · آخر إصدار مش مسجل في العدّ`)
-      : `من ${fmtHeadline(installs)} سجل مثبّت عليه التطبيق${share == null ? '' : ` · ${share}%`}`,
+    // «لسه» means the read has not landed. A published build that came back with no records is a different fact, and
+    // the tile says zero while this line names the version, the installs the count covers, and the newest build.
+    latestFoot: counted != null
+      ? `من ${fmtHeadline(installs)} سجل مثبّت عليه التطبيق${share == null ? '' : ` · ${share}%`}`
+      : installs == null
+        ? 'العدّ لسه ما اتقراش'
+        : `مفيش سجل مثبّت على آخر إصدار منشور${publishedName} — من ${fmtHeadline(installs)} سجل مثبّت عليه التطبيق${newestLine}`,
     previous: previous ? previous.n : null,
     previousFoot: previous ? (previous.v ? `v${previous.v}` : 'إصدار أقدم من غير رقم مسجل') : 'مفيش إصدار أقدم مسجل'
   }
