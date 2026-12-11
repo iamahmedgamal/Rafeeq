@@ -15,7 +15,6 @@ import {mergeServiceRequestCases,mergeBundledRequestCases} from './utils/service
 import {SERVICE_REQUEST_CASES} from './data/serviceRequestCases'
 import Places from './components/Places'
 import OfficesDirectory from './components/OfficesDirectory'
-import {serviceVisible} from './utils/playContent.js'
 import {mergeServiceCatalog,remoteServiceFields} from './utils/serviceCatalog'
 import {dynamicDuration} from './utils/feeDuration'
 import {normalizeOptions,channelBadge,docText,docIf,docCondition,docCitation,docCitationUrl,sourceLabelWithDomain,channelLinkLabel,overlayVariants,overlayServices} from './utils/serviceTemplate'
@@ -223,7 +222,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   useEffect(()=>{let live=true;import('./data/serviceResearch').then(m=>{if(live)setResearch(m.SERVICE_RESEARCH)}).catch(()=>{});return()=>{live=false}},[])
   const VARIANTS=useMemo(()=>mergeBundledRequestCases(overlayVariants(VARIANTS0,research),SERVICE_REQUEST_CASES),[VARIANTS0,research])
   const allItems=useMemo(()=>overlayServices(itemsBase,VARIANTS0,research,cloudFields),[itemsBase,VARIANTS0,research,cloudFields])
-  const items=useMemo(()=>allItems.filter(row=>serviceVisible(row,HEALTH_FEATURES)),[allItems])
+  const items=useMemo(()=>allItems,[allItems])
   const byId=id=>items.find(x=>x.id===id)
   // «مشاويري» is counted, drawn and previewed from one list, so the number on the button, the rows on
   // the screen and the card on the home screen cannot disagree. See utils/tripBasket.js.

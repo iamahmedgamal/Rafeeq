@@ -5,7 +5,6 @@
 // No network, no Firebase reads: render the exact bundled references, not fresh verification.
 import fs from 'node:fs'
 import { BUILTIN } from '../src/data/services.js'
-import { serviceVisible } from '../src/utils/playContent.js'
 import { hostOf, serviceOfficialLinks } from '../src/utils/officialLinks.js'
 import { REMOVED_SERVICES } from '../src/data/servicesRemoved.js'
 import { arDate } from '../src/utils/dateFormat.js'
@@ -131,7 +130,7 @@ function datesInWords(html) {
 }
 
 function render(play){
-  const rows=sourceRows(BUILTIN.filter(row=>serviceVisible(row,!play))).map(row=>play?{...row,urls:[...new Set(row.urls.filter(u=>!playPageOmits(u)).map(u=>u.startsWith('https://moj.gov.eg/press-release/')?'https://moj.gov.eg/':u))]}:row)
+  const rows=sourceRows(BUILTIN).map(row=>play?{...row,urls:[...new Set(row.urls.filter(u=>!playPageOmits(u)).map(u=>u.startsWith('https://moj.gov.eg/press-release/')?'https://moj.gov.eg/':u))]}:row)
   // One line per document: the parent's own sources stay as they are, then every merged document with the
   // source it belongs to. A URL already listed on the article is not linked twice - the document is named
   // and pointed at the reference above - so the same official source never appears as two lines.

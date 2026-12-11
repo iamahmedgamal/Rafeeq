@@ -5,7 +5,6 @@ import { readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { prunePlayPublic } from './scripts/play-public-boundary.mjs'
 import { webBuildStamp } from './scripts/web-build-stamp.mjs'
-import { serviceVisible } from './src/utils/playContent.js'
 import { BUILTIN, EMERGENCY } from './src/data/services.js'
 import { VARIANTS, VARIANTS_NOTE } from './src/data/variants.js'
 import { SERVICE_RESEARCH } from './src/data/serviceResearch.js'
@@ -61,20 +60,6 @@ const playPrune={
   configResolved(config){playOut=resolve(config.root,config.build.outDir)},
   // The Play artifact drops the medical guides; the website keeps them, because it is not the Play app.
   closeBundle(){if(playBuild)prunePlayPublic(playOut);else if(landingOnly)prunePlayPublic(playOut,{dropMedicalGuides:false})}
-}
-// Omit known medical catalogue rows and their research/variants at compile time, not only from navigation.
-const visibleServiceId=id=>serviceVisible(BUILTIN.find(row=>row.id===id)||{id},false)
-const playCatalog={
-  name:'rafeeq-play-catalogue',
-  enforce:'pre',
-  transform(code,id){
-    if(!playBuild)return null
-    const filename=id.replace(/\\/g,'/').split('?')[0]
-    if(filename.endsWith('/src/data/services.js'))return {code:`export const BUILTIN=${JSON.stringify(BUILTIN.filter(row=>serviceVisible(row,false)))};export const EMERGENCY=${JSON.stringify(EMERGENCY)};`,map:null}
-    if(filename.endsWith('/src/data/variants.js'))return {code:`export const VARIANTS_NOTE=${JSON.stringify(VARIANTS_NOTE)};export const VARIANTS=${JSON.stringify(Object.fromEntries(Object.entries(VARIANTS).filter(([id])=>visibleServiceId(id)).map(([id,rows])=>[id,Array.isArray(rows)?rows.filter(row=>!row.goto||visibleServiceId(row.goto)):rows])))};`,map:null}
-    if(filename.endsWith('/src/data/serviceResearch.js'))return {code:`export const SERVICE_RESEARCH=${JSON.stringify(Object.fromEntries(Object.entries(SERVICE_RESEARCH).filter(([id])=>visibleServiceId(id))))};`,map:null}
-    return null
-  }
 }
 const healthFold={
   name:'rafeeq-health-flag',

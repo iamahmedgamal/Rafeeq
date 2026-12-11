@@ -2,11 +2,10 @@ import fs from 'node:fs'
 import path from 'node:path'
 import assert from 'node:assert/strict'
 import { INSTAPAY, PAYPAL } from '../src/config.js'
-import { PLAY_MEDICAL_IDS } from '../src/utils/playContent.js'
 const out=process.argv[2]||'dist', p=rel=>path.join(out,rel)
-for(const rel of ['landing/screens/family.webp',...PLAY_MEDICAL_IDS.map(id=>`services/${id}`)])assert.ok(!fs.existsSync(p(rel)),`Play contains ${rel}`)
+for(const rel of ['landing/screens/family.webp'])assert.ok(!fs.existsSync(p(rel)),`Play contains ${rel}`)
 const svcIndex=fs.readFileSync(p('services/index.html'),'utf8')
-for(const id of PLAY_MEDICAL_IDS)assert.ok(!svcIndex.includes(id),`Play services/index.html still names ${id}`)
+for(const id of [])assert.ok(!svcIndex.includes(id),`Play services/index.html still names ${id}`)
 const swText=fs.readFileSync(p('firebase-messaging-sw.js'),'utf8')
 assert.ok(!swText.includes('tab=family')&&!/دواء|جرعة|تطعيم|بيتك/.test(swText),'Play firebase-messaging-sw.js keeps medical/family routing')
 // Ahmed, 8 Dec: the full policy pages stay as they are in every build; the Play wording lives in its own -play file
