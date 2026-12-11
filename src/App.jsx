@@ -545,7 +545,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
         </div>
         {onOpenCommunity&&<button onClick={onOpenCommunity} className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-line bg-white px-3 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-mint"><span className="inline-flex items-center gap-1.5"><MessageSquare size={14} aria-hidden="true"/>{lang==='en'?'Ask someone who filed it':'اسأل مجرب'}</span><span className="text-xs font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?'People who filed the same paper':'تجارب الناس في نفس الورق'}</span></button>}
       </div>
-      {(()=>{const cats=['الكل',...Object.keys(SVC_CATS).filter(c=>HEALTH_FEATURES?true:c!=='صحة')]
+      {(()=>{const cats=['الكل',...Object.keys(SVC_CATS).filter(c=>true)]
         return <div role="group" aria-label="تصنيف الخدمات" className="space-y-1.5">
           {/* The current category and the toggle sat bunched at the start of a full-width strip, leaving 115px of empty
               dark band on a 360 screen, so the row read as a broken control. They now share the row like a two-up switch. */}
@@ -798,7 +798,7 @@ function Profile({appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,u
       if(r.ok&&j.ok){setCMsg('تم حفظ ملفك وتحديث منشوراتك بنجاح.');window.dispatchEvent(new CustomEvent('rfq_profile_updated',{detail:j.profile}));setSheet(null)}else setCMsg(j.error||'تعذر الحفظ')
     }catch(err){setCMsg(failureText(err, 'ar'))}finally{setCBusy(false)}
   }
-  const deleteAccount=async()=>{{/* الخزنة: السبب في utils/vaultWipeGuard.js */}{const {vaultWipeGuard}=await import('./utils/vaultWipeGuard.js');const g=await vaultWipeGuard(globalThis.localStorage,vaultScopeFor(auth.currentUser?.uid));if(g&&!window.confirm(g.confirmText)){setCMsg(g.line);return}}setDelOpen(false);setCMsg('جاري حذف الحساب والبيانات…');try{const u=auth.currentUser;if(!u)throw new Error('sign in required');{const tok=await u.getIdToken();const r=await fetch(apiUrl('/api/account'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'delete_account',confirm:true})});if(!r.ok)throw new Error('delete failed');const result=await r.json();if(result?.ok!==true)throw new Error('delete unconfirmed')}await wipeVault(vaultScopeFor(u.uid));try{await dropLegacyCopy(vaultScopeFor(u.uid))}catch{};try{clearDeviceStorageKeepingOtherVaults(globalThis.localStorage,vaultScopeFor(u.uid))}catch{};await signOutEverywhere().catch(()=>{});setCMsg(deletionAttemptMessage)}catch{setCMsg('تعذر تأكيد اكتمال الحذف تلقائياً. أرسل لنا طلب متابعة من صفحة حذف الحساب.');window.open(HEALTH_FEATURES?'/delete-account.html':'/delete-account-play.html','_blank')}}
+  const deleteAccount=async()=>{{/* الخزنة: السبب في utils/vaultWipeGuard.js */}{const {vaultWipeGuard}=await import('./utils/vaultWipeGuard.js');const g=await vaultWipeGuard(globalThis.localStorage,vaultScopeFor(auth.currentUser?.uid));if(g&&!window.confirm(g.confirmText)){setCMsg(g.line);return}}setDelOpen(false);setCMsg('جاري حذف الحساب والبيانات…');try{const u=auth.currentUser;if(!u)throw new Error('sign in required');{const tok=await u.getIdToken();const r=await fetch(apiUrl('/api/account'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'delete_account',confirm:true})});if(!r.ok)throw new Error('delete failed');const result=await r.json();if(result?.ok!==true)throw new Error('delete unconfirmed')}await wipeVault(vaultScopeFor(u.uid));try{await dropLegacyCopy(vaultScopeFor(u.uid))}catch{};try{clearDeviceStorageKeepingOtherVaults(globalThis.localStorage,vaultScopeFor(u.uid))}catch{};await signOutEverywhere().catch(()=>{});setCMsg(deletionAttemptMessage)}catch{setCMsg('تعذر تأكيد اكتمال الحذف تلقائياً. أرسل لنا طلب متابعة من صفحة حذف الحساب.');window.open('/delete-account.html','_blank')}}
 
   const tier=getTierForPoints(cStats.points||0)
   const myRefCode=cStats.referralCode||(au?.uid&&au?.email?referralCodeForUid(au.uid):'')
@@ -1044,7 +1044,7 @@ function Profile({appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,u
           <PfSegment value={nprefs.vibration!==false?'on':'off'} onChange={v=>updPref({...nprefs,vibration:v==='on'})} options={[['on','مفعّل'],['off','بدون هزاز']]}/>
         </div>
         <div className={APP_TONES.filter(t=>!(remoteCfg?.disabledTones||[]).includes(t.id)||t.id==='default').length>1?'':'hidden'}>
-          <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">{(HEALTH_FEATURES?'نغمة الأدوية والأسرة والرسائل':'نغمة التذكيرات والرسائل')}</p>
+          <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">{'نغمة التذكيرات والرسائل'}</p>
             {(nprefs.appTone||'default')!=='default'&&<button type="button" onClick={async()=>{const ok=await previewRafeeqChime(nprefs.appTone||'default');setTestMsg(ok?'تم تشغيل نغمة الإشعار':'تأكد من رفع صوت الموبايل.')}} className="shrink-0 whitespace-nowrap flex items-center gap-1 rounded-lg bg-mint-wash px-2.5 py-1 text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint"><Volume2 size={13}/>اسمع</button>}
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -1092,7 +1092,7 @@ function Profile({appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,u
           <button type="button" onClick={()=>openNotificationSettings()} className="rf-press mt-2 rounded-lg bg-brand px-3 py-1.5 text-xs font-bold text-white">افتح إعدادات الإشعارات</button>
         </div>}
         <div>
-          <p className="mb-2 text-[12px] font-semibold text-slate-500">{(HEALTH_FEATURES?'تذكيرات الأدوية والأسرة والوثائق اللي ضبطتها':'تذكيرات الوثائق والخدمات اللي ضبطتها')}</p>
+          <p className="mb-2 text-[12px] font-semibold text-slate-500">{'تذكيرات الوثائق والخدمات اللي ضبطتها'}</p>
           <PfSegment value={nprefs.family!==false&&nprefs.general!==false?'on':'off'} onChange={v=>updPref({...nprefs,family:v==='on',general:v==='on'})} options={[['on','شغّالة'],['off','متوقفة']]}/>
         </div>
         <div>
@@ -1131,7 +1131,7 @@ function Profile({appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,u
       <div className="space-y-4 text-xs leading-7 text-slate-600 dark:text-slate-300">
         <p className="rounded-2xl bg-mint-wash/60 p-3 font-bold text-nile dark:bg-brand/15 dark:text-mint">{privacyIdentity}</p>
         {privacySections.map(section=><section key={section.title} className="space-y-2"><h3 className="text-sm font-extrabold text-nile dark:text-white">{section.title}</h3>{section.paragraphs.map(text=><p key={text}>{text}</p>)}</section>)}
-        <a href={HEALTH_FEATURES?"/privacy.html":"/privacy-play.html"} target="_blank" rel="noreferrer" className="block break-words font-bold text-brand underline">سياسة الخصوصية في المتصفح</a>
+        <a href="/privacy.html" target="_blank" rel="noreferrer" className="block break-words font-bold text-brand underline">سياسة الخصوصية في المتصفح</a>
         <button type="button" onClick={closeSheet} className="mt-2 w-full rounded-xl bg-brand py-2.5 text-center text-xs font-extrabold text-white">رجوع لحسابي</button>
       </div>
     </PfSheet>
@@ -1452,7 +1452,7 @@ const TOUR_STEPS=[
   {t:'خلص ورقك ومشاويرك',d:'أوراق أكتر من 60 خدمة حكومية، أقرب مكتب على الخريطة، وطرق المترو والترددي والقطارات.'},
   {t:'صلاتك ومصحفك أوفلاين',d:'مصحف كامل، بيحمّل الصفحات وقت القراءة، مواقيت الصلاة، صوت مؤذن وإشعار أذان مخصص، وإذاعة القرآن بعدة سيرفرات.'},
   {t:'اسأل مجرب بحسابك',d:'اختار اسم مستخدم فريد (@username)، شارك تجاربك، ورد على التعليقات بالمنشن مع نقاط وبادجات.'},
-  {t:(HEALTH_FEATURES?'بيتك وولادك وحساباتك':'حساباتك ومستنداتك'),d:(HEALTH_FEATURES?'متابعة التطعيمات ونمو الطفل، حاسبة فواتير الكهرباء والمياه، وخزنة مستنداتك المحلية.':'حاسبة فواتير الكهرباء والمياه، وخزنة مستنداتك المحلية.')},
+  {t:'حساباتك ومستنداتك',d:'حسابك وخزنة مستنداتك، حاسبة فواتير الكهرباء والمياه، وخزنة مستنداتك المحلية.'},
   {t:'خصّص شكل تطبيقك',d:'6 ثيمات ألوان متناسقة، وضع نهاري وليلي، وقابلية تعديل ملفك وإشعاراتك في أي وقت من حسابك.'}
 ]
 
@@ -1987,7 +1987,7 @@ export default function SuperApp(){
   if(!ok){
     const slides=[
       {t:'خلص ورقك ومشاويرك',d:'أوراق ورسوم عشرات المصالح الحكومية، أقرب مكتب، وخطوط المترو والترددي.'},
-      {t:(HEALTH_FEATURES?'بيتك وأسرتك بأمان':'مستنداتك بأمان'),d:(HEALTH_FEATURES?'تطعيمات وأدوية الأولاد، وخزنة مستندات محفوظة محلياً على جهازك لخصوصيتك.':'خزنة مستندات محفوظة محلياً على جهازك لخصوصيتك.')},
+      {t:'مستنداتك بأمان',d:'خزنة مستندات محفوظة محلياً على جهازك لخصوصيتك.'},
       {t:'صلاتك ومصحفك أوفلاين',d:'مصحف كامل، بيحمّل الصفحات وقت القراءة، مواقيت الصلاة والأذان، وإذاعة القرآن.'}
     ]
     const curSlide=slides[onbStep]||slides[0]
@@ -2108,7 +2108,7 @@ export default function SuperApp(){
 
     {pushPrompt&&pushAllowed&&!themeIntro&&tab==='worship'&&<div className="mb-4 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
       <h3 className="mb-1 flex items-center gap-2 font-bold"><Bell size={17} className="text-emerald"/>خليك على علم — من غير ما تفتح رفيق</h3>
-      <p className="mb-3 text-xs leading-6 text-slate-600 dark:text-slate-300">{HEALTH_FEATURES?'الإشعارات هي اللي بتوصلك وانت مش فاتح التطبيق: تنبيه الصلاة، أذكار الصباح والمساء، وتذكير صيام بكرة، وتذكيرات الأدوية والتطعيمات، ولو نزل تحديث جديد. مش هتوصلك إعلانات ولا رسائل تقولك «افتح التطبيق»، وكل نوع تقدر تقفله لوحده من حسابي.':'الإشعارات هي اللي بتوصلك وانت مش فاتح التطبيق: تنبيه الصلاة، أذكار الصباح والمساء، وتذكير صيام بكرة، ولو نزل تحديث جديد. مش هتوصلك إعلانات ولا رسائل تقولك «افتح التطبيق»، وكل نوع تقدر تقفله لوحده من حسابي.'}</p>
+      <p className="mb-3 text-xs leading-6 text-slate-600 dark:text-slate-300">{'الإشعارات هي اللي بتوصلك وانت مش فاتح التطبيق: تنبيه الصلاة، أذكار الصباح والمساء، وتذكير صيام بكرة، ولو نزل تحديث جديد. مش هتوصلك إعلانات ولا رسائل تقولك «افتح التطبيق»، وكل نوع تقدر تقفله لوحده من حسابي.'}</p>
       <div className="flex gap-2">
         <button disabled={pushBusy} onClick={askSystemPush} className="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">{pushBusy?'جاري التفعيل...':'اسمح بالإشعارات'}</button>
         <button disabled={pushBusy} onClick={()=>{setPushPrompt(false);ls.set('push_prompt_snooze',String(Date.now()+7*86400000));ls.set('push_prompt_shown','')}} className="rounded-xl bg-slate-100 px-4 py-2 text-xs font-semibold dark:bg-slate-700 disabled:opacity-60">مش دلوقتي</button>
