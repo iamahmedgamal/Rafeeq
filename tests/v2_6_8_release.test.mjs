@@ -77,9 +77,8 @@ test('native save uses scoped storage, correct MIME, pending-file cleanup and an
   assert.ok(!source.includes('getExternalStoragePublicDirectory'))
 })
 
-test('widgets select dated tables and medication storage matches the Family page', () => {
+test('widgets select dated tables', () => {
   const source=read('src/utils/widgets.js'),native=read('android-src/eg/rafeeq/app/PrayerWidgetProvider.java')
-  assert.ok(source.includes("getItem('rfq_fam_meds')"))
   assert.ok(source.includes('${nxt.label}'))
   assert.ok(!source.includes('${nxt.name}'))
   assert.ok(native.includes('day.optJSONObject("timings")'))

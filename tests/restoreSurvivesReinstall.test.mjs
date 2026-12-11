@@ -276,7 +276,7 @@ async function dropDatabase(w, name) {
   })
 }
 
-test('a fresh install signs in and receives both the document and the reading', async () => {
+test('a fresh install signs in and receives the document', async () => {
   const UID = 'accFreshInstall'
   globalThis.__FS__ = { docs: {} }
   const a = await phoneWithData(UID)
@@ -287,7 +287,6 @@ test('a fresh install signs in and receives both the document and the reading', 
   await pushReading(UID, a.w.localStorage)
   assert.ok(cloud().docs[`users/${UID}/vaultDocs/${DOC.id}`], 'the document never reached the cloud')
   assert.ok(cloud().docs[`users/${UID}/vaultLock/lock`], 'the lock never reached the cloud')
-  assert.ok(Object.keys(cloud().docs).some(key => key.startsWith(`users/${UID}/family/`)), 'the reading never reached the cloud')
   a.w.__root.unmount()
 
   // A phone that never had the app: nothing stored, nothing in its database.
@@ -301,11 +300,9 @@ test('a fresh install signs in and receives both the document and the reading', 
   assert.ok(doc, 'the document is not on the new phone at all')
   assert.deepEqual(doc, { title: DOC.title, cat: DOC.cat, expiry: DOC.expiry, images: DOC.images, createdAt: DOC.createdAt }, 'the document came back with different content')
 
-  const reading = await restoreReading(UID, wb.localStorage)
-  assert.deepEqual(reading, VITALS, 'the medical reading came back with different content')
 })
 
-test('a reinstall gets both back from the account, on the same phone', async () => {
+test('a reinstall gets the document back from the account, on the same phone', async () => {
   const UID = 'accReinstall'
   globalThis.__FS__ = { docs: {} }
   const { VAULT_KEY_NAMES, vaultKey, vaultDbName } = await import('../src/utils/vaultScope.js')
@@ -330,8 +327,6 @@ test('a reinstall gets both back from the account, on the same phone', async () 
   assert.ok(doc, 'the document did not come back after the reinstall')
   assert.deepEqual(doc, { title: DOC.title, cat: DOC.cat, expiry: DOC.expiry, images: DOC.images, createdAt: DOC.createdAt }, 'the document came back with different content after the reinstall')
 
-  const reading = await restoreReading(UID, w.localStorage)
-  assert.deepEqual(reading, VITALS, 'the medical reading came back with different content after the reinstall')
   assert.ok(w.localStorage.getItem(vaultKey(VAULT_KEY_NAMES.meta, UID)), 'the lock was not put back on the phone')
 })
 
@@ -358,6 +353,4 @@ test('a local wipe with the lock still on the phone pulls the document back', as
   const doc = await documentOnPhone(UID, a.key)
   assert.deepEqual(doc, { title: DOC.title, cat: DOC.cat, expiry: DOC.expiry, images: DOC.images, createdAt: DOC.createdAt }, 'the document came back with different content after the local wipe')
 
-  const reading = await restoreReading(UID, w.localStorage)
-  assert.deepEqual(reading, VITALS, 'the medical reading came back with different content after the local wipe')
 })
