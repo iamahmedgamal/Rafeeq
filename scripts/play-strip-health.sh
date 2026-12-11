@@ -30,12 +30,13 @@ import re, sys
 m, b = sys.argv[1], sys.argv[2]
 t = open(m, encoding='utf8').read()
 t2 = re.sub(r'\s*<receiver[^>]*MedWidgetProvider.*?</receiver>', '', t, flags=re.S)
-assert t2 != t and 'MedWidgetProvider' not in t2, 'MedWidgetProvider receiver not removed'
+# Idempotent: on a tree where the widget is already gone there is nothing to strip, and that is the wanted end state.
+assert 'MedWidgetProvider' not in t2, 'MedWidgetProvider receiver still registered'
 open(m, 'w', encoding='utf8').write(t2)
 j = open(b, encoding='utf8').read()
 j2 = j.replace('MedWidgetProvider.class, ', '')
 j2 = re.sub(r'\n\s*"medTitle","medMain","medSub",', '', j2)
-assert j2 != j and 'MedWidgetProvider' not in j2, 'bridge still references MedWidgetProvider'
+assert 'MedWidgetProvider' not in j2, 'bridge still references MedWidgetProvider'
 assert 'medTitle' not in j2 and 'medMain' not in j2 and 'medSub' not in j2, 'bridge still carries med keys'
 open(b, 'w', encoding='utf8').write(j2)
 PY
