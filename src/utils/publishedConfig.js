@@ -94,7 +94,20 @@ export function usePublishedConfig(kind, normalize, withStatus=false) {
         if(!active||oneShotFresh(kind))return
         return getDoc(doc(db,'settings',kind)).then(snapshot=>{if(apply(snapshot))try{localStorage.setItem('rfq_config_at_'+kind,String(Date.now()))}catch{}}).catch(fail)
       })
-      return()=>{active=false;clearTimeout(deadline)}
+      // Coming back to the app is the moment a dashboard edit should land: the stored copy is inside the six-hour
+      // window, but a packed document asks the manifest again here, and the manifest itself is cached for five
+      // minutes, so a check that is still fresh costs no request at all. Only the pack path is retried - the
+      // Firestore read above stays a once-per-launch read, because that is the one the free tier pays for.
+      const recheckPack=()=>{
+        if(!active)return
+        try{if(document.visibilityState==='hidden')return}catch{}
+        readPackDocument(kind).then(packed=>{
+          if(!active||!packed)return
+          if(apply(snapshotOf(packed.document)))try{localStorage.setItem('rfq_config_at_'+kind,String(Date.now()))}catch{}
+        }).catch(()=>{})
+      }
+      const detachPackTriggers=watchLiveControlTriggers({doc:typeof document==='undefined'?null:document,win:typeof window==='undefined'?null:window,onChange:recheckPack})
+      return()=>{active=false;clearTimeout(deadline);detachPackTriggers()}
     }
     const unsubscribe=subscribeConfig(kind,event=>event.snapshot?apply(event.snapshot):fail(event.error))
     return()=>{active=false;clearTimeout(deadline);unsubscribe()}
