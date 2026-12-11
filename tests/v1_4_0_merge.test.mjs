@@ -51,13 +51,6 @@ test('v1.4.2: Community.jsx & api/community.js support verified badges, rafeeq_l
   assert.match(av, /rafeeq_logo/);
 });
 
-test('v1.4.2: Family.jsx supports extended family relations & custom relation input', () => {
-  const fam = read('src/components/Family.jsx');
-  assert.match(fam, /شخص بالغ/);
-  assert.match(fam, /mCustomRel/);
-  assert.ok(!fam.includes("'غير محدد'"));
-});
-
 test('v1.4.2: Transit.jsx & TransitMap.jsx provide interactive offline maps, smart nearest hub, and PUBLIC_BUSES', () => {
   const tr = read('src/components/Transit.jsx');
   const map = read('src/components/TransitMap.jsx');
@@ -114,7 +107,6 @@ test('v1.4.3: Full-screen Mushaf crop, Prayers-first + interval progress, Med do
   const wh = read('src/utils/worshipHelpers.js');
   const rem = read('src/utils/reminders.js');
   const np = read('src/utils/notificationPrefs.js');
-  const fam = read('src/components/Family.jsx');
   const vault = read('src/components/Vault.jsx');
   const promoApi = read('api/promo.js');
   const adm = read('src/Admin.jsx');
@@ -124,8 +116,6 @@ test('v1.4.3: Full-screen Mushaf crop, Prayers-first + interval progress, Med do
   assert.match(wh, /getPrayerIntervalProgress/);
   assert.match(rem, /ensureFamilyChannels/);
   assert.match(np, /autoScheduleStartupReminders/);
-  assert.match(fam, /doseHistory/);
-  assert.match(fam, /تعديل بياناتي/);
   assert.match(vault, /vaultAlertDays/);
   assert.match(promoApi, /syncUserFamiliesPro/);
   assert.match(adm, /customAvatars/);
@@ -139,7 +129,6 @@ test('v1.4.4: authStateReady persistence, Isalak transit calc/subs/timeline, Joj
   const fb = read('src/firebase.js');
   const tr = read('src/components/Transit.jsx');
   const tmap = read('src/components/TransitMap.jsx');
-  const fam = read('src/components/Family.jsx');
   const aiApi = read('api/ai.js');
   const aiCmp = read('src/components/AiAssistant.jsx');
   const wf = read('.github/workflows/android-apk.yml');
@@ -147,8 +136,6 @@ test('v1.4.4: authStateReady persistence, Isalak transit calc/subs/timeline, Joj
   assert.match(tr, /METRO_SUBSCRIPTIONS/);
   assert.match(tr, /احسب تكلفة مشوارك/);
   assert.match(tmap, /onTouchMove/);
-  assert.match(fam, /vacFilter/);
-  assert.match(fam, /متابعة الجرعات اليومية/);
   assert.match(aiApi, /aiDailyFreeLimit/);
   assert.match(aiCmp, /tx\('ai-ask'\)/);
   assert.equal(UI_TEXT['ai-ask'], 'اسأل رفيق');

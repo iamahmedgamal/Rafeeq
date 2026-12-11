@@ -14,18 +14,11 @@ test('Metro map modal supports pinch-to-zoom, pan/drag, and non-wrapping buttons
   assert.ok(transit.includes('✕ إغلاق'))
 })
 
-test('Family header separates role selector into horizontal nowrap bar and prevents stop button word-break', () => {
-  const family = read('src/components/Family.jsx')
-  assert.ok(family.includes('صفتك في الأسرة:'))
-  assert.ok(family.includes("shrink-0 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-extrabold"))
-})
-
-test('Notifications include targetTab metadata and App.jsx deep-links notification taps to worship or family', () => {
+test('Notifications include targetTab metadata and App.jsx deep-links notification taps to worship', () => {
   const prefs = read('src/utils/notificationPrefs.js')
   const rems = read('src/utils/reminders.js')
   const app = read('src/App.jsx')
   assert.ok(prefs.includes("targetTab: 'worship'"))
-  assert.ok(prefs.includes("targetTab: HEALTH_FEATURES?'family':'home'"))
   assert.ok(rems.includes("targetTab: group === 'wor' ? 'worship'"))
   assert.ok(app.includes('localNotificationActionPerformed'))
   assert.ok(app.includes('pushNotificationActionPerformed'))
