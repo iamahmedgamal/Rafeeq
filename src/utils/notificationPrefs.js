@@ -654,7 +654,7 @@ export async function scheduleCustomFamilyNotification({title,body,atDate,idNum,
       body,
       schedule:{at:new Date(atDate),allowWhileIdle:true,...(every?{every}:{})},
       sound:ch.sound,
-      extra: { targetTab: HEALTH_FEATURES?'family':'home', ...(openTab?{targetTab:openTab}:{}) }
+      extra: { targetTab: 'home', ...(openTab?{targetTab:openTab}:{}) }
     }
     try{await ln.schedule({notifications:[fNotif]})}catch{await ln.schedule({notifications:[{...fNotif,schedule:{at:new Date(atDate)}}]})}
     return true

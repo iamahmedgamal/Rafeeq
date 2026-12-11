@@ -1,6 +1,5 @@
 import { createPortal } from 'react-dom'
 import { arDate, arDateTime } from '../utils/dateFormat'
-import { HEALTH_FEATURES } from '../utils/features'
 import { useEffect, useRef, useState } from 'react'
 import { useModal } from '../utils/useModal'
 import { BookOpen, Check, Copy, History, Plus, RotateCw, Send, Sparkles, Trash2, X } from 'lucide-react'
@@ -13,7 +12,7 @@ import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent } from '../utils/appContent'
 import { uiTextMap } from '../utils/uiText'
 
-const WELCOME_EN = (HEALTH_FEATURES?"Hi, I'm Rafeeq. Ask me about government services, metro and transit routes, or family care.":"Hi, I'm Rafeeq. Ask me about government services, metro and transit routes.")
+const WELCOME_EN = "Hi, I'm Rafeeq. Ask me about government services, metro and transit routes.")
 export const CLIENT_TIMEOUT_MS = 25000
 // A smart answer that has not landed by now is not worth making someone stare at: show the saved directory answer instead.
 export const SOFT_WAIT_MS = 9000
@@ -126,7 +125,7 @@ export function AskEntry({ onOpen, mark = 30, inline = false }) {
 export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home', autoOpen = false, openService = null, onClosed = null }) {
   const tx = uiTextMap(usePublishedConfig('appContent', normalizeAppContent))
   const isEn = lang === 'en'
-  const welcome = { role: 'assistant', text: isEn ? WELCOME_EN : (HEALTH_FEATURES ? tx('ai-welcome-family') : tx('ai-welcome')), welcome: true }
+  const welcome = { role: 'assistant', text: isEn ? WELCOME_EN : tx('ai-welcome'), welcome: true }
   const [open, setOpen] = useState(false)
   const [view, setView] = useState('chat')
   const [q, setQ] = useState('')

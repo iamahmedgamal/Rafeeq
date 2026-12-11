@@ -35,7 +35,7 @@ export const OFFLINE_ESSENTIALS = Object.freeze([
   { id: 'products', tab: 'products', ar: 'دليل المنتجات والبدائل',                   en: 'Products and alternatives directory' },
   { id: 'schools',  tab: 'schools',  ar: 'دليل المدارس',                            en: 'Schools directory' },
   { id: 'bills',    tab: 'bills',    ar: 'حاسبة الفواتير',                          en: 'Bill calculator' },
-  { id: 'local',    tab: 'expenses', ar: (HEALTH_FEATURES?'بياناتك على الموبايل: مصروفاتك والخزنة وبيتك وولادك':'بياناتك على الموبايل: مصروفاتك والخزنة'), en: (HEALTH_FEATURES?'On-device data: expenses, vault and family':'On-device data: expenses and vault') }
+  { id: 'local',    tab: 'expenses', ar: 'بياناتك على الموبايل: مصروفاتك والخزنة', en: (HEALTH_FEATURES?'On-device data: expenses, vault and family':'On-device data: expenses and vault') }
 ])
 
 // Features that genuinely need a connection.

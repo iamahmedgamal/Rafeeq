@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { HelpCircle, X } from 'lucide-react'
 import { useModal } from '../utils/useModal'
-import { HEALTH_FEATURES } from '../utils/features'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent } from '../utils/appContent'
 import { UI_TEXT, uiTextMap } from '../utils/uiText'
@@ -49,18 +48,7 @@ export const SECTION_TUTORIALS = {
       'تقدر تضيف خط مواصلات جديد من تبويب «اسأل مجرب» أو تدخل «غرفة المواصلات».'
     ]
   },
-  ...(HEALTH_FEATURES ? {
-  family: {
-    about: T('tour-family-about'),
-    title: T('tour-family-title'),
-    subtitle: T('tour-family-subtitle'),
-    steps: [
-      'اختار ملف الشخص أو الطفل من فوق (أو أضف طفل جديد — متاح أكثر من طفل مع رفيق برو).',
-      'فعّل التذكيرات لتنبيهات مواعيد التطعيمات وجرعات الأدوية حتى بدون إنترنت.',
-      'اضغط غرفة «بيتك وأسرتك» في «اسأل مجرب» لتبادل الخبرات مع أولياء الأمور.'
-    ]
-  }
-  } : {}),
+
   worship: {
     about: T('tour-worship-about'),
     title: T('tour-worship-title'),

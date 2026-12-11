@@ -720,7 +720,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   const EN_ROOMS = {
     services: { label: 'Paperwork & services', desc: 'Paperwork, fees, office steps & government services' },
     transit: { label: 'Getting around', desc: 'Metro, trains, SuperJet & microbus: routes, traffic, fares & updates' },
-    family: { label: 'Home & family', desc: (HEALTH_FEATURES ? 'Home, family, kids, school & daily health (not medical advice)' : 'Home, family, kids & school') }
+    family: { label: 'Home & family', desc: 'Home, family, kids & school' }
   }
   const getRoomLabel = r => (lang === 'ar' && remoteCfg?.labels?.['room_' + r.id]?.trim()) || (lang === 'en' ? (EN_ROOMS[r.id]?.label || r.label) : r.label)
   const similarExistingPosts = (newTitle.trim().length >= 4
@@ -875,7 +875,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       {showNew && (
         <form onSubmit={submitPost} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
           <label className="grid gap-1 text-xs font-bold">{en?'Topic':'موضوع المشاركة'}<select value={room} onChange={e=>setRoom(e.target.value)} className="rounded-xl border border-line bg-paper p-2 dark:bg-night">{COMMUNITY_ROOMS.map(row=><option key={row.id} value={row.id}>{getRoomLabel(row)}</option>)}</select></label>
-          <p className="text-xs text-slate-600 dark:text-slate-300">{en?(HEALTH_FEATURES?'Health posts are personal experiences. Keep health and identifying details private.':'Keep personal and identifying details private.'):(HEALTH_FEATURES?'مشاركات الصحة تجارب شخصية. حافظ على خصوصية البيانات الصحية وأي معلومات بتعرّف بالأشخاص.':'حافظ على خصوصية بياناتك وأي معلومات بتعرّف بالأشخاص.')}</p>
+          <p className="text-xs text-slate-600 dark:text-slate-300">{en?'Keep personal and identifying details private.'):(HEALTH_FEATURES?'مشاركات الصحة تجارب شخصية. حافظ على خصوصية البيانات الصحية وأي معلومات بتعرّف بالأشخاص.':'حافظ على خصوصية بياناتك وأي معلومات بتعرّف بالأشخاص.')}</p>
           <div className="flex flex-wrap gap-1.5">
             {activeTags.map(tg => (
               <button type="button" key={tg.id} onClick={() => setNewTag(tg.id)} className={'rounded-full px-3 py-1 text-xs font-bold ' + (newTag === tg.id ? 'rf-grad-btn' : 'bg-paper dark:bg-night')}>{tg.label}</button>
