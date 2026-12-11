@@ -536,17 +536,6 @@ export const SERVICE_REQUEST_CASES={
       sourceDate: '2026-12-01',
     },
   ],
-  "universal-health": [
-    {
-      id: "dg-986907c4",
-      name: "منصة التواصل مع مستفيد التأمين الصحي الشامل",
-      docs: ["بيانات المستفيدين", "بيانات العنوان"],
-      steps: [NO_STEPS_SENTENCE],
-      note: "الصفحة مذكرتش شروط أو قيود للطلب ده",
-      sourceUrl: "https://digital.gov.eg/categories/terms/%D9%85%D9%86%D8%B5%D8%A9-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9-%D9%85%D8%B3%D8%AA%D9%81%D9%8A%D8%AF-%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A-%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84",
-      sourceDate: '2026-12-01',
-    },
-  ],
   "vehicle-data-certificate": [
     {
       id: "dg-fef8bf94",
