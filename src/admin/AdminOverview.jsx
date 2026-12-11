@@ -5,7 +5,6 @@ import { arDateTime } from '../utils/dateFormat.js'
 import {requireMetricCount,apkDownloadsSince,latestPublishedRelease,newestBuildTag,isVersionLabel} from './metricCounts'
 import {LAUNCH_CUTOFF_MS,LAUNCH_DOWNLOAD_CUTOFF_MS,LAUNCH_LABEL} from './launchCutoff.js'
 import {overviewFamily} from './overviewFamilies'
-import {isDownloadClick,DOWNLOAD_CLICK_NOTE} from './eventKinds.js'
 import {EVENTS_SAMPLE_LIGHT,EVENTS_SAMPLE_LARGE,largeSampleLabel,canRefresh,afterRefresh,waitText} from './refreshPolicy.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { collection, getCountFromServer, getDocsFromServer, limit, orderBy, query, where } from 'firebase/firestore'
@@ -17,7 +16,7 @@ import { queueStateLabel, withDeadline } from './queueState'
 import { cachedSeriesInfo, seriesForRange, seriesPoints, daysWithData, canDrawLine } from './chartSeries'
 import { overviewQueueRowCount, overviewTicketCount, overviewTicketState } from './overviewTicketCount'
 import { queueCardState } from './queueCardState'
-import { DAY, PLATFORM_LABELS, PROVIDER_LABELS, breakdown, dailySeries, pct, countSince, providerOf } from './analytics'
+import { DAY, PLATFORM_LABELS, PROVIDER_LABELS, breakdown, dailySeries, pct, providerOf } from './analytics'
 import { validAuthMetricSummary, METRIC_DEFINITIONS } from './metricDefinitions'
 import { useMetricClock } from './useMetricClock'
 import { adminApi } from './api'
@@ -297,6 +296,11 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const chartDays = serverRows ? daysWithData(serverRows, chartKey) : 0
   const chartTotal = chartPoints ? chartPoints.reduce((sum, point) => sum + point.y, 0) : null
   const chartIsFlat = !!chartPoints && !canDrawLine(serverRows, chartKey)
+  // 2026-12-12: the per-day series is counted over production rows only, and no event row carries an environment yet
+  // (the app builds in people's hands were compiled before the write path stamped it). A zero here would say «nobody
+  // used the app», which is false: 1,007 events exist across all environments. So the card names the state, and the
+  // all-environment figure is shown with its label instead of the clean number.
+  const prodCountingStarted = !summary || !Number.isFinite(summary.eventsProd) || summary.eventsProd > 0
 
   return (
     <div>
@@ -364,7 +368,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
               <button type="button" aria-pressed={chartView === 'first'} onClick={() => setChartView('first')} className={'inline-flex min-h-11 items-center justify-center rounded-lg px-3 py-1.5 sm:min-h-9 ' + (chartView === 'first' ? 'bg-brand text-white' : 'text-slate-500 dark:text-slate-300')}>أول ظهور</button>
               <button type="button" aria-pressed={chartView === 'events'} onClick={() => setChartView('events')} className={'inline-flex min-h-11 items-center justify-center rounded-lg px-3 py-1.5 sm:min-h-9 ' + (chartView === 'events' ? 'bg-brand text-white' : 'text-slate-500 dark:text-slate-300')}>الأحداث</button>
             </div>
-            {chartIsFlat?<div className="py-6 text-center"><p className="rf-num text-[32px] font-bold leading-none text-nile dark:text-white" dir="ltr">{fmtNum(chartTotal)}</p><p className="mx-auto mt-2 max-w-lg text-xs leading-6 text-slate-500 dark:text-slate-400">{chartView === 'first' ? 'أول فتح' : 'حدث'} في {rangeLabel} · العدّ النضيف بيبدأ من نسخة <bdi dir="ltr">{ENV_STAMPED_FROM.version}</bdi> ({ENV_STAMPED_FROM.date})، وفيه {chartDays} أيام فيها بيانات. الخط بيرجع لوحده لما يبقى فيه 5 أيام.</p></div>:chartView === 'first' ? (serverFirst?<LineChart data={serverFirst} label="أول فتح للتطبيق يومياً" valueLabel="أول فتح" />:d.usersLoaded?<LineChart data={signups} label="أول ظهور في السجلات يومياً" valueLabel="سجل بأول ظهور" />:<Empty title={status('users')} />) : (serverActivity?<LineChart data={serverActivity} label="نشاط التطبيق" valueLabel="حدث" />:events === undefined ? <Skeleton className="h-40 w-full" /> : events===null?<Empty title={sourceMessage(eventStatus)} />:<LineChart data={activity} label="نشاط التطبيق" valueLabel="حدث" />)}
+            {chartIsFlat?<div className="py-6 text-center"><p className="mb-1 text-sm font-bold text-nile dark:text-white">{prodCountingStarted ? `${chartView === 'first' ? 'أول فتح' : 'حدث'} في ${rangeLabel}` : 'العدّ النضيف لسه ما بدأش'}</p><p className="rf-num text-[32px] font-bold leading-none text-nile dark:text-white" dir="ltr">{fmtNum(prodCountingStarted ? chartTotal : (summary?.eventsTotal ?? null))}</p><p className="mx-auto mt-2 max-w-lg text-xs leading-6 text-slate-500 dark:text-slate-400">{prodCountingStarted ? <>العدّ النضيف بيبدأ من نسخة <bdi dir="ltr">{ENV_STAMPED_FROM.version}</bdi> ({ENV_STAMPED_FROM.date})، وفيه {chartDays} أيام فيها بيانات. الخط بيرجع لوحده لما يبقى فيه 5 أيام.</> : <>حدث مسجّل من كل البيئات — الرقم ده مش نضيف وفيه المتصفح والتجارب. مفيش حدث واحد مسجّل بيئة إنتاجه لحد الآن، والعدّ النضيف بيبدأ مع أول بناء للتطبيق بيختم <bdi dir="ltr">env</bdi>.</>}</p></div>:chartView === 'first' ? (serverFirst?<LineChart data={serverFirst} label="أول فتح للتطبيق يومياً" valueLabel="أول فتح" />:d.usersLoaded?<LineChart data={signups} label="أول ظهور في السجلات يومياً" valueLabel="سجل بأول ظهور" />:<Empty title={status('users')} />) : (serverActivity?<LineChart data={serverActivity} label="نشاط التطبيق" valueLabel="حدث" />:events === undefined ? <Skeleton className="h-40 w-full" /> : events===null?<Empty title={sourceMessage(eventStatus)} />:<LineChart data={activity} label="نشاط التطبيق" valueLabel="حدث" />)}
             {serverRows && <p role="status" className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">{storedSeries?.asOf ? `الرسم من نسخة محفوظة في المتصفح من آخر قراءة ناجحة على الخادم، بتاريخ ${arDateTime(new Date(storedSeries.asOf))}. مش قراءة جديدة؛ زرار تحديث بيجيب أحدث.` : 'الرسم من نسخة محفوظة في المتصفح من قراءة سابقة، من غير تاريخ محفوظ. مش قراءة جديدة؛ زرار تحديث بيجيب أحدث.'}{seriesIsProd ? '' : ' العدّ لسه بيشمل تسجيلات من نسخ تجريبية؛ العدّ النضيف بيبدأ من أول نسخة بتسجّل بيئتها (2.10.55).'}</p>}
             {storedSeries?.unreadable && <p role="status" className="mt-2 text-xs leading-5 text-amber-700 dark:text-amber-300">العدّ اليومي على الخادم ما اتقراش المرة دي. اللي تحت من سجلات التطبيق المحمّلة، مش من عدّ الخادم.</p>}
           </Card>
@@ -403,7 +407,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
           <section>
             <p className="mb-2 text-xs font-bold text-slate-600 dark:text-slate-300">التطبيق</p>
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Stat label="أول فتح للتطبيق" value={Number.isFinite(summary?.installsProd ?? summary?.installs) ? fmtNum(summary.installsProd ?? summary.installs) : 'لسه'} icon={Smartphone} foot={Number.isFinite(summary?.installsProd) ? 'من ملخص السيرفر: أول فتح، وبيئة الإنتاج بس (من 2.10.55)' : (summary ? 'ملخص السيرفر لسه ما حسبش عدّ الإنتاج لوحده' : 'ملخص السيرفر لسه ما اتقراش')} />
+          <Stat label="أول فتح للتطبيق" value={summary && Number.isFinite(summary.installsProd) ? (summary.installsProd > 0 ? fmtNum(summary.installsProd) : 'لسه ما بدأش') : Number.isFinite(summary?.installs) ? fmtNum(summary.installs) : 'لسه'} icon={Smartphone} foot={summary && Number.isFinite(summary.installsProd) ? (summary.installsProd > 0 ? 'من ملخص السيرفر: أول فتح، وبيئة الإنتاج بس (من 2.10.55)' : `مفيش أول فتح مسجّل بيئة إنتاجه لحد الآن. كل البيئات: ${Number.isFinite(summary.installs) ? fmtNum(summary.installs) : '—'} (مش نضيف، فيه المتصفح والتجارب)`) : (summary ? 'ملخص السيرفر لسه ما حسبش عدّ الإنتاج لوحده' : 'ملخص السيرفر لسه ما اتقراش')} />
           <Stat label="كل سجلات المستخدمين" value={Number.isFinite(uc?.all)?fmtNum(uc.all):Number.isFinite(total)?fmtNum(total):'لسه'} icon={Users} foot={uc ? 'عدّ سجلات مميزة على الخادم في كولكشن المستخدمين كله، من غير أي فلتر، مش حسابات دخول' : Number.isFinite(total) ? 'من ملخص السيرفر: كل سجلات المستخدمين. عدّ الكولكشن الكامل مش مقروء المرة دي' : status('userCounts')} />
           <Stat label="نشطين آخر 7 أيام" value={Number.isFinite(uc?.active7)?fmtNum(uc.active7):'لسه'} icon={Activity} foot={uc ? 'من الخادم: سجلات اتفتح فيها التطبيق خلال آخر 7 أيام. lastSeen بيتكتب مع كل فتح أو دخول، فده «فتح التطبيق» مش دقايق استخدام ومش اتصال حي' : status('userCounts')} />
           <Stat label="سجلات من تاريخ الإطلاق (2 ديسمبر)" value={Number.isFinite(uc?.launch)?fmtNum(uc.launch):'لسه'} icon={Users} foot={uc ? 'عدّ سجلات مميزة فيها تاريخ أول ظهور (firstSeen) بعد تاريخ الإطلاق؛ السجلات الأقدم اللي من غير firstSeen مش داخلة هنا وداخلة في كارت «كل سجلات المستخدمين»' : status('userCounts')} />
@@ -413,12 +417,10 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
             <p className="mb-2 text-xs font-bold text-slate-600 dark:text-slate-300">الأرقام المفصّلة</p>
           <Card title="مؤشرات الاستخدام" subtitle="أرقام منفصلة من سجلات التطبيق ومصادر التحقق">
             <dl className="divide-y divide-line dark:divide-night-line" data-testid="usage-metrics">{[
-              { label: `نقرات تحميل من الموقع ضمن أحدث ${eventsCap} حدث / 90 يوم`, value: Array.isArray(events)?countSince(events.filter(e=>isDownloadClick(e.p)),e=>e.ts,90*DAY,metricNow):null },
               { label: 'سجلات ربط إشعارات (الكل، مش مفلترة بالإطلاق)', value: d.tokensCount },
               // An unread subscription count is «لسه», never a dash: a dash in a value slot reads as zero.
               { label: 'اشتراكات Pro فعّالة (رقم من السيرفر: الحسابات المسجّلة pro وحالتها active، من غير مراجعة تاريخ الانتهاء)', value: proUsersLoaded?proUsersCount:null, text: proUsersLoaded?null:'لسه' },
             ].map(item => <div key={item.label} className="flex items-start justify-between gap-3 py-2 text-xs"><dt className="leading-6">{item.label}</dt><dd className="shrink-0 pt-1 font-bold rf-num">{item.text || (item.value == null ? 'مش متاح' : fmtNum(item.value))}</dd></div>)}</dl>
-            <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400" data-testid="download-click-note">{DOWNLOAD_CLICK_NOTE}</p>
           </Card>
           </section>
         </div>

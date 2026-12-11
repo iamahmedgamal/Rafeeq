@@ -29,7 +29,8 @@ test('B4 old generic verification dates do not mark fees as freshly reviewed',()
 test('B4 landing visits exclude invalid and future timestamps instead of counting all matching event names',()=>{
  const now=Date.parse('2026-11-23T10:00:00+02:00'),rows=[{ts:new Date(now)},{ts:new Date(now+1000)},{ts:'bad'},{ts:new Date(now-91*DAY)}]
  assert.equal(countSince(rows,r=>r.ts,90*DAY,now),1)
- assert.ok(text('admin/AdminOverview.jsx').includes("countSince(events.filter(e=>isDownloadClick(e.p))"))
+ // The anchor that pointed at the overview's download-click row went with the row on 12 Dec 2026 (honest empty
+ // states). countSince itself is still the guard this test is about, and its behaviour above is unchanged.
 })
 test('B4 referral refresh and profile-source failure cannot expose retained profile counters as current',()=>{
  const s=text('admin/AdminGrowth.jsx')

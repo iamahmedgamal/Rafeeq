@@ -6,7 +6,12 @@ test('old and prefixed download events count; visits, installs and lookalikes do
  for (const p of ['landing_visit','install','landing_downloaded','xlanding_download:1',null,undefined,5]) assert.equal(isDownloadClick(p),false)
 })
 import fs from 'node:fs'
-test('overview and timeline use the shared helper; visit metric removed',()=>{
+test('timeline counts download clicks with the shared helper; the overview row is gone; visit metric removed',()=>{
  const o=fs.readFileSync(new URL('../src/admin/AdminOverview.jsx',import.meta.url),'utf8'),t=fs.readFileSync(new URL('../src/admin/ActivityTimeline.jsx',import.meta.url),'utf8')
- assert.ok(o.includes('isDownloadClick(e.p)')&&o.includes('DOWNLOAD_CLICK_NOTE')&&!o.includes("e.p==='landing_visit'")); assert.ok(t.includes('isDownloadClick(e.p)'))
+ // The overview's download-click row was removed on 12 Dec 2026 with the honest-empty-states pack: it counted clicks
+ // inside the last N sampled events, so a week with no clicks read as a zero next to a real one. The timeline still
+ // counts them, through the same helper, so that half of the guard stays. What it protected: one shared
+ // isDownloadClick, never a second inline copy of the prefix rule, and no resurrection of the removed visit metric.
+ assert.ok(!o.includes('isDownloadClick(e.p)')&&!o.includes('DOWNLOAD_CLICK_NOTE')&&!o.includes("e.p==='landing_visit'"))
+ assert.ok(t.includes('isDownloadClick(e.p)'))
 })

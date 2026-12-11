@@ -24,6 +24,10 @@ export default function ManualPresence(){
   lock.current=false
  }
  const sample=result.value,count=currentPresenceCount(sample,Math.max(now,sample?.asOf||0))
+ // A card that reads zero identities is a card that says nothing: the owner's bar is no empty card on the screen. The
+ // read still happens once per open (it is the cheap one this card was built for), and the card appears the moment
+ // somebody is actually present. A failed or partial read keeps the card, because then the zero is not a fact.
+ if(result.state==='ready'&&sample&&!sample.partial&&count===0)return null
  return <section className="mt-3 rounded-xl border border-line p-3 text-sm" aria-label="آخر ظهور مسجّل للحسابات">
   <div className="flex flex-wrap items-center justify-between gap-2"><b>آخر ظهور مسجّل خلال آخر 3 دقايق</b><Button onClick={load} disabled={result.state==='loading'}>إعادة قراءة الظهور</Button></div>
   <p role="status" className="mt-2">{sample?<><strong>{sample.partial?'على الأقل ':''}{fmtNum(count)}</strong> هوية حساب في اللقطة المحمّلة. لقطة: <time dateTime={new Date(sample.asOf).toISOString()}>{arDateTime(new Date(sample.asOf))}</time> بتوقيت القاهرة.</>:sourceMessage(result.state)}</p>
