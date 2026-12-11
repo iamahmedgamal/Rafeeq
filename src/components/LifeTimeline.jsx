@@ -1,9 +1,7 @@
 import { vaultTransaction, VAULT_DOCUMENTS } from '../utils/vaultStorage'
-import { isVerifiedVaccine } from '../utils/familyDates'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { BookOpen, CalendarClock, ChevronLeft, FileWarning, Pill, Sparkles, Syringe, Train, X, Mic, Lock } from 'lucide-react'
-import { FAMILY_VACCINES } from '../data/family'
 import { arabicCount, DAY_COUNT, SCHEDULE_COUNT } from '../utils/arabicCount'
 import { METRO_STATIONS } from '../data/transit'
 import { getCurrentCoords } from '../utils/location'
@@ -35,7 +33,6 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
   // The quick list reads the same merged values the family and transit screens do, so a corrected vaccine name or a
   // moved station reaches it too. Importing the compiled data here was why it could disagree with them.
   const content = usePublishedConfig('appContent', normalizeAppContent)
-  const vaccines = useMemo(() => mergeFamilyVaccineOverrides(FAMILY_VACCINES, content?.items), [content])
   const metroCoords = useMemo(() => Object.fromEntries(mergeMetroStationOverrides(METRO_STATIONS, content?.items).map(st => [st.name, [st.lat, st.lng]])), [content])
   const hasActions = ['worship','bills','family','vault','transit'].some(id => !disabledSections.includes(id))
   const visible = open && hasActions
@@ -96,40 +93,8 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
         }
       })
     }
-    const meds = readJson('rfq_fam_meds', [])
-    const activeMeds = Array.isArray(meds) ? meds.filter(m => m.ongoing || (m.taken || 0) < (m.total || 0)) : []
-    if (activeMeds.length > 0) {
-      list.push({
-        id: 'meds-active',
-        type: 'med',
-        title: arabicCount(activeMeds.length, SCHEDULE_COUNT, { dropDigitForOneTwo: true }),
-        sub: 'متابعة الجرعات والمواعيد',
-        urgent: false,
-        target: 'family'
-      })
-    }
-    const members = readJson('rfq_fam_members', [])
-    const children = Array.isArray(members) ? members.filter(m => m.relation === 'طفل' && m.birthDate) : []
-    if (children.length > 0) {
-      const child = children[0]
-      const doneArr = Array.isArray(child.vaccines) ? child.vaccines : []
-      for (const st of vaccines) {
-        const pending = (st.mandatory || []).filter(v => !v.supplement && isVerifiedVaccine(v)).find(v => !doneArr.includes(v.id))
-        if (pending) {
-          list.push({
-            id: 'vac-next-' + child.id,
-            type: 'vac',
-            title: `تطعيم ${st.label}: ${pending.name}`,
-            sub: child.name,
-            urgent: false,
-            target: 'family'
-          })
-          break
-        }
-      }
-    }
     return list
-  }, [vaultDocs, vaccines])
+  }, [vaultDocs])
 
   const onPointerDown = e => {
     const pt = e.touches ? e.touches[0] : e
@@ -154,11 +119,9 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
     if (!dragRef.current.moved) setOpen(true)
   }
 
-  const iconFor = type => {
-    if (type === 'vault') return <FileWarning size={15} className="text-amber-600" />
-    if (type === 'med') return <Pill size={15} className="text-rose-500" />
-    return <Syringe size={15} className="text-brand" />
-  }
+  // The medication and vaccine items are gone with the health hub: what the bubble can show now is a document
+  // whose expiry is near, and that is the only icon it needs.
+  const iconFor = () => <FileWarning size={15} className="text-amber-600" />
 
   const enabled=id=>!disabledSections.includes(id)
   const items=unfilteredItems.filter(item=>enabled(item.target)).slice(0,3)

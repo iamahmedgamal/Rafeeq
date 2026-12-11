@@ -250,28 +250,6 @@ export async function shareOrDownloadPngBlob(blob, filename = 'rafeeq-card.png',
   return true
 }
 
-export function isAdultFamilyMember(member = {}, calcAge = null) {
-  if (!member) return true
-  const rel = String(member.relation || '').trim()
-  if (member.id === 'self' || ['شخصي', 'الزوج', 'الزوجة', 'زوج', 'زوجة', 'أب', 'أم', 'شخص بالغ', 'أخرى'].includes(rel)) {
-    return true
-  }
-  if (rel === 'طفل' || rel === 'طفلة' || rel === 'ابن' || rel === 'ابنة') {
-    if (typeof calcAge === 'function' && member.birthDate) {
-      const a = calcAge(member.birthDate)
-      if (a && typeof a.months === 'number' && a.months >= 144) return true
-    }
-    return false
-  }
-  if (typeof calcAge === 'function' && member.birthDate) {
-    const a = calcAge(member.birthDate)
-    if (a && typeof a.months === 'number') return a.months >= 144
-  }
-  return true
-}
-
-
-// 2. Government Service Summary Card (قسم ورقك — مشاركة خلاصة المصلحة كصورة)
 export async function generateServiceSummaryCardPng(service = {}, variant = null) {
   await ensureFontsReady()
   const { docs, steps } = cardLists(service, variant)
