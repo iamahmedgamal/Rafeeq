@@ -47,3 +47,16 @@ test('a missing published release or a missing count reads as unrecorded, never 
   // And the card no longer prints the two counts a second time under the tiles.
   assert.equal(card.includes('data-testid="version-compare"'), false)
 })
+
+// 2026-12-11, on the deployed build: the web-sessions sentence was lifted out of the block that guarded it and read
+// versionCompare.webLatest while the compare was still null. The home section crashed with
+// "Cannot read properties of null (reading 'webLatest')" and the owner saw an error card instead of his dashboard.
+test('every read of versionCompare in the markup sits behind a guard', () => {
+  const card = overview()
+  const reads = [...card.matchAll(/versionCompare\./g)].map(m => m.index)
+  assert.ok(reads.length)
+  for (const at of reads) {
+    const before = card.slice(Math.max(0, at - 220), at)
+    assert.ok(/versionCompare\s*&&/.test(before) || /versionCompare\?\./.test(before), 'unguarded read at ' + at + ': ' + before.slice(-90))
+  }
+})
