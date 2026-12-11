@@ -6,6 +6,7 @@ import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import {RADAR_LISTS,mergeRadarPage,radarPageResult} from './admin/radarPages'
 import {funnelReadState,pageReadState} from './admin/radarReadState'
 import { invalidateRefCache } from './utils/refCache'
+import { afterRefChange } from './admin/packAutoPublish'
 import { sharedTopics } from './utils/radarTopics'
 import { adminApi } from './admin/api'
 import ConfirmModal from './components/ui/ConfirmModal'
@@ -321,7 +322,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
     const approved=decisionReview;if(!approved)return
     try{
       await runTransaction(db,transaction=>commitRadarDecision({transaction,changeRef:doc(db,'radarChanges',approved.id),serviceRef:approved.status==='approved'?doc(db,'services',approved.expectedChange.serviceId):null,versionRef:doc(collection(db,'serviceVersions')),auditRef:doc(collection(db,'auditLog')),...approved,actor:auth.currentUser?.email||'',timestamp:serverTimestamp(),at:new Date().toISOString()}))
-      invalidateRefCache('services');setDecisionReview(null);setMsg('اتحفظ القرار. اعتماد التحديث هنا ينشر ملاحظة مصدرية، مش استبدال الرسوم والأوراق أو توثيق الخدمة كلها.')
+      afterRefChange('services');setDecisionReview(null);setMsg('اتحفظ القرار. اعتماد التحديث هنا ينشر ملاحظة مصدرية، مش استبدال الرسوم والأوراق أو توثيق الخدمة كلها.')
       await Promise.all(Object.keys(RADAR_LISTS).map(name=>loadPage(name)))
     }catch(e){setDecisionError(failureText(e, 'ar', 'تعذر حفظ القرار.'))}
   }
@@ -340,7 +341,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
     const captured=rollbackReview;if(!captured)return
     try{
       await runTransaction(db,transaction=>commitRadarRollback({transaction,serviceRef:doc(db,'services',captured.expectedVersion.serviceId),changeRef:doc(db,'radarChanges',captured.expectedVersion.radarChangeId),versionRef:doc(db,'serviceVersions',captured.id),auditRef:doc(collection(db,'auditLog')),...captured,actor:auth.currentUser?.email||'',timestamp:serverTimestamp()}))
-      invalidateRefCache('services');setRollbackReview(null);setMsg('اترجعت النسخة السابقة مع سجل تدقيق.');await loadAll()
+      afterRefChange('services');setRollbackReview(null);setMsg('اترجعت النسخة السابقة مع سجل تدقيق.');await loadAll()
     }catch(e){setRollbackError(failureText(e, 'ar', 'تعذر الاسترجاع.'))}
   }
 

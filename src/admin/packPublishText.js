@@ -83,6 +83,7 @@ export function publishResultText(result) {
   const packs = result?.manifest?.packs && typeof result.manifest.packs === 'object' ? result.manifest.packs : {}
   const count = Object.keys(packs).length
   const dropped = droppedText(result?.dropped)
+  if (result?.unchanged === true) return `مفيش تغيير في المحتوى، فالمانيفست ما اتغيّرش ومفيش أي تنزيل عند الأجهزة.${dropped ? ` ${dropped}` : ''}`
   if (!count) return `النشر رجع بدون أي باكدج. اقرأ الحالة تاني قبل ما تعيد.${dropped ? ` ${dropped}` : ''}`
   return `اتنشر ${count} باكدج من ${PACK_CLASSES.length}. المانيفست اتحدّث، والأجهزة هتشوفه في أول قراءة بعد انتهاء الكاش.${dropped ? ` ${dropped}` : ''}`
 }

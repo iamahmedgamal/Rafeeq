@@ -154,15 +154,21 @@ export async function handleLiveControl(req, res, { readDoc, now = () => new Dat
 
 // ---------- publishing ----------
 
-// Renders every pack and returns the writes. Kept pure so the publish path can be tested without a database: the
+// Renders the packs and returns the writes. Kept pure so the publish path can be tested without a database: the
+// caller supplies the rows and the two published documents, and gets back exactly what to store. `only` names the
+// classes to render; null renders every class.
 // caller supplies the rows and the two published documents, and gets back exactly what to store.
-export function renderPacks({ collections = {}, documents = {}, now = () => new Date().toISOString() } = {}) {
+export function renderPacks({ collections = {}, documents = {}, now = () => new Date().toISOString(), only = null } = {}) {
   const publishedAt = now()
   const packs = {}
   const writes = []
   // Rows the device would refuse, named rather than counted: a publish that quietly drops a row publishes a lie.
   const dropped = []
+  // Only the classes the caller names are rendered: an auto-publish after one admin save reads and stores one class
+  // instead of the whole catalogue. Null means every class, which is what the screen's own button asks for.
+  const scope = packScope(only)
   for (const name of PACK_COLLECTIONS) {
+    if (scope && !scope.includes(name)) continue
     const { version, body, droppedRows } = buildPack(name, collections[name] || [], publishedAt)
     for (const row of droppedRows || []) dropped.push({ class: name, id: row.id, name: row.name, reason: row.reason })
     // An empty pack says nothing. Left in the manifest it costs every install one fetch, and it makes a class that has
@@ -172,7 +178,8 @@ export function renderPacks({ collections = {}, documents = {}, now = () => new 
     packs[name] = version
     writes.push({ path: packDocPath(name, version), data: { class: name, version, publishedAt, body: JSON.stringify(body) } })
   }
-  for (const name of ['appContent', 'brandReference']) {
+  for (const name of PACK_DOCUMENTS) {
+    if (scope && !scope.includes(name)) continue
     const document = documents[name]
     if (!document || typeof document !== 'object') continue
     const { version, body } = buildPackDocument(name, document, publishedAt)
@@ -184,11 +191,49 @@ export function renderPacks({ collections = {}, documents = {}, now = () => new 
   return { manifest, writes, dropped }
 }
 
+// The classes a publish covers. A caller that names them - an admin save that touched one collection - gets those
+// classes rendered and stored; the rest of the manifest is carried over from the stored index untouched.
+export function packScope(only) {
+  if (!Array.isArray(only) || !only.length) return null
+  const wanted = only.filter(name => PACK_CLASSES.includes(name))
+  return wanted.length ? [...new Set(wanted)] : null
+}
+
+// What the manifest becomes after this publish. A class in scope replaces its stored version, and a class in scope
+// that rendered nothing was emptied by the owner on purpose and leaves the manifest. Classes outside the scope keep
+// the version they already had, so a one-class publish never drops a class it did not read.
+export function mergePublishedPacks(stored, rendered, scope) {
+  const merged = { ...(stored && typeof stored === 'object' ? stored : {}) }
+  const covered = Array.isArray(scope) && scope.length ? scope : PACK_CLASSES
+  for (const name of covered) delete merged[name]
+  const fresh = rendered && typeof rendered === 'object' ? rendered : {}
+  for (const [name, version] of Object.entries(fresh)) {
+    if (PACK_CLASSES.includes(name)) merged[name] = version
+  }
+  return merged
+}
+
+export function samePacks(left, right) {
+  const a = left && typeof left === 'object' ? left : {}
+  const b = right && typeof right === 'object' ? right : {}
+  const keys = new Set([...Object.keys(a), ...Object.keys(b)])
+  for (const key of keys) if (a[key] !== b[key]) return false
+  return true
+}
+
+// The whole decision, kept pure so it can be tested without a database: what the manifest becomes, and whether that
+// is different from what is already published. A publish whose merged manifest matches the stored one writes nothing.
+export function publishPlan({ storedPacks, rendered, scope } = {}) {
+  const merged = mergePublishedPacks(storedPacks, rendered, scope)
+  return { merged, changed: !samePacks(merged, storedPacks) }
+}
+
 // A count that could not be read is not a count under the cap: unreadable blocks the publish just as a large one does.
-export function packSizeGate(counts = {}, cap = PACK_ROW_CAP) {
+// `names` is the scope of the publish: a one-class publish only has to prove the class it is about to store.
+export function packSizeGate(counts = {}, cap = PACK_ROW_CAP, names = PACK_COLLECTIONS) {
   const over = []
   const unread = []
-  for (const name of PACK_COLLECTIONS) {
+  for (const name of names) {
     const value = counts[name]
     if (value === null || value === undefined || !Number.isFinite(Number(value))) unread.push(name)
     else if (Number(value) > cap) over.push({ name, rows: Number(value) })
@@ -244,40 +289,69 @@ export async function handlePackPreview(req, res, access) {
   return res.status(200).json({ ok: true, cap: PACK_ROW_CAP, collections: PACK_COLLECTIONS.map(name => ({ name, rows: counts[name] })), documents, gate, dropped })
 }
 
-// Staff only. Renders every pack from the live collections and stores it keyed by its own content hash, then points
-// the manifest at them. Running it twice with unchanged data writes the same versions, so no device re-downloads.
+// Staff only. Renders the classes the caller names (or every class) from the live collections and stores each one
+// keyed by its own content hash, then points the manifest at them. Two properties this has to keep:
+//  - unchanged content writes nothing, not even a new publishedAt: a manifest that moves while no pack moves makes
+//    every device ask for a version it already has.
+//  - a publish that names its classes reads only those collections. Every admin save asks for one, and the free tier
+//    is a hard limit, so an auto-publish has to cost one collection rather than the whole catalogue.
 export async function handlePublishPacks(req, res, access, { now = () => new Date().toISOString() } = {}) {
   const auth = await requireStaff(req, ['settings', 'catalog'])
   if (!auth || auth.ok !== true) return res.status(auth?.status || 403).json({ error: auth?.error || 'Forbidden' })
   if (!access || !access.readCollection || !access.readDoc || !access.writeDoc) return readFailure(res)
+  const requested = req?.body?.only
+  const scope = packScope(requested)
+  // A publish that names classes the packs do not carry is a bug in the caller, not a request to publish everything.
+  if (Array.isArray(requested) && requested.length && !scope) return res.status(400).json({ error: 'invalid_request' })
+  // The stored index is read first: it holds the versions of the classes this publish is not touching, and it is what
+  // says whether anything changed at all.
+  let indexDoc
+  try { indexDoc = await access.readDoc(PACK_INDEX_PATH) } catch { return readFailure(res) }
+  if (indexDoc && indexDoc.ok === false && indexDoc.status !== 404) return readFailure(res)
+  const stored = indexDoc && indexDoc.ok === true && indexDoc.data ? indexDoc.data : {}
+  const storedPacks = stored.packs && typeof stored.packs === 'object' ? stored.packs : {}
+  const collectionScope = PACK_COLLECTIONS.filter(name => !scope || scope.includes(name))
   // A pack that would be cut at the cap is never written: the whole data or none of it.
   const counts = {}
   if (typeof access.countCollection === 'function') {
-    for (const name of PACK_COLLECTIONS) counts[name] = await access.countCollection(name)
-    const gate = packSizeGate(counts)
+    for (const name of collectionScope) counts[name] = await access.countCollection(name)
+    const gate = packSizeGate(counts, PACK_ROW_CAP, collectionScope)
     if (!gate.ok) return res.status(409).json({ error: 'pack_too_large', cap: PACK_ROW_CAP, over: gate.over, unread: gate.unread })
   }
   const collections = {}
-  for (const name of PACK_COLLECTIONS) {
+  for (const name of collectionScope) {
     const rows = await access.readCollection(name, { limit: PACK_ROW_CAP })
     if (rows === null) return readFailure(res)
     collections[name] = rows
   }
   // The rows in hand must be the rows that were counted. A collection that grew between the count and the read is
   // read up to the cap only, so publishing it would store a slice that looks whole. Refuse, and say to run it again.
-  const readGate = packReadGate(counts, Object.fromEntries(PACK_COLLECTIONS.map(name => [name, collections[name].length])))
+  const readGate = packReadGate(counts, Object.fromEntries(collectionScope.map(name => [name, collections[name].length])))
   if (!readGate.ok) return res.status(409).json({ error: 'pack_too_large', cap: PACK_ROW_CAP, over: [], unread: [], changed: readGate.changed })
   const documents = {}
-  for (const kind of ['appContent', 'brandReference']) {
+  for (const kind of PACK_DOCUMENTS) {
+    if (scope && !scope.includes(kind)) continue
     const doc = await access.readDoc('settings/' + kind)
     if (doc && doc.ok === true && doc.data) documents[kind] = doc.data
   }
-  const { manifest, writes, dropped } = renderPacks({ collections, documents, now })
+  const { manifest: rendered, writes, dropped } = renderPacks({ collections, documents, now, only: scope })
+  const plan = publishPlan({ storedPacks, rendered: rendered.packs, scope })
+  // Nothing moved: no pack document is rewritten and the manifest keeps the publishedAt it already had, so no device
+  // sees a new version and nothing is downloaded. This is what makes an auto-publish after every save affordable.
+  if (!plan.changed) {
+    const kept = buildManifest(storedPacks, typeof stored.publishedAt === 'string' ? stored.publishedAt : now())
+    return res.status(200).json({ ok: true, unchanged: true, manifest: kept, written: 0, dropped })
+  }
+  const manifest = buildManifest(plan.merged, rendered.publishedAt)
+  // The index carries the merged manifest, not the rendered slice: a one-class publish must not delete the classes it
+  // did not read.
+  const indexWrite = writes.find(write => write.path === PACK_INDEX_PATH)
+  if (indexWrite) indexWrite.data = { schemaVersion: 1, publishedAt: manifest.publishedAt, packs: manifest.packs }
   const stamped = stampPublisher(manifest, writes, auth.email)
   // The dropped rows are kept on the stored index beside the publisher: a screen that says "these rows were not
   // published" is only worth reading if the server kept the same list.
-  const indexWrite = writes.find(write => write.path === PACK_INDEX_PATH)
-  if (indexWrite && dropped.length) indexWrite.data = { ...indexWrite.data, dropped: dropped.slice(0, 200) }
+  const stampedIndex = writes.find(write => write.path === PACK_INDEX_PATH)
+  if (stampedIndex && dropped.length) stampedIndex.data = { ...stampedIndex.data, dropped: dropped.slice(0, 200) }
   for (const write of writes) {
     const result = await access.writeDoc(write.path, write.data)
     if (!result || result.ok !== true) return res.status(503).json({ error: 'write_failed', path: write.path })

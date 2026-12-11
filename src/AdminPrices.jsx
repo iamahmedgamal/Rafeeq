@@ -1,4 +1,4 @@
-import { invalidateRefCache } from './utils/refCache'
+import { afterRefChange } from './admin/packAutoPublish'
 import { Button, PageHeader } from './admin/ui'
 import {useEffect,useRef,useState} from 'react'
 import {collection,doc,documentId,getDocsFromServer,limit,orderBy,query,runTransaction,serverTimestamp,startAfter} from 'firebase/firestore'
@@ -76,7 +76,7 @@ export default function AdminPrices(){
         approved.changed.forEach((entry,i)=>tx.set(logs[i],{svc:approved.id,svcName:approved.name,label:entry.label,old:String(entry.old),new:entry.price,source:approved.source,by:auth.currentUser.email,ts:serverTimestamp()}))
         tx.set(auditRef,{action:'تحديث سعر',target:approved.id,detail:approved.name,by:auth.currentUser.email,ts:serverTimestamp()})
       })
-      invalidateRefCache('services');setReview(null);setVals({});setSrc('');setSt({text:'تم تحديث السعر وتسجيله كغير مؤكد. دليل مراجعة الرسوم القديم ما انتقلش للمبلغ الجديد.',tone:'ok'});await load()
+      afterRefChange('services');setReview(null);setVals({});setSrc('');setSt({text:'تم تحديث السعر وتسجيله كغير مؤكد. دليل مراجعة الرسوم القديم ما انتقلش للمبلغ الجديد.',tone:'ok'});await load()
     }catch(e){setReviewError(e.message||'تعذر حفظ الأسعار. ألغِ المراجعة وحدّث المصدر قبل المحاولة.')}
     finally{lock.current=false;setSaving(false)}
   }

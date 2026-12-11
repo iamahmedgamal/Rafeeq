@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { doc, getDocFromServer } from 'firebase/firestore'
 import { db } from '../firebase'
 import { adminApi } from './api'
+import {afterRefChange} from './packAutoPublish'
 import ConfirmModal from '../components/ui/ConfirmModal'
 import { Button, Card, Field, PageHeader, inputCls } from './ui'
 import { BOYCOTT_BRAND_REFERENCE } from '../data/boycottBrandReference'
@@ -55,7 +56,7 @@ export default function AdminBrandReference() {
     lock.current = true; setBusy(true)
     try {
       const result = await adminApi('/api/account', { action: 'publish_settings', kind: 'brandReference', baseVersion: review.baseVersion, value: review.value })
-      if (result.ok) { const newVersion = result.version || ''; setReview(null); setParsed(null); setRows([emptyBrandDraftRow()]); setRemoved([]); await load(); setMessage(newVersion ? `تم نشر نسخة جديدة. معرّف النسخة: ${newVersion}. التطبيقات بتشوفها خلال ساعات من غير تحديث.` : 'تم نشر نسخة جديدة. التطبيقات بتشوفها خلال ساعات من غير تحديث.') }
+      if (result.ok) { afterRefChange('brandReference'); const newVersion = result.version || ''; setReview(null); setParsed(null); setRows([emptyBrandDraftRow()]); setRemoved([]); await load(); setMessage(newVersion ? `تم نشر نسخة جديدة. معرّف النسخة: ${newVersion}. التطبيقات بتشوفها خلال دقايق من غير تحديث.` : 'تم نشر نسخة جديدة. التطبيقات بتشوفها خلال دقايق من غير تحديث.') }
       else setReviewError(result.error || 'تعذر الحفظ. حدّث الصفحة وراجع قبل المحاولة.')
     } finally { lock.current = false; setBusy(false) }
   }

@@ -1,3 +1,4 @@
+import {afterRefChange} from './packAutoPublish'
 import PlaceServicesEditor from './PlaceServicesEditor'
 import { versionPublishedAt } from './versionRowText'
 import PlaceCreateEditor from './PlaceCreateEditor'
@@ -197,7 +198,7 @@ export default function AdminAppContent() {
     lock.current = true; setBusy(true)
     const result = await appContentApi(proposal.restoreVersion ? 'restore' : 'save', { baseRevision: revision, ...(proposal.restoreVersion ? { version: proposal.restoreVersion } : { value: proposal.value }) })
     if (mounted.current) {
-      if (result.ok) { setProposal(null); setDirty(false); setMessage('اتنشرت نسخة جديدة مع سجل مراجعة محفوظ.'); await load({ preserveMessage: true }) }
+      if (result.ok) { afterRefChange('appContent'); setProposal(null); setDirty(false); setMessage('اتنشرت نسخة جديدة مع سجل مراجعة محفوظ.'); await load({ preserveMessage: true }) }
       else { setMessage(result.error); if (result.status === 409) setReady(false) }
       setBusy(false)
     }

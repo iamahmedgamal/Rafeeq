@@ -21,6 +21,14 @@ async function acceptFor(kind) {
   return null
 }
 
+// A packed document is revalidated against the manifest on every open, even inside the one-shot window: the whole point
+// of the manifest is that a dashboard edit is minutes away, not hours. Only a document no pack carries may use the copy
+// on the device for the full window without asking. The check is cheap - the manifest is cached for five minutes, and a
+// version that matches is answered from the stored pack with no request at all.
+export function storedCopyIsEnough(kind, fresh) {
+  return Boolean(fresh) && !PACK_DOCUMENT_KINDS.includes(kind)
+}
+
 // Returns { document, publishedAt, source } or null. Null means "no pack answered", and the caller falls back to the
 // document read it does today, so a build with no endpoint deployed behaves exactly as before.
 export async function readPackDocument(kind, { loader, validator } = {}) {

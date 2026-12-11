@@ -114,7 +114,10 @@ test('manual refresh error keeps stale copy, marks failed, applies backoff', asy
 test('SOURCE INSPECTION ONLY (not end-to-end proof): admin write paths call invalidateRefCache; clear behavior itself is unit-tested', async () => {
   const fs = await import('node:fs')
   const need = { 'src/AdminPrices.jsx': 1, 'src/admin/AdminTransitRecords.jsx': 1, 'src/AdminRadar.jsx': 3, 'src/Admin.jsx': 1 }
-  for (const [f, n] of Object.entries(need)) assert.ok((fs.readFileSync(f, 'utf8').match(/invalidateRefCache\(/g) || []).length >= n, f)
+  // 10 Dec: an admin save drops the cache through afterRefChange, which invalidates and then queues the publish, so
+  // the call counted here is either of the two names. That afterRefChange really invalidates is pinned below.
+  for (const [f, n] of Object.entries(need)) assert.ok((fs.readFileSync(f, 'utf8').match(/invalidateRefCache\(|afterRefChange\(/g) || []).length >= n, f)
+  assert.ok(fs.readFileSync('src/admin/packAutoPublish.js', 'utf8').includes('invalidateRefCache('), 'afterRefChange has to drop the dashboard cache, not only queue a publish')
   reset(); await C.loadRefCollection('services', { fetcher: async () => snapOf([{ id: 'a' }]) })
   C.invalidateRefCache('services'); assert.equal(C.getRefStatus('services').state, 'builtin')
 })

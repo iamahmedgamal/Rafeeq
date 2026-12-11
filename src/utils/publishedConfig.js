@@ -3,7 +3,7 @@ import { doc, getDoc, getDocFromServer, onSnapshot } from 'firebase/firestore'
 import { db } from '../firebase'
 import { createPublishedConfigSubscriptions } from './publishedConfigSubscriptions'
 import { keepStoredPublication, markRefused, clearRefused, refusedRecently } from './configPublication'
-import { readPackDocument, snapshotOf } from './packDocuments'
+import { readPackDocument, snapshotOf, storedCopyIsEnough } from './packDocuments'
 import { createLiveControlClient, watchLiveControlTriggers } from './liveControlClient'
 import { apiUrl } from './apiBase'
 
@@ -78,7 +78,9 @@ export function usePublishedConfig(kind, normalize, withStatus=false) {
       return()=>{active=false;stopped=true;clearTimeout(deadline);detachTriggers();if(unsubscribe)unsubscribe()}
     }
     if(ONE_SHOT_KINDS.includes(kind)){
-      if(oneShotFresh(kind)){if(withStatus){clearTimeout(deadline);setStatus('ready')}return()=>{active=false;clearTimeout(deadline)}}
+      // The copy on the device is enough only for a document no pack carries. A packed one asks the manifest first,
+      // even while its stored copy is inside the window: that is what turns a six-hour wait into minutes.
+      if(storedCopyIsEnough(kind,oneShotFresh(kind))){if(withStatus){clearTimeout(deadline);setStatus('ready')}return()=>{active=false;clearTimeout(deadline)}}
       // A document that was just refused is not asked for again inside the retry window: the answer will be the same
       // and the read is paid for by the user's free tier.
       if(refusedRecently(kind)){if(withStatus){clearTimeout(deadline);setStatus('invalid')}return()=>{active=false;clearTimeout(deadline)}}
