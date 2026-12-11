@@ -17,7 +17,7 @@ import { queueStateLabel, withDeadline } from './queueState'
 import { cachedSeriesInfo, seriesForRange, seriesPoints, daysWithData, canDrawLine } from './chartSeries'
 import { overviewQueueRowCount, overviewTicketCount, overviewTicketState } from './overviewTicketCount'
 import { queueCardState } from './queueCardState'
-import { DAY, PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, breakdown, dailySeries, pct, countSince, providerOf } from './analytics'
+import { DAY, PLATFORM_LABELS, PROVIDER_LABELS, breakdown, dailySeries, pct, countSince, providerOf } from './analytics'
 import { validAuthMetricSummary, METRIC_DEFINITIONS } from './metricDefinitions'
 import { useMetricClock } from './useMetricClock'
 import { adminApi } from './api'
@@ -174,7 +174,6 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     // eslint-disable-next-line react-hooks/exhaustive-deps
   },[sourceBusy])
 
-  const act = useMemo(() => activeUsers(users, metricNow), [users, metricNow])
   const signups = useMemo(() => dailySeries(users, u => u.firstSeen, days, metricNow), [users, days, metricNow])
   // The client sample can only be trusted as far as its rows say they are production: rows with no env predate the stamp.
   const activity = useMemo(() => dailySeries((events || []).filter(e => e && e.env === 'prod'), e => e.ts, days, metricNow), [events, days, metricNow])
@@ -273,7 +272,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const queueShown = visibleQueue.length > 0 || canReadTickets
   const sources = d.sources || {}
   const status = key => sourceMessage(sources[key] || 'not_requested')
-  const providerFoot = authStats ? `${authStats.truncated ? 'عينة محدودة من نظام الدخول' : 'من نظام الدخول'} · طرق مرتبطة، مش تاريخ التسجيل` : d.usersLoaded ? 'الطريقة المحفوظة في سجلات المسجلين من الإطلاق' : status('users')
+  const googleFoot = authStats ? `${authStats.truncated ? 'عينة محدودة من نظام الدخول' : 'من نظام الدخول'} · طرق مرتبطة، مش تاريخ التسجيل` : d.usersLoaded ? scopeFoot(userScope, 'الطريقة المحفوظة في كل سجل مسجل من الإطلاق', 'مش كل الحسابات') : status('users')
   const aiFallbackPct = pct(aiStats?.fallback || 0, aiStats?.total || 0)
   const lastRefresh = Math.max(0, ...Object.values(familyStates).map(row => row?.asOf || 0)) || null
   // The line rule: under five days that carry a number there is no trend to draw, so the screen shows the number and
@@ -358,11 +357,19 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         <Card title="إصدارات التطبيق المستخدمة" subtitle="معدود على الخادم لكل إصدار. الرقم هنا تثبيتات التطبيق، وجلسات الويب ليها رقم لوحدها. «غير ذلك» = الباقي"><div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-paper px-2.5 py-1.5 text-xs text-slate-600 dark:bg-night dark:text-slate-300"><b>آخر Android منشور</b> {androidRelease?<> <bdi>v{androidRelease.version} · Build {androidRelease.build}</bdi> {androidRelease.publishedAt&&<time dateTime={androidRelease.publishedAt}>{arDateTime(new Date(androidRelease.publishedAt))}</time>} <a className="inline-flex min-h-11 items-center underline sm:min-h-0" href={androidRelease.apkUrl}>تحميل APK</a> {androidRelease.workflowRunId&&<a className="inline-flex min-h-11 items-center underline sm:min-h-0" href={`https://github.com/iamahmedgamal/Rafeeq/actions/runs/${androidRelease.workflowRunId}`}>تشغيل النشر المتحقق</a>} </>:<span className="text-slate-500">بيانات النشر المتحقق منها مش متاحة حاليًا.</span>}</div>{uc && outdated && outdated.of > 0 && <p data-testid="outdated-versions" className="mb-2 rounded-xl bg-paper p-2 text-xs font-bold dark:bg-night">{outdated.old} من {outdated.of} على إصدار أقدم من <bdi dir="ltr">v{publishedVersion}</bdi></p>}{unpublishedVersion && <p data-testid="unpublished-version" className="mb-2 rounded-xl bg-amber-50 p-2 text-xs font-bold leading-6 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200"><bdi dir="ltr">v{unpublishedVersion.v}</bdi> مش إصدار منشور على GitHub، و{fmtNum(unpublishedVersion.n)} سجل بيقولوا إنهم عليه{unpublishedVersion.installs != null ? `، منهم ${fmtNum(unpublishedVersion.installs)} سجل مثبّت عليه التطبيق` : ''}{unpublishedVersion.web ? ` و${fmtNum(unpublishedVersion.web)} جلسة ويب` : ''}. السجل بيقول إصدار مش موجود في الإصدارات، فده محتاج مراجعة مش تفسير.</p>}{uc ? <BarList items={versions} total={uc.withVer} scaleToTotal emptyText="لا توجد بيانات إصدار" /> : <Empty title={status('userCounts')} />}<p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">جلسات الويب (native false) مش محسوبة هنا{versionCompare.webLatest != null ? `: على آخر إصدار ${fmtNum(versionCompare.webLatest)} جلسة` : ''}.</p></Card>
       </div>
 
-      <div className="mt-4">
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card title="طرق الدخول المسجلة" subtitle={authStats ? 'طرق مرتبطة في Auth. الحساب متعدد الطرق يظهر في أكتر من صف؛ المجموع مش عدد الحسابات.' : `الطريقة المحفوظة بكل سجل، مش كل الطرق المرتبطة · ${userScope.label}`}>
           {authStats || d.usersLoaded ? <BarList items={providers} total={authStats?.total ?? users.length} scaleToTotal /> : <Empty title={status('users')} />}
           {authStats && <p className="mt-3 text-xs leading-6 text-slate-500">{authStats.truncated?'تحميل محدود: ':''}{fmtNum(authStats.total)} حساب محمّل · {fmtNum(authStats.linkedMultiple)} متعدد الطرق. النسب من الحسابات المحمّلة، وممكن مجموعها يعدّي 100%. غياب الطريقة مش دليل إنه زائر.</p>}
           {!authStats && authErr && <p className="mt-3 rounded-lg bg-paper px-3 py-2 text-xs leading-5 text-slate-500 dark:bg-night dark:text-slate-400"><AlertTriangle size={12} className="me-1 inline" />الأرقام الدقيقة من نظام الدخول غير متاحة: {authErr}</p>}
+        </Card>
+        <Card title="الناس" subtitle="أربع طرق لتقسيم السجلات المسجلة: نوع الحساب، طريقة التسجيل، حسابات جوجل، والزوار. كل رقم بيقول تحت منه إيه اللي اتحسب.">
+          <div className="grid grid-cols-2 gap-3">
+            <Stat label="حسابات مش محددة النوع" value={Number.isFinite(summary?.usersUnsplit) ? fmtNum(summary.usersUnsplit) : 'لسه'} icon={Users} foot={summary ? 'سجلات قديمة قبل ما يتسجل نوع الحساب. داخلة في «كل سجلات المستخدمين» تحت' : 'ملخص السيرفر لسه ما اتقراش'} />
+            <Stat label="بريد وكلمة سر" value={Number.isFinite(summary?.usersPassword) ? fmtNum(summary.usersPassword) : 'لسه'} icon={Users} foot={summary ? 'طريقة التسجيل المسجلة في السجل، مش طرق الدخول المرتبطة' : 'ملخص السيرفر لسه ما اتقراش'} />
+            <Stat label="حسابات مسجلة بـ Google" value={googleAccountsCount == null ? 'لسه' : fmtNum(googleAccountsCount)} icon={Users} foot={googleFoot} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
+            <Stat label="زوار بدون حساب" value={guestsCount == null ? 'لسه' : fmtNum(guestsCount)} icon={UserPlus} foot={d.usersLoaded ? scopeFoot(userScope,'من كل السجلات المسجلة من الإطلاق','مش كل الزوار') : status('users')} />
+          </div>
         </Card>
       </div>
 
@@ -376,26 +383,18 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       <details className="mt-3 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">مؤشرات تانية</summary>
         <div className="mt-3 space-y-4">
           <section>
-            <p className="mb-2 text-xs font-bold text-slate-600 dark:text-slate-300">الشغل المستني والفلوس</p>
-            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Stat label="اشتراكات Pro فعّالة" value={proUsersLoaded&&Number.isFinite(proUsersCount)?fmtNum(proUsersCount):'لسه'} icon={Crown} foot={proUsersLoaded?'رقم من السيرفر: الحسابات المسجّلة pro وحالتها active، من غير مراجعة تاريخ الانتهاء':status('subsCount')} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
+            <p className="mb-2 text-xs font-bold text-slate-600 dark:text-slate-300">الشغل المستني</p>
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
           <Stat label="أقسام فيها شغل مستني" value={typeof queueCard.value==='number'?fmtNum(queueCard.value):queueCard.value} icon={LifeBuoy} tone={queueNeeds ? 'warn' : 'brand'} foot={queueCard.foot||undefined} />
           <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} foot={sourceMessage(allowedTabs.includes('tickets') ? queueStateLabel(openTicketState, familyStates.queues?.state) : 'forbidden')} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />
           <Stat label="المساعد الذكي (آخر عينة مقروءة)" value={fmtNum(aiStats?.total)} icon={Sparkles} tone={aiFallbackPct > 30 ? 'bad' : 'brand'} foot={aiStats?.total==null?status('ai'):`${aiFallbackPct}% ردود احتياطية · متوسط ${aiStats?.avgMs==null?'—':fmtNum(aiStats.avgMs)+'ms'} من ${fmtNum(aiStats?.latencySamples)} قياس صالح`} onClick={allowedTabs.includes('ai') ? () => setTab('ai') : undefined} />
             </div>
           </section>
           <section>
-            <p className="mb-2 text-xs font-bold text-slate-600 dark:text-slate-300">الناس</p>
-            <div className="grid grid-cols-2 gap-3">
-          <Stat label="حسابات مش محددة النوع" value={Number.isFinite(summary?.usersUnsplit) ? fmtNum(summary.usersUnsplit) : 'لسه'} icon={Users} foot={summary ? 'سجلات قديمة قبل ما يتسجل نوع الحساب. داخلة في «كل سجلات المستخدمين» فوق' : 'ملخص السيرفر لسه ما اتقراش'} />
-          <Stat label="بريد وكلمة سر" value={Number.isFinite(summary?.usersPassword) ? fmtNum(summary.usersPassword) : 'لسه'} icon={Users} foot={summary ? 'طريقة التسجيل المسجلة في السجل، مش طرق الدخول المرتبطة' : 'ملخص السيرفر لسه ما اتقراش'} />
-            </div>
-          </section>
-          <section>
             <p className="mb-2 text-xs font-bold text-slate-600 dark:text-slate-300">التطبيق</p>
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Stat label="أول فتح للتطبيق" value={Number.isFinite(summary?.installsProd ?? summary?.installs) ? fmtNum(summary.installsProd ?? summary.installs) : 'لسه'} icon={Smartphone} foot={Number.isFinite(summary?.installsProd) ? 'من ملخص السيرفر: أول فتح، وبيئة الإنتاج بس (من 2.10.55)' : (summary ? 'ملخص السيرفر لسه ما حسبش عدّ الإنتاج لوحده' : 'ملخص السيرفر لسه ما اتقراش')} />
-          <Stat label="كل سجلات المستخدمين" value={Number.isFinite(uc?.all)?fmtNum(uc.all):'لسه'} icon={Users} foot={uc ? 'عدّ سجلات مميزة على الخادم في كولكشن المستخدمين كله، من غير أي فلتر، مش حسابات دخول' : status('userCounts')} />
+          <Stat label="كل سجلات المستخدمين" value={Number.isFinite(uc?.all)?fmtNum(uc.all):Number.isFinite(total)?fmtNum(total):'لسه'} icon={Users} foot={uc ? 'عدّ سجلات مميزة على الخادم في كولكشن المستخدمين كله، من غير أي فلتر، مش حسابات دخول' : Number.isFinite(total) ? 'من ملخص السيرفر: كل سجلات المستخدمين. عدّ الكولكشن الكامل مش مقروء المرة دي' : status('userCounts')} />
           <Stat label="نشطين آخر 30 يوم" value={Number.isFinite(uc?.active30)?fmtNum(uc.active30):'لسه'} icon={Activity} foot={uc ? 'عدّ سجلات مميزة على الخادم حسب آخر ظهور (lastSeen) خلال 30 يوم في الكولكشن كله — مش مجموع نشاط يومي ومش اتصال حي' : status('userCounts')} />
           <Stat label="سجلات من تاريخ الإطلاق (2 ديسمبر)" value={Number.isFinite(uc?.launch)?fmtNum(uc.launch):'لسه'} icon={Users} foot={uc ? 'عدّ سجلات مميزة فيها تاريخ أول ظهور (firstSeen) بعد تاريخ الإطلاق؛ السجلات الأقدم اللي من غير firstSeen مش داخلة هنا وداخلة في كارت «كل سجلات المستخدمين»' : status('userCounts')} />
             </div>
@@ -406,6 +405,8 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
             <dl className="divide-y divide-line dark:divide-night-line" data-testid="usage-metrics">{[
               { label: `نقرات تحميل من الموقع ضمن أحدث ${eventsCap} حدث / 90 يوم`, value: Array.isArray(events)?countSince(events.filter(e=>isDownloadClick(e.p)),e=>e.ts,90*DAY,metricNow):null },
               { label: 'سجلات ربط إشعارات (الكل، مش مفلترة بالإطلاق)', value: d.tokensCount },
+              // An unread subscription count is «لسه», never a dash: a dash in a value slot reads as zero.
+              { label: 'اشتراكات Pro فعّالة (رقم من السيرفر: الحسابات المسجّلة pro وحالتها active، من غير مراجعة تاريخ الانتهاء)', value: proUsersLoaded?proUsersCount:null, text: proUsersLoaded?null:'لسه' },
             ].map(item => <div key={item.label} className="flex items-start justify-between gap-3 py-2 text-xs"><dt className="leading-6">{item.label}</dt><dd className="shrink-0 pt-1 font-bold rf-num">{item.text || (item.value == null ? 'مش متاح' : fmtNum(item.value))}</dd></div>)}</dl>
             <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400" data-testid="download-click-note">{DOWNLOAD_CLICK_NOTE}</p>
           </Card>

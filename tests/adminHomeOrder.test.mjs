@@ -44,7 +44,9 @@ test('the context counters moved into «مؤشرات تانية» instead of off
     'سجلات من تاريخ الإطلاق (2 ديسمبر)',
     'أقسام فيها شغل مستني'
   ]
-  for (const label of labels) assert.ok(details.includes(`label="${label}"`), label + ' left the screen entirely')
+  // 2026-12-11: the Pro count sits in the usage rows rather than on a tile of its own, so the check is that the label
+  // is still inside the section - not which attribute carries it.
+  for (const label of labels) assert.ok(details.includes(label), label + ' left the screen entirely')
 })
 
 test('the usage strip is gone from the home tab, and the three numbers only it carried moved with the indicators', () => {
