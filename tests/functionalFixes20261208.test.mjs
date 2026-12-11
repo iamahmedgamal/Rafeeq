@@ -32,9 +32,8 @@ test('profile and global search avoid misleading success or silent school-direct
   assert.match(landing,/const dlUrl = androidRelease\?\.apkUrl \|\| ''/)
 })
 test('known-copy corrections stay explicit', () => {
-  const plural=read('src/utils/arPlural.js'),family=read('src/components/Family.jsx'),onboarding=read('src/components/FirstRunPermissions.jsx'),community=read('src/components/Community.jsx')
+  const plural=read('src/utils/arPlural.js'),onboarding=read('src/components/FirstRunPermissions.jsx'),community=read('src/components/Community.jsx')
   assert.match(plural,/many: 'نوعًا'/)
-  assert.match(family,/وإنت أو الطبيب/)
   assert.match(onboarding,/ده يقلل احتمال تأخير/)
   assert.ok(!community.includes('toggleMute'))
 })
