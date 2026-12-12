@@ -47,3 +47,4 @@ export function mergedExpiry(playExpiresAt, current, nowMs = Date.now()) {
   const cur = current?.tier === 'pro' && current.status === 'active' ? Date.parse(current.expiresAt) : 0
   return cur > nowMs && cur > Date.parse(playExpiresAt) ? new Date(cur).toISOString() : playExpiresAt
 }
+
