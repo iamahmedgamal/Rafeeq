@@ -125,7 +125,29 @@ def main():
             tap(point)
             time.sleep(1.5)
 
-    # «حسابي» is where the card lives.
+    # The home banner is the primary entry: if it is up, this is the path a person actually takes.
+    home_banner = False
+    for _ in range(6):
+        if 'فيه تحديث جديد' in screen_text():
+            home_banner = True
+            break
+        time.sleep(2.0)
+    if home_banner:
+        shot('02-update-banner.png')
+        result['steps'].append({'step': '02-update-banner', 'state': 'found'})
+        root = dump()
+        point = find(root, 'حدّث') if root is not None else None
+        if point is None:
+            result['steps'].append({'step': '03-download-button', 'state': 'label-not-found'})
+            (OUT / '03-home-screen.txt').write_text(screen_text(), encoding='utf-8')
+            return result
+        tap(point)
+        result['steps'].append({'step': '03-download-button', 'label': 'حدّث', 'state': 'tapped'})
+        time.sleep(3.0)
+        shot('03-downloading.png')
+        return _finish_install(result)
+
+    # «حسابي» is the second entry, and the card there has its own button.
     root = dump()
     point = find(root, 'حسابي') if root is not None else None
     if point is None:
@@ -158,18 +180,36 @@ def main():
     root = dump()
     point = find(root, 'نزّل وثبّت') if root is not None else None
     if point is None:
+        for _ in range(4):
+            adb('shell', 'input', 'swipe', '360', '1600', '360', '1000', '220', check=False)
+            time.sleep(1.0)
+            root = dump()
+            point = find(root, 'نزّل وثبّت') if root is not None else None
+            if point is not None:
+                break
+    if point is None:
         result['steps'].append({'step': '03-download-button', 'state': 'label-not-found'})
+        (OUT / '03-profile-screen.txt').write_text(screen_text(), encoding='utf-8')
         return result
     tap(point)
     result['steps'].append({'step': '03-download-button', 'state': 'tapped'})
     time.sleep(3.0)
     shot('03-downloading.png')
+    return _finish_install(result)
+
+
+def _finish_install(result):
+    """From a pressed download button to a package manager answer, shared by both entries."""
 
     # 18.8 MB on a cold emulator, then the fingerprint check, then the installer activity.
     installer_seen = False
     for _ in range(60):
         text = screen_text()
-        if 'تثبيت' in text or 'تحديث' in text or 'Install' in text or 'Update' in text or 'unknown apps' in text:
+        # The installer is a system dialog: a confirm word next to a cancel word. Matching a bare «تثبيت» also
+        # matched the app's own notice («كمّل التثبيت من شاشة أندرويد»), which is not an installer.
+        confirm = ('تثبيت' in text or 'تحديث' in text or 'Install' in text or 'Update' in text)
+        cancel = ('إلغاء' in text or 'Cancel' in text)
+        if 'unknown apps' in text or (confirm and cancel):
             installer_seen = True
             break
         if 'مش مطابقة' in text:
