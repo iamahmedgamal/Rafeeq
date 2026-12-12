@@ -31,12 +31,12 @@ export async function loadPlayPlans(ids = PLAY_PLAN_IDS, plugin) {
     return product ? { id, productId: product.identifier, priceString: product.priceString, title: product.title } : null
   }).filter(Boolean)
 }
-export async function verifyWithServer(purchaseToken, getIdToken, fetchImpl = fetch) {
+export async function verifyWithServer(purchaseToken, getIdToken, fetchImpl = fetch, claim = {}) {
   const idToken = await getIdToken()
   const res = await fetchImpl(apiUrl('/api/promo'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
-    body: JSON.stringify({ action: 'play_verify', purchaseToken })
+    body: JSON.stringify({ action: 'play_verify', purchaseToken, ...(claim.productId ? { productId: claim.productId } : {}) })
   })
   const data = await res.json().catch(() => ({}))
   if (!res.ok) throw Object.assign(new Error(data.error || 'تعذر تفعيل الاشتراك'), { status: res.status })
@@ -54,7 +54,7 @@ export async function buyPlayPlan(productId, { getIdToken, plugin, store = globa
   const token = String(tx?.transactionId || '')
   if (!token) throw new Error('جوجل بلاي ما رجّعش بيانات الشراء')
   store?.setItem(TOKEN_KEY, token)
-  const out = await verifyWithServer(token, getIdToken, fetchImpl)
+  const out = await verifyWithServer(token, getIdToken, fetchImpl, { productId })
   store?.setItem(CHECK_KEY, String(Date.now()))
   return out
 }

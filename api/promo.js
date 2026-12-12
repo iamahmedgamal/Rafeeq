@@ -2,7 +2,7 @@ import {paymentStatusMatches} from '../src/admin/paymentStatusReview.js'
 import { grantRenewalGrace } from '../server/_renewalGrace.js'
 import { submitPaymentReply } from '../server/_paymentReply.js'
 import { randomUUID } from 'node:crypto'
-import { PLAY_SCOPE, acknowledgePlaySubscription, allowedPlayProducts, cleanPlayToken, entitlementFromSubscriptionV2, fetchPlaySubscription, mergedExpiry, playTokenId } from '../server/_playVerify.js'
+import { PLAY_SCOPE, acknowledgePlaySubscription, allowedPlayProducts, carriedTerm, cleanPlayToken, entitlementFromSubscriptionV2, fetchPlaySubscription, isSupersededPurchase, mergedExpiry, playTokenId, termAfterRevoke } from '../server/_playVerify.js'
 import { isReceiptImage, isReceiptPdf } from '../src/utils/receiptImage.js'
 import { getProPlans } from '../src/utils/planPricing.js'
 import { savePaymentSubmission } from '../server/_paymentSubmission.js'
@@ -209,13 +209,29 @@ export default async function handler(req, res) {
         }
         const ent = entitlementFromSubscriptionV2(got.data, allowedPlayProducts())
         if (ent.ok) { kept++; continue }
+        if (isSupersededPurchase(got.data, ent)) {
+          // Google replaced this token with a newer one for the same subscription (an upgrade, a downgrade or a
+          // resubscribe). The replacement token holds the live term, so this is not a refund: the record is marked
+          // as replaced and the term stays where it is.
+          kept++
+          const marked = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: [
+            partialUpdateWrite(doc.name, { ackPending: false, supersededAt: nowIso, supersededReason: 'linked_purchase_token' }, { updateTime: doc.updateTime })
+          ] }) }).catch(() => null)
+          if (!(marked && marked.ok)) commitFailed++
+          continue
+        }
         revoked++
         const auditId = `play_ack_${uid}_${nowMs}`
-        const pulled = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: [
-          partialUpdateWrite(doc.name, { tier: 'free', status: 'refunded', expiresAt: nowIso, ackPending: false, revokedAt: nowIso, revokedReason: ent.reason || 'not_active' }, { updateTime: doc.updateTime }),
-          partialUpdateWrite(`${docRoot}/communityProfiles/${uid}`, { isPro: false, proAppearanceUntil: '' }),
-          partialUpdateWrite(`${docRoot}/proAuditLogs/${auditId}`, { action: 'play_ack_revoke', uid, reason: ent.reason || 'not_active', state: ent.state || '', at: nowIso }, { exists: false })
-        ] }) }).catch(() => null)
+        // The refund takes the Play term. A receipt-paid term that ran longer is put back rather than wiped, and
+        // when there is one the account keeps Pro and the profile is left alone.
+        const term = termAfterRevoke(sub, nowMs)
+        const keepPro = term.tier === 'pro'
+        const writes = [
+          partialUpdateWrite(doc.name, { tier: term.tier, status: term.status, expiresAt: term.expiresAt, source: term.source, ackPending: false, revokedAt: nowIso, revokedReason: ent.reason || 'not_active' }, { updateTime: doc.updateTime }),
+          partialUpdateWrite(`${docRoot}/proAuditLogs/${auditId}`, { action: keepPro ? 'play_ack_revoke_carried' : 'play_ack_revoke', uid, reason: ent.reason || 'not_active', state: ent.state || '', at: nowIso }, { exists: false })
+        ]
+        if (!keepPro) writes.push(partialUpdateWrite(`${docRoot}/communityProfiles/${uid}`, { isPro: false, proAppearanceUntil: '' }))
+        const pulled = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) }).catch(() => null)
         if (!(pulled && pulled.ok)) commitFailed++
       }
       // A refused write means the hour did nothing, and a green run would hide that. The next run retries the same
@@ -235,23 +251,46 @@ export default async function handler(req, res) {
       if (got.error) return res.status(got.error === 404 || got.error === 410 ? 404 : 503).json({ error: 'تعذر التأكد من الاشتراك من جوجل بلاي. جرّب بعد شوية.' })
       const ent = entitlementFromSubscriptionV2(got.data, allowedPlayProducts())
       if (!ent.ok) return res.status(400).json({ error: 'الاشتراك مش فعّال حالياً على جوجل بلاي', reason: ent.reason })
+      // The client names the plan it sold; the term itself still comes from Google. A disagreement about the
+      // plan is a bug on one side, and activating either answer would grant a term nobody priced.
+      const claimedProduct = String(req.body.productId || '').trim()
+      if (claimedProduct && claimedProduct !== ent.productId) return res.status(400).json({ error: 'المنتج مش مطابق للشراء', reason: 'product_mismatch' })
       const nowIso = new Date().toISOString()
+      // The purchase can name the Rafeeq account it was made for. Google echoes it on every verify, so a token
+      // bought on one account is refused on another before it is ever bound here: binding on first claim alone
+      // let a token work for whoever presented it first rather than for whoever paid.
+      if (ent.accountId && ent.accountId !== user.uid) return res.status(409).json({ error: 'الاشتراك ده مربوط بحساب تاني' })
       const tokId = playTokenId(purchaseToken)
       const tokRes = await fetch(`${base}/playPurchases/${tokId}`, { headers: fsHeaders })
       const tokDoc = tokRes.ok ? await tokRes.json() : null
       if (tokDoc && fromFsDoc(tokDoc).uid !== user.uid) return res.status(409).json({ error: 'الاشتراك ده مربوط بحساب تاني' })
+      // An upgrade, downgrade or resubscribe issues a new token linked to the one it replaces. The link is the
+      // same subscription, so it cannot move to a second account, and the replaced token is marked as replaced.
+      const linkedToken = ent.linkedToken ? cleanPlayToken(ent.linkedToken) : ''
+      const linkedId = linkedToken ? playTokenId(linkedToken) : ''
+      const linkedRes = linkedId ? await fetch(`${base}/playPurchases/${linkedId}`, { headers: fsHeaders }) : null
+      if (linkedRes && !linkedRes.ok && linkedRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة سجل الشراء' })
+      const linkedDoc = linkedRes && linkedRes.ok ? await linkedRes.json() : null
+      if (linkedDoc && fromFsDoc(linkedDoc).uid !== user.uid) return res.status(409).json({ error: 'الاشتراك ده مربوط بحساب تاني' })
       const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(user.uid)}`, { headers: fsHeaders })
       if (!subRes.ok && subRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الاشتراك الحالي' })
       const subDoc = subRes.ok ? await subRes.json() : null
       const curSub = subDoc ? fromFsDoc(subDoc) : null
       const expiresAt = mergedExpiry(ent.expiresAt, curSub)
+      // A receipt-paid term that runs longer than this Play purchase is carried, not overwritten: the two
+      // payments are separate and a Play refund may only take the Play term back.
+      const carried = carriedTerm(curSub, ent.expiresAt)
       const startsAt = (curSub?.tier === 'pro' && curSub.startsAt) || ent.startsAt || nowIso
       const docBase = `projects/${sa.project_id}/databases/(default)/documents`
-      const commit = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: [
-        { currentDocument: tokDoc ? { updateTime: tokDoc.updateTime } : { exists: false }, update: { name: `${docBase}/playPurchases/${tokId}`, fields: toFsDoc({ uid: user.uid, productId: ent.productId, lastVerifiedAt: nowIso, state: ent.state, test: Boolean(ent.test), purchaseToken }) } },
-        { currentDocument: subDoc ? { updateTime: subDoc.updateTime } : { exists: false }, update: { name: `${docBase}/subscriptions/${user.uid}`, fields: { uid: toFsValue(user.uid), email: toFsValue(user.email), tier: toFsValue('pro'), packageName: toFsValue('Pro'), status: toFsValue('active'), startsAt: toFsValue(startsAt), expiresAt: toFsValue(expiresAt), source: toFsValue('google_play'), playProductId: toFsValue(ent.productId), playTest: toFsValue(Boolean(ent.test)), playTokenId: toFsValue(tokId), ackPending: toFsValue(Boolean(ent.needsAck)), updatedAt: toFsValue(nowIso) } } },
+      const writes = [
+        { currentDocument: tokDoc ? { updateTime: tokDoc.updateTime } : { exists: false }, update: { name: `${docBase}/playPurchases/${tokId}`, fields: toFsDoc({ uid: user.uid, productId: ent.productId, lastVerifiedAt: nowIso, state: ent.state, test: Boolean(ent.test), purchaseToken, ...(linkedToken ? { linkedPurchaseToken: linkedToken } : {}) }) } },
+        { currentDocument: subDoc ? { updateTime: subDoc.updateTime } : { exists: false }, update: { name: `${docBase}/subscriptions/${user.uid}`, fields: { uid: toFsValue(user.uid), email: toFsValue(user.email), tier: toFsValue('pro'), packageName: toFsValue('Pro'), status: toFsValue('active'), startsAt: toFsValue(startsAt), expiresAt: toFsValue(expiresAt), source: toFsValue('google_play'), playProductId: toFsValue(ent.productId), playTest: toFsValue(Boolean(ent.test)), playTokenId: toFsValue(tokId), playExpiresAt: toFsValue(ent.expiresAt), carriedOverExpiresAt: toFsValue(carried?.expiresAt || ''), carriedOverSource: toFsValue(carried?.source || ''), ackPending: toFsValue(Boolean(ent.needsAck)), updatedAt: toFsValue(nowIso) } } },
         partialUpdateWrite(`${docBase}/communityProfiles/${user.uid}`, { isPro: true, proAppearanceUntil: expiresAt })
-      ] }) })
+      ]
+      // The replaced token is written as replaced in the same commit as the grant, so the hourly retry reads an
+      // upgrade as an upgrade instead of finding a dead purchase on an account that is paying.
+      if (linkedDoc) writes.push(partialUpdateWrite(`${docBase}/playPurchases/${linkedId}`, { supersededBy: tokId, supersededAt: nowIso }, { updateTime: linkedDoc.updateTime }))
+      const commit = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
       if (!commit.ok) return res.status(409).json({ error: 'تعذر تفعيل الاشتراك، حاول مرة أخرى' })
       // The grant above is committed already. Google refunds an unacknowledged purchase after three days, so the
       // outcome is written down instead of thrown away and the hourly job in this file picks it up.
