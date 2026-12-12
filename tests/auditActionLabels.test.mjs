@@ -23,7 +23,9 @@ test('every action the code writes has an Arabic label', () => {
   assert.deepEqual(missing, [], 'actions without an Arabic label: ' + missing.join(', '))
 })
 
-test('an unknown action still answers in Arabic', () => {
+test('an unknown action still answers in Arabic, and names the id it does not know', () => {
   assert.equal(auditActionLabel('pricing_update'), 'تحديث الأسعار')
-  assert.equal(auditActionLabel('some_new_action'), 'عملية غير معروفة')
+  // 2026-12-12: «عملية غير معروفة» on its own left the reader with nothing to look up. The unknown id is printed with
+  // it, so the next person can add the label instead of guessing which operation the row meant.
+  assert.equal(auditActionLabel('some_new_action'), 'عملية غير معروفة: some_new_action')
 })

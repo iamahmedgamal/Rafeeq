@@ -553,6 +553,9 @@ function AdminSession({s}){
     const availableSources={
       settings:async()=>{const snapshot=await getDocFromServer(doc(db,'settings','app'));return snapshot.data()??null},
       eventsTotal:()=>cnt(query(col('events'),where('ts','>=',LAUNCH_CUTOFF_DATE))),
+      // Every event row, no date filter: the since-launch count above is the one the chart's all-environment figure shows,
+      // and it reads as a total unless the screen can say how big the whole collection is (9,403 on 2026-12-12).
+      eventsAll:()=>cnt(query(col('events'))),
       installs:()=>cnt(query(col('events'),where('p','==','install'),where('ts','>=',LAUNCH_CUTOFF_DATE))),
       usersTotal:canReadUsers?()=>cnt(query(col('users'))):null,
       // staff used to be read here (the admins collection) and no screen ever consumed d.staff: the staff tab renders
@@ -613,7 +616,7 @@ function AdminSession({s}){
     const result=Object.fromEntries(await Promise.all(Object.entries(sources).map(async ([key,read])=>[key,await readAdminSource(read)])))
     if(revision!==loadRevision.current){activeLoad.current=false;return}
     const previous=dataSnapshot.current,retained=(key,value)=>result[key]||{state:previous.sources?.[key]||'not_requested',value}
-    const settings=retained('settings',settingsRaw.current),eventsTotal=retained('eventsTotal',previous.st?.events),installs=retained('installs',previous.st?.installs),usersTotal=retained('usersTotal',previous.st?.usersTotal),users=retained('users',previous.users),events=retained('events',previous.events),redemptions=retained('redemptions',previous.redemptions),payments=retained('payments',previous.payReqs),profiles=retained('profiles',previous.cProfs),subs=retained('subs',previous.subs),ai=retained('ai',null),tokens=retained('tokens',previous.tokensCount),userCounts=retained('userCounts',previous.st?.userCounts),subsCount=retained('subsCount',previous.st?.subsCount)
+    const settings=retained('settings',settingsRaw.current),eventsTotal=retained('eventsTotal',previous.st?.events),eventsAll=retained('eventsAll',previous.st?.eventsAll),installs=retained('installs',previous.st?.installs),usersTotal=retained('usersTotal',previous.st?.usersTotal),users=retained('users',previous.users),events=retained('events',previous.events),redemptions=retained('redemptions',previous.redemptions),payments=retained('payments',previous.payReqs),profiles=retained('profiles',previous.cProfs),subs=retained('subs',previous.subs),ai=retained('ai',null),tokens=retained('tokens',previous.tokensCount),userCounts=retained('userCounts',previous.st?.userCounts),subsCount=retained('subsCount',previous.st?.subsCount)
     const apd=settings.value||{}
     const apkUrl=apd.apkUrl||'',appNotice=apd.notice||''
     if(Object.hasOwn(result,'settings')&&sourceHasData(settings.state)){
@@ -626,7 +629,7 @@ function AdminSession({s}){
     if(Object.hasOwn(result,'ai'))setAiStats(summarizeAiUsage(ai.value))
     const prev=dataSnapshot.current
     const nextData={...prev,
-      st:{events:eventsTotal.value,installs:installs.value,usersTotal:usersTotal.value,userCounts:userCounts.value,subsCount:subsCount.value},
+      st:{events:eventsTotal.value,eventsAll:eventsAll.value,installs:installs.value,usersTotal:usersTotal.value,userCounts:userCounts.value,subsCount:subsCount.value},
       users:users.value||[],events:events.value||[],redemptions:redemptions.value||[],
       payReqs:payments.value||[],cProfs:profiles.value||[],subs:subs.value||[],subsLoaded:sourceHasData(subs.state),apk:sourceHasData(settings.state)?apkUrl:prev.apk,
       notice:sourceHasData(settings.state)?appNotice:prev.notice,tokensCount:tokens.value,
@@ -1277,7 +1280,13 @@ function AdminSession({s}){
               <div><label className="mb-1 block text-xs font-bold">رابط Google Play (عند النشر يتحول زر الموقع تلقائياً)</label><input className={inp} dir="ltr" value={playUrl} onChange={e=>setPlayUrl(e.target.value)} placeholder="https://play.google.com/store/apps/details?id=eg.rafeeq.app"/></div>
               <div><label className="mb-1 block text-xs font-bold">رسالة تنبيه عامة أعلى التطبيق (اختياري)</label><input className={inp} value={notice} onChange={e=>setNotice(e.target.value)} placeholder="اتركه فارغاً لإخفاء التنبيه"/></div>
               <p className="text-xs font-bold text-brand">بناء اللوحة اللي بتقرا منها: v{APP_VERSION} (Build {APP_BUILD})</p>
-              <p className="text-xs">{publishedRelease?<>آخر بناء منشور (من release API): <bdi dir="ltr">v{publishedRelease.version||'—'} · Build {publishedRelease.build}</bdi>{latestBuild!==''&&Number(latestBuild)!==publishedRelease.build&&<> · المخزّن <bdi dir="ltr">{latestBuild}</bdi> متأخر عنه</>}</>:'آخر بناء منشور: لسه ما اتقرأش'}</p><div className="grid grid-cols-1 gap-2 sm:grid-cols-2"><Field label="أحدث رقم بناء OTA المنشور" hint="الرقم اللي اللوحة بتقارن بيه نسخة المستخدم. بيتغير لما تحفظ الإعدادات."><input className={inp} dir="ltr" type="number" value={latestBuild} onChange={e=>setLatestBuild(e.target.value)} placeholder="مثال: 175"/></Field></div>
+              <p className="text-xs">{publishedRelease?<>آخر بناء منشور (من release API): <bdi dir="ltr">v{publishedRelease.version||'—'} · Build {publishedRelease.build}</bdi>{latestBuild!==''&&Number(latestBuild)!==publishedRelease.build&&<> · المخزّن <bdi dir="ltr">{latestBuild}</bdi> متأخر عنه</>}</>:'آخر بناء منشور: لسه ما اتقرأش'}</p>{/* src/utils/releases.js decides the update UI: remote.build comes from the release manifest the app reads, and
+                cfg.latestBuild is only the fallback for when that read fails. So the number below is not the gate, but it
+                must not fall behind the published build either: with the manifest unread, every install between the two
+                would be told it is current. The button targets the published build, never the newest test build - nobody
+                can install a test build from the published APK link. */}
+              {publishedRelease&&latestBuild!==''&&Number(latestBuild)<Number(publishedRelease.build)&&<div data-testid="ota-fallback-behind" className="mt-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200"><p className="font-bold">المخزّن {latestBuild} أقدم من آخر بناء منشور {publishedRelease.build}.</p><p className="mt-1">البوّابة اللي التطبيق بيقارن بيها هي بناء المنشور من release API. الرقم المخزّن بديل بيتستخدم لو قراءة المنشور فشلت — ولو فضل أقدم، المستخدمين بين الاتنين مش هيتعرض عليهم التحديث في الحالة دي.</p><Button size="sm" className="mt-2" onClick={()=>setLatestBuild(String(publishedRelease.build))}>حدّث المخزّن لبناة المنشور ({publishedRelease.build})</Button></div>}
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2"><Field label="أحدث رقم بناء OTA المنشور" hint="بديل بيتقارن بيه التطبيق لو قراءة المنشور فشلت. بيتغير لما تحفظ الإعدادات."><input className={inp} dir="ltr" type="number" value={latestBuild} onChange={e=>setLatestBuild(e.target.value)} placeholder="مثال: 175"/></Field></div>
               <div className="space-y-2 rounded-xl border border-line p-3 dark:border-night-line">
                 <h4 className="text-sm font-bold">مصادر تعريفات المرافق</h4>
                 <p className="text-xs">سجّل رابط التعريفة المطابقة للأرقام في الحاسبة وتاريخ مراجعتها. لو المصدر مفقود، الحاسبة هتعرض إن الأرقام محتاجة مراجعة.</p>

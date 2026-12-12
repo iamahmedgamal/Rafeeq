@@ -15,6 +15,8 @@ test('مفيش بحث مستخدمين تاني في Admin.jsx من غير input
     assert.ok(!admin.includes(dead), `${dead} رجع تاني لـ Admin.jsx وهو مش مربوط بأي input`)
   }
   assert.ok(!admin.includes('setDbQ('), 'setDbQ لسه بيتنده في مكان')
-  assert.ok(adminUsers.includes('aria-label="البحث في المستخدمين"'), 'بحث المستخدمين الشغّال اتشال')
+  // 2026-12-12: the box now says what it searches. It still searches only the loaded rows, so the accessible name says
+  // «المحمّلة» instead of claiming the whole user base. The assertion is about the working search surviving, not the label.
+  assert.ok(adminUsers.includes('aria-label="بحث في السجلات المحمّلة"'), 'بحث المستخدمين الشغّال اتشال')
   assert.ok(adminUsers.includes('value={q}'), 'خانة البحث في AdminUsers مش مربوطة بالحالة')
 })
