@@ -23,7 +23,7 @@ export function releaseSample(d, minimum) {
   return { state: 'ready', count: users.length, knownBuilds: known.length, missingBuilds: users.length - known.length, unversioned, outdated: validBuild(minimum) ? known.filter(user => Number(user.appBuild) < Number(minimum)).length : null, versions: [...versions].map(([label, value]) => ({ label, value })) }
 }
 
-export function releaseFormError(r, published) {
+export function releaseFormError(r, published, baseline = null) {
   // One message per field. The three used to share one sentence, so a reader whose version number was fine got a
   // complaint about the version number when the missing piece was the download link.
   if (!/^\d+\.\d+\.\d+$/.test(String(r.latestVersion || ''))) return 'رقم إصدار لازم يكون تلات أرقام مفصولة بنقط، زي 2.10.58.'
@@ -39,13 +39,24 @@ export function releaseFormError(r, published) {
   // own: comparing the draft against a number nobody read would write a build that does not exist.
   if (published) {
     if (published.state !== 'ready' || !published.build) return 'الحفظ متوقف لحد ما يتقرا الإصدار المنشور: مش هنقارن بناء المسودة بإصدار مش معروف.'
-    if (Number(r.latestBuild) !== Number(published.build)) return `بناء المسودة ${Number(r.latestBuild)}، والبناء المنشور ${Number(published.build)}. الحفظ متوقف لحد ما الرقمين يتفقوا: اللي بيتنشر هو المنشور، فمسودة برقم تاني بتكتب رقم مش مطابق.`
+    // A build that already lagged the published release is a state the screen names with its own banner. Refusing
+    // every save because of it makes the notes, the mode and the rest of the form unsavable until someone re-aligns
+    // numbers they did not touch. The refusal belongs to a person moving the build away from the published one in
+    // this edit, which is the case that would write a build nobody published.
+    const stored = baseline && Number(baseline.latestBuild) > 0 ? Number(baseline.latestBuild) : null
+    const movingBuild = stored === null || Number(r.latestBuild) !== stored
+    if (movingBuild && Number(r.latestBuild) !== Number(published.build)) return `بناء المسودة ${Number(r.latestBuild)}، والبناء المنشور ${Number(published.build)}. الحفظ متوقف لحد ما الرقمين يتفقوا: اللي بيتنشر هو المنشور، فمسودة برقم تاني بتكتب رقم مش مطابق.`
     // A fingerprint the server already knows must not be dropped by the form. An empty field here is not "no
     // fingerprint exists"; it is a release record that loses the one the published APK already has.
     if (published.apkSha256 && !String(r.apkSha256 || '').trim()) return `الإصدار المنشور مسجّل ببصمة (${String(published.apkSha256).slice(0, 12)}…)، والفورم بلا بصمة. الحفظ متوقف: إصدار بلا بصمة معناه جهاز مش قادر يتحقق من الملف. اضغط «قراءة من الإصدار المنشور» عشان تنقل البصمة.`
   }
   return ''
 }
+
+// Said when the stored draft already lags the published release. It states the difference and keeps the two apart:
+// the draft stays on its own number, the published release is what people run, and nothing is blocked that this
+// difference does not touch.
+export const releaseBuildMismatchText = (draft, published) => `بناء المسودة ${Number(draft)}، والبناء المنشور ${Number(published)}. المسودة بتتحفظ برقمها، وباقي الحقول بتتحفظ عادي. اللي بيوصل للناس هو المنشور. لما تحب المسودة تاخد أرقام المنشور، اضغط «استخدم أرقام الإصدار المنشور».`
 
 export function notificationAcceptance(result) {
   if (result?.skipped) return 'لم يُرسل إشعار. لا توجد رموز مستهدفة أو إعداد الإرسال غير متاح.'

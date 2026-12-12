@@ -22,7 +22,7 @@ import { readAdminSource, sourceMessage } from './sourceStatus'
 import { useMetricClock } from './useMetricClock'
 import { ledgerAccountLabel } from './referralLabels'
 import { adminApi } from './api'
-import { notificationAcceptance, releaseFormError, releaseSample, validReleaseManifest, validReleaseSettings, validReleaseSha } from './releaseMetrics'
+import { notificationAcceptance, releaseFormError, releaseSample, validReleaseManifest, validReleaseSettings, validReleaseSha, releaseBuildMismatchText } from './releaseMetrics';
 import { RELEASE_MODE_LABELS, publishedOf, releaseSaveState } from './releaseReadiness'
 
 export function AdminReferrals({ d, openUser360, pageInfo, onLoadMore, paging }) {
@@ -324,7 +324,9 @@ export function AdminReleases({ d, setMsg }) {
       ? `واللي على الخادم دلوقتي نفس الرقم (بناء ${serverNumber})`
       : `واللي على الخادم دلوقتي بناء ${serverNumber}، والحفظ هو اللي هيوصّل الفورم ليه`
   const saveState = releaseSaveState({ settingsState, manifestState, manifest, latestBuild: r.latestBuild })
-  const formError = releaseFormError(r, settingsState === 'ready' ? { state: manifestState, build: publishedRelease, apkSha256: publishedSha } : null)
+  // The baseline is what this form was loaded with: the build refusal only applies to a build this edit moves, so a
+  // stored draft that already lags the published release can still save its notes and mode.
+  const formError = releaseFormError(r, settingsState === 'ready' ? { state: manifestState, build: publishedRelease, apkSha256: publishedSha } : null, releaseInitial)
   const sourceLabel = sourceMessage(sample.state)
   const sampleFoot = sample.state === 'ready' ? `من ${sample.count} سجل محمّل، حتى 50. بناء معروف: ${sample.knownBuilds}؛ بناء غير معروف: ${sample.missingBuilds}. مش إجمالي المستخدمين أو الأجهزة.` : sourceLabel
   const previewState = releasePreview({ latestBuild: r.latestBuild, minSupportedBuild: r.minSupportedBuild, updateMode: r.updateMode, previewBuild })
@@ -360,9 +362,14 @@ export function AdminReleases({ d, setMsg }) {
         equalActions actions={<><Button disabled={saving||sending||!!releaseReview||settingsState==='loading'} onClick={()=>{if(!releaseDirty||window.confirm('إعادة القراءة تستبدل مسودة الإصدار. تكمل؟'))setReloadRelease(x=>x+1)}}>إعادة قراءة إعدادات الإصدار</Button><Button onClick={syncFromManifest} disabled={settingsState !== 'ready' || !manifest || saving||!!releaseReview}>🔄 قراءة من الإصدار المنشور</Button><Button onClick={announce} disabled={settingsState !== 'ready' || sending || saving || !!releaseReview||!!formError}><Megaphone size={14} />{sending ? 'جاري الإرسال…' : 'إشعار الكل بالتحديث'}</Button><Button variant="primary" onClick={save} disabled={settingsState !== 'ready' || saving || !!releaseReview||!!formError}><Save size={14} />{saving ? 'جاري الحفظ…' : 'حفظ'}</Button></>} />
       {settingsState === 'loading' && <p role="status" className="mb-3 text-sm">جاري تحميل إعدادات الإصدار من الخادم. الحفظ متوقف لحد تأكيد القراءة.</p>}
       {settingsState !== 'loading' && settingsState !== 'ready' && <div role="alert" className="mb-3 text-sm text-rose-700 dark:text-rose-300">إعدادات الإصدار ما اتحمّلتش: {sourceMessage(settingsState)}. الحفظ متوقف، مش هنكتب قيماً افتراضية.<Button onClick={() => setReloadRelease(value => value + 1)}>إعادة قراءة إعدادات الإصدار</Button></div>}
-      {settingsState === 'ready' && formError && saveState && <div role="alert" className="mb-3 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm leading-6 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
+      {settingsState === 'ready' && saveState === 'build-mismatch' && <div role="alert" className="mb-3 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm leading-6 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
+        <span className="block">{releaseBuildMismatchText(r.latestBuild, publishedRelease)}</span>
+        {formError && <span className="mt-2 block">{formError}</span>}
+        <Button className="mt-2" onClick={syncFromManifest}>استخدم أرقام الإصدار المنشور</Button>
+      </div>}
+      {settingsState === 'ready' && saveState && saveState !== 'build-mismatch' && formError && <div role="alert" className="mb-3 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm leading-6 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
         <span className="block">{formError}</span>
-        <Button className="mt-2" onClick={saveState === 'build-mismatch' ? syncFromManifest : () => setReloadRelease(value => value + 1)}>{saveState === 'build-mismatch' ? 'استخدم أرقام الإصدار المنشور' : 'إعادة قراءة إعدادات الإصدار'}</Button>
+        <Button className="mt-2" onClick={() => setReloadRelease(value => value + 1)}>إعادة قراءة إعدادات الإصدار</Button>
       </div>}
       {settingsState === 'ready' && formError && !saveState && <p role="alert" className="mb-3 text-sm text-amber-700 dark:text-amber-300">{formError}</p>}
       <div className="mb-3 rounded-2xl border border-line bg-paper p-4 dark:border-night-line dark:bg-night">

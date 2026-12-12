@@ -6,7 +6,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { releaseSaveState, publishedOf, RELEASE_MODE_LABELS } from '../src/admin/releaseReadiness.js'
-import { releaseFormError } from '../src/admin/releaseMetrics.js'
+import { releaseFormError, releaseBuildMismatchText as releaseDraftLagText } from '../src/admin/releaseMetrics.js'
 
 const published = { version: '3.4.0', build: 398, apkUrl: 'https://example.test/app.apk' }
 const validForm = { latestVersion: '3.4.0', latestBuild: '400', apkUrl: 'https://example.test/app.apk', minSupportedBuild: '', updateMode: 'optional', showWhatsNew: true, apkSha256: '', releaseNotesAr: '', releaseNotesEn: '' }
@@ -57,9 +57,16 @@ test('the screen keeps no sentence of its own and shows the refusal with the act
   assert.ok(metrics.includes('والبناء المنشور'), 'the refusal sentence lives in the form validation')
   assert.ok(!screen.includes('والبناء المنشور'), 'the screen does not carry a second copy of it')
   assert.ok(!screen.includes('مش هنقارن بناء المسودة'), 'nor of the unread one')
-  assert.match(screen, /formError && saveState && <div role="alert"/, 'the refusal is rendered in one place')
-  assert.match(screen, /saveState === 'build-mismatch' \? syncFromManifest : \(\) => setReloadRelease/, 'a mismatch offers the published numbers, an unread release offers the read again')
-  assert.ok((screen.match(/saveState && <div role="alert"/g) || []).length === 1, 'exactly one line states it')
+  // The banner is keyed on the state now, not on the refusal text: a stored draft that already lags the published
+  // release is stated there (with the align action) while the form still saves, so the sentence is no longer what
+  // renders it. What this line protects is unchanged: one place, with the action that settles it.
+  assert.match(screen, /saveState === 'build-mismatch' && <div role="alert"/, 'the mismatch is rendered in one place')
+  assert.match(screen, /onClick=\{syncFromManifest\}>استخدم أرقام الإصدار المنشور</, 'with the action that settles it')
+  assert.match(screen, /saveState !== 'build-mismatch' && formError && <div role="alert"/, 'an unread release keeps its own banner')
+  assert.match(screen, /setReloadRelease\(value => value \+ 1\)\}>إعادة قراءة إعدادات الإصدار</, 'and offers the read again')
+  // The two banners cannot both render: the second is excluded by the same state the first requires.
+  assert.match(screen, /settingsState === 'ready' && saveState === 'build-mismatch' && <div role="alert"/, 'the mismatch banner needs its own state')
+  assert.match(screen, /settingsState === 'ready' && saveState && saveState !== 'build-mismatch' && formError && <div role="alert"/, 'and the other banner excludes that state')
   assert.match(screen, /disabled=\{[^}]*!!formError\}[^>]*><Save/, 'the save button cannot be pressed past a refusal')
   assert.match(screen, /disabled=\{[^}]*!!formError\}[^>]*><Megaphone/, 'and the announce button is stopped with it')
 })
@@ -86,4 +93,18 @@ test('the review dialog reads in Arabic: no raw mode id, no Latin build or hash 
   assert.match(dialog, /RELEASE_MODE_LABELS\[releaseReview\?\.after\.updateMode\]/, 'the update mode is the same word the form uses')
   assert.equal(RELEASE_MODE_LABELS.optional, 'اختياري')
   assert.equal(RELEASE_MODE_LABELS.mandatory, 'إجباري')
+})
+
+// The stored draft can lag the published release without anyone touching the build number. That state belongs in the
+// banner, not in the save button: blocking every save meant the notes and the mode could not be saved at all until
+// someone re-aligned numbers they never edited. A build this edit actually moves is still refused.
+test('a lag the edit did not create does not block the save, a build the edit moves does', () => {
+  const baseline = { ...validForm, latestBuild: '385' }
+  const published398 = { state: 'ready', build: 398 }
+  assert.equal(releaseFormError(baseline, published398, baseline), '', 'an untouched lagging build saves')
+  assert.match(releaseFormError({ ...baseline, latestBuild: '397' }, published398, baseline), /بناء المسودة 397، والبناء المنشور 398/, 'a build moved off the published one is refused')
+  assert.equal(releaseFormError({ ...baseline, latestBuild: '398' }, published398, baseline), '', 'moving onto the published build is allowed')
+  assert.match(releaseFormError({ ...baseline, latestBuild: '385' }, published398), /بناء المسودة 385/, 'a caller with no baseline keeps the strict refusal')
+  assert.match(releaseDraftLagText('385', 398), /بناء المسودة 385، والبناء المنشور 398/)
+  assert.match(releaseDraftLagText('385', 398), /المسودة بتتحفظ برقمها/)
 })

@@ -48,7 +48,8 @@ test('the stat values are short state words, with the reason in the foot', () =>
 
 test('the build number is Arabic everywhere a person reads it', () => {
   const source = readFileSync(new URL('../src/admin/AdminGrowth.jsx', import.meta.url), 'utf8')
-  const shown = source.split('\n').filter(line => !/latestBuild|previewBuild|minSupportedBuild|previewCurrentBuild|APP_BUILD|EMPTY_RELEASE|knownBuilds|missingBuilds/.test(line))
+  // Import lines are module names, not copy a person reads, so they are excluded like the data identifiers below.
+  const shown = source.split('\n').filter(line => !/^\s*import\b/.test(line)).filter(line => !/latestBuild|previewBuild|minSupportedBuild|previewCurrentBuild|APP_BUILD|EMPTY_RELEASE|knownBuilds|missingBuilds/.test(line))
   const latin = shown.filter(line => /Build/.test(line))
   assert.deepEqual(latin, [], 'no Latin «Build» left in displayed copy')
   assert.match(source, /label="أقل بناء مدعوم"/, 'the field label is Arabic')
