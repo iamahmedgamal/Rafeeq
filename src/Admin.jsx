@@ -123,6 +123,9 @@ import {can,useAuthRole} from './adminAuth'
 import DateInput from './components/ui/DateInput.jsx'
 
 import { PAGE_SIZE, isFresh, lastReadText, mergePage } from './admin/pagedSources'
+// The tickets listener reads one page of the newest tickets, so any number counted from it covers that page and
+// nothing else. Named once here so the query and the sentence that quotes it cannot disagree.
+const TICKETS_PAGE = 150
 
 const col=n=>collection(db,n)
 const cnt=async q=>requireMetricCount((await getCountFromServer(q)).data().count)
@@ -655,7 +658,7 @@ function AdminSession({s}){
   useEffect(()=>{
     if(!role||!pageVisible)return
     const unsubs=[]
-    if(selectedTab==='tickets'&&can(s,'tickets'))unsubs.push(onSnapshot(query(col('tickets'),orderBy('ts','desc'),limit(150)),{includeMetadataChanges:true},snap=>{if(!snap.metadata.fromCache)setD(p=>({...p,tickets:snap.docs.map(x=>({...x.data(),id:x.id})),ticketsLoaded:true}))},()=>setD(p=>({...p,ticketsLoaded:false}))))
+    if(selectedTab==='tickets'&&can(s,'tickets'))unsubs.push(onSnapshot(query(col('tickets'),orderBy('ts','desc'),limit(TICKETS_PAGE)),{includeMetadataChanges:true},snap=>{if(!snap.metadata.fromCache)setD(p=>({...p,tickets:snap.docs.map(x=>({...x.data(),id:x.id})),ticketsLoaded:true}))},()=>setD(p=>({...p,ticketsLoaded:false}))))
     // The messages tab renders the notify tools and the audience list; nothing reads a message list, so no listener is
     // opened here. A listener that fed no screen only cost a read per visit, and its empty error handler hid that.
     // Presence is not polled globally. Its figure remains unavailable until a bounded source is requested.
@@ -906,7 +909,7 @@ function AdminSession({s}){
       </header>
       <main id="admin-main" tabIndex={-1} className="rf-admin-main mx-auto min-w-0 max-w-[1320px] space-y-5 px-4 py-6 lg:px-8">
         {!['home','tickets','promos'].includes(tab)&&(openCount>0||pendingPays>0)&&<div data-testid="admin-attention-bar" className="flex items-center justify-between gap-2 rounded-xl border border-line bg-paper px-3 py-2 text-xs font-semibold text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-200">
-          <span className="flex min-w-0 items-center gap-2 truncate"><span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />{openCount>0?`${openCount} تذكرة مفتوحة`:''}{openCount>0&&pendingPays>0?' · ':''}{pendingPays>0?`${pendingPays} دفع معلّق من آخر ${PAGE_SIZE} طلب`:''}</span>
+          <span className="flex min-w-0 items-center gap-2 truncate"><span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />{openCount>0?`${openCount} تذكرة مفتوحة من آخر ${TICKETS_PAGE}`:''}{openCount>0&&pendingPays>0?' · ':''}{pendingPays>0?`${pendingPays} دفع معلّق من آخر ${PAGE_SIZE} طلب`:''}</span>
           <div className="flex shrink-0 gap-1.5">
             {openCount>0&&<button type="button" onClick={()=>go('tickets')} className="min-h-11 sm:min-h-9 rounded-md px-2 py-1 text-xs font-semibold text-brand-light hover:bg-white/5">التذاكر</button>}
             {pendingPays>0&&<button type="button" onClick={()=>go('promos')} className="min-h-11 sm:min-h-9 rounded-md px-2 py-1 text-xs font-semibold text-brand-light hover:bg-white/5">الدفع</button>}
