@@ -201,16 +201,16 @@ jobs:
           version=$(grep -o 'versionName = "[^"]*"' app/build.gradle.kts | head -1 | cut -d'"' -f2)
           build=$(sed -n "s/.*playVersionCode *= *\([0-9]*\).*/\1/p" app/build.gradle.kts | head -1)
           out="$RUNNER_TEMP/rafeeq-native-${version}-build${build}.apk"
-          if "$apksigner" verify "$built" >/dev/null 2>&1; then
-            cp "$built" "$out"
-          else
-            "$tools/zipalign" -p -f 4 "$built" "$RUNNER_TEMP/aligned.apk"
-            "$apksigner" sign --ks "$STORE" --ks-pass "pass:$KEYSTORE_PASSWORD" \
-              --ks-key-alias "$KEY_ALIAS" --key-pass "pass:$KEY_PASSWORD" \
-              --in "$RUNNER_TEMP/aligned.apk" --out "$out"
-          fi
-          "$apksigner" verify --print-certs "$out" > "$RUNNER_TEMP/apk-certs.txt"
-          actual=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/apk-certs.txt" | head -1 | tr '[:upper:]' '[:lower:]')
+          # Signed here every time, whatever Gradle produced: trusting a signature the build made would be
+          # trusting the wrong key. Align, sign, then read the certificate back.
+          "$tools/zipalign" -p -f 4 "$built" "$RUNNER_TEMP/aligned.apk"
+          "$apksigner" sign --ks "$STORE" --ks-pass "pass:$KEYSTORE_PASSWORD" \
+            --ks-key-alias "$KEY_ALIAS" --key-pass "pass:$KEY_PASSWORD" \
+            --in "$RUNNER_TEMP/aligned.apk" --out "$out"
+          "$apksigner" verify --print-certs "$out" > "$RUNNER_TEMP/apk-certs.txt" 2>&1
+          cat "$RUNNER_TEMP/apk-certs.txt"
+          actual=$(grep -i 'certificate SHA-256 digest' "$RUNNER_TEMP/apk-certs.txt" | head -1 \
+            | sed 's/.*digest: *//' | tr -d ': ' | tr '[:upper:]' '[:lower:]')
           if [ -z "$actual" ] || [ "$actual" != "$EXPECTED" ]; then
             echo "::error::APK signer is $actual, not the published $EXPECTED. Refusing to keep it."
             exit 1
