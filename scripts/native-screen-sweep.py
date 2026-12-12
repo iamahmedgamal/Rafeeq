@@ -206,28 +206,41 @@ def main():
         else:
             unreachable.append({'screen': '10-pro-plans', 'why': 'no Pro entry on «حسابي»'})
 
-    # The rest of the lanes: reached from the home cards, which carry the app's own labels.
-    lanes = ['فواتير', 'بطاقات', 'مصروفات', 'العيلة', 'المدارس', 'مكاتب', 'بره مصر',
-             'أهداف', 'المنتجات', 'مجتمع', 'الوارد', 'الطوارئ', 'اسأل مجرب', 'البحث']
+    # Every tile the home screen actually offers, read from the screen instead of guessed from a list. A tile the
+    # build does not show (the Play build has no «بيتك») simply is not in the dump, so the sweep cannot claim it.
     point = find(dump(), 'الرئيسية')
     if point is not None:
         tap(point)
         time.sleep(2.0)
-    for label in lanes:
+    dismiss_overlays()
+    root = dump()
+    tiles = []
+    if root is not None:
+        for node in root.iter():
+            if node.get('clickable') == 'true':
+                label = (node.get('text') or '').strip()
+                if label and 2 <= len(label) <= 40 and label not in tiles and label not in (
+                        'الرئيسية', 'ورقك', 'مواصلات', 'صلاتك', 'حسابي', 'رجوع', 'رتّب الأقسام'):
+                    tiles.append(label)
+    for label in tiles[:14]:
         if time.time() - started > BUDGET_S:
-            unreachable.append({'screen': label, 'why': 'time budget'})
+            unreachable.append({'screen': 'tile:' + label, 'why': 'time budget'})
             continue
+        point = find(dump(), 'الرئيسية')
+        if point is not None:
+            tap(point)
+            time.sleep(1.6)
         root = dump()
-        point = find(root, label, exact=False)
-        if point is None:
-            unreachable.append({'screen': label, 'why': 'label not on the home screen'})
+        target = find(root, label)
+        if target is None:
+            unreachable.append({'screen': 'tile:' + label, 'why': 'tile not on the home screen'})
             continue
-        tap(point)
+        tap(target)
         time.sleep(2.6)
         dismiss_overlays()
-        capture('lane-' + label.replace(' ', '-'), record)
+        capture('tile-' + re.sub(r'\s+', '-', label), record)
         back()
-        time.sleep(1.0)
+        time.sleep(0.9)
 
     (OUT / 'sweep.json').write_text(json.dumps(
         {'screens': record, 'unreachable': unreachable, 'alive': alive()}, ensure_ascii=False, indent=2), encoding='utf-8')
