@@ -740,7 +740,9 @@ function AdminSession({s}){
     // biggest pile but not the daily job, so it sits low and never leads.
     ['home','الرئيسية','daily',true],
     ['users','المستخدمون','daily',can(s,'outbound')||can(s,'tickets')],
-    ['tickets',`الدعم الفني`,'daily',can(s,'tickets'),openCount],
+    // A flag, not a number: openCount is the open tickets inside the newest TICKETS_PAGE rows, and the sidebar
+    // cannot print a total it never counted. The overview tile carries the server count for the collection.
+    ['tickets',`الدعم الفني`,'daily',can(s,'tickets'),d.ticketsLoaded&&openCount>0],
     ['promos','الاشتراكات والمدفوعات','daily',can(s,'settings')||can(s,'payments')],
     ['referrals','الدعوات','people',can(s,'analytics')||can(s,'settings')],
     ['community','المجتمع','people',canUseCommunityAdmin(s)],

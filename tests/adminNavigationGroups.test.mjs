@@ -10,6 +10,8 @@ test('every dashboard navigation entry belongs to a rendered sidebar group',()=>
  assert.ok(entries.length>=25,'inspect the full navigation list')
  for(const [,id,group] of entries)assert.ok(groupIds.has(group),`${id} has no rendered group: ${group}`)
  // 2026-12-09: the six-group sidebar moved tickets into the daily group (the owner opens it every day), so the
- // guard now checks that it still carries its open count and sits in a group the sidebar draws.
- assert.match(nav,/\['tickets',`الدعم الفني`,'daily',can\(s,'tickets'\),openCount\]/)
+ // guard now checks that it still carries a badge and sits in a group the sidebar draws. 2026-12-12: the badge
+ // became a flag, because the number behind it counted one page of tickets rather than the queue, so what this
+ // line pins is the flag on the daily entry.
+ assert.match(nav,/\['tickets',`الدعم الفني`,'daily',can\(s,'tickets'\),d\.ticketsLoaded&&openCount>0\]/)
 })

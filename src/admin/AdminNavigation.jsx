@@ -1,4 +1,5 @@
 import { catalogSearchKey } from '../utils/catalogBrowse'
+import { navBadgeText } from './navBadge'
 import { useId, useState } from 'react'
 import { LayoutDashboard, LogOut, Search, X } from 'lucide-react'
 import { ADMIN_APPS, readAdminApp, saveAdminApp } from './adminApps'
@@ -7,6 +8,7 @@ import { setPendingContentSearch } from './contentSearchHandoff'
 // The sidebar is a table of contents, not a toolbar: six sections, one line per screen,
 // nothing competing for attention. The active row is a quiet fill plus one accent hairline
 // (drawn in index.css), so the section you are in reads at a glance.
+
 export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], NAV, NAV_GROUPS, SECTIONS, TAB_ICONS, tab, go, user, role, onSignOut }) {
   const [search,setSearch]=useState('')
   const [openGroups,setOpenGroups]=useState({})
@@ -58,7 +60,7 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], NAV
         const expanded=sidebarCollapsed||!!needle||selfNamed||(toggledGroups[gl]??(gl===activeSection));
         return <div key={gl}>
         {!sidebarCollapsed&&!selfNamed&&<button type="button" aria-expanded={expanded} onClick={()=>setToggledGroups(o=>({...o,[gl]:!expanded}))} className="rf-nav-group-head mb-1 flex w-full items-center justify-between gap-2 border-t border-white/10 px-2.5 pt-2 text-start text-sm font-extrabold">{gl}<span aria-hidden="true" className="text-xs opacity-70">{expanded?'▾':'▸'}</span></button>}
-        {expanded&&<ul className="rf-nav-list">{shown.map(([k,l,,,badge])=>{const Icon=TAB_ICONS[k]||LayoutDashboard;const on=tab===k;return <li key={k}><button type="button" title={l} aria-label={l} onClick={()=>go(k)} aria-current={on?'page':undefined} className={sidebarCollapsed?'justify-center':''}><Icon size={16} aria-hidden="true" className={'shrink-0 '+(on?'text-brand-light':'text-white/50')}/>{!sidebarCollapsed&&<span className="min-w-0 flex-1 whitespace-normal break-words text-start leading-5">{l}</span>}{!sidebarCollapsed&&badge>0&&<span className="rounded-md bg-brass/90 px-1.5 text-xs font-bold text-nile rf-num">{badge}</span>}</button></li>})}</ul>}
+        {expanded&&<ul className="rf-nav-list">{shown.map(([k,l,,,badge])=>{const Icon=TAB_ICONS[k]||LayoutDashboard;const on=tab===k;return <li key={k}><button type="button" title={l} aria-label={l} onClick={()=>go(k)} aria-current={on?'page':undefined} className={sidebarCollapsed?'justify-center':''}><Icon size={16} aria-hidden="true" className={'shrink-0 '+(on?'text-brand-light':'text-white/50')}/>{!sidebarCollapsed&&<span className="min-w-0 flex-1 whitespace-normal break-words text-start leading-5">{l}</span>}{!sidebarCollapsed&&navBadgeText(badge)!==''&&<span className="rounded-md bg-brass/90 px-1.5 text-xs font-bold text-nile rf-num">{navBadgeText(badge)}</span>}</button></li>})}</ul>}
         {expanded&&!sidebarCollapsed&&rest>0&&<button type="button" className="rf-nav-more" aria-expanded={open} onClick={()=>setOpenGroups(o=>({...o,[gl]:!o[gl]}))}>{open?'أقل ▲':'باقي القسم ('+rest+') ▼'}</button>}
       </div>})}
     </div>
