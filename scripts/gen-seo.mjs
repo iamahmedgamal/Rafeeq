@@ -321,9 +321,12 @@ function phoneInWords(value) {
 // where it came from says so, rather than reading like a checked fact.
 const schoolRow = s => {
   const meta = [s.type, s.area].filter(Boolean).map(esc).join(' · ')
+  // A row that can name the page it came from must say so, even when that page has no https address: an official
+  // source that renders as «مصدر مش منشور» reads like an unverified value, which is the opposite of what it is
+  // (Main, 13 Dec). sourceLabel carries that name; the https rule still decides only what becomes a tappable link.
   const src = isValidHttpsUrl(s.sourceUrl)
     ? `<a href="${esc(s.sourceUrl)}" rel="nofollow noopener"><bdi dir="ltr">${esc(hostOf(s.sourceUrl))}</bdi></a>`
-    : 'مصدر مش منشور'
+    : (s.sourceLabel ? esc(s.sourceLabel) : 'مصدر مش منشور')
   return `<article><h2>${esc(s.name)}</h2>`
     + (meta ? `<p class="note">${meta}</p>` : '')
     + (s.address ? `<p>${esc(s.address)}</p>` : '')

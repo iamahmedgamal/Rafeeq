@@ -220,3 +220,21 @@ test('the schools description keeps the substance and drops the place names', ()
   }
   assert.ok(desc.length >= 120, 'the description is too short to describe the page: ' + desc.length)
 })
+
+test('a nursery row the governorate lists names that list and the day it was read', () => {
+  // 13 Dec: the 192 nursery rows that come from the Giza social solidarity pages carried that source in the data
+  // but the page printed «مصدر مش منشور» for them, because the governorate host has no https address and only an
+  // https URL becomes a link. An official source that reads as unpublished is the same failure as an unverified
+  // value that reads as confirmed, so the row now prints the list it was checked against and the day of the read.
+  const html = simple('schools/giza')
+  const rows = (html.match(/<article>[\s\S]*?<\/article>/g) || [])
+  const gov = rows.filter(r => r.includes('قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة'))
+  assert.equal(gov.length, 192, 'the rows sourced from the governorate list are not 192: ' + gov.length)
+  for (const row of gov) {
+    assert.ok(/إدارة (6 اكتوبر|الهرم|الدقى)/.test(row), 'a governorate row does not name its administration')
+    assert.ok(row.includes('آخر مراجعة: 13 ديسمبر 2026'), 'a governorate row does not carry the day it was read')
+    assert.ok(!row.includes('مصدر مش منشور'), 'a row with an official source still reads as unpublished')
+  }
+  const outside = rows.filter(r => r.includes('مصدر مش منشور'))
+  assert.equal(outside.length, 147, 'the rows with no published page changed count: ' + outside.length)
+})

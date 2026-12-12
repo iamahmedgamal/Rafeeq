@@ -40,13 +40,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -59,13 +60,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -78,13 +80,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -97,13 +100,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -155,13 +159,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -174,13 +179,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -217,13 +223,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -236,13 +243,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -390,13 +398,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -409,13 +418,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -428,13 +438,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -466,13 +477,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -485,13 +497,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -641,13 +654,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -660,13 +674,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -679,13 +694,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -702,13 +718,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -721,13 +738,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -744,13 +762,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -763,13 +782,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -782,13 +802,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -805,13 +826,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -824,13 +846,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -843,13 +866,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -862,13 +886,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -881,13 +906,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -900,13 +926,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -919,13 +946,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -938,13 +966,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -957,13 +986,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -976,13 +1006,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -995,13 +1026,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -1014,13 +1046,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -1033,13 +1066,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -1052,13 +1086,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -1071,13 +1106,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -1090,13 +1126,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -1109,13 +1146,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -1128,13 +1166,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -1147,13 +1186,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -1166,13 +1206,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -1185,13 +1226,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -1204,13 +1246,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -1227,13 +1270,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -1250,13 +1294,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -1269,13 +1314,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -1288,13 +1334,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -1311,13 +1358,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -1334,13 +1382,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -1353,13 +1402,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -1395,13 +1445,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -1414,13 +1465,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -1433,13 +1485,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2291,13 +2344,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2310,13 +2364,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2329,13 +2384,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2348,13 +2404,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2367,13 +2424,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2386,13 +2444,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2425,13 +2484,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2444,13 +2504,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2463,13 +2524,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2482,13 +2544,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2501,13 +2564,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2520,13 +2584,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2539,13 +2604,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2558,13 +2624,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2581,13 +2648,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2600,13 +2668,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2619,13 +2688,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2638,13 +2708,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2657,13 +2728,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2676,13 +2748,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2695,13 +2768,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2714,13 +2788,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2733,13 +2808,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2752,13 +2828,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2771,13 +2848,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2790,13 +2868,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2809,13 +2888,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2828,13 +2908,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2847,13 +2928,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2866,13 +2948,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2885,13 +2968,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2904,13 +2988,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2923,13 +3008,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2942,13 +3028,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2961,13 +3048,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2980,13 +3068,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -2999,13 +3088,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3018,13 +3108,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3037,13 +3128,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3056,13 +3148,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الدقى",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AF%D9%82%D9%89",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3266,13 +3359,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3304,13 +3398,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3323,13 +3418,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3342,13 +3438,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3361,13 +3458,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3380,13 +3478,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3399,13 +3498,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3418,13 +3518,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3437,13 +3538,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3456,13 +3558,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3475,13 +3578,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3494,13 +3598,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3513,13 +3618,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3532,13 +3638,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3555,13 +3662,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3574,13 +3682,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3593,13 +3702,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3612,13 +3722,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3631,13 +3742,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3650,13 +3762,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3669,13 +3782,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3688,13 +3802,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3707,13 +3822,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3726,13 +3842,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3745,13 +3862,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3764,13 +3882,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3783,13 +3902,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3802,13 +3922,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3841,13 +3962,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3860,13 +3982,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3879,13 +4002,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3898,13 +4022,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3921,13 +4046,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3964,13 +4090,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -3983,13 +4110,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4002,13 +4130,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4021,13 +4150,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4040,13 +4170,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4059,13 +4190,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4098,13 +4230,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4121,13 +4254,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4159,13 +4293,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4198,13 +4333,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4217,13 +4353,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4236,13 +4373,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4255,13 +4393,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4274,13 +4413,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4293,13 +4433,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4312,13 +4453,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4335,13 +4477,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4394,13 +4537,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4413,13 +4557,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4432,13 +4577,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4470,13 +4616,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4489,13 +4636,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4527,13 +4675,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4566,13 +4715,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4585,13 +4735,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4604,13 +4755,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4647,13 +4799,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4709,13 +4862,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4728,13 +4882,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4767,13 +4922,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4786,13 +4942,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4805,13 +4962,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4824,13 +4982,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4847,13 +5006,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4866,13 +5026,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4889,13 +5050,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4908,13 +5070,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4947,13 +5110,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4966,13 +5130,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -4985,13 +5150,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5008,13 +5174,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5027,13 +5194,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5046,13 +5214,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5065,13 +5234,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5084,13 +5254,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5103,13 +5274,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5122,13 +5294,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5141,13 +5314,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5160,13 +5334,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5183,13 +5358,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5202,13 +5378,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5221,13 +5398,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5240,13 +5418,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5259,13 +5438,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5278,13 +5458,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5297,13 +5478,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5316,13 +5498,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5335,13 +5518,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5354,13 +5538,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5373,13 +5558,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5430,13 +5616,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5449,13 +5636,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5488,13 +5676,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5545,13 +5734,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5564,13 +5754,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
@@ -5583,13 +5774,14 @@ export const NURSERIES_GIZA_RAW = [
   "stages": [
    "الحضانة"
   ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
   "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-13",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
   "license": "مرخّص من المحافظة",
   "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx",
-   "checkedAt": "2026-12-09"
+   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
+   "checkedAt": "2026-12-13"
   }
  },
  {
