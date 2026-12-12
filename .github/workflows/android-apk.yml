@@ -551,6 +551,10 @@ jobs:
           bash scripts/publish-android-release.sh "$RUNNER_TEMP/rafeeq-official/app-release.apk" "$RUNNER_TEMP/rafeeq-official/android-plan.json"
       # The publishing build writes its own number, in the same run that publishes it. Until this existed the repo's
       # three copies of the number were edited by hand and could name a build no artifact carried.
+      #
+      # CONSTRAINT: this step pushes to main, and main has several writers. It must not run while anyone else is
+      # pushing: a refused push here fails the release after the APK is already published. Before a release, the other
+      # writers are told to hold; if this push is refused, stop and tell a person — do not retry in a loop.
       - name: Write the published number into the three files that carry one
         if: success() && steps.publish.outcome == 'success'
         env:
