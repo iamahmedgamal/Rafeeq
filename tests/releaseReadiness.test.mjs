@@ -6,7 +6,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { releaseSaveState, publishedOf, RELEASE_MODE_LABELS } from '../src/admin/releaseReadiness.js'
-import { releaseFormError, releaseBuildMismatchText as releaseDraftLagText } from '../src/admin/releaseMetrics.js'
+import { releaseFormError } from '../src/admin/releaseMetrics.js'
 
 const published = { version: '3.4.0', build: 398, apkUrl: 'https://example.test/app.apk' }
 const validForm = { latestVersion: '3.4.0', latestBuild: '400', apkUrl: 'https://example.test/app.apk', minSupportedBuild: '', updateMode: 'optional', showWhatsNew: true, apkSha256: '', releaseNotesAr: '', releaseNotesEn: '' }

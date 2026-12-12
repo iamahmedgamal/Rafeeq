@@ -52,10 +52,11 @@ export function releaseFormError(r, published) {
   return ''
 }
 
-// Said when the stored draft already lags the published release. It states the difference and keeps the two apart:
-// the draft stays on its own number, the published release is what people run, and nothing is blocked that this
-// difference does not touch.
-export const releaseBuildMismatchText = (draft, published) => `بناء المسودة ${Number(draft)}، والبناء المنشور ${Number(published)}. المسودة بتتحفظ برقمها، وباقي الحقول بتتحفظ عادي. اللي بيوصل للناس هو المنشور. لما تحب المسودة تاخد أرقام المنشور، اضغط «استخدم أرقام الإصدار المنشور».`
+// Said when the stored draft differs from the published release. It states the difference and which number people
+// actually run. It must not promise a partial save: every field this form writes is read by a live surface, so the save
+// is refused as a whole while the numbers differ (see releaseFormError), and the sentence below this one says so. The
+// banner used to say the draft saves with its own number and the rest saves normally, which the form had stopped doing.
+export const releaseBuildMismatchText = (draft, published) => `بناء المسودة ${Number(draft)}، والبناء المنشور ${Number(published)}. اللي بيوصل للناس هو المنشور، مش رقم المسودة.`
 
 export function notificationAcceptance(result) {
   if (result?.skipped) return 'لم يُرسل إشعار. لا توجد رموز مستهدفة أو إعداد الإرسال غير متاح.'
