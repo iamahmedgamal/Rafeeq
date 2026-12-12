@@ -1,0 +1,118 @@
+name: Rafeeq native — update test
+run-name: "Native update test · ${{ inputs.apk_run_id }} → build ${{ inputs.target_build }} · #${{ github.run_number }}"
+
+# The in-app update has two halves. Unit tests cover the first (what counts as an update). This covers the
+# second: an older build on a real emulator finds the published release, downloads it, checks the fingerprint,
+# hands it to Android's installer, and the package manager reports the new versionCode with its data intact.
+#
+# The APK handed in must be built one version BEHIND the published release - a throwaway build whose versionCode
+# was lowered on purpose. That build is never published and never merged.
+on:
+  workflow_dispatch:
+    inputs:
+      apk_run_id:
+        description: "Run that holds the older signed APK artifact"
+        type: string
+        required: true
+      apk_artifact:
+        description: "Artifact name that holds the older APK"
+        type: string
+        required: true
+      target_build:
+        description: "versionCode the published release must reach after the update (398 for 2.10.56)"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Fetch the older signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.apk_run_id }}
+          ARTIFACT: ${{ inputs.apk_artifact }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$ARTIFACT" --dir "$RUNNER_TEMP/apk"
+          apk=$(find "$RUNNER_TEMP/apk" -name '*.apk' | head -1)
+          test -s "$apk"
+          sha256sum "$apk" | tee "$RUNNER_TEMP/apk.sha256"
+          echo "APK=$apk" >> "$GITHUB_ENV"
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo udevadm settle --timeout=10
+          test -r /dev/kvm && test -w /dev/kvm
+
+      - name: Install the Android test image
+        timeout-minutes: 27
+        run: bash scripts/install-android-test-image.sh
+
+      - name: Boot the emulator
+        timeout-minutes: 8
+        env:
+          EMULATOR_DEVICE: pixel_5
+        run: bash scripts/boot-android-test-emulator.sh
+
+      - name: Install the older build
+        env:
+          ANDROID_SERIAL: emulator-5554
+        run: |
+          set -euo pipefail
+          export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
+          adb -s emulator-5554 install -r "$APK"
+          adb -s emulator-5554 shell dumpsys package eg.rafeeq.app | grep -E 'versionCode|firstInstallTime'
+
+      - name: Let it find the published release and install it
+        timeout-minutes: 15
+        env:
+          ANDROID_SERIAL: emulator-5554
+          TARGET_BUILD: ${{ inputs.target_build }}
+        run: |
+          set -euo pipefail
+          export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
+          python3 scripts/native-update-test.py
+
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: native-update-test-${{ github.run_number }}
+          path: |
+            ${{ runner.temp }}/native-update-test
+            ${{ runner.temp }}/apk.sha256
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Say what happened
+        if: always()
+        run: |
+          set -euo pipefail
+          f="$RUNNER_TEMP/native-update-test/result.json"
+          if [ -f "$f" ]; then
+            python3 - "$f" <<'PY'
+          import json, sys
+          r = json.load(open(sys.argv[1], encoding='utf-8'))
+          print('updated:', r.get('updated'), '|', r.get('note', r.get('error', '')))
+          print('before:', r.get('installedBefore'))
+          print('after :', r.get('installedAfter'))
+          for s in r.get('steps', []):
+              print(' ', s)
+          PY
+          else
+            echo "no result.json - the test did not reach its own verdict"
+          fi
