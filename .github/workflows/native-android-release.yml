@@ -20,6 +20,11 @@ on:
         description: "Certificate the APK must be signed with (lowercase hex, no colons)"
         type: string
         default: "8bb2c35b779b56aa6c1957831ab12ed11aef40865dfeb79294f942cdb3d53c73"
+      variant:
+        description: "Channel to build: website (direct APK) or play (PLAY_BUILD=true, versionCode one ahead)"
+        type: choice
+        options: [website, play]
+        default: website
 
 concurrency:
   group: native-release-${{ inputs.native_ref }}-${{ github.run_id }}
@@ -178,9 +183,19 @@ jobs:
       # properties that the Capacitor project uses did not take effect here (the APK came out unsigned and the
       # check below refused it). So the APK is signed where the signature is actually made - apksigner, with the
       # same key, after alignment - instead of depending on a Gradle property the project does not read.
-      - name: Assemble the website release APK
+      # The two channels are the same app with two promises: the website build sells through the manual route and
+      # updates itself, the Play build sells only through Play. Building one is not evidence about the other, so the
+      # channel is an input and the variant name comes from it.
+      - name: Assemble the release APK for the chosen channel
         working-directory: native
-        run: gradle :app:assembleWebsiteRelease --stacktrace
+        env:
+          VARIANT: ${{ inputs.variant }}
+        run: |
+          set -euo pipefail
+          case "$VARIANT" in
+            play) gradle :app:assemblePlayRelease --stacktrace ;;
+            *) gradle :app:assembleWebsiteRelease --stacktrace ;;
+          esac
 
       - name: Sign the APK with the published key, then verify the certificate
         id: apk
@@ -191,16 +206,23 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASS }}
           STORE: ${{ steps.keystore.outputs.store }}
           EXPECTED: ${{ inputs.expect_signer_sha256 }}
+          VARIANT: ${{ inputs.variant }}
         run: |
           set -euo pipefail
           tools="$(dirname "$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)")"
           apksigner="$tools/apksigner"
           test -x "$apksigner"
-          built=$(ls app/build/outputs/apk/website/release/*.apk | head -1)
+          case "${VARIANT:-website}" in
+            play) flavour=play ;;
+            *) flavour=website ;;
+          esac
+          built=$(ls app/build/outputs/apk/$flavour/release/*.apk | head -1)
           test -s "$built"
           version=$(grep -o 'versionName = "[^"]*"' app/build.gradle.kts | head -1 | cut -d'"' -f2)
           build=$(sed -n "s/.*playVersionCode *= *\([0-9]*\).*/\1/p" app/build.gradle.kts | head -1)
-          out="$RUNNER_TEMP/rafeeq-native-${version}-build${build}.apk"
+          suffix=""
+          if [ "${VARIANT:-website}" = "play" ]; then suffix="-play"; fi
+          out="$RUNNER_TEMP/rafeeq-native-${version}-build${build}${suffix}.apk"
           # Signed here every time, whatever Gradle produced: trusting a signature the build made would be
           # trusting the wrong key. Align, sign, then read the certificate back.
           "$tools/zipalign" -p -f 4 "$built" "$RUNNER_TEMP/aligned.apk"
