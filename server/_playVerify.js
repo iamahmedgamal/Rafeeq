@@ -3,7 +3,10 @@ import { createHash } from 'node:crypto'
 
 export const PLAY_PACKAGE = 'eg.rafeeq.app'
 export const PLAY_SCOPE = 'https://www.googleapis.com/auth/androidpublisher'
-export const DEFAULT_PLAY_PRODUCTS = Object.freeze(['rafeeq_pro_monthly', 'rafeeq_pro_yearly'])
+// Every Play product that may grant Pro. The quarterly plan is saved in the Console as an inactive draft: until it is
+// activated nobody can buy it, so listing it here cannot grant anything on its own. A product missing from this list is
+// refused by entitlementFromSubscriptionV2 before any write, and PLAY_PRO_PRODUCTS in the environment still overrides it.
+export const DEFAULT_PLAY_PRODUCTS = Object.freeze(['rafeeq_pro_monthly', 'rafeeq_pro_yearly', 'rafeeq_pro_quarterly'])
 export const SUPERSEDED_STATE = 'SUBSCRIPTION_STATE_SUPERSEDED'
 
 export function playTokenId(token) {

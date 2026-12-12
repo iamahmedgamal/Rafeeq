@@ -106,3 +106,12 @@ test('a refused activation does not count as a completed check', async () => {
   )
   assert.equal(store.getItem('rfq_play_checked'), null, 'the daily re-check must not be stamped on a refusal')
 })
+test('the allow-list carries every Play product that may grant Pro, and refuses the rest', () => {
+  assert.deepEqual(allowedPlayProducts({}), ['rafeeq_pro_monthly', 'rafeeq_pro_yearly', 'rafeeq_pro_quarterly'])
+  assert.deepEqual(allowedPlayProducts({ PLAY_PRO_PRODUCTS: 'x_monthly' }), ['x_monthly'], 'the environment still wins')
+  const now = Date.parse('2026-12-12T20:00:00Z')
+  const data = productId => ({ subscriptionState: 'SUBSCRIPTION_STATE_ACTIVE', lineItems: [{ productId, expiryTime: '2027-01-09T00:00:00Z' }] })
+  assert.equal(entitlementFromSubscriptionV2(data('rafeeq_pro_quarterly'), allowedPlayProducts({}), now).ok, true)
+  assert.equal(entitlementFromSubscriptionV2(data('rafeeq_pro_monthly'), allowedPlayProducts({}), now).ok, true)
+  assert.equal(entitlementFromSubscriptionV2(data('rafeeq_pro_unknown'), allowedPlayProducts({}), now).reason, 'product_not_allowed')
+})
