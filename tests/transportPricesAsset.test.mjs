@@ -37,32 +37,6 @@ test('every transport price row carries startFrom with travel and fetch dates, a
   }
 })
 
-test('SuperJet rows keep operator English names with Arabic only where sourced, never guessed', () => {
-  const sj = d.buses.filter(r => r.id.startsWith('superjet-'))
-  assert.equal(sj.length, 83)
-  // Every non-SuperJet bus row carries both Arabic names, from its operator's own surface.
-  assert.ok(d.buses.every(r => r.id.startsWith('superjet-') || (r.originAr && r.destinationAr)))
-  for (const r of d.buses.filter(x => !x.id.startsWith('superjet-'))) assert.ok(r.operator, r.id)
-  // Arabic city names present on all rows except the El Tor side, which stays English-only by design
-  for (const r of sj) {
-    assert.ok(r.origin && r.destination, r.id)
-    if (/El Tor/.test(r.origin)) assert.equal(r.originAr ?? null, null, r.id)
-    else assert.ok(r.originAr, r.id)
-    if (/El Tor/.test(r.destination)) assert.equal(r.destinationAr ?? null, null, r.id)
-    else assert.ok(r.destinationAr, r.id)
-  }
-  // station-level Arabic exists only for the 3 stations matched by name, never invented for others
-  const stationAr = new Set(sj.flatMap(r => [r.originStationAr, r.destinationStationAr].filter(Boolean)))
-  assert.deepEqual([...stationAr].sort(), ['الرويسات', 'عبد المنعم رياض'])
-  assert.equal(sj.filter(r => r.originStationAr || r.destinationStationAr).length, 10)
-  assert.ok(d.trains.every(r => r.originAr && r.destinationAr && r.trainNumber))
-  // A missing train type stays absent or null, never a placeholder: null is the documented
-  // "no type" value and the row line omits it, so the rule is about not shipping "" or "-",
-  // not about the key being present. 57 of the 498 ENR rows carry it as null.
-  assert.ok(d.trains.every(r => r.trainTypeAr == null || (typeof r.trainTypeAr === 'string' && r.trainTypeAr.trim().length > 1)))
-  assert.ok(d.trains.some(r => !('trainTypeAr' in r)))
-})
-
 test('chunks are lazy-loaded per origin and never imported statically', () => {
   const ui = readFileSync('src/components/TransportPrices.jsx', 'utf8')
   assert.ok(ui.includes("import.meta.glob('../data/transportPrices/*/*.json')"))

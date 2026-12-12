@@ -4,40 +4,6 @@
     "sampleExcluded": "Super Jet (Arab Union for Land Transport)"
   },
   "sets": {
-    "2026-12-07": [
-      {
-        "operator": "Egypt Bus",
-        "nameAr": "إيجيبت باص"
-      },
-      {
-        "operator": "Express El Wadi",
-        "nameAr": "إكسبريس الوادي"
-      },
-      {
-        "operator": "Go Bus",
-        "nameAr": "جو باص"
-      },
-      {
-        "operator": "HighBus",
-        "nameAr": "هاي باص"
-      },
-      {
-        "operator": "Horus",
-        "nameAr": "حورس"
-      },
-      {
-        "operator": "On Time Bus",
-        "nameAr": "أون تايم"
-      },
-      {
-        "operator": "Super Jet (Arab Union for Land Transport)",
-        "nameAr": "سوبر جيت"
-      },
-      {
-        "operator": "White Bus",
-        "nameAr": "وايت باص"
-      }
-    ],
     "2026-12-12": [
       {
         "operator": "Go Bus",

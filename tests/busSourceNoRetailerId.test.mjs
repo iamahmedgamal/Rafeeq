@@ -25,13 +25,3 @@ test('no row carries a third-party retailer id anywhere in it', () => {
   assert.deepEqual(offenders, [], 'retailer ids belong to the carriers, not to us: ' + offenders.slice(0, 5).join(', '))
 })
 
-test('a stripped query still names the same read, minus the identity', () => {
-  const rows = JSON.parse(readFileSync('src/data/transportPrices/bus/bus-13.json', 'utf8'))
-  const distributor = rows.filter(row => /book\.api\.distribusion\.com/.test(row.sourceUrl))
-  assert.ok(distributor.length > 0, 'the file still carries its Distribusion reads')
-  for (const row of distributor) {
-    assert.match(row.sourceUrl, /marketingCarrierCode=SUJT/)
-    assert.match(row.sourceUrl, /search_bounds\[0\]\[departure_date\]=2026-12-07/)
-    assert.match(row.sourceUrl, /currency=EGP/)
-  }
-})

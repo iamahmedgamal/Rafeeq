@@ -63,13 +63,6 @@ test('a single-dated set prints one date, never a range of one', () => {
   assert.equal(rr.from, rr.to)
 })
 
-test('the 07/12 bus set is read across two days, so it says a range and not one date', () => {
-  const rr = readRange(priceDatesFor(idx, 'bus', '2026-12-07'))
-  assert.equal(rr.single, false)
-  assert.equal(rr.from, '2026-12-05')
-  assert.equal(rr.to, '2026-12-06')
-})
-
 test('a set read on three or more dates reports a range covering all of them', () => {
   const three = { meta: { sets: { trains: { travelDate: '2026-12-02', fetchedAt: '2026-11-30', fetchedFrom: '2026-11-30', fetchedTo: '2026-12-03' } } } }
   const rr = readRange(priceDatesFor(three, 'train'))

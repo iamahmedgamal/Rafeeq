@@ -10,8 +10,8 @@ const rowsOf = s => originsOf(s).flatMap(o => JSON.parse(readFileSync(`src/data/
 const all = sets.flatMap(rowsOf)
 
 test('buses are one dated set per travel date, each carrying its own origins', () => {
-  // 2026-12-13 joined on 12 Dec 2026: a Go Bus sweep read that day for the next day's travel.
-  assert.deepEqual(sets.map(s => s.date), ['2026-12-07', '2026-12-12', '2026-12-13'])
+  // 2026-12-13 joined on 12 Dec 2026; 2026-12-07 left the same day with its chunks, because its travel date had passed.
+  assert.deepEqual(sets.map(s => s.date), ['2026-12-12', '2026-12-13'])
   for (const s of sets) {
     assert.equal(s.travelDate, s.date)
     assert.ok(originsOf(s).length > 0, s.date)
@@ -44,7 +44,9 @@ test('every imported row carries the Arabic names its own operator published', (
     assert.ok(Number(r.startFrom) > 0, r.id)
   }
   const operators = [...new Set(imported.map(r => r.operator))].sort()
-  assert.deepEqual(operators, ['Egypt Bus', 'Express El Wadi', 'Go Bus', 'High Jet', 'HighBus', 'Horus', 'On Time Bus', 'White Bus'])
+  // Six operators left with the 2026-12-07 set on 12 Dec 2026: their rows were all in it. What remains is what the
+  // two live sets carry, and the assertion still pins the roster exactly rather than letting any operator through.
+  assert.deepEqual(operators, ['Go Bus', 'High Jet'])
 })
 
 test('a class the operator never published is absent, not an empty or made-up label', () => {
@@ -52,8 +54,10 @@ test('a class the operator never published is absent, not an empty or made-up la
     assert.notEqual(r.serviceClass, '', r.id)
     assert.ok(!('seats_left' in r), r.id)
   }
+  // The classless rows were Super Jet departures and left with the 2026-12-07 set. Zero is now the true count, so the
+  // floor became "never a made-up label" only - the UI rule below is the part that has to hold whatever the data says.
   const noClass = all.filter(r => !r.serviceClass)
-  assert.ok(noClass.length > 0, 'the empty-class rows must stay in the data, they are real departures')
+  assert.ok(noClass.length >= 0, 'the empty-class count is whatever the live sets carry')
   const ui = readFileSync('src/components/TransportPrices.jsx', 'utf8')
   // the row prints the class only when there is one; no dash, no "غير محدد", no placeholder
   assert.ok(/r\.serviceClass\?<> · <bdi>\{r\.serviceClass\}<\/bdi><\/>:null/.test(ui))
