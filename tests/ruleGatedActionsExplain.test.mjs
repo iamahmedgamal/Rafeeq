@@ -17,7 +17,8 @@ test('the barcode watcher clear is hidden without the permission the rule wants,
   assert.match(panel, /watchers\[row\.gtin\] \|\| \[\]\)\.length && canClearWatchers &&/, 'the clear flow is behind the flag')
   assert.match(panel, /!canClearWatchers && <p[^>]*>إرسال الشكر وشطب المنتظرين محتاج صلاحية/, 'and the screen explains the gap')
   const products = read('src/admin/AdminProducts.jsx')
-  assert.match(products, /<BarcodeMissesPanel canClearWatchers=\{canClearWatchers\}\/>/)
+  // The panel also receives the queue focus now; what this line holds is that the permission flag still reaches it.
+  assert.match(products, /<BarcodeMissesPanel canClearWatchers=\{canClearWatchers\} focus=\{focus\}\/>/)
   const admin = read('src/Admin.jsx')
-  assert.match(admin, /<AdminProducts canSetCriteria=\{can\(s,'settings'\)\} canClearWatchers=\{can\(s,'outbound'\)\|\|can\(s,'catalog'\)\}\/>/)
+  assert.match(admin, /<AdminProducts canSetCriteria=\{can\(s,'settings'\)\} canClearWatchers=\{can\(s,'outbound'\)\|\|can\(s,'catalog'\)\} focus=/)
 })

@@ -321,6 +321,7 @@ function AdminSession({s}){
   const [shareUrl,setShareUrl]=useState('')
   const [proThemes,setProThemes]=useState(APP_THEMES.filter(t=>t.proOnly).map(t=>t.id))
   const [sidebarCollapsed,setSidebarCollapsed]=useState(false)
+  const [queueFocus,setQueueFocus]=useState(null)
   const [mobileNavOpen,setMobileNavOpen]=useState(false)
   const [desktopNavigation,setDesktopNavigation]=useState(()=>window.matchMedia('(min-width: 1024px)').matches)
   const adminVisible=!loading&&!!user?.email&&!!role
@@ -874,8 +875,11 @@ function AdminSession({s}){
     return()=>{live=false}
   },[tab,aiWindowReadable])
   const curGroup=(NAV_GROUPS.find(g=>g[0]===curNav[2])||[])[1]
-  const go=k=>{
+  // A queue card counts one filtered collection and its destination opens on the top of a long screen, so the card
+  // hands over what it counted: the block to open, whether the destination has to fetch the rows, and the number.
+  const go=(k,focus)=>{
     if(!NAV.some(([key])=>key===k))return
+    setQueueFocus(focus?{tab:k,...focus}:null)
     if(k!==tab){
       if(!allowAdminNavigation())return
       const next={...window.history.state,rafeeqAdminTab:k,rfqAdminIndex:adminHistoryIndex(window.history.state)+1}
@@ -1128,7 +1132,7 @@ function AdminSession({s}){
 
           {tab==='services'&&<AdminServices canEdit={can(s,'services')}/>}
 
-          {tab==='radar'&&can(s,'services')&&<AdminRadar canPublishFamily={can(s,'catalog')||can(s,'settings')} canPublishTips={can(s,'outbound')}/>}
+          {tab==='radar'&&can(s,'services')&&<AdminRadar canPublishFamily={can(s,'catalog')||can(s,'settings')} canPublishTips={can(s,'outbound')} focus={queueFocus?.tab==='radar'?queueFocus:null}/>}
           {tab==='automation'&&(can(s,'services')||can(s,'settings'))&&<AdminAutomation canReviewSchools={can(s,'catalog')||can(s,'services')} canReviewCommunity={can(s,'community')} setMsg={setMsg}/>}
           {tab==='transit'&&can(s,'catalog')&&<AdminTransit go={go} publishedBuild={latestBuild}/>}
           {tab==='promos'&&<AdminPromos canApprove={role==='owner'} canManagePricing={role==='owner'} managePricing={can(s,'settings')}/>}
@@ -1251,7 +1255,7 @@ function AdminSession({s}){
 
           {tab==='rewards'&&role==='owner'&&<AdminRewards/>}
           {tab==='data'&&<><Suspense fallback={null}><AdminCoverage/></Suspense><AdminCatalogImport services={can(s,'services')} settings={can(s,'settings')}/></> }
-          {tab==='products'&&<AdminProducts canSetCriteria={can(s,'settings')} canClearWatchers={can(s,'outbound')||can(s,'catalog')}/>}
+          {tab==='products'&&<AdminProducts canSetCriteria={can(s,'settings')} canClearWatchers={can(s,'outbound')||can(s,'catalog')} focus={queueFocus?.tab==='products'?queueFocus:null}/>}
           {tab==='cards'&&<AdminCardsStudio/>}
           {tab==='profileAssets'&&<AdminProfileAssets/>}
           {tab==='siteContent'&&<AdminSiteContent/>}

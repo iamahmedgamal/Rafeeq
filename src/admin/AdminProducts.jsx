@@ -23,7 +23,7 @@ const readLanded=state=>state==='ready'||state==='empty'
 const CLASSIFICATION_LABELS={unknown:'معندناش معلومات كفاية',reviewed:'غير مدرج ضمن الحملات المراجعة',listed:'مدرج ضمن حملة موثقة'}
 const clean = () => ({classification:'unknown',alternatives:[]})
 
-export default function AdminProducts({ canSetCriteria=false, canClearWatchers = false }) {
+export default function AdminProducts({ canSetCriteria=false, canClearWatchers = false, focus = null }) {
   const imageRequest=useRef(null),imageEpoch=useRef(0)
   const [imageBusy,setImageBusy]=useState(false),[imageMessage,setImageMessage]=useState('')
   const cancelImage=()=>{imageEpoch.current++;imageRequest.current?.abort();imageRequest.current=null;setImageBusy(false);setImageMessage('')}
@@ -258,6 +258,6 @@ export default function AdminProducts({ canSetCriteria=false, canClearWatchers =
       </div>:<p className="mt-2 text-sm" role="alert">راجع الاسم والمصدر والتاريخ والباركود. التصنيف المؤكد محتاج حملة ومصدر وسبب.</p>)}
       {message&&<p className="mt-2 text-sm" role="status">{message}</p>}
     </Card>
-    <BarcodeMissesPanel canClearWatchers={canClearWatchers}/>
+    <BarcodeMissesPanel canClearWatchers={canClearWatchers} focus={focus}/>
   </div>
 }

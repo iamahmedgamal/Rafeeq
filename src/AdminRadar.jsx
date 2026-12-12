@@ -28,7 +28,13 @@ const RADAR_STAGE_CAP = 8
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 
-export default function AdminRadar({ canPublishFamily, canPublishTips }) {
+export default function AdminRadar({ canPublishFamily, canPublishTips, focus = null }) {
+  // The overview's queue card counted this list, so arriving from it opens on the list instead of on the form
+  // above it. Nothing else about the page moves.
+  useEffect(() => {
+    if (focus?.anchor !== 'radar-queue' || typeof document === 'undefined') return
+    document.getElementById('radar-queue')?.scrollIntoView?.({ block: 'start' })
+  }, [focus])
   const [section, setSection] = useState('gov') // gov | transit | trains | family | schools | tips
   const [rss, setRss] = useState({ loading: false, items: [], checkedAt: '' })
   const [queue, setQueue] = useState([])
@@ -430,7 +436,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
 
         {msg && <p className="rounded-xl bg-mint/40 px-3 py-2 text-xs font-bold text-navy dark:bg-night dark:text-mint">{msg}</p>}
 
-        <div className="space-y-2">
+        <div className="space-y-2" id="radar-queue">
           <h3 className="text-xs font-bold text-slate-500">قائمة الانتظار للمراجعة والاعتماد {(()=>{const st=pageReadState(pageState.radarQueue);return st==='counted'?`(${visibleQueue.length} من ${queue.length} محمّل في القسم ده)`:st==='loading'?'(جاري قراءة القائمة، فمفيش عدد)':'(القائمة لسه ما اتقرتش، فمفيش عدد)'})()}</h3>
           {(()=>{const groups=sharedTopics(visibleQueue);if(!groups.length)return null;return <div className="rounded-xl border border-brand/30 bg-mint-wash/40 p-2 dark:bg-night"><p className="text-xs font-bold">مواضيع فيها أكتر من مصدر: قرار واحد لكل موضوع</p>{groups.map(group=><div key={group.key} className="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs"><span className="min-w-0 break-words">{group.label} · {group.items.length} مصدر</span><button disabled={reviewBusy||pageState.radarQueue?.state!=='ready'} onClick={()=>setTopicReview(group)} className="min-h-11 sm:min-h-9 rounded-lg bg-brand px-2.5 py-1 font-bold text-white">اعتماد الموضوع كله</button></div>)}</div>})()}
           {pageControls('radarQueue')}{visibleQueue.map(item => (

@@ -36,8 +36,11 @@ const QUEUES = [
   { tab: 'tickets', collection: 'tickets', status: 'open', label: 'تذاكر دعم مفتوحة', waits: 'رد على عميل أو إغلاق' },
   { tab: 'promos', collection: 'paymentRequests', statuses: REVIEW_STATES, label: 'طلبات دفع مستنية المراجعة', waits: 'اعتماد أو رفض دفع' },
   { tab: 'community', collection: 'communityReports', status: 'open', label: 'بلاغات مجتمع مفتوحة', waits: 'حذف منشور أو كتم عضو' },
-  { tab: 'radar', collection: 'radarQueue', status: 'pending', label: 'تحديثات بيانات مستنية المراجعة', waits: 'اعتماد تحديث أو رفضه' },
-  { tab: 'products', collection: 'barcodeMisses', all: true, label: 'باركودات وبلاغات تغيير منتجات', waits: 'ربط منتج أو تصحيحه' },
+  // anchor: the destination opens at the top of a long page, so the card says which block holds the work it counted.
+  { tab: 'radar', collection: 'radarQueue', status: 'pending', label: 'تحديثات بيانات مستنية المراجعة', waits: 'اعتماد تحديث أو رفضه', anchor: 'radar-queue' },
+  // autoLoad: the barcode panel reads nothing until a button is pressed, so a card that counted 37 misses used to land
+  // on an empty panel. The card carries the count it already has, and the panel opens on it.
+  { tab: 'products', collection: 'barcodeMisses', all: true, label: 'باركودات وبلاغات تغيير منتجات', waits: 'ربط منتج أو تصحيحه', anchor: 'barcode-misses', autoLoad: true },
   { tab: 'transit', collection: 'transitRoutes', status: 'needs_review', label: 'خطوط مواصلات محتاجة مراجعة', waits: 'مراجعة خط أو محطة' }
 ]
 
@@ -341,7 +344,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
               {visibleQueue.map(item => {
                 const count = overviewQueueRowCount(queueCounts, ticketCount, item.tab)
                 return <li key={item.tab}>
-                  <button type="button" onClick={() => setTab(item.tab)} className="flex min-h-12 w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2.5 text-start transition-colors hover:bg-paper dark:hover:bg-white/[.03]">
+                  <button type="button" onClick={() => setTab(item.tab, { anchor: item.anchor || '', autoLoad: !!item.autoLoad, total: count })} className="flex min-h-12 w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2.5 text-start transition-colors hover:bg-paper dark:hover:bg-white/[.03]">
                     <span className="min-w-0"><span className="block text-[13px] text-slate-700 dark:text-slate-200">{item.label}</span><span className="block text-xs text-slate-500 dark:text-slate-400">بيستنى {item.waits}</span></span>
                     <span className={count?.value == null ? 'shrink-0 rounded-full border border-dashed border-slate-400 px-2.5 py-0.5 text-end text-xs font-semibold text-slate-500 dark:border-slate-500 dark:text-slate-400' : 'shrink-0 text-end text-[13px] font-semibold text-slate-700 rf-num dark:text-slate-200'}>{count?.value == null ? (queueAllPending ? 'لسه ما اتقرأش' : sourceMessage(queueStateLabel(count?.state, familyStates.queues?.state))) : fmtNum(count.value)}</span>
                   </button>

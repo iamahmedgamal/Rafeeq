@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { collection, deleteDoc, doc, getDocsFromServer, limit, orderBy, query, where } from 'firebase/firestore'
 import { db } from '../firebase'
 import { adminApi } from './api'
@@ -10,9 +10,19 @@ import { thanksOutcome } from './barcodeThanks'
 export const THANKS_TITLE = 'شكراً من رفيق'
 export const thanksBody = name => `ضفنا المنتج اللي بلّغت عنه${name ? ' (' + name + ')' : ''} في رفيق. شكراً على مساعدتك.`
 // Reads happen only on the buttons (50 misses, then 200 watchers for one code). Nothing is subscribed.
-export default function BarcodeMissesPanel({ canClearWatchers = false }) {
+export default function BarcodeMissesPanel({ canClearWatchers = false, focus = null }) {
   const [rows, setRows] = useState(null), [busy, setBusy] = useState(''), [msg, setMsg] = useState('')
+  // Arriving from the overview's barcode card: it counted the whole collection and this panel lists the newest 50,
+  // so it opens on its own and says how many it is showing out of the number the card counted.
+  const focusTotal = Number(focus?.total)
+  const focusAuto = focus?.anchor === 'barcode-misses' && !!focus?.autoLoad
   const [watchers, setWatchers] = useState({}), [names, setNames] = useState({}), [seed, setSeed] = useState([])
+  useEffect(() => {
+    if (!focusAuto) return
+    load()
+    if (typeof document !== 'undefined') document.getElementById('barcode-misses')?.scrollIntoView?.({ block: 'start' })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focusAuto])
   const load = async () => {
     setBusy('load'); setMsg('')
     try {
@@ -61,9 +71,10 @@ export default function BarcodeMissesPanel({ canClearWatchers = false }) {
     } catch { setMsg('ما اتشالش.') }
     setBusy('')
   }
-  return <Card title="باركودات مش موجودة" subtitle="الباركودات اللي المستخدمين مسحوها ومش في الدليل، وبلاغات «المعلومة اتغيّرت» على منتجات موجودة (راجع سجل المنتج الأول). أضف المنتج في الحزمة، ابعت الشكر للي طلب إشعار، وبعدها اشطب الباركود.">
+  return <div id="barcode-misses"><Card title="باركودات مش موجودة" subtitle="الباركودات اللي المستخدمين مسحوها ومش في الدليل، وبلاغات «المعلومة اتغيّرت» على منتجات موجودة (راجع سجل المنتج الأول). أضف المنتج في الحزمة، ابعت الشكر للي طلب إشعار، وبعدها اشطب الباركود.">
     <Button variant="primary" onClick={load} disabled={!!busy}>{rows ? 'حدّث القائمة' : 'حمّل آخر 50 باركود'}</Button>
     {msg && <p role="status" className="mt-2 text-sm">{msg}</p>}
+    {rows && Number.isSafeInteger(focusTotal) && focusTotal > 0 && <p role="status" className="mt-2 text-xs font-bold text-slate-600 dark:text-slate-300">معروض {rows.length} من أصل {focusTotal} سجل عدّهم كارت الرئيسية. الأحدث الأول، والحد 50 في القائمة الواحدة.</p>}
     {rows && !rows.length && <p className="mt-3 text-sm">مفيش باركودات مستنية.</p>}
     <ul className="mt-3 space-y-2">
       {(rows || []).map(row => <li key={row.id} className="flex flex-wrap items-center gap-2 rounded-xl border border-line p-3 text-sm dark:border-night-line">
@@ -80,5 +91,5 @@ export default function BarcodeMissesPanel({ canClearWatchers = false }) {
         <Button size="sm" variant="ghost" onClick={() => done(row)} disabled={!!busy || !!(watchers[row.gtin] || []).length}>اتضاف، اشطبه</Button>
       </li>)}
     </ul>
-  </Card>
+  </Card></div>
 }
