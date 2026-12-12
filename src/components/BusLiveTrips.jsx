@@ -195,6 +195,7 @@ export default function BusLiveTrips({ lang = 'ar' }) {
             <p className="text-xs font-bold text-slate-600 dark:text-slate-300">{shown.length} رحلة يوم <bdi dir="auto">{arDate(date)}</bdi></p>
             {readLine(answer.readAt) && <p className="text-xs text-slate-500 dark:text-slate-400">اتقرأ من موقع الشركة {readLine(answer.readAt)}</p>}
           </div>
+          {answer.windowClosed && <p role="status" data-testid="bus-live-window" className="rounded-2xl bg-paper p-3 text-xs font-semibold leading-6 text-slate-600 dark:bg-night dark:text-slate-300">الشركة بتفتح البيع لنافذة حوالي ٣٠ يوم قدام. اليوم ده برّاها، فمفيش قراءة بنعملها — ده مش معناها إن الخط موقوف.</p>}
           {!shown.length && <p role="status" data-testid="bus-live-empty" className="rounded-2xl bg-paper p-3 text-xs font-semibold leading-6 text-slate-600 dark:bg-night dark:text-slate-300">مفيش رحلات ظاهرة بالشكل ده. ده مش دليل إن الخط موقوف — يمكن اليوم ده مفيش رحلة أو الحجز لسه مفتحش. راجع موقع الشركة للتأكيد.</p>}
           {!shown.length && unsoldStations.length > 0 && <p data-testid="bus-live-unsold" className="rounded-2xl bg-amber-50 p-3 text-xs font-semibold leading-6 text-amber-900 dark:bg-night dark:text-amber-200">ومحطة «{unsoldStations.map(place => place.name).join('» و«')}» الشركة بتعرضها في قايمتها بس مش بتعرض البيع منها أونلاين، فممكن تفضل فاضية على طول. جرّب محطة تانية في نفس المدينة.</p>}
           {shown.map(trip => {
