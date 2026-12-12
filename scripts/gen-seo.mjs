@@ -332,6 +332,9 @@ const schoolRow = s => {
     + (s.address ? `<p>${esc(s.address)}</p>` : '')
     + (s.fees ? `<p>${esc(s.fees)}</p>` : '')
     + (s.phone ? `<p class="note">الهاتف: <bdi dir="ltr">${esc(phoneInWords(s.phone))}</bdi></p>` : '')
+    // A row the authority lists without a phone or an address says which one is missing, rather than looking like a
+    // row we failed to fill (Main, 13 Dec: nothing invented, and nothing missing silently).
+    + (s.detailsNote ? `<p class="note">${esc(s.detailsNote)}</p>` : '')
     + `<p class="note">المصدر: ${src}${s.checkedAt ? ' · آخر مراجعة: ' + esc(arDate(s.checkedAt)) : ' · تاريخ المراجعة مش مسجل'}</p></article>`
 }
 

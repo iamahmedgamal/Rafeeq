@@ -6,6 +6,7 @@ import path from 'node:path'
 import vm from 'node:vm'
 import { execFileSync } from 'node:child_process'
 import { BUILTIN } from '../src/data/services.js'
+import { NURSERIES_GIZA_RAW } from '../src/data/nurseriesGiza.js'
 
 // The pages are generated, so the checks run against a real generation into a temp directory.
 const repo = path.dirname(path.dirname(new URL(import.meta.url).pathname))
@@ -229,9 +230,11 @@ test('a nursery row the governorate lists names that list and the day it was rea
   const html = simple('schools/giza')
   const rows = (html.match(/<article>[\s\S]*?<\/article>/g) || [])
   const gov = rows.filter(r => r.includes('قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة'))
-  assert.equal(gov.length, 192, 'the rows sourced from the governorate list are not 192: ' + gov.length)
+  // 13 Dec: the page now carries the whole published list, 692 rows across eleven administrations, after the 502
+  // nurseries the authority publishes and we did not have were added.
+  assert.equal(gov.length, 692, 'the rows sourced from the governorate list are not 692: ' + gov.length)
   for (const row of gov) {
-    assert.ok(/إدارة (6 اكتوبر|الهرم|الدقى)/.test(row), 'a governorate row does not name its administration')
+    assert.ok(/إدارة \S/.test(row), 'a governorate row does not name its administration')
     assert.ok(row.includes('آخر مراجعة: 13 ديسمبر 2026'), 'a governorate row does not carry the day it was read')
     assert.ok(!row.includes('مصدر مش منشور'), 'a row with an official source still reads as unpublished')
   }
@@ -245,4 +248,32 @@ test('a nursery row the governorate lists names that list and the day it was rea
   }
   const outside = rows.filter(r => r.includes('مصدر مش منشور'))
   assert.equal(outside.length, 6, 'the rows with no published page changed count: ' + outside.length)
+})
+
+test('every nursery the governorate publishes appears exactly once, and none of them is lost', () => {
+  // 13 Dec, Main: the official Giza list is the spine of this page. A name the authority publishes must be on the
+  // page exactly once, a duplicate must never be added as a second row, and nothing may quietly disappear. This is
+  // the test that keeps the gap from reopening after the 502 missing nurseries were added.
+  const html = simple('schools/giza')
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+  const names = NURSERIES_GIZA_RAW.map(r => r.name)
+  assert.equal(names.length, 833, 'the nursery rows are not 833: ' + names.length)
+  // One row per nursery per administration: the same name under two different administrations is two nurseries
+  // the authority publishes, not a duplicate.
+  const seen = new Map()
+  for (const r of NURSERIES_GIZA_RAW) {
+    const k = r.name + ' @ ' + r.area
+    seen.set(k, (seen.get(k) || 0) + 1)
+  }
+  const repeated = [...seen].filter(([, c]) => c > 1)
+  assert.deepEqual(repeated, [], 'a nursery is stored more than once: ' + JSON.stringify(repeated.slice(0, 3)))
+  const byName = new Map()
+  for (const r of NURSERIES_GIZA_RAW) byName.set(r.name, (byName.get(r.name) || 0) + 1)
+  for (const [n, expected] of byName) {
+    const hits = html.split(`<h2>${esc(n)}</h2>`).length - 1
+    assert.equal(hits, expected, n + ' appears ' + hits + ' times on the page, expected ' + expected)
+  }
+  const gov = NURSERIES_GIZA_RAW.filter(r => /مديرية التضامن الاجتماعي بالجيزة/.test(r.source || ''))
+  assert.equal(gov.length, 692, 'the rows that come from the governorate list are not 692: ' + gov.length)
+  for (const row of gov) assert.ok(row.sourceLabel && row.sourceLabel.includes('إدارة '), row.name + ' lost its administration')
 })

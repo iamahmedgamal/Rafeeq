@@ -190,7 +190,11 @@ export const NURSERIES_GIZA_RAW = [
   "licenseSource": {
    "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
    "checkedAt": "2026-12-13"
-  }
+  },
+  "phone": "383010636",
+  "phones": [
+   "383010636"
+  ]
  },
  {
   "id": "rfq-nursery-25f4dc4640ff",
@@ -748,26 +752,6 @@ export const NURSERIES_GIZA_RAW = [
   }
  },
  {
-  "id": "rfq-nursery-gov-c8ad1794dc",
-  "name": "حضانه الطفل السعيد",
-  "type": "حضانة",
-  "area": "الجيزة · 6 أكتوبر",
-  "address": "",
-  "coordinatesUnavailable": true,
-  "stages": [
-   "الحضانة"
-  ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
-  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-13",
-  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة 6 اكتوبر",
-  "license": "مرخّص من المحافظة",
-  "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
-   "checkedAt": "2026-12-13"
-  }
- },
- {
   "id": "rfq-nursery-gov-88c2cd1f36",
   "name": "حضانه المسلم الصغير",
   "type": "حضانة",
@@ -829,7 +813,11 @@ export const NURSERIES_GIZA_RAW = [
   "licenseSource": {
    "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=6+%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
    "checkedAt": "2026-12-13"
-  }
+  },
+  "phone": "1154007781 0",
+  "phones": [
+   "1154007781 0"
+  ]
  },
  {
   "id": "rfq-nursery-gov-f0df6b97dc",
@@ -4542,7 +4530,11 @@ export const NURSERIES_GIZA_RAW = [
   "licenseSource": {
    "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
    "checkedAt": "2026-12-13"
-  }
+  },
+  "phone": "1063338819 0",
+  "phones": [
+   "1063338819 0"
+  ]
  },
  {
   "id": "rfq-nursery-gov-31f0efaeae",
@@ -4615,27 +4607,7 @@ export const NURSERIES_GIZA_RAW = [
   "name": "حضانة جنة الأطفال",
   "type": "حضانة",
   "area": "الجيزة · الهرم",
-  "address": "17ش 6 اكتوبر – مشعل – الهرم",
-  "coordinatesUnavailable": true,
-  "stages": [
-   "الحضانة"
-  ],
-  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
-  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
-  "checkedAt": "2026-12-13",
-  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الهرم",
-  "license": "مرخّص من المحافظة",
-  "licenseSource": {
-   "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
-   "checkedAt": "2026-12-13"
-  }
- },
- {
-  "id": "rfq-nursery-gov-087e30d392",
-  "name": "حضانة جنة الاطفال",
-  "type": "حضانة",
-  "area": "الجيزة · الهرم",
-  "address": "17ش مخ – الطوابق فيصل",
+  "address": "17ش 6 اكتوبر – مشعل – الهرم · 17ش مخ – الطوابق فيصل",
   "coordinatesUnavailable": true,
   "stages": [
    "الحضانة"
@@ -4755,7 +4727,7 @@ export const NURSERIES_GIZA_RAW = [
   "name": "حضانة دار الطفل",
   "type": "حضانة",
   "area": "الجيزة · الهرم",
-  "address": "منشاه البكارى- الهرم",
+  "address": "منشاه البكارى- الهرم · مساكن المحافظة – منشاة البكارى",
   "coordinatesUnavailable": true,
   "stages": [
    "الحضانة"
@@ -5124,7 +5096,11 @@ export const NURSERIES_GIZA_RAW = [
   "licenseSource": {
    "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%87%D8%B1%D9%85",
    "checkedAt": "2026-12-13"
-  }
+  },
+  "phone": "1093177179 0",
+  "phones": [
+   "1093177179 0"
+  ]
  },
  {
   "id": "rfq-nursery-gov-be3948a11a",
@@ -6797,5 +6773,8950 @@ export const NURSERIES_GIZA_RAW = [
   "coordinatesUnavailable": true,
   "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
+ },
+ {
+  "id": "rfq-nursery-gov-338ce59346",
+  "name": "الحضانه النموذجيه",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "ش الثورة أمام السجل المدنى بالحوامدية",
+  "phone": "1112294013 0",
+  "phones": [
+   "1112294013 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-3337321bd5",
+  "name": "حضانه مصر الحديثة",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "ش إبراهيم العناني سعد زغلول",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-ecc0d99b25",
+  "name": "حضانه الطفل السعيد",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "ش النهضة أمام مدرسه الحوامدية المشتركه",
+  "phone": "1128917487 0",
+  "phones": [
+   "1128917487 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-69b40c317a",
+  "name": "حضانــة النور",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "ش مسجد النور متفرع من ش جانبيه البرشين",
+  "phone": "1227517016 0",
+  "phones": [
+   "1227517016 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-293f5ace1c",
+  "name": "حضانه دعاء",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "ش جسر المنوات – أول السهران - حوامدية",
+  "phone": "1121176186 0",
+  "phones": [
+   "1121176186 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-d9e8a658cf",
+  "name": "حضانة البستان",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "3ش دمنهور ش الساحة",
+  "phone": "114647942 0",
+  "phones": [
+   "114647942 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-3932f069b0",
+  "name": "حضانة الشيماء",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "ش النهضة – الحوامدية – جيزة",
+  "phone": "1113572580 0",
+  "phones": [
+   "1113572580 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-5c572be18c",
+  "name": "حضانه مكه المكرمة",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "ش مؤمن من عرب الساحه الشعبية",
+  "phone": "1112890358 0",
+  "phones": [
+   "1112890358 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-c764079231",
+  "name": "حضانة عالم سمسم",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "عرب النعام",
+  "phone": "1127980213 0",
+  "phones": [
+   "1127980213 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-8519f54a91",
+  "name": "حضانه سارة الجديدة",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "152ش عرب الساحه أمام مدرسه العرب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-6e2f0b2286",
+  "name": "حضانه براعم السكر",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "عمارة 4 شقه 1 بالمدينه السكنية بشركه السكر",
+  "phone": "11598012025 0",
+  "phones": [
+   "11598012025 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-83db15ffa6",
+  "name": "حضانه فتح الرحمن",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "ش مسجد أبو مخلوف من ش الساحه الشعبيه",
+  "phone": "1224212932 0",
+  "phones": [
+   "1224212932 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-918907e6e4",
+  "name": "حضانة نور الهدى",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "أم خنانى – ش مسجد على ابن ابى طالب",
+  "phone": "1140386226 0",
+  "phones": [
+   "1140386226 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-28e96dd321",
+  "name": "حضانة عمرو الجديدة",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "ش داير الناحيه - أم خنان – بجوار مسجد الحاجة زينب",
+  "phone": "1004499133 0",
+  "phones": [
+   "1004499133 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-6a6748c056",
+  "name": "حضانه البيان الخاصه",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "ش الشلبى من ش سعد زغلول",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-7a13a1c4cc",
+  "name": "حضانه حورس التمهيديه",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "طريق أبو صير – منى الامير – الحوامديه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-42cfc4018a",
+  "name": "حضانه المنار",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "ش المجمع الاسلامى – منى الامير - الحوامديه",
+  "phone": "1118573166 0",
+  "phones": [
+   "1118573166 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-fff2ef9ea1",
+  "name": "حضانه زمزم الخاصه",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "ش رياض امام محل العباس – الحوامديه",
+  "phone": "1157141353 0",
+  "phones": [
+   "1157141353 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-44c5e01603",
+  "name": "حضانه البرهان النموذجيه",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "ش البحر الأعظم – الشيخ عثمان – الحوامديه",
+  "phone": "1117205726 0",
+  "phones": [
+   "1117205726 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-83191902ca",
+  "name": "حضانه سارة",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "ش مدارس منى الامير الابتدائيه- الحوامديه",
+  "phone": "1119953870 0",
+  "phones": [
+   "1119953870 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-a3670da522",
+  "name": "حضانه البرماوى",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "60ش جسر المنوات – الحوامديه – جيزة",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-945b6b5787",
+  "name": "حضانه البيان النموذجيه",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "ش طراد النيل + الشيخ عثمان- الحوامديه",
+  "phone": "1110647332 0",
+  "phones": [
+   "1110647332 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-efa6d05c75",
+  "name": "حضانه مدارس الكوثر",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "ش طريق مصر أسيوط – جيزة",
+  "phone": "38113587",
+  "phones": [
+   "38113587"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-e46cfbb7c4",
+  "name": "حضانه الوردة لاروز",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "مساكن زهرة السكر- الشيخ عثمان- جيزة",
+  "phone": "1067136726 0",
+  "phones": [
+   "1067136726 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-ce8d0905d9",
+  "name": "حضانه الثورة",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "ش مسجد مالك – ام خنان",
+  "phone": "1005337076 0",
+  "phones": [
+   "1005337076 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-1af368a3d1",
+  "name": "حضانه التبيان",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "ش مسجد التوحيد متفرع من ش عرب الساحه",
+  "phone": "1111491722 0",
+  "phones": [
+   "1111491722 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-62e922ec05",
+  "name": "حضانه الوفاء التعليمى",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "ش الهدى من الصفا – الحوامديه – جيزة",
+  "phone": "1117743539 0",
+  "phones": [
+   "1117743539 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-9ace8c5256",
+  "name": "حضانه جمعيه تنميه المجتمه المحلى بعرب النعام (رضع)",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "ش الجمل من شارع الكيماويات",
+  "phone": "1114140642 0",
+  "phones": [
+   "1114140642 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-1a487fcfa2",
+  "name": "مدارس دار الايمان",
+  "type": "حضانة",
+  "area": "الجيزة · الحوامدية",
+  "address": "ام خنان جسر المنوات – حوامديه",
+  "phone": "1005780169 0",
+  "phones": [
+   "1005780169 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D9%85%D8%AF%D9%8A%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الحوامدية",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-3eb68642f1",
+  "name": "حضانه تنمية المجتمع المحلى",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "قريه دهشور · زاوية دهشور – دهشور · الشوبك الغربى · مزغونه",
+  "phone": "38050680",
+  "phones": [
+   "38050680",
+   "38050032",
+   "38421063",
+   "38053237"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-ae695697a0",
+  "name": "حضانه جمعية الشرعيه",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "الشوبك الغربى",
+  "phone": "38421951",
+  "phones": [
+   "38421951"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-81e6d74988",
+  "name": "حضانة ج0ت0م0م",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "ابو رجوان بحرى ش السكة الحديد · العزيزية · سقاره",
+  "phone": "38423166",
+  "phones": [
+   "38423166"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-c93b49306e",
+  "name": "حضانه ( الفتى المسلم )",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "أبو رجوان البحرى",
+  "phone": "38422195",
+  "phones": [
+   "38422195"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-7a8ed33ade",
+  "name": "حضانه ( الشهداء )",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "أبو رجوان البحرى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-9158fac7ad",
+  "name": "حضانه ( النور الاسلامية )",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "منشأه دهشور",
+  "phone": "38031601",
+  "phones": [
+   "38031601"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-4881d9f7b1",
+  "name": "حضانه الفردوس",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "مزغونه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-bb9f30543a",
+  "name": "حضانه نور العلم والايمان",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "مزغونه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-7e82118ef6",
+  "name": "حضانة عصافير الجنة",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "ش السكة الحديد أبو رجوان قبلى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-406b19ab9d",
+  "name": "حضانة نور الصباح",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "العمرانية – أبو رجوان قبلى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-dc36a9ff86",
+  "name": "حضانة الندى",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "أبو رجوان قبلى مسجد جويدة",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-99446f3960",
+  "name": "حضانة المنى",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "دهشور ابو رجوان ميكى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-421a9c15a1",
+  "name": "حضانة الإسراء",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "أبو رجوان قبلى مسجد السلام",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-e01b4d9fe7",
+  "name": "براعم الإيمان الإسلامية",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "ابو رجوان القبلى – دهشور",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-646f273c1a",
+  "name": "حضانه أبو بكر الصديق",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "ابو رجوان القبلى · منشية دهشور المعهد الدينى · سقاره بجوار مسجد ابو سليم",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-ff7ed5d692",
+  "name": "حضانة الأصدقاء",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "منزل محمد سعداوى أبو رجوان بحرى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-11b836c3f5",
+  "name": "حضانة النــــــــــور",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "4ش عادل أبو الغيط بجوار فرن الحاج صادق",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-abc3f3df82",
+  "name": "حضانة دار طيبة",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "بجوار مدرسة السلام",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-000d1450a5",
+  "name": "حضانة زمزم",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "منزل السيدة نادية مختار الشوبك",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-28921f8578",
+  "name": "حضانه الروضه النموذجيه",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "زاوية دهشور – دهشور",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-fbe311625f",
+  "name": "حضانة الكوثر",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "الشوبك الغربى · سقاره",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-1b5e2582b4",
+  "name": "حضانه الاقصى",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "منشاة دهشور",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-c1b6de18e2",
+  "name": "حضانه الأرقم",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "منشأة دهشور",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-19cf8a712c",
+  "name": "حضانة الإيمان الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "أبو رجوان قبلى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-ca612bf19f",
+  "name": "حضانه شهد",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "الشوبك الغربى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-54b935b111",
+  "name": "حضانه المروة",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "الشوبك الغربى · البدرشين ش عباس عنانى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-77a4918be5",
+  "name": "حضانه رياض الجنه",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "مزغونه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-fa44f14532",
+  "name": "حضانه احباب الله",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "ابو رجوان القبلى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-c6f5df87ab",
+  "name": "حضانه أم المؤمنين",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "ابو رجوان القبلى · كفر زهران بالمرازيق · المرازيق",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-8d982fd3f2",
+  "name": "حضانه طيور الجنه",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "ابو رجوان القبلى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-c992faf18e",
+  "name": "حضانة الحاجة بهيجة",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "البدرشين العزبه الشرقيه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-a10ae89cec",
+  "name": "حضانة الصفا – البدرشين",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "البدرشين بجوار مصر العليا",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-e6f25efe66",
+  "name": "حضانة السيدة خديجة",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "ش المنشية الجديد – البدرشين",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-fa254f98c6",
+  "name": "حضانة سيدنا بلال",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "بجوار مصنع المكرونه – البدرشين",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-233990d1ce",
+  "name": "حضانة القبيطرى",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "ش القبطرى – البدرشين",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-79356a0e39",
+  "name": "حضانة المجتمع الاسلامى",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "البدرشين بجوار المحكمة",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-8efc54393c",
+  "name": "حضانة عمر بن عبد العزيز",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "مسجد الشوربجى – البدرشين",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-d5397e0ec3",
+  "name": "حضانة المجتمع الاسلامى عادى",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "ملف مركز شرطة البدرشين",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-57ee05ec44",
+  "name": "ح المجتمع الاسلامى رضيع",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "البدرشين بجوار بنك التنمية",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-018e766dbd",
+  "name": "الحضانة النموذجية",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "مسجد هندى داود – البدرشين · البدرشين بجوار مكتب البريد",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-1e0d4ca212",
+  "name": "حضانة الرضيع البدرشين",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "البدرشين بجوار مكتب البريد",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-b6fee50190",
+  "name": "حضانة الهدى",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "ش عباس عنانى – البدرشين",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-36c7f75546",
+  "name": "حضانه المستقبل",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "البدرشين بجوار الادارة",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-cdb210346d",
+  "name": "حضانة النموذجية بالبدرشين",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "مساكن السوق – البدرشين",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-e8c254aca1",
+  "name": "حضانة الرحمن – بالبدرشين",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "ش هارون البدرشين",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-74b5d54330",
+  "name": "حضانة عالم سمسم",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "ش الاوقاف البدرشين",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-0116b6691a",
+  "name": "حضانه التقوى والايمان",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "البدرشين العزبه الشرقيه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-fad07b6ccb",
+  "name": "حضانة الرضا والنور",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "ميت رهينة بجوار – منزل ربيع عبد الله",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-d7a8030f0b",
+  "name": "حضانه جمعية ت0م0م0 العاديه",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "ميت رهينه بجوار الوحدة",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-d303d60c89",
+  "name": "حضانه جمعية ت0م0م0 رضع",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "ميت رهينه بجوار الوحدة",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-6357602393",
+  "name": "حضانة الزهور",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "الطرفان بجوار مسجد ابراهيم الدسوقى · سقارة أمام مطحن سقارة",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-ca0684be76",
+  "name": "حضانة المسلم الصغير بالشنبات",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "الشنبات – المرازيق",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-16f71786d4",
+  "name": "حضانة مولد الهدى",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "الطرفايه – البدرشين",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-b99a5c8e4a",
+  "name": "حضانه جمعيه تنمية المجتمع المحلى",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "الطرفايه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-fe67ed0c09",
+  "name": "حضانه الياسمين",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "ابو صير",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-cc1329e690",
+  "name": "حضانه براعم الايمان",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "ابو صير · سقاره ش ابو النور بجوار مسجد سيدى عبدالله",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-03a6f75c4b",
+  "name": "حضانه الطفل السعيد",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "ابو صير",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-d05bb1cd6c",
+  "name": "حضانه ت0م0م المرازيق",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "المرازيق",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-a0cdcc3cb7",
+  "name": "حضانه ج0ت0م0م بالشنبات",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "المرازيق",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-bcd973416c",
+  "name": "حضانة عمر بن الخطيب",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "سقارة – بجوار مسجد أبو سليم",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-69b89d1496",
+  "name": "النشئ الاسلامى للطفولة",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "ش النادى العزيزية",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-ed0a417c5e",
+  "name": "حضانة الاسراء النموذجية",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "العزيزية",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-3f724b9b36",
+  "name": "حضانه ج0ت0م0م بالكفر البحرة",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "المرازيق",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-37a4fbaea1",
+  "name": "حضانه الامل بالشنباب",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "المرازيق",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-ed0a8a2291",
+  "name": "حضانه الزهراء",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "العزيزيه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-70c2e68aa9",
+  "name": "حضانة علاء الدين",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "الطرفايه ش العشرين",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-3033493a9a",
+  "name": "حضانة نور الهدى",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "العزيزية ش الفتح",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-d28d850b8c",
+  "name": "حضانه نور الاسلام",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "العزيزيه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-94e664dd49",
+  "name": "حضانه المسلم الصغير",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "العزيزيه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-3e02996634",
+  "name": "حضانه زياد",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "العزيزية",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-92b94f2229",
+  "name": "حضانه الامام على",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "سقاره",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-43979bfe5e",
+  "name": "حضانه الامام مالك",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "سقاره",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-d20769f5f7",
+  "name": "حضانه عباد الرحمن",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "سقاره",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-cb12d12792",
+  "name": "حضانه فجر الاسلام",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "سقاره",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-55af0d5f78",
+  "name": "حضانه أقراء",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "سقاره",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-e73d122d8d",
+  "name": "حضانه الفارس",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "العزيزيه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-094ed7ddd7",
+  "name": "حضانه العلم والايمان",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "العزيزيه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-2e86c81c2d",
+  "name": "حضانه اكاديمية بناء",
+  "type": "حضانة",
+  "area": "الجيزة · البدرشين",
+  "address": "منزل عبد النبي سليم العزيزية الابعديه البحريه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%A8%D8%AF%D8%B1%D8%B4%D9%8A%D9%86",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة البدرشين",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-1f7f7c39e6",
+  "name": "حضانة الشوبك الشرقى",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الشوبك",
+  "phone": "25013036",
+  "phones": [
+   "25013036"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-17fbb77f88",
+  "name": "حضانة الشيماء الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الشوبك",
+  "phone": "107712303 0",
+  "phones": [
+   "107712303 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-f594d0b0b0",
+  "name": "حضانة البشائر الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "المنيا",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-8dfdd422f5",
+  "name": "حضانة خالد بن الوليد",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الشوبك",
+  "phone": "117191395 0",
+  "phones": [
+   "117191395 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-750f64a101",
+  "name": "حضانة النصر الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "مزغونه",
+  "phone": "25013958",
+  "phones": [
+   "25013958"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-700f920b36",
+  "name": "حضانة فاطمة الزهراء",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الشوبك",
+  "phone": "104769306 0",
+  "phones": [
+   "104769306 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-0b3667907d",
+  "name": "حضانة أسماء بنت أبى بكر",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الشوبك",
+  "phone": "25025674",
+  "phones": [
+   "25025674"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-61fe2eb962",
+  "name": "حضانة رياض الأطفال",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الشوبك",
+  "phone": "25025461",
+  "phones": [
+   "25025461"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-c65d76caa3",
+  "name": "حضانة الصباح الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الشوبك",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-fbc5d8ae6b",
+  "name": "حضانة الوفاء الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الشوبك",
+  "phone": "25011167",
+  "phones": [
+   "25011167"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-3d4316a3ba",
+  "name": "حضانة العلم والايمان",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الشوبك",
+  "phone": "25029454",
+  "phones": [
+   "25029454"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-1b4a249080",
+  "name": "حضانة.النسمات الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الشوبك",
+  "phone": "118376619 0",
+  "phones": [
+   "118376619 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-c96df5cf6f",
+  "name": "حضانة الفيروز الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الشوبك",
+  "phone": "163784410 0",
+  "phones": [
+   "163784410 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-14da440838",
+  "name": "حضانة حليمة السعدية الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الديسمى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-6e0f7f5015",
+  "name": "حضانة البشائر فرع ثانى",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "المنيا",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-09be0ac887",
+  "name": "حضانة نور الهدى",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الديسمى",
+  "phone": "38011330",
+  "phones": [
+   "38011330"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-9a3aacbb8e",
+  "name": "حضانة الشرفا",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الشرفا",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-ff58c1618e",
+  "name": "حضانة الإخصاص",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الإخصاص",
+  "phone": "38682373",
+  "phones": [
+   "38682373"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-185eb5bfaa",
+  "name": "حضانة الفردوس الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الإخصاص",
+  "phone": "38681023",
+  "phones": [
+   "38681023"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-dad44a43f7",
+  "name": "حضانة الزهور الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "كفر طرخان",
+  "phone": "38680225",
+  "phones": [
+   "38680225"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-a53382c0be",
+  "name": "حضانة مكة الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الشرفا",
+  "phone": "103475292",
+  "phones": [
+   "103475292"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-ebd5b18a8c",
+  "name": "حضانة المصطفى الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "غمازة الكبرى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-97df6eab89",
+  "name": "حضانة جنة العصافير الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الأخصاص",
+  "phone": "38681023",
+  "phones": [
+   "38681023"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-9c1bd74751",
+  "name": "حضانة الأندلس الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "العطيات",
+  "phone": "101448574 0",
+  "phones": [
+   "101448574 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-bc2cf8b8e2",
+  "name": "حضانة السنابل الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "كفر طرحان",
+  "phone": "38680225",
+  "phones": [
+   "38680225"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-31b0e94612",
+  "name": "حضانة النور النموذجيه الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الإخصاص",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-29dbbe03d8",
+  "name": "حضانة المنال الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "غمازة الكبرى",
+  "phone": "38681725",
+  "phones": [
+   "38681725"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-6b97029876",
+  "name": "حضانة يثرب الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الشرفا",
+  "phone": "38443231",
+  "phones": [
+   "38443231"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-2ec7142e4a",
+  "name": "حضانة الطفل المسلم بغمازة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "غمازة الصغرى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-f971e7177b",
+  "name": "حضانة الحى",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الحى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-9bc316b0f0",
+  "name": "حضانة نور الإسلام الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "نجوع العرب",
+  "phone": "38745150",
+  "phones": [
+   "38745150"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-1050edc4a6",
+  "name": "حضانة أنوار المدينة الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الحى",
+  "phone": "38446863",
+  "phones": [
+   "38446863"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-0fa9b39308",
+  "name": "حضانة نزلة عليان",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "نزلة عليان",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-f175d907ef",
+  "name": "حضانة الأجيال الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "نزلة عليان",
+  "phone": "38680610",
+  "phones": [
+   "38680610"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-0e7a42b7e7",
+  "name": "حضانة مصعب بن عمير الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الحى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-8cfeed85e0",
+  "name": "حضانة الأمراء الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "نجوع العرب",
+  "phone": "38445336",
+  "phones": [
+   "38445336"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-1dbccebae4",
+  "name": "حضانة الفجر الجديد الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "نجوع العرب",
+  "phone": "38446850",
+  "phones": [
+   "38446850"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-aa0b63c3b1",
+  "name": "حضانة أحباب الرحمن الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "عرب الترابين",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-8602098d20",
+  "name": "حضانة الإقواز",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الإقواز",
+  "phone": "38016296",
+  "phones": [
+   "38016296"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-953ebc3cff",
+  "name": "حضانة طيبة الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الإقواز",
+  "phone": "38015086",
+  "phones": [
+   "38015086"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-eb623bbc69",
+  "name": "حضانة فجر الإسلام الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الجزيرة الشقراء",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-71ded8f2b3",
+  "name": "حضانة آية الله الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الإقواز",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-ec8b7b5dfc",
+  "name": "حضانة الاخلاص الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الجزيرة الشقراء",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-1e24800b59",
+  "name": "حضانة القدس",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "عرب الجمال",
+  "phone": "38015609",
+  "phones": [
+   "38015609"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-38ecf6da06",
+  "name": "حضانة الشروق الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "تل حماد",
+  "phone": "38015086",
+  "phones": [
+   "38015086"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-fb8a706093",
+  "name": "حضانة بلال بن رباح الخاصه",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "عزبه المفتى",
+  "phone": "38628078",
+  "phones": [
+   "38628078"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-587b355a6f",
+  "name": "حضانة نور الإيمان الخاصه",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الحصار القبلية",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-b2d4735a1f",
+  "name": "حضانة أبى القاسم الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "المنشى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-5090be1759",
+  "name": "حضانة أبو بكر الصديق",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "مساكن أبو بكر",
+  "phone": "3865102",
+  "phones": [
+   "3865102"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-d4732a9ab1",
+  "name": "حضانة عمر بن الخطاب",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "مساكن عمر بن الخطاب",
+  "phone": "38625102",
+  "phones": [
+   "38625102"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-6f855e62f0",
+  "name": "حضانة الوحدة السنية",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "عفاف عبد الغفار أحمد",
+  "phone": "38620782",
+  "phones": [
+   "38620782"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-3527dafb19",
+  "name": "حضانة الطفل المسلم بالصف",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الصف",
+  "phone": "38627186",
+  "phones": [
+   "38627186"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-fdacafb04a",
+  "name": "حضانة الندى الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "أرض السعدنى بالصف",
+  "phone": "38622818",
+  "phones": [
+   "38622818"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-dca5052a7f",
+  "name": "حضانة أكاديمية نبته النموذجيه",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الصف · ش الجيش – الصف",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-be2db3118f",
+  "name": "حضانة ال عمران الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الصف",
+  "phone": "38622303",
+  "phones": [
+   "38622303"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-fd96fa274d",
+  "name": "حضانة على بن أبى طالب الخاصه",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الصف",
+  "phone": "38623181",
+  "phones": [
+   "38623181"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-b7dd30225c",
+  "name": "حضانة الزهراء الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "بجوار معهد الصف الدينى بنين",
+  "phone": "38623199",
+  "phones": [
+   "38623199"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-ca89f28ccb",
+  "name": "حضانة المنارة الخاصة للغات",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الصف",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-2747a76908",
+  "name": "حضانة بدايتى الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "بجوار جامع الجهاد",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-e17b4c09b3",
+  "name": "حضانة الصف البلد",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الصف البلد",
+  "phone": "38626697",
+  "phones": [
+   "38626697"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-6779b4f03c",
+  "name": "حضانة عماد الدين 2000 الخاصه",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "عزبه السلام",
+  "phone": "38623695",
+  "phones": [
+   "38623695"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-905935944b",
+  "name": "حضانة الفاروق الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "عزبه السلام",
+  "phone": "38622709",
+  "phones": [
+   "38622709"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-b8ab092254",
+  "name": "حضانة الوادى",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الودى",
+  "phone": "38611060",
+  "phones": [
+   "38611060"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-490a1ce1e9",
+  "name": "حضانة أسكر",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "اسكر",
+  "phone": "38010366",
+  "phones": [
+   "38010366"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-988f9a85e8",
+  "name": "حضانة الإسلامية",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "أسكر",
+  "phone": "38011152",
+  "phones": [
+   "38011152"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-fb6ba74653",
+  "name": "حضانة المستقبل الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الودى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-12a109e006",
+  "name": "حضانة الديسمى",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الديسمى",
+  "phone": "38011121",
+  "phones": [
+   "38011121"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-7a3bfa2973",
+  "name": "حضانة الهدى والنور",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الديسمى",
+  "phone": "38011330",
+  "phones": [
+   "38011330"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-8bca677004",
+  "name": "حضانة مقر البركة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الديسمى",
+  "phone": "38011330",
+  "phones": [
+   "38011330"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-0228e35c06",
+  "name": "حضانة قطرات الندى الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الديسمى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-acbf3f25df",
+  "name": "حضانة المجد الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "المنيا",
+  "phone": "01141514250",
+  "phones": [
+   "01141514250"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-ee347c2955",
+  "name": "حضانة أنوار الإسلام الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الشوبك",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-fe1f2d618a",
+  "name": "حضانة الرحمه الاسلاميه",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "عرب اسكر – اسكر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-6f98df75bc",
+  "name": "حضانة انصار السنه المحمديه",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "قريه الودى – الصف",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-6153f68794",
+  "name": "حضانة رياض الصالحين",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "جسر داود بجوار مستشفى حسناء",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-58ecd732b6",
+  "name": "حضانة النورانى",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "الديسمى بجوار مسجد الانصار بالقرب من مخر السيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-c9658d166b",
+  "name": "حضانة الرحاب الخاصه ( عادى )",
+  "type": "حضانة",
+  "area": "الجيزة · الصف",
+  "address": "طريق 21 الصف البلد – شارع الجمهوريه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B5%D9%81",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الصف",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-d95c3f22bf",
+  "name": "حضانه كفر الشيخ عبد الجليل النموذجيه",
+  "type": "حضانة",
+  "area": "الجيزة · أطفيح",
+  "address": "منيل السلطان اطفيح",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D8%B7%D9%81%D9%8A%D8%AD",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اطفيح",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-081b65c860",
+  "name": "حضانه جمعيه تنمية المجتمع المحلى بالقبابات بحرى",
+  "type": "حضانة",
+  "area": "الجيزة · أطفيح",
+  "address": "القبابات بحرى - أطفيح",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D8%B7%D9%81%D9%8A%D8%AD",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اطفيح",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-0074f8ff26",
+  "name": "حضانه البرمبل",
+  "type": "حضانة",
+  "area": "الجيزة · أطفيح",
+  "address": "البرمبل – أطفيح",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D8%B7%D9%81%D9%8A%D8%AD",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اطفيح",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-c2517af4f9",
+  "name": "حضانه الابرار",
+  "type": "حضانة",
+  "area": "الجيزة · أطفيح",
+  "address": "9ش خالد من الوليد – كفر حلاوه · الحلف الغربى – أطفيح",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D8%B7%D9%81%D9%8A%D8%AD",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اطفيح",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-8ab2b67a46",
+  "name": "حضانه الانوار",
+  "type": "حضانة",
+  "area": "الجيزة · أطفيح",
+  "address": "الكدايه - أطفيح",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D8%B7%D9%81%D9%8A%D8%AD",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اطفيح",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-517a762416",
+  "name": "حضانه الولاء",
+  "type": "حضانة",
+  "area": "الجيزة · أطفيح",
+  "address": "القبابات –مسجد عمر بن الخطاب اطفيح",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D8%B7%D9%81%D9%8A%D8%AD",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اطفيح",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-baf4d9fb8f",
+  "name": "حضانه الصفا",
+  "type": "حضانة",
+  "area": "الجيزة · أطفيح",
+  "address": "حارة فجر الاسلام من ش ابو الحجاج- القبابات",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D8%B7%D9%81%D9%8A%D8%AD",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اطفيح",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-5137bcbe1c",
+  "name": "حضانه الرحمن",
+  "type": "حضانة",
+  "area": "الجيزة · أطفيح",
+  "address": "أطفيح – بجوار المدرسه الثانويه المشتركه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D8%B7%D9%81%D9%8A%D8%AD",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اطفيح",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-bef5e962a0",
+  "name": "حضانه الهدى",
+  "type": "حضانة",
+  "area": "الجيزة · أطفيح",
+  "address": "قريه مسجد موسى أطفيح",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D8%B7%D9%81%D9%8A%D8%AD",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اطفيح",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-cf1dae99aa",
+  "name": "حضانه شركةمحطة توليد الكهرباء بالكريمات",
+  "type": "حضانة",
+  "area": "الجيزة · أطفيح",
+  "address": "المتعمره السكنية الملحقه بمحطة توليد الكهرباء بالكريمات",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D8%B7%D9%81%D9%8A%D8%AD",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اطفيح",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-b5283788a3",
+  "name": "حضانة الزهور",
+  "type": "حضانة",
+  "area": "الجيزة · أطفيح",
+  "address": "صول – اطفيح",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D8%B7%D9%81%D9%8A%D8%AD",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اطفيح",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-53e1357c4d",
+  "name": "حضانة النور الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · أطفيح",
+  "address": "أطفيح",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D8%B7%D9%81%D9%8A%D8%AD",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اطفيح",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-469891bfbc",
+  "name": "حضانة جمعيه تنمية المجتمع المحلى بصول",
+  "type": "حضانة",
+  "area": "الجيزة · أطفيح",
+  "address": "صول – الوحده المحليه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D8%B7%D9%81%D9%8A%D8%AD",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اطفيح",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-efcaac31a2",
+  "name": "حضانه جمعيه ت0م0م",
+  "type": "حضانة",
+  "area": "الجيزة · أطفيح",
+  "address": "منشاه سليمان – أطفيح",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D8%B7%D9%81%D9%8A%D8%AD",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اطفيح",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-7f93270a81",
+  "name": "حضانه ملائكه الحبات",
+  "type": "حضانة",
+  "area": "الجيزة · أطفيح",
+  "address": "مدخل منيل السلطان القبلى امام موقف – اطفيح",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D8%B7%D9%81%D9%8A%D8%AD",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اطفيح",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-c28760b753",
+  "name": "حضانه نور البيان",
+  "type": "حضانة",
+  "area": "الجيزة · أطفيح",
+  "address": "ش الخرفان العمومى بجوار مسجد ابو مناع - أطفيح",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D8%B7%D9%81%D9%8A%D8%AD",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اطفيح",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-5c8829cb3b",
+  "name": "حضانه المستقبل",
+  "type": "حضانة",
+  "area": "الجيزة · أطفيح",
+  "address": "البرمبل بجوار نقطة شرطه - أطفيح",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D8%B7%D9%81%D9%8A%D8%AD",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اطفيح",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-b6cec443bb",
+  "name": "حضانه الشروق",
+  "type": "حضانة",
+  "area": "الجيزة · أطفيح",
+  "address": "البرمبل بجوار مستشفى أطفيح",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D8%B7%D9%81%D9%8A%D8%AD",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اطفيح",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-7dee64b98a",
+  "name": "حضانه الفردوس",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "10ش حسان العربي بالمعتمدية · ش حنفى الحلوى ببرك الخيام",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-e23f61d01f",
+  "name": "حضانه الإسراء والمعراج",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "4ش صيدليه ناجى ش ناهيا بالمعتمدية",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-06066b9212",
+  "name": "حضانه المختار",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "29ش يحيى أبو مرعى بالمعتمدية",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-31f6558ab7",
+  "name": "حضانه الهداية الاسلامية",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش الملعب فوق مسجد التقوي",
+  "phone": "33278221",
+  "phones": [
+   "33278221"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-823b731794",
+  "name": "حضانة نور الاسلام",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش الملعب فوق مسجد التقوي · ش النادى موقف الاتوبيس ناهيا",
+  "phone": "33278221",
+  "phones": [
+   "33278221"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-6dbaaf7100",
+  "name": "حضانة الزهراء",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش ترعه المعتمدية",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-4ad86330ff",
+  "name": "حضانه الطفل المسلم",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش فتحى تهامى بالمعتمدية",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-cf0aea76bb",
+  "name": "حضانة دار العلم للملايين",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش المؤمن بالله مدينة النجوم",
+  "phone": "1274353540 0",
+  "phones": [
+   "1274353540 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-dfc1c1cc3b",
+  "name": "حضانة براعم الايمان",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "15ش أحمد الحريرى القرية الشرقية المعتمدية · منطقة ش المواسير ناهيا",
+  "phone": "1112216201 0",
+  "phones": [
+   "1112216201 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-1bb0ee1680",
+  "name": "حضانة جنة الطفل",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "2ش الورشة امتداد ش المعمل المعتمدية",
+  "phone": "37313789",
+  "phones": [
+   "37313789"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-85835fc9d9",
+  "name": "حضانه روضه الهداية",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "سكه الحاج على من ش ناهيا بالمعتمدية",
+  "phone": "33297670",
+  "phones": [
+   "33297670"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-a1b21749aa",
+  "name": "حضانه خاتم المرسلين",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش الجمعية الزراعية",
+  "phone": "3327881",
+  "phones": [
+   "3327881"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-b1df2fadb2",
+  "name": "حضانه الجيل الجديد",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "7ش محمود عبد الباقى بالمعتمديه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-cf48c51a1e",
+  "name": "حضانه الزهور الجميلة",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش ذكى مرسينا من ش زينهم",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-e5757920f5",
+  "name": "حضانة ثمرة الحياة",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش ناهيا الرئيسى شرق البلد",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-ef71954f6d",
+  "name": "حضانة الايمان",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "خلف مستشفى برك الخيام",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-d1553539bd",
+  "name": "حضانة المسلم الصغير",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ناهيا",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-e71dba8935",
+  "name": "حضانه الاقصى النموذجية",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "برك الخيام الطريق الرئيسى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-c114347086",
+  "name": "حضانة أبو بكر الصديق",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش سكه المدينه اعلى مسجد ابو بك",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-40d1720847",
+  "name": "حضانة عالم سمسم",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "58ش جمال عبد الناصر برك الخيام",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-e9476eee0d",
+  "name": "حضانه المروة",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "الشارع الرئيس كفر حكيم · 59ش أحمد عبود الزمر ناهيا",
+  "phone": "3325023",
+  "phones": [
+   "3325023"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-37dd3a85a8",
+  "name": "حضانه الامير",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "بجوار مكتب التموين",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-799eb30f5a",
+  "name": "حضانه كفر حكيم",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "بجوار الجمعية الزراعية كفر حكيم",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-eabd864b7f",
+  "name": "حضانه الهدى والنور",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "كوميره خلف معرض مبروك",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-aa0b7f3330",
+  "name": "حضانة المسلم السعيد",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش مسجد عمر ابن الخطاب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-c9034a0f49",
+  "name": "حضانة الهدى",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش السهرايه ناهيا",
+  "phone": "398232 3",
+  "phones": [
+   "398232 3"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-fb332652d8",
+  "name": "الحضانه العادية",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش السهرايه ناهيا",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-8204a20360",
+  "name": "حضانة الزهور",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "بجوار دوران الزمر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-98b601c7f7",
+  "name": "حضانة مكة المكرمة",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "كر داسة أمام مجد الرحمن ش باشا",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-0fd305eab6",
+  "name": "حضانة الروضـــــــــــــــــة",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "شرق البلد قبلى كوبرى المجارى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-02844beb7c",
+  "name": "حضانة الرحاب",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش النور من ش المطحن",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-81a71909bf",
+  "name": "حضانة دار إسلام الحديثة",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "أبو رواش بجوار مسجد بلال",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-40b2f406f8",
+  "name": "حضانة فان يارد",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "طريق مصر الإسكندرية الصحراوي",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-63ab5716c4",
+  "name": "حضانة القدس",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش مسجد النور القبلى ناهيا",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-cf7e293b8c",
+  "name": "حضانة الفتح الاسلاميه",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "أعلى مسجد الشاهد كر داسة",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-695ffdc03c",
+  "name": "حضانة المنى",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش المريوطية بجوار محطة بنوين –",
+  "phone": "1007423566 0",
+  "phones": [
+   "1007423566 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-3402babac9",
+  "name": "حضانه المنار الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "15ش منطقه ابو شيبه من ترعه شلبى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-175782f1c0",
+  "name": "حضانه دعاءالكروان",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش الرحمه من ش المطحن – ناهيا",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-224432c799",
+  "name": "حضانه الشروق",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش سيد عرفات من س المطحن",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-c6b8c6c746",
+  "name": "حضانه قوت القلوب",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "1ش ذكى الحاوى – ناهيا",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-4062bf2026",
+  "name": "حضانة رضوان",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش الروضه من ش الوحدة كر داسة",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-44dec25d24",
+  "name": "حضانه زهور الربيع",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش الرشاح امام مسجد الصحابه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-72e58b289d",
+  "name": "حضانة التوحيد الإسلامية",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "في القائمة الرسمية، والتفاصيل (العنوان والتليفون) لسه مش متوفرة عندنا."
+ },
+ {
+  "id": "rfq-nursery-gov-52c7eb749b",
+  "name": "حضانة الجندي",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش جمال عبد الناصر كرداسة",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-5c618388cd",
+  "name": "حضانة الرضوى",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "10ش ذو الغفار كوبرى عابدين",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-d96d1f56b6",
+  "name": "حضانة الجمعية الشرعية",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش مسجد الجندى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-a5a1f071df",
+  "name": "حضانة الصفا والمروة",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "بنى مجدول",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-62a61c8206",
+  "name": "حضانة الصيفى",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش مسجد أبو طلخة كرداسة",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-6c230fb085",
+  "name": "حضانه العلم والايمان",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش جمال عبد الناصر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-7bc0ec1deb",
+  "name": "حضانة النجاح الإسلامية",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "بنى مجدول",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-5b719524ff",
+  "name": "حضانة الطاهر",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش كرواسه بنى مجدول من ش سعد زغلول",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-ad21b74b9d",
+  "name": "حضانة زهرة فيصل",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش مسجد الشاهد كرداسة",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-2fadc38d50",
+  "name": "حضانة الاسراء",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "الشارع الجديد من ترعه المنصورية",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-7fbd6a72bb",
+  "name": "حضانة النور",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش السادس بجوار مكنسة الفتح",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-6a1a960049",
+  "name": "حضانة نور القران",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "بنى مجدول",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-4b636f5848",
+  "name": "حضانه الانفعال",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش عباس المكاوى من ش جمال",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-f8a82554dc",
+  "name": "حضانه زهر الخليل",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش أولاد خليل ميدان مبارك",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-63dae51274",
+  "name": "حضانه الاشراف",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش باتا بجوار درب عمار · ش باتا بجوار درب ابو عميره",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-63ffc0a373",
+  "name": "حضانه هدهد سليمان",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش عماد الجديد خلف الشارع",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-3aabfc9f1a",
+  "name": "حضانه زهرة الفردوس",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش الجديد بجوار مستشفى عبد الناصر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-316470266e",
+  "name": "حضانه الاسراء الاسلاميه",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "كفر ابو حميدة أمام مسجد التوبه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-2b2e8da66e",
+  "name": "حضانه سمارت كيدز",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "القريه الذكيه طريق القاهره –",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-2f32a2fa07",
+  "name": "حضانه الامل النوذجيه",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "وسط البلد بجوار مسجد العقباوى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-d998bdc646",
+  "name": "حضانه طيور الجنه",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "كفر ابو حميدة – الطريق – بنى مجدول",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-97ab7f5692",
+  "name": "حضانه أول خطوه",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش السادات بجوار مدرسه الحج اسم",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-dfed0b70e7",
+  "name": "حضانه المصطفى",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "3ش رشوان من ش الشيخ الجديد- كرداسه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-3af0074ced",
+  "name": "حضانه عصافير الجنه الخضراء",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "2ش عبد الحميد الجراقش – كرداسه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-328455f8f5",
+  "name": "حضانه الاندلس",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش عبد السلام عبد العليم من ش سعد زغلول",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-65a657e18c",
+  "name": "حضانه الصفا",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش عادل عبد الحميدمن ش المدارس الجديدة - برك الخيام",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-2cf6935c4e",
+  "name": "حضانه بدايه جميله",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "ش عمر بجوار مسجد عمر المختار",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-1565853972",
+  "name": "شركه النيل للصناعات",
+  "type": "حضانة",
+  "area": "الجيزة · كرداسة",
+  "address": "كفر حكيم",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة كرداسة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-3ed034704f",
+  "name": "اوسيم النموذجية",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "اوسيم بجوار مسجد خالد",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-9ac1f624c8",
+  "name": "المسلم الصغير",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "اوسيم بجوار مدرسة الفرسان",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-8044f92597",
+  "name": "العلم و الايمان",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "اوسيم بجور ش الجيش · مثلها",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-c27db31ad9",
+  "name": "الطلائع الاسلامية",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بجوار مسجد بطيخ من ش خيرت",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-b6d7f518e2",
+  "name": "نور الاسلام",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "شارع من ش أولاد الجندى · ش معوض طريق البراجيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-c24c640ae8",
+  "name": "الاكاديمية الحديثة",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "عزبة عبد الحميد نصر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-4161884f45",
+  "name": "بيبي جاردن",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "شارع المركز القديم",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-df55274f67",
+  "name": "منارة الاسلام",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "امام كوبري السفيرة",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-6dd687d55e",
+  "name": "الايمان الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بجوار مدرسة التجارة الثانويه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-9280c873c7",
+  "name": "منابع العلم",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بجوار الجمعية الزراعية اوسيم",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-6feb5509e1",
+  "name": "الاجيال",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "شارع سعد زغلول",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-802f9c72d6",
+  "name": "الفضيلة",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "شارع الجيش",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-63d57c2477",
+  "name": "حديقة الطفل",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "شارع الشون",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-e446419f2b",
+  "name": "نور الصباح",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "شارع حلمي البنا",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-57d9fdae32",
+  "name": "المدينة المنورة",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "شارع مدرسة محمد منصور القديمة",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-2e55517b28",
+  "name": "الاصدقاء",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "شارع مدرسة القاهرة",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-a6d9f42119",
+  "name": "الخطوة الاولي",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بجوار البريد اوسيم",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-eb5acbc17a",
+  "name": "الرسالة",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "مسجد سيدي خليل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-6fcebb4da2",
+  "name": "مودرن اكاديمي",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "شارع محمد فريد",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-8d2ae74e88",
+  "name": "احباب الله",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "منطقة المصانع بجوار البنزينة",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-ce9e64d0d1",
+  "name": "عالم الطفولة",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "شارع معهد اهل السنة",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-3560580e5e",
+  "name": "سمارت بيبي",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بجوار مسجد الدرس",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-7faea17fab",
+  "name": "احباب الرسول",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "شارع البهواشي",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-4b6465a7de",
+  "name": "سبونج بوب",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "كوبري السفيرة",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-89a125c8cd",
+  "name": "فاطمة الزهراء",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "ش الخير صه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-c35c25177d",
+  "name": "ال القرءان",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "عزبة عبد الحميد نصر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-eeb41bdab5",
+  "name": "جنة الطفل بالذيدية",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "شارع داير الناحية خلف مدرسة الثانوي الزيدى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-e79ec2beda",
+  "name": "الصفا الحديثة",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "شارع فتح لله الزيدي",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-3c6c571bc9",
+  "name": "النور الحديثة",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بجوار مسجد رابح",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-4c9dcd367e",
+  "name": "حضانه كيو تشر كيدز",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "الزيديه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-dedd20e76d",
+  "name": "حضانه الهداية",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بالزيدية",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-b2d8f6eaa4",
+  "name": "الاماني",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "شارع العمده الزيدية",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-1629c35593",
+  "name": "الطفل المثالي",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "شارع محمد الروبي",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-69644e0a11",
+  "name": "اكاديمية الذيدية",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "شارع مدرسة الشهيد احمد حمدي",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-218fcea58b",
+  "name": "ح0 الروضه",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "عزبه عبد الحميد نصر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-f91c1d4037",
+  "name": "كيدز أكاديمى",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "أول طريق برطس",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-6eecbf6d77",
+  "name": "حضانه حافظ",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بجوار مسجد خاطر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-2a5e87021c",
+  "name": "دار الطفل",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بجوار الوحدة المحلية بالبراجيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-a2b10e3abe",
+  "name": "الزهور",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "شارع اولاد بدر · ش بر صلاح قابيل · القيراطيين",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-954e0c1ade",
+  "name": "الفردوس",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "مدينة الفردوس · الكوم الاحمر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-19aaa5d419",
+  "name": "ياسمينا",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "13ش ابو طالب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-8df9116c21",
+  "name": "امال",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "ش ابو علي خلف مصنع الفيروز",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-eef82fefbf",
+  "name": "بيبي هوم",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "شارع رمضان الصعيدي",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-c759011db1",
+  "name": "النور",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "ش جمال عبد الناصر · الكوم الاحمر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-98a9e4f13e",
+  "name": "رانا",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "16 ش العمدة",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-e9c3688678",
+  "name": "ندي ونور",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "11 شارع الحاج عباس",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-b9509da4e9",
+  "name": "بيبي فريند",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "27 ش ففرو الي الله",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-ecc8798080",
+  "name": "بيبي كير",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "ش جابر السيد",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-cee7540400",
+  "name": "نور الهدي",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "ش مدينة الفردوس",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-29a4061a38",
+  "name": "اقرأ",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "مثلها ش عبد الحميد ابو عاز",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-5984fbdaf6",
+  "name": "الايمان",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "3 ش سيد سليم عزبة الخطيب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-33bde86c20",
+  "name": "القيراطيين",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "القيراطيين",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-f219449a69",
+  "name": "البراعم",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "مثلها",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-4607ab4895",
+  "name": "صقيل",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "صقيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-0e5016f2c8",
+  "name": "مساكن الكهرباء عادية",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "مساكن الكهرباء",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-a88e9174b1",
+  "name": "مساكن الكهرباء رضع",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "مثلها",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-3eec26948e",
+  "name": "النهضة",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "شارع بلال صقيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-2092ce96b1",
+  "name": "الإسراء",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "شارع فجر الاسلام سقيل · الكوم الاحمر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-0b5dda5a19",
+  "name": "الولاء",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "القيراطيين",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-f5e547f4f4",
+  "name": "ابو العلا",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "7 ش عبد العاطي سقيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-efd7ba28e5",
+  "name": "الشهيد",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "صقيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-601fbfad6a",
+  "name": "براعم المستقبل",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "البعديه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-f3689f514f",
+  "name": "برطس",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "برطس داخل الوحدة المحلية",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-0f3cea35ab",
+  "name": "براعم الرحمن",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بجوار مطحن برطس",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-5c8c243b4c",
+  "name": "رمضان الاسلامية",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بجوار مسجد المغفرة",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-9c91122b00",
+  "name": "دنيا الاطفال",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "برطس",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-87c3bcc3b2",
+  "name": "الروضة المباركة",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "برطس شارع النادي",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-bc505436ac",
+  "name": "براعم الايمان",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "شنباري اول البلد",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-2139142e23",
+  "name": "الطفل المسلم",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "شارع وسط البلد",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-876c1c4bb1",
+  "name": "رياض الصالحين",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "شارع سرايا الطويل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-cf0f52f40b",
+  "name": "الروان",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "زاوية نابت",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-227ef1e734",
+  "name": "زهور الرحمة",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "منزل محمد ابراهيم شنباري",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-96ebb18d10",
+  "name": "الزهراء",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "الكوم الاحمر · بشتيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-553718ed5d",
+  "name": "مركز الشباب",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "الكوم الاحمر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-c5619e5238",
+  "name": "الابرار",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "الكوم الاحمر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-44fc12e109",
+  "name": "الفتح",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "الكوم الاحمر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-9af215065a",
+  "name": "السندس",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "الكوم الاحمر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-06eca69c39",
+  "name": "احباب الرحمن",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "الكوم الاحمر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-a3aceb6ce9",
+  "name": "جنة العصافير",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بشتيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-4722080ce5",
+  "name": "الشيماء و السماح",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بشتيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-38cf4f7878",
+  "name": "خاتم المرسلين",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بشتيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-ab848a0a98",
+  "name": "جيل المستقبل",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بشتيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-c0280a586d",
+  "name": "الاستاذ",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بشتيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-f61135e7dc",
+  "name": "بابا كير",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بشتيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-ac8d6de2c9",
+  "name": "الفجر",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بشتيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-0692fadabf",
+  "name": "الشيماء",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بشتيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-c6dd6f19c3",
+  "name": "مصطفي محمود",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بشتيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-5e862d64e9",
+  "name": "الرضوان",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بشتيل · شنبارى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-00d2d571b3",
+  "name": "الهادي",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بشتيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-b416dda9f9",
+  "name": "الياسمين و الباسنت",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بشتيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-5fa5b16c77",
+  "name": "زينة",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بشتيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-398e91cf5c",
+  "name": "الجنيدي",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بشتيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-36120fc332",
+  "name": "جمعية بشتيل",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بشتيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-6c20b54b4e",
+  "name": "تبارك",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بشتيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-94577e8827",
+  "name": "الوفاء",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بشتيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-8873f15428",
+  "name": "حضانه سلسبيل",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "بشتيل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-3c6a23aeea",
+  "name": "اهل القرآن",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "الكوم الاحمر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-6fde88e4b1",
+  "name": "حضانه الشمس",
+  "type": "حضانة",
+  "area": "الجيزة · أوسيم",
+  "address": "الكوم الاحمر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%88%D8%B3%D9%8A%D9%85",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة اوسيم",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-482ca96e13",
+  "name": "حضانة ريالتين",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "16ش دسوقى – العجوزة",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-c8c795e52b",
+  "name": "حضانة هالوكيتى",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "92ش العالمين – الصحفين",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-3c01161573",
+  "name": "حضانة مدرسة العجوزة الخاصة",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "25 ش محمد عوف – العجوزة",
+  "phone": "37495315",
+  "phones": [
+   "37495315"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-8ec03c1e45",
+  "name": "حضانة يوبى 2",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "32ش دجلة من شهاب – المهندسين",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-fd67b492fd",
+  "name": "حضانة جنه الطفل",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "28ش الرشيد خلف نادى الترسانة · ناصيه محمد محمود",
+  "phone": "33475616",
+  "phones": [
+   "33475616",
+   "1111504411 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-d05f2768f1",
+  "name": "حضانة هالو بيبى",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "12ش الشيخ الحصرى – العجوزة",
+  "phone": "3448583 3",
+  "phones": [
+   "3448583 3"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-31401bb73e",
+  "name": "حضانة الاشتراكية النموذجية",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "65ش عمارات الاوقاف - ميت عقبه",
+  "phone": "33467378",
+  "phones": [
+   "33467378"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-0bd95548d9",
+  "name": "حضانة الطفل السعيد",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "14ش أحمد عرابى · 3ش أحمد محمد عبد العال - ارض الل",
+  "phone": "3468382 3",
+  "phones": [
+   "3468382 3"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-ededeb6ff4",
+  "name": "حضانة التعارف الإسلامية",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "32ش أحمد عرابى– المهندسين",
+  "phone": "3473287 3",
+  "phones": [
+   "3473287 3"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-2f9a01a10f",
+  "name": "الشاهد بيبى هوم",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "17ش الغريب - العجوزة",
+  "phone": "33453584",
+  "phones": [
+   "33453584"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-ec97e96af0",
+  "name": "حضانة عالم الاطفال",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "19ش لبنان المهندسين",
+  "phone": "33443044",
+  "phones": [
+   "33443044"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-96298bfd27",
+  "name": "حضانة نادى الزمالك الرياضي",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "ش 26يوليو – ميت عقبة",
+  "phone": "3026300 3",
+  "phones": [
+   "3026300 3"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-d5aa909580",
+  "name": "حضانة المدرسة القومية بالعجوزة",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "25ش الفالوجا – العجوزة",
+  "phone": "3473651 3",
+  "phones": [
+   "3473651 3"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-70185a09a4",
+  "name": "حضانة المصل واللقاح",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "51ش وزارعة الزراعة",
+  "phone": "3355434 3",
+  "phones": [
+   "3355434 3"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-d53591ff5f",
+  "name": "حضانة تعمير المساجد",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "16ش العمده بين البلدين- ميت عقبة",
+  "phone": "3445136 3",
+  "phones": [
+   "3445136 3"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-80bbe3f4a2",
+  "name": "حضانه الارض الخضراء",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "79ش شهاب – المهندسين",
+  "phone": "33021957",
+  "phones": [
+   "33021957"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-770421caae",
+  "name": "حضانه نيو سوبر كيدز",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "389ش السودان",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-94313a3ffd",
+  "name": "حضانة أنا فاطمة",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "3ش عبد الحميد سليمان – المهندسين",
+  "phone": "3462589 3",
+  "phones": [
+   "3462589 3"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-20377914cc",
+  "name": "حضانة الخدمات المتكامله ( رضع )",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "4ش حافظ حسنين",
+  "phone": "7604270 3",
+  "phones": [
+   "7604270 3"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-ac30ccd80a",
+  "name": "حضانة الخدمات المتكامله ( عادى",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "4ش حافظ حسنين",
+  "phone": "7604270 3",
+  "phones": [
+   "7604270 3"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-c94f52e902",
+  "name": "حضانة مامينا",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "15ش اليمن – ميدان لبنان المهندسين",
+  "phone": "3034651 3",
+  "phones": [
+   "3034651 3"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-21f91ba0b1",
+  "name": "حضانة النحلة ( عادى )",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "47ش جلال الحمامصى",
+  "phone": "3494581 3",
+  "phones": [
+   "3494581 3"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-2618087f7c",
+  "name": "حضانه النماء",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "17ش الانشراح الصحفيين",
+  "phone": "33030561",
+  "phones": [
+   "33030561"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-13782ece4e",
+  "name": "حضانة الضرائب",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "8ش ميدان خلدون",
+  "phone": "3038453 3",
+  "phones": [
+   "3038453 3"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-e32c93dd5c",
+  "name": "حضانه منزل الملائكه",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "22أش فوزى الرماح",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-64c5587ade",
+  "name": "حضانة دار التقوى",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "11ش الشفاء – العجوزة",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-be4ca881e4",
+  "name": "حضانه نور الايمان",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "7ش سعيد مطر م0 عقبه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-9795cc19cc",
+  "name": "حضانه نيو يارادايس",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "3ش الحديد والصلب من ش الفلاح",
+  "phone": "1060355545 0",
+  "phones": [
+   "1060355545 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-2fb033460e",
+  "name": "حضانة مدرسة المنارة",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "3ش عمر بن العزيز",
+  "phone": "1009345683 0",
+  "phones": [
+   "1009345683 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-2f2d9f1c13",
+  "name": "حضانة النور والهدى",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "29ش احمد عابدين من ش المشروع ميت",
+  "phone": "33054407",
+  "phones": [
+   "33054407"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-56ff14ddbf",
+  "name": "حضانه الشروق",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "5ش العقاد ترعه المجنونه - ارض اللواء",
+  "phone": "3043586 3",
+  "phones": [
+   "3043586 3"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-bf35cea6d5",
+  "name": "حضانة مركز شباب ميت عقبة",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "38ش بين البلدين",
+  "phone": "3050074 3",
+  "phones": [
+   "3050074 3"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-ddbf4c795b",
+  "name": "حضانة بيبى هاوس",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "4ش محمود عزمى – المهندسين",
+  "phone": "3473530 3",
+  "phones": [
+   "3473530 3"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-1fad17fe8b",
+  "name": "حضانة الملاك الصغير",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "15ش الجهاد – المهندسين",
+  "phone": "3456273 3",
+  "phones": [
+   "3456273 3"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-063fc1ebeb",
+  "name": "حضانة قصر الطفل",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "15ش سيد مكاوى العجوزة",
+  "phone": "3468043 3",
+  "phones": [
+   "3468043 3"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-21cb638cc2",
+  "name": "حضانه بيت الطفل",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "71ش عبد المنعم رياض",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-fe30f2cda6",
+  "name": "حضانه آرتو إم",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "6ش عبد الواحد السيد",
+  "phone": "1008001212 0",
+  "phones": [
+   "1008001212 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-8feb49bc46",
+  "name": "حضانه المصطفى",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "شارع على اغا ارض اللواء",
+  "phone": "1116831712 0",
+  "phones": [
+   "1116831712 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-544ab113c1",
+  "name": "حضانه جنه العصافير",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "3ش سيد عباس",
+  "phone": "1009064599 0",
+  "phones": [
+   "1009064599 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-c96a834fc9",
+  "name": "حضانه المؤمنين",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "3ش سلامه الراضى – ارض اللواء",
+  "phone": "1008347254 0",
+  "phones": [
+   "1008347254 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-3d5d159e41",
+  "name": "حضانه خالد ابن الوليد",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "4ش اشرف السباعى – ارض اللواء",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-cda212f2d3",
+  "name": "حضانه مدرسه الشروق النموذجية",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "ش خالد بن الوليد من ش مرسى محمود",
+  "phone": "3275957 3",
+  "phones": [
+   "3275957 3"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-1422dc721c",
+  "name": "حضانه سان جورج",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "8ش جمال عبد الناصر – ارض اللواء",
+  "phone": "33281489",
+  "phones": [
+   "33281489"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-1ca80ab0b2",
+  "name": "حضانه خطاب",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "12ش الطوخى - ارض اللواء",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-f85a416fe0",
+  "name": "حضانه الامل",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "1ش شريف الطويل",
+  "phone": "1001650801 0",
+  "phones": [
+   "1001650801 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-bd4eb1487a",
+  "name": "حضانه الكوثر",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "19ش احمد سالم",
+  "phone": "1006272744 0",
+  "phones": [
+   "1006272744 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-32031a8529",
+  "name": "حضانه ثابت بيبى هوم",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "مصطفى العسال - ارض اللواء",
+  "phone": "1124111806 0",
+  "phones": [
+   "1124111806 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-64f541dade",
+  "name": "حضانه ابو الوفا",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "12ش عبد الرازق",
+  "phone": "1111070966 0",
+  "phones": [
+   "1111070966 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-eaf6784656",
+  "name": "حضانه التقى",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "2ش التونى",
+  "phone": "1006063632 0",
+  "phones": [
+   "1006063632 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-25d5baac97",
+  "name": "حضانه كندرهاوس",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "11ش الحديد والصلب- العجوزة",
+  "phone": "01001966295",
+  "phones": [
+   "01001966295"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-1245263ba9",
+  "name": "حضانه هابى دايز ( يوم سعيد )",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "54ش سوريا",
+  "phone": "1144414515 0",
+  "phones": [
+   "1144414515 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-c6c9376acd",
+  "name": "حضانه مدينه الالعاب",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "6ش بحر الغزال -",
+  "phone": "011162139420",
+  "phones": [
+   "011162139420"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-6516f3594b",
+  "name": "حضانه دار قرنى (A-B-C)",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "23ش اشرف الخلق – 5 ش حسنى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-df97815f07",
+  "name": "حضانه قصه لعيه (تورى ستورى)",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "9ش محمود رحمى ش لبنان سابقا",
+  "phone": "1222247525 0",
+  "phones": [
+   "1222247525 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-d1b075983b",
+  "name": "حضانه كيدز أكادمى",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "27ش طنطا العجوزة",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-aa5abb2da8",
+  "name": "حضانه النحلة الشقيه (بامبل بى )",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "11ش الفلاح المهندسين",
+  "phone": "1062868436 0",
+  "phones": [
+   "1062868436 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-f6eedf5f58",
+  "name": "حضانه بناء العقول",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "6ش عبد القوى احمد من شهاب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-87834afdc6",
+  "name": "حضانه ركن الطفل الدوليه",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "3ش المناجم والمحاجر",
+  "phone": "10014002610 0",
+  "phones": [
+   "10014002610 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-e40f8871bb",
+  "name": "حضانه كيدز ليرنج",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "33ش رياض من شهاب",
+  "phone": "1005673497 0",
+  "phones": [
+   "1005673497 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-3cd519a064",
+  "name": "حضانه لارين",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "37ش احمد عرابى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-a5a9f383c1",
+  "name": "حضانه المناره",
+  "type": "حضانة",
+  "area": "الجيزة · العجوزة",
+  "address": "2ش عمران عبد العزيز",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة العجوزة",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-ead413e6c8",
+  "name": "حضانه الفرقان",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "13ش مسجد الشهانيه وراق العرب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-56a828af4d",
+  "name": "حضانه حمزة بن عب المطلب",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش حمدى عامر – وراق العرب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-c40d0c9daa",
+  "name": "حضانه مبارك",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "8ش التل وراق العرب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-30cca2d901",
+  "name": "حضانه مبارك النموذجية",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "1ش بدوى عبد المنعم – وراق العرب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-e092c8c641",
+  "name": "حضانه البشير",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "1ش مسجد البشير",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-a3f4ed5f4f",
+  "name": "حضانه بستان الطفل",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش 6 أكتوبر – وراق العرب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-b1fd994d95",
+  "name": "حضانه أم النور",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش السيد حنفى – وراق العرب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-24390dbbb2",
+  "name": "حضانه الأمل الحديثة",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش كمال الحدادين الجمعية الزراعية",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-2551f9fcfb",
+  "name": "حضانه النصر",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "28ش السيد – وراق العرب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-1fc6fdac66",
+  "name": "حضانه دار الحسن",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش الجمعية الزراعية",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-a03a0a1057",
+  "name": "حضانه المستقبل",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش شعبان الجبراوى من وراق العرب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-647e5c9291",
+  "name": "حضانه التوحيد والنور",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش المدرسة الإعدادية – وراق العرب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-24513d5736",
+  "name": "حضانه فرحه الرحمن",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "48ش مسجد الصاحبة – وراق",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-0b905d6372",
+  "name": "حضانه الصلاح",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش مسجد الصلاح وراق العرب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-1b00dde916",
+  "name": "حضانه النيل",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "2ش النور من مدرسه النجاح",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-8929dc0772",
+  "name": "حضانه الزهور",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "52ش محمود عامر - وراق العرب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-437e06fd67",
+  "name": "حضانه كغر النهادوة",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش جامع الهنادوه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-c2946ea1da",
+  "name": "حضانه جمعية الاخلاص",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش مسج سلامه الراضى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-084583edae",
+  "name": "حضانه جمعية الخولى",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش مسجد الخولى - وراق العرب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-5674c91487",
+  "name": "حضانه الفاروق عمر",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش الجامع – وراق العرب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-62d39e5cd9",
+  "name": "حضانه آل عامر",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش 6 أكتوبر – وراق العرب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-2e4b9d832d",
+  "name": "حضانه بيبى هوم",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش أحمد حامد · 5ش زينب العابين",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-f83c2e520e",
+  "name": "حضانه الهدى والنور",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش سيد عبد الرازق",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-7b0c64cf00",
+  "name": "حضانه السندباد الصغير",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "3ش محمد عتابى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-77ed201bbb",
+  "name": "حضانه الشروق",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش الراشدى – وراق العرب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-f2161763a1",
+  "name": "حضانه الفيروز",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "1ش السيرا – وراق العرب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-94e335357c",
+  "name": "حضانه الحرية",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش الحاج عبد الظاهر عباس",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-c79d6a7fee",
+  "name": "حضانه الفتح الاسلاميه",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "14ش جامع فريد عتابى – وراق العرب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-40759381a2",
+  "name": "حضانه مارينا",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "73ش المدينه المنورة – وراق العرب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-02505b05dd",
+  "name": "حضانه الحريه النموذجيه",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش محمد عبد الحميد",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-63e9db2c5f",
+  "name": "حضانه احباب الرحمن",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "1ش الاميرية كفر السلمانية",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-d50acfc65e",
+  "name": "حضانه الرحمن",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "10ش حسين على سالمان · شارع البصراوى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-ca479f7948",
+  "name": "حضانه سينا",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش عمر بن العاصى – العروبه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-14c87c3d23",
+  "name": "حضانه قصر الطفل",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "44ش كامل عامر – وراق العرب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-cb907e1c83",
+  "name": "حضانه الهدى النموذجية",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "7ش سليمان باشا جزيرة محمد",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-5052ca0180",
+  "name": "حضانه الفرسان",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "جزيرة محمد",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-6ed638b2c4",
+  "name": "حضانه الشاهد",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش حلمى الزمر جزيرة محم",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-552e05aed1",
+  "name": "حضانه الحلم الجميل",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش حسين بكير",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-35c79e2edb",
+  "name": "حضانه جيل المستقبل",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "طناش المنزل الثانى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-ff749c81e0",
+  "name": "حضانه براعم الرحمن",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "4ش احمد عواده",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-f54b75e33f",
+  "name": "حضانه نور الهدى",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش سعد عيسي",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-2698ec8ff8",
+  "name": "حضانه الايمان",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "طناش",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-f90b569a0e",
+  "name": "حضانه نور الإسلام",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "26ش خالد بن الولي",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-93c285a822",
+  "name": "حضانه الساحل",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "وراق الحضر ش ترعه السواحل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-fec972dda8",
+  "name": "حضانه الصادق الامين",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش معهد الابحاث البحرى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-1d4d3cc415",
+  "name": "حضانه الكودى",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "1ش جمال الكورى وراق الحضر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-26f68c943e",
+  "name": "حضانه الرحمه المهداه",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "سعد معهد الابحاث البحرى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-9fe65408ef",
+  "name": "حضانه الندى",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش النيل وراق الحضر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-1a1ac8018a",
+  "name": "حضانه مسجد الحرمين",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش الجيش – وراق الحضر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-57eb381f51",
+  "name": "حضانه الجمعيه الخيرية الاسلامية",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش البنان من ش الجيش",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-3da6b84a0c",
+  "name": "حضانه النهضة القبطيه",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش الصلاح من عبد المنعم رياض",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-3e50fba3a3",
+  "name": "حضانه الطفل السعيد النموذجيه",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش ابو بكر الصديق – وراق الحضر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-c92949a056",
+  "name": "حضانه الأمل",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "الشارع النجارى – وراق الحضر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-15f63d92e8",
+  "name": "حضانه نور الايمان",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش ترعه السواحل",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-eefc4bb1de",
+  "name": "حضانه جمعية تنمية المجتمع المحلى",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش ابو بكر الصديق",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-6a015a3244",
+  "name": "حضانه مريم",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش الكنيسة - وراق الحضر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-eee83aba8f",
+  "name": "حضانه التوحيد",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش جمال عبد الناصر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-dccbd76792",
+  "name": "حضانه النجاح الاسلامية",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش عبد المجيد عبد الحى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-57e2281cc3",
+  "name": "حضانه الغلام الصغير",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "12ش أولى العزم",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-b95570f9e5",
+  "name": "حضانه الإسراء",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش الامام على",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-1b7add8b31",
+  "name": "ح0 الرحاب",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "12ش نصر الوكيل بنى محمد",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-f46edc664a",
+  "name": "حضانه مجدى مرجان",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش جمال عبد الناصر",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-5265ba80df",
+  "name": "حضانه اللواء الاسلامى",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش العروبه",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-31d28746f5",
+  "name": "حضانه السلام",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش محمد حجاج الشعراوى",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-602c08d739",
+  "name": "حضانه البراعم السعيدة",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش عمر بن الخطاب",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-e78a5c67c4",
+  "name": "حضانه جنه العصافير",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "ش الزناتى بنى محمد",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-76eaf5b749",
+  "name": "حضانه ج0 ت0 م0 بجزيرة الوراق",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "جزيرة الوراق",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
+ },
+ {
+  "id": "rfq-nursery-gov-33055e6366",
+  "name": "حضانه ج0ت0م0م بجزيرة الوراق",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "كفر السلمانية وراق العرب",
+  "phone": "1006522100 0",
+  "phones": [
+   "1006522100 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-9982c0df6d",
+  "name": "حضانه ج0ت0م0م مدينة السادات",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "نهايه التوحيد ش عمربن الخطاب مدينة",
+  "phone": "1007006040 0",
+  "phones": [
+   "1007006040 0"
+  ],
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة"
+ },
+ {
+  "id": "rfq-nursery-gov-2a7343a6e5",
+  "name": "جمعية تنمية المجتمع المحلى جزيرة الوراق",
+  "type": "حضانة",
+  "area": "الجيزة · الوراق",
+  "address": "جزيرة الوراق",
+  "coordinatesUnavailable": true,
+  "stages": [
+   "الحضانة"
+  ],
+  "url": "http://giza.gov.eg/social_solidarity/data/map2_disp.aspx?Filter=%D8%A7%D9%84%D9%88%D8%B1%D8%A7%D9%82",
+  "source": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة",
+  "sourceLabel": "قائمة الحضانات — مديرية التضامن الاجتماعي بالجيزة — إدارة الوراق",
+  "checkedAt": "2026-12-13",
+  "license": "مرخّص من المحافظة",
+  "detailsNote": "التليفون مش منشور في قائمة الإدارة."
  }
 ]
