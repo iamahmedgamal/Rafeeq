@@ -34,7 +34,7 @@ export const sourceRows = (rows) => rows.map(row=>{
   return {id:row.id,name:row.name,urls,hasPublicReference:!!(links.authority||links.portal)}
 })
 // Main source for each feature in the Play build, verified against the bundled code (host scan, 03/12/2026).
-const PLAY_FEATURE_SOURCES=[
+export const PLAY_FEATURE_SOURCES=[
   {title:'المواصلات',links:[
     ['https://www.nat.gov.eg/','الهيئة القومية للأنفاق'],
     ['https://cairometro.gov.eg/','شركة مترو القاهرة'],
