@@ -9,6 +9,7 @@ import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
 import { SITE_ORIGIN } from '../src/site/siteOrigin.js'
 import { arDate } from '../src/utils/dateFormat.js'
 import { INSTAPAY, PAYPAL } from '../src/config.js'
+import { keepWhole } from '../src/site/keepWhole.js'
 
 // Canonical origin for every generated page, the sitemap and robots.txt.
 const ORIGIN = SITE_ORIGIN
@@ -16,9 +17,9 @@ const ORIGIN = SITE_ORIGIN
 const APK_DOWNLOAD = 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk'
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 // A parenthesised breakdown - "(50 ك.و.س = 34 جنيهًا قبل الرسوم)" - is one quantity, and the page sets
-// overflow-wrap:anywhere, so left alone it breaks in the middle of the arithmetic. Keep each
-// parenthetical on one line; nothing else about the string changes.
-const keepWhole = v => esc(v).replace(/\(([^()]*)\)/g, '<span style="white-space:nowrap;overflow-wrap:normal">($1)</span>')
+// overflow-wrap:anywhere, so left alone it breaks in the middle of the arithmetic. Keep it on one line
+// while it still fits the column; see src/site/keepWhole.js for the width guard and the measurement
+// that put it there.
 const slug = s => String(s.id || '').replace(/[^a-zA-Z0-9-_]/g, '-')
 
 const css = `body{margin:0;font-family:Alexandria,Tahoma,sans-serif;background:#F4F7F6;color:#123F46;line-height:1.9;overflow-wrap:anywhere}
