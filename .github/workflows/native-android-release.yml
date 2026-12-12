@@ -174,69 +174,69 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
-      - name: Assemble the signed website release APK
-        id: assemble
+      # Gradle builds the release variant unsigned: the app declares no signingConfig, and the injected-signing
+      # properties that the Capacitor project uses did not take effect here (the APK came out unsigned and the
+      # check below refused it). So the APK is signed where the signature is actually made - apksigner, with the
+      # same key, after alignment - instead of depending on a Gradle property the project does not read.
+      - name: Assemble the website release APK
+        working-directory: native
+        run: gradle :app:assembleWebsiteRelease --stacktrace
+
+      - name: Sign the APK with the published key, then verify the certificate
+        id: apk
         working-directory: native
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASS }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASS }}
-        run: |
-          set -euo pipefail
-          gradle :app:assembleWebsiteRelease --stacktrace \
-            -Pandroid.injected.signing.store.file="${{ steps.keystore.outputs.store }}" \
-            -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
-            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
-            -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
-          ls -l app/build/outputs/apk/website/release/
-
-      - name: Verify the APK is signed with the published certificate
-        working-directory: native
-        env:
+          STORE: ${{ steps.keystore.outputs.store }}
           EXPECTED: ${{ inputs.expect_signer_sha256 }}
         run: |
           set -euo pipefail
-          apk=$(ls app/build/outputs/apk/website/release/*.apk | head -1)
-          apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          tools="$(dirname "$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)")"
+          apksigner="$tools/apksigner"
           test -x "$apksigner"
-          "$apksigner" verify --print-certs "$apk" > "$RUNNER_TEMP/apk-certs.txt"
+          built=$(ls app/build/outputs/apk/website/release/*.apk | head -1)
+          test -s "$built"
+          version=$(grep -o 'versionName = "[^"]*"' app/build.gradle.kts | head -1 | cut -d'"' -f2)
+          build=$(sed -n "s/.*playVersionCode *= *\([0-9]*\).*/\1/p" app/build.gradle.kts | head -1)
+          out="$RUNNER_TEMP/rafeeq-native-${version}-build${build}.apk"
+          if "$apksigner" verify "$built" >/dev/null 2>&1; then
+            cp "$built" "$out"
+          else
+            "$tools/zipalign" -p -f 4 "$built" "$RUNNER_TEMP/aligned.apk"
+            "$apksigner" sign --ks "$STORE" --ks-pass "pass:$KEYSTORE_PASSWORD" \
+              --ks-key-alias "$KEY_ALIAS" --key-pass "pass:$KEY_PASSWORD" \
+              --in "$RUNNER_TEMP/aligned.apk" --out "$out"
+          fi
+          "$apksigner" verify --print-certs "$out" > "$RUNNER_TEMP/apk-certs.txt"
           actual=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/apk-certs.txt" | head -1 | tr '[:upper:]' '[:lower:]')
           if [ -z "$actual" ] || [ "$actual" != "$EXPECTED" ]; then
             echo "::error::APK signer is $actual, not the published $EXPECTED. Refusing to keep it."
             exit 1
           fi
-          "$apksigner" verify --verbose "$apk" | head -5
-          echo "apk_signer=$actual" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Name the APK and record its facts
-        id: apk
-        working-directory: native
-        run: |
-          set -euo pipefail
-          src=$(ls app/build/outputs/apk/website/release/*.apk | head -1)
-          version=$(grep -o 'versionName = "[^"]*"' app/build.gradle.kts | head -1 | cut -d'"' -f2)
-          apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
-          badging=$("$(dirname "$apksigner")/aapt" dump badging "$src")
+          "$apksigner" verify --verbose "$out" | head -5
+          badging=$("$tools/aapt" dump badging "$out")
           package=$(echo "$badging" | sed -n "s/^package: name='\([^']*\)'.*/\1/p" | head -1)
-          build=$(echo "$badging" | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p" | head -1)
+          code=$(echo "$badging" | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p" | head -1)
+          name=$(echo "$badging" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -1)
           test "$package" = eg.rafeeq.app || { echo "::error::package is $package"; exit 1; }
-          out="rafeeq-native-${version}-build${build}.apk"
-          cp "$src" "$out"
           sha256sum "$out" | tee "$out.sha256"
           bytes=$(stat -c %s "$out")
           {
-            echo "apk=$out"
+            echo "path=$out"
             echo "bytes=$bytes"
             echo "package=$package"
-            echo "version=$version"
-            echo "build=$build"
+            echo "version=$name"
+            echo "build=$code"
+            echo "signer=$actual"
           } >> "$GITHUB_OUTPUT"
           {
-            echo "### $out"
-            echo "- package \`$package\`"
-            echo "- versionName \`$version\`, versionCode \`$build\`"
+            echo "### $(basename "$out")"
+            echo "- package \`$package\`, versionName \`$name\`, versionCode \`$code\`"
             echo "- size $bytes bytes ($(( bytes / 1048576 )) MiB)"
             echo "- sha256 \`$(cut -d' ' -f1 "$out.sha256")\`"
+            echo "- signer \`$actual\`"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the signed APK
@@ -244,8 +244,8 @@ jobs:
         with:
           name: rafeeq-native-${{ inputs.native_ref }}-signed-apk
           path: |
-            native/${{ steps.apk.outputs.apk }}
-            native/${{ steps.apk.outputs.apk }}.sha256
+            ${{ steps.apk.outputs.path }}
+            ${{ steps.apk.outputs.path }}.sha256
           if-no-files-found: error
           retention-days: 14
 
