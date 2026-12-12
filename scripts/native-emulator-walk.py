@@ -81,8 +81,9 @@ steps = [
     ('02-transit', ['مواصلات']),
     ('03-metro', ['المترو']),
     ('04-metro-station', STATIONS),
-    ('05-superjet', ['سوبر جيت']),
-    ('06-buses', ['الأتوبيسات']),
+    ('05-superjet', ['بين المدن', 'سوبر جيت']),
+    ('05b-superjet', ['سوبر جيت']),
+    ('06-buses', ['الأتوبيسات', 'خطوط الأتوبيس', 'بين المدن']),
     ('07-metro-again', ['المترو']),
     ('08-metro-station-again', STATIONS),
 ]
@@ -107,11 +108,28 @@ try:
             time.sleep(2.0)
             result['steps'].append({'step': '00-first-run', 'label': 'تخطى دلوقتي', 'state': 'dismissed'})
 
+    # Every section shows its guide once on the first visit, and it covers the screen until it is closed. The walk
+    # therefore closes a guide whenever one is on screen before it looks for anything else.
+    def close_guide():
+        r = dump()
+        if r is None:
+            return None
+        for label in ('فهمت', 'تمام', 'إغلاق'):
+            point = find(r, label)
+            if point is not None:
+                tap(point)
+                time.sleep(1.5)
+                return label
+        return None
+
     for name, labels in steps:
         if not alive():
             result['crashed'] = True
             result['crashAt'] = name + ' (before the tap)'
             break
+        closed = close_guide()
+        if closed:
+            result['steps'].append({'step': name + '-guide', 'label': closed, 'state': 'dismissed'})
         if labels:
             root = dump()
             point, used = None, None
