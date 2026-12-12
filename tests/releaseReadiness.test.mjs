@@ -97,31 +97,23 @@ test('the review dialog reads in Arabic: no raw mode id, no Latin build or hash 
   assert.equal(RELEASE_MODE_LABELS.mandatory, 'إجباري')
 })
 
-// The stored draft can lag the published release without anyone touching the build number. That state belongs in the
-// banner, not in the save button: blocking every save meant the notes and the mode could not be saved at all until
-// someone re-aligned numbers they never edited. A build this edit actually moves is still refused.
-test('a lag the edit did not create does not block the save, a build the edit moves does', () => {
-  const baseline = { ...validForm, latestBuild: '385' }
-  const published398 = { state: 'ready', build: 398 }
-  assert.equal(releaseFormError(baseline, published398, baseline), '', 'an untouched lagging build saves')
-  assert.match(releaseFormError({ ...baseline, latestBuild: '397' }, published398, baseline), /بناء المسودة 397، والبناء المنشور 398/, 'a build moved off the published one is refused')
-  assert.equal(releaseFormError({ ...baseline, latestBuild: '398' }, published398, baseline), '', 'moving onto the published build is allowed')
-  assert.match(releaseFormError({ ...baseline, latestBuild: '385' }, published398), /بناء المسودة 385/, 'a caller with no baseline keeps the strict refusal')
-  assert.match(releaseDraftLagText('385', 398), /بناء المسودة 385، والبناء المنشور 398/)
-  assert.match(releaseDraftLagText('385', 398), /المسودة بتتحفظ برقمها/)
-})
-
-// Allowing a lagging draft to save its notes must not open the three things a lag can make dangerous: switching the
-// update to mandatory, sending an update notification, or writing numbers nobody published.
-test('a lagging draft can save text, and nothing that decides who gets told to update', () => {
+// Every field this form writes is read by a live surface, so there is no draft-only field to exempt while the draft
+// build differs from the published one. Traced, not assumed: apkUrl is the marketing site's download button, the notes
+// are the «الجديد في رفيق» text, and the rest decide who is told to update.
+test('the fields the releases form writes are read live, so a mismatch refuses every field', () => {
+  const siteSettings = readFileSync(new URL('../src/site/settings.js', import.meta.url), 'utf8')
+  const landing = readFileSync(new URL('../src/site/SiteLanding.jsx', import.meta.url), 'utf8')
+  const releases = readFileSync(new URL('../src/utils/releases.js', import.meta.url), 'utf8')
+  assert.match(siteSettings, /apkUrl: \[config\.apkUrl, fallbackApk\]/, 'the site download link reads the saved apkUrl')
+  assert.match(landing, /androidRelease\?\.apkUrl \|\| cfg\.apkUrl/, 'and the landing button falls back to it')
+  assert.match(releases, /cfg\.releaseNotesEn : cfg\.releaseNotesAr/, 'the what-is-new sheet reads the saved notes')
+  assert.match(releases, /cfg\.showWhatsNew === false/, 'and its switch')
   const baseline = { ...validForm, latestBuild: '385', updateMode: 'optional', minSupportedBuild: '', latestVersion: '3.4.0', showWhatsNew: false }
   const published398 = { state: 'ready', build: 398 }
-  assert.equal(releaseFormError({ ...baseline, releaseNotesAr: 'ملاحظات جديدة' }, published398, baseline), '', 'notes save')
-  assert.equal(releaseFormError({ ...baseline, apkUrl: 'https://example.test/other.apk' }, published398, baseline), '', 'the download link saves')
-  assert.match(releaseFormError({ ...baseline, updateMode: 'mandatory' }, published398, baseline), /بناء المسودة 385/, 'mandatory cannot be switched on while the numbers differ')
-  assert.match(releaseFormError({ ...baseline, minSupportedBuild: '300' }, published398, baseline), /بناء المسودة 385/, 'nor can the floor that decides who is blocked')
-  assert.match(releaseFormError({ ...baseline, latestVersion: '3.5.0' }, published398, baseline), /بناء المسودة 385/, 'nor the version beside it')
-  assert.match(releaseFormError({ ...baseline, showWhatsNew: true }, published398, baseline), /بناء المسودة 385/, 'nor putting notes in front of people for a build that is not the published one')
+  for (const patch of [{ releaseNotesAr: 'ملاحظات جديدة' }, { releaseNotesEn: 'notes' }, { apkUrl: 'https://example.test/other.apk' }, { updateMode: 'mandatory' }, { minSupportedBuild: '300' }, { latestVersion: '3.5.0' }, { showWhatsNew: true }]) {
+    assert.match(releaseFormError({ ...baseline, ...patch }, published398), /بناء المسودة 385/, `still refused: ${Object.keys(patch)[0]}`)
+  }
+  assert.equal(releaseFormError(baseline, { state: 'ready', build: 385 }), '', 'the same build as the published release is not a refusal')
 })
 
 test('the notification stays shut while the draft build is not the published one', () => {

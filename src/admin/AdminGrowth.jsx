@@ -324,9 +324,7 @@ export function AdminReleases({ d, setMsg }) {
       ? `واللي على الخادم دلوقتي نفس الرقم (بناء ${serverNumber})`
       : `واللي على الخادم دلوقتي بناء ${serverNumber}، والحفظ هو اللي هيوصّل الفورم ليه`
   const saveState = releaseSaveState({ settingsState, manifestState, manifest, latestBuild: r.latestBuild })
-  // The baseline is what this form was loaded with: the build refusal only applies to a build this edit moves, so a
-  // stored draft that already lags the published release can still save its notes and mode.
-  const formError = releaseFormError(r, settingsState === 'ready' ? { state: manifestState, build: publishedRelease, apkSha256: publishedSha } : null, releaseInitial)
+  const formError = releaseFormError(r, settingsState === 'ready' ? { state: manifestState, build: publishedRelease, apkSha256: publishedSha } : null)
   const sourceLabel = sourceMessage(sample.state)
   const sampleFoot = sample.state === 'ready' ? `من ${sample.count} سجل محمّل، حتى 50. بناء معروف: ${sample.knownBuilds}؛ بناء غير معروف: ${sample.missingBuilds}. مش إجمالي المستخدمين أو الأجهزة.` : sourceLabel
   const previewState = releasePreview({ latestBuild: r.latestBuild, minSupportedBuild: r.minSupportedBuild, updateMode: r.updateMode, previewBuild })
