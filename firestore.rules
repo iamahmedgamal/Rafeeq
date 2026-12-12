@@ -300,6 +300,27 @@ service cloud.firestore {
           && request.resource.data.verifier.iv is string && request.resource.data.verifier.iv.size() <= 64
           && request.resource.data.verifier.ct is string && request.resource.data.verifier.ct.size() <= 1024;
       }
+      // The native app's sync lane (Rafeeq-native): one document per data group under
+      // users/{uid}/sync/{docId}, each carrying the same envelope - v (the schema version), updatedAt (client
+      // epoch millis) and a payload string. The wildcard block above serves the shipped 2.10 app, whose
+      // records are one document per entry; this one serves the native app, whose records are one document
+      // per group. Firestore ORs the allows, so adding this block cannot take access away from the other
+      // shape, and the other shape's conditions still apply to it unchanged.
+      //
+      // docId is a closed list, so this lane can never be used to park arbitrary data in an account.
+      // updatedAt is what decides last-write-wins per document on the client, and it is an int here.
+      // Nothing under this path is readable by anyone but the owner - not even the vault ciphertext, which
+      // this lane also carries until the backup moves to Drive.
+      match /sync/{docId} {
+        allow read, delete: if signedIn() && request.auth.uid == uid;
+        allow create, update: if signedIn() && request.auth.uid == uid
+          && docId in ['vault','expenses','family','goals','settings','homeOrder','worship','trips','chats','meta']
+          && request.resource.data.keys().hasAll(['v','updatedAt','payload'])
+          && request.resource.data.v == 1
+          && request.resource.data.updatedAt is int
+          && request.resource.data.payload is string
+          && request.resource.data.payload.size() <= 900000;
+      }
     }
     match /auditLog/{id} {
       allow create: if isStaff() && request.resource.data.by == email();
