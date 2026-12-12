@@ -187,17 +187,32 @@ test('the transit and schools pages name the app, not a city directory', () => {
 })
 
 test('the electricity page carries each published rate once, in the fees slot only', () => {
+  // 13 Dec: the note repeats the same rates in Arabic-Indic digits, and the page now prints one numeral system,
+  // so a plain "appears once" count sees the note as a second claim. The rule the test protects is that a rate is
+  // stated once as a fee and never leaks into another slot, so the count is now taken over the page with the fees
+  // list and the note card removed: anything left that names a rate is a rate in the wrong place.
   const html = page('electricity-tariff')
-  const count = figure => (html.match(new RegExp('(^|[^0-9])' + figure.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) || []).length
+  const fees = (html.match(/<h2>الرسوم<\/h2><ul>[\s\S]*?<\/ul>/) || [''])[0]
+  const elsewhere = html
+    .replace(fees, '')
+    .replace(/<p class="card">[\s\S]*?<\/p>/g, '')
+  const count = (haystack, figure) => (haystack.match(new RegExp('(^|[^0-9])' + figure.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) || []).length
+  assert.ok(fees.length > 0, 'the fees list is missing')
   for (const figure of ['68 قرشًا', '78 قرشًا', '95 قرشًا', '155 قرشًا', '195 قرشًا', '210 قروش', '258 قرشًا', '2.74']) {
-    assert.equal(count(figure), 1, figure + ' appears more than once on the page')
+    assert.equal(count(fees, figure), 1, figure + ' is not stated exactly once in the fees list')
+    assert.equal(count(elsewhere, figure), 0, figure + ' is stated outside the fees list and the note')
   }
 })
 
 test('the schools description keeps the substance and drops the place names', () => {
+  // 13 Dec, Main: the old one-sentence description ended at «داخل تطبيق» and said nothing about what the page
+  // holds. It now names the four things the page actually carries and still keeps place names out.
   const html = simple('schools')
   const desc = html.match(/<meta name="description" content="([^"]*)"/)[1]
-  assert.equal(desc, 'شروط التقديم والتحويل للمدارس داخل تطبيق رفيق.')
+  assert.equal(desc, 'دليل المدارس داخل تطبيق رفيق: أنواع المدارس ومراحلها، وشروط التقديم والتحويل، وبوابة التقديم الرسمية، ومصدر كل حقل وتاريخ مراجعته. راجع المدرسة قبل التقديم.')
   assert.ok(!/القاهرة|الجيزة|في مصر/.test(desc), 'the description still names a place')
-  assert.ok(desc.includes('التقديم') && desc.includes('التحويل'), 'the description lost the substance')
+  for (const part of ['التقديم', 'التحويل', 'بوابة التقديم', 'مصدر']) {
+    assert.ok(desc.includes(part), 'the description lost: ' + part)
+  }
+  assert.ok(desc.length >= 120, 'the description is too short to describe the page: ' + desc.length)
 })

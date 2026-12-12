@@ -3,6 +3,7 @@ import test from 'node:test'
 import fs from 'node:fs'
 import { BUILTIN } from '../src/data/services.js'
 import { verifiedGuideFees } from '../src/site/settings.js'
+import { toLatinDigits } from '../src/utils/fees.js'
 
 test('static guides require independent dated HTTPS fee evidence, not a service-wide date', () => {
   const fee={label:'Synthetic fee',price:50,verified:true,sourceUrl:'https://example.test/fee',sourceDate:'2026-11-22'}
@@ -46,7 +47,9 @@ test('all generated service guides print only published figures and keep referen
           assert.equal(saysNoFigure,!line&&!published.length,service.id)
           const items=listItemText(html)
           for(const fee of service.fees||[]){
-            const row=`${fee.label}: ${fee.price}`
+            // 13 Dec: a generated page prints one numeral system (Latin), so a fee row whose data carries
+            // Arabic-Indic digits is expected in its converted form. Same rule the page applies, applied here.
+            const row=toLatinDigits(`${fee.label}: ${fee.price}`)
             if(line)continue
             if(fee.state==='current'||fee.state==='undated')assert.ok(items.includes(row),service.id+' must print its published figure')
             else assert.ok(!items.includes(row),service.id+' must not print an unconfirmed figure')

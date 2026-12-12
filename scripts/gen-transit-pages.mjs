@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { PUBLIC_BUSES, INTERCITY_BUSES, MICROBUS_HUBS, GIZA_YARDS, CTA_FARE_SECTION_NOTE, CTA_ROUTE_DOCUMENT_EDITION } from '../src/data/transit.js'
 import { arDate } from '../src/utils/dateFormat.js'
+import { SITE_ORIGIN } from '../src/site/siteOrigin.js'
 
 // The date this snapshot was exported from the bundle. Fixed, not the build clock: check-generated
 // re-runs every generator and diffs the output, so a moving date would fail the build every day.
@@ -56,8 +57,13 @@ function datesInWords(html) {
   return words.replace(/\u0000(\d+)\u0000/g, (m, i) => scripts[+i])
 }
 
+// A transit page is a real page with its own URL, so it carries its own description and canonical. The
+// description is built from the page's own title and its count line, which keeps 16 pages from sharing one
+// string; the canonical is filled in by write(), which is the only place that knows the page's path.
 function page({ title, dir, body, up = '/transit' }) {
-  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} | رفيق</title><link rel="stylesheet" href="/privacy-style.css"><style>${STYLE}</style></head><body><main><nav><a href="/">رفيق</a><a href="/privacy.html">الخصوصية</a><a href="${up}">فهرس المواصلات</a></nav><h1>${esc(title)}</h1><p class="identity">رفيق تطبيق مستقل وغير حكومي، ولا يمثل أي جهة حكومية ولا ينفذ المعاملات نيابة عن المستخدم. المعلومات استرشادية.</p>
+  const count = (String(body).match(/<p class="count">([^<]*)<\/p>/) || [])[1] || ''
+  const description = `${title}${count ? ': ' + count : ''}. نسخة مصدّرة من بيانات تطبيق رفيق بتاريخ ${arDate(EXPORTED_AT)}؛ راجع المشغل قبل السفر.`
+  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} | رفيق</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="__CANONICAL__"><link rel="stylesheet" href="/privacy-style.css"><style>${STYLE}</style></head><body><main><nav><a href="/">رفيق</a><a href="/privacy.html">الخصوصية</a><a href="${up}">فهرس المواصلات</a></nav><h1>${esc(title)}</h1><p class="identity">رفيق تطبيق مستقل وغير حكومي، ولا يمثل أي جهة حكومية ولا ينفذ المعاملات نيابة عن المستخدم. المعلومات استرشادية.</p>
 <p class="snap">دي نسخة مصدّرة بتاريخ <bdi dir="ltr">${EXPORTED_AT}</bdi> من البيانات المدمجة جوه تطبيق رفيق. التطبيق هو المصدر الحيّ؛ لو اتغيّر خط أو تعريفة بعد التاريخ ده، اللي في التطبيق هو الأصح. التغطية والمواعيد والأسعار مش كلها متحققة أو لحظية؛ راجع المشغل قبل السفر.</p>
 ${body}</main></body></html>`
 }
@@ -65,7 +71,9 @@ ${body}</main></body></html>`
 const write = (rel, html) => {
   const p = path.join(OUT, rel, 'index.html')
   fs.mkdirSync(path.dirname(p), { recursive: true })
-  fs.writeFileSync(p, datesInWords(html))
+  // Pages serves the trailing-slash form with 200 and 308s the bare one, so the canonical is the slash form.
+  const canonical = `${SITE_ORIGIN}/transit/${rel ? rel + '/' : ''}`
+  fs.writeFileSync(p, datesInWords(html.replace('__CANONICAL__', canonical)))
 }
 
 // ---------- buses ----------

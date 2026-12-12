@@ -10,12 +10,15 @@ import { SITE_ORIGIN } from '../src/site/siteOrigin.js'
 import { arDate } from '../src/utils/dateFormat.js'
 import { INSTAPAY, PAYPAL } from '../src/config.js'
 import { keepWhole } from '../src/site/keepWhole.js'
+import { toLatinDigits } from '../src/utils/fees.js'
 
 // Canonical origin for every generated page, the sitemap and robots.txt.
 const ORIGIN = SITE_ORIGIN
 // Stable link to the newest release APK (GitHub redirects to the latest tag).
 const APK_DOWNLOAD = 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk'
-const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+// One numeral system per page: the fee rows are written in Latin digits, so a note or an address that
+// arrives in Arabic-Indic digits (٦٨, ٧٥ شارع) is converted at render. App data is untouched.
+const esc = s => toLatinDigits(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 // A parenthesised breakdown - "(50 ك.و.س = 34 جنيهًا قبل الرسوم)" - is one quantity, and the page sets
 // overflow-wrap:anywhere, so left alone it breaks in the middle of the arithmetic. Keep it on one line
 // while it still fits the column; see src/site/keepWhole.js for the width guard and the measurement
@@ -49,7 +52,7 @@ const installPush = line => `<div class="card"><strong>حمّل تطبيق رف�
 
 function page({ path, title, desc, body, push }) {
   const url = `${ORIGIN}${path}`
-  const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url, inLanguage: 'ar', isPartOf: { '@type': 'WebSite', name: 'رفيق', url: ORIGIN } }).replace(/</g, '\\u003c')
+  const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: toLatinDigits(title), description: toLatinDigits(desc), url, inLanguage: 'ar', isPartOf: { '@type': 'WebSite', name: 'رفيق', url: ORIGIN } }).replace(/</g, '\\u003c')
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} | رفيق</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:locale" content="ar_EG"><meta property="og:image" content="${ORIGIN}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ORIGIN}/og.jpg">
@@ -319,7 +322,7 @@ const simple = [
     + '<h2>تقدر تعمل إيه</h2><p>تفتح الخط اللي بتركبه وتشوف مساره ومحطاته بالترتيب، وتقرا قراءات القطارات المرتبطة بتاريخها، ولو للخط مشغل رسمي تلاقي اللينك بتاعه في مكانه جوه الشاشة.</p>'
     + '<h2>حدود البيانات</h2><p>المواعيد والأسعار بتتغير، والتغطية مش كاملة: فيه خطوط ومحطات ليها مصادر متحققة وأخرى لسه محتاجة تأكيد، وده مكتوب في مكانه. راجع المشغل قبل السفر، ومصادر القسم وتواريخ مراجعتها في <a href="/official-sources">صفحة المصادر</a>.</p>'
     + '<p class="note">مصادر وروابط المراجعة وحدود التحقق موجودة في الشاشات ذات الصلة داخل التطبيق.</p>'],
-  ['/schools/', 'دليل المدارس داخل تطبيق رفيق', 'شروط التقديم والتحويل للمدارس داخل تطبيق رفيق.', '<h1>دليل المدارس</h1><p>تصفح دليل المدارس وبوابات التقديم داخل تطبيق رفيق. بعض الحقول لها مصدر مستقل وبعضها لسه محتاج تأكيد، ومش كل مدرسة لها هاتف أو موقع دقيق متحقق.</p>'
+  ['/schools/', 'دليل المدارس داخل تطبيق رفيق', 'دليل المدارس داخل تطبيق رفيق: أنواع المدارس ومراحلها، وشروط التقديم والتحويل، وبوابة التقديم الرسمية، ومصدر كل حقل وتاريخ مراجعته. راجع المدرسة قبل التقديم.', '<h1>دليل المدارس</h1><p>تصفح دليل المدارس وبوابات التقديم داخل تطبيق رفيق. بعض الحقول لها مصدر مستقل وبعضها لسه محتاج تأكيد، ومش كل مدرسة لها هاتف أو موقع دقيق متحقق.</p>'
     + '<h2>القسم بيغطي إيه</h2><ul><li>دليل مدارس بأنواعها ومراحلها.</li><li>شروط التقديم والتحويل.</li><li>بوابة التقديم الرسمية اللي بتفتحها، حيث تكون متاحة.</li></ul>'
     + '<h2>تقدر تعمل إيه</h2><p>تدور على مدرسة، وتشوف شروط التقديم والتحويل المكتوبة عنها، وتفتح بوابة التقديم لو موجودة، وتقرا مصدر كل حقل وتاريخ مراجعته قبل ما تعتمد عليه.</p>'
     + '<h2>حدود البيانات</h2><p>الدليل مش سجل رسمي شامل، ومش كل مدرسة لها هاتف أو موقع متحقق، وبعض الشروط بتتغير كل سنة. اتأكد من المدرسة أو من البوابة الرسمية قبل التقديم، والمصادر وتواريخ المراجعة في <a href="/official-sources">صفحة المصادر</a>.</p>'
