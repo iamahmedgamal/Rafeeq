@@ -181,6 +181,31 @@ def main():
                     back()
                     break
 
+    # «حسابي» → «رفيق برو»: the manual plans and the amounts a receipt is checked against. This is the screen the
+    # owner reads a price on, so the sweep keeps it whether or not anything else in the run works.
+    point = find(dump(), 'حسابي')
+    if point is not None:
+        tap(point)
+        time.sleep(2.2)
+        dismiss_overlays()
+        root = dump()
+        opener = find(root, 'رفيق برو', exact=False) or find(root, 'اشترك', exact=False)
+        if opener is not None:
+            tap(opener)
+            time.sleep(3.0)
+            dismiss_overlays()
+            capture('10-pro-plans', record)
+            root = dump()
+            for label in ('InstaPay', 'إنستاباي', 'حوّل'):
+                step = find(root, label, exact=False)
+                if step is not None:
+                    tap(step)
+                    time.sleep(2.0)
+                    capture('10b-pro-manual', record)
+                    break
+        else:
+            unreachable.append({'screen': '10-pro-plans', 'why': 'no Pro entry on «حسابي»'})
+
     # The rest of the lanes: reached from the home cards, which carry the app's own labels.
     lanes = ['فواتير', 'بطاقات', 'مصروفات', 'العيلة', 'المدارس', 'مكاتب', 'بره مصر',
              'أهداف', 'المنتجات', 'مجتمع', 'الوارد', 'الطوارئ', 'اسأل مجرب', 'البحث']
