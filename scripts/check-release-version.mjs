@@ -16,6 +16,12 @@
 // the manifest at /api/account?action=android_release) offers every installed user an update to a build nobody can
 // download, and the download fails in their hands. A stale line is merely wrong; a phantom update is wrong and
 // actionable. Bump this file after the release exists, never before, and never to make this check pass.
+// A version change touches four things, not one. public/version.json, package.json and the service worker cache name
+// are the obvious three; the fourth is the generated licences page, whose footer prints the release number
+// (`public/licences/index.html`). `licences:check` runs inside `prebuild`, so changing the number without running
+// `node licences/build.mjs` fails the Cloudflare build — that is exactly how the 2.10.56 / 398 alignment broke
+// `rafeeq-panel` on 1efe14c6 while the site deploy stayed green. Order for any bump: write the number, run
+// `node licences/build.mjs`, then `licences:check` and `check:generated`.
 import { readFileSync, existsSync } from 'node:fs'
 import { DOWNLOAD_VERSION_SOURCE } from './install-meta.mjs'
 export const MANIFEST_URL = 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/android-release.json'
