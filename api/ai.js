@@ -16,7 +16,7 @@ export const config = { maxDuration: 30 }
 export const MODEL_CALL_TIMEOUT_MS = 9000
 export const TOTAL_DEADLINE_MS = 16000
 // Chat answers are 3-6 short lines; a longer ceiling only makes the model talk longer and answer later.
-export const MAX_ANSWER_TOKENS = 600
+export const MAX_ANSWER_TOKENS = 800
 export const MAX_HISTORY_TURNS = 6
 export const MAX_STORED_MESSAGES = 60
 
@@ -47,8 +47,10 @@ const AI_RESPONSE_CACHE = new Map()
 const MEM_RATE_LIMITS = new Map()
 // Fixed list, all free-tier models per https://ai.google.dev/gemini-api/docs/pricing and not on the shutdown list of
 // https://aistudio.google.com/docs/deprecations (checked 21 Nov 2026). No dynamic discovery: it could pick a paid-only model.
-// gemini-2.5-flash is deprecated (routes to 3.5-flash-lite on 1 Dec 2026) and gemini-2.0-flash is shut down, so neither is listed.
-export const GEMINI_MODELS = ['gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite']
+// gemini-2.5-flash-lite is dropped: the API answers 404 for it (access requires prior Gemini 2.5 usage,
+// https://ai.google.dev/gemini-api/docs/deprecations). Order is fastest-first: the lite model runs
+// dynamic thinking at 'minimal' by default, gemini-3.6-flash at 'medium'.
+export const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.1-flash-lite']
 
 export function guestKeyFromReq(req) {
   const ip = String(req?.headers?.['x-forwarded-for'] || req?.socket?.remoteAddress || 'unknown').split(',')[0].trim()
@@ -151,7 +153,7 @@ export async function callGeminiWithFallback(apiKey, promptText, deadline = Date
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             contents: [{ parts: [{ text: promptText }] }],
-            generationConfig: { temperature: 0.35, maxOutputTokens: Math.min(MAX_ANSWER_TOKENS, model.includes('2.5') ? 900 : MAX_ANSWER_TOKENS), ...(model.includes('2.5') ? { thinkingConfig: { thinkingBudget: 0 } } : {}) }
+            generationConfig: { temperature: 0.35, maxOutputTokens: MAX_ANSWER_TOKENS, thinkingConfig: { thinkingLevel: 'minimal' } }
           })
         },
         Math.min(MODEL_CALL_TIMEOUT_MS, left - 500)
