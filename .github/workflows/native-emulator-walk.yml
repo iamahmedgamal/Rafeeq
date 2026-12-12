@@ -1,0 +1,116 @@
+name: Rafeeq native — emulator walk
+run-name: "Native emulator walk · ${{ inputs.apk_run_id }} · #${{ github.run_number }}"
+
+# Paparazzi cannot start on the native module, so the only honest pictures of the app are pictures of it running.
+# This boots a real emulator, installs the exact signed APK that was already built, walks the path the owner walked
+# when the app closed itself, and keeps every screen plus the crash buffer. A crash is the finding, not a pipeline
+# failure: the verdict is in result.json and the logcat next to it.
+on:
+  workflow_dispatch:
+    inputs:
+      apk_run_id:
+        description: "Run that holds the signed APK artifact"
+        type: string
+        required: true
+      apk_artifact:
+        description: "Artifact name that holds the APK"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  walk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Fetch the exact signed APK that was built
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.apk_run_id }}
+          ARTIFACT: ${{ inputs.apk_artifact }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$ARTIFACT" --dir "$RUNNER_TEMP/apk"
+          apk=$(find "$RUNNER_TEMP/apk" -name '*.apk' | head -1)
+          test -s "$apk"
+          sha256sum "$apk" | tee "$RUNNER_TEMP/apk.sha256"
+          echo "APK=$apk" >> "$GITHUB_ENV"
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo udevadm settle --timeout=10
+          test -r /dev/kvm && test -w /dev/kvm
+
+      - name: Install the Android test image
+        timeout-minutes: 27
+        run: bash scripts/install-android-test-image.sh
+
+      - name: Boot the emulator
+        timeout-minutes: 8
+        run: bash scripts/boot-android-test-emulator.sh
+
+      - name: Install the signed APK
+        env:
+          ANDROID_SERIAL: emulator-5554
+        run: |
+          set -euo pipefail
+          export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
+          adb -s emulator-5554 install -r "$APK"
+          adb -s emulator-5554 shell pm list packages | grep -q 'package:eg.rafeeq.app'
+
+      - name: Walk the app and keep the screens and the crash log
+        timeout-minutes: 15
+        env:
+          ANDROID_SERIAL: emulator-5554
+        run: |
+          set -euo pipefail
+          export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
+          python3 scripts/native-emulator-walk.py
+
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: native-emulator-walk-${{ github.run_number }}
+          path: |
+            ${{ runner.temp }}/native-emulator-walk
+            ${{ runner.temp }}/apk.sha256
+            ${{ runner.temp }}/rafeeq-emulator-diagnostics
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Say what happened
+        if: always()
+        run: |
+          set -euo pipefail
+          f="$RUNNER_TEMP/native-emulator-walk/result.json"
+          if [ -f "$f" ]; then
+            python3 - "$f" <<'PY'
+          import json, sys
+          r = json.load(open(sys.argv[1], encoding='utf-8'))
+          print('crashed:', r['crashed'], 'at:', r['crashAt'])
+          for s in r['steps']:
+              print(' ', s['step'], s['label'], s['state'])
+          PY
+            crash="$RUNNER_TEMP/native-emulator-walk/crash.log"
+            if [ -s "$crash" ]; then echo "--- crash buffer (first 40 lines) ---"; head -40 "$crash"; fi
+          else
+            echo "no result.json was written"
+          fi
+
+      - name: Stop the emulator
+        if: always()
+        run: |
+          export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
+          timeout 5s adb -s emulator-5554 emu kill || true
