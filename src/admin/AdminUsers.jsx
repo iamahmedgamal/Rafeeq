@@ -102,6 +102,11 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
   const act = activeUsers(d.users || [], metricNow)
   const google = rows.filter(r => r.provider === 'google.com').length
   const provRows = rows.filter(r => r.provider === prov).length
+  // The loaded page is a slice: «8 من 1,238» would say eight people sign in with Google when the server summary says 37.
+  // The line shows the slice and the server's own count side by side, and «شوف الكل» drops the filter.
+  const providerServerCount = prov === 'google.com' ? (Number.isFinite(summary?.usersGoogle) ? summary.usersGoogle : null)
+    : prov === 'anonymous' ? (Number.isFinite(summary?.usersAnonymous) ? summary.usersAnonymous : null)
+      : prov === 'password' ? (Number.isFinite(summary?.usersPassword) ? summary.usersPassword : null) : null
   // A filter that matched nothing is not an empty database. Say which page the filter ran on and what to try.
   const emptyCopy = usersEmptyCopy({ prov, seg, search: q, loaded: loadedUsers, total: d.st?.usersTotal })
 
@@ -149,7 +154,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
         <div className="flex flex-col gap-2 border-b border-line p-3 dark:border-night-line sm:flex-row sm:flex-wrap sm:items-center">
           <div className="relative w-full min-w-0 sm:flex-1 sm:basis-56">
             <Search size={15} className="pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-400 [inset-inline-start:12px]" />
-            <input type="search" dir="auto" aria-label="البحث في المستخدمين" value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث بالاسم أو البريد أو معرّف المستخدم" className={inputCls + ' ps-9'} />
+            <input type="search" dir="auto" aria-label="بحث في السجلات المحمّلة" value={q} onChange={e => setQ(e.target.value)} placeholder="بحث في المحمّل: بالاسم أو البريد أو المعرّف" className={inputCls + ' ps-9'} />
           </div>
           <select value={prov} onChange={e => setProv(e.target.value)} className={inputCls.replace('w-full', 'w-full sm:w-auto sm:min-w-[170px]')} aria-label="طريقة التسجيل">
             <option value="all">كل طرق التسجيل</option><option value="google.com">حسابات Google بس</option>
@@ -157,7 +162,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
           </select>
           <div className="-mx-1 max-w-full overflow-x-auto px-1 pb-0.5 sm:mx-0 sm:overflow-visible sm:px-0"><Segmented value={seg} onChange={setSeg} options={[['all', 'الكل'], ['active', 'نشط'], ['dormant', 'خامل'], ['pro', 'Pro']]} /></div>
         </div>
-        {prov !== 'all' && <p data-testid="users-count-line" className="border-b border-line px-3 py-1.5 text-xs font-semibold text-slate-600 dark:border-night-line dark:text-slate-300">{`${PROVIDER_LABELS[prov] || prov}: ${fmtNum(provRows)} من ${fmtNum(rows.length)} محمّل${rows.length ? ` · ${fmtNum(Math.round((provRows / rows.length) * 100))}%` : ''} · ${Number.isFinite(d.st?.usersTotal) ? `من ${fmtNum(d.st.usersTotal)} إجمالي` : 'الإجمالي مش متاح دلوقتي'}${usersPage.done ? '' : ' · لسه فيه صفحات مش محمّلة'}`}</p>}
+{prov !== 'all' && <p data-testid="users-count-line" className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-1.5 text-xs font-semibold text-slate-600 dark:border-night-line dark:text-slate-300"><span>{`${PROVIDER_LABELS[prov] || prov}: ${fmtNum(provRows)} من ${fmtNum(rows.length)} محمّل${rows.length ? ` · ${fmtNum(Math.round((provRows / rows.length) * 100))}%` : ''}${providerServerCount != null ? ` · على الخادم ${fmtNum(providerServerCount)}` : ''} · ${Number.isFinite(d.st?.usersTotal) ? `من ${fmtNum(d.st.usersTotal)} إجمالي` : 'الإجمالي مش متاح دلوقتي'}${usersPage.done ? '' : ' · لسه فيه صفحات مش محمّلة'}`}</span><Button variant="ghost" onClick={() => setProv('all')}>شوف الكل</Button></p>}
         {d.recordsError&&<p role="alert" className="border-b border-line px-3 py-2 text-xs leading-6 text-amber-700 dark:border-night-line dark:text-amber-300">{sourceMessage(d.recordsError)}</p>}
         {proFilterUnavailable ? <p role="alert" className="p-4 text-sm text-rose-700 dark:text-rose-300">ملفات المجتمع ما اتحمّلتش؛ فلتر Pro مش متاح دلوقتي. حدّث البيانات أو اختار فلتر تاني.</p> : <DataTable label="جدول المستخدمين" columns={columns} rows={filtered} empty={emptyCopy ? <Empty title={emptyCopy.title} body={emptyCopy.body} /> : undefined} onRowClick={r => openUser360(r.uid)} cardRender={r => (
           <div className="flex items-start justify-between gap-3">

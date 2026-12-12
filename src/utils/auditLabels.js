@@ -118,4 +118,6 @@ export const AUDIT_ACTION_LABELS = {
   vote: 'تصويت',
 }
 
-export const auditActionLabel = action => AUDIT_ACTION_LABELS[action] || 'عملية غير معروفة'
+// An id nobody has labelled yet prints the id itself: «عملية غير معروفة» alone left the reader with nothing to look
+// up, and the raw token is exactly what the next person needs to add the label.
+export const auditActionLabel = action => AUDIT_ACTION_LABELS[action] || (action ? `عملية غير معروفة: ${action}` : 'عملية غير معروفة')
