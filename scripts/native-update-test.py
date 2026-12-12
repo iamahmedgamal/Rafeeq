@@ -169,7 +169,7 @@ def main():
     installer_seen = False
     for _ in range(60):
         text = screen_text()
-        if 'تثبيت' in text or 'تحديث' in text or 'Install' in text or 'Update' in text:
+        if 'تثبيت' in text or 'تحديث' in text or 'Install' in text or 'Update' in text or 'unknown apps' in text:
             installer_seen = True
             break
         if 'مش مطابقة' in text:
@@ -183,9 +183,35 @@ def main():
         (OUT / '04-screen.txt').write_text(screen_text(), encoding='utf-8')
         return result
 
-    # The first install from this app lands on «السماح من هذا المصدر» before the installer. Allow it, come back.
+    # The first install from this app lands on the unknown-sources screen, in the device's own language: the
+    # emulator answers in English ("isn't allowed to install unknown apps from this source") with a Settings button.
     for _ in range(3):
         text = screen_text()
+        if 'unknown apps' in text:
+            shot('04a-unknown-sources.png')
+            root = dump()
+            point = find(root, 'Settings') if root is not None else None
+            if point is not None:
+                tap(point)
+                time.sleep(3.0)
+                root = dump()
+                for node in (root.iter() if root is not None else []):
+                    if node.get('class', '').endswith('Switch') or node.get('checkable') == 'true':
+                        p = centre(node)
+                        if p is not None:
+                            tap(p)
+                            time.sleep(1.5)
+                            break
+                shot('04b-allowed.png')
+                adb('shell', 'input', 'keyevent', '4', check=False)
+                time.sleep(2.0)
+            # Back in the app, the button has to be pressed again: the download is already on disk.
+            root = dump()
+            point = find(root, 'حدّث') if root is not None else None
+            if point is not None:
+                tap(point)
+                time.sleep(6.0)
+            continue
         if 'السماح من هذا المصدر' in text or 'Allow from this source' in text:
             root = dump()
             for node in (root.iter() if root is not None else []):
