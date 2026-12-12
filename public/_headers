@@ -5,3 +5,30 @@
 
 /build-info.json
   Cache-Control: no-store, max-age=0
+
+# The policy pages are the ones a store reviewer opens, signed out, from a cold browser. They change rarely, but when
+# they do the change has to be what a stranger reads on the plain URL - the URL that gets pasted into the store console
+# has no query string to bust anything. Same rule as the two build files above: never stored, always the origin's copy.
+/delete-account
+  Cache-Control: no-store, max-age=0
+
+/delete-account.html
+  Cache-Control: no-store, max-age=0
+
+/delete-account-play
+  Cache-Control: no-store, max-age=0
+
+/delete-account-play.html
+  Cache-Control: no-store, max-age=0
+
+/privacy
+  Cache-Control: no-store, max-age=0
+
+/privacy.html
+  Cache-Control: no-store, max-age=0
+
+/privacy-play.html
+  Cache-Control: no-store, max-age=0
+
+/privacy-play-en.html
+  Cache-Control: no-store, max-age=0
