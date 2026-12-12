@@ -229,22 +229,36 @@ def _finish_install(result):
         text = screen_text()
         if 'unknown apps' in text:
             shot('04a-unknown-sources.png')
+            # The app's own permission check lands on the per-app «Install unknown apps» page, so there is no
+            # «Settings» button to press - the switch is already on screen. Tap it, then read it back: a tap that
+            # misses looks exactly like a switch that refused, and the next step depends on which it was.
             root = dump()
             point = find(root, 'Settings') if root is not None else None
             if point is not None:
                 tap(point)
                 time.sleep(3.0)
+            enabled = False
+            for attempt in range(3):
                 root = dump()
+                switch = None
                 for node in (root.iter() if root is not None else []):
-                    if node.get('class', '').endswith('Switch') or node.get('checkable') == 'true':
-                        p = centre(node)
-                        if p is not None:
-                            tap(p)
-                            time.sleep(1.5)
-                            break
-                shot('04b-allowed.png')
+                    if node.get('checkable') == 'true' or node.get('class', '').endswith('Switch'):
+                        switch = node
+                        break
+                if switch is None:
+                    break
+                if switch.get('checked') == 'true':
+                    enabled = True
+                    break
+                p = centre(switch)
+                if p is not None:
+                    tap(p)
+                    time.sleep(1.5)
+            shot('04b-allowed.png')
+            result['steps'].append({'step': '05-allow-unknown-sources', 'state': 'allowed' if enabled else 'switch-not-set'})
+            if enabled:
                 adb('shell', 'input', 'keyevent', '4', check=False)
-                time.sleep(2.0)
+                time.sleep(2.5)
             # Back in the app, the button has to be pressed again: the download is already on disk.
             root = dump()
             point = find(root, 'حدّث') if root is not None else None
