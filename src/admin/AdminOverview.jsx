@@ -16,6 +16,7 @@ import { queueStateLabel, withDeadline } from './queueState'
 import { cachedSeriesInfo, seriesForRange, seriesPoints, daysWithData, canDrawLine } from './chartSeries'
 import { overviewQueueRowCount, overviewTicketCount, overviewTicketState } from './overviewTicketCount'
 import { queueCardState } from './queueCardState'
+import { markQueueIntent } from './queueIntent'
 import { DAY, PLATFORM_LABELS, PROVIDER_LABELS, breakdown, dailySeries, pct, providerOf } from './analytics'
 import { validAuthMetricSummary, METRIC_DEFINITIONS } from './metricDefinitions'
 import { useMetricClock } from './useMetricClock'
@@ -337,8 +338,8 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
               {visibleQueue.map(item => {
                 const count = overviewQueueRowCount(queueCounts, ticketCount, item.tab)
                 return <li key={item.tab}>
-                  <button type="button" onClick={() => setTab(item.tab)} className="flex min-h-12 w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2.5 text-start transition-colors hover:bg-paper dark:hover:bg-white/[.03]">
-                    <span className="min-w-0"><span className="block text-[13px] text-slate-700 dark:text-slate-200">{item.label}</span><span className="block text-xs text-slate-500 dark:text-slate-400">بيستنى {item.waits}</span></span>
+                  <button type="button" onClick={() => { markQueueIntent({ tab: item.tab, label: item.label, count: count?.value ?? null }); setTab(item.tab) }} className="flex min-h-12 w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2.5 text-start transition-colors hover:bg-paper dark:hover:bg-white/[.03]">
+                    <span className="min-w-0"><span className="block text-[13px] text-slate-700 dark:text-slate-200">{item.label}</span><span className="block text-xs text-slate-500 dark:text-slate-400">بيستنى {item.waits} · العدّ من السيرفر</span></span>
                     <span className={count?.value == null ? 'shrink-0 rounded-full border border-dashed border-slate-400 px-2.5 py-0.5 text-end text-xs font-semibold text-slate-500 dark:border-slate-500 dark:text-slate-400' : 'shrink-0 text-end text-[13px] font-semibold text-slate-700 rf-num dark:text-slate-200'}>{count?.value == null ? (queueAllPending ? 'لسه ما اتقرأش' : sourceMessage(queueStateLabel(count?.state, familyStates.queues?.state))) : fmtNum(count.value)}</span>
                   </button>
                 </li>
