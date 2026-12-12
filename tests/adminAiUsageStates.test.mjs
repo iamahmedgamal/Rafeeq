@@ -11,11 +11,13 @@ test('a missing read and a zero window are named differently', () => {
 })
 
 test('a missing latency sample is named', () => {
-  assert.match(source, /const latencyValue = usage == null \? 'مش مقروء' : usage\.avgMs == null \? 'مفيش قياس صالح'/)
+  // 12 Dec 2026: the figure became the median over the seven-day window. The property is unchanged - a missing
+  // sample is named, never a dash - and the window is in the label now.
+  assert.match(source, /const latencyValue = usage == null \? 'مش مقروء' : usage\.medianMs == null \? 'مفيش قياس صالح'/)
 })
 
 test('the latency card uses the named value, not a dash', () => {
-  assert.match(source, /label="متوسط زمن مسجّل صالح" value=\{latencyValue\}/)
+  assert.match(source, /label="وسيط زمن مسجّل صالح · آخر 7 أيام" value=\{latencyValue\}/)
   assert.doesNotMatch(source, /avgMs==null\?'—'/)
 })
 

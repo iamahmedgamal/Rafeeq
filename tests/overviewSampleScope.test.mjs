@@ -43,7 +43,10 @@ test('the overview counts the page through the scope helper and keeps no 1,000-r
   // The AI card takes its number from the read that produced it, so its label carries no record count at all: a page
   // size printed in the title disagreed with the total whenever the two came from different reads.
   assert.ok(!/آخر 100 سجل/.test(overview), 'the AI card must not claim a record count it did not read')
-  assert.match(overview, /المساعد الذكي \(آخر عينة مقروءة\)/)
+  // 12 Dec 2026: the card stopped naming a sample at all - it reads the seven-day server summary - so the label now
+  // names that window. The property this line protects is unchanged: the AI card carries no record count, and no page
+  // size borrowed from another read.
+  assert.match(overview, /المساعد الذكي · آخر 7 أيام/)
   assert.ok(!/المساعد الذكي \(آخر \$\{PAGE_SIZE\}/.test(overview), 'no page-size constant in a label for another read')
   // Every control that was under 44px on a phone: the tools menu, the four section toggles, the queue action and the
   // two release links.
