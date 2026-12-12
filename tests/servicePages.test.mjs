@@ -289,3 +289,26 @@ test('every school and nursery row starts its area with a governorate', () => {
   const kept = SCHOOLS.filter(s => / · (التجمع|المعادي|الشيخ زايد -|مدينة الشروق|زهراء المعادي|حدائق أكتوبر|المريوطية|6 أكتوبر \/|الياسمين|الأندلس|القاهرة الجديدة|أسوان الجديدة|دمياط الجديدة|عتاقة|الأقصر \()/.test(s.area || ''))
   assert.ok(kept.length >= 19, 'the original labels were dropped, only ' + kept.length + ' kept them')
 })
+
+test('a source link shared by many rows is printed once under the list, not on every row', () => {
+  // 13 Dec, Main: the Cairo page carried the same source link 16 times, once per school. A row still names the host
+  // it rests on, and the link itself is one line under the list with the note that says it covers the whole list.
+  const html = simple('schools/cairo')
+  const counts = new Map()
+  for (const m of html.matchAll(/href="(https?:\/\/[^"]+)"/g)) counts.set(m[1], (counts.get(m[1]) || 0) + 1)
+  const repeated = [...counts].filter(([, n]) => n >= 3)
+  assert.deepEqual(repeated, [], 'a link is repeated on the page: ' + JSON.stringify(repeated.slice(0, 2)))
+  assert.ok(html.includes('المصدر لكل صفوف الجدول ما لم يُذكر غيره'), 'the shared-source line is missing')
+  assert.ok(/<bdi dir="ltr">ejs4students\.moe\.gov\.eg<\/bdi>/.test(html), 'the rows no longer name the host they rest on')
+})
+
+test('no service page carries an internal changelog line', () => {
+  // 13 Dec, Main: «إضافة 26 نوفمبر 2026: …» is an internal edit log, not something a reader needs. The facts it
+  // carried stay in the note; the frame goes. A date survives only where it names a fact, next to that fact.
+  const bad = []
+  for (const s of BUILTIN) {
+    const texts = [s.note, ...(Array.isArray(s.notes) ? s.notes : []), ...(s.fees || []).map(f => f && f.note)].filter(Boolean)
+    for (const t of texts) if (/(إضافة|تحديث) [0-9٠-٩]{1,2} /.test(t)) bad.push(s.id)
+  }
+  assert.deepEqual(bad, [], 'a service note still reads as a changelog: ' + JSON.stringify(bad.slice(0, 3)))
+})

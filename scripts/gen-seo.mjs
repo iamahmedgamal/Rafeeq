@@ -319,13 +319,17 @@ function phoneInWords(value) {
 }
 // A row prints only the fields it has. The source and the review date are on every row: a row that cannot name
 // where it came from says so, rather than reading like a checked fact.
-const schoolRow = s => {
+const schoolRow = (s, shared) => {
   const meta = [s.type, s.area].filter(Boolean).map(esc).join(' · ')
   // A row that can name the page it came from must say so, even when that page has no https address: an official
   // source that renders as «مصدر مش منشور» reads like an unverified value, which is the opposite of what it is
   // (Main, 13 Dec). sourceLabel carries that name; the https rule still decides only what becomes a tappable link.
+  // A source shared by many rows is printed once under the list instead of on every row (Main, 13 Dec): the row
+  // still names the host it rests on, and the link is one line below, so nothing is lost and nothing repeats 16 times.
   const src = isValidHttpsUrl(s.sourceUrl)
-    ? `<a href="${esc(s.sourceUrl)}" rel="nofollow noopener"><bdi dir="ltr">${esc(hostOf(s.sourceUrl))}</bdi></a>`
+    ? (shared && shared.has(s.sourceUrl)
+      ? `<bdi dir="ltr">${esc(hostOf(s.sourceUrl))}</bdi>`
+      : `<a href="${esc(s.sourceUrl)}" rel="nofollow noopener"><bdi dir="ltr">${esc(hostOf(s.sourceUrl))}</bdi></a>`)
     : (s.sourceLabel ? esc(s.sourceLabel) : 'مصدر مش منشور')
   return `<article><h2>${esc(s.name)}</h2>`
     + (meta ? `<p class="note">${meta}</p>` : '')
@@ -381,6 +385,13 @@ urls.push('/support/')
 for (const [gov, rows] of govGroups) {
   const path = `/schools/${slugOf(gov)}/`
   const dates = rows.map(s => s.checkedAt).filter(Boolean).sort()
+  // The source links that more than one row on this page rests on, printed once under the rows.
+  const sourceCount = new Map()
+  for (const s of rows) if (isValidHttpsUrl(s.sourceUrl)) sourceCount.set(s.sourceUrl, (sourceCount.get(s.sourceUrl) || 0) + 1)
+  const sharedSources = new Set([...sourceCount].filter(([, n]) => n >= 2).map(([u]) => u))
+  const sharedSourceLines = sharedSources.size
+    ? [...sharedSources].map(u => `<p class="note">المصدر لكل صفوف الجدول ما لم يُذكر غيره: <a href="${esc(u)}" rel="nofollow noopener"><bdi dir="ltr">${esc(hostOf(u))}</bdi></a></p>`).join('')
+    : ''
   const newest = dates.length ? dates[dates.length - 1] : ''
   write(path, page({
     path,
@@ -390,7 +401,8 @@ for (const [gov, rows] of govGroups) {
       + `<p>${esc(arCount(rows.length, SCHOOL_FORMS))} في دليل رفيق. كل صف بيقول مصدره وتاريخ آخر مراجعة ليه، واللي لسه محتاج تأكيد مكتوب إنه كده.</p>`
       + (newest ? `<p class="note">أحدث مراجعة على الصفحة دي: ${esc(arDate(newest))}</p>` : '')
       + '<p class="note">دي نسخة من الدليل المدمج جوه تطبيق رفيق. الدليل مش سجل رسمي شامل، وبعض الشروط بتتغير كل سنة، فاتأكد من المدرسة أو من البوابة الرسمية قبل التقديم.</p>'
-      + rows.map(schoolRow).join('')
+      + rows.map(s => schoolRow(s, sharedSources)).join('')
+      + sharedSourceLines
       + '<p><a href="/schools/">كل المحافظات</a> · <a href="/official-sources">المصادر وتواريخ المراجعة</a></p>'
   }))
   urls.push(path)
