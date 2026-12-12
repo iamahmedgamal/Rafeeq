@@ -9,7 +9,7 @@ import os from 'node:os'
 import path from 'node:path'
 
 const repo = path.dirname(path.dirname(new URL(import.meta.url).pathname))
-const GENERATORS = ['scripts/gen-seo.mjs', 'scripts/gen-government-sources.mjs', 'scripts/gen-transit-pages.mjs']
+const GENERATORS = ['scripts/gen-seo.mjs', 'scripts/gen-privacy-head.mjs', 'scripts/gen-government-sources.mjs', 'scripts/gen-transit-pages.mjs']
 const SHOWN = 20
 
 function walk(dir, base = dir, out = []) {

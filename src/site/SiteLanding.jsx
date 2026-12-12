@@ -385,17 +385,9 @@ export default function SiteLanding() {
         </div>
       </section>
 
-      {/* One edition, one button: the site serves the APK while the Play listing is not live yet, and the same
-          button becomes the Play listing once it is. The two-edition split existed only for the health features. */}
-      <section className="rs-channel-section" aria-label={tx('نزّل رفيق','Get Rafeeq')}>
-        <div className="rs-wrap">
-          <div className="rs-channel-grid">
-            {playStoreUrl
-              ? <article className="rs-channel-card"><PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg"/></article>
-              : <article className="rs-channel-card rs-channel-full"><DownloadLink {...download} big/></article>}
-          </div>
-        </div>
-      </section>
+      {/* 13 Dec, Main: this band was a second primary download action sitting directly under the hero's, and with
+          one edition it rendered as a single card in the first column of a two-column grid, so half the band was
+          empty. The hero carries the download action and the page closes with it; the band is gone. */}
 
       <section className="rs-stats" aria-label={tx('رفيق في لمحة', 'Rafeeq at a glance')}>
         <div className="rs-wrap rs-stats-grid">
