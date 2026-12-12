@@ -1,4 +1,5 @@
 import AdminAudio from './admin/AdminAudio'
+import AdminDeletionQueue from './admin/AdminDeletionQueue'
 import {ticketStatusLabel} from './utils/ticketLabels.js'
 import {LAUNCH_CUTOFF_DATE,LAUNCH_CUTOFF_ISO} from './admin/launchCutoff.js'
 import { inviteCodeText, matchedInvitesText } from './admin/user360Copy.js'
@@ -740,6 +741,7 @@ function AdminSession({s}){
     ['radar','نظرة عامة','overview',can(s,'services')],
     ['queues','طوابير المراجعة','queues',true],
     ['tickets',`الدعم الفني`,'queues',can(s,'tickets'),openCount],
+    ['deletions','طلبات حذف الحساب','queues',top],
     ['community','المجتمع','queues',canUseCommunityAdmin(s)],
     ['rewards','متجر المكافآت','remote',role==='owner'],
     ['entitlements','الباقات والحدود','remote',can(s,'settings')],
@@ -785,7 +787,7 @@ function AdminSession({s}){
   const tabs=NAV.map(([k,l])=>[k,l])
   // What the sidebar draws, in order: a heading and the group ids under it. 'hidden' is drawn nowhere.
   const NAV_SECTIONS=NAV_GROUPS.map(([g,gl])=>[gl,[g]])
-  const TAB_ICONS={hijri:CalendarDays,export:Download,packs:Package,users:UserRound,ai:Bot,referrals:Share2,releases:Rocket,home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,automation:Activity,queues:LifeBuoy,tickets:LifeBuoy,community:Users,msgs:Bell,notifs:MessageSquareText,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,social:Share2,audio:Volume2,set:Settings}
+  const TAB_ICONS={hijri:CalendarDays,export:Download,packs:Package,users:UserRound,ai:Bot,referrals:Share2,releases:Rocket,home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,automation:Activity,queues:LifeBuoy,tickets:LifeBuoy,deletions:LifeBuoy,community:Users,msgs:Bell,notifs:MessageSquareText,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,social:Share2,audio:Volume2,set:Settings}
 
 
 
@@ -1125,6 +1127,7 @@ function AdminSession({s}){
               {[
                 can(s,'tickets')&&['tickets','الدعم الفني',d.ticketsLoaded?openCount+' تذكرة مفتوحة':'العدد مش محمل','تذاكر المستخدمين والرد عليها'],
                 canUseCommunityAdmin(s)&&['community','المجتمع',null,'بلاغات ومنشورات المجتمع'],
+                top&&['deletions','طلبات حذف الحساب',null,'طلبات حذف بتنفذ أوتوماتيك بعد 7 أيام'],
                 (can(s,'services')||can(s,'settings'))&&['automation','مراجعات المدارس والمجتمع',null,'طوابير المراجعة المجدولة'],
                 (can(s,'settings')||can(s,'payments'))&&['promos','الاشتراكات والمدفوعات',pendingPays==null?'العدد مش محمل':pendingPays>0?pendingPays+' طلب دفع مستني':'مفيش طلبات مستنية في المحمل','اعتماد طلبات الدفع والاشتراكات'],
                 can(s,'catalog')&&['transit','اقتراحات المواصلات',null,'خطوط وأجرات مقترحة من المستخدمين'],
@@ -1142,6 +1145,7 @@ function AdminSession({s}){
           {tab==='automation'&&(can(s,'services')||can(s,'settings'))&&<AdminAutomation canReviewSchools={can(s,'catalog')||can(s,'services')} canReviewCommunity={can(s,'community')} setMsg={setMsg}/>}
           {tab==='transit'&&can(s,'catalog')&&<AdminTransit go={go} publishedBuild={latestBuild}/>}
           {tab==='promos'&&<AdminPromos canApprove={role==='owner'} canManagePricing={role==='owner'} managePricing={can(s,'settings')}/>}
+          {tab==='deletions'&&top&&<AdminDeletionQueue setMsg={setMsg}/>}
           {tab==='tickets'&&can(s,'tickets')&&<AdminDesk onOpenUser={uid=>{const u=d.users.find(x=>x.uid===uid)||{uid,email:'',name:''};openUser360(u.uid||uid)}}/>}
           {tab==='community'&&canUseCommunityAdmin(s)&&<AdminCommunity onInspectUser={openUser360} canGrantPro={role==='owner'}/>}
           {tab==='msgs'&&can(s,'outbound')&&<div className="space-y-4"><NotifyTools setMsg={setMsg}/><AdminAudience canReadTickets={can(s,'tickets')}/></div>}
