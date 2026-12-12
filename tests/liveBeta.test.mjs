@@ -19,12 +19,16 @@ const assets=[
   {name:'android-release.json',browser_download_url:url+'android-release.json',state:'uploaded',size:500}
 ]
 
-test('Android release plan advances from the installed APK floor and never reuses a public build',()=>{
-  const floor={version:'2.8.1',build:281}
-  assert.equal(planAndroidRelease(floor,{version:'2.8.0',build:280}).build,281)
-  assert.deepEqual(planAndroidRelease(floor,{version:'2.8.1',build:281}),{version:'2.8.2',build:282,notes:'',baselineBuild:281,baselineVersion:'2.8.1'})
-  assert.equal(planAndroidRelease(floor,{version:'2.9.10',build:400}).version,'2.9.11')
-  assert.throws(()=>planAndroidRelease(floor,{version:'2.8.1',build:0}),/metadata/)
+test('Android release plan advances from the published artifact and never reuses a build',()=>{
+  assert.equal(planAndroidRelease({version:'2.8.0',build:280}).build,281)
+  assert.deepEqual(planAndroidRelease({version:'2.8.1',build:281}),{version:'2.8.2',build:282,notes:'',baselineBuild:281,baselineVersion:'2.8.1'})
+  assert.equal(planAndroidRelease({version:'2.9.10',build:400}).version,'2.9.11')
+  assert.throws(()=>planAndroidRelease({version:'2.8.1',build:0}),/metadata/)
+  // A deliberate move forward is allowed and is the only way to get a version other than patch+1.
+  assert.equal(planAndroidRelease({version:'2.8.1',build:281},{},{version:'2.9.0'}).version,'2.9.0')
+  // Nothing may plan backwards, and nothing may repeat the build that is already published.
+  assert.throws(()=>planAndroidRelease({version:'2.8.1',build:281},{},{version:'2.8.0'}),/above the published/)
+  assert.throws(()=>planAndroidRelease({version:'2.8.1',build:281},{},{build:281}),/above the published/)
 })
 
 test('published update requires a matching uploaded APK and verified release receipt',async()=>{
@@ -137,10 +141,10 @@ test('product drafts accept bounded source leads and reject forged or duplicate 
   assert.equal(productReviewBatch([{name:'Wrong checksum',source:'https://example.test',gtin:'1234567890123'}]),null)
 })
 
-test('final release floor upgrades both public300 and the privately delivered301',()=>{const floor=JSON.parse(readFileSync('public/version.json','utf8'));assert.ok(floor.build>=302);for(const baseline of [{version:'2.10.8',build:300},{version:'2.10.9',build:301}]){const p=planAndroidRelease(floor,baseline);assert.ok(p.build>baseline.build);assert.equal(p.version,floor.version)}})
+test('no plan can reuse a build that was already published',()=>{for(const baseline of [{version:'2.10.8',build:300},{version:'2.10.9',build:301}]){const p=planAndroidRelease(baseline);assert.ok(p.build>baseline.build);assert.equal(p.version,baseline.version.replace(/\.(\d+)$/,(m,n)=>'.'+(Number(n)+1)))}})
 
 // The numbers this used to pin (2.10.53 / 388) were the floor on the day it was written; pinning them made the test
 // re-pin at every release and measure nothing between re-pins, and the released number is now the release gate's job
 // (scripts/check-release-version.mjs). The contract here is that the plan carries the floor's own version and build and
 // that the floor beats the immutable 304, which still fails if the floor ever drops or planAndroidRelease stops carrying it.
-test('the current release is an independent upgrade over immutable304',()=>{const floor=JSON.parse(readFileSync('public/version.json','utf8'));const p=planAndroidRelease(floor,{version:'2.10.12',build:304});assert.equal(p.version,floor.version);assert.equal(p.build,floor.build);assert.ok(p.build>304)})
+test('the plan clears every channel, not just the published build',()=>{const p=planAndroidRelease({version:'2.10.12',build:304},{maxBuild:305});assert.equal(p.version,'2.10.13');assert.equal(p.build,306);assert.ok(p.build>304)})

@@ -4,11 +4,13 @@ import fs from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import {planAndroidRelease} from '../scripts/plan-android-release.mjs'
 import {artifactBuilds} from '../scripts/inventory-android-channels.mjs'
-test('public306 cannot reset higher private version floor',()=>{
- const p=planAndroidRelease({version:'2.10.13',build:305,notes:'same'}, {version:'2.10.14',build:306},{maxBuild:317})
- assert.equal(p.build,318);assert.equal(p.version,'2.10.15');assert.equal(p.notes,'same')
+test('a private build cannot be reissued by the public one',()=>{
+ // The published artifact is 2.10.14 / 306 and a private channel has already produced 317. The next plan must clear
+ // both, and it takes its number from the published manifest alone - there is no typed-in floor to outrank.
+ const p=planAndroidRelease({version:'2.10.14',build:306},{maxBuild:317})
+ assert.equal(p.build,318);assert.equal(p.version,'2.10.15')
  for(const build of [305,306,307,308,309,312,313,315,317])assert.ok(p.build>build)
- assert.throws(()=>planAndroidRelease({version:'2.10.13',build:305},{version:'2.10.14',build:306},{maxBuild:NaN}))
+ assert.throws(()=>planAndroidRelease({version:'2.10.14',build:306},{maxBuild:NaN}))
 })
 test('inventory includes retained private artifacts, rejects unknown signed names',()=>{
  assert.equal(artifactBuilds([{artifacts:[{name:'Rafeeq-PRIVATE-NONRADIO-v2.10.14-Build-317-Signed-APK',expired:false}]}])[0].build,317)

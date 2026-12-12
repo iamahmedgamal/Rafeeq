@@ -549,6 +549,27 @@ jobs:
           GH_TOKEN: ${{ secrets.PUBLIC_RELEASE_TOKEN || secrets.GH_PAT }}
         run: |
           bash scripts/publish-android-release.sh "$RUNNER_TEMP/rafeeq-official/app-release.apk" "$RUNNER_TEMP/rafeeq-official/android-plan.json"
+      # The publishing build writes its own number, in the same run that publishes it. Until this existed the repo's
+      # three copies of the number were edited by hand and could name a build no artifact carried.
+      - name: Write the published number into the three files that carry one
+        if: success() && steps.publish.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PLAN: ${{ runner.temp }}/rafeeq-official/android-plan.json
+        run: |
+          node scripts/write-release-version.mjs "$PLAN"
+          if git diff --quiet -- public/version.json package.json public/sw.js; then
+            echo "the repo already names this build"
+            exit 0
+          fi
+          version=$(node -p "require(process.env.PLAN).version")
+          build=$(node -p "require(process.env.PLAN).build")
+          git config user.name "Rafeeq Agent"
+          git config user.email "agent@rafeeq.app"
+          git add public/version.json package.json public/sw.js
+          git commit -m "release: the published APK is v${version} build ${build}"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+
       - name: Notify installs about the new version (FCM topic updates)
         # Gated on the publish step itself, not on the job: a publish that is skipped must not notify either, or every
         # install gets told about a version that was never released.
