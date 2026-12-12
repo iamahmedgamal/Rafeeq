@@ -1,0 +1,243 @@
+name: Rafeeq native — signed release APK
+run-name: "Rafeeq native · ${{ inputs.native_ref }} · #${{ github.run_number }}"
+
+# Builds the native (Compose) app, not the Capacitor shell that android-apk.yml builds. The native tree lives in a
+# different repository and carries no secrets, while the release key exists only here — so this job checks that
+# repository out into a subdirectory and signs with the key already available to this repository. Nothing is copied
+# between repositories and no key ever lands in either tree: the keystore is decoded into $RUNNER_TEMP and deleted.
+on:
+  workflow_dispatch:
+    inputs:
+      native_ref:
+        description: "Rafeeq-native commit or branch to build"
+        type: string
+        required: true
+      native_repository:
+        description: "Repository that holds the native tree"
+        type: string
+        default: iamahmedgamal/Rafeeq-native
+      expect_signer_sha256:
+        description: "Certificate the APK must be signed with (lowercase hex, no colons)"
+        type: string
+        default: "8bb2c35b779b56aa6c1957831ab12ed11aef40865dfeb79294f942cdb3d53c73"
+
+concurrency:
+  group: native-release-${{ inputs.native_ref }}-${{ github.run_id }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out the native tree at the requested commit
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ inputs.native_repository }}
+          ref: ${{ inputs.native_ref }}
+          token: ${{ secrets.NATIVE_REPO_TOKEN || secrets.PUBLIC_RELEASE_TOKEN }}
+          path: native
+          persist-credentials: false
+
+      - name: Confirm the checked-out commit is the one that was asked for
+        working-directory: native
+        env:
+          WANTED: ${{ inputs.native_ref }}
+        run: |
+          set -euo pipefail
+          head=$(git rev-parse HEAD)
+          echo "head=$head"
+          if [[ "$WANTED" =~ ^[0-9a-f]{7,40}$ ]] && [[ "$head" != "$WANTED"* ]]; then
+            echo "::error::Checked out $head but $WANTED was requested."
+            exit 1
+          fi
+          echo "commit=$head" >> "$GITHUB_STEP_SUMMARY"
+          echo "tree=$(git rev-parse HEAD^{tree})" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # The native tree has no wrapper, so the runner supplies the distribution; 8.9 is the version its own
+      # build-check workflow uses.
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: "11076708"
+          accept-android-sdk-licenses: true
+          packages: "platforms;android-36 build-tools;36.0.0 platform-tools"
+
+      - name: Verify the SDK levels the app asks for
+        run: |
+          set -euo pipefail
+          for d in "$ANDROID_SDK_ROOT/platforms/android-36" "$ANDROID_SDK_ROOT/build-tools/36.0.0"; do
+            test -d "$d" || { echo "::error::$d is missing"; exit 1; }
+          done
+
+      # google-services.json is gitignored in the native tree, so it is written here from the secret that already
+      # exists in this repository and is never printed.
+      - name: Write the Firebase config the build needs
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          set -euo pipefail
+          test -n "$GOOGLE_SERVICES_JSON" || { echo "::error::GOOGLE_SERVICES_JSON secret is not set."; exit 1; }
+          umask 077
+          printf '%s' "$GOOGLE_SERVICES_JSON" > native/app/google-services.json
+          python3 - <<'PY'
+          import json
+          cfg = json.load(open("native/app/google-services.json", encoding="utf-8"))
+          pkg = cfg["client"][0]["client_info"]["android_client_info"]["package_name"]
+          assert pkg == "eg.rafeeq.app", f"google-services.json is for {pkg}, not eg.rafeeq.app"
+          print("google-services.json matches eg.rafeeq.app")
+          PY
+
+      - name: Check the keystore is the published signing certificate before spending build minutes
+        id: keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASS }}
+          EXPECTED: ${{ inputs.expect_signer_sha256 }}
+        run: |
+          set -euo pipefail
+          for name in KEYSTORE_B64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Signing input $name is missing. Refusing to build an unsigned or differently signed APK."
+              exit 1
+            fi
+          done
+          umask 077
+          store="$RUNNER_TEMP/release.keystore"
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$store"
+          unset KEYSTORE_B64
+          actual=$(keytool -list -v -keystore "$store" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" \
+            | sed -n 's/.*SHA256: //p' | head -1 | tr -d ':' | tr '[:upper:]' '[:lower:]')
+          if [ -z "$actual" ] || [ "$actual" != "$EXPECTED" ]; then
+            echo "::error::The keystore certificate is $actual, not the published $EXPECTED. Stopping before the build."
+            exit 1
+          fi
+          echo "keystore=$actual" >> "$GITHUB_STEP_SUMMARY"
+          echo "store=$store" >> "$GITHUB_OUTPUT"
+          echo "Keystore certificate matches the published app."
+
+      - name: Unit tests (a red suite stops the job here)
+        working-directory: native
+        run: gradle :app:testWebsiteDebugUnitTest --stacktrace
+
+      - name: Count the tests that ran
+        working-directory: native
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          tests = failures = errors = skipped = 0
+          files = glob.glob("app/build/test-results/testWebsiteDebugUnitTest/*.xml")
+          for f in files:
+              r = ET.parse(f).getroot()
+              tests += int(r.get("tests", 0)); failures += int(r.get("failures", 0))
+              errors += int(r.get("errors", 0)); skipped += int(r.get("skipped", 0))
+          line = f"tests={tests} failures={failures} errors={errors} skipped={skipped} files={len(files)}"
+          print(line)
+          open("/tmp/test-count.txt", "w").write(line + "\n")
+          PY
+          cat /tmp/test-count.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the unit test report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: native-unit-test-report-${{ github.run_number }}
+          path: native/app/build/reports/tests/testWebsiteDebugUnitTest
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Assemble the signed website release APK
+        id: assemble
+        working-directory: native
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASS }}
+        run: |
+          set -euo pipefail
+          gradle :app:assembleWebsiteRelease --stacktrace \
+            -Pandroid.injected.signing.store.file="${{ steps.keystore.outputs.store }}" \
+            -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
+          ls -l app/build/outputs/apk/website/release/
+
+      - name: Verify the APK is signed with the published certificate
+        working-directory: native
+        env:
+          EXPECTED: ${{ inputs.expect_signer_sha256 }}
+        run: |
+          set -euo pipefail
+          apk=$(ls app/build/outputs/apk/website/release/*.apk | head -1)
+          apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$apksigner"
+          "$apksigner" verify --print-certs "$apk" > "$RUNNER_TEMP/apk-certs.txt"
+          actual=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/apk-certs.txt" | head -1 | tr '[:upper:]' '[:lower:]')
+          if [ -z "$actual" ] || [ "$actual" != "$EXPECTED" ]; then
+            echo "::error::APK signer is $actual, not the published $EXPECTED. Refusing to keep it."
+            exit 1
+          fi
+          "$apksigner" verify --verbose "$apk" | head -5
+          echo "apk_signer=$actual" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Name the APK and record its facts
+        id: apk
+        working-directory: native
+        run: |
+          set -euo pipefail
+          src=$(ls app/build/outputs/apk/website/release/*.apk | head -1)
+          version=$(grep -o 'versionName = "[^"]*"' app/build.gradle.kts | head -1 | cut -d'"' -f2)
+          apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          badging=$("$(dirname "$apksigner")/aapt" dump badging "$src")
+          package=$(echo "$badging" | sed -n "s/^package: name='\([^']*\)'.*/\1/p" | head -1)
+          build=$(echo "$badging" | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p" | head -1)
+          test "$package" = eg.rafeeq.app || { echo "::error::package is $package"; exit 1; }
+          out="rafeeq-native-${version}-build${build}.apk"
+          cp "$src" "$out"
+          sha256sum "$out" | tee "$out.sha256"
+          bytes=$(stat -c %s "$out")
+          {
+            echo "apk=$out"
+            echo "bytes=$bytes"
+            echo "package=$package"
+            echo "version=$version"
+            echo "build=$build"
+          } >> "$GITHUB_OUTPUT"
+          {
+            echo "### $out"
+            echo "- package \`$package\`"
+            echo "- versionName \`$version\`, versionCode \`$build\`"
+            echo "- size $bytes bytes ($(( bytes / 1048576 )) MiB)"
+            echo "- sha256 \`$(cut -d' ' -f1 "$out.sha256")\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the signed APK
+        uses: actions/upload-artifact@v5
+        with:
+          name: rafeeq-native-${{ inputs.native_ref }}-signed-apk
+          path: |
+            native/${{ steps.apk.outputs.apk }}
+            native/${{ steps.apk.outputs.apk }}.sha256
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Remove the decoded keystore
+        if: always()
+        env:
+          STORE: ${{ steps.keystore.outputs.store }}
+        run: |
+          if [ -n "${STORE:-}" ]; then rm -f "$STORE"; fi
+          echo "keystore removed from the runner"
