@@ -362,7 +362,10 @@ export function AdminReleases({ d, setMsg }) {
       {settingsState !== 'loading' && settingsState !== 'ready' && <div role="alert" className="mb-3 text-sm text-rose-700 dark:text-rose-300">إعدادات الإصدار ما اتحمّلتش: {sourceMessage(settingsState)}. الحفظ متوقف، مش هنكتب قيماً افتراضية.<Button onClick={() => setReloadRelease(value => value + 1)}>إعادة قراءة إعدادات الإصدار</Button></div>}
       {settingsState === 'ready' && saveState === 'build-mismatch' && <div role="alert" className="mb-3 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm leading-6 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
         <span className="block">{releaseBuildMismatchText(r.latestBuild, publishedRelease)}</span>
-        {formError && <span className="mt-2 block">{formError}</span>}
+        <span className="mt-2 block">الحفظ متوقف لحد ما الرقمين يتفقوا: اللي بيتنشر هو المنشور، فمسودة برقم تاني بتكتب رقم مش مطابق.</span>
+        {/* The build refusal names the two numbers, and the line above already did: any other field error is still
+            shown here, but the same sentence twice is what the screen said before this fix. */}
+        {formError && !formError.startsWith('بناء المسودة') && <span className="mt-2 block">{formError}</span>}
         <Button className="mt-2" onClick={syncFromManifest}>استخدم أرقام الإصدار المنشور</Button>
       </div>}
       {settingsState === 'ready' && saveState && saveState !== 'build-mismatch' && formError && <div role="alert" className="mb-3 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm leading-6 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">

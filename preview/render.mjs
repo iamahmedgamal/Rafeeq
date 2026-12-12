@@ -56,7 +56,10 @@ for (const name of names.length ? names : Object.keys(mod.screens)) {
   const el = dom.window.document.getElementById('root')
   mod.mount(name, el)
   await new Promise(r => setTimeout(r, 600))
-  const html = `<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">${css}<style>body{margin:0;background:#fff}</style></head><body>${dom.window.document.body.innerHTML}</body></html>`
+  // Absolute asset paths (`/icon.svg`) have no server behind them in a static file, so they are rewritten to the
+  // copy next to the HTML. That is the only thing this harness changes in the markup; the app keeps its own paths.
+  const body = dom.window.document.body.innerHTML.replace(/src="\/([^"]+)"/g, 'src="$1"')
+  const html = `<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">${css}<style>body{margin:0;background:#fff}</style></head><body>${body}</body></html>`
   fs.writeFileSync(path.join(out, `${name}.html`), html)
   console.log(name, 'bytes', html.length, '| text head:', dom.window.document.body.textContent.replace(/\s+/g, ' ').trim().slice(0, 120))
 }
