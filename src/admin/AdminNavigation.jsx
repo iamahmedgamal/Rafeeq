@@ -36,7 +36,7 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], NAV
   return <nav className="flex h-full flex-col" aria-label="أقسام لوحة التحكم">
     <div className="flex items-center gap-2.5 px-4 pb-3 pt-4">
       <img src={app.icon} alt="" className="h-8 w-8 rounded-lg"/>
-      {!sidebarCollapsed&&<div className="min-w-0 flex-1 leading-tight"><p className="text-[14px] font-semibold text-white">{app.name}</p><p className="text-xs text-white/50">{app.subtitle}</p></div>}
+      {!sidebarCollapsed&&<div className="min-w-0 flex-1 leading-tight"><p className="text-[14px] font-semibold text-white">{app.name}</p><p className="text-xs text-white/70">{app.subtitle}</p></div>}
     </div>
     {!sidebarCollapsed&&<div className="px-3 pb-2.5"><label className="sr-only" htmlFor={appId}>التطبيق</label><select id={appId} value={app.id} onChange={e=>{if(saveAdminApp(e.target.value))setApp(readAdminApp())}} className="w-full rounded-md border border-white/10 bg-white/[.04] px-2 py-1.5 text-xs text-white/85 outline-none">{ADMIN_APPS.map(a=><option key={a.id} value={a.id} disabled={!a.ready} className="text-black">{a.ready?a.name:`${a.name} (قريباً)`}</option>)}</select></div>}
     {!sidebarCollapsed&&<form role="search" aria-label="بحث في أقسام لوحة التحكم" className="px-3 pb-3" onSubmit={event=>{event.preventDefault();if(needle&&matches.length===1)go(matches[0][0])}}>
@@ -67,7 +67,7 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], NAV
     <div className="border-t border-white/10 p-2.5">
       <div className="flex items-center gap-2.5 rounded-md px-2 py-1.5">
         {!sidebarCollapsed&&<span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white/10 text-xs font-bold text-white">{(user.email||'?')[0].toUpperCase()}</span>}
-        {!sidebarCollapsed&&<div className="min-w-0 flex-1 leading-tight"><p className="truncate text-xs font-medium text-white/85" dir="ltr" style={{textAlign:'start'}}>{user.email}</p><p className="text-xs text-white/45">{{owner:'المالك',superadmin:'مدير عام',admin:'مشرف',moderator:'مراقب',community_mod:'مشرف مجتمع'}[role]||role}</p></div>}
+        {!sidebarCollapsed&&<div className="min-w-0 flex-1 leading-tight"><p className="truncate text-xs font-medium text-white/85" dir="ltr" style={{textAlign:'start'}}>{user.email}</p><p className="text-xs text-white/70">{{owner:'المالك',superadmin:'مدير عام',admin:'مشرف',moderator:'مراقب',community_mod:'مشرف مجتمع'}[role]||role}</p></div>}
         <button type="button" onClick={onSignOut} title="تسجيل الخروج" aria-label="تسجيل الخروج" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md p-1.5 text-white/50 hover:bg-white/10 hover:text-white sm:min-h-9 sm:min-w-9"><LogOut size={15}/></button>
       </div>
     </div>

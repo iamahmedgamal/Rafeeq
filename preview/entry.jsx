@@ -39,7 +39,9 @@ const STORED = {
 
 export const screens = {
   nav: () => (
-    <div dir="rtl" className="bg-nile p-4" style={{ width: 280 }}>
+    // The sidebar's own styles are scoped to `.rf-admin-sidebar` (src/index.css), so the wrapper is part of the real
+    // markup, not decoration: without it the section headers inherit the page colour and look dark on the dark panel.
+    <div dir="rtl" className="rf-admin-sidebar bg-nile p-4" style={{ width: 280 }}>
       <AdminNavigation sidebarCollapsed={false} NAV={NAV} NAV_GROUPS={NAV_GROUPS} SECTIONS={SECTIONS} TAB_ICONS={TAB_ICONS}
         tab="tickets" go={() => {}} user={{ displayName: 'مراجع تجريبي' }} role="owner" onSignOut={() => {}} />
     </div>
