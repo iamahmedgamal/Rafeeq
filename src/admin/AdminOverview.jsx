@@ -200,7 +200,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     if (summarySplit) return [
       { label: 'حسابات مسجلة بـ Google', value: summary.usersGoogle },
       { label: 'زوار بدون حساب', value: summary.usersAnonymous },
-      { label: 'غير ذلك', value: summary.usersUnsplit }
+      { label: 'غير محدد', value: summary.usersUnsplit }
     ]
     return breakdown(users, providerOf, PROVIDER_LABELS)
   }, [authStats, summarySplit, summary, users])
