@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { parseEnrSeats, enrRouteLink, enrTrainNumber, fetchEnrSeats } from '../src/utils/enrSeats.js'
-import { ENR_STATIONS, ENR_ZONE_ONLY, enrStationId } from '../src/data/enrStations.js'
+import { ENR_STATIONS, ENR_ZONE_ONLY, enrStationId, enrStationCodeFromRecord, isEnrZoneOnly } from '../src/data/enrStations.js'
 
 const coach = (id, shortName, seatCount, code = '1') => ({
   params: { code, seatCount: String(seatCount) },
@@ -157,4 +157,19 @@ test('a question we should not ask is refused before it reaches the railway', as
   const unlinked = await fetchEnrSeats({ from: 'بشتيل', to: 'الإسكندرية', trainNumber: '903', date: '2026-12-12' })
   assert.equal(unlinked.state, 'unlinked')
   assert.equal(typeof unlinked.readAt.getTime(), 'number', 'every state carries the read time')
+})
+
+test('a station record with an empty params.station_code takes its code from description', () => {
+  assert.equal(enrStationCodeFromRecord({ params: {}, description: '40020' }), '40020')
+  assert.equal(enrStationCodeFromRecord({ params: { station_code: '16879' }, description: '16879' }), '16879')
+  assert.equal(enrStationCodeFromRecord({ params: { station_code: '   ' }, description: '40020' }), '40020')
+  assert.equal(enrStationCodeFromRecord({ params: {}, description: '' }), null)
+})
+
+test('the fare zone keeps its code, is flagged as a zone, and stays out of the boarding map', () => {
+  assert.equal(ENR_ZONE_ONLY[0].code, '40020')
+  assert.equal(isEnrZoneOnly('صعيد مصر'), true)
+  assert.equal(isEnrZoneOnly('UPPER EGYPT'), true)
+  assert.equal(isEnrZoneOnly('القاهره'), false)
+  assert.equal(enrStationId('صعيد مصر'), null, 'the fare zone is never a boarding point')
 })
