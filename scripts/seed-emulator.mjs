@@ -8,7 +8,19 @@ import fs from 'node:fs'
 const PROJECT = 'rafeeq-22196'
 const AUTH = process.env.FIREBASE_AUTH_EMULATOR_HOST || '127.0.0.1:9099'
 const [host, port] = (process.env.FIRESTORE_EMULATOR_HOST || '127.0.0.1:8085').split(':')
-export const DEV_ADMIN = { email: 'iamahmedgamal.ag@gmail.com', password: 'local-dev-only-123' }
+// The emulator admin password is not in this file any more: this repository is public, and a fixed
+// password beside a real address is a credential looking for a reuse. Set SEED_ADMIN_PASSWORD when you
+// run the seed; without it a throwaway random one is generated and printed once, for the local
+// emulator only (it signs up against 127.0.0.1, never against the live project).
+export const DEV_ADMIN = {
+  email: process.env.SEED_ADMIN_EMAIL || 'emulator-admin@rafeeq.local',
+  password: process.env.SEED_ADMIN_PASSWORD || randomThrowawayPassword(),
+}
+
+function randomThrowawayPassword() {
+  // Not a secret: it exists for the length of one local seed run and is printed so the developer can sign in.
+  return 'dev-' + Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10)
+}
 
 let seed = 7
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
