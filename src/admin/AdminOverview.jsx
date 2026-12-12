@@ -200,7 +200,10 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     if (summarySplit) return [
       { label: 'حسابات مسجلة بـ Google', value: summary.usersGoogle },
       { label: 'زوار بدون حساب', value: summary.usersAnonymous },
-      { label: 'غير محدد', value: summary.usersUnsplit }
+      // Records whose sign-in method was never recorded are a category, not a placeholder, and the row only exists when
+      // there is something in it: a zero here would read as a real group of people. «غير ذلك» is taken on this screen by
+      // the versions card, so this one names what it actually is instead of borrowing that word.
+      ...(Number.isFinite(summary.usersUnsplit) && summary.usersUnsplit > 0 ? [{ label: 'طريقة دخول مش مسجّلة', value: summary.usersUnsplit }] : [])
     ]
     return breakdown(users, providerOf, PROVIDER_LABELS)
   }, [authStats, summarySplit, summary, users])

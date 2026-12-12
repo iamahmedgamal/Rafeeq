@@ -14,7 +14,7 @@ test('the people card reads Auth, then the server summary, then the loaded page'
   assert.ok(src.includes("if (authStats?.byProvider) return Object.entries(authStats.byProvider)"))
   assert.ok(src.includes("{ label: 'حسابات مسجلة بـ Google', value: summary.usersGoogle }"))
   assert.ok(src.includes("{ label: 'زوار بدون حساب', value: summary.usersAnonymous }"))
-  assert.ok(src.includes("{ label: 'غير محدد', value: summary.usersUnsplit }"))
+  assert.ok(src.includes("{ label: 'طريقة دخول مش مسجّلة', value: summary.usersUnsplit }"))
   assert.ok(src.includes('return breakdown(users, providerOf, PROVIDER_LABELS)'))
   // The total is the collection's, not the page's.
   assert.ok(src.includes('total={authStats?.total ?? (summarySplit ? summary.usersTotal : users.length)}'))

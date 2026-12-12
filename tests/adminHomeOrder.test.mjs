@@ -55,7 +55,7 @@ test('the usage strip is gone from the home tab, and the three numbers only it c
   // accounts are a row in the «الناس» card («غير ذلك», with its share); the password count is no longer drawn - it is
   // zero on the server summary and the owner asked for the three ways of signing up (Google, guest, unsplit).
   assert.ok(src.includes('label="أول فتح للتطبيق"'))
-  assert.ok(src.includes("{ label: 'غير محدد', value: summary.usersUnsplit }"))
+  assert.ok(src.includes("{ label: 'طريقة دخول مش مسجّلة', value: summary.usersUnsplit }"))
   assert.equal(src.includes('بريد وكلمة سر'), false, 'the password row is not drawn')
   // The numbers come from the same server summary the strip read, so nothing was re-counted and nothing invented.
   assert.ok(src.includes('const { summary } = useAdminSummary()'))
