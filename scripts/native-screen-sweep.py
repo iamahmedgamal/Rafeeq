@@ -103,6 +103,19 @@ def capture(name, record):
     return root
 
 
+def ensure_app():
+    """Back can leave the app: the dump then shows the launcher, and every label after that is a lie.
+    Returns True when the app is on screen."""
+    if alive():
+        root = dump()
+        if root is not None and any(t in ('الرئيسية', 'حسابي') for t in texts(root)):
+            return True
+    adb('shell', 'am', 'start', '-n', PKG + '/.MainActivity', check=False)
+    time.sleep(5)
+    dismiss_overlays()
+    return alive()
+
+
 def dismiss_overlays():
     """First-run permissions and the one-time section guides cover whatever is underneath them."""
     for _ in range(3):
@@ -161,6 +174,13 @@ def main():
                             ('08-superjet', 'سوبر جيت'), ('09-buses', 'الأتوبيسات والنقل العام')]:
             if time.time() - started > BUDGET_S:
                 break
+            if not ensure_app():
+                unreachable.append({'screen': name, 'why': 'the app left the screen'})
+                continue
+            anchor = find(dump(), 'مواصلات')
+            if anchor is not None:
+                tap(anchor)
+                time.sleep(1.8)
             root = dump()
             point = find(root, label)
             if point is None:
@@ -208,6 +228,8 @@ def main():
 
     # Every tile the home screen actually offers, read from the screen instead of guessed from a list. A tile the
     # build does not show (the Play build has no «بيتك») simply is not in the dump, so the sweep cannot claim it.
+    if not ensure_app():
+        unreachable.append({'screen': 'home-tiles', 'why': 'the app left the screen'})
     point = find(dump(), 'الرئيسية')
     if point is not None:
         tap(point)
@@ -225,6 +247,9 @@ def main():
     for label in tiles[:14]:
         if time.time() - started > BUDGET_S:
             unreachable.append({'screen': 'tile:' + label, 'why': 'time budget'})
+            continue
+        if not ensure_app():
+            unreachable.append({'screen': 'tile:' + label, 'why': 'the app left the screen'})
             continue
         point = find(dump(), 'الرئيسية')
         if point is not None:
