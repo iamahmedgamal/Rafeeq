@@ -389,10 +389,21 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
           ['family', 'الأسرة والطفل (حسب العمر)'],
           ['schools', 'مدارس'],
           ['tips', 'نصائح ذكية للبيت والمشاوير']
-        ].map(([k, l]) => (
-          <button key={k} onClick={() => setSection(k)} className={'rounded-xl px-3.5 py-2 text-xs font-bold transition ' + (section === k ? 'bg-nile text-white dark:bg-brand' : 'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{l}</button>
-        ))}
+        ].map(([k, l]) => {
+          // Counted from the rows this page has already read, not from the server: the total the overview card shows is
+          // a count query of its own, and the two are allowed to differ while a page is partly read. The caption under
+          // the tabs says which one these are, so a reader is never left comparing two numbers that count different things.
+          const loadedHere = queue.filter(q => q.mode === k).length
+          return (
+            <button key={k} onClick={() => setSection(k)} className={'rounded-xl px-3.5 py-2 text-xs font-bold transition ' + (section === k ? 'bg-nile text-white dark:bg-brand' : 'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{l}{pageReadState(pageState.radarQueue) === 'counted' ? ` · ${loadedHere}` : ''}</button>
+          )
+        })}
       </div>
+      <p className="text-xs text-slate-500 dark:text-slate-400" data-testid="radar-tab-counts-note">
+        {pageReadState(pageState.radarQueue) === 'counted'
+          ? `التابات دي بتقسّم بالسؤال اللي المستخرج اتبعت له (mode)، مش بتحليل محتوى السجل: سجل في قسم «مصالح حكومية» ممكن يكون جواه حقول مواصلات من القالب. والأرقام جنب التابات هي صفوف محمّلة في الصفحة دي (${queue.length} سجل)، مش إجمالي السيرفر — الإجمالي المستني على السيرفر هو رقم كارت «تحديثات بيانات مستنية المراجعة» على الرئيسية.`
+          : 'طابور المراجعة ما اتقراش لسه، فمفيش أرقام جنب التابات.'}
+      </p>
 
       <div className={card + ' space-y-3'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
