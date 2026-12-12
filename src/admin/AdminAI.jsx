@@ -201,7 +201,9 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
   // Three different states used to print the same dash: the stats never arrived, the window has no requests at all,
   // and a real percentage. Each one now says which it is.
   const usageRate = count => usage == null ? 'مش مقروء' : !(usage.total > 0) ? 'مفيش طلبات في الفترة' : `${pct(count, usage.total)}%`
-  const latencyValue = usage == null ? 'مش مقروء' : usage.avgMs == null ? 'مفيش قياس صالح' : `${fmtNum(usage.avgMs)}ms`
+  // The median, not the average: a few very slow answers from an older model moved the average by thousands of
+  // milliseconds while a normal request stayed where it was. The share above 9 seconds is the part a person feels.
+  const latencyValue = usage == null ? 'مش مقروء' : usage.medianMs == null ? 'مفيش قياس صالح' : `${fmtNum(usage.medianMs)}ms`
   const usageLoading = statsState === 'loading' || logsState === 'loading'
   const usageSource = stats ? `سجلات الخادم بصيغة ISO، بحد أقصى ${stats.sampleLimit} سجل` : statsState === 'loading' ? `عينة المتصفح ${pageFootText({ loaded: (logs || []).length, total: null, hasMore: !aiPage.done })}؛ إحصاءات الخادم لسه بتتحمّل` : `عينة المتصفح ${pageFootText({ loaded: (logs || []).length, total: null, hasMore: !aiPage.done })}؛ إحصائيات الخادم مش متاحة: ${sourceMessage(statsState) || 'غير مؤكدة'}`
 
@@ -276,7 +278,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
           <Stat label="طلبات مسجلة خلال 7 أيام" value={usage == null ? 'لسه ما اتقرأش' : fmtNum(usage.total)} foot={usage == null ? 'العدد لسه ما اتقرأش' : 'في مصدر البيانات الموضح، مش كل تاريخ الأشخاص'} />
           <Stat label="ردود Gemini المؤكدة" value={usageRate(usage?.geminiCount)} foot={usage == null ? 'العدد لسه ما اتقرأش' : `${fmtNum(usage.geminiCount)} سجل، ويشمل ردود الكاش`} />
           <Stat label="ردود احتياطية مسجلة" value={usageRate(usage?.fallback)} tone={pct(usage?.fallback, usage?.total) > 30 ? 'bad' : 'brand'} foot="الردود اللي رجعت للرد البديل في السجلات المحمّلة" />
-          <Stat label="متوسط زمن مسجّل صالح" value={latencyValue} foot={usage == null ? 'القياس والكاش لسه ما اتقرأوش' : `${fmtNum(usage.latencySamples)} قياس صالح · ${fmtNum(usage.cache)} من الكاش`} />
+          <Stat label="وسيط زمن مسجّل صالح · آخر 7 أيام" value={latencyValue} foot={usage == null ? 'القياس والكاش لسه ما اتقرأوش' : `${fmtNum(usage.latencySamples)} قياس صالح · ${usage.latencySamples > 0 ? `${pct(usage.slow, usage.latencySamples)}% فوق 9 ثواني` : 'مفيش قياس فوق 9 ثواني'} · ${fmtNum(usage.cache)} من الكاش`} />
         </div>
         <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
           <Card className="xl:col-span-2" title="طلبات مسجلة يومياً" subtitle="آخر 14 يوم بتوقيت القاهرة، من السجلات المحمّلة بس">{logs === null ? <Empty title={sourceMessage(logsState)} /> : <><ColumnChart data={perDay} label="طلبات مسجلة يومياً" valueLabel="طلب مسجّل" /><div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2 text-xs dark:border-night-line"><FootLine at={aiPage.at} label="سجلات الاستخدام" foot={{ loaded: (logs || []).length, total: null, hasMore: !aiPage.done, done: aiPage.done }} />{!aiPage.done && <Button onClick={() => onLoadMore && onLoadMore('ai')} disabled={!onLoadMore || !!paging || !aiPage.cursor}>{paging === 'ai' ? 'بيتحمّل…' : 'حمّل 50 كمان'}</Button>}</div></>}</Card>

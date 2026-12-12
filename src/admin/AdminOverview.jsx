@@ -39,7 +39,7 @@ const QUEUES = [
   { tab: 'transit', collection: 'transitRoutes', status: 'needs_review', label: 'خطوط مواصلات محتاجة مراجعة', waits: 'مراجعة خط أو محطة' }
 ]
 
-export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUsersCount, proUsersLoaded = false, totalEgp, totalUsd, aiStats, setTab, onRefresh, sourceBusy=false, lang = 'ar' }) {
+export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUsersCount, proUsersLoaded = false, totalEgp, totalUsd, aiStats, aiWindow = null, setTab, onRefresh, sourceBusy=false, lang = 'ar' }) {
   const metricNow = useMetricClock()
   const [range, setRange] = useState('7')
   const [chartView, setChartView] = useState('first')
@@ -401,7 +401,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
           <Stat label="أقسام فيها شغل مستني" value={typeof queueCard.value==='number'?fmtNum(queueCard.value):queueCard.value} icon={LifeBuoy} tone={queueNeeds ? 'warn' : 'brand'} foot={queueCard.foot||undefined} />
           <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} foot={sourceMessage(allowedTabs.includes('tickets') ? queueStateLabel(openTicketState, familyStates.queues?.state) : 'forbidden')} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />
-          <Stat label="المساعد الذكي (آخر عينة مقروءة)" value={fmtNum(aiStats?.total)} icon={Sparkles} tone={aiFallbackPct > 30 ? 'bad' : 'brand'} foot={aiStats?.total==null?status('ai'):`${aiFallbackPct}% ردود احتياطية · متوسط ${aiStats?.avgMs==null?'—':fmtNum(aiStats.avgMs)+'ms'} من ${fmtNum(aiStats?.latencySamples)} قياس صالح`} onClick={allowedTabs.includes('ai') ? () => setTab('ai') : undefined} />
+          <Stat label="المساعد الذكي · آخر 7 أيام" value={aiWindow ? fmtNum(aiWindow.total) : aiStats?.total==null ? '—' : 'لسه'} icon={Sparkles} tone={aiWindow && pct(aiWindow.fallback, aiWindow.total) > 30 ? 'bad' : 'brand'} foot={aiWindow ? `${pct(aiWindow.fallback, aiWindow.total)}% ردود احتياطية · وسيط ${aiWindow.medianMs == null ? '—' : fmtNum(aiWindow.medianMs) + 'ms'}${aiWindow.latencySamples > 0 ? ` · ${pct(aiWindow.slow, aiWindow.latencySamples)}% فوق 9 ثواني` : ''} من ${fmtNum(aiWindow.latencySamples)} قياس` : 'ملخص 7 أيام من الخادم لسه ما وصلش — مفيش رقم من عينة قديمة هنا'} onClick={allowedTabs.includes('ai') ? () => setTab('ai') : undefined} />
             </div>
           </section>
           <section>

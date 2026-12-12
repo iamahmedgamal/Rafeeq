@@ -20,6 +20,7 @@ import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import RoleSourceError from './components/ui/RoleSourceError'
 import { allowAdminNavigation, adminHistoryIndex, adminHistoryRollback } from './admin/draftNavigation'
 import { summarizeAiUsage } from './admin/metricDefinitions'
+import { validAiUsageSummary } from './admin/aiUsageMetrics'
 
 // What a screen may say about Pro, taken from the subscription record the way the app decides it. The profile's
 // stored isPro flag is written on grant and never cleared on expiry, so it is reported but never trusted.
@@ -282,6 +283,10 @@ function AdminSession({s}){
   const [uiScale,setUiScale]=useState('normal')
   const [badgeSize,setBadgeSize]=useState('tiny')
   const [aiStats,setAiStats]=useState({total:null,ok:null,fallback:null,avgMs:null})
+  // The overview's assistant card used to print a figure taken from the last fifty usage rows, whatever their date: the
+  // fifty rows on 12 Dec reached back to 18 Nov and carried 105s and 259s answers from a model that has since changed.
+  // The card now reads the same seven-day server summary the assistant tab reads, so the two screens cannot disagree.
+  const [aiWindow,setAiWindow]=useState(null)
   const [landingCta,setLandingCta]=useState('')
   const [landingBadge,setLandingBadge]=useState('')
   const [landingNotice,setLandingNotice]=useState('')
@@ -849,6 +854,17 @@ function AdminSession({s}){
   // so it could never run. The console's real user search is src/admin/AdminUsers.jsx:104.
   const curNav=NAV.find(n=>n[0]===selectedTab)||NAV[0]
   const tab=curNav[0]
+  // One server call for the home card, and only when the home card is on screen and this admin may read the assistant.
+  // It is the same summary the assistant tab reads, so the number on the overview is the number on that tab.
+  const aiWindowReadable=can(s,'ai')||can(s,'settings')
+  useEffect(()=>{
+    if(tab!=='home'||!aiWindowReadable)return
+    let live=true
+    adminApi('/api/ai',{action:'admin_ai_stats'},20000)
+      .then(result=>{if(live&&result&&result.ok)setAiWindow(validAiUsageSummary(result)?result:null)})
+      .catch(()=>{})
+    return()=>{live=false}
+  },[tab,aiWindowReadable])
   const curGroup=(NAV_GROUPS.find(g=>g[0]===curNav[2])||[])[1]
   const go=k=>{
     if(!NAV.some(([key])=>key===k))return
@@ -1087,7 +1103,7 @@ function AdminSession({s}){
         <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>go('home')}>
           <Suspense fallback={<div role="status" className="rounded-2xl border border-line bg-white p-8 text-center text-sm dark:border-night-line dark:bg-night-2">جاري تحميل القسم…</div>}>
           {tab==='home'&&<div className="space-y-4">
-            <AdminOverview allowedTabs={NAV.map(([key])=>key)} d={d} canReadAuthStats={can(s,'analytics')||can(s,'settings')} proUsersCount={proUsersCount} proUsersLoaded={Number.isFinite(d.st?.subsCount)} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} setTab={go} sourceBusy={staticLoading} onRefresh={sources=>loadStatic(false,sources)} lang={lang}/>
+            <AdminOverview allowedTabs={NAV.map(([key])=>key)} d={d} canReadAuthStats={can(s,'analytics')||can(s,'settings')} proUsersCount={proUsersCount} proUsersLoaded={Number.isFinite(d.st?.subsCount)} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} aiWindow={aiWindow} setTab={go} sourceBusy={staticLoading} onRefresh={sources=>loadStatic(false,sources)} lang={lang}/>
             <div className={card}>
               <button type="button" onClick={()=>setOpenSet(o=>({...o,dashTools:!o.dashTools}))} className="flex min-h-11 w-full items-center justify-between text-sm font-extrabold text-nile sm:min-h-0 dark:text-mint">
                 <span>تصدير البيانات وإدارة الإحصائيات</span>

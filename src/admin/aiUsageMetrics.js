@@ -32,5 +32,9 @@ export function validAiUsageSummary(value) {
   if(!value||value.metricVersion!==2||!count(value.total)||value.windowDays!==7||!Number.isFinite(Date.parse(value.asOf))||typeof value.partial!=='boolean'||!count(value.sampleLimit)||value.sampleLimit<1)return false
   if(!['successCount','geminiCount','unknownOutcome','fallback','cache','errors','latencySamples'].every(key=>count(value[key])&&value[key]<=value.total))return false
   if(value.latencySamples===0?value.avgMs!==null:typeof value.avgMs!=='number'||!Number.isFinite(value.avgMs)||value.avgMs<0)return false
+  // The median and the slow share ride with the same samples, so they are validated against the same count: a server
+  // that reports a median with no samples, or more slow answers than samples, is not a summary to print.
+  if(value.latencySamples===0?value.medianMs!==null:(typeof value.medianMs!=='number'||!Number.isFinite(value.medianMs)||value.medianMs<0))return false
+  if(!count(value.slow)||value.slow>value.latencySamples)return false
   return value.reasons&&typeof value.reasons==='object'&&!Array.isArray(value.reasons)&&Object.values(value.reasons).every(n=>count(n)&&n<=value.fallback)
 }

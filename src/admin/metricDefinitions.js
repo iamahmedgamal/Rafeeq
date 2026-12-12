@@ -1,11 +1,20 @@
+// The average is kept because older screens read it, but the number the dashboard leads with is the median: a handful
+// of 105s and 259s answers from a model that has since changed move an average by thousands of milliseconds and say
+// nothing about a normal request. SLOW_MS is where a person notices the wait, so the share above it is reported
+// beside the median rather than left to be guessed from it.
+export const AI_SLOW_MS = 9000
 export function summarizeAiUsage(logs) {
-  if (!Array.isArray(logs)) return { total: null, ok: null, fallback: null, avgMs: null, latencySamples: null }
+  if (!Array.isArray(logs)) return { total: null, ok: null, fallback: null, avgMs: null, medianMs: null, slow: null, latencySamples: null }
   const latencies = logs.map(log => log.latencyMs).filter(value => typeof value === 'number' && Number.isFinite(value) && value >= 0)
+  const sorted = [...latencies].sort((a, b) => a - b)
+  const middle = Math.floor(sorted.length / 2)
   return {
     total: logs.length,
     ok: logs.filter(log => log.ok === true && log.fallbackUsed !== true).length,
     fallback: logs.filter(log => log.fallbackUsed === true).length,
     avgMs: latencies.length ? Math.round(latencies.reduce((sum, value) => sum + value, 0) / latencies.length) : null,
+    medianMs: latencies.length ? Math.round(sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2) : null,
+    slow: latencies.filter(value => value > AI_SLOW_MS).length,
     latencySamples: latencies.length
   }
 }
