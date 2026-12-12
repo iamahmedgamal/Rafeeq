@@ -17,7 +17,11 @@ test('static guides require independent dated HTTPS fee evidence, not a service-
 // byte-for-byte search of the source then calls a figure that is plainly printed a missing one. What this pins is
 // the row as it reads: the label and the figure still sit together in one list item, in that order, with nothing
 // between them but markup.
+// 13 Dec: a fee row now prints its own state sentence inside the item, so the fee text is read from the item with
+// that sentence removed. The guarantee is unchanged and stronger: the row must still carry exactly its own label and
+// figure, and the state is now required to be there too.
 const listItemText = html => (html.match(/<li>[\s\S]*?<\/li>/g) || []).map(item => item
+  .replace(/<p class="fee-state">[\s\S]*?<\/p>/g, '')
   .replace(/<[^>]*>/g, '')
   .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"'))
 

@@ -5,10 +5,44 @@
 //
 // price is never prose: a figure, «بدون رسوم», or empty. A row with no published figure carries the sentence in
 // verdictText instead of inventing a number.
+// A current price always prints the date it holds, and the sentence says which kind of date it is (Main, 13 Dec:
+// a current price without the date it was read is the failure this whole state system exists to stop). The read
+// date is ours, the update stamp is the authority's, and a statement date is neither, so each gets its own wording.
+const CURRENT_LINE = {
+  update: d => `السعر ده منشور على صفحة الجهة نفسها، والصفحة منزّلة تاريخ تحديث ${d}.`,
+  statement: d => `السعر ده منشور في بيان أو مستند بتاريخ ${d}، مش تاريخ تحديث الصفحة.`
+}
+const CURRENT_NO_DATE = 'السعر ده منشور على صفحة الجهة نفسها، ومفيش تاريخ مسجل عندنا نعرضه معاه.'
+const STALE_NO_DATE = 'مقروء من صفحة الجهة، والتاريخ مش مسجل عندنا، فمش بنقدر نقول إنه سعره النهارده.'
+
 export const FEE_STATES = {
+  // Five states, five different truths, five different sentences (Main, 13 Dec). A reader must be able to tell a
+  // figure we read today from one we read once and cannot re-check, from an archived page, from an authority that
+  // publishes no fee at all, from a page we could not open. Before this they all landed on one sentence, and the
+  // not_published one promised a number that the row itself said does not exist.
   current: {
     badge: 'سعر منشور',
-    line: 'السعر ده منشور على صفحة الجهة نفسها، ومفيش تاريخ نقدر نعرضه معاه.'
+    // The default line is only ever shown to a row that records no date at all, so it says that instead of
+    // pretending to a date. A row that holds a date prints it, named as the kind of date it is.
+    line: CURRENT_NO_DATE
+  },
+  stale_read: {
+    badge: 'آخر قراءة',
+    // The default sentence is the one a row with no recorded read date can honestly print; a row that holds a date
+    // prints it in the dated variant below.
+    line: STALE_NO_DATE
+  },
+  archived: {
+    badge: 'نسخة محفوظة',
+    line: 'الرقم من نسخة محفوظة من صفحة الجهة، مش من الصفحة الحية.'
+  },
+  not_published: {
+    badge: 'الجهة مش ناشرة',
+    line: 'فتحنا صفحة الجهة، ومفيش عليها رسم للبند ده.'
+  },
+  unreadable: {
+    badge: 'الصفحة مش بتفتح',
+    line: 'مش قادرين نقرا صفحة الجهة دلوقتي، فمفيش رقم نعرضه.'
   },
   reported: {
     badge: 'منقول من تقرير',
@@ -21,11 +55,6 @@ export const FEE_STATES = {
   conflict: {
     badge: 'مصادر مختلفة',
     line: 'فيه أكتر من رقم من مصادر مختلفة، وكل رقم معروض بتاريخه؛ مفيش رقم واحد نختاره.'
-  },
-  not_published: {
-    // Ahmed, 9 Dec: a blank beside a fee row reads as neglect. The row says where the amount comes from instead.
-    badge: 'مفيش تعريفة منشورة',
-    line: 'الرسم على المنصة الرسمية، وبيظهر قبل الدفع.'
   },
   unconfirmed: {
     badge: 'مصدر واحد',
@@ -47,22 +76,61 @@ function printedSourceDate(row) {
   return { text: `${day}/${month}/${m[1]}`, kind: row.sourceDateKind === 'update' ? 'update' : 'statement' }
 }
 
-const CURRENT_LINE = {
-  update: d => `السعر ده منشور على صفحة الجهة نفسها، والصفحة منزّلة تاريخ تحديث ${d}.`,
-  statement: d => `السعر ده منشور في بيان أو مستند بتاريخ ${d}، مش تاريخ تحديث الصفحة.`
+// Two different dates, kept apart (Main, 13 Dec). The read date is when we looked; the page's update date is
+// when the authority changed it. They only coincide when they happen to be the same day, so the sentence says
+// the read date first and adds the page's own update date only when the row records one. A row with no recorded
+// read date cannot claim one: it takes the second state's wording instead of a date we invent.
+function printedReadDate(row, opts) {
+  const raw = (opts && typeof opts.readAt === 'string' && opts.readAt.trim())
+    || (row && typeof row.readAt === 'string' && row.readAt.trim())
+    || ''
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw)
+  if (!m) return null
+  return `${Number(m[3])}/${Number(m[2])}/${m[1]}`
+}
+const pageUpdatedOf = row => (row && row.sourceDateKind === 'update' ? printedSourceDate(row) : null)
+const withPage = (read, page) => page ? `قرأناه في ${read}، والصفحة محدّثة بتاريخ ${page.text}.` : `قرأناه في ${read}.`
+const staleLine = (read, page) => (page
+  ? `قرأناه في ${read}، والصفحة محدّثة بتاريخ ${page.text}، والصفحة مش مفتوحة عندنا دلوقتي نتأكد منه تاني.`
+  : `قرأناه في ${read}، والصفحة مش مفتوحة عندنا دلوقتي نتأكد منه تاني.`)
+const ARCHIVED_LINE = d => `الرقم من نسخة محفوظة من صفحة الجهة بتاريخ ${d}، مش من الصفحة الحية.`
+
+// A row that carries a written note instead of a figure still needs one of the five badges, so a reader can tell
+// what kind of absence they are looking at. The note itself stays the sentence; the badge is the closest state, and
+// there is never a sixth one (Main, 13 Dec).
+export function closestStateForNote(note) {
+  const t = String(note || '')
+  if (/مش قادر|مقدرناش|مش متاح|مش بتفتح|تعذر|مش مفتوح/.test(t)) return 'unreadable'
+  if (/أرشيف|نسخة محفوظة|محفوظة من صفحة/.test(t)) return 'archived'
+  if (/تقرير|صحف/.test(t)) return 'reported'
+  return 'not_published'
 }
 
 // A state the map does not know is treated as no state at all: an unknown key must never render a wrong badge.
 // The row still shows its amount and label, exactly as it does today.
-export function feeStateOf(row) {
+export function feeStateOf(row, opts = {}) {
   const key = row && row.state
   const entry = key && Object.hasOwn(FEE_STATES, key) ? FEE_STATES[key] : null
   if (!entry) return null
   const verdict = typeof row.verdictText === 'string' ? row.verdictText.trim() : ''
   if (verdict) return { badge: entry.badge, line: verdict }
-  if (key === 'current') {
-    const dated = printedSourceDate(row)
-    if (dated) return { badge: entry.badge, line: CURRENT_LINE[dated.kind](dated.text) }
+  if (key === 'current' || key === 'stale_read' || key === 'archived') {
+    const read = printedReadDate(row, opts)
+    const page = pageUpdatedOf(row)
+    if (key === 'archived') {
+      const snap = printedSourceDate(row)
+      return { badge: entry.badge, line: snap ? ARCHIVED_LINE(snap.text) : entry.line }
+    }
+    if (key === 'current') {
+      if (read) return { badge: entry.badge, line: withPage(read, page) }
+      // No read date on the row: print the date it does hold rather than dropping it, and name that date for what
+      // it is. Only a row with no date at all falls through to the sentence that says so.
+      const own = printedSourceDate(row)
+      if (own) return { badge: entry.badge, line: CURRENT_LINE[own.kind](own.text) }
+      return { badge: entry.badge, line: CURRENT_NO_DATE }
+    }
+    if (!read) return { badge: FEE_STATES.stale_read.badge, line: STALE_NO_DATE }
+    return { badge: entry.badge, line: staleLine(read, page) }
   }
   return { badge: entry.badge, line: entry.line }
 }

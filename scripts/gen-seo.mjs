@@ -5,6 +5,7 @@ import { SCHOOLS } from '../src/data/schools.js'
 import { arCount } from '../src/utils/arPlural.js'
 import { countForms } from '../src/utils/arabicCount.js'
 import { verifiedGuideFees } from '../src/site/settings.js'
+import { feeStateOf, closestStateForNote } from '../src/utils/feeState.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
 import { SITE_ORIGIN } from '../src/site/siteOrigin.js'
 import { arDate } from '../src/utils/dateFormat.js'
@@ -30,7 +31,7 @@ main{max-width:760px;margin:0 auto;padding:24px 18px}a{color:#0F766E;font-weight
 h1{font-size:26px;margin:.2em 0}h2{font-size:18px;margin-top:1.4em}li{margin:.3em 0}
 .card{background:#fff;border:1px solid #B9CCC6;border-radius:18px;padding:16px;margin:12px 0}
 .cta{display:inline-block;background:#0F766E;color:#fff;border-radius:14px;padding:10px 22px;text-decoration:none}
-.note{font-size:12px;color:#5b6b6e}nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.note{font-size:12px;color:#5b6b6e}.fees li{margin:.45em 0}.fee-state{margin:.15em 0 0;font-size:12px;line-height:1.7;color:#5b6b6e}.fee-badge{display:inline-block;background:#eef2f1;border:1px solid #d7e2df;border-radius:6px;padding:0 .35em;font-weight:700;color:#33544f}nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
 .svc-filter{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #7C8F8C;border-radius:12px;font:inherit;background:Canvas;color:CanvasText;margin:0 0 12px}`
 // A 19px link in a 30px row is not a tap target. On a phone every service row is 44px tall.
 const TAP_CSS=`@media (max-width:640px){li>a{display:inline-block;min-height:44px;padding:.55rem 0;box-sizing:border-box}}`
@@ -173,16 +174,31 @@ function feesSection(s) {
     : basisText && rows.every(f => f.state === 'current')
       ? `<p class="note">الأرقام دي من ${esc(basisText)} على موقع ${esc(authority)}${readOn}${sourceLink}</p>`
       : `<p class="note">الأرقام دي من صفحة ${esc(String(s.source || '').trim())}${readOn}${sourceLink}</p>`
-  const caveat = rows.some(f => f.state !== 'current')
-    ? 'الأرقام دي منشورة على صفحة الجهة، والصفحة نفسها مش مؤرخة، فاتأكد من الرسم عند الجهة قبل الدفع.'
-    : 'كل الأرقام دي منشورة على الجهة الرسمية، وأي تغيير معلن بعد كده ومش منشور على موقعها مش داخل فيها.'
-  // 10 Dec 2026: a row can carry a sentence instead of a figure (kerosene: the statement never named it).
-  // Naming the item beats a generic "other items" note, and it keeps the row on the page without a number.
-  const noted = all.filter(f => f && !String(f.price || '').trim() && String(f.verdictText || '').trim())
-  const withheld = noted.length
-    ? `<p class="note">${noted.map(f => `${esc(f.label)}: ${esc(f.verdictText)}`).join(' ')}</p>`
-    : all.length > rows.length ? '<p class="note">فيه بنود تانية على الصفحة من غير رقم منشور، فسأل الجهة عنها.</p>' : ''
-  return `<h2>الرسوم</h2><ul>${rows.map(f => `<li>${esc(f.label)}: ${keepWhole(f.price)}</li>`).join('')}</ul>${provenance}<p class="note">${caveat}</p>${withheld}`
+  // The state belongs to the row, not to the section (Main, 13 Dec). One note over the whole list is how a dated
+  // read, a confirmed absence and a page we could not open turned into the same sentence, and how a row with no
+  // number ended up inside a note telling the reader to ask the authority about it. Every row now carries its own
+  // badge and its own sentence, priced or not, from the same map the app draws.
+  //
+  // The 10 Dec note block folds into that: a row that carries a sentence instead of a figure (kerosene) keeps its
+  // sentence as the row's own line, and takes the closest of the five badges rather than a sixth one.
+  const readAt = /^\d{4}-\d{2}-\d{2}/.test(String(date || '')) ? String(date).slice(0, 10) : ''
+  const asRow = f => {
+    const note = String(f.verdictText || f.note || '').trim()
+    if (!f || String(f.price || '').trim() || !note) return f
+    return { ...f, state: f.state || closestStateForNote(note), verdictText: note }
+  }
+  const rowState = f => {
+    const st = feeStateOf(f, { readAt })
+    return st ? `<p class="fee-state"><span class="fee-badge">${esc(st.badge)}</span> ${esc(st.line)}</p>` : ''
+  }
+  const items = all
+    .map(asRow)
+    .filter(f => f && String(f.label || '').trim() && (String(f.price || '').trim() || feeStateOf(f, { readAt })))
+    .map(f => {
+      const price = String(f.price || '').trim()
+      return `<li>${esc(f.label)}${price ? ': ' + keepWhole(f.price) : ''}${rowState(f)}</li>`
+    })
+  return `<h2>الرسوم</h2><ul>${items.join('')}</ul>${provenance}`
 }
 
 for (const s of list) {

@@ -27,7 +27,10 @@ test('a press-sourced figure never reaches the reader as an amount', () => {
   assert.equal(only[0].price, undefined, 'the verdict row carries no price')
   const state = feeStateOf(only[0])
   assert.equal(state.line, SENTENCE)
-  assert.equal(state.badge, 'مفيش تعريفة منشورة')
+  // 13 Dec, Main: «مفيش تعريفة منشورة» promised a number further down («وبيظهر قبل الدفع») on a row that says there
+  // is none. The badge now names the authority's own behaviour, and the guarantee this test protects is unchanged:
+  // a press figure never becomes an amount, and the row still says no fee is published.
+  assert.equal(state.badge, 'الجهة مش ناشرة')
   const untouched = [official]
   assert.deepEqual(feeRowsForReader(untouched), untouched, 'a service with no press row reads exactly as before')
 })

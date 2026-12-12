@@ -33,8 +33,10 @@ test('a state the map does not know renders as no state rather than a wrong badg
   assert.equal(html, TODAY)
 })
 
-test('all six states exist and each renders its badge and its sentence', async () => {
-  assert.deepEqual(Object.keys(FEE_STATES).sort(), ['conflict', 'current', 'not_published', 'reported', 'unconfirmed', 'undated'])
+test('all nine states exist and each renders its badge and its sentence', async () => {
+  // 13 Dec: six states became nine. archived, stale_read and unreadable are the three a reader could not tell apart
+  // before: a figure from a saved copy, a figure we read once and cannot re-check, and a page we could not open.
+  assert.deepEqual(Object.keys(FEE_STATES).sort(), ['archived', 'conflict', 'current', 'not_published', 'reported', 'stale_read', 'unconfirmed', 'undated', 'unreadable'])
   const rows = Object.keys(FEE_STATES).map(state => ({ label: 'رسم البطاقة', fee: '25 جنيه', state }))
   const htmls = await renderRows(rows)
   Object.keys(FEE_STATES).forEach((state, i) => {
@@ -64,12 +66,16 @@ test('a row whose source was not reachable offers no link, and a reachable https
 })
 
 test('a current price prints the date it holds and names which kind of date it is', async () => {
-  const [statement, update, none, bad] = await renderRows([
+  const [read, statement, update, none, bad] = await renderRows([
+    { label: 'رسم', fee: '25 جنيه', state: 'current', readAt: '2026-12-09' },
     { label: 'رسم', fee: '25 جنيه', state: 'current', sourceDate: '2026-03-10' },
     { label: 'رسم', fee: '25 جنيه', state: 'current', sourceDate: '2026-10-06', sourceDateKind: 'update' },
     { label: 'رسم', fee: '25 جنيه', state: 'current' },
     { label: 'رسم', fee: '25 جنيه', state: 'current', sourceDate: '2026-13-40' }
   ])
+  // 13 Dec: the read date is now printed by the row's own sentence, so a row that holds one is checked here too.
+  assert.ok(read.includes('9/12/2026'), 'the read date is printed')
+  assert.ok(read.includes('قرأناه في'), 'the read date is named as the day we read the page')
   assert.ok(statement.includes('10/3/2026'), 'the statement date is printed')
   assert.ok(statement.includes('مش تاريخ تحديث الصفحة'), 'a statement date is named as a statement')
   assert.ok(update.includes('6/10/2026'), 'the update date is printed')

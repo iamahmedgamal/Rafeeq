@@ -30,8 +30,11 @@ test('the electricity page states the published tariff instead of saying it show
   // matched as a day written out rather than as digits.
   assert.match(html, /قرأناه في \d{1,2} [^<]+ \d{4}/, 'the fees slot does not carry the read date')
   assert.match(html, /egyptera\.org/, 'the fees slot does not link its source')
-  // The page states the tariff now; what it must still say is that the source page itself carries no date.
-  assert.match(html, /الصفحة نفسها مش مؤرخة/, 'the fees slot no longer says the source page is undated')
+  // 13 Dec, Main: the state moved from one section-level caveat to every row. What the page must still say is that
+  // the source page carries no date, and now it says it beside each row that rests on it.
+  assert.match(html, /صفحة بلا تاريخ/, 'no row carries the undated-source state')
+  const stateRows = (html.match(/<p class="fee-state">/g) || []).length
+  assert.ok(stateRows >= 16, 'fewer state sentences than fee rows: ' + stateRows)
   // every one of the sixteen lines reaches the generated page, not only the two spot-checked
   const feesStart = html.indexOf('<h2>الرسوم</h2>')
   const feeItems = html.slice(feesStart, html.indexOf('</ul>', feesStart)).split('<li>').length - 1
@@ -50,11 +53,12 @@ test('the fees source line closes the list, under the numbers it vouches for', (
 
 test('the passport page prints the ministry fee rows with the page they were read from', () => {
   const html = page('passport')
-  assert.match(html, /<li>رسم استخراج جواز السفر المميكن: 705 جنيه<\/li>/, 'the machine-readable passport row is missing')
-  assert.match(html, /<li>بدل فاقد أو تالف: 1,155 جنيه<\/li>/, 'the lost or damaged row is missing')
+  // 13 Dec: a fee row now carries its own state under it, so the row is matched up to that sentence.
+  assert.match(html, /<li>رسم استخراج جواز السفر المميكن: 705 جنيه<p class="fee-state">/, 'the machine-readable passport row is missing its state')
+  assert.match(html, /<li>بدل فاقد أو تالف: 1,155 جنيه<p class="fee-state">/, 'the lost or damaged row is missing its state')
   assert.match(html, /moi\.gov\.eg\/passports\/home\/getpassport\/1/, 'the fees slot does not link the ministry page')
     assert.match(html, /قرأناه في \d{1,2} [^<]+ \d{4}/, 'the source line does not carry the read date')
-  assert.match(html, /الصفحة نفسها مش مؤرخة/, 'the undated-source caveat is missing')
+  assert.match(html, /صفحة بلا تاريخ/, 'the undated-source state is missing beside the passport rows')
   // A row that carries its own provenance must not be replaced by one sentence with nothing to open.
   assert.ok(!fs.readFileSync(path.join(repo, 'src/data/services.js'), 'utf8').includes('الرسم المنشور 705 جنيه'), 'the one-line summary is back in the data and would suppress the rows')
 })
