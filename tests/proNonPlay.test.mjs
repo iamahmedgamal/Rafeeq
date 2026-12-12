@@ -6,9 +6,10 @@ const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8')
 
 test('agreed prices are the defaults and dashboard overrides win', () => {
   assert.equal(PLAN_PRICES.monthlyEgp, 34.99)
+  assert.equal(PLAN_PRICES.quarterlyEgp, 89)
   assert.equal(PLAN_PRICES.yearlyEgp, 299.99)
-  const [m, , y] = getProPlans({})
-  assert.equal(m.egp, 34.99); assert.equal(y.egp, 299.99)
+  const [m, q, y] = getProPlans({})
+  assert.equal(m.egp, 34.99); assert.equal(q.egp, 89); assert.equal(y.egp, 299.99)
   assert.equal(getProPlans({ monthlyEgp: 40 })[0].egp, 40)
 })
 test('manual purchase is a non-Play switch; Play block is Play only', () => {
