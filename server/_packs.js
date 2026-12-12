@@ -141,6 +141,29 @@ export async function handlePack(req, res, { readDoc } = {}) {
   return res.status(200).send(data.body)
 }
 
+// How the app presents an available update, published by the dashboard into settings/app. Only these two fields
+// leave the server: the rest of that document is the owner's settings and has no business on a public route.
+// 60 seconds, because the point of the setting is that a decision made in the dashboard reaches phones without a
+// release; a day of cache would turn that promise into "tomorrow", and a per-device read is a few dozen bytes.
+export const APP_UPDATE_CACHE_SECONDS = 60
+
+export function buildAppUpdate(raw, publishedAt) {
+  const src = raw && typeof raw === 'object' ? raw : {}
+  const mode = ['optional', 'mandatory', 'silent'].includes(src.updateMode) ? src.updateMode : 'optional'
+  const rawMin = Number(src.minSupportedBuild)
+  const minSupportedBuild = Number.isFinite(rawMin) && rawMin > 0 ? Math.trunc(rawMin) : 0
+  return { schemaVersion: 1, publishedAt, updateMode: mode, minSupportedBuild }
+}
+
+export async function handleAppUpdate(req, res, { readDoc, now = () => new Date().toISOString() } = {}) {
+  if (!readDoc) return readFailure(res)
+  let doc
+  try { doc = await readDoc('settings/app') } catch { return readFailure(res) }
+  // A missing document is not an error: it means nothing has been published, and the app's own floor decides.
+  const data = doc && doc.ok === true && doc.data ? doc.data : {}
+  return sendJson(req, res, buildAppUpdate(data, now()), { seconds: APP_UPDATE_CACHE_SECONDS })
+}
+
 export async function handleLiveControl(req, res, { readDoc, now = () => new Date().toISOString() } = {}) {
   if (!readDoc) return readFailure(res)
   let doc
