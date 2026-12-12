@@ -5,7 +5,8 @@
 // denominator, and a missing previous version is not a zero.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { headlineNumbers, DOWNLOADS_FOOT } from '../src/admin/homeHeadline.js'
+import { readFileSync } from 'node:fs'
+import { headlineNumbers, DOWNLOADS_FOOT, HEADLINE_SCOPE } from '../src/admin/homeHeadline.js'
 
 const read = (downloads, versionCompare) => headlineNumbers({ downloads, versionCompare })
 
@@ -108,4 +109,13 @@ test('a published build the sample never listed is unread, not zero installs', (
 test('a version the sample did list, with no installs, stays a zero', () => {
   const out = read({ value: null }, { latestV: '2.11.0', latestCount: null, latestSampled: true, previous: { v: '2.10.57', n: 96 }, installs: 500 }, { version: '2.11.0' })
   assert.equal(out.latest, 0)
+})
+
+// The three numbers share a screen with the period filter. The owner read them as filter-dependent because nothing
+// said otherwise, so the row now carries its own scope line and the screen renders it above the cards.
+test('the headline row says it is a since-launch total, not a filtered figure', () => {
+  assert.match(HEADLINE_SCOPE, /إجمالي من الإطلاق/)
+  assert.match(HEADLINE_SCOPE, /مش بتتأثر بفلتر مدة الرسم/)
+  const src = readFileSync(new URL('../src/admin/AdminOverview.jsx', import.meta.url), 'utf8')
+  assert.match(src, /\{HEADLINE_SCOPE\}/)
 })

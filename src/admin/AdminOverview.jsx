@@ -4,6 +4,7 @@ import ManualPresence from './ManualPresence'
 import { arDateTime } from '../utils/dateFormat.js'
 import {requireMetricCount,apkDownloadsSince,latestPublishedRelease,newestBuildTag,isVersionLabel} from './metricCounts'
 import {LAUNCH_CUTOFF_MS,LAUNCH_DOWNLOAD_CUTOFF_MS,LAUNCH_LABEL} from './launchCutoff.js'
+import { HEADLINE_SCOPE } from './homeHeadline'
 import {overviewFamily} from './overviewFamilies'
 import {EVENTS_SAMPLE_LIGHT,EVENTS_SAMPLE_LARGE,largeSampleLabel,canRefresh,afterRefresh,waitText} from './refreshPolicy.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -324,6 +325,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
           since launch, installs on the published build, installs on the one before it - lead that row, so the
           numbers a daily check reads are the first thing under the card. */}
       <div className="mb-4 flex flex-col gap-4">
+      <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">{HEADLINE_SCOPE}</p>
       <div className="order-2 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-3">
         <Stat label={`تنزيلات APK ${LAUNCH_LABEL}`} value={headline.downloads == null ? 'لسه' : fmtNum(headline.downloads)} icon={Download} foot={sourceMessage(downloads.state) || headline.downloadsFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
         <Stat label="التطبيق على آخر إصدار منشور" value={headline.latest == null ? 'لسه' : fmtNum(headline.latest)} icon={Smartphone} foot={headline.latestFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />

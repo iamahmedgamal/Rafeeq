@@ -11,6 +11,11 @@ export const fmtHeadline = v => (v == null ? '—' : nf.format(Math.round(v)))
 
 // Downloads are GitHub's own counter on the published APK file, counted from the launch-night build onward. GitHub
 // keeps one counter per release file and cannot split it by date, so the foot states the window it really covers.
+// The three numbers sit on the same screen as the period filter, so a reader assumes the filter moves them. It does
+// not: downloads are GitHub's counter since launch, and the two install counts are snapshots of the builds people are
+// on right now. The row says so above itself instead of leaving the assumption standing.
+export const HEADLINE_SCOPE = 'الأرقام دي إجمالي من الإطلاق، ومش بتتأثر بفلتر مدة الرسم.'
+
 export const DOWNLOADS_FOOT = 'إصدارات GitHub المنشورة بعد الإطلاق فقط. التنزيلات اللي حصلت بعد الإطلاق لإصدار أقدم مش محسوبة، والعداد بيشمل تنزيلاتك'
 
 // `versionCompare` is the same object the version card uses (uc.nativeVersions against the published version), so the
