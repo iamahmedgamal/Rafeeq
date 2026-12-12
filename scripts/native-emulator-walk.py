@@ -80,12 +80,17 @@ steps = [
     ('01-home', None),
     ('02-transit', ['مواصلات']),
     ('03-metro', ['المترو']),
+    # The picker has to be opened: looking for station names on the metro screen found nothing, because they live
+    # behind «اختر محطة». A missing label there said nothing about the app and everything about this list.
+    ('04a-metro-picker-open', ['اختر محطة', 'محطة الركوب']),
     ('04-metro-station', STATIONS),
     ('05-superjet', ['بين المدن', 'سوبر جيت']),
     ('05b-superjet', ['سوبر جيت']),
     ('06-buses', ['الأتوبيسات', 'خطوط الأتوبيس', 'بين المدن']),
     ('07-metro-again', ['المترو']),
     ('08-metro-station-again', STATIONS),
+    ('09-home-again', ['الرئيسية']),
+    ('10-products', ['بدّل منتجك', 'بدل منتجك']),
 ]
 
 result = {'package': PKG, 'steps': [], 'crashed': False, 'crashAt': None}
@@ -142,6 +147,10 @@ try:
             if point is None:
                 result['steps'].append({'step': name, 'label': '/'.join(labels), 'state': 'label-not-found'})
                 shot(name + '-label-not-found.png')
+                # What was actually on the screen, so a missing label is evidence instead of a dead end.
+                if root is not None:
+                    texts = [(n.get('text') or '') + '|' + (n.get('content-desc') or '') for n in root.iter()]
+                    (OUT / (name + '-screen.txt')).write_text('\n'.join(t for t in texts if t.strip('|')), encoding='utf-8')
                 continue
             tap(point)
             time.sleep(2.5)
