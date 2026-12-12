@@ -33,14 +33,29 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
+      # checkout reads a short sha as a branch name and asks for refs/heads/<sha>, which never exists, so the input is
+      # required to be the full 40-character commit before anything is fetched.
+      - name: Refuse a ref that is not a full commit sha
+        env:
+          REF: ${{ inputs.native_ref }}
+        run: |
+          if [[ ! "$REF" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::native_ref must be the full 40-character commit sha, got '$REF'. A short sha is read as a branch name."
+            exit 1
+          fi
+
       - name: Check out the native tree at the requested commit
         uses: actions/checkout@v5
         with:
           repository: ${{ inputs.native_repository }}
           ref: ${{ inputs.native_ref }}
-          token: ${{ secrets.NATIVE_REPO_TOKEN || secrets.PUBLIC_RELEASE_TOKEN }}
+          # A read-only deploy key on the native repository, when one is installed, keeps the access to that one
+          # repository. Otherwise a token that can read it, and only as a last resort this repository's own token.
+          ssh-key: ${{ secrets.NATIVE_DEPLOY_KEY }}
+          token: ${{ secrets.NATIVE_REPO_TOKEN || secrets.PUBLIC_RELEASE_TOKEN || github.token }}
           path: native
           persist-credentials: false
+          fetch-depth: 1
 
       - name: Confirm the checked-out commit is the one that was asked for
         working-directory: native
@@ -50,7 +65,7 @@ jobs:
           set -euo pipefail
           head=$(git rev-parse HEAD)
           echo "head=$head"
-          if [[ "$WANTED" =~ ^[0-9a-f]{7,40}$ ]] && [[ "$head" != "$WANTED"* ]]; then
+          if [[ "$head" != "$WANTED" ]]; then
             echo "::error::Checked out $head but $WANTED was requested."
             exit 1
           fi
