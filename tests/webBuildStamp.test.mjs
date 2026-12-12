@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { webBuildStamp, webVersionJson } from '../scripts/web-build-stamp.mjs'
+import { resolveWebVersion, webBuildStamp, webVersionJson } from '../scripts/web-build-stamp.mjs'
 
 const base = { version: '2.10.55', build: 397, apkUrl: 'https://example.test/app.apk', bundleUrl: '', notes: 'ملاحظات' }
 const now = new Date('2026-12-06T05:30:00.000Z')
@@ -59,4 +59,32 @@ test('the build runs the stamp, and the Cloudflare build names its commit too', 
   assert.ok(cfg.includes('CF_PAGES_COMMIT_SHA'), 'not only Vercel names a commit')
   const source = fs.readFileSync(new URL('../public/version.json', import.meta.url), 'utf8')
   assert.ok(!source.includes('webSha'), 'the source file stays clean: the stamp only exists in the build output')
+})
+
+// The deploy that shipped new code while /version.json kept naming 2.10.58 / 405: a pin in the Pages project's
+// environment outranked the file on main. The number now comes from one place.
+test('a stale environment pin cannot outrank the file on main', () => {
+  const out = resolveWebVersion({
+    defaults: { version: '2.11.0', build: 451 },
+    env: { VITE_ANDROID_RELEASE_VERSION: '2.10.58', VITE_ANDROID_RELEASE_BUILD: '405' },
+  })
+  assert.equal(out.version, '2.11.0')
+  assert.equal(out.build, 451)
+  assert.deepEqual(out.ignored, { version: '2.10.58', build: '405' }, 'the disagreement is named, not swallowed')
+})
+
+test('the Play flavour names its own version, and only the Play flavour', () => {
+  const play = resolveWebVersion({
+    defaults: { version: '2.11.0', build: 451 },
+    env: { VITE_PLAY_BUILD: '1', PLAY_VERSION_NAME: '2.11.0', PLAY_VERSION_CODE: '452' },
+    playFlavour: true,
+  })
+  assert.equal(play.build, 452, 'the Play build is one code ahead and must say so')
+  assert.equal(play.ignored, null)
+})
+
+test('a file with no number falls back to zero rather than to a guess', () => {
+  const out = resolveWebVersion({ defaults: {}, env: {} })
+  assert.equal(out.version, '')
+  assert.equal(out.build, 0)
 })

@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { prunePlayPublic } from './scripts/play-public-boundary.mjs'
-import { webBuildStamp } from './scripts/web-build-stamp.mjs'
+import { resolveWebVersion, webBuildStamp } from './scripts/web-build-stamp.mjs'
 import { BUILTIN, EMERGENCY } from './src/data/services.js'
 import { VARIANTS, VARIANTS_NOTE } from './src/data/variants.js'
 import { SERVICE_RESEARCH } from './src/data/serviceResearch.js'
@@ -13,8 +13,13 @@ import { applyInstallMeta } from './scripts/install-meta.mjs'
 
 const revision=command=>{try{return execFileSync('git',command,{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim()}catch{return ''}}
 const defaults=JSON.parse(readFileSync(new URL('./public/version.json',import.meta.url),'utf8'))
-const version=process.env.VITE_ANDROID_RELEASE_VERSION||process.env.PLAY_VERSION_NAME||defaults.version
-const build=Number(process.env.VITE_ANDROID_RELEASE_BUILD)||Number(process.env.PLAY_VERSION_CODE)||defaults.build
+// The served /version.json takes its release number from public/version.json and nothing else. An environment
+// pin outranked it once and the site kept naming 2.10.58 after the code had moved on; the only exception is the
+// Play/APK flavour, which names its own versionCode on purpose.
+const playFlavour=process.env.VITE_PLAY_BUILD==='1'
+const releaseNumber=resolveWebVersion({defaults,env:process.env,playFlavour})
+const version=releaseNumber.version
+const build=releaseNumber.build
 const sha=process.env.CF_PAGES_COMMIT_SHA||process.env.VERCEL_GIT_COMMIT_SHA||revision(['rev-parse','HEAD'])
 const branch=process.env.VERCEL_GIT_COMMIT_REF||revision(['branch','--show-current'])
 // Landing-only public site: set VITE_LANDING_ONLY=1, or let the public Cloudflare Pages project opt in through site-mode.json.
