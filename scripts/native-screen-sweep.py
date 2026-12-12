@@ -209,7 +209,8 @@ def main():
         time.sleep(2.2)
         dismiss_overlays()
         root = dump()
-        opener = find(root, 'رفيق برو', exact=False) or find(root, 'اشترك', exact=False)
+        opener = (find(root, 'الباقات', exact=False) or find(root, 'رفيق برو', exact=False)
+                  or find(root, 'اشترك', exact=False))
         if opener is not None:
             tap(opener)
             time.sleep(3.0)
