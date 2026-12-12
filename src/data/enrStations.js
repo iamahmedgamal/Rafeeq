@@ -46,7 +46,10 @@ export const ENR_STATIONS = [
 
 // «صعيد مصر» (UPPER EGYPT, id 985257658148595469) is a fare zone in the same list, not a boarding station.
 // It is deliberately kept out of ENR_STATIONS so it can never be offered as a from/to point.
-export const ENR_ZONE_ONLY = [{ ar: "صعيد مصر", en: 'UPPER EGYPT', id: "985257658148595469" }]
+// Its station code is 40020 and lives in the record's `description`, because ENR leaves
+// `params.station_code` empty for this one entry — the other 38 online stations carry both, identical.
+// Keep the code so rows naming this point can be joined and labelled instead of dropped.
+export const ENR_ZONE_ONLY = [{ ar: "صعيد مصر", en: 'UPPER EGYPT', id: "985257658148595469", code: "40020" }]
 
 const PARENTHETICAL = /\s*[\(\[].*?[\)\]]\s*/g
 const normalise = value => String(value ?? '')
@@ -61,6 +64,23 @@ const normalise = value => String(value ?? '')
 
 // Station names the app writes differently from ENR.
 const ALIASES = { 'رمسيس': 'القاهره', 'مصر': 'القاهره', 'محطة مصر': 'القاهره', 'سيدى جابر': 'سيدى جابر' }
+
+// ENR leaves `params.station_code` empty on «صعيد مصر» and keeps its code in `description` instead.
+// For the other 38 online stations the two fields are identical, so this rule changes nothing there.
+// Read every station record through this, so a record shaped like that one still joins by code.
+export const enrStationCodeFromRecord = record => {
+  // A blank string is the same as a missing one: ENR sends "" for this entry, not null.
+  const primary = String(record?.params?.station_code ?? '').trim()
+  const text = primary !== '' ? primary : String(record?.description ?? '').trim()
+  return text === '' ? null : text
+}
+
+const zoneKey = value => normalise(value).toLowerCase()
+const ZONE_KEYS = new Set(ENR_ZONE_ONLY.flatMap(zone => [zoneKey(zone.ar), zoneKey(zone.en)]))
+// A fare zone is in ENR's station list but is not a boarding station, and its online quota is not
+// a seat sale. Callers label those rows «الحجز الأونلاين غير متاح — احجز من الشباك» instead of
+// printing a count, so a zero never reads as «التذاكر نفدت».
+export const isEnrZoneOnly = value => ZONE_KEYS.has(zoneKey(value))
 
 const BY_KEY = new Map(ENR_STATIONS.flatMap(station => [
   [normalise(station.ar), station],

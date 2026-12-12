@@ -94,6 +94,10 @@ export default function EnrSeatCheck({ train, from, to, cardDate, lang = 'ar' })
         <p data-testid="enr-seat-unlinked" className="leading-5 text-amber-800 dark:text-amber-200"><b>{trEn('التوافر مش متأكد', lang)}</b> ({trEn('آخر قراءة', lang)} <bdi dir="ltr">{clockCairo(result.readAt)}</bdi>) — {trEn('المحطة دي مش من المحطات المربوطة بالحجز الرسمي، فمش بنقدر نسأل عن مقاعدها.', lang)}</p>
       )}
 
+      {result?.state === 'zone' && (
+        <p data-testid="enr-seat-zone" className="leading-5 text-amber-800 dark:text-amber-200"><b>{trEn('الحجز الأونلاين غير متاح', lang)}</b> ({trEn('آخر قراءة', lang)} <bdi dir="ltr">{clockCairo(result.readAt)}</bdi>) — {trEn('«صعيد مصر» نقطة سعرية مش محطة صعود، ومفيش ليها كوتة أونلاين. احجز من الشباك.', lang)}</p>
+      )}
+
       {result?.state === 'error' && (
         <p data-testid="enr-seat-error" className="leading-5 text-amber-800 dark:text-amber-200"><b>{trEn('التوافر مش متأكد', lang)}</b> ({trEn('آخر قراءة', lang)} <bdi dir="ltr">{clockCairo(result.readAt)}</bdi>) — {trEn('معرفناش نقرا المقاعد من الحجز الرسمي دلوقتي، أو الرد جه بشكل مش متوقع. مفيش رقم بنعرضه.', lang)}</p>
       )}
