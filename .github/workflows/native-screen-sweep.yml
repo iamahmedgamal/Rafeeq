@@ -16,6 +16,11 @@ on:
         description: "Artifact name that holds the APK"
         type: string
         required: true
+      focus:
+        description: "One short check instead of the full walk: plans, privacy, family, community, tiles (empty = full sweep)"
+        type: string
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -76,6 +81,7 @@ jobs:
         env:
           ANDROID_SERIAL: emulator-5554
           SWEEP_BUDGET_S: "900"
+          SWEEP_FOCUS: ${{ inputs.focus }}
         run: |
           set -euo pipefail
           export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
@@ -85,7 +91,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v5
         with:
-          name: native-screen-sweep-${{ github.run_number }}
+          name: native-screen-sweep-${{ inputs.focus || 'full' }}-${{ github.run_number }}
           path: |
             ${{ runner.temp }}/native-screen-sweep
           if-no-files-found: warn

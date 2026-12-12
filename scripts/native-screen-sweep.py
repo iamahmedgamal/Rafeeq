@@ -19,6 +19,9 @@ OUT = Path(os.environ.get('RUNNER_TEMP', '/tmp')) / 'native-screen-sweep'
 OUT.mkdir(parents=True, exist_ok=True)
 SERIAL = os.environ.get('ANDROID_SERIAL', 'emulator-5554')
 BUDGET_S = int(os.environ.get('SWEEP_BUDGET_S', '540'))
+# One focused pass instead of the whole walk. The full sweep takes longer than a job window sometimes allows, and a
+# review that a time budget cut in half is worse than four short runs that each finish. Empty means the full sweep.
+FOCUS = os.environ.get('SWEEP_FOCUS', '').strip()
 
 
 def adb(*args, check=True, timeout=90):
@@ -132,6 +135,116 @@ def dismiss_overlays():
             return
 
 
+def goto_tab(label):
+    point = find(dump(), label)
+    if point is None:
+        return False
+    tap(point)
+    time.sleep(2.2)
+    dismiss_overlays()
+    return True
+
+
+def open_row(label):
+    """A row on «حسابي»: scroll until it is on screen, tap it, let the screen settle."""
+    for _ in range(6):
+        root = dump()
+        point = find(root, label, exact=False)
+        if point is not None:
+            tap(point)
+            time.sleep(2.4)
+            dismiss_overlays()
+            return True
+        adb('shell', 'input', 'swipe', '360', '1700', '360', '1100', '220', check=False)
+        time.sleep(0.9)
+    return False
+
+
+def run_focus(focus, record, unreachable):
+    """One short, independent check. Each returns a verdict line the report can quote."""
+    if focus == 'plans':
+        if not goto_tab('حسابي'):
+            unreachable.append({'screen': 'plans', 'why': '«حسابي» tab not found'})
+            return
+        if not open_row('الباقات'):
+            unreachable.append({'screen': 'plans', 'why': 'no «الباقات» row on «حسابي»'})
+            return
+        capture('focus-plans', record)
+        text = ' '.join(record[-1]['texts'])
+        record.append({'screen': 'focus-plans-verdict', 'texts': [
+            'manual payment visible: ' + ('yes' if ('InstaPay' in text or 'إنستاباي' in text or 'PayPal' in text) else 'no'),
+            'price line: ' + ('; '.join([w for w in text.split() if any(c.isdigit() for c in w)][:8])),
+        ]})
+    elif focus == 'privacy':
+        if not goto_tab('حسابي'):
+            unreachable.append({'screen': 'privacy', 'why': '«حسابي» tab not found'})
+            return
+        if not open_row('سياسة الخصوصية'):
+            unreachable.append({'screen': 'privacy', 'why': 'no privacy row'})
+            return
+        capture('focus-privacy', record)
+        adb('shell', 'input', 'swipe', '360', '1700', '360', '800', '220', check=False)
+        time.sleep(0.8)
+        capture('focus-privacy-bottom', record)
+    elif focus == 'family':
+        if not goto_tab('الرئيسية'):
+            unreachable.append({'screen': 'family', 'why': 'home tab not found'})
+            return
+        home = ' '.join(texts(dump()))
+        record.append({'screen': 'focus-family-home', 'texts': ['بيتك tile on home: ' + ('yes' if 'بيتك' in home else 'no')]})
+        capture('focus-family-home', record)
+        if not goto_tab('حسابي'):
+            return
+        found = open_row('أفراد البيت')
+        record.append({'screen': 'focus-family-profile', 'texts': ['أفراد البيت row on «حسابي»: ' + ('yes' if found else 'no')]})
+        capture('focus-family-profile', record)
+    elif focus == 'community':
+        if not goto_tab('الرئيسية'):
+            unreachable.append({'screen': 'community', 'why': 'home tab not found'})
+            return
+        root = dump()
+        point = find(root, 'اسأل مجرب', exact=False) or find(root, 'مجتمع', exact=False)
+        if point is None:
+            unreachable.append({'screen': 'community', 'why': 'no community entry on home'})
+            return
+        tap(point)
+        time.sleep(3.0)
+        dismiss_overlays()
+        capture('focus-community', record)
+        text = ' '.join(record[-1]['texts'])
+        record.append({'screen': 'focus-community-verdict', 'texts': ['بيتك room visible: ' + ('yes' if 'بيتك' in text else 'no')]})
+    elif focus == 'tiles':
+        if not goto_tab('الرئيسية'):
+            unreachable.append({'screen': 'tiles', 'why': 'home tab not found'})
+            return
+        root = dump()
+        tiles = []
+        for node in root.iter() if root is not None else []:
+            if node.get('clickable') == 'true':
+                label = (node.get('text') or '').strip()
+                if label and 2 <= len(label) <= 40 and label not in tiles and label not in (
+                        'الرئيسية', 'ورقك', 'مواصلات', 'صلاتك', 'حسابي', 'رجوع', 'رتّب الأقسام'):
+                    tiles.append(label)
+        record.append({'screen': 'focus-tiles-list', 'texts': tiles})
+        for label in tiles[:8]:
+            if not ensure_app():
+                unreachable.append({'screen': 'tile:' + label, 'why': 'the app left the screen'})
+                continue
+            goto_tab('الرئيسية')
+            target = find(dump(), label)
+            if target is None:
+                unreachable.append({'screen': 'tile:' + label, 'why': 'not on the home screen'})
+                continue
+            tap(target)
+            time.sleep(2.6)
+            dismiss_overlays()
+            capture('tile-' + re.sub(r'\s+', '-', label), record)
+            back()
+            time.sleep(0.8)
+    else:
+        unreachable.append({'screen': focus, 'why': 'unknown focus'})
+
+
 def main():
     record, unreachable = [], []
     started = time.time()
@@ -143,6 +256,16 @@ def main():
         time.sleep(2)
     time.sleep(6)
     dismiss_overlays()
+
+    if FOCUS:
+        try:
+            run_focus(FOCUS, record, unreachable)
+        finally:
+            (OUT / 'sweep.json').write_text(json.dumps(
+                {'focus': FOCUS, 'screens': record, 'unreachable': unreachable, 'alive': alive()},
+                ensure_ascii=False, indent=2), encoding='utf-8')
+            (OUT / 'logcat.txt').write_text(adb('logcat', '-d', check=False), encoding='utf-8')
+        return {'focus': FOCUS, 'captured': len(record), 'unreachable': unreachable}
 
     # The five tabs, each captured, then the screens the owner listed as the ones people open.
     tabs = [('01-home', 'الرئيسية'), ('02-vault', 'ورقك'), ('03-transit', 'مواصلات'),
