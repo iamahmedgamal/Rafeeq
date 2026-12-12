@@ -7,6 +7,7 @@ import vm from 'node:vm'
 import { execFileSync } from 'node:child_process'
 import { BUILTIN } from '../src/data/services.js'
 import { NURSERIES_GIZA_RAW } from '../src/data/nurseriesGiza.js'
+import { SCHOOLS } from '../src/data/schools.js'
 
 // The pages are generated, so the checks run against a real generation into a temp directory.
 const repo = path.dirname(path.dirname(new URL(import.meta.url).pathname))
@@ -276,4 +277,15 @@ test('every nursery the governorate publishes appears exactly once, and none of 
   const gov = NURSERIES_GIZA_RAW.filter(r => /مديرية التضامن الاجتماعي بالجيزة/.test(r.source || ''))
   assert.equal(gov.length, 692, 'the rows that come from the governorate list are not 692: ' + gov.length)
   for (const row of gov) assert.ok(row.sourceLabel && row.sourceLabel.includes('إدارة '), row.name + ' lost its administration')
+})
+
+test('every school and nursery row starts its area with a governorate', () => {
+  // 13 Dec, Main: 19 rows carried a district or a bare neighbourhood in the governorate slot (التجمع الخامس،
+  // المعادي، حدائق أكتوبر / 6 أكتوبر …), which broke every per-governorate count and filter in the app. Each row
+  // now starts with the real governorate and keeps its original label after it, so nothing was lost.
+  const GOV = new Set(['القاهرة','الجيزة','الإسكندرية','الشرقية','الدقهلية','المنوفية','القليوبية','قنا','أسيوط','الإسماعيلية','بورسعيد','دمياط','أسوان','المنيا','السويس','البحيرة','كفر الشيخ','جنوب سيناء','الفيوم','سوهاج','مرسى مطروح','مطروح','الغربية','شمال سيناء','بني سويف','الوادي الجديد','الأقصر','البحر الأحمر'])
+  const bad = SCHOOLS.filter(s => !GOV.has(String(s.area || '').split('·')[0].trim())).map(s => s.area)
+  assert.deepEqual(bad, [], 'areas that do not start with a governorate: ' + JSON.stringify(bad.slice(0, 5)))
+  const kept = SCHOOLS.filter(s => / · (التجمع|المعادي|الشيخ زايد -|مدينة الشروق|زهراء المعادي|حدائق أكتوبر|المريوطية|6 أكتوبر \/|الياسمين|الأندلس|القاهرة الجديدة|أسوان الجديدة|دمياط الجديدة|عتاقة|الأقصر \()/.test(s.area || ''))
+  assert.ok(kept.length >= 19, 'the original labels were dropped, only ' + kept.length + ' kept them')
 })
