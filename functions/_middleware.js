@@ -350,9 +350,42 @@ async function withSiteMotion(response) {
   }
 }
 
+// The policy pages are what a stranger opens once, from a URL pasted into a store console that carries no query string
+// to bust anything. They change rarely, and when they do the change has to be what that stranger reads - so they are
+// never stored. The `_headers` file does not reach these routes: every one of them is answered through this middleware,
+// which is why the header is set here. Measured 12/12/2026: these pages answered `public, max-age=0, must-revalidate`
+// while `_headers` named them, which is how a stale copy can outlive a deploy.
+const NO_STORE_PATHS = new Set([
+  "/privacy",
+  "/privacy.html",
+  "/privacy-play",
+  "/privacy-play.html",
+  "/privacy-play-en",
+  "/privacy-play-en.html",
+  "/delete-account",
+  "/delete-account.html",
+  "/delete-account-play",
+  "/delete-account-play.html",
+]);
+
+function noStore(response) {
+  try {
+    if (!response) return response;
+    const headers = new Headers(response.headers);
+    headers.set("cache-control", "no-store, max-age=0");
+    headers.delete("age");
+    return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+  } catch {
+    return response;
+  }
+}
+
 export async function onRequest(context) {
+  const path = (() => { try { const p = new URL(context.request.url).pathname; return p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p; } catch { return ""; } })();
+  const watched = NO_STORE_PATHS.has(path);
   if (context.request.method !== "GET") return handle(context);
-  return withSiteMotion(await handle(context));
+  const response = withSiteMotion(await handle(context));
+  return watched ? noStore(await response) : response;
 }
 
 async function handle(context) {

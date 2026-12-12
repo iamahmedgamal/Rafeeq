@@ -71,3 +71,20 @@ test('the old install addresses redirect to the install page instead of 404ing',
   const kept = await onRequest({ request: new Request('https://rafeeq-eg.pages.dev/install'), next: async () => new Response('page'), env: { ASSETS: { fetch: async () => new Response('asset') } } })
   assert.equal(await kept.text(), 'page', 'the install page itself must still be served, not redirected')
 })
+
+// 12 Dec 2026: the deletion page is pasted into a store console as a bare URL, and a reviewer opens it from a cold
+// browser. Measured on the live site: it answered `public, max-age=0, must-revalidate` and the `_headers` file that was
+// supposed to cover it never applied, because these routes are answered through this middleware. So the middleware is
+// what has to say no-store, and the list has to name every policy page a stranger can land on.
+test('the policy pages are answered with no-store, from the middleware that actually serves them', async () => {
+  const { onRequest } = await import('../functions/_middleware.js')
+  const watched = ['/privacy', '/privacy-play', '/privacy-play-en', '/delete-account', '/delete-account-play']
+  const ctx = path => ({ request: new Request('https://rafeeq-eg.pages.dev' + path), next: async () => new Response('<html><body>ok</body></html>', { headers: { 'content-type': 'text/html' } }) })
+  for (const path of watched) {
+    const response = await onRequest(ctx(path))
+    assert.equal(response.headers.get('cache-control'), 'no-store, max-age=0', path)
+  }
+  // A page outside the list keeps whatever the asset layer sent, so this is not a blanket no-store.
+  const other = await onRequest(ctx('/help'))
+  assert.notEqual(other.headers.get('cache-control'), 'no-store, max-age=0')
+})
