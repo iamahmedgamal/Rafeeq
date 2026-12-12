@@ -24,6 +24,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -128,6 +129,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -147,6 +149,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -207,6 +210,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -271,6 +275,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -290,6 +295,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -310,6 +316,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -329,6 +336,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -348,6 +356,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -367,6 +376,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -386,6 +396,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -465,6 +476,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -524,6 +536,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -544,6 +557,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -564,6 +578,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -583,6 +598,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -603,6 +619,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -618,6 +635,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -638,6 +656,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1429,6 +1448,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1513,6 +1533,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1533,6 +1554,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1553,6 +1575,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1572,6 +1595,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1591,6 +1615,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1611,6 +1636,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1630,6 +1656,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1650,6 +1677,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1665,6 +1693,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1680,6 +1709,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1700,6 +1730,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1720,6 +1751,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1740,6 +1772,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1761,6 +1794,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1782,6 +1816,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1802,6 +1837,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1822,6 +1858,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1842,6 +1879,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1861,6 +1899,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1881,6 +1920,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1902,6 +1942,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1921,6 +1962,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1941,6 +1983,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1960,6 +2003,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1975,6 +2019,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -1994,6 +2039,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -2014,6 +2060,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -2034,6 +2081,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -2053,6 +2101,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -2073,6 +2122,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -2092,6 +2142,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -2111,6 +2162,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -2126,6 +2178,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -2141,6 +2194,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -2160,6 +2214,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -2181,6 +2236,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -2201,6 +2257,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -2220,6 +2277,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -2240,6 +2298,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -2259,6 +2318,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -2278,6 +2338,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -2293,6 +2354,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -2312,6 +2374,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -2332,6 +2395,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -2472,6 +2536,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -3176,6 +3241,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -3195,6 +3261,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -3214,6 +3281,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -3235,6 +3303,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -3250,6 +3319,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -3270,6 +3340,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -3289,6 +3360,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -3309,6 +3381,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -3328,6 +3401,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -3347,6 +3421,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -3386,6 +3461,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -3950,6 +4026,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -4074,6 +4151,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -4218,6 +4296,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -4281,6 +4360,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -4321,6 +4401,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -4505,6 +4586,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -4525,6 +4607,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -4604,6 +4687,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -4663,6 +4747,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -4703,6 +4788,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -4783,6 +4869,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -4827,6 +4914,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -4846,6 +4934,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -4910,6 +4999,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -5098,6 +5188,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -5585,6 +5676,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -5604,6 +5696,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -5664,6 +5757,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -5703,6 +5797,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -5722,6 +5817,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -5801,6 +5897,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -5821,6 +5918,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -5840,6 +5938,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -5859,6 +5958,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -5878,6 +5978,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -5897,6 +5998,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -5916,6 +6018,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -5936,6 +6039,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -5956,6 +6060,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -5975,6 +6080,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -5994,6 +6100,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6014,6 +6121,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6034,6 +6142,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6053,6 +6162,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6072,6 +6182,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6092,6 +6203,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6112,6 +6224,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6131,6 +6244,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6150,6 +6264,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6170,6 +6285,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6189,6 +6305,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6208,6 +6325,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6228,6 +6346,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6248,6 +6367,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6267,6 +6387,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6286,6 +6407,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6306,6 +6428,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6325,6 +6448,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6344,6 +6468,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6364,6 +6489,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6383,6 +6509,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6402,6 +6529,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6421,6 +6549,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6440,6 +6569,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6460,6 +6590,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6480,6 +6611,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6499,6 +6631,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6519,6 +6652,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6539,6 +6673,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6558,6 +6693,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6577,6 +6713,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6597,6 +6734,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6616,6 +6754,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6635,6 +6774,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  },
  {
@@ -6655,6 +6795,7 @@ export const NURSERIES_GIZA_RAW = [
   "source": "دليل حضانتي (Hadanty)",
   "checkedAt": "2026-12-09",
   "coordinatesUnavailable": true,
+  "sourceLabel": "دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة",
   "license": "مش موجودة في قائمة المحافظات المنشورة"
  }
 ]

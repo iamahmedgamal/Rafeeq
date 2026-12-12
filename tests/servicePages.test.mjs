@@ -235,6 +235,14 @@ test('a nursery row the governorate lists names that list and the day it was rea
     assert.ok(row.includes('آخر مراجعة: 13 ديسمبر 2026'), 'a governorate row does not carry the day it was read')
     assert.ok(!row.includes('مصدر مش منشور'), 'a row with an official source still reads as unpublished')
   }
+  // 13 Dec, Main: a directory source is named too, and named as a directory. The row must not read as an
+  // unpublished source when it has one, and must not read as an official list when it is not one.
+  const directory = rows.filter(r => r.includes('دليل حضانتي (Hadanty) — مش في قائمة المحافظات المنشورة'))
+  assert.equal(directory.length, 141, 'the rows sourced from the directory are not 141: ' + directory.length)
+  for (const row of directory) {
+    assert.ok(!row.includes('مديرية التضامن'), 'a directory row claims the governorate list as its source')
+    assert.ok(row.includes('آخر مراجعة: 9 ديسمبر 2026'), 'a directory row lost the day it was read')
+  }
   const outside = rows.filter(r => r.includes('مصدر مش منشور'))
-  assert.equal(outside.length, 147, 'the rows with no published page changed count: ' + outside.length)
+  assert.equal(outside.length, 6, 'the rows with no published page changed count: ' + outside.length)
 })
