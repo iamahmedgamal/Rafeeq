@@ -40,12 +40,18 @@ export function releaseFormError(r, published, baseline = null) {
   if (published) {
     if (published.state !== 'ready' || !published.build) return 'الحفظ متوقف لحد ما يتقرا الإصدار المنشور: مش هنقارن بناء المسودة بإصدار مش معروف.'
     // A build that already lagged the published release is a state the screen names with its own banner. Refusing
-    // every save because of it makes the notes, the mode and the rest of the form unsavable until someone re-aligns
-    // numbers they did not touch. The refusal belongs to a person moving the build away from the published one in
-    // this edit, which is the case that would write a build nobody published.
+    // every save because of it made the notes unsavable until someone re-aligned numbers they never touched. What a
+    // lagging draft may still change is deliberately narrow: the text and the download link, never the numbers the
+    // update policy runs on. Moving the build, the minimum supported build, the version or the update mode while the
+    // draft does not match the published release is refused, so a lag can neither switch a mandatory update on nor
+    // put a build nobody published behind one.
     const stored = baseline && Number(baseline.latestBuild) > 0 ? Number(baseline.latestBuild) : null
-    const movingBuild = stored === null || Number(r.latestBuild) !== stored
-    if (movingBuild && Number(r.latestBuild) !== Number(published.build)) return `بناء المسودة ${Number(r.latestBuild)}، والبناء المنشور ${Number(published.build)}. الحفظ متوقف لحد ما الرقمين يتفقوا: اللي بيتنشر هو المنشور، فمسودة برقم تاني بتكتب رقم مش مطابق.`
+    const lagging = Number(r.latestBuild) !== Number(published.build)
+    if (lagging) {
+      const movingBuild = stored === null || Number(r.latestBuild) !== stored
+      const movedPolicy = !!baseline && ['latestVersion', 'minSupportedBuild', 'updateMode', 'showWhatsNew'].some(key => String(r[key] ?? '') !== String(baseline[key] ?? ''))
+      if (movingBuild || movedPolicy) return `بناء المسودة ${Number(r.latestBuild)}، والبناء المنشور ${Number(published.build)}. الحفظ متوقف لحد ما الرقمين يتفقوا: اللي بيتنشر هو المنشور، فمسودة برقم تاني بتكتب رقم مش مطابق.`
+    }
     // A fingerprint the server already knows must not be dropped by the form. An empty field here is not "no
     // fingerprint exists"; it is a release record that loses the one the published APK already has.
     if (published.apkSha256 && !String(r.apkSha256 || '').trim()) return `الإصدار المنشور مسجّل ببصمة (${String(published.apkSha256).slice(0, 12)}…)، والفورم بلا بصمة. الحفظ متوقف: إصدار بلا بصمة معناه جهاز مش قادر يتحقق من الملف. اضغط «قراءة من الإصدار المنشور» عشان تنقل البصمة.`

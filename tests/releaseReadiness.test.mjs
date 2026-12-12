@@ -68,7 +68,9 @@ test('the screen keeps no sentence of its own and shows the refusal with the act
   assert.match(screen, /settingsState === 'ready' && saveState === 'build-mismatch' && <div role="alert"/, 'the mismatch banner needs its own state')
   assert.match(screen, /settingsState === 'ready' && saveState && saveState !== 'build-mismatch' && formError && <div role="alert"/, 'and the other banner excludes that state')
   assert.match(screen, /disabled=\{[^}]*!!formError\}[^>]*><Save/, 'the save button cannot be pressed past a refusal')
-  assert.match(screen, /disabled=\{[^}]*!!formError\}[^>]*><Megaphone/, 'and the announce button is stopped with it')
+  // The announce button is now stopped by the refusal and by the mismatch state as well, so the condition is no
+  // longer the bare `!!formError`. What this line holds is that reaching people stays shut on both.
+  assert.match(screen, /disabled=\{[^}]*!!formError[^}]*\}[^>]*><Megaphone/, 'and the announce button is stopped with it')
 })
 
 test('no count is printed for the build sample before the sample was read', () => {
@@ -107,4 +109,23 @@ test('a lag the edit did not create does not block the save, a build the edit mo
   assert.match(releaseFormError({ ...baseline, latestBuild: '385' }, published398), /بناء المسودة 385/, 'a caller with no baseline keeps the strict refusal')
   assert.match(releaseDraftLagText('385', 398), /بناء المسودة 385، والبناء المنشور 398/)
   assert.match(releaseDraftLagText('385', 398), /المسودة بتتحفظ برقمها/)
+})
+
+// Allowing a lagging draft to save its notes must not open the three things a lag can make dangerous: switching the
+// update to mandatory, sending an update notification, or writing numbers nobody published.
+test('a lagging draft can save text, and nothing that decides who gets told to update', () => {
+  const baseline = { ...validForm, latestBuild: '385', updateMode: 'optional', minSupportedBuild: '', latestVersion: '3.4.0', showWhatsNew: false }
+  const published398 = { state: 'ready', build: 398 }
+  assert.equal(releaseFormError({ ...baseline, releaseNotesAr: 'ملاحظات جديدة' }, published398, baseline), '', 'notes save')
+  assert.equal(releaseFormError({ ...baseline, apkUrl: 'https://example.test/other.apk' }, published398, baseline), '', 'the download link saves')
+  assert.match(releaseFormError({ ...baseline, updateMode: 'mandatory' }, published398, baseline), /بناء المسودة 385/, 'mandatory cannot be switched on while the numbers differ')
+  assert.match(releaseFormError({ ...baseline, minSupportedBuild: '300' }, published398, baseline), /بناء المسودة 385/, 'nor can the floor that decides who is blocked')
+  assert.match(releaseFormError({ ...baseline, latestVersion: '3.5.0' }, published398, baseline), /بناء المسودة 385/, 'nor the version beside it')
+  assert.match(releaseFormError({ ...baseline, showWhatsNew: true }, published398, baseline), /بناء المسودة 385/, 'nor putting notes in front of people for a build that is not the published one')
+})
+
+test('the notification stays shut while the draft build is not the published one', () => {
+  // the announce button is the one action that reaches people, so the state has to gate it, not only the save
+  assert.match(screen, /onClick=\{announce\} disabled=\{[^}]*saveState === 'build-mismatch'\}/)
+  assert.match(screen, /onClick=\{save\} disabled=\{[^}]*!!formError\}/, 'and the save keeps its own refusal')
 })
