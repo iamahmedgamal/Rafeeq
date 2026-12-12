@@ -324,6 +324,23 @@ export function AdminReleases({ d, setMsg }) {
       ? `واللي على الخادم دلوقتي نفس الرقم (بناء ${serverNumber})`
       : `واللي على الخادم دلوقتي بناء ${serverNumber}، والحفظ هو اللي هيوصّل الفورم ليه`
   const saveState = releaseSaveState({ settingsState, manifestState, manifest, latestBuild: r.latestBuild })
+  // A stored build behind the published one is not a decision anyone has to make: the app compares against the
+  // published release, and the stored number is only the fallback for when that read fails. The screen used to stop
+  // the save and ask for a button press, which blocked every other edit on the page behind it. The behind direction
+  // now marries itself once on read. The other direction stays manual on purpose: a stored build ABOVE the published
+  // one is the phantom-update case this gate exists to stop, and it must keep refusing to save.
+  const autoMarried = useRef(false)
+  const [autoMarriedNote, setAutoMarriedNote] = useState('')
+  useEffect(() => {
+    if (autoMarried.current || saveState !== 'build-mismatch') return
+    const publishedNum = Number(publishedRelease?.build)
+    const stored = Number(r.latestBuild)
+    if (!Number.isSafeInteger(publishedNum) || !Number.isSafeInteger(stored)) return
+    if (stored >= publishedNum) return
+    autoMarried.current = true
+    syncFromManifest()
+    setAutoMarriedNote(`رقم البناء المخزّن (${stored}) كان أقدم من المنشور (${publishedNum})، فاتزوّج معاه أوتوماتيك. راجعه واحفظ.`)
+  }, [saveState, publishedRelease, r.latestBuild])
   const formError = releaseFormError(r, settingsState === 'ready' ? { state: manifestState, build: publishedRelease, apkSha256: publishedSha } : null)
   const sourceLabel = sourceMessage(sample.state)
   const sampleFoot = sample.state === 'ready' ? `من ${sample.count} سجل محمّل، حتى 50. بناء معروف: ${sample.knownBuilds}؛ بناء غير معروف: ${sample.missingBuilds}. مش إجمالي المستخدمين أو الأجهزة.` : sourceLabel
@@ -364,6 +381,7 @@ export function AdminReleases({ d, setMsg }) {
         <span className="block">{formError}</span>
         <Button className="mt-2" onClick={saveState === 'build-mismatch' ? syncFromManifest : () => setReloadRelease(value => value + 1)}>{saveState === 'build-mismatch' ? 'استخدم أرقام الإصدار المنشور' : 'إعادة قراءة إعدادات الإصدار'}</Button>
       </div>}
+      {settingsState === 'ready' && autoMarriedNote && <p role="status" className="mb-3 text-xs leading-6 text-slate-600 dark:text-slate-300">{autoMarriedNote}</p>}
       {settingsState === 'ready' && formError && !saveState && <p role="alert" className="mb-3 text-sm text-amber-700 dark:text-amber-300">{formError}</p>}
       <div className="mb-3 rounded-2xl border border-line bg-paper p-4 dark:border-night-line dark:bg-night">
         <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">اللي شغال للناس دلوقتي</p>
