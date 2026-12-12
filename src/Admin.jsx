@@ -79,7 +79,6 @@ const AdminCustomerExport=lazy(()=>import('./admin/AdminCustomerExport'))
 const AdminPacks=lazy(()=>import('./admin/AdminPacks'))
 const AdminServices=lazy(()=>import('./admin/AdminServices'))
 const VaultAlertSettings=lazy(()=>import('./admin/VaultAlertSettings.jsx'))
-const AdminFamilyGuides=lazy(()=>import('./admin/AdminFamilyGuides'))
 const AdminSchools=lazy(()=>import('./admin/AdminSchools'))
 const AdminPrices=lazy(()=>import('./AdminPrices'))
 const AdminHealth=lazy(()=>import('./AdminHealth'))
@@ -733,35 +732,33 @@ function AdminSession({s}){
   // (content), what people are telling us (messages & tickets), what they pay for (Pro & subscriptions),
   // and how the console itself is set up. Every earlier screen still exists inside its section.
   const NAV=[
-    // Six sections, one purpose each, ordered by what the owner opens daily first. Content editing is the
-    // biggest pile but not the daily job, so it sits low and never leads.
-    ['home','الرئيسية','daily',true],
-    ['users','المستخدمون','daily',can(s,'outbound')||can(s,'tickets')],
-    ['tickets',`الدعم الفني`,'daily',can(s,'tickets'),openCount],
-    ['promos','الاشتراكات والمدفوعات','daily',can(s,'settings')||can(s,'payments')],
-    ['referrals','الدعوات','people',can(s,'analytics')||can(s,'settings')],
-    ['community','المجتمع','people',canUseCommunityAdmin(s)],
-    ['staff','المشرفون والصلاحيات','people',top],
-    ['ai','المساعد الذكي','people',can(s,'ai')||can(s,'settings')],
-    ['msgs','الإشعارات والحملات','people',can(s,'outbound')],
-    ['notifs','قوالب الرسائل','people',can(s,'settings')],
-    ['services','الخدمات الحكومية','services',true],
-    ['prices','أسعار الخدمات','services',can(s,'services')],
-    ['cairoBusFares','أسعار أتوبيس النقل العام','services',can(s,'settings')],
-    ['brands','قائمة المقاطعة','services',can(s,'settings')],
-    ['products','المنتجات','services',can(s,'catalog')||can(s,'services')],
-    ['rewards','متجر المكافآت','services',role==='owner'],
-    ['entitlements','الباقات والحدود','services',can(s,'settings')],
-    ['radar','نظرة عامة','data',can(s,'services')],
-    ['data','إدارة الدليل','data',can(s,'catalog')],
-    ['transit','المواصلات','data',can(s,'catalog')],
-    ['schools','المدارس','data',can(s,'catalog')||can(s,'services')],
-    ['family','الأسرة والخزنة','data',can(s,'catalog')],
-    ['automation','المهام المجدولة','data',can(s,'services')||can(s,'settings')],
-    // No write path exists for an integration row: the console has no connect/disconnect, and the screen's checks
-    // are probes that change nothing. Its one actionable card (aged payments) is the promos screen, which does carry
-    // the approve/reject. So it leaves the sidebar and stays reachable by search and link, like the guide.
-    ['health','التكاملات والسجل','system',top],
+    // Eight groups (dashboard phase 1): overview, queues, remote control, users, Pro & money,
+    // messages, content, system. Queues sit second so the morning starts with what needs review.
+    ['home','الرئيسية','overview',true],
+    ['radar','نظرة عامة','overview',can(s,'services')],
+    ['tickets',`الدعم الفني`,'queues',can(s,'tickets'),openCount],
+    ['community','المجتمع','queues',canUseCommunityAdmin(s)],
+    ['rewards','متجر المكافآت','remote',role==='owner'],
+    ['entitlements','الباقات والحدود','remote',can(s,'settings')],
+    ['live','مفاتيح التشغيل','remote',can(s,'settings')],
+    ['packs','تجهيز الباكدجات','remote',can(s,'settings')||can(s,'catalog')],
+    ['users','المستخدمون','users',can(s,'outbound')||can(s,'tickets')],
+    ['referrals','الدعوات','users',can(s,'analytics')||can(s,'settings')],
+    ['staff','المشرفون والصلاحيات','users',top],
+    ['export','تصدير بيانات العملاء','users',role==='owner'],
+    ['promos','الاشتراكات والمدفوعات','pro',can(s,'settings')||can(s,'payments')],
+    ['ai','المساعد الذكي','messages',can(s,'ai')||can(s,'settings')],
+    ['msgs','الإشعارات والحملات','messages',can(s,'outbound')],
+    ['notifs','قوالب الرسائل','messages',can(s,'settings')],
+    ['services','الخدمات الحكومية','content',true],
+    ['prices','أسعار الخدمات','content',can(s,'services')],
+    ['cairoBusFares','أسعار أتوبيس النقل العام','content',can(s,'settings')],
+    ['brands','قائمة المقاطعة','content',can(s,'settings')],
+    ['products','المنتجات','content',can(s,'catalog')||can(s,'services')],
+    ['data','إدارة الدليل','content',can(s,'catalog')],
+    ['transit','المواصلات','content',can(s,'catalog')],
+    ['schools','المدارس','content',can(s,'catalog')||can(s,'services')],
+    ['family','الأسرة والخزنة','content',can(s,'catalog')],
     ['appContent','محتوى التطبيق','content',can(s,'settings')],
     ['siteContent','محتوى الموقع','content',can(s,'settings')],
     ['website','الموقع','content',can(s,'settings')],
@@ -769,24 +766,22 @@ function AdminSession({s}){
     ['profileAssets','ملفات البروفايل','content',can(s,'settings')],
     ['social','صور المشاركة','content',can(s,'settings')],
     ['audio','الأذان والنغمات','content',can(s,'settings')],
-    ['releases','الإصدارات','content',can(s,'settings')],
-    ['live','مفاتيح التشغيل','system',can(s,'settings')],
-    ['hijri','التقويم الهجري','system',can(s,'settings')],
+    ['hijri','التقويم الهجري','content',can(s,'settings')],
+    ['automation','المهام المجدولة','system',can(s,'services')||can(s,'settings')],
+    ['health','التكاملات والسجل','system',top],
+    ['releases','الإصدارات','system',can(s,'settings')],
     ['set','الإعدادات العامة','system',can(s,'settings')],
-    ['packs','تجهيز الباكدجات','system',can(s,'settings')||can(s,'catalog')],
-    ['export','تصدير بيانات العملاء','system',role==='owner'],
-    // A guide is a report, not a screen you act on: it stays reachable by search and by link, not in the sidebar.
     ['guide','دليل الاستخدام','system',true]
   ].filter(x=>x[3])
   // Group ids stay what the rest of the repo knows them by; the sidebar shows six sections and
   // merges the two operations ids ('product', 'system') under one heading.
-  const NAV_GROUPS=[['daily','كل يوم'],['people','الناس والرسائل'],['services','الخدمات والأسعار'],['data','الدليل والبيانات'],['content','المحتوى'],['system','النظام']]
+  const NAV_GROUPS=[['overview','نظرة عامة'],['queues','طوابير المراجعة'],['remote','تحكم عن بُعد'],['users','المستخدمون'],['pro','برو وفلوس'],['messages','رسائل'],['content','المحتوى'],['system','النظام']]
   // Two screens are reports rather than places to work, so they stay out of the sidebar and reachable by search and
   // by link. They keep a real group (every entry belongs to a drawn section) and are filtered out by key here.
   const NAV_HIDDEN=['health','guide']
   const tabs=NAV.map(([k,l])=>[k,l])
   // What the sidebar draws, in order: a heading and the group ids under it. 'hidden' is drawn nowhere.
-  const NAV_SECTIONS=[['كل يوم',['daily']],['الناس والرسائل',['people']],['الخدمات والأسعار',['services']],['الدليل والبيانات',['data']],['المحتوى',['content']],['النظام',['system']]]
+  const NAV_SECTIONS=NAV_GROUPS.map(([g,gl])=>[gl,[g]])
   const TAB_ICONS={hijri:CalendarDays,export:Download,packs:Package,users:UserRound,ai:Bot,referrals:Share2,releases:Rocket,home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,automation:Activity,tickets:LifeBuoy,community:Users,msgs:Bell,notifs:MessageSquareText,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,social:Share2,audio:Volume2,set:Settings}
 
 
@@ -1237,9 +1232,8 @@ function AdminSession({s}){
 
           {tab==='family'&&can(s,'catalog')&&<div className="space-y-4">
             <div className={card+' space-y-3'}>
-              <h2 className="font-bold text-sm">إدارة إرشادات الأسرة والأطفال وتنبيهات الخزنة</h2>
+              <h2 className="font-bold text-sm">تنبيهات الخزنة</h2>
               {can(s,'settings')&&<VaultAlertSettings/>}
-              <AdminFamilyGuides canEdit={can(s,'catalog')}/>
 
             </div>
           </div>}
