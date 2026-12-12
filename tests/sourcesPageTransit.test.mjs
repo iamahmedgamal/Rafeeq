@@ -39,7 +39,8 @@ test('the bus prices are one row: the latest reading day, then the earlier ones,
   const r = row('bus-prices')
   assert.equal(r.read, sorted[sorted.length - 1])
   assert.deepEqual(r.earlier, sorted.slice(0, -1))
-  assert.deepEqual(sorted, ['2026-12-05', '2026-12-06', '2026-12-08'], 'the days the data holds')
+  // 2026-12-12 is a reading day from 12 Dec 2026: the Go Bus sweep for the next day's travel was read that day.
+  assert.deepEqual(sorted, ['2026-12-05', '2026-12-06', '2026-12-08', '2026-12-12'], 'the days the data holds')
   for (const t of prices.buses.dates) assert.ok(t === r.read || !r.earlier.includes(t) || reads.has(t), 'a travel day is not a reading day unless the data says it was read')
   assert.ok(!rows.some(x => x.id.startsWith('bus-prices-')), 'no per-travel-day rows')
 })

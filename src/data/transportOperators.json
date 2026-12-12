@@ -47,6 +47,12 @@
         "operator": "High Jet",
         "nameAr": "هاي جيت"
       }
+    ],
+    "2026-12-13": [
+      {
+        "operator": "Go Bus",
+        "nameAr": "جو باص"
+      }
     ]
   }
 }

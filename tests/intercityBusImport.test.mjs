@@ -10,7 +10,8 @@ const rowsOf = s => originsOf(s).flatMap(o => JSON.parse(readFileSync(`src/data/
 const all = sets.flatMap(rowsOf)
 
 test('buses are one dated set per travel date, each carrying its own origins', () => {
-  assert.deepEqual(sets.map(s => s.date), ['2026-12-07', '2026-12-12'])
+  // 2026-12-13 joined on 12 Dec 2026: a Go Bus sweep read that day for the next day's travel.
+  assert.deepEqual(sets.map(s => s.date), ['2026-12-07', '2026-12-12', '2026-12-13'])
   for (const s of sets) {
     assert.equal(s.travelDate, s.date)
     assert.ok(originsOf(s).length > 0, s.date)
