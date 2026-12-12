@@ -3,6 +3,7 @@ import {memberRecordedDate} from './admin/communityMemberDate'
 import {profilePatch} from './admin/userProfilePatch'
 import {moderationSettingsSnapshot,moderationSettingsDraft} from './admin/moderationSettings'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
+import {takePendingCommunitySub} from './admin/communitySubHandoff'
 import ConfirmModal from './components/ui/ConfirmModal'
 import { RESERVED_USERNAMES } from './utils/usernames'
 import { useModal } from './utils/useModal'
@@ -29,7 +30,7 @@ const codeLabel = (map, code) => map[code] || code
 const badgeNames = ids => { const list = Array.isArray(ids) ? ids : []; return list.length ? list.map(id => BADGE_DEFS[id] ? `${BADGE_DEFS[id].label} (${id})` : id).join(' · ') : 'مفيش' }
 
 export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
-  const [sub, setSub] = useState('posts')
+  const [sub, setSub] = useState(() => takePendingCommunitySub() || 'posts')
   const [filterDecision,setFilterDecision]=useState(null),[filterDecisionError,setFilterDecisionError]=useState('')
   const [reviewSaving,setReviewSaving]=useState(false),reviewSaveLock=useRef(false)
 

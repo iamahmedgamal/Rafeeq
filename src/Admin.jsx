@@ -404,7 +404,7 @@ function AdminSession({s}){
   const [socialPostTitle,setSocialPostTitle]=useState('تحديث جديد في تطبيق رفيق')
   const [socialPreview,setSocialPreview]=useState({url:'',error:''})
 
-  const [socialPostBody,setSocialPostBody]=useState('اعرف الأوراق والرسوم الرسمية، خطوط المترو والترددي، وتابع صحة أسرتك ومصحفك أوفلاين بعد أول تحميل في تطبيق واحد.')
+  const [socialPostBody,setSocialPostBody]=useState('اعرف الأوراق والرسوم الرسمية، خطوط المترو والترددي، ومصحفك أوفلاين بعد أول تحميل في تطبيق واحد.')
   const [socialPostTag,setSocialPostTag]=useState('رفيق · دليلك اليومي في مصر')
   // The card is drawn before anyone downloads it: the same generator that builds the file builds the preview,
   // so what the panel shows is what the button produces. Debounced, so typing does not redraw on every key.
@@ -524,6 +524,10 @@ function AdminSession({s}){
       if(after.tariffsSources&&Object.values(after.tariffsSources).some(source=>(source?.url||source?.verifiedAt)&&(!isValidHttpsUrl(source?.url)||!/^\d{4}-\d{2}-\d{2}$/.test(source?.verifiedAt||'')||Date.parse(source.verifiedAt)>Date.now())))throw Error('كل تعريفة موثقة محتاجة رابط HTTPS وتاريخ مراجعة صالح.')
       if(['fbUrl','igUrl','ttUrl','ytUrl','shareUrl'].some(key=>after[key]&&!isValidHttpsUrl(after[key])))throw Error('استخدم روابط HTTPS صالحة.')
       if(after.communityPointsRules&&Object.values(after.communityPointsRules).some(value=>!Number.isInteger(value)||value<0))throw Error('قواعد النقط محتاجة عدد صحيح غير سالب لكل قيمة مقروءة.')
+      // The stored build is only the OTA fallback, but saving a draft behind the published build (385 saved over a
+      // published 398) would tell every install between them it is current whenever the release read fails. A save
+      // may raise it to the published build or above, never leave it behind one that is already out.
+      if(Object.hasOwn(after,'latestBuild')&&Number(publishedRelease?.build)>0&&Number(after.latestBuild)<Number(publishedRelease.build))throw Error(`رقم البناء المخزّن (${after.latestBuild}) أقدم من آخر بناء منشور (${publishedRelease.build})، فالحفظ واقف. حدّثه لبناء المنشور أو أعلى الأول.`)
       setSettingsError('');setSettingsReview({section,after,expected:settingsFieldSnapshot(settingsRaw.current,Object.keys(after))})
     }catch(e){console.warn('settings propose failed:',e?.code||e);setMsg(/[\u0600-\u06FF]/.test(failureText(e, 'ar', ''))?e.message:'مش عرفنا نراجع الإعدادات، جرّب تاني')}
   }
@@ -729,7 +733,7 @@ function AdminSession({s}){
   if(!role)return shell(<div className="rf-admin-gate-card rounded-[26px] p-9 text-center"><p className="text-sm leading-7 text-slate-300">هذا الحساب <span dir="ltr" className="font-semibold text-brand-light">{user.email}</span> غير مصرّح له بالدخول.</p><button className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-2xl border border-night-line text-sm font-semibold text-slate-300 transition-colors hover:bg-night-line/40" onClick={()=>signOut(auth)}>تسجيل الخروج</button></div>)
 
   const top=role==='owner'||role==='superadmin'
-  const openCount=d.tickets.filter(x=>x.status==='open').length
+  const openCount=d.tickets.filter(x=>(x.status||'open')==='open').length
   // Navigation: [key, label, group]. Every page from earlier versions is still here.
   // Six sections, one purpose each: what happened (overview), who is here (users), what the app shows
   // (content), what people are telling us (messages & tickets), what they pay for (Pro & subscriptions),
@@ -763,7 +767,7 @@ function AdminSession({s}){
     ['data','إدارة الدليل','content',can(s,'catalog')],
     ['transit','المواصلات','content',can(s,'catalog')],
     ['schools','المدارس','content',can(s,'catalog')||can(s,'services')],
-    ['family','الأسرة','content',can(s,'catalog')],
+    ['family','تنبيهات مستندات الخزنة','content',can(s,'catalog')],
     ['appContent','محتوى التطبيق','content',can(s,'settings')],
     ['siteContent','محتوى الموقع','content',can(s,'settings')],
     ['website','الموقع','content',can(s,'settings')],
