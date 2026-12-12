@@ -5,6 +5,7 @@ import { adminApi } from './api'
 import ConfirmModal from '../components/ui/ConfirmModal'
 import { Button, Card, Field, PageHeader, inputCls } from './ui'
 import { normalizeTransitFares } from '../utils/transitFarePublication.js'
+import { afterRefChange } from './packAutoPublish'
 import { busFareDrafts, changedBusFareRows, draftChanged, draftProblems } from './busFareDrafts'
 
 // The transport authority's printed table reached no screen until it joined the bus picker. Now the dashboard owns
@@ -61,8 +62,12 @@ export default function AdminCairoBusFares() {
       const result = await adminApi('/api/account', { action: 'publish_settings', kind: 'cairoBusTariff', baseVersion: review.baseVersion, value: review.value })
       if (result.ok) {
         setReview(null)
+        // The settings document is stored; the pack is what a device actually reads. Without this the manifest keeps
+        // its old version and the six-hour window stays the real wait. A burst of edits publishes once, five minutes
+        // after the last one, and the message says minutes because that is now true.
+        afterRefChange('cairoBusTariff')
         await load()
-        setMessage(`تم نشر ${review.value.rows.length} سطر. التطبيق هيقراها في أول فتحة بعد 6 ساعات كحد أقصى.`)
+        setMessage(`تم نشر ${review.value.rows.length} سطر. التطبيق هيشوفها في خلال دقايق — أول ما يسأل عن النسخة (كل 5 دقايق كحد أقصى).`)
       } else setReviewError(result.error || 'تعذر النشر. حدّث الصفحة وراجع قبل المحاولة.')
     } finally { lock.current = false; setBusy(false) }
   }

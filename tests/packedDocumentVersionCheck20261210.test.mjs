@@ -28,10 +28,14 @@ test('the hook uses that decision instead of returning the stored copy on freshn
   assert.match(hook, /import \{ readPackDocument, snapshotOf, storedCopyIsEnough \} from '\.\/packDocuments'/)
 })
 
-test('the two packed documents are the ones the dashboard edits and the app reads', () => {
+test('the packed documents are ones the dashboard edits and the app reads', () => {
   const hook = source('src/utils/publishedConfig.js')
   assert.match(hook, /ONE_SHOT_KINDS = Object\.freeze\(\['appContent'/)
-  assert.deepEqual([...PACK_DOCUMENT_KINDS], ['appContent', 'brandReference'])
+  // cairoBusTariff joined on 12 Dec 2026, when the fare table started travelling as a pack instead of waiting on the
+  // six-hour read. The guard is unchanged in meaning: every packed document must also be a one-shot read kind, or the
+  // pack would be fetched for a document the app never asks for.
+  assert.deepEqual([...PACK_DOCUMENT_KINDS], ['appContent', 'brandReference', 'cairoBusTariff'])
+  for (const kind of PACK_DOCUMENT_KINDS) assert.ok(hook.includes(`'${kind}'`), `${kind} is a one-shot kind`)
   // the packed read still runs first and the Firestore read is what it skips when a pack answered
   assert.match(hook, /readPackDocument\(kind\)\.then/)
 })

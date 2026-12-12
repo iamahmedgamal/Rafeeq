@@ -6,6 +6,7 @@ import { PACK_CLASSES } from '../utils/packManifest.js'
 export const PACK_LABELS = Object.freeze({
   appContent: 'محتوى التطبيق',
   brandReference: 'مرجع الهوية والألوان',
+  cairoBusTariff: 'أسعار أتوبيس النقل العام',
   services: 'الخدمات الحكومية',
   transitData: 'بيانات المواصلات',
   intercityData: 'بيانات السفر بين المحافظات',

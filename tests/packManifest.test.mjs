@@ -65,5 +65,5 @@ test('a manifest that does not validate is never written', () => {
 })
 
 test('every class the client knows is named here', () => {
-  assert.deepEqual([...PACK_CLASSES].sort(), ['appContent', 'brandReference', 'familyGuides', 'intercityData', 'services', 'transitData'])
+  assert.deepEqual([...PACK_CLASSES].sort(), ['appContent', 'brandReference', 'cairoBusTariff', 'familyGuides', 'intercityData', 'services', 'transitData'])
 })
