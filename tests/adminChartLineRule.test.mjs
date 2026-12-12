@@ -5,6 +5,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { MIN_LINE_DAYS, daysWithData, canDrawLine } from '../src/admin/chartSeries.js'
+import { normalizeViewState } from '../src/admin/overviewViewState.js'
 
 const overview = () => fs.readFileSync(new URL('../src/admin/AdminOverview.jsx', import.meta.url), 'utf8')
 const rows = (...ys) => ys.map((y, i) => ({ date: `2026-12-0${i + 1}`, firstOpens: y, events: y * 10 }))
@@ -33,7 +34,10 @@ test('a missing or malformed series is not a series with data', () => {
 
 test('the home screen follows the rule and opens on seven days', () => {
   const src = overview()
-  assert.ok(src.includes("useState('7')"), 'the default range is seven days')
+  // The default moved into overviewViewState.js when the period started surviving a tab change. What this line
+  // protects is unchanged: a fresh session opens on seven days, never on the whole launch window.
+  assert.equal(normalizeViewState(null).range, '7', 'the default range is seven days')
+  assert.ok(src.includes('useState(() => readViewState().range)'), 'the screen reads that default instead of hard-coding its own')
   assert.ok(!src.includes("useState('launch')"), 'and not the whole launch window')
   assert.ok(src.includes('canDrawLine(serverRows, chartKey)'), 'the line decision comes from the tested helper')
   assert.ok(src.includes('daysWithData(serverRows, chartKey)'), 'and so does the count of days with data')

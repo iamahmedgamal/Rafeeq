@@ -29,6 +29,7 @@ import { useAdminSummary } from './useAdminSummary.js'
 import { usersScope, scopeFoot } from './usersScope.js'
 import { apiUrl } from '../utils/apiBase'
 import { failureText } from '../utils/failureText'
+import { readViewState, saveViewState } from './overviewViewState'
 
 const QUEUES = [
   { tab: 'tickets', collection: 'tickets', status: 'open', label: 'تذاكر دعم مفتوحة', waits: 'رد على عميل أو إغلاق' },
@@ -41,8 +42,11 @@ const QUEUES = [
 
 export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUsersCount, proUsersLoaded = false, totalEgp, totalUsd, aiStats, aiWindow = null, setTab, onRefresh, sourceBusy=false, lang = 'ar' }) {
   const metricNow = useMetricClock()
-  const [range, setRange] = useState('7')
-  const [chartView, setChartView] = useState('first')
+  // Restored from the browser session: this screen unmounts on every tab change, and a period that silently
+  // fell back to «7 أيام» made the filter look broken. See overviewViewState.js.
+  const [range, setRange] = useState(() => readViewState().range)
+  const [chartView, setChartView] = useState(() => readViewState().chartView)
+  useEffect(() => { saveViewState({ range, chartView }) }, [range, chartView])
   const [events, setEvents] = useState(null)
   const [authStats, setAuthStats] = useState(null)
   const [authErr, setAuthErr] = useState('')
