@@ -402,7 +402,7 @@ function AdminSession({s}){
   const [socialPostTitle,setSocialPostTitle]=useState('تحديث جديد في تطبيق رفيق')
   const [socialPreview,setSocialPreview]=useState({url:'',error:''})
 
-  const [socialPostBody,setSocialPostBody]=useState('اعرف الأوراق والرسوم الرسمية، خطوط المترو والترددي، وتابع صحة أسرتك ومصحفك أوفلاين بعد أول تحميل في تطبيق واحد.')
+  const [socialPostBody,setSocialPostBody]=useState('اعرف الأوراق والرسوم الرسمية، وخطوط المترو والتردد، وخزّن مصحفك ومصروفاتك وفواتيرك أوفلاين بعد أول تحميل، في تطبيق واحد.')
   const [socialPostTag,setSocialPostTag]=useState('رفيق · دليلك اليومي في مصر')
   // The card is drawn before anyone downloads it: the same generator that builds the file builds the preview,
   // so what the panel shows is what the button produces. Debounced, so typing does not redraw on every key.

@@ -42,7 +42,7 @@ export const SECTION_TUTORIALS = {
   transit: {
     about: T('tour-transit-about'),
     title: T('tour-transit-title'),
-    subtitle: 'المترو والترددي BRT والقطار الخفيف والقطارات',
+    subtitle: 'المترو والتردد BRT والقطار الخفيف والقطارات',
     steps: [
       'اضغط «أقرب محطة» لتحديد أقرب محطة مترو لموقعك تلقائياً.',
       'اختار محطة البداية والوصول لمعرفة عدد المحطات وسعر ولون التذكرة.',
