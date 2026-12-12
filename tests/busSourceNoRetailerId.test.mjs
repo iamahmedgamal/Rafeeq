@@ -32,7 +32,7 @@ test('no row carries a third-party retailer id anywhere in it', () => {
 // contain a distribusion row: a row carrying the carrier's number is caught, and stripping removes that parameter
 // only - the rest of the query, its order and its encoding are what make the link a record of the read.
 test('the retailer id is caught on a fixture row, and stripping it leaves the rest of the query intact', () => {
-  const withId = { id: 'fixture-1', sourceUrl: 'https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][value][]=EGASWASW&retailerPartnerNumber=755737&search_bounds[0][arrival_location][value][]=EGCAIRAM' }
+  const withId = { id: 'fixture-1', sourceUrl: 'https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][value][]=EGASWASW&retailerPartnerNumber=000000&search_bounds[0][arrival_location][value][]=EGCAIRAM' }
   const clean = { id: 'fixture-2', sourceUrl: 'https://go-bus.com/api/getTrips?from=36&to=15&tripDate=13%2F12%2F2026' }
   assert.equal(carriesRetailerId(withId), true)
   assert.equal(carriesRetailerId(clean), false)
@@ -45,5 +45,5 @@ test('the retailer id is caught on a fixture row, and stripping it leaves the re
   assert.equal(stripped, 'https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][value][]=EGASWASW&search_bounds[0][arrival_location][value][]=EGCAIRAM',
     'every other parameter keeps its place, its value and its encoding')
   assert.equal(stripRetailerId(clean.sourceUrl), clean.sourceUrl, 'a link without the number is untouched')
-  assert.equal(stripRetailerId('https://x.test/q?retailerPartnerNumber=9&departure=EGCAI'), 'https://x.test/q?departure=EGCAI', 'a leading parameter leaves no empty slot')
+  assert.equal(stripRetailerId('https://x.test/q?retailerPartnerNumber=000000&departure=EGCAI'), 'https://x.test/q?departure=EGCAI', 'a leading parameter leaves no empty slot')
 })

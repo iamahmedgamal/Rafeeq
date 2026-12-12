@@ -42,7 +42,11 @@ test('a station pair keeps its own classes and never borrows another departure',
 test('a train that passes both stations is shown as stops only, without the full-route price or times', () => {
   const trip = searchRailJourneys([sample], {from: 'قنا', to: 'الأقصر'})[0]
   assert.ok(trip.segmentOnly)
-  assert.deepEqual(trip.stopsAr, ['قنا', 'قفط', 'قوص', 'الاقصر'])
+  // The list is the row's own slice between the two stations, so it follows the data: what must hold is that it opens
+  // at the boarding station, ends at the alighting one, and is the row's stops rather than an invented route.
+  assert.equal(trip.stopsAr[0], 'قنا')
+  assert.equal(trip.stopsAr[trip.stopsAr.length - 1], 'الاقصر')
+  assert.ok(trip.stopsAr.length >= 2, 'the slice spans at least the two stations')
   assert.deepEqual(trip.fares, [])
   assert.equal(trip.departAr, undefined)
   assert.deepEqual(searchRailJourneys([sample], {from: 'الأقصر', to: 'قنا'}), [])

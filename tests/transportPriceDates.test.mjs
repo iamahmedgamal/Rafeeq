@@ -17,9 +17,16 @@ test('each kind is dated by its own set, never by the scalar pair', () => {
   }
 })
 
-test('the two sets really do disagree in this snapshot, so the rule has teeth', () => {
-  assert.notEqual(idx.meta.sets.buses.travelDate, idx.meta.sets.trains.travelDate)
-  assert.ok(priceSets(idx).disagree)
+test('the two sets really do disagree, so the rule has teeth', () => {
+  // 12 Dec 2026: the live snapshot now dates both sides 2026-12-13, so the teeth have to come from a fixture - a
+  // snapshot where the two dates differ, which is the case the rule exists for. The live index is still checked for
+  // the property that matters: the two pairs are read from their own set, never from one another.
+  const split = { meta: { sets: { buses: { travelDate: '2026-12-12', fetchedAt: '2026-12-08' }, trains: { travelDate: '2026-12-13', fetchedAt: '2026-12-12' } } } }
+  assert.ok(priceSets(split).disagree)
+  assert.equal(priceSets(split).trains.travelDate, '2026-12-13')
+  assert.equal(priceSets(split).buses.travelDate, '2026-12-12')
+  assert.equal(priceSets(idx).buses.travelDate, idx.meta.sets.buses.travelDate)
+  assert.equal(priceSets(idx).trains.travelDate, idx.meta.sets.trains.travelDate)
 })
 
 test('every set the index carries is covered by priceSets', () => {
@@ -79,7 +86,13 @@ test('a set with no range falls back to its single fetchedAt', () => {
 })
 
 test('the cache key differs between two sets with different dates', () => {
-  assert.notEqual(snapshotKey(idx, 'bus'), snapshotKey(idx, 'train'))
+  // Same reason as above: on the live snapshot both sides carry 2026-12-13, so the fixture is what shows the key
+  // separates two sets rather than the data happening to differ.
+  const split = { meta: { sets: { buses: { travelDate: '2026-12-12', fetchedAt: '2026-12-08' }, trains: { travelDate: '2026-12-13', fetchedAt: '2026-12-12' } } } }
+  assert.notEqual(snapshotKey(split, 'bus'), snapshotKey(split, 'train'))
+  // The key is the set's own dates, not the kind: when both sides are dated the same day they share the string, and
+  // each section stores under its own storage key, so they still cannot read each other's cache entry.
+  assert.equal(snapshotKey(idx, 'bus'), snapshotKey(idx, 'train'))
 })
 
 test('trains are never dated from the scalar pair when the set is missing', () => {
