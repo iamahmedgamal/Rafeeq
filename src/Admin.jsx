@@ -1456,7 +1456,7 @@ function AdminSession({s}){
               </div>}
               </fieldset>
               <Button disabled={saving||staticLoading||!!settingsReview} onClick={()=>loadStatic(false,['settings'])}>إعادة قراءة الإعدادات من الخادم</Button>
-              <button disabled={saving||staticLoading||!settingsReady||!!settingsReview} className={btn+' bg-brand text-white disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400'} onClick={()=>saveAllSettings('الإعدادات العامة')}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button>
+              <button disabled={saving||staticLoading||!settingsReady||!!settingsReview} className={btn+' bg-brand text-white disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400'} onClick={()=>saveAllSettings('الإعدادات العامة')}>{saving?(lang==='en'?'Saving…':'جاري الحفظ…'):(lang==='en'?'Save Settings':'حفظ الإعدادات')}</button>
             </div>
 
             <div className={card+' space-y-2.5'}>
