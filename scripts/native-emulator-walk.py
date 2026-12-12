@@ -72,14 +72,19 @@ def shot(name):
 def tap(point):
     adb('shell', 'input', 'tap', str(point[0]), str(point[1]))
 
+# The path the owner walked, plus the metro stop the code review named as the first suspect: a metro line whose
+# station list is empty indexes [0] without a guard, so the walk opens the metro, picks a station, and comes back to it
+# at the end. Each entry is (name, labels to try in order); the first one found on screen is tapped.
+STATIONS = ['الشهداء', 'العتبة', 'السادات', 'جمال عبد الناصر', 'كلية البنات', 'الأهرام', 'الجيزة']
 steps = [
     ('01-home', None),
-    ('02-transit', 'مواصلات'),
-    ('03-trains', 'القطارات'),
-    ('04-superjet', 'سوبر جيت'),
-    ('05-stands', 'المواقف'),
-    ('06-buses', 'الأتوبيسات'),
-    ('07-superjet-again', 'سوبر جيت'),
+    ('02-transit', ['مواصلات']),
+    ('03-metro', ['المترو']),
+    ('04-metro-station', STATIONS),
+    ('05-superjet', ['سوبر جيت']),
+    ('06-buses', ['الأتوبيسات']),
+    ('07-metro-again', ['المترو']),
+    ('08-metro-station-again', STATIONS),
 ]
 
 result = {'package': PKG, 'steps': [], 'crashed': False, 'crashAt': None}
@@ -92,23 +97,41 @@ try:
         time.sleep(2)
     time.sleep(6)  # let the first frame settle before the first capture
 
-    for name, label in steps:
+    # First run shows the permissions screen before anything else, and a walk that never dismisses it would report
+    # every later screen as "label not found" while the app sat on one screen the whole time.
+    root = dump()
+    if root is not None:
+        skip = find(root, 'تخطى دلوقتي')
+        if skip is not None:
+            tap(skip)
+            time.sleep(2.0)
+            result['steps'].append({'step': '00-first-run', 'label': 'تخطى دلوقتي', 'state': 'dismissed'})
+
+    for name, labels in steps:
         if not alive():
             result['crashed'] = True
             result['crashAt'] = name + ' (before the tap)'
             break
-        if label:
+        if labels:
             root = dump()
-            point = find(root, label) if root is not None else None
+            point, used = None, None
+            if root is not None:
+                for label in labels:
+                    point = find(root, label)
+                    if point is not None:
+                        used = label
+                        break
             if point is None:
-                result['steps'].append({'step': name, 'label': label, 'state': 'label-not-found'})
+                result['steps'].append({'step': name, 'label': '/'.join(labels), 'state': 'label-not-found'})
                 shot(name + '-label-not-found.png')
                 continue
             tap(point)
             time.sleep(2.5)
+        else:
+            used = None
         shot(name + '.png')
         still = alive()
-        result['steps'].append({'step': name, 'label': label, 'state': 'ok' if still else 'process-died'})
+        result['steps'].append({'step': name, 'label': used, 'state': 'ok' if still else 'process-died'})
         if not still:
             result['crashed'] = True
             result['crashAt'] = name

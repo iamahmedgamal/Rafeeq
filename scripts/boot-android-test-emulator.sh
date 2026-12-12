@@ -29,7 +29,11 @@ timeout 20s adb start-server || fail 'ADB server failed to start.'
 for attempt in 1 2; do
   name="rafeeq_upgrade_$attempt"
   printf 'Creating a clean Android 34 x86_64 AVD (attempt %s of 2).\n' "$attempt"
-  printf 'no\n' | timeout 25s "$sdk_tools/avdmanager" create avd --force --name "$name" --package "$image" >"$out/avd-$attempt.log" 2>&1 ||
+  # EMULATOR_DEVICE names a device profile (e.g. pixel_5) when a caller needs a real phone's resolution instead of the
+  # default skin; unset keeps the release pipeline's AVD exactly as it was.
+  device_args=()
+  if [[ -n "${EMULATOR_DEVICE:-}" ]]; then device_args=(--device "$EMULATOR_DEVICE"); fi
+  printf 'no\n' | timeout 25s "$sdk_tools/avdmanager" create avd --force --name "$name" --package "$image" "${device_args[@]}" >"$out/avd-$attempt.log" 2>&1 ||
     fail "AVD creation failed. See avd-$attempt.log."
   nohup "$emu" -avd "$name" -port 5554 -accel on -no-window -gpu swiftshader_indirect \
     -no-snapshot -no-boot-anim -no-audio -camera-back none -camera-front none \

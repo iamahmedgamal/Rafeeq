@@ -58,6 +58,10 @@ jobs:
 
       - name: Boot the emulator
         timeout-minutes: 8
+        env:
+          # A real phone's resolution: the default AVD skin is 320x640, and a screen that small is not what anyone
+          # is reviewing.
+          EMULATOR_DEVICE: pixel_5
         run: bash scripts/boot-android-test-emulator.sh
 
       - name: Install the signed APK
