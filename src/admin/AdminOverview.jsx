@@ -247,7 +247,10 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     const below = rows.filter(r => !latestV || cmp(r.v, latestV) < 0).sort((a, b) => cmp(b.v, a.v))
     const named = rows.reduce((a, r) => a + r.n, 0)
     const web = (uc.webVersions || []).find(r => r.v === latestV)
-    return { latestV, latestCount: latest ? latest.n : null, previous: below[0] || null, installs: uc.native ?? null, other: uc.native == null ? null : Math.max(0, uc.native - named), webLatest: web ? web.n : null }
+    // Whether the published version was in the sampled names at all. The names come from the last PAGE_SIZE users,
+    // so a build nobody among them is on is absent from the list: absent is not the same as counted zero.
+    const latestSampled = latestV && Array.isArray(uc.names) ? uc.names.includes(latestV) : undefined
+    return { latestV, latestCount: latest ? latest.n : null, latestSampled, previous: below[0] || null, installs: uc.native ?? null, other: uc.native == null ? null : Math.max(0, uc.native - named), webLatest: web ? web.n : null }
   }, [uc, androidRelease, publishedRelease])
   // The three numbers this page leads with, read from the same objects the cards below use, so a tile and its card
   // cannot disagree. The mapping lives in homeHeadline.js and is tested without React: what counts as unread, and what

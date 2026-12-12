@@ -17,13 +17,17 @@ export const DOWNLOADS_FOOT = 'إصدارات GitHub المنشورة بعد ا�
 // headline and the card are two readings of one field set and cannot disagree. `published` is the newest release that
 // is not a draft and not a pre-release, read from GitHub; `newestBuild` is the newest build of any kind, so a test
 // build is never read as the published one.
-export function headlineNumbers({ downloads, versionCompare, published, newestBuild } = {}) {
+export function headlineNumbers({ downloads, versionCompare, published, newestBuild, latestSampled } = {}) {
   const downloaded = num(downloads?.value)
   const installs = num(versionCompare?.installs)
   const counted = num(versionCompare?.latestCount)
-  // A published version the count sample does not list is zero installs on it, not a read that has not landed: the
-  // version came from GitHub and the count came from the server, so the zero is measured. An unread count stays null.
-  const latest = counted != null ? counted : installs == null ? null : 0
+  // A version the count sample never listed was never counted. The sampled names come from the last PAGE_SIZE users,
+  // so a published build nobody among them is on is simply absent from the list: absent is not the same as a measured
+  // zero, and printing one would be a number this screen does not have. A caller that says the sample was complete
+  // may still read absence as a zero; an unread count stays null either way.
+  const sampled = latestSampled ?? versionCompare?.latestSampled
+  const missingFromSample = counted == null && sampled === false && installs != null
+  const latest = counted != null ? counted : installs == null || missingFromSample ? null : 0
   const prevCount = num(versionCompare?.previous?.n)
   const previous = prevCount == null ? null : { v: String(versionCompare.previous.v || ''), n: prevCount }
   // Share of installs sitting on the published build. Only when both sides were read: a share over an unread
@@ -37,7 +41,9 @@ export function headlineNumbers({ downloads, versionCompare, published, newestBu
     latest,
     // «لسه» means the read has not landed. A published build that came back with no records is a different fact, and
     // the tile says zero while this line names the version, the installs the count covers, and the newest build.
-    latestFoot: counted != null
+    latestFoot: missingFromSample
+      ? `آخر إصدار منشور${publishedName} مش في عينة الإصدارات المقروءة، فمفيش عدد ليه هنا. من ${fmtHeadline(installs)} سجل مثبّت عليه التطبيق${newestLine}`
+      : counted != null
       ? `من ${fmtHeadline(installs)} سجل مثبّت عليه التطبيق${share == null ? '' : ` · ${share}%`}`
       : installs == null
         ? 'العدّ لسه ما اتقراش'

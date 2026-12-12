@@ -591,7 +591,7 @@ function AdminSession({s}){
         // can be an install with a desktop user agent (62 of the 64 records on v2.10.48 are exactly that), and calling
         // those web sessions would put a false number on the screen.
         const webCounted=await Promise.all(names.map(async v=>({v,n:await cnt(query(col('users'),where('native','==',false),where('appVersion','==',v)))})))
-        return {all,launch,active7,withVer,native,versions:counted.filter(r=>r.n>0).sort((a,b)=>b.n-a.n),nativeVersions:nativeCounted.filter(r=>r.n>0).sort((a,b)=>b.n-a.n),webVersions:webCounted.filter(r=>r.n>0).sort((a,b)=>b.n-a.n)}
+        return {all,launch,active7,withVer,native,names,versions:counted.filter(r=>r.n>0).sort((a,b)=>b.n-a.n),nativeVersions:nativeCounted.filter(r=>r.n>0).sort((a,b)=>b.n-a.n),webVersions:webCounted.filter(r=>r.n>0).sort((a,b)=>b.n-a.n)}
       }:null,
       // events used to be read here (200 rows) and nothing ever requested it: the overview reads events with its own
       // reader and cache, and the events family lists no sources. A reader nothing asks for is a trap for the next tab.

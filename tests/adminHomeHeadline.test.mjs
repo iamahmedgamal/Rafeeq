@@ -95,3 +95,17 @@ test('a previous row without a version string is still a count, and names the ga
   assert.equal(out.previous, 3)
   assert.equal(out.previousFoot, 'إصدار أقدم من غير رقم مسجل')
 })
+
+// The sampled version names come from the last PAGE_SIZE users, so a published build nobody among them is on is
+// absent from the list. Absence is not a measurement: the tile must say it has no number rather than print a zero.
+test('a published build the sample never listed is unread, not zero installs', () => {
+  const out = read({ value: null }, { latestV: '2.11.0', latestCount: null, latestSampled: false, previous: { v: '2.10.57', n: 96 }, installs: 500 }, { version: '2.11.0' })
+  assert.equal(out.latest, null, 'a version the sample never listed was never counted')
+  assert.match(out.latestFoot, /مش في عينة الإصدارات المقروءة/, 'the foot says why there is no number')
+  assert.match(out.latestFoot, /من 500 سجل مثبّت عليه التطبيق/, 'and still names the denominator it does have')
+})
+
+test('a version the sample did list, with no installs, stays a zero', () => {
+  const out = read({ value: null }, { latestV: '2.11.0', latestCount: null, latestSampled: true, previous: { v: '2.10.57', n: 96 }, installs: 500 }, { version: '2.11.0' })
+  assert.equal(out.latest, 0)
+})
