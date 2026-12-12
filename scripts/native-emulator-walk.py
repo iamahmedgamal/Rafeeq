@@ -91,6 +91,10 @@ steps = [
     ('08-metro-station-again', STATIONS),
     ('09-home-again', ['الرئيسية']),
     ('10-products', ['بدّل منتجك', 'بدل منتجك']),
+    ('11-profile', ['حسابي']),
+    # The last card of «حسابي» was reported cut. A screenshot of the top of the screen cannot show that, so the walk
+    # scrolls to the end and keeps what the bottom actually looks like.
+    ('12-profile-bottom', None),
 ]
 
 result = {'package': PKG, 'steps': [], 'crashed': False, 'crashAt': None}
@@ -128,6 +132,10 @@ try:
         return None
 
     for name, labels in steps:
+        if name == '12-profile-bottom':
+            for _ in range(6):
+                adb('shell', 'input', 'swipe', '360', '1900', '360', '500', '250', check=False)
+                time.sleep(0.7)
         if not alive():
             result['crashed'] = True
             result['crashAt'] = name + ' (before the tap)'
