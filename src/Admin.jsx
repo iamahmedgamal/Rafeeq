@@ -738,6 +738,7 @@ function AdminSession({s}){
     // messages, content, system. Queues sit second so the morning starts with what needs review.
     ['home','الرئيسية','overview',true],
     ['radar','نظرة عامة','overview',can(s,'services')],
+    ['queues','طوابير المراجعة','queues',true],
     ['tickets',`الدعم الفني`,'queues',can(s,'tickets'),openCount],
     ['community','المجتمع','queues',canUseCommunityAdmin(s)],
     ['rewards','متجر المكافآت','remote',role==='owner'],
@@ -760,7 +761,7 @@ function AdminSession({s}){
     ['data','إدارة الدليل','content',can(s,'catalog')],
     ['transit','المواصلات','content',can(s,'catalog')],
     ['schools','المدارس','content',can(s,'catalog')||can(s,'services')],
-    ['family','الأسرة والخزنة','content',can(s,'catalog')],
+    ['family','الأسرة','content',can(s,'catalog')],
     ['appContent','محتوى التطبيق','content',can(s,'settings')],
     ['siteContent','محتوى الموقع','content',can(s,'settings')],
     ['website','الموقع','content',can(s,'settings')],
@@ -770,7 +771,7 @@ function AdminSession({s}){
     ['audio','الأذان والنغمات','content',can(s,'settings')],
     ['hijri','التقويم الهجري','content',can(s,'settings')],
     ['automation','المهام المجدولة','system',can(s,'services')||can(s,'settings')],
-    ['health','التكاملات والسجل','system',top],
+    ['health','النظام','system',top],
     ['releases','الإصدارات','system',can(s,'settings')],
     ['set','الإعدادات العامة','system',can(s,'settings')],
     ['guide','دليل الاستخدام','system',true]
@@ -784,7 +785,7 @@ function AdminSession({s}){
   const tabs=NAV.map(([k,l])=>[k,l])
   // What the sidebar draws, in order: a heading and the group ids under it. 'hidden' is drawn nowhere.
   const NAV_SECTIONS=NAV_GROUPS.map(([g,gl])=>[gl,[g]])
-  const TAB_ICONS={hijri:CalendarDays,export:Download,packs:Package,users:UserRound,ai:Bot,referrals:Share2,releases:Rocket,home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,automation:Activity,tickets:LifeBuoy,community:Users,msgs:Bell,notifs:MessageSquareText,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,social:Share2,audio:Volume2,set:Settings}
+  const TAB_ICONS={hijri:CalendarDays,export:Download,packs:Package,users:UserRound,ai:Bot,referrals:Share2,releases:Rocket,home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,automation:Activity,queues:LifeBuoy,tickets:LifeBuoy,community:Users,msgs:Bell,notifs:MessageSquareText,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,social:Share2,audio:Volume2,set:Settings}
 
 
 
@@ -1118,6 +1119,23 @@ function AdminSession({s}){
             </div>}</div>
           </div>}
 
+          {tab==='queues'&&<div className="space-y-4">
+            <PageHeader title="طوابير المراجعة" subtitle="كل اللي محتاج قرار منك في مكان واحد. الأرقام اللي ظاهرة من بيانات محملة فعلًا، والباقي افتحه للمراجعة."/>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                can(s,'tickets')&&['tickets','الدعم الفني',d.ticketsLoaded?openCount+' تذكرة مفتوحة':'العدد مش محمل','تذاكر المستخدمين والرد عليها'],
+                canUseCommunityAdmin(s)&&['community','المجتمع',null,'بلاغات ومنشورات المجتمع'],
+                (can(s,'services')||can(s,'settings'))&&['automation','مراجعات المدارس والمجتمع',null,'طوابير المراجعة المجدولة'],
+                (can(s,'settings')||can(s,'payments'))&&['promos','الاشتراكات والمدفوعات',pendingPays==null?'العدد مش محمل':pendingPays>0?pendingPays+' طلب دفع مستني':'مفيش طلبات مستنية في المحمل','اعتماد طلبات الدفع والاشتراكات'],
+                can(s,'catalog')&&['transit','اقتراحات المواصلات',null,'خطوط وأجرات مقترحة من المستخدمين'],
+              ].filter(Boolean).map(([k,label,count,desc])=>(
+                <button key={k} type="button" onClick={()=>go(k)} className="rounded-2xl border border-line bg-white p-4 text-right transition hover:border-brand dark:border-night-line dark:bg-night-2">
+                  <span className="flex items-center justify-between gap-2"><span className="text-sm font-extrabold text-nile dark:text-mint">{label}</span>{count&&<span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-bold text-brand">{count}</span>}</span>
+                  <span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">{desc}</span>
+                </button>
+              ))}
+            </div>
+          </div>}
           {tab==='services'&&<AdminServices canEdit={can(s,'services')}/>}
 
           {tab==='radar'&&can(s,'services')&&<AdminRadar canPublishFamily={can(s,'catalog')||can(s,'settings')} canPublishTips={can(s,'outbound')}/>}
