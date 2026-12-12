@@ -1,0 +1,92 @@
+name: Rafeeq native — screen sweep
+run-name: "Native screen sweep · ${{ inputs.apk_run_id }} · #${{ github.run_number }}"
+
+# The owner asked for a screen-by-screen review: every tab, every screen inside a tab, every sheet, and a
+# picture of each. Paparazzi cannot run on this module, so the pictures come from the app running on a real
+# emulator. A screen the sweep could not reach is recorded with the text that was on screen instead - never
+# counted as a pass, and never drawn by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      apk_run_id:
+        description: "Run that holds the signed APK artifact"
+        type: string
+        required: true
+      apk_artifact:
+        description: "Artifact name that holds the APK"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Fetch the signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.apk_run_id }}
+          ARTIFACT: ${{ inputs.apk_artifact }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$ARTIFACT" --dir "$RUNNER_TEMP/apk"
+          apk=$(find "$RUNNER_TEMP/apk" -name '*.apk' | head -1)
+          test -s "$apk"
+          sha256sum "$apk" | tee "$RUNNER_TEMP/apk.sha256"
+          echo "APK=$apk" >> "$GITHUB_ENV"
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo udevadm settle --timeout=10
+          test -r /dev/kvm && test -w /dev/kvm
+
+      - name: Install the Android test image
+        timeout-minutes: 27
+        run: bash scripts/install-android-test-image.sh
+
+      - name: Boot the emulator
+        timeout-minutes: 8
+        env:
+          EMULATOR_DEVICE: pixel_5
+        run: bash scripts/boot-android-test-emulator.sh
+
+      - name: Install the signed APK
+        env:
+          ANDROID_SERIAL: emulator-5554
+        run: |
+          set -euo pipefail
+          export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
+          adb -s emulator-5554 install -r "$APK"
+          adb -s emulator-5554 shell pm list packages | grep -q 'package:eg.rafeeq.app'
+
+      - name: Sweep every screen
+        timeout-minutes: 20
+        env:
+          ANDROID_SERIAL: emulator-5554
+          SWEEP_BUDGET_S: "900"
+        run: |
+          set -euo pipefail
+          export PATH="${ANDROID_HOME:?}/platform-tools:$PATH"
+          python3 scripts/native-screen-sweep.py
+
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: native-screen-sweep-${{ github.run_number }}
+          path: |
+            ${{ runner.temp }}/native-screen-sweep
+          if-no-files-found: warn
+          retention-days: 14
