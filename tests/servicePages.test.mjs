@@ -312,3 +312,20 @@ test('no service page carries an internal changelog line', () => {
   }
   assert.deepEqual(bad, [], 'a service note still reads as a changelog: ' + JSON.stringify(bad.slice(0, 3)))
 })
+
+test('the generated reference and help pages carry their own description and canonical', () => {
+  // 13 Dec, Main: these pages are generated, so an edit to the HTML is reverted by the next generation. The head
+  // fields live in the generators, and this test reads the generated output, which is what ships.
+  const simple = id => fs.readFileSync(path.join(out, 'public', id, 'index.html'), 'utf8')
+  const read = rel => fs.readFileSync(path.join(out, 'public', rel), 'utf8')
+  for (const [label, html] of [['help', simple('help')], ['support', simple('support')]]) {
+    const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [null, ''])[1]
+    assert.ok(desc.length >= 100, label + ' description is too short: ' + desc.length)
+    assert.ok(/<link rel="canonical" href="https:\/\/rafeeq-eg\.pages\.dev\//.test(html), label + ' has no canonical')
+  }
+  execFileSync(process.execPath, [path.join(repo, 'scripts/gen-government-sources.mjs')], { cwd: out, encoding: 'utf8' })
+  const sources = read('official-sources.html')
+  const desc = (sources.match(/<meta name="description" content="([^"]*)"/) || [null, ''])[1]
+  assert.ok(desc.length >= 100, 'official-sources description is too short: ' + desc.length)
+  assert.ok(sources.includes('<link rel="canonical" href="https://rafeeq-eg.pages.dev/official-sources">'), 'official-sources has no canonical')
+})
