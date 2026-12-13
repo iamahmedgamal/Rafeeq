@@ -5,7 +5,7 @@ import { Flag, Plus, ThumbsUp, Bus, Train, Navigation, MapPin } from 'lucide-rea
 import { db, ensureAuth } from '../firebase'
 import { addConfirmed } from '../utils/confirmedWrite'
 import { canSubmitTransitAction, fareReviewed, REPORT_REASONS, ROUTE_STATUSES } from '../utils/transitModeration'
-import { EmptyState, StatusBadge } from './ui/StateViews'
+import { EmptyState, ErrorState, StatusBadge } from './ui/StateViews'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent } from '../utils/appContent'
 import { uiTextMap } from '../utils/uiText'
@@ -13,6 +13,7 @@ import { MICROBUS_HUBS, PUBLIC_BUSES, INTERCITY_BUSES, TRAIN_STATIONS, TRAIN_CLA
 import { arDate } from '../utils/dateFormat'
 import { intercityCompanies, busOperators, egyptCities } from '../utils/transitOptions'
 import { fixHamza } from '../utils/arabicHamza'
+import { COMMUNITY_READ, communityReadView } from '../utils/communityRead'
 
 const TRANSPORT_MODES = [
   { id: 'microbus', labelAr: 'ميكروباص', labelEn: 'Microbus', prefix: 'ميكروباص' },
@@ -73,6 +74,12 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
   const tx = uiTextMap(usePublishedConfig('appContent', normalizeAppContent))
   const isEn = lang === 'en'
   const [routes, setRoutes] = useState([])
+  // Three facts, three states: the read came back with rows, the read came back empty, or the read failed. The card
+  // used to print "no routes added yet" for the last two, which reads as a fact about the world when it is a fact
+  // about us. See src/utils/communityRead.js for the mapping and tests/communityRoutesReadState.test.mjs for the guard.
+  const [readState, setReadState] = useState('loading')
+  const [readErrorCode, setReadErrorCode] = useState('')
+  const [retryTick, setRetryTick] = useState(0)
   const [routeLimit, setRouteLimit] = useState(ROUTE_LIMIT_FIRST)
   const [showForm, setShowForm] = useState(false)
   const [modeFilter, setModeFilter] = useState('all')
@@ -109,13 +116,20 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
     // is a tap away. Paused while the app is in the background (free-tier reads).
     const q = query(collection(db, 'transitRoutes'), orderBy('createdAt', 'desc'), limit(routeLimit))
     let stop = null
-    const start = () => { if (!stop) stop = onSnapshot(q, snap => setRoutes(snap.docs.map(d => ({ id: d.id, ...d.data() }))), () => {}) }
+    const start = () => {
+      if (stop) return
+      stop = onSnapshot(
+        q,
+        snap => { setRoutes(snap.docs.map(d => ({ id: d.id, ...d.data() }))); setReadState('ready'); setReadErrorCode('') },
+        error => { setReadState('error'); setReadErrorCode(String(error?.code || '')) }
+      )
+    }
     const halt = () => { if (stop) { stop(); stop = null } }
     const onVisibility = () => { if (document.visibilityState === 'hidden') halt(); else start() }
     if (document.visibilityState !== 'hidden') start()
     document.addEventListener('visibilitychange', onVisibility)
     return () => { document.removeEventListener('visibilitychange', onVisibility); halt() }
-  }, [routeLimit])
+  }, [routeLimit, retryTick])
 
   // Dynamic places suggestions based on selected transport mode
   const placeSuggestions = useMemo(() => {
@@ -305,6 +319,9 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
   }
 
   const inp = 'min-h-11 w-full rounded-xl border border-softgray bg-cream px-3 py-2 text-xs outline-none focus:border-emerald dark:border-night-line dark:bg-night'
+  // A retry re-opens the read from scratch; the card goes back to loading so it cannot show a stale sentence.
+  const retryRead = () => { setReadState('loading'); setReadErrorCode(''); setRetryTick(t => t + 1) }
+  const communityView = communityReadView({ state: readState, errorCode: readErrorCode, online: typeof navigator === 'undefined' ? true : navigator.onLine !== false, routeCount: routes.length })
   const visibleRoutes = routes
     .filter(r => r.status !== 'rejected')
     .filter(r => modeFilter === 'all' || r.mode === modeFilter || (r.name || '').includes(TRANSPORT_MODES.find(m => m.id === modeFilter)?.prefix || ''))
@@ -543,7 +560,20 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
         </button>
       )}
 
-      {!visibleRoutes.length && <EmptyState title={isEn ? 'No community routes added yet' : tx('ct-empty-none')} description={isEn ? 'Be the first to suggest a route to help others.' : tx('ct-empty-first')} action={<button type="button" onClick={() => setShowForm(true)} className="mt-1 min-h-11 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">{isEn ? 'Add a route' : tx('ct-empty-add')}</button>} />}
+      {communityView === COMMUNITY_READ.EMPTY && <EmptyState title={isEn ? 'No community routes added yet' : tx('ct-empty-none')} description={isEn ? 'Be the first to suggest a route to help others.' : tx('ct-empty-first')} action={<button type="button" onClick={() => setShowForm(true)} className="mt-1 min-h-11 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">{isEn ? 'Add a route' : tx('ct-empty-add')}</button>} />}
+      {(communityView === COMMUNITY_READ.OFFLINE || communityView === COMMUNITY_READ.UNREADABLE) && (
+        <ErrorState
+          title={isEn
+            ? (communityView === COMMUNITY_READ.OFFLINE ? 'We could not reach the server' : 'We could not read the community routes')
+            : tx(communityView === COMMUNITY_READ.OFFLINE ? 'ct-read-offline' : 'ct-read-failed')}
+          description={isEn
+            ? (communityView === COMMUNITY_READ.OFFLINE
+              ? 'Community routes are read from the server. Try again when the connection is back; this does not mean there are none.'
+              : 'This does not mean there are no routes. Try again in a moment.')
+            : tx(communityView === COMMUNITY_READ.OFFLINE ? 'ct-read-offline-first' : 'ct-read-failed-first')}
+          onRetry={retryRead}
+        />
+      )}
     </div>
   )
 }

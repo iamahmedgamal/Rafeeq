@@ -255,6 +255,11 @@ export const UI_TEXT = Object.freeze({
   'ct-empty-add': 'ضيف خط',
   'ct-empty-first': 'كن أول من يضيف خط مواصلات ليساعد غيره.',
   'ct-empty-none': 'لا توجد خطوط مجتمعية مضافة بعد',
+  // The community card's read failing is not the same fact as the collection being empty, so it gets its own words.
+  'ct-read-failed': 'مقدرناش نقرا خطوط المجتمع دلوقتي',
+  'ct-read-failed-first': 'دي مش معناها إن مفيش خطوط. جرّب تقراها تاني بعد شوية.',
+  'ct-read-offline': 'مفيش اتصال بالخادم دلوقتي',
+  'ct-read-offline-first': 'خطوط المجتمع بتتقرا من الخادم. جرّب تاني لما الشبكة ترجع، ودي مش معناها إن مفيش خطوط.',
   'ct-correct-verdict': 'الصحيح في رأيك',
   'ct-details-optional': 'تفاصيل أو مصدر (اختياري)',
   'logo-alt': 'شعار رفيق',
