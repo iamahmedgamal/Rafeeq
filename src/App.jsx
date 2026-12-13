@@ -536,6 +536,16 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
           <Search size={16} aria-hidden="true" className="pointer-events-none absolute inset-y-0 start-3 my-auto text-slate-400"/>
           <input aria-label="ابحث عن خدمة أو ورقة" className="w-full rounded-2xl border border-slate-200 bg-paper py-2.5 pe-3.5 ps-10 text-sm outline-none focus:border-brand dark:border-night-line dark:bg-night" placeholder="ابحث عن خدمة أو ورقة" value={q} onChange={e=>setQ(e.target.value)}/>
         </div>
+        {(()=>{const cats=['الكل',...Object.keys(SVC_CATS).filter(c=>true)]
+        return <div role="group" aria-label="تصنيف الخدمات" className="space-y-1.5">
+          {/* The current category and the toggle sat bunched at the start of a full-width strip, leaving 115px of empty
+              dark band on a 360 screen, so the row read as a broken control. They now share the row like a two-up switch. */}
+          <div className="sticky top-0 z-10 flex items-center gap-1.5 bg-paper/95 px-1 py-1 backdrop-blur dark:bg-night/95">
+            <span data-testid="service-cat-current" className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center overflow-hidden whitespace-nowrap rounded-2xl bg-brand px-2 py-2 text-center text-xs font-bold leading-4 text-white">{cat}</span>
+            <button type="button" data-testid="service-cats-toggle" aria-expanded={catOpen} aria-controls="service-cats-panel" onClick={()=>setCatOpen(o=>!o)} className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-2xl bg-slate-100 px-2 py-2 text-center text-xs font-bold leading-4 dark:bg-slate-700">التصنيفات ({cats.length})</button>
+          </div>
+          {catOpen&&<div id="service-cats-panel" data-testid="service-cats-panel" className="flex flex-wrap gap-1.5 px-1 pb-0.5">{cats.map(c=><button key={c} type="button" aria-pressed={cat===c} onClick={()=>{setCat(c);setCatOpen(false)}} className={'rf-tap min-h-11 rounded-2xl px-4 py-2 text-center text-xs font-bold leading-4 '+(cat===c?'bg-brand text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>}
+        </div>})()}
         {/* The row used to carry three different jobs at once: your saved trips, the community feed, and the nearest
             office. The two that act on this screen's papers stay together; the community link gets its own row so it
             reads as a way out of the screen, not a third tool. */}
@@ -552,16 +562,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
         </div>
         {/* Muse, 13 Dec: the duplicated «اسأل مجرب» row comes out of this screen too, the same way it left مواصلات. */}
       </div>
-      {(()=>{const cats=['الكل',...Object.keys(SVC_CATS).filter(c=>true)]
-        return <div role="group" aria-label="تصنيف الخدمات" className="space-y-1.5">
-          {/* The current category and the toggle sat bunched at the start of a full-width strip, leaving 115px of empty
-              dark band on a 360 screen, so the row read as a broken control. They now share the row like a two-up switch. */}
-          <div className="sticky top-0 z-10 flex items-center gap-1.5 bg-paper/95 px-1 py-1 backdrop-blur dark:bg-night/95">
-            <span data-testid="service-cat-current" className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center overflow-hidden whitespace-nowrap rounded-2xl bg-brand px-2 py-2 text-center text-xs font-bold leading-4 text-white">{cat}</span>
-            <button type="button" data-testid="service-cats-toggle" aria-expanded={catOpen} aria-controls="service-cats-panel" onClick={()=>setCatOpen(o=>!o)} className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-2xl bg-slate-100 px-2 py-2 text-center text-xs font-bold leading-4 dark:bg-slate-700">التصنيفات ({cats.length})</button>
-          </div>
-          {catOpen&&<div id="service-cats-panel" data-testid="service-cats-panel" className="flex flex-wrap gap-1.5 px-1 pb-0.5">{cats.map(c=><button key={c} type="button" aria-pressed={cat===c} onClick={()=>{setCat(c);setCatOpen(false)}} className={'rf-tap min-h-11 rounded-2xl px-4 py-2 text-center text-xs font-bold leading-4 '+(cat===c?'bg-brand text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>}
-        </div>})()}
+      {/* Muse, 13 Dec: the category switch sits directly under the search, always - it was moved out of the row block. */}
     </div>
     {(()=>{
       // 9 Dec, the eye pass: the cell stacked the name on its own filled box with the star on a second row under
