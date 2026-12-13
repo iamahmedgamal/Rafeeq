@@ -287,6 +287,9 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     : summarySplit
       ? 'من ملخص السيرفر: الطريقة المحفوظة في كل سجل، مش عينة السجلات المحمّلة'
       : d.usersLoaded ? scopeFoot(userScope, 'الطريقة المحفوظة في كل سجل مسجل من الإطلاق', 'مش كل الحسابات') : status('users')
+  // The count sources the three headline tiles need. Read only when the reader asks (see the action above the row).
+  const COUNT_SOURCES=['eventsTotal','eventsAll','installs','usersTotal','tokens','userCounts','subsCount']
+  const countsUnread=!sources.subsCount||sources.subsCount==='not_requested'||!d.st||!Number.isFinite(d.st.subsCount)
   const queue = QUEUES.filter(item => allowedTabs.includes(item.tab))
   // A queue is listed when it has work above zero, or when it was never read: an unread queue carries a dashed
   // pill, never a number, so it cannot be mistaken for a count. Queues read at zero drop out of the list.
@@ -337,10 +340,18 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
           since launch, installs on the published build, installs on the one before it - lead that row, so the
           numbers a daily check reads are the first thing under the card. */}
       <div className="mb-4 flex flex-col gap-4">
-      <div className="order-2 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-3">
+      <div className="order-2">
+      {/* The counts behind these three are read on demand (they are the most expensive thing on this screen). The
+          action sits on the row itself, so the only way to fill them is not a menu two clicks away. */}
+      {countsUnread&&<div className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-paper px-3 py-2 text-xs dark:border-night-line dark:bg-night">
+        <span>أرقام التثبيت والتنزيلات لسه ما اتقرأتش. القراءة بتحصل لما تطلبها، وبتتحفظ للجلسة.</span>
+        <Button size="sm" disabled={sourceBusy} onClick={()=>onRefresh&&onRefresh(COUNT_SOURCES)}>اقرأ العدادات</Button>
+      </div>}
+      <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-3">
         <Stat label={`تنزيلات APK ${LAUNCH_LABEL}`} value={headline.downloads == null ? 'لسه' : fmtNum(headline.downloads)} icon={Download} foot={sourceMessage(downloads.state) || headline.downloadsFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
         <Stat label="التطبيق على آخر إصدار منشور" value={headline.latest == null ? 'لسه' : fmtNum(headline.latest)} icon={Smartphone} foot={headline.latestFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
         <Stat label="التطبيق على الإصدار اللي قبله" value={headline.previous == null ? 'لسه' : fmtNum(headline.previous)} icon={History} foot={headline.previousFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
+      </div>
       </div>
       {/* The card earns its place only when something is waiting on a person: rows that still have work,
           or one quiet line when nothing does. Rows that were never read are counted in that line instead of

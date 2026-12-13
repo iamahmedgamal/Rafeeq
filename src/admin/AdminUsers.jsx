@@ -138,7 +138,9 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
           page, so they sit together on one sample line that says so, instead of wearing a card that reads as a total. */}
       <div className="mt-4 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
         <Stat label="سجلات محمّلة" value={fmtNum(rows.length)} foot={totalFoot(sourceHasData(d.sources?.usersTotal), d.st?.usersTotal, fmtNum)} />
-        <Stat label="اشتراكات Pro فعّالة" value={fmtNum(Number.isFinite(d.st?.subsCount) ? d.st.subsCount : null)} foot={Number.isFinite(d.st?.subsCount) ? 'عدّاد من السيرفر: الحسابات المسجّلة pro وحالتها active، من غير مراجعة تاريخ الانتهاء. عمود «الباقة» في الجدول بيقرا سجل الاشتراك جوّا كل مستخدم، فمستخدم السيرفر عادّه pro ممكن يبان فيه «مفيش سجل اشتراك».' : sourceMessage(d.sources?.subsCount) || 'لسه ما اتقرأتش'} />
+        <Stat label="اشتراكات Pro فعّالة" value={fmtNum(Number.isFinite(d.st?.subsCount) ? d.st.subsCount : null)} foot={Number.isFinite(d.st?.subsCount) ? 'عدّاد من السيرفر: الحسابات المسجّلة pro وحالتها active، من غير مراجعة تاريخ الانتهاء. عمود «الباقة» في الجدول بيقرا سجل الاشتراك جوّا كل مستخدم، فمستخدم السيرفر عادّه pro ممكن يبان فيه «مفيش سجل اشتراك».' : (d.sources?.subsCount==='not_requested'||!d.sources?.subsCount)
+          ? 'لسه ما اتقرأتش: العدّ بيتقرا لما تطلبه. اضغط «تحديث البيانات» فوق، أو «اقرأ العدادات» في الرئيسية.'
+          : sourceMessage(d.sources?.subsCount)} />
       </div>
       <p className="mt-3 rounded-xl border border-dashed border-slate-300 px-3 py-2 text-xs leading-6 text-slate-600 dark:border-slate-600 dark:text-slate-300" role="status">أرقام الصفحة المحمّلة ({fmtNum(rows.length)} سجل): حسابات Google {fmtNum(google)} ({loadedShareFoot(rows.length, google, fmtNum)}) · نشطين النهاردة {fmtNum(act.dau)}. دي محسوبة على السجلات المحمّلة دلوقتي (اللي فوق بيقول كام محمّل من كام إجمالي).</p>
       <Card className="mt-4" pad={false}>
