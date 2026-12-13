@@ -144,6 +144,7 @@ import DateInput from './components/ui/DateInput.jsx'
 
 import { PAGE_SIZE, isFresh, lastReadText, mergePage } from './admin/pagedSources'
 import { compareVersionLabels } from './admin/versionOrder.js'
+import { withCountCache } from './admin/countCache.js'
 
 const col=n=>collection(db,n)
 const cnt=async q=>requireMetricCount((await getCountFromServer(q)).data().count)
@@ -650,6 +651,8 @@ function AdminSession({s}){
       ai:canReadAi?()=>readPage('ai',query(col('aiUsageLogs'),orderBy('ts','desc'),limit(PAGE_SIZE)),x=>x.data(),force):null,
       tokens:can(s,'outbound')?()=>cnt(col('fcmTokens')):null
     }
+    // Counts are cached for the session: a second screen that needs them reads the cache, not Firestore.
+    withCountCache(availableSources)
     const sources=selectAdminReaders(availableSources,selectedTab,[...requested])
     if(!Object.keys(sources).length){activeLoad.current=false;setStaticLoading(false);return}
     if(Object.hasOwn(sources,'ai'))setAiStats(summarizeAiUsage(null))
