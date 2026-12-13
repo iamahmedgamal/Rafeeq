@@ -1337,7 +1337,7 @@ function useInbox(){
   })
 }
 
-function Support({tickets,listState='loading',retryTickets,capped=true,hasOlder=false,loadOlder,olderBusy=false,olderError=''}){
+function Support({tickets,listState='loading',retryTickets,capped=true,hasOlder=false,loadOlder,olderBusy=false,olderError='',lang='ar'}){
   const [sel,setSel]=useState(null),[nw,setNw]=useState(false),[threadSource,setThreadSource]=useState({ticketId:null,state:'loading',items:[]}),[threadRevision,setThreadRevision]=useState(0),[draft,setDraft]=useState('')
   const pending=useRef(false)
   const [busy,setBusy]=useState(false)
@@ -1423,7 +1423,7 @@ function Support({tickets,listState='loading',retryTickets,capped=true,hasOlder=
     {olderError&&<p role="alert" className="px-1 text-xs font-semibold text-red-600">{olderError}</p>}
     {listState==='loading'&&<p role="status" className={cardCls+' text-sm'}>جاري تحميل سجل المحادثات…</p>}
     {listState==='cached'&&<p role="status" className={cardCls+' text-sm'}>المعروض نسخة محفوظة على الجهاز لو متاحة، ولسه ما اتأكدش من السيرفر. السجل ممكن يكون ناقص.</p>}
-    {listState==='error'&&<ErrorState title="سجل المحادثات ما اتحمّلش من السيرفر." description="مفيش تأكيد إن القائمة كاملة. جرّب تحميلها تاني." onRetry={retryTickets}/>}
+    {listState==='error'&&<ErrorState title="سجل المحادثات ما اتحمّلش من السيرفر." description="مفيش تأكيد إن القائمة كاملة. جرّب تحميلها تاني." onRetry={retryTickets} lang={lang}/>}
     {listState==='signed-out'&&<p role="status" className={cardCls+' text-sm'}>سجل المحادثات مش متاح قبل تسجيل الدخول.</p>}
     {!tickets.length&&!nw&&listState==='ready'&&<EmptyState title="لسه مفيش محادثات." description="ابعتلنا أي حاجة على بالك، ورد رفيق بيوصلك هنا." action={<button type="button" onClick={()=>{setSel(null);setNw(true)}} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand px-4 text-xs font-bold text-white">رسالة جديدة</button>}/>}
   </div>
@@ -2272,7 +2272,7 @@ export default function SuperApp(){
       {tab==='goals'&&<Goals lang={lang}/>}
       {tab==='emergency'&&<Emergency lang={lang} extra={remoteCfg?.extraEmergency||[]}/>}
       {tab==='inbox'&&<div className="space-y-3"><Inbox msgs={inbox} onOpenMsg={x=>{const pid=x.postId||'';const cid=x.commentId||'';if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}));openPortal('community')}else if(x.targetTab){openPortal(x.targetTab)}else if(String(x.from||'').startsWith('community')){openPortal('community')}}} onLoadOlder={inbox.loadOlder} hasOlder={inbox.hasOlder}/></div>}
-      {tab==='suggest'&&<Support tickets={myTickets} listState={ticketSource.state} retryTickets={ticketSource.retry} capped={ticketSource.capped} hasOlder={ticketSource.hasOlder} loadOlder={ticketSource.loadOlder} olderBusy={ticketSource.olderBusy} olderError={ticketSource.olderError}/>}
+      {tab==='suggest'&&<Support tickets={myTickets} listState={ticketSource.state} retryTickets={ticketSource.retry} capped={ticketSource.capped} hasOlder={ticketSource.hasOlder} loadOlder={ticketSource.loadOlder} olderBusy={ticketSource.olderBusy} olderError={ticketSource.olderError} lang={lang}/>}
       {/* Ahmed, 9 Dec (17:11 video): «الصفحة البيضاء «اسأل رفيق» تتشال». The ask tab drew a white card under the
           sheet for no reason; openPortal('ask') already opens the sheet through autoOpen, and the sheet covers the
           screen, so nothing is drawn behind it. Closing the sheet on this tab returns to the home screen instead of

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AlertCircle, Inbox, Loader2, WifiOff } from 'lucide-react'
+import { trEn } from '../../utils/i18nContent'
 
 const TONE_CLS = {
   emerald: 'bg-mint/60 text-navy dark:bg-emerald/20 dark:text-mint',
@@ -130,26 +131,29 @@ export function LoadingState({ text = 'جاري التحميل...' }) {
 // kind of default that teaches every new screen to say nothing (Ahmed, from Aslak's build, 8 Dec). The default
 // now speaks like a person, and the rule that goes with it is enforced by test: every caller passes a
 // description that says what to do next, because a title alone is exactly the state he complained about.
-export function EmptyState({ title = 'لسه مفيش حاجة هنا.', description = '', action = null }) {
+// Both states take the reader's language: the app ships Arabic and English (EN_UI in src/utils/i18nContent.js is
+// the only other locale map), and an Arabic button under an English sentence is the same defect as an Arabic
+// sentence under an English heading. A caller that does not pass lang keeps the Arabic default it had before.
+export function EmptyState({ title = 'لسه مفيش حاجة هنا.', description = '', action = null, lang = 'ar' }) {
   return (
     <div className="flex flex-col items-center justify-center gap-2 rounded-3xl border border-softgray bg-white p-6 text-center shadow-sm dark:border-night-line dark:bg-night-2">
       <Inbox size={24} className="text-emerald" />
-      <p className="text-sm font-bold text-ink dark:text-softgray">{title}</p>
-      {description && <p className="max-w-xs text-xs leading-6 text-slate-500 dark:text-slate-400">{description}</p>}
+      <p className="text-sm font-bold text-ink dark:text-softgray">{trEn(title, lang)}</p>
+      {description && <p className="max-w-xs text-xs leading-6 text-slate-500 dark:text-slate-400">{trEn(description, lang)}</p>}
       {action}
     </div>
   )
 }
 
-export function ErrorState({ title = 'تعذر إتمام الطلب', description = '', onRetry = null }) {
+export function ErrorState({ title = 'تعذر إتمام الطلب', description = '', onRetry = null, lang = 'ar' }) {
   return (
     <div className="flex flex-col items-center justify-center gap-2 rounded-3xl border border-coral/40 bg-white p-6 text-center shadow-sm dark:border-coral/30 dark:bg-night-2">
       <AlertCircle size={24} className="text-coral" />
-      <p className="text-sm font-bold text-ink dark:text-softgray">{title}</p>
-      {description && <p className="max-w-xs text-xs leading-6 text-slate-500 dark:text-slate-400">{description}</p>}
+      <p className="text-sm font-bold text-ink dark:text-softgray">{trEn(title, lang)}</p>
+      {description && <p className="max-w-xs text-xs leading-6 text-slate-500 dark:text-slate-400">{trEn(description, lang)}</p>}
       {onRetry && (
         <button onClick={onRetry} className="mt-1 inline-flex min-h-11 items-center justify-center rounded-xl bg-brand px-4 text-xs font-bold text-white">
-          إعادة المحاولة
+          {trEn('إعادة المحاولة', lang)}
         </button>
       )}
     </div>

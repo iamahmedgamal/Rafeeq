@@ -34,7 +34,6 @@ const LEGACY_AR_ONLY = [
   'ui/ConfirmModal.jsx',
     'ui/DateTimeInput.jsx',
   'ui/RoleSourceError.jsx',
-  'ui/StateViews.jsx',
 ]
 
 const walk = dir => readdirSync(dir).flatMap(name => {

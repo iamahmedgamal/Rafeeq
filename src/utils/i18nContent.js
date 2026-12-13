@@ -465,6 +465,8 @@ const EN_UI = {
   'مرجع مطابق': 'Matching reference',
   // Travel screen
   'إعادة المحاولة': 'Try again',
+  'لسه مفيش حاجة هنا.': 'Nothing here yet.',
+  'تعذر إتمام الطلب': 'Could not complete the request',
   'أسعار الصرف مقابل الجنيه المصري': 'Exchange rates against the Egyptian pound',
   'سعر بيع البنك المركزي للاستعلام، مش سعر تنفيذ في البنك.': 'Central bank selling rate for reference, not the rate a bank executes at.',
 

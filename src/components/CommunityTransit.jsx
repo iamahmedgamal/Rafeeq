@@ -560,7 +560,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
         </button>
       )}
 
-      {communityView === COMMUNITY_READ.EMPTY && <EmptyState title={isEn ? 'No community routes added yet' : tx('ct-empty-none')} description={isEn ? 'Be the first to suggest a route to help others.' : tx('ct-empty-first')} action={<button type="button" onClick={() => setShowForm(true)} className="mt-1 min-h-11 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">{isEn ? 'Add a route' : tx('ct-empty-add')}</button>} />}
+      {communityView === COMMUNITY_READ.EMPTY && <EmptyState lang={lang} title={isEn ? 'No community routes added yet' : tx('ct-empty-none')} description={isEn ? 'Be the first to suggest a route to help others.' : tx('ct-empty-first')} action={<button type="button" onClick={() => setShowForm(true)} className="mt-1 min-h-11 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">{isEn ? 'Add a route' : tx('ct-empty-add')}</button>} />}
       {(communityView === COMMUNITY_READ.OFFLINE || communityView === COMMUNITY_READ.UNREADABLE) && (
         <ErrorState
           title={isEn
@@ -572,6 +572,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
               : 'This does not mean there are no routes. Try again in a moment.')
             : tx(communityView === COMMUNITY_READ.OFFLINE ? 'ct-read-offline-first' : 'ct-read-failed-first')}
           onRetry={retryRead}
+          lang={lang}
         />
       )}
     </div>
