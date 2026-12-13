@@ -40,6 +40,9 @@ const QUEUES = [
 ]
 
 export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUsersCount, proUsersLoaded = false, totalEgp, totalUsd, aiStats, aiWindow = null, setTab, onRefresh, sourceBusy=false, lang = 'ar' }) {
+  // Declared before anything that reads it: `status()` and the foot lines below call into this, and as a const
+  // further down it sat in the temporal dead zone for every render that took the not-yet-loaded branch.
+  const sources = d.sources || {}
   const metricNow = useMetricClock()
   const [range, setRange] = useState('7')
   const [chartView, setChartView] = useState('first')
@@ -288,8 +291,11 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const queueCard = queueCardState({ queueTotal: queue.length, measured: measuredQueues.length, needs: measuredQueues.filter(value => value > 0).length })
   const queueNeeds = measuredQueues.filter(value => value > 0).length
   const queueShown = visibleQueue.length > 0 || canReadTickets
-  const sources = d.sources || {}
-  const status = key => sourceMessage(sources[key] || 'not_requested')
+  // (declared at the top of the component: `status()` reads it before this point in the body)
+  // A function declaration, not a const arrow: the first read of `status` is above this line, so as a const it sat in
+  // the temporal dead zone and the screen threw «Cannot access 'status' before initialization» whenever the branch that
+  // calls it ran - which is the not-yet-loaded state, the one a cold open and a failed read both land on.
+  function status(key) { return sourceMessage(sources[key] || 'not_requested') }
   const aiFallbackPct = pct(aiStats?.fallback || 0, aiStats?.total || 0)
   const lastRefresh = Math.max(0, ...Object.values(familyStates).map(row => row?.asOf || 0)) || null
   // The line rule: under five days that carry a number there is no trend to draw, so the screen shows the number and
