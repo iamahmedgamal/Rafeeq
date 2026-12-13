@@ -281,7 +281,8 @@ export interface NativePurchasesPlugin {
      * Restores a user's previous  and links their appUserIDs to any user's also using those .
      */
     restorePurchases(): Promise<{
-        customerInfo: CustomerInfo;
+        customerInfo?: CustomerInfo;
+        purchases?: { transactionId: string; productIds: string[]; pending: boolean; accountId?: string }[];
     }>;
     /**
      * Started purchase process for the given product.
@@ -295,9 +296,12 @@ export interface NativePurchasesPlugin {
     purchaseProduct(options: {
         productIdentifier: string;
         planIdentifier?: string;
+        offerToken?: string;
+        priceString?: string;
+        accountId?: string;
         productType?: PURCHASE_TYPE;
         quantity?: number;
-    }): Promise<Transaction>;
+    }): Promise<Transaction & { pending?: boolean }>;
     /**
      * Gets the product info associated with a list of product identifiers.
      *
@@ -310,7 +314,7 @@ export interface NativePurchasesPlugin {
         productIdentifiers: string[];
         productType?: PURCHASE_TYPE;
     }): Promise<{
-        products: Product[];
+        products: (Product & { offerToken?: string; billingPeriod?: string })[];
     }>;
     /**
      * Gets the product info for a single product identifier.
@@ -342,5 +346,6 @@ export interface NativePurchasesPlugin {
      */
     getPluginVersion(): Promise<{
         version: string;
+        serverOwnedPlay?: boolean;
     }>;
 }

@@ -1,571 +1,222 @@
 package ee.forgr.nativepurchases;
 
-import android.util.Log;
-import com.android.billingclient.api.AcknowledgePurchaseParams;
-import com.android.billingclient.api.AcknowledgePurchaseResponseListener;
 import com.android.billingclient.api.BillingClient;
 import com.android.billingclient.api.BillingClientStateListener;
 import com.android.billingclient.api.BillingFlowParams;
 import com.android.billingclient.api.BillingResult;
-import com.android.billingclient.api.ConsumeParams;
 import com.android.billingclient.api.PendingPurchasesParams;
 import com.android.billingclient.api.ProductDetails;
-import com.android.billingclient.api.ProductDetailsResponseListener;
 import com.android.billingclient.api.Purchase;
 import com.android.billingclient.api.PurchasesUpdatedListener;
 import com.android.billingclient.api.QueryProductDetailsParams;
-import com.android.billingclient.api.QueryProductDetailsResult;
 import com.android.billingclient.api.QueryPurchasesParams;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
-import com.google.common.collect.ImmutableList;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.Phaser;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Consumer;
 import org.json.JSONArray;
-import org.json.JSONException;
 
+/** Android bridge for Rafeeq Play subscriptions. The server alone grants Pro and acknowledges a purchase. */
 @CapacitorPlugin(name = "NativePurchases")
 public class NativePurchasesPlugin extends Plugin {
+  private final AtomicBoolean checkoutOpen = new AtomicBoolean();
 
-  public final String PLUGIN_VERSION = "0.0.25";
-  public static final String TAG = "NativePurchases";
-  private static final Phaser semaphoreReady = new Phaser(1);
-  private BillingClient billingClient;
+  private final class Request {
+    final PluginCall call;
+    final BillingClient billing;
+    final AtomicBoolean done = new AtomicBoolean();
+    final boolean checkout;
 
-  private void isBillingSupported(PluginCall call) {
-    JSObject ret = new JSObject();
-    ret.put("isBillingSupported", true);
-    call.resolve();
-  }
-
-  @Override
-  public void load() {
-    super.load();
-    Log.i(NativePurchasesPlugin.TAG, "load");
-    semaphoreDown();
-  }
-
-  private void semaphoreWait(Number waitTime) {
-    Log.i(NativePurchasesPlugin.TAG, "semaphoreWait " + waitTime);
-    try {
-      //        Log.i(CapacitorUpdater.TAG, "semaphoreReady count " + CapacitorUpdaterPlugin.this.semaphoreReady.getCount());
-      NativePurchasesPlugin.this.semaphoreReady.awaitAdvanceInterruptibly(
-          NativePurchasesPlugin.this.semaphoreReady.getPhase(),
-          waitTime.longValue(),
-          TimeUnit.SECONDS
-        );
-      //        Log.i(CapacitorUpdater.TAG, "semaphoreReady await " + res);
-      Log.i(
-        NativePurchasesPlugin.TAG,
-        "semaphoreReady count " +
-        NativePurchasesPlugin.this.semaphoreReady.getPhase()
-      );
-    } catch (InterruptedException e) {
-      Log.i(NativePurchasesPlugin.TAG, "semaphoreWait InterruptedException");
-      e.printStackTrace();
-    } catch (TimeoutException e) {
-      throw new RuntimeException(e);
-    }
-  }
-
-  private void semaphoreUp() {
-    Log.i(NativePurchasesPlugin.TAG, "semaphoreUp");
-    NativePurchasesPlugin.this.semaphoreReady.register();
-  }
-
-  private void semaphoreDown() {
-    Log.i(NativePurchasesPlugin.TAG, "semaphoreDown");
-    Log.i(
-      NativePurchasesPlugin.TAG,
-      "semaphoreDown count " +
-      NativePurchasesPlugin.this.semaphoreReady.getPhase()
-    );
-    NativePurchasesPlugin.this.semaphoreReady.arriveAndDeregister();
-  }
-
-  private void closeBillingClient() {
-    if (billingClient != null) {
-      billingClient.endConnection();
-      billingClient = null;
-      semaphoreDown();
-    }
-  }
-
-  private void handlePurchase(Purchase purchase, PluginCall purchaseCall) {
-    Log.i(NativePurchasesPlugin.TAG, "handlePurchase" + purchase);
-    Log.i(
-      NativePurchasesPlugin.TAG,
-      "getPurchaseState" + purchase.getPurchaseState()
-    );
-    if (purchase.getPurchaseState() == Purchase.PurchaseState.PURCHASED) {
-      // Grant entitlement to the user, then acknowledge the purchase
-      //     if sub then acknowledgePurchase
-      //      if one time then consumePurchase
-      if (purchase.isAcknowledged()) {
-        ConsumeParams consumeParams = ConsumeParams.newBuilder()
-          .setPurchaseToken(purchase.getPurchaseToken())
-          .build();
-        billingClient.consumeAsync(consumeParams, this::onConsumeResponse);
-      } else {
-        acknowledgePurchase(purchase.getPurchaseToken());
-      }
-
-      JSObject ret = new JSObject();
-      ret.put("transactionId", purchase.getPurchaseToken());
-      if (purchaseCall != null) {
-        purchaseCall.resolve(ret);
-      }
-    } else if (purchase.getPurchaseState() == Purchase.PurchaseState.PENDING) {
-      // Here you can confirm to the user that they've started the pending
-      // purchase, and to complete it, they should follow instructions that are
-      // given to them. You can also choose to remind the user to complete the
-      // purchase if you detect that it is still pending.
-      if (purchaseCall != null) {
-        purchaseCall.reject("Purchase is pending");
-      }
-    } else {
-      // Handle any other error codes.
-      if (purchaseCall != null) {
-        purchaseCall.reject("Purchase is not purchased");
-      }
-    }
-  }
-
-  private void acknowledgePurchase(String purchaseToken) {
-    AcknowledgePurchaseParams acknowledgePurchaseParams =
-      AcknowledgePurchaseParams.newBuilder()
-        .setPurchaseToken(purchaseToken)
+    Request(PluginCall call, boolean checkout, PurchasesUpdatedListener listener) {
+      this.call = call;
+      this.checkout = checkout;
+      billing = BillingClient.newBuilder(getContext().getApplicationContext())
+        .setListener(listener)
+        .enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())
         .build();
-    billingClient.acknowledgePurchase(
-      acknowledgePurchaseParams,
-      new AcknowledgePurchaseResponseListener() {
-        @Override
-        public void onAcknowledgePurchaseResponse(BillingResult billingResult) {
-          // Handle the result of the acknowledge purchase
-          Log.i(
-            NativePurchasesPlugin.TAG,
-            "onAcknowledgePurchaseResponse" + billingResult
-          );
+    }
+
+    void run(Consumer<BillingClient> onReady) {
+      try {
+        billing.startConnection(new BillingClientStateListener() {
+          @Override public void onBillingSetupFinished(BillingResult result) {
+            if (done.get()) return;
+            if (ok(result)) {
+              try { onReady.accept(billing); } catch (RuntimeException error) { reject("Google Play is unavailable"); }
+            } else reject("Google Play is unavailable");
+          }
+          @Override public void onBillingServiceDisconnected() { reject("Google Play disconnected"); }
+        });
+      } catch (RuntimeException error) { reject("Google Play is unavailable"); }
+    }
+
+    void finish(JSObject value, String error) {
+      if (!done.compareAndSet(false, true)) return;
+      try {
+        billing.endConnection();
+      } finally {
+        if (checkout) checkoutOpen.set(false);
+        if (error == null) call.resolve(value); else call.reject(error);
+      }
+    }
+    void resolve(JSObject value) { finish(value, null); }
+    void reject(String error) { finish(null, error); }
+  }
+
+  @PluginMethod public void isBillingSupported(PluginCall call) {
+    Request request = new Request(call, false, (result, purchases) -> {});
+    request.run(billing -> request.resolve(new JSObject().put("isBillingSupported",
+      ok(billing.isFeatureSupported(BillingClient.FeatureType.SUBSCRIPTIONS)))));
+  }
+
+  @PluginMethod public void getPluginVersion(PluginCall call) {
+    call.resolve(new JSObject().put("version", "0.0.25").put("serverOwnedPlay", true));
+  }
+
+  private static boolean ok(BillingResult result) {
+    return result.getResponseCode() == BillingClient.BillingResponseCode.OK;
+  }
+
+  private static QueryProductDetailsParams productsQuery(List<String> ids) {
+    List<QueryProductDetailsParams.Product> products = new ArrayList<>();
+    for (String id : ids) {
+      products.add(QueryProductDetailsParams.Product.newBuilder().setProductId(id)
+        .setProductType(BillingClient.ProductType.SUBS).build());
+    }
+    return QueryProductDetailsParams.newBuilder().setProductList(products).build();
+  }
+
+  private static List<ProductDetails.SubscriptionOfferDetails> baseOffers(ProductDetails product) {
+    List<ProductDetails.SubscriptionOfferDetails> offers = new ArrayList<>();
+    List<ProductDetails.SubscriptionOfferDetails> returned = product.getSubscriptionOfferDetails();
+    if (returned == null) return offers;
+    for (ProductDetails.SubscriptionOfferDetails offer : returned) {
+      List<ProductDetails.PricingPhase> phases = offer.getPricingPhases().getPricingPhaseList();
+      if (offer.getOfferId() == null && phases.size() == 1 &&
+          phases.get(0).getRecurrenceMode() == ProductDetails.RecurrenceMode.INFINITE_RECURRING) offers.add(offer);
+    }
+    return offers;
+  }
+
+  @PluginMethod public void getProducts(PluginCall call) {
+    JSONArray ids = call.getArray("productIdentifiers");
+    if (ids == null || ids.length() == 0) { call.reject("Missing Play subscription IDs"); return; }
+    List<String> products = new ArrayList<>();
+    for (int i = 0; i < ids.length(); i++) products.add(ids.optString(i));
+    queryOffers(call, products);
+  }
+
+  @PluginMethod public void getProduct(PluginCall call) {
+    String id = call.getString("productIdentifier", "");
+    if (id.isEmpty()) { call.reject("Missing Play subscription ID"); return; }
+    queryOffers(call, Collections.singletonList(id));
+  }
+
+  private void queryOffers(PluginCall call, List<String> ids) {
+    if (!"subs".equals(call.getString("productType"))) { call.reject("Only Play subscriptions are supported"); return; }
+    Request request = new Request(call, false, (result, purchases) -> {});
+    request.run(billing -> billing.queryProductDetailsAsync(productsQuery(ids), (result, details) -> {
+      if (!ok(result)) { request.reject("Play plans unavailable"); return; }
+      JSONArray rows = new JSONArray();
+      for (ProductDetails product : details.getProductDetailsList()) {
+        for (ProductDetails.SubscriptionOfferDetails offer : baseOffers(product)) {
+          ProductDetails.PricingPhase phase = offer.getPricingPhases().getPricingPhaseList().get(0);
+          rows.put(new JSObject().put("identifier", product.getProductId()).put("planIdentifier", offer.getBasePlanId())
+            .put("offerToken", offer.getOfferToken()).put("billingPeriod", phase.getBillingPeriod())
+            .put("priceString", phase.getFormattedPrice()).put("title", product.getName()));
         }
       }
-    );
+      request.resolve(new JSObject().put("products", rows));
+    }));
   }
 
-  private void initBillingClient(PluginCall purchaseCall) {
-    semaphoreWait(10);
-    closeBillingClient();
-    semaphoreUp();
-    CountDownLatch semaphoreReady = new CountDownLatch(1);
-    billingClient = BillingClient.newBuilder(getContext())
-      .setListener(
-        new PurchasesUpdatedListener() {
-          @Override
-          public void onPurchasesUpdated(
-            BillingResult billingResult,
-            List<Purchase> purchases
-          ) {
-            Log.i(
-              NativePurchasesPlugin.TAG,
-              "onPurchasesUpdated" + billingResult
-            );
-            if (
-              billingResult.getResponseCode() ==
-                BillingClient.BillingResponseCode.OK &&
-              purchases != null
-            ) {
-              //                          for (Purchase purchase : purchases) {
-              //                              handlePurchase(purchase, purchaseCall);
-              //                          }
-              handlePurchase(purchases.get(0), purchaseCall);
-            } else {
-              // Handle any other error codes.
-              Log.i(
-                NativePurchasesPlugin.TAG,
-                "onPurchasesUpdated" + billingResult
-              );
-              if (purchaseCall != null) {
-                purchaseCall.reject("Purchase is not purchased");
-              }
+  @PluginMethod public void purchaseProduct(PluginCall call) {
+    String id = call.getString("productIdentifier", "");
+    String plan = call.getString("planIdentifier", "");
+    String token = call.getString("offerToken", "");
+    String price = call.getString("priceString", "");
+    String uid = call.getString("accountId", "");
+    if (!"subs".equals(call.getString("productType")) || id.isEmpty() || plan.isEmpty() || token.isEmpty() ||
+        price.isEmpty() || uid.isEmpty() || uid.length() > 64) { call.reject("Missing Play offer or Rafeeq account"); return; }
+    if (!checkoutOpen.compareAndSet(false, true)) { call.reject("A Play purchase is already open"); return; }
+    final Request[] holder = new Request[1];
+    try {
+      holder[0] = new Request(call, true, (result, purchases) -> {
+        Request request = holder[0];
+        if (ok(result) && purchases != null) {
+          for (Purchase purchase : purchases) {
+            if (!purchase.getProducts().contains(id)) continue;
+            int state = purchase.getPurchaseState();
+            if (state == Purchase.PurchaseState.PENDING || state == Purchase.PurchaseState.PURCHASED) {
+              request.resolve(purchaseRow(purchase));
+              return;
             }
-            closeBillingClient();
+          }
+        }
+        request.reject("Play purchase did not complete");
+      });
+    } catch (RuntimeException error) { checkoutOpen.set(false); call.reject("Google Play is unavailable"); return; }
+    Request request = holder[0];
+    request.run(billing -> billing.queryPurchasesAsync(ownedQuery(), (ownership, owned) -> {
+      if (!ok(ownership)) { request.reject("Cannot check existing Play subscriptions"); return; }
+      for (Purchase purchase : owned) {
+        if (purchase.getPurchaseState() == Purchase.PurchaseState.PURCHASED || purchase.getPurchaseState() == Purchase.PurchaseState.PENDING) {
+          request.reject("Restore or manage the existing Play subscription before buying another one");
+          return;
+        }
+      }
+      billing.queryProductDetailsAsync(productsQuery(Collections.singletonList(id)), (result, details) -> {
+        if (!ok(result)) { request.reject("Play plan unavailable"); return; }
+        for (ProductDetails product : details.getProductDetailsList()) {
+          if (!id.equals(product.getProductId())) continue;
+          for (ProductDetails.SubscriptionOfferDetails offer : baseOffers(product)) {
+            String latestPrice = offer.getPricingPhases().getPricingPhaseList().get(0).getFormattedPrice();
+            if (!plan.equals(offer.getBasePlanId()) || !token.equals(offer.getOfferToken()) || !price.equals(latestPrice)) continue;
+            BillingFlowParams.ProductDetailsParams params = BillingFlowParams.ProductDetailsParams.newBuilder()
+              .setProductDetails(product).setOfferToken(token).build();
+            BillingFlowParams flow = BillingFlowParams.newBuilder().setObfuscatedAccountId(uid)
+              .setProductDetailsParamsList(Collections.singletonList(params)).build();
+            if (getActivity() == null) { request.reject("Rafeeq is not open"); return; }
+            getActivity().runOnUiThread(() -> {
+              if (request.done.get()) return;
+              try {
+                if (!ok(billing.launchBillingFlow(getActivity(), flow))) request.reject("Play checkout did not open");
+              } catch (RuntimeException error) { request.reject("Play checkout did not open"); }
+            });
             return;
           }
         }
-      )
-      .enablePendingPurchases(
-        PendingPurchasesParams.newBuilder().enableOneTimeProducts().build()
-      )
-      .build();
-    billingClient.startConnection(
-      new BillingClientStateListener() {
-        @Override
-        public void onBillingSetupFinished(BillingResult billingResult) {
-          if (
-            billingResult.getResponseCode() ==
-            BillingClient.BillingResponseCode.OK
-          ) {
-            // The BillingClient is ready. You can query purchases here.
-            semaphoreReady.countDown();
-          }
-        }
-
-        @Override
-        public void onBillingServiceDisconnected() {
-          // Try to restart the connection on the next request to
-          // Google Play by calling the startConnection() method.
-        }
-      }
-    );
-    try {
-      semaphoreReady.await();
-    } catch (InterruptedException e) {
-      e.printStackTrace();
-    }
+        request.reject("Play offer changed; reload plans before buying");
+      });
+    }));
   }
 
-  @PluginMethod
-  public void getPluginVersion(final PluginCall call) {
-    try {
-      final JSObject ret = new JSObject();
-      ret.put("version", this.PLUGIN_VERSION);
-      call.resolve(ret);
-    } catch (final Exception e) {
-      call.reject("Could not get plugin version", e);
-    }
+  private static QueryPurchasesParams ownedQuery() {
+    return QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.SUBS).build();
   }
 
-  @PluginMethod
-  public void purchaseProduct(PluginCall call) {
-    String productIdentifier = call.getString("productIdentifier");
-    String planIdentifier = call.getString("planIdentifier");
-    String productType = call.getString("productType", "inapp");
-    Number quantity = call.getInt("quantity", 1);
-    // cannot use quantity, because it's done in native modal
-    Log.d("CapacitorPurchases", "purchaseProduct: " + productIdentifier);
-    if (productIdentifier == null || productIdentifier.isEmpty()) {
-      // Handle error: productIdentifier is empty
-      call.reject("productIdentifier is empty");
-      return;
-    }
-    if (productType == null || productType.isEmpty()) {
-      // Handle error: productType is empty
-      call.reject("productType is empty");
-      return;
-    }
-    if (
-      productType.equals("subs") &&
-      (planIdentifier == null || planIdentifier.isEmpty())
-    ) {
-      // Handle error: no planIdentifier with productType subs
-      call.reject("planIdentifier cannot be empty if productType is subs");
-      return;
-    }
-    if (quantity.intValue() < 1) {
-      // Handle error: quantity is less than 1
-      call.reject("quantity is less than 1");
-      return;
-    }
-    ImmutableList<QueryProductDetailsParams.Product> productList =
-      ImmutableList.of(
-        QueryProductDetailsParams.Product.newBuilder()
-          .setProductId(
-            productType.equals("inapp") ? productIdentifier : planIdentifier
-          )
-          .setProductType(
-            productType.equals("inapp")
-              ? BillingClient.ProductType.INAPP
-              : BillingClient.ProductType.SUBS
-          )
-          .build()
-      );
-    QueryProductDetailsParams params = QueryProductDetailsParams.newBuilder()
-      .setProductList(productList)
-      .build();
-    this.initBillingClient(call);
-    try {
-      billingClient.queryProductDetailsAsync(
-        params,
-        new ProductDetailsResponseListener() {
-          public void onProductDetailsResponse(
-            BillingResult billingResult,
-            QueryProductDetailsResult queryProductDetailsResult
-          ) {
-            List<ProductDetails> productDetailsList =
-              queryProductDetailsResult.getProductDetailsList();
-            if (productDetailsList.size() == 0) {
-              closeBillingClient();
-              call.reject("Product not found");
-              return;
-            }
-            // Process the result
-            List<
-              BillingFlowParams.ProductDetailsParams
-            > productDetailsParamsList = new ArrayList<>();
-            for (ProductDetails productDetailsItem : productDetailsList) {
-              BillingFlowParams.ProductDetailsParams.Builder productDetailsParams =
-                BillingFlowParams.ProductDetailsParams.newBuilder()
-                  .setProductDetails(productDetailsItem);
-              if (productType.equals("subs")) {
-                // list the SubscriptionOfferDetails and find the one who match the planIdentifier if not found get the first one
-                ProductDetails.SubscriptionOfferDetails selectedOfferDetails =
-                  null;
-                for (ProductDetails.SubscriptionOfferDetails offerDetails : productDetailsItem.getSubscriptionOfferDetails()) {
-                  if (offerDetails.getBasePlanId().equals(planIdentifier)) {
-                    selectedOfferDetails = offerDetails;
-                    break;
-                  }
-                }
-                if (selectedOfferDetails == null) {
-                  selectedOfferDetails = productDetailsItem
-                    .getSubscriptionOfferDetails()
-                    .get(0);
-                }
-                productDetailsParams.setOfferToken(
-                  selectedOfferDetails.getOfferToken()
-                );
-              }
-              productDetailsParamsList.add(productDetailsParams.build());
-            }
-            BillingFlowParams billingFlowParams = BillingFlowParams.newBuilder()
-              .setProductDetailsParamsList(productDetailsParamsList)
-              .build();
-            // Launch the billing flow
-            BillingResult billingResult2 = billingClient.launchBillingFlow(
-              getActivity(),
-              billingFlowParams
-            );
-            Log.i(
-              NativePurchasesPlugin.TAG,
-              "onProductDetailsResponse2" + billingResult2
-            );
-          }
-        }
-      );
-    } catch (Exception e) {
-      closeBillingClient();
-      call.reject(e.getMessage());
-    }
+  private static JSObject purchaseRow(Purchase purchase) {
+    return new JSObject().put("transactionId", purchase.getPurchaseToken()).put("productIds", new JSONArray(purchase.getProducts()))
+      .put("pending", purchase.getPurchaseState() == Purchase.PurchaseState.PENDING)
+      .put("accountId", purchase.getAccountIdentifiers() == null ? "" : purchase.getAccountIdentifiers().getObfuscatedAccountId());
   }
 
-  private void processUnfinishedPurchases() {
-    QueryPurchasesParams queryInAppPurchasesParams =
-      QueryPurchasesParams.newBuilder()
-        .setProductType(BillingClient.ProductType.INAPP)
-        .build();
-    billingClient.queryPurchasesAsync(
-      queryInAppPurchasesParams,
-      this::handlePurchases
-    );
-
-    QueryPurchasesParams querySubscriptionsParams =
-      QueryPurchasesParams.newBuilder()
-        .setProductType(BillingClient.ProductType.SUBS)
-        .build();
-    billingClient.queryPurchasesAsync(
-      querySubscriptionsParams,
-      this::handlePurchases
-    );
-  }
-
-  private void handlePurchases(
-    BillingResult billingResult,
-    List<Purchase> purchases
-  ) {
-    if (
-      billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK
-    ) {
+  @PluginMethod public void restorePurchases(PluginCall call) {
+    Request request = new Request(call, false, (result, purchases) -> {});
+    request.run(billing -> billing.queryPurchasesAsync(ownedQuery(), (result, purchases) -> {
+      if (!ok(result)) { request.reject("Cannot check existing Play subscriptions"); return; }
+      JSONArray rows = new JSONArray();
       for (Purchase purchase : purchases) {
-        if (purchase.getPurchaseState() == Purchase.PurchaseState.PURCHASED) {
-          if (purchase.isAcknowledged()) {
-            ConsumeParams consumeParams = ConsumeParams.newBuilder()
-              .setPurchaseToken(purchase.getPurchaseToken())
-              .build();
-            billingClient.consumeAsync(consumeParams, this::onConsumeResponse);
-          } else {
-            acknowledgePurchase(purchase.getPurchaseToken());
-          }
-        }
+        int state = purchase.getPurchaseState();
+        if (state == Purchase.PurchaseState.PURCHASED || state == Purchase.PurchaseState.PENDING) rows.put(purchaseRow(purchase));
       }
-    }
-  }
-
-  private void onConsumeResponse(
-    BillingResult billingResult,
-    String purchaseToken
-  ) {
-    if (
-      billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK
-    ) {
-      // Handle the success of the consume operation.
-      // For example, you can update the UI to reflect that the item has been consumed.
-      Log.i(
-        NativePurchasesPlugin.TAG,
-        "onConsumeResponse OK " + billingResult + purchaseToken
-      );
-    } else {
-      // Handle error responses.
-      Log.i(
-        NativePurchasesPlugin.TAG,
-        "onConsumeResponse OTHER " + billingResult + purchaseToken
-      );
-    }
-  }
-
-  @PluginMethod
-  public void restorePurchases(PluginCall call) {
-    Log.d(NativePurchasesPlugin.TAG, "restorePurchases");
-    this.initBillingClient(null);
-    this.processUnfinishedPurchases();
-    call.resolve();
-  }
-
-  private void queryProductDetails(
-    List<String> productIdentifiers,
-    String productType,
-    PluginCall call
-  ) {
-    List<QueryProductDetailsParams.Product> productList = new ArrayList<>();
-    for (String productIdentifier : productIdentifiers) {
-      productList.add(
-        QueryProductDetailsParams.Product.newBuilder()
-          .setProductId(productIdentifier)
-          .setProductType(
-            productType.equals("inapp")
-              ? BillingClient.ProductType.INAPP
-              : BillingClient.ProductType.SUBS
-          )
-          .build()
-      );
-    }
-    QueryProductDetailsParams params = QueryProductDetailsParams.newBuilder()
-      .setProductList(productList)
-      .build();
-    this.initBillingClient(call);
-    try {
-      billingClient.queryProductDetailsAsync(
-        params,
-        new ProductDetailsResponseListener() {
-          public void onProductDetailsResponse(
-            BillingResult billingResult,
-            QueryProductDetailsResult queryProductDetailsResult
-          ) {
-            List<ProductDetails> productDetailsList =
-              queryProductDetailsResult.getProductDetailsList();
-            if (productDetailsList.size() == 0) {
-              closeBillingClient();
-              call.reject("Product not found");
-              return;
-            }
-            JSONArray products = new JSONArray();
-            for (ProductDetails productDetails : productDetailsList) {
-              JSObject product = new JSObject();
-              product.put("title", productDetails.getName());
-              product.put("description", productDetails.getDescription());
-              if (productType.equals("inapp")) {
-                product.put("identifier", productDetails.getProductId());
-                product.put(
-                  "price",
-                  productDetails
-                    .getOneTimePurchaseOfferDetails()
-                    .getPriceAmountMicros() /
-                  1000000.0
-                );
-                product.put(
-                  "priceString",
-                  productDetails
-                    .getOneTimePurchaseOfferDetails()
-                    .getFormattedPrice()
-                );
-                product.put(
-                  "currencyCode",
-                  productDetails
-                    .getOneTimePurchaseOfferDetails()
-                    .getPriceCurrencyCode()
-                );
-              } else {
-                ProductDetails.SubscriptionOfferDetails selectedOfferDetails =
-                  productDetails.getSubscriptionOfferDetails().get(0);
-                product.put("planIdentifier", productDetails.getProductId());
-                product.put("identifier", selectedOfferDetails.getBasePlanId());
-                product.put(
-                  "price",
-                  selectedOfferDetails
-                    .getPricingPhases()
-                    .getPricingPhaseList()
-                    .get(0)
-                    .getPriceAmountMicros() /
-                  1000000.0
-                );
-                product.put(
-                  "priceString",
-                  selectedOfferDetails
-                    .getPricingPhases()
-                    .getPricingPhaseList()
-                    .get(0)
-                    .getFormattedPrice()
-                );
-                product.put(
-                  "currencyCode",
-                  selectedOfferDetails
-                    .getPricingPhases()
-                    .getPricingPhaseList()
-                    .get(0)
-                    .getPriceCurrencyCode()
-                );
-              }
-              product.put("isFamilyShareable", false);
-              products.put(product);
-            }
-            JSObject ret = new JSObject();
-            ret.put("products", products);
-            closeBillingClient();
-            call.resolve(ret);
-          }
-        }
-      );
-    } catch (Exception e) {
-      closeBillingClient();
-      call.reject(e.getMessage());
-    }
-  }
-
-  @PluginMethod
-  public void getProducts(PluginCall call) {
-    JSONArray productIdentifiersArray = call.getArray("productIdentifiers");
-    String productType = call.getString("productType", "inapp");
-    if (
-      productIdentifiersArray == null || productIdentifiersArray.length() == 0
-    ) {
-      call.reject("productIdentifiers array missing");
-      return;
-    }
-    List<String> productIdentifiers = new ArrayList<>();
-    for (int i = 0; i < productIdentifiersArray.length(); i++) {
-      productIdentifiers.add(productIdentifiersArray.optString(i, ""));
-    }
-    queryProductDetails(productIdentifiers, productType, call);
-  }
-
-  @PluginMethod
-  public void getProduct(PluginCall call) {
-    String productIdentifier = call.getString("productIdentifier");
-    String productType = call.getString("productType", "inapp");
-    if (productIdentifier.isEmpty()) {
-      call.reject("productIdentifier is empty");
-      return;
-    }
-    queryProductDetails(
-      Collections.singletonList(productIdentifier),
-      productType,
-      call
-    );
+      request.resolve(new JSObject().put("purchases", rows));
+    }));
   }
 }

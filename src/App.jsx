@@ -1641,7 +1641,13 @@ export default function SuperApp(){
     if(shouldShowWhatsNew({currentBuild:APP_BUILD,lastSeenBuild:last,cfg:remoteCfg}))setWhatsNew(true)
     ls.set('rfq_last_build',String(APP_BUILD))
   },[remoteCfg.showWhatsNew])
-  useEffect(()=>{if(!isNative())return;import('./utils/playBilling').then(m=>m.isAndroidApp()&&m.recheckPlaySubscription({getIdToken:async()=>(await ensureAuth()).getIdToken()})).catch(()=>{})},[])
+  useEffect(()=>{
+    if(!IS_PLAY_BUILD||!isNative())return
+    return onAuthStateChanged(auth,u=>{
+      if(!u||u.isAnonymous||!u.emailVerified)return
+      import('./utils/playBilling').then(m=>m.isAndroidApp()&&auth.currentUser?.uid===u.uid&&m.recheckPlaySubscription({getAccount:()=>auth.currentUser})).catch(()=>{})
+    })
+  },[])
   const [rateOpen,setRateOpen]=useState(false),[supportChoiceOpen,setSupportChoiceOpen]=useState(false)
   const [pushBanner,setPushBanner]=useState(null)
   const [pushPrompt,setPushPrompt]=useState(false)

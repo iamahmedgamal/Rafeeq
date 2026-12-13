@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 
 export const PLAY_PACKAGE = 'eg.rafeeq.app'
 export const PLAY_SCOPE = 'https://www.googleapis.com/auth/androidpublisher'
-export const DEFAULT_PLAY_PRODUCTS = Object.freeze(['rafeeq_pro_monthly', 'rafeeq_pro_yearly'])
+export const DEFAULT_PLAY_PRODUCTS = Object.freeze(['rafeeq_pro_monthly', 'rafeeq_pro_yearly', 'rafeeq_pro_quarterly'])
 export const SUPERSEDED_STATE = 'SUBSCRIPTION_STATE_SUPERSEDED'
 
 export function playTokenId(token) {

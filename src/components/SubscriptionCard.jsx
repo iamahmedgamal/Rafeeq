@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from 'react'
 import { onAuthStateChanged } from 'firebase/auth'
 import { collection, doc, getDocFromServer, getDocsFromServer, limit, onSnapshot, orderBy, query, where } from 'firebase/firestore'
 import { Crown, CheckCircle2, Clock, AlertTriangle, Mail, Ticket, ExternalLink, ChevronDown, ChevronUp, Copy, Upload, Send } from 'lucide-react'
-import { auth, db, ensureAuth } from '../firebase'
+import { auth, db } from '../firebase'
 import { instapayUrlFor, paypalUrlFor } from '../utils/paymentLinks.js'
 import { redeemPromoCode, useSubscription } from '../utils/pro'
 import { proComparisonRows, proBenefits, proDataNote, shouldShowPayment } from '../utils/proCopy'
@@ -24,6 +24,11 @@ import { duplicateProofText } from '../utils/paymentDuplicateText'
 // Play build: Pro is bought only through Google Play Billing, nothing manual is visible.
 // Direct APK (not Play): manual InstaPay/PayPal purchase with proof review from the dashboard (Ahmed, 02/12/2026).
 const LEGACY_MANUAL_PAYMENT = !IS_PLAY_BUILD
+// Leave off while the owner is deciding the Egypt price. The enabled build still uses Play's price, not this flag.
+// `import.meta.env` is undefined outside a Vite build (the node test harness loads this file as bare ESM), so the
+// optional read keeps the flag false there instead of throwing on the property access.
+const PLAY_QUARTERLY_ENABLED = import.meta.env?.VITE_PLAY_QUARTERLY_ENABLED === 'true'
+const PLAY_LABELS = { monthly: ['شهري', 'Monthly'], quarterly: ['كل 3 شهور', 'Every 3 months'], yearly: ['سنوي', 'Yearly'] }
 
 // 9 Dec: the renewal date printed «18/12/2026» in the middle of an Arabic screen. The day is still the Cairo day
 // (the plan's own clock), but it is said the way every other date in the app is said.
@@ -160,7 +165,8 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
   const proofLock = useRef(false)
   const [lastProofText, setLastProofText] = useState('')
   const onAndroid = isAndroidApp()
-  const [playPlans, setPlayPlans] = useState([])
+  const [playPlans, setPlayPlans] = useState(null)
+  const [playReload, setPlayReload] = useState(0)
   const [playBusy, setPlayBusy] = useState(false)
   const [playMsg, setPlayMsg] = useState('')
   const showPayment = !loading && shouldShowPayment({ isPro, inRenewalGrace })
@@ -170,23 +176,29 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
   useEffect(() => {
     if (!expanded || !showPayment || !onAndroid || !IS_PLAY_BUILD) return
     let live = true
-    loadPlayPlans(playProductIds(pricing.playProducts)).then(p => { if (live) setPlayPlans(p) }).catch(() => {})
+    setPlayPlans(null)
+    loadPlayPlans(playProductIds(pricing.playProducts), undefined, { quarterlyEnabled: PLAY_QUARTERLY_ENABLED })
+      .then(p => { if (live) setPlayPlans(p) }).catch(() => { if (live) setPlayPlans([]) })
     return () => { live = false }
-  }, [expanded, showPayment, onAndroid, pricing.playProducts])
-  const getIdToken = async () => (await ensureAuth()).getIdToken()
+  }, [expanded, showPayment, onAndroid, pricing.playProducts, playReload])
+  const getAccount = () => auth.currentUser
   const playBuy = async plan => {
     if (playBusy) return
     setPlayBusy(true); setPlayMsg('')
     try {
-      const r = await buyPlayPlan(plan.productId, { getIdToken })
-      setPlayMsg(`تم تفعيل رفيق برو بنجاح${untilOf(r?.expiresAt)}`)
+      const r = await buyPlayPlan(plan, { getAccount })
+      setPlayMsg(r.pending ? (lang === 'en' ? 'Payment is pending in Google Play. Restore after it completes.' : 'الدفع لسه معلّق في جوجل بلاي. استرجع الاشتراك بعد ما الدفع يكتمل.') : `تم تفعيل رفيق برو بنجاح${untilOf(r.expiresAt)}`)
     } catch (e) { setPlayMsg(failureText(e, lang, lang==='en'?'The purchase did not complete.':'العملية اتلغت أو ما اكتملتش')) } finally { setPlayBusy(false) }
   }
   const playRestore = async () => {
     if (playBusy) return
     setPlayBusy(true); setPlayMsg('')
     try {
-      const r = await restorePlayPurchase({ getIdToken })
+      const r = await restorePlayPurchase({ getAccount, ids: playProductIds(pricing.playProducts) })
+      if (r?.pending) {
+        setPlayMsg(lang === 'en' ? 'Payment is pending in Google Play.' : 'الدفع لسه معلّق في جوجل بلاي.')
+        return
+      }
       setPlayMsg(r ? `تم استرجاع اشتراكك${untilOf(r?.expiresAt)}` : 'مش لاقيين اشتراك نربطه من الموبايل ده. لو اشتركت بحساب رفيق تاني، سجّل الدخول بيه وهيظهر اشتراكك تلقائي.')
     } catch (e) { setPlayMsg(failureText(e, lang, lang==='en'?'The subscription could not be restored.':'تعذر استرجاع الاشتراك')) } finally { setPlayBusy(false) }
   }
@@ -432,8 +444,9 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
             <section className="space-y-2 rounded-2xl border border-slate-200/70 bg-paper p-3 text-xs dark:border-night-line dark:bg-night" aria-label="الاشتراك عبر جوجل بلاي">
               <p className="font-bold text-nile dark:text-white">اشترك في رفيق برو عبر جوجل بلاي</p>
               {onAndroid ? <>
-                {playPlans.length === 0 && <p className="text-slate-500 dark:text-slate-400">جاري تحميل الباقات من جوجل بلاي...</p>}
-                <div className="grid grid-cols-2 gap-2">{playPlans.map(plan => <button key={plan.id} type="button" disabled={playBusy} onClick={() => playBuy(plan)} className="rf-grad-btn rounded-xl px-3 py-2.5 text-xs font-bold disabled:opacity-50">{plan.id === 'yearly' ? 'سنوي' : 'شهري'} · {plan.priceString}</button>)}</div>
+                {playPlans === null && <p className="text-slate-500 dark:text-slate-400">{lang === 'en' ? 'Loading plans from Google Play…' : 'جاري تحميل الباقات من جوجل بلاي...'}</p>}
+                {playPlans?.length === 0 && <button type="button" onClick={() => setPlayReload(n => n + 1)}>{lang === 'en' ? 'No Play plans available. Try again.' : 'مفيش باقات متاحة من جوجل بلاي دلوقتي. جرّب تاني.'}</button>}
+                <div className="grid grid-cols-2 gap-2">{playPlans?.map(plan => <button key={plan.id} type="button" disabled={playBusy} onClick={() => playBuy(plan)} className="rf-grad-btn rounded-xl px-3 py-2.5 text-xs font-bold disabled:opacity-50">{PLAY_LABELS[plan.id][lang === 'en' ? 1 : 0]} · {plan.priceString}</button>)}</div>
                 <button type="button" disabled={playBusy} onClick={playRestore} className="w-full rounded-xl bg-white py-2 text-xs font-bold text-slate-600 dark:bg-night-2 dark:text-slate-300">استرجاع اشتراكي</button>
                 <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">الدفع والتجديد والإلغاء بيتم من جوجل بلاي. تقدر تلغي في أي وقت من اشتراكاتك في Google Play.</p>
               </> : <a href={PLAY_STORE_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3 py-2 font-bold text-white"><ExternalLink size={13} />الاشتراك من تطبيق رفيق على جوجل بلاي</a>}
