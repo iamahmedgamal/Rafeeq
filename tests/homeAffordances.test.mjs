@@ -20,19 +20,15 @@ test('the trip rows sit 15dp inside the card, on the thin line\u2019s own inset'
   assert.ok(/\.rf-trip-row\s*\{[^}]*height:\s*34px/.test(css), 'the row is still 34dp tall')
 })
 
-test('the arrange control carries the word, not just the glyph', () => {
-  assert.ok(/data-testid="home-reorder-enter"/.test(header), 'the control is still the one entry point')
-  assert.ok(/<span>\{ar\?'ترتيب':'Arrange'\}<\/span>/.test(header), 'the word «ترتيب» sits beside the icon')
-  assert.ok(/h-7 shrink-0/.test(header), 'the control is 28dp tall, big enough for the word')
-})
-
-test('arranging takes a held press, never a single touch', () => {
-  assert.ok(/const HOLD_MS = 500/.test(header), 'the hold is half a second')
-  assert.ok(/onPointerDown=\{startHold\}/.test(header), 'a press starts the hold')
-  assert.ok(/onPointerUp=\{endHold\}/.test(header), 'letting go early cancels it')
-  assert.equal(/onClick=\{onEnter\}/.test(header), false, 'no single tap enters arrange mode')
-  assert.ok(/setTimeout\(\(\)=>\{ hold\.current=null; setNudge\(false\); onEnter\(\) \},HOLD_MS\)/.test(header), 'only the hold reaches onEnter')
-  assert.ok(/\(editOrder\|\|nudge\)/.test(header), 'a plain tap shows the hint instead of entering')
+test('the arrange control is gone from the home, and the hold went with it', () => {
+  // These two tests used to guard the «ترتيب» control - that it carried the word and not only the glyph, and that
+  // arranging took a held press rather than a single touch. Muse removed the control on 13 Dec, so both protections
+  // are moot and are replaced by this one rather than deleted silently. The open item they now point at: that
+  // control was the only way into reorder mode, so the reorder bar can no longer be opened from here.
+  assert.equal(header.includes('home-reorder-enter'), false, 'the arrange control is not on the home')
+  assert.equal(header.includes('rf-reorder-enter'), false, 'and its held-press handler went with it')
+  assert.equal(/onPointerDown=\{startHold\}/.test(header), false, 'no press starts a hold any more')
+  assert.ok(/\{editOrder&&<span data-testid="home-reorder-bar"/.test(header), 'the reorder bar is still gated on editOrder')
 })
 
 test('a one-line label truncates on a word, not inside one', () => {

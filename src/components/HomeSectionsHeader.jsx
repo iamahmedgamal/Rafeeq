@@ -31,14 +31,9 @@ export default function HomeSectionsHeader({title,lang='ar',editOrder=false,hasU
   return <div data-testid="home-sections-header" className="space-y-1">
     <div className="flex items-center justify-between gap-2 px-0.5">
       <h2 className="text-[14px] font-bold text-nile dark:text-white">{title}</h2>
-      {!editOrder&&<button type="button" data-testid="home-reorder-enter"
-        onPointerDown={startHold} onPointerUp={endHold} onPointerCancel={clearHold} onPointerLeave={clearHold}
-        onContextMenu={e=>e.preventDefault()}
-        onClick={e=>{ if(e.detail===0){ setNudge(false); onEnter() } }}
-        aria-label={ar?'ترتيب':'Arrange'} title={ar?'ترتيب':'Arrange'}
-        className="rf-hit rf-tap rf-reorder-enter inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-full border border-line px-2.5 text-xs font-bold text-slate-600 dark:border-night-line dark:text-slate-300">
-        <ArrowUpDown size={13} aria-hidden="true"/><span>{ar?'ترتيب':'Arrange'}</span>
-      </button>}
+      {/* Muse, 13 Dec: «ترتيب» is removed from the home. That was also the only way into reorder mode, so the
+          reorder bar below is now unreachable from here until she says what should open it. */}
+
       {editOrder&&<span data-testid="home-reorder-bar" className="flex items-center gap-2">
         <button type="button" onClick={onDone} className="inline-flex min-h-11 items-center rounded-full bg-mint-wash px-3 text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint">{ar?'تم':'Done'}</button>
         <button type="button" onClick={onReset} disabled={!hasUserOrder} className="inline-flex min-h-11 items-center rounded-full border border-line px-3 text-xs font-bold text-slate-600 disabled:opacity-40 dark:border-night-line dark:text-slate-300">{ar?'رجّع الترتيب الأصلي':'Reset to default'}</button>
