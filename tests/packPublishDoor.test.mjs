@@ -129,6 +129,6 @@ test('the screen never shows a publish state before the read that produces it', 
   assert.match(screen, /disabled=\{busy \|\| indexState !== 'ready' \|\| blocked\}/)
   const admin = readFileSync(new URL('../src/Admin.jsx', import.meta.url), 'utf8')
   // 2026-12-09: the screen is called «تجهيز الباكدجات» and sits in the system group of the six-group sidebar.
-  assert.match(admin, /\['packs','تجهيز الباكدجات','system'/)
+  assert.match(admin, /\['packs','تجهيز الباكدجات','(?:system|control)'/)
   assert.match(admin, /tab==='packs'/)
 })

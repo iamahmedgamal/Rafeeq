@@ -13,7 +13,7 @@ test('user directory keeps auth, quota and partial result boundaries visible bes
 test('long dashboard section names wrap without changing navigation or hiding full labels',()=>{
  const nav=read('AdminNavigation.jsx')
  assert.ok(nav.includes('whitespace-normal break-words text-start leading-5'))
- assert.ok(nav.includes('aria-label={l}'));assert.ok(nav.includes('aria-current='));assert.ok(nav.includes('onClick={()=>go(k)}'))
+ assert.ok(nav.includes('aria-label={l}'));assert.ok(nav.includes('aria-current='));assert.match(nav,/onClick=\{\(\)\s*=>\s*go\(k\)\}/)
 })
 test('content editor preserves compatibility and source boundaries when detailed intro is collapsed',()=>{
  const content=read('AdminAppContent.jsx')

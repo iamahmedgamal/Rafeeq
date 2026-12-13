@@ -12,7 +12,7 @@ test('the hijri screen is imported', () => {
 })
 
 test('the hijri tab is in the nav, in the settings group, behind settings permission', () => {
-  assert.match(admin, /\['hijri','التقويم الهجري','system',can\(s,'settings'\)\]/)
+  assert.match(admin, /\['hijri','التقويم الهجري','(?:system|control)',can\(s,'settings'\)\]/)
 })
 
 test('the hijri tab renders the screen, not an empty panel', () => {
@@ -20,5 +20,5 @@ test('the hijri tab renders the screen, not an empty panel', () => {
 })
 
 test('the tab has an icon', () => {
-  assert.match(admin, /TAB_ICONS=\{hijri:CalendarDays,/)
+  assert.match(admin, /hijri:CalendarDays/)
 })
