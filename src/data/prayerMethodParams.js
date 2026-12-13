@@ -1,0 +1,68 @@
+// What each calculation method actually computes, so the app can compute it on the device.
+//
+// Every figure here is the provider's own, not a guess: the Fajr and Isha angles (or the Isha
+// interval in minutes), the Maghrib angle or minutes, and the per-prayer offsets were read on
+// 13 December 2026 from https://api.aladhan.com/v1/methods (the angles) and from the `meta` block of
+// https://api.aladhan.com/v1/calendar/{year}/{month}?method={id} (the offsets, under `meta.offset`).
+// The offsets are not decoration: the Turkish method moves Sunrise -7 and Maghrib +7, Dubai moves
+// Dhuhr and Maghrib +3, Morocco +5, Portugal +5 on Dhuhr. A device computation that ignored them
+// would be seven minutes off the times the same app shows when the provider answers.
+//
+// An Isha given in minutes is counted from Maghrib, not from sunset. Lisbon's Maghrib is sunset + 3
+// and its Isha is 77 minutes after that, which is how the provider's own rows read.
+//
+// `local` says whether this app computes the method on the device. It is false where the provider's
+// answer cannot be reproduced from these parameters, and a false row is not a promise: the app asks
+// the provider instead of printing a number it cannot stand behind.
+//   - 12 (France): at 48 degrees in June the 12-degree night is short and the provider shortens it
+//     with its own angle-based rule; measured against the provider's calendar for Paris in June 2026,
+//     Fajr and Isha came out ten minutes apart. This app fills a short night with the rule the person
+//     chose (utils/highLatitude.js), which is a different answer, so the two would disagree on the
+//     screen. Left to the provider.
+//   - 15 (Moonsighting Committee): its Isha is a seasonal formula (shafaq), not an angle, and cannot
+//     be reproduced from a table of angles at all.
+//   - 99 (custom): the provider's custom method carries whatever the caller passed, which this app
+//     never does and therefore cannot compute.
+//
+// The measurement behind the rows is in docs/PRAYER-LOCAL.md: Egypt's method 5 against Dar al-Ifta's
+// own published table for ten towns over December 2026, and every method below against the provider's
+// calendar for one month in a city of its own country.
+export const PRAYER_METHOD_PARAMS = {
+  0: { fajrAngle: 16, ishaAngle: 14, maghribAngle: 4, midnight: 'JAFARI', name: 'Shia Ithna-Ashari, Leva Institute, Qum' },
+  1: { fajrAngle: 18, ishaAngle: 18, name: 'University of Islamic Sciences, Karachi' },
+  2: { fajrAngle: 15, ishaAngle: 15, name: 'Islamic Society of North America (ISNA)' },
+  3: { fajrAngle: 18, ishaAngle: 17, name: 'Muslim World League' },
+  4: { fajrAngle: 18.5, ishaMinutes: 90, name: 'Umm Al-Qura University, Makkah' },
+  5: { fajrAngle: 19.5, ishaAngle: 17.5, name: 'Egyptian General Authority of Survey' },
+  7: { fajrAngle: 17.7, ishaAngle: 14, maghribAngle: 4.5, midnight: 'JAFARI', name: 'Institute of Geophysics, University of Tehran' },
+  8: { fajrAngle: 19.5, ishaMinutes: 90, name: 'Gulf Region' },
+  9: { fajrAngle: 18, ishaAngle: 17.5, name: 'Kuwait' },
+  10: { fajrAngle: 18, ishaMinutes: 90, name: 'Qatar' },
+  11: { fajrAngle: 20, ishaAngle: 18, name: 'Majlis Ugama Islam Singapura, Singapore' },
+  12: { fajrAngle: 12, ishaAngle: 12, local: false, name: 'Union Organization Islamic de France' },
+  13: { fajrAngle: 18, ishaAngle: 17, offsets: { Sunrise: -7, Dhuhr: 5, Asr: 4, Maghrib: 7 }, name: 'Diyanet İşleri Başkanlığı, Turkey (experimental)' },
+  14: { fajrAngle: 16, ishaAngle: 15, name: 'Spiritual Administration of Muslims of Russia' },
+  15: { local: false, name: 'Moonsighting Committee Worldwide (Moonsighting.com)' },
+  16: { fajrAngle: 18.2, ishaAngle: 18.2, offsets: { Dhuhr: 3, Maghrib: 3 }, name: 'Dubai (experimental)' },
+  17: { fajrAngle: 20, ishaAngle: 18, name: 'Jabatan Kemajuan Islam Malaysia (JAKIM)' },
+  18: { fajrAngle: 18, ishaAngle: 18, name: 'Tunisia' },
+  19: { fajrAngle: 18, ishaAngle: 17, name: 'Algeria' },
+  20: { fajrAngle: 20, ishaAngle: 18, name: 'Kementerian Agama Republik Indonesia' },
+  21: { fajrAngle: 19, ishaAngle: 17, offsets: { Dhuhr: 5, Maghrib: 5 }, name: 'Morocco' },
+  22: { fajrAngle: 18, ishaMinutes: 77, maghribMinutes: 3, offsets: { Dhuhr: 5 }, name: 'Comunidade Islamica de Lisboa' },
+  23: { fajrAngle: 18, ishaAngle: 18, maghribMinutes: 5, name: 'Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan' },
+  99: { local: false, name: 'Custom' },
+}
+
+// The parameters for one method, or null when the method is not one the device can compute. A row
+// without an angle at all (15, 99) has nothing to compute with, so it is refused here rather than
+// reaching the arithmetic and answering something plausible.
+export function prayerMethodParams(method) {
+  const id = Number(method)
+  if (!Number.isFinite(id)) return null
+  const row = PRAYER_METHOD_PARAMS[id]
+  if (!row || row.local === false) return null
+  if (!Number.isFinite(row.fajrAngle)) return null
+  if (!Number.isFinite(row.ishaAngle) && !Number.isFinite(row.ishaMinutes)) return null
+  return row
+}

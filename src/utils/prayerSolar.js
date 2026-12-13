@@ -108,10 +108,16 @@ export function solarDay({ dateKey, latitude, longitude, timezone }) {
 // app prints opens or closes a prayer window, and a minute printed before the event has started is a
 // minute a person can pray in and be early. A window that opens is rounded up ('up'); a window that
 // closes is floored ('down'). The epsilon keeps an exact minute exact under the ceiling.
+//
+// 'nearest' is for a whole day computed on the device: there is no window to protect, and the thing
+// the time is compared with is a published table. Dar al-Ifta's own daily table for ten Egyptian
+// towns, and the provider's calendar for six cities over 2026, both print the nearest minute — the
+// measurement is in docs/PRAYER-LOCAL.md, and rounding either way instead would put the app a minute
+// away from the mosque on most days.
 export function clockMinutes(minutes, suffix = '', round = 'down') {
   if (!Number.isFinite(minutes)) return ''
   const raw = ((minutes % 1440) + 1440) % 1440
-  const total = (round === 'up' ? Math.ceil(raw - 1e-9) : Math.floor(raw)) % 1440
+  const total = (round === 'up' ? Math.ceil(raw - 1e-9) : round === 'nearest' ? Math.round(raw) : Math.floor(raw)) % 1440
   const hour = Math.floor(total / 60)
   const minute = total - hour * 60
   return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}${suffix}`

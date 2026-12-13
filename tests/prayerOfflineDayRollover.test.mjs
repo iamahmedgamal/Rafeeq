@@ -31,11 +31,37 @@ test('a new day offline uses the cached month instead of going empty', async () 
   } finally { globalThis.fetch = realFetch; delete globalThis.localStorage; assert.ok(store) }
 })
 
-test('no cache and no network still surfaces the failure', async () => {
+test('no cache and no network still shows today, computed on the device', async () => {
   withStorage({})
   globalThis.fetch = () => Promise.reject(new Error('offline'))
   try {
     const { loadPrayerSchedule, prayerLocation } = await import('../src/utils/prayerSchedule.js')
-    await assert.rejects(() => loadPrayerSchedule(prayerLocation('Cairo', null), new Date('2026-12-06T10:00:00+02:00')))
+    const out = await loadPrayerSchedule(prayerLocation('Cairo', null), new Date('2026-12-06T10:00:00+02:00'))
+    assert.equal(out.snapshot.dateKey, '2026-12-06')
+    assert.equal(out.snapshot.timezone, 'Africa/Cairo')
+    assert.equal(out.snapshot.source, 'device', 'the screen must be able to say where these came from')
+    assert.equal(out.snapshot.offline, true)
+    assert.deepEqual(out.snapshot.method, { id: 5, name: 'Egyptian General Authority of Survey' })
+    // Cairo, 6 December 2026, Egyptian General Authority of Survey — the same six minutes Dar al-Ifta
+    // publishes for that day (tests/prayerLocal20261213.test.mjs holds the full measurement).
+    assert.deepEqual(out.snapshot.timings, { Fajr: '05:05', Sunrise: '06:37', Dhuhr: '11:46', Asr: '14:36', Maghrib: '16:55', Isha: '18:17' })
+    assert.equal(out.snapshot.gov, 'القاهرة')
+    assert.ok(out.calendar.some(day => day.dateKey > '2026-12-06'), 'the month ahead comes with it, so the next offline day has times')
+  } finally { globalThis.fetch = realFetch; delete globalThis.localStorage }
+})
+
+test('a place whose clock this app cannot name still surfaces the failure', async () => {
+  // A country picked on the screen while the phone is in another one: there is no clock to compute in
+  // without the provider, and a wrong clock is an hour of wrong prayer times. The screen keeps its
+  // honest empty state instead of a number nobody can stand behind.
+  withStorage({})
+  const realFetch = globalThis.fetch
+  globalThis.fetch = () => Promise.reject(new Error('offline'))
+  try {
+    const { loadPrayerSchedule, prayerLocation } = await import('../src/utils/prayerSchedule.js')
+    const here = Intl.DateTimeFormat().resolvedOptions().timeZone
+    const away = here === 'Asia/Tokyo' ? 'Africa/Lagos' : 'Asia/Tokyo'
+    const country = away === 'Asia/Tokyo' ? 'JP' : 'NG'
+    await assert.rejects(() => loadPrayerSchedule(prayerLocation('', null, country), new Date('2026-12-06T10:00:00+02:00')))
   } finally { globalThis.fetch = realFetch; delete globalThis.localStorage }
 })

@@ -6,6 +6,7 @@ import { prayerCountry } from '../data/prayerCountries.js'
 import { prayerCountryCities } from '../data/prayerCountryCities.js'
 import { countryForTimeZone } from '../data/timeZoneCountries.js'
 import { applyHighLatitudeToDays, readHighLatitudeRule } from './highLatitude.js'
+import { localMethodId, localPrayerDays, localTimeZone } from './prayerLocal.js'
 import { localeRegion, resolvePrayerCountry } from './deviceCountry.js'
 
 const snapshotKey = 'rafeeq_prayer_times'
@@ -107,17 +108,64 @@ export function readCachedPrayerSchedule() {
   const rejectedLegacyGps=Boolean(snapshot?.locationIsGps||snapshot?.coordTag)&&snapshot?.timezoneVersion!==2
   return rejectedLegacyGps?{snapshot:null,calendar:[],rejectedLegacyGps:true}:{snapshot,calendar:Array.isArray(calendar)?calendar:[],rejectedLegacyGps:false}
 }
-export function readPrayerSchedule(location) {
+
+const offlineNow = () => typeof navigator !== 'undefined' && navigator.onLine === false
+
+// Today's times computed on the device from the place the app already knows. The provider is asked
+// afterwards and replaces them when it answers; this is what the screen has until then, and all it
+// has when nothing answers at all.
+//
+// The country's published table and the high-latitude rule are applied to a computed day exactly as
+// they are applied to the provider's: the person follows one table, whichever way the numbers arrived.
+function deviceSchedule(location, now = new Date(), cachedZone = '') {
+  const timezone = localTimeZone(location, cachedZone, now)
+  if (!timezone) return null
+  const coords = Number.isFinite(location.latitude) && Number.isFinite(location.longitude)
+    ? [location.latitude, location.longitude]
+    : PRAYER_CITY_COORDS[location.city] || null
+  if (!coords) return null
+  const method = localMethodId(location, timezone)
+  const today = localDateKey(now, timezone)
+  let calendar = localPrayerDays({ startDateKey: today, latitude: coords[0], longitude: coords[1], timezone, method })
+  if (!calendar) return null
+  const code = String(location.countryCode || countryForTimeZone(timezone) || '').toUpperCase()
+  const override = countryOverride(code)
+  if (override) {
+    calendar = calendar.map(day => {
+      const timings = applyCountryOverride(day.timings, override, { dateKey: day.dateKey, latitude: coords[0], longitude: coords[1], timezone })
+      return timings === day.timings ? day : { ...day, countryTable: code, timings }
+    })
+  }
+  calendar = applyHighLatitudeToDays(calendar, { latitude: coords[0], longitude: coords[1], rule: readHighLatitudeRule() })
+  const current = calendar.find(day => day.dateKey === today)
+  if (!current) return null
+  const snapshot = { ...current, timezoneVersion: 2, source: 'device',
+    ...prayerSnapshotFields(location, countryPlace(location) || (location.coordTag ? 'حسب موقع الجهاز' : prayerCityLabel(location.city))) }
+  return { snapshot, calendar, refreshed: true }
+}
+
+export function readPrayerSchedule(location, now = new Date()) {
   const cached=readCachedPrayerSchedule(),{snapshot}=cached
-  return snapshot?.city === location.city && (snapshot.coordTag || '') === location.coordTag
-    && Boolean(snapshot.locationIsGps) === Boolean(location.coordTag)
-    ? cached : {snapshot:null,calendar:[],rejectedLegacyGps:cached.rejectedLegacyGps}
+  if (snapshot?.city === location.city && (snapshot.coordTag || '') === location.coordTag
+    && Boolean(snapshot.locationIsGps) === Boolean(location.coordTag)) return cached
+  // Nothing saved for this place: the device's own computation is the first paint, so the card has
+  // today's times before any network call finishes. A rejected legacy GPS snapshot is not a place to
+  // compute over — the caller is mid-migration and must not see new times on top of the old ones.
+  if (cached.rejectedLegacyGps) return { snapshot: null, calendar: [], rejectedLegacyGps: true }
+  const device = deviceSchedule(location, now)
+  return device
+    ? { snapshot: device.snapshot, calendar: device.calendar, rejectedLegacyGps: false, local: true }
+    : { snapshot: null, calendar: [], rejectedLegacyGps: false }
 }
 
 export function loadPrayerSchedule(location, now = new Date()) {
-  const cached = readPrayerSchedule(location)
+  const cached = readPrayerSchedule(location, now)
   const today = localDateKey(now, cached.snapshot?.timezone || deviceTimeZone())
-  if (cached.snapshot?.dateKey === today && cached.calendar?.some(day => day.dateKey > today)) {
+  // A provider answer for today with days still ahead of it is the corrected state. A device
+  // computation is not: the provider is asked again on the next open, so a phone that was offline at
+  // noon and online at night ends up showing the provider's own times and the table that belongs to
+  // them.
+  if (cached.snapshot?.source !== 'device' && cached.snapshot?.dateKey === today && cached.calendar?.some(day => day.dateKey > today)) {
     return Promise.resolve(cached)
   }
   // The cached month already carries today's row: a new day with no network must not leave the
@@ -126,15 +174,25 @@ export function loadPrayerSchedule(location, now = new Date()) {
   const key = JSON.stringify([location.city, location.coordTag, today])
   if (requests.has(key)) return requests.get(key)
   const promise = (async () => {
+    const device = deviceSchedule(location, now, cached.snapshot?.timezone || '')
     let calendar
     try {
-      calendar = await fetchPrayerCalendar(location, now, AbortSignal.timeout(15000))
+      if (offlineNow()) throw new Error('No connection')
+      // A device answer is already in hand, so the provider gets a shorter wait: a bad connection
+      // must not hold the card for fifteen seconds when the times are already known.
+      calendar = await fetchPrayerCalendar(location, now, AbortSignal.timeout(device ? 8000 : 15000))
     } catch (error) {
-      if (!cachedDay) throw error
-      const offlineSnapshot = { ...cachedDay, timezoneVersion: 2,
-        ...prayerSnapshotFields(location, countryPlace(location) || cached.snapshot?.gov || (location.coordTag ? 'حسب موقع الجهاز' : prayerCityLabel(location.city))),
-        offline: true }
-      return { snapshot: offlineSnapshot, calendar: cached.calendar, refreshed: false }
+      if (cachedDay) {
+        const offlineSnapshot = { ...cachedDay, timezoneVersion: 2,
+          ...(cached.snapshot?.source === 'device' || cachedDay.computed === 'device' ? { source: 'device' } : {}),
+          ...prayerSnapshotFields(location, countryPlace(location) || cached.snapshot?.gov || (location.coordTag ? 'حسب موقع الجهاز' : prayerCityLabel(location.city))),
+          offline: true }
+        return { snapshot: offlineSnapshot, calendar: cached.calendar, refreshed: false }
+      }
+      // Nothing saved and nobody answering: the device's own times are the honest answer, and the
+      // screen says where they came from.
+      if (device) return { ...device, offline: true }
+      throw error
     }
     const devicePlace = location.coordTag ? await resolveDevicePlace(location.latitude, location.longitude) : { city:'', country:'' }
     const deviceCity = devicePlace.city

@@ -324,6 +324,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const methodPhrase = methodPublished ? prayerMethodLabel(prayers?.method) : 'افتراضية (مفيش طريقة منشورة لبلدك عند AlAdhan)'
   const methodAngles = methodPublished ? (methodScope(shownMethodId)?.angles || '') : ''
   const methodBody = `محسوبة عبر AlAdhan ${methodPublished ? `بزوايا ${methodPhrase}` : `على طريقة ${methodPhrase}`}${methodAngles ? ` (${methodAngles})` : ''}`
+  // Where these numbers were worked out. A day computed on the device is the same method with the same
+  // angles, but saying the provider answered would name a source the times did not come from.
+  const deviceComputed = prayers?.source === 'device'
+  const deviceBody = `محسوبة على جهازك بنفس طريقة AlAdhan${methodPublished ? ` (${methodPhrase})` : ''}${methodAngles ? ` ${methodAngles}` : ''}، ومش محتاجة نت`
   // Egypt's authority publishes its own daily table, so a place in Egypt gets the link to compare
   // against: our numbers are within a minute of it and the difference belongs to the reader.
   const esaTableUrl = methodCountry === 'EG' ? 'https://www.esa.gov.eg/praytimes.aspx' : ''
@@ -1829,7 +1833,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               <p>المواقيت دي محسوبة على: {usingFallbackLocation(prayers,country,city)&&`${prayers?.gov||prayerCityLabel(city)||'موقعك'} · `}{prayers?.timezone?(prayers.timezone==='Africa/Cairo'?'توقيت مصر (Africa/Cairo)':prayers.timezone):deviceTimeZone()}. {zoneCountry&&!country?'المدينة دي جاية من توقيت الموبايل مش من موقعك. لو مش مكانك، اسمح بصلاحية الموقع أو اختار مدينتك من القايمة فوق.':'لو انت مش في مصر، اختار «حسب موقعي» من القايمة فوق واسمح بصلاحية الموقع، والمواقيت هتتظبط على مكانك الحالي حسب طريقة البلد اللي انت فيها.'}</p>
               <a href="https://www.dar-alifta.org/ar/articles/details/4085/" target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">إرشادات دار الإفتاء للصلاة في السفر</a>
             </details>
-            <details className="mt-3 text-xs text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">مصدر المواقيت</summary><p className="mt-2">{countryTable?`المواقيت دي على جدول ${countryTable.bodyPhrase} المنشور (قُرئ في ${countryTable.readAt})، وفيه ${overrideDetail(countryTable)}. ${countryTable.note||''}`:`المواقيت دي ${methodBody}، مش منشورة من جهة رسمية.${esaTableUrl?' ممكن تفرق دقيقة عن جدول الهيئة.':''}`} قارن المواقيت بأذان مسجدك المحلي.</p>{esaTableUrl&&<p className="mt-2"></p>}<p className="mt-2" data-testid="prayer-single-method">كل المواقيت الخمسة محسوبة بطريقة واحدة للبلد اللي انت فيه، والعصر مش محسوب بطريقة مختلفة عن الفجر والظهر والمغرب والعشاء.</p>{prayerCityNameNote(country)&&<p className="mt-2" data-testid="prayer-city-name-note">{prayerCityNameNote(country)}</p>}</details>
+            <details className="mt-3 text-xs text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">مصدر المواقيت</summary><p className="mt-2">{countryTable?`المواقيت دي على جدول ${countryTable.bodyPhrase} المنشور (قُرئ في ${countryTable.readAt})، وفيه ${overrideDetail(countryTable)}. ${countryTable.note||''}`:`${deviceComputed?deviceBody:`المواقيت دي ${methodBody}، مش منشورة من جهة رسمية`}.${esaTableUrl?' ممكن تفرق دقيقة عن جدول الهيئة.':''}`} قارن المواقيت بأذان مسجدك المحلي.</p>{esaTableUrl&&<p className="mt-2"></p>}<p className="mt-2" data-testid="prayer-single-method">كل المواقيت الخمسة محسوبة بطريقة واحدة للبلد اللي انت فيه، والعصر مش محسوب بطريقة مختلفة عن الفجر والظهر والمغرب والعشاء.</p>{prayerCityNameNote(country)&&<p className="mt-2" data-testid="prayer-city-name-note">{prayerCityNameNote(country)}</p>}</details>
           </div>
           {fasting && (
             <div className="rounded-3xl border border-amber-300/60 bg-amber-50 p-4 text-xs dark:border-amber-700/50 dark:bg-amber-950/30">

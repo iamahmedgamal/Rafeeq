@@ -62,7 +62,10 @@ test('prayer screen shows the visible method line, not a verified claim', () => 
   assert.match(src, /const methodPublished = Boolean\(methodCountry\) && isPublishedForCountry\(methodCountry, shownMethodId\)/)
   assert.match(src, /const methodPhrase = methodPublished \? prayerMethodLabel\(prayers\?\.method\) : 'افتراضية \(مفيش طريقة منشورة لبلدك عند AlAdhan\)'/)
   assert.match(src, /prayer-method-line[\s\S]{0,200}\{methodPhrase\}/)
-  assert.equal((src.match(/\{methodPhrase\}/g) || []).length, 4, 'method line and sources block read one phrase, in the published and the default wording')
+  // Five now, not four: the device-computed sentence added on 13 Dec names the same phrase a third way
+  // («محسوبة على جهازك بنفس طريقة AlAdhan») so a day worked out on the phone never claims the provider answered.
+  // The rule this guards is unchanged: one phrase, every place that names the method.
+  assert.equal((src.match(/\{methodPhrase\}/g) || []).length, 5, 'method line and sources block read one phrase, in the published, default and device wording')
   assert.doesNotMatch(src, /تم التحقق من المواقيت/)
 })
 
