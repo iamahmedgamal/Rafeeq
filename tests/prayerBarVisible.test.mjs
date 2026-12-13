@@ -13,7 +13,7 @@ const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
 
 test('the prayer card still draws its progress bar, 2dp and rounded', () => {
   assert.ok(home.includes('role="progressbar"'), 'the bar is on the card (v5 §1.1 item 2)')
-  assert.match(home, /className="mt-\[14px\] h-\[2px\] w-full shrink-0 overflow-hidden rounded-full"/, '2dp, 14dp below the row, shrink-0, rounded')
+  assert.match(home, /className="mt-\[14px\] h-\[4px\] w-full shrink-0 overflow-hidden rounded-full"/, '4dp, 14dp below the row, shrink-0, rounded')
   assert.ok(home.includes("className=\"rf-prayer-fill h-full rounded-full\""), 'the fill carries the class')
   assert.ok(home.includes('width:`${100-prayerProgress.pct}%`'), 'its width is the time left in the interval')
   assert.match(css, /\.rf-prayer-fill \{[^}]*transition: width 1s linear/, 'it advances with the clock')

@@ -17,5 +17,8 @@ test('the shared header icon button is 44x44', () => {
 test('the community exit has its own row, not a fourth transit action', () => {
   const row = transit.match(/data-testid="transit-mini-actions"[\s\S]*?\n      <\/div>/)[0]
   assert.doesNotMatch(row, /اسأل مجرب/, 'the community link is a way out of the screen, not a transit action')
-  assert.match(transit, /data-testid="transit-community-exit"/)
+  // Muse removed that row from the transport screen on 13 Dec, so it is gone rather than moved. What it protected
+  // still matters where a community exit exists: it is a way out of a screen, never a fourth action in a row of them.
+  assert.doesNotMatch(transit, /data-testid="transit-community-exit"/, 'the community row is out of the transport screen')
+  assert.doesNotMatch(transit, /transit-community-exit/, 'and nothing draws that row under another name')
 })

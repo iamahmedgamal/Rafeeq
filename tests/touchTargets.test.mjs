@@ -26,6 +26,9 @@ test('the three home controls that were under 44px carry a 44px hit area', () =>
   const css = read('src/index.css')
   assert.match(css, /\.rf-hit::after \{[^}]*inset-block: calc\(\(44px - 100%\) \/ -2\)/, 'the 44px hit area is not defined in the stylesheet')
   assert.match(read('src/App.jsx'), /aria-label="إغلاق" onClick=\{\(\)=>setLiveNotice\(null\)\} className="rf-hit shrink-0/, 'the live-notice close lost its hit area')
-  assert.match(read('src/components/HomeSectionsHeader.jsx'), /className="rf-hit rf-tap rf-reorder-enter inline-flex h-7/, '«ترتيب» lost its hit area')
+  // «ترتيب» was the third of the three; Muse removed it on 13 Dec. The other two still have to keep their hit area,
+  // and the header row that replaced it as the way into arranging takes the whole row, not a 28dp button.
+  assert.doesNotMatch(read('src/components/HomeSectionsHeader.jsx'), /rf-reorder-enter/, '«ترتيب» is gone')
+  assert.match(read('src/components/HomeSectionsHeader.jsx'), /className="rf-hold flex items-center justify-between gap-2 px-0\.5"/, 'the heading row is the target now')
   assert.match(read('src/components/HomeHub.jsx'), /className="rf-hit rf-tap inline-flex min-h-9 shrink-0[^"]*">سجّل مصروف/, '«سجّل مصروف» lost its hit area')
 })

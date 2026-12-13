@@ -26,8 +26,9 @@ test('the arrange control is gone from the home, and the hold went with it', () 
   // are moot and are replaced by this one rather than deleted silently. The open item they now point at: that
   // control was the only way into reorder mode, so the reorder bar can no longer be opened from here.
   assert.equal(header.includes('home-reorder-enter'), false, 'the arrange control is not on the home')
-  assert.equal(header.includes('rf-reorder-enter'), false, 'and its held-press handler went with it')
-  assert.equal(/onPointerDown=\{startHold\}/.test(header), false, 'no press starts a hold any more')
+  assert.equal(header.includes('rf-reorder-enter'), false, 'the old control class is still gone')
+  assert.ok(/data-testid="home-sections-header-hold"/.test(header), 'the heading row is the entry point now')
+  assert.ok(/onPointerDown=\{startHold\}/.test(header), 'and it starts the same half-second hold')
   assert.ok(/\{editOrder&&<span data-testid="home-reorder-bar"/.test(header), 'the reorder bar is still gated on editOrder')
 })
 

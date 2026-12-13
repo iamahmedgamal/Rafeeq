@@ -28,8 +28,21 @@ export default function HomeSectionsHeader({title,lang='ar',editOrder=false,hasU
   const endHold=()=>{ const pending=!!hold.current; clearHold(); if(pending) setNudge(true) }
   useEffect(()=>{ if(!nudge) return undefined; const t=setTimeout(()=>setNudge(false),2600); return ()=>clearTimeout(t) },[nudge])
   useEffect(()=>clearHold,[])
+  // Muse, 13 Dec: one quiet hint, once per person - «اضغط مطولًا للترتيب» at 12sp in grey, under the header. It is
+  // never shown again after the first launch that saw it, and never at all to someone who has already reordered,
+  // because their own saved order means they already know the gesture. Kept in the same place as their order.
+  const [hintSeen,setHintSeen]=useState(()=>{ try{ return localStorage.getItem('rfq_reorder_hint_seen')==='1' }catch{ return true } })
+  useEffect(()=>{ if(!hintSeen){ try{ localStorage.setItem('rfq_reorder_hint_seen','1') }catch{} } },[hintSeen])
   return <div data-testid="home-sections-header" className="space-y-1">
-    <div className="flex items-center justify-between gap-2 px-0.5">
+    {/* Muse, 13 Dec: the heading row itself is the way into arrange mode - a long press on «الأقسام الرئيسية», with no
+        visible button. The whole row takes the press, not only the words, and it gives press feedback so a hold does
+        not feel dead: the row dims and settles by a hair while the finger is down. */}
+    <div data-testid="home-sections-header-hold" role="button" tabIndex={0}
+      aria-label={ar?'اضغط مطولًا للترتيب':'Press and hold to arrange'}
+      onPointerDown={startHold} onPointerUp={endHold} onPointerCancel={clearHold} onPointerLeave={clearHold}
+      onContextMenu={e=>e.preventDefault()}
+      onKeyDown={e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); onEnter() } }}
+      className="rf-hold flex items-center justify-between gap-2 px-0.5">
       <h2 className="text-[14px] font-bold text-nile dark:text-white">{title}</h2>
       {/* Muse, 13 Dec: «ترتيب» is removed from the home. That was also the only way into reorder mode, so the
           reorder bar below is now unreachable from here until she says what should open it. */}
@@ -40,5 +53,6 @@ export default function HomeSectionsHeader({title,lang='ar',editOrder=false,hasU
       </span>}
     </div>
     {(editOrder||nudge)&&<p data-testid="home-reorder-hint" className="rf-page-enter px-0.5 pb-0.5 text-xs font-semibold text-slate-500 dark:text-slate-400">{ar?'اضغط مطوّل على أي قسم واسحبه للمكان اللي تحبه.':'Press and hold a card, then drag it where you want.'}</p>}
+    {!editOrder&&!hasUserOrder&&!hintSeen&&<p data-testid="home-reorder-hint-once" className="px-0.5 text-[12px] text-slate-500 dark:text-slate-400">{ar?'اضغط مطولًا للترتيب':'Press and hold to arrange'}</p>}
   </div>
 }

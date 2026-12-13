@@ -414,6 +414,11 @@ html.amoled {
    a 100% white fill with a hard edge between them at x=282 (390) and x=259 (360). The track is a groove, not a panel:
    14% white keeps the line and lets the fill be the only thing the eye stops on. */
 /* 13 Dec, Muse's locked card: the fill is the theme's brass, the track stays white at 14%. */
+/* Muse, 13 Dec: the sections header is a long-press target. It answers the finger while it is down, so a hold reads
+   as a press in progress rather than as a dead spot on the screen. */
+.rf-hold { touch-action: manipulation; -webkit-user-select: none; user-select: none;
+  transition: opacity .15s ease, transform .15s ease; }
+.rf-hold:active { opacity: .78; transform: scale(.996); }
 .rf-prayer-card { display: block; --rf-card-ink: #fff; --rf-card-2nd-ink: #fff; --rf-fasting-ink: #fff; --rf-card-amber-track: rgb(255 255 255 / .25); --rf-card-amber: #F4B942; }
 /* 9 Dec: both halves of the card are the same nile, so the seam between them was a white 18% line. It is
    the theme's own brass now, at 55%: the edge comes from a hairline in the theme's accent rather than from
@@ -431,6 +436,10 @@ html.amoled {
      of mine. Setting --rf-card-photo and --rf-card-overlay is all a photo needs. */
   background-image: var(--rf-card-overlay, none), var(--rf-card-photo, none);
   background-size: cover; background-position: center; }
+/* Muse, 13 Dec: the overlay over the photograph is 20% at the top and 55% at the bottom. It is a slot, so it is only
+   drawn once a photograph is set: `.rf-has-photo` is what the dashboard's choice turns on, and until then the card is
+   the flat surface it has always been - no darkening and no image of mine. */
+.rf-prayer-body.rf-has-photo { --rf-card-overlay: linear-gradient(180deg, rgb(0 0 0 / .20), rgb(0 0 0 / .55)); }
 .dark .rf-prayer-body { border-color: rgb(var(--c-night-line)); border-bottom-color: rgb(var(--c-brass) / .45); }
 /* Keep every descendant legible over the brand surface, even when it has a local text-color utility. */
 .rf-prayer-body * { color: #fff !important; }
@@ -1454,7 +1463,9 @@ html.dark [data-av-chip] { background-color: rgb(var(--c-night-2)) !important; b
 /* The live line: one 20dp line in a fixed 326dp box, so a Friday and a fasting day do not move the card. */
 .rf-prayer-live { width: 100%; max-width: 100%; height: 32px; line-height: 32px; font-size: 14px; font-weight: 500; letter-spacing: .1px; color: #fff; text-align: right; white-space: nowrap; }
 /* Muse, 13 Dec: the live line is white all the way through; the occasion keeps its weight, not a colour of its own. */
-.rf-prayer-live-occasion { color: #fff; font-weight: 600; }
+/* Muse, 13 Dec (final): the occasion is plain gold text - no frame, no capsule, no stroke, no border. */
+/* `.rf-prayer-body *` forces white with !important, so the gold needs the same weight to win on this span alone. */
+.rf-prayer-body .rf-prayer-live-occasion { color: #F4B942 !important; font-weight: 600; }
 .rf-prayer-live-sep { opacity: .5; font-weight: 400; margin: 0 2px; }
 /* The corrected v5 measurement: the Friday line is 242.3dp in the 326dp box (83.7dp spare) and the box holds at
    320dp, so the line never wraps and there is no width rule to add. Only the three-clause version overflowed, which is
