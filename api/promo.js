@@ -3,6 +3,7 @@ import { grantRenewalGrace } from '../server/_renewalGrace.js'
 import { submitPaymentReply } from '../server/_paymentReply.js'
 import { randomUUID } from 'node:crypto'
 import { PLAY_SCOPE, acknowledgePlaySubscription, allowedPlayProducts, carriedTerm, cleanPlayToken, entitlementFromSubscriptionV2, fetchPlaySubscription, isSupersededPurchase, mergedExpiry, playTokenId, termAfterRevoke } from '../server/_playVerify.js'
+import { RECONCILE_MAX_PER_RUN, RECONCILE_MAX_SCAN, isReconcileDue, reconcilePlan } from '../server/_playReconcile.js'
 import { isReceiptImage, isReceiptPdf } from '../src/utils/receiptImage.js'
 import { getProPlans } from '../src/utils/planPricing.js'
 import { savePaymentSubmission } from '../server/_paymentSubmission.js'
@@ -130,6 +131,55 @@ async function syncUserFamiliesPro(base, fsHeaders, uid, newExpIso, expectedPrev
   return { ok: failed === 0, failed }
 }
 
+// The other direction, and the raise, for a whole run at once. A family's Pro is the owner's term, so a term that
+// ends early - a Play refund, a purchase Google no longer honours - has to reach the family document too, or a whole
+// family keeps Pro with nothing behind it. Until now proExpiresAt was only ever raised, so a refund left the family
+// on Pro until the old expiry.
+//
+// One query and one write per family that has to move, instead of two subrequests per subscription: a Workers
+// free-plan invocation allows fifty subrequests, and the per-record version spent them on families.
+async function syncReconciledFamilies(base, fsHeaders, targets) {
+  const uids = [...targets.keys()].slice(0, 30)
+  if (!uids.length) return { ok: true, updated: 0, failed: 0 }
+  let failed = 0, updated = 0
+  try {
+    const fq = await fetch(`${base}:runQuery`, {
+      method: 'POST',
+      headers: fsHeaders,
+      body: JSON.stringify({
+        structuredQuery: {
+          from: [{ collectionId: 'families' }],
+          where: { fieldFilter: { field: { fieldPath: 'memberUids' }, op: 'ARRAY_CONTAINS_ANY', value: { arrayValue: { values: uids.map(uid => ({ stringValue: uid })) } } } },
+          limit: 30
+        }
+      })
+    })
+    if (!fq.ok) return { ok: false, updated: 0, failed: 1 }
+    const rows = await fq.json()
+    for (const row of rows) {
+      if (!row?.document?.name) continue
+      const family = fromFsDoc(row.document)
+      const target = targets.get(String(family.ownerUid || ''))
+      if (!target) continue
+      const next = Date.parse(String(target.expiresAt || ''))
+      const current = Date.parse(String(family.proExpiresAt || '')) || 0
+      if (!Number.isFinite(next) || current === next) continue
+      // A raise never takes a family term away and a pull never adds one: the family moves only in the direction the
+      // owner's own record just moved.
+      if (target.direction === 'raise' && current >= next) continue
+      if (target.direction === 'lower' && current <= next) continue
+      const write = partialUpdateWrite(row.document.name, {
+        proExpiresAt: new Date(next).toISOString(),
+        proUpdatedAt: new Date().toISOString()
+      }, { updateTime: row.document.updateTime })
+      const written = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: [write] }) }).catch(() => null)
+      if (written && written.ok) updated += 1
+      else failed += 1
+    }
+  } catch { failed += 1 }
+  return { ok: failed === 0, updated, failed }
+}
+
 export default async function handler(req, res) {
   if (applyCors(req, res, 'GET, POST, OPTIONS')) return
   if (req.method === 'OPTIONS') return res.status(204).end()
@@ -237,6 +287,137 @@ export default async function handler(req, res) {
       // A refused write means the hour did nothing, and a green run would hide that. The next run retries the same
       // records, so this answers a failure without losing anything.
       return res.status(commitFailed ? 500 : 200).json({ ok: commitFailed === 0, acked, revoked, kept, needsOwnerReview, commitFailed })
+    }
+
+    // The reconciliation pass. Verification only runs when a client opens the app, and the ack retry above only
+    // looks at records whose acknowledgement is pending, so a renewal, a refund or a cancellation never reached
+    // Firestore on its own. The app decides Pro from the record alone (tier, status, a future expiresAt), so a
+    // subscriber who renewed dropped out of Pro at the old expiry while still paying, and a refund kept Pro running.
+    // This walks the Google-backed subscriptions and asks Google again, then writes back only what Google reports.
+    // A Cloudflare Worker cron calls it with the same CRON_SECRET as the ack retry: no user token can reach it.
+    //
+    // mode 'due' is the hourly pass (records whose term ends within two hours or ended within the last day), mode
+    // 'full' is the daily pass over every Google-backed record. A run reads at most RECONCILE_MAX_PER_RUN records,
+    // longest-since-checked first, and answers how many due records it left for the next run: a rotation nobody can
+    // see is how a stale subscription survives for weeks.
+    if (action === 'play_reconcile') {
+      const cronSecret = process.env.CRON_SECRET
+      if (!cronSecret || req.headers.authorization !== `Bearer ${cronSecret}`) return res.status(401).json({ error: 'auth' })
+      const mode = req.body?.mode === 'full' ? 'full' : 'due'
+      const playSa = process.env.PLAY_SERVICE_ACCOUNT_JSON ? JSON.parse(process.env.PLAY_SERVICE_ACCOUNT_JSON) : sa
+      const playAccess = await getGoogleAccessToken(playSa, [PLAY_SCOPE])
+      const docRoot = `projects/${sa.project_id}/databases/(default)/documents`
+      const allowed = allowedPlayProducts()
+      const nowMs = Date.now(), nowIso = new Date(nowMs).toISOString()
+      const rows = []
+      // Only a subscription bought on Google carries the token id its purchase record is keyed by. Anything else
+      // (a receipt, a code, an owner grant) is not Google's to reconcile and is never touched here.
+      for (let offset = 0; offset < RECONCILE_MAX_SCAN; offset += 100) {
+        const page = await fetch(`${base}:runQuery`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ structuredQuery: {
+          from: [{ collectionId: 'subscriptions' }],
+          where: { unaryFilter: { field: { fieldPath: 'playTokenId' }, op: 'IS_NOT_NULL' } },
+          limit: 100,
+          offset
+        } }) }).catch(() => null)
+        if (!page || !page.ok) return res.status(503).json({ error: 'تعذر قراءة الاشتراكات.' })
+        const batch = (await page.json()).map(row => row?.document).filter(Boolean)
+        rows.push(...batch)
+        if (batch.length < 100) break
+      }
+      const scanned = rows.map(doc => ({ doc, sub: fromFsDoc(doc), uid: String(fromFsDoc(doc).uid || doc.name.split('/').pop() || '').trim() }))
+        .filter(row => isSafeId(row.uid) && String(row.sub.playTokenId || '').trim())
+      const due = scanned.filter(row => mode === 'full' || isReconcileDue(row.sub, nowMs))
+      const work = due
+        .slice()
+        .sort((a, b) => (Date.parse(String(a.sub.lastReconciledAt || '')) || 0) - (Date.parse(String(b.sub.lastReconciledAt || '')) || 0))
+        .slice(0, RECONCILE_MAX_PER_RUN)
+      const counts = { checked: 0, updated: 0, extended: 0, revoked: 0, carried: 0, graced: 0, superseded: 0, kept: 0, review: 0, commitFailed: 0, familyFailed: 0, familyUpdated: 0 }
+      const familyTargets = new Map()
+      for (const { doc, sub, uid } of work) {
+        counts.checked++
+        const tokenId = String(sub.playTokenId || '').trim()
+        const purchaseRes = await fetch(`${base}/playPurchases/${encodeURIComponent(tokenId)}`, { headers: fsHeaders }).catch(() => null)
+        const purchase = purchaseRes && purchaseRes.ok ? fromFsDoc(await purchaseRes.json()) : null
+        let token = String(purchase?.purchaseToken || '')
+        let verifiedTokenId = tokenId
+        let got = token ? await fetchPlaySubscription(token, playAccess).catch(() => ({ error: 'network' })) : { error: 'no_token' }
+        let plan = reconcilePlan({ sub, data: got.data, error: got.error, allowed, nowMs })
+        // Google replaced the token (an upgrade, a downgrade or a resubscribe) and the client recorded which one
+        // replaced it. The replacement holds the live term, so one hop is followed and never a loop.
+        if (plan.action === 'superseded') {
+          const nextId = String(purchase?.supersededBy || '').trim()
+          const nextRes = nextId ? await fetch(`${base}/playPurchases/${encodeURIComponent(nextId)}`, { headers: fsHeaders }).catch(() => null) : null
+          const nextPurchase = nextRes && nextRes.ok ? fromFsDoc(await nextRes.json()) : null
+          const nextToken = String(nextPurchase?.purchaseToken || '')
+          if (nextToken) {
+            const nextGot = await fetchPlaySubscription(nextToken, playAccess).catch(() => ({ error: 'network' }))
+            const nextPlan = reconcilePlan({ sub, data: nextGot.data, error: nextGot.error, allowed, nowMs })
+            if (nextPlan.action !== 'superseded') { plan = nextPlan; verifiedTokenId = nextId }
+          }
+        }
+        const bookkeeping = { lastReconciledAt: nowIso, lastReconcileMode: mode, lastReconcileState: String(plan.state || plan.reason || '') }
+        const audit = (label, extra = {}) => partialUpdateWrite(`${docRoot}/proAuditLogs/play_reconcile_${uid}_${nowMs}`, {
+          action: label, uid, mode, reason: plan.reason || '', state: plan.state || '', at: nowIso, ...extra
+        }, { exists: false })
+        const writes = []
+        if (plan.action === 'review') {
+          counts.review++
+          writes.push(partialUpdateWrite(doc.name, { ...bookkeeping, needsOwnerReview: true, needsOwnerReviewAt: sub.needsOwnerReviewAt || nowIso }, { updateTime: doc.updateTime }))
+          writes.push(audit('play_reconcile_review'))
+        } else if (plan.action === 'superseded') {
+          counts.superseded++
+          writes.push(partialUpdateWrite(doc.name, { ...bookkeeping, supersededAt: sub.supersededAt || nowIso, supersededReason: 'linked_purchase_token', needsOwnerReview: true, needsOwnerReviewAt: sub.needsOwnerReviewAt || nowIso }, { updateTime: doc.updateTime }))
+          writes.push(audit('play_reconcile_superseded'))
+        } else if (plan.action === 'keep' || plan.action === 'active') {
+          if (plan.action === 'active' && Object.keys(plan.changed).length) {
+            counts.updated++
+            if (Date.parse(String(plan.patch.expiresAt || '')) > Date.parse(String(sub.expiresAt || ''))) counts.extended++
+            const patch = { ...plan.changed, ...bookkeeping }
+            if (verifiedTokenId !== tokenId) patch.playTokenId = verifiedTokenId
+            writes.push(partialUpdateWrite(doc.name, patch, { updateTime: doc.updateTime }))
+            writes.push(partialUpdateWrite(`${docRoot}/communityProfiles/${uid}`, { isPro: true, proAppearanceUntil: plan.patch.expiresAt, updatedAt: nowIso }))
+            writes.push(audit('play_reconcile_active', { expiresAt: plan.patch.expiresAt }))
+          } else {
+            counts.kept++
+            writes.push(partialUpdateWrite(doc.name, bookkeeping, { updateTime: doc.updateTime }))
+          }
+        } else {
+          // grace, carry or revoke: the term Google reports has ended and only what the account already holds is left.
+          counts[plan.action === 'grace' ? 'graced' : plan.action === 'carry' ? 'carried' : 'revoked']++
+          const patch = { ...plan.changed, ...bookkeeping }
+          if (verifiedTokenId !== tokenId) patch.playTokenId = verifiedTokenId
+          writes.push(partialUpdateWrite(doc.name, patch, { updateTime: doc.updateTime }))
+          if (plan.action !== 'grace') {
+            const keepPro = plan.action === 'carry'
+            writes.push(partialUpdateWrite(`${docRoot}/communityProfiles/${uid}`, { isPro: keepPro, proAppearanceUntil: keepPro ? plan.patch.expiresAt : '', updatedAt: nowIso }))
+          }
+          writes.push(audit(`play_reconcile_${plan.action}`, { previous: { tier: sub.tier || '', status: sub.status || '', expiresAt: sub.expiresAt || '' }, expiresAt: plan.patch.expiresAt || '' }))
+        }
+        const committed = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) }).catch(() => null)
+        if (!(committed && committed.ok)) { counts.commitFailed++; continue }
+        const nextExpiry = String(plan.patch.expiresAt || '')
+        if (plan.action === 'active' && Date.parse(nextExpiry) > Date.parse(String(sub.expiresAt || ''))) {
+          familyTargets.set(uid, { expiresAt: nextExpiry, direction: 'raise' })
+        }
+        // The owner's term moved earlier than the family's: the family's Pro is his, so it ends with his.
+        if ((plan.action === 'revoke' || plan.action === 'carry') && Date.parse(nextExpiry) < Date.parse(String(sub.expiresAt || ''))) {
+          familyTargets.set(uid, { expiresAt: nextExpiry, direction: 'lower' })
+        }
+      }
+      if (familyTargets.size) {
+        const families = await syncReconciledFamilies(base, fsHeaders, familyTargets)
+        counts.familyUpdated = families.updated
+        if (!families.ok) counts.familyFailed += families.failed
+      }
+      return res.status(counts.commitFailed ? 500 : 200).json({
+        ok: counts.commitFailed === 0,
+        mode,
+        scanned: scanned.length,
+        due: due.length,
+        processed: work.length,
+        skipped: Math.max(0, due.length - work.length),
+        ...counts
+      })
     }
 
     if (action === 'play_verify') {

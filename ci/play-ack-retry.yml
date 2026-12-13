@@ -1,3 +1,8 @@
+# NOT REGISTERED, AND NEVER HAS BEEN. GitHub only reads .github/workflows, so this file has never fired. It is kept
+# only so nobody re-adds it: the live schedule is workers/play-reconcile (a Cloudflare Worker cron, free), which calls
+# both play_reconcile and play_ack_retry. Scheduling on GitHub is also against the owner's rule that nothing builds or
+# runs there. Do not move this file into .github/workflows.
+#
 # Hourly retry for Google Play purchases whose acknowledgement failed. The grant is already on the account and Google
 # refunds an unacknowledged purchase after three days, so this runs every hour until Google takes the ack. The endpoint
 # reads the pending subscriptions itself: this job sends the secret and nothing else, and no user data passes through it.

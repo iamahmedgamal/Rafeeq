@@ -1,0 +1,19 @@
+# Hourly trigger for the Google Play subscription lifecycle. Both jobs are actions on api/promo.js behind
+# CRON_SECRET: play_reconcile re-reads every Google-backed subscription from Google (a renewal, a refund or a
+# cancellation never reached Firestore on its own) and play_ack_retry acknowledges purchases whose ack failed,
+# because Google auto-refunds an unacknowledged purchase after three days.
+#
+# A Worker cron, not GitHub Actions: Actions minutes are a hard cap on this project and Ahmed ruled that nothing
+# scheduled runs there. On the Workers free plan the trigger costs nothing. The old ci/play-ack-retry.yml is not
+# registered by GitHub (only .github/workflows is) and has never fired.
+#
+# Deploy: wrangler deploy, then wrangler secret put CRON_SECRET with the same value the Pages project holds.
+name = "rafeeq-play-reconcile"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["5 * * * *"]
+
+[vars]
+API_BASE = "https://rafeeq-eg.pages.dev"

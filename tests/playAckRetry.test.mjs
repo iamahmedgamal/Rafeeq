@@ -6,7 +6,6 @@ import { splitPlayPurchases, isTestPlayPurchase } from '../src/admin/playPurchas
 const read = path => fs.readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const promo = read('api/promo.js')
 const notify = read('api/notify.js')
-const workflow = read('ci/play-ack-retry.yml')
 const ack = promo.slice(promo.indexOf("if (action === 'play_ack_retry')"))
 
 test('the tickets scope is "not closed", so a status added tomorrow still counts', () => {
@@ -62,12 +61,19 @@ test('the purchase record keeps what the retry needs to talk to Google', () => {
   assert.match(promo, /ackPending: true, ackFailedAt: nowIso/)
 })
 
-test('the hourly workflow exists and fails loudly when the secret is missing', () => {
-  assert.match(workflow, /schedule:/)
-  assert.match(workflow, /cron: '17 \* \* \* \*'/)
-  assert.match(workflow, /secrets\.CRON_SECRET/)
-  assert.match(workflow, /"action":"play_ack_retry"/)
-  assert.match(workflow, /if \[ "\$code" != "200" \]/)
+test('the retry is scheduled by the thing that actually runs, not by a file GitHub ignores', () => {
+  // This test used to assert that ci/play-ack-retry.yml exists and carries an hourly cron. GitHub only registers
+  // .github/workflows, so that file never fired and the suite went green over a job that had never run. What has to
+  // exist is the scheduler that runs: the Worker cron, which calls both actions.
+  assert.equal(fs.existsSync(new URL('../.github/workflows/play-ack-retry.yml', import.meta.url)), false)
+  const worker = read('workers/play-reconcile/src/index.js')
+  const toml = read('workers/play-reconcile/wrangler.toml')
+  assert.match(toml, /crons = \["5 \* \* \* \*"\]/, 'a Worker cron is the schedule')
+  assert.match(worker, /action: 'play_ack_retry'/, 'the worker fires the retry')
+  assert.match(worker, /CRON_SECRET/, 'and it carries the secret the endpoint wants')
+  assert.match(worker, /if \(!secret\)/, 'a missing secret is loud, not a quiet no-op')
+  // The endpoint itself still has to answer to the secret and to nobody else.
+  assert.match(promo, /if \(action === 'play_ack_retry'\)/)
 })
 
 test('a test purchase is kept out of the money rows and stays visible', () => {
