@@ -130,11 +130,11 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   // profiles + 50 payments) and 'ai' (50 usage rows) were in this list and nothing on this screen renders
   // them: 150 documents per open, every open, for nothing. Both are still one press away in «أدوات», and
   // their own sections read their own pages.
-  // The counts family is not read on open. It was the biggest recurring cost of a home open - several server-side
-  // counts plus one count per version - and it fired every time anyone opened the console. It is read when a section
-  // that needs it is opened, and the answer is cached for the session (Admin.jsx keeps it), so the next open inside
-  // the same session reads nothing. The cards show «لسه» until it lands, which is the truth.
-  const AUTO_FAMILIES=['users','queues','release']
+  // The counts family is read on open again, because a home screen that opens on «لسه» placeholders is not a product.
+  // What makes that affordable is the session cache in Admin.jsx: the first open in a session pays for the counts,
+  // every later open inside the same session reads them from the session and costs nothing. «اقرأ العدادات» stays as
+  // the refresh for a number that has to be current right now.
+  const AUTO_FAMILIES=['users','counts','queues','release']
   const autoBusy=useRef(false)
   const [eventsCap,setEventsCap]=useState(EVENTS_SAMPLE_LIGHT)
   const runAutoLoad=async()=>{

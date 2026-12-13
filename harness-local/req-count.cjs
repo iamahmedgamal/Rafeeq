@@ -61,6 +61,14 @@ const kindOf = url => {
   for (let n = 0; n < 200; n++) { if (await ev("!!document.querySelector('#admin-main')")) break; await sleep(100) }
   await sleep(9000)   // let every mount-time read and listener settle
 
+  const firstOpen = seen.length
+  // A second open inside the same session: a reload keeps sessionStorage, so the session cache is still there.
+  seen.length = 0
+  await send('Page.reload')
+  await sleep(1200)
+  for (let n = 0; n < 200; n++) { if (await ev("!!document.querySelector('#admin-main')")) break; await sleep(100) }
+  await sleep(9000)
+  const secondOpen = seen.length
   const byKind = {}
   for (const s of seen) byKind[s.kind] = (byKind[s.kind] || 0) + 1
   const collections = {}
@@ -68,6 +76,6 @@ const kindOf = url => {
     const m = s.url.match(/documents\/([A-Za-z_]+)/)
     if (m) collections[m[1]] = (collections[m[1]] || 0) + 1
   }
-  console.log(JSON.stringify({ requests: seen.length, byKind, collectionsTouched: Object.keys(collections).length }, null, 2))
+  console.log(JSON.stringify({ firstOpen, secondOpen, secondByKind: byKind, collectionsTouched: Object.keys(collections).length }, null, 2))
   ch.kill(); process.exit(0)
 })().catch(e => { ch.kill(); console.error('req-count failed:', e.message); process.exit(1) })

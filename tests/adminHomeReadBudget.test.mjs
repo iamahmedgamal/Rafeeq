@@ -12,11 +12,10 @@ import { readCountCache, writeCountCache, withCountCache, COUNT_READERS, readSes
 const source = fs.readFileSync(new URL('../src/admin/AdminOverview.jsx', import.meta.url), 'utf8')
 const autoLine = source.match(/const AUTO_FAMILIES=\[([^\]]*)\]/)
 
-test('the home screen does not read the counts family on open', () => {
+test('the home screen reads the counts family on open, once per session', () => {
   assert.ok(autoLine, 'AUTO_FAMILIES is where the home screen declares what it reads on open')
   const families = autoLine[1].split(',').map(x => x.trim().replace(/^'|'$/g, '')).filter(Boolean)
-  assert.ok(!families.includes('counts'), 'counts must not be read on open: it is the biggest recurring bucket')
-  assert.deepEqual(families, ['users', 'queues', 'release'], 'the automatic set is the one that was agreed')
+  assert.deepEqual(families, ['users', 'counts', 'queues', 'release'], 'the home opens on real numbers, and the session cache pays for them once')
 })
 
 test('a count read is answered from the session the second time, without touching Firestore', async () => {
