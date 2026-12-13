@@ -101,7 +101,7 @@ export async function reviewPayment({ base, projectId, headers, staff, requestId
       code, reservedForUid: uid, packageName: 'رفيق برو', durationDays: days, maxUses: 1,
       usedCount: 0, active: true, createdBy: staff.email, createdAt: nowIso, startsAt: nowIso
     }, { exists: false }))
-    const message = `تم تأكيد طلب الدفع (${requestId}). كود تفعيل رفيق برو (${days} يوم): ${code}`
+    const message = `تم تأكيد طلب الدفع (${requestId}). كود تفعيل رفيق Pro (${days} يوم): ${code}`
     const ticketNotice = partialUpdateWrite(path('tickets', `payment_${requestId}`), {
       uid, email: payment.email || '', name: payment.displayName || '',
       serviceId: 'admin_dm', serviceName: 'رسالة من إدارة رفيق', kind: 'رسالة من الإدارة',

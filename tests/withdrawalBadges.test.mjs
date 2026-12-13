@@ -23,7 +23,7 @@ test('five comments down to four takes مساعد نشط with it', () => {
   assert.deepEqual(patch.fields, { commentsCount: 4, badges: [] })
 })
 
-test('a manual badge is not lost when a counter drops, and neither is رفيق برو', () => {
+test('a manual badge is not lost when a counter drops, and neither is رفيق Pro', () => {
   const manual = withdrawalPatch({ profile: member({ postsCount: 1, manualBadges: ['organized'], badges: ['organized'] }), next: { postsCount: 0 } })
   assert.deepEqual(manual.fields, { postsCount: 0 })
   assert.equal('badges' in manual.fields, false, 'a badge that did not change is not rewritten')

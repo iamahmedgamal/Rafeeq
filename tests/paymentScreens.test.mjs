@@ -438,7 +438,7 @@ test('the owner dialog: no approval without the reference, reject needs none, an
     await settle(30)
     assert.equal(confirm().disabled, false, 'typing the reference arms the approval')
     click(confirm())
-    await waitFor(() => /تم تفعيل رفيق برو/.test(text()), 'the approved message')
+    await waitFor(() => /تم تفعيل رفيق Pro/.test(text()), 'the approved message')
     assert.equal(calls.length, 1)
     assert.equal(calls[0].body.action, 'admin_review_payment')
     assert.equal(calls[0].body.decision, 'activate')

@@ -12,8 +12,8 @@ const payment = { requestId: 'REQ-1042', until: '2027-01-15' }
 test('with nothing stored the code string is what goes out', () => {
   const out = renderNotification('payment_activated', payment, {})
   assert.equal(out.source, 'code')
-  assert.equal(out.title, 'تم تفعيل رفيق برو')
-  assert.equal(out.body, 'تم تأكيد طلب الدفع (REQ-1042) وتفعيل رفيق برو لحد 2027-01-15.')
+  assert.equal(out.title, 'تم تفعيل رفيق Pro')
+  assert.equal(out.body, 'تم تأكيد طلب الدفع (REQ-1042) وتفعيل رفيق Pro لحد 2027-01-15.')
 })
 
 test('a stored template replaces the code string and keeps the values', () => {

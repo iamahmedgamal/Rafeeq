@@ -13,7 +13,7 @@ const policy = { freeChildren: 1, proMembers: 12, freeDocuments: 1, proDocuments
 test('the two column heads are Arabic', () => {
   assert.ok(!/>Free</.test(card), 'a hard-coded English «Free» is back in the table, whatever its tag or class')
   assert.match(card, /\{lang==='en'\?'Free':'المجاني'\}/)
-  assert.match(card, /\{lang==='en'\?'Pro':'برو'\}/)
+  assert.match(card, /\{lang==='en'\?'Pro':'Pro'\}/)
 })
 
 test('the limits read the same way in both columns', () => {

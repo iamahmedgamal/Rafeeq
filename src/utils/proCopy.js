@@ -12,7 +12,7 @@ export function proComparisonRows(policy, lang = 'ar') {
   ]
 }
 const LIMIT_TEXT = {
-  document: p => ({ ar: `الباقة المجانية بتحفظ ${p.freeDocuments} مستند في الخزنة. مع رفيق برو لحد ${p.proDocuments} مستند. مستنداتك الحالية بتفضل محفوظة.`, en: `Free keeps ${p.freeDocuments} vault document. Rafeeq Pro keeps up to ${p.proDocuments}. Your saved documents stay.` })
+  document: p => ({ ar: `الباقة المجانية بتحفظ ${p.freeDocuments} مستند في الخزنة. مع رفيق Pro لحد ${p.proDocuments} مستند. مستنداتك الحالية بتفضل محفوظة.`, en: `Free keeps ${p.freeDocuments} vault document. Rafeeq Pro keeps up to ${p.proDocuments}. Your saved documents stay.` })
 }
 export function proLimitMessage(kind, policy, lang = 'ar', isPro = false) {
   const key = isPro && kind === 'child' ? 'member' : kind
@@ -24,7 +24,7 @@ export function proBenefits(policy = {}) {
   return Object.freeze([
   `مستندات أكتر في الخزنة (لحد ${docs}) مع فلتر حسب نوع المستند.`,
   'حد يومي أعلى لأسئلة مساعد رفيق.',
-  'سمات ألوان وأفاتارات وإطارات حصرية، اسم متوهج، وشارة «رفيق برو».',
+  'سمات ألوان وأفاتارات وإطارات حصرية، اسم متوهج، وشارة «رفيق Pro».',
   'أشكال إضافية لبطاقات رفيق (ذهبي، زمردي، ليلي).',
   'تعديل منشوراتك في المجتمع في أي وقت (المجاني: أول 15 دقيقة بعد النشر).',
   'تصدير مصروفاتك كملف CSV وتقرير PDF شهري، ونسخة احتياطية مشفرة للخزنة والمصروفات.'

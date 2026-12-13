@@ -695,7 +695,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
 
             <div>
               <p className="mb-1 font-bold">البادجات اليدوية:</p>
-              {/* Only the badges with no rule to earn them. The rest are earned from counters or come with رفيق برو, and
+              {/* Only the badges with no rule to earn them. The rest are earned from counters or come with رفيق Pro, and
                   the server refuses them here anyway, so offering them would only produce a save that fails. */}
               <div className="flex flex-wrap gap-1.5">
                 {Object.values(BADGE_DEFS).filter(b => canGrantBadgeManually(b.id)).map(b => {

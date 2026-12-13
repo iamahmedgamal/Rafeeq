@@ -118,7 +118,7 @@ export function useSubscription() {
         startsAt: familyDoc.proUpdatedAt || '',
         expiresAt: familyDoc.proExpiresAt,
         ownExpiresAt: own.expiresAt,
-        packageName: 'رفيق برو (عائلي)',
+        packageName: 'رفيق Pro (عائلي)',
         loading
       }
     }

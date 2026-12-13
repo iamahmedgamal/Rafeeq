@@ -8,7 +8,7 @@ export const CARD_PALETTES = Object.freeze({
   nile:{ label:'النيل', background:'#F0F8F4', accent:'#123F46' },
   sand:{ label:'البردي', background:'#FFF8E8', accent:'#78350F' },
   sea:{ label:'البحر', background:'#EFF7FF', accent:'#0C4A6E' },
-  // الخلفية الغامقة متاحة للكل مش لـ«برو»: بطاقة بيضاء في الوضع الغامق بتبقى فلاشة في العين.
+  // الخلفية الغامقة متاحة للكل مش لـ«Pro»: بطاقة بيضاء في الوضع الغامق بتبقى فلاشة في العين.
   night:{ label:'ليلي', background:'#0F172A', accent:'#E2E8F0', dark:true }
 })
 // Pro-only card looks: [start, end, ink, accent] replace the kind colours. The core look stays free.

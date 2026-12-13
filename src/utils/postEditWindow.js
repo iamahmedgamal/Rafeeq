@@ -13,4 +13,4 @@ export function postEditAllowed(createdAt, isPro, now = Date.now()) {
   const age = now - created
   return age >= -60000 && age <= POST_EDIT_FREE_MINUTES * 60000
 }
-export const POST_EDIT_LOCKED_MESSAGE = 'التعديل مجاني لأول 15 دقيقة بعد النشر. بعد كده التعديل لمشتركي رفيق برو.'
+export const POST_EDIT_LOCKED_MESSAGE = 'التعديل مجاني لأول 15 دقيقة بعد النشر. بعد كده التعديل لمشتركي رفيق Pro.'

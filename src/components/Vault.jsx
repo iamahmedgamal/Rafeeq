@@ -894,7 +894,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
           <button type="button" onClick={()=>chooseActive(d.id)} className="rounded-lg border border-line px-3 py-2 text-xs">{en?'Keep active on Free':'اختار كمستند نشط'}</button>
           {/* The document is the person's own: export stays open on every document, and the lock is only
               about working inside the app. Saying it here keeps it from being a surprise. */}
-          <p className="text-xs text-slate-500 dark:text-slate-400">{en?'Export works on every document. Viewing and editing inside the app needs Rafeeq Pro.':'التصدير متاح لكل المستندات، بس العرض والتعديل جوه التطبيق محتاج رفيق برو.'}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">{en?'Export works on every document. Viewing and editing inside the app needs Rafeeq Pro.':'التصدير متاح لكل المستندات، بس العرض والتعديل جوه التطبيق محتاج رفيق Pro.'}</p>
         </div>}
         {!locked&&<div className="flex gap-2 overflow-x-auto">{list.map((src,i)=><img key={i} src={src} alt={d.title} onClick={()=>setView(d)} className="h-24 w-32 shrink-0 cursor-pointer rounded-xl object-cover border border-slate-200 dark:border-night-line transition-opacity active:opacity-[.88]"/>)}</div>}
         <div className="flex flex-wrap gap-2 text-xs">

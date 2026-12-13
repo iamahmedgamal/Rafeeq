@@ -20,12 +20,12 @@ const serverSays = (status, body) => async () => ({
   json: async () => body,
 })
 
-// 1) Play purchase → «تم تفعيل رفيق برو»
+// 1) Play purchase → «تم تفعيل رفيق Pro»
 test('a 200 whose body says the activation failed is a failure, not an active subscription', async () => {
   await assert.rejects(
     () => verifyWithServer('purchase-token', getIdToken, serverSays(200, { ok: false, error: 'الاشتراك مش فعّال حالياً على جوجل بلاي' })),
     /مش فعّال/,
-    'the body said no; the screen must not say «تم تفعيل رفيق برو»',
+    'the body said no; the screen must not say «تم تفعيل رفيق Pro»',
   )
 })
 

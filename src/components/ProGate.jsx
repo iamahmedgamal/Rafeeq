@@ -3,7 +3,7 @@ import { useSubscription } from '../utils/pro'
 import { LoadingState } from './ui/StateViews'
 import SubscriptionCard from './SubscriptionCard'
 
-export default function ProGate({ title = 'ميزة رفيق برو', description = '', children }) {
+export default function ProGate({ title = 'ميزة رفيق Pro', description = '', children }) {
   const { isPro, loading } = useSubscription()
 
   if (loading) return <LoadingState text="جاري التحقق من حالة الاشتراك..." />

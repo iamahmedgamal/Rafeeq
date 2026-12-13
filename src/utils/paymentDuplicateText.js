@@ -14,7 +14,7 @@ export const PROOF_ALREADY_CANCELLED = 'الإيصال ده اتقدّم قبل 
 
 export const PROOF_ALREADY_FAILED = 'الإيصال ده اتقدّم قبل كده والطلب فشل — ارفع إيصال جديد أو كلّم الدعم.'
 
-export const PROOF_ALREADY_REFUNDED = 'الإيصال ده اتقدّم قبل كده والطلب اترجع مبلغه — لو لسه عايز البرو ارفع إيصال جديد.'
+export const PROOF_ALREADY_REFUNDED = 'الإيصال ده اتقدّم قبل كده والطلب اترجع مبلغه — لو لسه عايز Pro ارفع إيصال جديد.'
 
 const SETTLED = {
   rejected: PROOF_ALREADY_REJECTED,
