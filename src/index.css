@@ -326,9 +326,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
    the movement goes. */
 /* 10 Dec: the mark sat 6px above the tab bar and a tap on its lower half landed on the tab underneath it, so the
    assistant opened the profile screen. It now clears the bar by a full button height and sits above the nav. */
-.rf-ask-entry { position: fixed; inset-inline-end: 14px; bottom: calc(env(safe-area-inset-bottom, 0px) + 104px); z-index: 45; display: block; }
+/* Muse, 13 Dec: the mark sits on the right, and the button is the app's own nile. In RTL the inline start is the right. */
+.rf-ask-entry { position: fixed; inset-inline-start: 14px; bottom: calc(env(safe-area-inset-bottom, 0px) + 104px); z-index: 45; display: block; }
 .rf-ask-entry-btn { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
-  border: 1px solid rgb(var(--c-line)); background: #fff; box-shadow: 0 8px 20px rgb(18 63 70 / .18); }
+  border: 1px solid rgb(var(--c-line)); background: #123F46; box-shadow: 0 8px 20px rgb(18 63 70 / .18); }
 .dark .rf-ask-entry-btn { border-color: rgb(var(--c-night-line)); background: rgb(var(--c-night-2)); }
 @keyframes rf-ask-pulse { 0% { transform: scale(1); opacity: .55; } 70%, 100% { transform: scale(1.45); opacity: 0; } }
 /* 10 Dec, Ahmed: the ask mark floats above the tab bar with a slow ring that grows and fades, so it reads as a

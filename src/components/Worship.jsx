@@ -1725,20 +1725,15 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
       {sub === 'prayers' && (
         <div className="rf-pane-in space-y-3">
+          {/* Muse, 13 Dec: «الصلاة الجاية» is removed. The bar underneath is held exactly where it is - not moved,
+              not removed - and its fill is her gold #F4B942. */}
           {prayerProg && (
             <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2">
-              {prayerProg && (
-                {/* Muse, 13 Dec: «الصلاة الجاية» is removed. The bar underneath is held exactly where it is until she
-                    says whether it goes with the strip or stays and turns gold - it is not moved, recoloured or removed here. */}
-                <div>
-
-                  {/* #f1f5f9 on a white card is 1.1:1, so the unfilled part read as a broken white notch instead of a
-                      track. Neutral grey, not the brand colour: the fill turns amber in the last 15 minutes. */}
-                  <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-300 dark:bg-white/15">
-                    <div className="h-full rounded-full transition-all duration-500" style={{ width: `${prayerProg.pct}%`, backgroundColor: prayerProg.minsLeft <= 15 ? '#D9A93E' : 'rgb(var(--c-brand))' }} />
-                  </div>
-                </div>
-              )}
+              {/* #f1f5f9 on a white card is 1.1:1, so the unfilled part read as a broken white notch instead of a
+                  track. The track stays neutral grey; the fill is gold. */}
+              <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-300 dark:bg-white/15">
+                <div className="h-full rounded-full transition-all duration-500" style={{ width: `${prayerProg.pct}%`, backgroundColor: '#F4B942' }} />
+              </div>
             </div>
           )}
 

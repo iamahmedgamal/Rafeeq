@@ -395,7 +395,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
       {/* The row used to carry three jobs at once: finding the nearest stop, picking a station, suggesting a line,
           and the community. The community is a way out of the screen, not a fourth transit tool, so it gets its own
           row under them, the same treatment «ورقك» got (Ahmed, 9 Dec). */}
-      {onOpenCommunity&&<button data-testid="transit-community-exit" onClick={onOpenCommunity} className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-line bg-white px-3 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-mint"><span className="inline-flex items-center gap-1.5"><MessageCircle size={14} aria-hidden="true"/>{trEn('اسأل مجرب',lang)}</span><span className="text-xs font-semibold text-slate-500 dark:text-slate-400">{trEn('خطوط وتجارب الناس',lang)}</span></button>}
+      {/* Muse, 13 Dec: the «اسأل مجرب» row came out of this screen; the community is reached from its own place. */}
     </div>
 
     {/* The governorate microbus/taxi tariff is the transport tab's home block. On the trains screen it pushed the
