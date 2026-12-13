@@ -5,6 +5,7 @@ const root = require('node:path').resolve(__dirname, '..')
 const URL = process.env.DASH_URL || 'http://127.0.0.1:5173/#admin'
 const OUT = process.env.DASH_OUT || '/downloads/dash'
 const SCREENS = (process.env.DASH_SCREENS || '').split(',').filter(Boolean)
+const CLICK = process.env.DASH_CLICK || ''
 
 const steps = []
 const ev = (code, wait = 150) => steps.push({ eval: code, wait })
@@ -19,6 +20,8 @@ for (const label of targets) {
   steps.push({ viewport: [1440, 1000] })
   ev(nav(label), 1800)
   steps.push({ shot: `${OUT}-${targets.indexOf(label)}-desktop.png` })
+  // Optional: press a named button and capture what the screen looks like after it.
+  if (CLICK) { steps.push({ tap: CLICK }); ev('true', 2500); steps.push({ shot: `${OUT}-${targets.indexOf(label)}-opened.png` }) }
   steps.push({ viewport: [390, 844] })
   ev(`window.scrollTo(0,0);true`, 300)
   steps.push({ shot: `${OUT}-${targets.indexOf(label)}-mobile.png` })

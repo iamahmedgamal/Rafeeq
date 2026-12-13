@@ -101,6 +101,23 @@ import {ADHKAR_CATS} from './data/worship'
 import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,POST_TAGS} from './utils/communityProfile'
 import AvatarSvg from './components/AvatarSvg'
 const AdminOverview=lazy(()=>import('./admin/AdminOverview'))
+
+// Every screen except home opens unread on purpose. A screen's own mount effects are the reads, and the free
+// daily quota is what ran out: opening the dashboard and clicking through ten tabs used to read every one of
+// them whether or not anyone looked. The screen is not mounted until the button is pressed, so its effects -
+// and its reads - do not run. Home keeps its automatic reads, on a small set, because the home numbers are
+// what the console is opened for.
+function ReadGate({ label, onOpen }) {
+  return (
+    <div className="rounded-2xl border border-dashed border-line bg-white p-8 text-center dark:border-night-line dark:bg-night-2">
+      <p className="text-sm font-bold">{label ? `«${label}» لسه ما اتقراش` : 'القسم ده لسه ما اتقراش'}</p>
+      <p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">
+        مفيش أي قراءة حصلت لحد دلوقتي. القسم بيقرا بياناته لما تطلبه، عشان فتحة واحدة متاكلش حصة اليوم كله.
+      </p>
+      <Button className="mt-4" onClick={onOpen}>اقرأ بيانات القسم</Button>
+    </div>
+  )
+}
 const AdminUsers=lazy(()=>import('./admin/AdminUsers'))
 const AdminAI=lazy(()=>import('./admin/AdminAI'))
 const AdminReferrals=lazy(()=>import('./admin/AdminGrowth').then(m=>({default:m.AdminReferrals})))
@@ -874,6 +891,9 @@ function AdminSession({s}){
     return()=>{live=false}
   },[tab,aiWindowReadable])
   const curGroup=(NAV_GROUPS.find(g=>g[0]===curNav[2])||[])[1]
+  // Which screens the reader has asked for. A tab that is not in here is not mounted, so it reads nothing.
+  const [openedTabs,setOpenedTabs]=useState(()=>new Set())
+  const openTab=k=>setOpenedTabs(prev=>{if(prev.has(k))return prev;const next=new Set(prev);next.add(k);return next})
   const go=k=>{
     if(!NAV.some(([key])=>key===k))return
     if(k!==tab){
@@ -1111,6 +1131,7 @@ function AdminSession({s}){
         <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>go('home')}>
           <Suspense fallback={<div role="status" className="rounded-2xl border border-line bg-white p-8 text-center text-sm dark:border-night-line dark:bg-night-2">جاري تحميل القسم…</div>}>
           {queueIntent&&<div role="status" data-testid="queue-intent" className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold leading-6 text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><span>{`جاي من طابور الرئيسية: «${queueIntent.label}». السيرفر عدّ ${queueIntent.count == null ? 'العناصر المستنية' : queueIntent.count}، والقسم ده بيقرا صفحته لوحده، فالمعروض هنا ممكن يكون أقل لحد ما تحمّل.`}</span><button type="button" onClick={()=>{clearQueueIntent();setIntentTick(x=>x+1)}} className="min-h-11 shrink-0 rounded-lg border border-amber-400 px-3 py-1 dark:border-amber-700 sm:min-h-9">إخفاء</button></div>}
+          {tab==='home'||openedTabs.has(tab)?(<>
           {tab==='home'&&<div className="space-y-4">
             <AdminOverview allowedTabs={NAV.map(([key])=>key)} d={d} canReadAuthStats={can(s,'analytics')||can(s,'settings')} proUsersCount={proUsersCount} proUsersLoaded={Number.isFinite(d.st?.subsCount)} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} aiWindow={aiWindow} setTab={go} sourceBusy={staticLoading} onRefresh={sources=>loadStatic(false,sources)} lang={lang}/>
             <div className={card}>
@@ -1467,6 +1488,7 @@ function AdminSession({s}){
               {!can(s,'catalog')&&<p className="text-xs">يحتاج صلاحية الدليل. تعديل الخدمات متاح حسب صلاحية الخدمات في قسمها.</p>}
             </div>
           </div>}
+          </>):(<ReadGate label={(NAV.find(([key])=>key===tab)||[])[1]} onOpen={()=>openTab(tab)}/>)}
           </Suspense>
         </ErrorBoundary>
       </main>
