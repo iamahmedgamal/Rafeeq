@@ -235,7 +235,8 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   // so the headline and the foot are two readings of one field set and cannot disagree. Web sessions are their own
   // number: a session is not an install, and mixing them is how this screen once reported visitors as phones.
   const versionCompare = useMemo(() => {
-    if (!uc?.nativeVersions?.length) return null
+    if (!uc) return null
+    if (!uc.nativeVersions?.length) return { latestV: String(publishedVersion), latestCount: null, previous: null, installs: uc.native ?? null, other: null, webLatest: null }
     const key = v => String(v || '').split('.').map(n => parseInt(n, 10) || 0)
     const cmp = (a, b) => { const A = key(a), B = key(b); for (let i = 0; i < Math.max(A.length, B.length); i++) { const d = (A[i] || 0) - (B[i] || 0); if (d) return d } return 0 }
     const latestV = String(publishedVersion)
@@ -310,7 +311,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     <div>
       <PageHeader
         title="الرئيسية"
-        subtitle="ملخص الاستخدام والمحتاج مراجعة. فلتر الفترة بيغيّر الرسم اليومي بس، وباقي الكروت نافذة كل كارت مكتوبة عليه."
+        subtitle="فلتر الفترة بيغيّر الرسم اليومي بس."
         actions={<Segmented value={range} onChange={setRange} options={[['launch', 'من الإطلاق'], ['7', '7 أيام'], ['30', '30 يوم'], ['90', '90 يوم']]} />}
       />
       {/* What is waiting comes first, at every width: it is the only block on this page that asks for work, and the
@@ -320,7 +321,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       <div className="mb-4 flex flex-col gap-4">
       <div className="order-2 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-3">
         <Stat label={`تنزيلات APK ${LAUNCH_LABEL}`} value={headline.downloads == null ? 'لسه' : fmtNum(headline.downloads)} icon={Download} foot={sourceMessage(downloads.state) || headline.downloadsFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
-        <Stat label="التطبيق على آخر إصدار منشور" value={headline.latest == null ? 'لسه' : fmtNum(headline.latest)} icon={Smartphone} foot={headline.latestFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
+        <Stat label="التطبيق على آخر إصدار منشور" value={headline.latest == null ? 'مش مقروء' : fmtNum(headline.latest)} icon={Smartphone} foot={headline.latestFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
         <Stat label="التطبيق على الإصدار اللي قبله" value={headline.previous == null ? 'لسه' : fmtNum(headline.previous)} icon={History} foot={headline.previousFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
       </div>
       {/* The card earns its place only when something is waiting on a person: rows that still have work,
@@ -348,7 +349,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       </div>
 
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
-        <Button size="sm" disabled={autoBusy.current||sourceBusy} onClick={runAutoLoad}><RefreshCw size={14}/>تحديث</Button>
+        <Button size="sm" variant="ghost" disabled={autoBusy.current||sourceBusy} onClick={runAutoLoad}><RefreshCw size={14}/>تحديث الأرقام</Button>
         <details className="relative" data-testid="overview-tools">
           <summary className="inline-flex min-h-11 cursor-pointer select-none items-center rounded-xl border border-line px-3 py-1.5 font-bold dark:border-night-line sm:min-h-0">أدوات</summary>
           <div className="absolute z-20 mt-1 flex w-64 flex-col gap-2 rounded-xl border border-line bg-white p-3 shadow-lg dark:border-night-line dark:bg-night-2" style={{insetInlineStart:0}}>

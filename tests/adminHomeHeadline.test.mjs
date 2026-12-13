@@ -27,7 +27,7 @@ test('a count that was not read is null, never a zero, and the tile is told so',
   assert.equal(out.downloads, null)
   assert.equal(out.latest, null)
   assert.equal(out.previous, null)
-  assert.equal(out.latestFoot, 'العدّ لسه ما اتقراش')
+  assert.equal(out.latestFoot, 'عدّ التثبيتات ما اتقراش من الخادم، فمفيش رقم هنا')
   assert.equal(out.previousFoot, 'مفيش إصدار أقدم مسجل')
 })
 
@@ -94,4 +94,10 @@ test('a previous row without a version string is still a count, and names the ga
   const out = read({ value: 1 }, { latestCount: 5, previous: { n: 3 }, installs: 20 })
   assert.equal(out.previous, 3)
   assert.equal(out.previousFoot, 'إصدار أقدم من غير رقم مسجل')
+})
+
+test('installs read but published version unread is null with its own reason, never a zero', () => {
+  const out = headlineNumbers({ versionCompare: { latestCount: null, installs: 500 } })
+  assert.equal(out.latest, null)
+  assert.match(out.latestFoot, /آخر إصدار منشور ما اتقراش من GitHub/)
 })
