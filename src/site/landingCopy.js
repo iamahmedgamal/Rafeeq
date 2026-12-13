@@ -3,14 +3,16 @@
 // inherited instead of leaving an empty box with a placeholder that explains nothing.
 // A key with no default here (the notice bar, the release badge) is simply not shown by the site until someone
 // writes it, so the editor says that rather than pretending there is a fallback.
+// The site is an introduction to the app and a door to the download, nothing more: the copy names the app and
+// its promise, and the sections below it show what is inside. No service is searched or browsed from here.
 export const DEFAULT_LANDING_COPY = {
   landingTitle: {
-    ar: ['كل مشاويرك ومصالحك', 'في تطبيق واحد'],
-    en: ['Every errand and service', 'in one app']
+    ar: ['رفيق', 'معاك في كل خطوة'],
+    en: ['Rafeeq', 'With you at every step']
   },
   landingSubtitle: {
-    ar: 'ورق المصالح الحكومية ورسومها، المترو والمواصلات، مواقيت الصلاة والمصحف. رفيق بيوفّر عليك اللف والسؤال.',
-    en: 'Government papers and fees, metro and transit, prayer times and the Mushaf. Rafeeq saves you the running around.'
+    ar: 'صلاتك ومصحفك، ورقك، مواصلاتك، مصروفاتك، وناس جرّبت قبلك. كل ده في تطبيق مصري واحد، خفيف وبيشتغل من غير حساب.',
+    en: 'Prayer and the Mushaf, your papers, getting around, your spending, and people who tried it before you. One light Egyptian app, no account needed.'
   },
   landingCta: {
     ar: 'حمّل التطبيق لأندرويد',

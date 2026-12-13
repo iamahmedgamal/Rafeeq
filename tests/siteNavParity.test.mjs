@@ -20,10 +20,13 @@ for (const page of pages) {
   })
 }
 
-test('the landing page builds its nav from the shared list, not a second copy', () => {
+test('the landing page is an introduction, not a guide index: no guide nav and no guide search', () => {
   const src = readFileSync(new URL('../src/site/SiteLanding.jsx', import.meta.url), 'utf8')
-  assert.match(src, /\.\.\.SITE_NAV\.map\(/)
-  assert.ok(!src.includes("['/services/', tx('دليل الخدمات'"), 'the old hand-written list is still there')
+  assert.ok(!src.includes('SITE_NAV'), 'the landing no longer links into the guides')
+  assert.ok(!src.includes('GuideFinder'), 'the guide search is gone from the public site')
+  assert.ok(!src.includes("href=\"/services/\""), 'no services guide entry on the landing')
+  assert.ok(!src.includes("href=\"/transit/\""), 'no transit guide entry on the landing')
+  assert.ok(!src.includes("href=\"/schools/\""), 'no schools guide entry on the landing')
 })
 
 test('the install page leads with its nav bar and its heading, then the download box', () => {

@@ -1430,3 +1430,27 @@ html.dark [data-av-chip] { background-color: rgb(var(--c-night-2)) !important; b
   html .max-h-\[90dvh\] { max-height: 90vh; }
   html .max-h-\[calc\(100dvh-32px\)\] { max-height: calc(100vh - 32px); }
 }
+
+/* ===== Admin work-tool pass (2026-12-14) — flat Rafeeq identity, no gradients or glass =====
+   The dashboard is a work tool: solid Nile sidebar, paper background, hairline borders,
+   small radii, no hover lift. Scoped to the admin shell; the app and landing keep their look. */
+.rf-admin-shell { background: rgb(var(--c-paper)); }
+.dark .rf-admin-shell { background: rgb(var(--c-night)); }
+.rf-admin-sidebar { background: #123F46 !important; box-shadow: none !important; }
+.rf-admin-sidebar button { border-radius: 6px; min-height: 34px; }
+.rf-admin-sidebar button:hover { background: rgb(255 255 255 / .08) !important; }
+.rf-admin-sidebar button[aria-current="page"],
+.rf-admin-sidebar button[data-active="true"] {
+  background: rgb(255 255 255 / .12) !important;
+  color: #fff !important;
+  box-shadow: inset -3px 0 0 0 #F4B942;
+}
+[dir="ltr"] .rf-admin-sidebar button[aria-current="page"],
+[dir="ltr"] .rf-admin-sidebar button[data-active="true"] { box-shadow: inset 3px 0 0 0 #F4B942; }
+.rf-admin-shell header.sticky { box-shadow: none; }
+.rf-admin-card { border-radius: 10px !important; box-shadow: none !important; }
+button.rf-a-card:hover { transform: none; box-shadow: none !important; }
+.dark button.rf-a-card:hover { box-shadow: none !important; }
+.rf-admin-shell input, .rf-admin-shell select, .rf-admin-shell textarea { border-radius: 8px; }
+.rf-admin-shell button { transition: background-color .12s ease, border-color .12s ease; }
+.rf-admin-shell button:active { transform: none; }

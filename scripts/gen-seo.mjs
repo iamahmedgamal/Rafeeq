@@ -48,7 +48,6 @@ const TAP_CSS=`@media (max-width:640px){li>a{display:inline-block;min-height:44p
 // still partial - 19 service ids (8 civil, 8 traffic, 3 tax; courts excluded), no phone numbers at
 // all for passport or traffic offices - so the line keeps to what every service page can promise.
 const PUSH_SERVICE = 'في التطبيق باقي الخدمات، وبيشتغل من غير إنترنت.'
-const PUSH_DIRECTORY = 'الدليل هنا بيوصلك للخدمة. التطبيق فيه نفس الخدمات، وبيشتغل من غير إنترنت.'
 const installPush = line => `<div class="card"><strong>حمّل تطبيق رفيق مجاناً</strong><p>${line}</p><a class="cta" href="${APK_DOWNLOAD}" rel="noopener">حمّل التطبيق</a></div>`
 
 function page({ path, title, desc, body, push }) {
@@ -217,17 +216,31 @@ ${feesHasSource ? '' : `<p class="note">المصدر: ${esc(s.source || '')}${s.
   urls.push(p)
 }
 
-write('/services/', page({
-  path: '/services/', title: 'دليل الخدمات الحكومية في مصر',
-  desc: 'مرجع أولي لأوراق وخطوات خدمات مصر: البطاقة، جواز السفر، رخصة القيادة، الفيش، والمزيد. الرسوم والمتطلبات تحتاج تأكيد الجهة المختصة.',
-  body: `<h1>دليل الخدمات الحكومية في مصر</h1>
-${installPush(PUSH_DIRECTORY)}
-<input class="svc-filter" id="svc-filter" type="search" inputmode="search" autocomplete="off" placeholder="فلتر الخدمات بالاسم" aria-label="فلتر الخدمات بالاسم">
-<ul id="svc-list">${list.map(s => `<li><a href="/services/${slug(s)}/">${esc(s.name)}</a></li>`).join('')}</ul>
-<p class="note" id="svc-none" hidden>مفيش خدمة بالاسم ده.</p>
-<script src="/services/filter.js" defer></script>`,
-  push: null
-}))
+// /services/ is an intro/download page, not a searchable directory: the website introduces the
+// app and sends people to install it, and the services themselves live inside the app. The page
+// is emitted verbatim here so public/services/index.html and this generator cannot drift apart
+// (check:generated compares the two byte for byte).
+const SERVICES_INTRO = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خلّص ورقك في رفيق | رفيق</title><meta name="description" content="رفيق بيجمع لك الورق المطلوب وخطوات كل خدمة ورسومها وأقرب مكتب، جوه التطبيق. حمّل رفيق وخلّص ورقك من غير لف.">
+<link rel="canonical" href="https://rafeeq-eg.pages.dev/services/">
+<meta property="og:title" content="خلّص ورقك في رفيق"><meta property="og:description" content="الورق المطلوب والخطوات والرسوم وأقرب مكتب، في تطبيق رفيق."><meta property="og:url" content="https://rafeeq-eg.pages.dev/services/"><meta property="og:type" content="website"><meta property="og:locale" content="ar_EG"><meta property="og:image" content="https://rafeeq-eg.pages.dev/og.jpg">
+<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/privacy-style.css"><link rel="stylesheet" href="/site-motion.css"></head>
+<body><main><header class="site-nav"><div class="site-nav-inner"><a class="site-nav-logo" href="/"><img src="/icon.svg" width="30" height="30" alt=""><span>رفيق</span></a><nav class="site-nav-links" aria-label="أقسام الموقع"><a href="/">الرئيسية</a><a href="/install">تثبيت التطبيق</a></nav></div></header>
+<h1>خلّص ورقك من غير لف</h1>
+<p>قبل ما تنزل من البيت، رفيق بيقولك الورق المطلوب لكل خدمة، والخطوات بالترتيب، والرسوم، وأقرب مكتب ليك على الخريطة. كل ده جوه التطبيق، محدّث ومترتب، عشان مشوارك يخلص من أول مرة.</p>
+<section><h2>إيه اللي هتلاقيه في التطبيق</h2><ul>
+<li>قائمة بالمطلوب لكل خدمة، تعلّم على اللي جهزته.</li>
+<li>الخطوات والرسوم ومصادرها وتواريخ مراجعتها حيث تتوفر.</li>
+<li>أقرب مكتب ليك، وازاي توصله.</li>
+<li>تنبيهات لمواعيد تجديد ورقك قبل ما ينتهي.</li>
+</ul></section>
+<p><a class="btn" href="/install">حمّل رفيق</a></p>
+<p>محتاج أندرويد 7 أو أحدث. الأقسام الأساسية مجانية، وشغال من غير حساب.</p>
+<img class="shot" src="/landing/screens/waraq.svg" width="780" height="1688" alt="شاشة خلّص ورقك في تطبيق رفيق">
+<footer class="site-footer"><nav aria-label="صفحات الموقع"><a href="/">الرئيسية</a><a href="/install">تثبيت التطبيق</a><a href="/privacy">سياسة الخصوصية</a><a href="/terms.html">شروط الاستخدام</a><a href="/delete-account">حذف الحساب</a></nav><p>© رفيق — معاك في كل خطوة</p></footer>
+<script src="/site-motion.js" defer></script></main></body></html>
+`
+write('/services/', SERVICES_INTRO)
 urls.push('/services/')
 
 // The About credit line and its link come from src/data/licences.json, so the page
