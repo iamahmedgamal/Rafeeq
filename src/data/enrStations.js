@@ -30,6 +30,7 @@ export const ENR_STATIONS = [
   { ar: "دمياط", en: "DAMIETTA", id: "606535388638478418", code: "27858" },
   { ar: "سوهاج", en: "SOHAG", id: "606535391364776008", code: "43554" },
   { ar: "سيدي جابر", en: "SIDI GABER", id: "606535383991189602", code: "5774" },
+  { ar: "صعيد مصر", en: "UPPER EGYPT", id: "985257658148595469", code: "40020", also: ["بشتيل", "بشتيل الجديدة"] },
   { ar: "طما", en: "TEMA", id: "606535391364775997", code: "43223" },
   { ar: "طنطا", en: "TANTA", id: "606535383991189582", code: "5354" },
   { ar: "طهطا", en: "TAHTA", id: "606535391364776001", code: "43349" },
@@ -44,12 +45,16 @@ export const ENR_STATIONS = [
   { ar: "نجع حمادي", en: "NAG HAMMADI", id: "606535391364776027", code: "44437" },
 ]
 
-// «صعيد مصر» (UPPER EGYPT, id 985257658148595469) is a fare zone in the same list, not a boarding station.
-// It is deliberately kept out of ENR_STATIONS so it can never be offered as a from/to point.
+// «صعيد مصر» (UPPER EGYPT, id 985257658148595469) is a boarding station, not a fare zone. It is the
+// Upper Egypt station at Bashteel, opened in October 2024 and known as «محطة بشتيل الجديدة» — the
+// Egyptian State Information Service, the twelfth of October 2024: «محطة قطارات صعيد مصر الجديدة، التي تُعرف باسم محطة
+// بشتيل الجديدة» (https://sis.gov.eg/Story/281388). ENR's own booking engine sells it: on the sixteenth of December 2026 it
+// answered 45 trips صعيد مصر → القاهرة and 42 القاهرة → صعيد مصر with fares and seat counts, and its
+// station record carries used_in_obs=1 like the other bookable stations.
 // Its station code is 40020 and lives in the record's `description`, because ENR leaves
-// `params.station_code` empty for this one entry — the other 38 online stations carry both, identical.
-// Keep the code so rows naming this point can be joined and labelled instead of dropped.
-export const ENR_ZONE_ONLY = [{ ar: "صعيد مصر", en: 'UPPER EGYPT', id: "985257658148595469", code: "40020" }]
+// `params.station_code` empty for this one entry; the other 38 online stations carry both, identical.
+// The separate «بشتيل» record (id 606535389733191745, code 31825) is a different stop that ENR does not
+// sell online (used_in_obs=0), so the name a passenger uses for Bashteel resolves to this station.
 
 const PARENTHETICAL = /\s*[\(\[].*?[\)\]]\s*/g
 const normalise = value => String(value ?? '')
@@ -63,10 +68,15 @@ const normalise = value => String(value ?? '')
   .trim()
 
 // Station names the app writes differently from ENR.
-const ALIASES = { 'رمسيس': 'القاهره', 'مصر': 'القاهره', 'محطة مصر': 'القاهره', 'سيدى جابر': 'سيدى جابر' }
+const ALIASES = {
+  'رمسيس': 'القاهره', 'مصر': 'القاهره', 'محطة مصر': 'القاهره', 'سيدى جابر': 'سيدى جابر',
+  // Bashteel is the Upper Egypt station (see the note above). The stop ENR files as «بشتيل» is not sold
+  // online at all, so a person asking for Bashteel is asking about the station that can be booked.
+  'بشتيل': 'صعيد مصر', 'بشتيل الجديده': 'صعيد مصر',
+}
 
 // ENR leaves `params.station_code` empty on «صعيد مصر» and keeps its code in `description` instead.
-// For the other 38 online stations the two fields are identical, so this rule changes nothing there.
+// For the other online stations the two fields are identical, so this rule changes nothing there.
 // Read every station record through this, so a record shaped like that one still joins by code.
 export const enrStationCodeFromRecord = record => {
   // A blank string is the same as a missing one: ENR sends "" for this entry, not null.
@@ -74,13 +84,6 @@ export const enrStationCodeFromRecord = record => {
   const text = primary !== '' ? primary : String(record?.description ?? '').trim()
   return text === '' ? null : text
 }
-
-const zoneKey = value => normalise(value).toLowerCase()
-const ZONE_KEYS = new Set(ENR_ZONE_ONLY.flatMap(zone => [zoneKey(zone.ar), zoneKey(zone.en)]))
-// A fare zone is in ENR's station list but is not a boarding station, and its online quota is not
-// a seat sale. Callers label those rows «الحجز الأونلاين غير متاح — احجز من الشباك» instead of
-// printing a count, so a zero never reads as «التذاكر نفدت».
-export const isEnrZoneOnly = value => ZONE_KEYS.has(zoneKey(value))
 
 const BY_KEY = new Map(ENR_STATIONS.flatMap(station => [
   [normalise(station.ar), station],

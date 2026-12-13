@@ -53,6 +53,25 @@ test('an empty day is empty, not an error and not sold out', () => {
   assert.match(source, /جرّب يوم قريب من «يوم السفر» فوق/)
 })
 
+test('a day where every train answers zero is flagged, so it never reads as 45 sold-out trains', () => {
+  // The shape GIZA->CAIRO and صعيد مصر->القاهرة came back with on 2026-12-16: every trip one coach, zero seats.
+  const answer = [
+    route({ no: '1007', availableSeats: 0, coaches: [coach('GA 2', '1210059', 0, 1500)], classesCostMap: { 1210059: 1500 } }),
+    route({ no: '2013', from: '2026-12-09T06:10:00.000+02:00', finish: '2026-12-09T09:15:00.000+02:00', availableSeats: 0, coaches: [coach('AC 3', '1210061', 0, 5000)], classesCostMap: { 1210061: 5000 } }),
+  ]
+  const day = parseEnrDay(answer, expect)
+  assert.equal(day.state, 'ok')
+  assert.equal(day.allZero, true)
+  // One zero class beside a class that still sells is the railway's own zero, and it stays «نفدت».
+  const mixed = parseEnrDay([
+    route({ no: '2025', availableSeats: 9, coaches: [coach('AC 2', '1210001', 9, 30000), coach('AC 1', '1210000', 0, 50000)], classesCostMap: { 1210000: 50000, 1210001: 30000 } }),
+  ], expect)
+  assert.equal(mixed.allZero, false)
+  const source = fs.readFileSync(new URL('../src/components/EnrDayBoard.jsx', import.meta.url), 'utf8')
+  assert.match(source, /allZero \? trEn\('مفيش مقاعد معروضة', lang\) : trEn\('نفدت', lang\)/)
+  assert.match(source, /data-testid="enr-day-all-zero"/)
+})
+
 test('a train for another journey is dropped, never printed', () => {
   const answer = [
     route({ no: '2025', toId: ASWAN, availableSeats: 5, coaches: [coach('AC 2', '1210001', 5, 30000)] }),

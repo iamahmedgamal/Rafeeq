@@ -32,7 +32,9 @@ export default function TrainsSearch({ lang = 'ar', from = '', to = '', date = '
   const [query, setQuery] = useState('')
   const options = useMemo(() => {
     const q = searchKey(query)
-    return ENR_STATIONS.filter(station => !q || searchKey(station.ar).includes(q) || searchKey(station.en).includes(q))
+    // A station answers to the names people use for it, not only its ENR name: «بشتيل» finds «صعيد مصر».
+    return ENR_STATIONS.filter(station => !q || searchKey(station.ar).includes(q) || searchKey(station.en).includes(q)
+      || (station.also || []).some(name => searchKey(name).includes(q)))
   }, [query])
   const set = patch => onChange?.({ from, to, date, ...patch })
   const pick = name => {
