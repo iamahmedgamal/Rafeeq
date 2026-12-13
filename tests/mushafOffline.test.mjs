@@ -264,21 +264,24 @@ test('a device that cannot report a link type is told apart from one that can', 
 })
 
 test('the "cannot tell" sentence appears only when the device cannot tell and pages are missing', () => {
-  const shown = (known, cachedPages, busy = false) => mushafLinkNoteShown({ known, cachedPages, busy })
-  assert.equal(shown(false, 0), true, 'cannot tell and nothing stored: explain it')
-  assert.equal(shown(false, 120), true, 'cannot tell and a part stored: still explain it')
+  // Offline is the case the note exists for now: online, the reader fetches the page and there is nothing to explain.
+  const shown = (known, cachedPages, busy = false, online = false) => mushafLinkNoteShown({ known, cachedPages, busy, online })
+  assert.equal(shown(false, 0), true, 'offline, cannot tell the link type and nothing stored: explain it')
+  assert.equal(shown(false, 120), true, 'offline, cannot tell and a part stored: still explain it')
   assert.equal(shown(true, 0), false, 'the device can tell: say nothing')
   assert.equal(shown(true, 120), false)
   assert.equal(shown(false, MUSHAF_PAGES), false, 'nothing left to download: say nothing')
   assert.equal(shown(false, 0, true), false, 'a run is in flight: the bar speaks instead')
+  assert.equal(shown(false, 0, false, true), false, 'online with nothing stored: the reader just reads the page')
+  assert.equal(shown(true, 0, false, true), false, 'online: silent whatever else is true')
 })
 
 test('the download card renders that sentence and it is silent when the type is known', () => {
   const w = fs.readFileSync(new URL('../src/components/Worship.jsx', import.meta.url), 'utf8')
   assert.ok(w.includes("import MushafLinkNote from './MushafLinkNote'"))
-  assert.ok(w.includes('mushafLinkNoteShown({ known: linkKnown, cachedPages: cachedCount, busy: dlState.busy })'))
+  assert.ok(w.includes('mushafLinkNoteShown({ known: linkKnown, cachedPages: cachedCount, busy: dlState.busy, online })'), 'the note is told whether the device is online')
   assert.ok(w.includes('useState(() => canTellLinkType())'), 'the first render already knows')
-  assert.ok(w.includes("subscribeConnection(info => setLinkKnown(info.tells))"), 'and it follows the connection')
+  assert.ok(w.includes('subscribeConnection(info => { setLinkKnown(info.tells); setOnline(info.online) })'), 'and it follows the connection, for both the link type and being online')
   const note = fs.readFileSync(new URL('../src/components/MushafLinkNote.jsx', import.meta.url), 'utf8')
   assert.ok(note.includes('if (!show) return null'), 'renders nothing unless it is shown')
   // The warning must name the card's one primary control, whatever it is called in that state, so it

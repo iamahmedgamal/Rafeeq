@@ -181,7 +181,11 @@ export function createMushafRunner(deps = {}) {
 // The download screen explains itself when the device cannot report a link type: nothing will
 // start by itself, so the person is told why and points at the button. Silent once it is known,
 // and silent when there is nothing left to download.
-export function mushafLinkNoteShown({ known, cachedPages, busy } = {}) {
+// The note is a prompt about reading offline, so it only belongs on a screen that is offline and missing pages:
+// online, the reader fetches the page and there is nothing to explain (Ahmed, 13 Dec: the tab must not open on a
+// download wall).
+export function mushafLinkNoteShown({ known, cachedPages, busy, online = false } = {}) {
+  if (online !== false) return false
   if (known) return false
   if (busy) return false
   return !(Number(cachedPages) >= MUSHAF_PAGES)

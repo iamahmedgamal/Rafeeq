@@ -36,7 +36,7 @@ import {
   surahForPage
 } from '../utils/mushafCache'
 import { allowMushafAutoDownload, getMushafRunState, mushafLinkNoteShown, startMushafRun, stopMushafRun, subscribeMushafRun } from '../utils/mushafOffline'
-import { canTellLinkType, subscribeConnection } from '../utils/mushafWifi'
+import { canTellLinkType, readConnection, subscribeConnection } from '../utils/mushafWifi'
 import MushafLinkNote from './MushafLinkNote'
 import MushafOfflineBar from './MushafOfflineBar'
 import {  getFastingReminder, getMonthPrayerCalendar, getDatedPrayerState } from '../utils/worshipHelpers'
@@ -237,7 +237,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   // Whether this device can say what kind of connection it is on. When it cannot, the download
   // screen explains itself instead of showing a download that never starts.
   const [linkKnown, setLinkKnown] = useState(() => canTellLinkType())
-  useEffect(() => subscribeConnection(info => setLinkKnown(info.tells)), [])
+  // Whether the device says it has a connection at all. The download prompt is a prompt about reading offline, so it
+  // only belongs on a screen that is actually offline and missing the page it needs.
+  const [online, setOnline] = useState(() => readConnection().online)
+  useEffect(() => subscribeConnection(info => { setLinkKnown(info.tells); setOnline(info.online) }), [])
 
   // Audio playback state: 'page' = Ayah-by-Ayah starting from current page, 'surah' = Full Surah
   const [reciter, setReciter] = useState(() => ls.get('rafeeq_reciter') || RECITERS[0].id)
@@ -1212,9 +1215,15 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   // A resume line exists only when the person actually read something. A fresh install used to be told
   // it would resume «الفاتحة · صفحة 1» it never opened.
   const readResume = readWirdResume()
+  // The mushaf section opens in the reader, on the page the person left, and pulls that page's image from the CDN the
+  // way it always has. The 604-page download is a secondary action inside the reader now: a tab that opens on a
+  // download wall reads as "the mushaf was never built" to anyone who has not run it (Ahmed, 13 Dec).
+  useEffect(() => {
+    if (sub === 'quran' && !readingOpen) openPageFullScreen(readResume?.page || lastPage)
+  }, [sub])
   // The mushaf card's one primary control, and the name the warning uses when it tells the person
   // which control to press. One expression, so the sentence can never point at a different button.
-  const mushafPrimaryLabel = readResume ? 'كمّل من هنا' : (cachedCount === 0 && !dlState.busy ? 'حمّل وافتح' : 'افتح المصحف')
+  const mushafPrimaryLabel = readResume ? 'كمّل من هنا' : 'افتح المصحف'
   const curSurahNum = topSurah || (pageMeta?.page === page ? pageMeta?.surahNum : 0) || surahForPage(page)
   const curSurahName = (SURAHS.find(x => x[0] === curSurahNum) || [])[1] || pageMeta?.surahName || 'المصحف الشريف'
   const curJuz = juzForPage(page)
@@ -1485,6 +1494,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               <BookOpen size={25} className={'mx-auto ' + (darkShell ? 'text-mint' : 'text-brass-deep')} />
               <p className={'mt-2 text-sm font-bold ' + (darkShell ? 'text-mint' : 'text-nile')}>تعذر تحميل الصفحة بدون إنترنت</p>
               <p className={'mt-1 text-xs leading-6 ' + (darkShell ? 'text-white/60' : 'text-slate-500')}>تأكد من الاتصال بالإنترنت أو نزّل الصفحات من قائمة المصحف.</p>
+              <button onClick={e => { e.stopPropagation(); startDownload(1, 604) }} disabled={dlState.busy} className={'mt-2 inline-flex items-center gap-1 rounded-xl border px-4 py-2 text-xs font-bold disabled:opacity-60 ' + (darkShell ? 'border-white/20 bg-white/10 text-mint' : 'border-amber-300 bg-white text-amber-900')}>
+                <Download size={13} aria-hidden="true" />{dlState.busy ? `بيتحمّل ${cachedCount} / 604` : 'تحميل للاستخدام بدون نت'}
+              </button>
               <button onClick={e => { e.stopPropagation(); setSvgFailed(false); setImgCandidateIdx(0); setPageRetry(v => v + 1) }} className="mt-3 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">إعادة المحاولة</button>
             </div>
           )}
@@ -1539,6 +1551,21 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 التالية<ChevronLeft size={13} />
               </button>
             </div>
+            {/* The download lives here now: an explicit action with its own progress, resumable exactly as before,
+                and never the thing a person has to do before reading. */}
+            <div className="flex items-center justify-between gap-1.5">
+              <button
+                type="button"
+                data-testid="mushaf-download-in-reader"
+                disabled={dlState.busy || cachedCount >= 604}
+                onClick={() => startDownload(1, 604)}
+                className={'inline-flex shrink-0 items-center gap-1 rounded-lg border px-2 py-0.5 text-xs font-bold disabled:opacity-60 ' + (darkShell ? 'border-white/20 bg-white/10 text-mint' : 'border-amber-200 bg-amber-50 text-amber-900')}
+              >
+                <Download size={12} aria-hidden="true" />
+                {dlState.busy ? `بيتحمّل ${cachedCount} / 604` : cachedCount >= 604 ? 'محفوظ للاستخدام بدون نت' : 'تحميل للاستخدام بدون نت'}
+              </button>
+              <span className="min-w-0 truncate text-xs font-bold text-slate-500 dark:text-slate-400">{cachedCount > 0 && cachedCount < 604 ? `${cachedCount} / 604 صفحة محفوظة` : ''}</span>
+            </div>
             <button type="button" onClick={toggleSurahAudio} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-extrabold text-white shadow-sm">
               {playingAudio ? <Square size={18} fill="currentColor" /> : <Play size={18} />}
               {playingAudio ? 'إيقاف التلاوة' : 'استماع للتلاوة'}
@@ -1572,7 +1599,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
             {/* 9 Dec, second pass (Ahmed): the primary sat in a row beside two secondary buttons and a paragraph, so the
                 eye started on «التفسير الميسر» and «إعدادات والتحميل». The card reads in the order it is used now:
-                the line about the mushaf, then «حمّل وافتح» full width, then the quiet full download, then the two
+                the line about the mushaf, then «افتح المصحف» full width, then the quiet full download, then the two
                 secondary controls. */}
             <p className="min-w-0 text-start text-xs leading-5 text-slate-500 dark:text-slate-400">
                 {cachedCount === 0 && !dlState.busy ? 'المصحف كامل، أوفلاين بعد أول تحميل' : 'استكمال القراءة والتدبر'} · {readResume ? `كمّل من ${wirdResumeLabel(readResume)}` : 'هتبدأ من الفاتحة'} · {cachedCount > 0 ? `${arabicCount(cachedCount, PAGE_COUNT, { dropDigitForOneTwo: true })} أوفلاين` : 'حمّل جزءاً للقراءة بدون إنترنت'}
@@ -1591,7 +1618,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               <button onClick={() => { setPage(lastPage); setTafsirOpen(true) }} className="inline-flex items-center gap-1.5 rounded-2xl border border-softgray bg-cream px-3 py-2 text-xs font-extrabold text-brand-ink dark:border-night-line dark:bg-night dark:text-mint"><BookOpen size={14} aria-hidden="true"/> التفسير الميسر</button>
               <button onClick={() => setShowTools(v => !v)} className="rounded-2xl border border-softgray bg-cream px-3 py-2 text-xs font-bold text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300">{showTools ? 'إخفاء الإعدادات' : 'إعدادات والتحميل'}</button>
             </div>
-            <MushafLinkNote lang={lang} label={mushafPrimaryLabel} show={mushafLinkNoteShown({ known: linkKnown, cachedPages: cachedCount, busy: dlState.busy })} />
+            <MushafLinkNote lang={lang} label={mushafPrimaryLabel} show={mushafLinkNoteShown({ known: linkKnown, cachedPages: cachedCount, busy: dlState.busy, online })} />
             <SourcesLink lang={lang} className="text-xs" />
             {showTools && <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-softgray pt-3 dark:border-night-line">
               <select value={reciter} onChange={e => { setReciter(e.target.value); ls.set('rafeeq_reciter', e.target.value) }} className="flex-1 rounded-xl border border-slate-200 bg-cream px-2.5 py-2 text-xs dark:border-night-line dark:bg-night">
