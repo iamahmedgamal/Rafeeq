@@ -49,7 +49,7 @@ const MACHINE = new Map([
   ['src/data/governorateTariffs.js', 36],
   ['src/data/hijriEgyptStarts.js', 11],
   ['src/data/nileBus.js', 1],
-  ['src/data/nurseriesGiza.js', 525],
+  ['src/data/nurseriesGiza.js', 1023],
   ['src/data/officesDirectory.js', 3646],
   ['src/data/places.js', 42],
   ['src/data/prayerCountryOverrides.js', 3],

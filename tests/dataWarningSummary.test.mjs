@@ -47,8 +47,8 @@ test('the real catalogue: the absence is recorded in the row, so the card stops 
     transit: { METRO_STATIONS, BRT_ROUTE, LRT_AND_MONORAIL, TRAINS, TRAIN_STATIONS, TRANSIT_SOURCES }
   })
   const summary = summarizeDataWarnings(result)
-  // The 478 places whose hours were never published, and the 408 rows (75 schools + 333 nursery rows: 141 from Hadanty and
-  // 192 from the governorate's licensed tables) whose coordinates are recorded as
+  // The 478 places whose hours were never published, and the 908 rows (75 schools + 833 nursery rows: 141 from Hadanty
+  // and 692 from the governorate's licensed tables) whose coordinates are recorded as
   // unavailable, now say so in their own rows: the validator has nothing left to warn about, and the card no longer
   // tells the user his data is broken. The rows still print the state; it is recorded, not hidden.
   assert.equal(summary.rows, 0)
@@ -61,8 +61,10 @@ test('the real catalogue: the absence is recorded in the row, so the card stops 
   assert.equal([...seen.values()].filter(p => !String(p.hours || '').trim()).length, 0)
   assert.equal([...seen.values()].filter(p => p.hours === HOURS_UNPUBLISHED).length, 490)
   assert.equal(Object.values(PLACES_BY_SERVICE).flat().filter(p => p.hours === HOURS_UNPUBLISHED).length, 689)
-  // 408 rows record their missing coordinates in their own row: 75 schools, 141 Hadanty nurseries and 192 governorate rows.
-  assert.equal(SCHOOLS.filter(s => s.coordinatesUnavailable === true).length, 408)
+  // 908 rows record their missing coordinates in their own row: 75 schools, 141 Hadanty nurseries and 692 governorate rows.
+  // The number follows the data: the governorate's official nursery tables took the 192 rows to 692, so the count moved
+  // with them and the behaviour this guards, every absence recorded in the row itself, did not change.
+  assert.equal(SCHOOLS.filter(s => s.coordinatesUnavailable === true).length, 908)
 })
 
 test('the card counts the recorded absences from the rows, once per place', () => {
