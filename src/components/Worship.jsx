@@ -20,7 +20,8 @@ import { syncAllWidgets } from '../utils/widgets'
 import { onReconnect } from '../utils/reconnect'
 import { generateDhikrCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import { getCoordsIfAllowed, getCurrentCoords, getLocationPermissionState } from '../utils/location'
-import { dayHijri, hijriLineForDay } from '../utils/dailyEvents'
+import { dayHijri, hijriLineForDay, nextDateKey } from '../utils/dailyEvents'
+import { liveLineForDay } from '../utils/liveLine'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, Square, ArrowRight, Radio, Sparkles, CheckCircle2, Circle, X, Camera, ChevronDown, Sun, Moon, SunMedium } from 'lucide-react'
@@ -1201,6 +1202,18 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     ? dayHijri({ dateKey: prayerToday.dateKey, calendarDay: prayerToday, snapshot: prayers })
     : { date: prayerToday?.hijri || '', resolved: false }
   const fasting = getFastingReminder(todayHijri.date, prayerClock, prayers?.timezone, { unresolved: !todayHijri.resolved })
+  // The one line this tab carries: the occasion of the day, tomorrow's fast, Friday's Kahf, or the fasting rule
+  // above. Chosen in utils/liveLine.js from the same resolved Hijri day the date line prints, and tomorrow is
+  // resolved the same way, so an Eid or an Arafah is named the evening before only when Egypt's announcement has
+  // settled it.
+  const tomorrowKey = nextDateKey(prayerToday?.dateKey || '')
+  const tomorrowCalendarDay = (prayerCalendar || []).find(d => d && d.dateKey === tomorrowKey) || null
+  const tomorrowHijri = prayerToday?.dateKey
+    ? dayHijri({ dateKey: tomorrowKey, calendarDay: tomorrowCalendarDay, snapshot: prayers })
+    : null
+  const liveLine = prayerToday?.dateKey
+    ? liveLineForDay({ dateKey: prayerToday.dateKey, hijri: todayHijri.date, resolved: todayHijri.resolved, hijriSource: todayHijri.source, tomorrowHijri: tomorrowHijri?.date || '', tomorrowResolved: tomorrowHijri?.resolved === true, fasting })
+    : null
   // The date on this screen is the same date the home header shows: Egypt's announced month row when the place
   // is in Egypt, the provider's own date only when there is no row for the day. The provider and Dar al-Ifta
   // disagree by a day at the start of some months, and one screen must not say a different day than the other.
@@ -1861,11 +1874,14 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               <a href="https://www.dar-alifta.org/ar/articles/details/4085/" target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">إرشادات دار الإفتاء للصلاة في السفر</a>
             </details>
             <details className="mt-3 text-xs text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">مصدر المواقيت</summary><p className="mt-2">{countryTable?`المواقيت دي على جدول ${countryTable.bodyPhrase} المنشور (قُرئ في ${countryTable.readAt})، وفيه ${overrideDetail(countryTable)}. ${countryTable.note||''}`:`${deviceComputed?deviceBody:`المواقيت دي ${methodBody}، مش منشورة من جهة رسمية`}.${esaTableUrl?' ممكن تفرق دقيقة عن جدول الهيئة.':''}`} قارن المواقيت بأذان مسجدك المحلي.</p>{esaTableUrl&&<p className="mt-2"></p>}<p className="mt-2" data-testid="prayer-single-method">كل المواقيت الخمسة محسوبة بطريقة واحدة للبلد اللي انت فيه، والعصر مش محسوب بطريقة مختلفة عن الفجر والظهر والمغرب والعشاء.</p>{prayerCityNameNote(country)&&<p className="mt-2" data-testid="prayer-city-name-note">{prayerCityNameNote(country)}</p>}</details>
+            <p className="mt-2 text-xs leading-5 text-slate-600 dark:text-slate-300" data-testid="prayer-hijri-source-note">التاريخ الهجري والمناسبات اللي بتتبني عليه من بيان دار الإفتاء المصرية، وبيان كل شهر في صفحة المصادر. <SourcesLink label="مصادر التقويم" lang={lang} /></p>
           </div>
-          {fasting && (
-            <div className="rounded-3xl border border-amber-300/60 bg-amber-50 p-4 text-xs dark:border-amber-700/50 dark:bg-amber-950/30">
-              <p className="flex items-center gap-1.5 font-extrabold text-amber-900 dark:text-amber-200"><Sparkles size={15} />{fasting.title}</p>
-              <p className="mt-1 text-amber-800 dark:text-amber-300">{fasting.detail}</p>
+          {liveLine && (
+            <div data-testid="prayer-live-line" data-live-kind={liveLine.kind} className="rounded-3xl border border-amber-300/60 bg-amber-50 p-4 text-xs dark:border-amber-700/50 dark:bg-amber-950/30">
+              {/* The card on the home screen has one short line; this screen has the width for the sentence, so it prints the
+                  resolver's full form and falls back to the short one. */}
+              <p className="flex items-center gap-1.5 font-extrabold text-amber-900 dark:text-amber-200"><Sparkles size={15} />{liveLine.full || liveLine.title}</p>
+              {(liveLine.fullDetail || liveLine.detail) && <p className="mt-1 text-amber-800 dark:text-amber-300">{liveLine.fullDetail || liveLine.detail}</p>}
             </div>
           )}
 

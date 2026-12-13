@@ -127,7 +127,10 @@ test('every reminder the card can receive fits the 326dp box: no sentence, one s
   // the unsettled case and fails if any composed line could be longer than the box allows.
   const hub = fs.readFileSync(new URL('../src/components/HomeHub.jsx', import.meta.url), 'utf8')
   const boxChars = 32 // «صيام غدًا الاثنين · سُنة مستحبة» is 25 characters and measured 220.6dp of the 326dp box
-  const days = ['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12']
+  // The 12th is in the list on purpose: on the 12th of a hijri month the reminder is «غداً بداية الأيام البيض
+  // (13 هجرياً)» with a 35-character clause, the longest the helper returns, and a week that starts on the 6th never
+  // lands on it. That is exactly the line that would have clipped in the fixed box.
+  const days = ['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-31', '2027-01-12', '2027-02-12']
   for (const iso of days) {
     for (const unresolved of [false, true]) {
       const r = getFastingReminder('1448-06-20', new Date(iso + 'T09:00:00Z'), 'Africa/Cairo', { unresolved })

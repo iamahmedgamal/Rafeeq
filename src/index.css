@@ -412,7 +412,8 @@ html.amoled {
 /* 9 Dec, measured at 390 and 360 on 030a2b18: the ward progress line read as two panels - a 30% white track beside
    a 100% white fill with a hard edge between them at x=282 (390) and x=259 (360). The track is a groove, not a panel:
    14% white keeps the line and lets the fill be the only thing the eye stops on. */
-.rf-prayer-card { display: block; --rf-card-ink: #fff; --rf-card-2nd-ink: #fff; --rf-fasting-ink: #fff; --rf-card-amber-track: rgb(255 255 255 / .14); --rf-card-amber: #fff; }
+/* 13 Dec, Muse's locked card: the fill is the theme's brass, the track stays white at 14%. */
+.rf-prayer-card { display: block; --rf-card-ink: #fff; --rf-card-2nd-ink: #fff; --rf-fasting-ink: #fff; --rf-card-amber-track: rgb(255 255 255 / .14); --rf-card-amber: #F4B942; }
 /* 9 Dec: both halves of the card are the same nile, so the seam between them was a white 18% line. It is
    the theme's own brass now, at 55%: the edge comes from a hairline in the theme's accent rather than from
    filling more of the card with colour, and brass stays the one rare highlight it is meant to be.
@@ -421,8 +422,8 @@ html.amoled {
 /* 10 Dec: the height was fixed at 134px, so when the fasting line took a second line the flex column
    squeezed the progress bar to 0px and the bar disappeared. min-height keeps the designed 134dp when the
    card has room and lets it grow instead of crushing the bar. */
-.rf-prayer-body { box-sizing: border-box; display: flex; width: 100%; min-height: 106px; flex-direction: column;
-  padding: 14px 16px; border: 1px solid rgb(var(--c-line)); border-bottom: 1px solid rgb(var(--c-brass) / .55); border-radius: 20px;
+.rf-prayer-body { box-sizing: border-box; display: flex; width: 100%; min-height: 168px; flex-direction: column;
+  padding: 29px 16px 23px; border: 1px solid rgb(var(--c-line)); border-bottom: 1px solid rgb(var(--c-brass) / .55); border-radius: 20px;
   background: rgb(var(--c-nile)); color: #fff; }
 .dark .rf-prayer-body { border-color: rgb(var(--c-night-line)); border-bottom-color: rgb(var(--c-brass) / .45); }
 /* Keep every descendant legible over the brand surface, even when it has a local text-color utility. */
@@ -1445,7 +1446,7 @@ html.dark [data-av-chip] { background-color: rgb(var(--c-night-2)) !important; b
 .rf-prayer-digit { display: inline-block; width: .63em; text-align: center; }
 .rf-prayer-colon { display: inline-block; width: .32em; text-align: center; opacity: .5; font-weight: 600; }
 /* The live line: one 20dp line in a fixed 326dp box, so a Friday and a fasting day do not move the card. */
-.rf-prayer-live { width: 326px; max-width: 100%; height: 20px; line-height: 20px; font-size: 15px; font-weight: 500; letter-spacing: .1px; color: #fff; text-align: right; white-space: nowrap; }
+.rf-prayer-live { width: 100%; max-width: 100%; height: 24px; line-height: 24px; font-size: 15px; font-weight: 500; letter-spacing: .1px; color: #fff; text-align: right; white-space: nowrap; }
 .rf-prayer-live-occasion { color: #E5C98C; font-weight: 600; }
 .rf-prayer-live-sep { opacity: .5; font-weight: 400; margin: 0 2px; }
 /* The corrected v5 measurement: the Friday line is 242.3dp in the 326dp box (83.7dp spare) and the box holds at

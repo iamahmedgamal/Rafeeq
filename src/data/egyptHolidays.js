@@ -16,7 +16,15 @@ export const HOLIDAYS_2027 = [
   { date: '2027-07-23', weekday: 'Friday', name: 'ثورة 23 يوليو', type: 'national', closes: 'expected', cabinetDecreeNeeded: true, note: 'بيقع يوم جمعة' },
   { date: '2027-10-06', weekday: 'Wednesday', name: 'عيد القوات المسلحة', type: 'national', closes: 'expected', cabinetDecreeNeeded: true, note: 'ممكن يترحل لخميس بقرار مجلس الوزراء' },
 ]
-export const HOLIDAYS_LEFT_OUT = ['عيد الفطر 2027', 'وقفة عرفات وعيد الأضحى 2027', 'رأس السنة الهجرية 2027', 'المولد النبوي 2027']
+// Each unknown row names the Hijri month that would settle it, so it drops out of «لسه ما اتعلنش» on its own the
+// moment Dar al-Ifta announces that month (utils/occasions.js builds the dates from the announced rows; nothing is
+// typed in by hand and no sighting is calculated here).
+export const HOLIDAYS_LEFT_OUT = [
+  { label: 'عيد الفطر 2027', hy: 1448, hm: 10 },
+  { label: 'وقفة عرفات وعيد الأضحى 2027', hy: 1448, hm: 12 },
+  { label: 'رأس السنة الهجرية 2027', hy: 1449, hm: 1 },
+  { label: 'المولد النبوي 2027', hy: 1449, hm: 3 }
+]
 export const HOLIDAYS_SOURCES = [
   'https://sis.gov.eg/ar/المركز-الإعلامي/الأخبار/ (قرار وزير العمل 294 لسنة 2025، نُشر 26 ديسمبر 2025، قائمة الإجازات بأجر كامل)',
   'https://www.almasryalyoum.com/news/details/4422551 (28 نوفمبر 2026)',

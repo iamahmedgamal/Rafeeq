@@ -2,7 +2,8 @@ import { prayerCityLabel, PRAYER_CITY_COORDS } from '../utils/prayerCities'
 import { dayCardTileTitle, homeTilesWithDayCard } from '../utils/homeTiles'
 import { hijriHomeLabel } from '../utils/hijriEgypt'
 import { dayTimesUsable } from '../utils/highLatitude'
-import { dayHijri, hijriLineForDay } from '../utils/dailyEvents'
+import { dayHijri, hijriLineForDay, nextDateKey } from '../utils/dailyEvents'
+import { liveLineForDay } from '../utils/liveLine'
 import { arDateTime, hijriWords, weekdayAr, remainingAr, remainingClock, arDate, todayIso } from '../utils/dateFormat'
 import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useRef, useState } from 'react'
@@ -253,7 +254,15 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   // The fasting line reads the same resolved day as the date above it, and an unsettled day is passed as
   // unsettled so it can only say that the month edge is near.
   const todayHijriDay=pt?.dateKey===todayKey?dayHijri({dateKey:todayKey,calendarDay:todayCalendarDay,snapshot:pt}):null
-  const fr=todayHijriDay?.date?getFastingReminder(todayHijriDay.date,new Date(),pt.timezone,{unresolved:!todayHijriDay.resolved}):null
+  // The one line under the prayer card: the occasion of the day, tomorrow's fast, Friday's Kahf, or the fasting rule
+  // the app already had. It is chosen in one place (utils/liveLine.js) so the card cannot say two things about one
+  // day, and tomorrow's Hijri day is resolved the same way today's is, so «غدًا يوم عرفة» is only said when Egypt's
+  // announcement settles tomorrow too.
+  const fastingToday=todayHijriDay?.date?getFastingReminder(todayHijriDay.date,new Date(),pt.timezone,{unresolved:!todayHijriDay.resolved}):null
+  const tomorrowKey=nextDateKey(todayKey)
+  const tomorrowCalendarDay=calendar?.find?.(d=>d?.dateKey===tomorrowKey)||null
+  const tomorrowHijriDay=todayHijriDay?.date?dayHijri({dateKey:tomorrowKey,calendarDay:tomorrowCalendarDay,snapshot:pt}):null
+  const fr=todayHijriDay?.date?liveLineForDay({dateKey:todayKey,hijri:todayHijriDay.date,resolved:todayHijriDay.resolved,hijriSource:todayHijriDay.source,tomorrowHijri:tomorrowHijriDay?.date||'',tomorrowResolved:tomorrowHijriDay?.resolved===true,fasting:fastingToday}):null
   // The day of the next prayer, and only when it is not today: a countdown and a clock time say the rest.
   const npDay=np?.dateKey?prayerDayLabel(np.dateKey,todayKey,lang):''
   const hrs=np?Math.floor(np.minsLeft/60):0
@@ -335,7 +344,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       {worshipActive&&<section aria-label="النهارده" className="rf-prayer-card">
         <button onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className={'rf-prayer-body rf-tap '+TAP+' '+align}>
           {np
-            ?<div className="mt-2 flex items-center justify-between gap-2">
+            ?<div className="flex min-h-[52px] items-center justify-between gap-2">
               {/* Reading order: prayer name, then its clock, then the time left. One row, as in Ahmed's frame. */}
               <div className="flex min-w-0 items-center gap-2">
                 <span className="whitespace-nowrap text-[18px] font-bold leading-[22px]">{np.label}{npDay?<span className="ms-1 text-[12px] font-normal" style={{color:'var(--rf-card-2nd-ink)'}}>{npDay}</span>:null}</span>
@@ -350,10 +359,10 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
             :<><p className="mt-2 text-[18px] font-bold leading-[22px]">{t('tapForPrayer')}</p>{locDenied&&<p data-testid="home-location-denied" className="mt-1 text-[12px] font-normal leading-4" style={{color:'var(--rf-card-2nd-ink)'}}>{LOCATION_DENIED_HINT}</p>}</>}
           {/* v5 §1.1 item 2: the bar sits under the countdown row, not pinned to the card's bottom edge (no mt-auto),
               2dp and rounded, the card's own track and amber, width from prayerProgress and a 1s linear transition. */}
-          {np&&prayerProgress&&<div role="progressbar" aria-label={`الوقت الباقي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={100-prayerProgress.pct} className="mt-2 h-[2px] w-full shrink-0 overflow-hidden rounded-full" style={{background:'var(--rf-card-amber-track)'}}>
+          {np&&prayerProgress&&<div role="progressbar" aria-label={`الوقت الباقي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={100-prayerProgress.pct} className="mt-5 h-[2px] w-full shrink-0 overflow-hidden rounded-full" style={{background:'var(--rf-card-amber-track)'}}>
             <div className="rf-prayer-fill h-full rounded-full" style={{width:`${100-prayerProgress.pct}%`,background:'var(--rf-card-amber)'}}/>
           </div>}
-          {liveLine&&<p data-testid="home-live-line" className="rf-prayer-live mt-2"><span className="rf-prayer-live-occasion">{liveLine.occasion}</span>{liveLine.detail?<><span className="rf-prayer-live-sep">·</span>{liveLine.detail}</>:null}</p>}
+          {liveLine&&<p data-testid="home-live-line" className="rf-prayer-live mt-4"><span className="rf-prayer-live-occasion">{liveLine.occasion}</span>{liveLine.detail?<><span className="rf-prayer-live-sep">·</span>{liveLine.detail}</>:null}</p>}
         </button>
       </section>}
       {/* Ahmed, 9 Dec (17:11 video): the place left the card's green foot and the dollar left its own row. One

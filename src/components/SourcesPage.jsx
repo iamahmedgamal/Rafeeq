@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { Search } from 'lucide-react'
 import { BUILTIN } from '../data/services.js'
 import MAP from '../data/serviceSourceMap.js'
-import { arDate } from '../utils/dateFormat.js'
+import { arDate, HIJRI_MONTHS_AR } from '../utils/dateFormat.js'
+import { egyptStartRows } from '../utils/hijriEgypt.js'
+import { HOLIDAYS_SOURCES } from '../data/egyptHolidays.js'
 import { hostOf, catalogueName } from '../utils/officialLinks.js'
 import { feeSourceHref, feeStateOf } from '../utils/feeState.js'
 import PRICES from '../data/transportPrices.index.json'
@@ -44,6 +46,10 @@ function officeSourceRows(directory) {
   const total = official.length + list.length
   return { hosts, pages: hosts.reduce((n, h) => n + h.pages.size, 0), offices: hosts.reduce((n, h) => n + h.offices.size, 0), missing: total - hosts.reduce((n, h) => n + h.offices.size, 0) }
 }
+// The Hijri months the app dates from: one row per announcement, because every date and every occasion on the
+// screen comes from this table (utils/hijriEgypt.js). The statement behind it belongs here with the other
+// citations rather than beside the date — Ahmed, 8 Dec: a citation never sits on a row.
+const HIJRI_SOURCE_ROWS = (() => { try { return egyptStartRows().map(row => ({ ...row, url: row.source })) } catch { return [] } })()
 const isDate = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ''))
 // The visa records say what each source is, not when it was read: the reading is one act with one date, so the date
 // sits on the group and each source keeps the kind the record gave it. A kind the page does not know prints nothing
@@ -358,6 +364,40 @@ export default function SourcesPage({ lang = 'ar' }) {
           <span className="block text-slate-500 dark:text-slate-400">{en ? 'No reading day is recorded for it.' : 'مفيش تاريخ قراءة مسجل ليه.'}</span>
         </li>
       </ul>
+    </section>
+
+    <section data-testid="sources-hijri" className="space-y-2">
+      <details className="rounded-xl border border-line dark:border-night-line">
+        <summary className="min-h-12 cursor-pointer p-3 font-bold text-nile dark:text-white">
+          {en ? 'Hijri calendar and holidays' : 'التقويم الهجري والإجازات'}{' '}
+          <span data-testid="sources-hijri-count" className="text-xs font-normal text-slate-500 dark:text-slate-400">({HIJRI_SOURCE_ROWS.length} {en ? 'months' : 'شهر'})</span>
+        </summary>
+        <p className="px-3 text-xs leading-6 text-slate-500 dark:text-slate-400">{en ? 'Each month starts on the day Dar al-Ifta announced, not on a calculation. A day no announcement covers is shown on screen as an estimate, and no occasion is named on it.' : 'كل شهر بيبدأ في اليوم اللي أعلنته دار الإفتاء، مش بحساب. واليوم اللي مفيش بيان بيغطيه بيتعرض على الشاشة كتقدير، وما بنسمّيش عليه أي مناسبة.'}</p>
+        <ul className="space-y-1 p-3">
+          {HIJRI_SOURCE_ROWS.map(row => <li key={`${row.hy}-${row.hm}`} data-testid="sources-hijri-row" className="flex flex-wrap items-center justify-between gap-x-2 text-xs">
+            <span className="min-w-0">1 {HIJRI_MONTHS_AR[Number(row.hm) - 1]} {row.hy}</span>
+            <span className="text-slate-500 dark:text-slate-400">
+              {arDate(row.start)}{' · '}
+              {row.url ? <a href={row.url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(row.url)}</bdi></a> : (en ? 'no page' : 'مفيش صفحة')}
+              {row.sourceKind === 'manual' ? (en ? ' · set by hand' : ' · اتحدد يدويًا') : ''}
+            </span>
+          </li>)}
+        </ul>
+        <div className="border-t border-line p-3 text-xs dark:border-night-line">
+          <span className="block font-bold text-nile dark:text-white">{en ? 'Public holidays' : 'الإجازات الرسمية'}</span>
+          <span className="block text-slate-500 dark:text-slate-400">{en ? 'The official list the holidays screen reads, and the decree that confirms a day off.' : 'القائمة الرسمية اللي شاشة الإجازات بتقراها، والقرار اللي بيأكد يوم الإجازة.'}</span>
+          <ul className="mt-1 space-y-1">
+            {HOLIDAYS_SOURCES.map((entry, i) => {
+              const url = (String(entry).match(/https?:\/\/\S+/) || [''])[0]
+              const note = String(entry).replace(url, '').trim()
+              return <li key={i} data-testid="sources-holiday-source" className="flex flex-wrap items-center justify-between gap-x-2">
+                {url ? <a href={url} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(url)}</bdi></a> : <span className="text-slate-500 dark:text-slate-400">{note}</span>}
+                {url && note ? <span className="text-slate-500 dark:text-slate-400">{note}</span> : null}
+              </li>
+            })}
+          </ul>
+        </div>
+      </details>
     </section>
 
     <section data-testid="sources-products">
