@@ -11,8 +11,9 @@ const all = sets.flatMap(rowsOf)
 
 test('buses are one dated set per travel date, each carrying its own origins', () => {
   // 2026-12-13 joined on 12 Dec 2026; 2026-12-14 (Super Jet, read 13 Dec 2026) joined on 13 Dec 2026;
-  // 2026-12-07 left on 12 Dec 2026 with its chunks, because its travel date had passed.
-  assert.deepEqual(sets.map(s => s.date), ['2026-12-12', '2026-12-13', '2026-12-14'])
+  // 2026-12-07 left on 12 Dec 2026 and 2026-12-12 on 13 Dec 2026, with their chunks, because their travel dates
+  // had passed.
+  assert.deepEqual(sets.map(s => s.date), ['2026-12-13', '2026-12-14'])
   for (const s of sets) {
     assert.equal(s.travelDate, s.date)
     assert.ok(originsOf(s).length > 0, s.date)
@@ -45,9 +46,10 @@ test('every imported row carries the Arabic names its own operator published', (
     assert.ok(Number(r.startFrom) > 0, r.id)
   }
   const operators = [...new Set(imported.map(r => r.operator))].sort()
-  // Six operators left with the 2026-12-07 set on 12 Dec 2026: their rows were all in it. What remains is what the
-  // three live sets carry, and the assertion still pins the roster exactly rather than letting any operator through.
-  assert.deepEqual(operators, ['Go Bus', 'High Jet', 'Super Jet (Arab Union for Land Transport)'])
+  // Six operators left with the 2026-12-07 set on 12 Dec 2026, and High Jet left with the 2026-12-12 set on
+  // 13 Dec 2026: their rows were all in those sets. What remains is what the two live sets carry, and the assertion
+  // still pins the roster exactly rather than letting any operator through.
+  assert.deepEqual(operators, ['Go Bus', 'Super Jet (Arab Union for Land Transport)'])
 })
 
 test('a class the operator never published is absent, not an empty or made-up label', () => {

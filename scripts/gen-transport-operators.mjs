@@ -21,10 +21,10 @@ export const NAME_AR = {
   'Super Jet (Arab Union for Land Transport)': 'سوبر جيت',
 }
 
-// Super Jet is left out of the sample sentence on purpose. The original reason was that its rows carried English
-// station names only; the 2026-12-14 rows carry the operator's own Arabic names, so that reason no longer holds and
-// the exclusion is kept only until the sample copy is decided again. Changing it is a copy decision, not a data one.
-export const SAMPLE_EXCLUDED = 'Super Jet (Arab Union for Land Transport)'
+// No operator is left out of the sample sentence now. Super Jet used to be excluded because its rows carried English
+// station names only; the 2026-12-14 rows carry the operator's own Arabic names, and after the 2026-12-12 set left on
+// 13 Dec 2026 the sentence would otherwise name a single operator.
+export const SAMPLE_EXCLUDED = ''
 
 export function buildOperators (idx, readChunk) {
   const sets = {}

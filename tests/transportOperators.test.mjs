@@ -22,6 +22,9 @@ test('the sample sentence names the operators the data carries, minus the one it
   const all = new Set(Object.values(committed.sets).flat().map(o => o.operator))
   const sample = [...all].filter(o => o !== SAMPLE_EXCLUDED)
   assert.ok(sample.length >= 2, 'sample operators: ' + sample.length)
-  assert.ok(sample.includes('High Jet'), 'High Jet is in the data and has to be in the sample list')
+  // High Jet left with the 2026-12-12 set on 13 Dec 2026 (its rows were all in that set), so the pin is on the two
+  // operators the live sets carry: Go Bus and Super Jet. A set that gains or loses an operator still moves this.
+  assert.ok(sample.includes('Go Bus'), 'Go Bus is in the data and has to be in the sample list')
+  assert.ok(sample.includes('Super Jet (Arab Union for Land Transport)'), 'Super Jet rows now carry Arabic names, so the sentence names it')
   assert.equal(committed.meta.sampleExcluded, SAMPLE_EXCLUDED)
 })

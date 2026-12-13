@@ -1,19 +1,9 @@
 {
   "meta": {
     "generatedFrom": "src/data/transportPrices.index.json",
-    "sampleExcluded": "Super Jet (Arab Union for Land Transport)"
+    "sampleExcluded": ""
   },
   "sets": {
-    "2026-12-12": [
-      {
-        "operator": "Go Bus",
-        "nameAr": "جو باص"
-      },
-      {
-        "operator": "High Jet",
-        "nameAr": "هاي جيت"
-      }
-    ],
     "2026-12-13": [
       {
         "operator": "Go Bus",

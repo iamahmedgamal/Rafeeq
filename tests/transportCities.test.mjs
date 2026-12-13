@@ -45,6 +45,9 @@ test('two spellings of one city resolve to one city row, and the rows keep their
 // table is the operator's own city list, and unmapping a station would take a real city out of the picker
 // to satisfy a snapshot. The list is explicit so a station that was never in any set still fails.
 const STATIONS_FROM_DROPPED_SETS = new Set([
+  // 13 Dec 2026: the 2026-12-12 set left with its 56 chunk files, and القاهرة lived in it through the two High Jet
+  // rows it carried. It stays mapped for the same reason as the rest: the table is the operator's own city list.
+  "القاهرة",
   // 12 Dec 2026: the 2026-12-07 set left with its 115 chunk files, and these stations lived only in it. They are
   // the operator's own names, still mapped, and the allowance is explicit so a station that was never in any set
   // still fails. The table is the operator's city list read on 7 Dec, not a projection of the current prices.
