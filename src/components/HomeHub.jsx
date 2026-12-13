@@ -347,8 +347,11 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
             ?<div className="flex min-h-[52px] items-center justify-between gap-2">
               {/* Reading order: prayer name, then its clock, then the time left. One row, as in Ahmed's frame. */}
               <div className="flex min-w-0 items-center gap-2">
-                <span className="whitespace-nowrap text-[18px] font-bold leading-[22px]">{np.label}{npDay?<span className="ms-1 text-[12px] font-normal" style={{color:'var(--rf-card-2nd-ink)'}}>{npDay}</span>:null}</span>
-                <span className="rf-num shrink-0 whitespace-nowrap text-[18px] font-bold leading-[22px]">{prayerClock}{prayerPeriod?<span className="ms-[3px] text-[13px] font-semibold leading-none">{prayerPeriod}</span>:null}</span>
+                <span className="whitespace-nowrap text-[28px] font-bold">{np.label}{npDay?<span className="ms-1 text-[12px] font-normal" style={{color:'var(--rf-card-2nd-ink)'}}>{npDay}</span>:null}</span>
+                {/* Muse, 13 Dec: a 32dp capsule with 15sp inside it. Its fill, its border and its horizontal padding are not
+                decided, so it carries none of them yet - no background, no border, no invented padding - and reads as the
+                clock until she gives them. */}
+              <span data-testid="home-prayer-clock-capsule" className="rf-num inline-flex h-8 shrink-0 items-center justify-center whitespace-nowrap rounded-full text-[15px] font-bold leading-none">{prayerClock}{prayerPeriod?<span className="ms-[3px] text-[13px] font-semibold leading-none">{prayerPeriod}</span>:null}</span>
               </div>
               {/* role=timer, aria-live=off: a screen reader gets the words from remainingAr, never a second-by-second
                   announcement. Each digit sits in a fixed cell so nothing on this line can shift. */}
