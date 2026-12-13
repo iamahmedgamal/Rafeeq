@@ -12,7 +12,17 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms))
   ws.on('message',m=>{const d=JSON.parse(m);if(d.method==='Fetch.requestPaused')heldRequests.push(d.params.requestId)})
   const ev=async(e)=>{const r=await send('Runtime.evaluate',{expression:e,returnByValue:true,awaitPromise:true});if(!r)throw new Error('CDP returned no result for '+e.slice(0,80));if(r.exceptionDetails)throw new Error(r.exceptionDetails.text+' '+JSON.stringify(r.exceptionDetails.exception));return r.result?.value}
   await send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:'/downloads/rafeeq-local-downloads'});await send('Page.enable');await send('Runtime.enable');ws.on('message',m=>{const d=JSON.parse(m);if(d.method==='Runtime.exceptionThrown')console.log('EXC',JSON.stringify(d.params.exceptionDetails).slice(0,500))});await send('Network.enable')
-  await send('Network.setBlockedURLs',{urls:['https://*']})
+  // Every https request is cut off so a run cannot reach anything outside the local emulators - except the hosts
+  // named in ALLOW_HOSTS, which a capture needs when it has to show a number a public source really returned.
+  // setBlockedURLs cannot make an exception, so when there is a list the filtering happens in Fetch instead.
+  const allowHosts=(process.env.ALLOW_HOSTS||'').split(',').map(x=>x.trim()).filter(Boolean)
+  if(allowHosts.length){
+    ws.on('message',m=>{const d=JSON.parse(m);if(d.method!=='Fetch.requestPaused')return;const u=d.params.request.url;const id=d.params.requestId
+      if(allowHosts.some(h=>u.includes(h)))send('Fetch.continueRequest',{requestId:id});else send('Fetch.failRequest',{requestId:id,errorReason:'Failed'})})
+    await send('Fetch.enable',{patterns:[{urlPattern:'https://*',requestStage:'Request'}]})
+  } else {
+    await send('Network.setBlockedURLs',{urls:['https://*']})
+  }
   await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:2,mobile:true})
   await send('Page.addScriptToEvaluateOnNewDocument',{source:`${process.env.QA_BROWSER_ONLY?'':'window.androidBridge={postMessage(){}};'}localStorage.setItem('disclaimer','1');${process.env.SEED||''}`})
   await send('Page.navigate',{url});for(let n=0;n<100;n++){if(await ev("typeof window.__rfqDevSignIn==='function'"))break;await sleep(100)};await sleep(700)

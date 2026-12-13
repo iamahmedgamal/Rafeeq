@@ -31,7 +31,9 @@ for (const label of targets) {
 }
 
 const r = spawnSync('node', [root + '/harness-local/cdp-driver.cjs', URL, `${OUT}-final.png`, JSON.stringify(steps)], {
-  encoding: 'utf8', timeout: 110000, env: { ...process.env, QA_BROWSER_ONLY: '1', SEED: `localStorage.setItem('tour_done','1');` }
+  // api.github.com is let through by default: the release and download cards read it, and a capture that
+  // blocks it shows «لسه» for numbers production has had for days.
+  encoding: 'utf8', timeout: 110000, env: { ...process.env, ALLOW_HOSTS: process.env.ALLOW_HOSTS || 'api.github.com', QA_BROWSER_ONLY: '1', SEED: `localStorage.setItem('tour_done','1');` }
 })
 console.log(r.stdout || '')
 if (r.stderr) console.error(r.stderr.slice(0, 1200))
