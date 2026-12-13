@@ -26,6 +26,7 @@ import { REVIEW_STATES } from './paymentMetrics'
 import { validAndroidRelease } from './releaseMetrics'
 import { ENV_STAMPED_FROM } from './SummaryStrip.jsx'
 import { headlineNumbers } from './homeHeadline.js'
+import { beyondReleaseList } from './versionOrder.js'
 import { useAdminSummary } from './useAdminSummary.js'
 import { usersScope, scopeFoot } from './usersScope.js'
 import { apiUrl } from '../utils/apiBase'
@@ -264,7 +265,11 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     if (!uc || !Array.isArray(publishedTags) || !publishedTags.length) return null
     // «غير ذلك» is a bucket, not a version: checking it against the release list reported a published app as an
     // unpublished release that needs review. Only real version labels are checked.
-    const rows = (uc.versions || []).filter(r => r && r.n > 0 && isVersionLabel(r.v) && !publishedTags.includes(String(r.v)))
+    // A version older than the oldest release the list holds is unknown to that list, not unpublished: the
+    // releases endpoint only goes back so far (48 releases, oldest v2.4.0 on 13 December), so a stored v2.0.1
+    // was being called "not a published release on GitHub" by a list that could not see it. Those rows are
+    // left out; the versions card still lists them.
+    const rows = (uc.versions || []).filter(r => r && r.n > 0 && isVersionLabel(r.v) && !publishedTags.includes(String(r.v)) && !beyondReleaseList(r.v, publishedTags))
     if (!rows.length) return null
     const top = [...rows].sort((a, b) => b.n - a.n)[0]
     const web = (uc.webVersions || []).find(r => r.v === top.v)
