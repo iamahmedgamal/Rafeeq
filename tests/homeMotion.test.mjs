@@ -9,6 +9,10 @@ import { readFileSync } from 'node:fs'
 // battery spent for nothing.
 const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
 const home = readFileSync(new URL('../src/components/HomeHub.jsx', import.meta.url), 'utf8')
+const face = readFileSync(new URL('../src/components/PrayerCardFace.jsx', import.meta.url), 'utf8')
+// 13 Dec 2026: the card's markup moved to PrayerCardFace.jsx, the one component both the home screen and the
+// dashboard's preview draw, so a preview cannot show a card the app does not have. What is on the card is read there.
+
 
 const keyframes = (name) => {
   const m = css.match(new RegExp('@keyframes ' + name + '\\s*\\{([\\s\\S]*?)\\n\\}'))
@@ -26,7 +30,7 @@ test('the prayer bar fills once, under the width transition, and the timer never
   assert.equal(rule.length, 1, 'the fill has its own rule')
   assert.equal(/animation:/.test(rule[0]), false, 'no mount animation on the bar any more')
   assert.match(rule[0], /transition: width 1s linear/, 'the width transitions instead')
-  assert.equal(home.includes('rf-prayer-fill'), true, 'the bar carries the class')
+  assert.equal(face.includes('rf-prayer-fill'), true, 'the bar carries the class')
   assert.equal(/\.rf-prayer-timer\s*\{[^}]*animation:/.test(css), false, 'the timer has no animation')
 })
 

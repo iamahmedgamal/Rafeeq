@@ -7,7 +7,7 @@
 import { packClient } from './packClient.js'
 import { packDocumentAcceptable } from './packValidation.js'
 
-export const PACK_DOCUMENT_KINDS = Object.freeze(['appContent', 'brandReference', 'cairoBusTariff'])
+export const PACK_DOCUMENT_KINDS = Object.freeze(['appContent', 'brandReference', 'cairoBusTariff', 'prayerCard'])
 
 async function acceptFor(kind) {
   if (kind === 'appContent') {
@@ -21,6 +21,13 @@ async function acceptFor(kind) {
   if (kind === 'cairoBusTariff') {
     const { normalizeTransitFares } = await import('./transitFarePublication.js')
     return packDocumentAcceptable(normalizeTransitFares)
+  }
+  // The prayer card's background is a settings document like the others, so it travels as a pack: an edit in the
+  // dashboard reaches a phone on the next manifest check instead of waiting for a Firestore read, and the image the
+  // owner uploaded is already inside it, so there is no second request for the picture.
+  if (kind === 'prayerCard') {
+    const { prayerCardBackgrounds } = await import('./prayerCardBackground.js')
+    return packDocumentAcceptable(prayerCardBackgrounds)
   }
   return null
 }

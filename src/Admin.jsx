@@ -65,6 +65,7 @@ import {APP_VERSION,APP_BUILD} from './utils/updater'
 import {readPublishedRelease} from './utils/releases'
 const AdminProfileAssets=lazy(()=>import('./admin/AdminProfileAssets'))
 const AdminCardsStudio=lazy(()=>import('./admin/AdminCardsStudio'))
+const AdminPrayerCard=lazy(()=>import('./admin/AdminPrayerCard'))
 const AdminProducts=lazy(()=>import('./admin/AdminProducts'))
 const AdminRewards=lazy(()=>import('./admin/AdminRewards'))
 const AdminCatalogImport=lazy(()=>import('./admin/AdminCatalogImport'))
@@ -809,6 +810,9 @@ function AdminSession({s}){
     ['siteContent','محتوى الموقع','content',can(s,'settings')],
     ['website','الموقع','content',can(s,'settings')],
     ['cards','بطاقات رفيق','content',can(s,'settings')],
+    // The prayer card's own background sits beside the cards studio: both are the look of a card the user sees daily,
+    // and both are the owner's alone to change.
+    ['prayerCard','خلفية كارت الصلاة','content',can(s,'settings')],
     ['profileAssets','ملفات البروفايل','content',can(s,'settings')],
     ['social','صور المشاركة','content',can(s,'settings')],
     ['audio','الأذان والنغمات','content',can(s,'settings')],
@@ -1299,6 +1303,7 @@ function AdminSession({s}){
           {tab==='data'&&<><Suspense fallback={null}><AdminCoverage/></Suspense><AdminCatalogImport services={can(s,'services')} settings={can(s,'settings')}/></> }
           {tab==='products'&&<AdminProducts canSetCriteria={can(s,'settings')} canClearWatchers={can(s,'outbound')||can(s,'catalog')}/>}
           {tab==='cards'&&<AdminCardsStudio/>}
+          {tab==='prayerCard'&&can(s,'settings')&&<AdminPrayerCard/>}
           {tab==='profileAssets'&&<AdminProfileAssets/>}
           {tab==='siteContent'&&<AdminSiteContent/>}
           {tab==='appContent'&&can(s,'settings')&&<AdminAppContent/>}

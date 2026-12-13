@@ -217,6 +217,14 @@ The InstaPay mark belongs to InstaPay and is shown only to identify the payment 
 1 file(s):
 - `assets/public/instapay-logo.png`
 
+## صور خلفية كارت الصلاة / Prayer card background photographs
+Licence: Pexels License
+
+Al-Azhar photograph by Muhamad Guruh Budi Hartono via Pexels. The licence does not require attribution; it is here so the source stays known. Source: https://www.pexels.com/photo/night-view-of-historic-al-azhar-mosque-minarets-36692956/
+
+1 file(s):
+- `assets/public/prayer-cards/al-azhar-night.webp`
+
 ## Licence texts
 
 - SIL Open Font License 1.1 — https://openfontlicense.org/ — `texts/OFL-1.1.txt`
@@ -227,6 +235,7 @@ The InstaPay mark belongs to InstaPay and is shown only to identify the payment 
 - Creative Commons Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/ — `texts/CC-BY-4.0.txt`
 - Creative Commons Attribution-ShareAlike 3.0 — https://creativecommons.org/licenses/by-sa/3.0/ — `texts/CC-BY-SA-3.0.txt`
 - Creative Commons Attribution-ShareAlike 4.0 — https://creativecommons.org/licenses/by-sa/4.0/ — `texts/CC-BY-SA-4.0.txt`
+- Pexels License — https://www.pexels.com/license/ — `texts/Pexels.txt`
 
 ## Trademarks
 

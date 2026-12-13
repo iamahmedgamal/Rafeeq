@@ -29,6 +29,8 @@ const cases = [
   ['profileAssets', { schemaVersion: 1, assets: [{ id: 'bad id', name: 'x', kind: 'avatar', access: 'free', image: {} }] }, ['id']],
   ['cardTemplates', { schemaVersion: 1, templates: [{ id: 'card-1', title: 'عنوان', body: 'نص', source: 'https://rafeeq.example/x', palette: 'no-such-palette' }] }, ['palette']],
   ['liveControl', { schemaVersion: 2 }, ['schemaVersion']],
+  ['prayerCard', { schemaVersion: 1, default: { preset: 'no-such-preset' } }, ['preset', 'no-such-preset']],
+  ['prayerCard', { schemaVersion: 1, default: { preset: 'nile-dusk' } }, ['لسه ما وصلتش']],
 ]
 
 for (const [kind, payload, expected] of cases) {

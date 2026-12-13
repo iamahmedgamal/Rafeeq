@@ -9,22 +9,26 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
 const home = readFileSync(new URL('../src/components/HomeHub.jsx', import.meta.url), 'utf8')
+const face = readFileSync(new URL('../src/components/PrayerCardFace.jsx', import.meta.url), 'utf8')
+// 13 Dec 2026: the card's markup moved to PrayerCardFace.jsx, the one component both the home screen and the
+// dashboard's preview draw, so a preview cannot show a card the app does not have. What is on the card is read there.
+
 const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
 
 test('the prayer card still draws its progress bar, 2dp and rounded', () => {
-  assert.ok(home.includes('role="progressbar"'), 'the bar is on the card (v5 §1.1 item 2)')
-  assert.match(home, /className="mt-\[14px\] h-\[4px\] w-full shrink-0 overflow-hidden rounded-full"/, '4dp, 14dp below the row, shrink-0, rounded')
-  assert.ok(home.includes("className=\"rf-prayer-fill h-full rounded-full\""), 'the fill carries the class')
-  assert.ok(home.includes('width:`${100-prayerProgress.pct}%`'), 'its width is the time left in the interval')
+  assert.ok(face.includes('role="progressbar"'), 'the bar is on the card (v5 §1.1 item 2)')
+  assert.match(face, /className="mt-\[14px\] h-\[4px\] w-full shrink-0 overflow-hidden rounded-full"/, '4dp, 14dp below the row, shrink-0, rounded')
+  assert.ok(face.includes("className=\"rf-prayer-fill h-full rounded-full\""), 'the fill carries the class')
+  assert.match(face, /width:\s*`\$\{100\s*-\s*prayerProgress\.pct\}%`/, 'its width is the time left in the interval')
   assert.match(css, /\.rf-prayer-fill \{[^}]*transition: width 1s linear/, 'it advances with the clock')
-  const cls = (home.match(/role="progressbar"[^>]*className="([^"]*)"/) || [])[1] || ''
+  const cls = (face.match(/role="progressbar"[^>]*className="([^"]*)"/) || [])[1] || ''
   assert.equal(cls.includes('mt-auto'), false, 'it is not pinned to the card\'s bottom edge any more')
 })
 
 test('the bar sits between the countdown row and the live line', () => {
-  const row = home.indexOf('data-testid="home-prayer-timer"')
-  const bar = home.indexOf('role="progressbar"')
-  const live = home.indexOf('data-testid="home-live-line"')
+  const row = face.indexOf('data-testid="home-prayer-timer"')
+  const bar = face.indexOf('role="progressbar"')
+  const live = face.indexOf('data-testid="home-live-line"')
   assert.ok(row > 0 && bar > row && live > bar, 'row, then bar, then live line')
 })
 

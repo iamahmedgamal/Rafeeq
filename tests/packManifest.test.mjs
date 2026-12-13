@@ -65,5 +65,7 @@ test('a manifest that does not validate is never written', () => {
 })
 
 test('every class the client knows is named here', () => {
-  assert.deepEqual([...PACK_CLASSES].sort(), ['appContent', 'brandReference', 'cairoBusTariff', 'familyGuides', 'intercityData', 'services', 'transitData'])
+  // 2026-12-13: prayerCard joins as a packed settings document, so a background chosen in the dashboard reaches a
+  // phone on the next manifest check instead of waiting for a Firestore read.
+  assert.deepEqual([...PACK_CLASSES].sort(), ['appContent', 'brandReference', 'cairoBusTariff', 'familyGuides', 'intercityData', 'prayerCard', 'services', 'transitData'])
 })

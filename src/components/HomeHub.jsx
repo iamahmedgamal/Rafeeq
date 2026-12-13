@@ -4,6 +4,9 @@ import { hijriHomeLabel } from '../utils/hijriEgypt'
 import { dayTimesUsable } from '../utils/highLatitude'
 import { dayHijri, hijriLineForDay, nextDateKey } from '../utils/dailyEvents'
 import { liveLineForDay } from '../utils/liveLine'
+import { activePrayerCardBackground, prayerCardBackgrounds } from '../utils/prayerCardBackground'
+import { usePublishedConfig } from '../utils/publishedConfig'
+import PrayerCardFace from './PrayerCardFace'
 import { arDateTime, hijriWords, weekdayAr, remainingAr, remainingClock, arDate, todayIso } from '../utils/dateFormat'
 import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useRef, useState } from 'react'
@@ -49,6 +52,10 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const abroadActive=sectionActive('abroad')
   const [weather,setWeather]=useState(null)
   const {snapshot:fx}=useExchangeRates(abroadActive)
+  // The prayer card's photograph, when the owner set one in the dashboard. Same published-config read as the rest of
+  // the app, so a change lands without an update. Nothing set, or nothing that reached this device, resolves to null
+  // and the card draws the flat surface it has always drawn.
+  const prayerCardBg=activePrayerCardBackground(usePublishedConfig('prayerCard',prayerCardBackgrounds))
   const [,setTick]=useState(0)
   const [resume,setResume]=useState(0)
   // 9 Dec: coming back to the app is not the same as opening it. A person returns to it twenty times a day, and every
@@ -341,33 +348,8 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
         «الجيزة» comes out of that green foot, and the place, its temperature and the dollar sit on one thin line
         under the card instead - so the card ends on its own surface now and the line carries both ends. */}
     <div className="space-y-2">
-      {worshipActive&&<section aria-label="النهارده" className="rf-prayer-card">
-        <button onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className={'rf-prayer-body rf-tap '+TAP+' '+align}>
-          {np
-            ?<div className="flex min-h-[52px] items-center justify-between gap-2">
-              {/* Reading order: prayer name, then its clock, then the time left. One row, as in Ahmed's frame. */}
-              <div className="flex min-w-0 items-center gap-2">
-                <span className="whitespace-nowrap text-[28px] font-bold">{np.label}{npDay?<span className="ms-1 text-[12px] font-normal" style={{color:'var(--rf-card-2nd-ink)'}}>{npDay}</span>:null}</span>
-                {/* Muse, 13 Dec: a 32dp capsule with 15sp inside it. Its fill, its border and its horizontal padding are not
-                decided, so it carries none of them yet - no background, no border, no invented padding - and reads as the
-                clock until she gives them. */}
-              <span data-testid="home-prayer-clock-capsule" className="rf-prayer-clock-capsule rf-num inline-flex h-8 shrink-0 items-center justify-center whitespace-nowrap rounded-[16px] border-0 bg-[#F4B942] px-3 text-[15px] font-bold leading-none">{prayerClock}{prayerPeriod?<span className="ms-[3px] text-[13px] font-semibold leading-none">{prayerPeriod}</span>:null}</span>
-              </div>
-              {/* role=timer, aria-live=off: a screen reader gets the words from remainingAr, never a second-by-second
-                  announcement. Each digit sits in a fixed cell so nothing on this line can shift. */}
-              {clockText&&<span role="timer" aria-live="off" aria-label={remainingAr(Math.ceil(remainingMs/60000))} data-testid="home-prayer-timer" className="rf-prayer-timer shrink-0">
-                {clockText.split('').map((ch,i)=><span key={i} aria-hidden="true" className={ch===':'?'rf-prayer-colon':'rf-prayer-digit'}>{ch}</span>)}
-              </span>}
-            </div>
-            :<><p className="mt-2 text-[18px] font-bold leading-[22px]">{t('tapForPrayer')}</p>{locDenied&&<p data-testid="home-location-denied" className="mt-1 text-[12px] font-normal leading-4" style={{color:'var(--rf-card-2nd-ink)'}}>{LOCATION_DENIED_HINT}</p>}</>}
-          {/* v5 §1.1 item 2: the bar sits under the countdown row, not pinned to the card's bottom edge (no mt-auto),
-              2dp and rounded, the card's own track and amber, width from prayerProgress and a 1s linear transition. */}
-          {np&&prayerProgress&&<div role="progressbar" aria-label={`الوقت الباقي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={100-prayerProgress.pct} className="mt-[14px] h-[4px] w-full shrink-0 overflow-hidden rounded-full" style={{background:'var(--rf-card-amber-track)'}}>
-            <div className="rf-prayer-fill h-full rounded-full" style={{width:`${100-prayerProgress.pct}%`,background:'var(--rf-card-amber)'}}/>
-          </div>}
-          {liveLine&&<p data-testid="home-live-line" className="rf-prayer-live mt-3"><span className="rf-prayer-live-occasion">{liveLine.occasion}</span>{liveLine.detail?<><span className="rf-prayer-live-sep">·</span>{liveLine.detail}</>:null}</p>}
-        </button>
-      </section>}
+      {worshipActive&&<PrayerCardFace lang={lang} photo={prayerCardBg?.src||''} np={np} npDay={npDay} prayerClock={prayerClock} prayerPeriod={prayerPeriod} clockText={clockText} remainingLabel={remainingAr(Math.ceil(remainingMs/60000))} prayerProgress={prayerProgress} liveLine={liveLine} tap={TAP} align={align} emptyText={t('tapForPrayer')} locDenied={locDenied} onOpen={()=>{setWorshipSub('prayers');openPortal('worship')}}/>}
+
       {/* Ahmed, 9 Dec (17:11 video): the place left the card's green foot and the dollar left its own row. One
           thin line under the card holds both ends of it now - the place and its temperature at one end, the dollar
           at the other - and each end is its own tap, so nothing on this line is decoration. The ward line («وردك»)

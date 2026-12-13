@@ -56,6 +56,12 @@
       "name": "Creative Commons Attribution-ShareAlike 4.0",
       "url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "text": "texts/CC-BY-SA-4.0.txt"
+    },
+    {
+      "id": "Pexels",
+      "name": "Pexels License",
+      "url": "https://www.pexels.com/license/",
+      "text": "texts/Pexels.txt"
     }
   ],
   "statement": {
@@ -396,6 +402,25 @@
       "source": "instapay.com",
       "assets": [
         "assets/public/instapay-logo.png"
+      ]
+    },
+    {
+      "id": "prayer-card-photos",
+      "title": {
+        "ar": "صور خلفية كارت الصلاة",
+        "en": "Prayer card background photographs"
+      },
+      "licence": {
+        "id": "Pexels"
+      },
+      "attributionRequired": false,
+      "credit": {
+        "ar": "صورة الأزهر: Muhamad Guruh Budi Hartono عبر Pexels. الرخصة مش بتشترط ذكر المصوّر، والذكر هنا عشان المصدر يفضل معروف. المصدر: https://www.pexels.com/photo/night-view-of-historic-al-azhar-mosque-minarets-36692956/",
+        "en": "Al-Azhar photograph by Muhamad Guruh Budi Hartono via Pexels. The licence does not require attribution; it is here so the source stays known. Source: https://www.pexels.com/photo/night-view-of-historic-al-azhar-mosque-minarets-36692956/"
+      },
+      "source": "https://www.pexels.com/photo/night-view-of-historic-al-azhar-mosque-minarets-36692956/",
+      "assets": [
+        "assets/public/prayer-cards/al-azhar-night.webp"
       ]
     }
   ],

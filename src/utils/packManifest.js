@@ -4,7 +4,7 @@
 //
 // It is deliberately NOT the kill-switch. A section the owner withdraws because it is wrong must not wait up to a
 // day for the next manifest fetch; that path is liveControlClient.js with its own minutes-long TTL.
-export const PACK_CLASSES = Object.freeze(['appContent', 'brandReference', 'cairoBusTariff', 'services', 'transitData', 'intercityData', 'familyGuides'])
+export const PACK_CLASSES = Object.freeze(['appContent', 'brandReference', 'cairoBusTariff', 'prayerCard', 'services', 'transitData', 'intercityData', 'familyGuides'])
 // Five minutes, not a day. The owner edits a price in the dashboard and the promise is that the reader sees it
 // in minutes; a manifest cached for a day turned that promise into «tomorrow». The endpoint already answers with
 // `Cache-Control` for MANIFEST_CACHE_SECONDS = 300 (server/_packs.js), so asking this often costs the database a

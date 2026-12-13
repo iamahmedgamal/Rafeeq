@@ -86,6 +86,7 @@ test('a fee line shows its amount, and «منقول من تقرير» is not pri
 })
 
 test('the fasting indicator covers Monday and Thursday, and the card shows it', () => {
+  const face = fs.readFileSync(new URL('../src/components/PrayerCardFace.jsx', import.meta.url), 'utf8')
   const monday = new Date('2026-12-07T09:00:00Z')
   const thursday = new Date('2026-12-10T09:00:00Z')
   const sunday = new Date('2026-12-06T09:00:00Z')
@@ -103,19 +104,23 @@ test('the fasting indicator covers Monday and Thursday, and the card shows it', 
   // v5 (13 Dec): the reminder is the card's live line now - same copy from getFastingReminder, rendered as
   // occasion · detail with the occasion in gold. What this protected, that the card actually shows the reminder
   // rather than only computing it, still holds: the line renders liveLine.occasion and liveLine.detail.
-  assert.ok(hub.includes('data-testid="home-live-line"'), 'and the home card renders it')
+  assert.ok(face.includes('data-testid="home-live-line"'), 'and the home card renders it')
   // v5, 13 Dec: the card's box is 326x20dp with nowrap, so it gets the reminder's own title and only the short
   // clause of its detail - getFastingReminder returns a sentence («سُنة مستحبة. انوِ الصيام قبل الفجر.») that
   // belongs on the prayer screen. The long form is still rendered from the helper itself, so nothing is invented.
-  assert.ok(/const short=fr\.detail\.split\('\.'\)\[0\]\.trim\(\)/.test(hub), 'the card takes the first clause of the reminder')
-  assert.ok(/detail:\(short&&\(fr\.title\+' · '\+short\)\.length<=32\)\?short:''/.test(hub), 'and only when it fits the box')
-  assert.ok(/data-testid="home-live-line"/.test(hub), 'the home card renders it')
+  // The clause is computed in the home screen (that is where the reminder is resolved) and the line is drawn in the
+  // card's face, so each assertion reads the file that owns it rather than one file standing in for both.
+  const homeSrc = fs.readFileSync(new URL('../src/components/HomeHub.jsx', import.meta.url), 'utf8')
+  assert.ok(/const short=fr\.detail\.split\('\.'\)\[0\]\.trim\(\)/.test(homeSrc), 'the card takes the first clause of the reminder')
+  assert.ok(/detail:\(short&&\(fr\.title\+' · '\+short\)\.length<=32\)\?short:''/.test(homeSrc), 'and only when it fits the box')
+  assert.ok(/data-testid="home-live-line"/.test(face), 'the home card renders it')
 })
 
 test('the ask card hugs its content instead of leaving a dead band under the text', () => {
   // 9 Dec: min-h-[104px] plus justify-between put 40dp of empty card under a 51dp button.
-  const hub = fs.readFileSync(new URL('../src/components/HomeHub.jsx', import.meta.url), 'utf8')
-  const card = hub.slice(hub.indexOf('data-testid="home-ask-card"'), hub.indexOf('data-testid="home-ask-card"') + 160)
+  const at = hub.indexOf('data-testid="home-ask-card"')
+  assert.ok(at > 0, 'the ask card is in the home screen')
+  const card = hub.slice(at, at + 160)
   assert.ok(!card.includes('min-h-[104px]'), 'the ask card is pinned to 104px again')
   assert.ok(!card.includes('justify-between'), 'the ask card spreads its content again')
 })

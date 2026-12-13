@@ -2302,7 +2302,7 @@ export default function SuperApp(){
     <ConfirmHost/>
     {/* The mark's shelf: an opaque strip the scroller ends above, so the mark has a place of its own instead of
         sitting on top of a card. Drawn only when the mark is, and it leaves with the mark while a keyboard is up. */}
-    {askEntryShown&&!keyboardOpen&&!(permsIntro&&ok&&!themeIntro)&&<div data-testid="ask-shelf" className="shrink-0 border-t border-line bg-white px-4 py-2 dark:border-night-line dark:bg-night-2"><div className="flex items-center justify-end"><AskEntry inline onOpen={()=>openPortal('ask')}/></div></div>}
+    {askEntryShown&&!keyboardOpen&&!(permsIntro&&ok&&!themeIntro)&&<div data-testid="ask-shelf" className="shrink-0 border-t border-line bg-white px-4 py-2 dark:border-night-line dark:bg-night-2"><div className="flex items-center justify-start"><AskEntry inline onOpen={()=>openPortal('ask')}/></div></div>}
     <nav className={'rf-tabbar relative z-30 shrink-0 transition-transform duration-200 border-t border-line bg-white pb-[max(env(safe-area-inset-bottom,0px),24px)] dark:border-night-line dark:bg-night-2 '+(keyboardOpen?'translate-y-full opacity-0 pointer-events-none':'')+(permsIntro&&ok&&!themeIntro?' invisible pointer-events-none':'')} aria-label={lang==='en'?'Main':'التنقل الرئيسي'} aria-hidden={(keyboardOpen||(permsIntro&&ok&&!themeIntro))||undefined}>
       <div className="mx-auto flex max-w-xl">
         {tabs.map(([k,l,I])=>{

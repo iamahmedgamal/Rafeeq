@@ -37,8 +37,12 @@ test('the prayer card says why it has no times when location is refused', () => 
   assert.ok(loc.includes('export const LOCATION_DENIED_HINT'), 'one sentence, in one place')
   assert.ok(loc.includes('error: LOCATION_DENIED_HINT'), 'getCurrentCoords uses it too, so both say the same words')
   assert.ok(home.includes('getLocationPermissionState'), 'the card reads the real permission, not a guess')
-  assert.ok(home.includes('data-testid="home-location-denied"'), 'and renders the line on the card')
-  assert.ok(home.includes('{LOCATION_DENIED_HINT}'), 'with that same sentence')
+  // The card's face moved into its own component on 13 Dec, so the line is asserted where it is drawn now - the same
+  // two assertions, against the file that renders the card.
+  const face = fs.readFileSync(new URL('../src/components/PrayerCardFace.jsx', import.meta.url), 'utf8')
+  assert.ok(face.includes('data-testid="home-location-denied"'), 'and renders the line on the card')
+  assert.ok(face.includes('deniedHint = LOCATION_DENIED_HINT'), 'the face defaults to that same sentence')
+  assert.ok(face.includes('{deniedHint}'), 'and draws it, so the words on the card are the shared constant')
 })
 
 test('the prayer card hears the refusal from the screen that caused it, not only at mount', () => {

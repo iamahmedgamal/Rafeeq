@@ -28,7 +28,7 @@ export const PACK_INDEX_PATH = 'settings/packIndex'
 // whole. A truncated pack is worse than no pack: it looks complete and silently drops rows, so the cap blocks.
 export const PACK_ROW_CAP = 600
 export const PACK_COLLECTIONS = ['services', 'transitData', 'intercityData', 'familyGuides']
-export const PACK_DOCUMENTS = ['appContent', 'brandReference', 'cairoBusTariff']
+export const PACK_DOCUMENTS = ['appContent', 'brandReference', 'cairoBusTariff', 'prayerCard']
 export const packDocPath = (name, version) => `packs/${name}_${version}`
 
 const VERSION = /^[a-f0-9]{16,64}$/i

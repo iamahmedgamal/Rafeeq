@@ -21,7 +21,8 @@ test('item 5: the live line sits under the countdown row, and the bar sits betwe
   // v5 (13 Dec, §1.1 item 2 final): the reminder became the card's live line, and the progress bar stays - directly
   // under the countdown row and above the live line. What this protected, that the reminder is below the countdown
   // rather than above it, still holds, and now it also pins the bar's place between the two.
-  const src = read('src/components/HomeHub.jsx')
+  // The card's markup is PrayerCardFace.jsx now: one component, drawn by the home screen and by the dashboard preview.
+  const src = read('src/components/PrayerCardFace.jsx')
   const row = src.indexOf('data-testid="home-prayer-timer"')
   const bar = src.indexOf('role="progressbar"')
   const live = src.indexOf('data-testid="home-live-line"')

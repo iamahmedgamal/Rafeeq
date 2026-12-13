@@ -16,7 +16,8 @@ test('a next prayer after midnight carries the weekday, and tomorrow says so', (
 })
 
 test('the fasting reminder never renders inside the prayer line', () => {
-  const src = readFileSync(new URL('../src/components/HomeHub.jsx', import.meta.url), 'utf8')
+  // 13 Dec: the card's face moved to its own component; the line is asserted where it is drawn.
+  const src = readFileSync(new URL('../src/components/PrayerCardFace.jsx', import.meta.url), 'utf8')
   // The prayer's own header line is the row that carries «الصلاة الجاية». It must not carry the reminder:
   // the reminder is its own line, and it renders after the clock rather than inside the header.
   // v5 (13 Dec): «الصلاة الجاية» is gone from the card entirely, so the check becomes the stronger one - the label

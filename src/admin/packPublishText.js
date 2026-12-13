@@ -7,6 +7,7 @@ export const PACK_LABELS = Object.freeze({
   appContent: 'محتوى التطبيق',
   brandReference: 'مرجع الهوية والألوان',
   cairoBusTariff: 'أسعار أتوبيس النقل العام',
+  prayerCard: 'خلفية كارت الصلاة',
   services: 'الخدمات الحكومية',
   transitData: 'بيانات المواصلات',
   intercityData: 'بيانات السفر بين المحافظات',

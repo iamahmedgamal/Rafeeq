@@ -11,6 +11,10 @@ import { readFileSync } from 'node:fs'
 // These assertions hold the numbers and the two runs that cannot be left to a stylesheet: the isolate around
 // «13°» and around «54.12», and the currency label never separating from its number.
 const home = readFileSync(new URL('../src/components/HomeHub.jsx', import.meta.url), 'utf8')
+const face = readFileSync(new URL('../src/components/PrayerCardFace.jsx', import.meta.url), 'utf8')
+// 13 Dec 2026: the card's markup moved to PrayerCardFace.jsx, the one component both the home screen and the
+// dashboard's preview draw, so a preview cannot show a card the app does not have. What is on the card is read there.
+
 const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
 
 const LRI = '\u2066'
@@ -77,7 +81,7 @@ test('the two runs are isolated and the currency label cannot separate from its 
 })
 
 test('a known rate never creates an empty prayer card when worship is off', () => {
-  assert.ok(/\{worshipActive&&<section aria-label="النهارده"/.test(home), 'the prayer card is gated on the worship section')
+  assert.ok(/\{worshipActive&&<PrayerCardFace/.test(home), 'the prayer card is gated on the worship section')
   assert.ok(home.includes('{(stripPlace||homeRate)&&<div data-testid="home-thin-line"'), 'the line renders with or without the prayer card')
   assert.ok(/\.rf-thin-line-rate\s*\{[^}]*margin-inline-start:\s*auto/.test(css), 'a rate on its own stays at the far end of the line')
   assert.equal(/\{\(worshipActive\|\|homeRate\)&&<section aria-label="النهارده"/.test(home), false, 'a rate alone never renders the prayer card')

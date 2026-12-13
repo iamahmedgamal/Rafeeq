@@ -16,7 +16,10 @@ export const PACK_CLASS_OF = Object.freeze({
   intercityData: 'intercityData',
   familyGuides: 'familyGuides',
   appContent: 'appContent',
-  brandReference: 'brandReference'
+  brandReference: 'brandReference',
+  // The prayer card's background is a settings document carried as a pack, so a save on that screen has to ask for it
+  // to be re-rendered. Without this line the save lands and the device keeps the background it already has.
+  prayerCard: 'prayerCard'
 })
 
 // A collection no pack carries is not published: nothing reads it, so a publish would pay for nothing.
