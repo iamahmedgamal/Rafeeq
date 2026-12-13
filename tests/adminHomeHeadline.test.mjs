@@ -28,6 +28,12 @@ test('a count that was not read is null, never a zero, and the tile is told so',
   assert.equal(out.latest, null)
   assert.equal(out.previous, null)
   assert.equal(out.latestFoot, 'العدّ لسه ما اتقراش')
+  assert.equal(out.previousFoot, 'العدّ لسه ما اتقراش', 'an unread count cannot claim there is no older release')
+})
+
+test('an older release is only absent when the count landed and listed none', () => {
+  const out = read({ value: 183 }, { latestV: '2.10.56', latestCount: 12, previous: null, installs: 500 })
+  assert.equal(out.previous, null)
   assert.equal(out.previousFoot, 'مفيش إصدار أقدم مسجل')
 })
 
