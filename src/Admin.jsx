@@ -142,6 +142,7 @@ import {can,useAuthRole} from './adminAuth'
 import DateInput from './components/ui/DateInput.jsx'
 
 import { PAGE_SIZE, isFresh, lastReadText, mergePage } from './admin/pagedSources'
+import { compareVersionLabels } from './admin/versionOrder.js'
 
 const col=n=>collection(db,n)
 const cnt=async q=>requireMetricCount((await getCountFromServer(q)).data().count)
@@ -600,7 +601,26 @@ function AdminSession({s}){
       // none of those 100 land in "other" = records with a version minus the counted ones.
       userCounts:canReadUsers?async()=>{
         const since7=Timestamp.fromMillis(Date.now()-7*86400000)
-        const [all,launch,active7,withVer,native,seed]=await Promise.all([cnt(query(col('users'))),cnt(query(col('users'),where('firstSeen','>=',LAUNCH_CUTOFF_ISO))),cnt(query(col('users'),where('lastSeen','>=',since7))),cnt(query(col('users'),where('appVersion','>=',''))),cnt(query(col('users'),where('native','==',true))),rows(query(col('users'),orderBy('lastSeen','desc'),limit(100)),x=>x.data().appVersion)])
+        // The version names come from the release list, not from a sample of users. The 100 most recently active
+        // records were read only to NAME the versions to count - they never supplied a number - and the release list
+        // names them anyway, on the same open, for the release cards. That was 100 document reads per home open
+        // producing no count at all.
+        const namesFromReleases=async()=>{
+          try{
+            const response=await fetch('https://api.github.com/repos/iamahmedgamal/Rafeeq-eg/releases?per_page=100')
+            if(!response.ok)throw {status:response.status}
+            const list=await response.json()
+            if(!Array.isArray(list))throw {code:'invalid-response'}
+            const tags=list.map(r=>String(r?.tag_name||'').replace(/^v/,'')).filter(v=>/^\d+(\.\d+)*$/.test(v))
+            // Newest first, compared as numbers: 2.10.56 is newer than 2.9.1, which string order gets wrong.
+            return [...new Set(tags)].sort((a,b)=>compareVersionLabels(b,a)).slice(0,12)
+          }catch{return null}
+        }
+        const [all,launch,active7,withVer,native,fromReleases]=await Promise.all([cnt(query(col('users'))),cnt(query(col('users'),where('firstSeen','>=',LAUNCH_CUTOFF_ISO))),cnt(query(col('users'),where('lastSeen','>=',since7))),cnt(query(col('users'),where('appVersion','>=',''))),cnt(query(col('users'),where('native','==',true))),namesFromReleases()])
+        // If the release list cannot be reached, the names still have to be right: fall back to naming versions from
+        // the 100 most recent records. An empty list would count zero installs on the published build, and that zero
+        // would be printed as measured.
+        const seed=fromReleases&&fromReleases.length?fromReleases:await rows(query(col('users'),orderBy('lastSeen','desc'),limit(100)),x=>x.data().appVersion)
         const names=[...new Set(seed.filter(v=>typeof v==='string'&&v))].slice(0,12)
         const counted=await Promise.all(names.map(async v=>({v,n:await cnt(query(col('users'),where('appVersion','==',v)))})))
         // Installs are users.native (!!window.Capacitor?.isNativePlatform?.()), never platform: platform is parsed from the
