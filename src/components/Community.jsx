@@ -1234,7 +1234,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             {(() => {
               // The same rule as the member's own card: an award is what computeEarnedBadges grants from the stats on
               // this doc, not whatever ids the doc carries, so a badge the app never gave does not appear on someone
-              // else's screen either. رفيق برو is a subscription and not an award: it is dropped from this row, and the
+              // else's screen either. رفيق Pro is a subscription and not an award: it is dropped from this row, and the
               // header already shows it through publicAppearance, which stops showing it once the recorded expiry has
               // passed. The subscription doc itself is not readable for another member, so that expiry is the source.
               const earned = computeEarnedBadges(shownModal).filter(b => b !== 'pro_supporter' && BADGE_DEFS[b])

@@ -1,0 +1,59 @@
+import { useEffect, useState } from 'react'
+import { adminApi } from './api'
+import { Button, PageHeader } from './ui'
+
+const STATE_AR = { requested: 'مستني التنفيذ', executing: 'بيتنفذ دلوقتي', executed: 'اتنفذ', cancelled: 'اتلغى', failed: 'فشل — محتاج تدخل' }
+
+// Account-deletion queue: requests land here from the app/website, execute automatically after
+// 7 days, and staff may execute or cancel sooner. There is no approval step — the request is
+// the confirmation. Failed rows stay visible until a person resolves them.
+export default function AdminDeletionQueue({ setMsg }) {
+  const [rows, setRows] = useState(null)
+  const [busy, setBusy] = useState('')
+  const load = async () => {
+    const r = await adminApi('/api/account', { action: 'admin_list_deletions' })
+    if (r.ok) setRows(r.requests || [])
+    else { setRows([]); setMsg?.(r.error || 'تعذر تحميل طابور الحذف') }
+  }
+  useEffect(() => { load() }, [])
+  const act = async (action, uid, label) => {
+    setBusy(uid + action)
+    const r = await adminApi('/api/account', { action, uid })
+    setBusy('')
+    setMsg?.(r.ok ? label : (r.error || 'الطلب ما اتنفذش'))
+    load()
+  }
+  const remaining = iso => {
+    const ms = Date.parse(iso) - Date.now()
+    if (!Number.isFinite(ms)) return ''
+    if (ms <= 0) return 'معاده جه'
+    const d = Math.floor(ms / 86400000), h = Math.floor((ms % 86400000) / 3600000)
+    return d > 0 ? `باقي ${d} يوم و${h} ساعة` : `باقي ${h} ساعة`
+  }
+  return (
+    <div className="space-y-4">
+      <PageHeader title="طلبات حذف الحساب" subtitle="الطلب بيتنفذ أوتوماتيك بعد 7 أيام من تسجيله. تقدر تنفّذ أو تلغي قبل كده، ومفيش خطوة موافقة لأن الطلب نفسه هو التأكيد." />
+      {rows === null && <p className="text-sm text-slate-500">جاري التحميل…</p>}
+      {rows?.length === 0 && <p className="text-sm text-slate-500">مفيش طلبات حذف مسجلة.</p>}
+      {rows?.map(r => (
+        <div key={r.uid} className="rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-sm font-extrabold text-nile dark:text-mint" dir="ltr">{r.email || r.uid}</span>
+            <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${r.state === 'failed' ? 'bg-rose-100 text-rose-700' : 'bg-brand/10 text-brand'}`}>{STATE_AR[r.state] || r.state}</span>
+          </div>
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            اتطلب {r.requestedAt?.slice(0, 10)} من {r.source === 'website' ? 'الموقع' : 'التطبيق'} · التنفيذ {r.scheduledFor?.slice(0, 10)} ({remaining(r.scheduledFor)}) · الخزنة على درايف: {r.vaultDecision === 'delete' ? 'امسح المجلد' : 'سيبه'}
+            {r.attempts > 0 && ` · محاولات: ${r.attempts}`}
+            {r.state === 'failed' && r.lastError && ` · آخر خطأ: ${r.lastError}`}
+          </p>
+          {['requested', 'failed'].includes(r.state) && (
+            <div className="mt-3 flex gap-2">
+              <Button disabled={!!busy} onClick={() => act('admin_execute_deletion', r.uid, 'اتنفذ حذف الحساب')}>نفّذ دلوقتي</Button>
+              <Button disabled={!!busy} onClick={() => act('admin_cancel_deletion', r.uid, 'اتلغى طلب الحذف')}>إلغاء الطلب</Button>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  )
+}

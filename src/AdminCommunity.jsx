@@ -3,6 +3,7 @@ import {memberRecordedDate} from './admin/communityMemberDate'
 import {profilePatch} from './admin/userProfilePatch'
 import {moderationSettingsSnapshot,moderationSettingsDraft} from './admin/moderationSettings'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
+import {takePendingCommunitySub} from './admin/communitySubHandoff'
 import ConfirmModal from './components/ui/ConfirmModal'
 import { RESERVED_USERNAMES } from './utils/usernames'
 import { useModal } from './utils/useModal'
@@ -29,7 +30,7 @@ const codeLabel = (map, code) => map[code] || code
 const badgeNames = ids => { const list = Array.isArray(ids) ? ids : []; return list.length ? list.map(id => BADGE_DEFS[id] ? `${BADGE_DEFS[id].label} (${id})` : id).join(' · ') : 'مفيش' }
 
 export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
-  const [sub, setSub] = useState('posts')
+  const [sub, setSub] = useState(() => takePendingCommunitySub() || 'posts')
   const [filterDecision,setFilterDecision]=useState(null),[filterDecisionError,setFilterDecisionError]=useState('')
   const [reviewSaving,setReviewSaving]=useState(false),reviewSaveLock=useRef(false)
 
@@ -694,7 +695,7 @@ export default function AdminCommunity({ onInspectUser, canGrantPro = false }) {
 
             <div>
               <p className="mb-1 font-bold">البادجات اليدوية:</p>
-              {/* Only the badges with no rule to earn them. The rest are earned from counters or come with رفيق برو, and
+              {/* Only the badges with no rule to earn them. The rest are earned from counters or come with رفيق Pro, and
                   the server refuses them here anyway, so offering them would only produce a save that fails. */}
               <div className="flex flex-wrap gap-1.5">
                 {Object.values(BADGE_DEFS).filter(b => canGrantBadgeManually(b.id)).map(b => {

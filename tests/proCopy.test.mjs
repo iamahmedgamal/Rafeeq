@@ -10,7 +10,7 @@ test('comparison rows use the live policy numbers', () => {
 })
 test('limit messages name both limits and reassure that data stays', () => {
   const m = proLimitMessage('document', P)
-  assert.match(m, /رفيق برو/)
+  assert.match(m, /رفيق Pro/)
   assert.ok(/محفوظة/.test(m))
   assert.ok(!PRO_BENEFITS_AR.some(line => line.includes('خزنة مفتوحة')))
 })

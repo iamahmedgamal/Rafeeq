@@ -39,7 +39,7 @@ test('V13.1 Community, AdminCommunity, Admin, and App include Pro badge, Profile
   assert.ok(admComm.includes('admin_update_moderation'))
   assert.ok(admComm.includes('admin_pin_lock'))
   assert.ok(adm.includes('ErrorBoundary'))
-  assert.ok(app.includes('رفيق برو'))
+  assert.ok(app.includes('رفيق Pro'))
   assert.ok(Array.isArray(idx.indexes) && idx.indexes.length >= 2)
 })
 

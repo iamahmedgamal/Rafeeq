@@ -269,5 +269,5 @@ export function expensesWidgetData(storage, now = new Date()) {
 export function expensesCardCaption(widget,empty){
   const from=fmtDay(widget?.expPeriodStart)
   const base=from?`مصروف الدورة من ${from}`:'مصروف الدورة'
-  return empty?`${base} · لسه مفيش مصروفات`:`${base} · والتفاصيل في برو`
+  return empty?`${base} · لسه مفيش مصروفات`:`${base} · والتفاصيل في Pro`
 }

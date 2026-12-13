@@ -611,3 +611,34 @@ html:has(.rs-site) { scroll-behavior: smooth; }
   .rs-feature-shot .rs-phone-screen, .rs-hero-mobile-shot img { animation: none !important; }
   .rs-step .rs-step-num { animation: none !important; }
 }
+
+.rs-channels, .rs-finder { max-width: 34rem; margin: 12px auto 0; text-align: start; }
+.rs-channels summary, .rs-rotation { color: var(--rs-mint); cursor: pointer; min-height: 44px; font-size: 14px; line-height: 44px; }
+.rs-channels dl { border-inline-start: 2px solid var(--rs-brass); padding-inline-start: 16px; line-height: 1.9; font-size: 14px; }
+.rs-channels dt { color: var(--rs-brass-2); font-weight: 700; }
+.rs-channels dd { margin: 0 0 12px; }
+.rs-finder label { font-size: 15px; font-weight: 700; }
+.rs-find-field { display: flex; align-items: center; gap: 10px; padding-inline: 14px 4px; margin-top: 8px; color: var(--rs-mint); border: 1px solid var(--rs-line-strong); border-radius: 14px; background: var(--rs-bg-2); }
+.rs-find-field:focus-within { outline: 2px solid var(--rs-mint); outline-offset: 2px; }
+.rs-find-field input { flex: 1; min-width: 0; color: var(--rs-text); background: transparent; min-height: 50px; font-size: 16px; outline: none; }
+.rs-find-field input::placeholder { color: var(--rs-muted); }
+.rs-finder button, .rs-finder a { display: flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; color: var(--rs-mint); }
+.rs-finder a { justify-content: space-between; padding-block: 8px; font-size: 14px; border-bottom: 1px solid var(--rs-line); }
+.rs-finder a:hover { color: var(--rs-brass-2); }
+.rs-finder [role=status]:not(:empty) { margin-block: 12px; font-size: 13px; color: var(--rs-faint); }
+.rs-guide-links { margin-top: 12px; gap: 8px; }
+.rs-guide-links .rs-ghost { font-size: 13px; padding-inline: 12px; min-height: 44px; }
+.rs-install-card { max-height: 80dvh; overflow: auto; }
+@media (min-width: 1024px) { .rs-channels, .rs-finder { margin-inline: 0; } }
+@media (prefers-reduced-motion: reduce) { .rs-rotation { display: none; } }
+/* Keep the phone's decorative glow inside narrow viewports. */
+@media (max-width: 420px) {
+  .rs-feature-shot::before { inset-inline: 0; width: 100%; }
+  .rs-feature-shot, .rs-feature-shot .rs-phone { max-width: 100%; min-width: 0; }
+  .rs-hero-grid { padding-block: 36px 48px; }
+  .rs-hero-copy { min-width: 0; }
+  .rs-cta-row { margin-top: 20px; }
+  .rs-guide-links { margin-top: 10px; }
+  .rs-guide-links .rs-ghost { padding-inline: 9px; }
+  .rs-find-field input { text-overflow: ellipsis; }
+}

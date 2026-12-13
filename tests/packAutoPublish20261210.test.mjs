@@ -60,7 +60,6 @@ test('the handler writes nothing when nothing changed, and reads only the classe
 test('every admin save that changes a pack class asks the server to republish it', () => {
   const wired = [
     ['src/admin/AdminServices.jsx', /afterRefChange\('services'\)/g, 2],
-    ['src/admin/AdminFamilyGuides.jsx', /afterRefChange\('familyGuides'\)/g, 2],
     ['src/admin/AdminTransitRecords.jsx', /afterRefChange\(collectionName\)/g, 2],
     ['src/admin/TransportHistory.jsx', /afterRefChange\(collectionName\)/g, 1],
     ['src/AdminPrices.jsx', /afterRefChange\('services'\)/g, 1],
@@ -73,7 +72,7 @@ test('every admin save that changes a pack class asks the server to republish it
     assert.equal((text.match(pattern) || []).length, count, file + ' calls the trigger')
     assert.match(text, /from '\.\.?\/(admin\/)?packAutoPublish'/, file + ' imports the trigger')
   }
-  for (const file of ['src/admin/AdminServices.jsx', 'src/admin/AdminFamilyGuides.jsx', 'src/admin/AdminTransitRecords.jsx', 'src/admin/TransportHistory.jsx', 'src/AdminPrices.jsx']) {
+  for (const file of ['src/admin/AdminServices.jsx', 'src/admin/AdminTransitRecords.jsx', 'src/admin/TransportHistory.jsx', 'src/AdminPrices.jsx']) {
     assert.equal(/invalidateRefCache\(/.test(source(file)), false, file + ' no longer invalidates without publishing')
   }
   const auto = source('src/admin/packAutoPublish.js')

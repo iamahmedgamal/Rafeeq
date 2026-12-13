@@ -82,7 +82,7 @@ export const AVATARS = [
   { id: 'av_pro_1', label: 'أمير النيل (Pro)', gender: 'male', bg: '#0B3B36', fg: '#F4B942', accent: '#34D399', shape: 'pro_1', proOnly: true },
   { id: 'av_pro_2', label: 'رائدة النور (Pro)', gender: 'female', bg: '#1B2A4A', fg: '#FDE68A', accent: '#38BDF8', shape: 'pro_2', proOnly: true },
   { id: 'av_pro_3', label: 'مبدع رفيق (Pro)', gender: 'male', bg: '#101A2E', fg: '#7DD3FC', accent: '#F4B942', shape: 'pro_3', proOnly: true },
-  { id: 'av_pro_4', label: 'نجمة المجتمع (رفيق برو)', gender: 'female', bg: '#3B0A2A', fg: '#FBCFE8', accent: '#F59E0B', shape: 'pro_4', proOnly: true },
+  { id: 'av_pro_4', label: 'نجمة المجتمع (رفيق Pro)', gender: 'female', bg: '#3B0A2A', fg: '#FBCFE8', accent: '#F59E0B', shape: 'pro_4', proOnly: true },
   { id: 'av_pro_5', label: 'حكيم العائلة (Pro)', gender: 'male', bg: '#122B22', fg: '#FDE68A', accent: '#34D399', shape: 'pro_5', proOnly: true },
   { id: 'av_pro_6', label: 'ست الكل (Pro)', gender: 'female', bg: '#1E1B4B', fg: '#FDE68A', accent: '#A5B4FC', shape: 'pro_6', proOnly: true },
   { id: 'av_pro_7', label: 'فارس الأناقة (Pro)', gender: 'male', bg: '#2A1035', fg: '#FDE047', accent: '#C084FC', shape: 'pro_7', proOnly: true },
@@ -122,7 +122,7 @@ export const BADGE_DEFS = {
   best_answer: { id: 'best_answer', label: 'إجابة معتمدة', color: 'bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200' },
   liked_10: { id: 'liked_10', label: 'محبوب المجتمع', color: 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200' },
   top_expert: { id: 'top_expert', label: 'مرشد 200+', color: 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200' },
-  pro_supporter: { id: 'pro_supporter', label: 'رفيق برو', color: 'bg-nile text-brass dark:bg-brass dark:text-nile' },
+  pro_supporter: { id: 'pro_supporter', label: 'رفيق Pro', color: 'bg-nile text-brass dark:bg-brass dark:text-nile' },
   vip_founder: { id: 'vip_founder', label: 'VIP مميز', color: 'bg-gradient-to-r from-amber-500 to-rose-500 text-white' },
   organized: { id: 'organized', label: 'منظم', color: 'bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200' },
   family_companion: { id: 'family_companion', label: 'رفيق الأسرة', color: 'bg-emerald/15 text-brand dark:text-mint' },
@@ -176,7 +176,7 @@ export const EARNED_BADGE_PROGRESS = {
   top_expert: { stat: 'points', target: 200 }
 }
 
-// A badge that has a rule to earn it is never granted by hand, and رفيق برو comes from the subscription, so neither may
+// A badge that has a rule to earn it is never granted by hand, and رفيق Pro comes from the subscription, so neither may
 // arrive as a manual grant. Everything else in BADGE_DEFS exists only to be given, and those are the only ids a manual
 // grant may carry: the award rule starts from manualBadges, so anything left there stays earned for good.
 export function canGrantBadgeManually(id) {

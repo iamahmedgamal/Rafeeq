@@ -6,7 +6,7 @@ import { BADGE_DEFS, EARNED_BADGE_IDS, canGrantBadgeManually, computeEarnedBadge
 // from manualBadges, and every screen then printed it as an achievement nobody achieved.
 test('an earned badge cannot be granted by hand', () => {
   for (const id of EARNED_BADGE_IDS) assert.equal(canGrantBadgeManually(id), false, `${id} must not be grantable`)
-  assert.equal(canGrantBadgeManually('pro_supporter'), false, 'رفيق برو comes from the subscription')
+  assert.equal(canGrantBadgeManually('pro_supporter'), false, 'رفيق Pro comes from the subscription')
   assert.equal(canGrantBadgeManually('not_a_badge'), false, 'an id that does not exist is not a grant')
 })
 

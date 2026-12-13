@@ -13,6 +13,7 @@
     "es6": true
   },
   "globals": {
+    "__RAFEEQ_GUIDES__": "readonly",
     "globalThis": "readonly",
     "BigInt": "readonly",
     "__RAFEEQ_SERVICE_COUNT__": "readonly",

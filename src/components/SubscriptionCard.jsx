@@ -14,6 +14,7 @@ import { Crown, CheckCircle2, Clock, AlertTriangle, Mail, Ticket, ExternalLink, 
 import { auth, db, ensureAuth } from '../firebase'
 import { instapayUrlFor, paypalUrlFor } from '../utils/paymentLinks.js'
 import { redeemPromoCode, useSubscription } from '../utils/pro'
+import { displayPackageName } from '../utils/proLogic'
 import { proComparisonRows, proBenefits, proDataNote, shouldShowPayment } from '../utils/proCopy'
 import { InstaPayLogo, PayPalLogo } from './PayBrandLogos'
 import { IS_PLAY_BUILD } from '../utils/updater'
@@ -179,7 +180,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     setPlayBusy(true); setPlayMsg('')
     try {
       const r = await buyPlayPlan(plan.productId, { getIdToken })
-      setPlayMsg(`تم تفعيل رفيق برو بنجاح${untilOf(r?.expiresAt)}`)
+      setPlayMsg(`تم تفعيل رفيق Pro بنجاح${untilOf(r?.expiresAt)}`)
     } catch (e) { setPlayMsg(failureText(e, lang, lang==='en'?'The purchase did not complete.':'العملية اتلغت أو ما اكتملتش')) } finally { setPlayBusy(false) }
   }
   const playRestore = async () => {
@@ -250,7 +251,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
       setCode('')
       // The code is active on his account; the family copy is a second write that can fail on its own.
       const familyNote = r?.familySynced === false ? ' صلاحية الأسرة ما اتزامنتش مع الحساب ده — هنحاول تاني لما تفتح صفحة «الأسرة»، ولو فضلت المشكلة كلّمنا من «تواصل معانا».' : ''
-      setMsg({ type: 'ok', text: `تم تفعيل باقة ${r.packageName || 'Pro'} بنجاح${untilOf(r?.expiresAt)}${familyNote}` })
+      setMsg({ type: 'ok', text: `تم تفعيل باقة ${r.packageName ? displayPackageName(r.packageName) : 'Pro'} بنجاح${untilOf(r?.expiresAt)}${familyNote}` })
     } catch (err) {
       setMsg({ type: 'err', text: failureText(err, lang, lang==='en'?'The code was not activated. Try again.':'الكود ما اتفعّلش. جرّب تاني.') })
     } finally {
@@ -398,11 +399,11 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
               <p className="text-xs font-bold text-slate-500">جاري التحقق من الباقة...</p>
             ) : isPro ? (
               <p className="text-xs font-extrabold leading-5 text-nile dark:text-white">
-                {packageName || 'رفيق برو'} ✓ <span className="whitespace-nowrap font-normal text-slate-500 dark:text-slate-400">· حتى <bdi dir="ltr">{fmtDate(expiresAt)}</bdi></span>
+                {packageName || 'رفيق Pro'} ✓ <span className="whitespace-nowrap font-normal text-slate-500 dark:text-slate-400">· حتى <bdi dir="ltr">{fmtDate(expiresAt)}</bdi></span>
               </p>
             ) : (
               <p className="text-xs font-extrabold text-nile dark:text-white leading-snug">
-                {tier === 'expired' ? 'انتهت باقة برو' : 'الباقة الأساسية'}
+                {tier === 'expired' ? 'انتهت باقة Pro' : 'الباقة الأساسية'}
               </p>
             )}
           </div>
@@ -417,20 +418,20 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
       {expanded && (
         <div className="border-t border-slate-200/70 p-4 space-y-3 dark:border-night-line">
           <div className="rounded-2xl bg-paper p-3 text-xs leading-6 text-slate-600 dark:bg-night dark:text-slate-300">
-            <p className="font-bold text-nile dark:text-white">{trEn('مزايا رفيق برو:', lang)}</p>
+            <p className="font-bold text-nile dark:text-white">{trEn('مزايا رفيق Pro:', lang)}</p>
             {proBenefits(policy).map(line=><p key={line}>• {line}</p>)}
             {viaFamily && <p className="mt-1 font-bold text-brand">• مفعّل لك تلقائياً عبر اشتراك الأسرة المشتركة.</p>}
           </div>
 
-          <table className="w-full text-xs" aria-label={lang==='en'?'Free versus Pro':'مقارنة المجاني وبرو'}>
-            <thead><tr className="text-start"><th className="p-2 text-start"></th><th className="p-2 text-start">{lang==='en'?'Free':'المجاني'}</th><th className="p-2 text-start text-brand dark:text-mint">{lang==='en'?'Pro':'برو'}</th></tr></thead>
+          <table className="w-full text-xs" aria-label={lang==='en'?'Free versus Pro':'مقارنة المجاني وPro'}>
+            <thead><tr className="text-start"><th className="p-2 text-start"></th><th className="p-2 text-start">{lang==='en'?'Free':'المجاني'}</th><th className="p-2 text-start text-brand dark:text-mint">{lang==='en'?'Pro':'Pro'}</th></tr></thead>
             <tbody>{proComparisonRows(policy,lang).map(row=><tr key={row.id} className="border-t border-slate-200/70 dark:border-night-line"><th scope="row" className="p-2 text-start font-bold">{row.label}</th><td className="p-2">{row.free}</td><td className="p-2 font-bold">{row.pro}</td></tr>)}</tbody>
           </table>
           <p className="text-xs">{proDataNote(policy,lang)}</p>
           {inRenewalGrace&&<p className="rounded-lg bg-paper p-2 text-xs dark:bg-night">{lang==='en'?'Your temporary renewal grace ends':'مهلة التجديد المؤقتة بتنتهي'} <bdi>{arDateTime(expiresAt)}</bdi></p>}
           {showPayment && IS_PLAY_BUILD && <>
             <section className="space-y-2 rounded-2xl border border-slate-200/70 bg-paper p-3 text-xs dark:border-night-line dark:bg-night" aria-label="الاشتراك عبر جوجل بلاي">
-              <p className="font-bold text-nile dark:text-white">اشترك في رفيق برو عبر جوجل بلاي</p>
+              <p className="font-bold text-nile dark:text-white">اشترك في رفيق Pro عبر جوجل بلاي</p>
               {onAndroid ? <>
                 {playPlans.length === 0 && <p className="text-slate-500 dark:text-slate-400">جاري تحميل الباقات من جوجل بلاي...</p>}
                 <div className="grid grid-cols-2 gap-2">{playPlans.map(plan => <button key={plan.id} type="button" disabled={playBusy} onClick={() => playBuy(plan)} className="rf-grad-btn rounded-xl px-3 py-2.5 text-xs font-bold disabled:opacity-50">{plan.id === 'yearly' ? 'سنوي' : 'شهري'} · {plan.priceString}</button>)}</div>

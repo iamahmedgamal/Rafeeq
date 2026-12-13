@@ -22,7 +22,6 @@ test('family exact lookup permits supported QA only without coercing legacy fiel
  const {catalogLookupEditable:e}=await import('../src/admin/catalogIdentity.js')
  assert.equal(e({type:'qa',q:'Question',a:'Answer',extra:{kept:true}},'familyGuides'),true)
  for(const row of [...[false,0,''].map(type=>({type,q:'Q',a:'A'})),{q:{bad:true},a:'Answer'},{q:'Q',a:['A']},{type:'medical',q:'Q',a:'A'},{q:'Q',a:'A',age:[]},{q:'Q',a:'A',contentEdit:{sourceDate:{bad:true}}}])assert.equal(e(row,'familyGuides'),false)
- const source=(await import('node:fs')).readFileSync(new URL('../src/admin/AdminFamilyGuides.jsx',import.meta.url),'utf8');assert.match(source,/<CatalogExactLookup collectionName="familyGuides"/);assert.match(source,/canEdit&&catalogLookupEditable\(row.data,'familyGuides'\)/)
 })
 
 test('family serializer keeps unknown root but replaces source metadata rather than retaining old authority',async()=>{

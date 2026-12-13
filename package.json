@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "build:site": "node scripts/build-web-target.mjs site",
+    "build:dashboard": "node scripts/build-web-target.mjs dashboard",
     "build": "npm run generate:pages && npm run licences && vite build",
     "build:apk": "npm run build && npm run build:check",
     "preview": "vite preview",

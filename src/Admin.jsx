@@ -1,3 +1,4 @@
+import ConnectionNotice from './admin/ConnectionNotice'
 import AdminAudio from './admin/AdminAudio'
 import {ticketStatusLabel} from './utils/ticketLabels.js'
 import {LAUNCH_CUTOFF_DATE,LAUNCH_CUTOFF_ISO} from './admin/launchCutoff.js'
@@ -46,7 +47,7 @@ import { isValidHttpsUrl } from './utils/dataValidation'
 import { SHARE_SITE } from './utils/shareCard'
 import { isReceiptImage } from './utils/receiptImage'
 import { csvCell } from './utils/csvCell'
-import { catalogSearchKey } from './utils/catalogBrowse'
+import SectionFinder from './admin/SectionFinder'
 import { canUseCommunityAdmin } from './utils/communityAdminAccess'
 import { normalizeCommunityTags } from './utils/communityTags'
 import AdminNavigation from './admin/AdminNavigation'
@@ -80,7 +81,6 @@ const AdminCustomerExport=lazy(()=>import('./admin/AdminCustomerExport'))
 const AdminPacks=lazy(()=>import('./admin/AdminPacks'))
 const AdminServices=lazy(()=>import('./admin/AdminServices'))
 const VaultAlertSettings=lazy(()=>import('./admin/VaultAlertSettings.jsx'))
-const AdminFamilyGuides=lazy(()=>import('./admin/AdminFamilyGuides'))
 const AdminSchools=lazy(()=>import('./admin/AdminSchools'))
 const AdminPrices=lazy(()=>import('./AdminPrices'))
 const AdminHealth=lazy(()=>import('./AdminHealth'))
@@ -141,7 +141,7 @@ export {can,useAuthRole} from './adminAuth'
 import {can,useAuthRole} from './adminAuth'
 import DateInput from './components/ui/DateInput.jsx'
 
-import { PAGE_SIZE, isFresh, lastReadText, mergePage } from './admin/pagedSources'
+import { PAGE_SIZE, isFresh, lastReadText, mergeSourcePage } from './admin/pagedSources'
 import { compareVersionLabels } from './admin/versionOrder.js'
 
 const col=n=>collection(db,n)
@@ -201,7 +201,7 @@ function AdminSession({s}){
     const state=pageInfo(key)
     if(paging||!state.cursor||state.done)return
     const field={users:'users',profiles:'cProfs',subs:'subs',ai:'ai',payments:'payReqs'}[key]
-    const map={users:x=>({...x.data(),uid:x.id}),profiles:x=>({uid:x.id,...x.data()}),subs:x=>({uid:x.id,...x.data()}),ai:x=>x.data(),payments:x=>({id:x.id,...x.data()})}[key]
+    const map={users:x=>({...x.data(),uid:x.id}),profiles:x=>({uid:x.id,...x.data()}),subs:x=>({uid:x.id,...x.data()}),ai:x=>({...x.data(),id:x.id}),payments:x=>({...x.data(),id:x.id})}[key]
     const build={
       users:()=>query(col('users'),orderBy(documentId()),startAfter(state.cursor),limit(PAGE_SIZE)),
       profiles:()=>query(col('communityProfiles'),startAfter(state.cursor),limit(PAGE_SIZE)),
@@ -214,8 +214,10 @@ function AdminSession({s}){
     try{
       const snap=await getDocsFromServer(build())
       const docs=snap.docs
-      pageRef.current={...pageRef.current,[key]:{cursor:docs.length?docs[docs.length-1]:null,done:docs.length<PAGE_SIZE,at:Date.now()}}
-      const merged=mergePage(dataSnapshot.current[field]||[],docs.map(map))
+      // A fresh first page may have superseded this request while it was in flight.
+      if(pageRef.current[key]!==state)return
+      const merged=mergeSourcePage(key,dataSnapshot.current[field]||[],docs.map(map))
+      pageRef.current={...pageRef.current,[key]:{cursor:docs.length?docs[docs.length-1]:null,done:docs.length<PAGE_SIZE,at:state.at,rows:merged}}
       dataSnapshot.current={...dataSnapshot.current,[field]:merged}
       setD(dataSnapshot.current)
     }catch(e){ setMsg('تعذّر تحميل الدفعة التالية: '+(e?.message||e)) }
@@ -394,7 +396,7 @@ function AdminSession({s}){
   const pendingAction=useRef(false)
   const [saving,setSaving]=useState(false)
   const [cmdOpen,setCmdOpen]=useState(false)
-  const [cmdQuery,setCmdQuery]=useState('')
+  const [recentSections,setRecentSections]=useState([])
   const [livePreviewOpen,setLivePreviewOpen]=useState(false)
   const mobileNavRef=useModal(mobileNavVisible,()=>setMobileNavOpen(false))
   const closeUserPanel=()=>{
@@ -637,7 +639,7 @@ function AdminSession({s}){
       // reader and cache, and the events family lists no sources. A reader nothing asks for is a trap for the next tab.
       // redemptions used to be read here (100 rows) and nothing ever rendered it: AdminRewards fetches redemptions
       // through its own API. Deleted with events; a test asserts every reader is reachable from a tab or a family.
-      payments:canReadPayments?()=>readPage('payments',query(col('paymentRequests'),orderBy('createdAt','desc'),limit(PAGE_SIZE)),x=>({id:x.id,...x.data()}),force):null,
+      payments:canReadPayments?()=>readPage('payments',query(col('paymentRequests'),orderBy('createdAt','desc'),limit(PAGE_SIZE)),x=>({...x.data(),id:x.id}),force):null,
       profiles:()=>readPage('profiles',query(col('communityProfiles'),limit(PAGE_SIZE)),x=>({uid:x.id,...x.data()}),force),
       // Pro lives on the subscription record, not on the profile. Read as a sample, and every screen says so.
       subs:()=>readPage('subs',query(col('subscriptions'),limit(PAGE_SIZE)),x=>({uid:x.id,...x.data()}),force),
@@ -646,7 +648,7 @@ function AdminSession({s}){
       // one read. Expiry is not in the filter (equality filters only: a range would need a composite index), so the
       // label says exactly what is counted instead of implying more.
       subsCount:()=>cnt(query(col('subscriptions'),where('tier','==','pro'),where('status','==','active'))),
-      ai:canReadAi?()=>readPage('ai',query(col('aiUsageLogs'),orderBy('ts','desc'),limit(PAGE_SIZE)),x=>x.data(),force):null,
+      ai:canReadAi?()=>readPage('ai',query(col('aiUsageLogs'),orderBy('ts','desc'),limit(PAGE_SIZE)),x=>({...x.data(),id:x.id}),force):null,
       tokens:can(s,'outbound')?()=>cnt(col('fcmTokens')):null
     }
     const sources=selectAdminReaders(availableSources,selectedTab,[...requested])
@@ -757,10 +759,10 @@ function AdminSession({s}){
   // The tab is the dashboard, not the marketing site: a panel left open among ten tabs has to be findable by its own name.
   useEffect(()=>{const before=document.title;document.title='لوحة رفيق — الإدارة';return()=>{document.title=before}},[])
   useEffect(()=>{
-    const onKey=e=>{if(!adminVisible)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!mobileNavOpen&&!user360){e.preventDefault();setCmdOpen(v=>!v)}}
+    const onKey=e=>{if(!adminVisible)return;if((e.ctrlKey||e.metaKey)&&(e.key.toLowerCase()==='k'||e.code==='KeyK')&&!e.repeat&&!mobileNavOpen&&!user360&&(cmdOpen||!document.querySelector('[aria-modal=true]'))){e.preventDefault();setCmdOpen(v=>!v)}}
     window.addEventListener('keydown',onKey)
     return()=>window.removeEventListener('keydown',onKey)
-  },[adminVisible,mobileNavOpen,user360])
+  },[adminVisible,mobileNavOpen,user360,cmdOpen])
   const shell=c=><div className="rf-admin-shell rf-admin-gate min-h-screen p-4 text-slate-100" dir={lang==='ar'?'rtl':'ltr'}><div className="mx-auto w-full max-w-sm">{c}</div></div>
   const login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>{console.warn('admin sign-in failed:',e?.code||e);setMsg('مش عرفنا نكمّل الدخول، جرّب تاني')})
   if(loading)return shell(<p className="py-24 text-center text-sm text-slate-400">جاري التحميل…</p>)
@@ -799,7 +801,7 @@ function AdminSession({s}){
     ['data','إدارة الدليل','data',can(s,'catalog')],
     ['transit','المواصلات','data',can(s,'catalog')],
     ['schools','المدارس','data',can(s,'catalog')||can(s,'services')],
-    ['family','الأسرة والخزنة','data',can(s,'catalog')],
+    ['family','تنبيهات الخزنة','data',can(s,'settings')],
     ['automation','المهام المجدولة','data',can(s,'services')||can(s,'settings')],
     // No write path exists for an integration row: the console has no connect/disconnect, and the screen's checks
     // are probes that change nothing. Its one actionable card (aged payments) is the promos screen, which does carry
@@ -813,7 +815,7 @@ function AdminSession({s}){
     ['social','صور المشاركة','content',can(s,'settings')],
     ['audio','الأذان والنغمات','content',can(s,'settings')],
     ['releases','الإصدارات','content',can(s,'settings')],
-    ['live','مفاتيح التشغيل','system',can(s,'settings')],
+    ['live','تحكم عن بُعد','system',can(s,'settings')],
     ['hijri','التقويم الهجري','system',can(s,'settings')],
     ['set','الإعدادات العامة','system',can(s,'settings')],
     ['packs','تجهيز الباكدجات','system',can(s,'settings')||can(s,'catalog')],
@@ -826,7 +828,7 @@ function AdminSession({s}){
   const NAV_GROUPS=[['daily','كل يوم'],['people','الناس والرسائل'],['services','الخدمات والأسعار'],['data','الدليل والبيانات'],['content','المحتوى'],['system','النظام']]
   // Two screens are reports rather than places to work, so they stay out of the sidebar and reachable by search and
   // by link. They keep a real group (every entry belongs to a drawn section) and are filtered out by key here.
-  const NAV_HIDDEN=['health','guide']
+  const NAV_HIDDEN=['health','guide','entitlements']
   const tabs=NAV.map(([k,l])=>[k,l])
   // What the sidebar draws, in order: a heading and the group ids under it. 'hidden' is drawn nowhere.
   const NAV_SECTIONS=[['كل يوم',['daily']],['الناس والرسائل',['people']],['الخدمات والأسعار',['services']],['الدليل والبيانات',['data']],['المحتوى',['content']],['النظام',['system']]]
@@ -930,6 +932,7 @@ function AdminSession({s}){
       }else window.history.pushState(next,'')
       acceptedNavigation.current=next
     }
+    setRecentSections(prev=>[k,...prev.filter(id=>id!==k)].slice(0,4))
     setTab(k)
     setMobileNavOpen(false)
     window.scrollTo({top:0})
@@ -946,14 +949,15 @@ function AdminSession({s}){
       {PREVIEW_READONLY&&<div data-testid="preview-readonly-banner" role="status" className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 bg-amber-300 px-4 py-2 text-center text-[13px] font-bold leading-6 text-amber-950"><span>نسخة معاينة — القراءة فقط، مفيش حفظ.</span><span className="font-normal">كل الأزرار زي العادي، وأي تأكيد مش بيكتب على البيانات الحقيقية.</span></div>}
       <header className="sticky top-0 z-30 flex min-h-14 items-center gap-3 border-b border-line bg-white/85 px-4 py-1.5 backdrop-blur dark:border-night-line dark:bg-night/85 lg:px-6">
         <button type="button" onClick={()=>setMobileNavOpen(true)} className="rounded-lg p-2 hover:bg-paper lg:hidden dark:hover:bg-night" aria-label="القائمة"><Menu size={19}/></button>
-        <button type="button" onClick={()=>setSidebarCollapsed(c=>!c)} className="hidden rounded-lg p-2 text-slate-500 hover:bg-paper lg:inline-flex dark:hover:bg-night" aria-label="طي القائمة">{sidebarCollapsed?<PanelRightOpen size={18}/>:<PanelRightClose size={18}/>}</button>
+        <button type="button" onClick={()=>setSidebarCollapsed(c=>!c)} className="hidden rounded-lg p-2 text-slate-500 hover:bg-paper lg:inline-flex dark:hover:bg-night" aria-expanded={!sidebarCollapsed} aria-label={sidebarCollapsed?"توسيع القائمة":"طي القائمة"}>{sidebarCollapsed?<PanelRightOpen size={18}/>:<PanelRightClose size={18}/>}</button>
         <div className="min-w-0 flex-1" aria-label={curNav[1]}><p className="hidden text-xs text-slate-500 dark:text-slate-400 lg:block">{curGroup}</p><p className="block text-[15px] font-semibold leading-snug">{curNav[1]}</p></div>
         <button type="button" onClick={()=>setCmdOpen(true)} className="hidden h-9 w-64 items-center gap-2 rounded-xl border border-line bg-paper px-3 text-[13px] text-slate-500 hover:border-brand/40 md:flex dark:border-night-line dark:bg-night"><Search size={15}/><span className="flex-1 text-start">بحث وأوامر</span><kbd className="rounded border border-line bg-white px-1.5 text-xs font-semibold dark:border-night-line dark:bg-night-2" dir="ltr">Ctrl K</kbd></button>
         <button type="button" onClick={()=>setCmdOpen(true)} className="rounded-lg p-2 hover:bg-paper md:hidden dark:hover:bg-night" aria-label="بحث"><Search size={18}/></button>
         <button type="button" onClick={()=>setLivePreviewOpen(v=>!v)} aria-pressed={livePreviewOpen} className={'min-h-11 sm:min-h-9 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-bold '+(livePreviewOpen?'bg-mint-wash text-brand dark:bg-brand/20':'hover:bg-paper dark:hover:bg-night')} title="معاينة التطبيق" aria-label="معاينة التطبيق"><ChevronsUpDown size={16} className="rotate-90"/><span className="hidden sm:inline">معاينة التطبيق</span></button>
-        <button type="button" onClick={()=>setAdminDark(v=>!v)} className="rounded-lg p-2 hover:bg-paper dark:hover:bg-night" aria-label="الوضع الليلي">{adminDark?<Sun size={18}/>:<Moon size={18}/>}</button>
+        <button type="button" onClick={()=>setAdminDark(v=>!v)} className="rounded-lg p-2 hover:bg-paper dark:hover:bg-night" aria-pressed={adminDark} aria-label="الوضع الليلي">{adminDark?<Sun size={18}/>:<Moon size={18}/>}</button>
       </header>
       <main id="admin-main" tabIndex={-1} className="rf-admin-main mx-auto min-w-0 max-w-[1320px] space-y-5 px-4 py-6 lg:px-8">
+        <ConnectionNotice/>
         {!['home','tickets','promos'].includes(tab)&&(openCount>0||pendingPays>0)&&<div data-testid="admin-attention-bar" className="flex items-center justify-between gap-2 rounded-xl border border-line bg-paper px-3 py-2 text-xs font-semibold text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-200">
           <span className="flex min-w-0 items-center gap-2 truncate"><span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />{openCount>0?`${openCount} تذكرة مفتوحة`:''}{openCount>0&&pendingPays>0?' · ':''}{pendingPays>0?`${pendingPays} دفع معلّق من آخر ${PAGE_SIZE} طلب`:''}</span>
           <div className="flex shrink-0 gap-1.5">
@@ -1118,21 +1122,10 @@ function AdminSession({s}){
       </div>
     </div>}
 
-        {cmdOpen&&<div className="fixed inset-0 z-50 flex items-start justify-center bg-navy/70 p-4 pt-16 backdrop-blur-sm" onClick={()=>setCmdOpen(false)}>
+        {cmdOpen&&<div className="fixed inset-0 z-50 flex items-start justify-center bg-night/70 overflow-y-auto p-3 pt-12 backdrop-blur-sm" onClick={()=>setCmdOpen(false)}>
           <div ref={commandRef} role="dialog" aria-modal="true" aria-label="بحث وأوامر" className="w-full max-w-lg rounded-3xl border border-line bg-white p-4 shadow-2xl dark:border-night-line dark:bg-night-2 space-y-3" onClick={e=>e.stopPropagation()}>
-            <div className="flex items-center justify-between border-b border-line pb-2 dark:border-night-line">
-              <span className="text-xs font-extrabold text-nile dark:text-mint">⚡ لوحة الأوامر والانتقال الفوري (Command Palette)</span>
-              <button type="button" onClick={()=>setCmdOpen(false)} className="min-h-11 sm:min-h-9 rounded-lg bg-paper px-2 py-0.5 text-xs font-bold dark:bg-night">ESC ✕</button>
-            </div>
-            <input data-modal-initial-focus type="search" dir="auto" aria-label="ابحث عن قسم" className={inp} value={cmdQuery} onChange={e=>setCmdQuery(e.target.value)} placeholder="اكتب اسم القسم…"/>
-            <div className="max-h-64 overflow-y-auto space-y-1 text-xs">
-              {tabs.filter(([k,l])=>catalogSearchKey(l).includes(catalogSearchKey(cmdQuery))||k.includes(catalogSearchKey(cmdQuery))).map(([k,l])=>(
-                <button key={k} type="button" onClick={()=>{go(k);setCmdOpen(false);setCmdQuery('')}} className="flex w-full items-center justify-between rounded-xl bg-paper px-3 py-2 text-right font-bold hover:bg-mint-wash dark:bg-night dark:hover:bg-night-line">
-                  <span>انتقال إلى قسم: {l}</span>
-                  <span className="text-xs text-brand">فتح ←</span>
-                </button>
-              ))}
-            </div>
+            <SectionFinder tabs={tabs} recent={recentSections} current={tab}
+              onChoose={k=>{go(k);setCmdOpen(false)}} onClose={()=>setCmdOpen(false)}/>
           </div>
         </div>}
 
@@ -1286,12 +1279,11 @@ function AdminSession({s}){
             <fieldset disabled={!settingsReady} className="min-w-0"><AdminAudio smartTemplates={smartTemplates} setSmartTemplates={setSmartTemplates} advEnabled={advEnabled} setAdvEnabled={setAdvEnabled} advMax={advMax} setAdvMax={setAdvMax} advQuietOn={advQuietOn} setAdvQuietOn={setAdvQuietOn} advQuietFrom={advQuietFrom} setAdvQuietFrom={setAdvQuietFrom} advQuietTo={advQuietTo} setAdvQuietTo={setAdvQuietTo} advCats={advCats} setAdvCats={setAdvCats} defaultPrayerStyle={defaultPrayerStyle} setDefaultPrayerStyle={setDefaultPrayerStyle} defaultAppTone={defaultAppTone} setDefaultAppTone={setDefaultAppTone} prayerAudioOverrides={prayerAudioOverrides} setPrayerAudioOverrides={setPrayerAudioOverrides} disabledTones={disabledTones} setDisabledTones={setDisabledTones} radioOverride={radioOverride} setRadioOverride={setRadioOverride} customAdhkar={customAdhkar} setCustomAdhkar={setCustomAdhkar} newDhikrCat={newDhikrCat} setNewDhikrCat={setNewDhikrCat} newDhikrText={newDhikrText} setNewDhikrText={setNewDhikrText} newDhikrRef={newDhikrRef} setNewDhikrRef={setNewDhikrRef} newDhikrCount={newDhikrCount} setNewDhikrCount={setNewDhikrCount} newTplTitle={newTplTitle} setNewTplTitle={setNewTplTitle} newTplCat={newTplCat} setNewTplCat={setNewTplCat} newTplHour={newTplHour} setNewTplHour={setNewTplHour} newTplMin={newTplMin} setNewTplMin={setNewTplMin} newTplWeekday={newTplWeekday} setNewTplWeekday={setNewTplWeekday} newTplTab={newTplTab} setNewTplTab={setNewTplTab} newTplBody={newTplBody} setNewTplBody={setNewTplBody} updNoticeOn={updNoticeOn} setUpdNoticeOn={setUpdNoticeOn} updText={updText} setUpdText={setUpdText} saveAllSettings={saveAllSettings} inp={inp} btn={btn} card={card} settingsState={d.sources?.settings}/></fieldset>
           </>}
 
-          {tab==='family'&&can(s,'catalog')&&<div className="space-y-4">
+          {tab==='family'&&can(s,'settings')&&<div className="space-y-4">
             <div className={card+' space-y-3'}>
-              <h2 className="font-bold text-sm">إدارة إرشادات الأسرة والأطفال وتنبيهات الخزنة</h2>
+              <h2 className="font-bold text-sm">تنبيهات الخزنة</h2>
               {can(s,'settings')&&<VaultAlertSettings/>}
-              <AdminFamilyGuides canEdit={can(s,'catalog')}/>
-
+              
             </div>
           </div>}
 
@@ -1356,7 +1348,7 @@ function AdminSession({s}){
                   <button type="button" onClick={()=>setLabelsCfg({})} className="text-xs font-bold text-rose-600 underline">استعادة الافتراضي</button>
                 </div>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {[['services','قسم المصالح (افتراضي: خلّص ورقك / ورقك)'],['transit','قسم المواصلات (افتراضي: أروح إزاي؟)'],['worship','قسم العبادات (افتراضي: صلاتك ومصحفك)'],['family','قسم الأسرة (افتراضي: بيتك وولادك)'],['community','اسم المجتمع (افتراضي: المجتمع)'],['bills','قسم الفواتير (افتراضي: فواتيرك بكام؟)'],['vault','قسم الخزنة (افتراضي: خزنة أوراقك)'],['schools','قسم المدارس (افتراضي: مدارس ولادك)'],['abroad','قسم الخارج (افتراضي: السفر والعملات)'],['room_services','غرفة مجتمع المصالح'],['room_transit','غرفة مجتمع المواصلات'],['room_family','غرفة مجتمع الأسرة']].map(([k,ph])=>(
+                  {[['services','قسم المصالح (افتراضي: خلّص ورقك / ورقك)'],['transit','قسم المواصلات (افتراضي: أروح إزاي؟)'],['worship','قسم العبادات (افتراضي: صلاتك ومصحفك)'],['community','اسم المجتمع (افتراضي: المجتمع)'],['bills','قسم الفواتير (افتراضي: فواتيرك بكام؟)'],['vault','قسم الخزنة (افتراضي: خزنة أوراقك)'],['schools','قسم المدارس (افتراضي: مدارس ولادك)'],['abroad','قسم الخارج (افتراضي: السفر والعملات)'],['room_services','غرفة مجتمع المصالح'],['room_transit','غرفة مجتمع المواصلات']].map(([k,ph])=>(
                     <input key={k} className={inp} value={labelsCfg[k]||''} onChange={e=>setLabelsCfg(p=>({...p,[k]:e.target.value}))} placeholder={ph}/>
                   ))}
                 </div>
@@ -1416,7 +1408,7 @@ function AdminSession({s}){
                 <p className="text-xs font-extrabold text-nile dark:text-mint">نصوص الترحيب وإخفاء/إظهار الأقسام</p>
                 <input className={inp} value={welcomeTitle} onChange={e=>setWelcomeTitle(e.target.value)} placeholder="سؤال الترحيب في الرئيسية (افتراضي: إيه اللي محتاج تخلصه النهارده؟)"/>
                 <div className="flex flex-wrap gap-1.5">
-                  {[['services','المصالح'],['transit','المواصلات'],['worship','صلاتك'],['family','أسرتي'],['bills','الفواتير'],['vault','الخزنة'],['schools','المدارس'],['abroad','السفر'],['community','المجتمع'],['goals','الأهداف'],['emergency','الطوارئ']].map(([tid,tlbl])=>{
+                  {[['services','المصالح'],['transit','المواصلات'],['worship','صلاتك'],['bills','الفواتير'],['vault','الخزنة'],['schools','المدارس'],['abroad','السفر'],['community','المجتمع'],['goals','الأهداف'],['emergency','الطوارئ']].map(([tid,tlbl])=>{
                     const hidden=disabledTabs.includes(tid)
                     return <button type="button" key={tid} onClick={()=>setDisabledTabs(prev=>hidden?prev.filter(x=>x!==tid):[...prev,tid])} className={'min-h-11 sm:min-h-9 rounded-xl px-2.5 py-1 text-xs font-bold '+(hidden?'bg-rose-100 text-rose-700 line-through dark:bg-rose-950/40 dark:text-rose-300':'bg-white text-nile dark:bg-night-2 dark:text-slate-200')}>{hidden?'مخفي: ':'ظاهر: '}{tlbl}</button>
                   })}
@@ -1435,7 +1427,7 @@ function AdminSession({s}){
                   </div>
                   <div className="grid gap-2 sm:grid-cols-2">
                     <div><label className="block text-xs font-bold text-slate-500 mb-1">حد المجاني يومياً:</label><input type="number" min="1" max="50" className={inp} value={aiFreeLim} onChange={e=>setAiFreeLim(e.target.value)}/></div>
-                    <div><label className="block text-xs font-bold text-slate-500 mb-1">حد البرو يومياً:</label><input type="number" min="1" max="200" className={inp} value={aiProLim} onChange={e=>setAiProLim(e.target.value)}/></div>
+                    <div><label className="block text-xs font-bold text-slate-500 mb-1">حد Pro يومياً:</label><input type="number" min="1" max="200" className={inp} value={aiProLim} onChange={e=>setAiProLim(e.target.value)}/></div>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const r=await fetch(apiUrl('/api/ai'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_generate_tips'})});const j=await r.json();if(!r.ok)throw new Error(j.error||'تعذر التوليد');return `تم توليد ${j.count} نصائح ذكية وحفظها للمراجعة.`})} className={btn+' bg-nile text-white'}>توليد 5 نصائح ذكية لبنك الإشعارات ✨</button>

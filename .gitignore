@@ -12,3 +12,6 @@ dist/
 *-debug.log
 *-tests.log
 android/
+
+dist-site/
+dist-dashboard/

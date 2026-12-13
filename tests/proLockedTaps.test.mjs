@@ -10,7 +10,7 @@ test('one shared entry point names the locked thing and opens the subscription d
   assert.match(upsell, /new CustomEvent\(UPSELL_EVENT, \{ detail: \{ label: String\(label \|\| ''\)\.trim\(\) \} \}\)/)
   assert.match(upsell, /setLabel\(event\?\.detail\?\.label \|\| ''\)/)
   assert.match(upsell, /data-pro-locked=\{label\}/)
-  assert.match(upsell, /«\$\{label\}» ضمن رفيق برو/)
+  assert.match(upsell, /«\$\{label\}» ضمن رفيق Pro/)
 })
 
 test('every locked control says «للبرو» and routes to the subscription dialog', () => {

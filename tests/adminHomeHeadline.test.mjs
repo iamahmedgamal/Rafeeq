@@ -27,7 +27,7 @@ test('a count that was not read is null, never a zero, and the tile is told so',
   assert.equal(out.downloads, null)
   assert.equal(out.latest, null)
   assert.equal(out.previous, null)
-  assert.equal(out.latestFoot, 'العدّ لسه ما اتقراش')
+  assert.equal(out.latestFoot, 'عدّ التثبيتات ما اتقراش من الخادم، فمفيش رقم هنا')
   assert.equal(out.previousFoot, 'العدّ لسه ما اتقراش', 'an unread count cannot claim there is no older release')
 })
 

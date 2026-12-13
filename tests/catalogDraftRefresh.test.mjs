@@ -1,7 +1,7 @@
 import test from'node:test'
 import assert from'node:assert/strict'
 import fs from'node:fs'
-for(const name of['AdminFamilyGuides','AdminTransitRecords'])test(name+' refresh discards only after confirmed replacement and freezes draft while pending',()=>{
+for(const name of['AdminTransitRecords'])test(name+' refresh discards only after confirmed replacement and freezes draft while pending',()=>{
  const s=fs.readFileSync(new URL('../src/admin/'+name+'.jsx',import.meta.url),'utf8')
  assert.match(s,/const abandon=\(\)=>!lock.current&&!busy&&state!=='loading'/)
  assert.match(s,/if\(lock.current\|\|!append&&!abandon\(\)\)return/)

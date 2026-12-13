@@ -9,10 +9,10 @@ export const NOTIFICATION_TEMPLATE_LIMITS = Object.freeze({ title: 120, body: 32
 export const NOTIFICATION_TEMPLATES = Object.freeze([
   {
     key: 'payment_activated',
-    label: 'تفعيل رفيق برو بعد تأكيد الدفع',
+    label: 'تفعيل رفيق Pro بعد تأكيد الدفع',
     where: 'صندوق المستخدم بعد مراجعة الدفع',
-    title: 'تم تفعيل رفيق برو',
-    body: 'تم تأكيد طلب الدفع ({requestId}) وتفعيل رفيق برو لحد {until}.',
+    title: 'تم تفعيل رفيق Pro',
+    body: 'تم تأكيد طلب الدفع ({requestId}) وتفعيل رفيق Pro لحد {until}.',
     params: { requestId: 'REQ-1042', until: '2027-01-15' },
     required: ['requestId', 'until']
   },

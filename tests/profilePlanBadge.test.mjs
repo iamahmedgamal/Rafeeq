@@ -15,8 +15,8 @@ test('the profile header carries the plan above the name', () => {
   assert.ok(name > badge, 'the badge comes before the name and the username')
 })
 
-test('a Pro member reads «رفيق برو», a free member reads the way in', () => {
-  assert.match(header, /data-pro-badge="pro"[\s\S]*?رفيق برو/)
+test('a Pro member reads «رفيق Pro», a free member reads the way in', () => {
+  assert.match(header, /data-pro-badge="pro"[\s\S]*?رفيق Pro/)
   assert.match(header, /data-pro-badge="free"[\s\S]*?requestOpenSubscription\(\)/)
   assert.match(header, /data-pro-badge="free"[\s\S]*?شوف المزايا/)
 })

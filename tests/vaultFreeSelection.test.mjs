@@ -18,7 +18,7 @@ test('an empty choice on a fresh install does not lock every document', () => {
 })
 
 test('a locked document says the export still works, so the lock is not a surprise', () => {
-  assert.match(screen, /التصدير متاح لكل المستندات، بس العرض والتعديل جوه التطبيق محتاج رفيق برو/,
+  assert.match(screen, /التصدير متاح لكل المستندات، بس العرض والتعديل جوه التطبيق محتاج رفيق Pro/,
     'the locked document does not say that export is still open')
   assert.match(screen, /Export works on every document\. Viewing and editing inside the app needs Rafeeq Pro\./)
 })

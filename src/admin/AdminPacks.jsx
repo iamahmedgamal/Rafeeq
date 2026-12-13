@@ -131,7 +131,7 @@ export default function AdminPacks({ publishedBuild = null }) {
   const publishedCount = rows.filter(row => row.published).length
 
   return <div className="space-y-4">
-    <PageHeader title="نشر الباكدجات" subtitle="الباكدجات هي اللي بتخلي بيانات رفيق تتغير من غير تحديث التطبيق. النشر بيقرا البيانات الحية ويكتبها، مش بيبني ولا بيدبلوي." actions={<Button disabled={busy} onClick={read}>تحديث الحالة</Button>} />
+    <PageHeader title="نشر الباكدجات" subtitle="النشر بيكتب البيانات الحية، مش بيبني التطبيق." actions={<Button variant="ghost" disabled={busy} onClick={read}>تحديث الحالة</Button>} />
     <Card title="اللي هيتنشر">
       {previewState === 'loading' && <p role="status" className="text-sm">لسه ما اتقرأش: أعداد السجلات.</p>}
       {previewState === 'error' && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-800 dark:bg-rose-950/40 dark:text-rose-200">أعداد السجلات ما اتقرأتش، فمش عارفين حجم اللي هيتنشر. النشر مقفول لحد ما القراءة تنجح.</p>}
@@ -160,6 +160,7 @@ export default function AdminPacks({ publishedBuild = null }) {
       <p className="mt-3 text-sm leading-6">{readerLine}</p>
     </Card>
     <Card title="حالة النشر" actions={<Button variant="primary" disabled={busy || indexState !== 'ready' || blocked} onClick={() => { setError(''); setConfirm(true) }}>{busy ? 'جاري نشر كل الباكدجات…' : 'انشر كل الباكدجات'}</Button>}>
+      {(busy || indexState !== 'ready' || blocked) && <p role="status" className="mb-3 rounded-xl bg-amber-50 p-3 text-sm font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">النشر مقفول دلوقتي: {busy ? 'فيه نشر شغال.' : indexState === 'loading' ? 'سجل النشر لسه بيتقرا.' : indexState === 'error' ? 'سجل النشر ما اتقراش، فمش عارفين إيه المنشور.' : blockText}</p>}
       {indexState === 'loading' && <p role="status" className="text-sm">جاري قراءة سجل النشر…</p>}
       {indexState === 'error' && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-800 dark:bg-rose-950/40 dark:text-rose-200">سجل النشر ما اتقراش، فمش عارفين إيه المنشور دلوقتي. النشر مقفول لحد ما القراءة تنجح.</p>}
       {indexState === 'ready' && <>

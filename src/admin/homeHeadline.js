@@ -23,7 +23,7 @@ export function headlineNumbers({ downloads, versionCompare, published, newestBu
   const counted = num(versionCompare?.latestCount)
   // A published version the count sample does not list is zero installs on it, not a read that has not landed: the
   // version came from GitHub and the count came from the server, so the zero is measured. An unread count stays null.
-  const latest = counted != null ? counted : installs == null ? null : 0
+  const latest = counted != null ? counted : installs == null || !(published?.version || versionCompare?.latestV) ? null : 0
   const prevCount = num(versionCompare?.previous?.n)
   const previous = prevCount == null ? null : { v: String(versionCompare.previous.v || ''), n: prevCount }
   // Share of installs sitting on the published build. Only when both sides were read: a share over an unread
@@ -40,8 +40,10 @@ export function headlineNumbers({ downloads, versionCompare, published, newestBu
     latestFoot: counted != null
       ? `من ${fmtHeadline(installs)} سجل مثبّت عليه التطبيق${share == null ? '' : ` · ${share}%`}`
       : installs == null
-        ? 'العدّ لسه ما اتقراش'
-        : `مفيش سجل مثبّت على آخر إصدار منشور${publishedName} — من ${fmtHeadline(installs)} سجل مثبّت عليه التطبيق${newestLine}`,
+        ? 'عدّ التثبيتات ما اتقراش من الخادم، فمفيش رقم هنا'
+        : !(published?.version || versionCompare?.latestV)
+          ? 'آخر إصدار منشور ما اتقراش من GitHub، فمش عارفين نقارن التثبيتات بيه'
+          : `مفيش سجل مثبّت على آخر إصدار منشور${publishedName} — من ${fmtHeadline(installs)} سجل مثبّت عليه التطبيق${newestLine}`,
     previous: previous ? previous.n : null,
     // «مفيش إصدار أقدم مسجل» is a claim about the world, and it is only true when the count landed and listed no
     // older build. Said over a read that never happened, it told the reader there is no older release when nobody

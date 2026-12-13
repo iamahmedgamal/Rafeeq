@@ -13,5 +13,13 @@ export default {
     await fetch('https://rafeeq-eg.pages.dev' + path, {
       headers: { Authorization: `Bearer ${env.CRON_SECRET}` }
     })
+    // Account-deletion queue rides the 2am run: due requests execute, failures retry, day-before reminders go out.
+    if (event.cron === '0 2 * * *') {
+      await fetch('https://rafeeq-eg.pages.dev/api/account', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${env.CRON_SECRET}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'run_deletions' })
+      })
+    }
   }
 }

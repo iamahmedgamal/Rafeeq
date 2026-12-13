@@ -50,7 +50,15 @@ export function countContradiction({ loaded, total } = {}) {
 // A second page must not duplicate a row that arrived on the first one.
 export function mergePage(existing, page, keyOf = row => row?.uid || row?.id) {
   const seen = new Set((existing || []).map(keyOf))
-  return [...(existing || []), ...(page || []).filter(row => row && !seen.has(keyOf(row)))]
+  const rows = [...(existing || [])]
+  for (const row of page || []) {
+    if (!row) continue
+    const key = keyOf(row)
+    if (key != null && seen.has(key)) continue
+    if (key != null) seen.add(key)
+    rows.push(row)
+  }
+  return rows
 }
 
 // «آخر قراءة 07:31». A cache that hides its age is the problem; the cache itself is fine.
@@ -58,4 +66,12 @@ export function lastReadText(at) {
   if (!Number.isFinite(at) || at <= 0) return 'لسه ما اتقرأش'
   const d = new Date(at)
   return `آخر قراءة ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+}
+
+
+// A single account may have several payments or assistant events.
+export function mergeSourcePage(source, existing, page) {
+  return source === 'payments' || source === 'ai'
+    ? mergePage(existing, page, row => row?.id)
+    : mergePage(existing, page)
 }

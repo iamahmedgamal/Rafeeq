@@ -9,10 +9,11 @@ import { applyCors } from '../server/_cors.js'
 import { handleAuthStats } from '../server/_adminStats.js'
 import { handleStatsSnapshot, handleStatsSummary } from '../server/_statsSnapshot.js'
 import { handleAndroidRelease } from '../server/_androidRelease.js'
-import { createFirestoreAccess, handlePackManifest, handlePack, handleLiveControl, handleAppUpdate, handlePublishPacks, handlePackPreview } from '../server/_packs.js'
+import { createFirestoreAccess, handlePackManifest, handlePack, handleLiveControl, handlePublishPacks, handlePackPreview, handleAppUpdate } from '../server/_packs.js'
 import { handleHijriMonths } from '../server/_hijriMonthsApi.js'
 import { handleNotificationTemplates } from '../server/_notificationTemplatesApi.js'
-import { docPath, fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, verifyUserToken } from '../server/_firebaseAdmin.js'
+import { docPath, fcmMessage, fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, verifyUserToken } from '../server/_firebaseAdmin.js'
+import { requireStaff } from '../server/_auth.js'
 
 export const config = { maxDuration: 60 }
 
@@ -121,58 +122,45 @@ function packAccess(serviceAccount, accessToken) {
   return createFirestoreAccess(sa, { accessToken: () => (token || (token = accessToken(sa, ['https://www.googleapis.com/auth/datastore']))) })
 }
 
-export function createAccountHandler({fetcher=globalThis.fetch,serviceAccount=getServiceAccount,verifyToken=verifyUserToken,accessToken=getGoogleAccessToken}={}){
-const fetch=fetcher
-return async function handler(req, res) {
-  if (applyCors(req, res, 'GET, POST, OPTIONS')) return
-  if (req.method === 'OPTIONS') return res.status(204).end()
-  if (req.method === 'GET' && req.query?.action === 'android_release') return handleAndroidRelease(res)
-  if (req.method === 'GET' && req.query?.action === 'products_public') return handlePublicProducts(req,res)
-  if (req.method === 'GET' && ['pack_manifest', 'pack', 'live_control', 'app_update'].includes(req.query?.action)) {
-    const access = packAccess(serviceAccount, accessToken)
-    if (!access) return res.status(503).json({ error: 'service_unavailable' })
-    if (req.query.action === 'pack_manifest') return handlePackManifest(req, res, access)
-    if (req.query.action === 'pack') return handlePack(req, res, access)
-    if (req.query.action === 'app_update') return handleAppUpdate(req, res, access)
-    return handleLiveControl(req, res, access)
-  }
-  if (req.method === 'GET' && typeof req.query?.action === 'string' && req.query.action.startsWith('hijri_')) return handleHijriMonths(req, res)
-  if (typeof req.query?.action === 'string' && req.query.action.startsWith('notification_templates_')) return handleNotificationTemplates(req, res)
-  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
-  if (typeof req.body?.action === 'string' && req.body.action.startsWith('offices_catalog_')) return handleOfficeCatalog(req, res)
-  if (typeof req.body?.action === 'string' && req.body.action.startsWith('catalog_')) return handleCatalogImport(req,res)
-  if (typeof req.body?.action === 'string' && req.body.action.startsWith('product_')) return handleProducts(req, res)
-  if (typeof req.body?.action === 'string' && req.body.action.startsWith('hijri_')) return handleHijriMonths(req, res)
-  if (typeof req.body?.action === 'string' && req.body.action.startsWith('notification_templates_')) return handleNotificationTemplates(req, res)
-  if (req.body?.action === 'publish_settings') return handlePublishedSettings(req, res)
-  if (req.body?.action === 'pack_preview') {
-    const access = packAccess(serviceAccount, accessToken)
-    if (!access) return res.status(503).json({ error: 'service_unavailable' })
-    return handlePackPreview(req, res, access)
-  }
-  if (req.body?.action === 'publish_packs') {
-    const access = packAccess(serviceAccount, accessToken)
-    if (!access) return res.status(503).json({ error: 'service_unavailable' })
-    return handlePublishPacks(req, res, access)
-  }
-  if (req.body?.action === 'auth_directory') return handleAuthDirectory(req, res)
-  if (req.body?.action === 'customer_export') return handleCustomerExport(req, res)
-  if ((req.body || {}).action === 'auth_stats') return handleAuthStats(req, res)
-  if ((req.body || {}).action === 'stats_snapshot') return handleStatsSnapshot(req, res)
-  if ((req.body || {}).action === 'stats_summary') return handleStatsSummary(req, res)
-  if ((req.body || {}).action !== 'delete_account' || req.body?.confirm !== true) return res.status(400).json({ error: 'Unknown action' })
-  const sa = serviceAccount()
-  if (!sa) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })
-  const user = await verifyToken(req)
-  if (!user || !isSafeId(user.uid)) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
-  const uid = user.uid
 
+// ---- Account-deletion queue ----
+// A request is recorded first and executed after 7 days (or sooner by staff from the dashboard).
+// States: requested -> executing -> executed (request doc scrubbed) | cancelled | failed (stays visible, retried daily).
+export const DELETION_STATES = ['requested', 'executing', 'executed', 'cancelled', 'failed']
+export const DELETION_DELAY_MS = 7 * 24 * 60 * 60 * 1000
+
+async function fsContext(sa, accessToken) {
   const root = `projects/${sa.project_id}/databases/(default)/documents`
   const base = `https://firestore.googleapis.com/v1/${root}`
-  try {
+  const token = await accessToken(sa, ['https://www.googleapis.com/auth/datastore'])
+  return { root, base, headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' } }
+}
+async function getDocOrNull(base, headers, path, fetcher) {
+  const r = await fetcher(`${base}/${path}`, { headers })
+  if (r.status === 404) return null
+  if (!r.ok) throw new Error('Deletion request unavailable')
+  const doc = await r.json()
+  if (!validDocument(doc, base)) throw new Error('Deletion request invalid')
+  return { doc, data: fromFsDoc(doc), updateTime: doc.updateTime }
+}
+function auditWrite(root, fields, nowIso) {
+  return { currentDocument: { exists: false }, update: { name: `${root}/auditLog/${randomUUID()}`, fields: { ...toFsDoc(fields), ts: { timestampValue: nowIso } } } }
+}
+function publicRequest(data) {
+  if (!data) return null
+  const { uid, email, requestedAt, scheduledFor, state, source, vaultDecision, attempts, lastError, remindedAt, executedAt, executedBy, cancelledAt, lastAttemptAt } = data
+  return { uid, email, requestedAt, scheduledFor, state, source, vaultDecision, attempts: attempts || 0, lastError: lastError || '', remindedAt: remindedAt || '', executedAt: executedAt || '', executedBy: executedBy || '', cancelledAt: cancelledAt || '', lastAttemptAt: lastAttemptAt || '' }
+}
+
+// Data first, Auth last; every write is idempotent so a retry continues where a partial run stopped.
+// The username reservation is released here, at execution, never at request time.
+async function executeDeletion({ sa, uid, email, fetcher, accessToken, nowFn }) {
+  const fetch = fetcher
+  const root = `projects/${sa.project_id}/databases/(default)/documents`
+  const base = `https://firestore.googleapis.com/v1/${root}`
     const token = await accessToken(sa, ['https://www.googleapis.com/auth/datastore'])
     const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
-    const nowIso = new Date().toISOString()
+    const nowIso = nowFn().toISOString()
     const writes = []
     const del = name => writes.push({ delete: name })
 
@@ -252,7 +240,7 @@ return async function handler(req, res) {
     }
 
     // Anonymous deletion counter for the dashboard (no uid, email or name is kept)
-    writes.push({ update: { name: `${root}/accountDeletions/${randomUUID()}`, fields: { ts: { stringValue: nowIso }, provider: { stringValue: user.email ? 'google.com' : 'anonymous' } } } })
+    writes.push({ update: { name: `${root}/accountDeletions/${randomUUID()}`, fields: { ts: { stringValue: nowIso }, provider: { stringValue: email ? 'google.com' : 'anonymous' } } } })
     const unique=[...new Map(writes.map(w=>[w.delete||w.update.name,w])).values()]
     await commitAll(base, headers, unique,fetcher)
 
@@ -263,8 +251,226 @@ return async function handler(req, res) {
       headers: { Authorization: `Bearer ${idToken}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ localId: uid })
     })
-    if (!ar.ok) throw new Error(`auth delete failed: ${ar.status}`)
-    return res.status(200).json({ ok: true, removed: writes.length })
+    if (!ar.ok) {
+      const detail = await ar.json().catch(() => ({}))
+      // A retry after a partial run may find Auth already gone; that is the goal state, not a failure.
+      if (!/USER_NOT_FOUND|user-not-found/i.test(JSON.stringify(detail))) throw new Error(`auth delete failed: ${ar.status}`)
+    }
+    return writes.length
+}
+
+export function createAccountHandler({fetcher=globalThis.fetch,serviceAccount=getServiceAccount,verifyToken=verifyUserToken,accessToken=getGoogleAccessToken,requireStaffFn=requireStaff,cronSecret=()=>process.env.CRON_SECRET,nowFn=()=>new Date()}={}){
+const fetch=fetcher
+return async function handler(req, res) {
+  if (applyCors(req, res, 'GET, POST, OPTIONS')) return
+  if (req.method === 'OPTIONS') return res.status(204).end()
+  if (req.method === 'GET' && req.query?.action === 'android_release') return handleAndroidRelease(res)
+  if (req.method === 'GET' && req.query?.action === 'products_public') return handlePublicProducts(req,res)
+  if (req.method === 'GET' && ['pack_manifest', 'pack', 'live_control', 'app_update'].includes(req.query?.action)) {
+    const access = packAccess(serviceAccount, accessToken)
+    if (!access) return res.status(503).json({ error: 'service_unavailable' })
+    if (req.query.action === 'pack_manifest') return handlePackManifest(req, res, access)
+    if (req.query.action === 'pack') return handlePack(req, res, access)
+    if (req.query.action === 'app_update') return handleAppUpdate(req, res, access)
+    return handleLiveControl(req, res, access)
+  }
+  if (req.method === 'GET' && typeof req.query?.action === 'string' && req.query.action.startsWith('hijri_')) return handleHijriMonths(req, res)
+  if (typeof req.query?.action === 'string' && req.query.action.startsWith('notification_templates_')) return handleNotificationTemplates(req, res)
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
+  if (typeof req.body?.action === 'string' && req.body.action.startsWith('offices_catalog_')) return handleOfficeCatalog(req, res)
+  if (typeof req.body?.action === 'string' && req.body.action.startsWith('catalog_')) return handleCatalogImport(req,res)
+  if (typeof req.body?.action === 'string' && req.body.action.startsWith('product_')) return handleProducts(req, res)
+  if (typeof req.body?.action === 'string' && req.body.action.startsWith('hijri_')) return handleHijriMonths(req, res)
+  if (typeof req.body?.action === 'string' && req.body.action.startsWith('notification_templates_')) return handleNotificationTemplates(req, res)
+  if (req.body?.action === 'publish_settings') return handlePublishedSettings(req, res)
+  if (req.body?.action === 'pack_preview') {
+    const access = packAccess(serviceAccount, accessToken)
+    if (!access) return res.status(503).json({ error: 'service_unavailable' })
+    return handlePackPreview(req, res, access)
+  }
+  if (req.body?.action === 'publish_packs') {
+    const access = packAccess(serviceAccount, accessToken)
+    if (!access) return res.status(503).json({ error: 'service_unavailable' })
+    return handlePublishPacks(req, res, access)
+  }
+  if (req.body?.action === 'auth_directory') return handleAuthDirectory(req, res)
+  if (req.body?.action === 'customer_export') return handleCustomerExport(req, res)
+  if ((req.body || {}).action === 'auth_stats') return handleAuthStats(req, res)
+  if ((req.body || {}).action === 'stats_snapshot') return handleStatsSnapshot(req, res)
+  if ((req.body || {}).action === 'stats_summary') return handleStatsSummary(req, res)
+  const action = (req.body || {}).action
+  const QUEUE_ACTIONS = ['request_deletion', 'delete_account', 'deletion_status', 'cancel_deletion', 'admin_list_deletions', 'admin_execute_deletion', 'admin_cancel_deletion', 'run_deletions']
+  if (!QUEUE_ACTIONS.includes(action)) return res.status(400).json({ error: 'Unknown action' })
+  if (['request_deletion', 'delete_account'].includes(action) && req.body?.confirm !== true) return res.status(400).json({ error: 'Unknown action' })
+  const sa = serviceAccount()
+  if (!sa) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })
+  let user = null
+  if (['request_deletion', 'delete_account', 'deletion_status', 'cancel_deletion'].includes(action)) {
+    user = await verifyToken(req)
+    if (!user || !isSafeId(user.uid)) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
+  }
+  try {
+    const { root, base, headers } = await fsContext(sa, accessToken)
+    const now = nowFn(); const nowIso = now.toISOString()
+    const reqPath = uid => `deletionRequests/${uid}`
+    const reqName = uid => `${root}/${reqPath(uid)}`
+
+    // Atomic claim: the updateTime precondition means admin and cron can never execute the same request twice.
+    async function claim(uid, by) {
+      const cur = await getDocOrNull(base, headers, reqPath(uid), fetcher)
+      if (!cur) return { error: 404 }
+      const st = cur.data.state
+      const staleExecuting = st === 'executing' && Date.parse(cur.data.lastAttemptAt || 0) < now.getTime() - 60 * 60 * 1000
+      if (!['requested', 'failed'].includes(st) && !staleExecuting) return { error: 409, state: st }
+      if (!cur.updateTime) return { error: 409, state: st }
+      const attempts = (cur.data.attempts || 0) + 1
+      try {
+        await commitAll(base, headers, [
+          partialUpdateWrite(reqName(uid), { state: 'executing', attempts, lastAttemptAt: nowIso, executedBy: by }, { updateTime: cur.updateTime }),
+          auditWrite(root, { by, action: 'deletion_executing', uid }, nowIso)
+        ], fetcher)
+      } catch { return { error: 409, state: st } }
+      return { data: { ...cur.data, attempts } }
+    }
+    async function executeClaimed(uid, data, by) {
+      try {
+        const removed = await executeDeletion({ sa, uid, email: data.email || '', fetcher, accessToken, nowFn })
+        // Scrub: the request doc itself (id = uid, email inside) is deleted; only an anonymous audit line stays.
+        await commitAll(base, headers, [
+          { delete: reqName(uid) },
+          auditWrite(root, { by, action: 'deletion_executed' }, nowFn().toISOString())
+        ], fetcher)
+        return { ok: true, state: 'executed', removed }
+      } catch (e) {
+        // Failed stays visible in the dashboard until a person resolves it; cron retries daily.
+        const cur = await getDocOrNull(base, headers, reqPath(uid), fetcher).catch(() => null)
+        if (cur?.updateTime) await commitAll(base, headers, [
+          partialUpdateWrite(reqName(uid), { state: 'failed', lastError: String(e?.message || 'failed').slice(0, 200) }, { updateTime: cur.updateTime }),
+          auditWrite(root, { by, action: 'deletion_failed', uid }, nowFn().toISOString())
+        ], fetcher).catch(() => {})
+        return { ok: false, state: 'failed', error: 'deletion_failed' }
+      }
+    }
+    async function listRequests() {
+      const r = await fetcher(`${base}/deletionRequests?pageSize=200`, { headers })
+      if (!r.ok) throw new Error('Deletion queue unavailable')
+      const body = await r.json()
+      const docs = body.documents || []
+      if (!Array.isArray(docs) || docs.some(d => !validDocument(d, base))) throw new Error('Deletion queue invalid')
+      return docs.map(d => publicRequest(fromFsDoc(d))).sort((a, b) => String(a.scheduledFor).localeCompare(String(b.scheduledFor)))
+    }
+    async function staffOrCron() {
+      const secret = cronSecret()
+      if (secret && (req.headers.authorization || '') === `Bearer ${secret}`) return { ok: true, by: 'cron' }
+      const staff = await requireStaffFn(req, null)
+      return staff.ok ? { ok: true, by: staff.email } : { ok: false, status: staff.status || 403, error: staff.error || 'Forbidden' }
+    }
+
+    if (action === 'run_deletions') {
+      const auth = await staffOrCron()
+      if (!auth.ok) return res.status(auth.status).json({ error: auth.error })
+      const rows = await listRequests()
+      const out = { executed: 0, failed: 0, reminded: 0, skipped: 0 }
+      for (const row of rows) {
+        if (!isSafeId(row.uid)) { out.skipped++; continue }
+        const due = row.state === 'requested' && Date.parse(row.scheduledFor) <= now.getTime()
+        const retry = row.state === 'failed' && Date.parse(row.lastAttemptAt || 0) < now.getTime() - 20 * 60 * 60 * 1000
+        const stale = row.state === 'executing' && Date.parse(row.lastAttemptAt || 0) < now.getTime() - 60 * 60 * 1000
+        if (due || retry || stale) {
+          const c = await claim(row.uid, auth.by)
+          if (c.error) { out.failed++; continue }
+          const r = await executeClaimed(row.uid, c.data, auth.by)
+          if (r.ok) out.executed++; else out.failed++
+          continue
+        }
+        // Reminder the day before execution, once. Best-effort push; the mark is what prevents repeats.
+        const soon = row.state === 'requested' && !row.remindedAt && Date.parse(row.scheduledFor) > now.getTime() && Date.parse(row.scheduledFor) <= now.getTime() + 24 * 60 * 60 * 1000
+        if (soon) {
+          const cur = await getDocOrNull(base, headers, reqPath(row.uid), fetcher)
+          if (!cur?.updateTime) { out.skipped++; continue }
+          try {
+            await commitAll(base, headers, [partialUpdateWrite(reqName(row.uid), { remindedAt: nowIso }, { updateTime: cur.updateTime })], fetcher)
+          } catch { out.skipped++; continue }
+          out.reminded++
+          try {
+            const tokDoc = await getDocOrNull(base, headers, `fcmTokens/${row.uid}`, fetcher)
+            const token = tokDoc?.data?.token || tokDoc?.data?.fcmToken
+            if (typeof token === 'string' && token) {
+              const fcmToken = await accessToken(sa, ['https://www.googleapis.com/auth/firebase.messaging'])
+              await fetcher(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, {
+                method: 'POST',
+                headers: { Authorization: `Bearer ${fcmToken}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify(fcmMessage(token, 'رفيق', 'طلب حذف حسابك هيتنفذ بكرة. لو غيّرت رأيك، تقدر تلغيه من التطبيق أو الموقع لحد معاد التنفيذ.', { route: 'profile' }))
+              })
+            }
+          } catch { /* push is best-effort; remindedAt already prevents a repeat */ }
+        }
+      }
+      return res.status(out.failed ? 500 : 200).json({ ok: !out.failed, ...out })
+    }
+
+    if (action.startsWith('admin_')) {
+      const staff = await requireStaffFn(req, null)
+      if (!staff.ok) return res.status(staff.status || 403).json({ error: staff.error || 'Forbidden' })
+      if (action === 'admin_list_deletions') return res.status(200).json({ ok: true, requests: await listRequests() })
+      const uid = req.body?.uid
+      if (!isSafeId(uid)) return res.status(400).json({ error: 'بيانات غير صالحة' })
+      if (action === 'admin_execute_deletion') {
+        const c = await claim(uid, staff.email)
+        if (c.error) return res.status(c.error).json({ error: c.error === 404 ? 'الطلب مش موجود' : 'الطلب مش قابل للتنفيذ دلوقتي', state: c.state })
+        const r = await executeClaimed(uid, c.data, staff.email)
+        return res.status(r.ok ? 200 : 500).json(r)
+      }
+      // admin_cancel_deletion
+      const cur = await getDocOrNull(base, headers, reqPath(uid), fetcher)
+      if (!cur) return res.status(404).json({ error: 'الطلب مش موجود' })
+      if (!['requested', 'failed'].includes(cur.data.state) || !cur.updateTime) return res.status(409).json({ error: 'الطلب مش قابل للإلغاء دلوقتي', state: cur.data.state })
+      await commitAll(base, headers, [
+        partialUpdateWrite(reqName(uid), { state: 'cancelled', cancelledAt: nowIso, email: '' }, { updateTime: cur.updateTime }),
+        auditWrite(root, { by: staff.email, action: 'deletion_cancelled', uid }, nowIso)
+      ], fetcher)
+      return res.status(200).json({ ok: true, state: 'cancelled' })
+    }
+
+    // User actions: own token only, own request only. Staff cannot create a request for someone else.
+    const uid = user.uid
+    if (action === 'deletion_status') {
+      const cur = await getDocOrNull(base, headers, reqPath(uid), fetcher)
+      return res.status(200).json({ ok: true, request: cur ? publicRequest(cur.data) : null })
+    }
+    if (action === 'cancel_deletion') {
+      const cur = await getDocOrNull(base, headers, reqPath(uid), fetcher)
+      if (!cur) return res.status(404).json({ error: 'مفيش طلب حذف مسجل' })
+      if (cur.data.state !== 'requested' || Date.parse(cur.data.scheduledFor) <= now.getTime() || !cur.updateTime)
+        return res.status(409).json({ error: 'الطلب مش قابل للإلغاء دلوقتي', state: cur.data.state })
+      await commitAll(base, headers, [
+        partialUpdateWrite(reqName(uid), { state: 'cancelled', cancelledAt: nowIso, email: '' }, { updateTime: cur.updateTime }),
+        auditWrite(root, { by: uid, action: 'deletion_cancelled', uid }, nowIso)
+      ], fetcher)
+      return res.status(200).json({ ok: true, state: 'cancelled' })
+    }
+    // request_deletion (delete_account kept as the same request for older clients; nothing deletes immediately)
+    const existing = await getDocOrNull(base, headers, reqPath(uid), fetcher)
+    if (existing && ['requested', 'executing', 'failed'].includes(existing.data.state))
+      return res.status(200).json({ ok: true, request: publicRequest(existing.data), existing: true })
+    const data = {
+      uid, email: user.email || '', requestedAt: nowIso,
+      scheduledFor: new Date(now.getTime() + DELETION_DELAY_MS).toISOString(),
+      state: 'requested', source: req.body?.source === 'website' ? 'website' : 'app',
+      vaultDecision: req.body?.vaultDecision === 'delete' ? 'delete' : 'keep',
+      attempts: 0, lastError: '', remindedAt: '', executedAt: '', executedBy: '', cancelledAt: '', lastAttemptAt: ''
+    }
+    const write = existing
+      ? partialUpdateWrite(reqName(uid), data, { updateTime: existing.updateTime })
+      : { currentDocument: { exists: false }, update: { name: reqName(uid), fields: toFsDoc(data) } }
+    try {
+      await commitAll(base, headers, [write, auditWrite(root, { by: uid, action: 'deletion_requested', uid }, nowIso)], fetcher)
+    } catch {
+      const again = await getDocOrNull(base, headers, reqPath(uid), fetcher)
+      if (again) return res.status(200).json({ ok: true, request: publicRequest(again.data), existing: true })
+      throw new Error('Deletion request failed')
+    }
+    return res.status(200).json({ ok: true, request: publicRequest(data) })
   } catch (e) {
     return serverError(res, e)
   }

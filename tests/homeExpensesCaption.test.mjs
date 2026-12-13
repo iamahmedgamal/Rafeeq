@@ -13,9 +13,9 @@ test('the caption names the cycle and the day it starts, not a month and not a t
   const w = expensesWidgetData(fake(25), new Date('2026-12-08T10:00:00+02:00'))
   assert.equal(w.expPeriodStart, '2026-11-25', 'the cycle starts on the 25th')
   assert.equal(expensesCardCaption(w, true), 'مصروف الدورة من 25 نوفمبر · لسه مفيش مصروفات')
-  assert.equal(expensesCardCaption(w, false), 'مصروف الدورة من 25 نوفمبر · والتفاصيل في برو')
+  assert.equal(expensesCardCaption(w, false), 'مصروف الدورة من 25 نوفمبر · والتفاصيل في Pro')
   const first = expensesWidgetData(fake(1), new Date('2026-12-08T10:00:00+02:00'))
-  assert.equal(expensesCardCaption(first, false), 'مصروف الدورة من 1 ديسمبر · والتفاصيل في برو')
+  assert.equal(expensesCardCaption(first, false), 'مصروف الدورة من 1 ديسمبر · والتفاصيل في Pro')
 })
 
 test('no month label and no total label is left on the card', () => {

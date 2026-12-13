@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-for(const name of ['AdminSchools','AdminFamilyGuides','AdminTransitRecords'])test(name+' retains failed-page context with explicit retry and safe read-only rows',()=>{
+for(const name of ['AdminSchools','AdminTransitRecords'])test(name+' retains failed-page context with explicit retry and safe read-only rows',()=>{
  const s=fs.readFileSync(new URL('../src/admin/'+name+'.jsx',import.meta.url),'utf8')
  assert.match(s,/failedRequest=useRef\(null\)/)
  assert.match(s,/failedRequest.current=\{append\};setState\('error'\)/)
