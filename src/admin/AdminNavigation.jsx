@@ -4,14 +4,14 @@ import { LayoutDashboard, LogOut, Search, X } from 'lucide-react'
 import { ADMIN_APPS, readAdminApp, saveAdminApp } from './adminApps'
 import { setPendingContentSearch } from './contentSearchHandoff'
 
-// The sidebar is a table of contents, not a toolbar: six sections, one line per screen,
+// The sidebar is a table of contents, not a toolbar: eight groups, one line per screen,
 // nothing competing for attention. The active row is a quiet fill plus one accent hairline
 // (drawn in index.css), so the section you are in reads at a glance.
 export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], NAV, NAV_GROUPS, SECTIONS, TAB_ICONS, tab, go, user, role, onSignOut }) {
   const [search,setSearch]=useState('')
   const [openGroups,setOpenGroups]=useState({})
   // A section header is a door, not a label: the section holding the current screen starts open and the rest start
-  // closed, so the sidebar opens as six short lines instead of thirty-eight. A search opens everything it matches.
+  // closed, so the sidebar opens as eight short lines instead of every tab. A search opens everything it matches.
   const [toggledGroups,setToggledGroups]=useState({})
   const activeGroup=(NAV.find(([key])=>key===tab)||[])[2]
   // Sections are drawn by label, and one section can hold several group ids, so the open-by-default section is the

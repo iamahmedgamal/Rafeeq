@@ -15,6 +15,24 @@ import DateInput from '../components/ui/DateInput.jsx'
 
 const empty = {id:'',title:'',body:'',source:'',kind:'information',palette:'nile',published:false}
 
+
+// معاينة كارت الصلاة بنفس أرقام التصميم الحالي في التطبيق: ارتفاع 150، أركان 24،
+// اسم 28، مؤقت رقمي 32 بأرقام غربية، كبسولة دهبية بنص غامق، شريط 4 دهبي،
+// سطر حي مناسبة دهبي ووصف أبيض، ومن غير «الصلاة الجاية».
+function PrayerCardPreview(){
+  return <div dir="rtl" className="relative h-[150px] max-w-[390px] overflow-hidden rounded-[24px] text-white" style={{background:'linear-gradient(180deg,rgba(18,63,70,.20),rgba(18,63,70,.55)),#123F46'}}>
+    <div className="flex h-full flex-col px-5 pb-4 pt-5">
+      <div className="flex h-[52px] items-center justify-between gap-3">
+        <span className="text-[28px] font-extrabold leading-none">المغرب</span>
+        <span dir="ltr" className="text-[32px] font-extrabold leading-none tabular-nums">01:23:45</span>
+        <span className="flex h-8 items-center rounded-2xl bg-[#F4B942] px-3 text-[15px] font-bold text-[#123F46]"><span dir="ltr" className="tabular-nums">5:12</span></span>
+      </div>
+      <div className="mt-[14px] h-1 overflow-hidden rounded-full bg-white/25"><div className="h-full w-2/3 rounded-full bg-[#F4B942]"/></div>
+      <p className="mt-3 flex h-8 items-center text-sm"><span className="font-bold text-[#F4B942]">صيام غدًا الاثنين</span><span className="text-white"> · سُنة مستحبة</span></p>
+    </div>
+  </div>
+}
+
 export default function AdminCardsStudio(){
   const [draft,setDraft]=useState(empty)
   const [templates,setTemplates]=useState([])
@@ -127,6 +145,7 @@ export default function AdminCardsStudio(){
       {preview&&<div className="mt-3"><CardPreview template={preview}/></div>}
       {message&&<p role="status" className="mt-3 text-sm">{message}</p>}
     </Card>
+    <Card title="معاينة كارت الصلاة" subtitle="نفس تصميم الكارت الحالي في التطبيق. الأرقام والوقت للمعاينة بس."><PrayerCardPreview/></Card>
     <Card title="إصدارات الاستوديو">{historyState==='ready'&&!history.length&&<p className="mb-2 rounded-xl bg-paper p-2 text-xs font-bold dark:bg-night">مفيش إصدارات محفوظة لسه · الاستوديو شغال بالبطاقات الأساسية. أول حفظ هيظهر هنا.</p>}{(historyState==='ready'||history.length>0)&&<p className="text-xs" title="15 في الدفعة. ترتيب تاريخ النشر والهوية. السجل بدون تاريخ نشر مش ضمن القراءة، والدفعات مش لقطة ثابتة. تحميل التاريخ مش بيستبدل المسودة.">محمّل {history.length} إصدار.</p>}<div className="my-2 flex flex-wrap gap-2"><Button disabled={historyState==='loading'} onClick={()=>loadHistory(false)}>تحديث سجل الإصدارات</Button>{historyMore&&<Button disabled={historyState==='loading'} onClick={()=>loadHistory(true)}>تحميل 15 إصدار إضافي</Button>}</div>{historyState==='loading'&&<p role="status">لسه ما اتقرأش: تاريخ الإصدارات.</p>}{historyState==='error'&&<p role="alert">التاريخ ما اتحمّلش. النتائج السابقة والمؤشر محفوظين، جرّب تاني.</p>}
       {history.map(row=><div key={row.id} className="flex flex-wrap items-center gap-2 py-1 text-sm"><div className="min-w-0"><bdi className="block">{versionWhen(row.publishedAt)}</bdi><bdi className="block text-xs font-bold">{versionName(row)}</bdi>{row.id===version&&<bdi className="block text-xs font-bold">· الحالية</bdi>}<details className="text-xs text-slate-500 dark:text-slate-400"><summary className="cursor-pointer select-none">المعرّف الخام</summary><bdi className="block break-all">{row.id}</bdi></details></div><Button disabled={busy||version===row.id||version===null} onClick={()=>propose(row.id)}>استرجاع</Button></div>)}
     </Card>
