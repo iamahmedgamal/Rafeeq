@@ -351,7 +351,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                 {/* Muse, 13 Dec: a 32dp capsule with 15sp inside it. Its fill, its border and its horizontal padding are not
                 decided, so it carries none of them yet - no background, no border, no invented padding - and reads as the
                 clock until she gives them. */}
-              <span data-testid="home-prayer-clock-capsule" className="rf-num inline-flex h-8 shrink-0 items-center justify-center whitespace-nowrap rounded-[16px] border-0 bg-[#F4B942] px-3 text-[15px] font-bold leading-none">{prayerClock}{prayerPeriod?<span className="ms-[3px] text-[13px] font-semibold leading-none">{prayerPeriod}</span>:null}</span>
+              <span data-testid="home-prayer-clock-capsule" className="rf-prayer-clock-capsule rf-num inline-flex h-8 shrink-0 items-center justify-center whitespace-nowrap rounded-[16px] border-0 bg-[#F4B942] px-3 text-[15px] font-bold leading-none">{prayerClock}{prayerPeriod?<span className="ms-[3px] text-[13px] font-semibold leading-none">{prayerPeriod}</span>:null}</span>
               </div>
               {/* role=timer, aria-live=off: a screen reader gets the words from remainingAr, never a second-by-second
                   announcement. Each digit sits in a fixed cell so nothing on this line can shift. */}

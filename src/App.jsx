@@ -539,10 +539,16 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
         {/* The row used to carry three different jobs at once: your saved trips, the community feed, and the nearest
             office. The two that act on this screen's papers stay together; the community link gets its own row so it
             reads as a way out of the screen, not a third tool. */}
-        <div className="flex flex-col gap-2">
+        {/* Muse, 13 Dec: «مشاويري» and «أقرب مكتب» sit side by side in one row, 48dp each, and «دليل مواقع المكاتب»
+            is a 44dp row under them. */}
+        <div className="space-y-2">
+          <div className="flex gap-2 [&>*]:min-h-12 [&>*]:flex-1 [&>*]:w-full">
           <button onClick={()=>setView('trips')} className="inline-flex min-h-11 w-full items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-brand/15 px-2 text-xs font-bold text-brand-ink dark:text-mint"><ShoppingBag size={14}/>{liveTrips.length?`مشاويري (${liveTrips.length})`:'مشاويري'}</button>
           <NearestOffice lang={lang} inline single/>
+          </div>
+          <div className="[&>*]:min-h-11 [&>*]:w-full">
           <PlaceCoordinateDirectory lang={lang} />
+          </div>
         </div>
         {/* Muse, 13 Dec: the duplicated «اسأل مجرب» row comes out of this screen too, the same way it left مواصلات. */}
       </div>

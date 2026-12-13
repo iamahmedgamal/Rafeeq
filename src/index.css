@@ -1466,6 +1466,8 @@ html.dark [data-av-chip] { background-color: rgb(var(--c-night-2)) !important; b
 /* Muse, 13 Dec (final): the occasion is plain gold text - no frame, no capsule, no stroke, no border. */
 /* `.rf-prayer-body *` forces white with !important, so the gold needs the same weight to win on this span alone. */
 .rf-prayer-body .rf-prayer-live-occasion { color: #F4B942 !important; font-weight: 600; }
+/* Muse, 13 Dec: the time inside the capsule is the dark nile on the gold, not white. */
+.rf-prayer-body .rf-prayer-clock-capsule, .rf-prayer-body .rf-prayer-clock-capsule * { color: #123F46 !important; }
 .rf-prayer-live-sep { opacity: .5; font-weight: 400; margin: 0 2px; }
 /* The corrected v5 measurement: the Friday line is 242.3dp in the 326dp box (83.7dp spare) and the box holds at
    320dp, so the line never wraps and there is no width rule to add. Only the three-clause version overflowed, which is
