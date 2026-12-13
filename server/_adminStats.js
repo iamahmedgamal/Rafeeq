@@ -1,6 +1,6 @@
 // Read-only Auth analytics. No account mutation and no new deployed endpoint.
 import { requireStaff } from './_auth.js'
-import { getGoogleAccessToken, getServiceAccount, serverError } from './_firebaseAdmin.js'
+import { getGoogleAccessToken, getServiceAccount, serverError, firestoreHost, identityToolkitHost } from './_firebaseAdmin.js'
 
 export const MAX_ACCOUNTS_SCANNED = 20000
 
@@ -33,7 +33,7 @@ export async function listAllAccounts(projectId, token, fetcher = fetch) {
   const out = []
   let offset = 0
   while (out.length < MAX_ACCOUNTS_SCANNED) {
-    const r = await fetcher(`https://identitytoolkit.googleapis.com/v1/projects/${projectId}/accounts:query`, {
+    const r = await fetcher(`${identityToolkitHost()}/v1/projects/${projectId}/accounts:query`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ returnUserInfo: true, limit: 500, offset: String(offset) })
@@ -77,7 +77,7 @@ export async function handleAuthStats(req, res) {
     const summary = summarizeAccounts(users)
     const deletion = await readDeletionCount(async () => {
       const ds = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
-      return fetch(`https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents:runAggregationQuery`, {
+      return fetch(`${firestoreHost()}/v1/projects/${sa.project_id}/databases/(default)/documents:runAggregationQuery`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${ds}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ structuredAggregationQuery: { structuredQuery: { from: [{ collectionId: 'accountDeletions' }] }, aggregations: [{ alias: 'n', count: {} }] } })

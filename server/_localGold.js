@@ -1,5 +1,5 @@
 import {prepareLocalGold,validLocalGold} from '../src/utils/localGoldPreparation.js'
-import {fromFsDoc,getGoogleAccessToken,getServiceAccount,partialUpdateWrite,verifyUserToken} from './_firebaseAdmin.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, partialUpdateWrite, verifyUserToken, firestoreHost } from './_firebaseAdmin.js'
 export const GOLD_FEED_URL='https://getdaleelak.com/api/v1/feed.json?asset=gold-24k,gold-21k,gold-18k,gold-pound'
 export const GOLD_REFRESH_MS=3600000
 let pending=null
@@ -31,7 +31,7 @@ async function goldStorageDependencies() {
   if (!account) throw Error('configuration')
   const token = await getGoogleAccessToken(account, ['https://www.googleapis.com/auth/datastore'])
   const root = `projects/${account.project_id}/databases/(default)/documents`
-  const base = 'https://firestore.googleapis.com/v1/' + root
+  const base = `${firestoreHost()}/v1/` + root
   const name = root + '/internalFx/daleelakGold'
   const headers = { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }
   const commit = async (fields, precondition) => {

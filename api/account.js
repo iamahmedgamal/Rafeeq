@@ -12,7 +12,7 @@ import { handleAndroidRelease } from '../server/_androidRelease.js'
 import { createFirestoreAccess, handlePackManifest, handlePack, handleLiveControl, handleAppUpdate, handlePublishPacks, handlePackPreview } from '../server/_packs.js'
 import { handleHijriMonths } from '../server/_hijriMonthsApi.js'
 import { handleNotificationTemplates } from '../server/_notificationTemplatesApi.js'
-import { docPath, fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, verifyUserToken } from '../server/_firebaseAdmin.js'
+import { docPath, fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, verifyUserToken, firestoreHost, identityToolkitHost } from '../server/_firebaseAdmin.js'
 
 export const config = { maxDuration: 60 }
 
@@ -49,7 +49,7 @@ function validValue(value) {
   return false
 }
 function validDocument(document, base) {
-  const prefix = base.replace('https://firestore.googleapis.com/v1/', '') + '/'
+  const prefix = base.replace(`${firestoreHost()}/v1/`, '') + '/'
   return !!document && typeof document === 'object' && !Array.isArray(document)
     && typeof document.name === 'string' && document.name.startsWith(prefix)
     && document.name.slice(prefix.length).split('/').length % 2 === 0
@@ -75,7 +75,7 @@ export async function runQuery(base, headers, collectionId, field, op, value, al
   const body=await r.json()
   if(!Array.isArray(body)||!body.length||body.some(x=>!x || typeof x!=='object' || Array.isArray(x) || Object.keys(x).some(k=>!['document','readTime','done','skippedResults'].includes(k)) || x.error || (x.document ? !validDocument(x.document,base) : typeof x.readTime!=='string')))throw new Error('Deletion query invalid')
   const rows=body.filter(x=>x.document).map(x=>x.document)
-  const scope=base.replace('https://firestore.googleapis.com/v1/','')+(parent?'/'+parent:'')+'/'
+  const scope=base.replace(`${firestoreHost()}/v1/`,'')+(parent?'/'+parent:'')+'/'
   if(rows.some(d=>allDescendants ? d.name.split('/').at(-2)!==collectionId : !d.name.startsWith(scope+collectionId+'/') || d.name.slice((scope+collectionId+'/').length).includes('/')))throw new Error('Deletion query outside scope')
   if(rows.length>500)throw new Error('Deletion scope exceeds safe limit')
   return rows
@@ -90,7 +90,7 @@ export async function listChildren(base, headers, path, collectionId,fetcher=glo
   if(body.nextPageToken)throw new Error('Deletion children exceed safe limit')
   if(body.documents!==undefined&&(!Array.isArray(body.documents)||body.documents.some(d=>!validDocument(d,base))))throw new Error('Deletion children invalid')
   const documents=body.documents||[]
-  const scope=base.replace('https://firestore.googleapis.com/v1/','')+'/'+path+'/'+collectionId+'/'
+  const scope=base.replace(`${firestoreHost()}/v1/`,'')+'/'+path+'/'+collectionId+'/'
   if(documents.some(d=>!d.name.startsWith(scope)||d.name.slice(scope.length).includes('/')))throw new Error('Deletion children outside scope')
   return documents
 }
@@ -168,7 +168,7 @@ return async function handler(req, res) {
   const uid = user.uid
 
   const root = `projects/${sa.project_id}/databases/(default)/documents`
-  const base = `https://firestore.googleapis.com/v1/${root}`
+  const base = `${firestoreHost()}/v1/${root}`
   try {
     const token = await accessToken(sa, ['https://www.googleapis.com/auth/datastore'])
     const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
@@ -258,7 +258,7 @@ return async function handler(req, res) {
 
     // Finally remove the sign-in account itself (admin API, so no "recent login" is required).
     const idToken = await accessToken(sa, ['https://www.googleapis.com/auth/identitytoolkit', 'https://www.googleapis.com/auth/cloud-platform'])
-    const ar = await fetch(`https://identitytoolkit.googleapis.com/v1/projects/${sa.project_id}/accounts:delete`, {
+    const ar = await fetch(`${identityToolkitHost()}/v1/projects/${sa.project_id}/accounts:delete`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${idToken}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ localId: uid })

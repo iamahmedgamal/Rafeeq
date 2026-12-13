@@ -9,6 +9,14 @@ async function signJwtRS256(data, pem) {
 
 const b64url = s => Buffer.from(s).toString('base64url')
 
+// ---------- Where the REST calls go ----------
+// Two hosts, one rule: an unset (or misspelled) variable can only ever mean the real endpoint, so a local run has to
+// opt in explicitly and production cannot drift into a localhost by accident. The emulator values are the host:port
+// the Firebase CLI prints, e.g. FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 and FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099.
+const emulatorHost = name => (process.env[name] || '').trim()
+export const firestoreHost = () => { const h = emulatorHost('FIRESTORE_EMULATOR_HOST'); return h ? `http://${h}` : 'https://firestore.googleapis.com' }
+export const identityToolkitHost = () => { const h = emulatorHost('FIREBASE_AUTH_EMULATOR_HOST'); return h ? `http://${h}` : 'https://identitytoolkit.googleapis.com' }
+
 // Public Firebase Web API key (identifies the project; it is not a secret).
 // Read from the environment so the server never drifts from the configured project.
 export function getWebApiKey() {
@@ -17,13 +25,21 @@ export function getWebApiKey() {
 
 export function getServiceAccount() {
   const raw = process.env.FIREBASE_SERVICE_ACCOUNT
-  if (!raw) return null
-  return JSON.parse(raw)
+  if (raw) return JSON.parse(raw)
+  // The Firestore emulator needs a project id and no credentials. This is only ever reached when the emulator host is
+  // set, so a real deployment that has lost its key still answers "not configured" instead of inventing one.
+  if (emulatorHost('FIRESTORE_EMULATOR_HOST')) {
+    return { project_id: process.env.FIREBASE_PROJECT_ID || 'rafeeq-emulator', client_email: 'emulator@localhost', private_key: '' }
+  }
+  return null
 }
 
 // Access tokens are cached per scope set for ~50 minutes (they live 60) to avoid one OAuth round-trip per request.
 const tokenCache = new Map()
 export async function getGoogleAccessToken(sa, scopes = ['https://www.googleapis.com/auth/datastore', 'https://www.googleapis.com/auth/firebase.messaging'], force = false) {
+  // The emulator accepts any bearer string and never calls Google's token endpoint, so there is nothing to mint.
+  // This is the transport credential, not an authorisation check: every permission decision still runs below.
+  if (emulatorHost('FIRESTORE_EMULATOR_HOST')) return 'owner'
   const key = `${sa.client_email}|${scopes.join(' ')}`
   // force drops a cached token a caller was just refused with, so the retry gets a fresh one instead of
   // the same rejected string for the remaining ~50 minutes of its life.
@@ -59,7 +75,7 @@ export async function verifyUserToken(req) {
   if (!token) return null
   const apiKey = getWebApiKey()
   if (!apiKey) throw new Error('FIREBASE_WEB_API_KEY not configured')
-  const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${apiKey}`, {
+  const r = await fetch(`${identityToolkitHost()}/v1/accounts:lookup?key=${apiKey}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ idToken: token })

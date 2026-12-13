@@ -2,7 +2,7 @@ import { requireStaff } from '../server/_auth.js'
 import { applyTransitReport, dismissTransitReport, moderateTransitRoute, promoteTransitRoute, reviewTransitFare } from '../server/_transitModeration.js'
 import { applyCors } from '../server/_cors.js'
 import { readBusPlaces, readBusSeats, readBusTrips } from '../server/_liveBus.js'
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsValue, verifyUserToken, firestoreHost } from '../server/_firebaseAdmin.js'
 
 export const ALLOWED_REPORT_REASONS = new Set([
   'inaccurate',
@@ -55,7 +55,7 @@ export default async function handler(req, res) {
   const { action, routeId, reportId, reason, note = '', status, proposed = '', evidence = '', clear = false, expected } = req.body || {}
   if (!isSafeId(routeId)) return res.status(400).json({ error: 'معرّف الخط مطلوب' })
   const path = `projects/${sa.project_id}/databases/(default)/documents`
-  const base = `https://firestore.googleapis.com/v1/${path}`
+  const base = `${firestoreHost()}/v1/${path}`
 
   if(action === 'moderate') {
     const staff = await requireStaff(req, 'catalog')

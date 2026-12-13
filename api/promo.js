@@ -12,7 +12,7 @@ import { refundPlan, reinstatePlan } from '../server/_paymentRefund.js'
 import { updatePromoStatus } from '../server/_promoStatus.js'
 import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken, firestoreHost } from '../server/_firebaseAdmin.js'
 
 // A code that activates Pro is the same entitlement as approving a payment, so minting one is the owner's call,
 // and a long code is a decision, not a keystroke: anything past the cap needs the owner to confirm it explicitly.
@@ -188,7 +188,7 @@ export default async function handler(req, res) {
   if (!sa) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })
 
   const { action } = req.body || {}
-  const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`
+  const base = `${firestoreHost()}/v1/projects/${sa.project_id}/databases/(default)/documents`
 
   try {
     const accessToken = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])

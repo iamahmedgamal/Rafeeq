@@ -6,7 +6,7 @@ import { computeSubscriptionStatus } from '../src/utils/proLogic.js'
 import crypto from 'node:crypto'
 import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, patchFields, serverError, toFsDoc, verifyUserToken } from '../server/_firebaseAdmin.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, patchFields, serverError, toFsDoc, verifyUserToken, firestoreHost } from '../server/_firebaseAdmin.js'
 
 // The whole request must finish well inside the hosting limit, otherwise the platform kills the
 // function and the app keeps showing "typing…" forever (the bug reported in Build 201).
@@ -193,7 +193,7 @@ export default async function handler(req, res) {
   const { action = 'ask', question = '', history = [], conversationId = '', service = null } = req.body || {}
   const startedAt = Date.now()
   const sa = getServiceAccount()
-  const base = sa ? `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents` : ''
+  const base = sa ? `${firestoreHost()}/v1/projects/${sa.project_id}/databases/(default)/documents` : ''
 
   try {
     let fsHeaders = null

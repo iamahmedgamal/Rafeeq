@@ -23,7 +23,7 @@ import { postEditAllowed, POST_EDIT_LOCKED_MESSAGE } from '../src/utils/postEdit
 import crypto from 'node:crypto'
 import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
-import { docPath, fcmMessage, fromFsDoc, getGoogleAccessToken, getServiceAccount, isDeadTokenResponse, isSafeId, partialUpdateWrite, patchFields, serverError, toFsDoc, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
+import { docPath, fcmMessage, fromFsDoc, getGoogleAccessToken, getServiceAccount, isDeadTokenResponse, isSafeId, partialUpdateWrite, patchFields, serverError, toFsDoc, toFsValue, verifyUserToken, firestoreHost } from '../server/_firebaseAdmin.js'
 import { checkProfanity, DEFAULT_BLOCKED_WORDS, REVIEW_WORD_ADDITIONS } from '../src/utils/profanityFilter.js'
 import { AVATARS, AVATAR_FRAMES, canGrantBadgeManually, computeEarnedBadges } from '../src/utils/communityProfile.js'
 
@@ -376,7 +376,7 @@ export default async function handler(req, res) {
   if (!user.email || user.isAnonymous || !user.emailVerified) return res.status(403).json({ error: 'المشاركة متاحة للحسابات المسجلة بجوجل فقط' })
 
   const { action } = req.body || {}
-  const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`
+  const base = `${firestoreHost()}/v1/projects/${sa.project_id}/databases/(default)/documents`
   const now = Date.now()
   const nowIso = new Date(now).toISOString()
 

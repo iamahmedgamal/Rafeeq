@@ -3,7 +3,7 @@
 // The code string is the floor: a template the panel never touched, a document that does not exist, a read that
 // fails, or a stored row that no longer validates all end the same way, with the copy that is in the repo. A person
 // receiving a message never depends on this store being healthy.
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, partialUpdateWrite } from './_firebaseAdmin.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, partialUpdateWrite, firestoreHost } from './_firebaseAdmin.js'
 import { normalizeNotificationTemplates, renderNotification } from '../src/utils/notificationTemplates.js'
 
 export const TEMPLATES_DOC = 'notificationTemplates'
@@ -15,7 +15,7 @@ async function firestore() {
   if (!account) return null
   const root = `projects/${account.project_id}/databases/(default)/documents`
   const token = await getGoogleAccessToken(account, ['https://www.googleapis.com/auth/datastore'])
-  return { root, base: 'https://firestore.googleapis.com/v1/' + root, headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' } }
+  return { root, base: `${firestoreHost()}/v1/` + root, headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' } }
 }
 
 // The overrides as stored. `fresh` skips the minute of cache, for the screen that is about to write.

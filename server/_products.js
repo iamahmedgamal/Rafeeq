@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { requireStaff } from './_auth.js'
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, verifyUserToken } from './_firebaseAdmin.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, verifyUserToken, firestoreHost } from './_firebaseAdmin.js'
 import { liveSection } from '../src/utils/liveControl.js'
 import { isValidProductImage, normalizeProduct, productBarcode, productSearchKeys, productBrowseKeys, productCriteria, productEvidence, productSearchText, productBrowseKey, PRODUCT_SEARCH_MAX, PRODUCT_REVIEW_DIMENSIONS } from '../src/utils/products.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
@@ -26,7 +26,7 @@ export async function handlePublicProducts(req,res) {
   if(!sa)return fail(503,'service_unavailable')
   try{
     const root=`projects/${sa.project_id}/databases/(default)/documents`
-    const base='https://firestore.googleapis.com/v1/'+root
+    const base=`${firestoreHost()}/v1/`+root
     const token=await getGoogleAccessToken(sa,['https://www.googleapis.com/auth/datastore'])
     const headers={Authorization:'Bearer '+token,'Content-Type':'application/json'}
     const read=path=>fetch(base+'/'+path,{headers,signal:AbortSignal.timeout(6000)})
@@ -77,7 +77,7 @@ export async function handleProducts(req, res) {
   if (submitting ? !actor?.uid || actor.isAnonymous || !actor.emailVerified : !actor?.ok) return fail(actor?.status || 401, 'سجّل الدخول بحساب مصرح له.')
   try {
     const root = `projects/${sa.project_id}/databases/(default)/documents`
-    const base = 'https://firestore.googleapis.com/v1/' + root
+    const base = `${firestoreHost()}/v1/` + root
     const token = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
     const headers = { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }
     const read = async path => {

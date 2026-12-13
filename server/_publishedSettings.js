@@ -10,7 +10,7 @@ import { BOYCOTT_BRAND_REFERENCE, BOYCOTT_TIERS } from '../src/data/boycottBrand
 import { canonicalBrandKey } from '../src/data/brandAliases.js'
 import { randomUUID } from 'node:crypto'
 import { requireStaff } from './_auth.js'
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, firestoreHost } from './_firebaseAdmin.js'
 import { ENTITLEMENT_BOUNDS, entitlementPolicy } from '../src/utils/entitlements.js'
 import { normalizeBrandOverlay, brandOverlayRow, brandPrefixConflicts, mergeBrandReference, cleanPrefixes, BRAND_OVERLAY_MAX_ROWS, CLEAR_TIERS } from '../src/utils/brandOverlay.js'
 import { liveConfiguration } from '../src/utils/liveControl.js'
@@ -177,7 +177,7 @@ export async function handlePublishedSettings(req,res) {
   let stage='token'
   try{
     const root=`projects/${account.project_id}/databases/(default)/documents`
-    const base='https://firestore.googleapis.com/v1/'+root
+    const base=`${firestoreHost()}/v1/`+root
     const token=await getGoogleAccessToken(account,['https://www.googleapis.com/auth/datastore'])
     const headers={Authorization:'Bearer '+token,'Content-Type':'application/json'}
     let input=value,restoreDocument=null

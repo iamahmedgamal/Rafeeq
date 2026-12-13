@@ -1,7 +1,7 @@
 import {handleDailyGoldCron} from '../server/_dailyPriceBrief.js'
 import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
-import { fcmMessage, fromFsDoc, getGoogleAccessToken, getServiceAccount, isDeadTokenResponse, isSafeId, serverError } from '../server/_firebaseAdmin.js'
+import { fcmMessage, fromFsDoc, getGoogleAccessToken, getServiceAccount, isDeadTokenResponse, isSafeId, serverError, firestoreHost } from '../server/_firebaseAdmin.js'
 
 // Broadcasts can take longer than the default function timeout.
 export const config = { maxDuration: 60 }
@@ -58,7 +58,7 @@ export default async function handler(req, res) {
     if (!body) return res.status(400).json({ ok: false, sent: 0, reason: 'empty_body', error: 'نص الإشعار فاضي.' })
     if (!all && (!Array.isArray(uids) || !uids.length)) return res.status(400).json({ ok: false, sent: 0, reason: 'no_targets', error: 'مفيش مستخدمين محددين.' })
 
-    const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`
+    const base = `${firestoreHost()}/v1/projects/${sa.project_id}/databases/(default)/documents`
     const dsToken = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
     const tokens = new Map() // token -> fcmTokens doc id
 

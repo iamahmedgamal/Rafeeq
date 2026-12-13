@@ -1,7 +1,7 @@
 import {createHmac,timingSafeEqual} from 'node:crypto'
 import {requireStaff} from './_auth.js'
 import {authorizeExport} from './_customerExport.js'
-import {getServiceAccount,getGoogleAccessToken,isSafeId} from './_firebaseAdmin.js'
+import { getServiceAccount, getGoogleAccessToken, isSafeId, identityToolkitHost } from './_firebaseAdmin.js'
 const SCOPES=['https://www.googleapis.com/auth/identitytoolkit','https://www.googleapis.com/auth/cloud-platform']
 const FIELDS='nextPageToken,users(localId,email,emailVerified,displayName,disabled,providerUserInfo(providerId))'
 const sign=(s,key)=>createHmac('sha256',key).update('auth-directory:'+s).digest('base64url')
@@ -22,7 +22,7 @@ export function createAuthDirectoryHandler({checkStaff=requireStaff,serviceAccou
   const state=body.cursor?readCursor(body.cursor,sa.private_key,staff.email,now()):{actor:staff.email,at:now(),position:''}
   if(!state)return res.status(400).json({error:'رابط الاستكمال انتهى أو غير صالح. ابدأ الدليل من جديد.'})
   try{
-   const bearer=await token(sa,SCOPES),params=new URLSearchParams({fields:FIELDS}),root=`https://identitytoolkit.googleapis.com/v1/projects/${sa.project_id}`
+   const bearer=await token(sa,SCOPES),params=new URLSearchParams({fields:FIELDS}),root=`${identityToolkitHost()}/v1/projects/${sa.project_id}`
    if(!lookup){params.set('maxResults','100');if(state.position)params.set('nextPageToken',state.position)}
    const response=await fetcher(`${root}/accounts:${lookup?'lookup':'batchGet'}?${params}`,{method:lookup?'POST':'GET',headers:{Authorization:`Bearer ${bearer}`,'Content-Type':'application/json'},...(lookup?{body:JSON.stringify({localId:[lookup]})}:{}),signal:AbortSignal.timeout(12000)})
    if(!response.ok)throw Error('source')

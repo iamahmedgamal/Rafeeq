@@ -2,7 +2,7 @@ import { randomInt } from 'node:crypto'
 import { entitlementPolicy, ENTITLEMENT_DEFAULTS } from '../src/utils/entitlements.js'
 import { computeSubscriptionStatus } from '../src/utils/proLogic.js'
 import { applyCors } from '../server/_cors.js'
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken, firestoreHost } from '../server/_firebaseAdmin.js'
 
 const ROLE_LABELS = {
   husband: 'الزوج',
@@ -82,7 +82,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Unknown action' })
   }
 
-  const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`
+  const base = `${firestoreHost()}/v1/projects/${sa.project_id}/databases/(default)/documents`
   try {
     const accessToken = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
     const fsHeaders = { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' }

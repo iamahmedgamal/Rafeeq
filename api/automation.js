@@ -3,7 +3,7 @@ import {reviewSchoolSample,SCHOOL_REVIEW_LIMIT} from '../server/_schoolAutomatio
 import {reviewCommunitySample,MODERATION_SAMPLE_LIMIT} from '../server/_communityAutomation.js'
 import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, serverError, toFsDoc } from '../server/_firebaseAdmin.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, serverError, toFsDoc, firestoreHost } from '../server/_firebaseAdmin.js'
 import { BUILTIN } from '../src/data/services.js'
 import { PLACES_BY_SERVICE } from '../src/data/places.js'
 import { detectDuplicatePlaces, getPlaceFreshness, normalizePlace } from '../src/utils/placesSchema.js'
@@ -63,7 +63,7 @@ export async function jobDisabledBySettings(jobId, sa = getServiceAccount(), fet
   if (!sa || !jobId) return false
   try {
     const token = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
-    const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`
+    const base = `${firestoreHost()}/v1/projects/${sa.project_id}/databases/(default)/documents`
     const r = await fetchImpl(`${base}/settings/automationJobs`, { headers: { Authorization: `Bearer ${token}` } })
     if (!r.ok) return false
     return jobDisabledFromDoc(fromFsDoc(await r.json()), jobId)
@@ -148,7 +148,7 @@ export default async function handler(req, res, deps = {}) {
     if (sa) {
       try {
         const token = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
-        const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`
+        const base = `${firestoreHost()}/v1/projects/${sa.project_id}/databases/(default)/documents`
         const fsHeaders = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
 
         if(jobId==='school_sync'){

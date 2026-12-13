@@ -1,4 +1,4 @@
-import { getWebApiKey } from './_firebaseAdmin.js'
+import { getWebApiKey, firestoreHost, identityToolkitHost } from './_firebaseAdmin.js'
 
 const PROJECT = process.env.FIREBASE_PROJECT_ID || 'rafeeq-22196'
 const OWNERS = new Set(['iamahmedgamal.ag@gmail.com', 'rafeeqapp.eg@gmail.com', 'ahmedgamalhq@gmail.com'])
@@ -12,7 +12,7 @@ export async function requireStaff(req, perm = null) {
   const token = h.startsWith('Bearer ') ? h.slice(7) : ''
   if (!token) return { ok: false, status: 401, error: 'Unauthorized' }
   try {
-    const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${getWebApiKey()}`, {
+    const r = await fetch(`${identityToolkitHost()}/v1/accounts:lookup?key=${getWebApiKey()}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ idToken: token })
@@ -23,7 +23,7 @@ export async function requireStaff(req, perm = null) {
     const email = u.email.toLowerCase()
     const uid = u.localId || ''
     if (OWNERS.has(email)) return { ok: true, email, uid, role: 'owner' }
-    const d = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/admins/${encodeURIComponent(email)}`, {
+    const d = await fetch(`${firestoreHost()}/v1/projects/${PROJECT}/databases/(default)/documents/admins/${encodeURIComponent(email)}`, {
       headers: { Authorization: `Bearer ${token}` }
     })
     if (!d.ok) return { ok: false, status: 403, error: 'Forbidden' }

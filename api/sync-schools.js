@@ -1,6 +1,6 @@
 import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
-import { fromFsValue, getGoogleAccessToken, getServiceAccount, toFsDoc, toFsValue } from '../server/_firebaseAdmin.js'
+import { fromFsValue, getGoogleAccessToken, getServiceAccount, toFsDoc, toFsValue, firestoreHost } from '../server/_firebaseAdmin.js'
 import { SCHOOLS } from '../src/data/schools.js'
 
 const SOURCE_BASE = 'https://egyptschools.info'
@@ -294,7 +294,7 @@ export function syncSummaryText(entry) {
 }
 
 function firestoreBase(sa) {
-  return `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`
+  return `${firestoreHost()}/v1/projects/${sa.project_id}/databases/(default)/documents`
 }
 
 async function readDocument(base, headers, path) {

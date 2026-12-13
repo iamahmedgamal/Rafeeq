@@ -1,6 +1,6 @@
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto'
 import { requireStaff } from './_auth.js'
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, toFsDoc } from './_firebaseAdmin.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, toFsDoc, firestoreHost, identityToolkitHost } from './_firebaseAdmin.js'
 import { EXPORT_EXCLUSIONS, EXPORT_SOURCES } from './_customerExportSchema.js'
 
 const DATASTORE = ['https://www.googleapis.com/auth/datastore']
@@ -102,7 +102,7 @@ export async function loadExportPage({ state, project, ds, authToken, fetcher = 
   const source = selections[state.index]
   const { scope } = state
   const root = `projects/${project}/databases/(default)/documents`
-  const base = `https://firestore.googleapis.com/v1/${root}`
+  const base = `${firestoreHost()}/v1/${root}`
   const options = { headers: { Authorization: `Bearer ${ds}`, 'Content-Type': 'application/json' } }
   const cache = new Map()
   const read = async (path, fields) => {
@@ -121,7 +121,7 @@ export async function loadExportPage({ state, project, ds, authToken, fetcher = 
   let next = ''
   if (source.auth) {
     const headers = { Authorization: `Bearer ${await authToken()}`, 'Content-Type': 'application/json' }
-    const url = `https://identitytoolkit.googleapis.com/v1/projects/${project}`
+    const url = `${identityToolkitHost()}/v1/projects/${project}`
     const params = new URLSearchParams({ fields: AUTH_FIELDS })
     let result
     if (scope.uid) {
@@ -228,7 +228,7 @@ export function createExportHandler({ checkStaff = requireStaff, serviceAccount 
     let audit
     try {
       const ds = await token(sa, DATASTORE)
-      const root = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`
+      const root = `${firestoreHost()}/v1/projects/${sa.project_id}/databases/(default)/documents`
       audit = async (status, count = 0, collection = '') => {
         await json(fetcher, `${root}/customerExportAudit`, {
           method: 'POST', headers: { Authorization: `Bearer ${ds}`, 'Content-Type': 'application/json' },

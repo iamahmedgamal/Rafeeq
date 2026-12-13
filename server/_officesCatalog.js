@@ -1,6 +1,6 @@
 import { applyCors } from './_cors.js'
 import { requireStaff } from './_auth.js'
-import { fromFsValue, getGoogleAccessToken, getServiceAccount, toFsDoc, toFsValue } from './_firebaseAdmin.js'
+import { fromFsValue, getGoogleAccessToken, getServiceAccount, toFsDoc, toFsValue, firestoreHost } from './_firebaseAdmin.js'
 import { OFFICES_DIRECTORY } from '../src/data/officesDirectory.js'
 
 // The offices directory is 4444 rows shipped inside the app: 2.24 MB that only a new release could change. It moves
@@ -53,7 +53,7 @@ export function planOfficeSeed({ existingHashes = new Map(), rows = [] } = {}) {
 }
 
 function firestoreBase(sa) {
-  return `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`
+  return `${firestoreHost()}/v1/projects/${sa.project_id}/databases/(default)/documents`
 }
 
 async function listHashes(base, headers) {

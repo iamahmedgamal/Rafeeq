@@ -1,6 +1,6 @@
 import { validStoredFxSnapshot } from '../src/utils/fxSnapshot.js'
 import { normalizeDelayedFx } from '../src/utils/delayedFxCandidate.js'
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, partialUpdateWrite, verifyUserToken } from './_firebaseAdmin.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, partialUpdateWrite, verifyUserToken, firestoreHost } from './_firebaseAdmin.js'
 
 export const FX_REFRESH_MS = 15 * 60 * 1000
 export const FX_MONTHLY_CAP = 4500 // Margin below the provider's Free 5,000-call hard cap.
@@ -67,7 +67,7 @@ async function storageDependencies(key) {
   if (!account) throw Error('configuration')
   const token = await getGoogleAccessToken(account, ['https://www.googleapis.com/auth/datastore'])
   const root = `projects/${account.project_id}/databases/(default)/documents`
-  const base = 'https://firestore.googleapis.com/v1/' + root
+  const base = `${firestoreHost()}/v1/` + root
   const name = root + '/internalFx/rates'
   const headers = { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }
   const commit = async (fields, precondition) => {

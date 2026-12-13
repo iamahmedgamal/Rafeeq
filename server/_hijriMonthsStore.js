@@ -6,7 +6,7 @@
 //
 // Every write is conditional on the revision that was read, so two writers landing at the same moment cannot
 // silently lose one of them: the loser is told to read again rather than overwrite.
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, partialUpdateWrite } from './_firebaseAdmin.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, partialUpdateWrite, firestoreHost } from './_firebaseAdmin.js'
 import { hijriMonthsDocument, mergeMonthRows, revertMonthRow } from '../src/utils/hijriMonths.js'
 
 export const MONTHS_DOC = 'hijriMonths'
@@ -17,7 +17,7 @@ async function firestore() {
   if (!account) return null
   const root = `projects/${account.project_id}/databases/(default)/documents`
   const token = await getGoogleAccessToken(account, ['https://www.googleapis.com/auth/datastore'])
-  return { root, base: 'https://firestore.googleapis.com/v1/' + root, headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' } }
+  return { root, base: `${firestoreHost()}/v1/` + root, headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' } }
 }
 
 async function readDoc(fs, name) {

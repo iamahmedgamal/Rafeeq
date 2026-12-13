@@ -7,7 +7,7 @@ import {catalogServiceValue} from './_catalogServiceSafety.js'
 import { matchesCatalogReview } from '../src/admin/catalogReview.js'
 import { createHash, randomUUID } from 'node:crypto'
 import { requireStaff } from './_auth.js'
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, firestoreHost } from './_firebaseAdmin.js'
 import { CATALOG_TYPES } from '../src/utils/catalogImport.js'
 import { PUBLIC_BUSES } from '../src/data/transit.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
@@ -145,7 +145,7 @@ export async function handleCatalogImport(req,res){
   // credential problem, a Firestore read refusal or a commit refusal (same reason as c102e4f on publish).
   let stage='token'
   try{
-    const root=`projects/${sa.project_id}/databases/(default)/documents`,base='https://firestore.googleapis.com/v1/'+root
+    const root=`projects/${sa.project_id}/databases/(default)/documents`,base=`${firestoreHost()}/v1/`+root
     const token=await getGoogleAccessToken(sa,['https://www.googleapis.com/auth/datastore'])
     let headers={Authorization:'Bearer '+token,'Content-Type':'application/json'}
     // A warm instance caches its access token for ~50 minutes. If Firestore refuses that token the whole

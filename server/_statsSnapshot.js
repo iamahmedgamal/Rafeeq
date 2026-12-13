@@ -8,7 +8,7 @@
 //  - Nothing here deletes or mutates accounts or events.
 import { timingSafeEqual } from 'node:crypto'
 import { requireStaff } from './_auth.js'
-import { getGoogleAccessToken, getServiceAccount, serverError } from './_firebaseAdmin.js'
+import { getGoogleAccessToken, getServiceAccount, serverError, firestoreHost } from './_firebaseAdmin.js'
 import { listAllAccounts } from './_adminStats.js'
 
 export const LAUNCH_CUTOFF_ISO = '2026-12-02T19:43:00.000Z'
@@ -203,7 +203,7 @@ export function mergeSummary(previous, fresh, now = Date.now()) {
 async function firestoreContext(sa, getToken) {
   const token = await getToken(sa, ['https://www.googleapis.com/auth/datastore'])
   const root = `projects/${sa.project_id}/databases/(default)/documents`
-  return { base: `https://firestore.googleapis.com/v1/${root}`, headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' } }
+  return { base: `${firestoreHost()}/v1/${root}`, headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' } }
 }
 
 export async function readStoredSummary(ctx, fetcher = fetch) {

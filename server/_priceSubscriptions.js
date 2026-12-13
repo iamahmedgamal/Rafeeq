@@ -1,8 +1,8 @@
-import {fromFsDoc,getGoogleAccessToken,getServiceAccount,partialUpdateWrite,verifyUserToken} from './_firebaseAdmin.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, partialUpdateWrite, verifyUserToken, firestoreHost } from './_firebaseAdmin.js'
 export const dailyGoldEnabled=()=>process.env.RAFEEQ_DAILY_GOLD_ENABLED==='true'
 export async function priceStorage(){
  const sa=getServiceAccount();if(!sa)throw Error('configuration')
- const token=await getGoogleAccessToken(sa,['https://www.googleapis.com/auth/datastore']),root=`projects/${sa.project_id}/databases/(default)/documents`,base='https://firestore.googleapis.com/v1/'+root,headers={Authorization:'Bearer '+token,'Content-Type':'application/json'}
+ const token=await getGoogleAccessToken(sa,['https://www.googleapis.com/auth/datastore']),root=`projects/${sa.project_id}/databases/(default)/documents`,base=`${firestoreHost()}/v1/`+root,headers={Authorization:'Bearer '+token,'Content-Type':'application/json'}
  const read=async path=>{const r=await fetch(base+'/'+path,{headers,signal:AbortSignal.timeout(6000)});if(r.status===404)return null;if(!r.ok)throw Error('storage');const doc=await r.json();return {state:fromFsDoc(doc),version:doc.updateTime}}
  const commit=async(path,fields,condition)=>{const r=await fetch(base+':commit',{method:'POST',headers,signal:AbortSignal.timeout(6000),body:JSON.stringify({writes:[partialUpdateWrite(root+'/'+path,fields,condition)]})});if(r.status===409||r.status===412)return false;if(!r.ok)throw Error('storage');return true}
  return {sa,base,headers,read,commit}

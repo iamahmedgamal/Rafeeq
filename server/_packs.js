@@ -8,7 +8,7 @@
 // Nothing here is trusted by the device. The client re-checks the envelope, the content rules and the version hash,
 // so a damaged document is refused at the device even if it was stored here.
 import { createHash } from 'node:crypto'
-import { fromFsDoc, toFsDoc } from './_firebaseAdmin.js'
+import { fromFsDoc, toFsDoc, firestoreHost } from './_firebaseAdmin.js'
 import { requireStaff } from './_auth.js'
 import { PACK_CLASSES } from '../src/utils/packManifest.js'
 import { sanitizeRows } from '../src/utils/packValidation.js'
@@ -388,7 +388,7 @@ export async function handlePublishPacks(req, res, access, { now = () => new Dat
 // { ok, status, data } with data already converted from the REST value form.
 export function createFirestoreAccess(sa, { fetchImpl = (...args) => globalThis.fetch(...args), accessToken } = {}) {
   const root = `projects/${sa.project_id}/databases/(default)/documents`
-  const base = 'https://firestore.googleapis.com/v1/' + root
+  const base = `${firestoreHost()}/v1/` + root
   const token = () => (typeof accessToken === 'function' ? accessToken() : Promise.resolve(accessToken))
 
   async function headers() {

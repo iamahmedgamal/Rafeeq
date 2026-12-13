@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { requireStaff } from './_auth.js'
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, firestoreHost } from './_firebaseAdmin.js'
 
 const fail = (res, status, error) => res.status(status).json({ error })
 const validRevision = value => value === null || (typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,9})?Z$/.test(value) && Number.isFinite(Date.parse(value)))
@@ -23,7 +23,7 @@ return async function handleContentPublication(req, res) {
   const account = getServiceAccount()
   if (!account) return fail(res, 503, 'حفظ المحتوى مش متاح حاليًا.')
   try {
-    const root = `projects/${account.project_id}/databases/(default)/documents`, base = 'https://firestore.googleapis.com/v1/' + root
+    const root = `projects/${account.project_id}/databases/(default)/documents`, base = `${firestoreHost()}/v1/` + root
     const token = await getGoogleAccessToken(account, ['https://www.googleapis.com/auth/datastore'])
     const headers = { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }
     if (operation === 'history') {
