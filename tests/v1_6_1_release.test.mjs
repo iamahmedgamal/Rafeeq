@@ -48,7 +48,7 @@ test('public landing page and Admin console are wired to the refined responsive 
   assert.match(admin, /rf-admin-shell/)
   assert.match(admin, /rf-admin-sidebar/)
   assert.match(admin, /rf-admin-main/)
-  assert.match(read('src/admin/AdminNavigation.jsx'), /aria-current=\{on\?'page':undefined\}/)
+  assert.match(read('src/admin/AdminNavigation.jsx'), /aria-current=\{on\s*\?\s*'page'\s*:\s*undefined\}/)
   assert.match(read('src/site/site.css'), /@media \(min-width: 1024px\)[\s\S]*\.rs-hero-art/)
 })
 

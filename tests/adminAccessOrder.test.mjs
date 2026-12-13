@@ -73,5 +73,5 @@ test('a user address is readable in full in the card, and the labels are still o
 // prints twice (heading, then the row). Left red on purpose: the guarantee has no code behind it any more, and it is
 // the owner's/Muse's call whether the heading was dropped by design.
 test('a section named after its only screen still prints once', () => {
-  assert.match(nav, /const selfNamed=whole\.length===1&&whole\[0\]\[1\]===gl/, 'a section named after its only screen still prints once')
+  assert.match(nav, /const selfNamed\s*=\s*whole\.length\s*===\s*1\s*&&\s*whole\[0\]\[1\]\s*===\s*gl/, 'a section named after its only screen still prints once')
 })

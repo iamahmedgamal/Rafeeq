@@ -333,9 +333,9 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
           numbers a daily check reads are the first thing under the card. */}
       <div className="mb-4 flex flex-col gap-4">
       <div className="order-2 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-3">
-        <Stat label={`تنزيلات APK ${LAUNCH_LABEL}`} value={headline.downloads == null ? '—' : fmtNum(headline.downloads)} icon={Download} foot={sourceMessage(downloads.state) || headline.downloadsFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
-        <Stat label="التطبيق على آخر إصدار منشور" value={headline.latest == null ? '—' : fmtNum(headline.latest)} icon={Smartphone} foot={headline.latestFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
-        <Stat label="التطبيق على الإصدار اللي قبله" value={headline.previous == null ? '—' : fmtNum(headline.previous)} icon={History} foot={headline.previousFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
+        <Stat label={`تنزيلات APK ${LAUNCH_LABEL}`} value={headline.downloads == null ? 'لسه' : fmtNum(headline.downloads)} icon={Download} foot={sourceMessage(downloads.state) || headline.downloadsFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
+        <Stat label="التطبيق على آخر إصدار منشور" value={headline.latest == null ? 'لسه' : fmtNum(headline.latest)} icon={Smartphone} foot={headline.latestFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
+        <Stat label="التطبيق على الإصدار اللي قبله" value={headline.previous == null ? 'لسه' : fmtNum(headline.previous)} icon={History} foot={headline.previousFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
       </div>
       {/* The card earns its place only when something is waiting on a person: rows that still have work,
           or one quiet line when nothing does. Rows that were never read are counted in that line instead of
@@ -349,7 +349,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
                 return <li key={item.tab}>
                   <button type="button" onClick={() => { markQueueIntent({ tab: item.tab, label: item.label, count: count?.value ?? null }); setTab(item.tab) }} className="flex min-h-12 w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2.5 text-start transition-colors hover:bg-paper dark:hover:bg-white/[.03]">
                     <span className="min-w-0"><span className="block text-[13px] text-slate-700 dark:text-slate-200">{item.label}</span><span className="block text-xs text-slate-500 dark:text-slate-400">بيستنى {item.waits} · العدّ من السيرفر</span></span>
-                    <span className={count?.value == null ? 'shrink-0 rounded-full border border-dashed border-slate-400 px-2.5 py-0.5 text-end text-xs font-semibold text-slate-500 dark:border-slate-500 dark:text-slate-400' : 'shrink-0 text-end text-[13px] font-semibold text-slate-700 rf-num dark:text-slate-200'}>{count?.value == null ? (queueAllPending ? '—' : sourceMessage(queueStateLabel(count?.state, familyStates.queues?.state))) : fmtNum(count.value)}</span>
+                    <span className={count?.value == null ? 'shrink-0 rounded-full border border-dashed border-slate-400 px-2.5 py-0.5 text-end text-xs font-semibold text-slate-500 dark:border-slate-500 dark:text-slate-400' : 'shrink-0 text-end text-[13px] font-semibold text-slate-700 rf-num dark:text-slate-200'}>{count?.value == null ? (queueAllPending ? 'لسه ما اتقرأش' : sourceMessage(queueStateLabel(count?.state, familyStates.queues?.state))) : fmtNum(count.value)}</span>
                   </button>
                 </li>
               })}
@@ -427,8 +427,8 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
             <p className="mb-2 text-xs font-bold text-slate-600 dark:text-slate-300">التطبيق</p>
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Stat label="أول فتح للتطبيق" value={summary && Number.isFinite(summary.installsProd) ? (summary.installsProd > 0 ? fmtNum(summary.installsProd) : 'لسه ما بدأش') : Number.isFinite(summary?.installs) ? fmtNum(summary.installs) : '—'} icon={Smartphone} foot={summary && Number.isFinite(summary.installsProd) ? (summary.installsProd > 0 ? 'من ملخص السيرفر: أول فتح، وبيئة الإنتاج بس (من 2.10.55)' : `مفيش أول فتح مسجّل بيئة إنتاجه لحد الآن. كل البيئات: ${Number.isFinite(summary.installs) ? fmtNum(summary.installs) : '—'} (مش نضيف، فيه المتصفح والتجارب)`) : (summary ? 'ملخص السيرفر لسه ما حسبش عدّ الإنتاج لوحده' : 'ملخص السيرفر لسه ما اتقراش')} />
-          <Stat label="كل سجلات المستخدمين" value={Number.isFinite(uc?.all)?fmtNum(uc.all):Number.isFinite(total)?fmtNum(total):'—'} icon={Users} foot={uc ? 'عدّ سجلات مميزة على الخادم في كولكشن المستخدمين كله، من غير أي فلتر، مش حسابات دخول' : Number.isFinite(total) ? 'من ملخص السيرفر: كل سجلات المستخدمين. عدّ الكولكشن الكامل مش مقروء المرة دي' : status('userCounts')} />
-          <Stat label="نشطين آخر 7 أيام" value={Number.isFinite(uc?.active7)?fmtNum(uc.active7):'—'} icon={Activity} foot={uc ? 'من الخادم: سجلات اتفتح فيها التطبيق خلال آخر 7 أيام. lastSeen بيتكتب مع كل فتح أو دخول، فده «فتح التطبيق» مش دقايق استخدام ومش اتصال حي' : status('userCounts')} />
+          <Stat label="كل سجلات المستخدمين" value={Number.isFinite(uc?.all)?fmtNum(uc.all):Number.isFinite(total)?fmtNum(total):'لسه'} icon={Users} foot={uc ? 'عدّ سجلات مميزة على الخادم في كولكشن المستخدمين كله، من غير أي فلتر، مش حسابات دخول' : Number.isFinite(total) ? 'من ملخص السيرفر: كل سجلات المستخدمين. عدّ الكولكشن الكامل مش مقروء المرة دي' : status('userCounts')} />
+          <Stat label="نشطين آخر 7 أيام" value={Number.isFinite(uc?.active7)?fmtNum(uc.active7):'لسه'} icon={Activity} foot={uc ? 'من الخادم: سجلات اتفتح فيها التطبيق خلال آخر 7 أيام. lastSeen بيتكتب مع كل فتح أو دخول، فده «فتح التطبيق» مش دقايق استخدام ومش اتصال حي' : status('userCounts')} />
           <Stat label="سجلات من تاريخ الإطلاق (2 ديسمبر)" value={Number.isFinite(uc?.launch)?fmtNum(uc.launch):'—'} icon={Users} foot={uc ? 'عدّ سجلات مميزة فيها تاريخ أول ظهور (firstSeen) بعد تاريخ الإطلاق؛ السجلات الأقدم اللي من غير firstSeen مش داخلة هنا وداخلة في كارت «كل سجلات المستخدمين»' : status('userCounts')} />
             </div>
           </section>
@@ -438,7 +438,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
             <dl className="divide-y divide-line dark:divide-night-line" data-testid="usage-metrics">{[
               { label: 'سجلات ربط إشعارات (الكل، مش مفلترة بالإطلاق)', value: d.tokensCount },
               // An unread subscription count is «لسه», never a dash: a dash in a value slot reads as zero.
-              { label: 'اشتراكات Pro فعّالة (رقم من السيرفر: الحسابات المسجّلة pro وحالتها active، من غير مراجعة تاريخ الانتهاء)', value: proUsersLoaded?proUsersCount:null, text: proUsersLoaded?null:'—' },
+              { label: 'اشتراكات Pro فعّالة (رقم من السيرفر: الحسابات المسجّلة pro وحالتها active، من غير مراجعة تاريخ الانتهاء)', value: proUsersLoaded?proUsersCount:null, text: proUsersLoaded?null:'لسه' },
             ].map(item => <div key={item.label} className="flex items-start justify-between gap-3 py-2 text-xs"><dt className="leading-6">{item.label}</dt><dd className="shrink-0 pt-1 font-bold rf-num">{item.text || (item.value == null ? 'مش متاح' : fmtNum(item.value))}</dd></div>)}</dl>
           </Card>
           </section>

@@ -79,10 +79,13 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], NAV
         {sections.map(([gl, ids]) => {
           const items = drawn.filter(n => ids.includes(n[2]))
           if (!items.length) return null
-          const expanded = sidebarCollapsed || !!needle || (toggledGroups[gl] ?? (gl === activeSection || OPEN_BY_DEFAULT.includes(gl)))
+          // A section holding one screen named after itself would print the same words twice. Show it once.
+          const whole = NAV.filter(n => ids.includes(n[2]))
+          const selfNamed = whole.length === 1 && whole[0][1] === gl
+          const expanded = sidebarCollapsed || !!needle || selfNamed || (toggledGroups[gl] ?? (gl === activeSection || OPEN_BY_DEFAULT.includes(gl)))
           return (
             <div key={gl}>
-              {!sidebarCollapsed && (
+              {!sidebarCollapsed && !selfNamed && (
                 <button type="button" aria-expanded={expanded} onClick={() => setToggledGroups(o => ({ ...o, [gl]: !expanded }))} className="rf-nav-group-head mb-1 flex w-full items-center justify-between gap-2 px-2.5 pt-1 text-start text-[12px] font-bold text-white/55">
                   {gl}
                   <ChevronDown size={14} aria-hidden="true" className={'shrink-0 transition-transform ' + (expanded ? '' : '-rotate-90 rtl:rotate-90')} />
