@@ -124,7 +124,12 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     finally{if(result?.state==='quota')quotaSeen.current=true;locks.current.delete(id);if(mounted.current)setFamilyStates(old=>({...old,[id]:{state:result?.state||'error',asOf:Date.now()}}))}
   }
 
-  const AUTO_FAMILIES=['users','profilesPayments','ai','counts','queues','release']
+  // What the home screen reads on its own. The home numbers are the reason the console is opened, so this
+  // stays automatic - but only the families the home screen actually draws. 'profilesPayments' (50 community
+  // profiles + 50 payments) and 'ai' (50 usage rows) were in this list and nothing on this screen renders
+  // them: 150 documents per open, every open, for nothing. Both are still one press away in «أدوات», and
+  // their own sections read their own pages.
+  const AUTO_FAMILIES=['users','counts','queues','release']
   const autoBusy=useRef(false)
   const [eventsCap,setEventsCap]=useState(EVENTS_SAMPLE_LIGHT)
   const runAutoLoad=async()=>{
