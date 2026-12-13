@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { doc, getDocFromServer } from 'firebase/firestore'
+import { collection, doc, getDocFromServer, getDocsFromServer, limit, query } from 'firebase/firestore'
 import { db } from '../firebase'
 import { validateManifest } from '../utils/packManifest'
 import { readPublishedRelease } from '../utils/releases'
@@ -8,11 +8,16 @@ import { adminApi } from './api'
 import { Button, Card, PageHeader } from './ui'
 import ConfirmModal from '../components/ui/ConfirmModal'
 import { packRows, packDiffers, packVersionText, publishedAtText, publisherText, publishResultText, countText, sizeBlockText, packLabel, packReaderLine, droppedText, PACK_ROW_CAP } from './packPublishText'
+import { summarizeChanges, changeHeadline } from './packChanges'
 
 // The server has had a staff-only `publish_packs` action and no screen calling it, so the pack channel was empty and
 // every device kept using whatever it had. This is the door: it shows how many rows each class would publish, blocks
 // when a class is over the cap, reads the manifest the server actually serves, and publishes every class in one go.
 const MANIFEST_READ = '/api/account?action=pack_manifest'
+// The same classes a publish reads, so the answer to "what would go out" is read from the same places a publish
+// reads from. Collections are capped at the publish cap: past that the publish refuses, so a longer read is wasted.
+const CHANGE_COLLECTIONS = [['services', 'الخدمات الحكومية'], ['transitData', 'بيانات المواصلات'], ['intercityData', 'بيانات السفر بين المحافظات'], ['familyGuides', 'أدلة الأسرة']]
+const CHANGE_DOCUMENTS = [['appContent', 'محتوى التطبيق'], ['brandReference', 'مرجع الهوية والألوان'], ['cairoBusTariff', 'أسعار أتوبيس النقل العام']]
 
 export default function AdminPacks({ publishedBuild = null }) {
   const [index, setIndex] = useState(null)
@@ -27,8 +32,33 @@ export default function AdminPacks({ publishedBuild = null }) {
   const [confirm, setConfirm] = useState(false)
   const [status, setStatus] = useState('')
   const [error, setError] = useState('')
+  // What changed since the last publish. Read on demand: it is four collections and three documents, which is the
+  // most expensive read on this screen and the one nobody needs until they are about to publish.
+  const [changes, setChanges] = useState(null)
+  const [changesState, setChangesState] = useState('idle')
   const epoch = useRef(0)
   const lock = useRef(false)
+
+  const readChanges = async () => {
+    setChangesState('loading')
+    setChanges(null)
+    try {
+      const classes = []
+      for (const [name, label] of CHANGE_COLLECTIONS) {
+        const snapshot = await getDocsFromServer(query(collection(db, name), limit(PACK_ROW_CAP)))
+        classes.push({ label, rows: snapshot.docs.map(entry => ({ id: entry.id, data: entry.data() })) })
+      }
+      for (const [name, label] of CHANGE_DOCUMENTS) {
+        const snapshot = await getDocFromServer(doc(db, 'settings', name)).catch(() => null)
+        classes.push({ label, rows: snapshot && snapshot.exists() ? [{ id: name, data: snapshot.data() || {} }] : [] })
+      }
+      setChanges(summarizeChanges({ publishedAt: index?.publishedAt || null, classes }))
+      setChangesState('ready')
+    } catch {
+      setChanges(null)
+      setChangesState('error')
+    }
+  }
 
   const read = async () => {
     const request = ++epoch.current
@@ -183,6 +213,37 @@ export default function AdminPacks({ publishedBuild = null }) {
       </>}
       {status && <p role="status" className="mt-3 text-sm font-bold">{status}</p>}
       {error && <p role="alert" className="mt-3 text-sm text-rose-700 dark:text-rose-300">{error}</p>}
+    </Card>
+    {/* The question a publish raises and the console could not answer: what is in it. Every record's own edit time
+        against the manifest's publishedAt, with the undated ones counted separately instead of assumed unchanged. */}
+    <Card title="اللي اتغير من آخر نشر" actions={<Button disabled={changesState === 'loading' || indexState !== 'ready'} onClick={readChanges}>{changesState === 'loading' ? 'بيقرا…' : 'اقرأ اللي اتغير'}</Button>}>
+      {changesState === 'idle' && <p className="text-sm leading-6">مقروض لسه. الزر بيقرا السجلات الحيّة ويقارن وقت تعديل كل سجل بوقت آخر نشر، عشان تعرف إيه اللي هينزل للناس قبل ما تنشر.</p>}
+      {changesState === 'loading' && <p role="status" className="text-sm">بيقرا السجلات ويقارنها بآخر نشر…</p>}
+      {changesState === 'error' && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-800 dark:bg-rose-950/40 dark:text-rose-200">القراءة ما نجحتش، فمفيش مقارنة. جرّب تاني، والنشر ما اتأثرش.</p>}
+      {changesState === 'ready' && changes && <>
+        <p className="rounded-xl border border-line px-3 py-2 text-sm font-bold dark:border-night-line">{changeHeadline(changes)}</p>
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead><tr className="text-xs font-extrabold text-slate-600 dark:text-slate-300"><th className="py-2 text-start">القسم</th><th className="py-2 text-start">السجلات</th><th className="py-2 text-start">اتغيّر بعد النشر</th><th className="py-2 text-start">من غير وقت</th></tr></thead>
+            <tbody>{changes.classes.map(row => <tr key={row.label} className="border-t border-line dark:border-night-line">
+              <td className="py-2">{row.label}</td>
+              <td className="py-2"><bdi>{row.total}</bdi></td>
+              <td className={'py-2 font-bold ' + (row.changed.length ? 'text-amber-800 dark:text-amber-200' : '')}>{row.changed.length}</td>
+              <td className={'py-2 ' + (row.undated ? 'font-bold text-slate-700 dark:text-slate-200' : 'text-slate-500 dark:text-slate-400')}>{row.undated}</td>
+            </tr>)}</tbody>
+          </table>
+        </div>
+        {changes.classes.some(row => row.changed.length > 0) && <div className="mt-3 space-y-2">
+          {changes.classes.filter(row => row.changed.length).map(row => <div key={row.label}>
+            <p className="text-xs font-extrabold text-slate-600 dark:text-slate-300">{row.label}</p>
+            <ul className="mt-1 space-y-0.5">{row.changed.slice(0, 6).map(item => <li key={item.id || item.name} className="flex flex-wrap items-center justify-between gap-2 border-b border-line py-1 text-xs last:border-0 dark:border-night-line">
+              <span className="min-w-0 break-words">{item.name || item.id}</span>
+              <bdi className="shrink-0 text-slate-500 dark:text-slate-400">{publishedAtText(item.at)}</bdi>
+            </li>)}{row.changed.length > 6 && <li className="py-1 text-xs text-slate-500 dark:text-slate-400">{`و${row.changed.length - 6} سجل كمان`}</li>}</ul>
+          </div>)}
+        </div>}
+        <p className="mt-3 text-xs leading-6 text-slate-600 dark:text-slate-300">السجل اللي مالوش وقت تعديل مسجّل بيتحسب لوحده، مش «ما اتغيرش». لو الرقم ده كبير، فمعناه إن السجلات دي محتاجة تحمل وقت تعديل قبل ما حد يقدر يقول إنها قديمة ولا جديدة.</p>
+      </>}
     </Card>
     <ConfirmModal open={confirm} title="تأكيد نشر الباكدجات" message={`هيتقرا كل قسم حي ويتكتب باكدج باسم بصمة محتواه، وبعدها يتكتب المانيفست. كل الأقسام تحت حد ${PACK_ROW_CAP} سجل. مش هيتبني ولا هيتدبلوي حاجة.${droppedText(preview?.dropped) ? ` ${droppedText(preview?.dropped)}` : ''} تحب تنشر؟`} confirmText="انشر" confirmDisabled={busy} cancelDisabled={busy} error={error} onConfirm={publish} onCancel={() => { if (!busy) setConfirm(false) }} />
   </div>

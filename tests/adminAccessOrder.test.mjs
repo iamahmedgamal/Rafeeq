@@ -38,7 +38,11 @@ test('the waiting card comes before the numbers, and the numbers are two per row
   assert.match(overview, /\{queueShown&&<div className="order-1 min-w-0">/, 'the waiting card is first in the flow at every width')
   // 2026-12-11: the row holds the three numbers the owner asked for, so four columns from xl left an empty cell and
   // three squeezed tiles. The guarantee is unchanged: the numbers follow the card, two per row from 420px.
-  assert.match(overview, /<div className="order-2 grid grid-cols-1 gap-3 min-\[420px\]:grid-cols-2 xl:grid-cols-3">/, 'the numbers follow it, two per row from 420px and three from xl')
+  // 13 Dec: the row gained a wrapper of its own (the "counts not read yet" line sits inside it, above the tiles), so
+  // the order class and the grid are two elements now. Same guarantee, asserted on both: order-2 carries the row, and
+  // the grid inside it is two per row from 420px and three from xl.
+  assert.match(overview, /<div className="order-2">/, 'the numbers follow it in the flow')
+  assert.match(overview, /<div className="grid grid-cols-1 gap-3 min-\[420px\]:grid-cols-2 xl:grid-cols-3">/, 'two per row from 420px and three from xl')
   assert.equal(/grid-cols-1 gap-3 sm:grid-cols-2/.test(overview), false, 'the numbers are not one per row on a phone')
 })
 

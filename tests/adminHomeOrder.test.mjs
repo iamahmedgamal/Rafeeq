@@ -20,14 +20,14 @@ test('what is waiting still leads visually, and the numbers row still follows it
   // The order is carried by the flex order classes, not by source order: order-1 is the waiting card, order-2 the
   // row of numbers, and both live inside the same flex column so nothing can slip between them.
   const flex = at('<div className="mb-4 flex flex-col gap-4">')
-  const grid = at('className="order-2 grid grid-cols-1 gap-3')
+  const grid = at('className="order-2"')
   const queue = at('{queueShown&&<div className="order-1 min-w-0">')
   assert.ok(flex < grid && flex < queue)
   assert.ok(at('<Card title="محتاج انتباهك"', queue) > queue)
 })
 
 test('the lead row holds exactly the three numbers the owner asked for, in his order', () => {
-  const gridStart = at('className="order-2 grid grid-cols-1 gap-3')
+  const gridStart = at('className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-3"')
   const gridEnd = src.indexOf('      </div>\n', gridStart)
   const row = src.slice(gridStart, gridEnd)
   assert.equal((row.match(/<Stat /g) || []).length, 3, 'three tiles, not eight: a phone reached the trend after eight cards')

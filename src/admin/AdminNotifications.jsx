@@ -76,14 +76,14 @@ export function NotificationsView({
       <p role="status" className="text-xs font-bold text-slate-600 dark:text-slate-300">{templatesReadText({ state: loadState, stored, total: NOTIFICATION_TEMPLATES.length })}</p>
       {loadState === 'loading' && <p role="status" className="text-sm text-slate-500 dark:text-slate-400">لسه ما اتقرأش: نصوص الرسائل.</p>}
       {loadState === 'error' && (
-        <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+        <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-100">
           <p>{error}</p>
           <p className="mt-1">مفيش نص مقروء، فمش هقدر أوريك المحفوظ. الرسائل نفسها بتتبعت بنص الكود لحد ما القراءة ترجع.</p>
           <Button size="sm" className="mt-2" onClick={onReload}>جرّب القراءة تاني</Button>
         </div>
       )}
-      {error && loadState !== 'error' && <p role="alert" className="rounded-xl border border-rose-300 bg-rose-50 p-3 text-sm text-rose-900">{error}</p>}
-      {message && <p role="status" className="rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-900">{message}</p>}
+      {error && loadState !== 'error' && <p role="alert" className="rounded-xl border border-rose-300 bg-rose-50 p-3 text-sm text-rose-900 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-200">{error}</p>}
+      {message && <p role="status" className="rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-900 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-200">{message}</p>}
 
       {review && (
         <Card title="مراجعة قبل الحفظ" subtitle="ده اللي هيوصل فعلاً بعد الحفظ، بمتغيرات تجريبية مكان القيم الحقيقية.">

@@ -290,6 +290,10 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   // The count sources the three headline tiles need. Read only when the reader asks (see the action above the row).
   const COUNT_SOURCES=['eventsTotal','eventsAll','installs','usersTotal','tokens','userCounts','subsCount']
   const countsUnread=!sources.subsCount||sources.subsCount==='not_requested'||!d.st||!Number.isFinite(d.st.subsCount)
+  // A version tile reading «لسه» is the same unread state as the counts, and it used to leave the row with no way to
+  // read it: the tile is a link to the releases screen, and that screen cannot fill this number. The read action lives
+  // on the row, so the tile never says a number is missing without offering the press that fills it.
+  const versionsUnread=!countsUnread&&(headline.latest==null||headline.previous==null)
   const queue = QUEUES.filter(item => allowedTabs.includes(item.tab))
   // A queue is listed when it has work above zero, or when it was never read: an unread queue carries a dashed
   // pill, never a number, so it cannot be mistaken for a count. Queues read at zero drop out of the list.
@@ -343,8 +347,8 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       <div className="order-2">
       {/* The counts behind these three are read on demand (they are the most expensive thing on this screen). The
           action sits on the row itself, so the only way to fill them is not a menu two clicks away. */}
-      {countsUnread&&<div className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-paper px-3 py-2 text-xs dark:border-night-line dark:bg-night">
-        <span>أرقام التثبيت والتنزيلات لسه ما اتقرأتش. القراءة بتحصل لما تطلبها، وبتتحفظ للجلسة.</span>
+      {(countsUnread||versionsUnread)&&<div className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-paper px-3 py-2 text-xs dark:border-night-line dark:bg-night">
+        <span>{countsUnread?'أرقام التثبيت والتنزيلات لسه ما اتقرأتش.':'عدد المثبّتين على الإصدارات لسه ما اتقرأش.'} القراءة بتحصل لما تطلبها، وبتتحفظ للجلسة.</span>
         <Button size="sm" disabled={sourceBusy} onClick={()=>onRefresh&&onRefresh(COUNT_SOURCES)}>اقرأ العدادات</Button>
       </div>}
       <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-3">

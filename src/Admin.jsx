@@ -108,13 +108,57 @@ const AdminOverview=lazy(()=>import('./admin/AdminOverview'))
 // them whether or not anyone looked. The screen is not mounted until the button is pressed, so its effects -
 // and its reads - do not run. Home keeps its automatic reads, on a small set, because the home numbers are
 // what the console is opened for.
-function ReadGate({ label, onOpen }) {
+// One sentence per section, so an unread section reads as a deliberate empty state that says what lives
+// behind the button. Written for the contents, not for the mechanism: the reader should be able to decide
+// from this line whether pressing is worth a read.
+const SECTION_BLURB = {
+  users: 'كل حسابات رفيق: المسجّلين والزوّار، وآخر ظهور لكل واحد، وملفه الكامل.',
+  tickets: 'تذاكر المستخدمين وردودها، والمفتوح منها بانتظار رد.',
+  promos: 'أسعار الباقات، حسابات الاستلام، أكواد البرومو، وطلبات الدفع المستنية المراجعة.',
+  referrals: 'أكواد الدعوة، نقاط المكافآت، وملفات المجتمع اللي بتتبني منها.',
+  community: 'البوستات والبلاغات والأعضاء، وإدارة قاعدة بيانات المجتمع.',
+  staff: 'سجلات صلاحيات المشرفين: مين بيدخل وإيه اللي مسموح له.',
+  ai: 'محادثات المساعد المحفوظة، واستخدام Gemini، وإعداداته.',
+  msgs: 'الإشعارات والحملات: اللي اتبعت، واللي مستني، وحالة كل واحد.',
+  notifs: 'نصوص الرسائل اللي المستخدم بيقراها في صندوقه.',
+  services: 'الخدمات الحكومية ومستنداتها ومصادرها.',
+  prices: 'أسعار الخدمات، وحالة التحقق والمراجعة لكل سعر.',
+  cairoBusFares: 'أسعار أتوبيس النقل العام ومصادرها.',
+  brands: 'قائمة المقاطعة والمنتجات البديلة.',
+  products: 'دليل المنتجات والبدائل، والمنشور منه فعلًا.',
+  rewards: 'متجر المكافآت وعناصره المتاحة للمستخدمين.',
+  entitlements: 'حدود الباقات: القيمة الحيّة اللي شغالة للمستخدمين دلوقتي، والمسودة اللي هتنشر.',
+  radar: 'سجل استخراج البيانات: المرصود والمراجَع والمعتمد والمنشور.',
+  data: 'صفوف الدليل المستنية المراجعة، والاستيراد من ملف أو لصق.',
+  transit: 'الخطوط المقترحة وبلاغات المواصلات وبيانات الاستيراد.',
+  schools: 'دليل المدارس وآخر مزامنة له.',
+  family: 'إرشادات الأسرة والأطفال وتنبيهات مستندات الخزنة.',
+  automation: 'المهام المجدولة وتوقيتها وحالة آخر تشغيل.',
+  health: 'حالة التكاملات وسجل التشغيل والدفعات القديمة.',
+  appContent: 'نصوص التطبيق والإضافات، بمصدر وتاريخ ومراجعة قبل النشر.',
+  siteContent: 'نصوص الموقع وملاحظات القطارات اللي بتظهر للزوّار.',
+  website: 'إعدادات الموقع: النصوص والأقسام والروابط.',
+  cards: 'بطاقات رفيق المنشورة علنًا.',
+  profileAssets: 'الصور والأُطر والخلفيات المتاحة في البروفايل.',
+  social: 'مولّد صور المشاركة لبطاقات السوشيال ميديا.',
+  audio: 'أصوات الأذان والنغمات وإعدادات القوالب.',
+  releases: 'إصدارات التطبيق، وقناة التحديث، وما يراه المستخدم عند التحديث.',
+  live: 'مفاتيح التشغيل والبنر والتحكم المباشر.',
+  hijri: 'شهور التقويم الهجري المحفوظة وحالة الفحص الليلي.',
+  set: 'إعدادات التطبيق والتحكم عن بُعد: التحديثات والمظهر والأقسام.',
+  packs: 'الباكدجات: المنشور منها، واللي الخادم بيقدّمه دلوقتي، وحالة النشر.',
+  export: 'تصدير بيانات العملاء بالحقول والنطاق.',
+  guide: 'دليل استخدام اللوحة: كل شاشة ووظيفتها.'
+}
+
+function ReadGate({ label, blurb, onOpen }) {
   return (
     <div className="rounded-2xl border border-dashed border-line bg-white p-8 text-center dark:border-night-line dark:bg-night-2">
-      <p className="text-sm font-bold">{label ? `قسم «${label}» لم يُقرأ بعد` : 'هذا القسم لم يُقرأ بعد'}</p>
-      <p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">
-        لم تُنفَّذ أي قراءة حتى الآن. يُقرأ القسم عند الطلب فقط، حتى لا تستهلك زيارة واحدة حصة اليوم كاملة.
-        الاختيار يبقى محفوظًا خلال هذه الجلسة، فلن يُطلب منك مرة أخرى.
+      <p className="text-sm font-bold">{label ? `قسم «${label}» لسه ما اتقراش` : 'القسم ده لسه ما اتقراش'}</p>
+      {blurb && <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-slate-600 dark:text-slate-300">{blurb}</p>}
+      <p className="mx-auto mt-2 max-w-xl text-xs leading-6 text-slate-500 dark:text-slate-400">
+        مفيش قراءة حصلت لحد دلوقتي، والزر بتحت هو اللي بيقرا القسم ويعرضه. القراءة عند الطلب بس، عشان زيارة واحدة ما تاخدش حصة اليوم كلها.
+        الاختيار بيفضل محفوظ في الجلسة، فمش هيتطلب منك تاني.
       </p>
       <Button className="mt-4" onClick={onOpen}>قراءة بيانات القسم</Button>
     </div>
@@ -928,7 +972,10 @@ function AdminSession({s}){
   // The choice is remembered for the session: leaving a section and coming back must not ask again, or the
   // same button gets pressed ten times in a minute and the console feels like a wall of prompts.
   const OPENED_KEY='admin_opened_tabs'
-  const [openedTabs,setOpenedTabs]=useState(()=>{try{return new Set(JSON.parse(sessionStorage.getItem(OPENED_KEY)||'[]'))}catch{return new Set()}})
+  // A section whose number is printed in the sidebar reads on open. The sidebar would otherwise say
+  // «٥ تذاكر» while the section it points at says nothing was read, and that contradiction costs more
+  // than the reads save. Every other section keeps its gate and its written empty state.
+  const [openedTabs,setOpenedTabs]=useState(()=>{const base=new Set();try{for(const k of JSON.parse(sessionStorage.getItem(OPENED_KEY)||'[]'))base.add(k)}catch{}for(const [k,,,allowed,badge] of NAV){if(allowed&&Number.isFinite(badge))base.add(k)}return base})
   const openTab=k=>setOpenedTabs(prev=>{if(prev.has(k))return prev;const next=new Set(prev);next.add(k);try{sessionStorage.setItem(OPENED_KEY,JSON.stringify([...next]))}catch{};return next})
   const go=k=>{
     if(!NAV.some(([key])=>key===k))return
@@ -1525,7 +1572,7 @@ function AdminSession({s}){
               {!can(s,'catalog')&&<p className="text-xs">يحتاج صلاحية الدليل. تعديل الخدمات متاح حسب صلاحية الخدمات في قسمها.</p>}
             </div>
           </div>}
-          </>):(<ReadGate label={(NAV.find(([key])=>key===tab)||[])[1]} onOpen={()=>openTab(tab)}/>)}
+          </>):(<ReadGate label={(NAV.find(([key])=>key===tab)||[])[1]} blurb={SECTION_BLURB[tab]} onOpen={()=>openTab(tab)}/>)}
           </Suspense>
         </ErrorBoundary>
       </main>

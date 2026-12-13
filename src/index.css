@@ -692,8 +692,9 @@ html.amoled {
 .dark .rf-admin-shell ::placeholder { color: rgb(232 241 239 / .40); }
 
 /* The resolved payment destination stays on one line under its own field */
-.rf-dest { display: flex; align-items: baseline; gap: 4px; overflow-x: auto; scrollbar-width: thin; }
-.rf-dest bdi { white-space: nowrap; }
+.rf-dest { display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; overflow-x: auto; scrollbar-width: thin; }
+.rf-dest bdi { white-space: nowrap; max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .rf-dest bdi { white-space: normal; } }
 @media (max-width: 760px) {
   .rf-hero { grid-template-columns: 1fr; min-height: 0; gap: 24px; margin-top: 18px; padding: 26px 20px; border-radius: 25px; }
   .rf-hero-copy h1 { font-size: clamp(32px, 9vw, 44px); }

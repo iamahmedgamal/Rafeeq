@@ -109,7 +109,7 @@ export default function AdminLiveSettings({ kind }) {
       {kind==='entitlements'?<div className="space-y-2">
         <div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">مسودة</span><p className="text-xs text-slate-500 dark:text-slate-400">التغييرات هنا مش واصلة للمستخدمين لحد النشر. العمود «الحيّ» هو اللي شغال دلوقتي، ومقفول للقراءة.</p></div>
         <table className="w-full text-sm">
-          <thead><tr className="text-xs text-slate-500 dark:text-slate-400"><th className="p-1 text-start">الحد</th><th className="p-1 text-start">الحيّ (شغال للمستخدمين)</th><th className="p-1 text-start">المسودة</th></tr></thead>
+          <thead className="max-[479px]:hidden"><tr className="text-xs text-slate-500 dark:text-slate-400"><th className="p-1 text-start">الحد</th><th className="p-1 text-start">الحيّ (شغال للمستخدمين)</th><th className="p-1 text-start">المسودة</th></tr></thead>
           <tbody>{Object.entries(ENTITLEMENT_BOUNDS).map(([key,[min,max]])=><LiveLimitRow key={key} label={fields[key]} live={shownLimit(baseline[key])} draftValue={draft[key]} min={min} max={max} readState={readState} onChange={value=>setDraft(old=>({...old,[key]:value}))}/>)}</tbody>
         </table>
         <p className="text-xs text-slate-500 dark:text-slate-400">{`آخر نشر: ${history[0]?versionPublishedAt(history[0].publishedAt):'مفيش نسخة منشورة مقروءة لسه'}`}</p>
