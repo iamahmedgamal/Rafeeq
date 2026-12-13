@@ -7,7 +7,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { readCountCache, writeCountCache, withCountCache, COUNT_READERS } from '../src/admin/countCache.js'
+import { readCountCache, writeCountCache, withCountCache, COUNT_READERS, readSessionValue, writeSessionValue } from '../src/admin/countCache.js'
 
 const source = fs.readFileSync(new URL('../src/admin/AdminOverview.jsx', import.meta.url), 'utf8')
 const autoLine = source.match(/const AUTO_FAMILIES=\[([^\]]*)\]/)
@@ -44,4 +44,16 @@ test('a cached count older than the session window is not served', async () => {
 
 test('every count reader the console knows about is wrapped', () => {
   assert.deepEqual([...COUNT_READERS].sort(), ['eventsAll', 'eventsTotal', 'installs', 'subsCount', 'tokens', 'userCounts', 'usersTotal'].sort())
+})
+
+test('the assistant summary is asked for once per session, not once per home visit', () => {
+  const store = new Map()
+  globalThis.sessionStorage = { getItem: k => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: k => store.delete(k) }
+  assert.equal(readSessionValue('ai_stats', 1_000), null, 'nothing cached yet')
+  writeSessionValue('ai_stats', { total: 12, ok: 11 }, 1_000)
+  assert.deepEqual(readSessionValue('ai_stats', 2_000), { total: 12, ok: 11 })
+  assert.equal(readSessionValue('ai_stats', 1_000 + 7 * 3600e3), null, 'an old summary is not served as current')
+  const admin = fs.readFileSync(new URL('../src/Admin.jsx', import.meta.url), 'utf8')
+  assert.match(admin, /readSessionValue\('ai_stats'\)/, 'the home effect must read the session before calling the server')
+  delete globalThis.sessionStorage
 })

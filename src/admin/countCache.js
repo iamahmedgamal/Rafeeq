@@ -43,3 +43,19 @@ export function withCountCache(readers, now = Date.now()) {
   }
   return readers
 }
+
+// A small session store for any value that is expensive to read and does not change between two screens. Same rule as
+// the counts: served only inside the session window, and the caller says where the number came from.
+export function readSessionValue(key, now = Date.now(), ttlMs = COUNT_CACHE_TTL_MS) {
+  const store = countStore(); if (!store) return null
+  try {
+    const raw = JSON.parse(store.getItem('rfq_session:' + key) || 'null')
+    if (!raw || !raw.at || now - raw.at > ttlMs) return null
+    return raw.value
+  } catch { return null }
+}
+
+export function writeSessionValue(key, value, now = Date.now()) {
+  const store = countStore(); if (!store) return
+  try { store.setItem('rfq_session:' + key, JSON.stringify({ at: now, value })) } catch {}
+}

@@ -144,7 +144,7 @@ import DateInput from './components/ui/DateInput.jsx'
 
 import { PAGE_SIZE, isFresh, lastReadText, mergePage } from './admin/pagedSources'
 import { compareVersionLabels } from './admin/versionOrder.js'
-import { withCountCache } from './admin/countCache.js'
+import { withCountCache, readSessionValue, writeSessionValue } from './admin/countCache.js'
 
 const col=n=>collection(db,n)
 const cnt=async q=>requireMetricCount((await getCountFromServer(q)).data().count)
@@ -912,9 +912,14 @@ function AdminSession({s}){
   const aiWindowReadable=can(s,'ai')||can(s,'settings')
   useEffect(()=>{
     if(tab!=='home'||!aiWindowReadable)return
+    // The assistant summary barely moves and the card was asking the server for it on every home visit: 203 calls a
+    // day in the last measurement. The answer is kept for the session, so a second open inside the same session
+    // shows the same number without a request.
+    const cached=readSessionValue('ai_stats')
+    if(cached){setAiWindow(cached);return}
     let live=true
     adminApi('/api/ai',{action:'admin_ai_stats'},20000)
-      .then(result=>{if(live&&result&&result.ok)setAiWindow(validAiUsageSummary(result)?result:null)})
+      .then(result=>{if(live&&result&&result.ok){const value=validAiUsageSummary(result)?result:null;setAiWindow(value);if(value)writeSessionValue('ai_stats',value)}})
       .catch(()=>{})
     return()=>{live=false}
   },[tab,aiWindowReadable])
