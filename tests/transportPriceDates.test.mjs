@@ -86,13 +86,14 @@ test('a set with no range falls back to its single fetchedAt', () => {
 })
 
 test('the cache key differs between two sets with different dates', () => {
-  // Same reason as above: on the live snapshot both sides carry 2026-12-13, so the fixture is what shows the key
-  // separates two sets rather than the data happening to differ.
+  // The fixture is what shows the key separates two sets whatever the live data says.
   const split = { meta: { sets: { buses: { travelDate: '2026-12-12', fetchedAt: '2026-12-08' }, trains: { travelDate: '2026-12-13', fetchedAt: '2026-12-12' } } } }
   assert.notEqual(snapshotKey(split, 'bus'), snapshotKey(split, 'train'))
-  // The key is the set's own dates, not the kind: when both sides are dated the same day they share the string, and
-  // each section stores under its own storage key, so they still cannot read each other's cache entry.
-  assert.equal(snapshotKey(idx, 'bus'), snapshotKey(idx, 'train'))
+  // The key is the set's own dates, not the kind. On the live index the two sections are dated apart now (buses
+  // 2026-12-14 read 2026-12-13, trains 2026-12-13 read 2026-12-12), so the keys differ and each section still stores
+  // under its own storage key, so neither can read the other's cache entry.
+  assert.equal(snapshotKey(idx, 'bus'), '2026-12-14|2026-12-13|2026-12-13')
+  assert.equal(snapshotKey(idx, 'train'), '2026-12-13|2026-12-12|2026-12-12')
 })
 
 test('trains are never dated from the scalar pair when the set is missing', () => {

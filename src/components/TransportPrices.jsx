@@ -65,12 +65,12 @@ export default function TransportPrices({kind}){
   const busDates=useMemo(()=>index?priceSets(index).busesDates:[],[index])
   // The sample sentence counts and names the operators the rows carry. The list is generated from the rows and
   // guarded by tests/transportOperators.test.mjs, so a set that gains or loses an operator changes the sentence.
-  const sampleOperators=useMemo(()=>{
-    const seen=new Map()
-    for(const list of Object.values(busOperators.sets||{})){
-      for(const o of list){if(o.operator===busOperators.meta.sampleExcluded||seen.has(o.operator))continue;seen.set(o.operator,o.nameAr)}
+  const sample=useMemo(()=>{
+    const seen=new Map(),days=new Set()
+    for(const [date,list] of Object.entries(busOperators.sets||{})){
+      for(const o of list){if(o.operator===busOperators.meta.sampleExcluded)continue;days.add(date);if(!seen.has(o.operator))seen.set(o.operator,o.nameAr)}
     }
-    return [...seen.values()]
+    return {names:[...seen.values()],days:days.size}
   },[])
   const origins=useMemo(()=>{
     if(!index)return []
@@ -113,7 +113,7 @@ export default function TransportPrices({kind}){
         ?<><a href="https://obs.enr.gov.eg/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">حجز تذاكر السكة الحديد (ENR)</a><span data-testid="primum-class-source">فئة PRI VIP (PRIMUM) من ENR، كود الدرجة 1087711519230591973، أُنشئت 2025-08-19</span></>
         :<><a href="https://go-bus.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">جو باص</a><a href="https://www.superjet.com.eg/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">سوبر جيت</a><a href="https://www.eg-bus.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">إيجيبت باص</a><a href="https://whitebusegypt.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">وايت باص</a><a href="https://highbus-eg.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">هاي باص</a><a href="https://horustrans.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">حورس</a><a href="https://www.ontime-bus.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">أون تايم</a><a href="https://expresselwadi.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">إكسبريس الوادي</a></>}
         <span>(مواقع الشركات نفسها، مش رفيق)</span></p>
-      <p className="leading-6 text-amber-800 dark:text-amber-200">أقل سعر ظاهر لرحلات يوم <bdi>{arDate(dates.travelDate)}</bdi> فقط، {read.single?<>اتقرا يوم <bdi>{arDate(read.from)}</bdi></>:<>اتقرا من <bdi>{arDate(read.from)}</bdi> إلى <bdi>{arDate(read.to)}</bdi></>}. مش سعر ثابت، وأيام تانية ممكن تفرق. {kind==='train'?'التغطية جزئية: القاهرة والإسكندرية لكل المحطات الأونلاين، وباقي الخطوط مش كلها.':<>التغطية عينة: {sampleOperators.length===1?'مشغل واحد':sampleOperators.length===2?'مشغلين':sampleOperators.length+' مشغلين'} ({sampleOperators.join('، ')}) على {busDates.length===2?'يومين':busDates.length+' أيام'} سفر، مش كل خطوطهم ولا باقي الشركات. أسماء المحطات العربية من صفحة كل مشغل نفسه. صفوف سوبر جيت أسماء محطاتها إنجليزي فقط، والعربي المعروض هو اسم المدينة.</>}{dates&&dates.disagree?<> القسمين مش على نفس اليوم: الأتوبيسات يوم <bdi>{arDate(dates.buses.travelDate)}</bdi> (اتقرات <bdi>{arDate(dates.buses.fetchedAt)}</bdi>)، والقطارات يوم <bdi>{arDate(dates.trains.travelDate)}</bdi> (اتقرات <bdi>{arDate(dates.trains.fetchedAt)}</bdi>).</>:null}</p>
+      <p className="leading-6 text-amber-800 dark:text-amber-200">أقل سعر ظاهر لرحلات يوم <bdi>{arDate(dates.travelDate)}</bdi> فقط، {read.single?<>اتقرا يوم <bdi>{arDate(read.from)}</bdi></>:<>اتقرا من <bdi>{arDate(read.from)}</bdi> إلى <bdi>{arDate(read.to)}</bdi></>}. مش سعر ثابت، وأيام تانية ممكن تفرق. {kind==='train'?'التغطية جزئية: القاهرة والإسكندرية لكل المحطات الأونلاين، وباقي الخطوط مش كلها.':<>التغطية عينة: {sample.names.length===1?'مشغل واحد':sample.names.length===2?'مشغلين':sample.names.length+' مشغلين'} ({sample.names.join('، ')}) على {sample.days===2?'يومين':sample.days+' أيام'} سفر، مش كل خطوطهم ولا باقي الشركات. أسماء المحطات العربية زي ما كل مشغل بينشرها في مصدره.</>}{dates&&dates.disagree?<> القسمين مش على نفس اليوم: الأتوبيسات يوم <bdi>{arDate(dates.buses.travelDate)}</bdi> (اتقرات <bdi>{arDate(dates.buses.fetchedAt)}</bdi>)، والقطارات يوم <bdi>{arDate(dates.trains.travelDate)}</bdi> (اتقرات <bdi>{arDate(dates.trains.fetchedAt)}</bdi>).</>:null}</p>
       {mode==='bus'&&busDates.length>1&&<label className="flex items-center gap-2">
         <span className="font-bold text-nile dark:text-white">يوم السفر</span>
         <select aria-label="يوم السفر" value={dates.travelDate} onChange={e=>{setDay(e.target.value);setFrom('');setTo('');setLimit(PAGE)}} className={sel}>{busDates.map(d=><option key={d.date} value={d.date}>{arDate(d.date)}</option>)}</select>

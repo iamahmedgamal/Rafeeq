@@ -1,0 +1,121 @@
+[
+ {
+  "id": "superjet-17-200-RoyalStars-2026-12-14",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "originAr": "بورسعيد",
+  "destinationAr": "دائري الجديد",
+  "stopsAr": [
+   "بورسعيد",
+   "دائري الجديد"
+  ],
+  "serviceClass": "RoyalStars",
+  "earliestDeparture": "06:00",
+  "priceTravelDate": "2026-12-14",
+  "priceFetchedAt": "2026-12-13",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=17&station_to_id=200&date=2026-12-14",
+  "startFrom": 190,
+  "departureCount": 7
+ },
+ {
+  "id": "superjet-17-3-5stars-2026-12-14",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "originAr": "بورسعيد",
+  "destinationAr": "رمسيس",
+  "stopsAr": [
+   "بورسعيد",
+   "رمسيس"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "05:00",
+  "priceTravelDate": "2026-12-14",
+  "priceFetchedAt": "2026-12-13",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=17&station_to_id=3&date=2026-12-14",
+  "startFrom": 145,
+  "departureCount": 11
+ },
+ {
+  "id": "superjet-17-3-RoyalStars-2026-12-14",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "originAr": "بورسعيد",
+  "destinationAr": "رمسيس",
+  "stopsAr": [
+   "بورسعيد",
+   "رمسيس"
+  ],
+  "serviceClass": "RoyalStars",
+  "earliestDeparture": "06:00",
+  "priceTravelDate": "2026-12-14",
+  "priceFetchedAt": "2026-12-13",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=17&station_to_id=3&date=2026-12-14",
+  "startFrom": 190,
+  "departureCount": 7
+ },
+ {
+  "id": "superjet-17-188-5stars-2026-12-14",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "originAr": "بورسعيد",
+  "destinationAr": "عدلي منصور",
+  "stopsAr": [
+   "بورسعيد",
+   "عدلي منصور"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "05:00",
+  "priceTravelDate": "2026-12-14",
+  "priceFetchedAt": "2026-12-13",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=17&station_to_id=188&date=2026-12-14",
+  "startFrom": 145,
+  "departureCount": 11
+ },
+ {
+  "id": "superjet-17-7-5stars-2026-12-14",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "originAr": "بورسعيد",
+  "destinationAr": "محرم بك",
+  "stopsAr": [
+   "بورسعيد",
+   "محرم بك"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "05:59",
+  "priceTravelDate": "2026-12-14",
+  "priceFetchedAt": "2026-12-13",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=17&station_to_id=7&date=2026-12-14",
+  "startFrom": 200,
+  "departureCount": 8
+ },
+ {
+  "id": "superjet-17-144-5stars-2026-12-14",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "originAr": "بورسعيد",
+  "destinationAr": "نادي السكة",
+  "stopsAr": [
+   "بورسعيد",
+   "نادي السكة"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "05:00",
+  "priceTravelDate": "2026-12-14",
+  "priceFetchedAt": "2026-12-13",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=17&station_to_id=144&date=2026-12-14",
+  "startFrom": 145,
+  "departureCount": 11
+ },
+ {
+  "id": "superjet-17-144-RoyalStars-2026-12-14",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "originAr": "بورسعيد",
+  "destinationAr": "نادي السكة",
+  "stopsAr": [
+   "بورسعيد",
+   "نادي السكة"
+  ],
+  "serviceClass": "RoyalStars",
+  "earliestDeparture": "06:00",
+  "priceTravelDate": "2026-12-14",
+  "priceFetchedAt": "2026-12-13",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=17&station_to_id=144&date=2026-12-14",
+  "startFrom": 190,
+  "departureCount": 7
+ }
+]

@@ -1,12 +1,12 @@
 {
  "meta": {
-  "dateScope": "This file holds two bus sets and one train set. Buses: two travel dates, 2026-12-12 (read 2026-12-08) and 2026-12-13 (read 2026-12-12); the picker selects the date and the default is the newest. Trains: one snapshot, 2026-12-13 (read 2026-12-12), which replaced the 2026-12-09 one because that travel date had passed. The 2026-12-07 bus set was removed on 2026-12-12 with its 115 chunk files, and the 2026-12-08 and 2026-12-09 bus sets on 2026-12-11, for the same reason.",
+  "dateScope": "This file holds three bus sets and one train set. Buses: three travel dates, 2026-12-12 (read 2026-12-08), 2026-12-13 (read 2026-12-12) and 2026-12-14 (read 2026-12-13); the picker selects the date and the default is the newest. Trains: one snapshot, 2026-12-13 (read 2026-12-12), which replaced the 2026-12-09 one because that travel date had passed. The 2026-12-07 bus set was removed on 2026-12-12 with its 115 chunk files, and the 2026-12-08 and 2026-12-09 bus sets on 2026-12-11, for the same reason.",
   "note": "startFrom is the lowest price seen for that route and class on the travel date, in EGP, excluding extra services (a starting price, not a fixed fare). Fares across other dates were not checked.",
   "trainsNote": "ENR: 1,482 زوجًا موجّهًا من 39 نقطة قيام، 19,896 صفًّا لتاريخ سفر 2026-12-13، قراءة 2026-12-12 من obs.enr.gov.eg، صفر أخطاء. 38 محطة من src/data/enrStations.js زائد محطة منطقة الأجرة (40020، صعيد مصر) اللي صفوف 2026-12-09 نفسها بتستخدمها. الصفوف كلها من نفس المصدر الرسمي، والأسماء زي ما المشغل بيبعتها.",
-  "superjetNote": "Super Jet: آخر صفوف محفوظة كانت 225 صفًّا لتاريخ 2026-12-07، واتشالت مع المجموعة في 12 ديسمبر 2026. مفيش صفوف سوبر جيت جديدة: محرّكها بيرفض أي طلب من غير رقم التاجر بتاعهم، والرقم ده مش بتاعنا فمينفعش يتكتب في الشجرة ولا يتبعت. الغياب مقصود لحد ما يبقى فيه مصدر شرعي للسعر.",
+  "superjetNote": "Super Jet: 409 صفًّا لتاريخ 2026-12-14، قراءة 2026-12-13 من محرّك الحجز بتاع المشغّل نفسه (superjet-eg.com/api/booking/search-trips، من غير مفتاح)، 41 نقطة قيام، صفر أخطاء. صف واحد لكل زوج محطات × درجة، والانطلاقاات محفوظة في departureCount. الدرجات زي ما المصدر بيسميها: 5stars 322 صفًّا، RoyalStars 35، VIP 52 — VIP مش مستبعد لأن التطبيق ماعندهوش قاموس درجات (TransportPrices.jsx بيطبع serviceClass كنص حر) والمصدر بينشر سعره. مفيش أسماء محطات إنجليزي عند المصدر، فالصفوف فيها originAr/destinationAr/stopsAr بس ومفيش اسم مخترع؛ ومفيش durationMinutes لأن timeInMinutes بيتغيّر حسب نقطة القيام المسؤول عنها. آخر صفوف سوبر جيت قبل كده كانت 225 صفًّا لتاريخ 2026-12-07 واتشالت مع المجموعة في 12 ديسمبر لأن محرّك Distribusion كان بيرفض أي طلب من غير رقم التاجر بتاعهم؛ المصدر ده مالوش الشرط ده، والقراءة اتحققت بملفات الـsha256 في MERGE.md (41 ملف، 409 صفوف).",
   "noCoordinates": true,
   "noGovernorate": true,
-  "priceUnitNote": "Super Jet: أرقام Distribusion تصل بمقياس الوحدة الصغرى (قرش) وقُسمت على 100؛ الطابقة: 80890 -> 808.90 (المنشور 808.90)، 53927 -> 539.27 (المنشور 539.27)، 48534 -> 485.34. Go Bus: الرقم هو EGP كما يُسأل عنه الراكب، طابقته الفرقة على صفحة الحجز نفسها لأربع رحلات القاهرة–الغردقة 07/12 (850، 550، 1000، 700-735)؛ لا تحويل.",
+  "priceUnitNote": "Super Jet: أرقام Distribusion تصل بمقياس الوحدة الصغرى (قرش) وقُسمت على 100؛ الطابقة: 80890 -> 808.90 (المنشور 808.90)، 53927 -> 539.27 (المنشور 539.27)، 48534 -> 485.34. Go Bus: الرقم هو EGP كما يُسأل عنه الراكب، طابقته الفرقة على صفحة الحجز نفسها لأربع رحلات القاهرة–الغردقة 07/12 (850، 550، 1000، 700-735)؛ لا تحويل. صفوف سوبر جيت الجديدة (2026-12-14) جاية من محرّك المشغّل نفسه بالسعر بالجنيه كما يُعرض للراكب، فمافيش قسمة على 100 عليها: المدى 25 جنيهًا (قنا → الأقصر) إلى 660 جنيهًا، والصف 209→6 خمس نجوم 230 جنيهًا. قاعدة القرش تنطبق على صفوف Distribusion القديمة بس.",
   "goBusNote": "Go Bus: 2710 صفًّا لتاريخ 2026-12-07، قراءة 2026-12-05 13:38، 609 من 609 زوجًا بلا فجوات ولا أخطاء. الأجرة بالجنيه كما تُعرض للراكب، والأسماء من قائمة محطات المشغّل نفسها.",
   "labelNote": "أسماء نقاط القيام تُحفظ كما يسميها كل مشغّل ولا تُدمج: الإسكندرية عند سوبر جيت تظهر «الإسكندرية» وعند جو باص «الاسكندرية»، ومدينة نصر لها محطتان مختلفتان في القائمة القديمة (نادي السكة ومحطة جوباص). أي دمج بين اسمين متشابهين هو قرار بشري لا قرار بناء، ومقترح التجميع للواجهة ملف منفصل لا يغيّر البيانات.",
   "sourceUrlNote": "sourceUrl على كل صف هو استعلام الجهة نفسها الذي قُرئت منه الأجرة، لا صفحة تعريفية: صفوف Go Bus تحمل https://go-bus.com/api/getTrips?From=&To=&tripDate=07%2F12%2F2026 لنفس الزوج الذي قُرئ، وصفوف Super Jet تحمل استعلام Distribusion بنفس زوج المدن وتاريخ 2026-12-07. صفوف ENR (ملفات train-*.json) ليست جزءًا من هذا التصدير ولم يُمَس فيها شيء.",
@@ -20,10 +20,10 @@
   "minyaNote": "المنيا→القاهرة: 7 صفوف أُضيفت بعد قراءة واحدة في 2026-12-05 عبر المتصفح لاستعلام Distribusion نفسه (لا عبر المسار المجمّع الذي كان يكرر نفسه). القراءة أعادت 70 وصلة، 10 لكل زوج، من 00:00 إلى 23:30، كلها FARE-1، ولا وصلة منتهية. الصفوف موضوعة في ملف المنيا الموجود أصلًا bus-19.json لا في ملف جديد، لأن المنيا كانت لها نقطة قيام واحدة في القائمة؛ ملف جديد كان سيُظهر المنيا مرتين في القائمة. وحدات السعر فُحصت قبل الكتابة: أرقام Distribusion تصل بالقرش وتُقسم على 100 كما في priceUnitNote، والدليل من البيانات نفسها أن زوج القاهرة→المنيا سمالوط يحمل 323.56 والرقم الخام المقروء له 32356. أسماء المحطات مأخوذة من صفوف الاتجاه المعاكس في البيانات (نفس أكواد المحطات)، لا من تخمين، والدرجة 5stars من FARE-1.",
   "sets": {
    "buses": {
-    "travelDate": "2026-12-13",
-    "fetchedAt": "2026-12-12",
-    "fetchedFrom": "2026-12-12",
-    "fetchedTo": "2026-12-12"
+    "travelDate": "2026-12-14",
+    "fetchedAt": "2026-12-13",
+    "fetchedFrom": "2026-12-13",
+    "fetchedTo": "2026-12-13"
    },
    "trains": {
     "travelDate": "2026-12-13",
@@ -43,6 +43,12 @@
      "fetchedAt": "2026-12-12",
      "fetchedFrom": "2026-12-12",
      "fetchedTo": "2026-12-12"
+    },
+    "2026-12-14": {
+     "travelDate": "2026-12-14",
+     "fetchedAt": "2026-12-13",
+     "fetchedFrom": "2026-12-13",
+     "fetchedTo": "2026-12-13"
     }
    }
   },
@@ -267,9 +273,10 @@
  "buses": {
   "dates": [
    "2026-12-12",
-   "2026-12-13"
+   "2026-12-13",
+   "2026-12-14"
   ],
-  "total": 2027,
+  "total": 2436,
   "sets": {
    "2026-12-12": {
     "travelDate": "2026-12-12",
@@ -843,8 +850,222 @@
       "rows": 5
      }
     ]
+   },
+   "2026-12-14": {
+    "travelDate": "2026-12-14",
+    "fetchedAt": "2026-12-13",
+    "fetchedFrom": "2026-12-13",
+    "fetchedTo": "2026-12-13",
+    "total": 409,
+    "origins": [
+     {
+      "origin": "ابو قرقاص",
+      "file": "bus-1214-sj-01.json",
+      "rows": 4
+     },
+     {
+      "origin": "اخميم",
+      "file": "bus-1214-sj-02.json",
+      "rows": 15
+     },
+     {
+      "origin": "ارمنت",
+      "file": "bus-1214-sj-03.json",
+      "rows": 3
+     },
+     {
+      "origin": "اسنا",
+      "file": "bus-1214-sj-04.json",
+      "rows": 3
+     },
+     {
+      "origin": "اسوان",
+      "file": "bus-1214-sj-05.json",
+      "rows": 4
+     },
+     {
+      "origin": "اسيوط",
+      "file": "bus-1214-sj-06.json",
+      "rows": 5
+     },
+     {
+      "origin": "الاقــصر",
+      "file": "bus-1214-sj-07.json",
+      "rows": 6
+     },
+     {
+      "origin": "البلينا",
+      "file": "bus-1214-sj-08.json",
+      "rows": 8
+     },
+     {
+      "origin": "الترجمان",
+      "file": "bus-1214-sj-09.json",
+      "rows": 6
+     },
+     {
+      "origin": "الجيزة",
+      "file": "bus-1214-sj-10.json",
+      "rows": 33
+     },
+     {
+      "origin": "الخلوه",
+      "file": "bus-1214-sj-11.json",
+      "rows": 15
+     },
+     {
+      "origin": "الطور",
+      "file": "bus-1214-sj-12.json",
+      "rows": 5
+     },
+     {
+      "origin": "العامريه",
+      "file": "bus-1214-sj-13.json",
+      "rows": 14
+     },
+     {
+      "origin": "الغردقة",
+      "file": "bus-1214-sj-14.json",
+      "rows": 11
+     },
+     {
+      "origin": "المطار",
+      "file": "bus-1214-sj-15.json",
+      "rows": 1
+     },
+     {
+      "origin": "المنشاه",
+      "file": "bus-1214-sj-16.json",
+      "rows": 3
+     },
+     {
+      "origin": "المنيا",
+      "file": "bus-1214-sj-17.json",
+      "rows": 7
+     },
+     {
+      "origin": "برديس",
+      "file": "bus-1214-sj-18.json",
+      "rows": 8
+     },
+     {
+      "origin": "بورسعيد",
+      "file": "bus-1214-sj-19.json",
+      "rows": 7
+     },
+     {
+      "origin": "جرجا",
+      "file": "bus-1214-sj-20.json",
+      "rows": 8
+     },
+     {
+      "origin": "جيهنه",
+      "file": "bus-1214-sj-21.json",
+      "rows": 5
+     },
+     {
+      "origin": "دائري الجديد",
+      "file": "bus-1214-sj-22.json",
+      "rows": 7
+     },
+     {
+      "origin": "رمسيس",
+      "file": "bus-1214-sj-23.json",
+      "rows": 19
+     },
+     {
+      "origin": "رمسيس محطة مصر",
+      "file": "bus-1214-sj-24.json",
+      "rows": 7
+     },
+     {
+      "origin": "ساقلته",
+      "file": "bus-1214-sj-25.json",
+      "rows": 4
+     },
+     {
+      "origin": "سفاجا",
+      "file": "bus-1214-sj-26.json",
+      "rows": 3
+     },
+     {
+      "origin": "سمالوط",
+      "file": "bus-1214-sj-27.json",
+      "rows": 5
+     },
+     {
+      "origin": "سوهاج",
+      "file": "bus-1214-sj-28.json",
+      "rows": 15
+     },
+     {
+      "origin": "شرم - الرويسات",
+      "file": "bus-1214-sj-29.json",
+      "rows": 5
+     },
+     {
+      "origin": "صقر قريش",
+      "file": "bus-1214-sj-30.json",
+      "rows": 14
+     },
+     {
+      "origin": "طما",
+      "file": "bus-1214-sj-31.json",
+      "rows": 4
+     },
+     {
+      "origin": "طهطا",
+      "file": "bus-1214-sj-32.json",
+      "rows": 4
+     },
+     {
+      "origin": "عبدالمنعم رياض",
+      "file": "bus-1214-sj-33.json",
+      "rows": 33
+     },
+     {
+      "origin": "عدلي منصور",
+      "file": "bus-1214-sj-34.json",
+      "rows": 34
+     },
+     {
+      "origin": "قفط",
+      "file": "bus-1214-sj-35.json",
+      "rows": 4
+     },
+     {
+      "origin": "قنا",
+      "file": "bus-1214-sj-36.json",
+      "rows": 5
+     },
+     {
+      "origin": "محرم بك",
+      "file": "bus-1214-sj-37.json",
+      "rows": 25
+     },
+     {
+      "origin": "مرسي مطروح",
+      "file": "bus-1214-sj-38.json",
+      "rows": 3
+     },
+     {
+      "origin": "ملوي",
+      "file": "bus-1214-sj-39.json",
+      "rows": 6
+     },
+     {
+      "origin": "ميامى",
+      "file": "bus-1214-sj-40.json",
+      "rows": 8
+     },
+     {
+      "origin": "نادي السكة",
+      "file": "bus-1214-sj-41.json",
+      "rows": 33
+     }
+    ]
    }
   },
-  "note": "two bus sets, one per travel date (2026-12-12, 2026-12-13). Each set carries its own origins and files; a row never appears under a date it was not read for. The 2026-12-07 set was removed on 2026-12-12 with its chunk files, and the 2026-12-08 and 2026-12-09 sets on 2026-12-11, for the same reason: a travel date that has passed is not a price anyone can use. The scalar pair names the newest set, so the screen opens on the newest day we hold."
+  "note": "three bus sets, one per travel date (2026-12-12, 2026-12-13, 2026-12-14). Each set carries its own origins and files; a row never appears under a date it was not read for. The 2026-12-07 set was removed on 2026-12-12 with its chunk files, and the 2026-12-08 and 2026-12-09 sets on 2026-12-11, for the same reason: a travel date that has passed is not a price anyone can use. The scalar pair names the newest set, so the screen opens on the newest day we hold."
  }
 }
