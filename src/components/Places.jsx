@@ -18,12 +18,17 @@ import { fixHamza } from '../utils/arabicHamza'
 import {MapPin,Phone,ExternalLink,X} from 'lucide-react'
 import {arDate} from '../utils/dateFormat.js'
 import {trEn} from '../utils/i18nContent'
+import { PlaceCoordinateLabel, usePlaceCoordinateInventory } from './PlaceCoordinateDirectory'
+import { matchPlaceCoordinate, withPlaceCoordinate } from '../utils/placeCoordinateInventory.js'
 export default function Places({id,lang='ar',autoLocate=0}){
   const content=usePublishedConfig('appContent',normalizeAppContent)
   const tx=uiTextMap(content)
-  const list=useMemo(()=>mergePlaceOverrides(PLACES_BY_SERVICE[id]||[],content.items,id),[id,content.items])
+  const coordinateInventory = usePlaceCoordinateInventory()
+  const list=useMemo(()=>mergePlaceOverrides(PLACES_BY_SERVICE[id]||[],content.items,id).map(place =>
+    withPlaceCoordinate(place, matchPlaceCoordinate(coordinateInventory, place, 'office'))),[id,content.items,coordinateInventory])
   const [nearestValue,setNearest]=useState(null)
-  const nearest=nearestValue?nearestPlace(list,nearestValue.lat,nearestValue.lng):null
+  const routablePlaces=useMemo(()=>list.filter(place=>placePinVerified(place)),[list])
+  const nearest=nearestValue?nearestPlace(routablePlaces,nearestValue.lat,nearestValue.lng):null
   const [locBusy,setLocBusy]=useState(false)
   const [locErr,setLocErr]=useState('')
   const [showAll,setShowAll]=useState(false)
@@ -58,7 +63,7 @@ export default function Places({id,lang='ar',autoLocate=0}){
     haptic(10);setLocBusy(true);setLocErr('')
     const res=await getCurrentCoords()
     if(!res.ok){setLocErr(res.error);setLocBusy(false);return}
-    const best=nearestPlace(list,res.lat,res.lng)
+    const best=nearestPlace(routablePlaces,res.lat,res.lng)
     if(!best){setLocErr(tx('places-locate-error'));setLocBusy(false);return}
     setNearest({lat:res.lat,lng:res.lng});setLocBusy(false)
   }
@@ -84,7 +89,7 @@ export default function Places({id,lang='ar',autoLocate=0}){
     </div>
     {locErr&&<div role="status" className="rounded-xl bg-amber-50 p-2.5 text-xs font-semibold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><p>{locErr}</p><button type="button" onClick={locate} className="mt-2 inline-flex min-h-11 items-center justify-center rounded-xl bg-brand px-3 text-xs font-bold text-white">{trEn('حاول تاني', lang)}</button></div>}
     {nearest&&<div className="flex flex-col items-stretch gap-2 rounded-xl border border-emerald/40 sm:flex-row sm:items-center sm:justify-between bg-emerald/10 p-2.5 text-xs">
-      <div><p className="font-bold">{nearest.p.name} ({nearest.km.toFixed(1)} كم خط مستقيم تقريبًا)</p><p className="text-slate-600 dark:text-slate-300">{placeHoursText(nearest.p)}</p></div>
+      <div><p className="font-bold">{nearest.p.name} ({nearest.km.toFixed(1)} كم خط مستقيم تقريبًا)</p><p className="text-slate-600 dark:text-slate-300">{placeHoursText(nearest.p)}</p>{nearest.p.coordinateEntry && <PlaceCoordinateLabel entry={nearest.p.coordinateEntry} lang={lang} />}</div>
       {placeMapUrl(nearest.p)&&<a className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3 py-2 font-bold text-white" href={placeMapUrl(nearest.p)} target="_blank" rel="noreferrer"><MapPin size={13}/>{tx('places-route')}</a>}
     </div>}
     {list.length>1&&<button onClick={()=>{haptic(6);setShowAll(v=>!v)}} className="text-xs font-bold text-brand underline dark:text-mint">{showAll?tx('places-hide-branches'):officesToggleLabel(filteredList.length,list.length)}</button>}
@@ -145,7 +150,7 @@ export default function Places({id,lang='ar',autoLocate=0}){
         {/* Main, 10 Dec (item 21): the unverified pin is 356 of the 1108 rows, and the reader was handed one long
             sentence that started with a sourcing explanation. The short answer comes first, the office's own note
             stays available under «ليه؟», and a phone number becomes something to press instead of a wall. */}
-        {placePinVerified(sheet)
+        {sheet.coordinateEntry ? <PlaceCoordinateLabel entry={sheet.coordinateEntry} lang={lang} /> : placePinVerified(sheet)
           ?<div className="space-y-1.5">
             <p data-testid="place-coordinate-note" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{trEn('المصدر: ', lang)}{placePinSourceLabel(sheet)}{' · '}{arDate(sheet.coordinateVerifiedAt)}</p>
             {(sheet.coordinateNote||true)&&<details data-testid="place-coordinate-why-verified" className="text-xs leading-5 text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">{trEn('ليه؟', lang)}</summary><p className="mt-1">{sheet.coordinateNote?sheet.coordinateNote+' · ':''}{trEn('باقي الحقول مش مؤكدة تلقائيًا.', lang)}</p></details>}

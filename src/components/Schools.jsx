@@ -21,6 +21,8 @@ import { trEn } from '../utils/i18nContent'
 import { fixHamza } from '../utils/arabicHamza'
 import { schoolPortalLabel } from '../utils/officialGovernmentHost'
 import SourcesLink from './SourcesLink'
+import PlaceCoordinateDirectory, { PlaceCoordinateLabel, usePlaceCoordinateInventory } from './PlaceCoordinateDirectory'
+import { isBuildingCoordinate, matchPlaceCoordinate, withPlaceCoordinate } from '../utils/placeCoordinateInventory.js'
 
 const SCHOOLS_CACHE_KEY = 'rfq_schools_sync_cache_v1'
 const PAGE_SIZE = 25
@@ -175,7 +177,10 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
     return () => { active = false }
   }, [sourceRetry])
 
-  const allSchools = useMemo(() => mergeSchoolDirectory(SCHOOLS, egyptRows, syncedSchools?.items, managedSchools), [egyptRows, syncedSchools, managedSchools])
+  const coordinateInventory = usePlaceCoordinateInventory(sub === 'dir')
+  const allSchools = useMemo(() => mergeSchoolDirectory(SCHOOLS, egyptRows, syncedSchools?.items, managedSchools).map(school =>
+    withPlaceCoordinate(school, matchPlaceCoordinate(coordinateInventory, school, /حضان/.test(school.type) ? 'nursery' : 'school'))
+  ), [egyptRows, syncedSchools, managedSchools, coordinateInventory])
 
   const types = useMemo(() => {
     // Options come only from schools that match the other active filters, so no option leads to an empty list.
@@ -224,6 +229,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
   }, [indexed, filter, region, areaFilter, stage, dq])
 
   const shown = list.slice(0, visibleCount)
+  const nearestCurrent = nearestSchool && allSchools.some(school => school === nearestSchool.school) ? nearestSchool : null
 
   return (
     <div className="space-y-4">
@@ -309,6 +315,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
         </div>
       )}
 
+      {sub === 'dir' && <PlaceCoordinateDirectory kind="school" lang={lang} />}
       {sub === 'dir' && (
         <div className="rf-pane-in w-full min-w-0 space-y-3">
           <div data-testid="school-source-status" role="status" className={'space-y-2 rounded-2xl border p-3 text-xs leading-6 ' + (bulkState === 'ready' && managedState === 'ready' && egyptState !== 'failed' ? 'border-slate-200 bg-slate-50 text-slate-700 dark:border-night-line dark:bg-night-2 dark:text-slate-200' : 'border-amber-200 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100')}>
@@ -326,15 +333,16 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-mint-wash/50 p-3 text-xs dark:bg-night">
               <div>
                 <p className="flex items-center gap-1 font-extrabold text-nile dark:text-white"><MapPin size={14} aria-hidden="true" />{trEn('ترتيب تقريبي للمدارس حسب موقعك (GPS)', lang)}</p>
-                {nearestSchool ? (
+                {nearestCurrent ? (
                   <>
-                  <p className="mt-0.5 text-xs font-bold text-brand">{schoolDisplayName(nearestSchool.school.name)}{nearestSchool.school.coordinatesVerified === true ? ` (${kmLabel(nearestSchool.km, en)} ${en?'km':'كم'})` : ` (${en?'about':'تقريباً'} ${kmLabel(nearestSchool.km, en)} ${en?'km':'كم'}، ${en?'by':'حسب إ'}حداثيات من دليل قديم غير مؤكدة. مش ترتيب دقيق، راجع عنوان المدرسة قبل ما تروح)`}</p>
-                  {(nearestSchool.school.address || nearestSchool.school.area) && <p className="text-xs text-slate-600 dark:text-slate-300">{nearestSchool.school.address || nearestSchool.school.area}</p>}
-                  {/* No map affordance without a sourced, dated pin: an unverified school shows its address and nothing that looks like directions. */}
-                  {nearestSchool.school.coordinatesVerified === true && <a href={`https://www.google.com/maps/dir/?api=1&destination=${nearestSchool.school.lat},${nearestSchool.school.lng}`} target="_blank" rel="noreferrer" className="mt-1 inline-flex min-h-11 items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><MapPin size={14} aria-hidden="true" />{trEn('افتح في الخرائط', lang)}</a>}
+                  <p className="mt-0.5 text-xs font-bold text-brand">{schoolDisplayName(nearestCurrent.school.name)} ({kmLabel(nearestCurrent.km, en)} {en ? 'km' : 'كم'})</p>
+                  {(nearestCurrent.school.address || nearestCurrent.school.area) && <p className="text-xs text-slate-600 dark:text-slate-300">{nearestCurrent.school.address || nearestCurrent.school.area}</p>}
+                  {nearestCurrent.school.coordinateEntry
+                    ? <PlaceCoordinateLabel entry={nearestCurrent.school.coordinateEntry} lang={lang} directions />
+                    : <a href={`https://www.google.com/maps/dir/?api=1&destination=${nearestCurrent.school.lat},${nearestCurrent.school.lng}`} target="_blank" rel="noreferrer" className="mt-1 inline-flex min-h-11 items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><MapPin size={14} aria-hidden="true" />{trEn('افتح في الخرائط', lang)}</a>}
                   </>
                 ) : (
-                  <p className="text-xs text-slate-500">{trEn('الترتيب بالمسافة التقريبية. إحداثيات كتير من المدارس غير مؤكدة، فاتأكد من العنوان قبل ما تروح.', lang)}</p>
+                  <p className="text-xs text-slate-500">{en ? 'Only schools with a building pin are ranked.' : 'الترتيب للمدارس اللي ليها دبوس لموقع المبنى بس.'}</p>
                 )}
               </div>
               <button type="button" disabled={locBusy} onClick={async () => {
@@ -348,7 +356,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
                     return
                   }
                   let best = null, min = Infinity
-                  allSchools.filter(s => hasCatalogCoordinates(s) && !s.coordinateConflict).forEach(sc => {
+                  allSchools.filter(s => hasCatalogCoordinates(s) && (s.coordinateEntry ? isBuildingCoordinate(s.coordinateEntry) : s.coordinatesVerified === true) && !s.coordinateConflict && s.schoolEdit?.verification !== 'unconfirmed').forEach(sc => {
                     const d = haversineKm(c.lat, c.lng, sc.lat, sc.lng)
                     if (d !== null && d < min) { min = d; best = sc }
                   })
@@ -403,6 +411,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
               {s.schoolEdit?.verification!=='unconfirmed'&&!Object.keys(schoolFieldEvidence(s)).length && <CatalogEvidence record={s} lang={lang}/>}
               {s.schoolEdit?.verification==='unconfirmed'&&<p data-testid="school-manual-entry" className="text-xs leading-5 text-amber-700 dark:text-amber-300">{trEn('اتعدّلت يدويًا ولسه ما اتأكدتش ·', lang)} <bdi dir="auto" className="whitespace-nowrap">{arDate(s.schoolEdit.sourceDate)}</bdi></p>}
               {s.address && <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">{fixHamza(s.address)}</p>}
+              {s.coordinateEntry && <PlaceCoordinateLabel entry={s.coordinateEntry} lang={lang} />}
               {(schoolStages(s).length > 0 || s.gender) && <p className="mb-2 flex items-start gap-1.5 text-xs text-slate-600 dark:text-slate-300"><Layers size={13} className="mt-0.5 shrink-0" aria-hidden="true" /><span>{[schoolStages(s).join(en?', ':'، '), s.gender].filter(Boolean).join(' · ')}</span></p>}
               {!s.sourceUrl && !s.source && !Object.keys(schoolFieldEvidence(s)).length && (s.address||s.phone||hasCatalogCoordinates(s)) && <p className="mb-2 text-xs text-amber-700 dark:text-amber-300" data-testid="school-contact-unsourced">{trEn('بعض بيانات الدليل قديمة أو غير مؤكدة. أي مراجعة مسجلة تخص حقولها فقط، ومش تأكيد للإحداثيات أو المصروفات. راجع الجهة قبل ما تروح.', lang)}</p>}
               {!!Object.keys(schoolFieldEvidence(s)).length && <div className="mb-2 space-y-1 text-xs leading-5 text-brand dark:text-mint" data-testid="school-field-evidence">
@@ -413,7 +422,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
               {(() => { const f = feeView(s); return f ? <FeeBlock f={f} lang={lang} /> : null })()}
               {!s.feeInfo && s.fees && <div className="mb-2 rounded-xl bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><p className="font-bold">{trEn('المصروفات:', lang)} {s.fees}</p><p className="text-xs opacity-80">{trEn('مصروفات تقريبية استرشادية — قد تختلف حسب المرحلة والصف، راجع المدرسة', lang)}</p></div>}
               <div className="mt-3 flex flex-wrap gap-2 border-t border-line pt-3 dark:border-night-line">
-                {hasCatalogCoordinates(s) && s.coordinatesVerified === true && <a href={`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />{trEn('الموقع', lang)}</a>}
+                {hasCatalogCoordinates(s) && (s.coordinateEntry ? isBuildingCoordinate(s.coordinateEntry) : s.coordinatesVerified === true) && !s.coordinateConflict && s.schoolEdit?.verification !== 'unconfirmed' && <a href={`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />{trEn('الموقع', lang)}</a>}
                 {telHref(s.phone) && <a href={telHref(s.phone)} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700" dir="ltr"><Phone size={14} />{s.phone}{!s.sourceUrl && !s.source && !schoolFieldEvidence(s).phone && <span className="text-xs font-semibold text-amber-700 dark:text-amber-300">{trEn('(غير مؤكد)', lang)}</span>}</a>}
                 {/^https?:\/\//i.test(s.url || s.sourceUrl || '') && <a href={s.url || s.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700"><ExternalLink size={14} />{trEn('المصدر / الموقع', lang)}</a>}
                 <button onClick={() => { const t = s.type || ""; setFlowId(/نيل|يابان|stem/i.test(t) ? "nile_ejs_stem" : /حكوم|تجريب/i.test(t) ? "gov_first" : "priv_first"); setSub("wizard"); }} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-brand-ink dark:text-mint">{trEn('شروط التقديم والأوراق', lang)}</button>

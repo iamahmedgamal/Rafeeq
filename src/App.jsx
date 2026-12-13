@@ -15,6 +15,7 @@ import {mergeServiceRequestCases,mergeBundledRequestCases} from './utils/service
 import {SERVICE_REQUEST_CASES} from './data/serviceRequestCases'
 import Places from './components/Places'
 import OfficesDirectory from './components/OfficesDirectory'
+import PlaceCoordinateDirectory from './components/PlaceCoordinateDirectory'
 import {mergeServiceCatalog,remoteServiceFields} from './utils/serviceCatalog'
 import {dynamicDuration} from './utils/feeDuration'
 import {normalizeOptions,channelBadge,docText,docIf,docCondition,docCitation,docCitationUrl,sourceLabelWithDomain,channelLinkLabel,overlayVariants,overlayServices} from './utils/serviceTemplate'
@@ -541,6 +542,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
         <div className="flex flex-col gap-2">
           <button onClick={()=>setView('trips')} className="inline-flex min-h-11 w-full items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-brand/15 px-2 text-xs font-bold text-brand-ink dark:text-mint"><ShoppingBag size={14}/>{liveTrips.length?`مشاويري (${liveTrips.length})`:'مشاويري'}</button>
           <NearestOffice lang={lang} inline single/>
+          <PlaceCoordinateDirectory lang={lang} />
         </div>
         {onOpenCommunity&&<button onClick={onOpenCommunity} className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-line bg-white px-3 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-mint"><span className="inline-flex items-center gap-1.5"><MessageSquare size={14} aria-hidden="true"/>{lang==='en'?'Ask someone who filed it':'اسأل مجرب'}</span><span className="text-xs font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?'People who filed the same paper':'تجارب الناس في نفس الورق'}</span></button>}
       </div>

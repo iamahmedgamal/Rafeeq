@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Compass, MapPin, Phone } from 'lucide-react'
-import { PLACES_BY_SERVICE } from '../data/places'
 import { BUILTIN } from '../data/services'
 import { getCurrentCoords } from '../utils/location'
-import { placeMapUrl } from '../utils/placeDiscovery'
+import { placeMapUrl, placePinVerified } from '../utils/placeDiscovery'
+import { PlaceCoordinateLabel } from './PlaceCoordinateDirectory'
+import { loadPlaceCoordinateInventory, matchPlaceCoordinate, withPlaceCoordinate } from '../utils/placeCoordinateInventory.js'
 import { telHref } from '../utils/telHref'
 import { nearestAcross, distanceLabel } from '../utils/nearest'
 import { haptic } from '../utils/haptics'
@@ -30,8 +31,10 @@ export default function NearestOffice({ lang = 'ar', inline = false, single = fa
     haptic(10); setBusy(true); setResult(null)
     const res = await getCurrentCoords()
     if (!res.ok) { setResult({ error: res.error }); setBusy(false); return }
+    const inventory = await loadPlaceCoordinateInventory().catch(() => null)
+    const verifiedOffices = allOffices.map(place => withPlaceCoordinate(place, matchPlaceCoordinate(inventory, place, 'office'))).filter(place => placePinVerified(place))
     const many = single ? { perKind: 1, total: 1 } : { perKind: 3, total: 3 }
-    const hits = nearestAcross([{ kind: 'office', label: en ? 'Office' : 'مكتب', items: allOffices }], res.lat, res.lng, many)
+    const hits = nearestAcross([{ kind: 'office', label: en ? 'Office' : 'مكتب', items: verifiedOffices }], res.lat, res.lng, many)
     setResult(hits.length ? { hits } : { error: en ? 'No usable office coordinates to compare yet.' : 'مفيش إحداثيات مكاتب صالحة للمقارنة دلوقتي. ابحث بالاسم والعنوان.' })
     setBusy(false)
   }
@@ -57,6 +60,7 @@ export default function NearestOffice({ lang = 'ar', inline = false, single = fa
         <div className="min-w-0">
           <p className={'break-words ' + (single ? 'text-sm font-extrabold' : 'font-bold')}>{fixHamza(h.name)}</p>
           <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{SERVICE_NAMES[h.item.serviceId] ? SERVICE_NAMES[h.item.serviceId] + ' · ' : ''}<span dir="ltr">{distanceLabel(h.km, lang)}</span></p>
+          {h.item.coordinateEntry && <PlaceCoordinateLabel entry={h.item.coordinateEntry} lang={lang} />}
           {single && h.item.hours && <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{h.item.hours}</p>}
           {single && h.item.address && <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{en ? 'Address: ' : 'العنوان: '}{h.item.address}</p>}
         </div>
@@ -65,7 +69,7 @@ export default function NearestOffice({ lang = 'ar', inline = false, single = fa
           {placeMapUrl(h.item)&&<a href={placeMapUrl(h.item)} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><MapPin size={13} aria-hidden="true"/>{en ? 'Directions' : 'ودّيني'}</a>}
         </div>
       </li>)}</ul>
-      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{en ? 'Coordinates are approximate, not live status. Confirm before you go.' : 'الإحداثيات تقريبية ومش حالة تشغيل حية. اتأكد من المكتب قبل ما تتحرك.'}</p>
+      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{en ? 'Distance is in a straight line. Check opening hours before leaving.' : 'المسافة خط مستقيم. اتأكد من المكتب قبل ما تتحرك.'}</p>
     </div>}
   </Wrap>
 }

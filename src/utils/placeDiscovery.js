@@ -1,6 +1,8 @@
 import {hasCatalogCoordinates} from './catalogBrowse.js'
+import {isBuildingCoordinate} from './placeCoordinateInventory.js'
 import {isValidHttpsUrl,isValidIsoDate} from './dataValidation.js'
 export function placePinVerified(place,now=Date.now()){
+ if(place?.coordinateEntry)return isBuildingCoordinate(place.coordinateEntry)
  const date=place?.coordinateVerifiedAt
  return place?.coordinatesVerified===true&&hasCatalogCoordinates(place)&&isValidHttpsUrl(place.coordinateSourceUrl)&&isValidIsoDate(date)&&Date.parse(date)<=now&&now-Date.parse(date)<=180*86400000
 }
