@@ -39,3 +39,10 @@ test('B4 full-cap AI response is explicitly a sample and reason keys cannot poll
  assert.equal(result.total,AI_STATS_SAMPLE_LIMIT);assert.equal(result.partial,true)
  assert.equal(Object.getPrototypeOf(result.reasons),Object.prototype);assert.equal(result.reasons.__proto__,AI_STATS_SAMPLE_LIMIT)
 })
+
+test('the assistant card cannot pay for thousands of documents on one open', () => {
+  // 2000 rows per open was the third biggest line in the daily read bill. The card answers "is the assistant healthy
+  // today", and a smaller recent sample answers it just as well, saying `partial` when it does not cover the window.
+  assert.ok(AI_STATS_SAMPLE_LIMIT <= 500, `sample limit is ${AI_STATS_SAMPLE_LIMIT}, expected 500 or fewer`)
+  assert.ok(AI_STATS_SAMPLE_LIMIT >= 100, 'too small a sample makes the medians noise')
+})

@@ -1,7 +1,12 @@
 import { fromFsDoc } from './_firebaseAdmin.js'
 import { summarizeAiWindow } from '../src/admin/aiUsageMetrics.js'
 
-export const AI_STATS_SAMPLE_LIMIT = 2000
+// How many of the last seven days of AI usage rows one call is allowed to read. This was 2000, and it was the third
+// biggest line in the daily read bill: every dashboard open that showed the assistant card paid for up to 2000
+// documents. The card reports medians and a fallback share, which 400 recent rows describe as well as 2000 for the
+// question it answers ("is the assistant healthy today"), and when the sample does not cover the window the answer
+// already says `partial: true` and the screen prints the cap it used.
+export const AI_STATS_SAMPLE_LIMIT = 400
 // The current server writer stores ts as an ISO string. Never turn a failed query into []/zero.
 export async function readAiUsageStats(base, headers, now = Date.now(), fetcher = fetch) {
   const lower = new Date(now - 7 * 864e5).toISOString(), upper = new Date(now).toISOString()
