@@ -351,7 +351,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                 {/* Muse, 13 Dec: a 32dp capsule with 15sp inside it. Its fill, its border and its horizontal padding are not
                 decided, so it carries none of them yet - no background, no border, no invented padding - and reads as the
                 clock until she gives them. */}
-              <span data-testid="home-prayer-clock-capsule" className="rf-num inline-flex h-8 shrink-0 items-center justify-center whitespace-nowrap rounded-full text-[15px] font-bold leading-none">{prayerClock}{prayerPeriod?<span className="ms-[3px] text-[13px] font-semibold leading-none">{prayerPeriod}</span>:null}</span>
+              <span data-testid="home-prayer-clock-capsule" className="rf-num inline-flex h-8 shrink-0 items-center justify-center whitespace-nowrap rounded-[16px] border-0 bg-[#F4B942] px-3 text-[15px] font-bold leading-none">{prayerClock}{prayerPeriod?<span className="ms-[3px] text-[13px] font-semibold leading-none">{prayerPeriod}</span>:null}</span>
               </div>
               {/* role=timer, aria-live=off: a screen reader gets the words from remainingAr, never a second-by-second
                   announcement. Each digit sits in a fixed cell so nothing on this line can shift. */}
@@ -362,10 +362,10 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
             :<><p className="mt-2 text-[18px] font-bold leading-[22px]">{t('tapForPrayer')}</p>{locDenied&&<p data-testid="home-location-denied" className="mt-1 text-[12px] font-normal leading-4" style={{color:'var(--rf-card-2nd-ink)'}}>{LOCATION_DENIED_HINT}</p>}</>}
           {/* v5 §1.1 item 2: the bar sits under the countdown row, not pinned to the card's bottom edge (no mt-auto),
               2dp and rounded, the card's own track and amber, width from prayerProgress and a 1s linear transition. */}
-          {np&&prayerProgress&&<div role="progressbar" aria-label={`الوقت الباقي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={100-prayerProgress.pct} className="mt-5 h-[2px] w-full shrink-0 overflow-hidden rounded-full" style={{background:'var(--rf-card-amber-track)'}}>
+          {np&&prayerProgress&&<div role="progressbar" aria-label={`الوقت الباقي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={100-prayerProgress.pct} className="mt-[14px] h-[2px] w-full shrink-0 overflow-hidden rounded-full" style={{background:'var(--rf-card-amber-track)'}}>
             <div className="rf-prayer-fill h-full rounded-full" style={{width:`${100-prayerProgress.pct}%`,background:'var(--rf-card-amber)'}}/>
           </div>}
-          {liveLine&&<p data-testid="home-live-line" className="rf-prayer-live mt-4"><span className="rf-prayer-live-occasion">{liveLine.occasion}</span>{liveLine.detail?<><span className="rf-prayer-live-sep">·</span>{liveLine.detail}</>:null}</p>}
+          {liveLine&&<p data-testid="home-live-line" className="rf-prayer-live mt-3"><span className="rf-prayer-live-occasion">{liveLine.occasion}</span>{liveLine.detail?<><span className="rf-prayer-live-sep">·</span>{liveLine.detail}</>:null}</p>}
         </button>
       </section>}
       {/* Ahmed, 9 Dec (17:11 video): the place left the card's green foot and the dollar left its own row. One

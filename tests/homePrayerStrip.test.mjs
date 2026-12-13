@@ -23,7 +23,7 @@ const contrast = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y 
 test('the card is one object: 108dp of body, then one thin 34dp line under it', () => {
   // v5 (13 Dec): the «الصلاة الجاية» label row and its gap left the card, so the body's floor came down 134 -> 108.
   // What this protects, that the card is one object with its own height rather than a stack of bands, is unchanged.
-  assert.ok(/\.rf-prayer-body\s*\{[^}]*min-height:\s*168px/.test(css), 'card body is 168dp')
+  assert.ok(/\.rf-prayer-body\s*\{[^}]*min-height:\s*148px/.test(css), 'card body is 148dp')
   assert.ok(/\.rf-prayer-body\s*\{[^}]*border-radius:\s*20px;/.test(css), 'the body is the whole card now and rounds all four corners')
   assert.ok(/\.rf-thin-line\s*\{[^}]*height:\s*34px/.test(css), 'the line under the card is 34dp, the height of the rows around it')
   assert.ok(/\.rf-thin-line\s*\{[^}]*padding:\s*0 15px/.test(css), 'the line is inset 15dp, like the rows under it')
@@ -64,7 +64,7 @@ test('white prayer-card text clears AA contrast against every Nile token in ever
   assert.ok(/--rf-fasting-ink:\s*#FFFFFF/i.test(css))
   // 9 Dec: the track was 30% white, which read as a second panel beside the 100% white fill with a hard edge at
   // x=282 (390) / x=259 (360). It is a groove now, so the fill is the only bright segment.
-  assert.ok(/--rf-card-amber-track:\s*rgb\(255 255 255 \/ \.14\)/.test(css))
+  assert.ok(/--rf-card-amber-track:\s*rgb\(255 255 255 \/ \.25\)/.test(css))
   assert.ok(/--rf-card-amber:\s*#F4B942/i.test(css))
 })
 

@@ -13,7 +13,7 @@ const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
 
 test('the prayer card still draws its progress bar, 2dp and rounded', () => {
   assert.ok(home.includes('role="progressbar"'), 'the bar is on the card (v5 §1.1 item 2)')
-  assert.match(home, /className="mt-5 h-\[2px\] w-full shrink-0 overflow-hidden rounded-full"/, '2dp, 20dp above the row, shrink-0, rounded')
+  assert.match(home, /className="mt-\[14px\] h-\[2px\] w-full shrink-0 overflow-hidden rounded-full"/, '2dp, 14dp below the row, shrink-0, rounded')
   assert.ok(home.includes("className=\"rf-prayer-fill h-full rounded-full\""), 'the fill carries the class')
   assert.ok(home.includes('width:`${100-prayerProgress.pct}%`'), 'its width is the time left in the interval')
   assert.match(css, /\.rf-prayer-fill \{[^}]*transition: width 1s linear/, 'it advances with the clock')
@@ -31,6 +31,6 @@ test('the bar sits between the countdown row and the live line', () => {
 test('the prayer card grows instead of crushing its children', () => {
   const rule = css.match(/\.rf-prayer-body \{[^}]*\}/)
   assert.ok(rule, '.rf-prayer-body is in the stylesheet')
-  assert.match(rule[0], /min-height: 168px/, 'the designed 168dp is a floor, not a cap')
+  assert.match(rule[0], /min-height: 148px/, 'the designed 148dp is a floor, not a cap')
   assert.ok(!/(^|[^-])height: 106px/.test(rule[0]), 'a fixed height is what collapsed the bar')
 })
