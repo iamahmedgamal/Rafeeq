@@ -1,24 +1,28 @@
-import GuideFinder from './GuideFinder'
-import { SITE_NAV } from '../data/siteNav.js'
+// Public marketing site (rafeeq web root). One job: introduce the app and hand the visitor the download.
+// Nothing here searches or browses the app's own content; the sections only show what is inside, with real
+// screenshots from the current build in /public/landing/screens. Support is two big buttons at the foot of
+// the page, straight to the payment services, never a page or a dialog in between.
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { liveConfiguration, liveSection } from '../utils/liveControl'
-// Public marketing site (rafeeq web root). App screenshots live in /public/landing/screens. The build does
-// not re-capture them: each one is a single moment, so a screen showing the date, the exchange rate or a
-// countdown is stale the day after it was taken.
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowLeft, BookOpen, Bot, Check, ChevronDown, Download, Gift, Landmark, Lock, ShieldCheck, Share2, ShoppingBag, Sparkles, Star, Train, Users, X } from 'lucide-react'
+import { ArrowLeft, ArrowUpLeft, BookOpen, Check, ChevronDown, Download, Heart, Landmark, Lock, ShieldCheck, Train, Users, Wallet, X } from 'lucide-react'
 import { doc, getDoc, getDocFromServer, serverTimestamp, setDoc } from 'firebase/firestore'
 import { auth, db } from '../firebase'
 import { downloadOnce, eventDocId, eventMeta, forgetDownloadClick } from '../utils/eventMeta.js'
 import { APK_URL } from '../config'
 import { isValidHttpsUrl } from '../utils/dataValidation'
-// One hour of landing settings on the device: the two documents behind the pricing block and the download card
-// change by hand, rarely, and a visitor does not need them to the second.
-// Counted at build time from the app's data (see vite.config.js): the catalogue length and the governorate list the
-// prayer picker opens on. Neither figure is typed here, and if the build ever stops passing them the page prints
-// nothing rather than a wrong number.
-const SERVICE_COUNT = typeof __RAFEEQ_SERVICE_COUNT__ === 'number' ? __RAFEEQ_SERVICE_COUNT__ : 0
-const GOVERNORATE_COUNT = typeof __RAFEEQ_GOVERNORATE_COUNT__ === 'number' ? __RAFEEQ_GOVERNORATE_COUNT__ : 0
+import { instapayUrlFor, paypalUrlFor } from '../utils/paymentLinks.js'
+import { InstaPayLogo, PayPalLogo } from '../components/PayBrandLogos'
+import { resolveLandingSettings } from './settings'
+import { numberRevealGroups, startCounters } from './motion'
+import { landingCopyDefault, landingCopyLines } from './landingCopy'
+import { PLAN_PRICES } from '../utils/planPricing.js'
+import { normalizeSiteContent, featureCopy } from '../utils/siteContent'
+import './site.css'
+import { apiUrl } from '../utils/apiBase.js'
+
+// One hour of landing settings on the device: the two documents behind the download card and the support
+// buttons change by hand, rarely, and a visitor does not need them to the second.
 const SITE_DOC_TTL_MS = 3600e3
 const SITE_PRICING_KEY = 'rfq_site_pricing_v1'
 const SITE_CFG_KEY = 'rfq_site_app_v1'
@@ -32,27 +36,19 @@ function readCachedSiteDoc(key, now = Date.now()) {
 }
 function writeCachedSiteDoc(key, value) { try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), value })) } catch {} }
 
-import { resolveLandingSettings } from './settings'
-import { numberRevealGroups, startCounters } from './motion'
-import { landingCopyDefault, landingCopyLines } from './landingCopy'
-import { PLAN_PRICES } from '../utils/planPricing.js'
-import { normalizeSiteContent, featureCopy } from '../utils/siteContent'
-import './site.css'
-import { apiUrl } from '../utils/apiBase.js'
-
 // The Play state is not a constant in this file: it comes from settings/app, which the dashboard writes,
 // and resolveLandingSettings has already reduced it to playStoreUrl - empty unless the listing is enabled
 // and the URL is HTTPS. A listing that goes live, or goes back into review, changes without a build.
 
 const SHOTS = {
-  home: '/landing/screens/home.webp',
-  services: '/landing/screens/services.webp',
-  transit: '/landing/screens/transit.webp',
-  worship: '/landing/screens/worship.webp',
-  family: '/landing/screens/family.webp',
-  ai: '/landing/screens/ai.webp',
-  cards: '/landing/screens/cards.webp',
-  dark: '/landing/screens/home_dark.webp'
+  home: '/landing/screens/home.svg',
+  waraq: '/landing/screens/waraq.svg',
+  transit: '/landing/screens/transit.svg',
+  worship: '/landing/screens/worship.svg',
+  account: '/landing/screens/account.svg',
+  expenses: '/landing/screens/expenses.svg',
+  qibla: '/landing/screens/qibla.svg',
+  listen: '/landing/screens/listen.svg'
 }
 
 function Phone({ src, alt, className = '', eager = false }) {
@@ -61,7 +57,7 @@ function Phone({ src, alt, className = '', eager = false }) {
   if (!src || failed) return null
   return (
     <div className={'rs-phone ' + className}>
-      <div className="rs-phone-screen"><img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" width="1080" height="2337" onError={() => setFailed(true)} /></div>
+      <div className="rs-phone-screen"><img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" width="780" height="1688" onError={() => setFailed(true)} /></div>
     </div>
   )
 }
@@ -81,9 +77,9 @@ function SocialLogo({ platform, className = '' }) {
 
 function DownloadLink({ href, label, unavailableLabel, onDownload, big = false, className = '' }) {
   const style = 'rs-cta ' + (big ? 'rs-cta-lg ' : '') + className
-  if (!href) return <span className={style + ' opacity-70'}>{unavailableLabel}</span>
+  if (!href) return <span className={style + ' rs-cta-off'}>{unavailableLabel}</span>
   return <a href={href} target="_blank" rel="noreferrer" onClick={onDownload} className={style}>
-    <Download size={big ? 20 : 17} aria-hidden="true" className="shrink-0"/>{label}
+    <Download size={big ? 20 : 17} aria-hidden="true" className="rs-cta-icon"/>{label}
   </a>
 }
 
@@ -105,32 +101,6 @@ function PlayBadge({ href, top, name, size = '' }) {
   return (
     <a href={href} target="_blank" rel="noreferrer" className={cls}>{inner}</a>
   )
-}
-
-function CountUp({ to, prefix = '' }) {
-  const ref = useRef(null)
-  const [n, setN] = useState(0)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced || typeof IntersectionObserver === 'undefined') { setN(to); return }
-    let raf
-    const io = new IntersectionObserver(entries => {
-      if (!entries.some(e => e.isIntersecting)) return
-      io.disconnect()
-      const t0 = performance.now()
-      const tick = now => {
-        const p = Math.min(1, (now - t0) / 1500)
-        setN(Math.round(to * (1 - Math.pow(1 - p, 3))))
-        if (p < 1) raf = requestAnimationFrame(tick)
-      }
-      raf = requestAnimationFrame(tick)
-    }, { threshold: 0.4 })
-    io.observe(el)
-    return () => { io.disconnect(); if (raf) cancelAnimationFrame(raf) }
-  }, [to])
-  return <span ref={ref}>{prefix}{n}</span>
 }
 
 export function logDownloadClick(version) {
@@ -178,7 +148,6 @@ export default function SiteLanding() {
   const [cfg, setCfg] = useState({ apkUrl: APK_URL, playStoreUrl: '', fbUrl: '', igUrl: '', ttUrl: '', ytUrl: '', landingTitle: '', landingSubtitle: '', landingBadge: '', landingCta: '', landingNotice: '', landingShowPlans: true, landingShowFaq: true, landingShowSupport: true, proPriceMonthly: PLAN_PRICES.monthlyEgp, proPriceYearly: PLAN_PRICES.yearlyEgp })
   const [pricing, setPricing] = useState(null)
   const [androidRelease,setAndroidRelease]=useState(null)
-  const [feature, setFeature] = useState('services')
   const [faq, setFaq] = useState(0)
   const [menu, setMenu] = useState(false)
   const menuButton = useRef(null)
@@ -220,7 +189,7 @@ export default function SiteLanding() {
     const { lang: previousLang, dir: previousDir } = root
     root.lang = lang
     root.dir = en ? 'ltr' : 'rtl'
-    document.title = en ? 'Rafeeq — your everyday companion in Egypt' : 'رفيق — كل مشاويرك ومصالحك في تطبيق واحد'
+    document.title = en ? 'Rafeeq — with you at every step' : 'رفيق — معاك في كل خطوة'
     return () => { root.lang = previousLang; root.dir = previousDir }
   }, [lang, en])
 
@@ -228,8 +197,7 @@ export default function SiteLanding() {
     // no dep array: late-rendered reveals (e.g. dashboard FAQs after settings load) get observed too
     const els = Array.from(document.querySelectorAll('.rs-reveal:not(.rs-in)'))
     if (!els.length) return
-    // Numbers the reveals inside each group so the list arrives in order, and walks the two hero figures up once
-    // (see site/motion.js).
+    // Numbers the reveals inside each group so the list arrives in order (see site/motion.js).
     numberRevealGroups()
     const stopCounters = startCounters()
     const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -251,82 +219,60 @@ export default function SiteLanding() {
   const trackDl = event => { lastDownload.current = event.currentTarget; logDownloadClick(androidRelease?.version); setInstallHelp(true) }
   const socials = [['Facebook', 'فيسبوك', cfg.fbUrl || 'https://www.facebook.com/app.rafeeq'], ['Instagram', 'إنستجرام', cfg.igUrl || 'https://www.instagram.com/app.rafeeq'], ['TikTok', 'تيك توك', cfg.ttUrl || 'https://www.tiktok.com/@app.rafeeq'], ['Threads', 'ثريدز', cfg.threadsUrl || 'https://www.threads.com/@app.rafeeq'], ['X', 'إكس', cfg.xUrl || 'https://x.com/app_rafeeq'], ['YouTube', 'يوتيوب', cfg.ytUrl]].filter(([, , href]) => isValidHttpsUrl(href))
 
+  // The five things the app is for, in the app's own words. Copy the dashboard already holds for a section
+  // still wins where it exists, and a section the dashboard hid or put under maintenance stays that way.
   const FEATURES = [
-    { id: 'services', icon: Landmark, title: tx('المصالح الحكومية', 'Government services'), body: tx('أدلة للأوراق والخطوات والرسوم المتاحة، مع مصادر وتواريخ مراجعة حيث تتوفر. اتأكد من الجهة الرسمية قبل ما تروح.', 'Guides to available papers, steps and fees, with sources and review dates where available. Check with the official authority before visiting.'), points: [tx('أوراق الأحوال المدنية والمرور والشهر العقاري وغيرها', 'Civil status, traffic, notary services and more'), tx('الرسوم المتاحة بتاريخ مراجعتها، وغير المؤكدة معلّمة بوضوح', 'Available fees with review dates; unconfirmed clearly flagged'), tx('شارك المطلوب مع أي حد على واتساب', 'Share the checklist on WhatsApp')] },
-    { id: 'transit', icon: Train, title: tx('المواصلات', 'Getting around'), body: tx('أروح إزاي؟ المترو والمونوريل والترددي والقطارات ومواقف المحافظات، في شاشة واحدة.', 'Metro, monorail, BRT, trains and regional hubs in one screen.'), points: [tx('محطات المترو والتحويلات وأسعار التذاكر', 'Metro stations, transfers and fares'), tx('أقرب محطة لموقعك', 'Nearest station to you'), tx('خطوط يقترحها الناس ويراجعها فريق رفيق', 'Community-suggested routes, reviewed by the team')] },
-    { id: 'worship', icon: BookOpen, title: tx('الصلاة والمصحف', 'Prayer & Quran'), body: tx('مواقيت الصلاة لمحافظتك بتنبيه صوتي، وصفحات المصحف المحفوظة للقراءة أوفلاين، والأذكار والمسبحة.', 'Prayer times with audio alerts, saved Mushaf pages for offline reading, adhkar and tasbih.'), points: [tx('احفظ صفحات المصحف للقراءة من غير نت', 'Save Mushaf pages to read offline'), tx('تنبيه لكل صلاة تختار صوته', 'Per-prayer alert with your chosen sound'), tx('منظم ختمة', 'Khatma planner')] },
-    { id:'cards', icon:Share2, title:tx('بطاقات رفيق','Rafeeq cards'), body:tx('بطاقات معلومات مختصرة بروابط جاهزة للمشاركة مع أهلك وصحابك.','Short info cards with links ready to share with family and friends.'), points:[tx('بطاقات بمحتوى من أقسام رفيق','Cards with content from Rafeeq sections'),tx('مشاركة برابط في ثوانٍ','Share by link in seconds')] },
-    { id: 'products', icon: ShoppingBag, title: tx('بدّل منتجك','Products & alternatives'), body: tx('دليل للمنتجات وبدائلها بالمصادر وتواريخ المراجعة حيث تتوفر.','A directory of products and their alternatives with sources and review dates where available.'), points: [tx('بحث بالاسم أو الباركود','Search by name or barcode'),tx('بدائل محلية موثقة بالمصادر','Local alternatives documented with sources')] },
-    { id: 'ai', icon: Bot, title: tx('مساعد رفيق الذكي', 'Rafeeq assistant'), body: tx('اسأل بالمصري زي ما بتتكلم: «أطلع فيش إزاي؟» أو «أقرب مترو لرمسيس؟» ويرد عليك من بيانات رفيق.', 'Ask in plain Egyptian Arabic and get answers grounded in Rafeeq’s data.'), points: [tx('بيفتكر المحادثة وتكمّل عليها', 'Remembers the conversation'), tx('يرجع لبيانات رفيق، ومش بديل للمصدر الرسمي', 'Uses Rafeeq data and does not replace official sources'), tx('مجاني بعدد أسئلة يومي', 'Free daily questions')] }
+    { id: 'worship', liveId: 'worship', icon: BookOpen, shot: SHOTS.worship, shotAlt: tx('شاشة العبادات في رفيق: مواقيت الصلاة', 'The worship screen in Rafeeq: prayer times'), title: tx('صلاتك ومصحفك', 'Prayer & Mushaf'), body: tx('مواقيت الصلاة لمكانك، والمصحف كامل، والأذكار والمسبحة واتجاه القبلة والاستماع للقرآن.', 'Prayer times for where you are, the full Mushaf, adhkar, tasbih, qibla and listening.'), points: [tx('تنبيه لكل صلاة تختار صوته', 'An alert for each prayer, in a sound you choose'), tx('المصحف أوفلاين بعد أول تحميل', 'The Mushaf offline after the first download'), tx('اتجاه القبلة واستماع للقرآن', 'Qibla direction and Quran listening')] },
+    { id: 'services', liveId: 'services', icon: Landmark, shot: SHOTS.waraq, shotAlt: tx('شاشة خلّص ورقك في رفيق', 'The papers screen in Rafeeq'), title: tx('خلّص ورقك', 'Get your papers done'), body: tx('قبل ما تنزل من البيت: الورق المطلوب والخطوات والرسوم، وأقرب مكتب ليك.', 'Before you leave home: the papers needed, the steps, the fees, and the nearest office.'), points: [tx('قائمة بالمطلوب لكل خدمة', 'A checklist for each service'), tx('أقرب مكتب على الخريطة', 'The nearest office on the map'), tx('مصادر وتواريخ مراجعة حيث تتوفر', 'Sources and review dates where available')] },
+    { id: 'transit', liveId: 'transit', icon: Train, shot: SHOTS.transit, shotAlt: tx('شاشة المواصلات في رفيق', 'The transit screen in Rafeeq'), title: tx('مواصلاتك', 'Getting around'), body: tx('المترو والقطارات وسوبر جيت والنقل العام والمواقف، من مكان واحد.', 'Metro, trains, SuperJet, public transport and stands, from one place.'), points: [tx('رحلتك بالمترو: المحطات والتحويلات والتذكرة', 'Your metro trip: stations, transfers and the fare'), tx('قطارات وسوبر جيت بمواعيدها', 'Trains and SuperJet with their times'), tx('أقرب محطة أو موقف ليك', 'The nearest station or stand to you')] },
+    { id: 'ask', liveId: 'ask', icon: Users, shot: SHOTS.home, shotAlt: tx('الصفحة الرئيسية في رفيق وفيها اسأل مجرب', 'The Rafeeq home screen with Ask Someone Who Tried'), title: tx('اسأل مجرب', 'Ask someone who tried'), body: tx('سؤالك غالبًا حد جرّبه قبلك. اسأل ناس راحت وخلّصت، وشارك تجربتك لما تخلّص.', 'Someone has usually tried it before you. Ask people who went and got it done, and share yours after.'), points: [tx('تجارب حقيقية من مستخدمين', 'Real experiences from users'), tx('اسأل قبل ما تتحرك', 'Ask before you set out')] },
+    { id: 'expenses', liveId: 'expenses', icon: Wallet, shot: SHOTS.expenses, shotAlt: tx('شاشة مصروفاتي في رفيق', 'The expenses screen in Rafeeq'), title: tx('مصروفاتك', 'Your spending'), body: tx('سجّل مصروفك في ثواني، وشوف صرفت كام النهاردة وكام طول الشهر.', 'Log an expense in seconds, and see what today and the month cost you.'), points: [tx('مصروفات النهاردة على الرئيسية', "Today's spending on the home screen"), tx('ميزانية وتصنيفات على مزاجك', 'A budget and categories your way')] }
   ].map(row => {
-    const section=liveSection(live,row.id==='ai'?'ask':row.id,lang)
+    const section=liveSection(live,row.liveId,lang)
     const own=featureCopy(siteContent,row.id,lang,{title:row.title,body:row.body})
     return { ...row, title:section.title||own.title, body:own.body, state:section.state, maintenance:section.message }
   }).filter(row=>row.state!=='hidden')
-  const active = FEATURES.find(f => f.id === feature) || FEATURES[0]
+
+  const SCREENS = [
+    [SHOTS.home, tx('الرئيسية', 'Home')],
+    [SHOTS.worship, tx('العبادات', 'Worship')],
+    [SHOTS.waraq, tx('خلّص ورقك', 'Papers')],
+    [SHOTS.transit, tx('المواصلات', 'Transit')],
+    [SHOTS.expenses, tx('مصروفاتي', 'Expenses')],
+    [SHOTS.qibla, tx('اتجاه القبلة', 'Qibla')],
+    [SHOTS.listen, tx('الاستماع', 'Listening')],
+    [SHOTS.account, tx('حسابي', 'My account')]
+  ]
+
   const links = [
-    active && ['#features', tx('المميزات', 'Features')],
-    ...SITE_NAV.map(({ href, ar, en: enLabel }) => [href, tx(ar, enLabel)]),
+    ['#features', tx('المزايا', 'Features')],
+    ['#screens', tx('شوف التطبيق', 'See the app')],
     ['#how', tx('إزاي تبدأ', 'Get started')],
-    cfg.landingShowFaq !== false && ['#faq', tx('الأسئلة', 'FAQ')]
+    cfg.landingShowFaq !== false && ['#faq', tx('الأسئلة', 'FAQ')],
+    ['#support', tx('ادعم رفيق', 'Support Rafeeq')]
   ].filter(Boolean)
 
   const FAQ = [...customFaqs,
-    [tx('رفيق مجاني؟', 'Is Rafeeq free?'), tx('أيوه، الأقسام الأساسية مجانية.', 'Core sections are free.')],
-    [tx('هل رفيق تطبيق حكومي؟', 'Is Rafeeq a government app?'), tx('لأ. رفيق تطبيق مصري مستقل ومش تابع لأي جهة حكومية. المصادر وتواريخ المراجعة بتظهر حيث تتوفر، وفيه بيانات لسه محتاجة تحقق. اتأكد من المصدر الرسمي قبل أي إجراء.', 'Rafeeq is independent, not a government app. Sources and review dates appear where available; some data still needs verification. Check official sources before acting.')],
-    [tx('أنزّله إزاي على أندرويد؟', 'How do I install it on Android?'), tx('اضغط «حمّل التطبيق»، افتح الملف بعد ما يخلص، ولو الموبايل سألك اسمح بالتثبيت من المتصفح، وبعدين «تثبيت». التحديثات الجاية بتوصلك من جوه التطبيق.', 'Tap Download, open the file, allow installs from your browser if asked, then Install. Future updates arrive inside the app.')],
-    [tx('بيشتغل من غير نت؟', 'Does it work offline?'), tx('صفحات المصحف المحفوظة والخزنة متاحين من غير نت. المساعد الذكي وتحديث الأسعار محتاجين نت.', 'Saved Mushaf pages and the vault work offline. The assistant and fee updates need a connection.')],
-    [tx('بياناتي في أمان؟', 'Is my data safe?'), tx('صور الخزنة بتتحفظ على جهازك ومش بتترفع. محادثات المساعد بتتحفظ، فمتكتبش فيها بيانات حساسة. تقدر تحذف حسابك من التطبيق؛ سجلات المعاملات والتدقيق ليها استثناءات موضحة في سياسة الخصوصية.', 'Vault images stay on your device. Assistant chats are stored, so do not enter sensitive data. Account deletion is available in the app; transaction and audit-record exceptions are explained in the privacy policy.')],
+    [tx('رفيق مجاني؟', 'Is Rafeeq free?'), tx('أيوه، الأقسام الأساسية مجانية وبتشتغل من غير حساب.', 'Yes. The core sections are free and work without an account.')],
+    [tx('هل رفيق تطبيق حكومي؟', 'Is Rafeeq a government app?'), tx('لأ. رفيق تطبيق مصري مستقل ومش تابع لأي جهة حكومية. اتأكد من المصدر الرسمي قبل أي إجراء.', 'No. Rafeeq is independent and not part of any government body. Check the official source before acting.')],
+    [tx('أنزّله إزاي على أندرويد؟', 'How do I install it on Android?'), tx('اضغط «حمّل التطبيق»، افتح الملف بعد ما يخلص، ولو الموبايل سألك اسمح بالتثبيت من المتصفح، وبعدين «تثبيت».', 'Tap Download, open the file, allow installs from your browser if asked, then Install.')],
+    [tx('بيشتغل من غير نت؟', 'Does it work offline?'), tx('المصحف بعد أول تحميل وبيانات التطبيق الأساسية شغالين من غير نت. تحديث الأسعار والمواعيد محتاج نت.', 'The Mushaf after its first download and the core app data work offline. Price and timetable updates need a connection.')],
   ]
 
-  const autoRotate = useRef(true)
-  const [paused, setPaused] = useState(false)
-  const hoverPause = useRef(false)
-  const featureIds = useRef([])
-  useEffect(() => { featureIds.current = FEATURES.map(f => f.id) })
-  useEffect(() => {
-    const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced || paused) return
-    const timer = setInterval(() => {
-      if (!autoRotate.current || hoverPause.current || document.visibilityState === 'hidden') return
-      setFeature(current => {
-        const ids = featureIds.current
-        const i = ids.indexOf(current)
-        return ids[(i + 1) % ids.length] || current
-      })
-    }, 7000)
-    return () => clearInterval(timer)
-  }, [paused])
-
   const download = { href: dlUrl, label: dlLabel, unavailableLabel: tx('رابط التحميل قريب', 'Download link coming soon'), onDownload: trackDl }
-  const selectFeatureByKey = event => {
-    const index = FEATURES.findIndex(item => event.target.id === `feature-tab-${item.id}`)
-    if (index < 0) return
-    const forward = en ? 'ArrowRight' : 'ArrowLeft'
-    const back = en ? 'ArrowLeft' : 'ArrowRight'
-    let next
-    if (event.key === 'Home') next = 0
-    else if (event.key === 'End') next = FEATURES.length - 1
-    else if (event.key === forward) next = (index + 1) % FEATURES.length
-    else if (event.key === back) next = (index + FEATURES.length - 1) % FEATURES.length
-    else return
-    event.preventDefault()
-    autoRotate.current = false
-    const id = FEATURES[next].id
-    setFeature(id)
-    document.getElementById(`feature-tab-${id}`)?.focus()
-  }
-
   const playTop = tx('احصل عليه على', 'GET IT ON')
   const playName = tx('Google Play', 'Google Play')
-  // The APK download always renders; the Play badge sits beside it - a real link once the listing is live, a «soon» chip until then.
+  // The APK download always renders; the Play badge sits beside it only once the listing is live.
   const playHref = playStoreUrl
   const playSoonTop = playStoreUrl ? playTop : tx('قريبًا على', 'SOON ON')
-  const heroShot = SHOTS.dark || SHOTS.home
+
+  // Support goes straight to the payment services: the same links the app resolves, from settings/pricing
+  // with the config fallback, and each method the dashboard switched off stays off here too.
+  const showSupport = cfg.landingShowSupport !== false && (pricing?.instapayEnabled !== false || pricing?.paypalEnabled !== false)
 
   return (
     <div className="rs-site" dir={en ? 'ltr' : 'rtl'} lang={en ? 'en' : 'ar'}>
-      <a href="#site-content" onClick={e=>{e.preventDefault();document.getElementById('site-content')?.focus()}} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 focus:text-black">{tx('تخطّى للمحتوى', 'Skip to content')}</a>
+      <a href="#site-content" onClick={e=>{e.preventDefault();document.getElementById('site-content')?.focus()}} className="rs-skip">{tx('تخطّى للمحتوى', 'Skip to content')}</a>
       {liveNotice&&<p className="rs-notice rs-notice-live">{liveNotice}</p>}
       {copy.landingNotice && <div className="rs-notice rs-notice-cfg">{copy.landingNotice}</div>}
 
@@ -340,122 +286,112 @@ export default function SiteLanding() {
             {links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
           </nav>
           <div className="rs-nav-side">
-            <span className="hidden sm:inline-flex items-center gap-2">
-              <DownloadLink {...download} /><PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-sm" />
+            <span className="rs-nav-download">
+              <DownloadLink {...download} />
             </span>
             <button ref={menuButton} onClick={() => setMenu(m => !m)} className="rs-icon-btn rs-mobile-menu-toggle" aria-controls="site-mobile-nav" aria-expanded={menu}>{menu ? <X size={16} /> : <ChevronDown size={16} />}<span>{tx('القائمة', 'Menu')}</span></button>
           </div>
         </div>
-        <nav id="site-mobile-nav" hidden={!menu} aria-label={tx('أقسام الموقع', 'Site sections')} className="rs-mobile-nav lg:hidden">
-          {links.map(([href, label]) => <a key={href} href={href} onClick={() => {setMenu(false);document.getElementById(href.slice(1))?.focus({preventScroll:true})}}>{label}</a>)}
-          <DownloadLink {...download} className="mt-2 w-full" />
-          <div className="mt-2"><PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-sm" /></div>
+        <nav id="site-mobile-nav" hidden={!menu} aria-label={tx('أقسام الموقع', 'Site sections')} className="rs-mobile-nav">
+          {links.map(([href, label]) => <a key={href} href={href} onClick={() => setMenu(false)}>{label}</a>)}
+          <DownloadLink {...download} className="rs-mobile-download" />
         </nav>
       </header>
 
       <main id="site-content" tabIndex={-1}>
       <section id="top" className="rs-hero">
+        <svg className="rs-hero-path" viewBox="0 0 1200 560" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-40 470 C 240 470, 300 300, 560 300 S 920 150, 1080 120" fill="none" />
+          <circle cx="1080" cy="120" r="9" />
+        </svg>
         <div className={'rs-wrap rs-hero-grid'+(showMockups?'':' rs-hero-centered')}>
           <div className="rs-hero-copy">
-            <span className="rs-pill"><Sparkles size={14} aria-hidden="true" />{tx('رفيق لأندرويد','Rafeeq for Android')}</span>
+            <span className="rs-pill"><img src="/brand/rafeeq-symbol-white.svg" width="16" height="16" alt="" />{copy.landingBadge || tx('تطبيق مصري لأندرويد','An Egyptian app for Android')}</span>
             <h1 className="rs-h1">{copy.landingTitle || <>{titleLine1}{' '}<br /><span className="rs-accent">{titleLine2}</span></>}</h1>
             <p className="rs-sub">{copy.landingSubtitle || landingCopyDefault('landingSubtitle', lang)}</p>
-            {(SERVICE_COUNT > 0 || GOVERNORATE_COUNT > 0) && <p className="rs-facts">
-              {SERVICE_COUNT > 0 && <span><b data-rs-count={SERVICE_COUNT}>{SERVICE_COUNT}</b> {tx('خدمة', 'services')}</span>}
-              {SERVICE_COUNT > 0 && GOVERNORATE_COUNT > 0 && <span aria-hidden="true">·</span>}
-              {GOVERNORATE_COUNT > 0 && <span><b data-rs-count={GOVERNORATE_COUNT}>{GOVERNORATE_COUNT}</b> {tx('محافظة', 'governorates')}</span>}
-            </p>}
             <div className="rs-cta-row">
               <DownloadLink {...download} big />
-              {active && <a href="#features" className="rs-ghost">{tx('شوف المميزات', 'See features')}<ArrowLeft size={16} className="ltr:rotate-180" /></a>}
+              <PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" />
+              <a href="#screens" className="rs-ghost">{tx('شوف التطبيق', 'See the app')}<ArrowLeft size={16} aria-hidden="true" className="rs-ghost-arrow" /></a>
             </div>
-            <details className="rs-channels"><summary>إيه الفرق بين النسختين؟</summary><dl><dt>نسخة الموقع · APK</dt><dd>التحديث من جوّه رفيق بموافقتك. الاشتراك المدفوع عن طريق InstaPay أو PayPal.</dd><dt>Google Play{!playHref && ' · قريبًا'}</dt><dd>التحديث والاشتراك المدفوع عن طريق Google Play. نفس الخدمات في النسختين.</dd></dl></details>
-            <GuideFinder />
-            <p className="rs-cta-note">{tx('محتاج أندرويد 8 أو أحدث. اتأكد من مصدر الملف قبل التثبيت.','Requires Android 8 or newer. Verify the file source before installing.')} <a className="rs-inline-link" href="/install.html">{tx('خطوات التثبيت','Install steps')}</a></p>
-            <p className="rs-cta-note">{tx('رفيق دليل مستقل وغير حكومي، ولا يمثل أي جهة رسمية. راجع المصدر الحكومي قبل أي إجراء.', 'Rafeeq is an independent information guide, not a government service. Verify information with the relevant authority before acting.')} <a className="rs-inline-link" href="/official-sources">{tx('المصادر الرسمية','Official references')}</a></p>
-            <p className="rs-play-row"><PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" /></p>
+            <p className="rs-cta-note">{tx('محتاج أندرويد 8 أو أحدث.','Requires Android 8 or newer.')} <a className="rs-inline-link" href="/install.html">{tx('خطوات التثبيت','Install steps')}</a></p>
             <ul className="rs-trust">
-              {[[Check, tx('مجاني', 'Free')], [ShieldCheck, tx('شغال من غير حساب', 'Works without an account')], [BookOpen, tx('مصحف كامل، أوفلاين بعد أول تحميل', 'The full Mushaf, offline after the first download')], [Lock, tx('أوراقك على موبايلك بس', 'Your papers stay on your phone')]].map(([I, l]) => <li key={l}><I size={15} aria-hidden="true" />{l}</li>)}
+              {[[Check, tx('مجاني', 'Free')], [ShieldCheck, tx('من غير حساب', 'No account')], [BookOpen, tx('مصحف كامل أوفلاين بعد أول تحميل', 'Full Mushaf offline after the first download')], [Lock, tx('بياناتك على موبايلك', 'Your data stays on your phone')]].map(([I, l]) => <li key={l}><I size={15} aria-hidden="true" />{l}</li>)}
             </ul>
           </div>
           {showMockups && <>
-            <div className="rs-hero-mobile-shot" aria-hidden="true"><Phone src={heroShot} alt="" className="rs-phone-sm" eager /></div>
+            <div className="rs-hero-mobile-shot" aria-hidden="true"><Phone src={SHOTS.home} alt="" className="rs-phone-sm" eager /></div>
             <div className="rs-hero-art" aria-hidden="true">
               <div className="rs-hero-glow" />
-              <Phone src={heroShot} alt="" className="rs-phone-main" eager />
-              {/* family.webp is pruned from the landing bundle and worship.webp carries the capture date, so the
-                  back phone is the card screen, which carries neither. */}
-              <Phone src={SHOTS.cards} alt="" className="rs-phone-back" />
+              <Phone src={SHOTS.home} alt="" className="rs-phone-main" eager />
+              <Phone src={SHOTS.worship} alt="" className="rs-phone-back" />
             </div>
           </>}
         </div>
       </section>
 
-      {/* One edition, one button: the site serves the APK while the Play listing is not live yet, and the same
-          button becomes the Play listing once it is. The two-edition split existed only for the health features. */}
-      <section className="rs-channel-section" aria-label={tx('نزّل رفيق','Get Rafeeq')}>
-        <div className="rs-wrap">
-          <div className="rs-channel-grid">
-            {playStoreUrl
-              ? <article className="rs-channel-card"><PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg"/></article>
-              : <article className="rs-channel-card rs-channel-full"><DownloadLink {...download} big/></article>}
-          </div>
+      <div className="rs-strip" aria-hidden="true">
+        <div className="rs-strip-track">
+          {[0, 1].map(copyIndex => (
+            <span className="rs-strip-group" key={copyIndex}>
+              {[tx('صلاتك ومصحفك','Prayer & Mushaf'), tx('خلّص ورقك','Papers'), tx('مواصلاتك','Transit'), tx('اسأل مجرب','Ask someone who tried'), tx('مصروفاتك','Expenses'), tx('اتجاه القبلة','Qibla'), tx('الاستماع للقرآن','Listening')].map(word => (
+                <span className="rs-strip-word" key={word}>{word}<i /></span>
+              ))}
+            </span>
+          ))}
         </div>
-      </section>
+      </div>
 
-      <section className="rs-stats" aria-label={tx('رفيق في لمحة', 'Rafeeq at a glance')}>
-        <div className="rs-wrap rs-stats-grid">
-          <div className="rs-stat rs-reveal"><span className="rs-stat-num">{tx('مجاني', 'Free')}</span><span className="rs-stat-label">{tx('الأقسام الأساسية', 'The core sections')}</span></div>
-          <div className="rs-stat rs-reveal"><span className="rs-stat-num">{tx('من غير حساب', 'No account')}</span><span className="rs-stat-label">{tx('تفتحه وتستخدمه على طول', 'Open it and start')}</span></div>
-          <div className="rs-stat rs-reveal"><span className="rs-stat-num">{tx('أوفلاين', 'Offline')}</span><span className="rs-stat-label">{tx('المصحف بعد أول تحميل وبيانات التطبيق الأساسية', 'The Mushaf after the first download, and the core app data')}</span></div>
-        </div>
-      </section>
-
-      {active&&<section id="features" className="rs-section" tabIndex={-1}>
+      <section id="features" className="rs-section" tabIndex={-1}>
         <div className="rs-wrap">
           <header className="rs-sec-head rs-reveal">
-            <p className="rs-eyebrow">{tx('المميزات', 'Features')}</p>
-            <h2 className="rs-h2">{tx('اللي محتاجه كل يوم، مترتب صح', 'What you need every day, organised')}</h2>
-            {showMockups && <p className="rs-lead">{tx('اختار قسم وشوف شكله الحقيقي جوه التطبيق.', 'Pick a section to see the real screen.')}</p>}
+            <p className="rs-eyebrow">{tx('جوّه التطبيق', 'Inside the app')}</p>
+            <h2 className="rs-h2">{tx('اللي بتحتاجه كل يوم، في مكان واحد', 'What you need every day, in one place')}</h2>
           </header>
-          {FEATURES.length > 1 && <button type="button" className="rs-rotation" onClick={()=>{
-            const next = !paused && autoRotate.current
-            autoRotate.current = !next
-            setPaused(next)
-          }}>{paused ? 'تشغيل العرض التلقائي' : 'إيقاف العرض التلقائي'}</button>}
-          <div className="rs-tabs rs-reveal" onFocus={()=>{autoRotate.current=false;setPaused(true)}} role="tablist" aria-label={tx('أقسام التطبيق', 'App sections')} onKeyDown={selectFeatureByKey}>
-            {FEATURES.map(({ id, icon: Icon, title }) => {
-              const selected = id === active.id
-              return <button type="button" key={id} id={`feature-tab-${id}`} role="tab" tabIndex={selected ? 0 : -1}
-                aria-selected={selected} aria-controls="feature-panel" onClick={() => { autoRotate.current = false; setFeature(id) }} className="rs-tab">
-                <Icon size={16} aria-hidden="true"/>{title}
-              </button>
-            })}
+          <div className="rs-features">
+            {FEATURES.map((feature, index) => (
+              <article key={feature.id} className={'rs-feature rs-reveal' + (index % 2 ? ' rs-feature-flip' : '')}>
+                <div className="rs-feature-copy">
+                  <span className="rs-feature-icon"><feature.icon size={24} aria-hidden="true" /></span>
+                  <h3>{feature.title}</h3>
+                  <p>{feature.state==='maintenance' ? (feature.maintenance || tx('القسم تحت الصيانة.','This section is under maintenance.')) : feature.body}</p>
+                  {feature.state==='active' && <ul className="rs-points">{feature.points.map(point => <li key={point}><span className="rs-check"><Check size={12} aria-hidden="true" /></span>{point}</li>)}</ul>}
+                </div>
+                {showMockups && <div className="rs-feature-shot"><Phone src={feature.shot} alt={feature.shotAlt} /></div>}
+              </article>
+            ))}
           </div>
-          <div id="feature-panel" role="tabpanel" aria-labelledby={`feature-tab-${active.id}`} tabIndex={0} className="rs-feature-panel rs-reveal" onMouseEnter={() => { hoverPause.current = true }} onMouseLeave={() => { hoverPause.current = false }} onFocus={() => { hoverPause.current = true }} onBlur={() => { hoverPause.current = false }}>
-            <div>
-              <div key={active.id} className="rs-fade rs-feature-card">
-                <span className="rs-feature-icon"><active.icon size={24} aria-hidden="true" /></span>
-                <h3>{active.title}{active.siteOnly && <span className="rs-site-pill">{tx('في نسخة الموقع دلوقتي', 'Site version for now')}</span>}</h3>
-                <p>{active.state==='maintenance'?(active.maintenance||tx('القسم تحت الصيانة.','This section is under maintenance.')):active.body}</p>
-                <ul className="rs-points">{active.state==='active'&&active.points.map(p => <li key={p}><span className="rs-check"><Check size={12} aria-hidden="true" /></span>{p}</li>)}</ul>
-              </div>
-            </div>
-            {showMockups && active.state==='active' && <div className={'rs-feature-shot'+(SHOTS[active.id]?'':' rs-feature-shot-empty')}>{SHOTS[active.id]&&<Phone key={active.id} src={SHOTS[active.id]} alt={active.title} className="rs-fade" eager />}</div>}
-          </div>
+        </div>
+      </section>
+
+      {showMockups && <section id="screens" className="rs-section rs-screens" tabIndex={-1}>
+        <div className="rs-wrap">
+          <header className="rs-sec-head rs-reveal">
+            <p className="rs-eyebrow">{tx('لقطات حقيقية', 'Real screenshots')}</p>
+            <h2 className="rs-h2">{tx('شوف التطبيق زي ما هو', 'See the app as it is')}</h2>
+            <p className="rs-lead">{tx('اسحب يمين وشمال. دي شاشات التطبيق الحالية، من غير تجميل.', 'Swipe through. These are the current screens, untouched.')}</p>
+          </header>
+        </div>
+        <div className="rs-gallery" role="list" aria-label={tx('شاشات التطبيق', 'App screens')}>
+          {SCREENS.map(([src, label]) => (
+            <figure className="rs-gallery-item rs-reveal" role="listitem" key={src}>
+              <Phone src={src} alt={label} />
+              <figcaption>{label}</figcaption>
+            </figure>
+          ))}
         </div>
       </section>}
 
-      <section id="how" className="rs-section" tabIndex={-1} style={{ background: 'var(--rs-bg-2)' }}>
+      <section id="how" className="rs-section" tabIndex={-1}>
         <div className="rs-wrap">
           <header className="rs-sec-head rs-reveal">
             <p className="rs-eyebrow">{tx('إزاي تبدأ', 'Get started')}</p>
             <h2 className="rs-h2">{tx('3 خطوات وتبقى جاهز', 'Ready in three steps')}</h2>
           </header>
           <ol className="rs-steps">
-            {[[Download, tx('حمّل رفيق', 'Download Rafeeq'), tx('من الزرار هنا، والتحديثات الجاية بتوصلك جوه التطبيق.', 'From the button here; updates arrive inside the app.')],
-              [ShieldCheck, tx('ادخل بجوجل أو من غير حساب', 'Sign in or skip'), tx('التطبيق شغال من غير حساب. الحساب بيحفظ رسايلك ويديلك كود دعوة.', 'Works without an account. Signing in keeps your messages and gives you an invite code.')],
-              [Bot, tx('اختار اللي محتاجه', 'Browse sections'), tx('افتح القسم اللي محتاجه من الصفحة الرئيسية أو البحث.','Open a section from the home screen or search.')]].map(([I, t, b], i) => (
+            {[[Download, tx('حمّل رفيق', 'Download Rafeeq'), tx('من الزرار هنا، والتحديثات بتوصلك جوّه التطبيق.', 'From the button here; updates arrive inside the app.')],
+              [ShieldCheck, tx('افتحه على طول', 'Open it right away'), tx('بيشتغل من غير حساب. الحساب اختياري لو عايز تحفظ رسايلك.', 'It works without an account. Signing in is optional.')],
+              [Check, tx('اختار اللي محتاجه', 'Pick what you need'), tx('صلاة، ورق، مواصلات، مصروفات، أو اسأل مجرب.', 'Prayer, papers, transit, expenses, or ask someone who tried.')]].map(([I, t, b], i) => (
               <li key={t} className="rs-step rs-reveal">
                 <span className="rs-step-num" aria-hidden="true">{i + 1}</span>
                 <span className="rs-step-icon"><I size={21} aria-hidden="true" /></span>
@@ -466,23 +402,7 @@ export default function SiteLanding() {
         </div>
       </section>
 
-      <section className="rs-section" style={{ paddingBlock: 40 }}>
-        <div className="rs-wrap">
-          <div className="rs-invite rs-reveal">
-            <div>
-              <span className="rs-pill"><Gift size={14} aria-hidden="true" />{tx('ادعُ صحابك', 'Invite friends')}</span>
-              <h2>{tx('شارك كود دعوتك مع صحابك', 'Share your invite code with friends')}</h2>
-              <p>{tx('كودك موجود في صفحة «حسابي». شروط احتساب نقاط الدعوة وقيمتها بتتحدد من الإعدادات الموضحة داخل التطبيق.', 'Your code is on your profile. Referral point amounts and eligibility follow the settings explained in the app.')}</p>
-            </div>
-            <div className="rs-cta-row">
-              <DownloadLink {...download} big />
-              <PlayBadge href={playHref} top={playSoonTop} name={playName} />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {cfg.landingShowFaq !== false && <section id="faq" className="rs-section" tabIndex={-1}>
+      {cfg.landingShowFaq !== false && <section id="faq" className="rs-section rs-faq-section" tabIndex={-1}>
         <div className="rs-wrap">
           <header className="rs-sec-head rs-reveal">
             <p className="rs-eyebrow">{tx('الأسئلة', 'FAQ')}</p>
@@ -492,68 +412,88 @@ export default function SiteLanding() {
             {FAQ.map(([q, a], i) => (
               <div key={i+q} className="rs-faq-item rs-reveal">
                 <button onClick={() => setFaq(faq === i ? -1 : i)} aria-expanded={faq === i} aria-controls={`faq-answer-${i}`} className="rs-faq-q">{q}<ChevronDown size={18} aria-hidden="true" /></button>
-                <p id={`faq-answer-${i}`} hidden={faq !== i} className="rs-fade rs-faq-a">{a}</p>
+                <p id={`faq-answer-${i}`} hidden={faq !== i} className="rs-faq-a">{a}</p>
               </div>))}
           </div>
         </div>
       </section>}
 
-      <section className="rs-section rs-final rs-reveal">
-        <div className="rs-wrap">
-          <img src="/icon.svg" width="72" height="72" alt="" />
-          <h2 className="rs-h2">{tx('خلّي رفيق معاك في كل مشوار', 'Take Rafeeq on every errand')}</h2>
-          <p className="rs-lead">{tx('مجاني، خفيف، وبيتحدث باستمرار.', 'Free, light, and constantly updated.')}</p>
-          <div className="rs-cta-row" style={{ justifyContent: 'center' }}>
+      <section className="rs-final rs-reveal">
+        <div className="rs-wrap rs-final-inner">
+          <img src="/brand/rafeeq-icon-light.svg" width="72" height="72" alt="" />
+          <h2 className="rs-h2">{tx('خلّي رفيق معاك في كل خطوة', 'Take Rafeeq with you at every step')}</h2>
+          <p className="rs-lead">{tx('مجاني، خفيف، وبيشتغل من غير حساب.', 'Free, light, and works without an account.')}</p>
+          <div className="rs-cta-row rs-cta-center">
             <DownloadLink {...download} big />
+            <PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" />
           </div>
-          <p className="rs-play-row"><PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" /></p>
         </div>
       </section>
 
+      {showSupport && <section id="support" className="rs-support" tabIndex={-1}>
+        <div className="rs-wrap">
+          <header className="rs-support-head rs-reveal">
+            <span className="rs-support-heart"><Heart size={22} aria-hidden="true" /></span>
+            <h2 className="rs-h2">{tx('ادعم رفيق', 'Support Rafeeq')}</h2>
+            <p>{tx('رفيق مجاني وبيتطوّر باستمرار. لو حابب تدعم المطوّر، اختار وسيلة والدفع هيفتح عندها على طول. الدعم اختياري ومن غير مقابل.', 'Rafeeq is free and keeps improving. If you would like to support the developer, pick a method and payment opens there directly. Support is optional, with nothing in return.')}</p>
+          </header>
+          <div className="rs-support-grid">
+            {pricing?.instapayEnabled !== false && (
+              <a className="rs-support-btn rs-reveal" href={instapayUrlFor(pricing)} target="_blank" rel="noreferrer">
+                <span className="rs-support-logo"><InstaPayLogo className="rs-instapay-logo" /></span>
+                <span className="rs-support-text">
+                  <strong>{tx('ادعم بـ InstaPay', 'Support with InstaPay')}</strong>
+                  <small>{tx('من تطبيق إنستا باي على موبايلك', 'From the InstaPay app on your phone')}</small>
+                </span>
+                <ArrowUpLeft size={22} aria-hidden="true" className="rs-support-arrow" />
+              </a>
+            )}
+            {pricing?.paypalEnabled !== false && (
+              <a className="rs-support-btn rs-reveal" href={paypalUrlFor(pricing)} target="_blank" rel="noreferrer">
+                <span className="rs-support-logo"><PayPalLogo className="rs-paypal-logo" /></span>
+                <span className="rs-support-text">
+                  <strong>{tx('ادعم بـ PayPal', 'Support with PayPal')}</strong>
+                  <small>{tx('من حسابك على PayPal', 'From your PayPal account')}</small>
+                </span>
+                <ArrowUpLeft size={22} aria-hidden="true" className="rs-support-arrow" />
+              </a>
+            )}
+          </div>
+          <p className="rs-support-note rs-reveal">{tx('راجع المستلم والمبلغ في وسيلة الدفع قبل ما تأكد. رفيق مش بيطلب منك بيانات دفع هنا.', 'Check the recipient and amount in the payment service before you confirm. Rafeeq never asks for payment details here.')}</p>
+        </div>
+      </section>}
+
       </main>
       <footer className="rs-footer">
-        <div className="rs-wrap rs-footer-grid">
-          <div>
-            <div className="rs-logo"><img src="/icon.svg" width="38" height="38" alt="" /><span>{tx('رفيق', 'Rafeeq')}</span></div>
-            <p>{tx('رفيق تطبيق مصري مستقل وغير رسمي، ومش بيمثل أي جهة حكومية. راجع المصدر الرسمي دائماً قبل أي إجراء.', 'Rafeeq is an independent, unofficial initiative and does not represent any government body. Always verify with official sources.')}</p>
-          </div>
-          <div>
-            <h4>{tx('أدلة', 'Guides')}</h4>
-            <ul>
-              {[...SITE_NAV.map(({ href, ar, en: enLabel }) => [href, tx(ar, enLabel)]), ['#features', tx('المميزات', 'Features')], ['#how', tx('إزاي بيشتغل', 'How it works')], ['#faq', tx('الأسئلة الشائعة', 'FAQ')]].map(([h, l]) => <li key={h}><a href={h}>{l}</a></li>)}
-            </ul>
-          </div>
-          <div>
-            <h4>{tx('الخصوصية والدعم', 'Privacy & support')}</h4>
-            <ul>
-              <li><a href="/help/">{tx('المساعدة','Help')}</a></li>
-              <li><a href="/about/">{tx('عن رفيق','About Rafeeq')}</a></li>
-              <li><a href="/install.html">{tx('خطوات التثبيت','Install steps')}</a></li>
-              {/* The public site always serves the full policy: the Play copy hides the health sections a website visitor can read about (decision 8 Dec 2026). */}
-              <li><a href="/privacy.html">{tx('سياسة الخصوصية', 'Privacy policy')}</a></li>
-              <li><a href="/official-sources">{tx('المصادر الحكومية', 'Government references')}</a></li>
-              <li><a href="/terms.html">{tx('شروط الاستخدام', 'Terms of use')}</a></li>
-              <li><a href="/delete-account.html">{tx('حذف الحساب', 'Delete account')}</a></li>
-              <li><a href="mailto:rafeeqapp.eg@gmail.com" dir="ltr">rafeeqapp.eg@gmail.com</a></li>
-              {cfg.landingShowSupport !== false && (pricing?.instapayEnabled !== false || pricing?.paypalEnabled !== false) && <li><a href="/support/">{tx('ادعمنا','Support us')}</a></li>}
-            </ul>
+        <div className="rs-wrap rs-footer-inner">
+          <div className="rs-footer-brand">
+            <div className="rs-logo rs-logo-dark"><img src="/brand/rafeeq-icon-light.svg" width="38" height="38" alt="" /><span>{tx('رفيق', 'Rafeeq')}</span></div>
+            <p>{tx('رفيق تطبيق مصري مستقل وغير رسمي، ومش بيمثل أي جهة حكومية.', 'Rafeeq is an independent, unofficial Egyptian app and does not represent any government body.')}</p>
             {!!socials.length && <div className="rs-socials">{socials.map(([e, a, u]) => <a key={e} href={u} target="_blank" rel="noreferrer" aria-label={en ? e : a} title={en ? e : a}>{SOCIAL_LOGO_PATHS[e.toLowerCase()]?<SocialLogo platform={e.toLowerCase()} />:(en ? e : a)}</a>)}</div>}
           </div>
+          <nav className="rs-footer-links" aria-label={tx('روابط رفيق', 'Rafeeq links')}>
+            <a href="/privacy.html">{tx('سياسة الخصوصية', 'Privacy policy')}</a>
+            <a href="/delete-account.html">{tx('حذف الحساب', 'Delete account')}</a>
+            <a href="/terms.html">{tx('شروط الاستخدام', 'Terms of use')}</a>
+            <a href="/install.html">{tx('خطوات التثبيت', 'Install steps')}</a>
+            <a href="/help/">{tx('المساعدة','Help')}</a>
+            <a href="/about/">{tx('عن رفيق','About Rafeeq')}</a>
+            <a href="mailto:rafeeqapp.eg@gmail.com" dir="ltr">rafeeqapp.eg@gmail.com</a>
+          </nav>
         </div>
-        <p className="rs-copy">© {new Date().getFullYear()} رفيق</p>
+        <p className="rs-copy">© {new Date().getFullYear()} رفيق — معاك في كل خطوة</p>
       </footer>
 
       {installHelp && <div className="rs-install" role="dialog" aria-labelledby="install-help-title">
-        <div className="rs-fade rs-install-card">
+        <div className="rs-install-card">
           <div className="rs-install-head"><p id="install-help-title">{tx('تثبيت رفيق على أندرويد', 'Install Rafeeq on Android')}</p><button ref={helpClose} onClick={closeInstallHelp} aria-label={tx('إغلاق', 'Close')} className="rs-icon-btn"><X size={18} /></button></div>
           <ol>
             <li>{tx('افتح الملف من الإشعارات أو «التنزيلات».', 'Open the file from notifications or Downloads.')}</li>
             <li>{tx('لو الجهاز طلب إذن التثبيت، اسمح به للمتصفح مؤقتًا. لو ظهر تحذير أمان، وقف التثبيت.', 'Grant installation permission temporarily only if needed. Stop if you see a security warning.')}</li>
-            <li>{tx('بعد التثبيت اقفل إذن التثبيت للمتصفح تاني.', 'Tap Install, then Open.')}</li>
+            <li>{tx('بعد التثبيت اقفل إذن التثبيت للمتصفح تاني.', 'After installing, turn the browser install permission off again.')}</li>
           </ol>
         </div>
       </div>}
     </div>
   )
 }
-

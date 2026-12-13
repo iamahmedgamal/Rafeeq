@@ -11,13 +11,14 @@ test('landing hero subtitle has no health or vaccine wording and no build-flag b
   assert.ok(!/HEALTH_FEATURES/.test(line),'hero subtitle must not branch on HEALTH_FEATURES')
   assert.ok(!/تطعيم|ولادك|vaccin|medicine|دواء/i.test(line),'hero subtitle must not mention vaccines or medicine')
 })
-// The hero's back phone used to pick family.webp or worship.webp: the landing bundle prunes family.webp, so it
-// was a broken image, and worship.webp carries the capture date. Neither may come back.
-test('the hero back phone uses no screenshot that is dated or pruned from the landing bundle',()=>{
+// The hero phones are the current build's own screens (home in front, worship behind). The old card, family
+// and ai captures are gone from the site and must not come back.
+test('the hero phones use the current build screens only',()=>{
   const back=landing.split('\n').find(l=>l.includes('rs-phone-back'))
   assert.ok(back,'hero back phone present')
-  assert.ok(!/SHOTS\.(family|worship)\b/.test(back),'the back phone must not use a dated screenshot, or one the landing bundle prunes')
-  assert.ok(/SHOTS\.cards\b/.test(back),'the back phone uses the card screen, which carries no live figure')
+  assert.ok(!/SHOTS\.(family|cards|ai|services)\b/.test(landing),'no old capture is referenced anywhere on the site')
+  assert.ok(/SHOTS\.worship\b/.test(back),'the back phone uses the current worship screen')
+  assert.ok(landing.includes("home: '/landing/screens/home.svg'"),'the front phone uses the current home screen')
 })
 test('the page head carries no family wording for any build to strip',()=>{
   const head=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8')

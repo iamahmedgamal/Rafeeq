@@ -5,13 +5,18 @@ import { readFileSync } from 'node:fs'
 const admin = readFileSync(new URL('../src/Admin.jsx', import.meta.url), 'utf8')
 const landing = readFileSync(new URL('../src/site/SiteLanding.jsx', import.meta.url), 'utf8')
 
-// The toggle hides the «ادعمنا» link in the site footer. Pricing can still hide that link, so the row has three
-// states: a method is open, both methods are off, or the pricing read failed and the row cannot say which it is.
+// Support is two big buttons at the foot of the landing page, straight to the payment services. The toggle
+// hides that section, and pricing can still hide each method, so the row has three states: a method is open,
+// both methods are off, or the pricing read failed and the row cannot say which it is.
 // A failed read must never look like «enabled».
 
-test('the footer support link is what the toggle controls, and pricing can still hide it', () => {
-  assert.equal(/rs-support-block/.test(landing), false, 'the old landing block is gone')
-  assert.match(landing, /\{cfg\.landingShowSupport !== false && \(pricing\?\.instapayEnabled !== false \|\| pricing\?\.paypalEnabled !== false\) && <li><a href="\/support\/">\{tx\('ادعمنا','Support us'\)\}<\/a><\/li>\}/, 'the link needs the toggle and a payment method')
+test('the support section is what the toggle controls, and pricing can still hide each button', () => {
+  assert.ok(!landing.includes('href="/support/"'), 'no support page stands between the visitor and the buttons')
+  assert.match(landing, /const showSupport = cfg\.landingShowSupport !== false && \(pricing\?\.instapayEnabled !== false \|\| pricing\?\.paypalEnabled !== false\)/, 'the section needs the toggle and a payment method')
+  assert.match(landing, /href=\{instapayUrlFor\(pricing\)\}/, 'the InstaPay button resolves its link from pricing, with the config fallback')
+  assert.match(landing, /href=\{paypalUrlFor\(pricing\)\}/, 'the PayPal button resolves its link from pricing, with the config fallback')
+  assert.match(landing, /pricing\?\.instapayEnabled !== false && \(/, 'a switched-off InstaPay hides its button')
+  assert.match(landing, /pricing\?\.paypalEnabled !== false && \(/, 'a switched-off PayPal hides its button')
 })
 
 test('the label names the footer link, not a set of buttons', () => {

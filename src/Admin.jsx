@@ -27,7 +27,7 @@ import { validAiUsageSummary } from './admin/aiUsageMetrics'
 // What a screen may say about Pro, taken from the subscription record the way the app decides it. The profile's
 // stored isPro flag is written on grant and never cleared on expiry, so it is reported but never trusted.
 function proStatusOf(sub){
-  if(sub===undefined)return {label:'مش مقروء',detail:'سجل الاشتراك ما اتقراش',isPro:false}
+  if(sub===undefined)return {label:'—',detail:'سجل الاشتراك لم يُقرأ بعد',isPro:false}
   if(sub===null)return {label:'مفيش سجل اشتراك',detail:'مفيش اشتراك مسجّل للحساب ده',isPro:false}
   const status=computeSubscriptionStatus(sub)
   const until=status.expiresAt?arDateTime(status.expiresAt,{time:false,timeZone:'Africa/Cairo'}):''
@@ -126,7 +126,7 @@ const AdminReleases=lazy(()=>import('./admin/AdminGrowth').then(m=>({default:m.A
 const NotifyTools=lazy(()=>import('./admin/AdminGrowth').then(m=>({default:m.NotifyTools})))
 import {adminApi} from './admin/api'
 import {Bot,Download,ChevronsUpDown,LogOut,Menu,Moon,Rocket,Search,Share2,Sun,UserRound,X as XIcon} from 'lucide-react'
-import {CalendarDays,LayoutDashboard,Landmark,BadgeDollarSign,Radio,LifeBuoy,Users,Bell,Activity,Shield,Train,Ticket,Settings,PanelRightClose,PanelRightOpen,GraduationCap,Baby,Globe,Volume2,MessageSquareText,Package} from 'lucide-react'
+import {CalendarDays,LayoutDashboard,Landmark,BadgeDollarSign,Radio,LifeBuoy,Users,Bell,Activity,Shield,Train,Ticket,Settings,PanelRightClose,PanelRightOpen,GraduationCap,Baby,Globe,Volume2,MessageSquareText,Package,Bus,Ban,ShoppingBag,Gift,FileText,Image,SlidersHorizontal,BookOpen,CreditCard,Images} from 'lucide-react'
 
 export const PERMS={
   services:'تعديل الخدمات والأسعار',
@@ -778,35 +778,29 @@ function AdminSession({s}){
   // (content), what people are telling us (messages & tickets), what they pay for (Pro & subscriptions),
   // and how the console itself is set up. Every earlier screen still exists inside its section.
   const NAV=[
-    // Six sections, one purpose each, ordered by what the owner opens daily first. Content editing is the
-    // biggest pile but not the daily job, so it sits low and never leads.
-    ['home','الرئيسية','daily',true],
-    ['users','المستخدمون','daily',can(s,'outbound')||can(s,'tickets')],
-    ['tickets',`الدعم الفني`,'daily',can(s,'tickets'),openCount],
-    ['promos','الاشتراكات والمدفوعات','daily',can(s,'settings')||can(s,'payments')],
-    ['referrals','الدعوات','people',can(s,'analytics')||can(s,'settings')],
-    ['community','المجتمع','people',canUseCommunityAdmin(s)],
-    ['staff','المشرفون والصلاحيات','people',top],
-    ['ai','المساعد الذكي','people',can(s,'ai')||can(s,'settings')],
-    ['msgs','الإشعارات والحملات','people',can(s,'outbound')],
-    ['notifs','قوالب الرسائل','people',can(s,'settings')],
-    ['services','الخدمات الحكومية','services',true],
-    ['prices','أسعار الخدمات','services',can(s,'services')],
-    ['cairoBusFares','أسعار أتوبيس النقل العام','services',can(s,'settings')],
-    ['brands','قائمة المقاطعة','services',can(s,'settings')],
-    ['products','المنتجات','services',can(s,'catalog')||can(s,'services')],
-    ['rewards','متجر المكافآت','services',role==='owner'],
-    ['entitlements','الباقات والحدود','services',can(s,'settings')],
-    ['radar','نظرة عامة','data',can(s,'services')],
-    ['data','إدارة الدليل','data',can(s,'catalog')],
-    ['transit','المواصلات','data',can(s,'catalog')],
-    ['schools','المدارس','data',can(s,'catalog')||can(s,'services')],
-    ['family','تنبيهات الخزنة','data',can(s,'settings')],
-    ['automation','المهام المجدولة','data',can(s,'services')||can(s,'settings')],
-    // No write path exists for an integration row: the console has no connect/disconnect, and the screen's checks
-    // are probes that change nothing. Its one actionable card (aged payments) is the promos screen, which does carry
-    // the approve/reject. So it leaves the sidebar and stays reachable by search and link, like the guide.
-    ['health','التكاملات والسجل','system',top],
+    // Four groups, in the order the work happens: today's queues, the people, the content, the controls.
+    // Screens with no write path of their own (health, entitlements) and the guide stay out of the sidebar
+    // (NAV_HIDDEN below) and reachable by search and link; their files and routes are untouched.
+    ['home','نظرة عامة','today',true],
+    ['tickets',`الدعم الفني`,'today',can(s,'tickets'),openCount],
+    ['community','المجتمع','today',canUseCommunityAdmin(s)],
+    ['promos','الاشتراكات والمدفوعات','today',can(s,'settings')||can(s,'payments')],
+    ['users','المستخدمون','users',can(s,'outbound')||can(s,'tickets')],
+    ['referrals','الدعوات','users',can(s,'analytics')||can(s,'settings')],
+    ['msgs','الإشعارات والحملات','users',can(s,'outbound')],
+    ['notifs','قوالب الرسائل','users',can(s,'settings')],
+    ['staff','المشرفون والصلاحيات','users',top],
+    ['services','الخدمات الحكومية','content',true],
+    ['prices','أسعار الخدمات','content',can(s,'services')],
+    ['cairoBusFares','أسعار أتوبيس النقل العام','content',can(s,'settings')],
+    ['brands','قائمة المقاطعة','content',can(s,'settings')],
+    ['products','المنتجات','content',can(s,'catalog')||can(s,'services')],
+    ['rewards','متجر المكافآت','content',role==='owner'],
+    ['radar','مراجعة البيانات','content',can(s,'services')],
+    ['data','إدارة الدليل','content',can(s,'catalog')],
+    ['transit','المواصلات','content',can(s,'catalog')],
+    ['schools','المدارس','content',can(s,'catalog')||can(s,'services')],
+    ['family','تنبيهات الخزنة','content',can(s,'settings')],
     ['appContent','محتوى التطبيق','content',can(s,'settings')],
     ['siteContent','محتوى الموقع','content',can(s,'settings')],
     ['website','الموقع','content',can(s,'settings')],
@@ -814,25 +808,28 @@ function AdminSession({s}){
     ['profileAssets','ملفات البروفايل','content',can(s,'settings')],
     ['social','صور المشاركة','content',can(s,'settings')],
     ['audio','الأذان والنغمات','content',can(s,'settings')],
-    ['releases','الإصدارات','content',can(s,'settings')],
-    ['live','تحكم عن بُعد','system',can(s,'settings')],
-    ['hijri','التقويم الهجري','system',can(s,'settings')],
-    ['set','الإعدادات العامة','system',can(s,'settings')],
-    ['packs','تجهيز الباكدجات','system',can(s,'settings')||can(s,'catalog')],
-    ['export','تصدير بيانات العملاء','system',role==='owner'],
-    // A guide is a report, not a screen you act on: it stays reachable by search and by link, not in the sidebar.
-    ['guide','دليل الاستخدام','system',true]
+    ['live','تحكم عن بُعد','control',can(s,'settings')],
+    ['set','الإعدادات العامة','control',can(s,'settings')],
+    ['ai','المساعد الذكي','control',can(s,'ai')||can(s,'settings')],
+    ['releases','الإصدارات','control',can(s,'settings')],
+    ['packs','تجهيز الباكدجات','control',can(s,'settings')||can(s,'catalog')],
+    ['automation','المهام المجدولة','control',can(s,'services')||can(s,'settings')],
+    ['hijri','التقويم الهجري','control',can(s,'settings')],
+    ['export','تصدير بيانات العملاء','control',role==='owner'],
+    ['entitlements','الباقات والحدود','control',can(s,'settings')],
+    ['health','التكاملات والسجل','control',top],
+    ['guide','دليل الاستخدام','control',true]
   ].filter(x=>x[3])
   // Group ids stay what the rest of the repo knows them by; the sidebar shows six sections and
   // merges the two operations ids ('product', 'system') under one heading.
-  const NAV_GROUPS=[['daily','كل يوم'],['people','الناس والرسائل'],['services','الخدمات والأسعار'],['data','الدليل والبيانات'],['content','المحتوى'],['system','النظام']]
+  const NAV_GROUPS=[['today','شغل اليوم'],['users','المستخدمون'],['content','المحتوى'],['control','التحكم']]
   // Two screens are reports rather than places to work, so they stay out of the sidebar and reachable by search and
   // by link. They keep a real group (every entry belongs to a drawn section) and are filtered out by key here.
   const NAV_HIDDEN=['health','guide','entitlements']
   const tabs=NAV.map(([k,l])=>[k,l])
   // What the sidebar draws, in order: a heading and the group ids under it. 'hidden' is drawn nowhere.
-  const NAV_SECTIONS=[['كل يوم',['daily']],['الناس والرسائل',['people']],['الخدمات والأسعار',['services']],['الدليل والبيانات',['data']],['المحتوى',['content']],['النظام',['system']]]
-  const TAB_ICONS={hijri:CalendarDays,export:Download,packs:Package,users:UserRound,ai:Bot,referrals:Share2,releases:Rocket,home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,automation:Activity,tickets:LifeBuoy,community:Users,msgs:Bell,notifs:MessageSquareText,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,social:Share2,audio:Volume2,set:Settings}
+  const NAV_SECTIONS=[['شغل اليوم',['today']],['المستخدمون',['users']],['المحتوى',['content']],['التحكم',['control']]]
+  const TAB_ICONS={home:LayoutDashboard,tickets:LifeBuoy,community:Users,promos:CreditCard,users:UserRound,referrals:Share2,msgs:Bell,notifs:MessageSquareText,staff:Shield,services:Landmark,prices:BadgeDollarSign,cairoBusFares:Bus,brands:Ban,products:ShoppingBag,rewards:Gift,radar:Radio,data:BookOpen,transit:Train,schools:GraduationCap,family:Baby,appContent:FileText,siteContent:FileText,website:Globe,cards:Images,profileAssets:Image,social:Share2,audio:Volume2,live:SlidersHorizontal,set:Settings,ai:Bot,releases:Rocket,packs:Package,automation:Activity,hijri:CalendarDays,export:Download,entitlements:Ticket,health:Activity,guide:BookOpen}
 
 
 
@@ -947,7 +944,7 @@ function AdminSession({s}){
           is the first thing on the screen and it never covers a control: the buttons stay, the confirm dialogs open,
           and nothing is written. */}
       {PREVIEW_READONLY&&<div data-testid="preview-readonly-banner" role="status" className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 bg-amber-300 px-4 py-2 text-center text-[13px] font-bold leading-6 text-amber-950"><span>نسخة معاينة — القراءة فقط، مفيش حفظ.</span><span className="font-normal">كل الأزرار زي العادي، وأي تأكيد مش بيكتب على البيانات الحقيقية.</span></div>}
-      <header className="sticky top-0 z-30 flex min-h-14 items-center gap-3 border-b border-line bg-white/85 px-4 py-1.5 backdrop-blur dark:border-night-line dark:bg-night/85 lg:px-6">
+      <header className="sticky top-0 z-30 flex min-h-14 items-center gap-3 border-b border-line bg-white px-4 py-1.5 dark:border-night-line dark:bg-night lg:px-6">
         <button type="button" onClick={()=>setMobileNavOpen(true)} className="rounded-lg p-2 hover:bg-paper lg:hidden dark:hover:bg-night" aria-label="القائمة"><Menu size={19}/></button>
         <button type="button" onClick={()=>setSidebarCollapsed(c=>!c)} className="hidden rounded-lg p-2 text-slate-500 hover:bg-paper lg:inline-flex dark:hover:bg-night" aria-expanded={!sidebarCollapsed} aria-label={sidebarCollapsed?"توسيع القائمة":"طي القائمة"}>{sidebarCollapsed?<PanelRightOpen size={18}/>:<PanelRightClose size={18}/>}</button>
         <div className="min-w-0 flex-1" aria-label={curNav[1]}><p className="hidden text-xs text-slate-500 dark:text-slate-400 lg:block">{curGroup}</p><p className="block text-[15px] font-semibold leading-snug">{curNav[1]}</p></div>
@@ -975,9 +972,9 @@ function AdminSession({s}){
           <div className="min-w-0"><h3 className="font-extrabold text-base">ملف المستخدم: {user360.cp?.displayName||user360.u.name||'بدون اسم'}</h3><p className="break-all text-xs text-slate-400" dir="ltr">{user360.u.email||'مفيش إيميل'} · @{user360.cp?.username||'بدون يوزرنيم'} · كود الدعوة: {inviteCodeText(user360.cp)} · مدعو من: {user360.cp?(user360.cp.referredBy||'مباشر'):'مش معروف'} · دعوات مطابقة في العينة: {matchedInvitesText(d.profilesLoaded,(d.cProfs||[]).filter(x=>x.referredBy&&x.referredBy===user360.cp?.referralCode).length)}</p>
           <div className="mt-1.5 flex flex-wrap gap-1.5 text-xs font-bold">
             <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-brand">النقاط: {user360.cp?.points??'مش معروفة'}</span>
-            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">المشاركات في العينة: {postsStatus==='ready'?u360Posts.length:'مش مقروءة'}</span>
-            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">المدفوعات في العينة: {d.paymentsLoaded?(d.payReqs||[]).filter(p=>p.uid===user360.u.uid).length:'مش مقروءة'}</span>
-            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">التذاكر في العينة: {d.ticketsLoaded?(d.tickets||[]).filter(t=>t.uid===user360.u.uid).length:'مش مقروءة'}</span>
+            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">المشاركات في العينة: {postsStatus==='ready'?u360Posts.length:'—'}</span>
+            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">المدفوعات في العينة: {d.paymentsLoaded?(d.payReqs||[]).filter(p=>p.uid===user360.u.uid).length:'—'}</span>
+            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">التذاكر في العينة: {d.ticketsLoaded?(d.tickets||[]).filter(t=>t.uid===user360.u.uid).length:'—'}</span>
           </div></div>
           <button onClick={closeUserPanel} className="min-h-11 shrink-0 whitespace-nowrap rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold sm:min-h-9 dark:bg-night">إغلاق</button>
         </div>
