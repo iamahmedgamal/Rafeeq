@@ -259,14 +259,21 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const hrs=np?Math.floor(np.minsLeft/60):0
   const mins=np?np.minsLeft%60:0
   const remainingText=remainingAr((hrs||0)*60+mins)
-  const remainingMs=np&&Number.isFinite(np.at)?Math.max(0,np.at-clockMs):null
+  // `np.at` is a Date, not epoch ms: `Number.isFinite(Date)` is false, which is why the timer rendered nothing.
+  const nextAtMs=np?new Date(np.at).getTime():NaN
+  const remainingMs=Number.isFinite(nextAtMs)?Math.max(0,nextAtMs-clockMs):null
   const clockText=remainingMs===null?'':remainingClock(remainingMs)
   // The live line: a Friday says its two clauses (the same constant the Friday notification uses), any other day
   // keeps getFastingReminder's own copy. Occasion only is gold; the rest is white.
   const fridayLine=weekdayAr(new Date()).includes('جمعة')
   const liveLine=fridayLine
     ? (()=>{const [occasion,...rest]=FRIDAY_KAHF_LINE.split(' · ');return {occasion,detail:rest.join(' · ')}})()
-    : (fr?{occasion:fr.title,detail:fr.detail}:null)
+    // The hijri-edge reminder is one 67-character sentence with no short form, and the card's box is 326x20dp with
+    // nowrap, so it does not go on the card at all: the notification still fires and the prayer screen explains it.
+    // For the rest, the detail is the reminder's first clause, and it is printed only when title · clause fits the
+    // box (32 characters is the budget the 25-character sunnah line sets at 220.6dp of 326dp). A clause that does not
+    // fit drops to the occasion alone rather than spilling past the card's edge.
+    : (fr&&fr.kind!=='boundary'?(()=>{const short=fr.detail.split('.')[0].trim();return {occasion:fr.title,detail:(short&&(fr.title+' · '+short).length<=32)?short:''}})():null)
   const welcomeTitle=(lang==='ar'&&remoteCfg?.welcomeTitle?.trim())||(lang==='en'?'What would you like to get done today?':'إيه اللي محتاج تخلصه النهارده؟')
   // The tour card is for someone who has not taken the tour. App marks tour_done when it closes, whether the
   // person finished it or skipped it, so the card does not come back to a person who has already been through it.
@@ -346,7 +353,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
           {np&&prayerProgress&&<div role="progressbar" aria-label={`الوقت الباقي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={100-prayerProgress.pct} className="mt-2 h-[2px] w-full shrink-0 overflow-hidden rounded-full" style={{background:'var(--rf-card-amber-track)'}}>
             <div className="rf-prayer-fill h-full rounded-full" style={{width:`${100-prayerProgress.pct}%`,background:'var(--rf-card-amber)'}}/>
           </div>}
-          {liveLine&&<p data-testid="home-live-line" className="rf-prayer-live mt-2"><span className="rf-prayer-live-occasion">{liveLine.occasion}</span><span className="rf-prayer-live-sep">·</span>{liveLine.detail}</p>}
+          {liveLine&&<p data-testid="home-live-line" className="rf-prayer-live mt-2"><span className="rf-prayer-live-occasion">{liveLine.occasion}</span>{liveLine.detail?<><span className="rf-prayer-live-sep">·</span>{liveLine.detail}</>:null}</p>}
         </button>
       </section>}
       {/* Ahmed, 9 Dec (17:11 video): the place left the card's green foot and the dollar left its own row. One

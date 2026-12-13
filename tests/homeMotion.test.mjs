@@ -76,7 +76,10 @@ test('the countdown flip never runs in a hidden tab', () => {
   assert.ok(/if\(!docVisible\)return/.test(home), 'a hidden tab starts no interval')
   assert.ok(/setInterval\(\(\)\s*=>\s*setClockMs\(Date\.now\(\)\),\s*1000\)/.test(home), 'one second, no faster')
   assert.ok(/setClockMs\(Date\.now\(\)\)/.test(home), 'the value is recomputed from the clock when it becomes visible again')
-  assert.ok(/Math\.max\(0,np\.at-clockMs\)/.test(home), 'the number comes from the target instant, never a counter')
+  // `np.at` is a Date, so it has to be turned into epoch ms before it can be subtracted: feeding the Date straight
+  // in made Number.isFinite() false and the timer rendered nothing at all (caught in the 390dp frame, 13 Dec 12:45).
+  assert.ok(/const nextAtMs=np\?new Date\(np\.at\)\.getTime\(\):NaN/.test(home), 'the target instant is read as epoch ms')
+  assert.ok(/Math\.max\(0,nextAtMs-clockMs\)/.test(home), 'the number comes from the target instant, never a counter')
 })
 
 test('the paper carries a 5% wash of the theme\u2019s own nile down to 240dp, and it does not move', () => {

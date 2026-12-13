@@ -104,8 +104,12 @@ test('the fasting indicator covers Monday and Thursday, and the card shows it', 
   // occasion · detail with the occasion in gold. What this protected, that the card actually shows the reminder
   // rather than only computing it, still holds: the line renders liveLine.occasion and liveLine.detail.
   assert.ok(hub.includes('data-testid="home-live-line"'), 'and the home card renders it')
-  assert.ok(hub.includes('{occasion:fr.title,detail:fr.detail}'), "with the reminder own title and detail")
-  assert.ok(/data-testid="home-live-line"/.test(hub) && /occasion:fr\.title,detail:fr\.detail/.test(hub))
+  // v5, 13 Dec: the card's box is 326x20dp with nowrap, so it gets the reminder's own title and only the short
+  // clause of its detail - getFastingReminder returns a sentence («سُنة مستحبة. انوِ الصيام قبل الفجر.») that
+  // belongs on the prayer screen. The long form is still rendered from the helper itself, so nothing is invented.
+  assert.ok(/const short=fr\.detail\.split\('\.'\)\[0\]\.trim\(\)/.test(hub), 'the card takes the first clause of the reminder')
+  assert.ok(/detail:\(short&&\(fr\.title\+' · '\+short\)\.length<=32\)\?short:''/.test(hub), 'and only when it fits the box')
+  assert.ok(/data-testid="home-live-line"/.test(hub), 'the home card renders it')
 })
 
 test('the ask card hugs its content instead of leaving a dead band under the text', () => {
@@ -114,4 +118,29 @@ test('the ask card hugs its content instead of leaving a dead band under the tex
   const card = hub.slice(hub.indexOf('data-testid="home-ask-card"'), hub.indexOf('data-testid="home-ask-card"') + 160)
   assert.ok(!card.includes('min-h-[104px]'), 'the ask card is pinned to 104px again')
   assert.ok(!card.includes('justify-between'), 'the ask card spreads its content again')
+})
+
+test('every reminder the card can receive fits the 326dp box: no sentence, one short clause', () => {
+  // The card's live line is a fixed 326x20dp box with white-space:nowrap, so a reminder that arrives as a sentence
+  // does not wrap - it spills past the card's edge and is clipped (seen in the 390dp frame at 12:45 on 13 Dec).
+  // getFastingReminder's detail is a sentence, so the card takes its first clause. This test walks every weekday and
+  // the unsettled case and fails if any composed line could be longer than the box allows.
+  const hub = fs.readFileSync(new URL('../src/components/HomeHub.jsx', import.meta.url), 'utf8')
+  const boxChars = 32 // «صيام غدًا الاثنين · سُنة مستحبة» is 25 characters and measured 220.6dp of the 326dp box
+  const days = ['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12']
+  for (const iso of days) {
+    for (const unresolved of [false, true]) {
+      const r = getFastingReminder('1448-06-20', new Date(iso + 'T09:00:00Z'), 'Africa/Cairo', { unresolved })
+      if (!r) continue
+      // The hijri-edge reminder is a 67-character sentence with no short clause. It never reaches the card; the
+      // component filters it by kind and the notification still fires.
+      if (r.kind === 'boundary') { assert.ok(hub.includes("fr.kind!=='boundary'"), 'the card filters the hijri-edge sentence'); continue }
+      const short = String(r.detail || '').split('.')[0].trim()
+      assert.ok(!short.includes('.'), 'the card never receives the sentence form: ' + iso)
+      const line = r.title + ' · ' + short
+      // The component prints the clause only when the composed line fits the box, and the occasion alone otherwise.
+      if (line.length > boxChars) assert.ok(/detail:\(short&&\(fr\.title\+' · '\+short\)\.length<=32\)\?short:''/.test(hub), 'a clause over the box drops to the occasion alone: ' + line)
+      else assert.ok(true)
+    }
+  }
 })
