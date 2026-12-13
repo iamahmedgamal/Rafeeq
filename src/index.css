@@ -288,15 +288,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 /* 9 Dec, from Ahmed's note that the home needed روح: three moves, each one transform + opacity only so
    the compositor carries it and nothing repaints or reflows, and each one removed outright under
    prefers-reduced-motion rather than softened. */
-@keyframes rf-prayer-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 /* The track is drawn right-to-left in Arabic, so the fill grows out of its right end. */
-.rf-prayer-fill { transform-origin: right center; animation: rf-prayer-fill .6s cubic-bezier(.23,1,.32,1) both; }
 @keyframes rf-tile-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .rf-tile-in { animation: rf-tile-in .22s cubic-bezier(.23,1,.32,1) both; }
 @keyframes rf-tick { from { opacity: .35; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .rf-tick { animation: rf-tick .16s cubic-bezier(.23,1,.32,1) both; }
 @media (prefers-reduced-motion: reduce) {
-  .rf-prayer-fill, .rf-tile-in, .rf-tick { animation: none !important; }
+  .rf-tile-in, .rf-tick { animation: none !important; }
+  .rf-prayer-fill { transition: none !important; }
 }
 
 .rf-tap:active {
@@ -422,14 +421,13 @@ html.amoled {
 /* 10 Dec: the height was fixed at 134px, so when the fasting line took a second line the flex column
    squeezed the progress bar to 0px and the bar disappeared. min-height keeps the designed 134dp when the
    card has room and lets it grow instead of crushing the bar. */
-.rf-prayer-body { box-sizing: border-box; display: flex; width: 100%; min-height: 134px; flex-direction: column;
+.rf-prayer-body { box-sizing: border-box; display: flex; width: 100%; min-height: 106px; flex-direction: column;
   padding: 14px 16px; border: 1px solid rgb(var(--c-line)); border-bottom: 1px solid rgb(var(--c-brass) / .55); border-radius: 20px;
   background: rgb(var(--c-nile)); color: #fff; }
 .dark .rf-prayer-body { border-color: rgb(var(--c-night-line)); border-bottom-color: rgb(var(--c-brass) / .45); }
 /* Keep every descendant legible over the brand surface, even when it has a local text-color utility. */
 .rf-prayer-body * { color: #fff !important; }
 /* The 7dp dot with its 5dp halo at 14% of the same amber, the card's one accent mark. */
-.rf-prayer-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rf-card-amber); box-shadow: 0 0 0 5px var(--rf-card-amber-halo); }
 /* Ahmed, 9 Dec (17:11 video): «الجيزة» left the card's green foot, and the dollar left the row of its own.
    One thin line under the card holds both ends now - the place with its temperature at one end, the dollar at
    the other - at the same weight as «مشوار قادم», on the page rather than on a surface. Each end is a button
@@ -1430,3 +1428,26 @@ html.dark [data-av-chip] { background-color: rgb(var(--c-night-2)) !important; b
   html .max-h-\[90dvh\] { max-height: 90vh; }
   html .max-h-\[calc\(100dvh-32px\)\] { max-height: calc(100vh - 32px); }
 }
+
+/* v5 §1.1 item 2 (final): the bar stays. 2dp, rounded, the card's content width, 8dp under the countdown row and
+   above the live line. Its width is driven by prayerProgress with a 1s linear transition, so it advances with the
+   clock instead of jumping once a minute. The class and its keyframes stay in the sheet; only the mount animation is
+   off this element (the width transition replaces it). No pulse, no loop. */
+@keyframes rf-prayer-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+/* The track is drawn right-to-left in Arabic, so the fill grows out of its right end. */
+.rf-prayer-fill { transform-origin: right center; transition: width 1s linear; }
+/* v5 home: the countdown is the hero. Every digit sits in a fixed cell so a change cannot shift the line; the
+   colons are half-opacity in their own narrow cell. tabular-nums alone is not enough (v5 spec §1.2). */
+.rf-prayer-timer { display: flex; align-items: center; direction: ltr; font-size: 28px; font-weight: 700; letter-spacing: 0; font-variant-numeric: tabular-nums; color: #fff; }
+.rf-prayer-digit { display: inline-block; width: .63em; text-align: center; }
+.rf-prayer-colon { display: inline-block; width: .32em; text-align: center; opacity: .5; font-weight: 600; }
+/* The live line: one 20dp line in a fixed 326dp box, so a Friday and a fasting day do not move the card. */
+.rf-prayer-live { width: 326px; max-width: 100%; height: 20px; line-height: 20px; font-size: 15px; font-weight: 500; letter-spacing: .1px; color: #fff; text-align: right; white-space: nowrap; }
+.rf-prayer-live-occasion { color: #E5C98C; font-weight: 600; }
+.rf-prayer-live-sep { opacity: .5; font-weight: 400; margin: 0 2px; }
+/* The corrected v5 measurement: the Friday line is 242.3dp in the 326dp box (83.7dp spare) and the box holds at
+   320dp, so the line never wraps and there is no width rule to add. Only the three-clause version overflowed, which is
+   why «الصلاة على النبي» is a separate reminder and never a third clause on the card. */

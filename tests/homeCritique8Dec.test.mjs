@@ -100,8 +100,12 @@ test('the fasting indicator covers Monday and Thursday, and the card shows it', 
   // Decision, 9 Dec: the bare weekday alone did not say what the card was about, so the title now names the
 // fast and follows the spelling rule for غدًا. The test holds the new title rather than being dropped.
   assert.ok(getFastingReminder('1448-06-20', sunday, 'Africa/Cairo').title.includes('صيام غدًا الاثنين'), 'the day before says so too')
-  assert.ok(hub.includes('data-testid="home-fasting-reminder"'), 'and the home card renders it')
-  assert.ok(/fr&&<p data-testid="home-fasting-reminder"/.test(hub))
+  // v5 (13 Dec): the reminder is the card's live line now - same copy from getFastingReminder, rendered as
+  // occasion · detail with the occasion in gold. What this protected, that the card actually shows the reminder
+  // rather than only computing it, still holds: the line renders liveLine.occasion and liveLine.detail.
+  assert.ok(hub.includes('data-testid="home-live-line"'), 'and the home card renders it')
+  assert.ok(hub.includes('{occasion:fr.title,detail:fr.detail}'), "with the reminder own title and detail")
+  assert.ok(/data-testid="home-live-line"/.test(hub) && /occasion:fr\.title,detail:fr\.detail/.test(hub))
 })
 
 test('the ask card hugs its content instead of leaving a dead band under the text', () => {

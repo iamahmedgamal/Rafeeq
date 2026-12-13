@@ -15,14 +15,19 @@ const keyframes = (name) => {
   return m ? m[1] : ''
 }
 
-test('the prayer card fills from empty to its width in 600ms, once', () => {
+test('the prayer bar fills once, under the width transition, and the timer never animates', () => {
+  // v5 §1.1 item 2 (final): the bar is back at 2dp. Its class and keyframes stay, but the 600ms mount animation is off
+  // this element - the width carries a 1s linear transition instead, so it advances with the clock. The timer has no
+  // animation at all: no flip, no pulse, no colour change on the last minute.
   const k = keyframes('rf-prayer-fill')
-  assert.ok(k, 'the fill has its own keyframes')
-  assert.ok(/from\s*\{\s*transform:\s*scaleX\(0\)/.test(k), 'it starts at scaleX(0)')
-  assert.ok(/to\s*\{\s*transform:\s*scaleX\(1\)/.test(k), 'it ends at scaleX(1)')
-  assert.ok(/\.rf-prayer-fill\s*\{[^}]*animation:\s*rf-prayer-fill\s*\.6s/.test(css), '600ms')
-  assert.ok(/\.rf-prayer-fill\s*\{[^}]*transform-origin:\s*right center/.test(css), 'it grows out of the right end, the Arabic reading start')
-  assert.ok(/className="rf-prayer-fill h-full rounded-full"/.test(home), 'the bar itself carries it')
+  assert.ok(k, 'the fill keeps its keyframes')
+  assert.ok(/scaleX\(0\)/.test(k) && /scaleX\(1\)/.test(k), 'transform only, so nothing repaints')
+  const rule = (css.match(/\.rf-prayer-fill \{[^}]*\}/g) || []).filter(r => r.includes('transform-origin'))
+  assert.equal(rule.length, 1, 'the fill has its own rule')
+  assert.equal(/animation:/.test(rule[0]), false, 'no mount animation on the bar any more')
+  assert.match(rule[0], /transition: width 1s linear/, 'the width transitions instead')
+  assert.equal(home.includes('rf-prayer-fill'), true, 'the bar carries the class')
+  assert.equal(/\.rf-prayer-timer\s*\{[^}]*animation:/.test(css), false, 'the timer has no animation')
 })
 
 test('the ten tiles rise 6dp and fade in over 220ms, 20ms apart', () => {
@@ -31,8 +36,8 @@ test('the ten tiles rise 6dp and fade in over 220ms, 20ms apart', () => {
   assert.ok(/translateY\(6px\)/.test(k), '6dp of rise')
   assert.ok(/opacity:\s*0/.test(k), 'from nothing')
   assert.ok(/\.rf-tile-in\s*\{[^}]*animation:\s*rf-tile-in\s*\.22s/.test(css), '220ms')
-  assert.ok(/tiles\.map\(\(c,i\)=>/.test(home), 'each tile knows its place in the row')
-  assert.ok(/style=\{\{animationDelay:`\$\{i\*20\}ms`\}\}/.test(home), '20ms between neighbours')
+  assert.ok(/row\.map\(\(c,i\)=>/.test(home), 'each tile knows its place in its row')
+  assert.ok(/animationDelay:`\$\{i\*20\}ms`/.test(home), '20ms between neighbours')
   assert.ok(/rf-service-card rf-tile-in rf-tap/.test(home), 'the grid tile carries it')
 })
 
@@ -53,9 +58,10 @@ test('no move animates anything but transform and opacity', () => {
 })
 
 test('prefers-reduced-motion removes all three, it does not shorten them', () => {
-  const block = css.match(/@media \(prefers-reduced-motion: reduce\) \{\s*\.rf-prayer-fill, \.rf-tile-in, \.rf-tick \{([^}]*)\}/)
-  assert.ok(block, 'the three are named together in a reduce block')
+  const block = css.match(/@media \(prefers-reduced-motion: reduce\) \{[\s\S]*?\.rf-tile-in, \.rf-tick \{([^}]*)\}/)
+  assert.ok(block, 'the two that remain are named together in a reduce block')
   assert.ok(/animation:\s*none !important/.test(block[1]), 'none, not a shorter duration')
+  assert.ok(/\.rf-prayer-fill \{ transition: none !important; \}/.test(css), 'and the bar stops transitioning')
 })
 
 test('the countdown flip never runs in a hidden tab', () => {
@@ -65,9 +71,12 @@ test('the countdown flip never runs in a hidden tab', () => {
   assert.ok(/import \{ usePageVisible \} from '\.\.\/utils\/usePageVisible'/.test(home), 'the screen reuses the app-wide gate')
   assert.equal(/function usePageVisible|function useDocumentVisible/.test(home), false, 'no second copy of the gate lives here')
   assert.ok(/const docVisible=usePageVisible\(\)/.test(home), 'the screen asks once')
-  assert.ok(/key=\{docVisible\?remainingText:'still'\}/.test(home), 'the flip is replayed by remount, and only while visible')
-  assert.ok(/'\+\(docVisible\?' rf-tick':''\)/.test(home), 'a hidden tab renders the number without the class')
-  assert.ok(/const remainingText=remainingAr\(\(hrs\|\|0\)\*60\+mins\)/.test(home), 'the same number either way')
+  // v5 (13 Dec): the countdown is a live 1s clock now. It must still cost nothing in a hidden tab: the interval only
+  // exists while the page is visible, and the value is recomputed from the prayer's own instant on the way back.
+  assert.ok(/if\(!docVisible\)return/.test(home), 'a hidden tab starts no interval')
+  assert.ok(/setInterval\(\(\)\s*=>\s*setClockMs\(Date\.now\(\)\),\s*1000\)/.test(home), 'one second, no faster')
+  assert.ok(/setClockMs\(Date\.now\(\)\)/.test(home), 'the value is recomputed from the clock when it becomes visible again')
+  assert.ok(/Math\.max\(0,np\.at-clockMs\)/.test(home), 'the number comes from the target instant, never a counter')
 })
 
 test('the paper carries a 5% wash of the theme\u2019s own nile down to 240dp, and it does not move', () => {

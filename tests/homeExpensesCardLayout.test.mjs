@@ -14,13 +14,18 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
 const home = read('../src/components/HomeHub.jsx')
 const store = read('../src/utils/expensesStore.js')
 
-test('the expenses summary takes the whole card width and the action sits under it', () => {
-  assert.ok(home.includes('<div className="flex flex-col gap-2">'), 'the card body stacks instead of sharing a row')
-  assert.equal(home.includes('<div className="flex items-end justify-between gap-2">'), false, 'the side-by-side row is gone')
+test('the expenses card is one 56dp band with both halves filled', () => {
+  // v5 (13 Dec): the stacked body with a caption under it left the right half of the card dead. It is one 56dp band
+  // split in half now - label and amount on one side, the add action on the other - and the caption is dropped from
+  // this state only (the empty state keeps it). What this protected, that the number and the action are both in the
+  // card and the number comes first, still holds.
+  assert.ok(home.includes('flex h-14 overflow-hidden rounded-[18px] border border-[#E7EEEC]'), 'the spent state is one band')
   const block = home.slice(home.indexOf('data-testid="home-expenses-row"'), home.indexOf('data-testid="home-products-card"'))
-  assert.ok(block.includes('{expensesCardCaption(e,noSpend)}'), 'the caption is still the one source function')
-  assert.ok(block.includes('onClick={onAddExpense}'), 'and the add button is still in the same card, now below it')
-  assert.ok(block.indexOf('{expensesCardCaption(e,noSpend)}') < block.indexOf('onClick={onAddExpense}'), 'the summary comes first')
+  assert.ok(block.includes('onClick={onAddExpense}'), 'the add action is still in the same card')
+  const band = block.slice(block.indexOf('flex h-14 overflow-hidden'))
+  assert.ok(band.indexOf("{spent||'0.00'}") >= 0 && band.indexOf("{spent||'0.00'}") < band.indexOf('onClick={onAddExpense}'), 'the number comes first in the band')
+  assert.ok(block.includes('{expensesCardCaption(e,noSpend)}'), 'the empty state still uses the one caption function')
+  assert.ok(block.includes('basis-1/2'), 'the two halves are equal')
 })
 
 test('nothing was shortened, clamped or balanced away', () => {

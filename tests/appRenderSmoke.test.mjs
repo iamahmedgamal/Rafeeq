@@ -98,7 +98,9 @@ await esbuild.build({
   platform: 'node',
   outfile: bundlePath,
   external: ['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime', 'lucide-react'],
-  loader: { '.jsx': 'jsx', '.js': 'jsx' },
+  // The home's ask card carries a PNG glyph (v5, 13 Dec), so the bundle needs a loader for it: Vite handles PNGs
+  // natively, esbuild does not unless it is told.
+  loader: { '.jsx': 'jsx', '.js': 'jsx', '.png': 'file' },
   jsx: 'automatic',
   logLevel: 'silent',
   // The bundle is ESM and some dependencies still call require().

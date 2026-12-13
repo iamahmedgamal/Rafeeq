@@ -1,7 +1,9 @@
 // 10 ديسمبر 2026: شريط تقدم الصلاة في الرئيسية كان ارتفاعه المحسوب 0px — مش باين خالص.
 // السبب: .rf-prayer-body كان بارتفاع ثابت 134px، فلما سطر الصيام خد سطرين المحتوى بقى 138px،
-// والـflex column قصّر الشريط (h-1 من غير shrink-0) لحد 0. التصليح: min-height بدل height،
-// والشريط shrink-0. الاختبار ده بيحرس الاتنين لأن العيب بيرجع في صمت: مفيش خطأ، الشريط بيختفي بس.
+// والـflex column قصّر الشريط (h-1 من غير shrink-0) لحد 0. التصليح كان min-height بدل height، والشريط shrink-0.
+// 13 ديسمبر 2026 (v5 §1.1 item 2، القرار النهائي): الشريط رجع. ارتفاعه 2dp، مدوّر، عرض محتوى الكارت، تحت صف
+// العدّاد بـ8dp وفوق السطر الحيّ، ومفيش mt-auto. الاختبار بيحرس الحاجتين: الشريط موجود و2dp، ومفيش عنصر جوه
+// الكارت يتقصّر لصفر — الكارت بياخد min-height ومش height ثابت.
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -9,22 +11,26 @@ import { readFileSync } from 'node:fs'
 const home = readFileSync(new URL('../src/components/HomeHub.jsx', import.meta.url), 'utf8')
 const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
 
-const bar = (() => {
-  const at = home.indexOf('role="progressbar"')
-  assert.ok(at > 0, 'the prayer card still has a progress bar')
-  return home.slice(at, home.indexOf('</div>', at))
-})()
+test('the prayer card still draws its progress bar, 2dp and rounded', () => {
+  assert.ok(home.includes('role="progressbar"'), 'the bar is on the card (v5 §1.1 item 2)')
+  assert.match(home, /className="mt-2 h-\[2px\] w-full shrink-0 overflow-hidden rounded-full"/, '2dp, shrink-0, rounded')
+  assert.ok(home.includes("className=\"rf-prayer-fill h-full rounded-full\""), 'the fill carries the class')
+  assert.ok(home.includes('width:`${100-prayerProgress.pct}%`'), 'its width is the time left in the interval')
+  assert.match(css, /\.rf-prayer-fill \{[^}]*transition: width 1s linear/, 'it advances with the clock')
+  const cls = (home.match(/role="progressbar"[^>]*className="([^"]*)"/) || [])[1] || ''
+  assert.equal(cls.includes('mt-auto'), false, 'it is not pinned to the card\'s bottom edge any more')
+})
 
-test('the prayer progress bar cannot be shrunk to nothing by the card column', () => {
-  assert.match(bar, /shrink-0/, 'the bar refuses to shrink')
-  assert.match(bar, /h-1\b/, 'the bar keeps its 4px track')
-  assert.match(bar, /w-full/, 'the bar spans the card')
-  assert.match(bar, /overflow-hidden/, 'the fill is clipped to the track')
+test('the bar sits between the countdown row and the live line', () => {
+  const row = home.indexOf('data-testid="home-prayer-timer"')
+  const bar = home.indexOf('role="progressbar"')
+  const live = home.indexOf('data-testid="home-live-line"')
+  assert.ok(row > 0 && bar > row && live > bar, 'row, then bar, then live line')
 })
 
 test('the prayer card grows instead of crushing its children', () => {
   const rule = css.match(/\.rf-prayer-body \{[^}]*\}/)
   assert.ok(rule, '.rf-prayer-body is in the stylesheet')
-  assert.match(rule[0], /min-height: 134px/, 'the designed 134dp is a floor, not a cap')
-  assert.ok(!/(^|[^-])height: 134px/.test(rule[0]), 'a fixed 134px height is what collapsed the bar')
+  assert.match(rule[0], /min-height: 106px/, 'the designed 106dp is a floor, not a cap')
+  assert.ok(!/(^|[^-])height: 106px/.test(rule[0]), 'a fixed height is what collapsed the bar')
 })

@@ -19,11 +19,11 @@ test('the fasting reminder never renders inside the prayer line', () => {
   const src = readFileSync(new URL('../src/components/HomeHub.jsx', import.meta.url), 'utf8')
   // The prayer's own header line is the row that carries «الصلاة الجاية». It must not carry the reminder:
   // the reminder is its own line, and it renders after the clock rather than inside the header.
-  const lineStart = src.indexOf("np?'الصلاة الجاية'")
-  assert.ok(lineStart > 0, 'the prayer header line is not in HomeHub.jsx')
-  const line = src.slice(lineStart, src.indexOf('</div>', lineStart))
-  assert.equal(line.includes('fr.title'), false)
-  const reminder = src.indexOf('data-testid="home-fasting-reminder"')
-  assert.ok(reminder > 0)
-  assert.ok(reminder > src.indexOf('formatPrayerTime(np.time,lang)'), 'the reminder must render after the clock, not in the header line')
+  // v5 (13 Dec): «الصلاة الجاية» is gone from the card entirely, so the check becomes the stronger one - the label
+  // does not exist at all, and the reminder is a line of its own, after the name/clock/timer row.
+  assert.equal(src.includes('الصلاة الجاية'), false, 'the label is gone from the card')
+  assert.ok(src.indexOf('home-prayer-timer') > 0 && src.indexOf('home-live-line') > src.indexOf('home-prayer-timer'), 'the reminder line renders after the timer row')
+  const live = src.slice(src.indexOf('data-testid="home-live-line"'), src.indexOf('</button>', src.indexOf('data-testid="home-live-line"')))
+  assert.equal(live.includes('formatPrayerTime'), false, 'the live line carries no clock')
+  assert.ok(src.indexOf('data-testid="home-live-line"') > src.indexOf('formatPrayerTime(np.time,lang)'), 'the reminder renders after the clock, not in its row')
 })

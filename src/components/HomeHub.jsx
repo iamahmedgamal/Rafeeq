@@ -3,7 +3,7 @@ import { dayCardTileTitle, homeTilesWithDayCard } from '../utils/homeTiles'
 import { hijriHomeLabel } from '../utils/hijriEgypt'
 import { dayTimesUsable } from '../utils/highLatitude'
 import { dayHijri, hijriLineForDay } from '../utils/dailyEvents'
-import { arDateTime, hijriWords, weekdayAr, remainingAr, arDate, todayIso } from '../utils/dateFormat'
+import { arDateTime, hijriWords, weekdayAr, remainingAr, remainingClock, arDate, todayIso } from '../utils/dateFormat'
 import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -27,6 +27,8 @@ import { isChildMember } from '../utils/entitlements'
 import { BUILTIN } from '../data/services'
 import { upcomingTrip } from '../utils/tripBasket'
 import { usePageVisible } from '../utils/usePageVisible'
+import askGlyph from '../assets/ask-mujarreb.png'
+import { FRIDAY_KAHF_LINE } from '../utils/notificationPrefs'
 // Every service id the app can open. overlayServices only enriches the rows it is given, it never adds an
 // id, so this set is the whole catalog and a row outside it can never be opened.
 const SERVICE_IDS = new Set(BUILTIN.map((row) => row.id))
@@ -233,6 +235,16 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const np=dayTimesUsable(pt)?dated.next:null
   const prayerProgress=dayTimesUsable(pt)?dated.progress:null
   const docVisible=usePageVisible()
+  // v5: the countdown is a live clock, so it needs a second, not a minute. The interval only runs while the page is
+  // visible, and the value is recomputed from the prayer's own instant on every tick, never decremented: a phone that
+  // slept through an hour shows the right number on the first frame back.
+  const [clockMs,setClockMs]=useState(()=>Date.now())
+  useEffect(()=>{
+    if(!docVisible)return
+    setClockMs(Date.now())
+    const id=setInterval(()=>setClockMs(Date.now()),1000)
+    return ()=>clearInterval(id)
+  },[docVisible])
   const prayerPlace=pt?.locationIsGps
     ? (weather?.isGps&&weather.coordTag===pt.coordTag&&weather.city!=='موقعك الحالي'?weather.city:
         pt.gov&&!/GPS|موقعك الحالي/.test(pt.gov)?pt.gov:'حسب موقع الجهاز')
@@ -247,6 +259,14 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const hrs=np?Math.floor(np.minsLeft/60):0
   const mins=np?np.minsLeft%60:0
   const remainingText=remainingAr((hrs||0)*60+mins)
+  const remainingMs=np&&Number.isFinite(np.at)?Math.max(0,np.at-clockMs):null
+  const clockText=remainingMs===null?'':remainingClock(remainingMs)
+  // The live line: a Friday says its two clauses (the same constant the Friday notification uses), any other day
+  // keeps getFastingReminder's own copy. Occasion only is gold; the rest is white.
+  const fridayLine=weekdayAr(new Date()).includes('جمعة')
+  const liveLine=fridayLine
+    ? (()=>{const [occasion,...rest]=FRIDAY_KAHF_LINE.split(' · ');return {occasion,detail:rest.join(' · ')}})()
+    : (fr?{occasion:fr.title,detail:fr.detail}:null)
   const welcomeTitle=(lang==='ar'&&remoteCfg?.welcomeTitle?.trim())||(lang==='en'?'What would you like to get done today?':'إيه اللي محتاج تخلصه النهارده؟')
   // The tour card is for someone who has not taken the tour. App marks tour_done when it closes, whether the
   // person finished it or skipped it, so the card does not come back to a person who has already been through it.
@@ -276,9 +296,9 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   // cubic-bezier(.2,.7,.3,1), a small press-in. Written at the element that uses it so the duration and the
   // curve are readable in the code and not only inside a stylesheet class name.
   const TAP='transition-[transform,background-color,border-color,color] duration-[120ms] ease-[cubic-bezier(.2,.7,.3,1)] active:scale-[.97]'
-  // The screen is not still: the dot beside «الصلاة الجاية» pulses on its own, and the countdown and the bar
-  // under it move with the minute tick this component already runs. Nothing new is scheduled here; the only
-  // thing added is the pulse, and it is an animation, so the reduced-motion rules in index.css switch it off.
+  // v5 (13 Dec): nothing on the prayer card moves on its own. The pulsing dot, its halo and the progress bar are gone,
+  // and the countdown is a plain 1s clock with no animation; the only motion left on this screen is the tile rise,
+  // which the reduced-motion rules in index.css remove.
 
   const [prayerClock,prayerPeriod]=np?formatPrayerTime(np.time,lang).split(' '):['','']
   return <div className="rf-home space-y-4">
@@ -307,25 +327,26 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
     <div className="space-y-2">
       {worshipActive&&<section aria-label="النهارده" className="rf-prayer-card">
         <button onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className={'rf-prayer-body rf-tap '+TAP+' '+align}>
-          <div className="flex items-center gap-2 text-[14px] font-normal leading-[18px]">
-            <span aria-hidden="true" className="rf-prayer-dot shrink-0"/>
-            <span className="min-w-0 truncate">{np?'الصلاة الجاية':'مواقيت الصلاة'}</span>
-          </div>
           {np
-            ?<div className="mt-2 flex items-end justify-between gap-3">
-              <div className="min-w-0">
-                <p className="text-[18px] font-bold leading-[22px]">{np.label}{npDay?<span className="ms-1 text-[12px] font-normal" style={{color:'var(--rf-card-2nd-ink)'}}>{npDay}</span>:null}</p>
-                {/* The countdown flips once a minute. On a phone that stays open all day the flip must not run in
-                    a tab nobody is looking at, so it is keyed on the text only while the document is visible. */}
-                <p key={docVisible?remainingText:'still'} className={'mt-0.5 truncate text-[12px] font-normal leading-4'+(docVisible?' rf-tick':'')} style={{color:'var(--rf-card-2nd-ink)'}}>{remainingText}</p>
+            ?<div className="mt-2 flex items-center justify-between gap-2">
+              {/* Reading order: prayer name, then its clock, then the time left. One row, as in Ahmed's frame. */}
+              <div className="flex min-w-0 items-center gap-2">
+                <span className="whitespace-nowrap text-[18px] font-bold leading-[22px]">{np.label}{npDay?<span className="ms-1 text-[12px] font-normal" style={{color:'var(--rf-card-2nd-ink)'}}>{npDay}</span>:null}</span>
+                <span className="rf-num shrink-0 whitespace-nowrap text-[18px] font-bold leading-[22px]">{prayerClock}{prayerPeriod?<span className="ms-[3px] text-[13px] font-semibold leading-none">{prayerPeriod}</span>:null}</span>
               </div>
-              <p className="rf-num shrink-0 whitespace-nowrap text-[34px] font-bold leading-[34px]">{prayerClock}{prayerPeriod?<span className="ms-[3px] text-[16px] font-semibold leading-none">{prayerPeriod}</span>:null}</p>
+              {/* role=timer, aria-live=off: a screen reader gets the words from remainingAr, never a second-by-second
+                  announcement. Each digit sits in a fixed cell so nothing on this line can shift. */}
+              {clockText&&<span role="timer" aria-live="off" aria-label={remainingAr(Math.ceil(remainingMs/60000))} data-testid="home-prayer-timer" className="rf-prayer-timer shrink-0">
+                {clockText.split('').map((ch,i)=><span key={i} aria-hidden="true" className={ch===':'?'rf-prayer-colon':'rf-prayer-digit'}>{ch}</span>)}
+              </span>}
             </div>
             :<><p className="mt-2 text-[18px] font-bold leading-[22px]">{t('tapForPrayer')}</p>{locDenied&&<p data-testid="home-location-denied" className="mt-1 text-[12px] font-normal leading-4" style={{color:'var(--rf-card-2nd-ink)'}}>{LOCATION_DENIED_HINT}</p>}</>}
-          {np&&prayerProgress&&<div role="progressbar" aria-label={`الوقت الباقي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={100-prayerProgress.pct} className="mt-auto h-1 w-full shrink-0 overflow-hidden rounded-full" style={{background:'var(--rf-card-amber-track)'}}>
+          {/* v5 §1.1 item 2: the bar sits under the countdown row, not pinned to the card's bottom edge (no mt-auto),
+              2dp and rounded, the card's own track and amber, width from prayerProgress and a 1s linear transition. */}
+          {np&&prayerProgress&&<div role="progressbar" aria-label={`الوقت الباقي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={100-prayerProgress.pct} className="mt-2 h-[2px] w-full shrink-0 overflow-hidden rounded-full" style={{background:'var(--rf-card-amber-track)'}}>
             <div className="rf-prayer-fill h-full rounded-full" style={{width:`${100-prayerProgress.pct}%`,background:'var(--rf-card-amber)'}}/>
           </div>}
-          {fr&&<p data-testid="home-fasting-reminder" className="mt-2 text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-fasting-ink)',textWrap:'balance'}}>{fr.title} · {fr.detail}</p>}
+          {liveLine&&<p data-testid="home-live-line" className="rf-prayer-live mt-2"><span className="rf-prayer-live-occasion">{liveLine.occasion}</span><span className="rf-prayer-live-sep">·</span>{liveLine.detail}</p>}
         </button>
       </section>}
       {/* Ahmed, 9 Dec (17:11 video): the place left the card's green foot and the dollar left its own row. One
@@ -386,10 +407,15 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                   surplus under the text: measured at 390 and 320, the button was 51dp tall inside a 104dp card
                   with 40dp of dead space under it and 13dp above. The card hugs its content now (77dp), and
                   nothing inside it changed. */}
-              {ask&&<div data-testid="home-ask-card" className={'flex flex-col bg-mint-wash dark:bg-brand/15 '+shell}>
-                  <button type="button" onClick={()=>openPortal('community')} className={'rf-tap '+TAP+' block w-full text-start'}>
-                    <span className="flex items-center gap-2"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/70 text-nile dark:bg-brand/25 dark:text-mint"><AskIcon size={17}/></span><span className="block min-w-0 text-[13px] font-bold text-nile dark:text-mint">{ask.liveTitle||cardTitle(ask)}</span></span>
-                    <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{ask.liveDescription||cardDesc(ask)}</span>
+              {/* v5 §2: one 58dp row. The glyph is Ahmed's own two-speech-bubbles mark, not a lucide icon, and the
+                  description is the only thing allowed to truncate. */}
+              {ask&&<div data-testid="home-ask-card" className="flex h-[58px] items-center rounded-[18px] bg-mint-wash dark:bg-brand/15">
+                  <button type="button" onClick={()=>openPortal('community')} className={'rf-tap '+TAP+' flex h-full w-full items-center gap-3 px-3.5 text-start'}>
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#357871]"><img src={askGlyph} alt="" aria-hidden="true" className="h-[22px] w-auto"/></span>
+                    <span className="flex min-w-0 items-baseline gap-[9px]">
+                      <span className="whitespace-nowrap text-[15px] font-bold text-[#0F4A46] dark:text-mint">{ask.liveTitle||cardTitle(ask)}</span>
+                      <span className="min-w-0 truncate text-[12.5px] font-medium text-[#47756D] dark:text-slate-300">{ask.liveDescription||cardDesc(ask)}</span>
+                    </span>
                   </button>
                 </div>}
               <div data-testid="home-lead-cards" className="space-y-1.5 rounded-[18px] border border-line bg-white p-2.5 text-start dark:border-night-line dark:bg-night-2">
@@ -411,13 +437,19 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                         </button>
                         <button type="button" onClick={onAddExpense} className="rf-hit rf-tap inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl bg-brand px-3 text-[12px] font-bold text-white">سجّل مصروف</button>
                       </div>
-                    : <div className="flex flex-col gap-2">
-                        <button type="button" onClick={()=>openPortal('expenses')} className={'rf-tap '+TAP+' block min-w-0 text-start'}>
-                          <span className="block text-[13px] font-bold text-nile dark:text-mint">{ex.liveTitle||cardTitle(ex)}</span>
-                          <span className="mt-0.5 block text-[19px] font-bold rf-num text-nile dark:text-white">{spent||'0.00 ج.م'}</span>
-                          <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{expensesCardCaption(e,noSpend)}</span>
+                    : /* v5 §6: one 56dp band split in half. The number and its label on one side, the add action on the
+                        other, so the card has no dead middle and the caption that forced the stack is gone. */
+                      <div className="flex h-14 overflow-hidden rounded-[18px] border border-[#E7EEEC] bg-white shadow-[0_1px_2px_rgba(15,74,70,.05)] dark:border-night-line dark:bg-night-2">
+                        <button type="button" onClick={()=>openPortal('expenses')} className={'rf-tap '+TAP+' flex min-w-0 flex-1 basis-1/2 flex-col items-start justify-center px-[18px] text-start'}>
+                          <span className="block text-[12px] font-medium text-[#6B8A84]">{ex.liveTitle||cardTitle(ex)}</span>
+                          <span className="mt-0.5 flex items-baseline gap-1">
+                            <span className="text-[19px] font-bold tabular-nums text-[#0F4A46] dark:text-white">{spent||'0.00'}</span>
+                            <span className="text-[12.5px] font-semibold text-[#7A968F]">ج.م</span>
+                          </span>
                         </button>
-                        <button type="button" onClick={onAddExpense} className="rf-hit rf-tap inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl bg-brand px-3 text-[12px] font-bold text-white">سجّل مصروف</button>
+                        <button type="button" onClick={onAddExpense} aria-label="سجّل مصروف" className="rf-tap flex flex-1 basis-1/2 items-center justify-center border-s border-[#E6F0EB] bg-[#EFF7F3] dark:border-night-line dark:bg-brand/20">
+                          <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#F7E9C6] text-[#8A6A1F] dark:bg-brass/25 dark:text-brass"><Plus size={18} aria-hidden="true"/></span>
+                        </button>
                       </div>}
                 </div>}
                 {prod&&<button type="button" data-testid="home-products-card" onClick={()=>openPortal('products')} className={'rf-tap '+TAP+' flex w-full items-center gap-2 rounded-xl px-1 py-1.5 text-start'}>
@@ -435,11 +467,16 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
               </div>
               {ask&&<div data-testid="home-more-cards" className="grid grid-cols-1 gap-3">
 
-              {(()=>{const tiles=homeTilesWithDayCard(rest,day);return tiles.length>0&&<div data-testid="home-small-tiles" className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">{tiles.map((c,i)=>{const Icon=c.I,isDay=c.id==='cards';return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} style={{animationDelay:`${i*20}ms`}} className={'rf-service-card rf-tile-in rf-tap flex min-h-[76px] flex-col items-center justify-center rounded-[18px] border border-line bg-white px-1.5 text-center dark:border-night-line dark:bg-night-2 '+(isDay?'gap-1 py-1.5':'gap-1.5 py-2.5')}>
+              {(()=>{const tiles=homeTilesWithDayCard(rest,day);if(!tiles.length)return null
+                // v5 §5: rows of three, centred, so five tiles read 3 + 2 with no empty cell. Below 360dp the rows
+                // hold two, so the same five read 2 + 2 + 1, still centred. The tile itself is untouched.
+                const perRow=typeof window!=='undefined'&&window.innerWidth<360?2:3
+                const rows=[];for(let i=0;i<tiles.length;i+=perRow)rows.push(tiles.slice(i,i+perRow))
+                return <div data-testid="home-small-tiles" className="space-y-2.5">{rows.map((row,ri)=><div key={ri} className="flex justify-center gap-2.5">{row.map((c,i)=>{const Icon=c.I,isDay=c.id==='cards';return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} style={{animationDelay:`${i*20}ms`,flex:'0 0 calc((100% - '+(perRow-1)*10+'px) / '+perRow+')'}} className={'rf-service-card rf-tile-in rf-tap flex min-h-[76px] flex-col items-center justify-center rounded-[18px] border border-line bg-white px-1.5 text-center dark:border-night-line dark:bg-night-2 '+(isDay?'gap-1 py-1.5':'gap-1.5 py-2.5')}>
                 <span className={'grid place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint '+(isDay?'h-8 w-8':'h-9 w-9')}><Icon size={20}/></span>
                 {/* مربّع بطاقة اليوم بيقول عنوان بطاقة النهارده (العنوان القصير)، عشان ما يتقصّرش بنقط */}
                 <span className={'text-nile dark:text-white '+(isDay?'line-clamp-2 text-[12px] font-bold leading-[15px]':'text-[12px] font-bold leading-tight')}>{isDay?dayCardTileTitle(dayCard,c.liveTitle||cardTitle(c)):(c.liveTitle||cardTitle(c))}</span>
-              </button>})}</div>})()}
+              </button>})}</div>)}</div>})()}
               </div>}
             </>})()
           ):(

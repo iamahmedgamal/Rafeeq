@@ -10,6 +10,9 @@ const REMOTE_AUDIO_KEY='rfq_remote_audio_cfg'
 // alarms (AlarmManager throws past that), and this horizon keeps Rafeeq near 280 including the adhkar
 // and fasting events. The prayer cache only carries the current and the next month in any case, so a
 // longer horizon would schedule nothing extra.
+// One string for the card's Friday line and the Friday notification, so the two cannot drift (v5 spec §4).
+export const FRIDAY_KAHF_LINE='جمعة مباركة · لا تنسَ سورة الكهف'
+
 export const PRAYER_HORIZON_DAYS=30
 // Legacy channel IDs retained for migration/purge on upgrade: rafeeq_family_v1, rafeeq_prayer_voice_fajr_v4
 export const LEGACY_NOTIFICATION_CHANNELS=[
@@ -200,7 +203,8 @@ export const DEFAULT_SMART_TEMPLATES=[
   {id:'adhkar_sleep',cat:'smartAdhkar',enabled:false,hour:22,minute:30,weekday:0,title:'🌙 أذكار قبل النوم والملك',body:'اختم يومك بأذكار النوم والوضوء قبل المنام.',targetTab:'worship',worshipIntent:{sub:'adhkar',cat:'أذكار النوم والاستيقاظ'}},
   {id:'fasting_mon',cat:'smartFasting',enabled:true,hour:20,minute:30,weekday:1,title:'🌿 تذكير بصيام غدٍ الاثنين',body:'غداً الاثنين يوم تُعرض فيه الأعمال على الله، هنيئاً للصائمين.',targetTab:'worship',worshipIntent:{sub:'prayers'}},
   {id:'fasting_thu',cat:'smartFasting',enabled:true,hour:20,minute:30,weekday:4,title:'🌿 تذكير بصيام غدٍ الخميس',body:'غداً الخميس سنة نبوية مباركة في الصيام، نذكّرك بنيّة الصيام والسحور.',targetTab:'worship',worshipIntent:{sub:'prayers'}},
-  {id:'friday_kahf',cat:'smartAdhkar',enabled:true,hour:9,minute:30,weekday:6,title:'📖 جمعة مباركة — نور سورة الكهف',body:'من قرأ سورة الكهف يوم الجمعة أضاء له من النور ما بين الجمعتين (اضغط لفتح ص 293).',targetTab:'worship',worshipIntent:{sub:'quran',page:293}},
+  {id:'friday_kahf',cat:'smartAdhkar',enabled:true,hour:9,minute:30,weekday:6,title:'📖 '+FRIDAY_KAHF_LINE,body:'من قرأ سورة الكهف يوم الجمعة أضاء له من النور ما بين الجمعتين (اضغط لفتح ص 293).',targetTab:'worship',worshipIntent:{sub:'quran',page:293}},
+  {id:'friday_salawat',cat:'smartAdhkar',enabled:true,hour:9,minute:30,weekday:6,title:'ﷺ الصلاة على النبي',body:'أكثِر من الصلاة على النبي يوم الجمعة.',targetTab:'worship'},
   // No adhkar category here: ADHKAR_CATS has no salawat set, and the press must not land on a
   // category the notice never names (it opened «الاستخارة وأدعية الحاجة والفرج» while the words say
   // salawat and du'a). With no intent the press opens the worship section itself, and the notice's

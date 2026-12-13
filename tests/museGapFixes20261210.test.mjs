@@ -17,12 +17,17 @@ test('item 2: the independence footnote is the smaller, quieter line', () => {
   assert.ok(!/text-\[1[01](\.\d+)?px\]/.test(line), 'nothing under the 12px floor')
 })
 
-test('item 5: the fasting line sits under the progress bar, not above it', () => {
+test('item 5: the live line sits under the countdown row, and the bar sits between them', () => {
+  // v5 (13 Dec, §1.1 item 2 final): the reminder became the card's live line, and the progress bar stays - directly
+  // under the countdown row and above the live line. What this protected, that the reminder is below the countdown
+  // rather than above it, still holds, and now it also pins the bar's place between the two.
   const src = read('src/components/HomeHub.jsx')
+  const row = src.indexOf('data-testid="home-prayer-timer"')
   const bar = src.indexOf('role="progressbar"')
-  const fasting = src.indexOf('data-testid="home-fasting-reminder"')
-  assert.ok(bar > 0 && fasting > 0, 'both are on the prayer card')
-  assert.ok(fasting > bar, 'the fasting line comes after the bar in the card')
+  const live = src.indexOf('data-testid="home-live-line"')
+  assert.ok(row > 0 && bar > 0 && live > 0, 'all three are on the prayer card')
+  assert.ok(bar > row, 'the bar comes under the countdown row')
+  assert.ok(live > bar, 'the live line comes after the bar')
 })
 
 test('item 19: no flow is chosen for the reader, so no steps appear before they pick a status', () => {

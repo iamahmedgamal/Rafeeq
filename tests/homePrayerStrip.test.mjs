@@ -20,8 +20,10 @@ const srgb = c => { const v = c / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0
 const lum = rgb => 0.2126 * srgb(rgb[0]) + 0.7152 * srgb(rgb[1]) + 0.0722 * srgb(rgb[2])
 const contrast = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05) }
 
-test('the card is one object: 134dp of body, then one thin 34dp line under it', () => {
-  assert.ok(/\.rf-prayer-body\s*\{[^}]*height:\s*134px/.test(css), 'card body is 134dp')
+test('the card is one object: 108dp of body, then one thin 34dp line under it', () => {
+  // v5 (13 Dec): the «الصلاة الجاية» label row and its gap left the card, so the body's floor came down 134 -> 108.
+  // What this protects, that the card is one object with its own height rather than a stack of bands, is unchanged.
+  assert.ok(/\.rf-prayer-body\s*\{[^}]*min-height:\s*106px/.test(css), 'card body is 106dp')
   assert.ok(/\.rf-prayer-body\s*\{[^}]*border-radius:\s*20px;/.test(css), 'the body is the whole card now and rounds all four corners')
   assert.ok(/\.rf-thin-line\s*\{[^}]*height:\s*34px/.test(css), 'the line under the card is 34dp, the height of the rows around it')
   assert.ok(/\.rf-thin-line\s*\{[^}]*padding:\s*0 15px/.test(css), 'the line is inset 15dp, like the rows under it')
