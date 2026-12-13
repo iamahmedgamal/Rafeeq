@@ -16,7 +16,11 @@ import { arDate } from './dateFormat.js'
 // - Fares are the fare the railway charges that class on that segment, printed per class. There is no
 //   "starting from" number: a class whose fare cannot be read says «السعر على الموقع».
 // - Seats are per class and per segment, counted the way the railway counts them for the two stations
-//   asked about. A zero is a real zero and reads «نفدت».
+//   asked about. A zero is a real zero. A single class at zero reads «نفدت»; a whole answer where every
+//   train is zero in every class is a different claim and is flagged allZero, because short segments
+//   toward Cairo come back all zero for the day (GIZA->CAIRO 2026-12-16: 45 of 45 trains, صعيد مصر->القاهرة
+//   45 of 45) while the same day sold seats the other way. The screen says the railway is not offering
+//   seats on that segment instead of stamping «نفدت» on every row.
 
 import { ENR_STATIONS, enrStationId } from '../data/enrStations.js'
 import { enrRouteLink } from './enrSeats.js'
@@ -171,7 +175,10 @@ export function parseEnrDay(routes, expect = {}) {
   }
   trains.sort((a, b) => Date.parse(a.departIso) - Date.parse(b.departIso) || a.no.localeCompare(b.no))
   if (!trains.length) return { state: 'error', reason: 'unreadable answer', skipped }
-  return { state: 'ok', trains, skipped }
+  // Every train zero in every class is not the same statement as one sold-out class: it is what the
+  // railway answers for a segment it is not selling online. Kept apart so the screen can say that.
+  const allZero = trains.every(train => train.seats === 0)
+  return { state: 'ok', trains, skipped, allZero }
 }
 
 // One route, one day, one request. No cache, no retry loop, no background sweep.

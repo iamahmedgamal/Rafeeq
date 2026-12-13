@@ -79,7 +79,7 @@ export default function EnrSeatCheck({ train, from, to, cardDate, lang = 'ar' })
         <div data-testid="enr-seat-ok" className="space-y-1">
           {result.classes.map(row => (
             <p key={row.name} className="leading-5">
-              <bdi dir="ltr">{row.name}</bdi>: {row.price === null ? trEn('السعر على الموقع', lang) : <><bdi dir="ltr">{row.price.toLocaleString('en-US')}</bdi> {trEn('ج', lang)}</>} · {!Number.isSafeInteger(row.seats) || row.seats < 0 ? trEn('عدد المقاعد مش معروف', lang) : row.seats === 0 ? <b className="text-red-700 dark:text-red-300">{trEn('التذاكر نفدت', lang)}</b> : <><bdi dir="ltr">{row.seats}</bdi> {trEn('مقعد على الجزء اللي انت مسافر فيه', lang)}</>}
+              <bdi dir="ltr">{row.name}</bdi>: {row.price === null ? trEn('السعر على الموقع', lang) : <><bdi dir="ltr">{row.price.toLocaleString('en-US')}</bdi> {trEn('ج', lang)}</>} · {!Number.isSafeInteger(row.seats) || row.seats < 0 ? trEn('عدد المقاعد مش معروف', lang) : row.seats === 0 ? (result.allZero ? <b className="text-red-700 dark:text-red-300">{trEn('مفيش مقاعد معروضة', lang)}</b> : <b className="text-red-700 dark:text-red-300">{trEn('التذاكر نفدت', lang)}</b>) : <><bdi dir="ltr">{row.seats}</bdi> {trEn('مقعد على الجزء اللي انت مسافر فيه', lang)}</>}
             </p>
           ))}
           <p data-testid="enr-seat-attribution" className="leading-5 text-slate-600 dark:text-slate-300">{trEn('الأرقام دي على الجزء اللي انت مسافر فيه من', lang)} {fromName} {trEn('لـ', lang)} {toName}، {trEn('في يوم', lang)} <bdi dir="auto">{arDate(date)}</bdi>. {trEn('آخر قراءة الساعة', lang)} <bdi dir="ltr">{clockCairo(result.readAt)}</bdi>. {trEn('المقاعد ممكن تتغيّر بعد القراءة، فاتأكد وقت الحجز.', lang)} <SourcesLink lang={lang} className="text-xs" /></p>
@@ -92,10 +92,6 @@ export default function EnrSeatCheck({ train, from, to, cardDate, lang = 'ar' })
 
       {result?.state === 'unlinked' && (
         <p data-testid="enr-seat-unlinked" className="leading-5 text-amber-800 dark:text-amber-200"><b>{trEn('التوافر مش متأكد', lang)}</b> ({trEn('آخر قراءة', lang)} <bdi dir="ltr">{clockCairo(result.readAt)}</bdi>) — {trEn('المحطة دي مش من المحطات المربوطة بالحجز الرسمي، فمش بنقدر نسأل عن مقاعدها.', lang)}</p>
-      )}
-
-      {result?.state === 'zone' && (
-        <p data-testid="enr-seat-zone" className="leading-5 text-amber-800 dark:text-amber-200"><b>{trEn('الحجز الأونلاين غير متاح', lang)}</b> ({trEn('آخر قراءة', lang)} <bdi dir="ltr">{clockCairo(result.readAt)}</bdi>) — {trEn('«صعيد مصر» نقطة سعرية مش محطة صعود، ومفيش ليها كوتة أونلاين. احجز من الشباك.', lang)}</p>
       )}
 
       {result?.state === 'error' && (

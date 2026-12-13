@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { parseEnrSeats, enrRouteLink, enrTrainNumber, fetchEnrSeats } from '../src/utils/enrSeats.js'
-import { ENR_STATIONS, ENR_ZONE_ONLY, enrStationId, enrStationCodeFromRecord, isEnrZoneOnly } from '../src/data/enrStations.js'
+import { ENR_STATIONS, enrStationId, enrStationCodeFromRecord } from '../src/data/enrStations.js'
 
 const coach = (id, shortName, seatCount, code = '1') => ({
   params: { code, seatCount: String(seatCount) },
@@ -51,15 +51,21 @@ test('a broken coach count is an error, not a zero', () => {
   assert.equal(parseEnrSeats(broken, '903').state, 'error')
 })
 
-test('station ids resolve through the app spellings and refuse the fare zone', () => {
-  assert.equal(ENR_STATIONS.length, 38)
-  assert.equal(ENR_ZONE_ONLY.length, 1)
+test('station ids resolve through the app spellings, and Bashteel is a boarding point', () => {
+  assert.equal(ENR_STATIONS.length, 39)
   assert.equal(enrStationId('القاهرة (رمسيس)')?.en, 'CAIRO')
   assert.equal(enrStationId('الإسكندرية')?.en, 'ALEXANDRIA')
   assert.equal(enrStationId('اسوان')?.en, 'ASWAN')
-  assert.equal(enrStationId('صعيد مصر'), null, 'the fare zone is never a boarding point')
-  assert.equal(ENR_STATIONS.some(station => station.en === 'UPPER EGYPT'), false)
-  assert.equal(enrStationId('بشتيل'), null, 'a stop outside the booking engine stays unresolved')
+  // «صعيد مصر» is the Upper Egypt station at Bashteel (SIS, 12 Oct 2024), and the booking engine sells it:
+  // 45 trips صعيد مصر → القاهرة and 42 القاهرة → صعيد مصر on 2026-12-16, fares and seat counts included.
+  const upper = enrStationId('صعيد مصر')
+  assert.equal(upper?.en, 'UPPER EGYPT')
+  assert.equal(upper?.id, '985257658148595469')
+  assert.equal(upper?.code, '40020')
+  assert.equal(enrStationId('UPPER EGYPT')?.id, upper.id, 'the sample rows carry ENR\'s English name')
+  assert.equal(enrStationId('بشتيل')?.id, upper.id, 'the name passengers use for Bashteel is the station that sells online')
+  assert.equal(enrStationId('بشتيل الجديدة')?.id, upper.id)
+  assert.equal(enrStationId('الفيوم'), null, 'a station the booking engine does not know stays unresolved')
 })
 
 test('the official link carries the route and the date, and no train filter', () => {
@@ -84,9 +90,12 @@ test('rule 1: the panel states the source and the time of the last read', () => 
 test('rule 2: «التذاكر نفدت» is printed only from a returned zero for that class', () => {
   const src = fs.readFileSync(new URL('../src/components/EnrSeatCheck.jsx', import.meta.url), 'utf8')
   assert.equal((src.match(/التذاكر نفدت/g) || []).length, 1, 'printed in the zero branch and nowhere else')
-  assert.match(src, /row\.seats === 0 \? <b[^>]*>\{trEn\('التذاكر نفدت', lang\)\}<\/b>/)
+  assert.match(src, /row\.seats === 0 \? \(result\.allZero \? <b[^>]*>\{trEn\('مفيش مقاعد معروضة', lang\)\}<\/b> : <b[^>]*>\{trEn\('التذاكر نفدت', lang\)\}<\/b>\)/)
   const soldOutElsewhere = parseEnrSeats([], '2006')
   assert.notEqual(soldOutElsewhere.state, 'ok', 'an empty answer never reaches the sold-out branch')
+  // Every class at zero is the answer a segment the railway is not selling online gives, not a sold-out train.
+  assert.equal(parseEnrSeats(answer('2006', [coach('1210001', 'AC 2', 0)]), '2006').allZero, true)
+  assert.equal(parseEnrSeats(answer('2006', [coach('1210001', 'AC 2', 0), coach('1210000', 'AC 1', 4)]), '2006').allZero, false)
 })
 
 test('rule 3: anything we could not confirm says «التوافر مش متأكد» and keeps the link', () => {
@@ -154,7 +163,7 @@ test('a question we should not ask is refused before it reaches the railway', as
   assert.equal(badDate.reason, 'invalid search')
   const badNumber = await fetchEnrSeats({ from: 'القاهرة', to: 'الإسكندرية', trainNumber: 'abc', date: '2026-12-12' })
   assert.equal(badNumber.reason, 'invalid search')
-  const unlinked = await fetchEnrSeats({ from: 'بشتيل', to: 'الإسكندرية', trainNumber: '903', date: '2026-12-12' })
+  const unlinked = await fetchEnrSeats({ from: 'الفيوم', to: 'الإسكندرية', trainNumber: '903', date: '2026-12-12' })
   assert.equal(unlinked.state, 'unlinked')
   assert.equal(typeof unlinked.readAt.getTime(), 'number', 'every state carries the read time')
 })
@@ -166,10 +175,10 @@ test('a station record with an empty params.station_code takes its code from des
   assert.equal(enrStationCodeFromRecord({ params: {}, description: '' }), null)
 })
 
-test('the fare zone keeps its code, is flagged as a zone, and stays out of the boarding map', () => {
-  assert.equal(ENR_ZONE_ONLY[0].code, '40020')
-  assert.equal(isEnrZoneOnly('صعيد مصر'), true)
-  assert.equal(isEnrZoneOnly('UPPER EGYPT'), true)
-  assert.equal(isEnrZoneOnly('القاهره'), false)
-  assert.equal(enrStationId('صعيد مصر'), null, 'the fare zone is never a boarding point')
+test('the Upper Egypt station is asked like any other, and nothing turns it away as a fare zone', () => {
+  const src = fs.readFileSync(new URL('../src/components/EnrSeatCheck.jsx', import.meta.url), 'utf8')
+  assert.equal(src.includes('نقطة سعرية'), false, 'the fare-zone sentence is gone from the seat panel')
+  assert.equal(src.includes("state === 'zone'"), false, 'and so is the state that printed it')
+  const day = fs.readFileSync(new URL('../src/utils/enrSeats.js', import.meta.url), 'utf8')
+  assert.equal(/isEnrZoneOnly/.test(day), false, 'the seat query no longer refuses a station by name')
 })

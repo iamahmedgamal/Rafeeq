@@ -16,7 +16,7 @@
 // - The count is per segment, not per train: train 1902 on 2026-12-12 is AC 2 = 5 to LUXOR and
 //   AC 2 = 43 to ASWAN. The request must carry the exact from/to the person is asking about.
 
-import { ENR_STATIONS, enrStationId, isEnrZoneOnly } from '../data/enrStations.js'
+import { ENR_STATIONS, enrStationId } from '../data/enrStations.js'
 import { dmyToIso, isoToDmy } from './dateFormat.js'
 
 const SEARCH_URL = 'https://obs.enr.gov.eg/api/v1/tickets/search'
@@ -110,7 +110,11 @@ export function parseEnrSeats(routes, trainNumber, expect = null) {
   }
   const classes = [...byClass.values()].sort((a, b) => b.seats - a.seats)
   if (!classes.length) return { state: 'error', reason: 'no classes' }
-  return { state: 'ok', classes, total: classes.reduce((sum, row) => sum + row.seats, 0) }
+  const total = classes.reduce((sum, row) => sum + row.seats, 0)
+  // Every class at zero is what the railway answers for a segment it is not selling online, and the
+  // panel says that instead of calling the train sold out. One zero class beside a class that sells is
+  // the railway's own zero and stays «التذاكر نفدت».
+  return { state: 'ok', classes, total, allZero: total === 0 }
 }
 
 // One train, one segment, one date. No cache, no retry loop, no background sweep.
@@ -118,9 +122,6 @@ export async function fetchEnrSeats({ from, to, trainNumber, date }) {
   const fromStation = enrStationId(from)
   const toStation = enrStationId(to)
   const link = enrRouteLink({ from, to, date })
-  // A fare zone has no boarding point and no online quota: asking for its seats would return a
-  // number that means something else. Say so, keep the official link, and never print a count.
-  if (isEnrZoneOnly(from) || isEnrZoneOnly(to)) return { state: 'zone', readAt: new Date(), link }
   if (!fromStation || !toStation) return { state: 'unlinked', readAt: new Date(), link }
   // Do not ask a question we know is meaningless, and do not blame the railway for our bad input.
   if (fromStation.id === toStation.id || !validDate(date) || !/^\d{1,5}$/.test(String(trainNumber))) {

@@ -143,6 +143,10 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
     return at.toISOString().slice(0, 10)
   })()
   const filtersOn = (klass ? 1 : 0) + (availableOnly ? 1 : 0)
+  // The railway answering zero for every train of the day is how a segment it is not selling online looks,
+  // and it is not «التذاكر نفدت» on 45 trains. Said once above the list, and the class rows say «مفيش مقاعد
+  // معروضة» instead of «نفدت».
+  const allZero = result?.state === 'ok' && result.allZero === true
   // A filter narrows what the booking answer sells, so it also hides the trains it cannot answer for.
   const shownRows = dayRows && !filtersOn ? dayRows : rows.map(train => ({ no: train.no, departIso: train.departIso, arriveIso: train.arriveIso, durationMin: train.durationMin, booked: train }))
   // Two lists, not one: the trains a person can actually book come first, and the rest of the day's
@@ -267,6 +271,7 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
         <ActiveFiltersChip count={filtersOn} hasRows={rows.length > 0} onClear={clearFilters} lang={lang}/>
       </div>}
       {soldRows.length > 0 && <p data-testid="enr-day-sold-head" className="text-xs font-extrabold text-slate-500 dark:text-slate-400">{dayRows ? trEn('معروضة للبيع', lang) : trEn('المعروض للبيع دلوقتي', lang)}</p>}
+      {allZero && <p data-testid="enr-day-all-zero" className="text-xs leading-6 text-amber-800 dark:text-amber-200">{trEn('الموقع الرسمي راجع بصفر مقاعد على كل قطارات الجزء ده في اليوم ده. ده مش معناه إن القطارات مليانة: ممكن الجزء ده مش معروض للحجز أونلاين أصلاً. اتأكد من الحجز الرسمي أو من الشباك.', lang)}</p>}
       {/* When nothing is on sale the day is still the day: say why the cards carry no seat rows instead of
           letting the screen look like it could not reach the railway. */}
       {nothingOnSale && <p data-testid="enr-day-none-on-sale" className="text-sm font-bold leading-6 text-slate-700 dark:text-slate-200">{trEn('مفيش رحلات معروضة للبيع دلوقتي على الموقع الرسمي، ودي رحلات اليوم من جدول السكة الحديد.', lang)}</p>}
@@ -296,7 +301,7 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
                 <span className="flex shrink-0 items-center gap-2">
                   <bdi dir="ltr" className="font-extrabold">{row.fare === null ? trEn('على الموقع', lang) : <>{row.fare.toLocaleString('en-US')} {trEn('ج.م', lang)}</>}</bdi>
                   {row.seats === 0
-                    ? <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-500 dark:bg-night dark:text-slate-400">{trEn('نفدت', lang)}</span>
+                    ? <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-500 dark:bg-night dark:text-slate-400">{allZero ? trEn('مفيش مقاعد معروضة', lang) : trEn('نفدت', lang)}</span>
                     : <span className="text-slate-500 dark:text-slate-400">{seatsText(row.seats)}</span>}
                 </span>
               </div>
