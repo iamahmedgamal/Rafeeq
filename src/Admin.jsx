@@ -110,11 +110,12 @@ const AdminOverview=lazy(()=>import('./admin/AdminOverview'))
 function ReadGate({ label, onOpen }) {
   return (
     <div className="rounded-2xl border border-dashed border-line bg-white p-8 text-center dark:border-night-line dark:bg-night-2">
-      <p className="text-sm font-bold">{label ? `«${label}» لسه ما اتقراش` : 'القسم ده لسه ما اتقراش'}</p>
+      <p className="text-sm font-bold">{label ? `قسم «${label}» لم يُقرأ بعد` : 'هذا القسم لم يُقرأ بعد'}</p>
       <p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">
-        مفيش أي قراءة حصلت لحد دلوقتي. القسم بيقرا بياناته لما تطلبه، عشان فتحة واحدة متاكلش حصة اليوم كله.
+        لم تُنفَّذ أي قراءة حتى الآن. يُقرأ القسم عند الطلب فقط، حتى لا تستهلك زيارة واحدة حصة اليوم كاملة.
+        الاختيار يبقى محفوظًا خلال هذه الجلسة، فلن يُطلب منك مرة أخرى.
       </p>
-      <Button className="mt-4" onClick={onOpen}>اقرأ بيانات القسم</Button>
+      <Button className="mt-4" onClick={onOpen}>قراءة بيانات القسم</Button>
     </div>
   )
 }
@@ -892,8 +893,11 @@ function AdminSession({s}){
   },[tab,aiWindowReadable])
   const curGroup=(NAV_GROUPS.find(g=>g[0]===curNav[2])||[])[1]
   // Which screens the reader has asked for. A tab that is not in here is not mounted, so it reads nothing.
-  const [openedTabs,setOpenedTabs]=useState(()=>new Set())
-  const openTab=k=>setOpenedTabs(prev=>{if(prev.has(k))return prev;const next=new Set(prev);next.add(k);return next})
+  // The choice is remembered for the session: leaving a section and coming back must not ask again, or the
+  // same button gets pressed ten times in a minute and the console feels like a wall of prompts.
+  const OPENED_KEY='admin_opened_tabs'
+  const [openedTabs,setOpenedTabs]=useState(()=>{try{return new Set(JSON.parse(sessionStorage.getItem(OPENED_KEY)||'[]'))}catch{return new Set()}})
+  const openTab=k=>setOpenedTabs(prev=>{if(prev.has(k))return prev;const next=new Set(prev);next.add(k);try{sessionStorage.setItem(OPENED_KEY,JSON.stringify([...next]))}catch{};return next})
   const go=k=>{
     if(!NAV.some(([key])=>key===k))return
     if(k!==tab){
