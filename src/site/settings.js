@@ -29,7 +29,7 @@ export function resolveLandingSettings(config, pricing, lang, fallbackApk) {
   const [monthly, , yearly] = getProPlans(pricing || { monthlyEgp: config.proPriceMonthly, quarterlyEgp: config.proPriceQuarterly, yearlyEgp: config.proPriceYearly })
   return {
     copy, customFaqs, monthly, yearly,
-    showMockups: config.landingShowMockups !== false,
+    showMockups: true,
     playStoreUrl: config.playStoreEnabled !== false && isRafeeqPlayLink(config.playStoreUrl) ? config.playStoreUrl : '',
     apkUrl: [config.apkUrl, fallbackApk].find(isValidHttpsUrl)
   }

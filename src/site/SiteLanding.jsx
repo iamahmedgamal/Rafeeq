@@ -54,7 +54,7 @@ const SHOTS = {
 function Phone({ src, alt, className = '', eager = false }) {
   // If a screenshot is missing or fails to load, the frame collapses instead of holding an empty box.
   const [failed, setFailed] = useState(false)
-  if (!src || failed) return null
+  if (!src) return null
   return (
     <div className={'rs-phone ' + className}>
       <div className="rs-phone-screen"><img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" width="780" height="1688" onError={() => setFailed(true)} /></div>

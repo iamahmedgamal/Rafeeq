@@ -171,7 +171,7 @@
   background: rgba(189, 229, 217, .08);
 }
 .rs-pill img { width: 16px; height: 16px; }
-.rs-h1 { margin: 22px 0 0; font-size: clamp(44px, 8.5vw, 76px); line-height: 1.18; font-weight: 900; letter-spacing: -.5px; }
+.rs-h1 { margin: 22px 0 0; font-size: clamp(44px, 8.5vw, 76px); line-height: 1.38; font-weight: 900; letter-spacing: 0; padding-bottom: .14em; }
 .rs-accent { color: var(--rs-sun); }
 .rs-sub { margin: 20px 0 0; font-size: clamp(16.5px, 2.4vw, 19.5px); line-height: 1.95; color: var(--rs-hero-muted); max-width: 34em; }
 .rs-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 32px; }
