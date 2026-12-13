@@ -425,7 +425,12 @@ html.amoled {
    card has room and lets it grow instead of crushing the bar. */
 .rf-prayer-body { box-sizing: border-box; display: flex; width: 100%; min-height: 148px; flex-direction: column;
   padding: 19px 16px 15px; border: 1px solid rgb(var(--c-line)); border-bottom: 1px solid rgb(var(--c-brass) / .55); border-radius: 20px;
-  background: rgb(var(--c-nile)); color: #fff; }
+  background: rgb(var(--c-nile)); color: #fff;
+  /* Muse, 13 Dec: the card carries a photograph layer with an overlay over it. Both are slots and both are empty
+     until she supplies the file and the overlay's numbers, so nothing is drawn here: no image, no shading, no colour
+     of mine. Setting --rf-card-photo and --rf-card-overlay is all a photo needs. */
+  background-image: var(--rf-card-overlay, none), var(--rf-card-photo, none);
+  background-size: cover; background-position: center; }
 .dark .rf-prayer-body { border-color: rgb(var(--c-night-line)); border-bottom-color: rgb(var(--c-brass) / .45); }
 /* Keep every descendant legible over the brand surface, even when it has a local text-color utility. */
 .rf-prayer-body * { color: #fff !important; }
@@ -1448,7 +1453,8 @@ html.dark [data-av-chip] { background-color: rgb(var(--c-night-2)) !important; b
 .rf-prayer-colon { display: inline-block; width: .32em; text-align: center; opacity: .5; font-weight: 600; }
 /* The live line: one 20dp line in a fixed 326dp box, so a Friday and a fasting day do not move the card. */
 .rf-prayer-live { width: 100%; max-width: 100%; height: 32px; line-height: 32px; font-size: 14px; font-weight: 500; letter-spacing: .1px; color: #fff; text-align: right; white-space: nowrap; }
-.rf-prayer-live-occasion { color: #E5C98C; font-weight: 600; }
+/* Muse, 13 Dec: the live line is white all the way through; the occasion keeps its weight, not a colour of its own. */
+.rf-prayer-live-occasion { color: #fff; font-weight: 600; }
 .rf-prayer-live-sep { opacity: .5; font-weight: 400; margin: 0 2px; }
 /* The corrected v5 measurement: the Friday line is 242.3dp in the 326dp box (83.7dp spare) and the box holds at
    320dp, so the line never wraps and there is no width rule to add. Only the three-clause version overflowed, which is
