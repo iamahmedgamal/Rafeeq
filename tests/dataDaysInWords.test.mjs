@@ -29,7 +29,7 @@ const MACHINE = new Map([
   ['src/data/assistantInfo.js', 2],
   ['src/data/boycottBrandReference.js', 1685],
   ['src/data/brandPolicyRelationships.js', 15],
-  ['src/data/busFareCoverage.js', 2],
+  ['src/data/busFareCoverage.js', 3],
   ['src/data/cairoBusTariffLines.js', 298],
   ['src/data/cairoCtaRoutes.js', 69],
   ['src/data/cairoPrintedStopKinds.js', 1],

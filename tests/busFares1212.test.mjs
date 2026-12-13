@@ -15,13 +15,28 @@ test('the coverage line states what is covered and what is not, from the numbers
   assert.equal(c.pairsPossible, c.stationsListed * (c.stationsListed - 1))
   assert.ok(c.pairsCovered > 0 && c.pairsCovered < c.pairsPossible)
   assert.ok(c.stationsSellable < c.stationsListed)
-  assert.equal(c.readAt, '2026-12-08')
-  assert.equal(c.travelDate, '2026-12-12')
+  // Recomputed 13 Dec 2026 from the live 2026-12-13 Go Bus set, the one travel day that operator appears on. The
+  // denominators stay the operator's own station list, dated separately, so a stale list cannot masquerade as a count
+  // of our rows.
+  assert.equal(c.readAt, '2026-12-12')
+  assert.equal(c.travelDate, '2026-12-13')
+  assert.equal(c.stationsListedReadAt, '2026-12-08')
+  assert.ok(idx.buses.dates.includes(c.travelDate), 'the coverage line dates itself to a travel day the index holds')
+  // the covered count is the priced pairs of that day's own rows, so it cannot drift from the data
+  const set = idx.buses.sets[c.travelDate]
+  const rows = set.origins.flatMap(o => JSON.parse(readFileSync(`src/data/transportPrices/bus/${o.file}`, 'utf8')))
+  const gb = rows.filter(r => r.operator === c.operator)
+  assert.equal(gb.length, c.rows, 'rows: ' + gb.length)
+  assert.equal(new Set(gb.map(r => r.originAr + '\u0000' + r.destinationAr)).size, c.pairsCovered, 'pairs covered')
+  assert.equal(Math.min(...gb.map(r => r.startFrom)), c.fareMinEgp)
+  assert.equal(Math.max(...gb.map(r => r.startFrom)), c.fareMaxEgp)
+  assert.equal(new Set(gb.map(r => r.serviceClass)).size, c.classes)
   const src = readFileSync('src/components/BusLiveTrips.jsx', 'utf8')
   assert.match(src, /data-testid="bus-fare-coverage"/)
   assert.match(src, /BUS_FARE_COVERAGE\.pairsCovered/)
   assert.match(src, /BUS_FARE_COVERAGE\.readAt/)
   assert.match(src, /BUS_FARE_COVERAGE\.travelDate/)
+  assert.match(src, /BUS_FARE_COVERAGE\.stationsListedReadAt/, 'the station-list date is printed too')
   assert.match(src, /مش مغطى/)
   // The line dates itself with the study's own read and travel dates, so it never reads as a claim about another day,
   // and the set it describes is gone from the index: that removal is the point, not an accident.

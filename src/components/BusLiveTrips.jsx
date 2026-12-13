@@ -253,7 +253,7 @@ export default function BusLiveTrips({ lang = 'ar' }) {
       )}
 
       <p data-testid="bus-fare-coverage" className="rounded-3xl bg-white p-3 text-xs leading-6 text-slate-500 shadow-sm dark:bg-night-2 dark:text-slate-400">
-        أسعار {BUS_FARE_COVERAGE.operatorAr} المتوثقة عندنا بتغطي {BUS_FARE_COVERAGE.pairsCovered} خط من {BUS_FARE_COVERAGE.pairsPossible} خط ممكن على شبكتهم ({BUS_FARE_COVERAGE.stationsSellable} محطة بتتبيع أونلاين من {BUS_FARE_COVERAGE.stationsListed})، اتقرت من موقعهم يوم {arDate(BUS_FARE_COVERAGE.readAt)} لرحلات {arDate(BUS_FARE_COVERAGE.travelDate)}. اللي مش مغطى بنقوله مش مغطى، ومش بنحط له رقم.
+        أسعار {BUS_FARE_COVERAGE.operatorAr} المتوثقة عندنا بتغطي {BUS_FARE_COVERAGE.pairsCovered} خط من {BUS_FARE_COVERAGE.pairsPossible} خط ممكن على شبكتهم ({BUS_FARE_COVERAGE.stationsSellable} محطة بتتبيع أونلاين من {BUS_FARE_COVERAGE.stationsListed}، قايمة المشغل المقروءة يوم {arDate(BUS_FARE_COVERAGE.stationsListedReadAt)})، اتقرت من موقعهم يوم {arDate(BUS_FARE_COVERAGE.readAt)} لرحلات {arDate(BUS_FARE_COVERAGE.travelDate)}، وهو يوم السفر الوحيد اللي جوباص ظاهر فيه عندنا. اللي مش مغطى بنقوله مش مغطى، ومش بنحط له رقم.
       </p>
       <div data-testid="bus-handoffs" className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2">
         <h4 className="text-xs font-extrabold text-nile dark:text-mint">شركات مفيش قراءة مباشرة لمصدرها</h4>

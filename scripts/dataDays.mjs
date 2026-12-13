@@ -39,6 +39,7 @@ export const MACHINE_KEYS = new Set([
   'readOn',             // src/components/EnrDatedSamples.jsx:111 - the read date the panel prints
   'observedOn',         // src/components/Transit.jsx:938 - dmyAge(m.observedOn)
   'travelDate',         // src/components/Transit.jsx:926 - arDate(tp.travelDate)
+  'stationsListedReadAt', // src/components/BusLiveTrips.jsx:256 - arDate(BUS_FARE_COVERAGE.stationsListedReadAt)
   'sourcePublishedAt',  // src/utils/gizaLines.js:43 - becomes documentDate, a machine date
   'EMBASSY_CHECKED_AT',  // src/components/Abroad.jsx:177 - arDate(EMBASSY_CHECKED_AT)
   'CTA_TERMINALS_PRINTED', // src/components/CairoTerminalsCard.jsx:34 - arDate(CTA_TERMINALS_PRINTED)
