@@ -28,11 +28,32 @@ export async function restoreDataBackup(text, password, storage = globalThis.loc
   try { payload = await decryptJSON(await deriveVaultKey(password, file.salt, file.iter), file) } catch { throw new Error('wrong_password') }
   const data = payload?.data
   if (!data || typeof data !== 'object') throw new Error('bad_file')
-  let restored = 0
-  for (const k of BACKUP_KEYS) {
-    if (typeof data[k] !== 'string') continue
-    try { JSON.parse(data[k]) } catch { continue }
-    storage.setItem(k, data[k]); restored++
+  const pending = []
+  for (const key of BACKUP_KEYS) {
+    if (!Object.prototype.hasOwnProperty.call(data, key)) continue
+    const raw = data[key]
+    let parsed
+    try { parsed = JSON.parse(raw) } catch { throw new Error('bad_file') }
+    if (typeof raw !== 'string' || !parsed || typeof parsed !== 'object' ||
+        Array.isArray(parsed) !== (key === EXPENSES_KEY)) throw new Error('bad_file')
+    pending.push({key, raw, previous: storage.getItem(key)})
   }
-  return restored
+  // Validate every section first. localStorage has no transactions.
+  const written = []
+  try {
+    for (const entry of pending) {
+      storage.setItem(entry.key, entry.raw)
+      written.push(entry)
+    }
+  } catch {
+    let incomplete = false
+    for (const {key, previous} of written.reverse()) {
+      try {
+        if (previous === null) storage.removeItem(key)
+        else storage.setItem(key, previous)
+      } catch { incomplete = true }
+    }
+    throw new Error(incomplete ? 'restore_incomplete' : 'restore_failed')
+  }
+  return written.length
 }

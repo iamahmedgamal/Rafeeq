@@ -1465,8 +1465,6 @@ export default {
    "fallback": true,
    "fallbackText": "المصدر لسه مش متأكد"
   },
-  
-  
   "tax-card": {
    "page": {
     "url": "https://portal.eta.gov.eg/sites/default/files/2025-08/guide.of_.the_.egyptian.tax_.authority.services.second%20edition.pdf",
@@ -3613,7 +3611,6 @@ export default {
    "numbersOnly": true,
    "screenKept": "الأرقام منشورة على صفحة الجهة، ومفيش سطور مستندات ليها في الخريطة؛ السطور اللي على الشاشة بتفضل زي ما هي"
   },
-  
   "post-services": {
    "page": {
     "url": "https://egyptpost.gov.eg/ar-eg/home/information-services/%D8%AE%D8%AF%D9%85%D8%A9-%D8%A7%D9%84%D8%A7%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/",
@@ -3867,7 +3864,6 @@ export default {
    "numbersOnly": true,
    "screenKept": "الأرقام منشورة على صفحة الجهة، ومفيش سطور مستندات ليها في الخريطة؛ السطور اللي على الشاشة بتفضل زي ما هي"
   },
-  
   "iscore-bounced-cheques": {
    "page": {
     "url": "https://digital.gov.eg/categories/terms/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D8%A7%D9%84%D8%B4%D9%8A%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D8%AA%D8%AF%D8%A9",

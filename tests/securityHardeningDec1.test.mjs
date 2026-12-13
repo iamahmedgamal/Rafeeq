@@ -5,7 +5,9 @@ import {isAllowedOrigin} from '../server/_cors.js'
 test('landing security headers ship only with the landing build',()=>{
  const v=fs.readFileSync('vite.config.js','utf8')
  assert.ok(v.includes("writeFileSync(join(out,'_headers')"))
- assert.ok(v.includes("apply:()=>landingOnly"))
+ assert.ok(v.includes("apply:(_,env)=>landingOnly&&env.command==='build'"))
+ if(fs.existsSync('dist-site/_headers'))assert.equal(fs.readFileSync('dist-site/_headers','utf8'),fs.readFileSync('config/landing.headers','utf8'))
+ if(fs.existsSync('dist-dashboard/_headers'))assert.equal(fs.readFileSync('dist-dashboard/_headers','utf8'),fs.readFileSync('public/_headers','utf8'))
  // public/_headers now exists, but only to keep the two build manifests out of the edge cache. The landing
  // security headers still come from config/landing.headers and are still written for the landing build alone.
  const pub=fs.existsSync('public/_headers')?fs.readFileSync('public/_headers','utf8'):''

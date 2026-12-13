@@ -1,3 +1,4 @@
+import { guideIndex } from './scripts/guide-index.mjs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { execFileSync } from 'node:child_process'
@@ -34,9 +35,9 @@ const PRUNE_FROM_LANDING=['manifest.json','dashboard-manifest.json','product-log
 // a section: a page that is not in the build answers with the homepage, which tells the visitor nothing.
 const landingPrune={
   name:'rafeeq-landing-prune',
-  apply:()=>landingOnly,
+  apply:(_,env)=>landingOnly&&env.command==='build',
   closeBundle(){
-    const out=join(process.cwd(),'dist')
+    const out=playOut
     for(const item of PRUNE_FROM_LANDING)rmSync(join(out,item),{recursive:true,force:true})
     writeFileSync(join(out,'_headers'),readFileSync(new URL('./config/landing.headers',import.meta.url),'utf8'))
     // The public site has no app tabs: drop the family-tab routing (health words) from the push service worker copy.
@@ -80,16 +81,16 @@ const installMeta={
   name:'rafeeq-install-meta',
   apply:'build',
   async closeBundle(){
-    await applyInstallMeta(join(process.cwd(),'dist'),JSON.parse(readFileSync(new URL('./public/version.json',import.meta.url),'utf8')))
+    await applyInstallMeta(playOut,JSON.parse(readFileSync(new URL('./public/version.json',import.meta.url),'utf8')))
   }
 }
 
 export default defineConfig({
   plugins: [react(),siteOrigin,webBuildStampPlugin,landingPrune,playPrune,installMeta,{
-    name:'rafeeq-web-worker-isolation',
+    name:'rafeeq-web-worker-isolation',apply:'build',
     closeBundle(){
-      if(landingOnly)writeFileSync(join(process.cwd(),'dist/sw.js'),`self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('rafeeq-'))await caches.delete(key);await self.registration.unregister()})()));`)
-      else if(dashboardOnly)writeFileSync(join(process.cwd(),'dist/sw.js'),`self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('rafeeq-'))await caches.delete(key);await self.clients.claim()})()));self.addEventListener('fetch',()=>{});`)
+      if(landingOnly)writeFileSync(join(playOut,'sw.js'),`self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('rafeeq-'))await caches.delete(key);await self.registration.unregister()})()));`)
+      else if(dashboardOnly)writeFileSync(join(playOut,'sw.js'),`self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('rafeeq-'))await caches.delete(key);await self.clients.claim()})()));self.addEventListener('fetch',()=>{});`)
     }
   },{
     name:'rafeeq-build-info',
@@ -105,7 +106,7 @@ export default defineConfig({
   }},
   ],
   esbuild:{target:'es2017'},
-  define:{'import.meta.env.VITE_PREVIEW_READONLY':JSON.stringify(previewReadonly?'1':''),'import.meta.env.VITE_RAFEEQ_WEB_BUILD':JSON.stringify(webBuild),'import.meta.env.VITE_LANDING_ONLY':JSON.stringify(landingOnly?'1':''),'__RAFEEQ_SERVICE_COUNT__':JSON.stringify(BUILTIN.length),'__RAFEEQ_GOVERNORATE_COUNT__':JSON.stringify(PRAYER_CITIES.length)},
+  define:{'import.meta.env.VITE_PREVIEW_READONLY':JSON.stringify(previewReadonly?'1':''),'import.meta.env.VITE_RAFEEQ_WEB_BUILD':JSON.stringify(webBuild),'import.meta.env.VITE_LANDING_ONLY':JSON.stringify(landingOnly?'1':''),'__RAFEEQ_GUIDES__':JSON.stringify(guideIndex(resolve('public'))),'__RAFEEQ_SERVICE_COUNT__':JSON.stringify(BUILTIN.length),'__RAFEEQ_GOVERNORATE_COUNT__':JSON.stringify(PRAYER_CITIES.length)},
   build: {
     target: 'es2017',
     chunkSizeWarningLimit: 900,

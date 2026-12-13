@@ -1,3 +1,4 @@
+import GuideFinder from './GuideFinder'
 import { SITE_NAV } from '../data/siteNav.js'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { liveConfiguration, liveSection } from '../utils/liveControl'
@@ -189,9 +190,11 @@ export default function SiteLanding() {
   }
   const [installHelp, setInstallHelp] = useState(false)
   const lastDownload = useRef(null)
+  const helpClose = useRef(null)
   const closeInstallHelp = useCallback(() => { setInstallHelp(false); lastDownload.current?.focus?.() }, [])
   useEffect(() => {
     if (!installHelp) return
+    helpClose.current?.focus({ preventScroll: true })
     const escape = event => { if (event.key === 'Escape') closeInstallHelp() }
     document.addEventListener('keydown', escape)
     return () => document.removeEventListener('keydown', escape)
@@ -207,9 +210,9 @@ export default function SiteLanding() {
     const cachedPricing = readCachedSiteDoc(SITE_PRICING_KEY)
     if (cachedPricing) setPricing(cachedPricing)
     const cachedCfg = readCachedSiteDoc(SITE_CFG_KEY)
-    if (cachedCfg) setCfg(c => ({ ...c, ...cachedCfg, apkUrl: cachedCfg.apkUrl || APK_URL }))
+    if (cachedCfg) setCfg(c => ({ ...c, ...cachedCfg, apkUrl: isValidHttpsUrl(cachedCfg.apkUrl) ? cachedCfg.apkUrl : APK_URL }))
     if (!cachedPricing) getDoc(doc(db, 'settings', 'pricing')).then(snapshot => { if (snapshot.exists()) { setPricing(snapshot.data()); writeCachedSiteDoc(SITE_PRICING_KEY, snapshot.data()) } }).catch(() => {})
-    if (!cachedCfg) try { getDoc(doc(db, 'settings', 'app')).then(d => { if (d.exists()) { const x = d.data(); setCfg(c => ({ ...c, ...x, apkUrl: x.apkUrl || APK_URL })); writeCachedSiteDoc(SITE_CFG_KEY, x) } }).catch(() => {}) } catch {}
+    if (!cachedCfg) try { getDoc(doc(db, 'settings', 'app')).then(d => { if (d.exists()) { const x = d.data(); setCfg(c => ({ ...c, ...x, apkUrl: isValidHttpsUrl(x.apkUrl) ? x.apkUrl : APK_URL })); writeCachedSiteDoc(SITE_CFG_KEY, x) } }).catch(() => {}) } catch {}
     return()=>controller.abort()
   }, [])
   useEffect(() => {
@@ -277,12 +280,13 @@ export default function SiteLanding() {
   ]
 
   const autoRotate = useRef(true)
+  const [paused, setPaused] = useState(false)
   const hoverPause = useRef(false)
   const featureIds = useRef([])
   useEffect(() => { featureIds.current = FEATURES.map(f => f.id) })
   useEffect(() => {
     const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) return
+    if (reduced || paused) return
     const timer = setInterval(() => {
       if (!autoRotate.current || hoverPause.current || document.visibilityState === 'hidden') return
       setFeature(current => {
@@ -292,7 +296,7 @@ export default function SiteLanding() {
       })
     }, 7000)
     return () => clearInterval(timer)
-  }, [])
+  }, [paused])
 
   const download = { href: dlUrl, label: dlLabel, unavailableLabel: tx('رابط التحميل قريب', 'Download link coming soon'), onDownload: trackDl }
   const selectFeatureByKey = event => {
@@ -365,7 +369,9 @@ export default function SiteLanding() {
               <DownloadLink {...download} big />
               {active && <a href="#features" className="rs-ghost">{tx('شوف المميزات', 'See features')}<ArrowLeft size={16} className="ltr:rotate-180" /></a>}
             </div>
-            <p className="rs-cta-note">{tx('محتاج أندرويد 7 أو أحدث. حوالي 20 ميجا، بينزل من صفحة إصداراتنا على GitHub، وأندرويد بيحذّرك مرتين قبل التثبيت: المتصفح، وبعده Play Protect.','Needs Android 7 or newer. About 20 MB, downloaded from our GitHub releases page, and Android warns you twice before it installs: your browser, then Play Protect.')} <a className="rs-inline-link" href="/install.html">{tx('خطوات التثبيت','Install steps')}</a></p>
+            <details className="rs-channels"><summary>إيه الفرق بين النسختين؟</summary><dl><dt>نسخة الموقع · APK</dt><dd>التحديث من جوّه رفيق بموافقتك. الاشتراك المدفوع عن طريق InstaPay أو PayPal.</dd><dt>Google Play{!playHref && ' · قريبًا'}</dt><dd>التحديث والاشتراك المدفوع عن طريق Google Play. نفس الخدمات في النسختين.</dd></dl></details>
+            <GuideFinder />
+            <p className="rs-cta-note">{tx('محتاج أندرويد 8 أو أحدث. اتأكد من مصدر الملف قبل التثبيت.','Requires Android 8 or newer. Verify the file source before installing.')} <a className="rs-inline-link" href="/install.html">{tx('خطوات التثبيت','Install steps')}</a></p>
             <p className="rs-cta-note">{tx('رفيق دليل مستقل وغير حكومي، ولا يمثل أي جهة رسمية. راجع المصدر الحكومي قبل أي إجراء.', 'Rafeeq is an independent information guide, not a government service. Verify information with the relevant authority before acting.')} <a className="rs-inline-link" href="/official-sources">{tx('المصادر الرسمية','Official references')}</a></p>
             <p className="rs-play-row"><PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" /></p>
             <ul className="rs-trust">
@@ -412,7 +418,12 @@ export default function SiteLanding() {
             <h2 className="rs-h2">{tx('اللي محتاجه كل يوم، مترتب صح', 'What you need every day, organised')}</h2>
             {showMockups && <p className="rs-lead">{tx('اختار قسم وشوف شكله الحقيقي جوه التطبيق.', 'Pick a section to see the real screen.')}</p>}
           </header>
-          <div className="rs-tabs rs-reveal" role="tablist" aria-label={tx('أقسام التطبيق', 'App sections')} onKeyDown={selectFeatureByKey}>
+          {FEATURES.length > 1 && <button type="button" className="rs-rotation" onClick={()=>{
+            const next = !paused && autoRotate.current
+            autoRotate.current = !next
+            setPaused(next)
+          }}>{paused ? 'تشغيل العرض التلقائي' : 'إيقاف العرض التلقائي'}</button>}
+          <div className="rs-tabs rs-reveal" onFocus={()=>{autoRotate.current=false;setPaused(true)}} role="tablist" aria-label={tx('أقسام التطبيق', 'App sections')} onKeyDown={selectFeatureByKey}>
             {FEATURES.map(({ id, icon: Icon, title }) => {
               const selected = id === active.id
               return <button type="button" key={id} id={`feature-tab-${id}`} role="tab" tabIndex={selected ? 0 : -1}
@@ -534,11 +545,11 @@ export default function SiteLanding() {
 
       {installHelp && <div className="rs-install" role="dialog" aria-labelledby="install-help-title">
         <div className="rs-fade rs-install-card">
-          <div className="rs-install-head"><p id="install-help-title">{tx('تثبيت رفيق على أندرويد', 'Install Rafeeq on Android')}</p><button onClick={closeInstallHelp} aria-label={tx('إغلاق', 'Close')} className="rs-icon-btn"><X size={18} /></button></div>
+          <div className="rs-install-head"><p id="install-help-title">{tx('تثبيت رفيق على أندرويد', 'Install Rafeeq on Android')}</p><button ref={helpClose} onClick={closeInstallHelp} aria-label={tx('إغلاق', 'Close')} className="rs-icon-btn"><X size={18} /></button></div>
           <ol>
             <li>{tx('افتح الملف من الإشعارات أو «التنزيلات».', 'Open the file from notifications or Downloads.')}</li>
-            <li>{tx('لو ظهر تحذير، اختار «الإعدادات» واسمح بالتثبيت من المتصفح.', 'If warned, allow installs from your browser in Settings.')}</li>
-            <li>{tx('اضغط «تثبيت» وبعدين «فتح».', 'Tap Install, then Open.')}</li>
+            <li>{tx('لو الجهاز طلب إذن التثبيت، اسمح به للمتصفح مؤقتًا. لو ظهر تحذير أمان، وقف التثبيت.', 'Grant installation permission temporarily only if needed. Stop if you see a security warning.')}</li>
+            <li>{tx('بعد التثبيت اقفل إذن التثبيت للمتصفح تاني.', 'Tap Install, then Open.')}</li>
           </ol>
         </div>
       </div>}

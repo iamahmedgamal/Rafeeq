@@ -88,10 +88,17 @@ test('a version.json without a version or a URL fails loudly', () => {
 })
 
 test('the built install page, when a build is present, agrees with version.json', () => {
-  const dist = 'dist/install.html'
+  const dist = fs.existsSync('dist-site/install.html') ? 'dist-site/install.html' : 'dist/install.html'
   if (!fs.existsSync(dist)) return
   const html = fs.readFileSync(dist, 'utf8')
   assert.ok(html.includes(`href="${version.apkUrl}"`), 'built page points somewhere other than version.json apkUrl')
-  assert.ok(html.includes(`الإصدار ${version.version}`), 'built page names a version other than version.json')
+  // The published APK may lag behind the site's own version. Compare label to published metadata.
+  const published = html.match(/آخر إصدار منشور للتحميل: (\d+\.\d+\.\d+)/)
+  if (published) assert.ok(html.includes(`حمّل رفيق ${published[1]}`))
+  else {
+    assert.ok(html.includes('آخر إصدار منشور للتحميل مش متاح'))
+    assert.doesNotMatch(html, /حمّل رفيق \d+\./)
+  }
+  assert.match(html, /أندرويد 8 أو أحدث/)
   assert.doesNotMatch(html, /<!--APK_/, 'built page still carries a placeholder')
 })

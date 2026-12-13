@@ -12,6 +12,13 @@ export const LANDING_COPY_KEYS = ['landingTitle', 'landingSubtitle', 'landingCta
 
 const clean = text => typeof text === 'string' ? text.trim() : ''
 
+export function isRafeeqPlayLink(value) {
+  if (!isValidHttpsUrl(value)) return false
+  const url = new URL(value)
+  return url.origin === 'https://play.google.com' && url.pathname === '/store/apps/details' &&
+    url.searchParams.getAll('id').length === 1 && url.searchParams.get('id') === 'eg.rafeeq.app'
+}
+
 export function resolveLandingSettings(config, pricing, lang, fallbackApk) {
   const english = lang === 'en'
   const copy = Object.fromEntries(LANDING_COPY_KEYS
@@ -23,7 +30,7 @@ export function resolveLandingSettings(config, pricing, lang, fallbackApk) {
   return {
     copy, customFaqs, monthly, yearly,
     showMockups: config.landingShowMockups !== false,
-    playStoreUrl: config.playStoreEnabled !== false && isValidHttpsUrl(config.playStoreUrl) ? config.playStoreUrl : '',
+    playStoreUrl: config.playStoreEnabled !== false && isRafeeqPlayLink(config.playStoreUrl) ? config.playStoreUrl : '',
     apkUrl: [config.apkUrl, fallbackApk].find(isValidHttpsUrl)
   }
 }
