@@ -105,7 +105,7 @@ export function Skeleton({ className = '' }) {
 }
 
 // Sortable, searchable table. columns: [{key, label, render?, sort?, align?, width?}]
-export function DataTable({ label = 'جدول البيانات', columns, rows, rowKey = r => r.id, onRowClick, empty, initialSort, pageSize = 25, dense = false, cardRender }) {
+export function DataTable({ label = 'جدول البيانات', columns, rows, rowKey = r => r.id, onRowClick, empty, initialSort, pageSize = 25, dense = false, cardRender, loading = false }) {
   const [sort, setSort] = useState(initialSort || null)
   const [page, setPage] = useState(0)
   const sorted = useMemo(() => {
@@ -122,7 +122,33 @@ export function DataTable({ label = 'جدول البيانات', columns, rows, 
   const currentPage = Math.min(page, pages - 1)
   useEffect(() => setPage(previous => Math.min(previous, pages - 1)), [pages])
   const view = sorted.slice(currentPage * pageSize, (currentPage + 1) * pageSize)
-  if (!rows.length) return empty || <Empty title="لا توجد بيانات بعد" />
+  // A first load is not an empty table. Until rows arrive the table draws its own shape as skeleton rows, so the
+  // page never flashes «no data» and the layout does not jump when the rows land (same rule the rest of the admin
+  // follows: loading, content, empty and error are separate states, one at a time).
+  if (!rows.length) {
+    if (loading) return (
+      <div role="status" data-testid="data-skeleton" className="w-full">
+        <div className="max-w-full overflow-x-auto">
+          <table className="w-full min-w-[640px] border-collapse text-[13px]" aria-hidden="true">
+            <thead>
+              <tr className="border-b border-line text-xs text-slate-500 dark:border-night-line dark:text-slate-400">
+                {columns.map(c => <th key={c.key} scope="col" className="whitespace-nowrap px-4 py-2.5 font-semibold text-start">{c.label}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {Array.from({ length: 6 }).map((_, i) => (
+                <tr key={i} className="border-b border-line/70 dark:border-night-line/70">
+                  {columns.map((c, ci) => <td key={c.key} className="px-4 py-3"><span className="block h-3 rounded bg-slate-200/70 dark:bg-white/10" style={{ width: `${55 + ((i * 7 + ci * 11) % 35)}%` }} /></td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="px-4 py-2 text-xs text-slate-500 dark:text-slate-400">بيتحمّل…</p>
+      </div>
+    )
+    return empty || <Empty title="لا توجد بيانات بعد" />
+  }
   return (
     <div>
       {cardRender&&<ul className="divide-y divide-line/70 md:hidden dark:divide-night-line/70" aria-label={label} data-testid="data-cards">

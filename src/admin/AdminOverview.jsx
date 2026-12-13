@@ -16,7 +16,7 @@ import { queueStateLabel, withDeadline } from './queueState'
 import { cachedSeriesInfo, seriesForRange, seriesPoints, daysWithData, canDrawLine } from './chartSeries'
 import { overviewQueueRowCount, overviewTicketCount, overviewTicketState } from './overviewTicketCount'
 import { queueCardState } from './queueCardState'
-import { setPendingCommunitySub } from './communitySubHandoff'
+import { markQueueIntent } from './queueIntent'
 import { DAY, PLATFORM_LABELS, PROVIDER_LABELS, breakdown, dailySeries, pct, providerOf } from './analytics'
 import { validAuthMetricSummary, METRIC_DEFINITIONS } from './metricDefinitions'
 import { useMetricClock } from './useMetricClock'
@@ -26,6 +26,7 @@ import { REVIEW_STATES } from './paymentMetrics'
 import { validAndroidRelease } from './releaseMetrics'
 import { ENV_STAMPED_FROM } from './SummaryStrip.jsx'
 import { headlineNumbers } from './homeHeadline.js'
+import { beyondReleaseList } from './versionOrder.js'
 import { useAdminSummary } from './useAdminSummary.js'
 import { usersScope, scopeFoot } from './usersScope.js'
 import { apiUrl } from '../utils/apiBase'
@@ -41,6 +42,9 @@ const QUEUES = [
 ]
 
 export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUsersCount, proUsersLoaded = false, totalEgp, totalUsd, aiStats, aiWindow = null, setTab, onRefresh, sourceBusy=false, lang = 'ar' }) {
+  // Declared before anything that reads it: `status()` and the foot lines below call into this, and as a const
+  // further down it sat in the temporal dead zone for every render that took the not-yet-loaded branch.
+  const sources = d.sources || {}
   const metricNow = useMetricClock()
   const [range, setRange] = useState('7')
   const [chartView, setChartView] = useState('first')
@@ -121,7 +125,12 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     finally{if(result?.state==='quota')quotaSeen.current=true;locks.current.delete(id);if(mounted.current)setFamilyStates(old=>({...old,[id]:{state:result?.state||'error',asOf:Date.now()}}))}
   }
 
-  const AUTO_FAMILIES=['users','profilesPayments','ai','counts','queues','release']
+  // What the home screen reads on its own. The home numbers are the reason the console is opened, so this
+  // stays automatic - but only the families the home screen actually draws. 'profilesPayments' (50 community
+  // profiles + 50 payments) and 'ai' (50 usage rows) were in this list and nothing on this screen renders
+  // them: 150 documents per open, every open, for nothing. Both are still one press away in «أدوات», and
+  // their own sections read their own pages.
+  const AUTO_FAMILIES=['users','counts','queues','release']
   const autoBusy=useRef(false)
   const [eventsCap,setEventsCap]=useState(EVENTS_SAMPLE_LIGHT)
   const runAutoLoad=async()=>{
@@ -235,8 +244,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   // so the headline and the foot are two readings of one field set and cannot disagree. Web sessions are their own
   // number: a session is not an install, and mixing them is how this screen once reported visitors as phones.
   const versionCompare = useMemo(() => {
-    if (!uc) return null
-    if (!uc.nativeVersions?.length) return { latestV: String(publishedVersion), latestCount: null, previous: null, installs: uc.native ?? null, other: null, webLatest: null }
+    if (!uc?.nativeVersions?.length) return null
     const key = v => String(v || '').split('.').map(n => parseInt(n, 10) || 0)
     const cmp = (a, b) => { const A = key(a), B = key(b); for (let i = 0; i < Math.max(A.length, B.length); i++) { const d = (A[i] || 0) - (B[i] || 0); if (d) return d } return 0 }
     const latestV = String(publishedVersion)
@@ -257,7 +265,11 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     if (!uc || !Array.isArray(publishedTags) || !publishedTags.length) return null
     // «غير ذلك» is a bucket, not a version: checking it against the release list reported a published app as an
     // unpublished release that needs review. Only real version labels are checked.
-    const rows = (uc.versions || []).filter(r => r && r.n > 0 && isVersionLabel(r.v) && !publishedTags.includes(String(r.v)))
+    // A version older than the oldest release the list holds is unknown to that list, not unpublished: the
+    // releases endpoint only goes back so far (48 releases, oldest v2.4.0 on 13 December), so a stored v2.0.1
+    // was being called "not a published release on GitHub" by a list that could not see it. Those rows are
+    // left out; the versions card still lists them.
+    const rows = (uc.versions || []).filter(r => r && r.n > 0 && isVersionLabel(r.v) && !publishedTags.includes(String(r.v)) && !beyondReleaseList(r.v, publishedTags))
     if (!rows.length) return null
     const top = [...rows].sort((a, b) => b.n - a.n)[0]
     const web = (uc.webVersions || []).find(r => r.v === top.v)
@@ -290,8 +302,11 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const queueCard = queueCardState({ queueTotal: queue.length, measured: measuredQueues.length, needs: measuredQueues.filter(value => value > 0).length })
   const queueNeeds = measuredQueues.filter(value => value > 0).length
   const queueShown = visibleQueue.length > 0 || canReadTickets
-  const sources = d.sources || {}
-  const status = key => sourceMessage(sources[key] || 'not_requested')
+  // (declared at the top of the component: `status()` reads it before this point in the body)
+  // A function declaration, not a const arrow: the first read of `status` is above this line, so as a const it sat in
+  // the temporal dead zone and the screen threw «Cannot access 'status' before initialization» whenever the branch that
+  // calls it ran - which is the not-yet-loaded state, the one a cold open and a failed read both land on.
+  function status(key) { return sourceMessage(sources[key] || 'not_requested') }
   const aiFallbackPct = pct(aiStats?.fallback || 0, aiStats?.total || 0)
   const lastRefresh = Math.max(0, ...Object.values(familyStates).map(row => row?.asOf || 0)) || null
   // The line rule: under five days that carry a number there is no trend to draw, so the screen shows the number and
@@ -311,8 +326,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     <div>
       <PageHeader
         title="الرئيسية"
-        subtitle="فلتر الفترة بيغيّر الرسم اليومي بس."
-        actions={<Segmented value={range} onChange={setRange} options={[['launch', 'من الإطلاق'], ['7', '7 أيام'], ['30', '30 يوم'], ['90', '90 يوم']]} />}
+        subtitle="ملخص الاستخدام والمحتاج مراجعة."
       />
       {/* What is waiting comes first, at every width: it is the only block on this page that asks for work, and the
           numbers below it are context for it, not the other way round. The three the owner asked for - downloads
@@ -321,7 +335,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       <div className="mb-4 flex flex-col gap-4">
       <div className="order-2 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-3">
         <Stat label={`تنزيلات APK ${LAUNCH_LABEL}`} value={headline.downloads == null ? 'لسه' : fmtNum(headline.downloads)} icon={Download} foot={sourceMessage(downloads.state) || headline.downloadsFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
-        <Stat label="التطبيق على آخر إصدار منشور" value={headline.latest == null ? 'مش مقروء' : fmtNum(headline.latest)} icon={Smartphone} foot={headline.latestFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
+        <Stat label="التطبيق على آخر إصدار منشور" value={headline.latest == null ? 'لسه' : fmtNum(headline.latest)} icon={Smartphone} foot={headline.latestFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
         <Stat label="التطبيق على الإصدار اللي قبله" value={headline.previous == null ? 'لسه' : fmtNum(headline.previous)} icon={History} foot={headline.previousFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
       </div>
       {/* The card earns its place only when something is waiting on a person: rows that still have work,
@@ -334,8 +348,8 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
               {visibleQueue.map(item => {
                 const count = overviewQueueRowCount(queueCounts, ticketCount, item.tab)
                 return <li key={item.tab}>
-                  <button type="button" onClick={() => { if (item.tab === 'community') setPendingCommunitySub('reports'); setTab(item.tab) }} className="flex min-h-12 w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2.5 text-start transition-colors hover:bg-paper dark:hover:bg-white/[.03]">
-                    <span className="min-w-0"><span className="block text-[13px] text-slate-700 dark:text-slate-200">{item.label}</span><span className="block text-xs text-slate-500 dark:text-slate-400">بيستنى {item.waits}</span></span>
+                  <button type="button" onClick={() => { markQueueIntent({ tab: item.tab, label: item.label, count: count?.value ?? null }); setTab(item.tab) }} className="flex min-h-12 w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2.5 text-start transition-colors hover:bg-paper dark:hover:bg-white/[.03]">
+                    <span className="min-w-0"><span className="block text-[13px] text-slate-700 dark:text-slate-200">{item.label}</span><span className="block text-xs text-slate-500 dark:text-slate-400">بيستنى {item.waits} · العدّ من السيرفر</span></span>
                     <span className={count?.value == null ? 'shrink-0 rounded-full border border-dashed border-slate-400 px-2.5 py-0.5 text-end text-xs font-semibold text-slate-500 dark:border-slate-500 dark:text-slate-400' : 'shrink-0 text-end text-[13px] font-semibold text-slate-700 rf-num dark:text-slate-200'}>{count?.value == null ? (queueAllPending ? 'لسه ما اتقرأش' : sourceMessage(queueStateLabel(count?.state, familyStates.queues?.state))) : fmtNum(count.value)}</span>
                   </button>
                 </li>
@@ -349,7 +363,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       </div>
 
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
-        <Button size="sm" variant="ghost" disabled={autoBusy.current||sourceBusy} onClick={runAutoLoad}><RefreshCw size={14}/>تحديث الأرقام</Button>
+        <Button size="sm" disabled={autoBusy.current||sourceBusy} onClick={runAutoLoad}><RefreshCw size={14}/>تحديث</Button>
         <details className="relative" data-testid="overview-tools">
           <summary className="inline-flex min-h-11 cursor-pointer select-none items-center rounded-xl border border-line px-3 py-1.5 font-bold dark:border-night-line sm:min-h-0">أدوات</summary>
           <div className="absolute z-20 mt-1 flex w-64 flex-col gap-2 rounded-xl border border-line bg-white p-3 shadow-lg dark:border-night-line dark:bg-night-2" style={{insetInlineStart:0}}>
@@ -368,7 +382,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
 
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <div className="min-w-0 xl:col-span-2">
-          <Card title={chartView === 'first' ? (serverFirst ? 'أول فتح للتطبيق يومياً' : 'أول ظهور في السجلات يومياً') : 'نشاط التطبيق يومياً'} subtitle={chartView === 'first' ? `${rangeLabel} بتوقيت القاهرة ${serverRows?(seriesIsProd?(chartIsFlat?'من العدّ اليومي على الخادم، بيئة الإنتاج بس':`من العدّ اليومي على الخادم، بيئة الإنتاج بس من ${ENV_STAMPED_FROM.version} (${ENV_STAMPED_FROM.date})`):'من العدّ اليومي على الخادم'):'من سجلات التطبيق المحمّلة'}، مش تاريخ إنشاء الحساب` : `أحداث استخدام مسجلة، مش أشخاص فريدين · ${rangeLabel} بتوقيت القاهرة ${serverRows?(seriesIsProd?'من العدّ اليومي على الخادم، بيئة الإنتاج بس':'من العدّ اليومي على الخادم'):`من أحدث ${eventsCap} حدث، بيئة الإنتاج بس`}`}>
+          <Card actions={<div className="flex flex-wrap items-center gap-2"><span className="text-xs text-slate-500 dark:text-slate-400">نطاق الرسم</span><Segmented value={range} onChange={setRange} options={[['launch', 'من الإطلاق'], ['7', '7 أيام'], ['30', '30 يوم'], ['90', '90 يوم']]} /></div>} title={chartView === 'first' ? (serverFirst ? 'أول فتح للتطبيق يومياً' : 'أول ظهور في السجلات يومياً') : 'نشاط التطبيق يومياً'} subtitle={chartView === 'first' ? `${rangeLabel} بتوقيت القاهرة ${serverRows?(seriesIsProd?(chartIsFlat?'من العدّ اليومي على الخادم، بيئة الإنتاج بس':`من العدّ اليومي على الخادم، بيئة الإنتاج بس من ${ENV_STAMPED_FROM.version} (${ENV_STAMPED_FROM.date})`):'من العدّ اليومي على الخادم'):'من سجلات التطبيق المحمّلة'}، مش تاريخ إنشاء الحساب` : `أحداث استخدام مسجلة، مش أشخاص فريدين · ${rangeLabel} بتوقيت القاهرة ${serverRows?(seriesIsProd?'من العدّ اليومي على الخادم، بيئة الإنتاج بس':'من العدّ اليومي على الخادم'):`من أحدث ${eventsCap} حدث، بيئة الإنتاج بس`}`}>
             <div className="mb-3 inline-flex rounded-xl border border-line p-0.5 text-xs font-bold dark:border-night-line" role="group" aria-label="نوع الرسم">
               <button type="button" aria-pressed={chartView === 'first'} onClick={() => setChartView('first')} className={'inline-flex min-h-11 items-center justify-center rounded-lg px-3 py-1.5 sm:min-h-9 ' + (chartView === 'first' ? 'bg-brand text-white' : 'text-slate-500 dark:text-slate-300')}>أول ظهور</button>
               <button type="button" aria-pressed={chartView === 'events'} onClick={() => setChartView('events')} className={'inline-flex min-h-11 items-center justify-center rounded-lg px-3 py-1.5 sm:min-h-9 ' + (chartView === 'events' ? 'bg-brand text-white' : 'text-slate-500 dark:text-slate-300')}>الأحداث</button>
@@ -378,7 +392,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
             {storedSeries?.unreadable && <p role="status" className="mt-2 text-xs leading-5 text-amber-700 dark:text-amber-300">العدّ اليومي على الخادم ما اتقراش المرة دي. اللي تحت من سجلات التطبيق المحمّلة، مش من عدّ الخادم.</p>}
           </Card>
         </div>
-        <Card title="إصدارات التطبيق المستخدمة" subtitle="معدود على الخادم لكل إصدار، وبيشمل كل سجل فيه إصدار: تثبيتات وجلسات ويب مع بعض. كروت آخر إصدار فوق تثبيتات بس، فأرقامها أصغر من صفوف الكارت ده. «غير ذلك» = الباقي"><div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-paper px-2.5 py-1.5 text-xs text-slate-600 dark:bg-night dark:text-slate-300"><b>آخر Android منشور</b> {androidRelease?<> <bdi>v{androidRelease.version} · Build {androidRelease.build}</bdi> {androidRelease.publishedAt&&<time dateTime={androidRelease.publishedAt}>{arDateTime(new Date(androidRelease.publishedAt))}</time>} <a className="inline-flex min-h-11 items-center underline sm:min-h-0" href={androidRelease.apkUrl}>تحميل APK</a> {androidRelease.workflowRunId&&<a className="inline-flex min-h-11 items-center underline sm:min-h-0" href={`https://github.com/iamahmedgamal/Rafeeq/actions/runs/${androidRelease.workflowRunId}`}>تشغيل النشر المتحقق</a>} </>:<span className="text-slate-500">بيانات النشر المتحقق منها مش متاحة حاليًا.</span>}</div>{uc && outdated && outdated.of > 0 && <p data-testid="outdated-versions" className="mb-2 rounded-xl bg-paper p-2 text-xs font-bold dark:bg-night">{outdated.old} من {outdated.of} على إصدار أقدم من <bdi dir="ltr">v{publishedVersion}</bdi></p>}{unpublishedVersion && <p data-testid="unpublished-version" className="mb-2 rounded-xl bg-amber-50 p-2 text-xs font-bold leading-6 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200"><bdi dir="ltr">v{unpublishedVersion.v}</bdi> مش إصدار منشور على GitHub، و{fmtNum(unpublishedVersion.n)} سجل بيقولوا إنهم عليه{unpublishedVersion.installs != null ? `، منهم ${fmtNum(unpublishedVersion.installs)} سجل مثبّت عليه التطبيق` : ''}{unpublishedVersion.web ? ` و${fmtNum(unpublishedVersion.web)} جلسة ويب` : ''}. السجل بيقول إصدار مش موجود في الإصدارات، فده محتاج مراجعة مش تفسير.</p>}{uc ? <BarList items={versions} total={uc.withVer} scaleToTotal emptyText="لا توجد بيانات إصدار" /> : <Empty title={status('userCounts')} />}{/* The sentence reads versionCompare, so it carries the same guard the block it came from had: a null compare
+        <Card title="إصدارات التطبيق المستخدمة" subtitle="معدود على الخادم لكل إصدار. الرقم هنا تثبيتات التطبيق، وجلسات الويب ليها رقم لوحدها. «غير ذلك» = الباقي"><div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-paper px-2.5 py-1.5 text-xs text-slate-600 dark:bg-night dark:text-slate-300"><b>آخر Android منشور</b> {androidRelease?<> <bdi>v{androidRelease.version} · Build {androidRelease.build}</bdi> {androidRelease.publishedAt&&<time dateTime={androidRelease.publishedAt}>{arDateTime(new Date(androidRelease.publishedAt))}</time>} <a className="inline-flex min-h-11 items-center underline sm:min-h-0" href={androidRelease.apkUrl}>تحميل APK</a> {androidRelease.workflowRunId&&<a className="inline-flex min-h-11 items-center underline sm:min-h-0" href={`https://github.com/iamahmedgamal/Rafeeq/actions/runs/${androidRelease.workflowRunId}`}>تشغيل النشر المتحقق</a>} </>:<span className="text-slate-500">بيانات النشر المتحقق منها مش متاحة حاليًا.</span>}</div>{uc && outdated && outdated.of > 0 && <p data-testid="outdated-versions" className="mb-2 rounded-xl bg-paper p-2 text-xs font-bold dark:bg-night">{outdated.old} من {outdated.of} سجل فيه رقم إصدار مقروء على إصدار أقدم من <bdi dir="ltr">v{publishedVersion}</bdi></p>}{unpublishedVersion && <p data-testid="unpublished-version" className="mb-2 rounded-xl bg-amber-50 p-2 text-xs font-bold leading-6 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200"><bdi dir="ltr">v{unpublishedVersion.v}</bdi> مش إصدار منشور على GitHub، و{fmtNum(unpublishedVersion.n)} سجل بيقولوا إنهم عليه{unpublishedVersion.installs != null ? `، منهم ${fmtNum(unpublishedVersion.installs)} سجل مثبّت عليه التطبيق` : ''}{unpublishedVersion.web ? ` و${fmtNum(unpublishedVersion.web)} جلسة ويب` : ''}. السجل بيقول إصدار مش موجود في الإصدارات، فده محتاج مراجعة مش تفسير.</p>}{uc ? <BarList items={versions} total={uc.withVer} scaleToTotal emptyText="لا توجد بيانات إصدار" /> : <Empty title={status('userCounts')} />}{/* The sentence reads versionCompare, so it carries the same guard the block it came from had: a null compare
               (userCounts not loaded, or no version rows) took the whole home section down on 2026-12-11. */}
               {versionCompare && <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">جلسات الويب (native false) مش محسوبة هنا{versionCompare.webLatest != null ? `: على آخر إصدار ${fmtNum(versionCompare.webLatest)} جلسة` : ''}.</p>}</Card>
       </div>

@@ -26,7 +26,17 @@ const draftOf=(kind,raw)=>{
   return liveConfiguration({...value,cards:[...value.cards,...LIVE_SECTION_IDS.filter(id=>!value.cards.some(row=>row.id===id)).map(id=>({id}))]})
 }
 
-export default function AdminLiveSettings({ kind }) {
+// One remote-control screen, not two pages stacked: the entitlements half renders embedded under the
+// live-control half, with one page header and one refresh button for both. Embedded, it draws section
+// headings instead of its own header and cards, so no title or refresh control prints twice.
+function Panel({ embedded, title, children }) {
+  return embedded
+    ? <section className="space-y-3"><h3 className="text-sm font-extrabold text-nile dark:text-white">{title}</h3>{children}</section>
+    : <Card title={title}>{children}</Card>
+}
+
+export default function AdminLiveSettings({ kind, embedded = false, refreshSignal = 0 }) {
+  const [childRefresh, setChildRefresh] = useState(0)
   const draftKey='rfq_admin_draft_'+kind
   const [draft,setDraft]=useState(()=>draftOf(kind,null))
   const [history,setHistory]=useState([])
@@ -69,6 +79,7 @@ export default function AdminLiveSettings({ kind }) {
     catch{if(request===epoch.current)setHistoryState('error')}finally{historyLock.current=false}
   }
   useEffect(()=>{refresh();return()=>{epoch.current++}},[kind])
+  useEffect(()=>{if(refreshSignal>0)refresh()},[refreshSignal])
   useEffect(()=>{
     if(version!==null)try{localStorage.setItem(draftKey,JSON.stringify({version,value:draft}))}catch{}
   },[draftKey,version,draft])
@@ -101,11 +112,13 @@ export default function AdminLiveSettings({ kind }) {
   })
   const edit=(index,patch)=>setDraft(old=>({...old,cards:old.cards.map((row,i)=>i===index?{...row,...patch}:row)}))
   return <div className="space-y-4">
-    <PageHeader title={kind==='entitlements'?'الباقات والحدود':'تحكم عن بُعد'} subtitle={kind==='entitlements'?undefined:'مفاتيح التشغيل والباقات والحدود في شاشة واحدة.'} actions={<Button disabled={busy||loading||!!review} onClick={()=>{if(abandon()){try{localStorage.removeItem(draftKey)}catch{};refresh()}}}>تحديث من السيرفر</Button>}/>
+    {!embedded&&<PageHeader title={kind==='entitlements'?'الباقات والحدود':'تحكم عن بُعد'} subtitle={kind==='entitlements'?undefined:'مفاتيح التشغيل والباقات والحدود في شاشة واحدة.'} actions={<Button disabled={busy||loading||!!review} onClick={()=>{if(abandon()){try{localStorage.removeItem(draftKey)}catch{};setChildRefresh(n=>n+1);refresh()}}}>تحديث من السيرفر</Button>}/>}
+    {kind==='liveControl'&&<h2 className="text-base font-extrabold text-nile dark:text-white">مفاتيح التشغيل</h2>}
+    {embedded&&<h2 className="border-t border-line pt-4 text-base font-extrabold text-nile dark:border-night-line dark:text-white">الباقات والحدود</h2>}
     <p role="status" className="text-xs font-bold text-slate-600 dark:text-slate-300">{livePublishStateText({ kind, historyState, count: history.length, lastPublishedAt: history[0]?versionPublishedAt(history[0].publishedAt):'' })}</p>
     {!loading&&version===null&&<p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-800 dark:bg-rose-950/40 dark:text-rose-200">الإعدادات المنشورة ما اتقرتش، فمفيش قيمة معروضة تحت: الخانات مقفولة ومفيش خانة بتتعرض على إنها الحالية. اضغط «تحديث من السيرفر».</p>}
     <fieldset disabled={busy||loading||version===null||!!review} className="min-w-0 space-y-4">
-    <Card title="مسودة على الجهاز">
+    <Panel embedded={embedded} title="مسودة على الجهاز">
       {kind==='entitlements'?<div className="space-y-2">
         <div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">مسودة</span><p className="text-xs text-slate-500 dark:text-slate-400">التغييرات هنا مش واصلة للمستخدمين لحد النشر. العمود «الحيّ» هو اللي شغال دلوقتي، ومقفول للقراءة.</p></div>
         <table className="w-full text-sm">
@@ -141,15 +154,15 @@ export default function AdminLiveSettings({ kind }) {
         {kind==='entitlements'?(Object.keys(fields).some(key=>shownLimit(draft[key])!==null)?<ul>{Object.keys(fields).filter(key=>shownLimit(draft[key])!==null).map(key=><li key={key}>{fields[key]} · {shownLimit(draft[key])}</li>)}</ul>:<p>الإصدار ده مش مسجل فيه أي حد من حدود الاشتراك.</p>):<><p>{draft.banner.text||draft.banner.textEn}</p><ol className="mt-2 grid gap-2 sm:grid-cols-2">{draft.cards.filter(row=>row.state ? row.state!=='hidden' : !row.hidden).map(row=><li key={row.id} className="rounded-lg border border-line p-2"><b>{row.title||labels[row.id]}</b><p>{row.state==='maintenance' ? row.maintenance||'القسم تحت الصيانة' : row.description}</p></li>)}</ol></>}
       </div>}
       {message&&<p role="status" className="mt-3 text-sm">{message}</p>}
-    </Card>
-    <Card title="النسخ المنشورة">{historyState==='ready'&&!history.length&&<p className="mb-2 rounded-xl bg-paper p-2 text-xs font-bold dark:bg-night">مفيش إصدارات منشورة لسه · التطبيق شغال بالحدود الافتراضية. أول حفظ أو نشر هيظهر هنا.</p>}{(historyState==='ready'||history.length>0)&&<p className="text-xs" title="15 في الدفعة. ترتيب تاريخ النشر والهوية، والسجلات بدون تاريخ نشر مش ضمن القراءة. الدفعات مش لقطة ثابتة، وتحميل السجل مش بيستبدل المسودة.">محمّل {history.length} إصدار.</p>}<div className="my-2 flex flex-wrap gap-2"><Button disabled={historyState==='loading'} onClick={()=>loadHistory(false)}>تحديث سجل الإعدادات</Button>{historyMore&&<Button disabled={historyState==='loading'} onClick={()=>loadHistory(true)}>تحميل 15 إصدار إضافي</Button>}</div>
+    </Panel>
+    <Panel embedded={embedded} title="سجل النسخ المنشورة">{historyState==='ready'&&!history.length&&<p className="mb-2 rounded-xl bg-paper p-2 text-xs font-bold dark:bg-night">مفيش إصدارات منشورة لسه · التطبيق شغال بالحدود الافتراضية. أول حفظ أو نشر هيظهر هنا.</p>}{(historyState==='ready'||history.length>0)&&<p className="text-xs" title="15 في الدفعة. ترتيب تاريخ النشر والهوية، والسجلات بدون تاريخ نشر مش ضمن القراءة. الدفعات مش لقطة ثابتة، وتحميل السجل مش بيستبدل المسودة.">محمّل {history.length} إصدار.</p>}<div className="my-2 flex flex-wrap gap-2"><Button disabled={historyState==='loading'} onClick={()=>loadHistory(false)}>تحديث سجل الإعدادات</Button>{historyMore&&<Button disabled={historyState==='loading'} onClick={()=>loadHistory(true)}>تحميل 15 إصدار إضافي</Button>}</div>
       {historyState==='loading'&&<p role="status">لسه ما اتقرأش: سجل الإصدارات.</p>}{historyState==='error'&&<p role="alert">سجل الإصدارات ما اتحمّلش. النتائج السابقة والمؤشر محفوظين، جرّب تاني.</p>}
       {history.map(row=><div key={row.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm"><span className="min-w-0"><bdi className="block">{versionPublishedAt(row.publishedAt)}</bdi><span className="block text-xs text-slate-600 dark:text-slate-300">معرّف النسخة <bdi className="break-all">{versionIdText(row.id)}</bdi></span></span><Button disabled={busy||historyState!=='ready'||row.id===version||version===null} onClick={()=>propose(row.id)}>استرجاع</Button></div>)}
-    </Card>
+    </Panel>
     </fieldset>
     {loading&&<p role="status">جاري تحميل الإعدادات من الخادم…</p>}
     <ConfirmModal open={!!review} title={review?.restore?'استرجاع إصدار إعدادات':'مراجعة نشر الإعدادات'} confirmText="تأكيد نشر الإصدار" confirmDisabled={busy||!!reviewError} cancelDisabled={busy} error={reviewError} onCancel={()=>{if(!busy)setReview(null)}} onConfirm={publish} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><span className="block">{review?.kind==='entitlements'?'حدود Free و Pro':'التحكم المباشر'}</span>{review?.restore&&<span className="block">استرجاع إصدار منشور بتاريخ <bdi>{versionPublishedAt(history.find(row=>row.id===review.restore)?.publishedAt||review.publishedAt)}</bdi> · معرّف النسخة <bdi className="break-all">{versionIdText(review.restore)}</bdi>. هيستبدل المسودة المفتوحة بإصدار جديد، والسجل يفضل محفوظ.</span>}{review?.kind==='entitlements'?<span className="block">{Object.entries(fields).filter(([key])=>shownLimit(review?.value?.[key])!==null).map(([key,label])=><span className="block" key={key}>{label}: {shownLimit(review?.value?.[key])}</span>)}</span>:<><span className="block">البنر: {review?.value?.banner?.text||'بدون نص عربي'}<span className="block" dir="ltr">{review?.value?.banner?.textEn||'No English banner'}</span></span><span className="block">الظهور في الموقع: {review?.value?.banner?.showOnSite?'نعم':'لا'} · الهدف: {review?.value?.banner?.target||'بدون إجراء'}</span>{review?.value?.cards?.map((row,i)=><span className="block border-t pt-1" key={row.id}>{i+1}. {row.title||labels[row.id]} · {stateLabels[row.state]||(row.hidden?'البطاقة مخفية':'السلوك الحالي')}{row.state==='maintenance'?' · '+(row.maintenance||'القسم تحت الصيانة'):row.description?' · '+row.description:''}<span className="block" dir="ltr">{[row.titleEn,row.descriptionEn,row.maintenanceEn].filter(Boolean).join(' · ')}</span></span>)}</>}{review?.value?.reviewedAt&&<span className="block">المراجعة: <bdi dir="ltr">{review.value.reviewedBy}</bdi> · <bdi>{versionStamp(review.value.reviewedAt, 'وقت المراجعة مش مسجّل')}</bdi></span>}<span className="block">النشر يغيّر إعدادات التطبيق. تغيير متزامن في الإصدار يوقف الحفظ. الإلغاء يحتفظ بالمسودة.</span></span>}/>
-  {kind==='liveControl'&&<AdminLiveSettings kind="entitlements"/>}
+  {kind==='liveControl'&&<AdminLiveSettings kind="entitlements" embedded refreshSignal={childRefresh}/>}
   </div>
 }
 

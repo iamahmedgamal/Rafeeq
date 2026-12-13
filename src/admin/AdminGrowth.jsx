@@ -153,9 +153,8 @@ export function AdminReferrals({ d, openUser360, pageInfo, onLoadMore, paging })
     <div>
       <ConfirmModal open={!!awardReview} title="مراجعة نقاط الدعوة الجديدة" confirmText="تأكيد حفظ نقاط الدعوة" confirmDisabled={awardSaving||!!awardError} cancelDisabled={awardSaving} error={awardError} onCancel={()=>{if(!awardSaving){setAwardReview(null);setAwardError('')}}} onConfirm={saveRefSettings} message={<span className="block space-y-2"><span className="block">الداعي الحالي: {awardReview?.baseline.referralInviter||'غير مسجل'}، المقترح: {awardReview?.form.referralInviter}</span><span className="block">المدعو الحالي: {awardReview?.baseline.referralInvitee||'غير مسجل'}، المقترح: {awardReview?.form.referralInvitee}</span><span className="block">القيم للتسجيلات الجديدة فقط. مفيش إعادة حساب أو سحب لمكافآت قديمة. الإعدادات وسجل المراجعة يتحفظوا مع بعض أو مفيش تغيير. الإلغاء يحتفظ بالمسودة.</span></span>}/>
       <ConfirmModal open={!!fixPreview} title="تثبيت مكافأة دعوة" confirmText={fixPreview&&!fixError?`اعتماد ${fmtNum(fixPreview.points)} نقطة`:'تم'} confirmDisabled={fixBusy||!!fixError} cancelDisabled={fixBusy} error={fixError} onCancel={()=>{if(!fixBusy){setFixPreview(null);setFixError('')}}} onConfirm={commitBonusFix} message={fixPreview?<span className="block space-y-2"><span className="block">الداعي: {accountCell(fixPreview.uid)} — دعواته المسجلة {fmtNum(fixPreview.invitations)}، منها {fmtNum(fixPreview.credited)} مثبَّتة و{fmtNum(fixPreview.missing)} من غير صف مكافأة.</span><span className="block">هيتثبت {fmtNum(fixPreview.points)} نقطة ({fmtNum(fixPreview.rate)} لكل دعوة)، والرصيد {fmtNum(fixPreview.balance)} ← {fmtNum(fixPreview.balanceAfter)}.</span><span className="block text-xs">المبلغ من إعدادات الخادم، مش من الشاشة. الحفظ بيكتب صفوف الـledger بنفس الـid اللي الـclaim بيكتبه، فالتنفيذ التاني مش بيدفع تاني. وسجل التدقيق بياخد صف بالعملية.</span></span>:null}/>
-      <PageHeader title="الدعوات" subtitle="الأرقام تخص المحمّل فقط." actions={<Button variant="ghost" disabled={ledgerState==='loading'} onClick={()=>loadLedger(false)}>تحديث سجل الدعوات</Button>} />
+      <PageHeader title="الدعوات" subtitle="الدعوات المحمّلة وملفات المجتمع المحمّلة. الأرقام تخص المحمّل فقط." actions={<Button disabled={ledgerState==='loading'} onClick={()=>loadLedger(false)}>تحديث سجل الدعوات</Button>} />
       <label className="mb-3 block text-xs">نطاق سجل الدعوات<select aria-label="نطاق سجل الدعوات" className={inputCls} value={ledgerScope} disabled={ledgerState==='loading'} onChange={e=>{if(ledgerLock.current)return;const scope=e.target.value;setLedgerScope(scope);loadLedger(false,scope)}}><option value="dated">سجلات مؤرخة، الأحدث أولاً</option><option value="all">كل السجلات، بترتيب الهوية</option></select></label>
-      {fixError&&!fixPreview&&<p role="alert" className="mb-3 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-bold text-rose-800 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200">اعتماد المكافأة ما كملش: {fixError}</p>}
       {fixMsg&&<p role="status" className="mb-3 rounded-xl border border-line p-3 text-sm font-bold text-brand">{fixMsg}</p>}
       {ledger!==null&&ledgerState==='loading'&&<p role="status">جاري قراءة دفعة الدعوات…</p>}
       {ledger!==null&&!['ready','empty','loading'].includes(ledgerState)&&<p role="alert">{sourceMessage(ledgerState)}. النتائج السابقة والمؤشر محفوظين. جرّب تاني أو حدّث السجل من البداية.</p>}
@@ -325,6 +324,23 @@ export function AdminReleases({ d, setMsg }) {
       ? `واللي على الخادم دلوقتي نفس الرقم (بناء ${serverNumber})`
       : `واللي على الخادم دلوقتي بناء ${serverNumber}، والحفظ هو اللي هيوصّل الفورم ليه`
   const saveState = releaseSaveState({ settingsState, manifestState, manifest, latestBuild: r.latestBuild })
+  // A stored build behind the published one is not a decision anyone has to make: the app compares against the
+  // published release, and the stored number is only the fallback for when that read fails. The screen used to stop
+  // the save and ask for a button press, which blocked every other edit on the page behind it. The behind direction
+  // now marries itself once on read. The other direction stays manual on purpose: a stored build ABOVE the published
+  // one is the phantom-update case this gate exists to stop, and it must keep refusing to save.
+  const autoMarried = useRef(false)
+  const [autoMarriedNote, setAutoMarriedNote] = useState('')
+  useEffect(() => {
+    if (autoMarried.current || saveState !== 'build-mismatch') return
+    const publishedNum = Number(publishedRelease?.build)
+    const stored = Number(r.latestBuild)
+    if (!Number.isSafeInteger(publishedNum) || !Number.isSafeInteger(stored)) return
+    if (stored >= publishedNum) return
+    autoMarried.current = true
+    syncFromManifest()
+    setAutoMarriedNote(`رقم البناء المخزّن (${stored}) كان أقدم من المنشور (${publishedNum})، فاتزوّج معاه أوتوماتيك. راجعه واحفظ.`)
+  }, [saveState, publishedRelease, r.latestBuild])
   const formError = releaseFormError(r, settingsState === 'ready' ? { state: manifestState, build: publishedRelease, apkSha256: publishedSha } : null)
   const sourceLabel = sourceMessage(sample.state)
   const sampleFoot = sample.state === 'ready' ? `من ${sample.count} سجل محمّل، حتى 50. بناء معروف: ${sample.knownBuilds}؛ بناء غير معروف: ${sample.missingBuilds}. مش إجمالي المستخدمين أو الأجهزة.` : sourceLabel
@@ -357,7 +373,7 @@ export function AdminReleases({ d, setMsg }) {
   return (
     <div>
       <ConfirmModal open={!!releaseReview} title="مراجعة إعدادات الإصدار" confirmText="تأكيد حفظ إعدادات الإصدار" confirmDisabled={saving||!!releaseError} cancelDisabled={saving} error={releaseError} onCancel={()=>{if(!saving){setReleaseReview(null);setReleaseError('')}}} onConfirm={confirmRelease} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><bdi className="block">v{releaseReview?.after.latestVersion} · بناء {releaseReview?.after.latestBuild}</bdi><bdi className="block">{releaseReview?.after.apkUrl}</bdi><span className="block">طريقة التحديث: {RELEASE_MODE_LABELS[releaseReview?.after.updateMode] || 'غير محددة'} · أقل بناء: {releaseReview?.after.minSupportedBuild}</span><span className="block">عرض الجديد: {releaseReview?.after.showWhatsNew?'نعم':'لا'}</span><bdi className="block">بصمة الملف: {releaseReview?.after.apkSha256||'غير مسجلة'}</bdi><span className="block whitespace-pre-wrap">{releaseReview?.after.releaseNotesAr}</span><span className="block whitespace-pre-wrap">{releaseReview?.after.releaseNotesEn}</span><span className="block">الحفظ يغير إعدادات التحديث فقط، مش نشر ملف APK أو إرسال إشعار. أي تغيير متزامن في حقول الإصدار يوقف الحفظ. الإلغاء يحتفظ بالمسودة.</span></span>}/>
-      <PageHeader title="الإصدارات والتحديثات" subtitle="طريقة ظهور التحديث وشاشة «الجديد في رفيق»."
+      <PageHeader title="الإصدارات والتحديثات" subtitle="تحكم في طريقة ظهور التحديث للمستخدمين: اختياري، إجباري، أو بدون إشعار، وفي شاشة «الجديد في رفيق»."
         equalActions actions={<><Button disabled={saving||sending||!!releaseReview||settingsState==='loading'} onClick={()=>{if(!releaseDirty||window.confirm('إعادة القراءة تستبدل مسودة الإصدار. تكمل؟'))setReloadRelease(x=>x+1)}}>إعادة قراءة إعدادات الإصدار</Button><Button onClick={syncFromManifest} disabled={settingsState !== 'ready' || !manifest || saving||!!releaseReview}>🔄 قراءة من الإصدار المنشور</Button><Button onClick={announce} disabled={settingsState !== 'ready' || sending || saving || !!releaseReview||!!formError}><Megaphone size={14} />{sending ? 'جاري الإرسال…' : 'إشعار الكل بالتحديث'}</Button><Button variant="primary" onClick={save} disabled={settingsState !== 'ready' || saving || !!releaseReview||!!formError}><Save size={14} />{saving ? 'جاري الحفظ…' : 'حفظ'}</Button></>} />
       {settingsState === 'loading' && <p role="status" className="mb-3 text-sm">جاري تحميل إعدادات الإصدار من الخادم. الحفظ متوقف لحد تأكيد القراءة.</p>}
       {settingsState !== 'loading' && settingsState !== 'ready' && <div role="alert" className="mb-3 text-sm text-rose-700 dark:text-rose-300">إعدادات الإصدار ما اتحمّلتش: {sourceMessage(settingsState)}. الحفظ متوقف، مش هنكتب قيماً افتراضية.<Button onClick={() => setReloadRelease(value => value + 1)}>إعادة قراءة إعدادات الإصدار</Button></div>}
@@ -365,6 +381,7 @@ export function AdminReleases({ d, setMsg }) {
         <span className="block">{formError}</span>
         <Button className="mt-2" onClick={saveState === 'build-mismatch' ? syncFromManifest : () => setReloadRelease(value => value + 1)}>{saveState === 'build-mismatch' ? 'استخدم أرقام الإصدار المنشور' : 'إعادة قراءة إعدادات الإصدار'}</Button>
       </div>}
+      {settingsState === 'ready' && autoMarriedNote && <p role="status" className="mb-3 text-xs leading-6 text-slate-600 dark:text-slate-300">{autoMarriedNote}</p>}
       {settingsState === 'ready' && formError && !saveState && <p role="alert" className="mb-3 text-sm text-amber-700 dark:text-amber-300">{formError}</p>}
       <div className="mb-3 rounded-2xl border border-line bg-paper p-4 dark:border-night-line dark:bg-night">
         <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">اللي شغال للناس دلوقتي</p>
@@ -374,7 +391,7 @@ export function AdminReleases({ d, setMsg }) {
       </div>
       <div className="grid grid-cols-2 gap-3">
         <Stat label="نسخة لوحة التحكم" value={`v${APP_VERSION}`} foot={`بناء ${APP_BUILD}`} icon={Rocket} />
-        <Stat label="آخر إصدار منشور" value={manifest ? `v${manifest.version}` : manifestState === 'loading' ? 'جاري' : manifestState === 'not_requested' ? 'مش مقروء' : 'مش متاح'} foot={manifest ? `بناء ${manifest.build} · من إصدار GitHub الحالي` : manifestState === 'loading' ? 'بنقرا الإصدار من GitHub دلوقتي.' : manifestState === 'not_requested' ? 'اضغط «إعادة قراءة إعدادات الإصدار» عشان يتقرا الإصدار المنشور.' : manifestMessage} />
+        <Stat label="آخر إصدار منشور" value={manifest ? `v${manifest.version}` : manifestState === 'loading' ? 'جاري' : manifestState === 'not_requested' ? 'لسه' : 'مش متاح'} foot={manifest ? `بناء ${manifest.build} · من إصدار GitHub الحالي` : manifestState === 'loading' ? 'بنقرا الإصدار من GitHub دلوقتي.' : manifestState === 'not_requested' ? 'اضغط «إعادة قراءة إعدادات الإصدار» عشان يتقرا الإصدار المنشور.' : manifestMessage} />
       </div>
       {(() => {
         // One line for the build-sample card the parent asked to fold away: the count when it is known, and
@@ -392,13 +409,13 @@ export function AdminReleases({ d, setMsg }) {
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2" title="بيانات الإصدار" subtitle="المحفوظ على الخادم، مش نسخة اللوحة اللي شغالة.">
           <fieldset disabled={settingsState !== 'ready' || saving||!!releaseReview} className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
-            <div className="md:col-span-2"><Field label="طريقة ظهور التحديث"><Segmented value={r.updateMode} onChange={v => set('updateMode', v)} options={[['optional', 'اختياري (المستخدم يقدر يأجله)'], ['mandatory', 'إجباري'], ['silent', 'بدون إشعار']]} /></Field></div>
-            <Field label="أقل بناء مدعوم" hint="أي نسخة أقدم بيظهر لها تحديث إجباري حتى لو الوضع اختياري"><input className={inputCls} dir="ltr" type="number" value={r.minSupportedBuild} onChange={e => set('minSupportedBuild', e.target.value)} /></Field>
             <Field label="رقم الإصدار" hint="مثال: 2.1.0"><input className={inputCls} dir="ltr" value={r.latestVersion} onChange={e => set('latestVersion', e.target.value)} /></Field>
             <Field label="رقم البناء" hint="لازم يكون أكبر من الإصدار الحالي عشان التحديث يظهر"><input className={inputCls} dir="ltr" type="number" value={r.latestBuild} onChange={e => set('latestBuild', e.target.value)} /></Field>
             <Field label="رابط ملف APK"><input className={inputCls} dir="ltr" value={r.apkUrl} onChange={e => set('apkUrl', e.target.value)} placeholder="https://github.com/…/releases/latest/download/rafeeq.apk" /></Field>
             <Field label="بصمة SHA-256 للملف" hint="اختياري — للتأكد إن الملف المتحمّل هو الأصلي"><input className={inputCls} dir="ltr" value={r.apkSha256} onChange={e => set('apkSha256', e.target.value)} /></Field>
+            <div className="md:col-span-2"><Field label="طريقة ظهور التحديث"><Segmented value={r.updateMode} onChange={v => set('updateMode', v)} options={[['optional', 'اختياري (المستخدم يقدر يأجله)'], ['mandatory', 'إجباري'], ['silent', 'بدون إشعار']]} /></Field></div>
             <Field label="بناء المستخدم الحالي (للمعاينة)" hint="البناء اللي المعاينة بتفترض إن المستخدم عليه. سيبه فاضي يعني بناء واحد قبل المنشور."><input className={inputCls} dir="ltr" type="number" min="0" value={previewBuild} onChange={e => setPreviewBuild(e.target.value)} placeholder={String(Math.max(0, Number(r.latestBuild || 0) - 1))} /></Field>
+            <Field label="أقل بناء مدعوم" hint="أي نسخة أقدم بيظهر لها تحديث إجباري حتى لو الوضع اختياري"><input className={inputCls} dir="ltr" type="number" value={r.minSupportedBuild} onChange={e => set('minSupportedBuild', e.target.value)} /></Field>
             <div className="pt-6"><Toggle checked={r.showWhatsNew} onChange={v => set('showWhatsNew', v)} label="عرض «الجديد في رفيق» بعد التحديث" hint="بيظهر مرة واحدة بس لكل نسخة" /></div>
             <Field label="الجديد في النسخة (عربي)" hint="كل سطر نقطة"><textarea rows={5} className={textareaCls} value={r.releaseNotesAr} onChange={e => set('releaseNotesAr', e.target.value)} /></Field>
             <Field label="النص الإنجليزي اللي هيظهر في «الجديد في رفيق»"><textarea rows={5} className={textareaCls} dir="ltr" value={r.releaseNotesEn} onChange={e => set('releaseNotesEn', e.target.value)} /></Field>

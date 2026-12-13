@@ -1,10 +1,10 @@
 import AdminAudio from './admin/AdminAudio'
-import AdminDeletionQueue from './admin/AdminDeletionQueue'
 import {ticketStatusLabel} from './utils/ticketLabels.js'
 import {LAUNCH_CUTOFF_DATE,LAUNCH_CUTOFF_ISO} from './admin/launchCutoff.js'
 import { inviteCodeText, matchedInvitesText } from './admin/user360Copy.js'
 import {requireMetricCount} from './admin/metricCounts'
 import { readAdminApp } from './admin/adminApps'
+import { readQueueIntent, clearQueueIntent } from './admin/queueIntent'
 import { arDateTime } from './utils/dateFormat.js'
 import WebsiteFaqEditor from './admin/WebsiteFaqEditor'
 import {validateWebsiteFaqs} from './admin/websiteFaqs.js'
@@ -80,6 +80,7 @@ const AdminCustomerExport=lazy(()=>import('./admin/AdminCustomerExport'))
 const AdminPacks=lazy(()=>import('./admin/AdminPacks'))
 const AdminServices=lazy(()=>import('./admin/AdminServices'))
 const VaultAlertSettings=lazy(()=>import('./admin/VaultAlertSettings.jsx'))
+const AdminFamilyGuides=lazy(()=>import('./admin/AdminFamilyGuides'))
 const AdminSchools=lazy(()=>import('./admin/AdminSchools'))
 const AdminPrices=lazy(()=>import('./AdminPrices'))
 const AdminHealth=lazy(()=>import('./AdminHealth'))
@@ -99,9 +100,25 @@ import {sanitizeAdvicePolicy,pickAdviceTemplates,APP_TONES,ADHAN_STYLES,DEFAULT_
 import {ADHKAR_CATS} from './data/worship'
 import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,POST_TAGS} from './utils/communityProfile'
 import AvatarSvg from './components/AvatarSvg'
-const AdminSettingsTab=lazy(()=>import('./admin/AdminSettingsTab'))
-const AdminSiteTabs=lazy(()=>import('./admin/AdminSiteTabs'))
 const AdminOverview=lazy(()=>import('./admin/AdminOverview'))
+
+// Every screen except home opens unread on purpose. A screen's own mount effects are the reads, and the free
+// daily quota is what ran out: opening the dashboard and clicking through ten tabs used to read every one of
+// them whether or not anyone looked. The screen is not mounted until the button is pressed, so its effects -
+// and its reads - do not run. Home keeps its automatic reads, on a small set, because the home numbers are
+// what the console is opened for.
+function ReadGate({ label, onOpen }) {
+  return (
+    <div className="rounded-2xl border border-dashed border-line bg-white p-8 text-center dark:border-night-line dark:bg-night-2">
+      <p className="text-sm font-bold">{label ? `قسم «${label}» لم يُقرأ بعد` : 'هذا القسم لم يُقرأ بعد'}</p>
+      <p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">
+        لم تُنفَّذ أي قراءة حتى الآن. يُقرأ القسم عند الطلب فقط، حتى لا تستهلك زيارة واحدة حصة اليوم كاملة.
+        الاختيار يبقى محفوظًا خلال هذه الجلسة، فلن يُطلب منك مرة أخرى.
+      </p>
+      <Button className="mt-4" onClick={onOpen}>قراءة بيانات القسم</Button>
+    </div>
+  )
+}
 const AdminUsers=lazy(()=>import('./admin/AdminUsers'))
 const AdminAI=lazy(()=>import('./admin/AdminAI'))
 const AdminReferrals=lazy(()=>import('./admin/AdminGrowth').then(m=>({default:m.AdminReferrals})))
@@ -125,6 +142,7 @@ import {can,useAuthRole} from './adminAuth'
 import DateInput from './components/ui/DateInput.jsx'
 
 import { PAGE_SIZE, isFresh, lastReadText, mergePage } from './admin/pagedSources'
+import { compareVersionLabels } from './admin/versionOrder.js'
 
 const col=n=>collection(db,n)
 const cnt=async q=>requireMetricCount((await getCountFromServer(q)).data().count)
@@ -151,6 +169,10 @@ export default function Admin(){
 function AdminSession({s}){
   const {user,role,loading}=s
   const [selectedTab,setTab]=useState(()=>window.history.state?.rafeeqAdminTab||'home'),[setSub,setSetSub]=useState('app'),[msg,setMsg]=useState('')
+  // A queue row counts records on the server; the section it opens loads its own page. Without this strip the reader
+  // saw 21 on the overview and 0 here, with nothing tying the two numbers together.
+  const [,setIntentTick]=useState(0)
+  const queueIntent=readQueueIntent(selectedTab)
   const acceptedNavigation=useRef({ ...window.history.state, rafeeqAdminTab:selectedTab, rfqAdminIndex:adminHistoryIndex(window.history.state) })
   const rollingBackNavigation=useRef(false)
   const [d,setD]=useState({services:[],tickets:[],msgs:[],users:[],events:[],redemptions:[],st:{},apk:'',notice:'',onlineCount:null,tokensCount:null,usersLoaded:false,paymentsLoaded:false,profilesLoaded:false,ticketsLoaded:false})
@@ -404,7 +426,7 @@ function AdminSession({s}){
   const [socialPostTitle,setSocialPostTitle]=useState('تحديث جديد في تطبيق رفيق')
   const [socialPreview,setSocialPreview]=useState({url:'',error:''})
 
-  const [socialPostBody,setSocialPostBody]=useState('اعرف الأوراق والرسوم الرسمية، خطوط المترو والترددي، ومصحفك أوفلاين بعد أول تحميل في تطبيق واحد.')
+  const [socialPostBody,setSocialPostBody]=useState('اعرف الأوراق والرسوم الرسمية، وخطوط المترو والتردد، وخزّن مصحفك ومصروفاتك وفواتيرك أوفلاين بعد أول تحميل، في تطبيق واحد.')
   const [socialPostTag,setSocialPostTag]=useState('رفيق · دليلك اليومي في مصر')
   // The card is drawn before anyone downloads it: the same generator that builds the file builds the preview,
   // so what the panel shows is what the button produces. Debounced, so typing does not redraw on every key.
@@ -524,10 +546,6 @@ function AdminSession({s}){
       if(after.tariffsSources&&Object.values(after.tariffsSources).some(source=>(source?.url||source?.verifiedAt)&&(!isValidHttpsUrl(source?.url)||!/^\d{4}-\d{2}-\d{2}$/.test(source?.verifiedAt||'')||Date.parse(source.verifiedAt)>Date.now())))throw Error('كل تعريفة موثقة محتاجة رابط HTTPS وتاريخ مراجعة صالح.')
       if(['fbUrl','igUrl','ttUrl','ytUrl','shareUrl'].some(key=>after[key]&&!isValidHttpsUrl(after[key])))throw Error('استخدم روابط HTTPS صالحة.')
       if(after.communityPointsRules&&Object.values(after.communityPointsRules).some(value=>!Number.isInteger(value)||value<0))throw Error('قواعد النقط محتاجة عدد صحيح غير سالب لكل قيمة مقروءة.')
-      // The stored build is only the OTA fallback, but saving a draft behind the published build (385 saved over a
-      // published 398) would tell every install between them it is current whenever the release read fails. A save
-      // may raise it to the published build or above, never leave it behind one that is already out.
-      if(Object.hasOwn(after,'latestBuild')&&Number(publishedRelease?.build)>0&&Number(after.latestBuild)<Number(publishedRelease.build))throw Error(`رقم البناء المخزّن (${after.latestBuild}) أقدم من آخر بناء منشور (${publishedRelease.build})، فالحفظ واقف. حدّثه لبناء المنشور أو أعلى الأول.`)
       setSettingsError('');setSettingsReview({section,after,expected:settingsFieldSnapshot(settingsRaw.current,Object.keys(after))})
     }catch(e){console.warn('settings propose failed:',e?.code||e);setMsg(/[\u0600-\u06FF]/.test(failureText(e, 'ar', ''))?e.message:'مش عرفنا نراجع الإعدادات، جرّب تاني')}
   }
@@ -583,7 +601,26 @@ function AdminSession({s}){
       // none of those 100 land in "other" = records with a version minus the counted ones.
       userCounts:canReadUsers?async()=>{
         const since7=Timestamp.fromMillis(Date.now()-7*86400000)
-        const [all,launch,active7,withVer,native,seed]=await Promise.all([cnt(query(col('users'))),cnt(query(col('users'),where('firstSeen','>=',LAUNCH_CUTOFF_ISO))),cnt(query(col('users'),where('lastSeen','>=',since7))),cnt(query(col('users'),where('appVersion','>=',''))),cnt(query(col('users'),where('native','==',true))),rows(query(col('users'),orderBy('lastSeen','desc'),limit(100)),x=>x.data().appVersion)])
+        // The version names come from the release list, not from a sample of users. The 100 most recently active
+        // records were read only to NAME the versions to count - they never supplied a number - and the release list
+        // names them anyway, on the same open, for the release cards. That was 100 document reads per home open
+        // producing no count at all.
+        const namesFromReleases=async()=>{
+          try{
+            const response=await fetch('https://api.github.com/repos/iamahmedgamal/Rafeeq-eg/releases?per_page=100')
+            if(!response.ok)throw {status:response.status}
+            const list=await response.json()
+            if(!Array.isArray(list))throw {code:'invalid-response'}
+            const tags=list.map(r=>String(r?.tag_name||'').replace(/^v/,'')).filter(v=>/^\d+(\.\d+)*$/.test(v))
+            // Newest first, compared as numbers: 2.10.56 is newer than 2.9.1, which string order gets wrong.
+            return [...new Set(tags)].sort((a,b)=>compareVersionLabels(b,a)).slice(0,12)
+          }catch{return null}
+        }
+        const [all,launch,active7,withVer,native,fromReleases]=await Promise.all([cnt(query(col('users'))),cnt(query(col('users'),where('firstSeen','>=',LAUNCH_CUTOFF_ISO))),cnt(query(col('users'),where('lastSeen','>=',since7))),cnt(query(col('users'),where('appVersion','>=',''))),cnt(query(col('users'),where('native','==',true))),namesFromReleases()])
+        // If the release list cannot be reached, the names still have to be right: fall back to naming versions from
+        // the 100 most recent records. An empty list would count zero installs on the published build, and that zero
+        // would be printed as measured.
+        const seed=fromReleases&&fromReleases.length?fromReleases:await rows(query(col('users'),orderBy('lastSeen','desc'),limit(100)),x=>x.data().appVersion)
         const names=[...new Set(seed.filter(v=>typeof v==='string'&&v))].slice(0,12)
         const counted=await Promise.all(names.map(async v=>({v,n:await cnt(query(col('users'),where('appVersion','==',v)))})))
         // Installs are users.native (!!window.Capacitor?.isNativePlatform?.()), never platform: platform is parsed from the
@@ -733,41 +770,41 @@ function AdminSession({s}){
   if(!role)return shell(<div className="rf-admin-gate-card rounded-[26px] p-9 text-center"><p className="text-sm leading-7 text-slate-300">هذا الحساب <span dir="ltr" className="font-semibold text-brand-light">{user.email}</span> غير مصرّح له بالدخول.</p><button className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-2xl border border-night-line text-sm font-semibold text-slate-300 transition-colors hover:bg-night-line/40" onClick={()=>signOut(auth)}>تسجيل الخروج</button></div>)
 
   const top=role==='owner'||role==='superadmin'
-  const openCount=d.tickets.filter(x=>(x.status||'open')==='open').length
+  const openCount=d.tickets.filter(x=>x.status==='open').length
   // Navigation: [key, label, group]. Every page from earlier versions is still here.
   // Six sections, one purpose each: what happened (overview), who is here (users), what the app shows
   // (content), what people are telling us (messages & tickets), what they pay for (Pro & subscriptions),
   // and how the console itself is set up. Every earlier screen still exists inside its section.
   const NAV=[
-    // Eight groups (dashboard phase 1): overview, queues, remote control, users, Pro & money,
-    // messages, content, system. Queues sit second so the morning starts with what needs review.
-    ['home','الرئيسية','overview',true],
-    ['radar','نظرة عامة','overview',can(s,'services')],
-    ['queues','طوابير المراجعة','queues',true],
-    ['tickets',`الدعم الفني`,'queues',can(s,'tickets'),openCount],
-    ['deletions','طلبات حذف الحساب','queues',top],
-    ['community','المجتمع','queues',canUseCommunityAdmin(s)],
-    ['rewards','متجر المكافآت','remote',role==='owner'],
-    ['entitlements','الباقات والحدود','remote',can(s,'settings')],
-    ['live','مفاتيح التشغيل','remote',can(s,'settings')],
-    ['packs','تجهيز الباكدجات','remote',can(s,'settings')||can(s,'catalog')],
-    ['users','المستخدمون','users',can(s,'outbound')||can(s,'tickets')],
-    ['referrals','الدعوات','users',can(s,'analytics')||can(s,'settings')],
-    ['staff','المشرفون والصلاحيات','users',top],
-    ['export','تصدير بيانات العملاء','users',role==='owner'],
-    ['promos','الاشتراكات والمدفوعات','pro',can(s,'settings')||can(s,'payments')],
-    ['ai','المساعد الذكي','messages',can(s,'ai')||can(s,'settings')],
-    ['msgs','الإشعارات والحملات','messages',can(s,'outbound')],
-    ['notifs','قوالب الرسائل','messages',can(s,'settings')],
-    ['services','الخدمات الحكومية','content',true],
-    ['prices','أسعار الخدمات','content',can(s,'services')],
-    ['cairoBusFares','أسعار أتوبيس النقل العام','content',can(s,'settings')],
-    ['brands','قائمة المقاطعة','content',can(s,'settings')],
-    ['products','المنتجات','content',can(s,'catalog')||can(s,'services')],
-    ['data','إدارة الدليل','content',can(s,'catalog')],
-    ['transit','المواصلات','content',can(s,'catalog')],
-    ['schools','المدارس','content',can(s,'catalog')||can(s,'services')],
-    ['family','تنبيهات مستندات الخزنة','content',can(s,'catalog')],
+    // Six sections, one purpose each, ordered by what the owner opens daily first. Content editing is the
+    // biggest pile but not the daily job, so it sits low and never leads.
+    ['home','الرئيسية','daily',true],
+    ['users','المستخدمون','daily',can(s,'outbound')||can(s,'tickets')],
+    ['tickets',`الدعم الفني`,'daily',can(s,'tickets'),openCount],
+    ['promos','الاشتراكات والمدفوعات','daily',can(s,'settings')||can(s,'payments')],
+    ['referrals','الدعوات','people',can(s,'analytics')||can(s,'settings')],
+    ['community','المجتمع','people',canUseCommunityAdmin(s)],
+    ['staff','المشرفون والصلاحيات','people',top],
+    ['ai','المساعد الذكي','people',can(s,'ai')||can(s,'settings')],
+    ['msgs','الإشعارات والحملات','people',can(s,'outbound')],
+    ['notifs','قوالب الرسائل','people',can(s,'settings')],
+    ['services','الخدمات الحكومية','services',true],
+    ['prices','أسعار الخدمات','services',can(s,'services')],
+    ['cairoBusFares','أسعار أتوبيس النقل العام','services',can(s,'settings')],
+    ['brands','قائمة المقاطعة','services',can(s,'settings')],
+    ['products','المنتجات','services',can(s,'catalog')||can(s,'services')],
+    ['rewards','متجر المكافآت','services',role==='owner'],
+    ['entitlements','الباقات والحدود','services',can(s,'settings')],
+    ['radar','نظرة عامة','data',can(s,'services')],
+    ['data','إدارة الدليل','data',can(s,'catalog')],
+    ['transit','المواصلات','data',can(s,'catalog')],
+    ['schools','المدارس','data',can(s,'catalog')||can(s,'services')],
+    ['family','الأسرة والخزنة','data',can(s,'catalog')],
+    ['automation','المهام المجدولة','data',can(s,'services')||can(s,'settings')],
+    // No write path exists for an integration row: the console has no connect/disconnect, and the screen's checks
+    // are probes that change nothing. Its one actionable card (aged payments) is the promos screen, which does carry
+    // the approve/reject. So it leaves the sidebar and stays reachable by search and link, like the guide.
+    ['health','التكاملات والسجل','system',top],
     ['appContent','محتوى التطبيق','content',can(s,'settings')],
     ['siteContent','محتوى الموقع','content',can(s,'settings')],
     ['website','الموقع','content',can(s,'settings')],
@@ -775,23 +812,25 @@ function AdminSession({s}){
     ['profileAssets','ملفات البروفايل','content',can(s,'settings')],
     ['social','صور المشاركة','content',can(s,'settings')],
     ['audio','الأذان والنغمات','content',can(s,'settings')],
-    ['hijri','التقويم الهجري','content',can(s,'settings')],
-    ['automation','المهام المجدولة','system',can(s,'services')||can(s,'settings')],
-    ['health','النظام','system',top],
-    ['releases','الإصدارات','system',can(s,'settings')],
+    ['releases','الإصدارات','content',can(s,'settings')],
+    ['live','تحكم عن بُعد','system',can(s,'settings')],
+    ['hijri','التقويم الهجري','system',can(s,'settings')],
     ['set','الإعدادات العامة','system',can(s,'settings')],
+    ['packs','تجهيز الباكدجات','system',can(s,'settings')||can(s,'catalog')],
+    ['export','تصدير بيانات العملاء','system',role==='owner'],
+    // A guide is a report, not a screen you act on: it stays reachable by search and by link, not in the sidebar.
     ['guide','دليل الاستخدام','system',true]
   ].filter(x=>x[3])
   // Group ids stay what the rest of the repo knows them by; the sidebar shows six sections and
   // merges the two operations ids ('product', 'system') under one heading.
-  const NAV_GROUPS=[['overview','نظرة عامة'],['queues','طوابير المراجعة'],['remote','تحكم عن بُعد'],['users','المستخدمون'],['pro','برو وفلوس'],['messages','رسائل'],['content','المحتوى'],['system','النظام']]
+  const NAV_GROUPS=[['daily','كل يوم'],['people','الناس والرسائل'],['services','الخدمات والأسعار'],['data','الدليل والبيانات'],['content','المحتوى'],['system','النظام']]
   // Two screens are reports rather than places to work, so they stay out of the sidebar and reachable by search and
   // by link. They keep a real group (every entry belongs to a drawn section) and are filtered out by key here.
-  const NAV_HIDDEN=['health','guide']
+  const NAV_HIDDEN=['health','guide','entitlements']
   const tabs=NAV.map(([k,l])=>[k,l])
   // What the sidebar draws, in order: a heading and the group ids under it. 'hidden' is drawn nowhere.
-  const NAV_SECTIONS=NAV_GROUPS.map(([g,gl])=>[gl,[g]])
-  const TAB_ICONS={hijri:CalendarDays,export:Download,packs:Package,users:UserRound,ai:Bot,referrals:Share2,releases:Rocket,home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,automation:Activity,queues:LifeBuoy,tickets:LifeBuoy,deletions:LifeBuoy,community:Users,msgs:Bell,notifs:MessageSquareText,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,social:Share2,audio:Volume2,set:Settings}
+  const NAV_SECTIONS=[['كل يوم',['daily']],['الناس والرسائل',['people']],['الخدمات والأسعار',['services']],['الدليل والبيانات',['data']],['المحتوى',['content']],['النظام',['system']]]
+  const TAB_ICONS={hijri:CalendarDays,export:Download,packs:Package,users:UserRound,ai:Bot,referrals:Share2,releases:Rocket,home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,automation:Activity,tickets:LifeBuoy,community:Users,msgs:Bell,notifs:MessageSquareText,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,social:Share2,audio:Volume2,set:Settings}
 
 
 
@@ -873,6 +912,12 @@ function AdminSession({s}){
     return()=>{live=false}
   },[tab,aiWindowReadable])
   const curGroup=(NAV_GROUPS.find(g=>g[0]===curNav[2])||[])[1]
+  // Which screens the reader has asked for. A tab that is not in here is not mounted, so it reads nothing.
+  // The choice is remembered for the session: leaving a section and coming back must not ask again, or the
+  // same button gets pressed ten times in a minute and the console feels like a wall of prompts.
+  const OPENED_KEY='admin_opened_tabs'
+  const [openedTabs,setOpenedTabs]=useState(()=>{try{return new Set(JSON.parse(sessionStorage.getItem(OPENED_KEY)||'[]'))}catch{return new Set()}})
+  const openTab=k=>setOpenedTabs(prev=>{if(prev.has(k))return prev;const next=new Set(prev);next.add(k);try{sessionStorage.setItem(OPENED_KEY,JSON.stringify([...next]))}catch{};return next})
   const go=k=>{
     if(!NAV.some(([key])=>key===k))return
     if(k!==tab){
@@ -1109,6 +1154,8 @@ function AdminSession({s}){
         <ConfirmModal open={!!confirmDlg} danger={confirmDlg?.danger} title={confirmDlg?.title} message={confirmDlg?.message} onCancel={()=>setConfirmDlg(null)} onConfirm={()=>{const fn=confirmDlg?.onConfirm;setConfirmDlg(null);fn?.()}}/>
         <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>go('home')}>
           <Suspense fallback={<div role="status" className="rounded-2xl border border-line bg-white p-8 text-center text-sm dark:border-night-line dark:bg-night-2">جاري تحميل القسم…</div>}>
+          {queueIntent&&<div role="status" data-testid="queue-intent" className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold leading-6 text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><span>{`جاي من طابور الرئيسية: «${queueIntent.label}». السيرفر عدّ ${queueIntent.count == null ? 'العناصر المستنية' : queueIntent.count}، والقسم ده بيقرا صفحته لوحده، فالمعروض هنا ممكن يكون أقل لحد ما تحمّل.`}</span><button type="button" onClick={()=>{clearQueueIntent();setIntentTick(x=>x+1)}} className="min-h-11 shrink-0 rounded-lg border border-amber-400 px-3 py-1 dark:border-amber-700 sm:min-h-9">إخفاء</button></div>}
+          {tab==='home'||openedTabs.has(tab)?(<>
           {tab==='home'&&<div className="space-y-4">
             <AdminOverview allowedTabs={NAV.map(([key])=>key)} d={d} canReadAuthStats={can(s,'analytics')||can(s,'settings')} proUsersCount={proUsersCount} proUsersLoaded={Number.isFinite(d.st?.subsCount)} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} aiWindow={aiWindow} setTab={go} sourceBusy={staticLoading} onRefresh={sources=>loadStatic(false,sources)} lang={lang}/>
             <div className={card}>
@@ -1125,31 +1172,12 @@ function AdminSession({s}){
             </div>}</div>
           </div>}
 
-          {tab==='queues'&&<div className="space-y-4">
-            <PageHeader title="طوابير المراجعة" subtitle="كل اللي محتاج قرار منك في مكان واحد. الأرقام اللي ظاهرة من بيانات محملة فعلًا، والباقي افتحه للمراجعة."/>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {[
-                can(s,'tickets')&&['tickets','الدعم الفني',d.ticketsLoaded?openCount+' تذكرة مفتوحة':'العدد مش محمل','تذاكر المستخدمين والرد عليها'],
-                canUseCommunityAdmin(s)&&['community','المجتمع',null,'بلاغات ومنشورات المجتمع'],
-                top&&['deletions','طلبات حذف الحساب',null,'طلبات حذف بتنفذ أوتوماتيك بعد 7 أيام'],
-                (can(s,'services')||can(s,'settings'))&&['automation','مراجعات المدارس والمجتمع',null,'طوابير المراجعة المجدولة'],
-                (can(s,'settings')||can(s,'payments'))&&['promos','الاشتراكات والمدفوعات',pendingPays==null?'العدد مش محمل':pendingPays>0?pendingPays+' طلب دفع مستني':'مفيش طلبات مستنية في المحمل','اعتماد طلبات الدفع والاشتراكات'],
-                can(s,'catalog')&&['transit','اقتراحات المواصلات',null,'خطوط وأجرات مقترحة من المستخدمين'],
-              ].filter(Boolean).map(([k,label,count,desc])=>(
-                <button key={k} type="button" onClick={()=>go(k)} className="rounded-2xl border border-line bg-white p-4 text-right transition hover:border-brand dark:border-night-line dark:bg-night-2">
-                  <span className="flex items-center justify-between gap-2"><span className="text-sm font-extrabold text-nile dark:text-mint">{label}</span>{count&&<span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-bold text-brand">{count}</span>}</span>
-                  <span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">{desc}</span>
-                </button>
-              ))}
-            </div>
-          </div>}
           {tab==='services'&&<AdminServices canEdit={can(s,'services')}/>}
 
           {tab==='radar'&&can(s,'services')&&<AdminRadar canPublishFamily={can(s,'catalog')||can(s,'settings')} canPublishTips={can(s,'outbound')}/>}
           {tab==='automation'&&(can(s,'services')||can(s,'settings'))&&<AdminAutomation canReviewSchools={can(s,'catalog')||can(s,'services')} canReviewCommunity={can(s,'community')} setMsg={setMsg}/>}
           {tab==='transit'&&can(s,'catalog')&&<AdminTransit go={go} publishedBuild={latestBuild}/>}
           {tab==='promos'&&<AdminPromos canApprove={role==='owner'} canManagePricing={role==='owner'} managePricing={can(s,'settings')}/>}
-          {tab==='deletions'&&top&&<AdminDeletionQueue setMsg={setMsg}/>}
           {tab==='tickets'&&can(s,'tickets')&&<AdminDesk onOpenUser={uid=>{const u=d.users.find(x=>x.uid===uid)||{uid,email:'',name:''};openUser360(u.uid||uid)}}/>}
           {tab==='community'&&canUseCommunityAdmin(s)&&<AdminCommunity onInspectUser={openUser360} canGrantPro={role==='owner'}/>}
           {tab==='msgs'&&can(s,'outbound')&&<div className="space-y-4"><NotifyTools setMsg={setMsg}/><AdminAudience canReadTickets={can(s,'tickets')}/></div>}
@@ -1173,7 +1201,99 @@ function AdminSession({s}){
               {can(s,'settings')&&<Button onClick={()=>{setSetSub('app');setOpenSet(old=>({...old,patcher:true}));go('set')}}>فتح مستورد JSON</Button>}</>}/>
             <AdminSchools canEdit={can(s,'catalog')||can(s,'services')}/>
           </div>}
-          <AdminSiteTabs {...{AdminAudio,Button,Card,PageHeader,SHARE_SITE,Segmented,VaultAlertSettings,WebsiteFaqEditor,advCats,advEnabled,advMax,advQuietFrom,advQuietOn,advQuietTo,btn,can,card,col,customAdhkar,customFaqs,d,defaultAppTone,defaultPrayerStyle,disabledTones,fbUrl,generateSocialPostCardPng,go,igUrl,inp,landingBadge,landingCopyDefault,landingCta,landingEnglish,landingNotice,landingPricing,landingPricingState,landingShowFaq,landingShowMockups,landingShowPlans,landingShowSupport,landingSubtitle,landingTitle,lang,loadStatic,newDhikrCat,newDhikrCount,newDhikrRef,newDhikrText,newTplBody,newTplCat,newTplHour,newTplMin,newTplTab,newTplTitle,newTplWeekday,prayerAudioOverrides,proPriceMonthly,proPriceYearly,radioOverride,role,rows,s,saveAllSettings,saveWebsiteSettings,saving,setAdvCats,setAdvEnabled,setAdvMax,setAdvQuietFrom,setAdvQuietOn,setAdvQuietTo,setCustomAdhkar,setCustomFaqs,setDefaultAppTone,setDefaultPrayerStyle,setDisabledTones,setFbUrl,setIgUrl,setLandingBadge,setLandingCta,setLandingEnglish,setLandingNotice,setLandingPricingTry,setLandingShowFaq,setLandingShowMockups,setLandingShowPlans,setLandingShowSupport,setLandingSubtitle,setLandingTitle,setMsg,setNewDhikrCat,setNewDhikrCount,setNewDhikrRef,setNewDhikrText,setNewTplBody,setNewTplCat,setNewTplHour,setNewTplMin,setNewTplTab,setNewTplTitle,setNewTplWeekday,setPrayerAudioOverrides,setProPriceMonthly,setProPriceYearly,setRadioOverride,setShareMsg,setShareUrl,setSmartTemplates,setSocialPostBody,setSocialPostTag,setSocialPostTitle,setTtUrl,setUpdNoticeOn,setUpdText,setWebsiteSection,setYtUrl,settingsReady,settingsReview,shareMsg,shareOrDownloadPngBlob,shareUrl,smartTemplates,socialPostBody,socialPostTag,socialPostTitle,socialPreview,staticLoading,tab,today,ttUrl,updNoticeOn,updText,websiteSection,ytUrl}}/>
+          {tab==='website'&&can(s,'settings')&&<div className="space-y-4">
+            <PageHeader title="إعدادات الموقع" subtitle="عدّل النصوص والأقسام والروابط اللي بتظهر للزوّار."
+              actions={<><Button disabled={saving||staticLoading||!!settingsReview} onClick={()=>loadStatic(false,['settings'],true)}>{staticLoading?'جاري القراءة…':'تحديث من السيرفر'}</Button><Button variant="primary" onClick={saveWebsiteSettings} disabled={saving||staticLoading||!settingsReady||![landingTitle,landingSubtitle,landingNotice,landingBadge,landingCta,...Object.values(landingEnglish||{})].some(v=>String(v||'').trim())}>{saving?'جاري الحفظ…':'حفظ إعدادات الموقع'}</Button></>}/>
+            {!staticLoading&&!settingsReady&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">إعدادات الموقع ما اتحمّلتش. <Button size="sm" onClick={loadStatic}>حاول تاني</Button></p>}
+            {settingsReady&&![landingTitle,landingSubtitle,landingNotice,landingBadge,landingCta,...Object.values(landingEnglish||{})].some(v=>String(v||'').trim())&&<p role="status" className="mb-3 rounded-xl bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">القراءة نجحت، بس مفيش نصوص للموقع متخزّنة. الموقع بيعرض نصه الافتراضي دلوقتي. اكتب نص في أي خانة والحفظ هيتفتح.</p>}
+            <Segmented value={websiteSection} onChange={setWebsiteSection} options={ [['copy','النصوص'],['sections','الأقسام والأسئلة'],['links','الروابط والأسعار']] }/>
+            {websiteSection==='copy'&&<Card title="النصوص بالعربي والإنجليزي">
+              <div className="grid gap-3 sm:grid-cols-2">
+                {[
+                  ['landingTitle','العنوان الرئيسي',landingTitle,setLandingTitle],
+                  ['landingSubtitle','الوصف الرئيسي',landingSubtitle,setLandingSubtitle],
+                  ['landingNotice','شريط الإعلان',landingNotice,setLandingNotice],
+                  ['landingBadge','شارة الإصدار',landingBadge,setLandingBadge],
+                  ['landingCta','زر التحميل',landingCta,setLandingCta]
+                ].map(([key,label,value,setValue])=>{
+                  const arDefault = landingCopyDefault(key,'ar')
+                  const enDefault = landingCopyDefault(key,'en')
+                  return <div key={key} className="grid gap-2 rounded-xl bg-paper p-3 dark:bg-night">
+                  <label className="grid gap-1 text-xs font-bold">{label} بالعربي<input className={inp} value={value} placeholder={settingsReady?arDefault:''} onChange={e=>setValue(e.target.value)} /></label>
+                  {settingsReady&&!String(value||'').trim()&&<span className="text-xs font-normal text-slate-500 dark:text-slate-400" data-testid="inherited-copy">{arDefault?<>الموروث: «<bdi>{arDefault}</bdi>» — ده اللي الزائر بيشوفه دلوقتي.</>:'مفيش نص مخزّن، والموقع مش بيعرض حاجة هنا.'}</span>}
+                  <label className="grid gap-1 text-xs font-bold">{label} بالإنجليزي<input className={inp} dir="ltr" lang="en" value={landingEnglish[key]||''} placeholder={settingsReady?enDefault:''} onChange={e=>setLandingEnglish(old=>({...old,[key]:e.target.value}))} /></label>
+                  {settingsReady&&!String(landingEnglish[key]||'').trim()&&<span className="text-xs font-normal text-slate-500 dark:text-slate-400" data-testid="inherited-copy-en">{enDefault?<>الموروث بالإنجليزي: «<bdi dir="ltr">{enDefault}</bdi>» — ده اللي الزائر بيشوفه دلوقتي.</>:'مفيش نص إنجليزي مخزّن، والموقع مش بيعرض حاجة هنا.'}</span>}
+                </div>})}
+              </div>
+            </Card>}
+            {websiteSection==='sections'&&<Card title="الأقسام والأسئلة الشائعة">
+              <fieldset className="mb-3" data-testid="landing-sections-toggle">
+                <legend className="mb-1 text-xs font-bold">اللي بيظهر للزوّار</legend>
+                <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">المعلّم بيظهر في صفحة الموقع، وغير المعلّم مخفي. دي مش تنقّل بين أقسام.</p>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {[[landingShowMockups,setLandingShowMockups,'معاينة الشاشات'],[landingShowPlans,setLandingShowPlans,'الباقات'],[landingShowFaq,setLandingShowFaq,'الأسئلة الشائعة'],[landingShowSupport,setLandingShowSupport,'رابط الدعم في تذييل الموقع']].map(([checked,setChecked,label])=>
+                    <label key={label} className="flex min-h-11 items-center gap-2 text-sm accent-brand"><input type="checkbox" checked={checked} onChange={e=>setChecked(e.target.checked)}/>{label}<span className="text-xs text-slate-500 dark:text-slate-400">{checked?'ظاهر':'مخفي'}</span></label>)}
+                </div>
+                <p className="mt-2 text-xs text-slate-500 dark:text-slate-400" data-testid="support-toggle-page-stays">المفتاح ده بيخفي لينك «ادعمنا» من تذييل الموقع بس. صفحة الدعم نفسها بتفضل شغالة على <bdi dir="ltr">/support/</bdi>، واللينك المباشر عليها بيفضل يفتح.</p>
+                {landingPricingState==='error'&&<div className="mt-2 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700 dark:bg-night dark:text-slate-200" data-testid="support-toggle-unconfirmed"><p>مش قادرين نتأكد إن طريقة دفع مفتوحة، فمش بنقدر نقول إن لينك الدعم بيظهر ولا لأ. المفتاح زي ما هو، والحفظ مش متأثر.</p><Button size="sm" className="mt-1.5" onClick={()=>setLandingPricingTry(n=>n+1)}>اقرأ الاشتراكات تاني</Button></div>}
+                {landingPricingState==='ok'&&landingPricing&&landingPricing.instapayEnabled===false&&landingPricing.paypalEnabled===false&&<div className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200" data-testid="support-toggle-no-method"><p>المفتاح ده بيخص لينك «ادعمنا» في تذييل الموقع. اللينك مش بيظهر دلوقتي لأن إنستاباي وباي بال مقفولين في «الاشتراكات والمدفوعات». افتح طريقة دفع واحدة على الأقل، واللينك هيظهر في التذييل حسب المفتاح.</p><Button size="sm" className="mt-1.5" onClick={()=>go('promos')}>افتح الاشتراكات والمدفوعات</Button></div>}
+              </fieldset>
+              <WebsiteFaqEditor value={customFaqs} onChange={setCustomFaqs} disabled={saving||staticLoading||!settingsReady||!!settingsReview}/>
+
+            </Card>}
+            {websiteSection==='links'&&<Card title="الروابط والأسعار الاحتياطية"
+              subtitle="أسعار الباقات المعتمدة بتتعدل من الاشتراكات والمدفوعات. الموقع بيستخدم الأسعار هنا لو إعدادات التسعير المستقلة مش متاحة.">
+              <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">كل الروابط لازم تبدأ بـ https:// · سيب أي خانة فاضية لو مش عايزها تظهر.</p>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {[[fbUrl,setFbUrl,'فيسبوك','https://www.facebook.com/'],[igUrl,setIgUrl,'إنستجرام','https://www.instagram.com/'],[ttUrl,setTtUrl,'تيك توك','https://www.tiktok.com/@'],[ytUrl,setYtUrl,'يوتيوب','https://www.youtube.com/@'],[shareUrl,setShareUrl,'رابط الدعوة',SHARE_SITE]].map(([value,setValue,label,placeholder])=>
+                  <label key={label} className="grid gap-1 text-xs font-bold">{label}<input className={inp} dir="ltr" inputMode="url" placeholder={placeholder} value={value} onChange={e=>setValue(e.target.value)} /></label>)}
+                {(()=>{const raw=String(shareUrl||'').trim();if(!raw)return null;let host='';try{host=new URL(raw).hostname}catch{return null}const canonical=new URL(SHARE_SITE).hostname;if(!host||host===canonical)return null;return <p className="text-xs font-normal text-amber-800 dark:text-amber-200 sm:col-span-2" data-testid="share-host-warning">{`رابط الدعوة على مضيف تاني (${host})، والمضيف الحالي للموقع ${canonical}. مش هيمنع الحفظ، والروابط اللي اتشاركت قبل كده بتفضل شغالة، بس كل دعوة جديدة هتتولد على ${host} طول ما القيمة دي متسجلة.`}</p>})()}
+                <label className="grid gap-1 text-xs font-bold">رسالة الدعوة ({'{CODE}'})<textarea className={inp} rows={2} value={shareMsg} onChange={e=>setShareMsg(e.target.value)}/><span className="text-xs font-normal text-slate-500 dark:text-slate-400">{'{CODE}'} هو كود دعوة المستخدم، وبيتستبدل بكوده لما يبعت الدعوة.</span></label>
+                <label className="grid gap-1 text-xs font-bold">شهري احتياطي بالجنيه<input type="number" min="1" className={inp} value={proPriceMonthly} onChange={e=>setProPriceMonthly(e.target.value)} /></label>
+                <label className="grid gap-1 text-xs font-bold">سنوي احتياطي بالجنيه<input type="number" min="1" className={inp} value={proPriceYearly} onChange={e=>setProPriceYearly(e.target.value)} /></label>
+              </div>
+            </Card>}
+
+          </div>}
+
+          {tab==='social'&&can(s,'settings')&&<div className="space-y-4">
+            <PageHeader title="بطاقات السوشيال ميديا" subtitle="مولّد بوست جاهز للنشر بهوية رفيق: بتعمل صورة وتحمّلها، ومش إعداد من إعدادات الموقع." />
+            <div className={card+' space-y-3'}>
+              <h3 className="font-bold text-sm">مولّد بطاقات السوشيال ميديا</h3>
+              <p className="text-xs text-slate-500">صمّم وحمّل بوست سوشيال ميديا رسمي بهوية رفيق (أخضر نيلي + زمردي + ذهبي) جاهز للنشر على فيسبوك وإنستجرام بضغطة زر وبدون أي برامج تصميم.</p>
+              <div className="grid gap-2 sm:grid-cols-2">
+                <input className={inp} value={socialPostTitle} onChange={e=>setSocialPostTitle(e.target.value)} placeholder="عنوان البوست الرئيسي"/>
+                <input className={inp} value={socialPostTag} onChange={e=>setSocialPostTag(e.target.value)} placeholder="الشارة العلوية"/>
+                <textarea rows={2} className={inp+' sm:col-span-2'} value={socialPostBody} onChange={e=>setSocialPostBody(e.target.value)} placeholder="نص البوست التفصيلي..."/>
+              </div>
+              {socialPreview.url&&<img data-testid="social-card-preview" src={socialPreview.url} alt="معاينة بطاقة البوست قبل التحميل" className="mx-auto block w-full max-w-[240px] rounded-xl border border-line dark:border-night-line"/>}
+              {socialPreview.error&&<p role="alert" className="text-xs text-rose-600">{socialPreview.error}</p>}
+              <p className="text-xs text-slate-500">المعاينة دي هي نفس البطاقة اللي الزرار بينزّلها.</p>
+              <button type="button" onClick={async()=>{
+                if(!socialPostTitle.trim()&&!socialPostBody.trim()){setMsg('اكتب عنوان أو نص للبوست الأول. البطاقة الفاضية مش هتتولّد.');return}
+                try{
+                  const blob=await generateSocialPostCardPng({tag:socialPostTag,title:socialPostTitle,body:socialPostBody})
+                  await shareOrDownloadPngBlob(blob,`rafeeq-social-${today()}.png`,socialPostTitle||'بوست رفيق')
+                  setMsg('البطاقة اتولّدت وطلبنا تحميلها أو مشاركتها، مربعة بمقاس 1080 في 1080.')
+                }catch{setMsg('تعذر توليد البطاقة أو تحميلها. ما اتحمّلش أي ملف. جرّب تاني.')}
+              }} className={btn+' bg-nile text-white dark:bg-brand'}>تحميل بطاقة البوست</button>
+            </div>
+          </div>}
+
+          {tab==='audio'&&can(s,'settings')&&<>
+            {!staticLoading&&!settingsReady&&<p role="alert" className="mb-3 text-sm font-bold text-rose-700 dark:text-rose-300">إعدادات الأذان والنغمات ما اتقرتش من الخادم، فالقيم تحت مش القيم الحالية. الخانات مقفولة. <Button size="sm" onClick={()=>loadStatic(false,['settings'],true)}>إعادة القراءة</Button></p>}
+            {staticLoading&&!settingsReady&&<p role="status" className="mb-3 text-sm">جاري قراءة الإعدادات من الخادم. الخانات مقفولة لحد ما توصل.</p>}
+            <fieldset disabled={!settingsReady} className="min-w-0"><AdminAudio smartTemplates={smartTemplates} setSmartTemplates={setSmartTemplates} advEnabled={advEnabled} setAdvEnabled={setAdvEnabled} advMax={advMax} setAdvMax={setAdvMax} advQuietOn={advQuietOn} setAdvQuietOn={setAdvQuietOn} advQuietFrom={advQuietFrom} setAdvQuietFrom={setAdvQuietFrom} advQuietTo={advQuietTo} setAdvQuietTo={setAdvQuietTo} advCats={advCats} setAdvCats={setAdvCats} defaultPrayerStyle={defaultPrayerStyle} setDefaultPrayerStyle={setDefaultPrayerStyle} defaultAppTone={defaultAppTone} setDefaultAppTone={setDefaultAppTone} prayerAudioOverrides={prayerAudioOverrides} setPrayerAudioOverrides={setPrayerAudioOverrides} disabledTones={disabledTones} setDisabledTones={setDisabledTones} radioOverride={radioOverride} setRadioOverride={setRadioOverride} customAdhkar={customAdhkar} setCustomAdhkar={setCustomAdhkar} newDhikrCat={newDhikrCat} setNewDhikrCat={setNewDhikrCat} newDhikrText={newDhikrText} setNewDhikrText={setNewDhikrText} newDhikrRef={newDhikrRef} setNewDhikrRef={setNewDhikrRef} newDhikrCount={newDhikrCount} setNewDhikrCount={setNewDhikrCount} newTplTitle={newTplTitle} setNewTplTitle={setNewTplTitle} newTplCat={newTplCat} setNewTplCat={setNewTplCat} newTplHour={newTplHour} setNewTplHour={setNewTplHour} newTplMin={newTplMin} setNewTplMin={setNewTplMin} newTplWeekday={newTplWeekday} setNewTplWeekday={setNewTplWeekday} newTplTab={newTplTab} setNewTplTab={setNewTplTab} newTplBody={newTplBody} setNewTplBody={setNewTplBody} updNoticeOn={updNoticeOn} setUpdNoticeOn={setUpdNoticeOn} updText={updText} setUpdText={setUpdText} saveAllSettings={saveAllSettings} inp={inp} btn={btn} card={card} settingsState={d.sources?.settings}/></fieldset>
+          </>}
+
+          {tab==='family'&&can(s,'catalog')&&<div className="space-y-4">
+            <div className={card+' space-y-3'}>
+              <h2 className="font-bold text-sm">إدارة إرشادات الأسرة والأطفال وتنبيهات الخزنة</h2>
+              {can(s,'settings')&&<VaultAlertSettings/>}
+              <AdminFamilyGuides canEdit={can(s,'catalog')}/>
+
+            </div>
+          </div>}
 
           {tab==='rewards'&&role==='owner'&&<AdminRewards/>}
           {tab==='data'&&<><Suspense fallback={null}><AdminCoverage/></Suspense><AdminCatalogImport services={can(s,'services')} settings={can(s,'settings')}/></> }
@@ -1190,7 +1310,209 @@ function AdminSession({s}){
           {tab==='hijri'&&can(s,'settings')&&<AdminHijri/>}
           {tab==='guide'&&<AdminGuide/>}
           {tab==='notifs'&&can(s,'settings')&&<AdminNotifications/>}
-          <AdminSettingsTab {...{APP_BUILD,APP_THEMES,APP_VERSION,AvatarSvg,Button,DateInput,Field,POINTS_KEYS,POST_TAGS,Settings,aiDiag,aiFreeLim,aiOn,aiProLim,aiStats,apiUrl,apk,auth,badgeSize,btn,can,card,communityTags,customAvatars,d,disabledTabs,failureText,fbDays,fbOn,go,inp,labelsCfg,lang,latestBuild,loadStatic,metroLine4On,minUnameLen,newTagLabel,notice,playOn,playUrl,proThemes,ptsCfg,publishedRelease,role,run,s,saveAllSettings,saving,setAiDiag,setAiFreeLim,setAiOn,setAiProLim,setApk,setBadgeSize,setCommunityTags,setCustomAvatars,setDisabledTabs,setFbDays,setFbOn,setLabelsCfg,setLatestBuild,setMetroLine4On,setMinUnameLen,setNewTagLabel,setNotice,setPlayOn,setPlayUrl,setProThemes,setPtsCfg,setSetSub,setSub,setTab,setTariffsSources,setUiScale,setVaultDays,setWelcomeTitle,setWidgetsOn,settingsReady,settingsReview,staticLoading,tab,tariffsSources,uiScale,vaultDays,welcomeTitle,widgetsOn}}/>
+          {tab==='set'&&can(s,'settings')&&<div className="space-y-4">
+            <div className={card+' space-y-3'}>
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="font-bold">{lang==='en'?'App Settings & Remote Config':'إعدادات التطبيق والتحكم عن بُعد (Remote Config)'}</h2>
+                  <button type="button" onClick={()=>setTab('guide')} className="min-h-11 sm:min-h-9 shrink-0 rounded-xl border border-line px-3 py-1.5 text-xs font-bold text-brand dark:border-night-line dark:text-mint">دليل الاستخدام</button>
+                </div>
+                <div className="rf-admin-subtabs flex flex-wrap gap-1.5">
+                  {[['app','التطبيق والتحديثات'],['ui','المظهر والأقسام'],['content','الذكاء والأدوات'],['community','المجتمع والهاشتاجات']].map(([sk,sl])=>(
+                    <button key={sk} type="button" onClick={()=>setSetSub(sk)} className={'min-h-11 sm:min-h-9 shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold '+(setSub===sk?'bg-brand/15 text-brand ring-1 ring-brand/40 dark:text-mint':'bg-slate-100 text-slate-700 dark:bg-night dark:text-slate-200')}>{sl}</button>
+                  ))}
+                </div>
+              </div>
+              {!staticLoading&&!settingsReady&&<p role="alert" className="text-sm font-bold text-rose-700 dark:text-rose-300">الإعدادات ما اتقرتش من الخادم، فالقيم تحت مش القيم الحالية. الخانات مقفولة لحد ما القراءة تنجح. اضغط «إعادة قراءة الإعدادات من الخادم».</p>}
+              {staticLoading&&!settingsReady&&<p role="status" className="text-sm">جاري قراءة الإعدادات من الخادم. الخانات مقفولة لحد ما توصل.</p>}
+              <fieldset disabled={!settingsReady} className="min-w-0 space-y-3">
+              {setSub==='app'&&<div className="space-y-3">
+              <div><label className="mb-1 block text-xs font-bold">رابط تحميل الـ APK المباشر (GitHub Releases)</label><input className={inp} dir="ltr" value={apk} onChange={e=>setApk(e.target.value)} placeholder="https://github.com/.../releases/download/..."/></div>
+              <div><label className="mb-1 block text-xs font-bold">رابط Google Play (عند النشر يتحول زر الموقع تلقائياً)</label><input className={inp} dir="ltr" value={playUrl} onChange={e=>setPlayUrl(e.target.value)} placeholder="https://play.google.com/store/apps/details?id=eg.rafeeq.app"/></div>
+              <div><label className="mb-1 block text-xs font-bold">رسالة تنبيه عامة أعلى التطبيق (اختياري)</label><input className={inp} value={notice} onChange={e=>setNotice(e.target.value)} placeholder="اتركه فارغاً لإخفاء التنبيه"/></div>
+              <p className="text-xs font-bold text-brand">بناء اللوحة اللي بتقرا منها: v{APP_VERSION} (Build {APP_BUILD})</p>
+              <p className="text-xs">{publishedRelease?<>آخر بناء منشور (من release API): <bdi dir="ltr">v{publishedRelease.version||'—'} · Build {publishedRelease.build}</bdi>{latestBuild!==''&&Number(latestBuild)!==publishedRelease.build&&<> · المخزّن <bdi dir="ltr">{latestBuild}</bdi> متأخر عنه</>}</>:'آخر بناء منشور: لسه ما اتقرأش'}</p>{/* src/utils/releases.js decides the update UI: remote.build comes from the release manifest the app reads, and
+                cfg.latestBuild is only the fallback for when that read fails. So the number below is not the gate, but it
+                must not fall behind the published build either: with the manifest unread, every install between the two
+                would be told it is current. The button targets the published build, never the newest test build - nobody
+                can install a test build from the published APK link. */}
+              {publishedRelease&&latestBuild!==''&&Number(latestBuild)<Number(publishedRelease.build)&&<div data-testid="ota-fallback-behind" className="mt-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200"><p className="font-bold">المخزّن {latestBuild} أقدم من آخر بناء منشور {publishedRelease.build}.</p><p className="mt-1">البوّابة اللي التطبيق بيقارن بيها هي بناء المنشور من release API. الرقم المخزّن بديل بيتستخدم لو قراءة المنشور فشلت — ولو فضل أقدم، المستخدمين بين الاتنين مش هيتعرض عليهم التحديث في الحالة دي.</p><Button size="sm" className="mt-2" onClick={()=>setLatestBuild(String(publishedRelease.build))}>حدّث المخزّن لبناة المنشور ({publishedRelease.build})</Button></div>}
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2"><Field label="أحدث رقم بناء OTA المنشور" hint="بديل بيتقارن بيه التطبيق لو قراءة المنشور فشلت. بيتغير لما تحفظ الإعدادات."><input className={inp} dir="ltr" type="number" value={latestBuild} onChange={e=>setLatestBuild(e.target.value)} placeholder="مثال: 175"/></Field></div>
+              <div className="space-y-2 rounded-xl border border-line p-3 dark:border-night-line">
+                <h4 className="text-sm font-bold">مصادر تعريفات المرافق</h4>
+                <p className="text-xs">سجّل رابط التعريفة المطابقة للأرقام في الحاسبة وتاريخ مراجعتها. لو المصدر مفقود، الحاسبة هتعرض إن الأرقام محتاجة مراجعة.</p>
+                {[['elec','الكهرباء'],['water','المياه'],['gas','الغاز']].map(([id,title])=><fieldset key={id} className="grid min-w-0 gap-2 sm:grid-cols-2">
+                  <legend className="text-xs font-semibold">{title}</legend>
+                  <label className="text-xs">رابط المصدر<input type="url" dir="ltr" className={inp} value={tariffsSources[id]?.url||''} onChange={event=>setTariffsSources(old=>({...old,[id]:{...old[id],url:event.target.value}}))}/></label>
+                  <label className="text-xs">تاريخ المراجعة<DateInput  className={inp} value={tariffsSources[id]?.verifiedAt||''} onChange={event=>setTariffsSources(old=>({...old,[id]:{...old[id],verifiedAt:event.target.value}}))}/></label>
+                </fieldset>)}
+              </div>
+
+              </div>}
+              {setSub==='ui'&&<div className="space-y-3">
+              <div className="rounded-2xl border border-softgray bg-cream/60 p-3 dark:border-night-line dark:bg-night/50 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-extrabold text-nile dark:text-mint">تخصيص أسماء الأقسام والغرف (تعديل مباشر)</p>
+                  <button type="button" onClick={()=>setLabelsCfg({})} className="text-xs font-bold text-rose-600 underline">استعادة الافتراضي</button>
+                </div>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {[['services','قسم المصالح (افتراضي: خلّص ورقك / ورقك)'],['transit','قسم المواصلات (افتراضي: أروح إزاي؟)'],['worship','قسم العبادات (افتراضي: صلاتك ومصحفك)'],['family','قسم الأسرة (افتراضي: بيتك وولادك)'],['community','اسم المجتمع (افتراضي: المجتمع)'],['bills','قسم الفواتير (افتراضي: فواتيرك بكام؟)'],['vault','قسم الخزنة (افتراضي: خزنة أوراقك)'],['schools','قسم المدارس (افتراضي: مدارس ولادك)'],['abroad','قسم الخارج (افتراضي: السفر والعملات)'],['room_services','غرفة مجتمع المصالح'],['room_transit','غرفة مجتمع المواصلات'],['room_family','غرفة مجتمع الأسرة']].map(([k,ph])=>(
+                    <input key={k} className={inp} value={labelsCfg[k]||''} onChange={e=>setLabelsCfg(p=>({...p,[k]:e.target.value}))} placeholder={ph}/>
+                  ))}
+                </div>
+              </div>
+
+
+              </div>}
+              {setSub==='community'&&<div className="space-y-3">
+              <div className="rounded-2xl border border-softgray bg-cream/60 p-3 dark:border-night-line dark:bg-night/50 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-extrabold text-nile dark:text-mint">إدارة هاشتاجات المجتمع (الفلاتر)</p>
+                  <button type="button" onClick={()=>setCommunityTags(POST_TAGS)} className="text-xs font-bold text-rose-600 underline">استعادة الافتراضي</button>
+                </div>
+                <div className="space-y-1.5">
+                  {communityTags.map((tg,idx)=>(
+                    <div key={tg.id+idx} className="flex items-center gap-2">
+                      <input className={inp} value={tg.label} onChange={e=>setCommunityTags(prev=>prev.map((x,i)=>i===idx?{...x,label:e.target.value}:x))} placeholder="اسم الهاشتاج"/>
+                      <button type="button" onClick={()=>setCommunityTags(prev=>prev.filter((_,i)=>i!==idx))} className="shrink-0 rounded-xl bg-rose-100 px-2.5 py-2 text-xs font-bold text-rose-700">حذف</button>
+                    </div>
+                  ))}
+                </div>
+                <div className="flex items-center gap-2 pt-1">
+                  <input className={inp} value={newTagLabel} onChange={e=>setNewTagLabel(e.target.value)} placeholder="هاشتاج جديد (مثال: نصيحة، تجربة، استفسار...)"/>
+                  <button type="button" onClick={()=>{const lbl=newTagLabel.trim();if(!lbl)return;const id='tag_'+Date.now().toString(36);setCommunityTags(prev=>[...prev,{id,label:lbl,color:'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200'}]);setNewTagLabel('')}} className="shrink-0 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white">+ إضافة</button>
+                </div>
+              </div>
+
+              </div>}
+              {setSub==='content'&&<div className="space-y-3">
+              <div className="rounded-2xl border border-softgray bg-cream/60 p-3 dark:border-night-line dark:bg-night/50 space-y-2">
+                <p className="text-xs font-extrabold text-nile dark:text-mint">نافذة التقييم والدعم الدورية (Feedback Popup)</p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <label className="flex items-center gap-2 text-xs font-bold accent-brand"><input type="checkbox" checked={fbOn} onChange={e=>setFbOn(e.target.checked)}/> تفعيل النافذة الدورية للمستخدمين</label>
+                  <select aria-label="مدة ظهور نافذة التقييم والدعم" className={inp+' w-auto'} value={fbDays} onChange={e=>setFbDays(e.target.value)}>
+                    <option value="1">كل يوم (1 يوم)</option>
+                    <option value="2">كل يومين (2 يوم)</option>
+                    <option value="3">كل 3 أيام (افتراضي)</option>
+                    <option value="7">مرة أسبوعياً (7 أيام)</option>
+                  </select>
+                </div>
+                <p className="text-xs leading-6">المدة بين مرات التذكير على نفس الجهاز. «فكرني بعدين» والإغلاق بيأجلوا النافذة للمدة المختارة، من غير إيقاف دائم. الضغط على التقييم مش دليل إن المستخدم كمّله.</p>
+              </div>
+
+              <div className="rounded-2xl border border-softgray bg-cream/60 p-3 dark:border-night-line dark:bg-night/50 space-y-2.5">
+                <p className="text-xs font-extrabold text-nile dark:text-mint">إدارة السمات والألوان (مجاني vs Pro)</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {APP_THEMES.map(th=>{
+                    const isP=proThemes.includes(th.id)
+                    return <button type="button" key={th.id} onClick={()=>setProThemes(prev=>isP?prev.filter(x=>x!==th.id):[...prev,th.id])} className={'min-h-11 sm:min-h-9 inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-bold border '+(isP?'border-nile bg-nile text-white':'border-softgray bg-white text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-200')}>
+                      <span className="h-3 w-3 rounded-full" style={{background:th.preview}}/>{th.label}: {isP?'PRO ★':'مجاني'}
+                    </button>
+                  })}
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-softgray bg-cream/60 p-3 dark:border-night-line dark:bg-night/50 space-y-2.5">
+                <p className="text-xs font-extrabold text-nile dark:text-mint">نصوص الترحيب وإخفاء/إظهار الأقسام</p>
+                <input className={inp} value={welcomeTitle} onChange={e=>setWelcomeTitle(e.target.value)} placeholder="سؤال الترحيب في الرئيسية (افتراضي: إيه اللي محتاج تخلصه النهارده؟)"/>
+                <div className="flex flex-wrap gap-1.5">
+                  {[['services','المصالح'],['transit','المواصلات'],['worship','صلاتك'],['family','أسرتي'],['bills','الفواتير'],['vault','الخزنة'],['schools','المدارس'],['abroad','السفر'],['community','المجتمع'],['goals','الأهداف'],['emergency','الطوارئ']].map(([tid,tlbl])=>{
+                    const hidden=disabledTabs.includes(tid)
+                    return <button type="button" key={tid} onClick={()=>setDisabledTabs(prev=>hidden?prev.filter(x=>x!==tid):[...prev,tid])} className={'min-h-11 sm:min-h-9 rounded-xl px-2.5 py-1 text-xs font-bold '+(hidden?'bg-rose-100 text-rose-700 line-through dark:bg-rose-950/40 dark:text-rose-300':'bg-white text-nile dark:bg-night-2 dark:text-slate-200')}>{hidden?'مخفي: ':'ظاهر: '}{tlbl}</button>
+                  })}
+                </div>
+                <div className="grid gap-2 sm:grid-cols-2 pt-1 border-t border-softgray/60 dark:border-night-line/60">
+                  <div><label className="block text-xs font-bold text-slate-500 mb-1">أقل عدد حروف لليوزرنيم (3–10):</label><input type="number" min="3" max="10" className={inp} value={minUnameLen} onChange={e=>setMinUnameLen(e.target.value)}/></div>
+                  {can(s,'settings')&&<label className="grid gap-1 text-xs font-bold">تنبيهات انتهاء مستندات الخزنة بالأيام<input className={inp} dir="ltr" value={vaultDays} onChange={e=>setVaultDays(e.target.value)} placeholder="30,15,1,0"/>{(()=>{const days=String(vaultDays||'').split(',').map(x=>Number(x.trim())).filter(n=>Number.isFinite(n)&&n>=0);const eff=[...new Set(days.length?days:[30,15,1,0])].sort((a,b)=>b-a);const when=eff.map(d=>d===0?'يوم الانتهاء':`قبل ${d} يوم`);return <span className="text-xs font-normal leading-6 text-slate-500 dark:text-slate-400">{days.length?'':'الحقل فاضي، والقيمة الفعالة '}<bdi dir="ltr">{eff.join(', ')}</bdi> يوم: {when.join('، ')}.</span>})()}</label>}
+                </div>
+                <div className="pt-1 border-t border-softgray/60 dark:border-night-line/60 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <p className="text-xs font-extrabold text-nile dark:text-mint">المساعد الذكي (Gemini Free Tier + أوفلاين)</p>
+                      <p className="text-xs text-slate-500">يعمل بحد يومي لكل مستخدم لحماية الباقة المجانية، ومعه بديل محلي أوفلاين.</p>
+                    </div>
+                    <button type="button" onClick={()=>setAiOn(v=>!v)} className={'min-h-11 sm:min-h-9 shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-extrabold '+(aiOn?'bg-emerald-600 text-white':'bg-slate-200 text-slate-700 dark:bg-night-2 dark:text-slate-300')}>{aiOn?'مفعل ✓':'معطل'}</button>
+                  </div>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    <div><label className="block text-xs font-bold text-slate-500 mb-1">حد المجاني يومياً:</label><input type="number" min="1" max="50" className={inp} value={aiFreeLim} onChange={e=>setAiFreeLim(e.target.value)}/></div>
+                    <div><label className="block text-xs font-bold text-slate-500 mb-1">حد البرو يومياً:</label><input type="number" min="1" max="200" className={inp} value={aiProLim} onChange={e=>setAiProLim(e.target.value)}/></div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button type="button" onClick={()=>run(async()=>{const tok=await auth.currentUser.getIdToken();const r=await fetch(apiUrl('/api/ai'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'admin_generate_tips'})});const j=await r.json();if(!r.ok)throw new Error(j.error||'تعذر التوليد');return `تم توليد ${j.count} نصائح ذكية وحفظها للمراجعة.`})} className={btn+' bg-nile text-white'}>توليد 5 نصائح ذكية لبنك الإشعارات ✨</button>
+                    <button type="button" onClick={async()=>{setAiDiag('جاري فحص اتصال Gemini...');try{const tok=await auth.currentUser.getIdToken();const r=await fetch(apiUrl('/api/ai'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'ask',question:'اختبار سريع: ما عاصمة مصر؟'})});const j=await r.json().catch(()=>({}));if(r.ok&&j?.answer)setAiDiag('✅ Gemini شغال ('+(j.model||'')+')');else setAiDiag('❌ تعذر الاتصال بـ Gemini: '+(j?.reason||j?.error||r.status)+(j?.reason==='no_key'?' (أضف GEMINI_API_KEY في إعدادات Vercel ثم أعد النشر)':''))}catch(e){setAiDiag('❌ خطأ شبكة: '+failureText(e, 'ar'))}}} className={btn+' bg-brand/10 text-brand'}>فحص اتصال Gemini AI 🔍</button>
+                  </div>
+                  {aiDiag&&<p className="text-xs font-bold text-nile dark:text-mint">{aiDiag}</p>}
+                </div>
+                <div className="pt-1 border-t border-softgray/60 dark:border-night-line/60 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-xs font-extrabold text-nile dark:text-mint">أفاتارات مخصصة من الداشبورد ({customAvatars.length} في الجلسة دي)</p>
+                    <label className="cursor-pointer rounded-xl bg-brand px-2.5 py-1 text-xs font-bold text-white">+ إضافة صورة أفاتار
+                      <input type="file" accept="image/*" className="hidden" onChange={e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=128;c.height=128;c.getContext('2d').drawImage(img,0,0,128,128);const url=c.toDataURL('image/jpeg',0.75);setCustomAvatars(prev=>[...prev,{id:'ca_'+Date.now(),url,public:true}])};img.src=r.result};r.readAsDataURL(f)}}/>
+                    </label>
+                  </div>
+                  {!customAvatars.length&&<p className="text-xs leading-6 text-slate-500 dark:text-slate-400">مفيش أفاتار في الجلسة دي. القائمة المنشورة على الخادم مش بتتحمّل في الشاشة دي، فالفاضي هنا مش معناه إن مفيش أفاتار منشور.</p>}
+                  {!!customAvatars.length&&<div className="flex flex-wrap gap-2">{customAvatars.map(ca=><div key={ca.id} className="flex items-center gap-1 rounded-xl bg-white p-1.5 border border-softgray dark:bg-night-2 dark:border-night-line">
+                    <AvatarSvg avatarId={ca.url} size="sm"/>
+                    <button type="button" onClick={()=>setCustomAvatars(prev=>prev.map(x=>x.id===ca.id?{...x,public:!x.public}:x))} className="min-h-11 sm:min-h-9 rounded-lg bg-slate-100 px-1.5 py-0.5 text-xs font-bold dark:bg-night">{ca.public?'ظاهر في الاختيارات':'مخفي من الاختيارات'}</button>
+                    <button type="button" onClick={()=>setCustomAvatars(prev=>prev.filter(x=>x.id!==ca.id))} className="text-rose-500 text-xs font-bold px-1">✕</button>
+                  </div>)}</div>}
+                </div>
+                <div className="pt-1 border-t border-softgray/60 dark:border-night-line/60 flex items-center justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-extrabold text-nile dark:text-mint">الخط الرابع لمترو الأنفاق (الهرم — الفسطاط)</p>
+                    <p className="text-xs text-slate-500">افتراضياً معطل لأنه تحت الإنشاء؛ فعّله فور التشغيل الرسمي ليظهر للجميع تلقائياً.</p>
+                  </div>
+                  <button type="button" onClick={()=>setMetroLine4On(v=>!v)} className={'min-h-11 sm:min-h-9 shrink-0 rounded-xl px-3 py-1.5 text-xs font-extrabold '+(metroLine4On?'bg-emerald-600 text-white':'bg-slate-200 text-slate-700 dark:bg-night-2 dark:text-slate-300')}>{metroLine4On?'مفعل ✓':'معطل (تحت الإنشاء)'}</button>
+                </div>
+              </div>
+
+              </div>}
+              {setSub==='community'&&<div className="space-y-3">
+              <div className="rounded-2xl border border-softgray bg-paper p-3 dark:border-night-line dark:bg-night space-y-2">
+                <p className="text-xs font-extrabold text-nile dark:text-mint">🏆 قواعد النقط في المجتمع (بدون خصم ديسلايك)</p>
+                <div className="grid grid-cols-3 gap-2 text-xs">
+                  {POINTS_KEYS.map(([k,lb])=>(
+                    <label key={k} className="space-y-0.5"><span className="text-xs font-bold">{lb}</span>{ptsCfg[k]===undefined
+                      ? <span className="block rounded-xl border border-dashed border-slate-400 px-2 py-1.5 text-xs font-semibold text-slate-500 dark:border-night-line">مش مسجّل في الإعدادات المحفوظة، ومش هيتكتب</span>
+                      : <input type="number" min="0" className={inp} value={ptsCfg[k]} onChange={e=>setPtsCfg(p=>({...p,[k]:e.target.value}))}/>}</label>
+                  ))}
+                </div>
+              </div>
+              <div className="rounded-2xl border border-softgray bg-paper p-3 dark:border-night-line dark:bg-night space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-extrabold text-nile dark:text-mint">🤖 مراقبة اسأل رفيق (AI)</span>
+                  <span className="text-xs font-bold text-slate-500">{aiStats.total==null&&aiStats.ok==null&&aiStats.fallback==null?'إحصاءات المساعد ما اتقرأتش لسه.':`طلبات: ${aiStats.total??'مش مقروء'} · نجاح: ${aiStats.ok??'مش مقروء'} · محلي: ${aiStats.fallback??'مش مقروء'} · متوسط: ${aiStats.avgMs==null?'مفيش قياس صالح':aiStats.avgMs+'ms'}`}</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 text-xs">
+                  <label className="flex items-center gap-1.5 font-bold accent-brand"><input type="checkbox" checked={playOn} onChange={e=>setPlayOn(e.target.checked)}/>تفعيل زر تقييم Google Play</label>
+                  <label className="flex items-center gap-1.5 font-bold accent-brand"><input type="checkbox" checked={widgetsOn} onChange={e=>setWidgetsOn(e.target.checked)}/>تفعيل ويدجت الشاشة الرئيسية</label>
+                  <select className="min-h-11 rounded-xl border border-line bg-white px-2.5 py-1 text-xs font-bold sm:min-h-9 dark:border-night-line dark:bg-night-2" value={uiScale} onChange={e=>setUiScale(e.target.value)}>
+                    <option value="compact">حجم خط مدمج</option>
+                    <option value="normal">حجم خط عادي</option>
+                    <option value="large">حجم خط مريح</option>
+                  </select>
+                  <select className="min-h-11 rounded-xl border border-line bg-white px-2.5 py-1 text-xs font-bold sm:min-h-9 dark:border-night-line dark:bg-night-2" value={badgeSize} onChange={e=>setBadgeSize(e.target.value)}>
+                    <option value="tiny">بادجات صغيرة جداً (افتراضي)</option>
+                    <option value="small">بادجات صغيرة</option>
+                    <option value="normal">بادجات عادية</option>
+                  </select>
+                </div>
+              </div>
+
+              </div>}
+              </fieldset>
+              <Button disabled={saving||staticLoading||!!settingsReview} onClick={()=>loadStatic(false,['settings'])}>إعادة قراءة الإعدادات من الخادم</Button>
+              <button disabled={saving||staticLoading||!settingsReady||!!settingsReview} className={btn+' bg-brand text-white disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400'} onClick={()=>saveAllSettings('الإعدادات العامة')}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button>
+            </div>
+
+            <div className={card+' space-y-2.5'}>
+              <p className="font-bold text-sm">استيراد JSON وCSV وتحديث البيانات</p>
+              <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">المستورد الموحد وتحديث JSON موجودين في مسار مراجعة الدليل: ملف أو لصق JSON، اختيار النوع، مراجعة الحقول والمصدر والفرق، ثم نشر الصفوف المختارة بس مع سجل وتعارض آمن. مفيش نشر فوري من غير مراجعة أو إضافة تواريخ تحقق تلقائية.</p>
+              <Button disabled={!can(s,'catalog')} onClick={()=>go('data')}>فتح استيراد ومراجعة الدليل</Button>
+              {!can(s,'catalog')&&<p className="text-xs">يحتاج صلاحية الدليل. تعديل الخدمات متاح حسب صلاحية الخدمات في قسمها.</p>}
+            </div>
+          </div>}
+          </>):(<ReadGate label={(NAV.find(([key])=>key===tab)||[])[1]} onOpen={()=>openTab(tab)}/>)}
           </Suspense>
         </ErrorBoundary>
       </main>

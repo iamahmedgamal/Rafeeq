@@ -4,14 +4,14 @@ import { LayoutDashboard, LogOut, Search, X } from 'lucide-react'
 import { ADMIN_APPS, readAdminApp, saveAdminApp } from './adminApps'
 import { setPendingContentSearch } from './contentSearchHandoff'
 
-// The sidebar is a table of contents, not a toolbar: eight groups, one line per screen,
+// The sidebar is a table of contents, not a toolbar: six sections, one line per screen,
 // nothing competing for attention. The active row is a quiet fill plus one accent hairline
 // (drawn in index.css), so the section you are in reads at a glance.
 export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], NAV, NAV_GROUPS, SECTIONS, TAB_ICONS, tab, go, user, role, onSignOut }) {
   const [search,setSearch]=useState('')
   const [openGroups,setOpenGroups]=useState({})
   // A section header is a door, not a label: the section holding the current screen starts open and the rest start
-  // closed, so the sidebar opens as eight short lines instead of every tab. A search opens everything it matches.
+  // closed, so the sidebar opens as six short lines instead of thirty-eight. A search opens everything it matches.
   const [toggledGroups,setToggledGroups]=useState({})
   const activeGroup=(NAV.find(([key])=>key===tab)||[])[2]
   // Sections are drawn by label, and one section can hold several group ids, so the open-by-default section is the
@@ -31,9 +31,7 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], NAV
   // A hidden screen keeps its group so every entry still belongs to a drawn section; it is kept out of the list by
   // key, and a search still finds it.
   const drawn=matches.filter(([key, , group])=>!hiddenKeys.includes(key)&&sections.some(([,ids])=>ids.includes(group)))
-  // The six screens that are today's work lead the sidebar, once, instead of sitting inside their groups:
-  // home, the queues and their doors, and payments. They leave their groups below so nothing prints twice.
-  const TODAY_KEYS=['home','queues','tickets','deletions','community','promos']
+  const TODAY_KEYS=['home','tickets','community','promos']
   const todayItems=needle?[]:TODAY_KEYS.map(k=>drawn.find(([key])=>key===k)).filter(Boolean)
   const restDrawn=drawn.filter(([key])=>!todayItems.some(([k])=>k===key))
   return <nav className="flex h-full flex-col" aria-label="أقسام لوحة التحكم">

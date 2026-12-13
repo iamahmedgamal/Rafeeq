@@ -43,8 +43,15 @@ export function headlineNumbers({ downloads, versionCompare, published, newestBu
         ? 'عدّ التثبيتات ما اتقراش من الخادم، فمفيش رقم هنا'
         : !(published?.version || versionCompare?.latestV)
           ? 'آخر إصدار منشور ما اتقراش من GitHub، فمش عارفين نقارن التثبيتات بيه'
-        : `مفيش سجل مثبّت على آخر إصدار منشور${publishedName} — من ${fmtHeadline(installs)} سجل مثبّت عليه التطبيق${newestLine}`,
+          : `مفيش سجل مثبّت على آخر إصدار منشور${publishedName} — من ${fmtHeadline(installs)} سجل مثبّت عليه التطبيق${newestLine}`,
     previous: previous ? previous.n : null,
-    previousFoot: previous ? (previous.v ? `v${previous.v}` : 'إصدار أقدم من غير رقم مسجل') : 'مفيش إصدار أقدم مسجل'
+    // «مفيش إصدار أقدم مسجل» is a claim about the world, and it is only true when the count landed and listed no
+    // older build. Said over a read that never happened, it told the reader there is no older release when nobody
+    // had looked - the same mistake as printing a zero for an unread count.
+    previousFoot: previous
+      ? (previous.v ? `v${previous.v}` : 'إصدار أقدم من غير رقم مسجل')
+      : installs == null
+        ? 'العدّ لسه ما اتقراش'
+        : 'مفيش إصدار أقدم مسجل'
   }
 }

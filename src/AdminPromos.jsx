@@ -1,4 +1,5 @@
 import {paymentStatusSnapshot,paymentStatusReview} from './admin/paymentStatusReview'
+import { priceSanityWarnings } from './admin/priceSanity'
 import {promoAvailability} from './admin/promoAvailability'
 import { cleanPaymentReference, isReceiptImage, isReceiptPdf } from './utils/receiptImage'
 import { Button, PageHeader } from './admin/ui'
@@ -474,6 +475,14 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
           <div><label className={lbl}>3 شهور PayPal ($)</label><input className={inp} type="number" step="0.01" aria-label="ثلاث شهور PayPal" required min="0.01" placeholder="0.00" value={pricing.quarterlyUsd} onChange={e => setPricing(p => ({ ...p, quarterlyUsd: e.target.value }))} /></div>
           <div><label className={lbl}>سنوي PayPal ($)</label><input className={inp} type="number" step="0.01" aria-label="سنوي PayPal" required min="0.01" placeholder="0.00" value={pricing.yearlyUsd} onChange={e => setPricing(p => ({ ...p, yearlyUsd: e.target.value }))} /></div>
         </div>
+        {(() => {
+          const warnings = priceSanityWarnings(pricing)
+          if (!warnings.length) return null
+          return <ul role="alert" data-testid="price-sanity" className="space-y-1 rounded-xl border border-amber-300 bg-amber-50 p-2 text-xs font-bold leading-6 text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+            {warnings.map(w => <li key={w}>{w}</li>)}
+            <li className="font-normal">ده تحذير مش منع: الأسعار بتتحفظ زي ما هي، بس راجعها قبل ما تنشر.</li>
+          </ul>
+        })()}
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <div><label className={lbl}>رابط / حساب InstaPay</label><input className={inp} dir="ltr" value={pricing.instapayHandle} onChange={e => setPricing(p => ({ ...p, instapayHandle: e.target.value }))} /><p className="rf-dest mt-1 text-xs text-slate-500 dark:text-slate-400" title={paymentDestination('InstaPay', pricing)}>الوجهة الفعلية للمستخدم: <bdi dir="ltr">{paymentDestination('InstaPay', pricing)}</bdi></p></div>
           <div><label className={lbl}>رابط PayPal للدفع بالدولار</label><input className={inp} dir="ltr" value={pricing.paypalUrl} onChange={e => setPricing(p => ({ ...p, paypalUrl: e.target.value }))} placeholder="https://paypal.me/..." /><p className="rf-dest mt-1 text-xs text-slate-500 dark:text-slate-400" title={paymentDestination('PayPal', pricing)}>الوجهة الفعلية للمستخدم: <bdi dir="ltr">{paymentDestination('PayPal', pricing)}</bdi></p></div>

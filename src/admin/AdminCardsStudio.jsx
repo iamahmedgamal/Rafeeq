@@ -22,10 +22,10 @@ const empty = {id:'',title:'',body:'',source:'',kind:'information',palette:'nile
 function PrayerCardPreview(){
   return <div dir="rtl" className="relative h-[150px] max-w-[390px] overflow-hidden rounded-[24px] text-white" style={{background:'linear-gradient(180deg,rgba(18,63,70,.20),rgba(18,63,70,.55)),#123F46'}}>
     <div className="flex h-full flex-col px-5 pb-4 pt-5">
-      <div className="flex h-[52px] items-center justify-between gap-3">
-        <span className="text-[28px] font-extrabold leading-none">المغرب</span>
-        <span dir="ltr" className="text-[32px] font-extrabold leading-none tabular-nums">01:23:45</span>
-        <span className="flex h-8 items-center rounded-2xl bg-[#F4B942] px-3 text-[15px] font-bold text-[#123F46]"><span dir="ltr" className="tabular-nums">5:12</span></span>
+      <div className="flex h-[52px] min-w-0 items-center justify-between gap-2">
+        <span className="min-w-0 truncate text-[28px] font-extrabold leading-none">المغرب</span>
+        <span dir="ltr" className="shrink-0 whitespace-nowrap text-[32px] font-extrabold leading-none tracking-[-0.03em] tabular-nums">01:23:45</span>
+        <span className="flex h-8 shrink-0 items-center rounded-2xl bg-[#F4B942] px-3 text-[15px] font-bold text-[#123F46]"><span dir="ltr" className="tabular-nums">5:12</span></span>
       </div>
       <div className="mt-[14px] h-1 overflow-hidden rounded-full bg-white/25"><div className="h-full w-2/3 rounded-full bg-[#F4B942]"/></div>
       <p className="mt-3 flex h-8 items-center text-sm"><span className="font-bold text-[#F4B942]">صيام غدًا الاثنين</span><span className="text-white"> · سُنة مستحبة</span></p>
