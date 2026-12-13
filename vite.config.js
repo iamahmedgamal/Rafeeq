@@ -103,7 +103,11 @@ export default defineConfig({
   // Read-only preview: every `firebase/firestore` import is answered by the wrapper, except the wrapper's own import
   // of the real SDK (otherwise it would re-export itself). It lives inside the plugin list on purpose: spreading a
   // `plugins` key into this object would replace the whole array and drop react() and every page pass.
-  ...(previewReadonly?[{name:'rafeeq-preview-readonly',enforce:'pre',resolveId(source,importer){if(source!=='firebase/firestore')return null;if(importer&&importer.includes('preview/firestoreReadonly.js'))return null;return resolve(process.cwd(),'src/preview/firestoreReadonly.js')}}]:[])],
+  // No alias here on purpose. The read-only guard is applied where the writes happen (src/previewReadonly.js, called
+  // from src/admin/api.js and the console), because aliasing 'firebase/firestore' to a guard module cannot work: the
+  // guard does not export getDoc, setDoc or anything else the imports need, so the build would fail instead of guarding.
+  // The old alias also pointed at src/preview/firestoreReadonly.js, a file that has never existed in this repo.
+  ],
   esbuild:{target:'es2017'},
   define:{'import.meta.env.VITE_PREVIEW_READONLY':JSON.stringify(previewReadonly?'1':''),'import.meta.env.VITE_RAFEEQ_WEB_BUILD':JSON.stringify(webBuild),'import.meta.env.VITE_LANDING_ONLY':JSON.stringify(landingOnly?'1':''),'__RAFEEQ_SERVICE_COUNT__':JSON.stringify(BUILTIN.length),'__RAFEEQ_GOVERNORATE_COUNT__':JSON.stringify(PRAYER_CITIES.length)},
   build: {
