@@ -274,9 +274,19 @@ def main():
     for name, label in tabs:
         if time.time() - started > BUDGET_S:
             break
-        point = find(dump(), label)
+        # A sheet, a first-run card or a slow start can hide the tab bar for a moment. Back out and
+        # look again before calling a whole tab unreachable.
+        point = None
+        for attempt in range(3):
+            point = find(dump(), label)
+            if point is not None:
+                break
+            dismiss_overlays()
+            if attempt == 0:
+                adb('shell', 'input', 'keyevent', '4', check=False)
+            time.sleep(1.8)
         if point is None:
-            unreachable.append({'screen': name, 'why': 'tab label not found'})
+            unreachable.append({'screen': name, 'why': 'tab label not found after 3 tries'})
             continue
         tap(point)
         time.sleep(2.6)
