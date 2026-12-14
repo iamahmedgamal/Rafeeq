@@ -31,6 +31,27 @@ def adb(*args, check=True, timeout=90):
     return r.stdout.decode('utf-8', 'replace')
 
 
+
+def screen_size():
+    """The device's own resolution. The swipe calls used fixed pixel numbers that sat off the
+    bottom of a 728x1578 screen, so every "bottom" picture was the top picture again."""
+    out = adb('shell', 'wm', 'size', check=False)
+    for token in out.replace('Override size:', ' ').replace('Physical size:', ' ').split():
+        if 'x' in token:
+            try:
+                w, h = token.strip().split('x')[:2]
+                return int(w), int(h)
+            except ValueError:
+                continue
+    return 1080, 2340
+
+
+def swipe(points, ms=220):
+    w, h = screen_size()
+    x1, y1, x2, y2 = points
+    adb('shell', 'input', 'swipe',
+        str(int(w * x1)), str(int(h * y1)), str(int(w * x2)), str(int(h * y2)), str(ms), check=False)
+
 def alive():
     return adb('shell', 'pidof', PKG, check=False).strip() != ''
 
@@ -155,7 +176,7 @@ def open_row(label):
             time.sleep(2.4)
             dismiss_overlays()
             return True
-        adb('shell', 'input', 'swipe', '360', '1700', '360', '1100', '220', check=False)
+        swipe((0.5, 0.70, 0.5, 0.45))
         time.sleep(0.9)
     return False
 
@@ -183,7 +204,7 @@ def run_focus(focus, record, unreachable):
             unreachable.append({'screen': 'privacy', 'why': 'no privacy row'})
             return
         capture('focus-privacy', record)
-        adb('shell', 'input', 'swipe', '360', '1700', '360', '800', '220', check=False)
+        swipe((0.5, 0.70, 0.5, 0.30))
         time.sleep(0.8)
         capture('focus-privacy-bottom', record)
     elif focus == 'family':
@@ -293,10 +314,10 @@ def main():
         dismiss_overlays()
         capture(name, record)
         # The bottom of every tab: a card cut off at the fold is a defect that a top-of-screen picture cannot show.
-        adb('shell', 'input', 'swipe', '360', '1900', '360', '600', '220', check=False)
+        swipe((0.5, 0.80, 0.5, 0.25))
         time.sleep(0.8)
         capture(name + '-bottom', record)
-        adb('shell', 'input', 'swipe', '360', '600', '360', '1900', '220', check=False)
+        swipe((0.5, 0.25, 0.5, 0.80))
         time.sleep(0.6)
 
     # Inside مواصلات: the four sub-tabs the app's own bar offers.
