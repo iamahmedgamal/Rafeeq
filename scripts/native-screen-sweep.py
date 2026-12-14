@@ -337,6 +337,19 @@ def run_focus(focus, record, unreachable):
             'top of screen after: ' + ' | '.join(after[:5]),
             'bottom of screen after: ' + ' | '.join(after[-5:]),
         ]})
+    elif focus == 'launcher':
+        # The launcher icon is drawn by the system, not by any app screen, so the
+        # only honest picture of it is the home screen and the app drawer.
+        adb('shell', 'input', 'keyevent', '3', check=False)
+        time.sleep(3.0)
+        capture('focus-launcher-home', record)
+        swipe((0.5, 0.92, 0.5, 0.45), ms=500)
+        time.sleep(2.0)
+        capture('focus-launcher-drawer', record)
+        record.append({'screen': 'focus-launcher-verdict', 'texts': [
+            'home captured: yes',
+            'drawer texts: ' + str(len(record[-1]['texts'])),
+        ]})
     else:
         unreachable.append({'screen': focus, 'why': 'unknown focus'})
 
@@ -389,11 +402,16 @@ def main():
         dismiss_overlays()
         capture(name, record)
         # The bottom of every tab: a card cut off at the fold is a defect that a top-of-screen picture cannot show.
-        swipe((0.5, 0.80, 0.5, 0.25))
-        time.sleep(0.8)
+        # One short 220ms swipe left «مواصلات» exactly where it was (sweep 26: 03-transit and
+        # 03-transit-bottom identical, and a card cut at the fold), so the drag is long and slow
+        # and happens twice - a gesture a nested list can swallow still moves the page.
+        swipe((0.5, 0.62, 0.5, 0.18), ms=900)
+        time.sleep(1.0)
+        swipe((0.5, 0.62, 0.5, 0.18), ms=900)
+        time.sleep(1.0)
         capture(name + '-bottom', record)
-        swipe((0.5, 0.25, 0.5, 0.80))
-        time.sleep(0.6)
+        swipe((0.5, 0.18, 0.5, 0.62), ms=900)
+        time.sleep(0.8)
 
     # Inside مواصلات: the four sub-tabs the app's own bar offers.
     point = find(dump(), 'مواصلات')
