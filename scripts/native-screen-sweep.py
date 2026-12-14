@@ -22,6 +22,11 @@ BUDGET_S = int(os.environ.get('SWEEP_BUDGET_S', '540'))
 # One focused pass instead of the whole walk. The full sweep takes longer than a job window sometimes allows, and a
 # review that a time budget cut in half is worse than four short runs that each finish. Empty means the full sweep.
 FOCUS = os.environ.get('SWEEP_FOCUS', '').strip()
+# Captures that are not Rafeeq (launcher, another app, a dead process) and process deaths noticed
+# between captures. Any entry here fails the run: on 2026-12-14 the trains screen crashed to the
+# launcher, the sweep photographed the launcher as a trains screen, relaunched, and still reported
+# success. A picture of anything that is not Rafeeq is a failure, never a captured screen.
+FAILURES = []
 
 
 def adb(*args, check=True, timeout=90):
@@ -31,8 +36,80 @@ def adb(*args, check=True, timeout=90):
     return r.stdout.decode('utf-8', 'replace')
 
 
+
+def screen_size():
+    """The device's own resolution. The swipe calls used fixed pixel numbers that sat off the
+    bottom of a 728x1578 screen, so every "bottom" picture was the top picture again."""
+    out = adb('shell', 'wm', 'size', check=False)
+    for token in out.replace('Override size:', ' ').replace('Physical size:', ' ').split():
+        if 'x' in token:
+            try:
+                w, h = token.strip().split('x')[:2]
+                return int(w), int(h)
+            except ValueError:
+                continue
+    return 1080, 2340
+
+
+def swipe(points, ms=220):
+    w, h = screen_size()
+    x1, y1, x2, y2 = points
+    adb('shell', 'input', 'swipe',
+        str(int(w * x1)), str(int(h * y1)), str(int(w * x2)), str(int(h * y2)), str(ms), check=False)
+
+
+def clickable_labels(root):
+    """Labels of the clickable things on screen. A Compose card usually carries clickable=true on
+    the container and the words on a child, so a node with no text falls back to its first
+    descendant's text. Without this the home grid looked empty and no tile was ever opened."""
+    out = []
+    if root is None:
+        return out
+    for node in root.iter():
+        if node.get('clickable') != 'true':
+            continue
+        label = (node.get('text') or '').strip()
+        if not label:
+            for d in node.iter():
+                t = (d.get('text') or '').strip()
+                if t:
+                    label = t
+                    break
+        if label:
+            out.append(label)
+    return out
+
 def alive():
     return adb('shell', 'pidof', PKG, check=False).strip() != ''
+
+
+def parse_foreground(dumpsys_text):
+    m = re.search(r'mCurrentFocus=Window\{[^}]*?\s([A-Za-z0-9_.]+)/', dumpsys_text or '')
+    if m:
+        return m.group(1)
+    m = re.search(r'(?:topResumedActivity|mResumedActivity)[^\n]*?\s([A-Za-z0-9_.]+)/', dumpsys_text or '')
+    return m.group(1) if m else None
+
+
+def foreground_package():
+    fg = parse_foreground(adb('shell', 'dumpsys', 'window', 'windows', check=False))
+    if fg:
+        return fg
+    return parse_foreground(adb('shell', 'dumpsys', 'activity', 'activities', check=False))
+
+
+def screen_is_rafeeq(root):
+    if not alive():
+        return False, 'process dead (pidof %s empty)' % PKG
+    packages = {node.get('package') for node in root.iter() if node.get('package')} if root is not None else set()
+    if packages and PKG not in packages:
+        return False, 'accessibility tree belongs to %s, not %s' % (','.join(sorted(packages)), PKG)
+    fg = foreground_package()
+    if fg and fg != PKG:
+        return False, 'foreground package is %s, not %s' % (fg, PKG)
+    if not packages and not fg:
+        return False, 'could not confirm Rafeeq is on screen (no dump, no foreground)'
+    return True, ''
 
 
 def dump():
@@ -97,12 +174,19 @@ def texts(root):
 
 
 def capture(name, record):
-    """One picture plus the words on it, so the review reads the screen instead of guessing."""
+    """One picture plus the words on it. A picture that is not Rafeeq (launcher after a crash,
+    another app) is recorded as a failure and fails the whole run."""
     root = dump()
+    ok, why = screen_is_rafeeq(root)
     shot(name)
     words = texts(root)
     (OUT / (name + '.txt')).write_text('\n'.join(words), encoding='utf-8')
-    record.append({'screen': name, 'texts': words[:40], 'alive': alive()})
+    entry = {'screen': name, 'texts': words[:40], 'alive': alive(), 'is_rafeeq': ok}
+    if not ok:
+        entry['why'] = why
+        FAILURES.append({'screen': name, 'why': why})
+        print('SWEEP FAILURE %s: %s' % (name, why), file=sys.stderr)
+    record.append(entry)
     return root
 
 
@@ -113,6 +197,10 @@ def ensure_app():
         root = dump()
         if root is not None and any(t in ('الرئيسية', 'حسابي') for t in texts(root)):
             return True
+    if not alive():
+        # Relaunching after a crash must not erase the crash.
+        FAILURES.append({'screen': 'ensure_app', 'why': 'process dead before relaunch (crash between captures)'})
+        print('SWEEP FAILURE ensure_app: process dead before relaunch', file=sys.stderr)
     adb('shell', 'am', 'start', '-n', PKG + '/.MainActivity', check=False)
     time.sleep(5)
     dismiss_overlays()
@@ -155,7 +243,7 @@ def open_row(label):
             time.sleep(2.4)
             dismiss_overlays()
             return True
-        adb('shell', 'input', 'swipe', '360', '1700', '360', '1100', '220', check=False)
+        swipe((0.5, 0.70, 0.5, 0.45))
         time.sleep(0.9)
     return False
 
@@ -166,8 +254,8 @@ def run_focus(focus, record, unreachable):
         if not goto_tab('حسابي'):
             unreachable.append({'screen': 'plans', 'why': '«حسابي» tab not found'})
             return
-        if not open_row('الباقات'):
-            unreachable.append({'screen': 'plans', 'why': 'no «الباقات» row on «حسابي»'})
+        if not open_row('باقات'):
+            unreachable.append({'screen': 'plans', 'why': 'no «باقات» row on «حسابي»'})
             return
         capture('focus-plans', record)
         text = ' '.join(record[-1]['texts'])
@@ -183,21 +271,9 @@ def run_focus(focus, record, unreachable):
             unreachable.append({'screen': 'privacy', 'why': 'no privacy row'})
             return
         capture('focus-privacy', record)
-        adb('shell', 'input', 'swipe', '360', '1700', '360', '800', '220', check=False)
+        swipe((0.5, 0.70, 0.5, 0.30))
         time.sleep(0.8)
         capture('focus-privacy-bottom', record)
-    elif focus == 'family':
-        if not goto_tab('الرئيسية'):
-            unreachable.append({'screen': 'family', 'why': 'home tab not found'})
-            return
-        home = ' '.join(texts(dump()))
-        record.append({'screen': 'focus-family-home', 'texts': ['بيتك tile on home: ' + ('yes' if 'بيتك' in home else 'no')]})
-        capture('focus-family-home', record)
-        if not goto_tab('حسابي'):
-            return
-        found = open_row('أفراد البيت')
-        record.append({'screen': 'focus-family-profile', 'texts': ['أفراد البيت row on «حسابي»: ' + ('yes' if found else 'no')]})
-        capture('focus-family-profile', record)
     elif focus == 'community':
         if not goto_tab('الرئيسية'):
             unreachable.append({'screen': 'community', 'why': 'home tab not found'})
@@ -212,20 +288,18 @@ def run_focus(focus, record, unreachable):
         dismiss_overlays()
         capture('focus-community', record)
         text = ' '.join(record[-1]['texts'])
-        record.append({'screen': 'focus-community-verdict', 'texts': ['بيتك room visible: ' + ('yes' if 'بيتك' in text else 'no')]})
+        record.append({'screen': 'focus-community-verdict', 'texts': ['community screen captured: ' + ('yes' if text else 'no')]})
     elif focus == 'tiles':
         if not goto_tab('الرئيسية'):
             unreachable.append({'screen': 'tiles', 'why': 'home tab not found'})
             return
         root = dump()
         tiles = []
-        for node in root.iter() if root is not None else []:
-            if node.get('clickable') == 'true':
-                label = (node.get('text') or '').strip()
-                if label and 2 <= len(label) <= 40 and label not in tiles and label not in (
-                        'الرئيسية', 'ورقك', 'مواصلات', 'صلاتك', 'حسابي', 'رجوع', 'رتّب الأقسام',
-                        'الأقسام الرئيسية', 'اضغط مطولًا للترتيب'):
-                    tiles.append(label)
+        for label in clickable_labels(root):
+            if label and 2 <= len(label) <= 40 and label not in tiles and label not in (
+                    'الرئيسية', 'ورقك', 'مواصلات', 'صلاتك', 'حسابي', 'رجوع', 'رتّب الأقسام',
+                    'الأقسام الرئيسية', 'اضغط مطولًا للترتيب'):
+                tiles.append(label)
         record.append({'screen': 'focus-tiles-list', 'texts': tiles})
         for label in tiles[:8]:
             if not ensure_app():
@@ -263,10 +337,11 @@ def main():
             run_focus(FOCUS, record, unreachable)
         finally:
             (OUT / 'sweep.json').write_text(json.dumps(
-                {'focus': FOCUS, 'screens': record, 'unreachable': unreachable, 'alive': alive()},
+                {'focus': FOCUS, 'screens': record, 'unreachable': unreachable,
+                 'failures': FAILURES, 'alive': alive()},
                 ensure_ascii=False, indent=2), encoding='utf-8')
             (OUT / 'logcat.txt').write_text(adb('logcat', '-d', check=False), encoding='utf-8')
-        return {'focus': FOCUS, 'captured': len(record), 'unreachable': unreachable}
+        return {'focus': FOCUS, 'captured': len(record), 'unreachable': unreachable, 'failures': FAILURES}
 
     # The five tabs, each captured, then the screens the owner listed as the ones people open.
     tabs = [('01-home', 'الرئيسية'), ('02-vault', 'ورقك'), ('03-transit', 'مواصلات'),
@@ -293,10 +368,10 @@ def main():
         dismiss_overlays()
         capture(name, record)
         # The bottom of every tab: a card cut off at the fold is a defect that a top-of-screen picture cannot show.
-        adb('shell', 'input', 'swipe', '360', '1900', '360', '600', '220', check=False)
+        swipe((0.5, 0.80, 0.5, 0.25))
         time.sleep(0.8)
         capture(name + '-bottom', record)
-        adb('shell', 'input', 'swipe', '360', '600', '360', '1900', '220', check=False)
+        swipe((0.5, 0.25, 0.5, 0.80))
         time.sleep(0.6)
 
     # Inside مواصلات: the four sub-tabs the app's own bar offers.
@@ -361,8 +436,7 @@ def main():
         else:
             unreachable.append({'screen': '10-pro-plans', 'why': 'no Pro entry on «حسابي»'})
 
-    # Every tile the home screen actually offers, read from the screen instead of guessed from a list. A tile the
-    # build does not show (the Play build has no «بيتك») simply is not in the dump, so the sweep cannot claim it.
+    # Every tile the home screen actually offers, read from the screen instead of guessed from a list.
     if not ensure_app():
         unreachable.append({'screen': 'home-tiles', 'why': 'the app left the screen'})
     point = find(dump(), 'الرئيسية')
@@ -372,14 +446,11 @@ def main():
     dismiss_overlays()
     root = dump()
     tiles = []
-    if root is not None:
-        for node in root.iter():
-            if node.get('clickable') == 'true':
-                label = (node.get('text') or '').strip()
-                if label and 2 <= len(label) <= 40 and label not in tiles and label not in (
-                        'الرئيسية', 'ورقك', 'مواصلات', 'صلاتك', 'حسابي', 'رجوع', 'رتّب الأقسام',
-                        'الأقسام الرئيسية', 'اضغط مطولًا للترتيب'):
-                    tiles.append(label)
+    for label in clickable_labels(root):
+        if label and 2 <= len(label) <= 40 and label not in tiles and label not in (
+                'الرئيسية', 'ورقك', 'مواصلات', 'صلاتك', 'حسابي', 'رجوع', 'رتّب الأقسام',
+                'الأقسام الرئيسية', 'اضغط مطولًا للترتيب'):
+            tiles.append(label)
     for label in tiles[:14]:
         if time.time() - started > BUDGET_S:
             unreachable.append({'screen': 'tile:' + label, 'why': 'time budget'})
@@ -412,15 +483,22 @@ def main():
         back()
         time.sleep(0.9)
 
+    if not alive():
+        FAILURES.append({'screen': 'end-of-sweep', 'why': 'process dead at end of sweep'})
     (OUT / 'sweep.json').write_text(json.dumps(
-        {'screens': record, 'unreachable': unreachable, 'alive': alive()}, ensure_ascii=False, indent=2), encoding='utf-8')
+        {'screens': record, 'unreachable': unreachable, 'failures': FAILURES,
+         'alive': alive()}, ensure_ascii=False, indent=2), encoding='utf-8')
     (OUT / 'logcat.txt').write_text(adb('logcat', '-d', check=False), encoding='utf-8')
-    return {'captured': len(record), 'unreachable': unreachable}
+    return {'captured': len(record), 'unreachable': unreachable, 'failures': FAILURES}
 
 
 if __name__ == '__main__':
     try:
-        print(json.dumps(main(), ensure_ascii=False, indent=2))
+        result = main()
+        print(json.dumps(result, ensure_ascii=False, indent=2))
     except Exception as e:
-        print(json.dumps({'error': str(e)}, ensure_ascii=False))
-    sys.exit(0)
+        print(json.dumps({'error': str(e), 'failures': FAILURES}, ensure_ascii=False))
+        sys.exit(1)
+    # Any picture that was not Rafeeq, or a process death, fails the run. Unreachable screens stay
+    # recorded-not-passed in sweep.json; they do not by themselves turn the job red.
+    sys.exit(1 if FAILURES else 0)

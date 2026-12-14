@@ -5,7 +5,7 @@ import { BarList, Button, Card, Empty, PageHeader, Skeleton } from './ui'
 const STATE_AR = { requested: 'مستني التنفيذ', executing: 'بيتنفذ دلوقتي', executed: 'اتنفذ', cancelled: 'اتلغى', failed: 'فشل — محتاج تدخل' }
 
 // Account-deletion queue: requests land here from the app/website, execute automatically after
-// 7 days, and staff may execute or cancel sooner. There is no approval step — the request is
+// 7 days, and staff may only cancel sooner (a failed execution may be retried). There is no approval step — the request is
 // the confirmation. Failed rows stay visible until a person resolves them.
 export default function AdminDeletionQueue({ setMsg }) {
   const [rows, setRows] = useState(null)
@@ -34,7 +34,7 @@ export default function AdminDeletionQueue({ setMsg }) {
   }
   return (
     <div className="space-y-4">
-      <PageHeader title="طلبات حذف الحساب" subtitle="الطلب بيتنفذ أوتوماتيك بعد 7 أيام من تسجيله. تقدر تنفّذ أو تلغي قبل كده، ومفيش خطوة موافقة لأن الطلب نفسه هو التأكيد." actions={<Button onClick={load}>تحديث من السيرفر</Button>} />
+      <PageHeader title="طلبات حذف الحساب" subtitle="الطلب بيتنفذ أوتوماتيك بعد 7 أيام من تسجيله. تقدر تلغي قبل كده، ومفيش تنفيذ مبكر ولا خطوة موافقة لأن الطلب نفسه هو التأكيد." actions={<Button onClick={load}>تحديث من السيرفر</Button>} />
       {error && <div role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm font-bold text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200">طابور الحذف ما اتقراش: {error} <Button size="sm" onClick={load}>حاول تاني</Button></div>}
       {rows === null && !error && <Skeleton className="h-32 w-full" />}
       {rows?.length > 0 && <Card title="الطلبات حسب الحالة" subtitle="من قراءة السيرفر الحالية"><BarList items={Object.entries(STATE_AR).map(([state, label]) => ({ label, value: rows.filter(r => r.state === state).length })).filter(r => r.value > 0)} total={rows.length} scaleToTotal /></Card>}
@@ -52,7 +52,7 @@ export default function AdminDeletionQueue({ setMsg }) {
           </p>
           {['requested', 'failed'].includes(r.state) && (
             <div className="mt-3 flex gap-2">
-              <Button disabled={!!busy} onClick={() => act('admin_execute_deletion', r.uid, 'اتنفذ حذف الحساب')}>نفّذ دلوقتي</Button>
+              {r.state === 'failed' && <Button disabled={!!busy} onClick={() => act('admin_execute_deletion', r.uid, 'اتنفذ حذف الحساب')}>إعادة تنفيذ الحذف</Button>}
               <Button disabled={!!busy} onClick={() => act('admin_cancel_deletion', r.uid, 'اتلغى طلب الحذف')}>إلغاء الطلب</Button>
             </div>
           )}

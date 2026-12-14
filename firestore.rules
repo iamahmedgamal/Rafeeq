@@ -111,8 +111,6 @@ service cloud.firestore {
     }
     match /transportVersions/{id} { allow read, write: if can('catalog') || can('services'); }
     match /transitData/{id} { allow read: if true; allow write: if can('catalog') || can('services'); }
-    match /familyGuideVersions/{id} { allow read, write: if can('catalog') || can('settings'); }
-    match /familyGuides/{id} { allow read: if true; allow write: if can('catalog') || can('settings'); }
     match /serviceVersions/{id} { allow read: if can('services'); allow write: if can('services'); }
     match /radarChanges/{id} { allow read, write: if can('services'); }
     match /settings/{id} {

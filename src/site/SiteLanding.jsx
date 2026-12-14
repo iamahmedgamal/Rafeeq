@@ -41,10 +41,10 @@ function writeCachedSiteDoc(key, value) { try { localStorage.setItem(key, JSON.s
 // and the URL is HTTPS. A listing that goes live, or goes back into review, changes without a build.
 
 const SHOTS = {
-  home: '/landing/screens/home.svg',
+  home: '/landing/screens/home.webp',
   waraq: '/landing/screens/waraq.svg',
-  transit: '/landing/screens/transit.svg',
-  worship: '/landing/screens/worship.svg',
+  transit: '/landing/screens/transit.webp',
+  worship: '/landing/screens/worship.webp',
   account: '/landing/screens/account.svg',
   expenses: '/landing/screens/expenses.svg',
   qibla: '/landing/screens/qibla.svg',
@@ -54,7 +54,7 @@ const SHOTS = {
 function Phone({ src, alt, className = '', eager = false }) {
   // If a screenshot is missing or fails to load, the frame collapses instead of holding an empty box.
   const [failed, setFailed] = useState(false)
-  if (!src) return null
+  if (!src || failed) return null
   return (
     <div className={'rs-phone ' + className}>
       <div className="rs-phone-screen"><img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" width="780" height="1688" onError={() => setFailed(true)} /></div>
@@ -223,7 +223,9 @@ export default function SiteLanding() {
 
   const { showMockups, copy, customFaqs, playStoreUrl } = resolveLandingSettings(cfg, pricing, lang, APK_URL)
   // The release fetch can fail on the landing build; the download link still points at the published file.
-  const dlUrl = androidRelease?.apkUrl || cfg.apkUrl || APK_URL
+  // The download is the published release (or the configured fallback), never a settings/app value:
+  // a stale dashboard field must not send visitors to an old or wrong file.
+  const dlUrl = androidRelease?.apkUrl || APK_URL
   const dlLabel = copy.landingCta || landingCopyDefault('landingCta', lang)
   const [titleLine1, titleLine2] = landingCopyLines('landingTitle', lang)
   // «نقرات تحميل» (download clicks, not downloads or installs): at most one per version per browser session.
@@ -379,9 +381,9 @@ export default function SiteLanding() {
       {showMockups && <section id="screens" className="rs-section rs-screens" tabIndex={-1}>
         <div className="rs-wrap">
           <header className="rs-sec-head rs-reveal">
-            <p className="rs-eyebrow">{tx('لقطات حقيقية', 'Real screenshots')}</p>
+            <p className="rs-eyebrow">{tx('من التطبيق', 'Inside the app')}</p>
             <h2 className="rs-h2">{tx('شوف التطبيق زي ما هو', 'See the app as it is')}</h2>
-            <p className="rs-lead">{tx('اسحب يمين وشمال. دي شاشات التطبيق الحالية، من غير تجميل.', 'Swipe through. These are the current screens, untouched.')}</p>
+            <p className="rs-lead">{tx('اسحب يمين وشمال وشوف الشاشات الأساسية قبل ما تنزّل.', 'Swipe through the main screens before you download.')}</p>
           </header>
         </div>
         <div className="rs-gallery" role="list" aria-label={tx('شاشات التطبيق', 'App screens')}>

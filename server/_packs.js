@@ -27,7 +27,7 @@ export const PACK_INDEX_PATH = 'settings/packIndex'
 // The device reader accepts at most this many rows per class, so a collection larger than this cannot be published
 // whole. A truncated pack is worse than no pack: it looks complete and silently drops rows, so the cap blocks.
 export const PACK_ROW_CAP = 600
-export const PACK_COLLECTIONS = ['services', 'transitData', 'intercityData', 'familyGuides']
+export const PACK_COLLECTIONS = ['services', 'transitData', 'intercityData']
 export const PACK_DOCUMENTS = ['appContent', 'brandReference', 'cairoBusTariff', 'prayerCard']
 export const packDocPath = (name, version) => `packs/${name}_${version}`
 

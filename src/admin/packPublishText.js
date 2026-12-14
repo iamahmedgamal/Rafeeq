@@ -1,10 +1,9 @@
 import { arDateTime } from '../utils/dateFormat.js'
 import { PACK_CLASSES } from '../utils/packManifest.js'
 
-// Owner decision, 14 Dec 2026: the console does not manage family guides. The pack class stays in the app and the
-// server still renders it on a publish; the console simply never lists it, names it in a block, or counts it. One
-// list, so a class cannot be hidden in one table and shown in another.
-export const HIDDEN_PACK_CLASSES = Object.freeze(['familyGuides'])
+// No pack class is hidden from the console: every class the server publishes is listed, named in a
+// block, and counted. (Family guides were cancelled entirely on 14 Dec 2026 and are no longer a class.)
+export const HIDDEN_PACK_CLASSES = Object.freeze([])
 export const isHiddenPack = name => HIDDEN_PACK_CLASSES.includes(name)
 
 // The publishing door has one job: say what is live, what a publish would change, and who published last. The names

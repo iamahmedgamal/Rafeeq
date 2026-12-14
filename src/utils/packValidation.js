@@ -91,14 +91,6 @@ export const ROW_RULES = Object.freeze({
       if (row[key] !== undefined && typeof row[key] !== 'string') return false
     }
     return true
-  },
-  familyGuides(row) {
-    // Family.jsx reads type === 'qa' and falls back to qa for a missing type; anything else is never rendered.
-    if (row.type !== undefined && row.type !== 'qa') return false
-    for (const key of ['question', 'answer']) {
-      if (row[key] !== undefined && typeof row[key] !== 'string') return false
-    }
-    return true
   }
 })
 

@@ -139,7 +139,7 @@ test('an unchanged kill-switch costs a 304', async () => {
 })
 
 test('rendering is stable: the same content gives the same version, so no device re-downloads', () => {
-  const collections = { services: [{ id: 'a', name: 'خدمة' }], transitData: [{ id: 'b', type: 'hub', name: 'محطة' }], intercityData: [], familyGuides: [] }
+  const collections = { services: [{ id: 'a', name: 'خدمة' }], transitData: [{ id: 'b', type: 'hub', name: 'محطة' }], intercityData: [] }
   const documents = { appContent: { schemaVersion: 1, items: [] } }
   const one = renderPacks({ collections, documents, now: fixedNow })
   const two = renderPacks({ collections, documents, now: () => '2027-01-01T00:00:00.000Z' })
@@ -152,7 +152,7 @@ test('rendering is stable: the same content gives the same version, so no device
 })
 
 test('changed content gives a new version, and only for the class that changed', () => {
-  const base = { services: [{ id: 'a', name: 'خدمة' }], transitData: [], intercityData: [], familyGuides: [] }
+  const base = { services: [{ id: 'a', name: 'خدمة' }], transitData: [], intercityData: [] }
   const documents = { appContent: { schemaVersion: 1, items: [] } }
   const one = renderPacks({ collections: base, documents, now: fixedNow })
   const two = renderPacks({ collections: { ...base, services: [{ id: 'a', name: 'خدمة محدثة' }] }, documents, now: fixedNow })
@@ -162,7 +162,7 @@ test('changed content gives a new version, and only for the class that changed',
 })
 
 test('rows the device would refuse never reach a pack', () => {
-  const collections = { services: [{ id: 'a', name: null }, { id: 'b', name: 'خدمة' }], transitData: [{ id: 'c', type: 'plane' }], intercityData: [], familyGuides: [] }
+  const collections = { services: [{ id: 'a', name: null }, { id: 'b', name: 'خدمة' }], transitData: [{ id: 'c', type: 'plane' }], intercityData: [] }
   const { writes } = renderPacks({ collections, documents: {}, now: fixedNow })
   const services = JSON.parse(writes.find(w => w.path.startsWith('packs/services_')).data.body)
   assert.deepEqual(services.rows.map(r => r.id), ['b'])
@@ -184,9 +184,8 @@ test('empty or fully rejected collection packs are not written or listed in the 
     services: [{ id: 'bad', name: null }],
     transitData: [{ id: 'bad', type: 'plane' }],
     intercityData: [],
-    familyGuides: []
   }, documents: {}, now: fixedNow })
-  for (const name of ['services', 'transitData', 'intercityData', 'familyGuides']) {
+  for (const name of ['services', 'transitData', 'intercityData']) {
     assert.equal(name in manifest.packs, false, `${name} must be absent from the manifest`)
     assert.equal(writes.some(write => write.path.startsWith(`packs/${name}_`)), false, `${name} must not get a stored pack document`)
   }
