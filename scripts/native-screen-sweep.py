@@ -316,6 +316,27 @@ def run_focus(focus, record, unreachable):
             capture('tile-' + re.sub(r'\s+', '-', label), record)
             back()
             time.sleep(0.8)
+    elif focus == 'transit':
+        # Proof that the transit tab actually scrolls to its end. A swipe that
+        # lands on a list inside the list, or a screen with no scroll container,
+        # both leave the picture identical - so the verdict compares the text on
+        # screen before and after three long, slow drags instead of trusting one.
+        if not goto_tab('مواصلات'):
+            unreachable.append({'screen': 'transit', 'why': '«مواصلات» tab not found'})
+            return
+        capture('focus-transit-top', record)
+        before = list(record[-1]['texts'])
+        for _ in range(3):
+            swipe((0.5, 0.62, 0.5, 0.18), ms=900)
+            time.sleep(1.2)
+        capture('focus-transit-scrolled', record)
+        after = list(record[-1]['texts'])
+        record.append({'screen': 'focus-transit-verdict', 'texts': [
+            'scrolled: ' + ('yes' if after != before else 'no'),
+            'items before: ' + str(len(before)) + ', after: ' + str(len(after)),
+            'top of screen after: ' + ' | '.join(after[:5]),
+            'bottom of screen after: ' + ' | '.join(after[-5:]),
+        ]})
     else:
         unreachable.append({'screen': focus, 'why': 'unknown focus'})
 
