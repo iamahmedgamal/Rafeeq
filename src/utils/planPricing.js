@@ -1,5 +1,5 @@
 export const PLAN_PRICES = {
-  monthlyEgp: 34.99, quarterlyEgp: 89, yearlyEgp: 299.99,
+  monthlyEgp: 34.99, quarterlyEgp: 89.99, yearlyEgp: 299.99,
   monthlyUsd: 2, quarterlyUsd: 5, yearlyUsd: 10
 }
 
