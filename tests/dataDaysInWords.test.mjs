@@ -64,7 +64,7 @@ const MACHINE = new Map([
   ['src/data/superjetSample.js', 1],
   ['src/data/superjetSample24.js', 2],
   ['src/data/transferTips.js', 36],
-  ['src/data/transit.js', 2240],
+  ['src/data/transit.js', 2279],
   ['src/data/utilityRates.js', 7],
   ['src/data/vaccineEvidence.js', 1],
   ['src/data/variants.js', 38],
@@ -91,7 +91,7 @@ const PROVENANCE = new Map([
   ['src/data/places.js', 3],
   ['src/data/services.js', 22],
   ['src/data/superjetSample.js', 1],
-  ['src/data/transit.js', 27],
+  ['src/data/transit.js', 26],
   ['src/data/variants.js', 4],
 ])
 

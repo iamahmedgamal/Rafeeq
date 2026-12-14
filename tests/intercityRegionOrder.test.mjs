@@ -7,11 +7,12 @@ import { orderBusesByFare, busHasDocumentedFare } from '../src/utils/busFareOrde
 // region does not meet a card with no price before a card that has one. The catalog order still leads with
 // rows that carry no fare, which is why the region list orders them before it renders.
 test('the intercity catalog order starts with lines that carry no fare', () => {
-  // Ten rows lead the catalog now, not four: the GoBus lines that used to sit here lost their fare on 9 Dec
-  // because no page publishes it, so they join the rows that carry none. The property is asserted beside the
-  // snapshot so a reshuffle that keeps the shape still passes.
+  // Six rows lead the catalog now: the GoBus lines that used to sit here lost their fare on 9 Dec because no
+  // page publishes it, and the eight Super Jet lines with no official source left the catalog on 14 Dec, so the
+  // fare-less block in front shrank from ten to six. The property is asserted beside the snapshot so a reshuffle
+  // that keeps the shape still passes.
   const firstDocumented = INTERCITY_BUSES.findIndex(busHasDocumentedFare)
-  assert.equal(firstDocumented, 10)
+  assert.equal(firstDocumented, 6)
   assert.ok(INTERCITY_BUSES.slice(0, firstDocumented).every(row => !busHasDocumentedFare(row)))
 })
 
