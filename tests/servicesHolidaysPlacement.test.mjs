@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 // The holiday card sits at the bottom of the papers screen, and the words on it carry three decisions:
 // the badge says what it is about (the day off, not the date), the card says why it is on this screen at all, and
 // the catalogue refresh line is not stacked directly under it. Each of those is a sentence a later edit can quietly
@@ -11,7 +12,7 @@ import { createRequire } from 'node:module'
 import { build } from 'esbuild'
 
 const require = createRequire(import.meta.url)
-const root = path.resolve(new URL('..', import.meta.url).pathname)
+const root = path.resolve(nativeFilePath(new URL('..', import.meta.url)))
 
 const renderCard = async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'holidays-card-'))

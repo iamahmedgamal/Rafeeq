@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -5,7 +6,7 @@ import path from 'node:path'
 import { trEn } from '../src/utils/i18nContent.js'
 import { rateSourceNote, RATE_NOTE_GENEH, RATE_NOTE_DELAYED } from '../src/utils/rateSourceNote.js'
 
-const root = path.resolve(new URL('..', import.meta.url).pathname)
+const root = path.resolve(nativeFilePath(new URL('..', import.meta.url)))
 const screen = fs.readFileSync(path.join(root, 'src/components/Abroad.jsx'), 'utf8')
 const arabic = /[\u0600-\u06FF]/
 

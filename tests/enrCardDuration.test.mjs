@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -7,7 +8,7 @@ import { createRequire } from 'node:module'
 import { build } from 'esbuild'
 import { durationAr, minutesBetween } from '../src/utils/durationAr.js'
 const require = createRequire(import.meta.url)
-const root = path.resolve(new URL('..', import.meta.url).pathname)
+const root = path.resolve(nativeFilePath(new URL('..', import.meta.url)))
 
 // The day board rows carry a duration and the saved-read cards did not, so the same trip was described two
 // ways on one tab. This renders the real card and holds it to the read's own times.

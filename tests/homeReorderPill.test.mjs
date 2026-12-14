@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -10,7 +11,7 @@ import { build } from 'esbuild'
 // screen above «الأقسام الرئيسية». It should exist only while reordering. The header is the only place those
 // controls live, so the finished state is rendered here and read: no bar, no pill, no reset, no hint.
 const require = createRequire(import.meta.url)
-const root = path.resolve(new URL('..', import.meta.url).pathname)
+const root = path.resolve(nativeFilePath(new URL('..', import.meta.url)))
 
 async function renderHeader(props) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'home-header-'))

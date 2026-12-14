@@ -20,7 +20,7 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], NAV
   const searchId = useId()
   const needle = catalogSearchKey(search)
   const canSearchContent = NAV.some(([key]) => key === 'appContent')
-  const matches = sidebarCollapsed ? NAV : NAV.filter(([key, label]) => catalogSearchKey(label).includes(needle) || key.includes(needle))
+  const matches = sidebarCollapsed ? NAV : NAV.filter(([key, label]) => catalogSearchKey(label).includes(needle) || key.toLowerCase().includes(needle.toLowerCase()))
   const drawn = matches.filter(([key, , group]) => !hiddenKeys.includes(key) && sections.some(([, ids]) => ids.includes(group)))
 
   const row = ([k, l, , , badge]) => {
@@ -28,7 +28,7 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], NAV
     const on = tab === k
     return (
       <li key={k}>
-        <button type="button" title={l} aria-label={l} onClick={() => go(k)} aria-current={on ? 'page' : undefined} className={sidebarCollapsed ? 'justify-center' : ''}>
+        <button type="button" title={l} aria-label={l} aria-description={badge > 0 ? String(badge) : undefined} onClick={() => go(k)} aria-current={on ? 'page' : undefined} className={sidebarCollapsed ? 'justify-center' : ''}>
           <Icon size={16} aria-hidden="true" className={'shrink-0 ' + (on ? 'text-brand-light' : 'text-white/50')} />
           {!sidebarCollapsed && <span className="min-w-0 flex-1 whitespace-normal break-words text-start leading-5">{l}</span>}
           {!sidebarCollapsed && badge > 0 && <span className="rounded bg-brass px-1.5 py-0.5 text-xs font-bold text-nile rf-num">{badge}</span>}
@@ -50,27 +50,40 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], NAV
       </div>
       {!sidebarCollapsed && (
         <form role="search" aria-label="بحث في أقسام لوحة التحكم" className="px-3 pb-3" onSubmit={event => { event.preventDefault(); if (needle && matches.length === 1) go(matches[0][0]) }}>
+          <span id={searchId + '-count'} role="status" aria-live="polite" className="sr-only">{needle ? `عدد الأقسام المطابقة ${matches.length}` : ''}</span>
           <label className="sr-only" htmlFor={searchId}>بحث في الأقسام</label>
           <div className="flex min-h-11 items-center gap-2 rounded-md border border-white/20 bg-white/[.06] px-2.5 focus-within:border-brand-light">
             <Search size={16} aria-hidden="true" className="shrink-0 text-white/70" />
-            <input id={searchId} dir="auto" type="text" inputMode="search" enterKeyHint="go" value={search} onChange={e => setSearch(e.target.value)} placeholder="ابحث عن قسم…" className="min-w-0 flex-1 bg-transparent py-2 text-sm text-white outline-none placeholder:text-white/60" />
+            <input onKeyDown={event => {
+          if (event.key === 'Escape' && search) {
+            event.preventDefault()
+            event.stopPropagation()
+            setSearch('')
+            event.currentTarget.focus()
+          }
+        }} autoComplete="off" aria-describedby={searchId + '-count'} id={searchId} dir="auto" type="text" inputMode="search" enterKeyHint="go" value={search} onChange={e => setSearch(e.target.value)} placeholder="ابحث عن قسم…" className="min-w-0 flex-1 bg-transparent py-2 text-sm text-white outline-none placeholder:text-white/60" />
             {search && (
-              <button type="button" aria-label="امسح البحث" onClick={event => { event.currentTarget.form?.querySelector('input')?.focus(); setSearch('') }} className="grid h-9 w-9 shrink-0 place-items-center rounded-md text-white/75 hover:bg-white/10 focus-visible:outline focus-visible:outline-2">
+              <button type="button" aria-label="امسح البحث" onClick={event => { event.currentTarget.form?.querySelector('input')?.focus(); setSearch('') }} className="grid h-11 w-11 shrink-0 place-items-center rounded-md text-white/75 hover:bg-white/10 focus-visible:outline focus-visible:outline-2">
                 <X size={15} aria-hidden="true" />
               </button>
             )}
           </div>
-          {needle && matches.length > 0 && <p role="status" className="mt-1.5 text-xs text-white/70">{matches.length === 1 ? 'نتيجة واحدة · Enter للفتح' : `${matches.length} نتائج`}</p>}
+          {needle && matches.length > 0 && <p aria-hidden="true" className="mt-1.5 text-xs text-white/70">{matches.length === 1 ? 'نتيجة واحدة · Enter للفتح' : `${matches.length} نتائج`}</p>}
         </form>
       )}
       <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-2.5 pb-4 rf-admin-scroll">
+        {needle && drawn.length > 0 && matches.length > drawn.length && (
+          <ul className="rf-nav-list border-b border-white/15 pb-2">
+            {matches.filter(item => !drawn.includes(item)).map(row)}
+          </ul>
+        )}
         {!drawn.length && (
           <div role="status" className="px-2.5 text-[13px] leading-6 text-white/70">
             {matches.length > 0
               ? <ul className="rf-nav-list">{matches.map(row)}</ul>
               : <p>مفيش أقسام بالاسم ده.{canSearchContent ? ' جرّب البحث جوه «محتوى التطبيق».' : ''}</p>}
             {canSearchContent && search.trim() && (
-              <button type="button" onClick={() => { setPendingContentSearch(search); go('appContent') }} className="mt-1.5 w-full rounded-md border border-white/15 px-2 py-1.5 text-[12px] font-bold text-white/85 hover:bg-white/10">
+              <button type="button" onClick={() => { setPendingContentSearch(search); go('appContent') }} className="mt-2 min-h-11 w-full break-words rounded-lg border border-white/20 bg-white/[.06] px-3 py-2 text-[13px] [overflow-wrap:anywhere] font-bold text-white/85 hover:bg-white/10">
                 ابحث في محتوى التطبيق عن «{search.trim()}»
               </button>
             )}

@@ -20,7 +20,7 @@ function jsxFiles(dir, out = []) {
     const path = join(dir, name)
     const stat = statSync(path)
     if (stat.isDirectory()) { if (name !== 'admin') jsxFiles(path, out) }
-    else if (/\.jsx$/.test(name) && !/^Admin/.test(name)) out.push(path)
+    else if (/\.jsx$/.test(name) && !/^Admin/.test(name)) out.push(path.replaceAll('\\', '/'))
   }
   return out
 }

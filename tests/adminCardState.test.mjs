@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -7,7 +8,7 @@ import { createRequire } from 'node:module'
 import { build } from 'esbuild'
 import { CARD_STATES, cardStateLine } from '../src/utils/cardState.js'
 const require = createRequire(import.meta.url)
-const root = path.resolve(new URL('..', import.meta.url).pathname)
+const root = path.resolve(nativeFilePath(new URL('..', import.meta.url)))
 
 async function render(propsList) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'card-state-'))

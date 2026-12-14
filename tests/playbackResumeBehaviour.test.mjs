@@ -29,7 +29,7 @@ function run() {
       join(ROOT, 'tests/java/PlaybackResumeCheck.java')
     ], { stdio: 'pipe' })
     const printed = execFileSync(tools.java, ['-Dfile.encoding=UTF-8', '-cp', out, 'PlaybackResumeCheck'], { encoding: 'utf8' })
-    return Object.fromEntries(printed.trim().split('\n').map(line => {
+    return Object.fromEntries(printed.trim().split(/\r?\n/).map(line => {
       const at = line.indexOf('=')
       return [line.slice(0, at), line.slice(at + 1)]
     }))

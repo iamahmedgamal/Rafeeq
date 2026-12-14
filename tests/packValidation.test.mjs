@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { rowUsable, usableValue, rowPasses, sanitizeRows, packRowsAcceptable, packDocumentAcceptable, TRANSIT_TYPES } from '../src/utils/packValidation.js'
+import { rowUsable, usableValue, rowPasses, sanitizeRows, packRowsAcceptable, packDocumentAcceptable, TRANSIT_TYPES, PACK_CLASSES_WITH_RULES } from '../src/utils/packValidation.js'
 
 const mem = new Map()
 globalThis.localStorage = { getItem: k => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: k => mem.delete(k) }
@@ -59,11 +59,8 @@ test('intercity: a price that is not text cannot be shown as a price', () => {
   assert.equal(rowPasses('intercityData', { id: 'a', duration: 3 }), false)
 })
 
-test('family guides: only qa rows render, and a question or answer must be text', () => {
-  assert.equal(rowPasses('familyGuides', { id: 'a', type: 'qa', question: 'س', answer: 'ج' }), true)
-  assert.equal(rowPasses('familyGuides', { id: 'a', question: 'س', answer: 'ج' }), true)
-  assert.equal(rowPasses('familyGuides', { id: 'a', type: 'post', question: 'س' }), false)
-  assert.equal(rowPasses('familyGuides', { id: 'a', question: 12 }), false)
+test('family guides are cancelled: no pack class rule remains for them', () => {
+  assert.equal(PACK_CLASSES_WITH_RULES.includes('familyGuides'), false)
 })
 
 test('a mixed set keeps the rows that pass and reports how many it dropped', () => {
@@ -121,7 +118,7 @@ test('a read where every row fails the class rules keeps the last good copy', as
 
 test('a read where every row fails and nothing is cached gives the floor back', async () => {
   reset()
-  assert.equal(await C.loadRefCollection('familyGuides', { fetcher: async () => snapOf([{ id: 'a', type: 'post', question: 'س' }]) }), null)
+  assert.equal(await C.loadRefCollection('transitData', { fetcher: async () => snapOf([{ id: 'a', type: 'plane', name: 'طيران' }]) }), null)
 })
 
 test('rows written by an older build still read back, because the read path is unchanged', async () => {

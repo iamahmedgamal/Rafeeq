@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -33,7 +34,7 @@ const CEILING = { pages: 0, dmy: 0, iso: 0 }
 const PAGE_BACKLOG = new Map([
 ])
 
-const ROOT = new URL('..', import.meta.url).pathname
+const ROOT = nativeFilePath(new URL('..', import.meta.url))
 const DMY = /(?<![\d/])\d{1,2}\/\d{1,2}\/\d{4}(?![\d/])/g
 const ISO = /(?<![\d-])\d{4}-\d{2}-\d{2}(?![\d-])/g
 

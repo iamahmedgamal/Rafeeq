@@ -1,3 +1,4 @@
+import { pathToFileURL as asModuleUrl } from 'node:url'
 // Three ways a phone loses its own copy, and what has to come back.
 //
 // What is being proved is content, not a return value: the vault document is unsealed with the PIN's
@@ -172,7 +173,7 @@ async function openPhone() {
   if (!React) {
     React = (await import('react')).default
     createRoot = (await import('react-dom/client')).createRoot
-    Vault = (await import(path.join(work, 'vault.bundle.mjs'))).default
+    Vault = (await import(asModuleUrl(path.join(work, 'vault.bundle.mjs')).href)).default
   }
   return dom
 }

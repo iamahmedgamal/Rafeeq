@@ -1,6 +1,6 @@
 import { validStoredFxSnapshot } from '../src/utils/fxSnapshot.js'
 import { normalizeGenehFx, GENEH_CODES } from '../src/utils/genehFx.js'
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, partialUpdateWrite, verifyUserToken } from './_firebaseAdmin.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, partialUpdateWrite } from './_firebaseAdmin.js'
 
 export const FX_REFRESH_MS = 60 * 60 * 1000
 export const FX_MONTHLY_CAP = 4500 // Each reserved bundle uses six calls; hourly demand stays below1000/day.
@@ -135,15 +135,15 @@ export async function refreshFxFromCron() {
 }
 
 export async function handleExchangeRates(req, res) {
-  res.setHeader('Cache-Control', 'private, no-store')
+  res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=300')
   if (req.method !== 'GET') return res.status(405).json({ error: 'method' })
   if (req.query?.action !== 'exchange_rates_geneh_v1' || Object.keys(req.query || {}).some(key => key !== 'action')) return res.status(400).json({ error: 'request' })
   const key = process.env.GENEH_API_KEY
   if (!key) return res.status(503).json({ error: 'fx_unavailable' })
   try {
-    // Existing anonymous Firebase users remain eligible. No membership or Pro gate.
-    const user = await verifyUserToken(req)
-    if (!user?.uid) return res.status(401).json({ error: 'auth' })
+    // The rate is public information and the home strip shows it beside the
+    // weather for guests too, so this read needs no token. Upstream stays
+    // bounded by the hourly slot gate in fxRefreshDecision.
     const now = Date.now()
     if (memory && now < memory.until && validStoredFx(memory.result.snapshot, now)) return res.status(200).json(memory.result)
     if (!pending) pending = (async () => {

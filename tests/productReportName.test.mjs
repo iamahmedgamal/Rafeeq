@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 // A report about a product has to say which product it is about.
 //
 // «بلّغ عنه» used to send the barcode alone, so the reviewer's queue showed a bare number and the report
@@ -15,7 +16,7 @@ import { reportName, reportBarcodeMiss, REPORT_NAME_MAX } from '../src/utils/bar
 import { changeReportTarget, sendProductReport } from '../src/utils/productRights.js'
 
 const require = createRequire(import.meta.url)
-const root = path.resolve(new URL('..', import.meta.url).pathname)
+const root = path.resolve(nativeFilePath(new URL('..', import.meta.url)))
 const store = () => { const m = new Map(); return { getItem: k => m.has(k) ? m.get(k) : null, setItem: (k, v) => m.set(k, String(v)) } }
 const card = { id: 'p1', gtin: '6223000758564', name: 'جبنة دومتي ساندوتش', nameEn: 'Domty sandwich cheese', brand: 'Domty', category: 'cheese' }
 

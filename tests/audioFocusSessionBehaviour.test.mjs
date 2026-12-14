@@ -25,7 +25,7 @@ test('one listening session takes audio focus once, and a refusal cannot end it'
       join(ROOT, 'tests/java/AudioFocusSessionCheck.java')
     ], { stdio: 'pipe' })
     const printed = execFileSync(tools.java, ['-cp', out, 'AudioFocusSessionCheck'], { encoding: 'utf8' })
-    const got = Object.fromEntries(printed.trim().split('\n').map(line => {
+    const got = Object.fromEntries(printed.trim().split(/\r?\n/).map(line => {
       const at = line.indexOf('=')
       return [line.slice(0, at), line.slice(at + 1)]
     }))

@@ -41,10 +41,10 @@ function writeCachedSiteDoc(key, value) { try { localStorage.setItem(key, JSON.s
 // and the URL is HTTPS. A listing that goes live, or goes back into review, changes without a build.
 
 const SHOTS = {
-  home: '/landing/screens/home.svg',
+  home: '/landing/screens/home.webp',
   waraq: '/landing/screens/waraq.svg',
-  transit: '/landing/screens/transit.svg',
-  worship: '/landing/screens/worship.svg',
+  transit: '/landing/screens/transit.webp',
+  worship: '/landing/screens/worship.webp',
   account: '/landing/screens/account.svg',
   expenses: '/landing/screens/expenses.svg',
   qibla: '/landing/screens/qibla.svg',
@@ -54,7 +54,7 @@ const SHOTS = {
 function Phone({ src, alt, className = '', eager = false }) {
   // If a screenshot is missing or fails to load, the frame collapses instead of holding an empty box.
   const [failed, setFailed] = useState(false)
-  if (!src) return null
+  if (!src || failed) return null
   return (
     <div className={'rs-phone ' + className}>
       <div className="rs-phone-screen"><img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" width="780" height="1688" onError={() => setFailed(true)} /></div>
@@ -164,7 +164,19 @@ export default function SiteLanding() {
   useEffect(() => {
     if (!installHelp) return
     helpClose.current?.focus({ preventScroll: true })
-    const escape = event => { if (event.key === 'Escape') closeInstallHelp() }
+    const escape = event => {
+      if (event.key === 'Escape') closeInstallHelp()
+      if (event.key !== 'Tab') return
+      const panel = helpClose.current?.closest('[role="dialog"]')
+      if (!panel) return
+      const targets = panel.querySelectorAll('a[href],button:not([disabled]),[tabindex="0"]')
+      const first = targets[0], last = targets[targets.length - 1]
+      if (!first) return
+      if (!panel.contains(document.activeElement) || document.activeElement === (event.shiftKey ? first : last)) {
+        event.preventDefault()
+        ;(event.shiftKey ? last : first).focus()
+      }
+    }
     document.addEventListener('keydown', escape)
     return () => document.removeEventListener('keydown', escape)
   }, [installHelp, closeInstallHelp])
@@ -211,7 +223,9 @@ export default function SiteLanding() {
 
   const { showMockups, copy, customFaqs, playStoreUrl } = resolveLandingSettings(cfg, pricing, lang, APK_URL)
   // The release fetch can fail on the landing build; the download link still points at the published file.
-  const dlUrl = androidRelease?.apkUrl || cfg.apkUrl || APK_URL
+  // The download is the published release (or the configured fallback), never a settings/app value:
+  // a stale dashboard field must not send visitors to an old or wrong file.
+  const dlUrl = androidRelease?.apkUrl || APK_URL
   const dlLabel = copy.landingCta || landingCopyDefault('landingCta', lang)
   const [titleLine1, titleLine2] = landingCopyLines('landingTitle', lang)
   // «نقرات تحميل» (download clicks, not downloads or installs): at most one per version per browser session.
@@ -314,7 +328,7 @@ export default function SiteLanding() {
               <PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" />
               <a href="#screens" className="rs-ghost">{tx('شوف التطبيق', 'See the app')}<ArrowLeft size={16} aria-hidden="true" className="rs-ghost-arrow" /></a>
             </div>
-            <p className="rs-cta-note">{tx('محتاج أندرويد 7 أو أحدث.','Requires Android 7 or newer.')} <a className="rs-inline-link" href="/install.html">{tx('خطوات التثبيت','Install steps')}</a></p>
+            <p className="rs-cta-note">{tx('محتاج أندرويد 8 أو أحدث.','Requires Android 8 or newer.')} <a className="rs-inline-link" href="/install.html">{tx('خطوات التثبيت','Install steps')}</a></p>
             <ul className="rs-trust">
               {[[Check, tx('مجاني', 'Free')], [ShieldCheck, tx('من غير حساب', 'No account')], [BookOpen, tx('مصحف كامل أوفلاين بعد أول تحميل', 'Full Mushaf offline after the first download')], [Lock, tx('بياناتك على موبايلك', 'Your data stays on your phone')]].map(([I, l]) => <li key={l}><I size={15} aria-hidden="true" />{l}</li>)}
             </ul>
@@ -367,9 +381,9 @@ export default function SiteLanding() {
       {showMockups && <section id="screens" className="rs-section rs-screens" tabIndex={-1}>
         <div className="rs-wrap">
           <header className="rs-sec-head rs-reveal">
-            <p className="rs-eyebrow">{tx('لقطات حقيقية', 'Real screenshots')}</p>
+            <p className="rs-eyebrow">{tx('من التطبيق', 'Inside the app')}</p>
             <h2 className="rs-h2">{tx('شوف التطبيق زي ما هو', 'See the app as it is')}</h2>
-            <p className="rs-lead">{tx('اسحب يمين وشمال. دي شاشات التطبيق الحالية، من غير تجميل.', 'Swipe through. These are the current screens, untouched.')}</p>
+            <p className="rs-lead">{tx('اسحب يمين وشمال وشوف الشاشات الأساسية قبل ما تنزّل.', 'Swipe through the main screens before you download.')}</p>
           </header>
         </div>
         <div className="rs-gallery" role="list" aria-label={tx('شاشات التطبيق', 'App screens')}>
@@ -484,7 +498,7 @@ export default function SiteLanding() {
         <p className="rs-copy">© {new Date().getFullYear()} رفيق — معاك في كل خطوة</p>
       </footer>
 
-      {installHelp && <div className="rs-install" role="dialog" aria-labelledby="install-help-title">
+      {installHelp && <div className="rs-install" role="dialog" aria-modal="true" onClick={event => { if (event.target === event.currentTarget) closeInstallHelp() }} aria-labelledby="install-help-title">
         <div className="rs-install-card">
           <div className="rs-install-head"><p id="install-help-title">{tx('تثبيت رفيق على أندرويد', 'Install Rafeeq on Android')}</p><button ref={helpClose} onClick={closeInstallHelp} aria-label={tx('إغلاق', 'Close')} className="rs-icon-btn"><X size={18} /></button></div>
           <ol>

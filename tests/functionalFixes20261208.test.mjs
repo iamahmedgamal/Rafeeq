@@ -29,7 +29,7 @@ test('profile and global search avoid misleading success or silent school-direct
   assert.ok(!app.includes('جرّب تنبيه الصلاة بعد 5 ثواني'))
   assert.match(search,/foldSearchText\(q\)\.length < 2/)
   assert.match(search,/School directory could not be loaded/)
-  assert.match(landing,/const dlUrl = androidRelease\?\.apkUrl \|\| cfg\.apkUrl \|\| APK_URL/)
+  assert.match(landing,/const dlUrl = androidRelease\?\.apkUrl \|\| APK_URL/)
 })
 test('known-copy corrections stay explicit', () => {
   const plural=read('src/utils/arPlural.js'),onboarding=read('src/components/FirstRunPermissions.jsx'),community=read('src/components/Community.jsx')

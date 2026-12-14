@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
@@ -33,7 +34,7 @@ test('the retired rank words are gone from every screen', () => {
       for (const word of retired) if (text.includes(word)) hits.push(`${path}: ${word}`)
     }
   }
-  walk(new URL('../src', import.meta.url).pathname)
+  walk(nativeFilePath(new URL('../src', import.meta.url)))
   assert.deepEqual(hits, [])
 })
 

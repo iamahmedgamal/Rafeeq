@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
@@ -28,12 +29,12 @@ test('nothing outside the retirement list reads the retired fields', () => {
       const path = join(dir, name)
       if (statSync(path).isDirectory()) { walk(path); continue }
       if (!/\.(jsx?|mjs)$/.test(name)) continue
-      if (path.endsWith('src/Admin.jsx')) continue
+      if (path.replaceAll('\\', '/').endsWith('src/Admin.jsx')) continue
       const code = codeLines(readFileSync(path, 'utf8')).join('\n')
       for (const key of RETIRED) if (code.includes(key)) hits.push(`${path}: ${key}`)
     }
   }
-  walk(new URL('../src', import.meta.url).pathname)
+  walk(nativeFilePath(new URL('../src', import.meta.url)))
   assert.deepEqual(hits, [])
 })
 

@@ -119,7 +119,7 @@ export function walkDataFiles(root) {
   const out = []
   const walk = dir => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const p = path.join(dir, entry.name)
+      const p = path.join(dir, entry.name).split(path.sep).join('/')
       if (entry.isDirectory()) walk(p)
       else if (/\.js$/.test(entry.name)) out.push(p)
     }

@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
@@ -35,7 +36,7 @@ test('a date that cannot exist is named on the field, not silently kept', async 
 test('no native date input is left in src (it follows the phone locale)', () => {
   const hits = []
   const walk = dir => { for (const name of readdirSync(dir)) { const p = join(dir, name); if (statSync(p).isDirectory()) walk(p); else if (/\.jsx$/.test(name) && /type="date"/.test(readFileSync(p, 'utf8'))) hits.push(p) } }
-  walk(new URL('../src', import.meta.url).pathname)
+  walk(nativeFilePath(new URL('../src', import.meta.url)))
   assert.deepEqual(hits, [])
 })
 

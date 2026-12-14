@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -7,7 +8,7 @@ import { createRequire } from 'node:module'
 import { build } from 'esbuild'
 import { arDate } from '../src/utils/dateFormat.js'
 const require=createRequire(import.meta.url)
-const root=path.resolve(new URL('..',import.meta.url).pathname)
+const root=path.resolve(nativeFilePath(new URL('..',import.meta.url)))
 
 // The seat check sits inside a card that is a recorded trip on its own date. Asking the booking site about
 // today while the card says 23/11 puts a seat count for one day next to a fare for another, so this renders

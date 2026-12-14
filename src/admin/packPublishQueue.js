@@ -14,7 +14,6 @@ export const PACK_CLASS_OF = Object.freeze({
   services: 'services',
   transitData: 'transitData',
   intercityData: 'intercityData',
-  familyGuides: 'familyGuides',
   appContent: 'appContent',
   brandReference: 'brandReference',
   prayerCard: 'prayerCard'

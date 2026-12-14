@@ -1,3 +1,4 @@
+import { pathToFileURL as asModuleUrl } from 'node:url'
 // Two phones, one account: what device A puts in the cloud, device B gets when it opens its vault.
 //
 // This is the closest thing to the real thing without a device. Each window is a separate phone: its own
@@ -140,7 +141,7 @@ async function openPhone({ ownDatabase = false, locks = true } = {}) {
   if (!React) {
     React = (await import('react')).default
     createRoot = (await import('react-dom/client')).createRoot
-    Vault = (await import(path.join(work, 'vault.bundle.mjs'))).default
+    Vault = (await import(asModuleUrl(path.join(work, 'vault.bundle.mjs')).href)).default
   }
   return dom
 }

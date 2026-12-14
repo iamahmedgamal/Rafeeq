@@ -1,12 +1,12 @@
-// Quota-safe cache for PUBLIC reference collections only (services, transitData, intercityData, familyGuides).
+// Quota-safe cache for PUBLIC reference collections only (services, transitData, intercityData).
 // Never use it for tickets, messages, families, community or any user content.
 import { sanitizeRows, packRowsAcceptable } from './packValidation.js'
 import { packClient } from './packClient.js'
 
-export const REF_CACHE_COLLECTIONS = Object.freeze(['services', 'transitData', 'intercityData', 'familyGuides'])
+export const REF_CACHE_COLLECTIONS = Object.freeze(['services', 'transitData', 'intercityData'])
 // Fresh window per collection (no network read inside it). Price-bearing data is shorter than stable guides.
-export const REF_TTL_MS = Object.freeze({ services: 24 * 3600e3, transitData: 24 * 3600e3, intercityData: 24 * 3600e3, familyGuides: 48 * 3600e3 })
-export const REF_FRESH_MS = REF_TTL_MS.familyGuides
+export const REF_TTL_MS = Object.freeze({ services: 24 * 3600e3, transitData: 24 * 3600e3, intercityData: 24 * 3600e3 })
+export const REF_FRESH_MS = 48 * 3600e3
 export const REF_MANUAL_MIN_MS = 5 * 60 * 1000        // a manual refresh is allowed at most once per 5 min per collection
 export const REF_BACKOFF_MS = 15 * 60 * 1000          // after a failed read, do not retry for this long
 const MAX_DOCS = 600

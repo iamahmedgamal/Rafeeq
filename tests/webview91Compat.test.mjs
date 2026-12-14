@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 // 10 ديسمبر 2026: على WebView 91 (Chrome 91، أرضية minSdk 24) التطبيق طلع شاشة بيضا.
 // السبب: utils/dailyCards.js كان بيعمل Intl.DateTimeFormat بـtimeZoneName:'longOffset' على مستوى الموديول،
 // والخيار نزل في Chrome 95، فالموديول بيرمي RangeError وقت التحميل قبل أي رسم.
@@ -51,14 +52,14 @@ test('the compatibility shims are installed before anything else runs', () => {
 })
 
 test('no source builds a longOffset formatter outside the guarded helper', () => {
-  const root = new URL('../src/', import.meta.url).pathname
+  const root = nativeFilePath(new URL('../src/', import.meta.url))
   const walk = dir => readdirSync(dir).flatMap(name => {
     const p = join(dir, name)
     return statSync(p).isDirectory() ? walk(p) : [p]
   })
   const files = walk(root).filter(f => /\.(js|jsx)$/.test(f))
   const offenders = files
-    .filter(f => !f.endsWith('/utils/dailyCards.js') && !f.endsWith('/utils/webview91.js'))
+    .filter(f => !f.replaceAll('\\', '/').endsWith('/utils/dailyCards.js') && !f.replaceAll('\\', '/').endsWith('/utils/webview91.js'))
     .filter(f => /longOffset|shortOffset/.test(readFileSync(f, 'utf8')))
     .map(f => f.replace(root, 'src/'))
   assert.deepEqual(offenders, [], 'only utils/dailyCards.js asks for a numeric offset')

@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -6,7 +7,7 @@ import path from 'node:path'
 import { createRequire } from 'node:module'
 import { build } from 'esbuild'
 const require=createRequire(import.meta.url)
-const root=path.resolve(new URL('..',import.meta.url).pathname)
+const root=path.resolve(nativeFilePath(new URL('..',import.meta.url)))
 const fixture={schemaVersion:1,items:[
  {kind:'nileBusRoute',itemId:'nb_qanater',sourceUrl:'https://example.test/route-proof',sourceDate:'2026-12-01',patch:{departs:'TEST DEPARTURE'}},
  {kind:'nileBusNotice',itemId:'main',sourceUrl:'https://example.test/notice-proof',sourceDate:'2026-12-02',patch:{note:'TEST NOTICE'}},
@@ -24,7 +25,7 @@ test('actual consuming screens render resolved copy and the matching source/date
 import N from './src/components/NileBusCard.jsx';import H from './src/components/HolidaysCard.jsx';import I from './src/components/IndependenceBanner.jsx';import S from './src/components/SocialLinks.jsx';import O from './src/components/OfficialSources.jsx';
 export const frames={n:render(<N/>),h:render(<H/>),i:render(<I compact/>),s:render(<S/>),o:render(<O/>)};`
   const out=path.join(dir,'render.cjs')
-  await build({stdin:{contents:entry,resolveDir:root,loader:'jsx'},bundle:true,platform:'node',format:'cjs',jsx:'automatic',define:{'import.meta.env':'{}'},outfile:out,plugins:[{name:'published-fixture',setup(b){b.onLoad({filter:/\/HolidaysCard\.jsx$/},args=>({contents:fs.readFileSync(args.path,'utf8').replace('useState(false)','useState(true)'),loader:'jsx'}));b.onLoad({filter:/\/publishedConfig\.js$/},()=>({contents:`export const usePublishedConfig=(_kind,normalize)=>normalize(${JSON.stringify(fixture)})`,loader:'js'}))}}]})
+  await build({stdin:{contents:entry,resolveDir:root,loader:'jsx'},bundle:true,platform:'node',format:'cjs',jsx:'automatic',define:{'import.meta.env':'{}'},outfile:out,plugins:[{name:'published-fixture',setup(b){b.onLoad({filter:/[\\/]HolidaysCard\.jsx$/},args=>({contents:fs.readFileSync(args.path,'utf8').replace('useState(false)','useState(true)'),loader:'jsx'}));b.onLoad({filter:/[\\/]publishedConfig\.js$/},()=>({contents:`export const usePublishedConfig=(_kind,normalize)=>normalize(${JSON.stringify(fixture)})`,loader:'js'}))}}]})
   const {frames}=require(out)
   assert.match(frames.n,/TEST DEPARTURE/)
   // 10 Dec 2026 (Ahmed, item 13): a row no longer prints the page it was read from; the sources page does. The copy

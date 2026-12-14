@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -5,7 +6,7 @@ import path from 'node:path'
 
 // 9 ديسمبر 2026: المسح التالت (useMemo والمتغيرات المحلية). تمنية متغيرات/دوال كانت بتتعرّف ومحدش بيقراها.
 // التست بيثبّت إنهم ميرجعوش بالشكل اللي كانوا بيه، وإن اللي شغّال حواليهم لسه موجود.
-const root = path.resolve(new URL('..', import.meta.url).pathname)
+const root = path.resolve(nativeFilePath(new URL('..', import.meta.url)))
 const read = p => fs.readFileSync(path.join(root, p), 'utf8')
 
 test('المتغيرات المحلية الميتة اللي اتشالت مش هترجع', () => {

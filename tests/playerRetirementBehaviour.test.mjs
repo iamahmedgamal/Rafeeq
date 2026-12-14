@@ -26,7 +26,7 @@ test('a replaced player is released exactly once, by the timer or by the teardow
       join(ROOT, 'tests/java/PlayerRetirementCheck.java')
     ], { stdio: 'pipe' })
     const printed = execFileSync(tools.java, ['-cp', out, 'PlayerRetirementCheck'], { encoding: 'utf8' })
-    const got = Object.fromEntries(printed.trim().split('\n').map(line => {
+    const got = Object.fromEntries(printed.trim().split(/\r?\n/).map(line => {
       const at = line.indexOf('=')
       return [line.slice(0, at), line.slice(at + 1)]
     }))

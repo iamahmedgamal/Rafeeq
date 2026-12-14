@@ -1,3 +1,4 @@
+import { pathToFileURL as asModuleUrl } from 'node:url'
 // What the vault screen opens, and what it says.
 //
 // This renders the real component: it bundles src/components/Vault.jsx with esbuild, gives it a jsdom
@@ -118,7 +119,7 @@ async function openWindow() {
   if (!React) {
     React = (await import('react')).default
     createRoot = (await import('react-dom/client')).createRoot
-    Vault = (await import(path.join(work, 'vault.bundle.mjs'))).default
+    Vault = (await import(asModuleUrl(path.join(work, 'vault.bundle.mjs')).href)).default
   }
   return dom
 }

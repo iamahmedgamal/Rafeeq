@@ -1,6 +1,6 @@
 import { hasArabicIndicDigits, isValidHttpsUrl, isValidIsoDate } from './dataValidation.js'
 
-export const LIVE_CARD_IDS = ['community','services','transit','family','vault','worship','bills','schools','abroad','emergency','goals','products','cards','expenses']
+export const LIVE_CARD_IDS = ['community','services','transit','vault','worship','bills','schools','abroad','emergency','goals','products','cards','expenses']
 export const LIVE_SECTION_IDS = [...LIVE_CARD_IDS, 'inbox', 'profile', 'suggest', 'ask']
 export const LIVE_STATES = ['active', 'maintenance', 'hidden']
 const text = (value, limit) => typeof value === 'string' ? value.trim().slice(0,limit) : ''
@@ -62,13 +62,14 @@ export function liveConfiguration(raw) {
 }
 
 export function applyLiveCards(cards, config, lang) {
-  // The order is the app's own order and nothing else. The live payload used to decide it: every card it
-  // mentioned was pushed to the front in the payload's order, so a config that arrived in a different
-  // order gave the user a different home on the next open. The payload now only says what each card is
-  // called and whether it shows; the order comes from `cards`.
+  // The dashboard order is the home order: cards the published config names come first in its order,
+  // and any card it does not name keeps the app's own order after them. Hidden cards stay hidden.
   const overrides=new Map((config?.cards||[]).map(item=>[item.id,item]))
+  const byId=new Map(cards.map(card=>[card.id,card]))
+  const ordered=[...(config?.cards||[]).map(item=>byId.get(item.id)).filter(Boolean),
+    ...cards.filter(card=>!overrides.has(card.id))]
   const result=[]
-  for(const card of cards){
+  for(const card of ordered){
     const override=overrides.get(card.id)
     if(!override){result.push(card);continue}
     if(override.state ? override.state!=='hidden' : !override.hidden) result.push({...card,liveTitle:lang==='en'?override.titleEn:override.title, liveDescription:lang==='en'?override.descriptionEn:override.description})

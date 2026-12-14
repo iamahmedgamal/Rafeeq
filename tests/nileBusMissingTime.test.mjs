@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -6,7 +7,7 @@ import path from 'node:path'
 import { createRequire } from 'node:module'
 import { build } from 'esbuild'
 const require = createRequire(import.meta.url)
-const root = path.resolve(new URL('..', import.meta.url).pathname)
+const root = path.resolve(nativeFilePath(new URL('..', import.meta.url)))
 
 // An operator card can publish a class and a price and no time at all. The row must then say where to look, in
 // the words the intercity bus row already uses, and never leave a label with nothing after it.
@@ -19,7 +20,7 @@ import N from './src/components/NileBusCard.jsx';export const html=render(<N/>);
   if (routes) plugins.push({
     name: 'nile-stub',
     setup(b) {
-      b.onLoad({ filter: /\/publishedAreas\.js$/ }, () => ({
+      b.onLoad({ filter: /[\\/]publishedAreas\.js$/ }, () => ({
         contents: `export const usePublishedNileBus=()=>(${JSON.stringify({ mode: 'الأتوبيس النهري', note: 'ملاحظة', landings: [{ name: 'مرسى', detail: '' }], caveats: 'تحذير', verifiedAt: '2026-11-29', routes })})`,
         loader: 'js'
       }))

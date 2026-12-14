@@ -1,9 +1,10 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { enrSampleDays } from '../src/utils/enrSampleDays.js'
 
-const root = new URL('..', import.meta.url).pathname
+const root = nativeFilePath(new URL('..', import.meta.url))
 const src = readFileSync(root + 'src/components/Transit.jsx', 'utf8')
 
 test('the train search is reachable without opening the recorded reads', () => {

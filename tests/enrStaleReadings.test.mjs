@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -8,7 +9,7 @@ import { build } from 'esbuild'
 import { todayIso, arDate } from '../src/utils/dateFormat.js'
 import { ENR_DATED_READS as evidence } from '../src/data/enrDatedReads.js'
 const require = createRequire(import.meta.url)
-const root = path.resolve(new URL('..', import.meta.url).pathname)
+const root = path.resolve(nativeFilePath(new URL('..', import.meta.url)))
 
 // The recorded read carries trip days, and a day that has gone cannot be taken. The screen must lead with the
 // trips still ahead and keep the past ones whole but folded, never open on last week's trains.

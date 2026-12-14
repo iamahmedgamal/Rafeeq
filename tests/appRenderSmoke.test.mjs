@@ -1,3 +1,4 @@
+import { pathToFileURL as asModuleUrl } from 'node:url'
 // The app screen itself, rendered.
 //
 // `App.jsx` was the one file nothing imported: every test that mentioned it read it as text, so a
@@ -165,7 +166,7 @@ test('the app screen renders without a ReferenceError', async () => {
   try {
     const React = (await import('react')).default
     const { createRoot } = await import('react-dom/client')
-    const SuperApp = (await import(bundlePath)).default
+    const SuperApp = (await import(asModuleUrl(bundlePath).href)).default
 
     class Boundary extends React.Component {
       constructor(props) { super(props); this.state = { failed: false } }

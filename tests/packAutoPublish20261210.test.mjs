@@ -125,10 +125,10 @@ test('the queue waits its window instead of sending on every save', async () => 
   queue.queue('services')
   await new Promise(resolve => setTimeout(resolve, 30))
   assert.deepEqual(sent, [['services']])
-  queue.queue('familyGuides')
+  queue.queue('prayerCard')
   queue.queue('intercityData')
   await new Promise(resolve => setTimeout(resolve, 30))
-  assert.deepEqual(sent, [['services'], ['familyGuides', 'intercityData']])
+  assert.deepEqual(sent, [['services'], ['prayerCard', 'intercityData']])
 })
 
 test('leaving the page publishes what is waiting, and a tab that stays visible does not', () => {
@@ -144,9 +144,9 @@ test('leaving the page publishes what is waiting, and a tab that stays visible d
   doc.visibilityState = 'hidden'
   listeners['doc:visibilitychange']()
   assert.deepEqual(sent, [['services']])
-  queue.queue('familyGuides')
+  queue.queue('prayerCard')
   listeners['win:pagehide']()
-  assert.deepEqual(sent, [['services'], ['familyGuides']])
+  assert.deepEqual(sent, [['services'], ['prayerCard']])
   off()
   assert.deepEqual(Object.keys(listeners), [], 'nothing stays attached after cleanup')
 })

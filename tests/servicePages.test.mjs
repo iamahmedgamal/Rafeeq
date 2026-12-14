@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -10,7 +11,7 @@ import { NURSERIES_GIZA_RAW } from '../src/data/nurseriesGiza.js'
 import { SCHOOLS } from '../src/data/schools.js'
 
 // The pages are generated, so the checks run against a real generation into a temp directory.
-const repo = path.dirname(path.dirname(new URL(import.meta.url).pathname))
+const repo = path.dirname(path.dirname(nativeFilePath(new URL(import.meta.url))))
 const out = fs.mkdtempSync(path.join(os.tmpdir(), 'rafeeq-seo-'))
 execFileSync(process.execPath, [path.join(repo, 'scripts/gen-seo.mjs')], { cwd: out, encoding: 'utf8' })
 const page = id => fs.readFileSync(path.join(out, 'public/services', id, 'index.html'), 'utf8')

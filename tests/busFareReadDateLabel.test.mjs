@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -8,7 +9,7 @@ import { build } from 'esbuild'
 import { fareDisplay, fareDocumentDate, fareDate } from '../src/utils/fareDisplay.js'
 import { PUBLIC_BUSES } from '../src/data/transit.js'
 const require = createRequire(import.meta.url)
-const root = path.resolve(new URL('..', import.meta.url).pathname)
+const root = path.resolve(nativeFilePath(new URL('..', import.meta.url)))
 
 // A fare read from a published page has a day, and that day is the day we opened the page. A fare read from a
 // document that prints its own issue date has a day too, and that day is the document's. The two days travel in

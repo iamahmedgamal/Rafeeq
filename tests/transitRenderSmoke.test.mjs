@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -14,7 +15,7 @@ const require=createRequire(import.meta.url)
 // The map overlay's open state is not covered here: it renders through a portal, and the server renderer
 // refuses portals. What killed the section was in the component body, which every state renders.
 
-const root=path.resolve(new URL('..',import.meta.url).pathname)
+const root=path.resolve(nativeFilePath(new URL('..',import.meta.url)))
 
 const PASSTHROUGH=new Set(['collection','doc','query','where','orderBy','limit','startAfter','startAt','endAt','documentId','collectionGroup','getFirestore','initializeFirestore','getAuth','connectFirestoreEmulator','connectAuthEmulator','persistentLocalCache','memoryLocalCache','persistentMultipleTabManager','browserLocalPersistence','indexedDBLocalPersistence','GoogleAuthProvider'])
 const RESOLVED=new Set(['getDoc','getDocs','getDocFromServer','getDocsFromServer','getCountFromServer','setDoc','addDoc','updateDoc','deleteDoc','writeBatch','runTransaction','signInAnonymously','signInWithPopup','signInWithCredential','signInWithEmailAndPassword','linkWithPopup','linkWithCredential','reauthenticateWithPopup','setPersistence','signOut','enableNetwork','disableNetwork'])
@@ -64,9 +65,9 @@ async function loadScreen({sub='metro'}={}){
   const state={name:'screen-state',setup(b){
     // Vite's import.meta.glob has no meaning outside the bundler; these screens use it to lazy-load data
     // chunks, so the render gets an empty set and paints its own empty state.
-    b.onLoad({filter:/\/components\/(Transit|TransportPrices|RailJourneyFinder)\.jsx$/},args=>{
+    b.onLoad({filter:/[\\/]components[\\/](Transit|TransportPrices|RailJourneyFinder)\.jsx$/},args=>{
       let text=fs.readFileSync(args.path,'utf8').replace(/import\.meta\.glob\([^)]*\)/g,'({})')
-      if(!args.path.endsWith('/Transit.jsx'))return {contents:text,loader:'jsx',resolveDir:path.dirname(args.path)}
+      if(!(path.basename(args.path)==='Transit.jsx'))return {contents:text,loader:'jsx',resolveDir:path.dirname(args.path)}
       const subAnchor="const [sub,setSub]=useState(()=>{"
       assert.ok(text.includes(subAnchor),'the screen no longer starts on a tab this test can move; update the anchor')
       const beforeSub=text

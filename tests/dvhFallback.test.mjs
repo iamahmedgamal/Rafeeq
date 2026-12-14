@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 // 10 ديسمبر 2026: على WebView 91 (Chrome 91) وحدات dvh مش موجودة، فكل كلاس Tailwind زي
 // max-h-[50dvh] بيتترمي بالكامل والارتفاع بيضيع. الحل في CSS واحدة: @supports not (max-height: 1dvh)
 // بتعيد نفس الكلاسات بقيم vh. الاختبار ده بيقفل الباب على أي كلاس dvh جديد يتضاف من غير سطر هناك.
@@ -6,7 +7,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
-const root = new URL('../src/', import.meta.url).pathname
+const root = nativeFilePath(new URL('../src/', import.meta.url))
 const walk = dir => readdirSync(dir).flatMap(name => {
   const p = join(dir, name)
   return statSync(p).isDirectory() ? walk(p) : [p]

@@ -46,7 +46,7 @@ const printsArabicWithoutLang = file => {
 }
 
 test('a component that prints Arabic takes lang or routes its text through trEn', () => {
-  const offenders = walk(COMPONENTS).filter(printsArabicWithoutLang).map(file => relative(COMPONENTS, file)).filter(rel => !LEGACY_AR_ONLY.includes(rel))
+  const offenders = walk(COMPONENTS).filter(printsArabicWithoutLang).map(file => relative(COMPONENTS, file).replaceAll('\\', '/')).filter(rel => !LEGACY_AR_ONLY.includes(rel))
   assert.deepEqual(offenders, [], 'these print Arabic with no lang and no trEn: ' + offenders.join(', '))
 })
 

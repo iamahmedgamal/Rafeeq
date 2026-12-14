@@ -26,7 +26,7 @@ test('the snapshot the page reads carries the queue and every entry page identit
       join(ROOT, 'tests/java/PlaybackSnapshotCheck.java')
     ], { stdio: 'pipe' })
     const printed = execFileSync(tools.java, ['-cp', out, 'PlaybackSnapshotCheck'], { encoding: 'utf8' })
-    const got = Object.fromEntries(printed.trim().split('\n').map(line => {
+    const got = Object.fromEntries(printed.trim().split(/\r?\n/).map(line => {
       const at = line.indexOf('=')
       return [line.slice(0, at), line.slice(at + 1)]
     }))
