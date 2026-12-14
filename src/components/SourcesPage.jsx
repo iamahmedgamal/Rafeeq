@@ -10,6 +10,7 @@ import TRIP_PRICES from '../data/intercityTripPrices.json'
 import { abroadSourceRows } from '../utils/abroadSourceList.js'
 import { loadProductSourceRows } from '../utils/productSourceList.js'
 import { transitSourceRows, ctaBusLines } from '../utils/transitSourceList.js'
+import { GOVERNORATE_TARIFFS } from '../data/governorateTariffs.js'
 import { NEW_VISA_RECORDS } from '../data/visaGuidesNov30.js'
 import { SCHOOLS } from '../data/schools.js'
 import { OFFICIAL_INSURANCE_OFFICES, OFFICIAL_TRAFFIC_UNITS, OFFICIAL_COURTS, OFFICIAL_RTA_OFFICES, OFFICIAL_WATER_OFFICES } from '../data/officialOfficePlaces.js'
@@ -192,10 +193,14 @@ export default function SourcesPage({ lang = 'ar' }) {
   const abroadShown = term ? abroadRows.filter(r => [r.covers, r.text, r.url ? hostOf(r.url) : '', r.check ? r.check.supported : ''].join(' ').toLowerCase().includes(term)) : abroadRows
   const transitRows = useMemo(() => transitSourceRows(PRICES, TRIP_PRICES), [])
   const transitShown = term ? transitRows.filter(r => [r.covers, r.text, r.url ? hostOf(r.url) : ''].join(' ').toLowerCase().includes(term)) : transitRows
+  // 14 Dec 2026: the page every governorate tariff record was read from. A governorate card prints no source line and
+  // no link (tests/noInlineSourceLines holds that), so the document itself lives here, one row per governorate.
+  const govTariffRows = GOVERNORATE_TARIFFS || []
+  const govTariffShown = term ? govTariffRows.filter(g => [g.gov, g.pageLabel, g.pageKind, g.pageUrl ? hostOf(g.pageUrl) : ''].join(' ').toLowerCase().includes(term)) : govTariffRows
   const visaCount = visaShown.reduce((n, group) => n + group.sources.length, 0)
   // The empty sentence speaks for the whole page, so the products and brands are counted in it too: a search that
   // only matches a brand used to print «nothing matches» above the brand it had just found (Ahmed, 9 Dec).
-  const nothingMatches = shown.length === 0 && visaShown.length === 0 && schoolShown.length === 0 && transitShown.length === 0 && abroadShown.length === 0 && prodProducts.length === 0 && prodBrands.length === 0
+  const nothingMatches = shown.length === 0 && visaShown.length === 0 && schoolShown.length === 0 && transitShown.length === 0 && abroadShown.length === 0 && govTariffShown.length === 0 && prodProducts.length === 0 && prodBrands.length === 0
   const isCataloguePage = r => !!(r.page && catalogueName(hostOf(r.page.url)))
   const totals = rows.reduce((a, r) => ({ lines: a.lines + r.lines.length, fees: a.fees + r.fees.length, bodyPages: a.bodyPages + (r.page && !isCataloguePage(r) ? 1 : 0), cataloguePages: a.cataloguePages + (isCataloguePage(r) ? 1 : 0) }), { lines: 0, fees: 0, bodyPages: 0, cataloguePages: 0 })
   return <div className="space-y-3 text-xs leading-7 text-slate-600 dark:text-slate-300">
@@ -315,7 +320,25 @@ export default function SourcesPage({ lang = 'ar' }) {
         </details>}
       </details>
     </section>
-
+    <section data-testid="sources-gov-tariffs">
+      <details className="rounded-xl border border-line dark:border-night-line">
+        <summary className="min-h-12 cursor-pointer p-3 font-bold text-nile dark:text-white">
+          {en ? 'Governorate tariffs' : 'تعريفة المحافظات'}{' '}
+          <span className="text-xs font-normal text-slate-500 dark:text-slate-400">({govTariffShown.length} {en ? 'sources' : 'مصدر'})</span>
+        </summary>
+        <ul className="space-y-2 p-3">
+          {govTariffShown.map(g => <li key={g.gov} data-testid="sources-gov-tariff-row">
+            <span className="block font-bold text-nile dark:text-white">{'تعريفة محافظة ' + g.gov}</span>
+            <span className="mt-0.5 block text-slate-500 dark:text-slate-400">{g.pageLabel}{g.pageKind ? ' — ' + g.pageKind : ''}</span>
+            <span className="block text-xs text-slate-500 dark:text-slate-400">
+              {g.pageUrl ? <a href={g.pageUrl} target="_blank" rel="noreferrer" className="underline"><bdi dir="ltr">{hostOf(g.pageUrl)}</bdi></a> : (en ? 'no page' : 'مفيش صفحة')}
+              {' · '}{isDate(g.readAt) ? (en ? 'read ' : 'اتقرأت ') + arDate(g.readAt) : (en ? 'no read date' : 'مفيش تاريخ قراءة')}
+              {isDate(g.date) ? ' · ' + (en ? 'dated: ' : 'مكتوب: ') + arDate(g.date) : ''}
+            </span>
+          </li>)}
+        </ul>
+      </details>
+    </section>
     <section data-testid="sources-offices" className="space-y-2">
       <details className="rounded-xl border border-line dark:border-night-line">
         <summary className="min-h-12 cursor-pointer p-3 font-bold text-nile dark:text-white">

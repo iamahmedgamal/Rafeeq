@@ -32,6 +32,9 @@ export default function GovTariffCard({ lang = 'ar' }) {
     {rec && rec.state !== 'none' && <>
       <p data-testid="gov-tariff-head" className="text-xs font-bold leading-5 text-ink/80 dark:text-white/80">{rec.pageLabel} — <bdi dir="auto">{arDate(rec.date)}</bdi></p>
       {rec.values && <div className="flex flex-wrap gap-1.5">{rec.values.map(v => <span key={v.label} className="rounded-xl bg-paper px-2 py-1 text-xs font-semibold text-ink/80 dark:bg-night dark:text-slate-300">{v.label}: <b>{v.fare}</b></span>)}</div>}
+      {/* 14 Dec 2026: a record marked «numbers» whose figures live only in the governorate's own scanned table says so
+          here, so the card never reads as if the app carries the fares. The document's link stays on the sources page. */}
+      {rec.state === 'numbers' && !(rec.values && rec.values.length) && <p data-testid="gov-tariff-in-document" className="text-xs font-bold leading-5 text-amber-800 dark:text-amber-300">{trEn('الأرقام في جدول المحافظة الرسمي نفسه (مستند مصوّر) — مش منقولة في التطبيق. اللينك في «المصادر».', lang)}</p>}
       {rec.state === 'no-numbers' && <p data-testid="gov-tariff-no-numbers" className="text-xs font-bold leading-5 text-amber-800 dark:text-amber-300">{trEn('القرار منشور من غير جدول أرقام.', lang)}</p>}
       {/* The decree's own text and where it was read sit behind one tap: the screen's job is choosing how to
           travel, and the paragraph was pushing the modes and the nearest-station actions below the fold. Nothing
