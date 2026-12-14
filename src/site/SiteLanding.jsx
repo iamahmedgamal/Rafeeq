@@ -40,15 +40,13 @@ function writeCachedSiteDoc(key, value) { try { localStorage.setItem(key, JSON.s
 // and resolveLandingSettings has already reduced it to playStoreUrl - empty unless the listing is enabled
 // and the URL is HTTPS. A listing that goes live, or goes back into review, changes without a build.
 
+// Only real screenshots from the current build. Drawn SVG screens (waraq/expenses/qibla/listen/account)
+// were removed from the page: presenting drawings as «the app as it is» misleads visitors. Add a screen
+// back only when a real screenshot file exists for it.
 const SHOTS = {
   home: '/landing/screens/home.webp',
-  waraq: '/landing/screens/waraq.svg',
   transit: '/landing/screens/transit.webp',
-  worship: '/landing/screens/worship.webp',
-  account: '/landing/screens/account.svg',
-  expenses: '/landing/screens/expenses.svg',
-  qibla: '/landing/screens/qibla.svg',
-  listen: '/landing/screens/listen.svg'
+  worship: '/landing/screens/worship.webp'
 }
 
 function Phone({ src, alt, className = '', eager = false }) {
@@ -231,16 +229,16 @@ export default function SiteLanding() {
   // «نقرات تحميل» (download clicks, not downloads or installs): at most one per version per browser session.
   // Fire-and-forget and only for a visitor who already has a session: no sign-in is started here, so it never delays the download and adds no reads.
   const trackDl = event => { lastDownload.current = event.currentTarget; logDownloadClick(androidRelease?.version); setInstallHelp(true) }
-  const socials = [['Facebook', 'فيسبوك', cfg.fbUrl || 'https://www.facebook.com/app.rafeeq'], ['Instagram', 'إنستجرام', cfg.igUrl || 'https://www.instagram.com/app.rafeeq'], ['TikTok', 'تيك توك', cfg.ttUrl || 'https://www.tiktok.com/@app.rafeeq'], ['Threads', 'ثريدز', cfg.threadsUrl || 'https://www.threads.com/@app.rafeeq'], ['X', 'إكس', cfg.xUrl || 'https://x.com/app_rafeeq'], ['YouTube', 'يوتيوب', cfg.ytUrl]].filter(([, , href]) => isValidHttpsUrl(href))
+  const socials = [['Facebook', 'فيسبوك', cfg.fbUrl], ['Instagram', 'إنستجرام', cfg.igUrl], ['TikTok', 'تيك توك', cfg.ttUrl], ['Threads', 'ثريدز', cfg.threadsUrl], ['X', 'إكس', cfg.xUrl], ['YouTube', 'يوتيوب', cfg.ytUrl]].filter(([, , href]) => isValidHttpsUrl(href))
 
   // The five things the app is for, in the app's own words. Copy the dashboard already holds for a section
   // still wins where it exists, and a section the dashboard hid or put under maintenance stays that way.
   const FEATURES = [
     { id: 'worship', liveId: 'worship', icon: BookOpen, shot: SHOTS.worship, shotAlt: tx('شاشة العبادات في رفيق: مواقيت الصلاة', 'The worship screen in Rafeeq: prayer times'), title: tx('صلاتك ومصحفك', 'Prayer & Mushaf'), body: tx('مواقيت الصلاة لمكانك، والمصحف كامل، والأذكار والمسبحة واتجاه القبلة والاستماع للقرآن.', 'Prayer times for where you are, the full Mushaf, adhkar, tasbih, qibla and listening.'), points: [tx('تنبيه لكل صلاة تختار صوته', 'An alert for each prayer, in a sound you choose'), tx('المصحف أوفلاين بعد أول تحميل', 'The Mushaf offline after the first download'), tx('اتجاه القبلة واستماع للقرآن', 'Qibla direction and Quran listening')] },
-    { id: 'services', liveId: 'services', icon: Landmark, shot: SHOTS.waraq, shotAlt: tx('شاشة خلّص ورقك في رفيق', 'The papers screen in Rafeeq'), title: tx('خلّص ورقك', 'Get your papers done'), body: tx('قبل ما تنزل من البيت: الورق المطلوب والخطوات والرسوم، وأقرب مكتب ليك.', 'Before you leave home: the papers needed, the steps, the fees, and the nearest office.'), points: [tx('قائمة بالمطلوب لكل خدمة', 'A checklist for each service'), tx('أقرب مكتب على الخريطة', 'The nearest office on the map'), tx('مصادر وتواريخ مراجعة حيث تتوفر', 'Sources and review dates where available')] },
+    { id: 'services', liveId: 'services', icon: Landmark, title: tx('خلّص ورقك', 'Get your papers done'), body: tx('قبل ما تنزل من البيت: الورق المطلوب والخطوات والرسوم، وأقرب مكتب ليك.', 'Before you leave home: the papers needed, the steps, the fees, and the nearest office.'), points: [tx('قائمة بالمطلوب لكل خدمة', 'A checklist for each service'), tx('أقرب مكتب على الخريطة', 'The nearest office on the map'), tx('مصادر وتواريخ مراجعة حيث تتوفر', 'Sources and review dates where available')] },
     { id: 'transit', liveId: 'transit', icon: Train, shot: SHOTS.transit, shotAlt: tx('شاشة المواصلات في رفيق', 'The transit screen in Rafeeq'), title: tx('مواصلاتك', 'Getting around'), body: tx('المترو والقطارات وسوبر جيت والنقل العام والمواقف، من مكان واحد.', 'Metro, trains, SuperJet, public transport and stands, from one place.'), points: [tx('رحلتك بالمترو: المحطات والتحويلات والتذكرة', 'Your metro trip: stations, transfers and the fare'), tx('قطارات وسوبر جيت بمواعيدها', 'Trains and SuperJet with their times'), tx('أقرب محطة أو موقف ليك', 'The nearest station or stand to you')] },
     { id: 'ask', liveId: 'ask', icon: Users, shot: SHOTS.home, shotAlt: tx('الصفحة الرئيسية في رفيق وفيها اسأل مجرب', 'The Rafeeq home screen with Ask Someone Who Tried'), title: tx('اسأل مجرب', 'Ask someone who tried'), body: tx('سؤالك غالبًا حد جرّبه قبلك. اسأل ناس راحت وخلّصت، وشارك تجربتك لما تخلّص.', 'Someone has usually tried it before you. Ask people who went and got it done, and share yours after.'), points: [tx('تجارب حقيقية من مستخدمين', 'Real experiences from users'), tx('اسأل قبل ما تتحرك', 'Ask before you set out')] },
-    { id: 'expenses', liveId: 'expenses', icon: Wallet, shot: SHOTS.expenses, shotAlt: tx('شاشة مصروفاتي في رفيق', 'The expenses screen in Rafeeq'), title: tx('مصروفاتك', 'Your spending'), body: tx('سجّل مصروفك في ثواني، وشوف صرفت كام النهاردة وكام طول الشهر.', 'Log an expense in seconds, and see what today and the month cost you.'), points: [tx('مصروفات النهاردة على الرئيسية', "Today's spending on the home screen"), tx('ميزانية وتصنيفات على مزاجك', 'A budget and categories your way')] }
+    { id: 'expenses', liveId: 'expenses', icon: Wallet, title: tx('مصروفاتك', 'Your spending'), body: tx('سجّل مصروفك في ثواني، وشوف صرفت كام النهاردة وكام طول الشهر.', 'Log an expense in seconds, and see what today and the month cost you.'), points: [tx('مصروفات النهاردة على الرئيسية', "Today's spending on the home screen"), tx('ميزانية وتصنيفات على مزاجك', 'A budget and categories your way')] }
   ].map(row => {
     const section=liveSection(live,row.liveId,lang)
     const own=featureCopy(siteContent,row.id,lang,{title:row.title,body:row.body})
@@ -250,12 +248,7 @@ export default function SiteLanding() {
   const SCREENS = [
     [SHOTS.home, tx('الرئيسية', 'Home')],
     [SHOTS.worship, tx('العبادات', 'Worship')],
-    [SHOTS.waraq, tx('خلّص ورقك', 'Papers')],
-    [SHOTS.transit, tx('المواصلات', 'Transit')],
-    [SHOTS.expenses, tx('مصروفاتي', 'Expenses')],
-    [SHOTS.qibla, tx('اتجاه القبلة', 'Qibla')],
-    [SHOTS.listen, tx('الاستماع', 'Listening')],
-    [SHOTS.account, tx('حسابي', 'My account')]
+    [SHOTS.transit, tx('المواصلات', 'Transit')]
   ]
 
   const links = [
@@ -371,7 +364,7 @@ export default function SiteLanding() {
                   <p>{feature.state==='maintenance' ? (feature.maintenance || tx('القسم تحت الصيانة.','This section is under maintenance.')) : feature.body}</p>
                   {feature.state==='active' && <ul className="rs-points">{feature.points.map(point => <li key={point}><span className="rs-check"><Check size={12} aria-hidden="true" /></span>{point}</li>)}</ul>}
                 </div>
-                {showMockups && <div className="rs-feature-shot"><Phone src={feature.shot} alt={feature.shotAlt} /></div>}
+                {showMockups && feature.shot && <div className="rs-feature-shot"><Phone src={feature.shot} alt={feature.shotAlt} /></div>}
               </article>
             ))}
           </div>
