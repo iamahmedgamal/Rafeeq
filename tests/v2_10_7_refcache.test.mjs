@@ -58,9 +58,9 @@ test('invalid or corrupt data is rejected and never cached', async () => {
   mem.set('rfq_refcache_v1:services', JSON.stringify({ at: Date.now(), docs: [{ id: 'x' }, { id: 'x' }] })); assert.equal(C.readRefCache('services'), null)
 })
 
-test('only the four public reference collections are cacheable; private ones never', async () => {
+test('only the three public reference collections are cacheable; private ones never', async () => {
   reset()
-  for (const n of ['tickets', 'messages', 'families', 'communityPosts', 'communityProfiles', 'users']) {
+  for (const n of ['tickets', 'messages', 'families', 'familyGuides', 'communityPosts', 'communityProfiles', 'users']) {
     let reads = 0
     assert.equal(await C.loadRefCollection(n, { fetcher: async () => { reads++; return snapOf([{ id: 'a' }]) } }), null)
     assert.equal(reads, 0); assert.equal(C.readRefCache(n), null)
@@ -70,14 +70,14 @@ test('only the four public reference collections are cacheable; private ones nev
 test('admin invalidation clears cache and backoff; Timestamps are stored as plain numbers', async () => {
   reset()
   const ts = { toMillis: () => 12345, seconds: 1, nanoseconds: 0 }
-  await C.loadRefCollection('familyGuides', { fetcher: async () => snapOf([{ id: 'g', updatedAt: ts }]) })
-  assert.equal(C.readRefCache('familyGuides').docs[0].updatedAt, 12345)
-  C.invalidateRefCache('familyGuides'); assert.equal(C.readRefCache('familyGuides'), null)
+  await C.loadRefCollection('intercityData', { fetcher: async () => snapOf([{ id: 'g', updatedAt: ts }]) })
+  assert.equal(C.readRefCache('intercityData').docs[0].updatedAt, 12345)
+  C.invalidateRefCache('intercityData'); assert.equal(C.readRefCache('intercityData'), null)
 })
 
-test('price-bearing collections use a shorter TTL than stable guides', () => {
+test('price-bearing collections use a short TTL; familyGuides has none', () => {
   assert.ok(C.REF_TTL_MS.services <= 24 * 3600e3 && C.REF_TTL_MS.transitData <= 24 * 3600e3 && C.REF_TTL_MS.intercityData <= 24 * 3600e3)
-  assert.ok(C.REF_TTL_MS.familyGuides > C.REF_TTL_MS.services)
+  assert.equal(C.REF_TTL_MS.familyGuides, undefined, '«بيتك» is cancelled: no familyGuides TTL')
 })
 
 test('status reports builtin, fresh, stale and failed; manual refresh is deduped and throttled', async () => {

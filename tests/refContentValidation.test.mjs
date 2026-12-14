@@ -54,9 +54,13 @@ test('a later read that is entirely bad keeps the last good copy', async () => {
   assert.equal(docs[0].name, 'خدمة')
 })
 
-test('the check applies to the other three collections too', async () => {
-  for (const name of ['transitData', 'intercityData', 'familyGuides']) {
+test('the check applies to the other two collections too', async () => {
+  for (const name of ['transitData', 'intercityData']) {
     reset()
     assert.equal(await C.loadRefCollection(name, { fetcher: async () => snapOf([{ id: 'a', name: null }]) }), null)
   }
+  // «بيتك» is cancelled: familyGuides is not a reference collection any more.
+  let reads = 0
+  assert.equal(await C.loadRefCollection('familyGuides', { fetcher: async () => { reads++; return snapOf([{ id: 'a', name: 'دليل' }]) } }), null)
+  assert.equal(reads, 0)
 })
