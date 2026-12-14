@@ -350,6 +350,39 @@ def run_focus(focus, record, unreachable):
             'home captured: yes',
             'drawer texts: ' + str(len(record[-1]['texts'])),
         ]})
+    elif focus == 'video':
+        # Animations (the tab fade, the card press settle) exist only in motion, so the evidence is a
+        # recording rather than a still. screenrecord runs on the device; the file is pulled into the
+        # artifact afterwards.
+        remote = '/sdcard/rafeeq-anim.mp4'
+        local = OUT / 'rafeeq-animations.mp4'
+        adb('shell', 'rm', '-f', remote, check=False)
+        subprocess.Popen(['adb', '-s', SERIAL, 'shell', 'screenrecord', '--size', '720x1560',
+                          '--bit-rate', '4000000', '--time-limit', '26', remote],
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        time.sleep(2.0)
+        for label in ['ورقك', 'مواصلات', 'صلاتك', 'حسابي', 'الرئيسية']:
+            point = find(dump(), label)
+            if point is not None:
+                tap(point)
+                time.sleep(1.7)
+        # one card press, so the press settle is in the recording too
+        root = dump()
+        for label in clickable_labels(root):
+            if label and 2 <= len(label) <= 30 and label not in (
+                    'الرئيسية', 'ورقك', 'مواصلات', 'صلاتك', 'حسابي', 'رجوع'):
+                p = find(root, label)
+                if p is not None:
+                    tap(p)
+                    time.sleep(2.2)
+                    back()
+                    break
+        time.sleep(22)
+        adb('pull', remote, str(local), check=False)
+        record.append({'screen': 'focus-video-verdict', 'texts': [
+            'video written: ' + ('yes' if local.exists() else 'no'),
+            'size: ' + str(local.stat().st_size if local.exists() else 0),
+        ]})
     else:
         unreachable.append({'screen': focus, 'why': 'unknown focus'})
 
