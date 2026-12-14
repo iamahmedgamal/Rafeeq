@@ -1,6 +1,6 @@
 {
  "meta": {
-  "dateScope": "This file holds one bus set and one train set. Buses: travel date 2026-12-14, the only bus day held, read on 2026-12-13 for its Super Jet rows and 2026-12-14 for its Go Bus rows; the picker still selects the date and the default is the newest. Trains: one snapshot, 2026-12-13 (read 2026-12-12), which replaced the 2026-12-09 one because that travel date had passed. The 2026-12-07 and 2026-12-12 bus sets were removed on 2026-12-11 and 2026-12-13, and the 2026-12-13 bus set on 2026-12-14, with their chunk files, for the same reason: a travel date that has passed is not a price anyone can use.",
+  "dateScope": "This file holds one bus set and one train set. Buses: travel date 2026-12-14, the only bus day held, read on 2026-12-13 for its Super Jet rows and 2026-12-14 for its Go Bus rows; the picker still selects the date and the default is the newest. Trains: one snapshot, 2026-12-15 (read 2026-12-14), which replaced the 2026-12-13 one because that travel date had passed. The 2026-12-07 and 2026-12-12 bus sets were removed on 2026-12-11 and 2026-12-13, and the 2026-12-13 bus set on 2026-12-14, with their chunk files, for the same reason: a travel date that has passed is not a price anyone can use.",
   "note": "startFrom is the lowest price seen for that route and class on the travel date, in EGP, excluding extra services (a starting price, not a fixed fare). Fares across other dates were not checked.",
   "trainsNote": "ENR: 1,482 زوجًا موجّهًا من 39 نقطة قيام، 19,896 صفًّا لتاريخ سفر 2026-12-13، قراءة 2026-12-12 من obs.enr.gov.eg، صفر أخطاء. 38 محطة من src/data/enrStations.js زائد محطة منطقة الأجرة (40020، صعيد مصر) اللي صفوف 2026-12-09 نفسها بتستخدمها. الصفوف كلها من نفس المصدر الرسمي، والأسماء زي ما المشغل بيبعتها.",
   "superjetNote": "Super Jet: 409 صفًّا لتاريخ 2026-12-14، قراءة 2026-12-13 من محرّك الحجز بتاع المشغّل نفسه (superjet-eg.com/api/booking/search-trips، من غير مفتاح)، 41 نقطة قيام، صفر أخطاء. صف واحد لكل زوج محطات × درجة، والانطلاقاات محفوظة في departureCount. الدرجات زي ما المصدر بيسميها: 5stars 322 صفًّا، RoyalStars 35، VIP 52 — VIP مش مستبعد لأن التطبيق ماعندهوش قاموس درجات (TransportPrices.jsx بيطبع serviceClass كنص حر) والمصدر بينشر سعره. مفيش أسماء محطات إنجليزي عند المصدر، فالصفوف فيها originAr/destinationAr/stopsAr بس ومفيش اسم مخترع؛ ومفيش durationMinutes لأن timeInMinutes بيتغيّر حسب نقطة القيام المسؤول عنها. آخر صفوف سوبر جيت قبل كده كانت 225 صفًّا لتاريخ 2026-12-07 واتشالت مع المجموعة في 12 ديسمبر لأن محرّك Distribusion كان بيرفض أي طلب من غير رقم التاجر بتاعهم؛ المصدر ده مالوش الشرط ده، والقراءة اتحققت بملفات الـsha256 في MERGE.md (41 ملف، 409 صفوف).",
@@ -26,10 +26,10 @@
     "fetchedTo": "2026-12-14"
    },
    "trains": {
-    "travelDate": "2026-12-13",
-    "fetchedAt": "2026-12-12",
-    "fetchedFrom": "2026-12-12",
-    "fetchedTo": "2026-12-12"
+    "travelDate": "2026-12-15",
+    "fetchedAt": "2026-12-14",
+    "fetchedFrom": "2026-12-14",
+    "fetchedTo": "2026-12-14"
    },
    "busesByDate": {
     "2026-12-14": {
@@ -44,8 +44,8 @@
   "superJetDecimalNote": "Super Jet startFrom is the Distribusion raw price in minor units (piastres) divided by 100: raw 37749 is stored as 377.49, matched at 100x against the operator's published page on three fares (80890->808.90, 53927->539.27, 48534->485.34). Go Bus rows are whole EGP with no conversion. The two conventions differ on purpose and neither is a defect. (التفصيل في priceUnitNote.)",
   "travelDateBuses": "2026-12-14",
   "fetchedAtBuses": "2026-12-13",
-  "travelDateTrains": "2026-12-13",
-  "fetchedAtTrains": "2026-12-12",
+  "travelDateTrains": "2026-12-15",
+  "fetchedAtTrains": "2026-12-14",
   "primumNote": "PRIMUM VIP: class 1087711519230591973, operator string «PRI VIP» (localization ar PRI VIP / en PRIMUM), created 2025-08-19, 461 rows on trains 2011, 996, 2010, 997, 1091, 1092, 905, 916, fares 150-700 EGP. The label is the operator's own and is not translated. HYPOTHESIS (unproven): the 454 rows dropped from the 2026-12-02 export as an unnamed ENR class are these same rows, which would make this a filter we got wrong rather than a class we never saw. Evidence: 454 dropped then against 461 now, same 8 trains, and the class carries a name in today's payload. What would settle it: the raw 2026-12-02 API payloads. Source panel line: «فئة PRI VIP (PRIMUM) من ENR، كود الدرجة 1087711519230591973، أُنشئت 2025-08-19».",
   "busSetsNote": "الأتوبيسات مجموعتان، واحدة لكل يوم سفر: يوم 12/12 فيه 1,005 صفًّا (56 نقطة قيام)، ويوم 13/12 فيه 1,022 صفًّا (55 نقطة) اتقرأ يوم 12/12. مجموعة 07/12 اتشالت يوم 12/12 بملفاتها الـ115 لأن يوم سفرها عدّى. المجموعتان في `buses.sets[التاريخ]` بمشاهيرهما وملفاتهما وتاريخ قراءتهما، والقائمة تعرض اختيار اليوم قبل اختيار نقطة القيام، والافتراضي أحدث يوم (13/12).",
   "intercityImportNote": "قراءة 2026-12-06 لملف أسعار الأتوبيسات المجمّع (4,388 صفًّا لعشرة مشغلين على ثلاثة أيام سفر). 3,435 صفًّا من سبعة مشغلين لقيت لها اسم محطة عربي على صفحة المشغل نفسه، وبقت 1,542 صفًّا بعد التجميع. 953 صفًّا ما دخلتش: سوبر جيت (400) موجود أصلًا بصفوف Distribusion، وBlue Bus (295) وOtobeesy (258) ما ظهرش عندهم اسم محطة عربي على صفحاتهم، فالصفوف دي اتسابت برة وما اتقدّرش لها اسم. 70 مجموعة كان فيها أكتر من سعر، وstartFrom هو أقل سعر فيها وdepartureCount عدد الانطلاقاات. 117 صفًّا المشغل ما نشرش لهم درجة، فالدرجة مش موجودة في الصف خالص ومش مكتوب مكانها أي حاجة. seats_left مش منقول في أي صف.",
@@ -55,7 +55,7 @@
   "busCoverage1212Note": "جوباص بتعرض 57 محطة للبيع أونلاين من 62 محطة عندها، فأزواج الاتجاهين الممكنة 3,782. قراءة 2026-12-08 غطت 609 زوج منها (1,003 صف بأسماء الدرجات اللي الشركة نفسها بتستخدمها). الـ3,173 الباقيين مفيهمش صف، والشاشة بتقول كده بالرقم."
  },
  "trains": {
-  "total": 19896,
+  "total": 19870,
   "origins": [
    {
     "origin": "ابوتشت",
@@ -65,7 +65,7 @@
    {
     "origin": "ادفو",
     "file": "train-02.json",
-    "rows": 583
+    "rows": 584
    },
    {
     "origin": "اسنا",
@@ -80,17 +80,17 @@
    {
     "origin": "اسيوط",
     "file": "train-05.json",
-    "rows": 889
+    "rows": 894
    },
    {
     "origin": "الاسكندريه",
     "file": "train-06.json",
-    "rows": 575
+    "rows": 567
    },
    {
     "origin": "الاقصر",
     "file": "train-07.json",
-    "rows": 736
+    "rows": 737
    },
    {
     "origin": "البلينا",
@@ -100,7 +100,7 @@
    {
     "origin": "الجيزه",
     "file": "train-09.json",
-    "rows": 918
+    "rows": 917
    },
    {
     "origin": "الزقازيق",
@@ -110,7 +110,7 @@
    {
     "origin": "القاهره",
     "file": "train-11.json",
-    "rows": 1242
+    "rows": 1230
    },
    {
     "origin": "المراغه",
@@ -140,7 +140,7 @@
    {
     "origin": "بنها",
     "file": "train-17.json",
-    "rows": 432
+    "rows": 428
    },
    {
     "origin": "بني سويف",
@@ -170,7 +170,7 @@
    {
     "origin": "دمنهور",
     "file": "train-23.json",
-    "rows": 401
+    "rows": 399
    },
    {
     "origin": "دمياط",
@@ -180,17 +180,17 @@
    {
     "origin": "سوهاج",
     "file": "train-25.json",
-    "rows": 838
+    "rows": 845
    },
    {
     "origin": "سيدي جابر",
     "file": "train-26.json",
-    "rows": 571
+    "rows": 563
    },
    {
     "origin": "صعيد مصر",
     "file": "train-27.json",
-    "rows": 886
+    "rows": 881
    },
    {
     "origin": "طما",
@@ -200,7 +200,7 @@
    {
     "origin": "طنطا",
     "file": "train-29.json",
-    "rows": 589
+    "rows": 587
    },
    {
     "origin": "طهطا",
@@ -210,7 +210,7 @@
    {
     "origin": "قنا",
     "file": "train-31.json",
-    "rows": 736
+    "rows": 737
    },
    {
     "origin": "قوص",
@@ -250,12 +250,12 @@
    {
     "origin": "نجع حمادي",
     "file": "train-39.json",
-    "rows": 759
+    "rows": 760
    }
   ],
-  "note": "قطارات 2026-12-13: 19,896 صفًّا على 39 نقطة قيام، قراءة 2026-12-12 من obs.enr.gov.eg. مجموعة واحدة في الملف، مش مجموعة لكل يوم زي الأتوبيسات: الشجرة بتحمل قراءة قطارات واحدة، والقراءة الجديدة بتحل مكان القديمة (2026-12-09) لأن يوم سفرها عدّى.",
+  "note": "قطارات 2026-12-15: 19,870 صفًّا على 39 نقطة قيام، قراءة 2026-12-14 من obs.enr.gov.eg. مجموعة واحدة في الملف، مش مجموعة لكل يوم زي الأتوبيسات: الشجرة بتحمل قراءة قطارات واحدة، والقراءة الجديدة بتحل مكان القديمة (2026-12-13) لأن يوم سفرها عدّى.",
   "dates": [
-   "2026-12-13"
+   "2026-12-15"
   ]
  },
  "buses": {

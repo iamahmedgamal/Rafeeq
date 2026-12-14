@@ -90,10 +90,10 @@ test('the cache key differs between two sets with different dates', () => {
   const split = { meta: { sets: { buses: { travelDate: '2026-12-12', fetchedAt: '2026-12-08' }, trains: { travelDate: '2026-12-13', fetchedAt: '2026-12-12' } } } }
   assert.notEqual(snapshotKey(split, 'bus'), snapshotKey(split, 'train'))
   // The key is the set's own dates, not the kind. On the live index the two sections are dated apart now (buses travel
-  // 2026-12-14 read 2026-12-13 to 2026-12-14, trains 2026-12-13 read 2026-12-12), so the keys differ and each section
+  // 2026-12-14 read 2026-12-13 to 2026-12-14, trains 2026-12-15 read 2026-12-14), so the keys differ and each section
   // still stores under its own storage key, so neither can read the other's cache entry.
   assert.equal(snapshotKey(idx, 'bus'), '2026-12-14|2026-12-13|2026-12-14')
-  assert.equal(snapshotKey(idx, 'train'), '2026-12-13|2026-12-12|2026-12-12')
+  assert.equal(snapshotKey(idx, 'train'), '2026-12-15|2026-12-14|2026-12-14')
 })
 
 test('trains are never dated from the scalar pair when the set is missing', () => {
