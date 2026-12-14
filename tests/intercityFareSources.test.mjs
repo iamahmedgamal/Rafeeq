@@ -50,7 +50,6 @@ test('a row with no fare date prints no price and says so', () => {
 // that is not on it must carry its own separate proof, which is what stops this from decaying back into
 // «some row somewhere still has a second link» while the rest lose theirs one patch at a time.
 const SAME_PAGE_PROOF_ALLOWED = new Set([
-  'ic_bluebus_alex',
   'ic_bluebus_alex_cai',
   'ic_bluebus_alex_hrg',
   'ic_bluebus_alexandria_assiut',
@@ -63,7 +62,6 @@ const SAME_PAGE_PROOF_ALLOWED = new Set([
   'ic_bluebus_cairo_el_tor',
   'ic_bluebus_cairo_ras_ghareb',
   'ic_bluebus_cairo_sahl_hasheesh',
-  'ic_bluebus_dahab',
   'ic_bluebus_dahab_cairo',
   'ic_bluebus_dahab_giza',
   'ic_bluebus_giza_assiut',
@@ -79,8 +77,6 @@ const SAME_PAGE_PROOF_ALLOWED = new Set([
   'ic_bluebus_luxor',
   'ic_bluebus_luxor_cairo',
   'ic_bluebus_luxor_giza',
-  'ic_bluebus_qena',
-  'ic_bluebus_qus',
   'ic_bluebus_sahl_hasheesh_cairo',
   'ic_bluebus_sharm_el_sheikh_alexandria',
   'ic_bluebus_sharm_el_sheikh_cairo',
@@ -122,7 +118,14 @@ const SEARCH_PRICED_NO_PAGE = new Set([
   'ic_gobus_portsaid',
   'ic_gobus_smouha',
   'ic_gobus_miami',
-  'ic_gobus_mashraba',])
+  'ic_gobus_mashraba',
+  'ic_bluebus_giza_qus',
+  'ic_bluebus_giza_el_tor',
+  'ic_bluebus_giza_qena',
+  'ic_bluebus_giza_ras_ghareb',
+  'ic_bluebus_giza_sahl_hasheesh',
+  'ic_bluebus_sahl_hasheesh_giza',
+])
 
 test('a line priced only by the operator search keeps no fare, and its trip prices live in their own file', () => {
   const prices = JSON.parse(readFileSync('src/data/intercityTripPrices.json', 'utf8'))

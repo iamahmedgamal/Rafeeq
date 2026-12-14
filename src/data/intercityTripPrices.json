@@ -1825,5 +1825,102 @@
     "class": null
    }
   ]
+ },
+ "ic_bluebus_giza_qus": {
+  "travelDate": "2026-12-15",
+  "readAt": "2026-12-14T13:57:53+02:00",
+  "source": "https://book.distribusion.com/result?departureCity=EGSPX&arrivalCity=EGAMK&retailerPartnerNumber=928648&locale=en&currency=EGP&departureDate=2026-12-15&departureTime=00%3A00",
+  "trips": [
+   {
+    "time": "00:15",
+    "class": "Business Class",
+    "price": 800
+   },
+   {
+    "time": "19:00",
+    "class": "Comfort Class",
+    "price": 543
+   },
+   {
+    "time": "20:00",
+    "class": "Comfort Class",
+    "price": 543
+   }
+  ]
+ },
+ "ic_bluebus_giza_el_tor": {
+  "travelDate": "2026-12-15",
+  "readAt": "2026-12-14T21:04:00+02:00",
+  "source": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSPX&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGETO&search_bounds[0][departure_date]=2026-12-15&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&retailerPartnerNumber=928648",
+  "trips": [
+   {
+    "time": "01:15",
+    "class": "First Class",
+    "price": 1118
+   }
+  ]
+ },
+ "ic_bluebus_giza_qena": {
+  "travelDate": "2026-12-15",
+  "readAt": "2026-12-14T21:04:00+02:00",
+  "source": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSPX&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGQEN&search_bounds[0][departure_date]=2026-12-15&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&retailerPartnerNumber=928648",
+  "trips": [
+   {
+    "time": "19:00",
+    "class": "Comfort Class",
+    "price": 532
+   },
+   {
+    "time": "20:00",
+    "class": "Comfort Class",
+    "price": 532
+   }
+  ]
+ },
+ "ic_bluebus_giza_ras_ghareb": {
+  "travelDate": "2026-12-15",
+  "readAt": "2026-12-14T21:04:00+02:00",
+  "source": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSPX&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGRGA&search_bounds[0][departure_date]=2026-12-15&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&retailerPartnerNumber=928648",
+  "trips": [
+   {
+    "time": "02:00",
+    "class": "First Prime Class",
+    "price": 1075
+   },
+   {
+    "time": "04:00",
+    "class": "First Prime Class",
+    "price": 1075
+   },
+   {
+    "time": "15:00",
+    "class": "Comfort Class",
+    "price": 455
+   }
+  ]
+ },
+ "ic_bluebus_giza_sahl_hasheesh": {
+  "travelDate": "2026-12-15",
+  "readAt": "2026-12-14T21:04:00+02:00",
+  "source": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSPX&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGSHE&search_bounds[0][departure_date]=2026-12-15&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&retailerPartnerNumber=928648",
+  "trips": [
+   {
+    "time": "02:00",
+    "class": "First Prime Class",
+    "price": 1414
+   }
+  ]
+ },
+ "ic_bluebus_sahl_hasheesh_giza": {
+  "travelDate": "2026-12-15",
+  "readAt": "2026-12-14T21:04:00+02:00",
+  "source": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSHE&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGSPX&search_bounds[0][departure_date]=2026-12-15&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&retailerPartnerNumber=928648",
+  "trips": [
+   {
+    "time": "13:00",
+    "class": "First Prime Class",
+    "price": 1414
+   }
+  ]
  }
 }

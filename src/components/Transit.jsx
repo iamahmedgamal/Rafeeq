@@ -834,10 +834,15 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
 
     {sub==='intercity'&&(()=>{
       const allIc=mergeById(INTERCITY_BUSES,remoteIntercity,{validate:(row,cloud)=>rowPasses('intercityData',row)&&intercityFarePasses(cloud||row)})
-      const companies=[ALL,...Array.from(new Set(allIc.map(x=>x.company).filter(Boolean)))]
-      const froms=[ALL,...Array.from(new Set(allIc.map(x=>x.from).filter(Boolean)))]
-      const tos=[ALL,...Array.from(new Set(allIc.map(x=>x.to).filter(Boolean)))]
-      const filtered=allIc.filter(x=>{
+      // الحقول الناقصة في الصف بالاسم، عشان البطاقة تقول الناقص إيه بدل ما القارئ يخمّنه.
+      const icMissingFields=x=>[x.fareVerifiedAt?null:'السعر',String(x.stations||'').trim()?null:'المحطات',x.scheduleVerifiedAt?null:'المواعيد'].filter(Boolean)
+      // صف من غير سعر موثّق ومن غير محطات مش بيفيد حد: بيتشال من القسم خالص.
+      // اللي عنده سعر ومحطات وناقصه المواعيد بيفضل ظاهر، وعليه وسم «بيانات ناقصة».
+      const visibleIc=allIc.filter(x=>x.fareVerifiedAt||String(x.stations||'').trim())
+      const companies=[ALL,...Array.from(new Set(visibleIc.map(x=>x.company).filter(Boolean)))]
+      const froms=[ALL,...Array.from(new Set(visibleIc.map(x=>x.from).filter(Boolean)))]
+      const tos=[ALL,...Array.from(new Set(visibleIc.map(x=>x.to).filter(Boolean)))]
+      const filtered=visibleIc.filter(x=>{
         if(icCompany!==ALL&&x.company!==icCompany)return false
         if(icFrom!==ALL&&x.from!==icFrom)return false
         if(icTo!==ALL&&x.to!==icTo)return false
@@ -883,6 +888,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
             <span className="font-extrabold text-sm text-nile dark:text-white">{item.company}</span>
             <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-brand/15">{item.badge}</span>
           </div>
+          {icMissingFields(item).length>0&&<p data-testid="intercity-incomplete" className="rounded-xl bg-amber-50 px-2 py-1 text-xs font-bold leading-5 text-amber-800 dark:bg-amber-900/20 dark:text-amber-200">بيانات ناقصة: {icMissingFields(item).join(' · ')} — الباقي على موقع الشركة.</p>}
           <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{item.route}</p>{item.contentEdit?.verification==='unconfirmed'?<p data-testid="intercity-manual-entry" className="text-xs leading-6 text-amber-800 dark:text-amber-200">اتعدّلت يدويًا ولسه ما اتأكدتش · <bdi>{arDate(item.contentEdit.sourceDate)}</bdi>. مش تأكيد سعر أو مقاعد أو جدول دائم.</p>:null}{item.catalogBatch&&<p className="text-xs text-amber-800 dark:text-amber-200">نص مسار من استيراد إداري مراجع، مش تأكيد جدول دائم أو سعر أو مقاعد.</p>}
           <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
             {/* The number leads and its provenance sits under it in grey: a person reads «كام» first, then
