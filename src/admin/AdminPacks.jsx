@@ -7,7 +7,7 @@ import { apiUrl } from '../utils/apiBase'
 import { adminApi } from './api'
 import { Button, Card, PageHeader } from './ui'
 import ConfirmModal from '../components/ui/ConfirmModal'
-import { packRows, packDiffers, packVersionText, publishedAtText, publisherText, publishResultText, countText, sizeBlockText, packLabel, packReaderLine, droppedText, PACK_ROW_CAP } from './packPublishText'
+import { packRows, packDiffers, packVersionText, publishedAtText, publisherText, publishResultText, countText, sizeBlockText, packLabel, packReaderLine, droppedText, isHiddenPack, PACK_ROW_CAP } from './packPublishText'
 
 // The server has had a staff-only `publish_packs` action and no screen calling it, so the pack channel was empty and
 // every device kept using whatever it had. This is the door: it shows how many rows each class would publish, blocks
@@ -85,8 +85,8 @@ export default function AdminPacks({ publishedBuild = null }) {
     return () => { epoch.current++ }
   }, [])
 
-  const collections = previewState === 'ready' && Array.isArray(preview?.collections) ? preview.collections : []
-  const documents = previewState === 'ready' && Array.isArray(preview?.documents) ? preview.documents : []
+  const collections = previewState === 'ready' && Array.isArray(preview?.collections) ? preview.collections.filter(item => !isHiddenPack(item?.name)) : []
+  const documents = previewState === 'ready' && Array.isArray(preview?.documents) ? preview.documents.filter(item => !isHiddenPack(item?.name)) : []
   // A read that came back with no classes is not a read that found everything under the cap.
   const collectionsMissing = previewState === 'ready' && !collections.length
   const blocked = previewState !== 'ready' || !preview?.gate?.ok || collectionsMissing
@@ -95,7 +95,22 @@ export default function AdminPacks({ publishedBuild = null }) {
     : collectionsMissing
       ? 'الخادم رجّع قراءة من غير أي قسم، فمش عارفين حجم اللي هيتنشر. النشر مقفول لحد قراءة ناجحة.'
       : sizeBlockText(preview?.gate)
-  const storedBuildNumber = Number(publishedBuild) > 0 ? Number(publishedBuild) : 0
+  // The build in settings/app is read here rather than taken from the shell: the shell reads settings once at load, so
+  // a save on the release screen left this line printing the old build until a full refresh (14 Dec 2026). A failed read
+  // falls back to the prop, and neither is invented when both are missing.
+  const [storedBuild, setStoredBuild] = useState(null)
+  useEffect(() => {
+    let alive = true
+    getDocFromServer(doc(db, 'settings', 'app'))
+      .then(snapshot => {
+        if (!alive) return
+        const value = Number(snapshot.exists() ? snapshot.data()?.latestBuild : 0)
+        setStoredBuild(Number.isFinite(value) && value > 0 ? value : null)
+      })
+      .catch(() => { if (alive) setStoredBuild(null) })
+    return () => { alive = false }
+  }, [])
+  const storedBuildNumber = storedBuild || (Number(publishedBuild) > 0 ? Number(publishedBuild) : 0)
   // Which builds can read a pack is a fact about the release, not about this screen. The stored value in settings
   // only moves when that form is saved, so it was printing 385 while the release route served 398 (2026-12-09).
   // The line now prints the build the release route serves, names the stored value when it lags, and says unread

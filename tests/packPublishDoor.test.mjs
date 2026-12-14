@@ -1,18 +1,35 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { packLabel, packVersionText, publishedAtText, publisherText, packRows, packDiffers, publishResultText, droppedText, PACK_LABELS, countText, sizeBlockText, PACK_ROW_CAP } from '../src/admin/packPublishText.js'
+import { packLabel, packVersionText, publishedAtText, publisherText, packRows, packDiffers, publishResultText, droppedText, PACK_LABELS, countText, sizeBlockText, PACK_ROW_CAP, HIDDEN_PACK_CLASSES, isHiddenPack } from '../src/admin/packPublishText.js'
 import { stampPublisher, renderPacks, PACK_INDEX_PATH, packSizeGate, PACK_COLLECTIONS } from '../server/_packs.js'
 import { PACK_CLASSES } from '../src/utils/packManifest.js'
 
 const now = () => '2026-12-07T00:00:00.000Z'
 
-test('every pack class the server can publish has an Arabic name', () => {
-  for (const name of PACK_CLASSES) {
+test('every pack class the console lists has an Arabic name', () => {
+  const visible = PACK_CLASSES.filter(name => !isHiddenPack(name))
+  assert.ok(visible.length > 0)
+  for (const name of visible) {
     assert.equal(typeof PACK_LABELS[name], 'string', name)
     assert.notEqual(packLabel(name), name)
   }
   assert.equal(packLabel('legacyClass'), 'legacyClass')
+})
+
+// Owner decision, 14 Dec 2026: the console does not manage family guides. A hidden class must not surface through any
+// of the strings the publishing screen renders, so a later table cannot bring it back one row at a time.
+test('a hidden pack class never reaches a console row, a block sentence, or a dropped-row notice', () => {
+  assert.deepEqual([...HIDDEN_PACK_CLASSES], ['familyGuides'])
+  assert.equal(isHiddenPack('familyGuides'), true)
+  assert.equal(isHiddenPack('services'), false)
+  assert.equal(PACK_LABELS.familyGuides, undefined)
+  assert.equal(packRows({ packs: { familyGuides: 'a1b2c3d4e5f60718' } }, null).length, PACK_CLASSES.length - HIDDEN_PACK_CLASSES.length)
+  assert.equal(packRows(null, null).some(row => row.name === 'familyGuides'), false)
+  const block = sizeBlockText({ ok: false, over: [{ name: 'familyGuides', rows: 900 }], unread: ['familyGuides'] })
+  assert.equal(block.includes('familyGuides'), false)
+  assert.equal(block.includes(packLabel('familyGuides')), false)
+  assert.equal(droppedText([{ class: 'familyGuides', id: 'row-1' }]), '')
 })
 
 test('a published version reads as a short hash, an unpublished one says so', () => {
@@ -32,14 +49,13 @@ test('the publish record names its time and its publisher, or says which is miss
 
 test('rows carry both what was published and what the server serves, and only disagree when both exist', () => {
   const rows = packRows({ packs: { services: 'a1b2c3d4e5f60718' } }, { packs: { services: 'ffff0000aaaa1111', transitData: 'b' } })
-  assert.equal(rows.length, PACK_CLASSES.length)
+  assert.equal(rows.length, PACK_CLASSES.length - HIDDEN_PACK_CLASSES.length)
   const services = rows.find(r => r.name === 'services')
   assert.equal(services.published, 'a1b2c3d4e5f60718')
   assert.equal(services.served, 'ffff0000aaaa1111')
   assert.equal(packDiffers(services), true)
   assert.equal(packDiffers(rows.find(r => r.name === 'transitData')), false)
-  assert.equal(packDiffers(rows.find(r => r.name === 'familyGuides')), false)
-  assert.deepEqual(packRows(null, null).map(r => r.published), PACK_CLASSES.map(() => ''))
+  assert.deepEqual(packRows(null, null).map(r => r.published), rows.map(() => ''))
 })
 
 test('a publish result counts the classes it wrote, and refuses to claim a publish that wrote none', () => {

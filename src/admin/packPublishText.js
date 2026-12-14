@@ -1,6 +1,12 @@
 import { arDateTime } from '../utils/dateFormat.js'
 import { PACK_CLASSES } from '../utils/packManifest.js'
 
+// Owner decision, 14 Dec 2026: the console does not manage family guides. The pack class stays in the app and the
+// server still renders it on a publish; the console simply never lists it, names it in a block, or counts it. One
+// list, so a class cannot be hidden in one table and shown in another.
+export const HIDDEN_PACK_CLASSES = Object.freeze(['familyGuides'])
+export const isHiddenPack = name => HIDDEN_PACK_CLASSES.includes(name)
+
 // The publishing door has one job: say what is live, what a publish would change, and who published last. The names
 // below are the same Arabic names the rest of the dashboard uses for these surfaces.
 export const PACK_LABELS = Object.freeze({
@@ -9,8 +15,7 @@ export const PACK_LABELS = Object.freeze({
   cairoBusTariff: 'أسعار أتوبيس النقل العام',
   services: 'الخدمات الحكومية',
   transitData: 'بيانات المواصلات',
-  intercityData: 'بيانات السفر بين المحافظات',
-  familyGuides: 'أدلة الأسرة'
+  intercityData: 'بيانات السفر بين المحافظات'
 })
 
 export const packLabel = name => PACK_LABELS[name] || name
@@ -30,7 +35,7 @@ export const publisherText = value => (typeof value === 'string' && value ? valu
 export function packRows(index, served) {
   const mine = index?.packs && typeof index.packs === 'object' ? index.packs : {}
   const theirs = served?.packs && typeof served.packs === 'object' ? served.packs : {}
-  return PACK_CLASSES.map(name => ({
+  return PACK_CLASSES.filter(name => !isHiddenPack(name)).map(name => ({
     name,
     label: packLabel(name),
     published: typeof mine[name] === 'string' ? mine[name] : '',
@@ -48,8 +53,8 @@ export const PACK_ROW_CAP = 600
 // Says which class is over, with its exact number, and what unblocks it. Empty string when the publish is open.
 export function sizeBlockText(gate, cap = PACK_ROW_CAP) {
   if (!gate || gate.ok) return ''
-  const over = (Array.isArray(gate.over) ? gate.over : []).map(item => `${packLabel(item.name)} فيها ${item.rows} سجل`)
-  const unread = (Array.isArray(gate.unread) ? gate.unread : []).map(name => `عدد سجلات ${packLabel(name)} مش مقروء`)
+  const over = (Array.isArray(gate.over) ? gate.over : []).filter(item => !isHiddenPack(item?.name)).map(item => `${packLabel(item.name)} فيها ${item.rows} سجل`)
+  const unread = (Array.isArray(gate.unread) ? gate.unread : []).filter(name => !isHiddenPack(name)).map(name => `عدد سجلات ${packLabel(name)} مش مقروء`)
   const parts = [...over, ...unread]
   if (!parts.length) return ''
   return `النشر مقفول: ${parts.join('، و')}. الحد ${cap} سجل للقسم، والباكدج الناقصة مش بتتنشر. لازم القسم ينزل تحت الحد الأول.`
@@ -73,7 +78,7 @@ export function packReaderLine({ releaseState = 'error', releaseBuild = 0, store
 // A publish that refuses rows says which ones, by id, before and after the press: a row that disappears without a
 // word is the one failure this screen exists to prevent.
 export function droppedText(dropped) {
-  const list = Array.isArray(dropped) ? dropped.filter(row => row && typeof row === 'object') : []
+  const list = Array.isArray(dropped) ? dropped.filter(row => row && typeof row === 'object' && !isHiddenPack(row.class)) : []
   if (!list.length) return ''
   const named = list.slice(0, 6).map(row => `${packLabel(row.class)} · ${row.id || row.name || 'بدون هوية'}`)
   const rest = list.length > named.length ? ` وغيرهم ${list.length - named.length}` : ''
