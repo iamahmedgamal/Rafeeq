@@ -6,3 +6,16 @@ export function isPanelHost(hostname) {
   const h = String(hostname || '').toLowerCase()
   return PANEL_HOST_NAMES.some(n => h === `${n}.pages.dev` || (h.endsWith(`.${n}.pages.dev`) && h.split('.').length === 4))
 }
+
+// The one place that decides whether the console opens. A panel host opens it at the root; the hash '#admin'
+// opens it on a local build so a developer can reach it, and on nothing else: on the public site it would open a
+// console the write guard refuses, and a refused console reads as a broken one. Those visits get a signpost instead.
+export const PANEL_OFFICIAL_ORIGIN = 'https://ijimmy.pages.dev'
+
+export function adminGate({ hash = '', hostname = '', playBuild = false, adminPreview = false, localHost = false } = {}) {
+  const panel = isPanelHost(hostname)
+  const wantsAdmin = !playBuild && (hash === '#admin' || (panel && !adminPreview))
+  if (!wantsAdmin) return 'app'
+  if (panel || localHost) return 'console'
+  return 'wrong-host'
+}

@@ -5,7 +5,8 @@ import ErrorBoundary from './components/ui/ErrorBoundary'
 import { usePublishedConfig } from './utils/publishedConfig'
 import { liveConfiguration, liveSection } from './utils/liveControl'
 import SiteLanding from './site/SiteLanding'
-import { isPanelHost } from './utils/panelHosts'
+import { isPanelHost, adminGate, PANEL_OFFICIAL_ORIGIN } from './utils/panelHosts'
+import { isLocalHost } from './previewReadonly'
 
 // Public landing-only build: the app, dashboard and directory chunks (and the data tables they import) are not built at all.
 const PANEL = typeof location !== 'undefined' && isPanelHost(location.hostname)
@@ -121,6 +122,18 @@ function PublicDirectoryPage({kind, initialId = ''}) {
   </main>
 }
 
+// The console is refused on a host that cannot write, so this page is a signpost rather than a console that looks
+// broken. Ahmed may have the old '#admin' route bookmarked; the link is what he needs, not a silent redirect.
+function AdminWrongHost() {
+  return (
+    <main dir="rtl" className="mx-auto flex min-h-screen max-w-xl flex-col items-center justify-center gap-3 px-6 text-center">
+      <h1 className="text-lg font-extrabold">لوحة التحكم مش من هنا</h1>
+      <p className="text-sm text-slate-600 dark:text-slate-300">افتحها من دومين اللوحة، والكتابة فيه شغالة.</p>
+      <a href={PANEL_OFFICIAL_ORIGIN} className="rounded-md bg-brand px-4 py-2 text-sm font-bold text-white">افتح لوحة التحكم من ijimmy.pages.dev</a>
+    </main>
+  )
+}
+
 export default function RafeeqRoot() {
   const [hash, setHash] = useState(location.hash)
   const { theme, setTheme } = useTheme()
@@ -131,8 +144,10 @@ export default function RafeeqRoot() {
   }, [])
   const native = window.Capacitor?.isNativePlatform?.()
   const preview = new URLSearchParams(location.search).get('admin_preview') === '1'
-  const admin = !PLAY_BUILD && (hash === '#admin' || (PANEL && !preview))
+  const gate = adminGate({ hash, hostname: location.hostname, playBuild: PLAY_BUILD, adminPreview: preview, localHost: isLocalHost(location.hostname) })
+  const admin = gate === 'console'
   if (LANDING_ONLY) return <Landing theme={theme} setTheme={setTheme}/>
+  if (gate === 'wrong-host') return <AdminWrongHost/>
   if (!admin && !native && !preview) {
     const params=new URLSearchParams(location.search)
     if (params.get('directory')==='products'||params.has('card')) {

@@ -9,7 +9,7 @@
 //
 // Reads are untouched: the whole point of a preview is to look at real data.
 
-export const PRODUCTION_HOSTS = ['ijimmy.pages.dev']
+export const PRODUCTION_HOSTS = ['ijimmy.pages.dev', 'rafeeq-panel.pages.dev']
 export const LOCAL_HOSTS = ['localhost', '127.0.0.1', '::1', '[::1]']
 
 const lower = host => String(host == null ? '' : host).trim().toLowerCase()
