@@ -7,7 +7,7 @@
 import { packClient } from './packClient.js'
 import { packDocumentAcceptable } from './packValidation.js'
 
-export const PACK_DOCUMENT_KINDS = Object.freeze(['appContent', 'brandReference', 'cairoBusTariff'])
+export const PACK_DOCUMENT_KINDS = Object.freeze(['appContent', 'brandReference', 'cairoBusTariff', 'prayerCard'])
 
 async function acceptFor(kind) {
   if (kind === 'appContent') {
@@ -21,6 +21,10 @@ async function acceptFor(kind) {
   if (kind === 'cairoBusTariff') {
     const { normalizeTransitFares } = await import('./transitFarePublication.js')
     return packDocumentAcceptable(normalizeTransitFares)
+  }
+  if (kind === 'prayerCard') {
+    const { prayerCardBackgrounds } = await import('./prayerCardBackground.js')
+    return packDocumentAcceptable(prayerCardBackgrounds)
   }
   return null
 }

@@ -34,8 +34,8 @@ export function hijriForDay(dateKey, { calendarDay = null, egypt = false } = {})
     // An estimated day still carries a date so nothing goes blank; it is not settled, so no occasion is
     // asserted on it and the caller shows it as a estimate.
     return hasDay
-      ? { date: `${e.day}-${e.month}-${e.year}`, resolved: e.resolved === true, estimated: e.estimated === true }
-      : { date: '', resolved: false }
+      ? { date: `${e.day}-${e.month}-${e.year}`, resolved: e.resolved === true, estimated: e.estimated === true, source: e.source || '', sourceKind: e.sourceKind || '' }
+      : { date: '', resolved: false, source: '', sourceKind: '' }
   }
   const api = String(calendarDay?.hijri || '')
   return { date: api, resolved: /^\d{1,2}-\d{1,2}-\d{4}$/.test(api) }

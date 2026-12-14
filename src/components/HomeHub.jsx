@@ -2,8 +2,12 @@ import { prayerCityLabel, PRAYER_CITY_COORDS } from '../utils/prayerCities'
 import { dayCardTileTitle, homeTilesWithDayCard } from '../utils/homeTiles'
 import { hijriHomeLabel } from '../utils/hijriEgypt'
 import { dayTimesUsable } from '../utils/highLatitude'
-import { dayHijri, hijriLineForDay } from '../utils/dailyEvents'
-import { arDateTime, hijriWords, weekdayAr, remainingAr, arDate, todayIso } from '../utils/dateFormat'
+import { dayHijri, hijriLineForDay, nextDateKey } from '../utils/dailyEvents'
+import { liveLineForDay } from '../utils/liveLine'
+import { activePrayerCardBackground, prayerCardBackgrounds } from '../utils/prayerCardBackground'
+import { usePublishedConfig } from '../utils/publishedConfig'
+import PrayerCardFace from './PrayerCardFace'
+import { arDateTime, hijriWords, weekdayAr, remainingAr, remainingClock, arDate, todayIso } from '../utils/dateFormat'
 import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -17,7 +21,7 @@ import { getCoordsIfAllowed, getLocationPermissionState, LOCATION_DENIED_HINT, o
 import { haptic } from '../utils/haptics'
 import { formatPrayerTime, localDateKey } from '../utils/prayerCalendar'
 import { loadPrayerSchedule, prayerCityPreference, prayerCountryCityPreference, prayerCountryPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
-import { clearObsoleteGpsPrayerNotifications, scheduleWorshipNotifications } from '../utils/notificationPrefs'
+import { clearObsoleteGpsPrayerNotifications, FRIDAY_KAHF_LINE, scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { syncAllWidgets } from '../utils/widgets'
 import { expensesCardCaption, expensesWidgetData } from '../utils/expensesStore'
 import HomeSectionsHeader from './HomeSectionsHeader'
@@ -44,6 +48,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const sectionActive=id=>liveSection(live,id).state==='active'
   const worshipActive=sectionActive('worship')
   const abroadActive=sectionActive('abroad')
+  const prayerCardBg=activePrayerCardBackground(usePublishedConfig('prayerCard',prayerCardBackgrounds))
   const [weather,setWeather]=useState(null)
   const {snapshot:fx}=useExchangeRates(abroadActive)
   const [,setTick]=useState(0)
@@ -233,6 +238,8 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const np=dayTimesUsable(pt)?dated.next:null
   const prayerProgress=dayTimesUsable(pt)?dated.progress:null
   const docVisible=usePageVisible()
+  const [clockMs,setClockMs]=useState(()=>Date.now())
+  useEffect(()=>{if(!docVisible)return;setClockMs(Date.now());const id=setInterval(()=>setClockMs(Date.now()),1000);return ()=>clearInterval(id)},[docVisible])
   const prayerPlace=pt?.locationIsGps
     ? (weather?.isGps&&weather.coordTag===pt.coordTag&&weather.city!=='موقعك الحالي'?weather.city:
         pt.gov&&!/GPS|موقعك الحالي/.test(pt.gov)?pt.gov:'حسب موقع الجهاز')
@@ -241,7 +248,16 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   // The fasting line reads the same resolved day as the date above it, and an unsettled day is passed as
   // unsettled so it can only say that the month edge is near.
   const todayHijriDay=pt?.dateKey===todayKey?dayHijri({dateKey:todayKey,calendarDay:todayCalendarDay,snapshot:pt}):null
-  const fr=todayHijriDay?.date?getFastingReminder(todayHijriDay.date,new Date(),pt.timezone,{unresolved:!todayHijriDay.resolved}):null
+  const fastingToday=todayHijriDay?.date?getFastingReminder(todayHijriDay.date,new Date(),pt.timezone,{unresolved:!todayHijriDay.resolved}):null
+  const tomorrowKey=nextDateKey(todayKey)
+  const tomorrowCalendarDay=calendar?.find?.(d=>d?.dateKey===tomorrowKey)||null
+  const tomorrowHijriDay=todayHijriDay?.date?dayHijri({dateKey:tomorrowKey,calendarDay:tomorrowCalendarDay,snapshot:pt}):null
+  const fr=todayHijriDay?.date?liveLineForDay({dateKey:todayKey,hijri:todayHijriDay.date,resolved:todayHijriDay.resolved,hijriSource:todayHijriDay.source,tomorrowHijri:tomorrowHijriDay?.date||'',tomorrowResolved:tomorrowHijriDay?.resolved===true,fasting:fastingToday}):null
+  const nextAtMs=np?new Date(np.at).getTime():NaN
+  const remainingMs=Number.isFinite(nextAtMs)?Math.max(0,nextAtMs-clockMs):null
+  const clockText=remainingMs===null?'':remainingClock(remainingMs)
+  const fridayLine=weekdayAr(new Date()).includes('جمعة')
+  const liveLine=fridayLine?(()=>{const [occasion,...rest]=FRIDAY_KAHF_LINE.split(' · ');return {occasion,detail:rest.join(' · ')}})():(fr&&fr.kind!=='boundary'?(()=>{const short=fr.detail.split('.')[0].trim();return {occasion:fr.title,detail:(short&&(fr.title+' · '+short).length<=32)?short:''}})():null)
   // The day of the next prayer, and only when it is not today: a countdown and a clock time say the rest.
   const npDay=np?.dateKey?prayerDayLabel(np.dateKey,todayKey,lang):''
   const hrs=np?Math.floor(np.minsLeft/60):0
@@ -305,29 +321,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
         «الجيزة» comes out of that green foot, and the place, its temperature and the dollar sit on one thin line
         under the card instead - so the card ends on its own surface now and the line carries both ends. */}
     <div className="space-y-2">
-      {worshipActive&&<section aria-label="النهارده" className="rf-prayer-card">
-        <button onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className={'rf-prayer-body rf-tap '+TAP+' '+align}>
-          <div className="flex items-center gap-2 text-[14px] font-normal leading-[18px]">
-            <span aria-hidden="true" className="rf-prayer-dot shrink-0"/>
-            <span className="min-w-0 truncate">{np?'الصلاة الجاية':'مواقيت الصلاة'}</span>
-          </div>
-          {np
-            ?<div className="mt-2 flex items-end justify-between gap-3">
-              <div className="min-w-0">
-                <p className="text-[18px] font-bold leading-[22px]">{np.label}{npDay?<span className="ms-1 text-[12px] font-normal" style={{color:'var(--rf-card-2nd-ink)'}}>{npDay}</span>:null}</p>
-                {/* The countdown flips once a minute. On a phone that stays open all day the flip must not run in
-                    a tab nobody is looking at, so it is keyed on the text only while the document is visible. */}
-                <p key={docVisible?remainingText:'still'} className={'mt-0.5 truncate text-[12px] font-normal leading-4'+(docVisible?' rf-tick':'')} style={{color:'var(--rf-card-2nd-ink)'}}>{remainingText}</p>
-              </div>
-              <p className="rf-num shrink-0 whitespace-nowrap text-[34px] font-bold leading-[34px]">{prayerClock}{prayerPeriod?<span className="ms-[3px] text-[16px] font-semibold leading-none">{prayerPeriod}</span>:null}</p>
-            </div>
-            :<><p className="mt-2 text-[18px] font-bold leading-[22px]">{t('tapForPrayer')}</p>{locDenied&&<p data-testid="home-location-denied" className="mt-1 text-[12px] font-normal leading-4" style={{color:'var(--rf-card-2nd-ink)'}}>{LOCATION_DENIED_HINT}</p>}</>}
-          {np&&prayerProgress&&<div role="progressbar" aria-label={`الوقت الباقي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={100-prayerProgress.pct} className="mt-auto h-1 w-full shrink-0 overflow-hidden rounded-full" style={{background:'var(--rf-card-amber-track)'}}>
-            <div className="rf-prayer-fill h-full rounded-full" style={{width:`${100-prayerProgress.pct}%`,background:'var(--rf-card-amber)'}}/>
-          </div>}
-          {fr&&<p data-testid="home-fasting-reminder" className="mt-2 text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-fasting-ink)',textWrap:'balance'}}>{fr.title} · {fr.detail}</p>}
-        </button>
-      </section>}
+      {worshipActive&&<PrayerCardFace lang={lang} photo={prayerCardBg?.src||''} np={np} npDay={npDay} prayerClock={prayerClock} prayerPeriod={prayerPeriod} clockText={clockText} remainingLabel={remainingAr(Math.ceil((remainingMs||0)/60000))} prayerProgress={prayerProgress} liveLine={liveLine} tap={TAP} align={align} emptyText={t('tapForPrayer')} locDenied={locDenied} onOpen={()=>{setWorshipSub('prayers');openPortal('worship')}}/>}
       {/* Ahmed, 9 Dec (17:11 video): the place left the card's green foot and the dollar left its own row. One
           thin line under the card holds both ends of it now - the place and its temperature at one end, the dollar
           at the other - and each end is its own tap, so nothing on this line is decoration. The ward line («وردك»)

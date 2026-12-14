@@ -11,6 +11,7 @@ const REMOTE_AUDIO_KEY='rfq_remote_audio_cfg'
 // and fasting events. The prayer cache only carries the current and the next month in any case, so a
 // longer horizon would schedule nothing extra.
 export const PRAYER_HORIZON_DAYS=30
+export const FRIDAY_KAHF_LINE='جمعة مباركة · لا تنسَ سورة الكهف'
 // Legacy channel IDs retained for migration/purge on upgrade: rafeeq_family_v1, rafeeq_prayer_voice_fajr_v4
 export const LEGACY_NOTIFICATION_CHANNELS=[
   'rafeeq_family_v1',
