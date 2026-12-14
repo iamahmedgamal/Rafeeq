@@ -6,7 +6,7 @@ import { Button, PageHeader } from './admin/ui'
 import ConfirmModal from './components/ui/ConfirmModal'
 import { isValidHttpsUrl } from './utils/dataValidation'
 import { csvCell } from './utils/csvCell'
-import { PLAN_PRICES } from './utils/planPricing'
+import { PLAN_PRICES, PLAY_PLAN_PRICES } from './utils/planPricing'
 import { paymentAmount, usageText } from './admin/paymentRowText'
 import { useModal } from './utils/useModal'
 import { apiUrl } from './utils/apiBase'
@@ -466,6 +466,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
           </label>
           {[['instapayEnabled','InstaPay'],['paypalEnabled','PayPal']].map(([key,label])=><label key={key} className="flex items-center gap-2 accent-brand"><input type="checkbox" checked={pricing[key]!==false} onChange={event=>setPricing(value=>({...value,[key]:event.target.checked}))}/> إظهار {label}</label>)}
         </div>
+        <p className="text-xs text-slate-500 dark:text-slate-400">أسعار Google Play في مصر (تتظبط من Play Console): شهري {PLAY_PLAN_PRICES.monthlyEgp} ج.م · 3 شهور {PLAY_PLAN_PRICES.quarterlyEgp} ج.م · سنوي {PLAY_PLAN_PRICES.yearlyEgp} ج.م</p>
         <div className="grid gap-2 sm:grid-cols-3">
           <div><label className={lbl}>شهري InstaPay (ج.م)</label><input className={inp} type="number" step="0.01" aria-label="شهري InstaPay" required min="0.01" placeholder="0.00" value={pricing.monthlyEgp} onChange={e => setPricing(p => ({ ...p, monthlyEgp: e.target.value }))} /></div>
           <div><label className={lbl}>3 شهور InstaPay (ج.م)</label><input className={inp} type="number" step="0.01" aria-label="ثلاث شهور InstaPay" required min="0.01" placeholder="0.00" value={pricing.quarterlyEgp} onChange={e => setPricing(p => ({ ...p, quarterlyEgp: e.target.value }))} /></div>
