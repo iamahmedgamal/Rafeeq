@@ -18,7 +18,7 @@ test('the hero phones use the current build screens only',()=>{
   assert.ok(back,'hero back phone present')
   assert.ok(!/SHOTS\.(family|cards|ai|services)\b/.test(landing),'no old capture is referenced anywhere on the site')
   assert.ok(/SHOTS\.worship\b/.test(back),'the back phone uses the current worship screen')
-  assert.ok(landing.includes("home: '/landing/screens/home.svg'"),'the front phone uses the current home screen')
+  assert.ok(landing.includes("home: '/landing/screens/home.webp'"),'the front phone uses the current home screen')
 })
 test('the page head carries no family wording for any build to strip',()=>{
   const head=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8')

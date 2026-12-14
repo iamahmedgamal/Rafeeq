@@ -1,4 +1,4 @@
-import { INSTAPAY, PAYPAL } from '../config'
+import { INSTAPAY, PAYPAL } from '../config.js'
 
 // One place decides where a Pro payment goes. The dashboard saves these into settings/pricing; the app's subscribe
 // card, the website support buttons and the dashboard's approval screen all resolve them here, so neither keeps

@@ -26,8 +26,9 @@ test('the five sections are introduced, with the current screenshots on disk', (
   for (const title of ['صلاتك ومصحفك', 'خلّص ورقك', 'مواصلاتك', 'اسأل مجرب', 'مصروفاتك'])
     assert.ok(landing.includes(title), title)
   for (const shot of ['home', 'waraq', 'transit', 'worship', 'expenses', 'qibla', 'listen', 'account']) {
-    assert.ok(landing.includes(`/landing/screens/${shot}.svg`), shot)
-    assert.ok(existsSync(new URL(`../public/landing/screens/${shot}.svg`, import.meta.url)), `${shot} file`)
+    const ext = ['home', 'transit', 'worship'].includes(shot) ? 'webp' : 'svg'
+    assert.ok(landing.includes(`/landing/screens/${shot}.${ext}`), shot)
+    assert.ok(existsSync(new URL(`../public/landing/screens/${shot}.${ext}`, import.meta.url)), `${shot} file`)
   }
 })
 
