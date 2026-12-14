@@ -223,7 +223,8 @@ def run_focus(focus, record, unreachable):
             if node.get('clickable') == 'true':
                 label = (node.get('text') or '').strip()
                 if label and 2 <= len(label) <= 40 and label not in tiles and label not in (
-                        'الرئيسية', 'ورقك', 'مواصلات', 'صلاتك', 'حسابي', 'رجوع', 'رتّب الأقسام'):
+                        'الرئيسية', 'ورقك', 'مواصلات', 'صلاتك', 'حسابي', 'رجوع', 'رتّب الأقسام',
+                        'الأقسام الرئيسية', 'اضغط مطولًا للترتيب'):
                     tiles.append(label)
         record.append({'screen': 'focus-tiles-list', 'texts': tiles})
         for label in tiles[:8]:
@@ -366,7 +367,8 @@ def main():
             if node.get('clickable') == 'true':
                 label = (node.get('text') or '').strip()
                 if label and 2 <= len(label) <= 40 and label not in tiles and label not in (
-                        'الرئيسية', 'ورقك', 'مواصلات', 'صلاتك', 'حسابي', 'رجوع', 'رتّب الأقسام'):
+                        'الرئيسية', 'ورقك', 'مواصلات', 'صلاتك', 'حسابي', 'رجوع', 'رتّب الأقسام',
+                        'الأقسام الرئيسية', 'اضغط مطولًا للترتيب'):
                     tiles.append(label)
     for label in tiles[:14]:
         if time.time() - started > BUDGET_S:
@@ -384,9 +386,18 @@ def main():
         if target is None:
             unreachable.append({'screen': 'tile:' + label, 'why': 'tile not on the home screen'})
             continue
+        before = set(texts(dump()))
         tap(target)
         time.sleep(2.6)
         dismiss_overlays()
+        after = set(texts(dump()))
+        # A heading is clickable too. If the screen did not change, this is not a tile: record it
+        # as unreachable instead of saving a picture of the home screen and calling it a tile.
+        if before and after and len(after - before) <= 1:
+            unreachable.append({'screen': 'tile:' + label, 'why': 'tapping it did not change the screen'})
+            back()
+            time.sleep(0.7)
+            continue
         capture('tile-' + re.sub(r'\s+', '-', label), record)
         back()
         time.sleep(0.9)
