@@ -959,8 +959,8 @@ function AdminSession({s}){
       </header>
       <main id="admin-main" tabIndex={-1} className="rf-admin-main mx-auto min-w-0 max-w-[1320px] space-y-5 px-4 py-6 lg:px-8">
         <ConnectionNotice/>
-        {!['home','tickets','promos'].includes(tab)&&(openCount>0||pendingPays>0)&&<div data-testid="admin-attention-bar" className="flex items-center justify-between gap-2 rounded-xl border border-line bg-paper px-3 py-2 text-xs font-semibold text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-200">
-          <span className="flex min-w-0 items-center gap-2 truncate"><span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />{openCount>0?`${openCount} تذكرة مفتوحة`:''}{openCount>0&&pendingPays>0?' · ':''}{pendingPays>0?`${pendingPays} دفع معلّق من آخر ${PAGE_SIZE} طلب`:''}</span>
+        {!['home','tickets','promos'].includes(tab)&&(openCount>0||pendingPays>0)&&<div data-testid="admin-attention-bar" className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-paper px-3 py-2 text-xs font-semibold text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-200">
+          <span className="flex min-w-0 items-center gap-2 break-words"><span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />{openCount>0?`${openCount} تذكرة مفتوحة`:''}{openCount>0&&pendingPays>0?' · ':''}{pendingPays>0?`${pendingPays} دفع معلّق من آخر ${PAGE_SIZE} طلب`:''}</span>
           <div className="flex shrink-0 gap-1.5">
             {openCount>0&&<button type="button" onClick={()=>go('tickets')} className="min-h-11 sm:min-h-9 rounded-md px-2 py-1 text-xs font-semibold text-brand-light hover:bg-white/5">التذاكر</button>}
             {pendingPays>0&&<button type="button" onClick={()=>go('promos')} className="min-h-11 sm:min-h-9 rounded-md px-2 py-1 text-xs font-semibold text-brand-light hover:bg-white/5">الدفع</button>}
@@ -1151,7 +1151,7 @@ function AdminSession({s}){
           {queueIntent&&<div role="status" data-testid="queue-intent" className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold leading-6 text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><span>{`جاي من طابور الرئيسية: «${queueIntent.label}». السيرفر عدّ ${queueIntent.count == null ? 'العناصر المستنية' : queueIntent.count}، والقسم ده بيقرا صفحته لوحده، فالمعروض هنا ممكن يكون أقل لحد ما تحمّل.`}</span><button type="button" onClick={()=>{clearQueueIntent();setIntentTick(x=>x+1)}} className="min-h-11 shrink-0 rounded-lg border border-amber-400 px-3 py-1 dark:border-amber-700 sm:min-h-9">إخفاء</button></div>}
           {tab==='home'||openedTabs.has(tab)?(<>
           {tab==='home'&&<div className="space-y-4">
-            <AdminOverview allowedTabs={NAV.map(([key])=>key)} d={d} canReadAuthStats={can(s,'analytics')||can(s,'settings')} proUsersCount={proUsersCount} proUsersLoaded={Number.isFinite(d.st?.subsCount)} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} aiWindow={aiWindow} setTab={go} sourceBusy={staticLoading} onRefresh={sources=>loadStatic(false,sources)} lang={lang}/>
+            <AdminOverview canCleanNotifications={role==='owner'} allowedTabs={NAV.map(([key])=>key)} d={d} canReadAuthStats={can(s,'analytics')||can(s,'settings')} proUsersCount={proUsersCount} proUsersLoaded={Number.isFinite(d.st?.subsCount)} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} aiWindow={aiWindow} setTab={go} sourceBusy={staticLoading} onRefresh={sources=>loadStatic(false,sources)} lang={lang}/>
             <div className={card}>
               <button type="button" onClick={()=>setOpenSet(o=>({...o,dashTools:!o.dashTools}))} className="flex min-h-11 w-full items-center justify-between text-sm font-extrabold text-nile sm:min-h-0 dark:text-mint">
                 <span>تصدير البيانات وإدارة الإحصائيات</span>

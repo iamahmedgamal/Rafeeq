@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -25,7 +26,7 @@ import path from 'node:path'
 //
 // Written 9 Dec 2026 after the bare-host pass wrapped a CSS selector inside <style> on official-sources-play.html.
 // Ahmed, 9 Dec.
-const ROOT = new URL('..', import.meta.url).pathname
+const ROOT = nativeFilePath(new URL('..', import.meta.url))
 
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'])
 const RAW_TEXT = new Set(['script', 'style', 'title', 'textarea'])

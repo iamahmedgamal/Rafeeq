@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -5,7 +6,7 @@ import path from 'node:path'
 
 // 9 ديسمبر 2026: مسح الحالة الميتة (البنود 1، 2، 3، 7، 8، 9، 10، 11، 14). كل واحد منها كان متعرّف ومحدش
 // بيقراه ولا بينده عليه. التست بيثبّت إنهم ميرجعوش، وإن الحاجة الشغّالة اللي كانوا بيشبهوها لسه موجودة.
-const root = path.resolve(new URL('..', import.meta.url).pathname)
+const root = path.resolve(nativeFilePath(new URL('..', import.meta.url)))
 const read = p => fs.readFileSync(path.join(root, p), 'utf8')
 const files = ['src/App.jsx', 'src/Admin.jsx', 'src/components/Community.jsx', 'src/components/ProductsDirectory.jsx',
   'src/components/AnimatedGlyphs.jsx', 'src/data/gizaLines.js', 'src/utils/cardState.js'].map(read).join('\n')

@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -7,7 +8,7 @@ import { createRequire } from 'node:module'
 import { build } from 'esbuild'
 import { FEE_STATES, feeSourceHref } from '../src/utils/feeState.js'
 const require = createRequire(import.meta.url)
-const root = path.resolve(new URL('..', import.meta.url).pathname)
+const root = path.resolve(nativeFilePath(new URL('..', import.meta.url)))
 
 // The row the app has always drawn, captured before TariffRow existed. A row with no state has to come out of the
 // new component byte for byte identical to this, because the data that carries states lands after the build.

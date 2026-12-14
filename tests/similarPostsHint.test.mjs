@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -9,7 +10,7 @@ import { build } from 'esbuild'
 // 9 ديسمبر 2026: قرار أحمد — كل حاجة بتتحسب لازم تتعرض. الشاشة كانت بتلمّ أقرب مشاركتين شبه اللي بيتكتب
 // ومحدش بيشوفهم، فحد بيسأل سؤال متجاوب عليه. التست بيرندر البلوك بمشاركتين وبلا حاجة.
 const require = createRequire(import.meta.url)
-const root = path.resolve(new URL('..', import.meta.url).pathname)
+const root = path.resolve(nativeFilePath(new URL('..', import.meta.url)))
 
 async function load() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'similar-'))

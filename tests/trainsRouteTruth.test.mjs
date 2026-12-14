@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -6,7 +7,7 @@ import os from 'node:os'
 import { createRequire } from 'node:module'
 import { build } from 'esbuild'
 const require = createRequire(import.meta.url)
-const root = path.resolve(new URL('..', import.meta.url).pathname)
+const root = path.resolve(nativeFilePath(new URL('..', import.meta.url)))
 
 // Two defects that every source-string test in this repo would have missed, so these render the components:
 // a route the saved read never recorded must show no numbers at all, and the day board must answer about the

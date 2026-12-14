@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -6,7 +7,7 @@ import path from 'node:path'
 // 9 ديسمبر 2026: مسح الحالة الميتة. Admin.jsx كان فيه بحث مستخدمين (dbQ/dbNeedle/mergedUsersMap/dbMatches)
 // ومفيش أي input بيربط setDbQ، فالبحث عمره ما اشتغل. البحث الحقيقي في src/admin/AdminUsers.jsx:104.
 // التست بيثبّت إن النسخة الميتة متترجعش، وإن البحث الشغّال لسه مكانه.
-const root = path.resolve(new URL('..', import.meta.url).pathname)
+const root = path.resolve(nativeFilePath(new URL('..', import.meta.url)))
 const admin = fs.readFileSync(path.join(root, 'src/Admin.jsx'), 'utf8')
 const adminUsers = fs.readFileSync(path.join(root, 'src/admin/AdminUsers.jsx'), 'utf8')
 

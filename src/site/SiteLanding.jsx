@@ -164,7 +164,19 @@ export default function SiteLanding() {
   useEffect(() => {
     if (!installHelp) return
     helpClose.current?.focus({ preventScroll: true })
-    const escape = event => { if (event.key === 'Escape') closeInstallHelp() }
+    const escape = event => {
+      if (event.key === 'Escape') closeInstallHelp()
+      if (event.key !== 'Tab') return
+      const panel = helpClose.current?.closest('[role="dialog"]')
+      if (!panel) return
+      const targets = panel.querySelectorAll('a[href],button:not([disabled]),[tabindex="0"]')
+      const first = targets[0], last = targets[targets.length - 1]
+      if (!first) return
+      if (!panel.contains(document.activeElement) || document.activeElement === (event.shiftKey ? first : last)) {
+        event.preventDefault()
+        ;(event.shiftKey ? last : first).focus()
+      }
+    }
     document.addEventListener('keydown', escape)
     return () => document.removeEventListener('keydown', escape)
   }, [installHelp, closeInstallHelp])
@@ -314,7 +326,7 @@ export default function SiteLanding() {
               <PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" />
               <a href="#screens" className="rs-ghost">{tx('شوف التطبيق', 'See the app')}<ArrowLeft size={16} aria-hidden="true" className="rs-ghost-arrow" /></a>
             </div>
-            <p className="rs-cta-note">{tx('محتاج أندرويد 7 أو أحدث.','Requires Android 7 or newer.')} <a className="rs-inline-link" href="/install.html">{tx('خطوات التثبيت','Install steps')}</a></p>
+            <p className="rs-cta-note">{tx('محتاج أندرويد 8 أو أحدث.','Requires Android 8 or newer.')} <a className="rs-inline-link" href="/install.html">{tx('خطوات التثبيت','Install steps')}</a></p>
             <ul className="rs-trust">
               {[[Check, tx('مجاني', 'Free')], [ShieldCheck, tx('من غير حساب', 'No account')], [BookOpen, tx('مصحف كامل أوفلاين بعد أول تحميل', 'Full Mushaf offline after the first download')], [Lock, tx('بياناتك على موبايلك', 'Your data stays on your phone')]].map(([I, l]) => <li key={l}><I size={15} aria-hidden="true" />{l}</li>)}
             </ul>
@@ -484,7 +496,7 @@ export default function SiteLanding() {
         <p className="rs-copy">© {new Date().getFullYear()} رفيق — معاك في كل خطوة</p>
       </footer>
 
-      {installHelp && <div className="rs-install" role="dialog" aria-labelledby="install-help-title">
+      {installHelp && <div className="rs-install" role="dialog" aria-modal="true" onClick={event => { if (event.target === event.currentTarget) closeInstallHelp() }} aria-labelledby="install-help-title">
         <div className="rs-install-card">
           <div className="rs-install-head"><p id="install-help-title">{tx('تثبيت رفيق على أندرويد', 'Install Rafeeq on Android')}</p><button ref={helpClose} onClick={closeInstallHelp} aria-label={tx('إغلاق', 'Close')} className="rs-icon-btn"><X size={18} /></button></div>
           <ol>

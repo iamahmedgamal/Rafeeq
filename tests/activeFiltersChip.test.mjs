@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -10,7 +11,7 @@ import { build } from 'esbuild'
 // chips he had turned on and turn each one off. The chip in the empty state names how many are on and clears them in
 // one tap. Rendered here for the words, and called directly for the tap, so both halves of the promise are checked.
 const require = createRequire(import.meta.url)
-const root = path.resolve(new URL('..', import.meta.url).pathname)
+const root = path.resolve(nativeFilePath(new URL('..', import.meta.url)))
 
 async function load() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'filters-chip-'))

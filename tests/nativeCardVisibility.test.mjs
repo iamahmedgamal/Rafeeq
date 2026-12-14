@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 
 test('native card targeting rejects completely nav-occluded bills and scrolls to a visible target',()=>{
- const result=spawnSync('python3',['-c',String.raw`
+ const result=spawnSync(process.platform === 'win32' ? 'python' : 'python3',['-c',String.raw`
 import ast,xml.etree.ElementTree as ET
 source=open('scripts/test-android-native-smoke.py').read()
 module=ast.parse(source)

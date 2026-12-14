@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 // The home screen, rendered in the state nobody opens it in on purpose: nothing read yet.
 //
 // `AdminOverview` called `status()` before the `const` that declares it, so every render that took the
@@ -16,7 +17,7 @@ import { createRequire } from 'node:module'
 import { build, stop } from 'esbuild'
 
 const require = createRequire(import.meta.url)
-const root = path.resolve(new URL('..', import.meta.url).pathname)
+const root = path.resolve(nativeFilePath(new URL('..', import.meta.url)))
 
 const STUB_FIRESTORE = `
 const ref = () => ({ id: 'stub', path: 'stub', type: 'document' })

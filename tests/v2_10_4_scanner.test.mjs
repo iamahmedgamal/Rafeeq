@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import os from 'node:os'
@@ -7,7 +8,7 @@ import { build } from 'esbuild'
 
 // The scanner imports zxing's browser (ESM) build, so bundle it the way the app does before running it in Node.
 const out = path.join(os.tmpdir(), 'rafeeq-scanner-' + process.pid + '.mjs')
-await build({ entryPoints: [new URL('../src/utils/productScanner.js', import.meta.url).pathname, ], bundle: true, format: 'esm', platform: 'node', mainFields: ['module', 'main'], outfile: out, logLevel: 'silent' })
+await build({ entryPoints: [nativeFilePath(new URL('../src/utils/productScanner.js', import.meta.url)), ], bundle: true, format: 'esm', platform: 'node', mainFields: ['module', 'main'], outfile: out, logLevel: 'silent' })
 const { decodeGrayFrame } = await import(pathToFileURL(out).href)
 
 // Renders a real EAN-13 bar pattern as a greyscale camera-like frame with margins, then decodes it.

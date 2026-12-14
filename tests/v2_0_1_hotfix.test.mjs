@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import { REL, SW_CACHE } from './_release.mjs'
 import assert from 'node:assert/strict'
@@ -5,7 +6,7 @@ import { readFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 
 test('no undefined identifiers anywhere in src/api (ESLint no-undef)', () => {
-  const r = spawnSync(process.execPath, ['node_modules/eslint/bin/eslint.js', 'src/**/*.{js,jsx}', 'api/**/*.js', 'server/**/*.js'], { encoding: 'utf8' })
+  const r = spawnSync(process.execPath, [fileURLToPath(new URL('./bin/eslint.js', import.meta.resolve('eslint/package.json'))), 'src/**/*.{js,jsx}', 'api/**/*.js', 'server/**/*.js'], { encoding: 'utf8' })
   assert.equal(r.status, 0, r.stdout + r.stderr)
 })
 

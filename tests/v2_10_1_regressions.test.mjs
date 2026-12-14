@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -88,7 +89,7 @@ test('assistant is a visible named floating button with a real tap target and co
 test('no tap control carries a negative horizontal margin', () => {
   const TAP = /\bon(Click|PointerDown|TouchStart|MouseDown|KeyDown)\b|role="button"|type="button"/
   const NEG = /(?:^|\s)-m[xsey]?-\d/
-  const root = new URL('../', import.meta.url).pathname.replace(/\/$/, '')
+  const root = nativeFilePath(new URL('../', import.meta.url)).replace(/\/$/, '')
   const files = []
   const walk = dir => {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {

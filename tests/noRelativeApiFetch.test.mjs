@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 // 9 Dec: a request built from a bare path goes to whatever host served the page. On the dashboard project that is
 // ijimmy.pages.dev, which answers 503 for the API, so the one request that skipped apiUrl was the one that froze
 // content packs. Every own-origin request must go through apiUrl.
@@ -7,7 +8,7 @@ import fs from 'node:fs'
 import { readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
-const root = new URL('../src/', import.meta.url).pathname
+const root = nativeFilePath(new URL('../src/', import.meta.url))
 const walk = dir => readdirSync(dir).flatMap(n => {
   const p = join(dir, n)
   return statSync(p).isDirectory() ? walk(p) : [p]

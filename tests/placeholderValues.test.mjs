@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
@@ -26,14 +27,14 @@ const shapes = word => [
 
 test('no source file carries a bare placeholder value: a missing fact prints no line, not a word', () => {
   const found = []
-  for (const file of walk(SRC.pathname)) {
+  for (const file of walk(fileURLToPath(SRC))) {
     const text = readFileSync(file, 'utf8')
     if (!WORDS.some(word => text.includes(word))) continue
     const lines = text.split('\n')
     for (const word of WORDS) {
       for (const [what, re] of shapes(word)) {
         lines.forEach((line, i) => {
-          if (re.test(line)) found.push(what + ' at ' + file.replace(SRC.pathname, 'src/') + ':' + (i + 1) + ' :: ' + word)
+          if (re.test(line)) found.push(what + ' at ' + file.replace(fileURLToPath(SRC), 'src/') + ':' + (i + 1) + ' :: ' + word)
         })
       }
     }

@@ -1,3 +1,4 @@
+import { pathToFileURL as asModuleUrl } from 'node:url'
 // The cloud copy on the real screen: turning it on, and what comes down when the vault is opened.
 //
 // The module tests prove what the merge counts. This proves what a person sees: that a document which
@@ -132,7 +133,7 @@ async function openWindow() {
   if (!React) {
     React = (await import('react')).default
     createRoot = (await import('react-dom/client')).createRoot
-    Vault = (await import(path.join(work, 'vault.bundle.mjs'))).default
+    Vault = (await import(asModuleUrl(path.join(work, 'vault.bundle.mjs')).href)).default
   }
   return dom
 }

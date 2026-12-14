@@ -21,7 +21,6 @@ export function updateDoc(...args) { assertWritable(); return sdk.updateDoc(...a
 export function addDoc(...args) { assertWritable(); return sdk.addDoc(...args) }
 export function deleteDoc(...args) { assertWritable(); return sdk.deleteDoc(...args) }
 export function deleteField(...args) { return sdk.deleteField(...args) }
-export function executeQuery(...args) { return sdk.executeQuery(...args) }
 
 // A transaction's write handle: set, update and delete all write. get is a read and passes through untouched.
 export function guardTransaction(transaction) {

@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -20,8 +21,8 @@ function walk (dir) {
   return out
 }
 
-const files = walk(SRC.pathname)
-  .map(p => ({ rel: path.relative(SRC.pathname, p), text: fs.readFileSync(p, 'utf8') }))
+const files = walk(fileURLToPath(SRC))
+  .map(p => ({ rel: path.relative(fileURLToPath(SRC), p), text: fs.readFileSync(p, 'utf8') }))
   .filter(f => f.text.includes('role="dialog"'))
 
 test('the tab bar names itself, so a sheet can measure where it ends', () => {

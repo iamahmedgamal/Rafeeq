@@ -41,7 +41,7 @@ const QUEUES = [
   { tab: 'transit', collection: 'transitRoutes', status: 'needs_review', label: 'خطوط مواصلات محتاجة مراجعة', waits: 'مراجعة خط أو محطة' }
 ]
 
-export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUsersCount, proUsersLoaded = false, totalEgp, totalUsd, aiStats, aiWindow = null, setTab, onRefresh, sourceBusy=false, lang = 'ar' }) {
+export default function AdminOverview({ canCleanNotifications = false, allowedTabs, d, canReadAuthStats, proUsersCount, proUsersLoaded = false, totalEgp, totalUsd, aiStats, aiWindow = null, setTab, onRefresh, sourceBusy=false, lang = 'ar' }) {
   // Declared before anything that reads it: `status()` and the foot lines below call into this, and as a const
   // further down it sat in the temporal dead zone for every render that took the not-yet-loaded branch.
   const sources = d.sources || {}
@@ -308,6 +308,10 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   // calls it ran - which is the not-yet-loaded state, the one a cold open and a failed read both land on.
   function status(key) { return sourceMessage(sources[key] || 'not_requested') }
   const aiFallbackPct = pct(aiStats?.fallback || 0, aiStats?.total || 0)
+  const sourceRows = Object.values(familyStates)
+  const failedReads = sourceRows.filter(row => ['quota','error','timeout'].includes(row?.state)).length
+  const loadingReads = sourceRows.filter(row => row?.state === 'loading').length
+  const [cleaning, setCleaning] = useState(false)
   const lastRefresh = Math.max(0, ...Object.values(familyStates).map(row => row?.asOf || 0)) || null
   // The line rule: under five days that carry a number there is no trend to draw, so the screen shows the number and
   // names where clean counting starts. The line returns by itself once the series has enough days.
@@ -363,15 +367,24 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
 
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
         <Button size="sm" disabled={autoBusy.current||sourceBusy} onClick={runAutoLoad}><RefreshCw size={14}/>تحديث</Button>
-        <details className="relative" data-testid="overview-tools">
+        <details className="group min-w-0 open:basis-full" data-testid="overview-tools" onKeyDown={event=>{
+          if(event.key==='Escape'){
+            event.currentTarget.open=false
+            event.currentTarget.querySelector('summary')?.focus()
+          }
+        }}>
           <summary className="inline-flex min-h-11 cursor-pointer select-none items-center rounded-xl border border-line px-3 py-1.5 font-bold dark:border-night-line sm:min-h-0">أدوات</summary>
-          <div className="absolute z-20 mt-1 flex w-64 flex-col gap-2 rounded-xl border border-line bg-white p-3 shadow-lg dark:border-night-line dark:bg-night-2" style={{insetInlineStart:0}}>
+          <div className="mt-2 grid min-w-0 grid-cols-1 gap-3 rounded-xl border border-line bg-paper p-3 dark:border-night-line dark:bg-night-2 sm:grid-cols-2 xl:grid-cols-3 [&_button]:min-h-11 [&_button]:whitespace-normal">
         <Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.events?.state==='loading'} onClick={async()=>{if(!guard('events'))return;await loadFamily('events');if(mounted.current&&gate.current.events?.quotaAt===0)setEventsCap(EVENTS_SAMPLE_LARGE)}}>{largeSampleLabel()}</Button>
         {canReadAuthStats&&<Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.auth?.state==='loading'} onClick={()=>loadFamily('auth')}>طرق الدخول من Auth</Button>}
-        <Button size="sm" disabled={autoBusy.current||sourceBusy} onClick={async()=>{if(!window.confirm('حذف الإشعارات اللي بوستاتها اتمسحت فقط؟ (للمالك)'))return;try{const r=await adminApi('/api/community',{action:'admin_cleanup_orphan_notifications'});window.alert(r.ok?('اتفحص '+r.scanned+' · يتيم '+r.orphans+' · اتمسح '+r.removed+(r.more?' · فيه كمان، شغّلها تاني':'')):(r.error||'تعذر التنظيف'))}catch(e){window.alert(failureText(e, 'ar', 'تعذر التنظيف'))}}}>تنظيف إشعارات البوستات المحذوفة</Button>
+        {canCleanNotifications && <Button size="sm" disabled={cleaning||autoBusy.current||sourceBusy} onClick={async()=>{if(cleaning||!window.confirm('حذف الإشعارات اللي بوستاتها اتمسحت فقط؟ (للمالك)'))return;setCleaning(true);try{const r=await adminApi('/api/community',{action:'admin_cleanup_orphan_notifications'});window.alert(r.ok?('اتفحص '+r.scanned+' · يتيم '+r.orphans+' · اتمسح '+r.removed+(r.more?' · فيه كمان، شغّلها تاني':'')):(r.error||'تعذر التنظيف'))}catch(e){window.alert(failureText(e, 'ar', 'تعذر التنظيف'))}finally{setCleaning(false)}}}>{cleaning?'جاري التنظيف…':'تنظيف إشعارات البوستات المحذوفة'}</Button>}
           </div>
         </details>
-        {lastRefresh&&<span className="text-slate-400">آخر تحديث: <time dateTime={new Date(lastRefresh).toISOString()}>{arDateTime(new Date(lastRefresh))}</time></span>}
+        <div role="status" aria-live="polite" className="flex min-w-0 flex-wrap items-center gap-2 text-slate-700 dark:text-slate-200">
+          {loadingReads>0&&<span>جاري قراءة {loadingReads} من المصادر</span>}
+          {failedReads>0&&<span className="rounded-md bg-amber-100 px-2 py-1 font-semibold text-amber-950 dark:bg-amber-950 dark:text-amber-100">مصادر تعذرت قراءتها ({failedReads})</span>}
+          {lastRefresh&&<span>آخر محاولة قراءة <time dateTime={new Date(lastRefresh).toISOString()}>{arDateTime(new Date(lastRefresh))}</time></span>}
+        </div>
       </div>
       {(gateNote||eventsStale)&&<p role="status" className="mb-3 text-xs text-amber-700 dark:text-amber-300">{gateNote}{eventsStale&&' بيانات الأحداث قديمة (من آخر قراءة ناجحة).'}</p>}
 

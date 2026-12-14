@@ -1,3 +1,4 @@
+import { pathToFileURL as asModuleUrl } from 'node:url'
 // The two screens the money path actually goes through, driven by hand.
 //
 // The server side is covered elsewhere (tests/emulator/paymentPath.test.mjs). What a person touches is here:
@@ -283,7 +284,7 @@ async function render(Component, props, fixtures, user) {
   globalThis.__CANVAS_DATA__ = RECEIPT
   const React = (await import('react')).default
   const { createRoot } = await import('react-dom/client')
-  const bundle = await import(bundlePath)
+  const bundle = await import(asModuleUrl(bundlePath).href)
   const Screen = bundle[Component]
   assert.ok(Screen, Component + ' was not exported from the bundle')
   const root = createRoot(globalThis.document.getElementById('root'))

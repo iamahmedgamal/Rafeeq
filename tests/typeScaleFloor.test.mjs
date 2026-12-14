@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -45,12 +46,12 @@ import { readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
 test('no dashboard file anywhere in src still sets type below the floor', () => {
-  const root = new URL('../src/', import.meta.url).pathname
+  const root = nativeFilePath(new URL('../src/', import.meta.url))
   const walk = dir => readdirSync(dir).flatMap(name => {
     const p = join(dir, name)
     return statSync(p).isDirectory() ? walk(p) : [p]
   })
-  const dashboard = walk(root).filter(f => f.endsWith('.jsx') && /(^|\/)Admin[A-Za-z]*\.jsx$|(^|\/)admin\/[A-Za-z]+\.jsx$|BarcodeMissesPanel\.jsx$/.test(f))
+  const dashboard = walk(root).map(f => f.replaceAll('\\', '/')).filter(f => f.endsWith('.jsx') && /(^|\/)Admin[A-Za-z]*\.jsx$|(^|\/)admin\/[A-Za-z]+\.jsx$|BarcodeMissesPanel\.jsx$/.test(f))
   assert.ok(dashboard.length >= 30, 'expected the dashboard screens, found ' + dashboard.length)
   const bad = []
   for (const f of dashboard) {
@@ -61,7 +62,7 @@ test('no dashboard file anywhere in src still sets type below the floor', () => 
 })
 
 test('the floor holds on the app screens too, not only the dashboard', () => {
-  const root = new URL('../src/', import.meta.url).pathname
+  const root = nativeFilePath(new URL('../src/', import.meta.url))
   const walk = dir => readdirSync(dir).flatMap(name => {
     const p = join(dir, name)
     return statSync(p).isDirectory() ? walk(p) : [p]

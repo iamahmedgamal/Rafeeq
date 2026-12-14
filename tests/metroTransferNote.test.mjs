@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -7,7 +8,7 @@ import { createRequire } from 'node:module'
 import { build } from 'esbuild'
 import { METRO_LINES, solveMetroRoute } from '../src/data/transit.js'
 const require=createRequire(import.meta.url)
-const root=path.resolve(new URL('..',import.meta.url).pathname)
+const root=path.resolve(nativeFilePath(new URL('..',import.meta.url)))
 
 // At a transfer the card used to say only «بدّل في X إلى Y», which leaves out what the person actually does
 // there: walk to the other platform and wait for the next train. It also left the fare ambiguous, so someone

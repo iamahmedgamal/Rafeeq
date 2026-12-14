@@ -1,3 +1,4 @@
+import { fileURLToPath as nativeFilePath } from 'node:url'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -9,7 +10,7 @@ import { build } from 'esbuild'
 // 9 ديسمبر 2026: قرار أحمد — العدد اللي بيتحسب لازم يبان. التست بيرندر نفس العنصر اللي التاب بيرسمه
 // (SavedTabLabel) بالعدد 5 جواه، ويتأكد إن النص فيه «(5)»، وإن الصفر مش بيرسم قوسين.
 const require = createRequire(import.meta.url)
-const root = path.resolve(new URL('..', import.meta.url).pathname)
+const root = path.resolve(nativeFilePath(new URL('..', import.meta.url)))
 
 async function load() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'saved-tab-'))
