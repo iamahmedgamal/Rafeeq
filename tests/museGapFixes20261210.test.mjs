@@ -17,10 +17,10 @@ test('item 2: the independence footnote is the smaller, quieter line', () => {
   assert.ok(!/text-\[1[01](\.\d+)?px\]/.test(line), 'nothing under the 12px floor')
 })
 
-test('item 5: the fasting line sits under the progress bar, not above it', () => {
-  const src = read('src/components/HomeHub.jsx')
+test('item 5: the live (fasting) line sits under the progress bar, not above it', () => {
+  const src = read('src/components/PrayerCardFace.jsx')
   const bar = src.indexOf('role="progressbar"')
-  const fasting = src.indexOf('data-testid="home-fasting-reminder"')
+  const fasting = src.indexOf('data-testid="home-live-line"')
   assert.ok(bar > 0 && fasting > 0, 'both are on the prayer card')
   assert.ok(fasting > bar, 'the fasting line comes after the bar in the card')
 })

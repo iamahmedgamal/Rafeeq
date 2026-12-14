@@ -459,7 +459,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line">
         <summary className="inline-flex min-h-11 cursor-pointer items-center font-bold sm:min-h-0">حالة مصادر الداشبورد</summary>
         <dl className="mt-2 grid gap-2 sm:grid-cols-2">
-          {Object.entries({ settings:'إعدادات التطبيق', users:'المستخدمين', usersTotal:'إجمالي المستخدمين', userCounts:'عدّ السجلات والإصدارات', events:'أحدث الأحداث', eventsTotal:'إجمالي الأحداث', installs:'التثبيتات', profiles:'ملفات المجتمع', payments:'طلبات الدفع', tokens:'الإشعارات', staff:'المشرفين', guides:'دليل الأسرة', ai:'سجل المساعد' }).map(([key,label]) =>
+          {Object.entries({ settings:'إعدادات التطبيق', users:'المستخدمين', usersTotal:'إجمالي المستخدمين', userCounts:'عدّ السجلات والإصدارات', events:'أحدث الأحداث', eventsTotal:'إجمالي الأحداث', installs:'التثبيتات', profiles:'ملفات المجتمع', payments:'طلبات الدفع', tokens:'الإشعارات', staff:'المشرفين', ai:'سجل المساعد' }).map(([key,label]) =>
             <div key={key}><dt className="font-semibold">{label}</dt><dd>{status(key) || 'اتحمّل من السيرفر'}</dd></div>
           )}
         </dl>

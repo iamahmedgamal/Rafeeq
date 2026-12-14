@@ -7,7 +7,7 @@ import { apiUrl } from '../utils/apiBase'
 import { adminApi } from './api'
 import { Button, Card, PageHeader } from './ui'
 import ConfirmModal from '../components/ui/ConfirmModal'
-import { packRows, packDiffers, packVersionText, publishedAtText, publisherText, publishResultText, countText, sizeBlockText, packLabel, packReaderLine, droppedText, isHiddenPack, PACK_ROW_CAP } from './packPublishText'
+import { packRows, packDiffers, packVersionText, publishedAtText, publisherText, publishResultText, countText, sizeBlockText, packLabel, emptyPackNote, packReaderLine, droppedText, isHiddenPack, PACK_ROW_CAP } from './packPublishText'
 
 // The server has had a staff-only `publish_packs` action and no screen calling it, so the pack channel was empty and
 // every device kept using whatever it had. This is the door: it shows how many rows each class would publish, blocks
@@ -157,12 +157,12 @@ export default function AdminPacks({ publishedBuild = null }) {
             <tbody>
               {collections.map(item => <tr key={item.name} className="border-t border-line dark:border-night-line">
                 <td className="py-2">{packLabel(item.name)} <bdi className="text-xs text-slate-500 dark:text-slate-400">{item.name}</bdi></td>
-                <td className={'py-2 font-bold ' + (Number(item.rows) > PACK_ROW_CAP ? 'text-rose-700 dark:text-rose-300' : '')}>{countText(item.rows)}</td>
+                <td className={'py-2 font-bold ' + (Number(item.rows) > PACK_ROW_CAP ? 'text-rose-700 dark:text-rose-300' : '')}>{countText(item.rows)}{Number(item.rows) === 0 && <span className="block text-xs font-normal leading-5 text-slate-500 dark:text-slate-400">{emptyPackNote(item.name)}</span>}</td>
                 <td className="py-2">{PACK_ROW_CAP}</td>
               </tr>)}
               {documents.map(item => <tr key={item.name} className="border-t border-line dark:border-night-line">
                 <td className="py-2">{packLabel(item.name)} <bdi className="text-xs text-slate-500 dark:text-slate-400">{item.name}</bdi></td>
-                <td className="py-2" colSpan={2}>{item.present ? 'مستند واحد' : 'المستند مش موجود، فمش هيتنشر'}</td>
+                <td className="py-2" colSpan={2}>{item.present ? 'مستند واحد' : <>{'المستند مش موجود، فمش هيتنشر'}<span className="block text-xs leading-5 text-slate-500 dark:text-slate-400">{emptyPackNote(item.name)}</span></>}</td>
               </tr>)}
             </tbody>
           </table>

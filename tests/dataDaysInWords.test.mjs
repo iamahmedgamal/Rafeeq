@@ -64,7 +64,7 @@ const MACHINE = new Map([
   ['src/data/superjetSample.js', 1],
   ['src/data/superjetSample24.js', 2],
   ['src/data/transferTips.js', 36],
-  ['src/data/transit.js', 2164],
+  ['src/data/transit.js', 2222],
   ['src/data/utilityRates.js', 7],
   ['src/data/vaccineEvidence.js', 1],
   ['src/data/variants.js', 38],

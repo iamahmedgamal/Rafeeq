@@ -45,6 +45,25 @@ export function draftProblems(draft, today) {
   return problems
 }
 
+// The first publication of the whole printed table: every bundled line with the fare, source document and
+// review day the bundle itself records (reviewedAt), so settings/cairoBusTariff stops being a missing document
+// and the pack has the 149 official lines. Nothing here is read today or invented: a line whose printed fare,
+// https source or review day is missing or invalid is left out rather than repaired.
+export function printedBusFareRows(bundled = CAIRO_BUS_TARIFF_LINES, today = new Date().toISOString().slice(0, 10)) {
+  const rows = []
+  for (const row of Array.isArray(bundled) ? bundled : []) {
+    const draft = {
+      key: String(row?.id || ''),
+      fare: String(row?.tariff || '').trim(),
+      source: String(row?.sourceUrl || row?.source || '').trim(),
+      checkedAt: String(row?.reviewedAt || '').trim(),
+    }
+    if (draftProblems(draft, today).length) continue
+    rows.push({ key: draft.key, fare: fareAmountOnly(draft.fare), source: draft.source, checkedAt: draft.checkedAt })
+  }
+  return rows
+}
+
 export function changedBusFareRows(drafts, today = new Date().toISOString().slice(0, 10)) {
   const changed = drafts.filter(draftChanged)
   const invalid = changed.filter(draft => draftProblems(draft, today).length)

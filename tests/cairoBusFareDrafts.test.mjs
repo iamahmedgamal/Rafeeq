@@ -45,3 +45,20 @@ test('a line already published from the dashboard opens with its published fare 
   assert.equal(draftChanged(draft), true)
   assert.deepEqual(draftProblems(draft, today), [])
 })
+
+test('the printed table publishes whole: 149 official lines with fare, source and recorded review day', async () => {
+  const { printedBusFareRows } = await import('../src/admin/busFareDrafts.js')
+  const { normalizeTransitFares } = await import('../src/utils/transitFarePublication.js')
+  const rows = printedBusFareRows(CAIRO_BUS_TARIFF_LINES, '2026-12-14')
+  assert.equal(rows.length, 149)
+  assert.equal(rows.filter(row => row.fare === '13').length, 140)
+  assert.equal(rows.filter(row => row.fare === '25').length, 8)
+  assert.equal(rows.filter(row => row.fare === '25 - 13').length, 1)
+  for (const row of rows) {
+    assert.match(row.source, /^https:\/\//)
+    assert.equal(row.checkedAt, '2026-12-06')
+  }
+  assert.ok(normalizeTransitFares({ table: 'cairoBusTariff', rows }, '2026-12-14'))
+  // A line without a recorded source or review day is left out, never repaired with an invented one.
+  assert.deepEqual(printedBusFareRows([{ id: 'x', tariff: '13' }], '2026-12-14'), [])
+})

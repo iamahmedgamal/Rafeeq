@@ -15,14 +15,13 @@ const keyframes = (name) => {
   return m ? m[1] : ''
 }
 
-test('the prayer card fills from empty to its width in 600ms, once', () => {
-  const k = keyframes('rf-prayer-fill')
-  assert.ok(k, 'the fill has its own keyframes')
-  assert.ok(/from\s*\{\s*transform:\s*scaleX\(0\)/.test(k), 'it starts at scaleX(0)')
-  assert.ok(/to\s*\{\s*transform:\s*scaleX\(1\)/.test(k), 'it ends at scaleX(1)')
-  assert.ok(/\.rf-prayer-fill\s*\{[^}]*animation:\s*rf-prayer-fill\s*\.6s/.test(css), '600ms')
+test('the prayer card fill advances with the clock, no mount animation', () => {
+  // 14 Dec settled design: the bar width is driven by prayerProgress with a 1s linear transition; the old
+  // 600ms mount fill is off this element so the bar cannot replay on every mount.
+  assert.ok(/\.rf-prayer-fill\s*\{[^}]*transition:\s*width 1s linear/.test(css), '1s linear width transition')
   assert.ok(/\.rf-prayer-fill\s*\{[^}]*transform-origin:\s*right center/.test(css), 'it grows out of the right end, the Arabic reading start')
-  assert.ok(/className="rf-prayer-fill h-full rounded-full"/.test(home), 'the bar itself carries it')
+  const face = readFileSync(new URL('../src/components/PrayerCardFace.jsx', import.meta.url), 'utf8')
+  assert.ok(/className="rf-prayer-fill h-full rounded-full"/.test(face), 'the bar itself carries it')
 })
 
 test('the ten tiles rise 6dp and fade in over 220ms, 20ms apart', () => {
@@ -58,16 +57,15 @@ test('prefers-reduced-motion removes all three, it does not shorten them', () =>
   assert.ok(/animation:\s*none !important/.test(block[1]), 'none, not a shorter duration')
 })
 
-test('the countdown flip never runs in a hidden tab', () => {
+test('the countdown clock never runs in a hidden tab', () => {
   // The screen reuses the app's own page-visibility gate instead of a second copy of it. That gate also lowers the
   // answer when the Android app goes to the background, which is the case that matters on a phone left open all day:
   // the WebView can keep reporting a visible document while the app itself is not on screen.
   assert.ok(/import \{ usePageVisible \} from '\.\.\/utils\/usePageVisible'/.test(home), 'the screen reuses the app-wide gate')
   assert.equal(/function usePageVisible|function useDocumentVisible/.test(home), false, 'no second copy of the gate lives here')
   assert.ok(/const docVisible=usePageVisible\(\)/.test(home), 'the screen asks once')
-  assert.ok(/key=\{docVisible\?remainingText:'still'\}/.test(home), 'the flip is replayed by remount, and only while visible')
-  assert.ok(/'\+\(docVisible\?' rf-tick':''\)/.test(home), 'a hidden tab renders the number without the class')
-  assert.ok(/const remainingText=remainingAr\(\(hrs\|\|0\)\*60\+mins\)/.test(home), 'the same number either way')
+  assert.ok(/useEffect\(\(\)=>\{if\(!docVisible\)return;setClockMs\(Date\.now\(\)\);const id=setInterval/.test(home), 'the countdown clock only ticks while visible')
+  assert.ok(/return \(\)=>clearInterval\(id\)/.test(home), 'and stops when hidden')
 })
 
 test('the paper carries a 5% wash of the theme\u2019s own nile down to 240dp, and it does not move', () => {

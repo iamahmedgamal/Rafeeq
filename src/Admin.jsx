@@ -66,6 +66,7 @@ import {APP_VERSION,APP_BUILD} from './utils/updater'
 import {readPublishedRelease} from './utils/releases'
 const AdminProfileAssets=lazy(()=>import('./admin/AdminProfileAssets'))
 const AdminCardsStudio=lazy(()=>import('./admin/AdminCardsStudio'))
+const AdminPrayerCard=lazy(()=>import('./admin/AdminPrayerCard'))
 const AdminProducts=lazy(()=>import('./admin/AdminProducts'))
 const AdminRewards=lazy(()=>import('./admin/AdminRewards'))
 const AdminCatalogImport=lazy(()=>import('./admin/AdminCatalogImport'))
@@ -807,6 +808,7 @@ function AdminSession({s}){
     ['siteContent','محتوى الموقع','content',can(s,'settings')],
     ['website','الموقع','content',can(s,'settings')],
     ['cards','بطاقات رفيق','content',can(s,'settings')],
+    ['prayerCard','خلفية كارت الصلاة','content',can(s,'settings')],
     ['profileAssets','ملفات البروفايل','content',can(s,'settings')],
     ['social','صور المشاركة','content',can(s,'settings')],
     ['audio','الأذان والنغمات','content',can(s,'settings')],
@@ -831,7 +833,7 @@ function AdminSession({s}){
   const tabs=NAV.map(([k,l])=>[k,l])
   // What the sidebar draws, in order: a heading and the group ids under it. 'hidden' is drawn nowhere.
   const NAV_SECTIONS=[['شغل اليوم',['today']],['المستخدمون',['users']],['المحتوى',['content']],['التحكم',['control']]]
-  const TAB_ICONS={home:LayoutDashboard,tickets:LifeBuoy,community:Users,promos:CreditCard,users:UserRound,referrals:Share2,msgs:Bell,notifs:MessageSquareText,staff:Shield,services:Landmark,prices:BadgeDollarSign,cairoBusFares:Bus,brands:Ban,products:ShoppingBag,rewards:Gift,radar:Radio,data:BookOpen,transit:Train,schools:GraduationCap,family:LockKeyhole,deletions:UserX,appContent:FileText,siteContent:FileText,website:Globe,cards:Images,profileAssets:Image,social:Share2,audio:Volume2,live:SlidersHorizontal,set:Settings,ai:Bot,releases:Rocket,packs:Package,automation:Activity,hijri:CalendarDays,export:Download,entitlements:Ticket,health:Activity,guide:BookOpen}
+  const TAB_ICONS={home:LayoutDashboard,tickets:LifeBuoy,community:Users,promos:CreditCard,users:UserRound,referrals:Share2,msgs:Bell,notifs:MessageSquareText,staff:Shield,services:Landmark,prices:BadgeDollarSign,cairoBusFares:Bus,brands:Ban,products:ShoppingBag,rewards:Gift,radar:Radio,data:BookOpen,transit:Train,schools:GraduationCap,family:LockKeyhole,deletions:UserX,appContent:FileText,siteContent:FileText,website:Globe,cards:Images,prayerCard:Images,profileAssets:Image,social:Share2,audio:Volume2,live:SlidersHorizontal,set:Settings,ai:Bot,releases:Rocket,packs:Package,automation:Activity,hijri:CalendarDays,export:Download,entitlements:Ticket,health:Activity,guide:BookOpen}
 
 
 
@@ -1291,6 +1293,7 @@ function AdminSession({s}){
           {tab==='data'&&<><Suspense fallback={null}><AdminCoverage/></Suspense><AdminCatalogImport services={can(s,'services')} settings={can(s,'settings')}/></> }
           {tab==='products'&&<AdminProducts canSetCriteria={can(s,'settings')} canClearWatchers={can(s,'outbound')||can(s,'catalog')}/>}
           {tab==='cards'&&<AdminCardsStudio/>}
+          {tab==='prayerCard'&&can(s,'settings')&&<AdminPrayerCard/>}
           {tab==='profileAssets'&&<AdminProfileAssets/>}
           {tab==='siteContent'&&<AdminSiteContent/>}
           {tab==='appContent'&&can(s,'settings')&&<AdminAppContent/>}

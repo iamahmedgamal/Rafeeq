@@ -20,8 +20,8 @@ const srgb = c => { const v = c / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0
 const lum = rgb => 0.2126 * srgb(rgb[0]) + 0.7152 * srgb(rgb[1]) + 0.0722 * srgb(rgb[2])
 const contrast = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05) }
 
-test('the card is one object: 134dp of body, then one thin 34dp line under it', () => {
-  assert.ok(/\.rf-prayer-body\s*\{[^}]*height:\s*134px/.test(css), 'card body is 134dp')
+test('the card is one object: 148dp of body, then one thin 34dp line under it', () => {
+  assert.ok(/\.rf-prayer-body\s*\{[^}]*min-height:\s*148px/.test(css), 'card body is 148dp')
   assert.ok(/\.rf-prayer-body\s*\{[^}]*border-radius:\s*20px;/.test(css), 'the body is the whole card now and rounds all four corners')
   assert.ok(/\.rf-thin-line\s*\{[^}]*height:\s*34px/.test(css), 'the line under the card is 34dp, the height of the rows around it')
   assert.ok(/\.rf-thin-line\s*\{[^}]*padding:\s*0 15px/.test(css), 'the line is inset 15dp, like the rows under it')
@@ -40,7 +40,7 @@ test('the green strip is gone: the place and the rate share one line under the c
   assert.ok(line.includes('stripPlace'), 'the place is not on the line')
   assert.ok(line.includes('home-rate-row'), 'the rate is not on the same line')
   assert.ok(line.indexOf('home-place-line') < line.indexOf('home-rate-row'), 'the place is the first end, the rate the second')
-  assert.ok(home.indexOf('</section>}') < lineStart, 'the line renders under the card, not inside it')
+  assert.ok(home.indexOf('<PrayerCardFace') < lineStart, 'the line renders under the card, not inside it')
   assert.ok(/\.rf-thin-line\s*\{[^}]*justify-content:\s*space-between/.test(css), 'the two ends sit at the two ends of one line')
 })
 
@@ -62,8 +62,8 @@ test('white prayer-card text clears AA contrast against every Nile token in ever
   assert.ok(/--rf-fasting-ink:\s*#FFFFFF/i.test(css))
   // 9 Dec: the track was 30% white, which read as a second panel beside the 100% white fill with a hard edge at
   // x=282 (390) / x=259 (360). It is a groove now, so the fill is the only bright segment.
-  assert.ok(/--rf-card-amber-track:\s*rgb\(255 255 255 \/ \.14\)/.test(css))
-  assert.ok(/--rf-card-amber:\s*#fff/i.test(css))
+  assert.ok(/--rf-card-amber-track:\s*rgb\(255 255 255 \/ \.25\)/.test(css))
+  assert.ok(/--rf-card-amber:\s*#F4B942/i.test(css))
 })
 
 test('the two runs are isolated and the currency label cannot separate from its number', () => {
@@ -75,8 +75,8 @@ test('the two runs are isolated and the currency label cannot separate from its 
 })
 
 test('a known rate never creates an empty prayer card when worship is off', () => {
-  assert.ok(/\{worshipActive&&<section aria-label="النهارده"/.test(home), 'the prayer card is gated on the worship section')
+  assert.ok(/\{worshipActive&&<PrayerCardFace/.test(home), 'the prayer card is gated on the worship section')
   assert.ok(home.includes('{(stripPlace||homeRate)&&<div data-testid="home-thin-line"'), 'the line renders with or without the prayer card')
   assert.ok(/\.rf-thin-line-rate\s*\{[^}]*margin-inline-start:\s*auto/.test(css), 'a rate on its own stays at the far end of the line')
-  assert.equal(/\{\(worshipActive\|\|homeRate\)&&<section aria-label="النهارده"/.test(home), false, 'a rate alone never renders the prayer card')
+  assert.equal(/\{\(worshipActive\|\|homeRate\)&&<PrayerCardFace/.test(home), false, 'a rate alone never renders the prayer card')
 })

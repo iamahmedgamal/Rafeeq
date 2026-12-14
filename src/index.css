@@ -413,7 +413,7 @@ html.amoled {
 /* 9 Dec, measured at 390 and 360 on 030a2b18: the ward progress line read as two panels - a 30% white track beside
    a 100% white fill with a hard edge between them at x=282 (390) and x=259 (360). The track is a groove, not a panel:
    14% white keeps the line and lets the fill be the only thing the eye stops on. */
-.rf-prayer-card { display: block; --rf-card-ink: #fff; --rf-card-2nd-ink: #fff; --rf-fasting-ink: #fff; --rf-card-amber-track: rgb(255 255 255 / .14); --rf-card-amber: #fff; }
+.rf-prayer-card { display: block; --rf-card-ink: #fff; --rf-card-2nd-ink: #fff; --rf-fasting-ink: #fff; --rf-card-amber-track: rgb(255 255 255 / .25); --rf-card-amber: #F4B942; }
 /* 9 Dec: both halves of the card are the same nile, so the seam between them was a white 18% line. It is
    the theme's own brass now, at 55%: the edge comes from a hairline in the theme's accent rather than from
    filling more of the card with colour, and brass stays the one rare highlight it is meant to be.
@@ -422,9 +422,12 @@ html.amoled {
 /* 10 Dec: the height was fixed at 134px, so when the fasting line took a second line the flex column
    squeezed the progress bar to 0px and the bar disappeared. min-height keeps the designed 134dp when the
    card has room and lets it grow instead of crushing the bar. */
-.rf-prayer-body { box-sizing: border-box; display: flex; width: 100%; min-height: 134px; flex-direction: column;
-  padding: 14px 16px; border: 1px solid rgb(var(--c-line)); border-bottom: 1px solid rgb(var(--c-brass) / .55); border-radius: 20px;
-  background: rgb(var(--c-nile)); color: #fff; }
+.rf-prayer-body { box-sizing: border-box; display: flex; width: 100%; min-height: 148px; flex-direction: column;
+  padding: 19px 16px 15px; border: 1px solid rgb(var(--c-line)); border-bottom: 1px solid rgb(var(--c-brass) / .55); border-radius: 20px;
+  background: rgb(var(--c-nile)); color: #fff;
+  background-image: var(--rf-card-overlay, none), var(--rf-card-photo, none);
+  background-size: cover; background-position: center; }
+.rf-prayer-body.rf-has-photo { --rf-card-overlay: linear-gradient(180deg, rgb(0 0 0 / .20), rgb(0 0 0 / .55)); }
 .dark .rf-prayer-body { border-color: rgb(var(--c-night-line)); border-bottom-color: rgb(var(--c-brass) / .45); }
 /* Keep every descendant legible over the brand surface, even when it has a local text-color utility. */
 .rf-prayer-body * { color: #fff !important; }
@@ -1454,3 +1457,30 @@ button.rf-a-card:hover { transform: none; box-shadow: none !important; }
 .rf-admin-shell input, .rf-admin-shell select, .rf-admin-shell textarea { border-radius: 8px; }
 .rf-admin-shell button { transition: background-color .12s ease, border-color .12s ease; }
 .rf-admin-shell button:active { transform: none; }
+
+/* v5 §1.1 item 2 (final): the bar stays. 2dp, rounded, the card's content width, 8dp under the countdown row and
+   above the live line. Its width is driven by prayerProgress with a 1s linear transition, so it advances with the
+   clock instead of jumping once a minute. The class and its keyframes stay in the sheet; only the mount animation is
+   off this element (the width transition replaces it). No pulse, no loop. */
+@keyframes rf-prayer-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+/* The track is drawn right-to-left in Arabic, so the fill grows out of its right end. */
+.rf-prayer-fill { transform-origin: right center; transition: width 1s linear; }
+/* v5 home: the countdown is the hero. Every digit sits in a fixed cell so a change cannot shift the line; the
+   colons are half-opacity in their own narrow cell. tabular-nums alone is not enough (v5 spec §1.2). */
+.rf-prayer-timer { display: flex; align-items: center; direction: ltr; font-size: 32px; font-weight: 700; letter-spacing: 0; font-variant-numeric: tabular-nums; color: #fff; }
+.rf-prayer-digit { display: inline-block; width: .63em; text-align: center; }
+.rf-prayer-colon { display: inline-block; width: .32em; text-align: center; opacity: .5; font-weight: 600; }
+/* The live line: one 20dp line in a fixed 326dp box, so a Friday and a fasting day do not move the card. */
+.rf-prayer-live { width: 100%; max-width: 100%; height: 32px; line-height: 32px; font-size: 14px; font-weight: 500; letter-spacing: .1px; color: #fff; text-align: right; white-space: nowrap; }
+/* Muse, 13 Dec: the live line is white all the way through; the occasion keeps its weight, not a colour of its own. */
+/* Muse, 13 Dec (final): the occasion is plain gold text - no frame, no capsule, no stroke, no border. */
+/* `.rf-prayer-body *` forces white with !important, so the gold needs the same weight to win on this span alone. */
+.rf-prayer-body .rf-prayer-live-occasion { color: #F4B942 !important; font-weight: 600; }
+/* Muse, 13 Dec: the time inside the capsule is the dark nile on the gold, not white. */
+.rf-prayer-body .rf-prayer-clock-capsule, .rf-prayer-body .rf-prayer-clock-capsule * { color: #123F46 !important; }
+.rf-prayer-live-sep { opacity: .5; font-weight: 400; margin: 0 2px; }
+/* The corrected v5 measurement: the Friday line is 242.3dp in the 326dp box (83.7dp spare) and the box holds at
+   320dp, so the line never wraps and there is no width rule to add. */

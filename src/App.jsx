@@ -1,4 +1,4 @@
-import {privacyIdentity,privacySections,deletionAttemptMessage} from './privacyCopy.js'
+import {privacyIdentity,privacySections} from './privacyCopy.js'
 import {ticketKindLabel} from './utils/ticketLabels.js'
 import {arDate} from './utils/dateFormat.js'
 import { arCount } from './utils/arPlural'
@@ -748,6 +748,9 @@ function Profile({appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,u
   useEffect(()=>{installedAppVersion().then(setInstalled)},[])
   const checkingUpdateRef=useRef(false)
   const [delOpen,setDelOpen]=useState(false)
+  const [delCancelOpen,setDelCancelOpen]=useState(false)
+  const [delReq,setDelReq]=useState(null)
+  const [delBusy,setDelBusy]=useState(false)
   const closeSheet=()=>{setSheet(null);if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false)}}
   const advicePolicy=getAdvicePolicy()
   const updPref=next=>{haptic(6);setNprefs(next);saveNotifPrefs(next);if(next.general!==nprefs.general){import('./firebase').then(m=>next.general===false?m.disablePushToken():m.registerNativePushToken(true)).catch(()=>{})}try{window.dispatchEvent(new Event('rfq_renewal_pref'))}catch{};if(next.family===false)syncGroup('fam',[]).catch(()=>{});if(next.general===false)syncGroup('vault',[]).catch(()=>{});if(isNative())autoScheduleStartupReminders(remoteCfg?.smartNotificationTemplates).catch(()=>{})}
@@ -801,7 +804,42 @@ function Profile({appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,u
       if(r.ok&&j.ok){setCMsg('تم حفظ ملفك وتحديث منشوراتك بنجاح.');window.dispatchEvent(new CustomEvent('rfq_profile_updated',{detail:j.profile}));setSheet(null)}else setCMsg(j.error||'تعذر الحفظ')
     }catch(err){setCMsg(failureText(err, 'ar'))}finally{setCBusy(false)}
   }
-  const deleteAccount=async()=>{{/* الخزنة: السبب في utils/vaultWipeGuard.js */}{const {vaultWipeGuard}=await import('./utils/vaultWipeGuard.js');const g=await vaultWipeGuard(globalThis.localStorage,vaultScopeFor(auth.currentUser?.uid));if(g&&!window.confirm(g.confirmText)){setCMsg(g.line);return}}setDelOpen(false);setCMsg('جاري حذف الحساب والبيانات…');try{const u=auth.currentUser;if(!u)throw new Error('sign in required');{const tok=await u.getIdToken();const r=await fetch(apiUrl('/api/account'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'delete_account',confirm:true})});if(!r.ok)throw new Error('delete failed');const result=await r.json();if(result?.ok!==true)throw new Error('delete unconfirmed')}await wipeVault(vaultScopeFor(u.uid));try{await dropLegacyCopy(vaultScopeFor(u.uid))}catch{};try{clearDeviceStorageKeepingOtherVaults(globalThis.localStorage,vaultScopeFor(u.uid))}catch{};await signOutEverywhere().catch(()=>{});setCMsg(deletionAttemptMessage)}catch{setCMsg('تعذر تأكيد اكتمال الحذف تلقائياً. أرسل لنا طلب متابعة من صفحة حذف الحساب.');window.open('/delete-account.html','_blank')}}
+  const accountDeletionApi=async(action,extra={})=>{
+    const u=auth.currentUser
+    if(!u?.email)throw new Error('sign in required')
+    const tok=await u.getIdToken()
+    const r=await fetch(apiUrl('/api/account'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action,...extra})})
+    const result=await r.json().catch(()=>({}))
+    if(!r.ok||result?.ok!==true)throw new Error(result?.error||'deletion request failed')
+    return result
+  }
+  const deletionDate=iso=>{const d=new Date(iso);return Number.isFinite(d.getTime())?d.toLocaleDateString(en?'en-GB':'ar-EG',{day:'numeric',month:'long',year:'numeric'}):''}
+  useEffect(()=>{
+    if(!au?.email){setDelReq(null);return}
+    let alive=true
+    accountDeletionApi('deletion_status').then(r=>{if(alive)setDelReq(r.request||null)}).catch(()=>{})
+    return()=>{alive=false}
+  },[au?.uid,au?.email])
+  const deleteAccount=async()=>{
+    if(delBusy)return
+    setDelBusy(true);setDelOpen(false);setCMsg(en?'Registering your deletion request…':'جاري تسجيل طلب حذف الحساب…')
+    try{
+      const result=await accountDeletionApi('request_deletion',{confirm:true,source:'app',vaultDecision:'keep'})
+      setDelReq(result.request||null)
+      const when=deletionDate(result.request?.scheduledFor)
+      setCMsg(en?`Deletion request registered. Your account will be deleted automatically on ${when}. You can cancel before then.`:`اتسجل طلب الحذف. حسابك هيتحذف أوتوماتيك يوم ${when}، وتقدر تلغي الطلب قبل المعاد ده.`)
+    }catch{setCMsg(en?'We could not register the deletion request. Try again or use the account-deletion page.':'تعذر تسجيل طلب الحذف. حاول تاني أو استخدم صفحة حذف الحساب.')}
+    finally{setDelBusy(false)}
+  }
+  const cancelDeletion=async()=>{
+    if(delBusy)return
+    setDelBusy(true);setDelCancelOpen(false);setCMsg(en?'Cancelling your deletion request…':'جاري إلغاء طلب حذف الحساب…')
+    try{
+      await accountDeletionApi('cancel_deletion')
+      setDelReq(null);setCMsg(en?'Deletion request cancelled. Your account stays as it is.':'اتلغى طلب الحذف. حسابك هيفضل زي ما هو.')
+    }catch{setCMsg(en?'We could not cancel the deletion request. It may already be due or being processed.':'تعذر إلغاء طلب الحذف. ممكن يكون معاده جه أو بدأ تنفيذه.')}
+    finally{setDelBusy(false)}
+  }
   const checkUpdates=async()=>{
     if(checkingUpdateRef.current)return
     checkingUpdateRef.current=true
@@ -979,9 +1017,14 @@ function Profile({appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,u
 
     {showPush&&au?.email&&<PfGroup title={en?'Account':'الحساب'}>
       <PfRow icon={LogOut} label={en?'Sign out':'تسجيل خروج'} onClick={()=>signOutEverywhere()} end={null}/>
-      <PfRow icon={Trash2} danger label={en?'Delete my account & data':'حذف حسابي وبياناتي'} hint="نهائي ومش بيرجع" onClick={()=>setDelOpen(true)} end={null}/>
+      {delReq?.state==='requested'
+        ? <PfRow icon={Trash2} danger label={en?'Account deletion scheduled':'حذف الحساب مجدول'} hint={en?`Automatic on ${deletionDate(delReq.scheduledFor)} · tap to cancel`:`هيتنفذ أوتوماتيك يوم ${deletionDate(delReq.scheduledFor)} · دوس للإلغاء`} onClick={()=>setDelCancelOpen(true)} end={null}/>
+        : delReq?.state==='executing'||delReq?.state==='failed'
+          ? <PfRow icon={Trash2} danger label={en?'Account deletion in progress':'حذف الحساب بيتنفذ'} hint={en?'The request can no longer be cancelled':'الطلب ما بقاش قابل للإلغاء'} end={null}/>
+          : <PfRow icon={Trash2} danger label={en?'Delete my account & data':'حذف حسابي وبياناتي'} hint={en?'Runs after 7 days · you can cancel':'بيتنفذ بعد 7 أيام وتقدر تلغي'} onClick={()=>setDelOpen(true)} end={null}/>}
     </PfGroup>}
-    <ConfirmModal open={delOpen} danger title="حذف الحساب والبيانات" message="هل تريد طلب حذف الحساب والبيانات المرتبطة به؟ الإجراء لا يمكن التراجع عنه. قد تحتاج بعض السجلات إلى متابعة كما هو موضح في سياسة الخصوصية." confirmText="تأكيد طلب الحذف" onCancel={()=>setDelOpen(false)} onConfirm={deleteAccount}/>
+    <ConfirmModal open={delOpen} danger title={en?'Delete account and data':'حذف الحساب والبيانات'} message={en?'Are you sure? The request will be registered now and your account and linked data will be deleted automatically after 7 days. You can cancel any time before the deletion date.':'متأكد؟ الطلب هيتسجل دلوقتي، وحسابك والبيانات المرتبطة بيه هيتحذفوا أوتوماتيك بعد 7 أيام. تقدر تلغي الطلب في أي وقت قبل يوم التنفيذ.'} confirmText={en?'Yes, register deletion':'أيوه، سجّل طلب الحذف'} onCancel={()=>setDelOpen(false)} onConfirm={deleteAccount}/>
+    <ConfirmModal open={delCancelOpen} title={en?'Cancel deletion request':'إلغاء طلب حذف الحساب'} message={en?'Cancel the scheduled deletion? Your account and data will stay as they are.':'تلغي طلب الحذف المجدول؟ حسابك وبياناتك هيفضلوا زي ما هما.'} confirmText={en?'Yes, cancel deletion':'أيوه، إلغاء الحذف'} onCancel={()=>setDelCancelOpen(false)} onConfirm={cancelDeletion}/>
     {/* Item 56 (video): the account menu never said what this app is and is not. The sentence already exists -
         it is the one every public-service screen ends with, and it is editable from the dashboard - so the account
         menu shows that one rather than a second wording that could drift from it. */}

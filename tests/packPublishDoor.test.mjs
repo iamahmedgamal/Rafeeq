@@ -148,3 +148,13 @@ test('the screen never shows a publish state before the read that produces it', 
   assert.match(admin, /\['packs','تجهيز الباكدجات','(?:system|control)'/)
   assert.match(admin, /tab==='packs'/)
 })
+
+test('empty classes say why they are empty, and family guides are out of the dashboard tree', async () => {
+  const { emptyPackNote, HIDDEN_PACK_CLASSES } = await import('../src/admin/packPublishText.js')
+  assert.match(emptyPackNote('transitData'), /المدمجة/)
+  assert.match(emptyPackNote('intercityData'), /المدمجة/)
+  assert.match(emptyPackNote('cairoBusTariff'), /الجدول المطبوع كاملًا/)
+  assert.deepEqual([...HIDDEN_PACK_CLASSES], ['familyGuides'])
+  const { CATALOG_TYPES } = await import('../src/utils/catalogImport.js')
+  assert.equal(Object.hasOwn(CATALOG_TYPES, 'guides'), false)
+})

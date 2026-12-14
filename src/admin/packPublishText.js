@@ -13,6 +13,7 @@ export const PACK_LABELS = Object.freeze({
   appContent: 'محتوى التطبيق',
   brandReference: 'مرجع الهوية والألوان',
   cairoBusTariff: 'أسعار أتوبيس النقل العام',
+  prayerCard: 'خلفية كارت الصلاة',
   services: 'الخدمات الحكومية',
   transitData: 'بيانات المواصلات',
   intercityData: 'بيانات السفر بين المحافظات'
@@ -44,6 +45,16 @@ export function packRows(index, served) {
 }
 
 export const packDiffers = row => Boolean(row.published && row.served && row.published !== row.served)
+
+// An empty class is not one thing. Transport and intercity cloud collections hold dashboard additions and
+// corrections only; the app ships the full bundled tables, so zero there means "no overrides", not missing data,
+// and seeding copies of the bundle would duplicate it past the row cap. The bus tariff is the opposite: its
+// document is the publication, and the printed table can be published whole from its own screen.
+export function emptyPackNote(name) {
+  if (name === 'transitData' || name === 'intercityData') return 'فاضية في السحابة: دي سجلات إضافية وتصحيحات من الداشبورد بس، والتطبيق بيستخدم جداوله المدمجة كاملة. الإضافة من شاشة «المواصلات».'
+  if (name === 'cairoBusTariff') return 'المستند مش منشور لسه: انشر الجدول المطبوع كاملًا من شاشة «أسعار أتوبيس النقل العام» وبعدها الباكدج تتملي.'
+  return 'فاضية في السحابة، فمش هتتنشر والأجهزة تفضل على نسختها.'
+}
 
 // A count we do not have is not a zero. The gate blocks on an unreadable count exactly as it blocks on a large one.
 export const countText = rows => (rows === null || rows === undefined || !Number.isFinite(Number(rows)) ? 'مش مقروء' : String(Number(rows)))
