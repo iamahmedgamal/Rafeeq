@@ -22,6 +22,13 @@ BUDGET_S = int(os.environ.get('SWEEP_BUDGET_S', '540'))
 # One focused pass instead of the whole walk. The full sweep takes longer than a job window sometimes allows, and a
 # review that a time budget cut in half is worse than four short runs that each finish. Empty means the full sweep.
 FOCUS = os.environ.get('SWEEP_FOCUS', '').strip()
+# Captures that are not Rafeeq (launcher, another app, a dead process) and
+# process deaths noticed between captures. Any entry here fails the run:
+# on 2026-12-14 the trains screen crashed to the launcher, the sweep
+# photographed the launcher as «07-trains», relaunched the app, and still
+# reported success. A picture of anything that is not Rafeeq is a failure,
+# never a captured screen.
+FAILURES = []
 
 
 def adb(*args, check=True, timeout=90):
@@ -33,6 +40,47 @@ def adb(*args, check=True, timeout=90):
 
 def alive():
     return adb('shell', 'pidof', PKG, check=False).strip() != ''
+
+
+def parse_foreground(dumpsys_text):
+    """Package of the focused window from `dumpsys window windows` /
+    `dumpsys activity activities` output, or None when unreadable."""
+    m = re.search(r'mCurrentFocus=Window\{[^}]*?\s([A-Za-z0-9_.]+)/', dumpsys_text or '')
+    if m:
+        return m.group(1)
+    m = re.search(r'(?:topResumedActivity|mResumedActivity)[^\n]*?\s([A-Za-z0-9_.]+)/', dumpsys_text or '')
+    if m:
+        return m.group(1)
+    return None
+
+
+def foreground_package():
+    fg = parse_foreground(adb('shell', 'dumpsys', 'window', 'windows', check=False))
+    if fg:
+        return fg
+    return parse_foreground(adb('shell', 'dumpsys', 'activity', 'activities', check=False))
+
+
+def dump_packages(root):
+    if root is None:
+        return set()
+    return {node.get('package') for node in root.iter() if node.get('package')}
+
+
+def screen_is_rafeeq(root):
+    """(ok, why): the picture about to be taken is Rafeeq itself — process
+    alive, Rafeeq in the accessibility tree, and no other app focused."""
+    if not alive():
+        return False, 'process dead (pidof %s empty)' % PKG
+    packages = dump_packages(root)
+    if packages and PKG not in packages:
+        return False, 'accessibility tree belongs to %s, not %s' % (','.join(sorted(packages)), PKG)
+    fg = foreground_package()
+    if fg and fg != PKG:
+        return False, 'foreground package is %s, not %s' % (fg, PKG)
+    if not packages and not fg:
+        return False, 'could not confirm Rafeeq is on screen (no dump, no foreground)'
+    return True, ''
 
 
 def dump():
@@ -97,12 +145,21 @@ def texts(root):
 
 
 def capture(name, record):
-    """One picture plus the words on it, so the review reads the screen instead of guessing."""
+    """One picture plus the words on it, so the review reads the screen instead of guessing.
+    A picture that is not Rafeeq (launcher after a crash, another app) is
+    recorded as a failure and fails the whole run — it is evidence of the
+    crash, never a captured screen."""
     root = dump()
+    ok, why = screen_is_rafeeq(root)
     shot(name)
     words = texts(root)
     (OUT / (name + '.txt')).write_text('\n'.join(words), encoding='utf-8')
-    record.append({'screen': name, 'texts': words[:40], 'alive': alive()})
+    entry = {'screen': name, 'texts': words[:40], 'alive': alive(), 'is_rafeeq': ok}
+    if not ok:
+        entry['why'] = why
+        FAILURES.append({'screen': name, 'why': why})
+        print('SWEEP FAILURE %s: %s' % (name, why), file=sys.stderr)
+    record.append(entry)
     return root
 
 
@@ -113,6 +170,11 @@ def ensure_app():
         root = dump()
         if root is not None and any(t in ('الرئيسية', 'حسابي') for t in texts(root)):
             return True
+    if not alive():
+        # Relaunching after a crash must not erase the crash: the death
+        # itself fails the run even if every later picture is fine.
+        FAILURES.append({'screen': 'ensure_app', 'why': 'process dead before relaunch (crash between captures)'})
+        print('SWEEP FAILURE ensure_app: process dead before relaunch', file=sys.stderr)
     adb('shell', 'am', 'start', '-n', PKG + '/.MainActivity', check=False)
     time.sleep(5)
     dismiss_overlays()
@@ -262,10 +324,12 @@ def main():
             run_focus(FOCUS, record, unreachable)
         finally:
             (OUT / 'sweep.json').write_text(json.dumps(
-                {'focus': FOCUS, 'screens': record, 'unreachable': unreachable, 'alive': alive()},
+                {'focus': FOCUS, 'screens': record, 'unreachable': unreachable,
+                 'failures': FAILURES, 'alive': alive()},
                 ensure_ascii=False, indent=2), encoding='utf-8')
             (OUT / 'logcat.txt').write_text(adb('logcat', '-d', check=False), encoding='utf-8')
-        return {'focus': FOCUS, 'captured': len(record), 'unreachable': unreachable}
+        return {'focus': FOCUS, 'captured': len(record), 'unreachable': unreachable,
+                'failures': FAILURES}
 
     # The five tabs, each captured, then the screens the owner listed as the ones people open.
     tabs = [('01-home', 'الرئيسية'), ('02-vault', 'ورقك'), ('03-transit', 'مواصلات'),
@@ -294,7 +358,7 @@ def main():
         tap(point)
         time.sleep(2.2)
         for name, label in [('06-metro', 'المترو'), ('07-trains', 'القطارات'),
-                            ('08-superjet', 'سوبر جيت'), ('09-buses', 'الأتوبيسات والنقل العام')]:
+                            ('08-superjet', 'سوبر جيت'), ('09-buses', 'النقل العام')]:
             if time.time() - started > BUDGET_S:
                 break
             if not ensure_app():
@@ -391,15 +455,23 @@ def main():
         back()
         time.sleep(0.9)
 
+    if not alive():
+        FAILURES.append({'screen': 'end-of-sweep', 'why': 'process dead at end of sweep'})
     (OUT / 'sweep.json').write_text(json.dumps(
-        {'screens': record, 'unreachable': unreachable, 'alive': alive()}, ensure_ascii=False, indent=2), encoding='utf-8')
+        {'screens': record, 'unreachable': unreachable, 'failures': FAILURES,
+         'alive': alive()}, ensure_ascii=False, indent=2), encoding='utf-8')
     (OUT / 'logcat.txt').write_text(adb('logcat', '-d', check=False), encoding='utf-8')
-    return {'captured': len(record), 'unreachable': unreachable}
+    return {'captured': len(record), 'unreachable': unreachable, 'failures': FAILURES}
 
 
 if __name__ == '__main__':
     try:
-        print(json.dumps(main(), ensure_ascii=False, indent=2))
+        result = main()
+        print(json.dumps(result, ensure_ascii=False, indent=2))
     except Exception as e:
-        print(json.dumps({'error': str(e)}, ensure_ascii=False))
-    sys.exit(0)
+        print(json.dumps({'error': str(e), 'failures': FAILURES}, ensure_ascii=False))
+        sys.exit(1)
+    # Any picture that was not Rafeeq, or a process death, fails the run.
+    # Unreachable screens stay recorded-not-passed in sweep.json; they do
+    # not by themselves turn the job red.
+    sys.exit(1 if FAILURES else 0)
