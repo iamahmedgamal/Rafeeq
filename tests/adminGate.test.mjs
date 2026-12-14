@@ -41,3 +41,12 @@ test('#admin on the public site is a signpost, never a console', () => {
 test('a play build opens no console at all, whatever the hash says', () => {
   assert.equal(adminGate({ hash: '#admin', hostname: 'ijimmy.pages.dev', playBuild: true }), 'app')
 })
+
+test('the signpost answers before the landing-only build decides what to render', () => {
+  // The public site is built with VITE_LANDING_ONLY=1, so a check placed after that return never runs there - and that
+  // is exactly the host whose '#admin' a bookmark would hit.
+  const gate = root.indexOf("if (gate === 'wrong-host')")
+  const landing = root.indexOf('if (LANDING_ONLY) return <Landing')
+  assert.ok(gate > 0 && landing > 0)
+  assert.ok(gate < landing, 'the signpost has to come before the landing-only return')
+})

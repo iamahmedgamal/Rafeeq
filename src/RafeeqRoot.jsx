@@ -146,8 +146,8 @@ export default function RafeeqRoot() {
   const preview = new URLSearchParams(location.search).get('admin_preview') === '1'
   const gate = adminGate({ hash, hostname: location.hostname, playBuild: PLAY_BUILD, adminPreview: preview, localHost: isLocalHost(location.hostname) })
   const admin = gate === 'console'
-  if (LANDING_ONLY) return <Landing theme={theme} setTheme={setTheme}/>
   if (gate === 'wrong-host') return <AdminWrongHost/>
+  if (LANDING_ONLY) return <Landing theme={theme} setTheme={setTheme}/>
   if (!admin && !native && !preview) {
     const params=new URLSearchParams(location.search)
     if (params.get('directory')==='products'||params.has('card')) {
