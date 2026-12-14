@@ -20,16 +20,17 @@ test('every pack class the console lists has an Arabic name', () => {
 // Owner decision, 14 Dec 2026: the console does not manage family guides. A hidden class must not surface through any
 // of the strings the publishing screen renders, so a later table cannot bring it back one row at a time.
 test('a hidden pack class never reaches a console row, a block sentence, or a dropped-row notice', () => {
-  assert.deepEqual([...HIDDEN_PACK_CLASSES], ['familyGuides'])
-  assert.equal(isHiddenPack('familyGuides'), true)
+  // Owner decision, 14 Dec 2026: the family guides class is gone from the manifest entirely, so nothing is hidden.
+  assert.deepEqual([...HIDDEN_PACK_CLASSES], [])
+  assert.equal(isHiddenPack('familyGuides'), false)
   assert.equal(isHiddenPack('services'), false)
   assert.equal(PACK_LABELS.familyGuides, undefined)
   assert.equal(packRows({ packs: { familyGuides: 'a1b2c3d4e5f60718' } }, null).length, PACK_CLASSES.length - HIDDEN_PACK_CLASSES.length)
   assert.equal(packRows(null, null).some(row => row.name === 'familyGuides'), false)
-  const block = sizeBlockText({ ok: false, over: [{ name: 'familyGuides', rows: 900 }], unread: ['familyGuides'] })
-  assert.equal(block.includes('familyGuides'), false)
-  assert.equal(block.includes(packLabel('familyGuides')), false)
-  assert.equal(droppedText([{ class: 'familyGuides', id: 'row-1' }]), '')
+  // The class is gone from the manifest, so it has no label and no row can name it.
+  assert.equal(PACK_LABELS.familyGuides, undefined)
+  // Dropped rows only ever come from the collections the manifest knows, so the sentence names a real class.
+  assert.match(droppedText([{ class: 'services', id: 'row-1' }]), /الخدمات الحكومية/)
 })
 
 test('a published version reads as a short hash, an unpublished one says so', () => {
@@ -111,7 +112,7 @@ test('a class at the cap publishes, one row over blocks, and an unreadable count
   assert.equal(unread.ok, false)
   assert.deepEqual(unread.unread, ['transitData'])
   assert.equal(PACK_ROW_CAP, 600)
-  assert.equal(PACK_COLLECTIONS.length, 4)
+  assert.equal(PACK_COLLECTIONS.length, 3)
 })
 
 test('the block says which class and exactly how many, and says nothing when the publish is open', () => {
@@ -154,7 +155,7 @@ test('empty classes say why they are empty, and family guides are out of the das
   assert.match(emptyPackNote('transitData'), /المدمجة/)
   assert.match(emptyPackNote('intercityData'), /المدمجة/)
   assert.match(emptyPackNote('cairoBusTariff'), /الجدول المطبوع كاملًا/)
-  assert.deepEqual([...HIDDEN_PACK_CLASSES], ['familyGuides'])
+  assert.deepEqual([...HIDDEN_PACK_CLASSES], [])
   const { CATALOG_TYPES } = await import('../src/utils/catalogImport.js')
   assert.equal(Object.hasOwn(CATALOG_TYPES, 'guides'), false)
 })

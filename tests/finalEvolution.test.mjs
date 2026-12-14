@@ -66,7 +66,9 @@ test('Live Control accepts only known safe routes and preserves essential cards'
   // every card it named to the front, which gave a user a different home whenever the config arrived in a
   // different order. What this test still holds is the safety half - essential cards survive a hide, an
   // unknown route is dropped - and that a live title lands on the card it belongs to.
-  assert.deepEqual(cards.map(row=>row.id),['services','worship','transit','schools'])
+  // Dashboard order is the home order (the owner's rule): named cards come first in the published order,
+  // unnamed cards keep the app order after them, hidden cards stay hidden and unknown ids are dropped.
+  assert.deepEqual(cards.map(row=>row.id),['transit','services','worship','schools'])
   assert.equal(cards.find(row=>row.id==='transit').liveTitle,'Transit')
 })
 

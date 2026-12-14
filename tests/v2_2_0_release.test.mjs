@@ -76,8 +76,9 @@ test('AI chats: every conversation is stored (guests too) and staff can search a
 test('website: real screenshots, no invented reviews, share card and structured data', () => {
   const site = read('src/site/SiteLanding.jsx')
   for (const n of ['home', 'waraq', 'transit', 'worship', 'expenses', 'qibla', 'listen', 'account']) {
-    assert.ok(site.includes(`/landing/screens/${n}.svg`), n)
-    assert.ok(fs.existsSync(`public/landing/screens/${n}.svg`), n + ' file')
+    const ext = ['svg', 'webp'].find(e => site.includes(`/landing/screens/${n}.${e}`))
+    assert.ok(ext, n)
+    assert.ok(fs.existsSync(`public/landing/screens/${n}.${ext}`), n + ' file')
   }
   assert.ok(site.includes('landing_download') && !site.includes('landing_visit'))
   const html = read('index.html')
