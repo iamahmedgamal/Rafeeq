@@ -52,6 +52,28 @@ def swipe(points, ms=220):
     adb('shell', 'input', 'swipe',
         str(int(w * x1)), str(int(h * y1)), str(int(w * x2)), str(int(h * y2)), str(ms), check=False)
 
+
+def clickable_labels(root):
+    """Labels of the clickable things on screen. A Compose card usually carries clickable=true on
+    the container and the words on a child, so a node with no text falls back to its first
+    descendant's text. Without this the home grid looked empty and no tile was ever opened."""
+    out = []
+    if root is None:
+        return out
+    for node in root.iter():
+        if node.get('clickable') != 'true':
+            continue
+        label = (node.get('text') or '').strip()
+        if not label:
+            for d in node.iter():
+                t = (d.get('text') or '').strip()
+                if t:
+                    label = t
+                    break
+        if label:
+            out.append(label)
+    return out
+
 def alive():
     return adb('shell', 'pidof', PKG, check=False).strip() != ''
 
@@ -240,13 +262,11 @@ def run_focus(focus, record, unreachable):
             return
         root = dump()
         tiles = []
-        for node in root.iter() if root is not None else []:
-            if node.get('clickable') == 'true':
-                label = (node.get('text') or '').strip()
-                if label and 2 <= len(label) <= 40 and label not in tiles and label not in (
-                        'الرئيسية', 'ورقك', 'مواصلات', 'صلاتك', 'حسابي', 'رجوع', 'رتّب الأقسام',
-                        'الأقسام الرئيسية', 'اضغط مطولًا للترتيب'):
-                    tiles.append(label)
+        for label in clickable_labels(root):
+            if label and 2 <= len(label) <= 40 and label not in tiles and label not in (
+                    'الرئيسية', 'ورقك', 'مواصلات', 'صلاتك', 'حسابي', 'رجوع', 'رتّب الأقسام',
+                    'الأقسام الرئيسية', 'اضغط مطولًا للترتيب'):
+                tiles.append(label)
         record.append({'screen': 'focus-tiles-list', 'texts': tiles})
         for label in tiles[:8]:
             if not ensure_app():
