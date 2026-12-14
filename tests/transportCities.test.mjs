@@ -44,7 +44,11 @@ test('two spellings of one city resolve to one city row, and the rows keep their
 // stations in them were invented. Four stations lived only in those two sets. They stay mapped: the city
 // table is the operator's own city list, and unmapping a station would take a real city out of the picker
 // to satisfy a snapshot. The list is explicit so a station that was never in any set still fails.
+// Stations the table still maps that no set in the index carries any more. The 2026-12-13 Go Bus set left on
+// 14 Dec 2026 with its chunks, and these are the names it carried; the assertion below keeps every one of them a
+// station the table still maps, so the allowance cannot rot into a list of names nobody uses.
 const STATIONS_FROM_DROPPED_SETS = new Set([
+  "مرسى مطروح",
   // 13 Dec 2026: the 2026-12-12 set left with its 56 chunk files, and القاهرة lived in it through the two High Jet
   // rows it carried. It stays mapped for the same reason as the rest: the table is the operator's own city list.
   "القاهرة",
@@ -93,6 +97,55 @@ const STATIONS_FROM_DROPPED_SETS = new Set([
   "مرسي علم",
   "مرسي مطروح  المكتب الرئيسي",
   "نجع حمادى",
+
+  "أسيوط المعلمين",
+  "ادفو",
+  "اسيوط (المعلمين)",
+  "اسيوط المعلمين",
+  "اسيوط الهلالي",
+  "اسيوط, الهلالى",
+  "الأقصر",
+  "الإسكندرية",
+  "الاسكندرية",
+  "الاسماعيلية",
+  "الاقصر",
+  "الخارجة",
+  "الخارجة البساتين",
+  "الزعفرانة",
+  "السادس من اكتوبر",
+  "السويس",
+  "الضبعة",
+  "الغردقة-الفيروز",
+  "الغردقة-الموقف",
+  "الغردقه",
+  "الفيوم",
+  "القاهرة",
+  "القصير",
+  "المراغة",
+  "المنصورة",
+  "المنصورة ، شارع الجيش",
+  "الواحات البحرية",
+  "بلاط المستشفى",
+  "بني سويف",
+  "بورسعيد وسط البلد",
+  "بورسعيد, وسط البلد",
+  "دار السلام",
+  "دمياط",
+  "دهب",
+  "رأس غارب",
+  "راس سدر",
+  "راس غارب",
+  "شرم الشيخ",
+  "طابا هايتس",
+  "قنا الجديدة",
+  "قوص(كوبرى المخزن )",
+  "كفر الشيخ",
+  "كوم امبو",
+  "مرسى علم",
+  "مرسي علم",
+  "مرسي مطروح  المكتب الرئيسي",
+  "نجع حمادى",
+  "نويبع",
 ])
 
 test('every station the table places is a station the price data actually carries', () => {

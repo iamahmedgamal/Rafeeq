@@ -15,11 +15,11 @@ test('the coverage line states what is covered and what is not, from the numbers
   assert.equal(c.pairsPossible, c.stationsListed * (c.stationsListed - 1))
   assert.ok(c.pairsCovered > 0 && c.pairsCovered < c.pairsPossible)
   assert.ok(c.stationsSellable < c.stationsListed)
-  // Recomputed 13 Dec 2026 from the live 2026-12-13 Go Bus set, the one travel day that operator appears on. The
-  // denominators stay the operator's own station list, dated separately, so a stale list cannot masquerade as a count
-  // of our rows.
-  assert.equal(c.readAt, '2026-12-12')
-  assert.equal(c.travelDate, '2026-12-13')
+  // Recomputed 14 Dec 2026 from the Go Bus read of the 2026-12-14 travel date, the one travel day that operator appears
+  // on. The denominators stay the operator's own station list, dated separately, so a stale list cannot masquerade as a
+  // count of our rows.
+  assert.equal(c.readAt, '2026-12-14')
+  assert.equal(c.travelDate, '2026-12-14')
   assert.equal(c.stationsListedReadAt, '2026-12-08')
   assert.ok(idx.buses.dates.includes(c.travelDate), 'the coverage line dates itself to a travel day the index holds')
   // the covered count is the priced pairs of that day's own rows, so it cannot drift from the data

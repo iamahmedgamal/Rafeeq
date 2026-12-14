@@ -1,0 +1,59 @@
+[
+ {
+  "id": "gobus-47-87-GoMini-Tawfeer-2026-12-14",
+  "operator": "Go Bus",
+  "origin": "Ras Sudr - Wahet Adam",
+  "destination": "The 5th Settlement, Air Force Hospital",
+  "originAr": "راس سدر - كافتريا واحة ادم",
+  "destinationAr": "التجمع الخامس, المستشفى الجوى - ش التسعين",
+  "stopsAr": [
+   "راس سدر - كافتريا واحة ادم",
+   "التجمع الخامس, المستشفى الجوى - ش التسعين"
+  ],
+  "serviceClass": "GoMini-Tawfeer",
+  "earliestDeparture": "14:20",
+  "priceTravelDate": "2026-12-14",
+  "priceFetchedAt": "2026-12-14",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=47&to=87&tripDate=14%2F12%2F2026",
+  "startFrom": 450,
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-47-9-GoMini-Tawfeer-2026-12-14",
+  "operator": "Go Bus",
+  "origin": "Ras Sudr - Wahet Adam",
+  "destination": "Nasr City (Nadi El-Sekka)",
+  "originAr": "راس سدر - كافتريا واحة ادم",
+  "destinationAr": "مدينة نصر (نادي السكة)",
+  "stopsAr": [
+   "راس سدر - كافتريا واحة ادم",
+   "مدينة نصر (نادي السكة)"
+  ],
+  "serviceClass": "GoMini-Tawfeer",
+  "earliestDeparture": "14:20",
+  "priceTravelDate": "2026-12-14",
+  "priceFetchedAt": "2026-12-14",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=47&to=9&tripDate=14%2F12%2F2026",
+  "startFrom": 450,
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-47-43-GoMini-Tawfeer-2026-12-14",
+  "operator": "Go Bus",
+  "origin": "Ras Sudr - Wahet Adam",
+  "destination": "Madinaty, Gate 1",
+  "originAr": "راس سدر - كافتريا واحة ادم",
+  "destinationAr": "مدينتى، بوابة ١",
+  "stopsAr": [
+   "راس سدر - كافتريا واحة ادم",
+   "مدينتى، بوابة ١"
+  ],
+  "serviceClass": "GoMini-Tawfeer",
+  "earliestDeparture": "14:20",
+  "priceTravelDate": "2026-12-14",
+  "priceFetchedAt": "2026-12-14",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=47&to=43&tripDate=14%2F12%2F2026",
+  "startFrom": 450,
+  "departureCount": 1
+ }
+]

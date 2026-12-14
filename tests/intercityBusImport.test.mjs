@@ -10,10 +10,10 @@ const rowsOf = s => originsOf(s).flatMap(o => JSON.parse(readFileSync(`src/data/
 const all = sets.flatMap(rowsOf)
 
 test('buses are one dated set per travel date, each carrying its own origins', () => {
-  // 2026-12-13 joined on 12 Dec 2026; 2026-12-14 (Super Jet, read 13 Dec 2026) joined on 13 Dec 2026;
-  // 2026-12-07 left on 12 Dec 2026 and 2026-12-12 on 13 Dec 2026, with their chunks, because their travel dates
-  // had passed.
-  assert.deepEqual(sets.map(s => s.date), ['2026-12-13', '2026-12-14'])
+  // 2026-12-14 (Super Jet, read 13 Dec 2026) is the one travel day the index carries now. 2026-12-07 and 2026-12-12
+  // left on 12 and 13 Dec 2026, and 2026-12-13 left on 14 Dec 2026, each with its chunks, because its travel date had
+  // passed. The assertion still pins the set the index carries rather than accepting any list.
+  assert.deepEqual(sets.map(s => s.date), ['2026-12-14'])
   for (const s of sets) {
     assert.equal(s.travelDate, s.date)
     assert.ok(originsOf(s).length > 0, s.date)
@@ -32,7 +32,9 @@ test('every imported row carries the Arabic names its own operator published', (
   // page/API imports, and the superjet- rows from Super Jet's own booking engine (the 12-14 set, read 13 Dec 2026).
   // So the published-field checks run over all of them, and the roster below pins the operators exactly.
   const imported = all
-  assert.ok(imported.length >= 550, 'imported rows: ' + imported.length)
+  assert.ok(imported.length >= 409, 'imported rows: ' + imported.length)
+  // The floor alone could hold while a set quietly shrank, so the rows are also tied to the total the index states.
+  assert.equal(imported.length, idx.buses.total, 'the rows the sets carry are the total the index prints')
   // The total can hold while one travel date goes empty, so the floor alone cannot see a set that stopped
   // importing. Every set the index carries has to bring rows of its own.
   for (const s of sets) {
@@ -46,9 +48,10 @@ test('every imported row carries the Arabic names its own operator published', (
     assert.ok(Number(r.startFrom) > 0, r.id)
   }
   const operators = [...new Set(imported.map(r => r.operator))].sort()
-  // Six operators left with the 2026-12-07 set on 12 Dec 2026, and High Jet left with the 2026-12-12 set on
-  // 13 Dec 2026: their rows were all in those sets. What remains is what the two live sets carry, and the assertion
-  // still pins the roster exactly rather than letting any operator through.
+  // Six operators left with the 2026-12-07 set on 12 Dec 2026, and High Jet left with the 2026-12-12 set on 13 Dec 2026:
+  // their rows were all in those sets. Go Bus came back with the 2026-12-14 read on 14 Dec 2026, so the roster the live
+  // set carries is Go Bus and Super Jet again, and the assertion still pins it exactly rather than letting any operator
+  // through.
   assert.deepEqual(operators, ['Go Bus', 'Super Jet (Arab Union for Land Transport)'])
 })
 

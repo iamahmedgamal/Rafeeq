@@ -29,7 +29,7 @@ test('index is small, every chunk exists, row counts match, and no stray chunk f
 })
 
 test('every transport price row carries startFrom with travel and fetch dates, and renders a label', () => {
-  assert.ok(d.trains.length >= 19000, 'trains: ' + d.trains.length); assert.ok(d.buses.length >= 1000, 'buses: ' + d.buses.length)
+  assert.ok(d.trains.length >= 19000, 'trains: ' + d.trains.length); assert.ok(d.buses.length >= 409, 'buses: ' + d.buses.length)
   for (const r of [...d.trains, ...d.buses]) {
     assert.ok(routePriceValid(r), r.id)
     assert.ok(routePriceLabel(r).includes('مش سعر ثابت'), r.id)

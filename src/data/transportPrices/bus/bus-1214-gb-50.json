@@ -1,0 +1,97 @@
+[
+ {
+  "id": "gobus-51-61-GoMini-2026-12-14",
+  "operator": "Go Bus",
+  "origin": "Sharm El-Sheikh Station",
+  "destination": "Almaza",
+  "originAr": "محطة شرم الشيخ",
+  "destinationAr": "الماظة",
+  "stopsAr": [
+   "محطة شرم الشيخ",
+   "الماظة"
+  ],
+  "serviceClass": "GoMini",
+  "earliestDeparture": "12:30",
+  "priceTravelDate": "2026-12-14",
+  "priceFetchedAt": "2026-12-14",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=51&to=61&tripDate=14%2F12%2F2026",
+  "startFrom": 720,
+  "departureCount": 6
+ },
+ {
+  "id": "gobus-51-378-GoMini-2026-12-14",
+  "operator": "Go Bus",
+  "origin": "Sharm El-Sheikh Station",
+  "destination": "Port Said, Downtown",
+  "originAr": "محطة شرم الشيخ",
+  "destinationAr": "بورسعيد, وسط البلد",
+  "stopsAr": [
+   "محطة شرم الشيخ",
+   "بورسعيد, وسط البلد"
+  ],
+  "serviceClass": "GoMini",
+  "earliestDeparture": "15:00",
+  "priceTravelDate": "2026-12-14",
+  "priceFetchedAt": "2026-12-14",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=51&to=378&tripDate=14%2F12%2F2026",
+  "startFrom": 770,
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-51-670-GoMini-2026-12-14",
+  "operator": "Go Bus",
+  "origin": "Sharm El-Sheikh Station",
+  "destination": "Stoda",
+  "originAr": "محطة شرم الشيخ",
+  "destinationAr": "ستودا",
+  "stopsAr": [
+   "محطة شرم الشيخ",
+   "ستودا"
+  ],
+  "serviceClass": "GoMini",
+  "earliestDeparture": "12:30",
+  "priceTravelDate": "2026-12-14",
+  "priceFetchedAt": "2026-12-14",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=51&to=670&tripDate=14%2F12%2F2026",
+  "startFrom": 720,
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-51-9-GoMini-2026-12-14",
+  "operator": "Go Bus",
+  "origin": "Sharm El-Sheikh Station",
+  "destination": "Nasr City (Nadi El-Sekka)",
+  "originAr": "محطة شرم الشيخ",
+  "destinationAr": "مدينة نصر (نادي السكة)",
+  "stopsAr": [
+   "محطة شرم الشيخ",
+   "مدينة نصر (نادي السكة)"
+  ],
+  "serviceClass": "GoMini",
+  "earliestDeparture": "12:30",
+  "priceTravelDate": "2026-12-14",
+  "priceFetchedAt": "2026-12-14",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=51&to=9&tripDate=14%2F12%2F2026",
+  "startFrom": 720,
+  "departureCount": 6
+ },
+ {
+  "id": "gobus-51-43-GoMini-2026-12-14",
+  "operator": "Go Bus",
+  "origin": "Sharm El-Sheikh Station",
+  "destination": "Madinaty, Gate 1",
+  "originAr": "محطة شرم الشيخ",
+  "destinationAr": "مدينتى، بوابة ١",
+  "stopsAr": [
+   "محطة شرم الشيخ",
+   "مدينتى، بوابة ١"
+  ],
+  "serviceClass": "GoMini",
+  "earliestDeparture": "13:05",
+  "priceTravelDate": "2026-12-14",
+  "priceFetchedAt": "2026-12-14",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=51&to=43&tripDate=14%2F12%2F2026",
+  "startFrom": 720,
+  "departureCount": 5
+ }
+]
