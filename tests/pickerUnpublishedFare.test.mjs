@@ -45,13 +45,20 @@ test('the missing fare is explained once for the section, not once per row', () 
 })
 
 test('a row whose page prints no fare is absent too, and prints the same honest sentence', () => {
+  const ROUTES_DOCUMENT = 'https://www.cairo.gov.eg/media/m4iicmrn/nakl_gama3y.pdf'
   const bare = PUBLIC_BUSES.filter(row => row.fare === undefined && row.fareUnpublished !== true)
-  // These are the Giza neighbourhood rows: their pages print routes and no fare at all, so there is
-  // no sentence to keep and nothing to flag. They still print no price.
-  assert.equal(bare.every(row => String(row.type || '').includes('خطوط محافظة الجيزة (')), true)
+  // Two kinds of row print no fare: the Giza neighbourhood rows, whose pages print routes and no fare at all,
+  // and the transport companies, whose March 2026 tariff expired on 9-10 December 2026 and was taken out
+  // rather than printed stale. Both keep the document they came from and print no price.
   for (const row of bare) {
+    const giza = String(row.type || '').includes('خطوط محافظة الجيزة (')
+    const expired = row.type === 'شركات النقل الجماعي' && row.source === ROUTES_DOCUMENT
+    assert.ok(giza || expired, `${row.no}: a row with no fare is a Giza neighbourhood row or a transport company whose tariff expired`)
     const shown = fareDisplay(row)
     assert.equal(shown.state, 'unpublished', row.id)
     assert.equal(shown.text, 'السعر غير منشور', row.id)
+    assert.equal(shown.amount, '', row.id)
   }
+  assert.ok(bare.some(row => String(row.type || '').includes('خطوط محافظة الجيزة (')), 'the Giza neighbourhood rows are still here')
+  assert.ok(bare.some(row => row.type === 'شركات النقل الجماعي'), 'and so are the transport companies')
 })

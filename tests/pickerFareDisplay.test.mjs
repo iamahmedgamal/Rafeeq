@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { fareDisplay, fareDocumentDate, splitPrintedFare, fareAmountChunks, showsFare, SHOW_DATED_SOURCE_FARES } from '../src/utils/fareDisplay.js'
 import { PUBLIC_BUSES } from '../src/data/transit.js'
+import { busDocumentStamp } from '../src/data/busDocumentStamps.js'
 import { gizaBusRows } from '../src/utils/gizaLines.js'
 
 const dated = { fare: '9.50 ج', sourceDocumentDate: '2026-03-10', source: 'https://example.test/doc' }
@@ -157,31 +158,56 @@ test('a row with no price prints a statement, never a number, and a priced row a
 })
 
 // The public-bus catalog carried the document's year inside the fare string, so a row printed the year
-// but never the day it was read. The amount now prints alone, with the read day and the document's link
+// but never the day it was read. The amount prints alone, with the read day and the document's link
 // beside it, and the label moves out of the amount to the row's «عن المصدر» note.
-test('a catalog fare read from a document prints the day it was read and the document link', () => {
-  const rows = PUBLIC_BUSES.filter(row => /وثيقة محافظة القاهرة/.test(String(row?.fare || '')))
-  assert.ok(rows.length > 0, 'the catalog still carries its governorate document label')
+// The March 2026 tariff those governorate rows printed expired on 9-10 December 2026, so the rows carry no
+// fare field at all now: the label went with the number, and the document stays on the row.
+test('a catalog row read from a document prints the day it was read and the document link, or prints no fare at all', () => {
+  const ROUTES_DOCUMENT = 'https://www.cairo.gov.eg/media/m4iicmrn/nakl_gama3y.pdf'
+  const rows = PUBLIC_BUSES.filter(row => String(row?.source || '') === ROUTES_DOCUMENT)
+  assert.ok(rows.length > 0, 'the catalog still carries its governorate document')
   for (const row of rows) {
+    assert.equal(Object.prototype.hasOwnProperty.call(row, 'fare'), false, `${row.no}: an expired tariff leaves no fare field`)
     const fare = fareDisplay(row)
-    assert.equal(fare.state, 'reviewed', `${row.no}: a row read from a document still prints its fare`)
+    assert.equal(fare.state, 'unpublished', `${row.no}: a row with no fare prints no price`)
+    assert.equal(fare.amount, '', `${row.no}: no amount`)
+    assert.equal(/\d/.test(fare.text), false, `${row.no}: the sentence prints no digit`)
+  }
+  // A row that does print a fare prints it with the day it was read and the document it came from, and the
+  // document label never travels inside the amount.
+  let priced = 0
+  for (const row of PUBLIC_BUSES) {
+    const fare = fareDisplay(row)
+    if (fare.state !== 'sourced' && fare.state !== 'reviewed') continue
+    priced++
     assert.equal(/وثيقة/.test(fare.amount), false, `${row.no}: the document label is not part of the amount`)
     assert.match(String(fare.date), /^\d{4}-\d{2}-\d{2}$/, `${row.no}: the row prints the day it was read`)
     assert.match(String(fare.source), /^https:\/\//, `${row.no}: the row links the document it came from`)
   }
+  assert.ok(priced > 0, 'the catalog still prints fares')
 })
 
 // A fare read from a document prints the document's own update day as well as the day we read it: a number
-// with only our read day cannot be told apart from a stale one.
-test('a fare read from a stamped document prints the document day and the read day', () => {
+// with only our read day cannot be told apart from a stale one. The rows that document priced carry no fare
+// now, so nothing on screen claims that day: the document keeps it for the fare that returns to it.
+test('a stamped document keeps its own day for the fare that returns to it, and a row with no fare claims no day', () => {
+  const ROUTES_DOCUMENT = 'https://www.cairo.gov.eg/media/m4iicmrn/nakl_gama3y.pdf'
   const stamped = PUBLIC_BUSES.filter(row => /nakl_gama3y\.pdf$/.test(String(row?.source || '')))
   assert.ok(stamped.length > 0, 'the catalog still carries the transport-companies document')
+  assert.equal(busDocumentStamp(ROUTES_DOCUMENT), '12 مارس 2026', 'the document still prints its own update day')
   for (const row of stamped) {
     const fare = fareDisplay(row)
-    assert.equal(fare.documentStamp, '12 مارس 2026', `${row.no}: the document prints its own update day`)
-    assert.match(String(fare.date), /^\d{4}-\d{2}-\d{2}$/, `${row.no}: the day we read it is still printed`)
+    assert.equal(fare.state, 'unpublished', `${row.no}: the expired fare prints no number`)
+    assert.equal(fare.documentStamp, '', `${row.no}: a row with no fare prints no document day`)
+    assert.equal(fare.date, '', `${row.no}: and no read day either`)
   }
+  // The day travels with a fare: put one back on the same document and both days print, the document's and ours.
+  const revived = fareDisplay({ fare: '19 ج.م', source: ROUTES_DOCUMENT, sourceDocumentDate: '2026-03-12' })
+  assert.equal(revived.state, 'sourced')
+  assert.equal(revived.documentStamp, '12 مارس 2026')
+  assert.equal(revived.date, '2026-03-12')
   const other = PUBLIC_BUSES.find(row => /giza\.gov\.eg/.test(String(row?.source || '')))
   assert.ok(other, 'a row from another document exists')
   assert.equal(fareDisplay(other).documentStamp, '', 'a document with no printed stamp claims none')
+  assert.equal(busDocumentStamp(String(other.source)), '', 'and the stamp map agrees')
 })
