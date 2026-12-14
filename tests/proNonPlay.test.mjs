@@ -1,13 +1,19 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { getProPlans, PLAN_PRICES } from '../src/utils/planPricing.js'
+import { getProPlans, PLAN_PRICES, PLAY_PLAN_PRICES } from '../src/utils/planPricing.js'
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8')
 
 test('agreed prices are the defaults and dashboard overrides win', () => {
   assert.equal(PLAN_PRICES.monthlyEgp, 34.99)
   assert.equal(PLAN_PRICES.quarterlyEgp, 89)
   assert.equal(PLAN_PRICES.yearlyEgp, 299.99)
+  assert.equal(PLAN_PRICES.monthlyUsd, 2)
+  assert.equal(PLAN_PRICES.quarterlyUsd, 5)
+  assert.equal(PLAN_PRICES.yearlyUsd, 10)
+  assert.equal(PLAY_PLAN_PRICES.monthlyEgp, 39.99)
+  assert.equal(PLAY_PLAN_PRICES.quarterlyEgp, 99.99)
+  assert.equal(PLAY_PLAN_PRICES.yearlyEgp, 339.99)
   const [m, q, y] = getProPlans({})
   assert.equal(m.egp, 34.99); assert.equal(q.egp, 89); assert.equal(y.egp, 299.99)
   assert.equal(getProPlans({ monthlyEgp: 40 })[0].egp, 40)

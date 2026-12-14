@@ -68,7 +68,7 @@ test('owner approval requires verified transfer details and refuses a reused cro
 
 test('Pro plans use configured positive prices and shared fallbacks', () => {
   assert.deepEqual(getProPlans({ monthlyEgp: 60, monthlyUsd: -2 })[0], {
-    id: 'monthly', label: 'شهري', days: 30, egp: 60, usd: 1.5
+    id: 'monthly', label: 'شهري', days: 30, egp: 60, usd: 2
   })
 })
 
