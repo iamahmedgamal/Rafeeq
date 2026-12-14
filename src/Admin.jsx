@@ -120,13 +120,14 @@ function ReadGate({ label, onOpen }) {
   )
 }
 const AdminUsers=lazy(()=>import('./admin/AdminUsers'))
+const AdminDeletionQueue=lazy(()=>import('./admin/AdminDeletionQueue'))
 const AdminAI=lazy(()=>import('./admin/AdminAI'))
 const AdminReferrals=lazy(()=>import('./admin/AdminGrowth').then(m=>({default:m.AdminReferrals})))
 const AdminReleases=lazy(()=>import('./admin/AdminGrowth').then(m=>({default:m.AdminReleases})))
 const NotifyTools=lazy(()=>import('./admin/AdminGrowth').then(m=>({default:m.NotifyTools})))
 import {adminApi} from './admin/api'
 import {Bot,Download,ChevronsUpDown,LogOut,Menu,Moon,Rocket,Search,Share2,Sun,UserRound,X as XIcon} from 'lucide-react'
-import {CalendarDays,LayoutDashboard,Landmark,BadgeDollarSign,Radio,LifeBuoy,Users,Bell,Activity,Shield,Train,Ticket,Settings,PanelRightClose,PanelRightOpen,GraduationCap,Baby,Globe,Volume2,MessageSquareText,Package,Bus,Ban,ShoppingBag,Gift,FileText,Image,SlidersHorizontal,BookOpen,CreditCard,Images} from 'lucide-react'
+import {CalendarDays,LayoutDashboard,Landmark,BadgeDollarSign,Radio,LifeBuoy,Users,Bell,Activity,Shield,Train,Ticket,Settings,PanelRightClose,PanelRightOpen,GraduationCap,LockKeyhole,UserX,Globe,Volume2,MessageSquareText,Package,Bus,Ban,ShoppingBag,Gift,FileText,Image,SlidersHorizontal,BookOpen,CreditCard,Images} from 'lucide-react'
 
 export const PERMS={
   services:'تعديل الخدمات والأسعار',
@@ -785,6 +786,7 @@ function AdminSession({s}){
     ['tickets',`الدعم الفني`,'today',can(s,'tickets'),openCount],
     ['community','المجتمع','today',canUseCommunityAdmin(s)],
     ['promos','الاشتراكات والمدفوعات','today',can(s,'settings')||can(s,'payments')],
+    ['deletions','طلبات حذف الحساب','today',top],
     ['users','المستخدمون','users',can(s,'outbound')||can(s,'tickets')],
     ['referrals','الدعوات','users',can(s,'analytics')||can(s,'settings')],
     ['msgs','الإشعارات والحملات','users',can(s,'outbound')],
@@ -829,7 +831,7 @@ function AdminSession({s}){
   const tabs=NAV.map(([k,l])=>[k,l])
   // What the sidebar draws, in order: a heading and the group ids under it. 'hidden' is drawn nowhere.
   const NAV_SECTIONS=[['شغل اليوم',['today']],['المستخدمون',['users']],['المحتوى',['content']],['التحكم',['control']]]
-  const TAB_ICONS={home:LayoutDashboard,tickets:LifeBuoy,community:Users,promos:CreditCard,users:UserRound,referrals:Share2,msgs:Bell,notifs:MessageSquareText,staff:Shield,services:Landmark,prices:BadgeDollarSign,cairoBusFares:Bus,brands:Ban,products:ShoppingBag,rewards:Gift,radar:Radio,data:BookOpen,transit:Train,schools:GraduationCap,family:Baby,appContent:FileText,siteContent:FileText,website:Globe,cards:Images,profileAssets:Image,social:Share2,audio:Volume2,live:SlidersHorizontal,set:Settings,ai:Bot,releases:Rocket,packs:Package,automation:Activity,hijri:CalendarDays,export:Download,entitlements:Ticket,health:Activity,guide:BookOpen}
+  const TAB_ICONS={home:LayoutDashboard,tickets:LifeBuoy,community:Users,promos:CreditCard,users:UserRound,referrals:Share2,msgs:Bell,notifs:MessageSquareText,staff:Shield,services:Landmark,prices:BadgeDollarSign,cairoBusFares:Bus,brands:Ban,products:ShoppingBag,rewards:Gift,radar:Radio,data:BookOpen,transit:Train,schools:GraduationCap,family:LockKeyhole,deletions:UserX,appContent:FileText,siteContent:FileText,website:Globe,cards:Images,profileAssets:Image,social:Share2,audio:Volume2,live:SlidersHorizontal,set:Settings,ai:Bot,releases:Rocket,packs:Package,automation:Activity,hijri:CalendarDays,export:Download,entitlements:Ticket,health:Activity,guide:BookOpen}
 
 
 
@@ -1171,6 +1173,7 @@ function AdminSession({s}){
           {tab==='tickets'&&can(s,'tickets')&&<AdminDesk onOpenUser={uid=>{const u=d.users.find(x=>x.uid===uid)||{uid,email:'',name:''};openUser360(u.uid||uid)}}/>}
           {tab==='community'&&canUseCommunityAdmin(s)&&<AdminCommunity onInspectUser={openUser360} canGrantPro={role==='owner'}/>}
           {tab==='msgs'&&can(s,'outbound')&&<div className="space-y-4"><NotifyTools setMsg={setMsg}/><AdminAudience canReadTickets={can(s,'tickets')}/></div>}
+          {tab==='deletions'&&top&&<AdminDeletionQueue setMsg={setMsg}/>}
           {tab==='users'&&<AdminUsers d={d} loading={staticLoading} reload={reloadUsers} openUser360={openUser360} exportCsv={exportCsv} isOwner={role==='owner'} pageInfo={pageInfo} onLoadMore={appendPage} paging={paging} pageTick={pageTick}/>}
           {tab==='ai'&&<AdminAI users={d.users||[]} profiles={d.cProfs||[]} openUser360={openUser360} exportCsv={exportCsv} settingsReady={settingsReady} reloadSettings={()=>loadStatic(false,['settings'],true)} aiOn={aiOn} setAiOn={setAiOn} aiFreeLim={aiFreeLim} setAiFreeLim={setAiFreeLim} aiProLim={aiProLim} setAiProLim={setAiProLim} onSave={()=>saveAllSettings('المساعد الذكي')} aiDiag={aiDiag} aiLogs={d.ai} aiLogsState={d.sources?.ai} aiPage={pageInfo('ai')} onLoadMore={appendPage} paging={paging} runDiagnostic={async()=>{setAiDiag('جاري الفحص…');const r=await adminApi('/api/ai',{action:'ask',question:'اختبار سريع: ما عاصمة مصر؟'},30000);setAiDiag(r.ok&&r.answer?`يعمل — ${r.model||'Gemini'}`:`لا يعمل — ${r.reason||r.error||'سبب غير معروف'}${r.reason==='no_key'?' (أضف GEMINI_API_KEY في Vercel)':''}`)}}/>}
           {tab==='referrals'&&<AdminReferrals d={d} openUser360={openUser360} pageInfo={pageInfo} onLoadMore={appendPage} paging={paging}/>}
