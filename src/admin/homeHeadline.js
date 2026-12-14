@@ -7,7 +7,7 @@
 
 const nf = new Intl.NumberFormat('en-US')
 const num = v => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : null)
-export const fmtHeadline = v => (v == null ? 'لسه' : nf.format(Math.round(v)))
+export const fmtHeadline = v => (v == null ? '—' : nf.format(Math.round(v)))
 
 // Downloads are GitHub's own counter on the published APK file, counted from the launch-night build onward. GitHub
 // keeps one counter per release file and cannot split it by date, so the foot states the window it really covers.

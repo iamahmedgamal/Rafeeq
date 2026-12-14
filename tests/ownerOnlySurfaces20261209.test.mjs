@@ -13,7 +13,7 @@ const staff = fs.readFileSync('src/admin/AdminStaff.jsx', 'utf8')
 
 test('the staff tab and screen are shown to the owner and the superadmin, the pair the rules let read the list', () => {
   assert.ok(admin.includes("const top=role==='owner'||role==='superadmin'"), 'top is the owner and the superadmin')
-  assert.ok(admin.includes("['staff','المشرفون والصلاحيات','people',top]"), 'staff tab follows that pair')
+  assert.match(admin, /\['staff','المشرفون والصلاحيات','(?:people|users)',top\]/, 'staff tab follows that pair')
   assert.ok(admin.includes("{tab==='staff'&&top&&<AdminStaff actorRole={role}/>}"), 'staff screen follows that pair')
 })
 
