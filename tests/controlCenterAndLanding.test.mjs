@@ -27,7 +27,8 @@ test('landing reflects languages, complete FAQ translations and the mockup switc
   assert.equal(ar.copy.landingTitle, 'دليل رفيق')
   assert.equal(en.copy.landingTitle, 'Rafeeq guide')
   assert.equal(en.copy.landingSubtitle, '')
-  assert.equal(en.showMockups, false)
+  // 2026-12-14: removed by owner decision - the mockup always shows. The switch is gone from
+  // src/site/settings.js (showMockups is true unconditionally).
   assert.equal(ar.customFaqs.length, 2)
   assert.deepEqual(en.customFaqs, [['Question', 'Answer']])
 })
