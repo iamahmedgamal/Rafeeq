@@ -1413,5 +1413,417 @@
     "price": 755
    }
   ]
+ },
+ "ic_bluebus_hrg": {
+  "travelDate": "2026-12-15",
+  "readAt": "2026-12-14",
+  "source": "https://booking.bluebus.com.eg/bus/cairo-to-hurghada",
+  "trips": [
+   {
+    "time": "03:15",
+    "duration": "5h 30m",
+    "from_stop": "Cairo Maadi Emarat Misr",
+    "to_stop": "Hurghada Al Ahyaa",
+    "direct": true,
+    "price_from_egp": 547,
+    "class": null
+   },
+   {
+    "time": "05:30",
+    "duration": "6h 0m",
+    "from_stop": "Cairo Maadi Emarat Misr",
+    "to_stop": "Hurghada Al Ahyaa",
+    "direct": true,
+    "price_from_egp": 954,
+    "class": null
+   },
+   {
+    "time": "05:45",
+    "duration": "5h 30m",
+    "from_stop": "Cairo Sekka Club",
+    "to_stop": "Hurghada Al Ahyaa",
+    "direct": true,
+    "price_from_egp": 954,
+    "class": null
+   },
+   {
+    "time": "06:00",
+    "duration": "5h 15m",
+    "from_stop": "Cairo Mehawar Elmoshier",
+    "to_stop": "Hurghada Al Ahyaa",
+    "direct": true,
+    "price_from_egp": 954,
+    "class": null
+   },
+   {
+    "time": "16:45",
+    "duration": "6h 0m",
+    "from_stop": "Cairo Sekka Club",
+    "to_stop": "Hurghada Al Ahyaa",
+    "direct": true,
+    "price_from_egp": 547,
+    "class": null
+   },
+   {
+    "time": "17:15",
+    "duration": "5h 30m",
+    "from_stop": "Cairo Mehawar Elmoshier",
+    "to_stop": "Hurghada Al Ahyaa",
+    "direct": true,
+    "price_from_egp": 547,
+    "class": null
+   }
+  ]
+ },
+ "ic_bluebus_alex": {
+  "travelDate": "2026-12-15",
+  "readAt": "2026-12-14",
+  "source": "https://booking.bluebus.com.eg/bus/giza-to-alexandria",
+  "trips": [
+   {
+    "time": "07:30",
+    "duration": "3h 30m",
+    "from_stop": "Giza 6 October - El Hussary.",
+    "to_stop": "Alexandria Sidi Gaber",
+    "direct": true,
+    "price_from_egp": 329,
+    "class": null
+   }
+  ]
+ },
+ "ic_bluebus_alex_hrg": {
+  "travelDate": "2026-12-15",
+  "readAt": "2026-12-14",
+  "source": "https://booking.bluebus.com.eg/bus/alexandria-to-hurghada",
+  "trips": [
+   {
+    "time": "00:30",
+    "duration": "8h 15m",
+    "from_stop": "Alexandria Moharam Bek",
+    "to_stop": "Hurghada Al Ahyaa",
+    "direct": true,
+    "price_from_egp": 833,
+    "class": null
+   },
+   {
+    "time": "00:30",
+    "duration": "8h 30m",
+    "from_stop": "Alexandria Moharam Bek",
+    "to_stop": "Hurghada Watanya-Hrg",
+    "direct": true,
+    "price_from_egp": 833,
+    "class": null
+   },
+   {
+    "time": "01:30",
+    "duration": "8h 0m",
+    "from_stop": "Alexandria Moharam Bek",
+    "to_stop": "Hurghada Watanya-Hrg",
+    "direct": true,
+    "price_from_egp": 1025,
+    "class": null
+   },
+   {
+    "time": "02:30",
+    "duration": "9h 0m",
+    "from_stop": "Alexandria Moharam Bek",
+    "to_stop": "Hurghada Al Ahyaa",
+    "direct": true,
+    "price_from_egp": 1025,
+    "class": null
+   },
+   {
+    "time": "02:30",
+    "duration": "9h 30m",
+    "from_stop": "Alexandria Moharam Bek",
+    "to_stop": "Hurghada Watanya-Hrg",
+    "direct": true,
+    "price_from_egp": 1025,
+    "class": null
+   }
+  ]
+ },
+ "ic_bluebus_sohag": {
+  "travelDate": "2026-12-15",
+  "readAt": "2026-12-14",
+  "source": "https://booking.bluebus.com.eg/bus/cairo-to-sohag",
+  "trips": [
+   {
+    "time": "00:01",
+    "duration": "8h 29m",
+    "from_stop": "Cairo New Ramses",
+    "to_stop": "Sohag El Ray.",
+    "direct": true,
+    "price_from_egp": 483,
+    "class": null
+   },
+   {
+    "time": "00:30",
+    "duration": "8h 0m",
+    "from_stop": "Cairo Sekka Club",
+    "to_stop": "Sohag El Ray.",
+    "direct": true,
+    "price_from_egp": 483,
+    "class": null
+   }
+  ]
+ },
+ "ic_bluebus_luxor": {
+  "travelDate": "2026-12-15",
+  "readAt": "2026-12-14",
+  "source": "https://booking.bluebus.com.eg/bus/cairo-to-luxor",
+  "trips": [
+   {
+    "time": "01:15",
+    "duration": "9h 15m",
+    "from_stop": "Cairo New Ramses",
+    "to_stop": "Luxor Railway station",
+    "direct": true,
+    "price_from_egp": 910,
+    "class": null
+   },
+   {
+    "time": "19:30",
+    "duration": "11h 30m",
+    "from_stop": "Cairo New Ramses",
+    "to_stop": "Luxor Railway station",
+    "direct": true,
+    "price_from_egp": 592,
+    "class": null
+   },
+   {
+    "time": "20:45",
+    "duration": "9h 45m",
+    "from_stop": "Cairo New Ramses",
+    "to_stop": "Luxor Railway station",
+    "direct": true,
+    "price_from_egp": 592,
+    "class": null
+   }
+  ]
+ },
+ "ic_bluebus_dahab": {
+  "travelDate": "2026-12-15",
+  "readAt": "2026-12-14",
+  "source": "https://booking.bluebus.com.eg/bus/cairo-to-dahab",
+  "trips": [
+   {
+    "time": "02:30",
+    "duration": "9h 0m",
+    "from_stop": "Cairo Mehawar Elmoshier",
+    "to_stop": "Dahab",
+    "direct": true,
+    "price_from_egp": 937,
+    "class": null
+   }
+  ]
+ },
+ "ic_bluebus_hrg_giza": {
+  "travelDate": "2026-12-15",
+  "readAt": "2026-12-14",
+  "source": "https://booking.bluebus.com.eg/bus/hurghada-to-giza",
+  "trips": [
+   {
+    "time": "01:30",
+    "duration": "8h 30m",
+    "from_stop": "Hurghada El Nasr Street",
+    "to_stop": "Giza 6 October - El Hussary.",
+    "direct": true,
+    "price_from_egp": 547,
+    "class": null
+   },
+   {
+    "time": "13:00",
+    "duration": "7h 0m",
+    "from_stop": "Hurghada El Nasr Street",
+    "to_stop": "Giza Chillout – Cairo Alex Road.",
+    "direct": true,
+    "price_from_egp": 954,
+    "class": null
+   },
+   {
+    "time": "13:30",
+    "duration": "6h 30m",
+    "from_stop": "Hurghada Watanya-Hrg",
+    "to_stop": "Giza Chillout – Cairo Alex Road.",
+    "direct": true,
+    "price_from_egp": 954,
+    "class": null
+   },
+   {
+    "time": "14:00",
+    "duration": "7h 15m",
+    "from_stop": "Hurghada El Nasr Street",
+    "to_stop": "Giza",
+    "direct": true,
+    "price_from_egp": 954,
+    "class": null
+   },
+   {
+    "time": "14:00",
+    "duration": "8h 0m",
+    "from_stop": "Hurghada El Nasr Street",
+    "to_stop": "Giza 6 October - El Hussary.",
+    "direct": true,
+    "price_from_egp": 954,
+    "class": null
+   },
+   {
+    "time": "14:30",
+    "duration": "6h 45m",
+    "from_stop": "Hurghada Watanya-Hrg",
+    "to_stop": "Giza",
+    "direct": true,
+    "price_from_egp": 954,
+    "class": null
+   }
+  ]
+ },
+ "ic_bluebus_alex_cai": {
+  "travelDate": "2026-12-15",
+  "readAt": "2026-12-14",
+  "source": "https://booking.bluebus.com.eg/bus/alexandria-to-cairo",
+  "trips": [
+   {
+    "time": "00:30",
+    "duration": "2h 45m",
+    "from_stop": "Alexandria Moharam Bek",
+    "to_stop": "Cairo Maadi Emarat Misr",
+    "direct": true,
+    "price_from_egp": 285,
+    "class": null
+   },
+   {
+    "time": "01:30",
+    "duration": "3h 0m",
+    "from_stop": "Alexandria Moharam Bek",
+    "to_stop": "Cairo Maadi Emarat Misr",
+    "direct": true,
+    "price_from_egp": 411,
+    "class": null
+   },
+   {
+    "time": "15:30",
+    "duration": "3h 30m",
+    "from_stop": "Alexandria Moharam Bek",
+    "to_stop": "Cairo New Ramses",
+    "direct": true,
+    "price_from_egp": 285,
+    "class": null
+   },
+   {
+    "time": "15:30",
+    "duration": "4h 0m",
+    "from_stop": "Alexandria Moharam Bek",
+    "to_stop": "Cairo Sekka Club",
+    "direct": true,
+    "price_from_egp": 285,
+    "class": null
+   },
+   {
+    "time": "23:00",
+    "duration": "2h 45m",
+    "from_stop": "Alexandria Moharam Bek",
+    "to_stop": "Cairo Maadi Emarat Misr",
+    "direct": true,
+    "price_from_egp": 329,
+    "class": null
+   },
+   {
+    "time": "23:59",
+    "duration": "2h 46m",
+    "from_stop": "Alexandria Moharam Bek",
+    "to_stop": "Cairo Maadi Emarat Misr",
+    "direct": true,
+    "price_from_egp": 285,
+    "class": null
+   }
+  ]
+ },
+ "ic_bluebus_qena": {
+  "travelDate": "2026-12-15",
+  "readAt": "2026-12-14",
+  "source": "https://booking.bluebus.com.eg/bus/cairo-to-qena",
+  "trips": [
+   {
+    "time": "01:15",
+    "duration": "7h 45m",
+    "from_stop": "Cairo New Ramses",
+    "to_stop": "Qena Qift",
+    "direct": true,
+    "price_from_egp": 790,
+    "class": null
+   },
+   {
+    "time": "01:45",
+    "duration": "7h 15m",
+    "from_stop": "Cairo Sekka Club",
+    "to_stop": "Qena Qift",
+    "direct": true,
+    "price_from_egp": 790,
+    "class": null
+   },
+   {
+    "time": "20:45",
+    "duration": "8h 15m",
+    "from_stop": "Cairo New Ramses",
+    "to_stop": "Qena Qift",
+    "direct": true,
+    "price_from_egp": 532,
+    "class": null
+   },
+   {
+    "time": "21:15",
+    "duration": "7h 45m",
+    "from_stop": "Cairo Sekka Club",
+    "to_stop": "Qena Qift",
+    "direct": true,
+    "price_from_egp": 532,
+    "class": null
+   }
+  ]
+ },
+ "ic_bluebus_qus": {
+  "travelDate": "2026-12-15",
+  "readAt": "2026-12-14",
+  "source": "https://booking.bluebus.com.eg/bus/cairo-to-qus",
+  "trips": [
+   {
+    "time": "01:15",
+    "duration": "8h 15m",
+    "from_stop": "Cairo New Ramses",
+    "to_stop": "Qus",
+    "direct": true,
+    "price_from_egp": 800,
+    "class": null
+   },
+   {
+    "time": "01:45",
+    "duration": "7h 45m",
+    "from_stop": "Cairo Sekka Club",
+    "to_stop": "Qus",
+    "direct": true,
+    "price_from_egp": 800,
+    "class": null
+   },
+   {
+    "time": "20:45",
+    "duration": "8h 45m",
+    "from_stop": "Cairo New Ramses",
+    "to_stop": "Qus",
+    "direct": true,
+    "price_from_egp": 543,
+    "class": null
+   },
+   {
+    "time": "21:15",
+    "duration": "8h 15m",
+    "from_stop": "Cairo Sekka Club",
+    "to_stop": "Qus",
+    "direct": true,
+    "price_from_egp": 543,
+    "class": null
+   }
+  ]
  }
 }

@@ -904,7 +904,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
             return <div data-testid="intercity-trip-price" className="w-full rounded-xl border border-line bg-paper p-2 text-xs leading-6 text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300">
               <p className="font-bold text-nile dark:text-mint">سعر الرحلة · يوم <bdi dir="auto">{arDate(tp.travelDate)}</bdi> · اتقرا <bdi dir="auto">{arDate(String(tp.readAt).slice(0,10))}</bdi></p>
               <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
-                {tp.trips.map((t,i)=><li key={`${t.time}-${t.class}-${i}`} className="whitespace-nowrap"><bdi dir="ltr">{t.time}</bdi> · {t.class} · <b className="text-brand">{t.price}</b> ج</li>)}
+                {tp.trips.map((t,i)=><li key={`${t.time}-${t.class || (t.price_from_egp ? 'from' : '')}-${i}`} className="whitespace-nowrap"><bdi dir="ltr">{t.time}</bdi> · {t.class ? <>{t.class} · <b className="text-brand">{t.price}</b> ج</> : <>من <b className="text-brand">{t.price_from_egp}</b> ج</>}</li>)}
               </ul>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">سعر الرحلة مش أجرة الخط: ده سعر قيام يوم <bdi dir="auto">{arDate(tp.travelDate)}</bdi> من بحث الشركة الرسمي، بيتغير ويتشال أول ما اليوم يعدّي.</p>
             </div>})()}
