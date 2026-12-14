@@ -16,14 +16,11 @@ test('a next prayer after midnight carries the weekday, and tomorrow says so', (
 })
 
 test('the fasting reminder never renders inside the prayer line', () => {
-  const src = readFileSync(new URL('../src/components/HomeHub.jsx', import.meta.url), 'utf8')
-  // The prayer's own header line is the row that carries «الصلاة الجاية». It must not carry the reminder:
-  // the reminder is its own line, and it renders after the clock rather than inside the header.
-  const lineStart = src.indexOf("np?'الصلاة الجاية'")
-  assert.ok(lineStart > 0, 'the prayer header line is not in HomeHub.jsx')
-  const line = src.slice(lineStart, src.indexOf('</div>', lineStart))
-  assert.equal(line.includes('fr.title'), false)
-  const reminder = src.indexOf('data-testid="home-fasting-reminder"')
-  assert.ok(reminder > 0)
-  assert.ok(reminder > src.indexOf('formatPrayerTime(np.time,lang)'), 'the reminder must render after the clock, not in the header line')
+  const src = readFileSync(new URL('../src/components/PrayerCardFace.jsx', import.meta.url), 'utf8')
+  // The prayer's own row carries the name and its clock capsule. It must not carry the reminder:
+  // the reminder is the live line, its own line under the progress bar.
+  const reminder = src.indexOf('data-testid="home-live-line"')
+  assert.ok(reminder > 0, 'the live line is on the face')
+  assert.ok(reminder > src.indexOf('home-prayer-clock-capsule'), 'the reminder renders after the clock, not in the prayer row')
+  assert.ok(reminder > src.indexOf('role="progressbar"'), 'and under the progress bar')
 })

@@ -352,11 +352,19 @@ return async function handler(req, res) {
       }
     }
     async function listRequests() {
-      const r = await fetcher(`${base}/deletionRequests?pageSize=200`, { headers })
-      if (!r.ok) throw new Error('Deletion queue unavailable')
-      const body = await r.json()
-      const docs = body.documents || []
-      if (!Array.isArray(docs) || docs.some(d => !validDocument(d, base))) throw new Error('Deletion queue invalid')
+      const docs = []
+      let pageToken = ''
+      do {
+        const query = new URLSearchParams({ pageSize: '200' })
+        if (pageToken) query.set('pageToken', pageToken)
+        const r = await fetcher(`${base}/deletionRequests?${query}`, { headers })
+        if (!r.ok) throw new Error('Deletion queue unavailable')
+        const body = await r.json()
+        const page = body.documents || []
+        if (!Array.isArray(page) || page.some(d => !validDocument(d, base))) throw new Error('Deletion queue invalid')
+        docs.push(...page)
+        pageToken = typeof body.nextPageToken === 'string' ? body.nextPageToken : ''
+      } while (pageToken)
       return docs.map(d => publicRequest(fromFsDoc(d))).sort((a, b) => String(a.scheduledFor).localeCompare(String(b.scheduledFor)))
     }
     async function staffOrCron() {

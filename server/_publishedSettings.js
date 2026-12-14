@@ -5,7 +5,7 @@ import { profileAssets, ASSET_SIZES, isStudioAssetId } from '../src/utils/profil
 import { productCriteria, PRODUCT_REVIEW_DIMENSIONS } from '../src/utils/products.js'
 import { cardsStudio, CARD_PALETTES, CARD_KINDS, CARD_TEMPLATE_LIMIT } from '../src/utils/cardsStudio.js'
 import { normalizeTransitFares } from '../src/utils/transitFarePublication.js'
-import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
+import { isValidHttpsUrl, isValidIsoDate } from '../src/utils/dataValidation.js'
 import { BOYCOTT_BRAND_REFERENCE, BOYCOTT_TIERS } from '../src/data/boycottBrandReference.js'
 import { canonicalBrandKey } from '../src/data/brandAliases.js'
 import { randomUUID } from 'node:crypto'
@@ -14,6 +14,7 @@ import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUp
 import { ENTITLEMENT_BOUNDS, entitlementPolicy } from '../src/utils/entitlements.js'
 import { normalizeBrandOverlay, brandOverlayRow, brandPrefixConflicts, mergeBrandReference, cleanPrefixes, BRAND_OVERLAY_MAX_ROWS, CLEAR_TIERS } from '../src/utils/brandOverlay.js'
 import { liveConfiguration } from '../src/utils/liveControl.js'
+import { prayerCardBackgrounds, presetReady, PRAYER_CARD_HEIGHT, PRAYER_CARD_MAX_BYTES, PRAYER_CARD_PRESETS, PRAYER_CARD_SCHEDULED_LIMIT, PRAYER_CARD_WIDTH } from '../src/utils/prayerCardBackground.js'
 
 export function validatePublication(kind, input) {
   if (kind==='productCriteria') { const value=productCriteria(input);return value&&{required:value.required} }
@@ -25,6 +26,7 @@ export function validatePublication(kind, input) {
   if (kind==='transitFares') return normalizeTransitFares(input)
   if (kind==='profileAssets') return profileAssets(input)
   if (kind==='cardTemplates') return cardsStudio(input)
+  if (kind==='prayerCard') return prayerCardBackgrounds(input)
   if (kind==='liveControl') {
     const result = liveConfiguration(input)
     return result && { ...result, states:Object.fromEntries(result.cards.filter(row=>row.state).map(row=>[row.id,row.state])) }
@@ -45,6 +47,7 @@ const KIND_FIELDS = {
   profileAssets: 'assets[].id, name, kind, access, image',
   liveControl: 'schemaVersion, cards[].id, cards[].state',
   entitlements: 'حدود Free وPro',
+  prayerCard: 'default, scheduled[].id, name, preset, image, from, to',
 }
 const refuse = text => `مفيش نشر: ${text}`
 const clean = (value, max) => typeof value === 'string' && value.trim() !== '' && value.trim().length <= max && !/[<>\u0000-\u001f]/.test(value.trim())
@@ -151,6 +154,52 @@ function liveControlProblem(input) {
   return refuse(`التحكم المباشر فيه حقل مش صالح من (${KIND_FIELDS.liveControl}).`)
 }
 
+function prayerCardProblem(input) {
+  if (input === null || input === undefined || typeof input !== 'object' || Array.isArray(input)) return refuse('خلفية كارت الصلاة جت من غير وثيقة صالحة.')
+  if (input.schemaVersion !== 1) return refuse('الحقل schemaVersion في خلفية كارت الصلاة لازم يكون 1.')
+  const extra = Object.keys(input).find(key => !['schemaVersion', 'default', 'scheduled'].includes(key))
+  if (extra) return refuse(`الحقل "${extra}" مش من حقول خلفية كارت الصلاة (schemaVersion, default, scheduled).`)
+  if (input.scheduled !== undefined && input.scheduled !== null && !Array.isArray(input.scheduled)) return refuse('الخلفيات بمواعيد (scheduled) لازم تكون مصفوفة.')
+  const scheduled = Array.isArray(input.scheduled) ? input.scheduled : []
+  if (scheduled.length > PRAYER_CARD_SCHEDULED_LIMIT) return refuse(`عدد الخلفيات بمواعيد ${scheduled.length} أكتر من الحد ${PRAYER_CARD_SCHEDULED_LIMIT}.`)
+  const presets = PRAYER_CARD_PRESETS.map(row => row.id).join(', ')
+  const rowProblem = (row, label) => {
+    if (!row || typeof row !== 'object' || Array.isArray(row)) return `${label} مش صف صالح.`
+    const preset = typeof row.preset === 'string' && row.preset ? row.preset : ''
+    const image = typeof row.image === 'string' && row.image ? row.image : ''
+    if (preset && image) return `${label} فيه صورة جاهزة وصورة مرفوعة في نفس الوقت. اختار واحدة.`
+    if (!preset && !image) return `${label} مش نافع من غير صورة جاهزة (preset) أو صورة مرفوعة (image).`
+    if (preset && !PRAYER_CARD_PRESETS.some(item => item.id === preset)) return `الصورة الجاهزة (preset) "${preset}" في ${label} مش موجودة. المتاح: ${presets}.`
+    if (preset && !presetReady(preset)) return `الصورة الجاهزة "${preset}" في ${label} لسه ما وصلتش، فمينفعش تتنشر. ارفع صورة أو استنى الصور المرخّصة.`
+    if (image) {
+      const problem = prayerCardBackgrounds({ schemaVersion: 1, default: { image } })
+      if (!problem) return `${label}: الصورة المرفوعة لازم تكون WebP بمقاس ${PRAYER_CARD_WIDTH}×${PRAYER_CARD_HEIGHT} وبحد أقصى ${Math.round(PRAYER_CARD_MAX_BYTES / 1024)} كيلوبايت.`
+    }
+    return null
+  }
+  if (input.default !== undefined && input.default !== null) {
+    const problem = rowProblem(input.default, 'الخلفية الأساسية')
+    if (problem) return refuse(problem)
+  }
+  const seen = new Set()
+  for (let i = 0; i < scheduled.length; i++) {
+    const row = scheduled[i] || {}
+    const label = `الخلفية رقم ${i + 1}${typeof row.name === 'string' && row.name.trim() ? ` (${row.name.trim().slice(0, 40)})` : ''}`
+    const problem = rowProblem(row, label)
+    if (problem) return refuse(problem)
+    if (!/^[a-z0-9_-]{1,40}$/.test(String(row.id || ''))) return refuse(`المعرّف (id) في ${label} لازم حروف إنجليزية صغيرة وأرقام وشرطات.`)
+    if (seen.has(row.id)) return refuse(`المعرّف (id) "${row.id}" مكرر في ${label}.`)
+    seen.add(row.id)
+    if (!(typeof row.name === 'string' && row.name.trim())) return refuse(`الاسم (name) ناقص في ${label}.`)
+    if (!row.from && !row.to) return refuse(`${label} مش محتاجة موعد، فمكانها الخلفية الأساسية مش الخلفيات بمواعيد.`)
+    for (const [key, value] of [['from', row.from], ['to', row.to]]) {
+      if (value !== undefined && value !== '' && !isValidIsoDate(value)) return refuse(`التاريخ (${key}) في ${label} لازم يكون بصيغة yyyy-mm-dd.`)
+    }
+    if (row.from && row.to && row.from > row.to) return refuse(`تاريخ البداية في ${label} بعد تاريخ النهاية.`)
+  }
+  return refuse(`خلفية كارت الصلاة فيها حقل مش صالح من (${KIND_FIELDS.prayerCard}).`)
+}
+
 export function publicationProblem(kind, input) {
   if (kind === 'brandReference') return brandReferenceProblem(input)
   if (kind === 'entitlements') return entitlementsProblem(input)
@@ -158,6 +207,7 @@ export function publicationProblem(kind, input) {
   if (kind === 'profileAssets') return profileAssetsProblem(input)
   if (kind === 'cardTemplates') return cardTemplatesProblem(input)
   if (kind === 'liveControl') return liveControlProblem(input)
+  if (kind === 'prayerCard') return prayerCardProblem(input)
   if (kind === 'transitFares') return refuse('جدول التعريفة محتاج (table, rows[].key, fare, source, checkedAt) وكل صف بمصدر https ويوم قراءة.')
   return refuse('نوع الإعدادات مش معروف.')
 }
@@ -168,7 +218,7 @@ export async function handlePublishedSettings(req,res) {
   const staff=await requireStaff(req,'settings')
   if(!staff.ok)return res.status(staff.status).json({error:'تحتاج صلاحية تعديل الإعدادات.'})
   const {kind,value,version,baseVersion=''}=req.body||{}
-  if(!(['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','brandReference'].includes(kind)||kind==='cairoBusTariff'||kind==='transitFares')|| (baseVersion&&!isSafeId(baseVersion)) || (version&&!isSafeId(version))) {
+  if(!(['entitlements','liveControl','cardTemplates','productCriteria','prayerCard','profileAssets','brandReference'].includes(kind)||kind==='cairoBusTariff'||kind==='transitFares')|| (baseVersion&&!isSafeId(baseVersion)) || (version&&!isSafeId(version))) {
     return res.status(400).json({error:'طلب النشر غير صالح.'})
   }
   const account=getServiceAccount()

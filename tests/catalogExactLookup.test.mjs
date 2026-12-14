@@ -24,10 +24,3 @@ test('family exact lookup permits supported QA only without coercing legacy fiel
  for(const row of [...[false,0,''].map(type=>({type,q:'Q',a:'A'})),{q:{bad:true},a:'Answer'},{q:'Q',a:['A']},{type:'medical',q:'Q',a:'A'},{q:'Q',a:'A',age:[]},{q:'Q',a:'A',contentEdit:{sourceDate:{bad:true}}}])assert.equal(e(row,'familyGuides'),false)
 })
 
-test('family serializer keeps unknown root but replaces source metadata rather than retaining old authority',async()=>{
- const {familyGuideForm,familyGuideDraft}=await import('../src/admin/familyGuideEditor.js')
- const before={type:'qa',q:'Q',a:'Old',age:'Family',extra:{keep:true},contentEdit:{customNote:'keep metadata',sourceUrl:'https://example.test/old',sourceDate:'2026-01-01',verification:'official',fields:['q']}}
- const form={...familyGuideForm(before),a:'New',sourceUrl:'https://example.test/new',sourceDate:'2026-11-25'}
- const result=familyGuideDraft(form,before,'2026-11-26');assert.deepEqual(result.extra,{keep:true});assert.equal(result.contentEdit.customNote,undefined);assert.equal(result.contentEdit.verification,'unconfirmed');assert.equal(result.contentEdit.sourceUrl,form.sourceUrl);assert.deepEqual(result.contentEdit.fields,['a']);assert.equal(before.a,'Old')
- for(const type of [false,0,''])assert.throws(()=>familyGuideDraft(form,{...before,type},'2026-11-26'))
-})

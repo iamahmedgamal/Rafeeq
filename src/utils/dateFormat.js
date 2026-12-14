@@ -91,6 +91,15 @@ export function hijriWords(value = new Date(), timeZone = defaultZone()) {
 }
 
 // One countdown format for home and the prayer tab: «متبقي 39 د», «متبقي 2 س و 12 د», «متبقي 3 س».
+// The prayer card's timer. Always eight characters, HH:MM:SS, Western digits, never localised: the screen shows a
+// clock, the a11y label carries the words (remainingAr). Capped at 23:59:59 because no prayer is further away.
+export function remainingClock(ms){
+  const total=Math.min(23*3600+59*60+59, Math.max(0, Math.ceil((Number(ms)||0)/1000)))
+  const h=Math.floor(total/3600), m=Math.floor((total%3600)/60), s=total%60
+  const two=n=>String(n).padStart(2,'0')
+  return `${two(h)}:${two(m)}:${two(s)}`
+}
+
 export function remainingAr(totalMinutes){
   const t=Math.max(0,Math.floor(Number(totalMinutes)||0))
   const h=Math.floor(t/60),m=t%60

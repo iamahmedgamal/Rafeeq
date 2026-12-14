@@ -3,7 +3,6 @@ export const CATALOG_TYPES = {
   schools:{collection:'schoolsCatalog',label:'المدارس',fields:['name','gov','area','address','type','phone','fees','url','lat','lng'],required:['name','gov']},
   transit:{collection:'transitData',label:'المواصلات',fields:['type','no','targetNo','sourceDocumentDate','trainClass','line','route','hub','dep','arr','fare','price','stops','stopTimes'],required:['type']},
   services:{collection:'services',label:'الخدمات والأسعار',fields:['name','online','docs','steps','fees','link','note'],required:['name']},
-  guides:{collection:'familyGuides',label:'الأدلة',fields:['type','age','q','a'],required:['q','a']},
   products:{collection:'products',label:'المنتجات والبدائل',fields:['name','nameEn','gtin','brand','parent','origin','manufacture','ownership','category','classification','campaign','reason','campaignSource','alternatives','aliases','imageUrl'],required:['name']}
 }
 

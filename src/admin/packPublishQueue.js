@@ -16,7 +16,8 @@ export const PACK_CLASS_OF = Object.freeze({
   intercityData: 'intercityData',
   familyGuides: 'familyGuides',
   appContent: 'appContent',
-  brandReference: 'brandReference'
+  brandReference: 'brandReference',
+  prayerCard: 'prayerCard'
 })
 
 // A collection no pack carries is not published: nothing reads it, so a publish would pay for nothing.

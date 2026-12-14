@@ -34,7 +34,7 @@ test('the packed documents are ones the dashboard edits and the app reads', () =
   // cairoBusTariff joined on 12 Dec 2026, when the fare table started travelling as a pack instead of waiting on the
   // six-hour read. The guard is unchanged in meaning: every packed document must also be a one-shot read kind, or the
   // pack would be fetched for a document the app never asks for.
-  assert.deepEqual([...PACK_DOCUMENT_KINDS], ['appContent', 'brandReference', 'cairoBusTariff'])
+  assert.deepEqual([...PACK_DOCUMENT_KINDS], ['appContent', 'brandReference', 'cairoBusTariff', 'prayerCard'])
   for (const kind of PACK_DOCUMENT_KINDS) assert.ok(hook.includes(`'${kind}'`), `${kind} is a one-shot kind`)
   // the packed read still runs first and the Firestore read is what it skips when a pack answered
   assert.match(hook, /readPackDocument\(kind\)\.then/)

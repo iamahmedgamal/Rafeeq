@@ -6,7 +6,7 @@ import ConfirmModal from '../components/ui/ConfirmModal'
 import { Button, Card, Field, PageHeader, inputCls } from './ui'
 import { normalizeTransitFares } from '../utils/transitFarePublication.js'
 import { afterRefChange } from './packAutoPublish'
-import { busFareDrafts, changedBusFareRows, draftChanged, draftProblems } from './busFareDrafts'
+import { busFareDrafts, changedBusFareRows, draftChanged, draftProblems, printedBusFareRows } from './busFareDrafts'
 
 // The transport authority's printed table reached no screen until it joined the bus picker. Now the dashboard owns
 // the fares: one line at a time, each with the document it was read from and the day it was read. Nothing publishes
@@ -55,6 +55,13 @@ export default function AdminCairoBusFares() {
     setReviewError('')
     setReview({ baseVersion: version, value: { table: 'cairoBusTariff', rows: changes.rows } })
   }
+  // No published document yet: the pack for this table stays empty until the printed table itself is published
+  // once, whole, with each line's printed fare, source document and recorded review day.
+  const printedRows = version === '' ? printedBusFareRows() : []
+  const proposePrinted = () => {
+    setReviewError('')
+    setReview({ baseVersion: version, value: { table: 'cairoBusTariff', rows: printedRows } })
+  }
   const publish = async () => {
     if (lock.current || !review) return
     lock.current = true; setBusy(true)
@@ -79,6 +86,10 @@ export default function AdminCairoBusFares() {
         الجدول المطبوع في التطبيق فيه {drafts.length} سطر. السطر اللي تعدّله هنا بيحل محل أجرة نفس السطر في التطبيق،
         وباقي السطور تفضل على التعريفة المطبوعة. مفيش سطر بيتنشر من غير رابط https ويوم قراءة.
       </p>
+      {version === '' && !loading && !readFailed && <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+        <p>لسه مفيش مستند أسعار منشور، فباكدج أسعار الأتوبيس فاضية والتطبيق شغال على الجدول المطبوع المدمج. انشر الجدول المطبوع كاملًا مرة واحدة ({printedRows.length} سطر بأجرته ومصدره ويوم مراجعته المسجل)، وبعدها أي تعديل سطر بسطر من هنا.</p>
+        <Button className="mt-2" variant="primary" disabled={busy || !printedRows.length} onClick={proposePrinted}>مراجعة ونشر الجدول المطبوع كاملًا ({printedRows.length})</Button>
+      </div>}
       {message && <p role="status" className="mt-2 text-sm">{message}</p>}
       {readFailed && <p role="alert" className="mt-2 text-sm text-rose-800 dark:text-rose-300">القراءة فشلت، فمش معروف إيه المنشور. اضغط «تحديث» وجرّب تاني.</p>}
       <div className="mt-3 flex flex-wrap items-center gap-2">

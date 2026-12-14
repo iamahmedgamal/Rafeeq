@@ -35,7 +35,7 @@ export default function AdminCatalogImport({services,settings,initialKind='schoo
   const [historyState,setHistoryState]=useState('idle'),[more,setMore]=useState(false),[cursor,setCursor]=useState(null)
   useAdminDraftProtection(drafts.length>0||!!pasted.trim()||!!review,busy)
   const abandon=()=>!drafts.length&&!pasted.trim()||window.confirm('عندك معاينة أو اختيار صفوف لسه ما اتنشرش. تسيبه وتكمل؟')
-  const types=Object.entries(CATALOG_TYPES).filter(([key])=>(!allowedKinds||allowedKinds.includes(key))&&(key!=='services'||services)&&(key!=='guides'||settings))
+  const types=Object.entries(CATALOG_TYPES).filter(([key])=>(!allowedKinds||allowedKinds.includes(key))&&(key!=='services'||services))
   const load=async(append=false)=>{
     const ticket=++readEpoch.current
     setHistoryState('loading')

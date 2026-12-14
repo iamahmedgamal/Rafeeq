@@ -100,8 +100,10 @@ test('the fasting indicator covers Monday and Thursday, and the card shows it', 
   // Decision, 9 Dec: the bare weekday alone did not say what the card was about, so the title now names the
 // fast and follows the spelling rule for غدًا. The test holds the new title rather than being dropped.
   assert.ok(getFastingReminder('1448-06-20', sunday, 'Africa/Cairo').title.includes('صيام غدًا الاثنين'), 'the day before says so too')
-  assert.ok(hub.includes('data-testid="home-fasting-reminder"'), 'and the home card renders it')
-  assert.ok(/fr&&<p data-testid="home-fasting-reminder"/.test(hub))
+  // 14 Dec: the fasting reminder is the card's live line now, rendered by the shared face.
+  assert.ok(hub.includes('liveLine={liveLine}'), 'and the home card renders it as its live line')
+  const face = fs.readFileSync(new URL('../src/components/PrayerCardFace.jsx', import.meta.url), 'utf8')
+  assert.ok(face.includes('data-testid="home-live-line"'), 'the face draws the live line')
 })
 
 test('the ask card hugs its content instead of leaving a dead band under the text', () => {

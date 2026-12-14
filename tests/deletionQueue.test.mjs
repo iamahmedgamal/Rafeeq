@@ -75,3 +75,23 @@ test('admin list shows the queue; run_deletions before due only reminds inside t
   assert.equal(run.body.executed, 0)
   assert.equal(run.body.reminded, 0)
 })
+
+test('admin/automatic queue listing follows pagination beyond the first page', async () => {
+  const doc = uid => ({ name: `${root}/deletionRequests/${uid}`, updateTime: '2026-12-12T00:00:00Z', fields: toFsDoc({ uid, email: '', state: 'requested', scheduledFor: '2026-12-19T00:00:00.000Z', attempts: 0 }) })
+  const urls = []
+  const handler = createAccountHandler({
+    fetcher: async url => {
+      urls.push(url)
+      return url.includes('pageToken=next')
+        ? response({ documents: [doc('u2')] })
+        : response({ documents: [doc('u1')], nextPageToken: 'next' })
+    },
+    serviceAccount: () => ({ project_id: 'test' }), accessToken: async () => 'offline',
+    requireStaffFn: async () => ({ ok: true, email: 'staff@x.y' })
+  })
+  const res = { code: 200, setHeader() {}, status(n) { this.code = n; return this }, json(b) { this.body = b; return this }, end() {} }
+  await handler({ method: 'POST', body: { action: 'admin_list_deletions' }, headers: {} }, res)
+  assert.equal(res.code, 200)
+  assert.deepEqual(res.body.requests.map(r => r.uid), ['u1', 'u2'])
+  assert.equal(urls.length, 2)
+})
