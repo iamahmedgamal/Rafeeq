@@ -294,7 +294,7 @@ def main():
         tap(point)
         time.sleep(2.2)
         for name, label in [('06-metro', 'المترو'), ('07-trains', 'القطارات'),
-                            ('08-superjet', 'سوبر جيت'), ('09-buses', 'الأتوبيسات والنقل العام')]:
+                            ('08-superjet', 'سوبر جيت'), ('09-buses', 'النقل العام')]:
             if time.time() - started > BUDGET_S:
                 break
             if not ensure_app():
@@ -332,8 +332,8 @@ def main():
         time.sleep(2.2)
         dismiss_overlays()
         root = dump()
-        opener = (find(root, 'الباقات', exact=False) or find(root, 'رفيق برو', exact=False)
-                  or find(root, 'اشترك', exact=False))
+        opener = (find(root, 'الباقات', exact=False) or find(root, 'باقات', exact=False)
+                  or find(root, 'رفيق برو', exact=False) or find(root, 'اشترك', exact=False))
         if opener is not None:
             tap(opener)
             time.sleep(3.0)
