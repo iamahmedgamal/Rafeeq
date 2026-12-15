@@ -4,6 +4,7 @@ import {publishedPoint} from '../utils/coordQuality'
 import {PUBLISHED_ADDRESSES} from '../data/publishedAddresses'
 import PlaceLocationQuality from './PlaceLocationQuality'
 import {trEn} from '../utils/i18nContent'
+import SourcesLink from './SourcesLink'
 
 // ترتيب الأقسام زي ما اتحدد. العدد جاي من ملف الأعداد، مش من تحميل الصفوف.
 const ORDER=[
@@ -71,6 +72,7 @@ export default function OfficesDirectoryAll({lang='ar'}){
   const toggle=(cat,isOpen)=>{if(isOpen){setOpen(cat);setShown(v=>v[cat]?v:{...v,[cat]:PAGE});load(cat)}else if(open===cat)setOpen('')}
   return <details data-testid="offices-all" className="rounded-2xl border border-line bg-white px-3 py-2 text-xs dark:border-night-line dark:bg-night-2">
     <summary className="cursor-pointer select-none font-extrabold text-nile dark:text-white">{trEn('دليل المكاتب',lang)} <bdi className="rf-num">· {OFFICE_TOTAL}</bdi></summary>
+    <div className="mt-1 flex justify-end"><SourcesLink lang={lang} className="text-xs" /></div>
     <div className="mt-2 space-y-1.5">
       {sections.map(s=>{
         const list=rows[s.cat]
