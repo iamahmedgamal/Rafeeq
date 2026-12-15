@@ -1395,6 +1395,193 @@ export const MICROBUS_LINES = [
   "confidence": "عالية",
   "badge": "غير رسمي",
   "verifiedAt": "2026-12-15"
- }
+ },
+ {
+  "city": "القاهرة",
+  "stand": "موقف المرج",
+  "standArea": "المرج",
+  "destination": "الزقازيق",
+  "via": "",
+  "suggestedFareEGP": 50,
+  "fareDate": "2026-03-10",
+  "fareBasis": "suggested",
+  "sources": [
+   "https://www.elwatannews.com/news/details/8242813",
+   "https://akhbarelyom.com/news/newdetails/4921011/1/%D9%86%D9%86%D8%B4%D8%B1-%D8%A7%D9%84%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D8%A7%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D9%88%D8%A7%D9%84%D8%A3"
+  ],
+  "confidence": "متوسطة",
+  "badge": "غير رسمي",
+  "verifiedAt": "2026-12-15"
+ },
+ {
+  "city": "القاهرة",
+  "stand": "موقف المرج",
+  "standArea": "المرج",
+  "destination": "الإسماعيلية",
+  "via": "",
+  "suggestedFareEGP": 65,
+  "fareDate": "2026-03-10",
+  "fareBasis": "suggested",
+  "sources": [
+   "https://www.elwatannews.com/news/details/8242813",
+   "https://www.vetogate.com/5788526"
+  ],
+  "confidence": "متوسطة",
+  "badge": "غير رسمي",
+  "verifiedAt": "2026-12-15"
+ },
+ {
+  "city": "القاهرة",
+  "stand": "موقف المرج",
+  "standArea": "المرج",
+  "destination": "السويس",
+  "via": "",
+  "suggestedFareEGP": 75,
+  "fareDate": "2026-03-10",
+  "fareBasis": "suggested",
+  "sources": [
+   "https://www.elwatannews.com/news/details/8242813",
+   "https://www.vetogate.com/5788526"
+  ],
+  "confidence": "متوسطة",
+  "badge": "غير رسمي",
+  "verifiedAt": "2026-12-15"
+ },
+ {
+  "city": "القاهرة",
+  "stand": "موقف المرج",
+  "standArea": "المرج",
+  "destination": "العاصمة الإدارية",
+  "via": "",
+  "suggestedFareEGP": 60,
+  "fareDate": "2026-03-10",
+  "fareBasis": "suggested",
+  "sources": [
+   "https://www.elwatannews.com/news/details/8242813",
+   "https://akhbarelyom.com/news/newdetails/4921011/1/%D9%86%D9%86%D8%B4%D8%B1-%D8%A7%D9%84%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D8%A7%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D9%88%D8%A7%D9%84%D8%A3"
+  ],
+  "confidence": "متوسطة",
+  "badge": "غير رسمي",
+  "verifiedAt": "2026-12-15"
+ },
+ {
+  "city": "القاهرة",
+  "stand": "موقف المرج",
+  "standArea": "المرج",
+  "destination": "مدينة بدر",
+  "via": "",
+  "suggestedFareEGP": 27,
+  "fareDate": "2026-03-10",
+  "fareBasis": "suggested",
+  "sources": [
+   "https://www.elwatannews.com/news/details/8242813",
+   "https://akhbarelyom.com/news/newdetails/4921011/1/%D9%86%D9%86%D8%B4%D8%B1-%D8%A7%D9%84%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D8%A7%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D9%88%D8%A7%D9%84%D8%A3"
+  ],
+  "confidence": "متوسطة",
+  "badge": "غير رسمي",
+  "verifiedAt": "2026-12-15"
+ },
+ {
+  "city": "القاهرة",
+  "stand": "موقف المرج",
+  "standArea": "المرج",
+  "destination": "العاشر من رمضان",
+  "via": "",
+  "suggestedFareEGP": 32,
+  "fareDate": "2026-03-10",
+  "fareBasis": "suggested",
+  "sources": [
+   "https://www.elwatannews.com/news/details/8242813",
+   "https://akhbarelyom.com/news/newdetails/4921011/1/%D9%86%D9%86%D8%B4%D8%B1-%D8%A7%D9%84%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D8%A7%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D9%88%D8%A7%D9%84%D8%A3"
+  ],
+  "confidence": "متوسطة",
+  "badge": "غير رسمي",
+  "verifiedAt": "2026-12-15"
+ },
+ {
+  "city": "القاهرة",
+  "stand": "موقف المرج",
+  "standArea": "المرج",
+  "destination": "بلبيس",
+  "via": "",
+  "suggestedFareEGP": 32,
+  "fareDate": "2026-03-10",
+  "fareBasis": "suggested",
+  "sources": [
+   "https://www.elwatannews.com/news/details/8242813",
+   "https://akhbarelyom.com/news/newdetails/4921011/1/%D9%86%D9%86%D8%B4%D8%B1-%D8%A7%D9%84%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D8%A7%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D9%88%D8%A7%D9%84%D8%A3"
+  ],
+  "confidence": "متوسطة",
+  "badge": "غير رسمي",
+  "verifiedAt": "2026-12-15"
+ },
+ {
+  "city": "الإسكندرية",
+  "stand": "موقف المنشية",
+  "standArea": "المنشية",
+  "destination": "أبو قير",
+  "via": "",
+  "suggestedFareEGP": 15,
+  "fareDate": "2026-12-10",
+  "fareBasis": "suggested",
+  "sources": [
+   "https://www.masrawy.com/news/news_regions/details/2026/12/10/3092160/تعريفة-المواصلات-الجديدة-بالإسكندرية-اعرف-أسعار-المشاوير-وأوفر-خطوط-السير",
+   "https://www.masrawy.com/news/news_regions/details/2026/12/12/3092898/بعد-زيادة-المواصلات-كيف-يتعامل-الركاب-والسائقون-في-الإسكندرية-مع-أزمة"
+  ],
+  "confidence": "متوسطة",
+  "badge": "غير رسمي",
+  "verifiedAt": "2026-12-15"
+ },
+ {
+  "city": "أسوان",
+  "stand": "موقف الأقاليم بأسوان",
+  "standArea": "أسوان",
+  "destination": "الأقصر",
+  "via": "",
+  "suggestedFareEGP": 116,
+  "fareDate": "2026-12-10",
+  "fareBasis": "suggested",
+  "sources": [
+   "https://www.alwafd.news/6020553",
+   "https://www.rosaelyoussef.com/1460043"
+  ],
+  "confidence": "عالية",
+  "badge": "غير رسمي",
+  "verifiedAt": "2026-12-15"
+ },
+ {
+  "city": "أسوان",
+  "stand": "موقف الأقاليم بأسوان",
+  "standArea": "أسوان",
+  "destination": "قنا",
+  "via": "",
+  "suggestedFareEGP": 152,
+  "fareDate": "2026-12-10",
+  "fareBasis": "suggested",
+  "sources": [
+   "https://www.alwafd.news/6020553",
+   "https://www.rosaelyoussef.com/1460043"
+  ],
+  "confidence": "عالية",
+  "badge": "غير رسمي",
+  "verifiedAt": "2026-12-15"
+ },
+ {
+  "city": "أسوان",
+  "stand": "موقف الأقاليم بأسوان",
+  "standArea": "أسوان",
+  "destination": "إسنا",
+  "via": "",
+  "suggestedFareEGP": 88,
+  "fareDate": "2026-12-10",
+  "fareBasis": "suggested",
+  "sources": [
+   "https://www.alwafd.news/6020553",
+   "https://www.rosaelyoussef.com/1460043"
+  ],
+  "confidence": "عالية",
+  "badge": "غير رسمي",
+  "verifiedAt": "2026-12-15"
+ },
 ]
-export const MICROBUS_META = {rows:82, readAt:'2026-12-15', source:'مصادر صحفية منشورة'}
+export const MICROBUS_META = {rows:93, readAt:'2026-12-15', source:'مصادر صحفية منشورة'}
