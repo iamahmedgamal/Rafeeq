@@ -110,7 +110,7 @@ test('V13.3 Final Overhaul: Local Adhan MP3s, Radio rotation, CSS Theme Override
   const aud = fs.readFileSync('src/AdminAudience.jsx', 'utf8')
   assert.ok(aud.includes('تنبيه شاشة داخل التطبيق') && aud.includes('صامت في صندوق الوارد'))
   const rad = fs.readFileSync('src/AdminRadar.jsx', 'utf8')
-  assert.ok(rad.includes('radarQueue') && rad.includes('approveQueueItem') && rad.includes('الأسرة والطفل'))
+  assert.ok(rad.includes('radarQueue') && rad.includes('approveQueueItem'))
   const rules = fs.readFileSync('firestore.rules', 'utf8')
   assert.ok(rules.includes('match /radarQueue/{qid}') && rules.includes('match /familyTips/{tid}'))
 })

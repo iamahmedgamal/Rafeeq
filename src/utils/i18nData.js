@@ -89,7 +89,6 @@ export const DICT={
     services:'Gov Services',
     transit:'Transit',
     worship:'Worship',
-    family:'Family',
     profile:'Profile',
     community:'Community',
     bills:'Bills',

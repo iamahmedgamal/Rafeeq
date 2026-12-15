@@ -76,8 +76,8 @@ test('updater rejects malformed published metadata with a visible validation fai
 })
 
 test('starter cards validate and an explicitly empty publication stays empty',()=>{
-  assert.equal(cardsStudio({schemaVersion:1,templates:STARTER_CARDS}).templates.length,6)
-  assert.equal(publicCardsStudio(null).templates.length,6)
+  assert.equal(cardsStudio({schemaVersion:1,templates:STARTER_CARDS}).templates.length,5)
+  assert.equal(publicCardsStudio(null).templates.length,5)
   assert.deepEqual(publicCardsStudio({schemaVersion:1,templates:[]}).templates,[])
   assert.equal(studioCardCopy(STARTER_CARDS[0]).title,'')
   assert.equal(cardsStudio({schemaVersion:1,templates:[{...STARTER_CARDS[0],kind:'unknown'}]}),null)

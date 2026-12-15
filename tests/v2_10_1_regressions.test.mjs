@@ -79,7 +79,7 @@ test('assistant is a visible named floating button with a real tap target and co
   assert.doesNotMatch(fab, /rounded-s-none|opacity-90/)
   const rooms = read('src/utils/communityProfile.js')
   for (const label of ['ورقك ومصالحك', 'مواصلاتك']) assert.ok(rooms.includes(label), label)
-  for (const id of ["'services'", "'transit'", "'family'"]) assert.ok(rooms.includes('id: ' + id), id)
+  for (const id of ["'services'", "'transit'"]) assert.ok(rooms.includes('id: ' + id), id)
 })
 
 // Ahmed, 9 Dec: a negative horizontal margin on a tap control pulls it into the gap beside it, and the box a thumb
