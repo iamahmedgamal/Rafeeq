@@ -248,6 +248,21 @@ def open_row(label):
     return False
 
 
+def set_device_clock(date_key):
+    """A line that only exists on one weekday cannot be photographed on any other day, so the clock is the input.
+
+    adbd has to be root for `date` to be accepted; the emulator images the sweep runs on allow it. Auto-time is
+    turned off first or the network puts the real date straight back.
+    """
+    stamp = time.strftime('%m%d%H%M%Y.00', time.strptime(date_key + ' 12:00:00', '%Y-%m-%d %H:%M:%S'))
+    adb('root', check=False)
+    time.sleep(3)
+    adb('wait-for-device', check=False)
+    adb('shell', 'settings', 'put', 'global', 'auto_time', '0', check=False)
+    adb('shell', 'date', stamp, check=False)
+    return adb('shell', 'date', '+%Y-%m-%d', check=False).strip()
+
+
 def run_focus(focus, record, unreachable):
     """One short, independent check. Each returns a verdict line the report can quote."""
     if focus == 'plans':
@@ -393,6 +408,32 @@ def run_focus(focus, record, unreachable):
         record.append({'screen': 'focus-video-verdict', 'texts': [
             'video written: ' + ('yes' if local.exists() else 'no'),
             'size: ' + str(local.stat().st_size if local.exists() else 0),
+        ]})
+    elif focus == 'friday':
+        # The Friday line («جمعة مباركة · لا تنسَ سورة الكهف») exists only on a Friday, so this pass moves the
+        # device clock to the next one and photographs the home card there. The app is restarted afterwards so
+        # nothing it computed on the old date survives into the picture.
+        ahead = (4 - time.gmtime().tm_wday) % 7 or 7
+        target = time.strftime('%Y-%m-%d', time.gmtime(time.time() + ahead * 86400))
+        said = set_device_clock(target)
+        record.append({'screen': 'focus-friday-clock', 'texts': ['device date: ' + said, 'asked for: ' + target]})
+        if said != target:
+            unreachable.append({'screen': 'friday', 'why': 'the device clock did not take: ' + said})
+            return
+        adb('shell', 'am', 'force-stop', PKG, check=False)
+        time.sleep(1.0)
+        adb('shell', 'am', 'start', '-n', PKG + '/.MainActivity', check=False)
+        time.sleep(6.0)
+        dismiss_overlays()
+        if not goto_tab('الرئيسية'):
+            unreachable.append({'screen': 'friday', 'why': 'home tab not found'})
+            return
+        capture('focus-friday', record)
+        text = ' '.join(record[-1]['texts'])
+        record.append({'screen': 'focus-friday-verdict', 'texts': [
+            'friday line present: ' + ('yes' if 'جمعة مباركة' in text else 'no'),
+            'kahf clause present: ' + ('yes' if 'الكهف' in text else 'no'),
+            'device date: ' + said,
         ]})
     else:
         unreachable.append({'screen': focus, 'why': 'unknown focus'})
