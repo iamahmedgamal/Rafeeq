@@ -40,6 +40,11 @@ test('the retired rank words are gone from every screen', () => {
 
 test('place-name data that uses the old words as names is untouched', () => {
   // «هرم» in a Giza district is a place, not a rank: the sweep changes labels, not data files.
-  const offices = read('src/data/officesDirectory.js')
+  // The offices data is split one file per section under src/data/offices/, with officesDirectory.js
+  // assembling them, so the guard reads the whole set rather than one file that may hold no rows.
+  const dir = new URL('../src/data/offices/', import.meta.url)
+  const files = readdirSync(dir).filter(f => f.endsWith('.js'))
+  const offices = read('src/data/officesDirectory.js') + files.map(f => readFileSync(new URL(f, dir), 'utf8')).join('\n')
+  assert.ok(files.length > 0, 'the offices data files are there')
   assert.ok(offices.includes('هرم'))
 })
