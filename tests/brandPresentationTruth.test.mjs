@@ -52,11 +52,14 @@ test('old press and no source never become a current boycott or no-boycott verdi
   assert.equal(brandPresentation(findBrandReference('Intel')).checkedAt,findBrandReference('Intel').checkedAt)
 })
 test('logos exist locally, retain provenance and do not imply all artwork is CC0', () => {
-  assert.equal(Object.keys(BRAND_LOGOS).length,166)
-  assert.equal(BRAND_LOGOS.panda,undefined)
+  // 168 keys after the 2026-12-15 Muse import: 166 + the two brands that had no artwork at all.
+  assert.equal(Object.keys(BRAND_LOGOS).length,168)
+  // Panda now carries first-party artwork from the Muse package; the key is still the canonical one.
+  assert.ok(BRAND_LOGOS.panda?.src)
   assert.equal(canonicalBrandKey('جبنة باندا'),'panda')
   for (const logo of Object.values(BRAND_LOGOS)) {
-    assert.ok(fs.existsSync(new URL('../public'+logo.src,import.meta.url)))
+    // A page-only entry documents the brand's official page and carries no artwork, so there is no file to open.
+    if (logo.src) assert.ok(fs.existsSync(new URL('../public'+logo.src,import.meta.url)))
     assert.match(logo.source,/^https:\/\//)
     assert.ok(Object.hasOwn(logo,'license'))
     assert.ok(Object.hasOwn(logo,'guidelines'))
@@ -70,7 +73,8 @@ test('new company artwork uses distinct verified source records', () => {
     assert.match(BRAND_LOGOS[key].license.type,/Public domain/)
     assert.equal(BRAND_LOGOS[key].license.restrictions,'trademarked')
   }
-  assert.equal(BRAND_LOGOS.chipsy,undefined)
+  // Chipsy has an official page in the Muse package but no artwork, so the entry exists with no src.
+  assert.ok(!BRAND_LOGOS.chipsy?.src)
 })
 
 test('card faces are short, red only for supported boycott, and preserve conditional and unknown distinctions', () => {

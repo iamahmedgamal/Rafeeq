@@ -2,6 +2,20 @@
 // مصدر + تنويه، من غير فتح موضوع التراخيص. الصيغة الأصلية من غير تحويل ولا تكبير.
 // pageOnly: الصفحة الرسمية موجودة بس مفيش شعار نازل — الشارة بتعرض اسم العلامة نصًّا.
 export const MUSE_BRAND_LOGOS = {
+  "abuauf": {
+    src: "/brand-logos/muse-abuauf.png",
+    title: "Abu Auf",
+    source: "https://www.abuauf.com/en",
+    identitySource: "https://www.abuauf.com/en",
+    provenance: 'first-party',
+    background: '#181818',
+    license: {"type":"Trademark artwork; no separate reuse license supplied","restrictions":"Trademark rights remain with their owners. Identification does not imply endorsement."},
+    retrievedAt: '2026-12-15',
+    originalSha256: "51f03d180835b834fc424344ebbf9c5a5579ae579616a738b5b5db9654f8555b",
+    displaySha256: "51f03d180835b834fc424344ebbf9c5a5579ae579616a738b5b5db9654f8555b",
+    transformation: 'none — stored in its original format and size',
+    guidelines: null
+  },
   "herodelicia": {
     src: "/brand-logos/muse-herodelicia.webp",
     title: "Hero",
@@ -132,6 +146,20 @@ export const MUSE_BRAND_LOGOS = {
     transformation: 'none — stored in its original format and size',
     guidelines: null
   },
+  "corona": {
+    src: "/brand-logos/muse-corona.png",
+    title: "Corona",
+    source: "https://www.corona.eg/products/bimbo/",
+    identitySource: "https://www.corona.eg/products/bimbo/",
+    provenance: 'first-party',
+    background: '#181818',
+    license: {"type":"Trademark artwork; no separate reuse license supplied","restrictions":"Trademark rights remain with their owners. Identification does not imply endorsement."},
+    retrievedAt: '2026-12-15',
+    originalSha256: "5cf87c72fbd1e117810447a4a7fadf90c342e2c67380e535fc8fc6fd61855498",
+    displaySha256: "5cf87c72fbd1e117810447a4a7fadf90c342e2c67380e535fc8fc6fd61855498",
+    transformation: 'none — stored in its original format and size',
+    guidelines: null
+  },
   "biscomisr": {
     src: "/brand-logos/muse-biscomisr.png",
     title: "Bisco Misr",
@@ -184,6 +212,20 @@ export const MUSE_BRAND_LOGOS = {
     transformation: 'none — stored in its original format and size',
     guidelines: null
   },
+  "elano": {
+    src: "/brand-logos/muse-elano.png",
+    title: "Elano",
+    source: "https://elanowater.com/Home/About",
+    identitySource: "https://elanowater.com/Home/About",
+    provenance: 'first-party',
+    background: '#181818',
+    license: {"type":"Trademark artwork; no separate reuse license supplied","restrictions":"Trademark rights remain with their owners. Identification does not imply endorsement."},
+    retrievedAt: '2026-12-15',
+    originalSha256: "ddd87dc26529d36f50bfc9e8f3ae37195149122dc825ef3d945a2a8122666d79",
+    displaySha256: "ddd87dc26529d36f50bfc9e8f3ae37195149122dc825ef3d945a2a8122666d79",
+    transformation: 'none — stored in its original format and size',
+    guidelines: null
+  },
   "panda": {
     src: "/brand-logos/muse-panda.png",
     title: "Panda",
@@ -194,6 +236,20 @@ export const MUSE_BRAND_LOGOS = {
     retrievedAt: '2026-12-15',
     originalSha256: "f4040c2f24c08a7a3ad026118dc7ff51b52fa2edaa78be9c9e54251415baabb8",
     displaySha256: "f4040c2f24c08a7a3ad026118dc7ff51b52fa2edaa78be9c9e54251415baabb8",
+    transformation: 'none — stored in its original format and size',
+    guidelines: null
+  },
+  "coronachocolate": {
+    src: "/brand-logos/muse-coronachocolate.png",
+    title: "Corona (chocolate)",
+    source: "https://www.corona.eg/products/bimbo/",
+    identitySource: "https://www.corona.eg/products/bimbo/",
+    provenance: 'first-party',
+    background: '#181818',
+    license: {"type":"Trademark artwork; no separate reuse license supplied","restrictions":"Trademark rights remain with their owners. Identification does not imply endorsement."},
+    retrievedAt: '2026-12-15',
+    originalSha256: "5cf87c72fbd1e117810447a4a7fadf90c342e2c67380e535fc8fc6fd61855498",
+    displaySha256: "5cf87c72fbd1e117810447a4a7fadf90c342e2c67380e535fc8fc6fd61855498",
     transformation: 'none — stored in its original format and size',
     guidelines: null
   },
@@ -583,4 +639,4 @@ export const MUSE_BRAND_LOGOS = {
     guidelines: null
   },
 }
-export const MUSE_BRAND_LOGOS_META = {logos:28, pageOnly:18, broken:4, readAt:'2026-12-15'}
+export const MUSE_BRAND_LOGOS_META = {logos:32, darkPlate:4, pageOnly:18, broken:0, readAt:'2026-12-15'}
