@@ -336,7 +336,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
           since launch, installs on the published build, installs on the one before it - lead that row, so the
           numbers a daily check reads are the first thing under the card. */}
       <div className="mb-4 flex flex-col gap-4">
-      <div className="order-2 grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 xl:grid-cols-3">
+      <div className="order-2 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-3">
         <Stat label={`تنزيلات APK ${LAUNCH_LABEL}`} value={headline.downloads == null ? 'لسه' : fmtNum(headline.downloads)} icon={Download} foot={sourceMessage(downloads.state) || headline.downloadsFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
         <Stat label="التطبيق على آخر إصدار منشور" value={headline.latest == null ? 'لسه' : fmtNum(headline.latest)} icon={Smartphone} foot={headline.latestFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
         <Stat label="التطبيق على الإصدار اللي قبله" value={headline.previous == null ? 'لسه' : fmtNum(headline.previous)} icon={History} foot={headline.previousFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
