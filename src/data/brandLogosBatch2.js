@@ -89,7 +89,8 @@ export const BATCH2_BRAND_LOGOS = {
     "src": "/brand-logos/batch2-oxi.png",
     "title": "Oxi",
     "source": "https://static.wixstatic.com/media/323294_ceaa7405753f42568754be5f57d23e30~mv2.png/v1/fill/w_486,h_486,al_c,q_90/oxi.png",
-    "identitySource": "https://static.wixstatic.com/",
+    "identitySource": "https://www.armacorporate.com/brands",
+    "identityNote": "Arma Soap & Detergents (Egypt) lists Oxi as its own brand on armacorporate.com/brands, and this artwork file is served from the same Wix media account (323294) that serves every image on that site, so the picture is the Egyptian Oxi logo, not a namesake.",
     "provenance": "first-party",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
