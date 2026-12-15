@@ -77,7 +77,7 @@ function ServiceAnswer({ data, isEn, onOpen }) {
   )
 }
 
-// Ahmed, 9 Dec (17:11 video): ««اسأل رفيق» لوجو تحت بينبض يفتح المساعد». The assistant's way in is its own mark at
+// Ahmed, 9 Dec (16:47 video): ««اسأل رفيق» لوجو تحت بينبض يفتح المساعد». The assistant's way in is its own mark at
 // the bottom of the screen now, not the R that had borrowed the app bar's logo slot; the app bar carries the logo
 // again and the logo goes home. The entry lives with the assistant, so its label comes from the same editable key
 // the assistant already reads.
@@ -147,7 +147,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
   const available = remoteCfg.aiEnabled !== false
   const visible = open && available
   useEffect(() => { if (autoOpen && available) setOpen(true) }, [autoOpen, available])
-  // Ahmed, 9 Dec (17:11 video): the ask tab no longer draws a page of its own behind the sheet, so closing the
+  // Ahmed, 9 Dec (16:47 video): the ask tab no longer draws a page of its own behind the sheet, so closing the
   // sheet on that tab has to take the person somewhere. The host is told once, after the sheet was open, so a
   // sheet that never opened cannot pull anyone off the screen they are on.
   const wasOpen = useRef(false)
