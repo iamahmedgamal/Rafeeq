@@ -5,6 +5,8 @@ const {SCHOOLS}=await import('../src/data/schools.js')
 const {OFFICES_DIRECTORY}=await import('../src/data/officesDirectory.js')
 const {COORD_QUALITY_OVERRIDES}=await import('../src/data/coordQualityOverrides.js')
 const {PUBLISHED_ADDRESSES}=await import('../src/data/publishedAddresses.js')
+const {PUBLISHED_POINTS}=await import('../src/data/publishedPoints.js')
+const {OFFICIAL_POINTS}=await import('../src/data/officialPoints.js')
 
 const CAT_AR={labour:'مكاتب العمل',health:'الصحة',insurance:'التأمينات',notary:'الشهر العقاري',school:'مدارس (دليل المكاتب)',electricity:'الكهرباء',tax:'الضرائب',rta:'المرور',water:'المياه',directorate:'المديريات',civil:'الأحوال المدنية',gas:'الغاز',moss:'القوى العاملة',police:'الشرطة',labour_training:'تدريب العمالة',health_teaching:'المستشفيات التعليمية',courts:'المحاكم',traffic:'المرور'}
 const AR=/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g
@@ -19,7 +21,7 @@ const esc=s=>String(s||'').replace(/\|/g,'\\|').replace(/\n/g,' ').trim()
 const rows=[]
 for(const s of SCHOOLS){ if(s.lat&&s.lng) continue
   rows.push({kind:'مدرسة',name:s.name,area:s.area||s.address||'',reason:'مفيش مصدر منشور بنقطة للمدرسة، والاسم مش موجود في ملف الإحداثيات المتحقق'})}
-for(const o of OFFICES_DIRECTORY){ if(o.lat&&o.lng) continue
+for(const o of OFFICES_DIRECTORY){ if((o.lat&&o.lng)||PUBLISHED_POINTS[o.id]||OFFICIAL_POINTS[o.id]) continue
   const pub=PUBLISHED_ADDRESSES[o.id]
   const reason=pub?'عندها عنوان منشور من الجهة (كتيب وزارة العدل)، لكن مفيش إحداثي منشور'
     :(hasCat(o.name)?'مفيش مصدر منشور بنقطة للمكتب، والجهة مش ناشرة إحداثيات فرعها':'الاسم اسم منطقة/مدينة بس، فمستحيل يحدد فرع المكتب؛ محتاج عنوان منشور من الجهة')
