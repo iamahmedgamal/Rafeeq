@@ -97,8 +97,10 @@ export function scanText(text) {
     const tokens = [...line.matchAll(ISO), ...line.matchAll(DMY), ...line.matchAll(DMYD)]
     if (!tokens.length) continue
     const keys = [
-      ...line.matchAll(KEY).map(m => ({ at: m.index, key: m[1].replace(/"/g, '') })),
-      ...line.matchAll(CONST_KEY).map(m => ({ at: m.index + m[0].indexOf(m[1]), key: m[1] })),
+      // Spread first: matchAll returns an iterator, and Iterator.prototype.map only exists from Node 22 on. The CI
+      // runner is Node 20, where calling .map on it throws "line.matchAll(...).map is not a function".
+      ...[...line.matchAll(KEY)].map(m => ({ at: m.index, key: m[1].replace(/"/g, '') })),
+      ...[...line.matchAll(CONST_KEY)].map(m => ({ at: m.index + m[0].indexOf(m[1]), key: m[1] })),
     ].sort((x, y) => x.at - y.at)
     const urls = [...line.matchAll(URL)].map(m => [m.index, m.index + m[0].length])
     for (const token of tokens) {
