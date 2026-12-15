@@ -1,0 +1,41 @@
+// ملف النقص المعروف: كل صف في التطبيق مالوش إحداثي منشور، بسطر واحد.
+// المصدر: داتا التطبيق نفسها (مدارس + دليل المكاتب) بعد مطابقة ملف الـ6,709.
+import fs from 'fs'
+const {SCHOOLS}=await import('../src/data/schools.js')
+const {OFFICES_DIRECTORY}=await import('../src/data/officesDirectory.js')
+const {COORD_QUALITY_OVERRIDES}=await import('../src/data/coordQualityOverrides.js')
+
+const CAT_AR={labour:'مكاتب العمل',health:'الصحة',insurance:'التأمينات',notary:'الشهر العقاري',school:'مدارس (دليل المكاتب)',electricity:'الكهرباء',tax:'الضرائب',rta:'المرور',water:'المياه',directorate:'المديريات',civil:'الأحوال المدنية',gas:'الغاز',moss:'القوى العاملة',police:'الشرطة',labour_training:'تدريب العمالة',health_teaching:'المستشفيات التعليمية',courts:'المحاكم',traffic:'المرور'}
+const AR=/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g
+const base=s=>String(s||'').normalize('NFKC').replace(AR,'')
+ .replace(/[\u0623\u0625\u0622\u0671]/g,'ا').replace(/\u0649/g,'ي').replace(/\u0626/g,'ي').replace(/\u0624/g,'و').replace(/\u0629/g,'ه')
+ .toLowerCase().replace(/[^\w\u0600-\u06ff]+/g,' ').replace(/\s+/g,' ').trim()
+// اسم منطقة/مدينة لوحده = مستحيل يحدد مكتب، فسببه مختلف عن «مفيش مصدر»
+const GENERIC=new Set(['كهرباء','مياه','غاز','صحة','بريد','تامينات','تأمينات'])
+const hasCat=s=>{const t=base(s).split(' ');return t.some(x=>['سجل','مدني','احوال','شهر','عقاري','توثيق','ماموريه','مصلحه','اداره','مستشفى','مستشفي','بنك','دم','مرور','جوازات','هجره','جنسيه','تامينات','تأمينات','صحة','صحه','تعليم','عمل','قوى','كهرباء','مياه','غاز','محكمه','نيابه','ضرائب','جمارك','بريد','مديريه','هيئه','شركه','مركز','مكتب','وحده'].includes(x))}
+const esc=s=>String(s||'').replace(/\|/g,'\\|').replace(/\n/g,' ').trim()
+
+const rows=[]
+for(const s of SCHOOLS){ if(s.lat&&s.lng) continue
+  rows.push({kind:'مدرسة',name:s.name,area:s.area||s.address||'',reason:'مفيش مصدر منشور بنقطة للمدرسة، والاسم مش موجود في ملف الإحداثيات المتحقق'})}
+for(const o of OFFICES_DIRECTORY){ if(o.lat&&o.lng) continue
+  const reason=hasCat(o.name)?'مفيش مصدر منشور بنقطة للمكتب، والجهة مش ناشرة إحداثيات فرعها':'الاسم اسم منطقة/مدينة بس، فمستحيل يحدد فرع المكتب؛ محتاج عنوان منشور من الجهة'
+  rows.push({kind:CAT_AR[o.cat]||o.cat||'مكتب',name:o.name,area:o.group||'',reason})}
+const byKind={},byReason={}
+for(const r of rows){byKind[r.kind]=(byKind[r.kind]||0)+1;byReason[r.reason]=(byReason[r.reason]||0)+1}
+const sortK=Object.entries(byKind).sort((a,b)=>b[1]-a[1])
+const md=[]
+md.push('# النقص المعروف في إحداثيات رفيق','')
+md.push(`مولّد من داتا التطبيق نفسها. الصف اللي مش هنا معناه إن له إحداثي في التطبيق أو في ملف الـ6,709 المتحقق.`)
+md.push(`إجمالي الصفوف اللي مالهاش إحداثي: **${rows.length}** من ${SCHOOLS.length+OFFICES_DIRECTORY.length} صف.`,'')
+md.push('## التوزيع','')
+md.push('| النوع | عدد الصفوف |','|---|---|')
+for(const [k,v] of sortK) md.push(`| ${k} | ${v} |`)
+md.push('','## الأسباب','')
+md.push('| السبب | عدد الصفوف |','|---|---|')
+for(const [k,v] of Object.entries(byReason).sort((a,b)=>b[1]-a[1])) md.push(`| ${k} | ${v} |`)
+md.push('','## الصفوف','')
+md.push('| النوع | الاسم | المنطقة | سبب النقص |','|---|---|---|---|')
+for(const r of rows) md.push(`| ${esc(r.kind)} | ${esc(r.name)} | ${esc(r.area)} | ${esc(r.reason)} |`)
+fs.writeFileSync(new URL('../docs/known-data-gaps.md',import.meta.url),md.join('\n')+'\n')
+console.log('rows',rows.length,'| by kind',JSON.stringify(byKind),'| by reason',JSON.stringify(byReason))
