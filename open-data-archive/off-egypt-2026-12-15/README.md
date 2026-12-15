@@ -21,28 +21,29 @@ This branch is preparation only: nothing here is wired into the app, no Firestor
 
 1. Read the dump line by line, then keep a product only when its `countries_tags` contains `en:egypt` (or `countries_en` says Egypt). The barcode prefix 622 is not used as evidence, and a loose text match is not enough.
 2. Kept 5798 lines that mention Egypt; 900 of them had no Egyptian country tag and were dropped, leaving 4898 Egyptian products.
-3. Dropped a product when the barcode fails the GS1 check digit (same rule as the app's `productBarcode()`), when it has no usable name, or when it has no brand.
+3. Dropped a product when the barcode fails the GS1 check digit (same rule as the app's `productBarcode()`), or when it has no usable name.
+   A product with no brand stays, with an empty `brand` and `brandMissing: true`: a name and a barcode are still useful to a user holding the pack.
 4. Normalised brand spellings (accents, case, punctuation) and picked one display spelling per brand; the most common spelling in the extract wins.
 5. Removed duplicates: first by GTIN, keeping the most complete record, then by brand + name.
 
 ## Numbers
 
-- Products in the file: **2405**
+- Products in the file: **3902**
 - Distinct brands: 1059
-- With an image URL: 924
-- With an Arabic name: 226
+- With an image URL: 1609
+- With an Arabic name: 852
 - With an owner or brand owner: 23
+- Kept with an empty brand (Open Food Facts has no brand for them, `brandMissing: true`): 1497
 
 Dropped:
 
 - 900: no en:egypt country tag (the line matched only because "Egypt" appeared somewhere else in the record)
 - 55: barcode fails the GS1 check digit
 - 853: no usable name
-- 1535: no brand
 - 0: duplicate GTIN (kept the more complete record)
-- 95: duplicate brand + name
+- 193: duplicate brand + name
 
-Categories: (none) 1857, food 370, drinks 168, personal 9, cleaning 1
+Categories: (none) 3217, food 470, drinks 203, personal 11, cleaning 1
 
 Top 10 brands:
 
@@ -62,9 +63,9 @@ Top 10 brands:
 ## Coverage against the old archive extract
 
 `open-data-archive/egypt-products-open-food-facts.json` holds 2562 unique GTINs (built from API queries in November 2026).
-- In both files: 1627
-- Only in the old file: 935
-- Only in the new file: 778
+- In both files: 2323
+- Only in the old file: 239
+- Only in the new file: 1579
 
 The old file's rows that the new extract does not carry are listed GTINs only; nothing was removed from the old file.
 
