@@ -28,10 +28,12 @@ adb shell input keyevent 4 >/dev/null 2>&1
 sleep 2
 shot 04-home
 
-n=5
-for x in 108 324 540 756 972; do
-  tap "$x" 2255 4
-  shot "$(printf '%02d' $n)-tab-x$x"
-  n=$((n+1))
-done
+tap 540 2253 5
+shot 05-transit
+tap 739 2253 5
+shot 06-products
+tap 113 2253 4
+shot 07-account
+tap 938 2253 4
+shot 08-home-again
 ls -l "$OUT"
