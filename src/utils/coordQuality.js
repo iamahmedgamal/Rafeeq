@@ -1,5 +1,6 @@
 import {hasCatalogCoordinates} from './catalogBrowse.js'
 import {isValidHttpsUrl} from './dataValidation.js'
+import {COORD_QUALITY_OVERRIDES} from '../data/coordQualityOverrides.js'
 
 // درجة دقة الموقع: القيمة اللي جاية من ملف الإحداثيات (coord_quality) لو موجودة،
 // وإلا تتشتق من الحقول اللي المكان بيحملها أصلاً (coordinatesVerified + coordinateSourceUrl).
@@ -13,11 +14,15 @@ function hostOf(url){
 }
 
 export function placeQuality(place){
-  const explicit=String(place?.coord_quality||'').toLowerCase()
-  if(Object.values(QUALITY).includes(explicit)){
-    return {quality:explicit,category:normalizeCategory(place?.category,explicit)}
+  const override=COORD_QUALITY_OVERRIDES[place?.id]||null
+  const explicit=String(place?.coord_quality||override?.q||'').toLowerCase()
+  const explicitCat=place?.category||override?.c||''
+  // صف من غير إحداثي في داتا التطبيق = مفيش موقع، حتى لو الملف المتحقق بيقول exact:
+  // درجة الدقة بتقول عن نقطة، ومفيش نقطة تتحط على الخريطة هنا.
+  if(!hasCatalogCoordinates(place))return {quality:QUALITY.NONE,category:normalizeCategory(explicitCat,QUALITY.NONE)}
+  if(explicit===QUALITY.EXACT||explicit===QUALITY.AREA){
+    return {quality:explicit,category:normalizeCategory(explicitCat,explicit)}
   }
-  if(!hasCatalogCoordinates(place))return {quality:QUALITY.NONE,category:CATEGORY.MISSING}
   const verified=place?.coordinatesVerified===true&&isValidHttpsUrl(place?.coordinateSourceUrl)
   if(verified){
     const community=COMMUNITY_HOSTS.test(hostOf(place.coordinateSourceUrl))
