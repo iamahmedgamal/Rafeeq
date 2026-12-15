@@ -16,14 +16,19 @@ shot 00-launch
 
 # the first-run intro: its skip button sits at the top-right of the card
 tap 936 706 5
-shot 01-home
+shot 01-after-intro
 
-# a bottom sheet can be open over the home screen; BACK closes it without activating it
+# a second setup sheet follows ("خلينا نظبط رفيق على موبايلك"); its تخطّي sits bottom-right
 adb shell input keyevent 4 >/dev/null 2>&1
 sleep 2
-shot 02-home-clean
+shot 02-after-back
+tap 901 2033 4
+shot 03-after-setup-skip
+adb shell input keyevent 4 >/dev/null 2>&1
+sleep 2
+shot 04-home
 
-n=3
+n=5
 for x in 108 324 540 756 972; do
   tap "$x" 2255 4
   shot "$(printf '%02d' $n)-tab-x$x"
