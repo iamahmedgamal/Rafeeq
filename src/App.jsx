@@ -15,6 +15,7 @@ import {mergeServiceRequestCases,mergeBundledRequestCases} from './utils/service
 import {SERVICE_REQUEST_CASES} from './data/serviceRequestCases'
 import Places from './components/Places'
 import OfficesDirectory from './components/OfficesDirectory'
+import OfficesDirectoryAll from './components/OfficesDirectoryAll'
 import {mergeServiceCatalog,remoteServiceFields} from './utils/serviceCatalog'
 import {dynamicDuration} from './utils/feeDuration'
 import {normalizeOptions,channelBadge,docText,docIf,docCondition,docCitation,docCitationUrl,sourceLabelWithDomain,channelLinkLabel,overlayVariants,overlayServices} from './utils/serviceTemplate'
@@ -544,6 +545,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
         </div>
         {onOpenCommunity&&<button onClick={onOpenCommunity} className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-line bg-white px-3 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-mint"><span className="inline-flex items-center gap-1.5"><MessageSquare size={14} aria-hidden="true"/>{lang==='en'?'Ask someone who filed it':'اسأل مجرب'}</span><span className="text-xs font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?'People who filed the same paper':'تجارب الناس في نفس الورق'}</span></button>}
       </div>
+      <OfficesDirectoryAll lang={lang}/>
       {(()=>{const cats=['الكل',...Object.keys(SVC_CATS).filter(c=>true)]
         return <div role="group" aria-label="تصنيف الخدمات" className="space-y-1.5">
           {/* The current category and the toggle sat bunched at the start of a full-width strip, leaving 115px of empty
