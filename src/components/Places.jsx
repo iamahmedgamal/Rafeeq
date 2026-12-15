@@ -14,6 +14,8 @@ import {isValidHttpsUrl} from '../utils/dataValidation'
 import {placePhoneIsSourced} from '../utils/placesSchema'
 import {telHref} from '../utils/telHref'
 import CatalogEvidence from './ui/CatalogEvidence'
+import PlaceLocationQuality from './PlaceLocationQuality'
+import {resolveLocationDisplay,locationFootnote} from '../utils/coordQuality'
 import { fixHamza } from '../utils/arabicHamza'
 import {MapPin,Phone,ExternalLink,X} from 'lucide-react'
 import {arDate} from '../utils/dateFormat.js'
@@ -85,7 +87,7 @@ export default function Places({id,lang='ar',autoLocate=0}){
     {locErr&&<div role="status" className="rounded-xl bg-amber-50 p-2.5 text-xs font-semibold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><p>{locErr}</p><button type="button" onClick={locate} className="mt-2 inline-flex min-h-11 items-center justify-center rounded-xl bg-brand px-3 text-xs font-bold text-white">{trEn('حاول تاني', lang)}</button></div>}
     {nearest&&<div className="flex flex-col items-stretch gap-2 rounded-xl border border-emerald/40 sm:flex-row sm:items-center sm:justify-between bg-emerald/10 p-2.5 text-xs">
       <div><p className="font-bold">{nearest.p.name} ({nearest.km.toFixed(1)} كم خط مستقيم تقريبًا)</p><p className="text-slate-600 dark:text-slate-300">{placeHoursText(nearest.p)}</p></div>
-      {placeMapUrl(nearest.p)&&<a className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3 py-2 font-bold text-white" href={placeMapUrl(nearest.p)} target="_blank" rel="noreferrer"><MapPin size={13}/>{tx('places-route')}</a>}
+      {resolveLocationDisplay(nearest.p).mapMode==='pin'&&placeMapUrl(nearest.p)&&<a className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3 py-2 font-bold text-white" href={placeMapUrl(nearest.p)} target="_blank" rel="noreferrer"><MapPin size={13}/>{tx('places-route')}</a>}
     </div>}
     {list.length>1&&<button onClick={()=>{haptic(6);setShowAll(v=>!v)}} className="text-xs font-bold text-brand underline dark:text-mint">{showAll?tx('places-hide-branches'):officesToggleLabel(filteredList.length,list.length)}</button>}
     {!!list.length&&<div className="space-y-2">
@@ -106,6 +108,7 @@ export default function Places({id,lang='ar',autoLocate=0}){
                 <p className="text-xs font-bold">{fixHamza(p.name)}</p>
                 {st.isEvening&&<span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-nile dark:bg-night dark:text-slate-200">{tx('places-evening-badge')}</span>}
               </div>
+              <PlaceLocationQuality place={p} areaLabel={placeGovernorate(p)} lang={lang} showHint={false} testId="place-row-quality"/>
               {hasHours&&<p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400"><span className="block truncate">{placeHoursText(p)}</span></p>}
             </div>
             <span className="mt-0.5 shrink-0 self-start rounded-xl bg-paper px-2.5 py-1.5 text-xs font-bold text-nile dark:bg-night dark:text-mint">{tx('places-details')}</span>
@@ -138,20 +141,24 @@ export default function Places({id,lang='ar',autoLocate=0}){
           {/* Main, 10 Dec: one phone affordance per sheet. A verified pin keeps the plain number chip; an unverified one
               gets the labelled «اتصل بالمكتب» below, and that button carries the digits so nothing is lost. */}
           {telHref(sheet.phone)&&placePinVerified(sheet)&&<a href={telHref(sheet.phone)} className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-paper border border-softgray px-4 py-2.5 text-xs font-bold dark:bg-night dark:border-night-line" dir="ltr"><Phone size={14}/>{sheet.phone}</a>}
-          {placeMapUrl(sheet)&&<a href={placeMapUrl(sheet)} target="_blank" rel="noreferrer" className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-brand px-4 py-2.5 text-xs font-bold text-white"><MapPin size={14}/>{tx('places-route')}</a>}
+          {resolveLocationDisplay(sheet).mapMode==='pin'&&placeMapUrl(sheet)&&<a href={placeMapUrl(sheet)} target="_blank" rel="noreferrer" className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-brand px-4 py-2.5 text-xs font-bold text-white"><MapPin size={14}/>{tx('places-route')}</a>}
           {isValidHttpsUrl(sheet.url)&&<a href={sheet.url} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-1 rounded-2xl bg-paper border border-softgray px-3 py-2.5 text-xs font-bold dark:bg-night dark:border-night-line"><ExternalLink size={14}/>{tx('places-website')}</a>}
           {telHref(sheet.phone)&&!placePhoneIsSourced(sheet)&&<p data-testid="place-phone-unconfirmed" className="w-full text-xs leading-5 text-amber-800 dark:text-amber-200">{trEn('الرقم غير مؤكد، اتصل وتأكد', lang)}</p>}
         </div>
-        {/* Main, 10 Dec (item 21): the unverified pin is 356 of the 1108 rows, and the reader was handed one long
-            sentence that started with a sourcing explanation. The short answer comes first, the office's own note
-            stays available under «ليه؟», and a phone number becomes something to press instead of a wall. */}
-        {placePinVerified(sheet)
-          ?<div className="space-y-1.5">
-            <p data-testid="place-coordinate-note" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{trEn('المصدر: ', lang)}{placePinSourceLabel(sheet)}{' · '}{arDate(sheet.coordinateVerifiedAt)}</p>
-            {(sheet.coordinateNote||true)&&<details data-testid="place-coordinate-why-verified" className="text-xs leading-5 text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">{trEn('ليه؟', lang)}</summary><p className="mt-1">{sheet.coordinateNote?sheet.coordinateNote+' · ':''}{trEn('باقي الحقول مش مؤكدة تلقائيًا.', lang)}</p></details>}
-          </div>
-          :<div className="space-y-1.5">
-            <p data-testid="place-coordinate-unverified" className="text-xs font-semibold leading-5 text-amber-800 dark:text-amber-200">{trEn('الإحداثيات مش متحققة — راجع المكتب أو اتصل قبل ما تروح', lang)}</p>
+        <PlaceLocationQuality place={sheet} areaLabel={placeGovernorate(sheet)} lang={lang} testId="place-sheet-quality"/>
+        <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{locationFootnote(sheet,placeGovernorate(sheet),lang)}</p>
+        {resolveLocationDisplay(sheet).mapMode==='pin'
+          ?(placePinVerified(sheet)
+            ?<div className="space-y-1.5">
+              <p data-testid="place-coordinate-note" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{trEn('المصدر: ', lang)}{placePinSourceLabel(sheet)}{' · '}{arDate(sheet.coordinateVerifiedAt)}</p>
+              {(sheet.coordinateNote||true)&&<details data-testid="place-coordinate-why-verified" className="text-xs leading-5 text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">{trEn('ليه؟', lang)}</summary><p className="mt-1">{sheet.coordinateNote?sheet.coordinateNote+' · ':''}{trEn('باقي الحقول مش مؤكدة تلقائيًا.', lang)}</p></details>}
+            </div>
+            :<div className="space-y-1.5">
+              <p data-testid="place-coordinate-unverified" className="text-xs font-semibold leading-5 text-amber-800 dark:text-amber-200">{trEn('النقطة مش من مصدر منشور للمكان — راجع المكتب أو اتصل قبل ما تروح', lang)}</p>
+              {telHref(sheet.phone)&&<a data-testid="place-call-office" href={telHref(sheet.phone)} className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-softgray bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night"><Phone size={14}/>{trEn('اتصل بالمكتب', lang)}<span dir="ltr" className="font-normal opacity-70">{sheet.phone}</span></a>}
+              {sheet.coordinateNote&&<details data-testid="place-coordinate-why" className="text-xs leading-5 text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">{trEn('ليه؟', lang)}</summary><p className="mt-1">{sheet.coordinateNote}</p></details>}
+            </div>)
+          :<div className="space-y-1.5" data-testid="place-coordinate-not-a-pin">
             {telHref(sheet.phone)&&<a data-testid="place-call-office" href={telHref(sheet.phone)} className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-softgray bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night"><Phone size={14}/>{trEn('اتصل بالمكتب', lang)}<span dir="ltr" className="font-normal opacity-70">{sheet.phone}</span></a>}
             {sheet.coordinateNote&&<details data-testid="place-coordinate-why" className="text-xs leading-5 text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">{trEn('ليه؟', lang)}</summary><p className="mt-1">{sheet.coordinateNote}</p></details>}
           </div>}

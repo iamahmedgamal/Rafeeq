@@ -1,0 +1,71 @@
+import {hasCatalogCoordinates} from './catalogBrowse.js'
+import {isValidHttpsUrl} from './dataValidation.js'
+
+// درجة دقة الموقع: القيمة اللي جاية من ملف الإحداثيات (coord_quality) لو موجودة،
+// وإلا تتشتق من الحقول اللي المكان بيحملها أصلاً (coordinatesVerified + coordinateSourceUrl).
+export const QUALITY={EXACT:'exact',AREA:'area',GOVERNORATE:'governorate',NONE:'none'}
+export const CATEGORY={OFFICIAL:'official',COMMUNITY:'community',APPROXIMATE:'approximate',MISSING:'missing'}
+
+const COMMUNITY_HOSTS=/^(?:[a-z0-9-]+\.)*openstreetmap\.org$|^(?:[a-z0-9-]+\.)*wikimapia\.org$/i
+
+function hostOf(url){
+  try{return new URL(url).hostname.replace(/^www\./,'')}catch{return ''}
+}
+
+export function placeQuality(place){
+  const explicit=String(place?.coord_quality||'').toLowerCase()
+  if(Object.values(QUALITY).includes(explicit)){
+    return {quality:explicit,category:normalizeCategory(place?.category,explicit)}
+  }
+  if(!hasCatalogCoordinates(place))return {quality:QUALITY.NONE,category:CATEGORY.MISSING}
+  const verified=place?.coordinatesVerified===true&&isValidHttpsUrl(place?.coordinateSourceUrl)
+  if(verified){
+    const community=COMMUNITY_HOSTS.test(hostOf(place.coordinateSourceUrl))
+    return {quality:QUALITY.EXACT,category:community?CATEGORY.COMMUNITY:CATEGORY.OFFICIAL}
+  }
+  return {quality:QUALITY.AREA,category:CATEGORY.APPROXIMATE}
+}
+
+function normalizeCategory(value,quality){
+  const v=String(value||'').toLowerCase()
+  if(Object.values(CATEGORY).includes(v))return v
+  if(quality===QUALITY.NONE)return CATEGORY.MISSING
+  return CATEGORY.APPROXIMATE
+}
+
+/**
+ * الشكل الوحيد اللي الشاشة بتقراه:
+ *   mapMode pin    → دبوس عادي (رسمي أو معلّم «غير رسمي»)
+ *   mapMode area   → منطقة، مش نقطة (مفيش اتجاهات لباب المكان)
+ *   mapMode hidden → مفيش نقطة خالص، مايتحطش على الخريطة
+ */
+export function resolveLocationDisplay(place){
+  const {quality,category}=placeQuality(place)
+  if(quality===QUALITY.NONE||quality===QUALITY.GOVERNORATE){
+    return {mapMode:'hidden',hasCoordinate:false,areaRadiusMeters:null,quality,category,
+      badge:{key:'no-location',label:'الموقع غير معروف',hint:'مفيش إحداثي موثّق للمكان ده، فمش بنعرضه على الخريطة.',tone:'muted'}}
+  }
+  if(quality===QUALITY.AREA){
+    return {mapMode:'area',hasCoordinate:true,areaRadiusMeters:800,quality,category,
+      badge:{key:'approximate-area',label:'موقع تقريبي',hint:'النقطة بتحدد المنطقة اللي المكان فيها، مش باب المكان نفسه.',tone:'info'}}
+  }
+  if(category===CATEGORY.COMMUNITY){
+    return {mapMode:'pin',hasCoordinate:true,areaRadiusMeters:null,quality,category,
+      badge:{key:'unofficial',label:'غير رسمي',hint:'النقطة دي جاية من بيانات المستخدمين (خريطة مفتوحة)، مش من جهة رسمية.',tone:'warn'}}
+  }
+  return {mapMode:'pin',hasCoordinate:true,areaRadiusMeters:null,quality,category,
+    badge:{key:'exact',label:'موقع دقيق',hint:'النقطة دي من مصدر منشور للمكان نفسه.',tone:'ok'}}
+}
+
+export function locationFootnote(place,areaLabel,lang='ar'){
+  const display=resolveLocationDisplay(place)
+  const en=lang==='en'
+  if(!display.hasCoordinate)return en
+    ?`No known location${areaLabel?` — showing the governorate/area only: ${areaLabel}`:''}.`
+    :`مفيش موقع معروف${areaLabel?` — بنعرض المحافظة/المنطقة بس: ${areaLabel}`:''}.`
+  if(display.mapMode==='area')return en
+    ?`The marker covers the area${areaLabel?` (${areaLabel})`:''}, not the door of the place.`
+    :`الدبوس على المنطقة${areaLabel?` (${areaLabel})`:''}، مش على باب المكان.`
+  if(display.badge.key==='unofficial')return en?'Location comes from user-contributed map data, not an official source.':'الموقع من بيانات المستخدمين، مش من جهة رسمية.'
+  return en?'Location comes from a published source for the place.':'الموقع من مصدر منشور للمكان.'
+}
