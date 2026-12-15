@@ -238,7 +238,10 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
     if (cur.length < 2 || cur.some(Number.isNaN)) return null
     const older = v => { const p = String(v).split('.').map(n => parseInt(n, 10)); for (let i = 0; i < cur.length; i++) { const x = Number.isNaN(p[i]) ? 0 : (p[i] || 0); if (x !== cur[i]) return x < cur[i] }; return false }
     if (!uc) return null
-    return { old: uc.versions.filter(r => older(r.v)).reduce((a, r) => a + r.n, 0), of: uc.versions.reduce((a, r) => a + r.n, 0) }
+    // One denominator for the whole card. It was the sum of the NAMED versions here while «غير ذلك» was computed
+    // against every record that carries a version, so the sentence read «499 من 1079» under bars that add up to
+    // 1242: two populations, one card. withVer is the population, and the bucket below is its remainder.
+    return { old: uc.versions.filter(r => older(r.v)).reduce((a, r) => a + r.n, 0), of: Number.isFinite(uc.withVer) ? uc.withVer : uc.versions.reduce((a, r) => a + r.n, 0) }
   }, [uc, androidRelease, publishedRelease])
   // Latest published version against the one before it. Installs only, from the same userCounts load the bars use,
   // so the headline and the foot are two readings of one field set and cannot disagree. Web sessions are their own
