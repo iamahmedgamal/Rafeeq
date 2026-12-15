@@ -93,9 +93,10 @@ function PlayBadge({ href, top, name, size = '' }) {
     <svg viewBox="0 0 24 24" aria-hidden="true">{PLAY_PATHS.map(p => <path key={p.fill} d={p.d} fill={p.fill} />)}</svg>
     <span className="rs-play-text"><span className="rs-play-top">{top}</span><span className="rs-play-name">{name}</span></span>
   </>
-  // No listing yet: say nothing. The install page states plainly that Rafeeq is not on Play, so the site
-  // cannot advertise a store the app is not in.
-  if (!href) return null
+  // No listing yet: the badge stays beside the APK button as a "soon" mark, and it is not a link, so nothing
+  // promises a store the app is not in. Ahmed asked for it visible on 2026-12-15; the install page still says
+  // plainly that Rafeeq is not on Play, and the day the dashboard publishes the store URL this becomes the real badge.
+  if (!href) return <span className={cls + ' rs-play-soon'}>{inner}</span>
   return (
     <a href={href} target="_blank" rel="noreferrer" className={cls}>{inner}</a>
   )
