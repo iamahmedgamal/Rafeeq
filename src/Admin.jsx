@@ -1243,8 +1243,8 @@ function AdminSession({s}){
                   <label key={label} className="grid gap-1 text-xs font-bold">{label}<input className={inp} dir="ltr" inputMode="url" placeholder={placeholder} value={value} onChange={e=>setValue(e.target.value)} /></label>)}
                 {(()=>{const raw=String(shareUrl||'').trim();if(!raw)return null;let host='';try{host=new URL(raw).hostname}catch{return null}const canonical=new URL(SHARE_SITE).hostname;if(!host||host===canonical)return null;return <p className="text-xs font-normal text-amber-800 dark:text-amber-200 sm:col-span-2" data-testid="share-host-warning">{`رابط الدعوة على مضيف تاني (${host})، والمضيف الحالي للموقع ${canonical}. مش هيمنع الحفظ، والروابط اللي اتشاركت قبل كده بتفضل شغالة، بس كل دعوة جديدة هتتولد على ${host} طول ما القيمة دي متسجلة.`}</p>})()}
                 <label className="grid gap-1 text-xs font-bold">رسالة الدعوة ({'{CODE}'})<textarea className={inp} rows={2} value={shareMsg} onChange={e=>setShareMsg(e.target.value)}/><span className="text-xs font-normal text-slate-500 dark:text-slate-400">{'{CODE}'} هو كود دعوة المستخدم، وبيتستبدل بكوده لما يبعت الدعوة.</span></label>
-                <label className="grid gap-1 text-xs font-bold">شهري احتياطي بالجنيه<input type="number" min="1" className={inp} value={proPriceMonthly} onChange={e=>setProPriceMonthly(e.target.value)} /></label>
-                <label className="grid gap-1 text-xs font-bold">سنوي احتياطي بالجنيه<input type="number" min="1" className={inp} value={proPriceYearly} onChange={e=>setProPriceYearly(e.target.value)} /></label>
+                <label className="grid gap-1 text-xs font-bold">شهري احتياطي للموقع (مش سعر Play)<input type="number" min="1" className={inp} value={proPriceMonthly} onChange={e=>setProPriceMonthly(e.target.value)} /></label>
+                <label className="grid gap-1 text-xs font-bold">سنوي احتياطي للموقع (مش سعر Play)<input type="number" min="1" className={inp} value={proPriceYearly} onChange={e=>setProPriceYearly(e.target.value)} /></label>
               </div>
             </Card>}
 

@@ -458,7 +458,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
       {managePricing && <>
       {!canManagePricing&&<p className={card + ' text-xs font-bold'}>الأسعار وطرق الاستلام بيعدّلها المالك بس، لأن نفس الرقم بيتحاسب عليه إيصال الدفع. المعروض هنا للقراءة.</p>}
       {canManagePricing && <form onSubmit={savePricing} className={card + ' space-y-3'}><fieldset disabled={pricingSaving||!!pricingReview||pricingLoad!=='ready'} className="min-w-0 space-y-3">
-        <h2 className="font-bold">خطط الأسعار وإيميلات الاستلام (InstaPay &amp; PayPal)</h2>
+        <h2 className="font-bold">التحصيل اليدوي وخطط الأسعار (InstaPay &amp; PayPal)</h2>
         <div className="rf-toggle-row flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
           <label className="flex items-center gap-2 rounded-xl bg-paper px-3 py-1.5 font-bold dark:bg-night">
             <input type="checkbox" className="accent-brand" checked={!!pricing.showPlans} onChange={e => setPricing(p => ({ ...p, showPlans: e.target.checked }))} />
@@ -468,9 +468,9 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
         </div>
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <Button size="sm" type="button" onClick={() => setPricing(p => ({ ...p, ...PLAN_PRICES }))}>حط الأسعار المتفق عليها</Button>
-          <span className="text-slate-500 dark:text-slate-400">InstaPay: {PLAN_PRICES.monthlyEgp} / {PLAN_PRICES.quarterlyEgp} / {PLAN_PRICES.yearlyEgp} ج.م · PayPal: ${PLAN_PRICES.monthlyUsd} / ${PLAN_PRICES.quarterlyUsd} / ${PLAN_PRICES.yearlyUsd} — وبعدها راجع واحفظ، الحفظ هو اللي بيكتب settings/pricing.</span>
+          <span className="text-slate-500 dark:text-slate-400">التحصيل اليدوي — InstaPay: {PLAN_PRICES.monthlyEgp} / {PLAN_PRICES.quarterlyEgp} / {PLAN_PRICES.yearlyEgp} ج.م · PayPal: ${PLAN_PRICES.monthlyUsd} / ${PLAN_PRICES.quarterlyUsd} / ${PLAN_PRICES.yearlyUsd} — وبعدها راجع واحفظ، الحفظ هو اللي بيكتب settings/pricing.</span>
         </div>
-        <p className="text-xs text-slate-500 dark:text-slate-400">أسعار Google Play في مصر (تتظبط من Play Console): شهري {PLAY_PLAN_PRICES.monthlyEgp} ج.م · 3 شهور {PLAY_PLAN_PRICES.quarterlyEgp} ج.م · سنوي {PLAY_PLAN_PRICES.yearlyEgp} ج.م</p>
+        <p className="text-xs text-slate-500 dark:text-slate-400">أسعار Google Play في مصر (تتظبط من Play Console): شهري {PLAY_PLAN_PRICES.monthlyEgp} ج.م · 3 شهور (مصر فقط) {PLAY_PLAN_PRICES.quarterlyEgp} ج.م · سنوي {PLAY_PLAN_PRICES.yearlyEgp} ج.م</p>
         <div className="grid gap-2 sm:grid-cols-3">
           <div><label className={lbl}>شهري InstaPay (ج.م)</label><input className={inp} type="number" step="0.01" aria-label="شهري InstaPay" required min="0.01" placeholder="0.00" value={pricing.monthlyEgp} onChange={e => setPricing(p => ({ ...p, monthlyEgp: e.target.value }))} /></div>
           <div><label className={lbl}>3 شهور InstaPay (ج.م)</label><input className={inp} type="number" step="0.01" aria-label="ثلاث شهور InstaPay" required min="0.01" placeholder="0.00" value={pricing.quarterlyEgp} onChange={e => setPricing(p => ({ ...p, quarterlyEgp: e.target.value }))} /></div>

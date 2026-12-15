@@ -434,7 +434,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
               <p className="font-bold text-nile dark:text-white">اشترك في رفيق Pro عبر جوجل بلاي</p>
               {onAndroid ? <>
                 {playPlans.length === 0 && <p className="text-slate-500 dark:text-slate-400">جاري تحميل الباقات من جوجل بلاي...</p>}
-                <div className="grid grid-cols-2 gap-2">{playPlans.map(plan => <button key={plan.id} type="button" disabled={playBusy} onClick={() => playBuy(plan)} className="rf-grad-btn rounded-xl px-3 py-2.5 text-xs font-bold disabled:opacity-50">{plan.id === 'yearly' ? 'سنوي' : 'شهري'} · {plan.priceString}</button>)}</div>
+                <div className="grid grid-cols-2 gap-2">{playPlans.map(plan => <button key={plan.id} type="button" disabled={playBusy} onClick={() => playBuy(plan)} className="rf-grad-btn rounded-xl px-3 py-2.5 text-xs font-bold disabled:opacity-50">{plan.id === 'yearly' ? 'سنوي' : plan.id === 'quarterly' ? '3 شهور (مصر فقط)' : 'شهري'} · {plan.priceString}</button>)}</div>
                 <button type="button" disabled={playBusy} onClick={playRestore} className="w-full rounded-xl bg-white py-2 text-xs font-bold text-slate-600 dark:bg-night-2 dark:text-slate-300">استرجاع اشتراكي</button>
                 <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">الدفع والتجديد والإلغاء بيتم من جوجل بلاي. تقدر تلغي في أي وقت من اشتراكاتك في Google Play.</p>
               </> : <a href={PLAY_STORE_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3 py-2 font-bold text-white"><ExternalLink size={13} />الاشتراك من تطبيق رفيق على جوجل بلاي</a>}
@@ -465,6 +465,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
           {LEGACY_MANUAL_PAYMENT && !pricing.showPlans && <p role="status" className="rounded-2xl bg-paper p-3 text-xs text-slate-500 dark:bg-night dark:text-slate-400">الاشتراك مش متاح دلوقتي. جرّب تاني بعدين.</p>}
           {LEGACY_MANUAL_PAYMENT && pricing.showPlans && (pricing.instapayEnabled!==false||pricing.paypalEnabled!==false) && (
             <div className="space-y-3 rounded-2xl border border-slate-200/70 bg-paper p-3 dark:border-night-line dark:bg-night">
+              <p className="font-bold text-nile dark:text-white">دفع يدوي عبر InstaPay أو PayPal</p>
               <div className="grid grid-cols-2 gap-2 text-xs">
                 {pricing.instapayEnabled!==false&&<button type="button" onClick={() => setSelMethod('instapay')} aria-pressed={selMethod === 'instapay'} className={'flex items-center gap-2 rounded-xl border p-2.5 text-right ' + (selMethod === 'instapay' ? 'border-brand bg-white dark:bg-night-2' : 'border-transparent bg-white/60 dark:bg-night-2/60')}>
                   <InstaPayLogo className="h-5 w-5 shrink-0" />

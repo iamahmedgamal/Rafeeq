@@ -10,6 +10,10 @@ const promo = readFileSync(new URL('../api/promo.js', import.meta.url), 'utf8')
 const verifyBlock = promo.slice(promo.indexOf("action === 'play_verify'"), promo.indexOf("action === 'redeem'"))
 const ackBlock = promo.slice(promo.indexOf("if (action === 'play_ack_retry')"))
 
+test('the quarterly Play product is in the server allowlist', () => {
+  assert.ok(allowedPlayProducts({}).includes('rafeeq_pro_quarterly'))
+})
+
 // An upgrade leaves two line items for a while: the plan running out and the plan replacing it. The term is the
 // latest expiry of a product we sell, and the order Google lists them in is not something to read anything from.
 test('an upgrade keeps the term of the plan that is running, not the one expiring', () => {

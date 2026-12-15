@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { restorePlayPurchase, buyPlayPlan, verifyWithServer, loadPlayPlans, shouldRecheckPlay, recheckPlaySubscription, playProductIds, isAndroidApp, PLAY_PLAN_IDS } from '../src/utils/playBilling.js'
+import { restorePlayPurchase, buyPlayPlan, verifyWithServer, loadPlayPlans, shouldRecheckPlay, recheckPlaySubscription, playProductIds, isAndroidApp, PLAY_PLAN_IDS, PLAY_PLAN_BASE_IDS } from '../src/utils/playBilling.js'
 import { entitlementFromSubscriptionV2, mergedExpiry, cleanPlayToken, playTokenId, allowedPlayProducts } from '../server/_playVerify.js'
 
 const mem = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)) } }
@@ -14,18 +14,24 @@ test('only the Android app can buy', () => {
   assert.equal(isAndroidApp(undefined), false)
 })
 test('plans are read from Play products and priced by Play', async () => {
-  const plugin = { isBillingSupported: async () => ({ isBillingSupported: true }), getProducts: async () => ({ products: [{ identifier: PLAY_PLAN_IDS.yearly, priceString: 'EGP 299', title: 'y' }] }) }
+  const plugin = { isBillingSupported: async () => ({ isBillingSupported: true }), getProducts: async () => ({ products: [
+    { identifier: PLAY_PLAN_BASE_IDS.monthly, planIdentifier: PLAY_PLAN_IDS.monthly, priceString: 'EGP 39.99', title: 'm' },
+    { identifier: PLAY_PLAN_BASE_IDS.quarterly, planIdentifier: PLAY_PLAN_IDS.quarterly, priceString: 'EGP 99.99', title: 'q' },
+    { identifier: PLAY_PLAN_BASE_IDS.yearly, planIdentifier: PLAY_PLAN_IDS.yearly, priceString: 'EGP 339.99', title: 'y' },
+  ] }) }
   const plans = await loadPlayPlans(playProductIds(), plugin)
-  assert.deepEqual(plans.map(p => [p.id, p.priceString]), [['yearly', 'EGP 299']])
+  assert.deepEqual(plans.map(p => [p.id, p.priceString]), [['monthly', 'EGP 39.99'], ['quarterly', 'EGP 99.99'], ['yearly', 'EGP 339.99']])
+  assert.deepEqual(playProductIds(), PLAY_PLAN_IDS)
+  assert.deepEqual(playProductIds({ quarterly: 'custom_quarterly' }), { ...PLAY_PLAN_IDS, quarterly: 'custom_quarterly' })
   assert.deepEqual(await loadPlayPlans(PLAY_PLAN_IDS, { isBillingSupported: async () => ({ isBillingSupported: false }) }), [])
 })
 // التعاقد اتغير: رد التفعيل لازم يحمل تاريخ صلاحية حقيقي - السيرفر بيرجّعه دايماً بعد ما يقفل الـcommit،
 // والشاشة بقت ترفض تعرض «تم التفعيل حتى …» على رد مفيهوش تاريخ صالح.
 test('purchase sends the Play token to the server and stores it', async () => {
   const store = mem(); let sent
-  const plugin = { purchaseProduct: async o => { assert.equal(o.productType, 'subs'); assert.equal(o.planIdentifier, PLAY_PLAN_IDS.monthly); return { transactionId: TOKEN } } }
-  const out = await buyPlayPlan(PLAY_PLAN_IDS.monthly, { plugin, store, getIdToken: async () => 'id', fetchImpl: async (u, o) => { sent = JSON.parse(o.body); return { ok: true, json: async () => ({ ok: true, expiresAt: '2027-01-09T00:00:00.000Z' }) } } })
-  assert.equal(sent.action, 'play_verify'); assert.equal(sent.purchaseToken, TOKEN); assert.equal(out.ok, true)
+  const plugin = { purchaseProduct: async o => { assert.equal(o.productType, 'subs'); assert.equal(o.productIdentifier, PLAY_PLAN_IDS.quarterly); assert.equal(o.planIdentifier, PLAY_PLAN_IDS.quarterly); return { transactionId: TOKEN } } }
+  const out = await buyPlayPlan(PLAY_PLAN_IDS.quarterly, { plugin, store, getIdToken: async () => 'id', fetchImpl: async (u, o) => { sent = JSON.parse(o.body); return { ok: true, json: async () => ({ ok: true, expiresAt: '2027-01-09T00:00:00.000Z' }) } } })
+  assert.equal(sent.action, 'play_verify'); assert.equal(sent.purchaseToken, TOKEN); assert.equal(sent.productId, PLAY_PLAN_IDS.quarterly); assert.equal(out.ok, true)
   assert.equal(store.getItem('rfq_play_token'), TOKEN)
 })
 test('daily recheck only for Play buyers, at most once a day', async () => {

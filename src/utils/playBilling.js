@@ -2,7 +2,8 @@
 // The plugin is loaded lazily and injected in tests. Nothing here runs on the web build.
 import { apiUrl } from './apiBase.js'
 
-export const PLAY_PLAN_IDS = Object.freeze({ monthly: 'rafeeq_pro_monthly', yearly: 'rafeeq_pro_yearly' })
+export const PLAY_PLAN_IDS = Object.freeze({ monthly: 'rafeeq_pro_monthly', quarterly: 'rafeeq_pro_quarterly', yearly: 'rafeeq_pro_yearly' })
+export const PLAY_PLAN_BASE_IDS = Object.freeze({ monthly: 'monthly', quarterly: 'quarterly', yearly: 'yearly' })
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=eg.rafeeq.app'
 const TOKEN_KEY = 'rfq_play_token'
 const CHECK_KEY = 'rfq_play_checked'
@@ -13,8 +14,9 @@ export function isAndroidApp(cap = globalThis.window?.Capacitor) {
 }
 export function playProductIds(remote) {
   const m = String(remote?.monthly || '').trim() || PLAY_PLAN_IDS.monthly
+  const q = String(remote?.quarterly || '').trim() || PLAY_PLAN_IDS.quarterly
   const y = String(remote?.yearly || '').trim() || PLAY_PLAN_IDS.yearly
-  return { monthly: m, yearly: y }
+  return { monthly: m, quarterly: q, yearly: y }
 }
 async function loadPlugin(injected) {
   if (injected) return injected
@@ -25,10 +27,12 @@ export async function loadPlayPlans(ids = PLAY_PLAN_IDS, plugin) {
   const p = await loadPlugin(plugin)
   const sup = await p.isBillingSupported()
   if (!sup?.isBillingSupported) return []
-  const { products } = await p.getProducts({ productIdentifiers: [ids.monthly, ids.yearly], productType: 'subs' })
-  return ['monthly', 'yearly'].map(id => {
-    const product = (products || []).find(x => x.identifier === ids[id])
-    return product ? { id, productId: product.identifier, priceString: product.priceString, title: product.title } : null
+  const planIds = ['monthly', 'quarterly', 'yearly']
+  const { products } = await p.getProducts({ productIdentifiers: planIds.map(id => ids[id]), productType: 'subs' })
+  return planIds.map(id => {
+    // Capgo 6.x reports the Play product id as `planIdentifier` and the base plan as `identifier`.
+    const product = (products || []).find(x => x.planIdentifier === ids[id] && x.identifier === PLAY_PLAN_BASE_IDS[id])
+    return product ? { id, productId: product.planIdentifier, priceString: product.priceString, title: product.title } : null
   }).filter(Boolean)
 }
 export async function verifyWithServer(purchaseToken, getIdToken, fetchImpl = fetch, claim = {}) {
