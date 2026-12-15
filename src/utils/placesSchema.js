@@ -89,7 +89,10 @@ export function getPlaceFreshness(place = {}, now = new Date()) {
   return { status: 'fresh', label: 'محدّث وموثق', daysOld, tone: 'emerald' }
 }
 
-function normalizeArabicText(s = '') {
+// The comparable form of a place name: one spelling of alef, ta marbuta and ya, no punctuation, one space
+// between words. The duplicate rules compare these, and the build-time audit names a pair as a copy of one row
+// only when two records agree on this form.
+export function normalizePlaceName(s = '') {
   return String(s || '')
     .toLowerCase()
     .replace(/[أإآ]/g, 'ا')
@@ -100,23 +103,88 @@ function normalizeArabicText(s = '') {
     .trim()
 }
 
+// Two names are compared for containment only when both are longer than six characters: a short name is a
+// common word («مرور», «سجل») and would match half the corpus. A seven-character window is therefore the
+// shortest string that can prove one name sits inside another, so the index below is keyed on those windows.
+const CONTAINMENT_MIN_LENGTH = 7
+const CONTAINMENT_WINDOW = 7
+// 0.002° of latitude is about 222 m, so two points 120 m apart always fall in the same grid cell or a
+// touching one, and three-by-three neighbours cover the whole threshold.
+const PROXIMITY_CELL_DEGREES = 0.002
+
 export function detectDuplicatePlaces(places = [], distanceThresholdKm = 0.12) {
   const normalized = places.map(p => normalizePlace(p))
-  const duplicates = []
+  const names = normalized.map(p => normalizePlaceName(p.name))
+  const firstWords = names.map(name => name.split(' ')[0] || '')
+
+  // Candidate pairs come from three indexes instead of every row against every row. The 1,104-place corpus
+  // made the old double loop 2.5 s of CPU inside the request that called it; the indexes make it
+  // milliseconds. The pair rules after the loop still decide every candidate, so the list is unchanged.
+  const candidates = new Set()
+  const pairKey = (i, j) => (i < j ? `${i}|${j}` : `${j}|${i}`)
+  const byName = new Map()
+  const byWindow = new Map()
+  const byCell = new Map()
+
   for (let i = 0; i < normalized.length; i++) {
-    for (let j = i + 1; j < normalized.length; j++) {
-      const a = normalized[i]
-      const b = normalized[j]
-      if (!a.name || !b.name) continue
-      const sameCategory = a.category === b.category
-      const nameA = normalizeArabicText(a.name)
-      const nameB = normalizeArabicText(b.name)
-      const nameOverlap = nameA === nameB || (nameA.length > 6 && nameB.length > 6 && (nameA.includes(nameB) || nameB.includes(nameA)))
-      const dist = haversineKm(a.latitude, a.longitude, b.latitude, b.longitude)
-      const closeCoords = dist !== null && dist <= distanceThresholdKm
-      if ((sameCategory && nameOverlap) || (sameCategory && closeCoords && nameA.split(' ')[0] === nameB.split(' ')[0])) {
-        duplicates.push({ primaryId: a.id, duplicateId: b.id, distanceKm: dist, reason: nameOverlap ? 'name_match' : 'proximity' })
+    const place = normalized[i]
+    const name = names[i]
+    if (!name) continue
+
+    const nameKey = `${place.category}\u0000${name}`
+    let sameName = byName.get(nameKey)
+    if (!sameName) byName.set(nameKey, (sameName = []))
+    for (const j of sameName) candidates.add(pairKey(i, j))
+    sameName.push(i)
+
+    if (name.length >= CONTAINMENT_MIN_LENGTH) {
+      const overlapping = new Set()
+      for (let at = 0; at + CONTAINMENT_WINDOW <= name.length; at++) {
+        const held = byWindow.get(`${place.category}\u0000${name.slice(at, at + CONTAINMENT_WINDOW)}`)
+        if (!held) continue
+        for (const j of held) if (j !== i) overlapping.add(j)
       }
+      for (const j of overlapping) candidates.add(pairKey(i, j))
+      for (let at = 0; at + CONTAINMENT_WINDOW <= name.length; at++) {
+        const key = `${place.category}\u0000${name.slice(at, at + CONTAINMENT_WINDOW)}`
+        const held = byWindow.get(key)
+        if (held) held.push(i)
+        else byWindow.set(key, [i])
+      }
+    }
+
+    if (Number.isFinite(place.latitude) && Number.isFinite(place.longitude)) {
+      const row = Math.round(place.latitude / PROXIMITY_CELL_DEGREES)
+      const column = Math.round(place.longitude / PROXIMITY_CELL_DEGREES)
+      for (let dRow = -1; dRow <= 1; dRow++) {
+        for (let dColumn = -1; dColumn <= 1; dColumn++) {
+          const held = byCell.get(`${place.category}\u0000${firstWords[i]}\u0000${row + dRow}\u0000${column + dColumn}`)
+          if (held) for (const j of held) candidates.add(pairKey(i, j))
+        }
+      }
+      const key = `${place.category}\u0000${firstWords[i]}\u0000${row}\u0000${column}`
+      const held = byCell.get(key)
+      if (held) held.push(i)
+      else byCell.set(key, [i])
+    }
+  }
+
+  const ordered = [...candidates].map(key => key.split('|').map(Number)).sort((a, b) => a[0] - b[0] || a[1] - b[1])
+  const duplicates = []
+  for (const [i, j] of ordered) {
+    const a = normalized[i]
+    const b = normalized[j]
+    if (!a.name || !b.name || a.category !== b.category) continue
+    const nameA = names[i]
+    const nameB = names[j]
+    const nameOverlap = nameA === nameB || (nameA.length > 6 && nameB.length > 6 && (nameA.includes(nameB) || nameB.includes(nameA)))
+    // The distance is only read when a pair is reported, so a pair that cannot match on either rule is dropped
+    // before the trigonometry: on the insurance list that is most of the candidates.
+    if (!nameOverlap && firstWords[i] !== firstWords[j]) continue
+    const dist = haversineKm(a.latitude, a.longitude, b.latitude, b.longitude)
+    const closeCoords = dist !== null && dist <= distanceThresholdKm
+    if (nameOverlap || closeCoords) {
+      duplicates.push({ primaryId: a.id, duplicateId: b.id, distanceKm: dist, reason: nameOverlap ? 'name_match' : 'proximity' })
     }
   }
   return duplicates

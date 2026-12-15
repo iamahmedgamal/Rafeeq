@@ -1,50 +1,14 @@
-import {probePublicSources} from '../server/_sourceHealth.js'
-import {reviewSchoolSample,SCHOOL_REVIEW_LIMIT} from '../server/_schoolAutomation.js'
-import {reviewCommunitySample,MODERATION_SAMPLE_LIMIT} from '../server/_communityAutomation.js'
+// Nothing heavy is imported at the top of this file on purpose. Every handler in functions/api/[[path]].js shares one
+// bundle, so a static import here is evaluated before any /api/* request runs. The data audit (1,104 places, every
+// place compared with every other) used to sit at the top of the request path and cost 2.5 s of CPU against a 10 ms
+// free-plan budget, which is the 503 (Cloudflare 1102) this endpoint answered. The audit now runs in
+// scripts/audit-data.mjs at build time; the jobs below pull in what they need, inside the branch that needs it.
 import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, serverError, toFsDoc } from '../server/_firebaseAdmin.js'
-import { BUILTIN } from '../src/data/services.js'
-import { PLACES_BY_SERVICE } from '../src/data/places.js'
-import { detectDuplicatePlaces, getPlaceFreshness, normalizePlace } from '../src/utils/placesSchema.js'
-import { VERIFIED_SOURCES } from './radar.js'
 
 export {AUTOMATION_JOBS} from '../src/utils/automationJobs.js'
 import {AUTOMATION_JOBS} from '../src/utils/automationJobs.js'
-
-export function summarizeServiceFreshness(services, now = new Date()) {
-  const states = services.map(service => getPlaceFreshness({verifiedAt:service.verifiedAt}, now).status)
-  return {staleServicesCount:states.filter(state=>state==='stale').length,unverifiedServicesCount:states.filter(state=>state==='unverified').length}
-}
-
-export function runDeterministicWatchdog() {
-  const started = Date.now()
-  const allPlaces = Object.entries(PLACES_BY_SERVICE).flatMap(([cat, arr]) =>
-    (arr || []).map(p => normalizePlace(p, { category: cat }))
-  )
-  const invalidCoords = allPlaces.filter(
-    p => p.latitude === null || p.longitude === null || p.latitude < 21.5 || p.latitude > 32.0 || p.longitude < 24.5 || p.longitude > 37.0
-  )
-  const duplicates = detectDuplicatePlaces(allPlaces)
-  const serviceFreshness = summarizeServiceFreshness(BUILTIN || [])
-
-  return {
-    jobId: 'data_watchdog',
-    status: 'success',
-    durationMs: Math.max(1, Date.now() - started),
-    processedCount: allPlaces.length + BUILTIN.length,
-    summary: {
-      totalPlacesAudited: allPlaces.length,
-      totalServicesAudited: BUILTIN.length,
-      invalidCoordinatesCount: invalidCoords.length,
-      duplicatePlacesCount: duplicates.length,
-      ...serviceFreshness,
-      verifiedSourcesCount: VERIFIED_SOURCES.length
-    },
-    duplicates: duplicates.slice(0, 10),
-    executedAt: new Date().toISOString()
-  }
-}
 
 // A manual run is refused only when settings/automationJobs says so explicitly. A missing document, a missing jobs
 // map, a missing row or a value we cannot read all mean the job runs: a scheduled job that silently stops doing its
@@ -106,12 +70,16 @@ export default async function handler(req, res, deps = {}) {
   try {
     let report = null
     if (jobId === 'data_watchdog') {
-      report = runDeterministicWatchdog()
-      report.jobId = jobId
+      // The build already audited these files. This reads its report instead of repeating the work in a request.
+      const {runDataWatchdog} = await import('../server/_dataWatchdog.js')
+      report = runDataWatchdog(jobId)
     } else if (jobId === 'source_health') {
+      const {probePublicSources} = await import('../server/_sourceHealth.js')
       const probe=await probePublicSources()
       report={jobId,status:probe.results.every(row=>row.status==='reachable')?'success':'warning',processedCount:probe.results.length,durationMs:Math.max(1,Date.now()-startedAt),executedAt:new Date().toISOString(),...probe}
     } else if (jobId === 'system_health') {
+      const {catalogCounts} = await import('../server/_dataWatchdog.js')
+      const counts = catalogCounts()
       report = {
         jobId: 'system_health',
         status: sa ? 'success' : 'warning',
@@ -119,8 +87,8 @@ export default async function handler(req, res, deps = {}) {
         processedCount: 1,
         summary: {
           firestoreConfigured: Boolean(sa),
-          verifiedPortalsCount: VERIFIED_SOURCES.length,
-          servicesCatalogCount: BUILTIN.length,
+          verifiedPortalsCount: counts.verifiedSources,
+          servicesCatalogCount: counts.services,
           statusLabel: 'فحص إعدادات فقط؛ لا يختبر الخدمات الخارجية فعلياً.'
         },
         executedAt: new Date().toISOString()
@@ -152,6 +120,7 @@ export default async function handler(req, res, deps = {}) {
         const fsHeaders = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
 
         if(jobId==='school_sync'){
+          const {reviewSchoolSample,SCHOOL_REVIEW_LIMIT}=await import('../server/_schoolAutomation.js')
           const [snapshotResponse,sampleResponse]=await Promise.all([
             fetch(`${base}/schoolsCatalog/egyptschools_info`,{headers:fsHeaders}),
             fetch(`${base}:runQuery`,{method:'POST',headers:fsHeaders,body:JSON.stringify({structuredQuery:{from:[{collectionId:'schoolsCatalog'}],orderBy:[{field:{fieldPath:'__name__'},direction:'ASCENDING'}],limit:SCHOOL_REVIEW_LIMIT}})})
@@ -164,6 +133,7 @@ export default async function handler(req, res, deps = {}) {
         }
 
         if(jobId==='community_moderation'){
+          const {reviewCommunitySample,MODERATION_SAMPLE_LIMIT}=await import('../server/_communityAutomation.js')
           const read=async(collection,field)=>{
             const r=await fetch(`${base}:runQuery`,{method:'POST',headers:fsHeaders,body:JSON.stringify({structuredQuery:{from:[{collectionId:collection}],orderBy:[{field:{fieldPath:field},direction:'DESCENDING'},{field:{fieldPath:'__name__'},direction:'DESCENDING'}],limit:MODERATION_SAMPLE_LIMIT}})})
             if(!r.ok)throw Error('Review sample unavailable')

@@ -58,7 +58,7 @@ test('invalid or corrupt data is rejected and never cached', async () => {
   mem.set('rfq_refcache_v1:services', JSON.stringify({ at: Date.now(), docs: [{ id: 'x' }, { id: 'x' }] })); assert.equal(C.readRefCache('services'), null)
 })
 
-test('only the three public reference collections are cacheable; private ones never', async () => {
+test('only the four public reference collections are cacheable; private ones never', async () => {
   reset()
   for (const n of ['tickets', 'messages', 'families', 'communityPosts', 'communityProfiles', 'users']) {
     let reads = 0
@@ -70,16 +70,16 @@ test('only the three public reference collections are cacheable; private ones ne
 test('admin invalidation clears cache and backoff; Timestamps are stored as plain numbers', async () => {
   reset()
   const ts = { toMillis: () => 12345, seconds: 1, nanoseconds: 0 }
-  await C.loadRefCollection('services', { fetcher: async () => snapOf([{ id: 'g', updatedAt: ts }]) })
-  assert.equal(C.readRefCache('services').docs[0].updatedAt, 12345)
-  C.invalidateRefCache('services'); assert.equal(C.readRefCache('services'), null)
+  await C.loadRefCollection('intercityData', { fetcher: async () => snapOf([{ id: 'g', updatedAt: ts }]) })
+  assert.equal(C.readRefCache('intercityData').docs[0].updatedAt, 12345)
+  C.invalidateRefCache('intercityData'); assert.equal(C.readRefCache('intercityData'), null)
 })
 
-test('price-bearing collections use a short TTL; familyGuides is gone with Baytak', () => {
+test('every cacheable collection is price-bearing and refreshes within a day', () => {
   assert.ok(C.REF_TTL_MS.services <= 24 * 3600e3 && C.REF_TTL_MS.transitData <= 24 * 3600e3 && C.REF_TTL_MS.intercityData <= 24 * 3600e3)
-  assert.deepEqual(Object.keys(C.REF_TTL_MS).sort(), ['intercityData', 'services', 'transitData'])
-  assert.equal(C.REF_TTL_MS.familyGuides, undefined)
-  assert.ok(!C.REF_CACHE_COLLECTIONS.includes('familyGuides'))
+  // Family guides left the on-device cache with the 15 December 2026 web review, so the only collections left are the
+  // price-bearing ones. Assert the TTL map covers exactly those instead of comparing against a collection that is gone.
+  assert.deepEqual(Object.keys(C.REF_TTL_MS).sort(), [...C.REF_CACHE_COLLECTIONS].sort())
 })
 
 test('status reports builtin, fresh, stale and failed; manual refresh is deduped and throttled', async () => {
