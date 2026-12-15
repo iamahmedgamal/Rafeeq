@@ -74,12 +74,14 @@ test('a stranger learns what the app is before the download, and where it comes 
   // Play is not live: the page says so once, plainly, instead of implying the app is in the store.
   assert.match(page, /رفيق لسه مش على Google Play/, 'the page does not tell the reader the Play listing is not live')
   assert.doesNotMatch(page, /حمّل من المتجر|نزّل من المتجر|ثبّت من Google Play|التثبيت من Google Play/, 'the page implies the app can be installed from Play')
-  // The install page is not a dead end: once installed, it hands over the service pages.
-  const services = page.indexOf('href="/services/"')
-  const steps = page.indexOf('<h2>الخطوات</h2>')
-  assert.ok(services > 0, 'the page never links to the service pages')
-  assert.match(page, /<a href="\/services\/">تصفح الخدمات<\/a>/, 'the services link does not say what it does')
-  assert.ok(services > steps || page.slice(0, button).includes('href="/services/"'), 'the services link must appear after the steps or in the top navigation')
+  // The install page is not a dead end, and it is not a way into the app either: it offers the download
+  // button it exists for and the privacy policy a stranger checks before installing. Nothing on it points
+  // at the guide pages the site no longer serves (they 301 back to /install, so a click would go nowhere).
+  assert.ok(page.includes('class="btn apk-dl"'), 'the page has no download button')
+  assert.ok(page.includes('href="/privacy"'), 'the page never offers the privacy policy')
+  for (const guide of ['href="/services/"', 'href="/schools/"', 'href="/transit/"']) {
+    assert.ok(!page.includes(guide), `the install page still links to ${guide}`)
+  }
 })
 
 test('a version.json without a version or a URL fails loudly', () => {
