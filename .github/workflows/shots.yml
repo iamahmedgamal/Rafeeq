@@ -36,25 +36,18 @@ jobs:
             mkdir -p shots
             adb shell settings put global window_animation_scale 0 || true
             adb shell am start -n eg.rafeeq.app/.MainActivity || adb shell monkey -p eg.rafeeq.app -c android.intent.category.LAUNCHER 1
-            sleep 12
-            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml shots/ui-home.xml >/dev/null 2>&1
-            adb shell screencap -p /sdcard/s.png; adb pull /sdcard/s.png shots/00-home.png >/dev/null 2>&1
-            cp shots/ui-home.xml /tmp/ui.xml
-            i=1
-            for label in "المواصلات" "ميكروباص" "المنتجات" "الباقات" "رفيق برو" "المصحف" "الخدمات"; do
-              xy=$(python3 scripts/tap-label.py /tmp/ui.xml "$label" || true)
-              if [ -n "${xy:-}" ]; then
-                set -- $xy
-                adb shell input tap "$1" "$2"
-                sleep 4
-                adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
-                cp /tmp/ui.xml "shots/ui-$i.xml"
-                adb shell screencap -p /sdcard/s.png; adb pull /sdcard/s.png "shots/$(printf '%02d' $i)-$label.png" >/dev/null 2>&1
-                echo "tapped $label at $xy"
-              else
-                echo "no label $label on screen $i"
-              fi
-              i=$((i+1))
+            sleep 14
+            adb shell screencap -p /sdcard/s.png; adb pull /sdcard/s.png shots/00-launch.png >/dev/null 2>&1
+            # the first-run intro sits on top of the app; its skip button is top-right of the card
+            adb shell input tap 936 706; sleep 5
+            adb shell screencap -p /sdcard/s.png; adb pull /sdcard/s.png shots/01-after-skip.png >/dev/null 2>&1
+            # bottom tab row: five slots across 1080, well clear of the gesture bar
+            n=2
+            for x in 108 324 540 756 972; do
+              adb shell input tap $x 2270; sleep 4
+              adb shell screencap -p /sdcard/s.png; adb pull /sdcard/s.png "shots/$(printf '%02d' $n)-tab-x$x.png" >/dev/null 2>&1
+              adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "shots/ui-$n.xml" >/dev/null 2>&1
+              n=$((n+1))
             done
             ls -l shots
       - uses: actions/upload-artifact@v5
