@@ -15,18 +15,21 @@ test('community feed errors name the failure class and never read as an empty fe
   assert.match(read('src/components/Community.jsx'), /&& !visiblePosts\.length/)
 })
 
-test('products: plain browsing keeps the page size, unconfirmed hidden by default, no alternatives on unconfirmed', () => {
+test('products: plain browsing keeps the page size, no alternatives on unconfirmed', () => {
   const s = read('src/components/ProductsDirectory.jsx')
   assert.match(s, /if \(!term && !exact\) return remoteRows/)
   assert.match(s, /\.slice\(0, 25\)/)
-  assert.match(s, /showUnconfirmed/)
+  // Ahmed, 15 Dec: the shelf that hid records with no verdict is gone, so the flag that opened it cannot come back.
+  assert.doesNotMatch(s, /showUnconfirmed/)
   assert.match(s, /classification!=='unknown'&&!!alternativesFor\(row\)\.items\.length/)
   assert.doesNotMatch(s, /brandInitials/)
 })
 
 test('the barcode result keeps one state line and makes no safe or unsafe claim', () => {
   const s = read('src/components/ProductsDirectory.jsx')
-  assert.match(s, /معندناش حكم عليه/)
+  // Ahmed, 15 Dec: a record nobody ruled on prints no badge word, so the «معندناش حكم عليه» label is gone from the
+  // card face. The one line that stops a reader taking an empty slot as a clearance stays, and no barcode claim is made.
+  assert.doesNotMatch(s, /معندناش حكم عليه/)
   assert.match(s, /ده مش معناه إنه مش مقاطعة/)
   assert.doesNotMatch(s, /لقينا المنتج بالباركود/)
 })

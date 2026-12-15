@@ -37,7 +37,7 @@ export default function MicrobusLines({lang='ar'}){
           <p className="text-sm font-extrabold text-nile dark:text-white">{r.city} <span aria-hidden="true">←</span> {r.destination}</p>
           <p className="mt-1 text-slate-600 dark:text-slate-300">{trEn('الموقف:',lang)} {r.stand}{r.standArea?<span className="text-slate-500 dark:text-slate-400"> — {r.standArea}</span>:null}</p>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
-            <span data-testid="microbus-badge" className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-900 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200">
+            <span data-testid="microbus-badge" className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-xs font-bold text-amber-900 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current"/>{trEn('غير رسمي',lang)}
             </span>
           </div>
