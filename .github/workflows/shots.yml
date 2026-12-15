@@ -1,6 +1,9 @@
 name: shots
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - "staging/shots-*"
 jobs:
   shots:
     runs-on: ubuntu-latest
