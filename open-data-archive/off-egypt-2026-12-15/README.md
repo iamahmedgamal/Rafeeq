@@ -97,3 +97,18 @@ The About page carries the line «بيانات المنتجات من Open Food F
 - `classification: "unknown"` is not a verdict. No product here is marked boycotted or safe; the brand verdict path still decides that.
 - `countries_tags` is contributor-maintained sales-country data, not proof of manufacture or of what is on the Egyptian shelf today.
 - Names, brands and barcodes are source-contributed identity data, not physical label verification.
+
+## The 622 file (`products-off-egypt-622-extra.json`)
+
+The country tag is not enough on its own. Egyptian companies' products are often tagged in Open Food Facts with another country: Nestlé Egypt, Galaxy/Mars, Lay's and Kellogg's rows were missing from the Egypt-tag file and appeared the moment the 622 prefix was used.
+
+`products-off-egypt-622-extra.json` holds every product whose barcode starts with 622 (the GS1 Egypt prefix) that is **not** already in the Egypt-tag file, so the two files can be loaded together without duplicates.
+
+- 6,359 products in the dump carry a 622 code
+- 2,691 of them are already in the Egypt-tag file
+- 975 have no usable name, 46 fail the GS1 check digit, 275 repeat a brand + name
+- **2,505 products**, 604 brands, 1,463 with an image, 1,363 kept with an empty brand
+
+A 622 prefix means GS1 Egypt issued the code to a company registered in Egypt. It does not prove where the product is made, nor that it is on a shelf today.
+
+Together the two files hold **6,407 products**. Of the 42 real Egyptian barcodes tested on 15 December, 16 resolve against the app's current product data and 38 resolve once both files are loaded; the four that still miss are Lux soap, Sunsilk shampoo, Signal toothpaste and Bounty wafer.
