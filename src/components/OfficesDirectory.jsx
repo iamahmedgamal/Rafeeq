@@ -10,6 +10,8 @@ import { fixHamza } from '../utils/arabicHamza'
 import {collection,doc,getDocFromServer,getDocsFromServer,limit,orderBy,query,startAfter,where} from 'firebase/firestore'
 import {db} from '../firebase'
 import {OFFICE_PAGE_LIMIT,OFFICE_SOURCE_TIMEOUT_MS,mergeOfficeRows,officeSliceFilters,officeSliceText} from '../utils/officeCatalogSource'
+import {publishedPoint} from '../utils/coordQuality'
+import PlaceLocationQuality from './PlaceLocationQuality'
 
 const CAT_LABEL={civil:'سجلات مدنية',traffic:'مرور',tax:'مأموريات ضرائب',courts:'محاكم'}
 const hostOf=url=>{try{return new URL(url).hostname.replace(/^www\./,'')}catch{return ''}}
@@ -81,6 +83,7 @@ export default function OfficesDirectory({id,lang='ar'}){
   // rows have no governorate or region. A missing group prints nothing rather than a dash or a placeholder word.
   const groupOptions=useMemo(()=>[...new Set(mine.map(r=>r.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar')),[mine])
   const shown=useMemo(()=>{const t=q.trim();return mine.filter(r=>(!group||r.group===group)&&(!t||(r.name+' '+r.address).includes(t)))},[mine,group,q])
+  const hasAnyPoint=useMemo(()=>shown.some(r=>!!publishedPoint(r.id)),[shown])
   useEffect(()=>{setShowAll(false)},[group,cat])
   if(!cat)return null
   return <details data-testid="offices-directory" onToggle={load} className="rounded-2xl border border-slate-200/80 bg-white p-3 text-xs dark:border-night-line dark:bg-night-2">
@@ -89,7 +92,7 @@ export default function OfficesDirectory({id,lang='ar'}){
     {state==='loading'&&<p role="status" className="mt-2 text-slate-500">{tx('offices-loading')}</p>}
     {(state==='ready'||state==='failed')&&<div className="mt-2 space-y-2">
       <p className="leading-6 text-slate-500 dark:text-slate-400">{trEn('مكاتب مؤكدة من مصدر رسمي أو من مصدرين. مفيش لها موقع على الخريطة، وبعضها من غير مواعيد أو تليفون. راجع المكتب قبل ما تروح.', lang)}</p>
-      <p data-testid="offices-no-coordinates" className="rounded-xl bg-slate-100 px-2.5 py-2 text-xs leading-6 text-slate-700 dark:bg-white/10 dark:text-slate-200">{trEn('مفيش إحداثيات لأي مكتب في القايمة دي: مفيش دبوس ولا اتجاهات، والاسم والعنوان هما اللي تعتمد عليهم. لو محتاج أقرب مكتب بموقع، استخدم «أقرب مكتب ليا».', lang)}</p>
+      <p data-testid="offices-no-coordinates" className="rounded-xl bg-slate-100 px-2.5 py-2 text-xs leading-6 text-slate-700 dark:bg-white/10 dark:text-slate-200">{trEn(hasAnyPoint?'بعض المكاتب في القايمة دي ليها نقطة منشورة (غير رسمية) والتاني لأ. النقطة اللي مالهاش مصدر رسمي متاخدش كدبوس مؤكد، والعنوان هو اللي تعتمد عليه.':'مفيش إحداثيات لأي مكتب في القايمة دي: مفيش دبوس ولا اتجاهات، والاسم والعنوان هما اللي تعتمد عليهم. لو محتاج أقرب مكتب بموقع، استخدم «أقرب مكتب ليا».', lang)}</p>
       <div className="grid grid-cols-2 gap-2">
         <select aria-label={cat==='tax'?tx('offices-region-label'):tx('offices-governorate-label')} value={group} onChange={e=>{setGroup(e.target.value);loadSlice(false)}} className="min-h-11 rounded-xl border border-slate-300 bg-white px-2 dark:border-night-line dark:bg-night"><option value="">{cat==='tax'?tx('offices-all-regions'):tx('offices-all-governorates')}</option>{groupOptions.map(g=><option key={g} value={g}>{g}</option>)}</select>
         <input aria-label={tx('offices-search-label')} placeholder={tx('offices-search-placeholder')} value={q} onChange={e=>setQ(e.target.value)} className="min-h-11 rounded-xl border border-slate-300 bg-white px-2 dark:border-night-line dark:bg-night"/>
@@ -97,12 +100,18 @@ export default function OfficesDirectory({id,lang='ar'}){
       <p role="status" className="text-slate-500 dark:text-slate-400">{officeSliceText({state,loaded:mine.length,total:serverCount,searching:!!q.trim(),more,bundle})}</p>
       <p className="text-slate-500 dark:text-slate-400"><bdi className="rf-num">{shown.length}</bdi> {trEn('من', lang)} <bdi className="rf-num">{mine.length}</bdi></p>
       <ul className="max-h-[60vh] space-y-2 overflow-y-auto">
-        {(showAll?shown:shown.slice(0,60)).map(r=>{const links=(r.sources||[]).filter(s=>s.linkShown!==false&&isValidHttpsUrl(s.url)).slice(0,2);return <li key={r.id} className="rounded-xl border border-slate-200/80 p-2.5 dark:border-night-line">
+        {(showAll?shown:shown.slice(0,60)).map(r=>{const links=(r.sources||[]).filter(s=>s.linkShown!==false&&isValidHttpsUrl(s.url)).slice(0,2);const point=publishedPoint(r.id);const mapUrl=point?`https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lng}`:null;return <li key={r.id} className="rounded-xl border border-slate-200/80 p-2.5 dark:border-night-line">
           <div className="flex items-start justify-between gap-2"><b className="min-w-0 break-words text-[13px]">{fixHamza(r.name)}</b><span className={'shrink-0 rounded-full px-2 py-0.5 text-xs font-bold '+(r.official?'bg-brand/15 text-brand':'bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300')}>{r.official?trEn('مصدر رسمي', lang):trEn('أكتر من مصدر', lang)}</span></div>
           {r.group&&<p className="mt-0.5 text-slate-500 dark:text-slate-400">{r.group}</p>}
           {r.address&&<p className="mt-1 break-words">{r.address}</p>}
           {r.hours&&<p className="mt-1">{trEn('المواعيد:', lang)} {r.hours}</p>}
           {r.phone&&<p className="mt-1">{trEn('تليفون:', lang)} <bdi dir="ltr">{r.phone}</bdi></p>}
+          {point
+            ?<div className="mt-1 space-y-1">
+              <PlaceLocationQuality place={{...r,lat:point.lat,lng:point.lng,coord_quality:point.q,category:point.c}} lang={lang} testId="office-row-quality"/>
+              <p className="flex flex-wrap gap-x-3 text-xs"><a data-testid="office-map-link" href={mapUrl} target="_blank" rel="noopener noreferrer" className="font-bold underline">{trEn('افتح الخريطة', lang)}</a><a data-testid="office-point-source" href={point.src} target="_blank" rel="noopener noreferrer" className="underline">{trEn('مصدر النقطة', lang)}{hostOf(point.src)?` · ${hostOf(point.src)}`:''}</a></p>
+            </div>
+            :<p data-testid="office-no-map" className="mt-1 text-xs text-slate-500 dark:text-slate-400">{trEn('مفيش موقع على الخريطة للمكتب ده — الاسم والعنوان فوق هما اللي تعتمد عليهم.', lang)}</p>}
           <p className="mt-1 flex flex-wrap gap-x-3 text-xs">{links.map((s,i)=><a key={i} href={s.url} target="_blank" rel="noopener noreferrer" className="underline">{trEn('المصدر', lang)} {i+1}{hostOf(s.url)?` · ${hostOf(s.url)}`:''}{arDate(s.checkedAt)?` (${arDate(s.checkedAt)})`:''}</a>)}</p>{!links.length&&<p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{trEn('مفيش رابط مصدر للمكتب ده. اتأكد قبل ما تروح.', lang)}</p>}
         </li>})}
       </ul>

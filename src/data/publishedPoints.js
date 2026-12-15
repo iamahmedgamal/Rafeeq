@@ -1,0 +1,41 @@
+// نقاط نشرتها مصادر منشورة للمكاتب اللي مفيهاش إحداثي في داتا التطبيق.
+// كل نقطة معاها رابط مصدرها بالحرف. المصدر هنا OpenStreetMap = بيانات مستخدمين، فالدرجة community
+// والشارة في الشاشة «غير رسمي» — ممنوع تتكتب «موقع دقيق».
+// الصفوف اللي مش هنا مالهاش نقطة، ومفيش دقة مكانها.
+export const PUBLISHED_POINTS = {
+  "office-2183": {lat:30.052392, lng:31.27479, q:"exact", c:"community", src:"https://www.openstreetmap.org/node/6430520529", osm:"الإدارة العامة لتصاريح العمل"},
+  "office-2189": {lat:30.071054, lng:31.288003, q:"exact", c:"community", src:"https://www.openstreetmap.org/node/5219617825", osm:"الإدارة العامة لتحقيق الأدلة الجنائية"},
+  "office-3202": {lat:31.170704, lng:29.880971, q:"exact", c:"community", src:"https://www.openstreetmap.org/way/655412427", osm:"مستشفى القبارى"},
+  "office-3209": {lat:30.592807, lng:31.509426, q:"exact", c:"community", src:"https://www.openstreetmap.org/way/771779533", osm:"مستشفى الزقازيق العام"},
+  "office-3212": {lat:31.262009, lng:29.992335, q:"exact", c:"community", src:"https://www.openstreetmap.org/node/3458193051", osm:"مستشفى شرق المدينة"},
+  "office-3216": {lat:29.064227, lng:31.103444, q:"exact", c:"community", src:"https://www.openstreetmap.org/way/97352998", osm:"مستشفي بني سويف العام"},
+  "office-3218": {lat:30.039771, lng:31.25144, q:"exact", c:"community", src:"https://www.openstreetmap.org/way/1000726106", osm:"مستشفى أحمد ماهر التعليمى"},
+  "office-3240": {lat:30.032256, lng:31.003509, q:"exact", c:"community", src:"https://www.openstreetmap.org/way/771243782", osm:"مستشفى الشيخ زايد التخصصي"},
+  "office-3245": {lat:29.991313, lng:31.151128, q:"exact", c:"community", src:"https://www.openstreetmap.org/node/4693001189", osm:"مستشفى الهرم"},
+  "office-5082": {lat:29.982526, lng:31.345959, q:"exact", c:"community", src:"https://www.openstreetmap.org/node/5350940121", osm:"مستشفى البنك الاهلي"},
+  "office-5086": {lat:30.032256, lng:31.003509, q:"exact", c:"community", src:"https://www.openstreetmap.org/way/771243782", osm:"مستشفى الشيخ زايد التخصصي"},
+  "office-5102": {lat:31.262009, lng:29.992335, q:"exact", c:"community", src:"https://www.openstreetmap.org/node/3458193051", osm:"مستشفى شرق المدينة"},
+  "office-5111": {lat:29.991313, lng:31.151128, q:"exact", c:"community", src:"https://www.openstreetmap.org/node/4693001189", osm:"مستشفى الهرم"},
+  "office-5175": {lat:30.065086, lng:31.200847, q:"exact", c:"community", src:"https://www.openstreetmap.org/node/3966621290", osm:"مستشفي الواحة"},
+  "office-5178": {lat:30.051599, lng:31.197427, q:"exact", c:"community", src:"https://www.openstreetmap.org/way/769986409", osm:"مستشفى الصفا"},
+  "office-5179": {lat:30.055068, lng:31.192551, q:"exact", c:"community", src:"https://www.openstreetmap.org/way/269472090", osm:"مستشفى دمشق التخصصي"},
+  "office-5183": {lat:30.055334, lng:31.191274, q:"exact", c:"community", src:"https://www.openstreetmap.org/node/4362762999", osm:"مستشفى الأمل"},
+  "office-5191": {lat:30.068545, lng:31.199158, q:"exact", c:"community", src:"https://www.openstreetmap.org/way/769927141", osm:"مستشفى الشروق"},
+  "office-5196": {lat:30.065497, lng:31.191065, q:"exact", c:"community", src:"https://www.openstreetmap.org/way/989250644", osm:"مستشفي الأعلام التخصصي"},
+  "office-5209": {lat:30.042457, lng:31.217727, q:"exact", c:"community", src:"https://www.openstreetmap.org/node/4456253990", osm:"مستشفي الكاتب"},
+  "office-5210": {lat:30.034046, lng:31.197429, q:"exact", c:"community", src:"https://www.openstreetmap.org/node/10783904205", osm:"مستشفى المروة"},
+  "office-5211": {lat:30.043297, lng:31.21628, q:"exact", c:"community", src:"https://www.openstreetmap.org/way/769990230", osm:"مستشفي مصر الدولي"},
+  "office-5241": {lat:29.997249, lng:31.209209, q:"exact", c:"community", src:"https://www.openstreetmap.org/node/1939482580", osm:"مستشفى المروة التخصصى"},
+  "office-5242": {lat:30.031002, lng:31.184232, q:"exact", c:"community", src:"https://www.openstreetmap.org/way/990433604", osm:"مستشفي  السلامة"},
+  "office-5245": {lat:30.013878, lng:31.198061, q:"exact", c:"community", src:"https://www.openstreetmap.org/node/14136943754", osm:"مستشفى جمعية المحافظة على القرآن الكريم"},
+  "office-5254": {lat:30.094513, lng:31.317617, q:"exact", c:"community", src:"https://www.openstreetmap.org/node/411895460", osm:"مستشفى القاهرة التخصصي"},
+  "office-5267": {lat:29.983188, lng:30.936453, q:"exact", c:"community", src:"https://www.openstreetmap.org/way/100428169", osm:"مستشفي الزهور"},
+  "office-5269": {lat:29.978444, lng:30.94976, q:"exact", c:"community", src:"https://www.openstreetmap.org/way/1225193484", osm:"مستشفى جامعة ٦ أكتوبر"},
+  "office-5270": {lat:29.972583, lng:31.03887, q:"exact", c:"community", src:"https://www.openstreetmap.org/way/772341435", osm:"مستشفى دريم"},
+  "office-5276": {lat:29.968058, lng:30.9493, q:"exact", c:"community", src:"https://www.openstreetmap.org/way/248170353", osm:"مستشفى الوادى"},
+  "office-5289": {lat:30.010148, lng:31.192352, q:"exact", c:"community", src:"https://www.openstreetmap.org/node/11959624386", osm:"مستشفى الجزيرة"},
+  "office-5296": {lat:30.036548, lng:31.010814, q:"exact", c:"community", src:"https://www.openstreetmap.org/way/1427682320", osm:"مستشفى بهية"},
+  "office-5322": {lat:30.126939, lng:31.307752, q:"exact", c:"community", src:"https://www.openstreetmap.org/node/2268006755", osm:"مستشفى النور المحمدى"},
+  "office-5327": {lat:30.018459, lng:31.224836, q:"exact", c:"community", src:"https://www.openstreetmap.org/way/775160247", osm:"مستشفى الندى"},
+}
+export const PUBLISHED_POINTS_META = {generatedAt:'2026-12-15', source:'OpenStreetMap', rows:34}

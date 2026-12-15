@@ -1,6 +1,7 @@
 import {hasCatalogCoordinates} from './catalogBrowse.js'
 import {isValidHttpsUrl} from './dataValidation.js'
 import {COORD_QUALITY_OVERRIDES} from '../data/coordQualityOverrides.js'
+import {PUBLISHED_POINTS} from '../data/publishedPoints.js'
 
 // درجة دقة الموقع: القيمة اللي جاية من ملف الإحداثيات (coord_quality) لو موجودة،
 // وإلا تتشتق من الحقول اللي المكان بيحملها أصلاً (coordinatesVerified + coordinateSourceUrl).
@@ -13,13 +14,25 @@ function hostOf(url){
   try{return new URL(url).hostname.replace(/^www\./,'')}catch{return ''}
 }
 
+// نقطة منشورة لمكتب مالوش lat/lng في الداتا. مفتاحها id الصف، وكل نقطة معاها رابط مصدرها.
+export function publishedPoint(id){return PUBLISHED_POINTS[id]||null}
+
+// الإحداثي اللي الشاشة تستخدمه: إحداثي الصف نفسه لو موجود، وإلا النقطة المنشورة، وإلا مفيش.
+export function resolvePlaceCoordinates(place){
+  if(hasCatalogCoordinates(place))return {lat:Number(place.lat),lng:Number(place.lng),sourceUrl:place.coordinateSourceUrl||''}
+  const p=publishedPoint(place?.id)
+  return p?{lat:p.lat,lng:p.lng,sourceUrl:p.src}:null
+}
+
 export function placeQuality(place){
   const override=COORD_QUALITY_OVERRIDES[place?.id]||null
-  const explicit=String(place?.coord_quality||override?.q||'').toLowerCase()
-  const explicitCat=place?.category||override?.c||''
+  const point=publishedPoint(place?.id)
+  // النقطة المنشورة بتوصف الإحداثي اللي بيتعرض، فدرجتها هي اللي تتحسب قبل درجة صف الملف
+  const explicit=String(place?.coord_quality||point?.q||override?.q||'').toLowerCase()
+  const explicitCat=place?.category||point?.c||override?.c||''
   // صف من غير إحداثي في داتا التطبيق = مفيش موقع، حتى لو الملف المتحقق بيقول exact:
   // درجة الدقة بتقول عن نقطة، ومفيش نقطة تتحط على الخريطة هنا.
-  if(!hasCatalogCoordinates(place))return {quality:QUALITY.NONE,category:normalizeCategory(explicitCat,QUALITY.NONE)}
+  if(!resolvePlaceCoordinates(place))return {quality:QUALITY.NONE,category:normalizeCategory(explicitCat,QUALITY.NONE)}
   if(explicit===QUALITY.EXACT||explicit===QUALITY.AREA){
     return {quality:explicit,category:normalizeCategory(explicitCat,explicit)}
   }
