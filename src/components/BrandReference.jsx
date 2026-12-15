@@ -21,7 +21,7 @@ export function BrandSourceDetails({ row, tr }) {
   const status = brandPresentation(row)
   const logo = row ? BRAND_LOGOS[canonicalBrandKey(row.brand)] : null
   return <div className="space-y-2 text-xs leading-6">
-    <p className="font-bold">{tr('ليه الحالة دي؟', 'Why this status?')}</p><p className="font-semibold">{tr(status.ar,status.en)}</p>
+    <p className="font-bold">{tr('ليه الحالة دي؟', 'Why this status?')}</p>{(status.ar || status.en) && <p className="font-semibold">{tr(status.ar,status.en)}</p>}
     <p>{tr(...status.reason)}</p>
     {status.tone==='pressure'&&<p className="rounded-lg border border-line p-2">{tr('رفيق بيعرضها «مقاطعة» حسب سياسة الدليل، من غير تصنيف جزئي. المصدر نفسه بيفرّق بين أهداف الضغط ودعوة المقاطعة الكاملة، وبيذكر المقاطعة عند وجود بدائل معقولة. ده شرح نطاق المصدر، مش تصنيف نص نص.','Rafeeq labels this Boycott under its directory policy, without a partial label. The source distinguishes pressure targets from complete boycott calls and mentions boycotts where reasonable alternatives exist. This preserves the source scope.')}</p>}
     {row?.relationship&&<p className="rounded-lg border border-line p-2">{row.relationship.relationship ? row.relationship.relationship + ' ' : ''}{officialHref(row.relationship.source)?<a className={link} href={officialHref(row.relationship.source)} target="_blank" rel="noreferrer">{tr('مصدر التبعية والملكية','Ownership source')}</a>:<span>{noSource(tr)}</span>} · <bdi>{arDate(row.relationship.checkedAt)}</bdi></p>}
@@ -46,7 +46,7 @@ export default function BrandReference({ tr }) {
           <BrandMark brand={row.brand} />
           <span className="text-sm font-extrabold text-nile dark:text-white" dir="auto">{row.brand}</span>
           {arabic && <span className="text-xs text-slate-500">{arabic}</span>}
-          <span className={'rounded-lg px-2 py-1 text-xs font-bold leading-5 ' + BRAND_STATUS_TONES[status.tone]}>{tr(status.ar, status.en)}</span>
+          {(status.ar || status.en) && <span className={'rounded-lg px-2 py-1 text-xs font-bold leading-5 ' + BRAND_STATUS_TONES[status.tone]}>{tr(status.ar, status.en)}</span>}
         </summary>
         <div className="mt-3 border-t border-line pt-3 dark:border-night-line"><BrandSourceDetails row={row} tr={tr} /></div>
       </details>

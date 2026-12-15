@@ -10,20 +10,20 @@ const boycotted = { brand: 'Intel', company: 'Intel Corporation (US)', tier: 'bd
 
 test('an untiered row says it needs review, not that it is off the lists', () => {
   const detail = brandPresentation(untiered)
-  assert.equal(detail.ar, 'مش عارف')
-  assert.equal(detail.en, 'Not ruled')
+  assert.equal(detail.ar, '', 'an unruled status prints no label')
+  assert.equal(detail.en, '', 'an unruled status prints no label')
   assert.notEqual(detail.tone, 'clear')
   assert.ok(detail.reason[0].includes('مش حكم بعدم المقاطعة'))
   const card = brandCardPresentation(untiered)
-  assert.equal(card.ar, 'مش عارف')
+  assert.equal(card.ar, '')
   assert.notEqual(card.ar, 'لا توجد في قوائم المقاطعة')
   assert.notEqual(card.en, 'Not on boycott lists')
 })
 
 test('a tier the app does not know is treated the same way', () => {
   const detail = brandPresentation({ ...untiered, tier: 'some-tier-from-a-newer-build' })
-  assert.equal(detail.ar, 'مش عارف')
-  assert.equal(detail.en, 'Not ruled')
+  assert.equal(detail.ar, '', 'an unruled status prints no label')
+  assert.equal(detail.en, '', 'an unruled status prints no label')
 })
 
 test('known tiers still render their own verdict', () => {
@@ -31,5 +31,5 @@ test('known tiers still render their own verdict', () => {
   assert.equal(brandCardPresentation(cleared).ar, 'مش مقاطعة')
   // Moved from «لا توجد في قوائم المقاطعة» on the null-branch ruling: no row is not a no-boycott
   // verdict, so a null reads as unruled rather than telling a shopper the brand is fine to buy.
-  assert.equal(brandPresentation(null).ar, 'مش عارف')
+  assert.equal(brandPresentation(null).ar, '')
 })

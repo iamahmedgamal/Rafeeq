@@ -13,7 +13,7 @@ import SourcesLink from './SourcesLink'
 // Same record the directory card uses; everything the record holds is on one screen.
 const BADGE = {
   listed: ['مقاطعة', 'Boycott', 'bg-rose-100 text-rose-900 dark:bg-rose-950/40 dark:text-rose-200'],
-  unknown: ['معندناش حكم عليه', 'No verdict on it', 'bg-slate-100 text-slate-700 dark:bg-night dark:text-slate-300']
+  unknown: ['', '', 'bg-slate-100 text-slate-700 dark:bg-night dark:text-slate-300']
 }
 const link = 'inline-flex items-center gap-1 break-words font-bold text-brand underline dark:text-mint'
 const productLogo = value => /^\/product-logos\/[A-Za-z0-9._-]+\.(?:webp|png|jpe?g)$/i.test(String(value || '').trim()) ? String(value).trim() : ''
@@ -74,7 +74,7 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
           {secondaryName && secondaryName !== displayName && <p dir="auto" className="mt-0.5 text-sm font-medium text-slate-500 dark:text-slate-400">{secondaryName}</p>}
           {scan && barcodeText && <p className="mt-0.5 text-xs font-medium text-slate-500 dark:text-slate-400">{tr('باركود ','Barcode ')}<bdi>{barcodeText}</bdi></p>}
           <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
-            <span className={'rounded-full px-2.5 py-0.5 font-bold ' + tone}>{brandRuled ? tr('الحكم على العلامة', 'Brand verdict') : (en ? badgeEn : badgeAr)}</span>
+            {(brandRuled || badgeAr || badgeEn) && <span className={'rounded-full px-2.5 py-0.5 font-bold ' + tone}>{brandRuled ? tr('الحكم على العلامة', 'Brand verdict') : (en ? badgeEn : badgeAr)}</span>}
           </div>
           {classification === 'unknown' && !brandRuled && <p className="mt-2 text-xs font-semibold text-slate-600 dark:text-slate-300">{tr('ده مش معناه إنه مش مقاطعة.', 'This does not mean it is not boycotted.')}</p>}
         </div>

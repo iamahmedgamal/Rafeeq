@@ -14,7 +14,7 @@ function notRuledDetail(checkedAt, vocab = BOYCOTT_TIERS['not-ruled']) {
   const tierAr = String(vocab?.ar || '').trim()
   const tierEn = String(vocab?.en || '').trim()
   return {
-    ar: NOT_RULED_LABEL_AR, en: NOT_RULED_LABEL_EN, tone: 'unknown', needsReview: true, checkedAt,
+    ar: '', en: '', tone: 'unknown', needsReview: true, checkedAt,
     reason: [tierAr && tierAr !== NOT_RULED_LABEL_AR ? tierAr : NOT_RULED_DETAIL_AR,
              tierEn && tierEn !== NOT_RULED_LABEL_EN ? tierEn : NOT_RULED_DETAIL_EN],
   }
@@ -109,7 +109,7 @@ export function brandPresentation(row) {
   if (row.tier === 'israeli-registered-subsidiary') return { ar: 'مقاطعة', en: 'Boycott', tone: 'boycott', checkedAt: row.checkedAt, reason: ['للشركة شركة مسجلة أو مصانع قائمة في إسرائيل، وقاعدة المقاطعة عندنا بتشمل ده. افتح المصدر للتفاصيل.', 'The company has a registered subsidiary or active plants in Israel, which our boycott criterion covers. Open the source for details.'] }
   if (row.tier === 'egypt-local-verified') return { ar: 'مش مقاطعة', en: 'Not boycotted', tone: 'clear', checkedAt, reason: ['الشركة مصرية حسب مصدر المراجعة، وهي مش على قائمة BDS ولا في تقارير المقاطعة اللي بنعتمد عليها.', 'The company is Egyptian per the cited source, and it is not on the BDS guide or the boycott reports we rely on.'] }
   if (row.tier === 'not-boycotted-verified') return { ar: 'مش مقاطعة', en: 'Not boycotted', tone: 'clear', checkedAt, reason: ['مصدر الشركة بيوضح مين المالك، والمالك مش أمريكي ولا إسرائيلي ومالوش ارتباط بالاحتلال، والعلامة مش على قائمة BDS ولا في تقارير المقاطعة اللي بنعتمد عليها.', 'The cited company source shows the owner, who is not American or Israeli and has no known occupation link, and the brand is not on the BDS guide or the boycott reports we rely on.'] }
-  if (row.tier === 'brand-identity') return { ar: NOT_RULED_LABEL_AR, en: NOT_RULED_LABEL_EN, tone: 'unknown', needsReview: true, checkedAt, reason: ['المصدر هنا للتعريف بالشركة أو العلامة فقط، وليس دليلاً على المقاطعة أو عدمها. معندناش هنا مصدر حملة مراجع يكفي لحكم مؤكد.', 'This source identifies the company or brand only. It is not evidence for a boycott or no-boycott verdict. We do not have enough reviewed campaign evidence here for a confirmed status.'] }
+  if (row.tier === 'brand-identity') return { ar: '', en: '', tone: 'unknown', needsReview: true, checkedAt, reason: ['المصدر هنا للتعريف بالشركة أو العلامة فقط، وليس دليلاً على المقاطعة أو عدمها. معندناش هنا مصدر حملة مراجع يكفي لحكم مؤكد.', 'This source identifies the company or brand only. It is not evidence for a boycott or no-boycott verdict. We do not have enough reviewed campaign evidence here for a confirmed status.'] }
   // A tier whose class the app cannot read as a verdict keeps the vocabulary's own wording, because that
   // wording is the basis the row was ruled on. It still says needs review, so the card face can never fall
   // through to the "not on boycott lists" line, which a shopper reads as a no-boycott verdict.
@@ -121,7 +121,7 @@ export function brandPresentation(row) {
     // Arabic screen: it uses the same ruled wording a null row uses, because it is the same answer.
     return notRuledDetail(checkedAt)
   }
-  return { ar: NOT_RULED_LABEL_AR, en: NOT_RULED_LABEL_EN, tone: 'unknown', needsReview: true, checkedAt, reason: ['العلامة مذكورة في تقرير صحفي أقدم، وليس لدينا هنا مصدر حملة حالي مراجع يكفي لحكم مؤكد. الذكر الصحفي وحده مش حكم بالمقاطعة أو عدمها.', 'This is an older press mention. We do not have a reviewed current campaign source here for a confirmed verdict. A press mention alone is not a boycott or no-boycott verdict.'] }
+  return { ar: '', en: '', tone: 'unknown', needsReview: true, checkedAt, reason: ['العلامة مذكورة في تقرير صحفي أقدم، وليس لدينا هنا مصدر حملة حالي مراجع يكفي لحكم مؤكد. الذكر الصحفي وحده مش حكم بالمقاطعة أو عدمها.', 'This is an older press mention. We do not have a reviewed current campaign source here for a confirmed verdict. A press mention alone is not a boycott or no-boycott verdict.'] }
 }
 
 // Short card-face words. Attribution, campaign category and conditions stay in
@@ -130,10 +130,11 @@ export function brandCardPresentation(row, detail = brandPresentation(row)) {
   if (detail.tone === 'clear') return detail
   if (detail.tone === 'boycott') return { ...detail, ar: 'مقاطعة', en: 'Boycott' }
   if (detail.tone === 'pressure') return { ...detail, tone: 'boycott', sourceTone: 'pressure', policyApplied: true, ar: 'مقاطعة', en: 'Boycott' }
-  if (detail.needsReview) return detail
-  // An unknown tone is not a clearance. A shopper reads "not on boycott lists" as a verdict we have
-  // given, so the card face must never print it for a tone nobody ruled on, whatever the detail says.
-  if (detail.tone === 'unknown') return { ...detail, ar: NOT_RULED_LABEL_AR, en: NOT_RULED_LABEL_EN, needsReview: true }
+  // No verdict means no label. The owner's rule is that a boycott line reads yes or no with a source, never
+  // "not sure", so an unruled status renders as an empty slot instead of a badge that admits ignorance.
+  // The slot must also never fill itself with the clearance sentence below, which a shopper reads as a
+  // no-boycott verdict: that is why this branch returns before it.
+  if (detail.needsReview || detail.tone === 'unknown') return { ...detail, tone: 'unknown', needsReview: true, ar: '', en: '' }
   return { ...detail, ar: 'لا توجد في قوائم المقاطعة', en: 'Not on boycott lists' }
 }
 

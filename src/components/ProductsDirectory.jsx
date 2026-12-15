@@ -50,7 +50,7 @@ const action = 'rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white disab
 const label = {
   listed: ['مقاطعة', 'Boycott', 'bg-rose-100 text-rose-900'],
   reviewed: ['مراجعة قديمة (مش حكم)', 'Earlier review (not a verdict)', 'bg-slate-100 text-slate-700'],
-  unknown: ['معندناش حكم عليه', 'No verdict on it', 'bg-slate-100 text-slate-700']
+  unknown: ['', '', 'bg-slate-100 text-slate-700']
 }
 // The bundled directory is the source of truth. Search, browse and barcode lookups read no Firestore (free-tier limits).
 // Flip to true only to re-enable the old per-search server reads.
@@ -335,11 +335,9 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
     if(!exact||!match||typeof match!=='object')return
     setSheetRow(current=>current&&current.id===match.id?current:match)
   }, [exact,match])
-  const [showUnconfirmed,setShowUnconfirmed]=useState(false)
-  const defaultBrowse=browsing&&!filters.classification&&!filters.alternatives&&!filters.category&&!filters.origin&&!filters.company&&!filters.campaign
-  const confirmedRows=useMemo(()=>records.filter(row=>currentProductClassification(row,criteria)!=='unknown'),[records,criteria])
-  const hiddenCount=defaultBrowse&&!showUnconfirmed&&confirmedRows.length>0?records.length-confirmedRows.length:0
-  const allVisible = exact ? (match ? [match] : []) : hiddenCount?confirmedRows:records
+  // There is no separate shelf for records with no verdict, and no control that hides them: a product
+  // without a ruling is still a product in the catalogue and lists exactly like the rest.
+  const allVisible = exact ? (match ? [match] : []) : records
   // Offline/seed fallback pages locally: 25 at a time, like the server path.
   const localPaged = !exact && browseFallback && !serverPage && !page
   const visible = localPaged ? allVisible.slice(0, seedLimit) : allVisible
@@ -632,7 +630,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
         </button>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className={'inline-block rounded-full px-2.5 py-0.5 font-bold '+tone}>{en?english:ar}</span>
+          {(ar||english)&&<span className={'inline-block rounded-full px-2.5 py-0.5 font-bold '+tone}>{en?english:ar}</span>}
           {!scanView&&row.brand&&!brandDuplicatesName&&<span className="font-semibold text-slate-600 dark:text-slate-300">{row.brand}</span>}
         </div>
         {scanView&&classification==='unknown'&&<p className="text-xs font-semibold text-slate-600 dark:text-slate-300">{tr('ده مش معناه إنه مش مقاطعة.','This does not mean it is not boycotted.')}</p>}
@@ -689,7 +687,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
               <span dir="auto" className="block text-base font-extrabold text-nile dark:text-white">{!en&&alias?alias:oneLanguageBrand(group.brand)}</span>
               {group.rows.length>0&&<span className="block text-xs font-semibold text-slate-500 dark:text-slate-400">{en?(group.rows.length===1?tr(tx('products-one-record'),'1 product record'):group.rows.length+' product records'):arCount(group.rows.length,PRODUCT_RECORD_FORMS)}</span>}
             </span>
-            <span className={'inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold '+BRAND_STATUS_TONES[status.tone]}><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current"/>{tr(status.ar,status.en)}</span>
+            {status.ar&&<span className={'inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold '+BRAND_STATUS_TONES[status.tone]}><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current"/>{tr(status.ar,status.en)}</span>}
             <ChevronDown size={16} aria-hidden="true" className="shrink-0 text-slate-400 transition-transform group-open:rotate-180"/>
           </summary>
           <div className="mt-3 space-y-3 border-t border-line pt-3 dark:border-night-line"><BrandSourceDetails row={reference} tr={tr}/>{group.rows.length>0&&<details open={Boolean(exact)}><summary className="cursor-pointer text-sm font-bold">{tr(tx('products-available-for-brand'),'Available product records')}</summary><div className="mt-3 grid gap-3 lg:grid-cols-2">{group.rows.map(renderRow)}</div></details>}</div>
@@ -699,7 +697,6 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
     </>
   })()}
     </div>
-    {hiddenCount>0&&<button type="button" className="text-xs font-normal text-slate-500 underline dark:text-slate-400" onClick={()=>setShowUnconfirmed(true)}>{tr('اعرض '+hiddenCount+' منتج معندناش معلومات عن موقفه (من Open Food Facts)','Show '+hiddenCount+' items with no boycott status information (from Open Food Facts)')}</button>}
     {(hasLocalMore||(!term&&!exact&&independentRefs.length>seedLimit))&&<button type="button" className={action} onClick={()=>setSeedLimit(n=>n+25)}>{tr('نتائج أكتر','More results')}</button>}
     {!exact&&page&&<button type="button" className={action} disabled={state==='loadingMore'} onClick={more}>
       {state==='loadingMore'?tr(tx('products-loading'),'Loading…'):state==='errorMore'?tr(tx('products-load-more-retry'),'Retry loading more'):tr(tx('products-more-results'),'More results')}

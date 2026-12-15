@@ -15,25 +15,26 @@ test('the not-ruled tier is defined in the app vocabulary as an unknown-class ti
   assert.ok(vocab.en, 'the tier carries its own English')
 })
 
-test('a row on an unknown-class tier reads «مش عارف» and asks for review', () => {
+test('a row on an unknown-class tier carries no label and asks for review', () => {
   const detail = brandPresentation(row)
-  assert.equal(detail.ar, 'مش عارف')
-  assert.equal(detail.en, 'Not ruled')
+  assert.equal(detail.ar, '', 'an unruled status prints no label')
+  assert.equal(detail.en, '', 'an unruled status prints no label')
   assert.equal(detail.tone, 'unknown')
   assert.equal(detail.needsReview, true)
   assert.equal(detail.reason[0], vocab.ar, 'the tier sentence is the detail')
   assert.equal(detail.reason[1], vocab.en, 'the tier sentence is the detail')
   const card = brandCardPresentation(row)
-  assert.equal(card.ar, 'مش عارف')
+  assert.equal(card.ar, '')
   assert.equal(card.tone, 'unknown')
   assert.equal(card.needsReview, true)
+  assert.notEqual(card.ar, 'لا توجد في قوائم المقاطعة')
 })
 
 // No row is not a no-boycott verdict either. Latent today, because the screen only
 // renders rows that survived the filter, but a filter change must not turn it into one.
 test('a null row reads as unruled on the card face, not as a no-boycott verdict', () => {
   const card = brandCardPresentation(null)
-  assert.equal(card.ar, 'مش عارف')
+  assert.equal(card.ar, '')
   assert.equal(card.tone, 'unknown')
   assert.equal(card.needsReview, true)
   assert.ok(card.reason[0].length > 0)
@@ -49,6 +50,6 @@ test('an unknown tone is unruled even without needsReview', () => {
   const detail = brandPresentation(row)
   const withoutReview = { ...detail, needsReview: false }
   const card = brandCardPresentation(row, withoutReview)
-  assert.equal(card.ar, 'مش عارف')
+  assert.equal(card.ar, '')
   assert.notEqual(card.ar, 'لا توجد في قوائم المقاطعة')
 })

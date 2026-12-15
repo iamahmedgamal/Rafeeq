@@ -11,7 +11,6 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
   brandPresentation, brandCardPresentation, getBrandReferenceRows,
-  NOT_RULED_LABEL_AR, NOT_RULED_LABEL_EN,
 } from '../src/utils/brandPresentation.js'
 
 const CLEARANCE_AR = 'لا توجد في قوائم المقاطعة'
@@ -54,20 +53,24 @@ test('the clearance string appears only for a row we ruled clear, across the who
   assert.deepEqual(offenders, [], `clearance wording on a row we did not rule clear: ${offenders.join(', ')}`)
 })
 
-test('an unruled row says so, on the card and in its own detail', () => {
+// Re-pinned 2026-12-15 on the owner's rule: a boycott line is yes or no with a source, so an unruled row
+// carries no label on the card or in its own detail. The protection this file exists for is unchanged:
+// the empty slot must never fill itself with the clearance sentence.
+test('an unruled row carries no label, on the card and in its own detail', () => {
   for (const row of getBrandReferenceRows()) {
     const detail = brandPresentation(row)
     if (detail.tone !== 'unknown') continue
     const card = brandCardPresentation(row, detail)
-    assert.equal(card.ar, NOT_RULED_LABEL_AR, `${row.brand}: card face reads ${card.ar}`)
-    assert.equal(card.en, NOT_RULED_LABEL_EN, `${row.brand}: card face reads ${card.en}`)
-    assert.equal(detail.ar, NOT_RULED_LABEL_AR, `${row.brand}: detail headline reads ${detail.ar}`)
+    assert.equal(card.ar, '', `${row.brand}: card face reads ${card.ar}`)
+    assert.equal(card.en, '', `${row.brand}: card face reads ${card.en}`)
+    assert.equal(detail.ar, '', `${row.brand}: detail headline reads ${detail.ar}`)
     assert.ok(detail.reason?.length, `${row.brand}: an unruled row still owes the reader its reason`)
   }
 })
 
 test('a null row is unruled, never cleared', () => {
   const detail = brandPresentation(null)
-  assert.equal(detail.ar, NOT_RULED_LABEL_AR)
-  assert.equal(brandCardPresentation(null, detail).ar, NOT_RULED_LABEL_AR)
+  assert.equal(detail.ar, '')
+  assert.equal(brandCardPresentation(null, detail).ar, '')
+  assert.notEqual(brandCardPresentation(null, detail).ar, CLEARANCE_AR)
 })

@@ -42,15 +42,17 @@ test('current attributed boycott, grassroots and pressure status preserve distin
 test('old press and no source never become a current boycott or no-boycott verdict', () => {
   assert.equal(brandPresentation(PRESS_ONLY).tone,'unknown')
   assert.equal(brandPresentation(null).tone,'unknown')
-  // Moved from /Not on boycott lists/ on the null-branch ruling: a null is unruled, not cleared.
-  assert.match(brandPresentation(null).en,/Not ruled/)
+  // Re-pinned 2026-12-15: an unruled status prints no label at all, and it still never reaches the
+  // clearance sentence a shopper reads as a no-boycott verdict.
+  assert.equal(brandPresentation(null).en,'')
+  assert.notEqual(brandPresentation(null).en,'Not on boycott lists')
   assert.equal(findBrandReference('unknown testing company'),null)
   const press = PRESS_ONLY
   assert.equal(brandPresentation(press).checkedAt,press.checkedAt)
   assert.equal(brandPresentation(findBrandReference('Intel')).checkedAt,findBrandReference('Intel').checkedAt)
 })
 test('logos exist locally, retain provenance and do not imply all artwork is CC0', () => {
-  assert.equal(Object.keys(BRAND_LOGOS).length,129)
+  assert.equal(Object.keys(BRAND_LOGOS).length,166)
   assert.equal(BRAND_LOGOS.panda,undefined)
   assert.equal(canonicalBrandKey('جبنة باندا'),'panda')
   for (const logo of Object.values(BRAND_LOGOS)) {
@@ -77,12 +79,14 @@ test('card faces are short, red only for supported boycott, and preserve conditi
     assert.equal(brandCardPresentation(findBrandReference(brand)).tone,'boycott')
   }
   for (const brand of ['Microsoft','Google']) assert.equal(brandCardPresentation(findBrandReference(brand)).ar,'مقاطعة')
-  // Re-pinned 2026-12-06: a press-only row is unruled, not cleared. The old expectation was the
-  // clearance string, which reads to a shopper as a verdict we have given.
-  assert.equal(brandCardPresentation(PRESS_ONLY).ar,'مش عارف')
-  // Moved from 'لا توجد في قوائم المقاطعة' on the null-branch ruling: the card face for a null
-  // must say unruled, because the old sentence was a verdict nobody had made.
-  assert.equal(brandCardPresentation(null).ar,'مش عارف')
+  // Re-pinned 2026-12-15 on the owner's rule: a boycott line is yes or no with a source, never a form of
+  // ignorance. An unruled row now carries no label at all on the card face, and it still never reaches the
+  // clearance sentence, which a shopper reads as a no-boycott verdict.
+  assert.equal(brandCardPresentation(PRESS_ONLY).ar,'')
+  assert.notEqual(brandCardPresentation(PRESS_ONLY).ar,'لا توجد في قوائم المقاطعة')
+  // A null row is the same answer: no label, never a clearance.
+  assert.equal(brandCardPresentation(null).ar,'')
+  assert.notEqual(brandCardPresentation(null).ar,'لا توجد في قوائم المقاطعة')
   assert.ok(!BOYCOTT_BRAND_REFERENCE.some(row => brandCardPresentation(row).tone==='nonboycott'))
 })
 
