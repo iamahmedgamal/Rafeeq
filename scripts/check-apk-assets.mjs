@@ -23,8 +23,8 @@ const FLOOR = args.includes('--no-floor') ? 0 : 800
 const HOSTING_FILES = ['404.html', '_redirects', '_routes.json']
 const REQUIRED_FILES = ['index.html', 'manifest.json', 'version.json']
 const REQUIRED_DIRS = ['brand-logos', 'product-logos', 'rank-insignia', 'services', 'brand', 'transit', 'profile-starter']
-// Measured on 2026-12-10 (build 431). Exact, not a floor.
-const EXPECTED_FILES = { services: 109, schools: 27, transit: 16, 'brand-logos': 135, 'product-logos': 116 }
+// Measured on 2026-12-10 (build 431), brand-logos re-measured 2026-12-15 after the 32 Muse logos landed.
+const EXPECTED_FILES = { services: 109, schools: 27, transit: 16, 'brand-logos': 166, 'product-logos': 116 }
 
 const walk = (root, rel = '') => {
   let out = []
