@@ -4,7 +4,7 @@ import {readFileSync,writeFileSync} from 'node:fs'
 export function artifactBuilds(pages){
  if(!Array.isArray(pages)||!pages.length)throw Error('Missing all-channel artifact inventory')
  return pages.flatMap(page=>{if(!Array.isArray(page.artifacts))throw Error('Invalid artifact inventory');return page.artifacts})
-  .filter(a=>!a.expired&&/Signed-APK$/i.test(a.name||''))
+  .filter(a=>!a.expired&&/Build-\d+-Signed-APK$/i.test(a.name||''))
   .map(a=>{const match=a.name.match(/Build-(\d+)-Signed-APK$/i);if(!match)throw Error('Unrecognized signed artifact version: '+a.name);return {build:Number(match[1]),id:a.id,name:a.name,run:a.workflow_run?.id}})
 }
 if(process.argv[1]?.endsWith('/inventory-android-channels.mjs')){
