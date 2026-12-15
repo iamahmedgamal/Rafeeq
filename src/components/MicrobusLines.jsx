@@ -1,10 +1,11 @@
 import {useMemo,useState} from 'react'
 import {MICROBUS_LINES} from '../data/microbusLines'
 import {trEn} from '../utils/i18nContent'
+import SourcesLink from './SourcesLink'
 
-// قسم الميكروباص: قائمة ببحث وفلتر مدينة. السطر الأول «من ← إلى»، وتحته الموقف والشارة والمصادر.
+// قسم الميكروباص: قائمة ببحث وفلتر مدينة. السطر الأول «من ← إلى»، وتحته الموقف والشارة.
 // ممنوع أي سعر هنا: الأجرة في الداتا موسومة suggestedFareEGP/«suggested» ومالهاش أي عرض في الشاشة.
-const hostOf=url=>{try{return new URL(url).hostname.replace(/^www\./,'')}catch{return ''}}
+// ولا لينك مصدر جنب السطر: المصادر في صفحة المصادر الواحدة، والزرار واحد تحت القسم.
 
 export default function MicrobusLines({lang='ar'}){
   const [q,setQ]=useState('')
@@ -39,11 +40,11 @@ export default function MicrobusLines({lang='ar'}){
             <span data-testid="microbus-badge" className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-900 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current"/>{trEn('غير رسمي',lang)}
             </span>
-            {(r.sources||[]).map((u,k)=><a key={k} href={u} target="_blank" rel="noopener noreferrer" className="text-[11px] underline">{trEn('المصدر',lang)} {k+1}{hostOf(u)?` · ${hostOf(u)}`:''}</a>)}
           </div>
         </li>)}
       </ul>
       {!rows.length&&<p className="rounded-2xl border border-softgray bg-paper p-3 text-xs text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300">{trEn('مفيش خطوط مطابقة للبحث ده.',lang)}</p>}
+      <div className="mt-1 flex justify-end"><SourcesLink lang={lang} className="text-xs" /></div>
     </div>
   </div>
 }

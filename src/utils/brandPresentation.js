@@ -138,6 +138,15 @@ export function brandCardPresentation(row, detail = brandPresentation(row)) {
   return { ...detail, ar: 'لا توجد في قوائم المقاطعة', en: 'Not on boycott lists' }
 }
 
+// The admin review list has to name the status of every row it shows, including the rows whose card face is
+// deliberately blank: a reviewer cannot choose a tier while the cell in front of them says nothing. This word is
+// internal to the dashboard. Nothing a shopper reads takes it: the card and the product sheet read
+// brandCardPresentation above, which keeps returning nothing for a row nobody ruled on.
+export function brandAdminVerdictWord(row) {
+  const word = brandCardPresentation(row || null).ar
+  return word || NOT_RULED_LABEL_AR
+}
+
 // Fixed prominence order for default (not searched) lists: the best-known boycott targets first.
 const PROMINENT_BRANDS = ['pepsi', 'cocacola', 'nescafe', 'sprite', 'mcdonalds', 'kfc', 'nestle', 'starbucks', 'pizzahut', 'burgerking', 'dominos', 'danone', 'carrefour', 'lays', 'fanta', 'oreo', 'nivea', 'loreal', 'unilever', 'pg', 'procterandgamble']
 export function brandProminenceRank(brand) {

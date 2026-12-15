@@ -72,6 +72,7 @@ export const PROVENANCE_KEYS = new Set([
   'settledAt',             // no reader
   'QURAN_READ_ON',         // no reader
   'TFC_FEED_UPDATED',      // no reader
+  'fareDate',              // no reader in src/api/server/scripts (checked 15 Dec 2026: the microbus screen shows no fare at all)
 ])
 
 const KEY = /([A-Za-z_][A-Za-z0-9_]*|"[a-zA-Z]+")\s*:/g

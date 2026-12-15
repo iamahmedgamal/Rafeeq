@@ -6,14 +6,15 @@ import {afterRefChange} from './packAutoPublish'
 import ConfirmModal from '../components/ui/ConfirmModal'
 import { Button, Card, Field, PageHeader, inputCls } from './ui'
 import { BOYCOTT_BRAND_REFERENCE } from '../data/boycottBrandReference'
-import { brandCardPresentation } from '../utils/brandPresentation'
+import { brandAdminVerdictWord } from '../utils/brandPresentation'
 import { canonicalBrandKey } from '../data/brandAliases'
 import { BRAND_OVERLAY_MAX_ROWS, brandOverlayDiff, normalizeBrandOverlay, parseBrandRows } from '../utils/brandOverlay'
 import { PRIMARY_VERDICTS, WIDER_VERDICTS, draftRowsJson, emptyBrandDraftRow, formatDisplayDay, isPrimaryTier, missingFields, tierLabel, validateBrandDraftRows } from './brandDraftRows'
 
 const statusLabel = { new: 'جديد', replace: 'بيستبدل صف موجود', same: 'من غير تغيير' }
-// Same word the app shows on the card face, so the review list cannot disagree with what users see.
-const verdictWord = row => brandCardPresentation(row || null).ar
+// The reviewer's word for a row, including the rows whose card face is deliberately blank. The shopper's card face
+// stays empty for a brand nobody ruled on, so this list cannot read it and keeps its own word instead.
+const verdictWord = row => brandAdminVerdictWord(row || null)
 
 export default function AdminBrandReference() {
   const [published, setPublished] = useState([]), [version, setVersion] = useState(null)
