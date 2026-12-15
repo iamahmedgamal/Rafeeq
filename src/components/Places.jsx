@@ -155,7 +155,7 @@ export default function Places({id,lang='ar',autoLocate=0}){
           <p className="font-extrabold">{trEn('النقطة دي من بيانات المستخدمين، مش من جهة رسمية.', lang)}</p>
           <p>{trEn('المكان ممكن يكون متسجّل في مكان تاني أو مش موجود. راجع العنوان قبل ما تتحرك، وافتح الخريطة بس لو انت موافق.', lang)}</p>
           <div className="flex flex-wrap gap-2">
-            <button type="button" data-testid="unofficial-route-confirm" onClick={()=>{haptic(8);markRouteWarnSeen(sheet.id);window.open(placeMapUrl(sheet),'_blank','noopener');setWarnRoute(null)}} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand px-3 text-xs font-bold text-white">{trEn('فهمت، افتح الخريطة', lang)}</button>
+            <a data-testid="unofficial-route-confirm" href={placeMapUrl(sheet)} target="_blank" rel="noreferrer" onClick={()=>{haptic(8);markRouteWarnSeen(sheet.id);setWarnRoute(null)}} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand px-3 text-xs font-bold text-white">{trEn('فهمت، افتح الخريطة', lang)}</a>
             <button type="button" data-testid="unofficial-route-cancel" onClick={()=>{haptic(6);setWarnRoute(null)}} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-amber-400 px-3 text-xs font-bold">{trEn('إلغاء', lang)}</button>
           </div>
         </div>}
