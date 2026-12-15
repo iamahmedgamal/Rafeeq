@@ -1,3 +1,4 @@
+import { arDateTime } from '../utils/dateFormat'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Empty, fmtNum } from './ui'
 import { fittedLabels, lineGeometry } from './chartGeometry'
@@ -40,7 +41,7 @@ export function LineChart({ data, height = 168, label = '', valueLabel = '', emp
           </g>
         ))}
         {shown.map(i => (
-          <text key={'l' + g.dots[i].key} x={g.dots[i].labelX} y={g.height - 6} textAnchor="middle" fontSize={g.fontSize} className="fill-slate-400">{String(g.dots[i].key).slice(5)}</text>
+          <text key={'l' + g.dots[i].key} x={g.dots[i].labelX} y={g.height - 6} textAnchor='middle' fontSize={g.fontSize} className='fill-slate-400'>{arDateTime(g.dots[i].key, { time: false, year: false }) || String(g.dots[i].key)}</text>
         ))}
       </svg>
       {hover !== null && (
