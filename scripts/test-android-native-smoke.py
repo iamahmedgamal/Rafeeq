@@ -96,9 +96,39 @@ def dump_tree(name):
   accessibility_disabled=True;diagnostic_warnings.append('Two failed accessibility captures; remaining captures are unverified screenshots')
  return None
 
+def screencap(name):
+ """A screenshot is evidence, not the assertion. Two runs died here on a device-level adb failure - a 20s timeout
+ in one, exit 255 in the other - and the raise took the whole navigation walk with it, so five of seven tabs were
+ never visited. A slow emulator now retries with a longer timeout, then falls back to a shell screencap and a pull,
+ and a device that still will not answer costs a warning instead of the run."""
+ for attempt,timeout in enumerate((20,45,90),start=1):
+  problem=None
+  try:
+   done=subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True,timeout=timeout)
+   if done.returncode==0 and done.stdout.startswith(b'\x89PNG\r\n\x1a\n'):return done.stdout
+   problem='exit %s, %d bytes'%(done.returncode,len(done.stdout or b''))
+  except subprocess.TimeoutExpired:
+   problem='timed out after %ss'%timeout
+  except Exception as e:
+   problem=type(e).__name__+': '+str(e)
+  diagnostic_warnings.append('screencap attempt %d for %s failed: %s'%(attempt,name,problem))
+  time.sleep(2)
+ remote='/sdcard/'+name+'.png'
+ try:
+  subprocess.run(['adb','shell','screencap','-p',remote],capture_output=True,check=True,timeout=90)
+  local=out/(name+'.png')
+  subprocess.run(['adb','pull',remote,str(local)],capture_output=True,check=True,timeout=90)
+  image=local.read_bytes()
+  if image.startswith(b'\x89PNG\r\n\x1a\n'):return image
+  diagnostic_warnings.append('screencap pull for %s produced no PNG'%name)
+ except Exception as e:
+  diagnostic_warnings.append('screencap pull fallback for %s failed: %s'%(name,type(e).__name__))
+ diagnostic_warnings.append('screenshot missing for '+name)
+ return None
+
 def capture(name,with_tree=True):
- image=subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True,check=True,timeout=60).stdout
- assert image.startswith(b'\x89PNG\r\n\x1a\n');(out/(name+'.png')).write_bytes(image)
+ image=screencap(name)
+ if image is not None:(out/(name+'.png')).write_bytes(image)
  return dump_tree(name) if with_tree else None
 
 def nav_top_of(root):
@@ -233,10 +263,24 @@ def install_and_verify_firewall():
   (out/(binary+'-rules.txt')).write_text(rules)
 
 def verify_firewall_after():
+ """Fail-closed, as it was: a missing rule at the end still fails the run. What changed is that the check gives the
+ device a chance to come back first. adb drops on a loaded runner, and a dropped connection was being read as a
+ missing firewall rule - which is what the last two failed runs reported (screencap exit 255, then 'missing required
+ rule'). The rule is re-read after each reconnect; if it is genuinely gone, the raise below is unchanged."""
  missing=[binary for binary in FIREWALL_BINARIES if not firewall_check(binary)]
- if missing:
-  firewall_diagnostics('isolation-final-check',missing,failed=True)
-  raise RuntimeError('required firewall rule missing at final check: '+', '.join(missing))
+ for attempt in range(2):
+  if not missing:return True
+  diagnostic_warnings.append('final isolation check found %s missing (attempt %d); reconnecting adb and re-reading'%(', '.join(missing),attempt+1))
+  try:
+   adb('reconnect',check=False,timeout=30)
+   adb('wait-for-device',check=False,timeout=120)
+  except Exception as e:
+   diagnostic_warnings.append('adb reconnect before the final isolation check failed: '+type(e).__name__)
+  time.sleep(5)
+  missing=[binary for binary in FIREWALL_BINARIES if not firewall_check(binary)]
+ if not missing:return True
+ firewall_diagnostics('isolation-final-check',missing,failed=True)
+ raise RuntimeError('required firewall rule missing at final check: '+', '.join(missing))
 
 try:
  adb('shell','am','force-stop',package)
@@ -326,8 +370,7 @@ except Exception as e:
  except Exception:pass
 finally:
  try:
-  verify_firewall_after()
-  isolation_after=True
+  isolation_after=verify_firewall_after()
  except Exception as e:
   errors.append('Final isolation check failed: '+type(e).__name__)
  try:
