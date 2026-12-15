@@ -1,4 +1,5 @@
 import { COMPANY_BRAND_LOGOS } from './brandLogosCompanies.js'
+import { MUSE_BRAND_LOGOS } from './brandLogosMuse.js'
 import { FIRST_PARTY_BRAND_LOGOS } from './brandLogosFirstParty.js'
 import { BATCH2_BRAND_LOGOS } from './brandLogosBatch2.js'
 import { COMMONS_BRAND_LOGOS } from './brandLogosCommons.js'
@@ -238,4 +239,8 @@ const SIMPLE_ICONS_BRAND_LOGOS = {
   }
 }
 
-export const BRAND_LOGOS = { ...SIMPLE_ICONS_BRAND_LOGOS, ...COMMONS_BRAND_LOGOS, ...FIRST_PARTY_BRAND_LOGOS, ...BATCH2_BRAND_LOGOS, ...COMPANY_BRAND_LOGOS }
+// Muse entries that carry artwork replace whatever came before; Muse entries that only carry an official page
+// fill a gap and never replace a brand that already has artwork (pageOnly must not blank an existing logo).
+const MUSE_LOGOS_WITH_IMAGE = Object.fromEntries(Object.entries(MUSE_BRAND_LOGOS).filter(([, logo]) => logo.src))
+const MUSE_PAGE_ONLY = Object.fromEntries(Object.entries(MUSE_BRAND_LOGOS).filter(([, logo]) => !logo.src))
+export const BRAND_LOGOS = { ...MUSE_PAGE_ONLY, ...SIMPLE_ICONS_BRAND_LOGOS, ...COMMONS_BRAND_LOGOS, ...FIRST_PARTY_BRAND_LOGOS, ...BATCH2_BRAND_LOGOS, ...COMPANY_BRAND_LOGOS, ...MUSE_LOGOS_WITH_IMAGE }
