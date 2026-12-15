@@ -70,7 +70,7 @@ jobs:
           read -r package build version <<< "$metadata"
           test "$package" = eg.rafeeq.app
           node scripts/inventory-android-channels.mjs "$RUNNER_TEMP/android-channels.json"
-          node scripts/plan-android-release.mjs "$version" "$build" "$RUNNER_TEMP/android-plan.json" "$RUNNER_TEMP/rafeeq-baseline.apk" "$RUNNER_TEMP/android-channels.json"
+          node scripts/plan-android-release.mjs "$version" "$build" "$RUNNER_TEMP/android-plan.json" "$RUNNER_TEMP/rafeeq-baseline.apk" "$RUNNER_TEMP/android-channels.json" --version 2.11.2 --build 455
       - name: Build web application
         env:
           VITE_ANDROID_RELEASE_VERSION: ${{ steps.plan.outputs.version }}
