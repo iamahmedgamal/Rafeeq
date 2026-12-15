@@ -14,11 +14,11 @@ export default function PlaceLocationQuality({place,areaLabel,lang='ar',showHint
  const badge=display.badge
  return <div data-testid={testId||'place-location-quality'} data-quality={badge.key} className="flex flex-wrap items-center gap-1.5">
    <span aria-label={trEn(badge.label,lang)} title={trEn(badge.hint,lang)}
-     className={'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-bold '+(TONES[badge.tone]||TONES.muted)}>
+     className={'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-bold '+(TONES[badge.tone]||TONES.muted)}>
      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current"/>
      {trEn(badge.label,lang)}
    </span>
-   {showHint&&<span className="text-[11px] text-slate-500 dark:text-slate-400">{trEn(badge.hint,lang)}</span>}
-   {!display.hasCoordinate&&areaLabel?<span className="text-[11px] text-slate-600 dark:text-slate-300">{trEn('المحافظة/المنطقة:',lang)} {areaLabel}</span>:null}
+   {showHint&&<span className="text-xs text-slate-500 dark:text-slate-400">{trEn(badge.hint,lang)}</span>}
+   {!display.hasCoordinate&&areaLabel?<span className="text-xs text-slate-600 dark:text-slate-300">{trEn('المحافظة/المنطقة:',lang)} {areaLabel}</span>:null}
  </div>
 }
