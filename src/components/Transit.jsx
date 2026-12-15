@@ -56,6 +56,7 @@ import { scheduleLine } from '../utils/intercitySchedule'
 import CommunityTransit from './CommunityTransit'
 import TransferTips from './TransferTips'
 import NileBusCard from './NileBusCard'
+import MicrobusLines from './MicrobusLines'
 import {usePublishedConfig} from '../utils/publishedConfig'
 import { fixHamza } from '../utils/arabicHamza'
 import {normalizeAppContent,mergeMetroSubscriptionOverrides,mergeMetroLineOverrides,mergeMetroStationOverrides} from '../utils/appContent'
@@ -759,6 +760,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
         </div>
       </div>
     </div>}
+    {sub==='buses'&&<MicrobusLines lang={lang}/>}
     {['trains','intercity'].includes(sub)&&shareStatus&&<p role="alert" className="text-xs text-red-700 dark:text-red-300">{shareStatus}</p>}
     {sharePick&&<div role="dialog" aria-modal="true" aria-label="شكل بطاقة المشاركة" data-testid="share-aspect-sheet" onClick={()=>setSharePick(null)} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-3">
       <div onClick={e=>e.stopPropagation()} className="w-full max-w-md space-y-2 rounded-3xl bg-white p-4 dark:bg-night-2">
