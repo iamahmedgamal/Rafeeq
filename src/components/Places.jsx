@@ -37,6 +37,10 @@ export default function Places({id,lang='ar',autoLocate=0}){
   const [favOnly,setFavOnly]=useState(false)
   const [favPlaces,setFavPlaces]=useState(()=>{try{return JSON.parse(localStorage.getItem('rfq_fav_places')||'[]')}catch{return []}})
   const [sheetValue,setSheet]=useState(null)
+  // مسار المكان غير الرسمي: تحذير قبل فتح الاتجاهات، مرة واحدة لكل مكان (مش كل ضغطة).
+  const [warnRoute,setWarnRoute]=useState(null)
+  const routeWarnSeen=id=>{try{return (JSON.parse(localStorage.getItem('rfq_route_warn_ok')||'[]')||[]).includes(id)}catch{return false}}
+  const markRouteWarnSeen=id=>{try{const v=new Set(JSON.parse(localStorage.getItem('rfq_route_warn_ok')||'[]')||[]);v.add(id);localStorage.setItem('rfq_route_warn_ok',JSON.stringify([...v]))}catch{}}
   const sheet=sheetValue?list.find(row=>row.id===sheetValue.id)||null:null
   useEffect(()=>{if(sheetValue&&!list.some(row=>row.id===sheetValue.id))setSheet(null)},[list,sheetValue])
   const favoriteKey=place=>'place:'+place.id
@@ -141,10 +145,20 @@ export default function Places({id,lang='ar',autoLocate=0}){
           {/* Main, 10 Dec: one phone affordance per sheet. A verified pin keeps the plain number chip; an unverified one
               gets the labelled «اتصل بالمكتب» below, and that button carries the digits so nothing is lost. */}
           {telHref(sheet.phone)&&placePinVerified(sheet)&&<a href={telHref(sheet.phone)} className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-paper border border-softgray px-4 py-2.5 text-xs font-bold dark:bg-night dark:border-night-line" dir="ltr"><Phone size={14}/>{sheet.phone}</a>}
-          {resolveLocationDisplay(sheet).mapMode==='pin'&&placeMapUrl(sheet)&&<a href={placeMapUrl(sheet)} target="_blank" rel="noreferrer" className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-brand px-4 py-2.5 text-xs font-bold text-white"><MapPin size={14}/>{tx('places-route')}</a>}
+          {resolveLocationDisplay(sheet).mapMode==='pin'&&placeMapUrl(sheet)&&(resolveLocationDisplay(sheet).badge.key==='unofficial'
+            ?<button type="button" data-testid="place-route-unofficial" onClick={()=>{haptic(6);if(routeWarnSeen(sheet.id)){window.open(placeMapUrl(sheet),'_blank','noopener')}else setWarnRoute(sheet.id)}} className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-brand px-4 py-2.5 text-xs font-bold text-white"><MapPin size={14}/>{tx('places-route')}</button>
+            :<a href={placeMapUrl(sheet)} target="_blank" rel="noreferrer" className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-brand px-4 py-2.5 text-xs font-bold text-white"><MapPin size={14}/>{tx('places-route')}</a>)}
           {isValidHttpsUrl(sheet.url)&&<a href={sheet.url} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-1 rounded-2xl bg-paper border border-softgray px-3 py-2.5 text-xs font-bold dark:bg-night dark:border-night-line"><ExternalLink size={14}/>{tx('places-website')}</a>}
           {telHref(sheet.phone)&&!placePhoneIsSourced(sheet)&&<p data-testid="place-phone-unconfirmed" className="w-full text-xs leading-5 text-amber-800 dark:text-amber-200">{trEn('الرقم غير مؤكد، اتصل وتأكد', lang)}</p>}
         </div>
+        {warnRoute===sheet.id&&<div data-testid="unofficial-route-warning" role="alert" className="space-y-2 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">
+          <p className="font-extrabold">{trEn('النقطة دي من بيانات المستخدمين، مش من جهة رسمية.', lang)}</p>
+          <p>{trEn('المكان ممكن يكون متسجّل في مكان تاني أو مش موجود. راجع العنوان قبل ما تتحرك، وافتح الخريطة بس لو انت موافق.', lang)}</p>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" data-testid="unofficial-route-confirm" onClick={()=>{haptic(8);markRouteWarnSeen(sheet.id);window.open(placeMapUrl(sheet),'_blank','noopener');setWarnRoute(null)}} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-brand px-3 text-xs font-bold text-white">{trEn('فهمت، افتح الخريطة', lang)}</button>
+            <button type="button" data-testid="unofficial-route-cancel" onClick={()=>{haptic(6);setWarnRoute(null)}} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-amber-400 px-3 text-xs font-bold">{trEn('إلغاء', lang)}</button>
+          </div>
+        </div>}
         <PlaceLocationQuality place={sheet} areaLabel={placeGovernorate(sheet)} lang={lang} testId="place-sheet-quality"/>
         <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{locationFootnote(sheet,placeGovernorate(sheet),lang)}</p>
         {resolveLocationDisplay(sheet).mapMode==='pin'
