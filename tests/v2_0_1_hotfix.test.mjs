@@ -36,11 +36,24 @@ test('Worship hides the unverified Qibla angle interface', () => {
   assert.ok(!w.includes('QiblaAngle') && !w.includes('من الشمال الحقيقي'))
 })
 
-test('static SEO pages and sitemap exist', () => {
+// Ahmed 2026-12-15: the site is a download-focused introduction, not a browsable copy of the app.
+// The old browsable pages are out of the sitemap on purpose and redirect to the download page.
+test('browsable pages are out of the sitemap and redirect to the download page on purpose', async () => {
   const sm = readFileSync('public/sitemap.xml', 'utf8')
-  assert.ok(sm.includes('/services/') && sm.includes('/transit/') && (sm.match(/<url>/g) || []).length >= 20)
-  const p = readFileSync('public/services/index.html', 'utf8')
-  assert.ok(p.includes('rel="canonical"') && p.includes('application/ld+json'))
+  for (const gone of ['/services', '/schools', '/transit']) {
+    assert.ok(!sm.includes(gone), gone + ' must not be in the sitemap: the site no longer offers browsable pages')
+  }
+  const robots = readFileSync('public/robots.txt', 'utf8')
+  for (const gone of ['/services/', '/schools/', '/transit/']) {
+    assert.ok(robots.includes('Disallow: ' + gone), gone + ' stays unindexed on purpose')
+  }
+  const { onRequest } = await import('../functions/_middleware.js')
+  for (const path of ['/services', '/services/', '/schools/cairo', '/transit/buses/cta']) {
+    const request = new Request('https://rafeeq-eg.pages.dev' + path)
+    const response = await onRequest({ request, next: async () => new Response('next'), env: { ASSETS: { fetch: async () => new Response('asset') } } })
+    assert.equal(response.status, 301, path + ' did not redirect')
+    assert.equal(new URL(response.headers.get('location')).pathname, '/install', path + ' must land on the download page')
+  }
 })
 
 test('Gemini caller uses a fixed free list (v2.10: dynamic discovery removed) and reports real errors', () => {
