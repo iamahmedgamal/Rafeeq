@@ -20,7 +20,7 @@ test('the support section is what the toggle controls, and pricing can still hid
 })
 
 test('the label names the footer link, not a set of buttons', () => {
-  assert.match(admin, /\[landingShowSupport,setLandingShowSupport,'رابط الدعم في تذييل الموقع'\]/, 'the label says what the switch controls')
+  assert.match(admin, /\[landingShowSupport,setLandingShowSupport,'قسم «ادعم رفيق» في الموقع'\]/, 'the label says what the switch controls')
   assert.equal(/أزرار الدعم/.test(admin), false, 'the old label is gone')
 })
 

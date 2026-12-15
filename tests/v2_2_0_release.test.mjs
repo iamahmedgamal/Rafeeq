@@ -75,10 +75,14 @@ test('AI chats: every conversation is stored (guests too) and staff can search a
 
 test('website: real screenshots, no invented reviews, share card and structured data', () => {
   const site = read('src/site/SiteLanding.jsx')
-  for (const n of ['home', 'waraq', 'transit', 'worship', 'expenses', 'qibla', 'listen', 'account']) {
-    const ext = ['svg', 'webp'].find(e => site.includes(`/landing/screens/${n}.${e}`))
-    assert.ok(ext, n)
-    assert.ok(fs.existsSync(`public/landing/screens/${n}.${ext}`), n + ' file')
+  // Only real screenshots of the current build are shown. Drawn screens (waraq/expenses/qibla/
+  // listen/account) were removed rather than presented as real ones; they return only as real captures.
+  for (const n of ['home', 'transit', 'worship']) {
+    assert.ok(site.includes(`/landing/screens/${n}.webp`), n)
+    assert.ok(fs.existsSync(`public/landing/screens/${n}.webp`), n + ' file')
+  }
+  for (const n of ['waraq', 'expenses', 'qibla', 'listen', 'account']) {
+    assert.ok(!site.includes(`/landing/screens/${n}.`), n + ' drawn screen must not be shown as a real screenshot')
   }
   assert.ok(site.includes('landing_download') && !site.includes('landing_visit'))
   const html = read('index.html')

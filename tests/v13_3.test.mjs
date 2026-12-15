@@ -22,7 +22,7 @@ test('V13.3 6 gradient themes, 26 avatars (12 free + 8 Pro + 6 hidden VIP), glow
   assert.ok(APP_THEMES.length >= 6)
   assert.ok(AVATARS.length >= 30)
   assert.ok(AVATARS.filter(a => !a.proOnly && !a.vipOnly).length >= 10)
-  assert.equal(AVATARS.filter(a => a.proOnly && !a.vipOnly).length, 33)
+  assert.equal(AVATARS.filter(a => a.proOnly && !a.vipOnly).length, 32)
   assert.equal(AVATARS.filter(a => a.vipOnly).length, 6)
   assert.ok(PRO_NAME_COLORS.length >= 5)
   assert.ok(STAFF_TAG_SUGGESTIONS.length >= 4)

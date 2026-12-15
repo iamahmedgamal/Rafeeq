@@ -90,6 +90,12 @@ test('a version.json without a version or a URL fails loudly', () => {
 test('the built install page, when a build is present, agrees with version.json', () => {
   const dist = fs.existsSync('dist-site/install.html') ? 'dist-site/install.html' : 'dist/install.html'
   if (!fs.existsSync(dist)) return
+  // A dist left over from an older (or killed) build is not this source's build: it was rendered
+  // from an older version.json/install.html, so it cannot agree with the current one. Only a dist
+  // at least as new as both inputs is judged.
+  const builtAt = fs.statSync(dist).mtimeMs
+  const sourceAt = Math.max(fs.statSync('public/version.json').mtimeMs, fs.statSync('public/install.html').mtimeMs)
+  if (builtAt < sourceAt) return
   const html = fs.readFileSync(dist, 'utf8')
   assert.ok(html.includes(`href="${version.apkUrl}"`), 'built page points somewhere other than version.json apkUrl')
   // The published APK may lag behind the site's own version. Compare label to published metadata.

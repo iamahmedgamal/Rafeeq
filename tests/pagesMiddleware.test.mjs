@@ -88,3 +88,8 @@ test('the policy pages are answered with no-store, from the middleware that actu
   const other = await onRequest(ctx('/help'))
   assert.notEqual(other.headers.get('cache-control'), 'no-store, max-age=0')
 })
+
+test('browsable pages redirect permanently to the download page (Ahmed 2026-12-15)', () => {
+  assert.match(src, /services\|schools\|transit/)
+  assert.match(src, /new URL\('\/install', url\)/)
+})

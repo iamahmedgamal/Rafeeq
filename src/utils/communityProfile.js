@@ -76,7 +76,7 @@ export const AVATARS = [
   { id: 'av_26', label: 'فانوس التراث', gender: 'unspecified', bg: '#FEF3C7', fg: '#78350F', accent: '#F59E0B', shape: 'islamic_lantern', proOnly: true },
   { id: 'av_27', label: 'واحة النخيل', gender: 'unspecified', bg: '#DCFCE7', fg: '#14532D', accent: '#16A34A', shape: 'palm_oasis', proOnly: true },
   { id: 'av_28', label: 'ذهبي الشمس', gender: 'unspecified', bg: '#FEF9C3', fg: '#713F12', accent: '#D97706', shape: 'pharaoh_crown', proOnly: true },
-  { id: 'av_29', label: 'طبيب العائلة', gender: 'unspecified', bg: '#CCFBF1', fg: '#115E59', accent: '#0D9488', shape: 'doctor_care', proOnly: true },
+  // av_29 (family doctor) removed with «بيتك»/medical cancellation; native CommunityData.kt is generated from this file.
   { id: 'av_30', label: 'مهندس البناء', gender: 'unspecified', bg: '#FFEDD5', fg: '#9A3412', accent: '#EA580C', shape: 'engineer_helmet', proOnly: true },
   // 8 Animated Pro-exclusive avatars — own art since Dec 5 2026 (royal/glow accessories, their own motion)
   { id: 'av_pro_1', label: 'أمير النيل (Pro)', gender: 'male', bg: '#0B3B36', fg: '#F4B942', accent: '#34D399', shape: 'pro_1', proOnly: true },

@@ -6,6 +6,8 @@ import { INSTAPAY, PAYPAL } from '../config.js'
 // host; anything else (http, another site, a javascript: URL) falls back to the configured destination instead
 // of being handed to a user as a payment button.
 export const STALE_INSTAPAY = 'instapay.me/rafeeq'
+// Ahmed 2026-12-15: Pro payment links ARE the support links (same InstaPay, same PayPal).
+export const PRO_PAYMENT_LINKS_ARE_SUPPORT_LINKS = true
 
 function httpsOnHosts(raw, hosts) {
   try {

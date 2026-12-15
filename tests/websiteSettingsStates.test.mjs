@@ -15,13 +15,11 @@ test('an empty stored copy is not described as an unfinished read', () => {
 test('empty site copy fields show the live default text and say it is inherited', () => {
   // The old placeholder said a default existed without saying what it was. Both fields now show the text the
   // site is actually rendering, from the same map the landing page reads, and mark it as inherited.
-  assert.equal((admin.match(/placeholder=\{settingsReady\?/g) || []).length, 2)
+  assert.equal((admin.match(/placeholder=\{settingsReady\?/g) || []).length, 1) // Arabic only (Ahmed 2026-12-15)
   assert.match(admin, /placeholder=\{settingsReady\?arDefault:''\}/)
-  assert.match(admin, /placeholder=\{settingsReady\?enDefault:''\}/)
   // A placeholder is faint and disappears the moment the field is clicked, so the inherited value is now printed as
   // text under the field: the admin reads what a visitor actually sees.
   assert.match(admin, /الموروث: «<bdi>\{arDefault\}<\/bdi>» — ده اللي الزائر بيشوفه دلوقتي\./, 'the inherited Arabic value is printed, not left in the placeholder')
-  assert.match(admin, /الموروث بالإنجليزي: «<bdi dir="ltr">\{enDefault\}<\/bdi>» — ده اللي الزائر بيشوفه دلوقتي\./, 'the inherited English value is printed')
   assert.match(admin, /مفيش نص مخزّن، والموقع مش بيعرض حاجة هنا\./, 'a key with no default says so instead of promising one')
   const landing = readFileSync(new URL('../src/site/SiteLanding.jsx', import.meta.url), 'utf8')
   assert.match(landing, /landingCopyDefault\('landingSubtitle', lang\)/, 'the site reads the same map, not an inline copy')
