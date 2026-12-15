@@ -73,7 +73,10 @@ export function Stat({ label, value, sample, delta, deltaLabel, foot, icon: Icon
         {Icon && <Icon size={14} aria-hidden="true" className="shrink-0 text-slate-400 dark:text-slate-500" />}
         <p className="rf-a-stat-label text-[13px] font-medium text-slate-600 dark:text-slate-300">{label}</p>
       </div>
-      <div className="min-w-0">
+      {/* Equal heights are kept on purpose: a row of cards that ends ragged reads as broken. The free space is
+          shared above and below the number (my-auto) instead of collecting under the foot, which is what made a
+          216px card with 142px of content look empty. */}
+      <div className="my-auto min-w-0">
         {unread
           ? <p className="inline-flex items-center whitespace-nowrap rounded-lg border border-dashed border-slate-400 px-2.5 py-1.5 text-xs font-bold text-slate-600 dark:border-slate-500 dark:text-slate-300">لسه ما اتحمّلش</p>
           : <p className={cx('rf-num rf-a-stat-num font-bold text-nile dark:text-white', numeric ? 'text-[30px] leading-none' : 'whitespace-nowrap text-[19px] leading-tight rf-a-stat-text')} dir="ltr" style={{ textAlign: 'right' }}>{value}</p>}

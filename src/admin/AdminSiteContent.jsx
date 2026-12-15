@@ -106,7 +106,7 @@ export default function AdminSiteContent() {
     lock.current = false
   }
   return <fieldset disabled={busy || loading} className="min-w-0 space-y-4">
-    <PageHeader title="محتوى الموقع وملاحظات القطارات" subtitle="نصوص عامة فقط، مش تعديل مواعيد ولا أسعار. مراجعة قبل الحفظ، ونسخة وسجل محفوظين مع كل نشر." actions={<Button disabled={busy || loading} onClick={() => { if (abandon()) load() }}>تحديث من السيرفر</Button>}/>
+    <PageHeader title="محتوى الموقع" subtitle="نصوص الموقع وملاحظات القطارات. نصوص عامة فقط، مش تعديل مواعيد ولا أسعار. مراجعة قبل الحفظ، ونسخة وسجل محفوظين مع كل نشر." actions={<Button disabled={busy || loading} onClick={() => { if (abandon()) load() }}>تحديث من السيرفر</Button>}/>
     {message && <p role="status" className="break-words rounded-xl bg-paper p-3 text-sm dark:bg-night">{message}</p>}
     {!ready && <p role="alert" className="text-xs text-amber-700">{loading ? 'جاري تحميل نسخة مؤكدة من السيرفر...' : 'الحفظ موقوف لحد قراءة نسخة مؤكدة ومتوافقة. أي محتوى قديم غير صالح محتاج مراجعة، مش هيتحذف تلقائيًا.'}</p>}
     {dirty && <p className="text-xs text-amber-700">فيه مسودة غير منشورة. الخروج من القسم ممكن يضيّعها.</p>}

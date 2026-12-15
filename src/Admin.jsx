@@ -827,7 +827,7 @@ function AdminSession({s}){
     ['family','تنبيهات الخزنة','content',can(s,'settings')],
     ['appContent','محتوى التطبيق','content',can(s,'settings')],
     ['siteContent','محتوى الموقع','content',can(s,'settings')],
-    ['website','الموقع','content',can(s,'settings')],
+    ['website','إعدادات الموقع','content',can(s,'settings')],
     ['cards','بطاقات رفيق','content',can(s,'settings')],
     ['prayerCard','خلفية كارت الصلاة','content',can(s,'settings')],
     ['profileAssets','ملفات البروفايل','content',can(s,'settings')],
