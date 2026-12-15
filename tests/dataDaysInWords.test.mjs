@@ -78,7 +78,7 @@ const MACHINE = new Map([
 // register, not a ceiling: each file's count is recorded, growth and drop both fail until the number is updated, and a
 // key that gains a reader moves to MACHINE_KEYS in the same patch with that reader named.
 const PROVENANCE = new Map([
-  ['src/data/brandLogosBatch2.js', 25],
+  ['src/data/brandLogosBatch2.js', 24],
   ['src/data/brandLogosCommons.js', 40],
   ['src/data/brandLogosCompanies.js', 12],
   ['src/data/brandLogosFirstParty.js', 24],
