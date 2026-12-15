@@ -356,6 +356,16 @@ def run_focus(focus, record, unreachable):
         # artifact afterwards.
         remote = '/sdcard/rafeeq-anim.mp4'
         local = OUT / 'rafeeq-animations.mp4'
+        # First-run intro sheets cover a tab the first time it opens, and in the first take they
+        # filled the whole recording. Walk the tabs once, dismiss whatever each one shows, and
+        # only then start the recorder - the recording has to be of the app, not of its intros.
+        for label in ['ورقك', 'مواصلات', 'صلاتك', 'حسابي', 'الرئيسية']:
+            point = find(dump(), label)
+            if point is not None:
+                tap(point)
+                time.sleep(1.8)
+                dismiss_overlays()
+        time.sleep(0.5)
         adb('shell', 'rm', '-f', remote, check=False)
         subprocess.Popen(['adb', '-s', SERIAL, 'shell', 'screenrecord', '--size', '720x1560',
                           '--bit-rate', '4000000', '--time-limit', '26', remote],
@@ -366,6 +376,7 @@ def run_focus(focus, record, unreachable):
             if point is not None:
                 tap(point)
                 time.sleep(1.7)
+                dismiss_overlays()
         # one card press, so the press settle is in the recording too
         root = dump()
         for label in clickable_labels(root):
