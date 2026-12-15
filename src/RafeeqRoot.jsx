@@ -33,7 +33,8 @@ function firstRunTheme(){
   const saved=readTheme()
   if(saved)return saved
   try{if(!localStorage.getItem('rfq_theme_intro_done'))localStorage.setItem('rfq_theme_intro_pending','1')}catch{}
-  return 'light'
+  // Variant B, for the owner to choose: a new install follows the phone (the 30 Nov default).
+  return 'system'
 }
 function useTheme(){
   const [theme,setTheme]=useState(firstRunTheme)
