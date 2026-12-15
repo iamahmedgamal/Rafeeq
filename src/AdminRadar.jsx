@@ -28,6 +28,14 @@ const RADAR_STAGE_CAP = 8
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 
+// A service record's title is its name. An id is not a title: «dg-7551f8c9» tells a reader nothing and looks like
+// machine output. A record with no name says so, and the id stays visible as the diagnostic it is.
+const looksLikeServiceId = value => /^(dg-[0-9a-f]{6,}|[a-z]{2,}-[0-9a-f]{6,})$/i.test(String(value || '').trim())
+const serviceTitle = row => {
+  const name = String(row?.serviceName || '').trim()
+  return name && !looksLikeServiceId(name) && name !== row?.serviceId ? name : 'بدون اسم'
+}
+
 export default function AdminRadar({ canPublishTips }) {
   const [section, setSection] = useState('gov') // gov | transit | trains | schools | tips
   const [rss, setRss] = useState({ loading: false, items: [], checkedAt: '' })
@@ -290,7 +298,9 @@ export default function AdminRadar({ canPublishTips }) {
     const svc = BUILTIN.find(x => x.id === form.serviceId)
     const rec = buildRadarChangeRecord({
       ...form,
-      serviceName: svc?.name || form.serviceId,
+      // The id is not a name. Writing it here is how «dg-7551f8c9» ended up as a record's title; the id already has
+      // its own field, and the list renders «بدون اسم» when the name is missing.
+      serviceName: svc?.name || '',
       previousInfo: form.previousInfo || (svc?.fees?.[0]?.price ? `الرسوم الحالية: ${svc.fees[0].price}` : ''),
       reviewerEmail: auth.currentUser?.email || ''
     })
@@ -357,7 +367,10 @@ export default function AdminRadar({ canPublishTips }) {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="نظرة عامة" actions={<Button disabled={readState==='loading'||reviewBusy} onClick={loadAll}>تحديث السجلات</Button>}/>
+      {/* The sidebar calls this screen «مراجعة البيانات» and the page used to title itself «نظرة عامة», the same words
+          as home, so a reader had two screens with one name and no way to tell which one they were on. The title now
+          names the section and what it does. */}
+      <PageHeader title="مراجعة البيانات" subtitle="اقتراحات تحديث الخدمات اللي مستنية قرار: اعتماد أو رفض، مع مصدر ومقارنة قبل/بعد." actions={<Button disabled={readState==='loading'||reviewBusy} onClick={loadAll}>تحديث السجلات</Button>}/>
       <LastRead at={lastRead} state={readState} />
       {readState==='loading'&&<p role="status" className="text-sm">لسه ما اتقرأش: سجلات المراجعة.</p>}
       {!!readErrors.length&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">تعذر تحميل {readErrors.join('، ')}.</p>}
@@ -500,7 +513,7 @@ export default function AdminRadar({ canPublishTips }) {
             {pageControls('radarChanges')}{staged.map(item => (
               <div key={item.id} className="space-y-2 rounded-xl border border-slate-200 dark:border-night-line p-3 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-bold">{item.serviceName} · {RADAR_CATEGORIES.find(c => c.id === item.category)?.label}</span>
+                  <span className="font-bold" title={item.serviceId || ''}>{serviceTitle(item)} · {RADAR_CATEGORIES.find(c => c.id === item.category)?.label}</span>
                   <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-brand/20 dark:text-mint">
                     {RADAR_REVIEW_STATUSES[item.reviewStatus]?.label || <bdi dir="ltr" className="font-mono">{item.reviewStatus}</bdi>}
                   </span>
@@ -534,7 +547,8 @@ export default function AdminRadar({ canPublishTips }) {
             {pageControls('serviceVersions')}{snapshots.map(s => (
               <div key={s.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 text-xs dark:bg-night">
                 <div>
-                  <p className="font-bold text-nile dark:text-white">{s.serviceName || s.serviceId}</p>
+                  <p className="font-bold text-nile dark:text-white">{serviceTitle(s)}</p>
+                  {serviceTitle(s)==='بدون اسم'&&s.serviceId&&<bdi className="block text-xs font-normal text-slate-500 dark:text-slate-400" dir="ltr">{s.serviceId}</bdi>}
                   <p className="text-xs text-slate-500">بواسطة: {s.by || 'مش مسجل'} · التعديل: {s.newInfo || 'نسخة مؤرشفة'}</p>
                 </div>
                 <button

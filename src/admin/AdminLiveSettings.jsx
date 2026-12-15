@@ -134,6 +134,17 @@ export default function AdminLiveSettings({ kind, embedded = false, refreshSigna
           <label className="flex items-center gap-2 text-sm accent-brand"><input type="checkbox" checked={!!draft.banner.showOnSite} onChange={e=>setDraft(old=>({...old,banner:{...old.banner,showOnSite:e.target.checked}}))}/> اعرض البنر في الموقع كمان</label>
           <label className="grid gap-1 text-sm">يفتح قسم<select className={inputCls} value={draft.banner.target||''} onChange={e=>setDraft(old=>({...old,banner:{...old.banner,target:e.target.value}}))}><option value="">بدون إجراء</option>{draft.cards.map(row=><option key={row.id} value={row.id}>{labels[row.id]}</option>)}</select></label>
         </div>
+        {(()=>{
+          // The banner is the owner's own words and nothing here rewrites them. One thing is worth flagging on the same
+          // screen: a count written into that text that disagrees with the sections actually listed below it, because
+          // the reader sees «4» over six cards and has no way to tell which is true.
+          const words=String(draft.banner.text||'')+' '+String(draft.banner.textEn||'')
+          const written=[...words.matchAll(/(\d+)\s*(?:باقة|باقات|قسم|أقسام|sections?|cards?|plans?)/gi)].map(m=>Number(m[1]))
+          const shown=draft.cards.filter(row=>row.state?row.state!=='hidden':!row.hidden).length
+          const wrong=[...new Set(written.filter(n=>Number.isFinite(n)&&n!==shown))]
+          if(!wrong.length)return null
+          return <p role="status" data-testid="banner-count-mismatch" className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold leading-6 text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200">البنر مكتوب فيه {wrong.join(' / ')}، واللي معروض فعلاً {shown} قسم. النص زي ما هو — إما تعدّله أو تشيل الرقم من البنر.</p>
+        })()}
         <p className="text-xs font-extrabold text-nile dark:text-mint">أقسام التطبيق بالترتيب {version===null?<span className="font-normal">الترتيب ده مش مقروء من السيرفر، فمفيش عدد</span>:`(${draft.cards.length} قسم)`}</p>
         {draft.cards.map((row,index)=><details key={row.id} className="rounded-xl border border-line p-3 dark:border-night-line">
           <summary className="cursor-pointer font-bold">{index+1}. {labels[row.id]} {row.state ? '· '+stateLabels[row.state] : row.hidden?'· البطاقة مخفية':''}</summary>

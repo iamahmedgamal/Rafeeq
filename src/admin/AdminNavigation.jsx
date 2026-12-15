@@ -71,7 +71,9 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], NAV
           {needle && matches.length > 0 && <p aria-hidden="true" className="mt-1.5 text-xs text-white/70">{matches.length === 1 ? 'نتيجة واحدة · Enter للفتح' : `${matches.length} نتائج`}</p>}
         </form>
       )}
-      <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-2.5 pb-4 rf-admin-scroll">
+      {/* The footer (account, sign-out, version) is the next flex child, and the list keeps its own padding at the
+          bottom so the last section never ends under it on a short screen. */}
+      <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-2.5 pb-10 rf-admin-scroll">
         {needle && drawn.length > 0 && matches.length > drawn.length && (
           <ul className="rf-nav-list border-b border-white/15 pb-2">
             {matches.filter(item => !drawn.includes(item)).map(row)}

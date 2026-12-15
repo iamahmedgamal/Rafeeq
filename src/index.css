@@ -596,6 +596,10 @@ html.amoled {
   outline: 3px solid rgb(var(--c-brand) / .55);
   outline-offset: 3px;
 }
+/* Contrast floor inside the dashboard. Muted text there was Tailwind's slate-400 (#94a3b8): 2.56:1 on white and
+   2.9:1 on the paper surface, both under the 4.5:1 minimum for body text, which is why small grey labels read as
+   washed out. #5b6b7f measures 5.43:1 on white and 4.94:1 on paper. The dark theme keeps its own light tone. */
+.rf-admin-shell:not(.dark) .text-slate-400 { color: #5b6b7f; }
 .rf-admin-shell {
   background:
     radial-gradient(ellipse at 100% 0%, rgb(var(--c-brand) / .08), transparent 38%),

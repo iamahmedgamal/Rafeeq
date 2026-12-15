@@ -149,19 +149,23 @@ export default function AdminPacks({ publishedBuild = null }) {
     <PageHeader title="نشر الباكدجات" subtitle="النشر بيكتب البيانات الحية، مش بيبني التطبيق." actions={<Button variant="ghost" disabled={busy} onClick={read}>تحديث الحالة</Button>} />
     <Card title="اللي هيتنشر">
       {previewState === 'loading' && <p role="status" className="text-sm">لسه ما اتقرأش: أعداد السجلات.</p>}
-      {previewState === 'error' && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-800 dark:bg-rose-950/40 dark:text-rose-200">أعداد السجلات ما اتقرأتش، فمش عارفين حجم اللي هيتنشر. النشر مقفول لحد ما القراءة تنجح.</p>}
+      {previewState === 'error' && <div role="alert" className="rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-800 dark:bg-rose-950/40 dark:text-rose-200"><p>أعداد السجلات ما اتقرأتش، فمش عارفين حجم اللي هيتنشر. النشر مقفول لحد ما القراءة تنجح.</p><Button variant="primary" className="mt-2" disabled={busy} onClick={read}>اقرأ أعداد السجلات</Button></div>}
       {previewState === 'ready' && <>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead><tr className="text-xs font-extrabold text-slate-600 dark:text-slate-300"><th className="py-2 text-start">الباكدج</th><th className="py-2 text-start">عدد السجلات</th><th className="py-2 text-start">الحد</th></tr></thead>
             <tbody>
               {collections.map(item => <tr key={item.name} className="border-t border-line dark:border-night-line">
-                <td className="py-2">{packLabel(item.name)} <bdi className="text-xs text-slate-500 dark:text-slate-400">{item.name}</bdi></td>
+                {/* The Arabic label is the title; the collection key stays as the diagnostic behind it instead of being
+                    printed beside the label in a second language. */}
+                <td className="py-2" title={`مفتاح القسم في البيانات: ${item.name}`}>{packLabel(item.name)}</td>
                 <td className={'py-2 font-bold ' + (Number(item.rows) > PACK_ROW_CAP ? 'text-rose-700 dark:text-rose-300' : '')}>{countText(item.rows)}{Number(item.rows) === 0 && <span className="block text-xs font-normal leading-5 text-slate-500 dark:text-slate-400">{emptyPackNote(item.name)}</span>}</td>
                 <td className="py-2">{PACK_ROW_CAP}</td>
               </tr>)}
               {documents.map(item => <tr key={item.name} className="border-t border-line dark:border-night-line">
-                <td className="py-2">{packLabel(item.name)} <bdi className="text-xs text-slate-500 dark:text-slate-400">{item.name}</bdi></td>
+                {/* The Arabic label is the title; the collection key stays as the diagnostic behind it instead of being
+                    printed beside the label in a second language. */}
+                <td className="py-2" title={`مفتاح القسم في البيانات: ${item.name}`}>{packLabel(item.name)}</td>
                 <td className="py-2" colSpan={2}>{item.present ? 'مستند واحد' : <>{'المستند مش موجود، فمش هيتنشر'}<span className="block text-xs leading-5 text-slate-500 dark:text-slate-400">{emptyPackNote(item.name)}</span></>}</td>
               </tr>)}
             </tbody>
@@ -175,7 +179,7 @@ export default function AdminPacks({ publishedBuild = null }) {
       <p className="mt-3 text-sm leading-6">{readerLine}</p>
     </Card>
     <Card title="حالة النشر" actions={<Button variant="primary" disabled={busy || indexState !== 'ready' || blocked} onClick={() => { setError(''); setConfirm(true) }}>{busy ? 'جاري نشر كل الباكدجات…' : 'انشر كل الباكدجات'}</Button>}>
-      {(busy || indexState !== 'ready' || blocked) && <p role="status" className="mb-3 rounded-xl bg-amber-50 p-3 text-sm font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">النشر مقفول دلوقتي: {busy ? 'فيه نشر شغال.' : indexState === 'loading' ? 'سجل النشر لسه بيتقرا.' : indexState === 'error' ? 'سجل النشر ما اتقراش، فمش عارفين إيه المنشور.' : blockText}</p>}
+      {(busy || indexState !== 'ready' || blocked) && <div role="status" className="mb-3 rounded-xl bg-amber-50 p-3 text-sm font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><p>النشر مقفول دلوقتي: {busy ? 'فيه نشر شغال.' : indexState === 'loading' ? 'سجل النشر لسه بيتقرا.' : indexState === 'error' ? 'سجل النشر ما اتقراش، فمش عارفين إيه المنشور.' : blockText}</p>{!busy && <Button className="mt-2" disabled={busy} onClick={read}>{indexState === 'ready' ? 'اقرأ أعداد السجلات' : 'اقرأ حالة النشر وأعداد السجلات'}</Button>}</div>}
       {indexState === 'loading' && <p role="status" className="text-sm">جاري قراءة سجل النشر…</p>}
       {indexState === 'error' && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-800 dark:bg-rose-950/40 dark:text-rose-200">سجل النشر ما اتقراش، فمش عارفين إيه المنشور دلوقتي. النشر مقفول لحد ما القراءة تنجح.</p>}
       {indexState === 'ready' && <>

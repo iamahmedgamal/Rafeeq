@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 const source=fs.readFileSync(new URL('../src/AdminPromos.jsx',import.meta.url),'utf8')
 test('billing settings capture review, and the price of record is written by the server for the owner',()=>{
- assert.match(source,/setPricingReview\(\{patch,expected:pricingBaseline\}\)/)
- assert.match(source,/action:'admin_update_pricing',patch:approved\.patch,expected:approved\.expected/)
+ assert.match(source,/setPricingReview\(\{patch,expected:pricingBaseline,reason\}\)/)
+ assert.match(source,/action:'admin_update_pricing',patch:approved\.patch,expected:approved\.expected,reason:approved\.reason/)
  assert.doesNotMatch(source,/runTransaction\(/)
  assert.doesNotMatch(source,/await setDoc\(/)
  assert.match(source,/pricingError\)return/)
@@ -16,6 +16,9 @@ test('billing settings capture review, and the price of record is written by the
  assert.ok(block.length>0,'the pricing action must exist')
  assert.match(block,/staff\.role !== 'owner'/)
  assert.match(block,/pricingMovedSinceRead\(cur, req\.body\?\.expected, patch\)/)
+ // A save that moves an amount has to say why, in five characters or more, and the reason goes into the audit row.
+ assert.match(block,/amountsMoved && reason\.length < 5/)
+ assert.match(block,/action: 'pricing_update', target: 'settings\/pricing', by: staff\.email, reason, changes: auditFields/)
  assert.equal((block.match(/partialUpdateWrite\(/g)||[]).length,2,'price and audit row are one commit')
  assert.ok(block.indexOf('settings/pricing')<block.indexOf(':commit'))
 })

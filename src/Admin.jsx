@@ -113,8 +113,7 @@ function ReadGate({ label, onOpen }) {
     <div className="rounded-2xl border border-dashed border-line bg-white p-8 text-center dark:border-night-line dark:bg-night-2">
       <p className="text-sm font-bold">{label ? `قسم «${label}» لم يُقرأ بعد` : 'هذا القسم لم يُقرأ بعد'}</p>
       <p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">
-        لم تُنفَّذ أي قراءة حتى الآن. يُقرأ القسم عند الطلب فقط، حتى لا تستهلك زيارة واحدة حصة اليوم كاملة.
-        الاختيار يبقى محفوظًا خلال هذه الجلسة، فلن يُطلب منك مرة أخرى.
+        القسم مش بيتقرأ غير لما تفتحه، عشان كل قراءة بتاخد من حصة Firestore المجانية اليومية. الفتحة دي مرة واحدة في الجلسة.
       </p>
       <Button className="mt-4" onClick={onOpen}>قراءة بيانات القسم</Button>
     </div>
@@ -626,18 +625,38 @@ function AdminSession({s}){
         // If the release list cannot be reached, the names still have to be right: fall back to naming versions from
         // the 100 most recent records. An empty list would count zero installs on the published build, and that zero
         // would be printed as measured.
-        const seed=fromReleases&&fromReleases.length?fromReleases:await rows(query(col('users'),orderBy('lastSeen','desc'),limit(100)),x=>x.data().appVersion)
-        const names=[...new Set(seed.filter(v=>typeof v==='string'&&v))].slice(0,12)
-        const counted=await Promise.all(names.map(async v=>({v,n:await cnt(query(col('users'),where('appVersion','==',v)))})))
         // Installs are users.native (!!window.Capacitor?.isNativePlatform?.()), never platform: platform is parsed from the
         // user agent, so it says "opened on an Android device", not "installed the app". Equality filters only here:
         // equality plus a range on another field would need a composite index, deliberately not added.
-        const nativeCounted=await Promise.all(names.map(async v=>({v,n:await cnt(query(col('users'),where('native','==',true),where('appVersion','==',v)))})))
         // Web sessions are records with native false. NOT platform: platform is parsed from the user agent, so a record
         // can be an install with a desktop user agent (62 of the 64 records on v2.10.48 are exactly that), and calling
         // those web sessions would put a false number on the screen.
-        const webCounted=await Promise.all(names.map(async v=>({v,n:await cnt(query(col('users'),where('native','==',false),where('appVersion','==',v)))})))
-        return {all,launch,active7,withVer,native,versions:counted.filter(r=>r.n>0).sort((a,b)=>b.n-a.n),nativeVersions:nativeCounted.filter(r=>r.n>0).sort((a,b)=>b.n-a.n),webVersions:webCounted.filter(r=>r.n>0).sort((a,b)=>b.n-a.n)}
+        const countVersions=async names=>{
+          const [versions,nativeVersions,webVersions]=await Promise.all([
+            Promise.all(names.map(async v=>({v,n:await cnt(query(col('users'),where('appVersion','==',v)))}))),
+            Promise.all(names.map(async v=>({v,n:await cnt(query(col('users'),where('native','==',true),where('appVersion','==',v)))}))),
+            Promise.all(names.map(async v=>({v,n:await cnt(query(col('users'),where('native','==',false),where('appVersion','==',v)))})))
+          ])
+          return {versions:versions.filter(r=>r.n>0),nativeVersions:nativeVersions.filter(r=>r.n>0),webVersions:webVersions.filter(r=>r.n>0)}
+        }
+        let names=[...new Set((fromReleases||[]).filter(v=>typeof v==='string'&&v))].slice(0,12)
+        let counted=names.length?await countVersions(names):{versions:[],nativeVersions:[],webVersions:[]}
+        const covered=()=>counted.versions.reduce((a,r)=>a+r.n,0)
+        // The release list names what was published; it cannot name a build that is older than the list reaches, nor a
+        // version this project never published. When the named versions cover fewer records than carry a version at
+        // all, the rest are named from the most recently active records and counted too. Without this the card printed
+        // «غير ذلك 100%» over a table that lists those very versions, which reads as a broken count. Only the gap
+        // costs a read, and it is the same read this code used to make on every open.
+        if(withVer-covered()>0&&names.length<24){
+          const sample=await rows(query(col('users'),orderBy('lastSeen','desc'),limit(100)),x=>x.data().appVersion)
+          const extra=[...new Set(sample.filter(v=>typeof v==='string'&&v&&!names.includes(v)))].slice(0,24-names.length)
+          if(extra.length){
+            const more=await countVersions(extra)
+            names=[...names,...extra]
+            counted={versions:[...counted.versions,...more.versions],nativeVersions:[...counted.nativeVersions,...more.nativeVersions],webVersions:[...counted.webVersions,...more.webVersions]}
+          }
+        }
+        return {all,launch,active7,withVer,native,versions:counted.versions.sort((a,b)=>b.n-a.n),nativeVersions:counted.nativeVersions.sort((a,b)=>b.n-a.n),webVersions:counted.webVersions.sort((a,b)=>b.n-a.n)}
       }:null,
       // events used to be read here (200 rows) and nothing ever requested it: the overview reads events with its own
       // reader and cache, and the events family lists no sources. A reader nothing asks for is a trap for the next tab.
@@ -783,8 +802,8 @@ function AdminSession({s}){
   // and how the console itself is set up. Every earlier screen still exists inside its section.
   const NAV=[
     // Four groups, in the order the work happens: today's queues, the people, the content, the controls.
-    // Screens with no write path of their own (health, entitlements) and the guide stay out of the sidebar
-    // (NAV_HIDDEN below) and reachable by search and link; their files and routes are untouched.
+    // Every entry here is drawn in the sidebar (NAV_HIDDEN is empty); health, entitlements and the guide sit in
+    // «التحكم» beside the screens they describe.
     ['home','نظرة عامة','today',true],
     ['tickets',`الدعم الفني`,'today',can(s,'tickets'),openCount],
     ['community','المجتمع','today',canUseCommunityAdmin(s)],
@@ -829,9 +848,11 @@ function AdminSession({s}){
   // Group ids stay what the rest of the repo knows them by; the sidebar shows six sections and
   // merges the two operations ids ('product', 'system') under one heading.
   const NAV_GROUPS=[['today','شغل اليوم'],['users','المستخدمون'],['content','المحتوى'],['control','التحكم']]
-  // Two screens are reports rather than places to work, so they stay out of the sidebar and reachable by search and
-  // by link. They keep a real group (every entry belongs to a drawn section) and are filtered out by key here.
-  const NAV_HIDDEN=['health','guide','entitlements']
+  // Every section has a permanent entry in its group. Three of them (health, entitlements, guide) used to be drawn
+  // nowhere and reachable only by search or a link inside another screen, which reads as a missing feature: a control
+  // the owner cannot see is a control he does not have. Nothing is hidden here; a screen that should not exist is
+  // deleted from the code instead of being half-present.
+  const NAV_HIDDEN=[]
   const tabs=NAV.map(([k,l])=>[k,l])
   // What the sidebar draws, in order: a heading and the group ids under it. 'hidden' is drawn nowhere.
   const NAV_SECTIONS=[['شغل اليوم',['today']],['المستخدمون',['users']],['المحتوى',['content']],['التحكم',['control']]]

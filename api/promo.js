@@ -41,7 +41,10 @@ export function cleanPricingPatch(input = {}) {
   const paypalUrl = text(input.paypalUrl, 300)
   if (paypalUrl && !/^https:\/\/[^\s]+$/i.test(paypalUrl)) return { error: 'رابط PayPal لازم يبدأ بـ HTTPS ويكون رابط صالح.' }
   patch.paypalUrl = paypalUrl
-  return { patch }
+  // Why a price moved is part of the record. It is kept beside the before/after values instead of inside the document
+  // that a receipt is checked against, so the price document keeps only prices.
+  const reason = text(input.reason, 300)
+  return { patch, reason }
 }
 
 // The owner edited against a copy they read; anything that moved since then stops the save instead of
@@ -505,6 +508,13 @@ export default async function handler(req, res) {
       const cleaned = cleanPricingPatch(req.body?.patch || {})
       if (cleaned.error) return res.status(400).json({ error: cleaned.error })
       const patch = cleaned.patch
+      // A save that moves a price has to say why: the row is what a later reader (or an auditor) has instead of a
+      // conversation nobody wrote down. A save that changes no amount may leave it empty.
+      const amountsMoved = PRICING_AMOUNT_KEYS.some(key => String(req.body?.expected?.[key] ?? '') !== String(patch[key] ?? ''))
+      // The console sends the reason beside the patch (body.reason), not inside it: the patch is written to the price
+      // document as it is, and a reason is a note on the change, not a price. Accept either shape.
+      const reason = String(req.body?.reason ?? '').trim().slice(0, 300) || cleaned.reason || ''
+      if (amountsMoved && reason.length < 5) return res.status(400).json({ error: 'تغيير أي سعر محتاج سبب مكتوب (5 حروف على الأقل) بيتسجل في سجل التدقيق.' })
       const curRes = await fetch(`${base}/settings/pricing`, { headers: fsHeaders })
       if (!curRes.ok && curRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الأسعار الحالية' })
       const curRaw = curRes.ok ? await curRes.json() : null
@@ -521,7 +531,7 @@ export default async function handler(req, res) {
         body: JSON.stringify({ writes: [
           partialUpdateWrite(`${docPath}/settings/pricing`, { ...patch, updatedAt: nowIso }, curRaw ? { updateTime: curRaw.updateTime } : { exists: false }),
           partialUpdateWrite(`${docPath}/auditLog/${randomUUID()}`, {
-            action: 'pricing_update', target: 'settings/pricing', by: staff.email, changes: auditFields, ts: nowIso
+            action: 'pricing_update', target: 'settings/pricing', by: staff.email, reason, changes: auditFields, ts: nowIso
           }, { exists: false })
         ] })
       })

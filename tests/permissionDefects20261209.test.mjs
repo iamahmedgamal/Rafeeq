@@ -177,7 +177,7 @@ test('defect 2: a 1 EGP receipt fails against the price of record, and the price
     })
     try {
       const res = response()
-      await promoHandler({ method: 'POST', headers: { authorization: 'Bearer owner' }, body: { action: 'admin_update_pricing', patch: { ...AMOUNTS, yearlyEgp: 349.99 }, expected: { ...EXPECTED } } }, res)
+      await promoHandler({ method: 'POST', headers: { authorization: 'Bearer owner' }, body: { action: 'admin_update_pricing', patch: { ...AMOUNTS, yearlyEgp: 349.99 }, expected: { ...EXPECTED }, reason: 'تعديل سعر التجديد السنوي' } }, res)
       assert.equal(res.code, 200)
       const writes = JSON.parse(ownerPricing.commits()[0].body).writes
       assert.equal(writes.length, 2)

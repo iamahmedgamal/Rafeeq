@@ -54,11 +54,10 @@ const byLastSeen = (a, b) => {
 export default function AdminUsers({ d, loading, reload, openUser360, exportCsv, isOwner = false, pageInfo, onLoadMore, paging }) {
   const metricNow = useMetricClock()
   const [q, setQ] = useState('')
-  // Opens on Google. Ahmed asked for it: «عايز الديفولت هو جوجل يظهرلي بدال كله». A provider filter that starts
-  // applied makes a handful of Google accounts read as the whole population, so the count line under the toolbar
-  // prints how many Google rows sit inside how many loaded rows, plus the total the server reported, on every
-  // render and whatever the filter is. The number carries the limit; no comment claims a default the screen no
-  // longer has.
+  // Opens on Google: Ahmed asked for it («عايز الديفولت هو جوجل يظهرلي بدال كله», 9 Dec). A later review wanted «الكل»
+  // on open, but flipping a default he asked for is his call, not a review's, so it stays until he says otherwise. The
+  // count line under the toolbar prints the slice and the server total on every render whatever the filter is, and an
+  // active filter shows as a chip that clears in one press, so the default costs nothing either way.
   const [prov, setProv] = useState('google.com')
   // A provider filter that counts the first page only would print «6 من 50» and read as 12% of the population. While a
   // provider is selected the screen pages the rest in by itself, up to a guard, so the number under the toolbar is a
@@ -101,7 +100,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
   const proFilterUnavailable = seg === 'pro' && unreadRecords > 0
   const act = activeUsers(d.users || [], metricNow)
   const google = rows.filter(r => r.provider === 'google.com').length
-  const provRows = rows.filter(r => r.provider === prov).length
+  const provRows = prov === 'all' ? rows.length : rows.filter(r => r.provider === prov).length
   // The loaded page is a slice: «8 من 1,238» would say eight people sign in with Google when the server summary says 37.
   // The line shows the slice and the server's own count side by side, and «شوف الكل» drops the filter.
   const providerServerCount = prov === 'google.com' ? (Number.isFinite(summary?.usersGoogle) ? summary.usersGoogle : null)

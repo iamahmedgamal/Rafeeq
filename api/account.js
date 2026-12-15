@@ -148,8 +148,8 @@ function auditWrite(root, fields, nowIso) {
 }
 function publicRequest(data) {
   if (!data) return null
-  const { uid, email, requestedAt, scheduledFor, state, source, vaultDecision, attempts, lastError, remindedAt, executedAt, executedBy, cancelledAt, lastAttemptAt } = data
-  return { uid, email, requestedAt, scheduledFor, state, source, vaultDecision, attempts: attempts || 0, lastError: lastError || '', remindedAt: remindedAt || '', executedAt: executedAt || '', executedBy: executedBy || '', cancelledAt: cancelledAt || '', lastAttemptAt: lastAttemptAt || '' }
+  const { uid, email, name, requestedAt, scheduledFor, state, source, vaultDecision, attempts, lastError, remindedAt, executedAt, executedBy, cancelledAt, lastAttemptAt } = data
+  return { uid, email, name: typeof name === 'string' ? name.slice(0, 80) : '', requestedAt, scheduledFor, state, source, vaultDecision, attempts: attempts || 0, lastError: lastError || '', remindedAt: remindedAt || '', executedAt: executedAt || '', executedBy: executedBy || '', cancelledAt: cancelledAt || '', lastAttemptAt: lastAttemptAt || '' }
 }
 
 // Data first, Auth last; every write is idempotent so a retry continues where a partial run stopped.
@@ -365,7 +365,18 @@ return async function handler(req, res) {
         docs.push(...page)
         pageToken = typeof body.nextPageToken === 'string' ? body.nextPageToken : ''
       } while (pageToken)
-      return docs.map(d => publicRequest(fromFsDoc(d))).sort((a, b) => String(a.scheduledFor).localeCompare(String(b.scheduledFor)))
+      const rows = docs.map(d => publicRequest(fromFsDoc(d)))
+      // An account with no email (an anonymous session) would otherwise be listed by its uid, which names nobody.
+      // Only those rows cost a read, and the name comes from the same record the rest of the console shows.
+      for (const row of rows) {
+        if (row.email || !isSafeId(row.uid)) continue
+        try {
+          const u = await getDocOrNull(base, headers, `users/${row.uid}`, fetcher)
+          const name = String(u?.data?.name || '').trim()
+          if (name) row.name = name.slice(0, 80)
+        } catch { /* the row still lists; a missing name is not a failed read */ }
+      }
+      return rows.sort((a, b) => String(a.scheduledFor).localeCompare(String(b.scheduledFor)))
     }
     async function staffOrCron() {
       const secret = cronSecret()

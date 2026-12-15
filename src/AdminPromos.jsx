@@ -120,6 +120,9 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
     note: 'حوّل قيمة الباقة على InstaPay أو PayPal، وبعدها ارفع صورة الإيصال من هنا في التطبيق — مفيش داعي تبعت حاجة على الإيميل.'
   })
   const [msg, setMsg] = useState('')
+  // Why the prices changed. Required as soon as an amount moves, because the audit row is the only place the reason
+  // can live: the pricing document holds prices, not prose.
+  const [pricingReason, setPricingReason] = useState('')
   const [reviewing, setReviewing] = useState('')
   const [reviewReference, setReviewReference] = useState('')
   const [decision, setDecision] = useState(null)
@@ -228,7 +231,10 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
     if (Object.values(amounts).some(value => !Number.isFinite(value) || value <= 0)) { setMsg('اكتب أسعار موجبة لكل الباقات.'); return }
     if (pricing.paypalUrl?.trim() && !isValidHttpsUrl(pricing.paypalUrl.trim())) { setMsg('رابط PayPal لازم يبدأ بـ HTTPS ويكون رابط صالح.'); return }
     const patch={showPlans:!!pricing.showPlans,instapayEnabled:pricing.instapayEnabled!==false,paypalEnabled:pricing.paypalEnabled!==false,...amounts,instapayHandle:String(pricing.instapayHandle||'').trim(),paypalUrl:String(pricing.paypalUrl||'').trim(),paymentEmails:String(pricing.paymentEmails||'').trim(),note:String(pricing.note||'').trim()}
-    setPricingError('');setPricingReview({patch,expected:pricingBaseline})
+    const moved=Object.keys(amounts).some(key=>String(pricingBaseline?.[key]??'')!==String(amounts[key]))
+    const reason=String(pricingReason||'').trim()
+    if(moved&&reason.length<5){setPricingError('تغيير أي سعر محتاج سبب مكتوب (5 حروف على الأقل) — السبب بيتسجل في سجل التدقيق.');return}
+    setPricingError('');setPricingReview({patch,expected:pricingBaseline,reason})
   }
   const confirmPricing=async()=>{
     if(pricingLock.current||!pricingReview||pricingError)return
@@ -238,7 +244,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
       // The price of record is written by the server for the owner only: this document is what a receipt is
       // checked against, and firestore.rules refuses every client write to settings/pricing.
       const tok=await auth.currentUser.getIdToken()
-      const res=await fetch(apiUrl('/api/promo'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'admin_update_pricing',patch:approved.patch,expected:approved.expected})})
+      const res=await fetch(apiUrl('/api/promo'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'admin_update_pricing',patch:approved.patch,expected:approved.expected,reason:approved.reason||''})})
       const data=await res.json().catch(()=>({}))
       if(!res.ok)throw Error(data.error||'تعذر حفظ إعدادات الأسعار.')
       setPricingReview(null);setMsg('تم حفظ إعدادات الأسعار وطرق الاستلام وسجل التدقيق معًا.');await load()
@@ -495,6 +501,7 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
         </div>
         <div><label className={lbl}>إيميلات استلام إثباتات الدفع (افصل بفاصلة)</label><input className={inp} dir="ltr" value={pricing.paymentEmails} onChange={e => setPricing(p => ({ ...p, paymentEmails: e.target.value }))} placeholder="billing@rafeeq.eg, iamahmedgamal.ag@gmail.com" /></div>
         <div><label className={lbl}>تعليمات الدفع للمستخدم</label><input className={inp} value={pricing.note} onChange={e => setPricing(p => ({ ...p, note: e.target.value }))} /></div>
+        <div><label className={lbl}>سبب التغيير (بيتسجل في سجل التدقيق)</label><input className={inp} value={pricingReason} maxLength={300} onChange={e=>setPricingReason(e.target.value)} placeholder="مثال: تصحيح قص — المخزّن 89، المعتمد 89.99" /></div>
         <Button type="submit" variant="primary" disabled={pricingSaving||pricingLoad!=='ready'}>{pricingSaving?'جاري الحفظ…':'مراجعة إعدادات الأسعار'}</Button>
         {pricingLoad==='loading'&&<p role="status" className="text-sm">جاري تحميل إعدادات الأسعار…</p>}
         {pricingLoad==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">إعدادات الأسعار ما اتحمّلتش. <Button size="sm" onClick={reloadPricing}>حاول تاني</Button></p>}

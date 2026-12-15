@@ -3,6 +3,17 @@ import { adminApi } from './api'
 import { BarList, Button, Card, Empty, PageHeader, Skeleton } from './ui'
 
 const STATE_AR = { requested: 'مستني التنفيذ', executing: 'بيتنفذ دلوقتي', executed: 'اتنفذ', cancelled: 'اتلغى', failed: 'فشل — محتاج تدخل' }
+// One date shape for the whole queue, and western digits: a raw ISO string reads as machine output and its
+// day/month order is ambiguous. A missing date prints a dash, never today.
+const dayAr = value => {
+  const ms = Date.parse(value)
+  if (!Number.isFinite(ms)) return '—'
+  return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }).format(ms)
+}
+// A request is a person, not an identifier. The name (or the email when that is all there is) is the heading; the
+// uid stays available for diagnosis, folded away, because it is the only thing that identifies an account with no
+// email and no name yet.
+const personLine = row => row.name || (row.email ? row.email.split('@')[0] : 'حساب بدون اسم')
 
 // Account-deletion queue: requests land here from the app/website, execute automatically after
 // 7 days, and staff may only cancel sooner (a failed execution may be retried). There is no approval step — the request is
@@ -41,15 +52,22 @@ export default function AdminDeletionQueue({ setMsg }) {
       {rows?.length === 0 && <Empty title="مفيش طلبات حذف مسجلة" />}
       {rows?.map(r => (
         <div key={r.uid} className="rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-sm font-extrabold text-nile dark:text-mint" dir="ltr">{r.email || r.uid}</span>
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div className="min-w-0">
+              <p className="break-words text-sm font-extrabold text-nile dark:text-mint">{personLine(r)}</p>
+              {r.email && <p className="break-all text-xs text-slate-500 dark:text-slate-400" dir="ltr">{r.email}</p>}
+            </div>
             <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${r.state === 'failed' ? 'bg-rose-100 text-rose-700' : 'bg-brand/10 text-brand'}`}>{STATE_AR[r.state] || r.state}</span>
           </div>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            اتطلب {r.requestedAt?.slice(0, 10)} من {r.source === 'website' ? 'الموقع' : 'التطبيق'} · التنفيذ {r.scheduledFor?.slice(0, 10)} ({remaining(r.scheduledFor)}) · الخزنة على درايف: {r.vaultDecision === 'delete' ? 'امسح المجلد' : 'سيبه'}
+            اتطلب <bdi>{dayAr(r.requestedAt)}</bdi> من {r.source === 'website' ? 'الموقع' : 'التطبيق'} · التنفيذ <bdi>{dayAr(r.scheduledFor)}</bdi> ({remaining(r.scheduledFor)}) · الخزنة على درايف: {r.vaultDecision === 'delete' ? 'امسح المجلد' : 'سيبه'}
             {r.attempts > 0 && ` · محاولات: ${r.attempts}`}
             {r.state === 'failed' && r.lastError && ` · آخر خطأ: ${r.lastError}`}
           </p>
+          <details className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+            <summary className="cursor-pointer select-none font-bold">معرّف الحساب (UID) للتشخيص</summary>
+            <bdi className="mt-1 block break-all" dir="ltr">{r.uid}</bdi>
+          </details>
           {['requested', 'failed'].includes(r.state) && (
             <div className="mt-3 flex gap-2">
               {r.state === 'failed' && <Button disabled={!!busy} onClick={() => act('admin_execute_deletion', r.uid, 'اتنفذ حذف الحساب')}>إعادة تنفيذ الحذف</Button>}
