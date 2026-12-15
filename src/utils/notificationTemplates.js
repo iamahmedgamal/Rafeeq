@@ -26,6 +26,15 @@ export const NOTIFICATION_TEMPLATES = Object.freeze([
     required: ['points', 'route']
   },
   {
+    key: 'suggestion_reward',
+    label: 'مكافأة اقتراح مقبول',
+    where: 'صندوق صاحب الاقتراح بعد ما فريق رفيق يقبله',
+    title: 'مكافأة اقتراح (+{points} نقطة)',
+    body: 'قبلنا اقتراحك «{type}» وأضفنا النقاط لحسابك. شكراً على مساعدتك.',
+    params: { points: '20', type: 'منتج ناقص' },
+    required: ['points', 'type']
+  },
+  {
     key: 'community_mention',
     label: 'منشن في المجتمع',
     where: 'صندوق العضو اللي اتذكر',

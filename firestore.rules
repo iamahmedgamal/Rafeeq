@@ -369,6 +369,33 @@ service cloud.firestore {
       allow read, delete: if can('outbound') || can('catalog');
       allow update: if false;
     }
+    // What people suggest or report about Rafeeq's data: a missing product, a correction to a line or a service, a
+    // wrong fact, or a general suggestion. The app may create one row per person per day per subject (the id is
+    // fixed by the sender, the subject and the words — see src/utils/suggestions.js). The reviewer's decision, the
+    // source behind it and the points it earned are written only by /api/suggestions, so a client cannot accept its
+    // own suggestion, move a balance, or rewrite the text a reviewer already read.
+    match /suggestions/{id} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && id.size() <= 128
+        && request.resource.data.keys().hasOnly(['type','target','payload','text','uid','name','appVersion','platform','lang','status','createdAt'])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.type in ['product','edit','error','general']
+        && request.resource.data.text is string && request.resource.data.text.size() >= 5 && request.resource.data.text.size() <= 1000
+        && request.resource.data.target is map
+        && request.resource.data.target.keys().hasOnly(['kind','id','label'])
+        && request.resource.data.target.kind in ['product','route','service','school','app']
+        && str(request.resource.data.target.get('id', ''), 120)
+        && str(request.resource.data.target.get('label', ''), 120)
+        && (!('name' in request.resource.data) || str(request.resource.data.name, 80))
+        && (!('appVersion' in request.resource.data) || (request.resource.data.appVersion is string && request.resource.data.appVersion.size() <= 24))
+        && (!('platform' in request.resource.data) || str(request.resource.data.platform, 40))
+        && (!('lang' in request.resource.data) || request.resource.data.lang in ['ar','en'])
+        && (!('payload' in request.resource.data) || (request.resource.data.payload is map && request.resource.data.payload.size() <= 6));
+      allow read: if can('catalog') || can('services') || (authed() && resource.data.uid == request.auth.uid);
+      allow update, delete: if false;
+    }
     // Activity events: a closed set of names, stamped with the server clock, and one row per account per event.
     // The dashboard counts these rows («تثبيتات» is the count of install rows), so the id is fixed by the event: a
     // second write of the same event collides with the first instead of raising the number, and a name outside the

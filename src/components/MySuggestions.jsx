@@ -1,0 +1,49 @@
+import { useEffect, useState } from 'react'
+import { collection, getDocs, limit, query, where } from 'firebase/firestore'
+import { db } from '../firebase'
+import { SUGGESTION_STATUSES, SUGGESTION_TYPES } from '../utils/suggestions.js'
+
+// What happened to what I sent. A person who was told «لو اتقبل بتاخد نقاط» has to be able to see the answer, or the
+// points arrive with no visible reason. Read by the owner only (firestore.rules: read when uid == auth.uid); the
+// query filters on uid alone and sorts on the phone, so it needs no composite index.
+export default function MySuggestions({ uid, lang = 'ar' }) {
+  const en = lang === 'en'
+  const tr = (ar, english) => (en ? english : ar)
+  const [rows, setRows] = useState(null)
+  const [state, setState] = useState('idle')
+
+  useEffect(() => {
+    if (!uid) return
+    let live = true
+    setState('loading')
+    getDocs(query(collection(db, 'suggestions'), where('uid', '==', uid), limit(50)))
+      .then(snap => {
+        if (!live) return
+        const list = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+        const at = row => (row.createdAt?.toDate ? row.createdAt.toDate().getTime() : 0)
+        setRows(list.sort((a, b) => at(b) - at(a)))
+        setState('ready')
+      })
+      .catch(() => { if (live) setState('error') })
+    return () => { live = false }
+  }, [uid])
+
+  if (!uid || state === 'idle') return null
+  if (state === 'loading') return <p role="status" className="px-1 text-xs text-slate-500 dark:text-slate-400">{tr('جاري تحميل اقتراحاتك…', 'Loading your suggestions…')}</p>
+  if (state === 'error') return <p role="alert" className="px-1 text-xs text-rose-700 dark:text-rose-300">{tr('اقتراحاتك ما اتحمّلتش.', 'Your suggestions did not load.')}</p>
+  if (!rows.length) return null
+
+  const tone = { pending: 'bg-amber-100 text-amber-900 dark:bg-amber-950/40 dark:text-amber-200', accepted: 'bg-mint-wash/70 text-nile dark:bg-brand/20 dark:text-mint', rejected: 'bg-slate-200 text-slate-700 dark:bg-night dark:text-slate-300' }
+  return <div className="space-y-2">
+    <p className="px-1 text-xs font-bold text-slate-600 dark:text-slate-300">{tr('اقتراحاتي', 'My suggestions')}</p>
+    {rows.map(row => <div key={row.id} className="rounded-xl border border-line bg-white p-2.5 text-xs dark:border-night-line dark:bg-night-2">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <b className="font-bold text-nile dark:text-white">{SUGGESTION_TYPES[row.type] || tr('اقتراح', 'Suggestion')}</b>
+        <span className={'rounded-full px-2 py-0.5 font-bold ' + (tone[row.status || 'pending'] || tone.pending)}>{SUGGESTION_STATUSES[row.status || 'pending']}</span>
+        {row.points?.awarded ? <span className="font-bold text-nile dark:text-mint">+{row.points.awarded}</span> : null}
+      </div>
+      <p className="mt-1 line-clamp-2 text-slate-600 dark:text-slate-300">{row.text}</p>
+      {row.review?.decision === 'rejected' && row.review?.note ? <p className="mt-1 text-slate-500 dark:text-slate-400">{tr('سبب الرفض: ', 'Reason: ')}{row.review.note}</p> : null}
+    </div>)}
+  </div>
+}

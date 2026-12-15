@@ -22,6 +22,7 @@ import ipHandler from '../../api/ip.js'
 import notifyHandler from '../../api/notify.js'
 import promoHandler from '../../api/promo.js'
 import radarHandler from '../../api/radar.js'
+import suggestionsHandler from '../../api/suggestions.js'
 import syncSchoolsHandler from '../../api/sync-schools.js'
 import transitHandler from '../../api/transit.js'
 
@@ -36,6 +37,7 @@ const ROUTES = {
   notify: notifyHandler,
   promo: promoHandler,
   radar: radarHandler,
+  suggestions: suggestionsHandler,
   'sync-schools': syncSchoolsHandler,
   transit: transitHandler
 }
