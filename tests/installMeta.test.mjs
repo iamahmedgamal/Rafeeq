@@ -107,6 +107,6 @@ test('the built install page, when a build is present, agrees with version.json'
     assert.ok(html.includes('آخر إصدار منشور للتحميل مش متاح'))
     assert.doesNotMatch(html, /حمّل رفيق \d+\./)
   }
-  assert.match(html, /أندرويد 8 أو أحدث/)
+  assert.match(html, /أندرويد 7 أو أحدث/)
   assert.doesNotMatch(html, /<!--APK_/, 'built page still carries a placeholder')
 })
