@@ -10,7 +10,8 @@ shot() { adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null; echo "shot $1"; 
 tap() { adb shell input tap "$1" "$2" >/dev/null 2>&1 || echo "tap failed $1 $2"; sleep "${3:-4}"; echo "tap $1 $2"; }
 
 adb install -r /tmp/apk/app-release.apk
-adb shell am start -n "$PKG/.MainActivity" >/dev/null 2>&1 || adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+adb shell am start -W -n "$PKG/.MainActivity" | tail -3
+adb shell pidof "$PKG" || echo "APP NOT RUNNING"
 sleep 14
 shot 00-launch
 
