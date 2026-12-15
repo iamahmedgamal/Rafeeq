@@ -23,27 +23,14 @@ const isAdminPreview=()=>{try{return new URLSearchParams(location.search).get('a
 // Ahmed, 9 Dec (17:11 video): the app is white now. The first run used to come up dark, and the Nov 30 default
 // followed the phone, so a phone in dark mode turned the intro, the notifications and the assistant sheet dark
 // green. The default is light.
-// 10 Dec, main: «شيل فاتح/غامق/تلقائي وسيب فاتح بس» - one setting in one place. The mode picker is gone from the
-// first-run sheet and from «حسابي», so a stored dark is no longer someone's live choice: it would strand them in a
-// mode they cannot leave. It goes light once, under its own key, next to the old auto default.
-const LIGHT_DEFAULT_KEY='rfq_light_default_2026_12_09'
-const LIGHT_ONLY_KEY='rfq_light_only_2026_12_10'
+// 16 Dec: the modes are back on the owner's word, so there is no one-way pass any more. A stored 'dark', 'amoled' or
+// 'system' is what the app runs with, and a phone with nothing stored still starts light.
 function firstRunTheme(){
   if(isAdminPreview())return 'light'
+  // 16 Dec: the two one-way migrations are gone. Each of them rewrote a stored choice to light, and the owner wants
+  // the choice back, so a saved 'dark', 'amoled' or 'system' is now what the app runs with. Nothing is rewritten
+  // here: a phone keeps the value it already has, and a phone with no value still starts light.
   const saved=readTheme()
-  try{
-    // One pass over a phone that already has a theme: 'system' was the old default, not a choice, so it goes
-    // light with the default it came from. Nothing else is rewritten, and the pass never runs twice.
-    if(saved&&!localStorage.getItem(LIGHT_DEFAULT_KEY)){
-      localStorage.setItem(LIGHT_DEFAULT_KEY,'1')
-      if(saved==='system'){localStorage.setItem('theme','light');return 'light'}
-    }
-    if(saved&&saved!=='light'&&!localStorage.getItem(LIGHT_ONLY_KEY)){
-      localStorage.setItem(LIGHT_ONLY_KEY,'1')
-      localStorage.setItem('theme','light')
-      return 'light'
-    }
-  }catch{}
   if(saved)return saved
   try{if(!localStorage.getItem('rfq_theme_intro_done'))localStorage.setItem('rfq_theme_intro_pending','1')}catch{}
   return 'light'

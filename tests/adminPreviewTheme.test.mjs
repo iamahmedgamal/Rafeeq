@@ -12,14 +12,13 @@ test('the admin preview uses the app default theme and never writes the shared t
   assert.match(root, /if\(saved\)return saved/, 'an explicit saved preference is preserved')
 })
 
-// 10 Dec, main: «شيل فاتح/غامق/تلقائي وسيب فاتح بس» - one setting in one place, and no choice that leads to a theme
-// that is not built. This supersedes the 9 Dec note above: a saved dark was left alone then because the picker
-// still existed. Now nothing can set it back, so leaving it would strand someone in a mode they cannot leave.
-test('the old auto default is migrated once, and a stored dark goes light too', () => {
-  assert.match(root, /const LIGHT_DEFAULT_KEY='rfq_light_default_2026_12_09'/)
-  assert.match(root, /if\(saved==='system'\)\{localStorage\.setItem\('theme','light'\);return 'light'\}/,
-    'the old auto default is rewritten')
-  assert.match(root, /const LIGHT_ONLY_KEY='rfq_light_only_2026_12_10'/, 'the light-only pass has its own key')
-  assert.match(root, /if\(saved&&saved!=='light'&&!localStorage\.getItem\(LIGHT_ONLY_KEY\)\)/, 'a stored dark is rewritten once')
-  assert.match(root, /if\(saved&&!localStorage\.getItem\(LIGHT_DEFAULT_KEY\)\)/, 'the earlier pass still runs once')
+// 16 Dec: the owner asked for the modes back, so the two one-way passes are gone. What this test still holds is the
+// part that protects a person: the app never rewrites a stored choice, a new install still starts light, and the
+// admin preview still shows the app default without touching the shared key.
+test('no pass rewrites a stored theme, and a new install still starts light', () => {
+  assert.equal(root.includes("localStorage.setItem('theme','light')"), false, 'something still rewrites a stored theme to light')
+  assert.equal(/LIGHT_ONLY_KEY/.test(root), false, 'the light-only pass is still wired')
+  assert.equal(/if\(saved==='system'\)\{/.test(root), false, 'the auto-to-light pass is still wired')
+  assert.match(root, /const saved=readTheme\(\)\s*\n\s*if\(saved\)return saved/, 'a stored choice is what the app runs with')
+  assert.match(root, /return 'light'/, 'a phone with no choice still starts light')
 })

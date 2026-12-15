@@ -66,7 +66,7 @@ import SourcesPage from './components/SourcesPage'
 import PfPage from './components/PfPage'
 import IndependenceBanner from './components/IndependenceBanner'
 import {serviceOfficialLinks} from './utils/officialLinks'
-import {Wallet,BellOff,Ban,Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight,LayoutGrid, Camera, Crown} from 'lucide-react'
+import {Wallet,BellOff,Ban,Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,SunMoon,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight,LayoutGrid, Camera, Crown} from 'lucide-react'
 import {IcWallet,IcBag,IcCard,IcAsk,IcBolt,IcPapers,IcTransit,IcWorship,IcFamily,IcVault,IcSchool,IcEmergency,IcGoals,IcAbroad,IcHome,IcProfile} from './components/homeIcons'
 import {loadRefCollection} from './utils/refCache'
 import {runUserDataSync,startUserDataSync,RESTORED_EVENT} from './utils/userDataSyncRunner'
@@ -673,7 +673,7 @@ async function claimReferralCode(code, token) {
   } catch { return false }
 }
 
-function Profile({appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,unreadSupport=0,remoteCfg={},lang="ar",rewardGrants=[],studioAssets=[],openSourcesReq=0,accountTools,onOpenPermissions=()=>{}}){
+function Profile({theme='light',setTheme=()=>{},appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,unreadSupport=0,remoteCfg={},lang="ar",rewardGrants=[],studioAssets=[],openSourcesReq=0,accountTools,onOpenPermissions=()=>{}}){
   const en=lang==='en'
   const [themeMsg,setThemeMsg]=useState('')
   const [au,setAu]=useState(auth.currentUser),[aerr,setAerr]=useState(''),[gBusy,setGBusy]=useState(false)
@@ -982,8 +982,11 @@ function Profile({appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,u
 
     <PfGroup id="pf-look" title={en?'Appearance and haptics':'المظهر والاهتزاز'}>
       <div className="space-y-3 border-b border-line p-4 dark:border-night-line">
-        {/* 10 Dec, main: one setting in one place. The mode picker is gone from here and from the first-run sheet
-            until dark is built end to end - a choice that leads to an unfinished theme is worse than no choice. */}
+        {/* 16 Dec: the mode picker is back. The 10 Dec note said a choice that leads to an unfinished theme is worse
+            than no choice; the owner has since said the opposite out loud (7-8 Dec: themes on every screen, 30 Nov:
+            auto by default), so the choice returns and a stored value is respected. */}
+        <p className="text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Mode':'الوضع'}</p>
+        <PfSegment value={theme} onChange={setTheme} options={[['light',en?'Light':'فاتح',Sun],['dark',en?'Dark':'غامق',Moon],['amoled','AMOLED',Moon],['system',en?'Auto':'تلقائي',SunMoon]]}/>
 
 
         <p className="pt-1 text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Vibration strength':'قوة الاهتزاز'}</p>
@@ -1565,7 +1568,7 @@ const HOME_CARDS=[
 ]
 
 
-export default function SuperApp(){
+export default function SuperApp({theme='light',setTheme=()=>{}}){
   const [themeIntro,setThemeIntro]=useState(()=>{try{return localStorage.getItem('rfq_theme_intro_pending')==='1'}catch{return false}})
   useEffect(()=>{document.documentElement.classList.add('rf-app-on');return()=>document.documentElement.classList.remove('rf-app-on')},[])
   // On Wi-Fi the whole mushaf downloads by itself at first open so a page never waits.
@@ -2292,8 +2295,8 @@ export default function SuperApp(){
     {!IS_PLAY_BUILD&&<SupportChoiceDialog externalModalRef={feedbackRef} open={supportChoiceOpen} onClose={closeSupportChoice} lang={lang}/>}
     </div>
     <PfSheet open={themeIntro} onClose={closeThemeIntro} title="مظهر التطبيق">
-      {/* 10 Dec, main: light only until dark is built end to end, so this sheet is a note, not a picker. */}
-      <p className="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">رفيق فاتح دلوقتي، ومش محتاج تظبط حاجة.</p>
+      <p className="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">رفيق فاتح أو غامق أو AMOLED أو تلقائي. التلقائي بيمشي على إعداد موبايلك، يعني غامق لو موبايلك غامق. تقدر تغيّره في أي وقت من «حسابي».</p>
+      <div className="mb-3"><PfSegment value={theme} onChange={setTheme} options={[['light','فاتح',Sun],['dark','غامق',Moon],['amoled','AMOLED',Moon],['system','تلقائي',SunMoon]]}/></div>
       <button type="button" onClick={closeThemeIntro} className="w-full rounded-2xl bg-brand px-4 py-3 text-sm font-bold text-white">تمام</button>
     </PfSheet>
     <main id="app-content" tabIndex={-1}>
@@ -2325,7 +2328,7 @@ export default function SuperApp(){
           sheet for no reason; openPortal('ask') already opens the sheet through autoOpen, and the sheet covers the
           screen, so nothing is drawn behind it. Closing the sheet on this tab returns to the home screen instead of
           leaving a blank page under it (onClosed on the assistant host above). */}
-      <ProUpsellHost policy={policy} lang={lang} goToAccount={()=>{setTab('profile');ls.set('rfq_last_tab','profile')}}/>{tab==='profile'&&<div className="space-y-4"><Profile openSourcesReq={sourcesReq} accountTools={<><ProBanner lang={lang}/><SubscriptionCard lang={lang} policy={policy}/><RewardsCenter lang={lang}/></>} studioAssets={studio?.assets} rewardGrants={rewardGrants} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenPermissions={()=>setPermsIntro(true)} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang}/></div>}
+      <ProUpsellHost policy={policy} lang={lang} goToAccount={()=>{setTab('profile');ls.set('rfq_last_tab','profile')}}/>{tab==='profile'&&<div className="space-y-4"><Profile theme={theme} setTheme={setTheme} openSourcesReq={sourcesReq} accountTools={<><ProBanner lang={lang}/><SubscriptionCard lang={lang} policy={policy}/><RewardsCenter lang={lang}/></>} studioAssets={studio?.assets} rewardGrants={rewardGrants} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenPermissions={()=>setPermsIntro(true)} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang}/></div>}
       </>}
     </LazySection></div></ErrorBoundary>
     </main>
