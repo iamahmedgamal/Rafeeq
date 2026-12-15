@@ -4,6 +4,8 @@
 
 Use this checklist only after Ahmed says to publish. All Android builds are local. Never use GitHub Actions to build. Do not change the app ID, signing keys, or Google services keys.
 
+**Temporary channel until Play ships:** Ahmed's decision is to put the APK on the website as a temporary download, and only after Muse says the build is 100% ready and cleared for publishing. Nothing in this checklist authorizes a build or a release before that word; the install page stays as it is until then.
+
 ## 1. Freeze and identify the exact candidate
 
 - Pick one reviewed source commit. Record its full commit SHA and confirm the test sign-offs refer to that exact SHA.
@@ -29,6 +31,7 @@ Use this checklist only after Ahmed says to publish. All Android builds are loca
 - After step 3 succeeds, write the approved release's website `versionName` and website `versionCode` into `public/version.json`. Keep `apkUrl` pointed at the public `rafeeq.apk` latest-download alias. The website version code may intentionally differ from the Play version code; use the approved release plan, not an assumed shared number.
 - Use `scripts/write-release-version.mjs <android-plan.json>` where appropriate to keep `public/version.json`, `package.json`, and the `public/sw.js` cache name in sync. Regenerate `public/licences/index.html` with `node licences/build.mjs`; run the licence/generated-file checks and release gate. Confirm the release number fields and cache version before deploying.
 - Build the website locally. `vite.config.js` calls `scripts/install-meta.mjs` during the Vite build; it reads the latest published GitHub release and renders the release-specific version, APK size, publish date, download URL, and available SHA-256/signer section into `dist/install.html`.
+- Update the `rafeeq-eg` Cloudflare Pages environment variables `VITE_ANDROID_RELEASE_BUILD` and `VITE_ANDROID_RELEASE_VERSION` to the approved release's build and version in the same moment as the deploy. They live outside the repo and no script in the release plan writes them; left stale they announce a build that does not exist.
 - Deploy the verified website build to the Rafeeq Cloudflare Pages production project using its approved deployment path. Then read the live `/install.html` and `/version.json`, follow the actual download link, and verify the displayed version, metadata, and APK bytes match the GitHub release from step 3. Do not assume a successful deploy means its generated install page is correct.
 
 ## 5. Reconcile runtime update settings and dashboard metrics
@@ -41,6 +44,7 @@ Use this checklist only after Ahmed says to publish. All Android builds are loca
 ## 6. Publish the Play AAB only if it is in scope and approved
 
 - Build the Play variant locally from the approved source commit with `scripts/build-play-aab.sh` and the approved plan. Confirm `versionName`, Play `versionCode`, package `eg.rafeeq.app`, expected Play content exclusions (including health/medical content), and artifact integrity. Keep Play version numbering distinct from the website APK numbering where the release plan intentionally does so.
+- Read the last consumed `versionCode` from Play Console before uploading. The number in `android-src/distributed-builds.json` is a repo ledger, not Console evidence, and Play refuses a code lower than the one already served; that mistake cannot be undone.
 - Upload the exact verified AAB to the approved Play track. Verify the active track and serving version code in Play Console after review/rollout. Do not infer a serving release from a source tag, a draft, an AAB sitting locally, or a Console upload that is still in review.
 - Production access, test-track status, product activation, and any purchase test are separate gates. Do not activate a Play product or change its catalog as part of publishing an APK unless that action is separately approved.
 
