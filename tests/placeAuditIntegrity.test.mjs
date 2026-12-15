@@ -13,7 +13,7 @@ test('local watchdog does not call every valid normalized place invalid due to c
  const report=runDeterministicWatchdog();assert.ok(report.summary.totalPlaces>100);assert.ok(report.summary.invalidPlaces<report.summary.totalPlaces);assert.equal(report.summary.invalidPlaces,0);assert.match(report.summary.note,/بنية محلي/)
 })
 
-import {summarizeServiceFreshness} from '../api/automation.js'
+import {summarizeServiceFreshness} from '../server/_dataWatchdog.js'
 test('server watchdog preserves missing, malformed and old service verification dates without inventing a shared date',()=>{
  assert.deepEqual(summarizeServiceFreshness([{}, {verifiedAt:'invalid'}, {verifiedAt:'2025-01-01'}, {verifiedAt:'2026-11-20'}],new Date('2026-11-24T00:00:00Z')),{staleServicesCount:1,unverifiedServicesCount:2})
 })
