@@ -60,7 +60,10 @@ export default async function handler(req, res) {
         count: used + 1,
         updatedAt: new Date(now).toISOString()
       })
-      await fetch(`${base}:commit`, { method: 'POST', headers, body: JSON.stringify({ writes: [limitWrite] }) }).catch(() => null)
+      // The limit is abuse control, not the report itself: a refused counter write is not a reason to lose the
+      // report, but the answer is still read so the failure is visible in the logs instead of disappearing.
+      const limitCommit = await fetch(`${base}:commit`, { method: 'POST', headers, body: JSON.stringify({ writes: [limitWrite] }) }).catch(() => null)
+      if (!limitCommit || !limitCommit.ok) console.warn('[suggestions] rate-limit write refused', limitCommit?.status || 'no-response')
 
       const result = await countBarcodeMiss({
         base, path, headers,
