@@ -336,7 +336,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
           since launch, installs on the published build, installs on the one before it - lead that row, so the
           numbers a daily check reads are the first thing under the card. */}
       <div className="mb-4 flex flex-col gap-4">
-      <div className="order-2 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-3">
+      <div className="order-2 grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 xl:grid-cols-3">
         <Stat label={`تنزيلات APK ${LAUNCH_LABEL}`} value={headline.downloads == null ? 'لسه' : fmtNum(headline.downloads)} icon={Download} foot={sourceMessage(downloads.state) || headline.downloadsFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
         <Stat label="التطبيق على آخر إصدار منشور" value={headline.latest == null ? 'لسه' : fmtNum(headline.latest)} icon={Smartphone} foot={headline.latestFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
         <Stat label="التطبيق على الإصدار اللي قبله" value={headline.previous == null ? 'لسه' : fmtNum(headline.previous)} icon={History} foot={headline.previousFoot} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
@@ -392,7 +392,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
           used to live far below it - the chart under the release strip and a collapsed details block, the version
           split in the bottom row of cards. */}
 
-      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 items-start gap-4 xl:grid-cols-3">
         <div className="min-w-0 xl:col-span-2">
           <Card actions={<div className="flex flex-wrap items-center gap-2"><span className="text-xs text-slate-500 dark:text-slate-400">نطاق الرسم</span><Segmented value={range} onChange={setRange} options={[['launch', 'من الإطلاق'], ['7', '7 أيام'], ['30', '30 يوم'], ['90', '90 يوم']]} /></div>} title={chartView === 'first' ? (serverFirst ? 'أول فتح للتطبيق يومياً' : 'أول ظهور في السجلات يومياً') : 'نشاط التطبيق يومياً'} subtitle={chartView === 'first' ? `${rangeLabel} بتوقيت القاهرة ${serverRows?(seriesIsProd?(chartIsFlat?'من العدّ اليومي على الخادم، بيئة الإنتاج بس':`من العدّ اليومي على الخادم، بيئة الإنتاج بس من ${ENV_STAMPED_FROM.version} (${ENV_STAMPED_FROM.date})`):'من العدّ اليومي على الخادم'):'من سجلات التطبيق المحمّلة'}، مش تاريخ إنشاء الحساب` : `أحداث استخدام مسجلة، مش أشخاص فريدين · ${rangeLabel} بتوقيت القاهرة ${serverRows?(seriesIsProd?'من العدّ اليومي على الخادم، بيئة الإنتاج بس':'من العدّ اليومي على الخادم'):`من أحدث ${eventsCap} حدث، بيئة الإنتاج بس`}`}>
             <div className="mb-3 inline-flex rounded-xl border border-line p-0.5 text-xs font-bold dark:border-night-line" role="group" aria-label="نوع الرسم">

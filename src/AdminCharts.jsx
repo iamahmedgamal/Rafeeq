@@ -1,3 +1,4 @@
+import { arDateTime as arDate } from './utils/dateFormat'
 function SvgLineChart({title,data=[],labels=[],stroke='#4F8D71',fill='rgba(79,141,113,0.14)'}){
   const w=300,h=104,padX=18,padY=18
   const max=Math.max(1,...data)
@@ -37,7 +38,8 @@ export default function AdminCharts({ users = [], tickets = [], events = [], red
     const d = new Date(Date.now() - (6 - i) * 86400000)
     return d.toISOString().slice(0, 10)
   })
-  const labels = days.map(d => d.slice(5))
+  // The axis printed 12-09: a machine date read month-first. The dashboard has one date shape and it is words.
+  const labels = days.map(d => arDate(d))
   const dailyUsers = days.map(day => users.filter(u => String(u.firstSeen || '').slice(0, 10) === day).length)
 
   const dailyEvents = days.map(day => events.filter(e => {
