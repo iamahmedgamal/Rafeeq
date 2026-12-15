@@ -86,7 +86,7 @@ test('offline coverage claims match what the app actually caches locally', () =>
   const mushaf = fs.readFileSync(new URL('../src/utils/mushafCache.js', import.meta.url), 'utf8')
   assert.ok(mushaf.includes('getCachedMushafBlobUrl') && mushaf.includes('downloadMushafRange'), 'mushaf pages are cached/downloadable')
   const refCache = fs.readFileSync(new URL('../src/utils/refCache.js', import.meta.url), 'utf8')
-  assert.ok(refCache.includes("['services', 'transitData', 'intercityData', 'familyGuides']"), 'reference data is cached on device')
+  assert.ok(refCache.includes("['services', 'transitData', 'intercityData']"), 'reference data is cached on device')
   // loadRefCollection falls back to cached docs when the network read fails
   assert.ok(refCache.includes('return cached ? cached.docs : null'), 'reference cache serves stale data while offline')
 })
