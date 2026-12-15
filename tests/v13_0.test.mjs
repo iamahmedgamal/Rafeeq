@@ -10,7 +10,7 @@ test('V13.0 communityProfile defines 12 avatars, 3 rooms, colored tiers, and bad
   assert.ok(AVATARS.length >= 12)
     // Floor, not an exact count: this list grows when we add real data, and an exact number
   // makes the suite red for the best possible reason. (Count sweep, 2026-12-06.)
-  assert.ok(COMMUNITY_ROOMS.length >= 3, 'rooms: ' + COMMUNITY_ROOMS.length)
+  assert.ok(COMMUNITY_ROOMS.length >= 2 && !COMMUNITY_ROOMS.some(r=>r.id==='family'), 'rooms: ' + COMMUNITY_ROOMS.length)
   assert.equal(getTierForPoints(0).id, 'new')
   assert.equal(getTierForPoints(25).id, 'active')
   assert.equal(getTierForPoints(80).id, 'guide')

@@ -273,7 +273,7 @@ function AdminSession({s}){
   const [settingsReady,setSettingsReady]=useState(false)
   const settingsRaw=useRef(null),settingsForm=useRef(null),settingsCapture=useRef(false)
   const [settingsReview,setSettingsReview]=useState(null),[settingsError,setSettingsError]=useState('')
-  const [apk,setApk]=useState(''),[notice,setNotice]=useState(''),[playUrl,setPlayUrl]=useState(''),[fbUrl,setFbUrl]=useState(''),[igUrl,setIgUrl]=useState(''),[ttUrl,setTtUrl]=useState(''),[ytUrl,setYtUrl]=useState(''),[adminDark,setAdminDark]=useState(()=>{try{const saved=localStorage.getItem('rfq_admin_dark');return saved===null?true:saved==='1'}catch{return true}}),[latestBuild,setLatestBuild]=useState('')
+  const [apk,setApk]=useState(''),[notice,setNotice]=useState(''),[playUrl,setPlayUrl]=useState(''),[fbUrl,setFbUrl]=useState(''),[igUrl,setIgUrl]=useState(''),[ttUrl,setTtUrl]=useState(''),[ytUrl,setYtUrl]=useState(''),[threadsUrl,setThreadsUrl]=useState(''),[xUrl,setXUrl]=useState(''),[adminDark,setAdminDark]=useState(()=>{try{const saved=localStorage.getItem('rfq_admin_dark');return saved===null?true:saved==='1'}catch{return true}}),[latestBuild,setLatestBuild]=useState('')
   const [labelsCfg,setLabelsCfg]=useState({}),[communityTags,setCommunityTags]=useState(POST_TAGS),[newTagLabel,setNewTagLabel]=useState(''),[fbOn,setFbOn]=useState(true),[fbDays,setFbDays]=useState('3')
   const [tariffsSources,setTariffsSources]=useState({})
   const [presenceRows,setPresenceRows]=useState(null)
@@ -338,7 +338,7 @@ function AdminSession({s}){
   const [advQuietOn,setAdvQuietOn]=useState(true)
   const [advQuietFrom,setAdvQuietFrom]=useState('23:00')
   const [advQuietTo,setAdvQuietTo]=useState('06:30')
-  const [advCats,setAdvCats]=useState({smartAdhkar:'silent',smartFasting:'silent',smartServices:'off',smartFamily:'off',smartGeneral:'off'})
+  const [advCats,setAdvCats]=useState({smartAdhkar:'silent',smartFasting:'silent',smartServices:'off',smartGeneral:'off'})
   const [updText,setUpdText]=useState('')
   const [prayerAudioOverrides,setPrayerAudioOverrides]=useState({Fajr:'',Dhuhr:'',Asr:'',Maghrib:'',Isha:''})
   const [disabledTones,setDisabledTones]=useState([])
@@ -465,6 +465,8 @@ function AdminSession({s}){
     igUrl:igUrl.trim(),
     ttUrl:ttUrl.trim(),
     ytUrl:ytUrl.trim(),
+    threadsUrl:threadsUrl.trim(),
+    xUrl:xUrl.trim(),
     latestBuild:Number(latestBuild)||0,
     tariffsSources,
     radioStreamOverride:radioOverride.trim(),
@@ -537,7 +539,7 @@ function AdminSession({s}){
     finally{image?.close()}
   }
 
-  const currentSettingsForm=()=>({...buildSettingsPayload(),...Object.fromEntries(LANDING_COPY_KEYS.map(key=>[key+'En',(landingEnglish[key]||'').trim()]))})
+  const currentSettingsForm=()=>({...buildSettingsPayload()})
   useEffect(()=>{if(settingsCapture.current){settingsForm.current=currentSettingsForm();settingsCapture.current=false}})
   const settingsDirty=settingsReady&&settingsForm.current&&Object.keys(changedSettings(settingsForm.current,currentSettingsForm())).length>0
   useAdminDraftProtection(!!settingsReview||!!settingsDirty,saving&&!!settingsReview)
@@ -548,13 +550,13 @@ function AdminSession({s}){
       if(!Object.keys(after).length){setMsg('مفيش تغيير في الحقول المختارة.');return}
       if(Object.hasOwn(after,'customFaqs'))validateWebsiteFaqs(after.customFaqs)
       if(after.tariffsSources&&Object.values(after.tariffsSources).some(source=>(source?.url||source?.verifiedAt)&&(!isValidHttpsUrl(source?.url)||!/^\d{4}-\d{2}-\d{2}$/.test(source?.verifiedAt||'')||Date.parse(source.verifiedAt)>Date.now())))throw Error('كل تعريفة موثقة محتاجة رابط HTTPS وتاريخ مراجعة صالح.')
-      if(['fbUrl','igUrl','ttUrl','ytUrl','shareUrl'].some(key=>after[key]&&!isValidHttpsUrl(after[key])))throw Error('استخدم روابط HTTPS صالحة.')
+      if(['fbUrl','igUrl','ttUrl','ytUrl','threadsUrl','xUrl','shareUrl'].some(key=>after[key]&&!isValidHttpsUrl(after[key])))throw Error('استخدم روابط HTTPS صالحة.')
       if(after.communityPointsRules&&Object.values(after.communityPointsRules).some(value=>!Number.isInteger(value)||value<0))throw Error('قواعد النقط محتاجة عدد صحيح غير سالب لكل قيمة مقروءة.')
       setSettingsError('');setSettingsReview({section,after,expected:settingsFieldSnapshot(settingsRaw.current,Object.keys(after))})
     }catch(e){console.warn('settings propose failed:',e?.code||e);setMsg(/[\u0600-\u06FF]/.test(failureText(e, 'ar', ''))?e.message:'مش عرفنا نراجع الإعدادات، جرّب تاني')}
   }
   const saveAllSettings=(section='الإعدادات')=>proposeSettings(section,Object.keys(buildSettingsPayload()))
-  const saveWebsiteSettings=()=>proposeSettings('الموقع',[...LANDING_COPY_KEYS,...LANDING_COPY_KEYS.map(key=>key+'En'),'landingShowMockups','landingShowPlans','landingShowFaq','landingShowSupport','fbUrl','igUrl','ttUrl','ytUrl','customFaqs','shareMessage','shareUrl','proPriceMonthly','proPriceYearly'])
+  const saveWebsiteSettings=()=>proposeSettings('الموقع',[...LANDING_COPY_KEYS,'landingShowMockups','landingShowPlans','landingShowFaq','landingShowSupport','fbUrl','igUrl','ttUrl','ytUrl','threadsUrl','xUrl','customFaqs','shareMessage','shareUrl','proPriceMonthly','proPriceYearly'])
   const confirmSettings=async()=>{
     if(pendingAction.current||!settingsReview||settingsError)return
     pendingAction.current=true;setSaving(true)
@@ -669,7 +671,7 @@ function AdminSession({s}){
     if(Object.hasOwn(result,'settings')&&sourceHasData(settings.state)){
       settingsRaw.current=apd;settingsCapture.current=true
       setSettingsReady(true)
-      setAdvEnabled(apd.advicePolicy?.enabled!==false);setAdvMax(Number.isInteger(apd.advicePolicy?.maxPerDay)?apd.advicePolicy.maxPerDay:3);setUpdNoticeOn(apd.advicePolicy?.updateNotice!==false);{const sp=sanitizeAdvicePolicy(apd.advicePolicy);setAdvQuietOn(sp.quiet.enabled);setAdvQuietFrom(sp.quiet.from);setAdvQuietTo(sp.quiet.to);setAdvCats(sp.categoryDefaults);setUpdText(sp.updateText)};setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setLatestBuild(String(apd.latestBuild||''));setTariffsSources(apd.tariffsSources||{});setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'');setWelcomeTitle(apd.welcomeTitle||'');setDisabledTabs(Array.isArray(apd.disabledTabs)?apd.disabledTabs:[]);setProThemes(Array.isArray(apd.proThemes)?apd.proThemes:APP_THEMES.filter(t=>t.proOnly).map(t=>t.id));setMetroLine4On(!!apd.metroLine4Enabled);setMinUnameLen(String(apd.minUsernameLen||5));setVaultDays(Array.isArray(apd.vaultAlertDays)?apd.vaultAlertDays.join(','):'30,15,1,0');setCustomAvatars(Array.isArray(apd.customAvatars)?apd.customAvatars:[]);setCustomFaqs(Array.isArray(apd.customFaqs)?apd.customFaqs:[]);setCustomAdhkar(Array.isArray(apd.customAdhkar)?apd.customAdhkar:[]);setSmartTemplates(Array.isArray(apd.smartNotificationTemplates)&&apd.smartNotificationTemplates.length?apd.smartNotificationTemplates:DEFAULT_SMART_TEMPLATES);setAiOn(apd.aiEnabled!==false);setAiFreeLim(String(apd.aiDailyFreeLimit||5));setAiProLim(String(apd.aiDailyProLimit||25));setPtsCfg(readPointsRules(apd.communityPointsRules));setPlayOn(!!apd.playStoreEnabled);setWidgetsOn(apd.widgetsEnabled!==false);setUiScale(apd.uiScale||'normal');setBadgeSize(apd.badgeSize||'tiny');setLandingCta(apd.landingCta||'');setLandingBadge(apd.landingBadge||'');setLandingNotice(apd.landingNotice||'');setLandingShowMockups(apd.landingShowMockups!==false);setLandingShowPlans(apd.landingShowPlans!==false);setLandingShowFaq(apd.landingShowFaq!==false);setLandingShowSupport(apd.landingShowSupport!==false);setProPriceMonthly(String(apd.proPriceMonthly||34.99));setProPriceYearly(String(apd.proPriceYearly||299.99));setDefaultPrayerStyle(apd.defaultPrayerStyle||'voice');setDefaultAppTone(apd.defaultAppTone||'tone1');setPrayerAudioOverrides({Fajr:'',Dhuhr:'',Asr:'',Maghrib:'',Isha:'',...(apd.prayerAudioOverrides||{})});setDisabledTones(Array.isArray(apd.disabledTones)?apd.disabledTones:[]);setShareMsg(apd.shareMessage||'');setShareUrl(apd.shareUrl||SHARE_SITE)
+      setAdvEnabled(apd.advicePolicy?.enabled!==false);setAdvMax(Number.isInteger(apd.advicePolicy?.maxPerDay)?apd.advicePolicy.maxPerDay:3);setUpdNoticeOn(apd.advicePolicy?.updateNotice!==false);{const sp=sanitizeAdvicePolicy(apd.advicePolicy);setAdvQuietOn(sp.quiet.enabled);setAdvQuietFrom(sp.quiet.from);setAdvQuietTo(sp.quiet.to);setAdvCats(sp.categoryDefaults);setUpdText(sp.updateText)};setApk(apkUrl);setNotice(appNotice);setPlayUrl(apd.playStoreUrl||'');setFbUrl(apd.fbUrl||'');setIgUrl(apd.igUrl||'');setTtUrl(apd.ttUrl||'');setYtUrl(apd.ytUrl||'');setThreadsUrl(apd.threadsUrl||'');setXUrl(apd.xUrl||'');setLatestBuild(String(apd.latestBuild||''));setTariffsSources(apd.tariffsSources||{});setRadioOverride(apd.radioStreamOverride||'');setLandingTitle(apd.landingTitle||'');setLandingSubtitle(apd.landingSubtitle||'');setWelcomeTitle(apd.welcomeTitle||'');setDisabledTabs(Array.isArray(apd.disabledTabs)?apd.disabledTabs:[]);setProThemes(Array.isArray(apd.proThemes)?apd.proThemes:APP_THEMES.filter(t=>t.proOnly).map(t=>t.id));setMetroLine4On(!!apd.metroLine4Enabled);setMinUnameLen(String(apd.minUsernameLen||5));setVaultDays(Array.isArray(apd.vaultAlertDays)?apd.vaultAlertDays.join(','):'30,15,1,0');setCustomAvatars(Array.isArray(apd.customAvatars)?apd.customAvatars:[]);setCustomFaqs(Array.isArray(apd.customFaqs)?apd.customFaqs:[]);setCustomAdhkar(Array.isArray(apd.customAdhkar)?apd.customAdhkar:[]);setSmartTemplates(Array.isArray(apd.smartNotificationTemplates)&&apd.smartNotificationTemplates.length?apd.smartNotificationTemplates:DEFAULT_SMART_TEMPLATES);setAiOn(apd.aiEnabled!==false);setAiFreeLim(String(apd.aiDailyFreeLimit||5));setAiProLim(String(apd.aiDailyProLimit||25));setPtsCfg(readPointsRules(apd.communityPointsRules));setPlayOn(!!apd.playStoreEnabled);setWidgetsOn(apd.widgetsEnabled!==false);setUiScale(apd.uiScale||'normal');setBadgeSize(apd.badgeSize||'tiny');setLandingCta(apd.landingCta||'');setLandingBadge(apd.landingBadge||'');setLandingNotice(apd.landingNotice||'');setLandingShowMockups(apd.landingShowMockups!==false);setLandingShowPlans(apd.landingShowPlans!==false);setLandingShowFaq(apd.landingShowFaq!==false);setLandingShowSupport(apd.landingShowSupport!==false);setProPriceMonthly(String(apd.proPriceMonthly||34.99));setProPriceYearly(String(apd.proPriceYearly||299.99));setDefaultPrayerStyle(apd.defaultPrayerStyle||'voice');setDefaultAppTone(apd.defaultAppTone||'tone1');setPrayerAudioOverrides({Fajr:'',Dhuhr:'',Asr:'',Maghrib:'',Isha:'',...(apd.prayerAudioOverrides||{})});setDisabledTones(Array.isArray(apd.disabledTones)?apd.disabledTones:[]);setShareMsg(apd.shareMessage||'');setShareUrl(apd.shareUrl||SHARE_SITE)
       setLandingEnglish(Object.fromEntries(LANDING_COPY_KEYS.map(key=>[key,typeof apd[key+'En']==='string'?apd[key+'En']:''])))
       setLabelsCfg(apd.labels||{});setCommunityTags(Array.isArray(apd.communityTags)&&apd.communityTags.length?apd.communityTags:POST_TAGS);setFbOn(apd.feedbackEnabled!==false);setFbDays(String(apd.feedbackIntervalDays||3))
     }
@@ -1168,7 +1170,7 @@ function AdminSession({s}){
 
           {tab==='services'&&<AdminServices canEdit={can(s,'services')}/>}
 
-          {tab==='radar'&&can(s,'services')&&<AdminRadar canPublishFamily={can(s,'catalog')||can(s,'settings')} canPublishTips={can(s,'outbound')}/>}
+          {tab==='radar'&&can(s,'services')&&<AdminRadar canPublishTips={can(s,'outbound')}/>}
           {tab==='automation'&&(can(s,'services')||can(s,'settings'))&&<AdminAutomation canReviewSchools={can(s,'catalog')||can(s,'services')} canReviewCommunity={can(s,'community')} setMsg={setMsg}/>}
           {tab==='transit'&&can(s,'catalog')&&<AdminTransit go={go} publishedBuild={latestBuild}/>}
           {tab==='promos'&&<AdminPromos canApprove={role==='owner'} canManagePricing={role==='owner'} managePricing={can(s,'settings')}/>}
@@ -1202,7 +1204,7 @@ function AdminSession({s}){
             {!staticLoading&&!settingsReady&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">إعدادات الموقع ما اتحمّلتش. <Button size="sm" onClick={loadStatic}>حاول تاني</Button></p>}
             {settingsReady&&![landingTitle,landingSubtitle,landingNotice,landingBadge,landingCta,...Object.values(landingEnglish||{})].some(v=>String(v||'').trim())&&<p role="status" className="mb-3 rounded-xl bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">القراءة نجحت، بس مفيش نصوص للموقع متخزّنة. الموقع بيعرض نصه الافتراضي دلوقتي. اكتب نص في أي خانة والحفظ هيتفتح.</p>}
             <Segmented value={websiteSection} onChange={setWebsiteSection} options={ [['copy','النصوص'],['sections','الأقسام والأسئلة'],['links','الروابط والأسعار']] }/>
-            {websiteSection==='copy'&&<Card title="النصوص بالعربي والإنجليزي">
+            {websiteSection==='copy'&&<Card title="النصوص بالعربي">
               <div className="grid gap-3 sm:grid-cols-2">
                 {[
                   ['landingTitle','العنوان الرئيسي',landingTitle,setLandingTitle],
@@ -1212,12 +1214,9 @@ function AdminSession({s}){
                   ['landingCta','زر التحميل',landingCta,setLandingCta]
                 ].map(([key,label,value,setValue])=>{
                   const arDefault = landingCopyDefault(key,'ar')
-                  const enDefault = landingCopyDefault(key,'en')
                   return <div key={key} className="grid gap-2 rounded-xl bg-paper p-3 dark:bg-night">
                   <label className="grid gap-1 text-xs font-bold">{label} بالعربي<input className={inp} value={value} placeholder={settingsReady?arDefault:''} onChange={e=>setValue(e.target.value)} /></label>
                   {settingsReady&&!String(value||'').trim()&&<span className="text-xs font-normal text-slate-500 dark:text-slate-400" data-testid="inherited-copy">{arDefault?<>الموروث: «<bdi>{arDefault}</bdi>» — ده اللي الزائر بيشوفه دلوقتي.</>:'مفيش نص مخزّن، والموقع مش بيعرض حاجة هنا.'}</span>}
-                  <label className="grid gap-1 text-xs font-bold">{label} بالإنجليزي<input className={inp} dir="ltr" lang="en" value={landingEnglish[key]||''} placeholder={settingsReady?enDefault:''} onChange={e=>setLandingEnglish(old=>({...old,[key]:e.target.value}))} /></label>
-                  {settingsReady&&!String(landingEnglish[key]||'').trim()&&<span className="text-xs font-normal text-slate-500 dark:text-slate-400" data-testid="inherited-copy-en">{enDefault?<>الموروث بالإنجليزي: «<bdi dir="ltr">{enDefault}</bdi>» — ده اللي الزائر بيشوفه دلوقتي.</>:'مفيش نص إنجليزي مخزّن، والموقع مش بيعرض حاجة هنا.'}</span>}
                 </div>})}
               </div>
             </Card>}
@@ -1226,7 +1225,7 @@ function AdminSession({s}){
                 <legend className="mb-1 text-xs font-bold">اللي بيظهر للزوّار</legend>
                 <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">المعلّم بيظهر في صفحة الموقع، وغير المعلّم مخفي. دي مش تنقّل بين أقسام.</p>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  {[[landingShowMockups,setLandingShowMockups,'معاينة الشاشات'],[landingShowPlans,setLandingShowPlans,'الباقات'],[landingShowFaq,setLandingShowFaq,'الأسئلة الشائعة'],[landingShowSupport,setLandingShowSupport,'رابط الدعم في تذييل الموقع']].map(([checked,setChecked,label])=>
+                  {[[landingShowMockups,setLandingShowMockups,'معاينة الشاشات'],[landingShowPlans,setLandingShowPlans,'الباقات'],[landingShowFaq,setLandingShowFaq,'الأسئلة الشائعة'],[landingShowSupport,setLandingShowSupport,'قسم «ادعم رفيق» في الموقع']].map(([checked,setChecked,label])=>
                     <label key={label} className="flex min-h-11 items-center gap-2 text-sm accent-brand"><input type="checkbox" checked={checked} onChange={e=>setChecked(e.target.checked)}/>{label}<span className="text-xs text-slate-500 dark:text-slate-400">{checked?'ظاهر':'مخفي'}</span></label>)}
                 </div>
                 <p className="mt-2 text-xs text-slate-500 dark:text-slate-400" data-testid="support-toggle-page-stays">المفتاح ده بيخفي لينك «ادعمنا» من تذييل الموقع بس. صفحة الدعم نفسها بتفضل شغالة على <bdi dir="ltr">/support/</bdi>، واللينك المباشر عليها بيفضل يفتح.</p>
@@ -1240,7 +1239,7 @@ function AdminSession({s}){
               subtitle="أسعار الباقات المعتمدة بتتعدل من الاشتراكات والمدفوعات. الموقع بيستخدم الأسعار هنا لو إعدادات التسعير المستقلة مش متاحة.">
               <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">كل الروابط لازم تبدأ بـ https:// · سيب أي خانة فاضية لو مش عايزها تظهر.</p>
               <div className="grid gap-3 sm:grid-cols-2">
-                {[[fbUrl,setFbUrl,'فيسبوك','https://www.facebook.com/'],[igUrl,setIgUrl,'إنستجرام','https://www.instagram.com/'],[ttUrl,setTtUrl,'تيك توك','https://www.tiktok.com/@'],[ytUrl,setYtUrl,'يوتيوب','https://www.youtube.com/@'],[shareUrl,setShareUrl,'رابط الدعوة',SHARE_SITE]].map(([value,setValue,label,placeholder])=>
+                {[[fbUrl,setFbUrl,'فيسبوك','https://www.facebook.com/'],[igUrl,setIgUrl,'إنستجرام','https://www.instagram.com/'],[ttUrl,setTtUrl,'تيك توك','https://www.tiktok.com/@'],[ytUrl,setYtUrl,'يوتيوب','https://www.youtube.com/@'],[threadsUrl,setThreadsUrl,'ثريدز','https://www.threads.com/@'],[xUrl,setXUrl,'إكس','https://x.com/'],[shareUrl,setShareUrl,'رابط الدعوة',SHARE_SITE]].map(([value,setValue,label,placeholder])=>
                   <label key={label} className="grid gap-1 text-xs font-bold">{label}<input className={inp} dir="ltr" inputMode="url" placeholder={placeholder} value={value} onChange={e=>setValue(e.target.value)} /></label>)}
                 {(()=>{const raw=String(shareUrl||'').trim();if(!raw)return null;let host='';try{host=new URL(raw).hostname}catch{return null}const canonical=new URL(SHARE_SITE).hostname;if(!host||host===canonical)return null;return <p className="text-xs font-normal text-amber-800 dark:text-amber-200 sm:col-span-2" data-testid="share-host-warning">{`رابط الدعوة على مضيف تاني (${host})، والمضيف الحالي للموقع ${canonical}. مش هيمنع الحفظ، والروابط اللي اتشاركت قبل كده بتفضل شغالة، بس كل دعوة جديدة هتتولد على ${host} طول ما القيمة دي متسجلة.`}</p>})()}
                 <label className="grid gap-1 text-xs font-bold">رسالة الدعوة ({'{CODE}'})<textarea className={inp} rows={2} value={shareMsg} onChange={e=>setShareMsg(e.target.value)}/><span className="text-xs font-normal text-slate-500 dark:text-slate-400">{'{CODE}'} هو كود دعوة المستخدم، وبيتستبدل بكوده لما يبعت الدعوة.</span></label>

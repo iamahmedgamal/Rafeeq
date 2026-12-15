@@ -3,7 +3,7 @@ import { hasArabicIndicDigits, isValidHttpsUrl, isValidIsoDate } from './dataVal
 // Public, content-only overrides for the website feature cards and short notes on train cards.
 // Anything missing or invalid falls back to the built-in text. Validation here runs in the browser,
 // so it is a content guard, not server enforcement.
-export const SITE_FEATURE_IDS = ['services', 'transit', 'worship', 'family', 'cards', 'products', 'ai']
+export const SITE_FEATURE_IDS = ['services', 'transit', 'worship', 'cards', 'products', 'ai']
 export const SITE_LIMITS = { title: 60, body: 280, note: 240, trains: 60 }
 
 const text = (value, max) => {

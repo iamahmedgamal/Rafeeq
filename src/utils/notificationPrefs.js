@@ -121,8 +121,8 @@ export const APP_TONES=[
 
 // Dashboard-controlled limits for advice notifications. Prayer and the user's own reminders are
 // never affected. Out-of-range or missing values fall back to the safe defaults.
-const ADVICE_CATS=['smartAdhkar','smartFasting','smartServices','smartFamily','smartGeneral']
-const ADVICE_CAT_DEFAULTS={smartAdhkar:'silent',smartFasting:'silent',smartServices:'off',smartFamily:'off',smartGeneral:'off'}
+const ADVICE_CATS=['smartAdhkar','smartFasting','smartServices','smartGeneral']
+const ADVICE_CAT_DEFAULTS={smartAdhkar:'silent',smartFasting:'silent',smartServices:'off',smartGeneral:'off'}
 const HHMM=/^([01]\d|2[0-3]):[0-5]\d$/
 export function sanitizeAdvicePolicy(raw){
   const n=Number(raw?.maxPerDay)
@@ -224,7 +224,6 @@ export const DEFAULT_NOTIF_PREFS={
   renewalReminders:false,
   smartAdhkar:'silent',
   smartFasting:'silent',
-  smartFamily:'off',
   smartServices:'off',
   smartGeneral:'off',
   quietHours:{enabled:true,from:'23:00',to:'06:30'}
@@ -234,7 +233,7 @@ export const DEFAULT_NOTIF_PREFS={
 // limited by these rules. Advice, tips and promotions are opt-in, capped per day and held back
 // during quiet hours.
 export const MAX_ADVICE_PER_DAY=3
-const ADVICE_PRIORITY={smartAdhkar:1,smartFasting:2,smartServices:3,smartFamily:4,smartGeneral:5}
+const ADVICE_PRIORITY={smartAdhkar:1,smartFasting:2,smartServices:3,smartGeneral:4}
 
 // Which advice templates stay scheduled. Rank each template against the others that fire on
 // the same weekdays and keep it only if it is inside the daily cap on all of its days.
@@ -258,7 +257,7 @@ function migrateNotifPrefs(p){
   try{
     if(localStorage.getItem(NOTIF_MIGRATION_KEY))return p
     localStorage.setItem(NOTIF_MIGRATION_KEY,'1')
-    const next={...p,smartFamily:'off',smartServices:'off',smartGeneral:'off',quietHours:p.quietHours||DEFAULT_NOTIF_PREFS.quietHours}
+    const next={...p,smartServices:'off',smartGeneral:'off',quietHours:p.quietHours||DEFAULT_NOTIF_PREFS.quietHours}
     localStorage.setItem(KEY,JSON.stringify(next))
     return next
   }catch{return p}
@@ -299,7 +298,6 @@ export function getNotifPrefs(){
       quietHours:p.quietHours&&typeof p.quietHours==='object'?p.quietHours:adviceDefaultsFromPolicy().quietHours,
       smartAdhkar:['sound','silent','off'].includes(p.smartAdhkar)?p.smartAdhkar:getAdvicePolicy().categoryDefaults.smartAdhkar,
       smartFasting:['sound','silent','off'].includes(p.smartFasting)?p.smartFasting:(p.fasting===false?'off':getAdvicePolicy().categoryDefaults.smartFasting),
-      smartFamily:['sound','silent','off'].includes(p.smartFamily)?p.smartFamily:getAdvicePolicy().categoryDefaults.smartFamily,
       smartServices:['sound','silent','off'].includes(p.smartServices)?p.smartServices:getAdvicePolicy().categoryDefaults.smartServices,
       smartGeneral:['sound','silent','off'].includes(p.smartGeneral)?p.smartGeneral:getAdvicePolicy().categoryDefaults.smartGeneral
     }

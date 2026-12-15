@@ -15,22 +15,28 @@ test('landing uses the approved download configuration with an HTTPS fallback', 
   assert.equal(resolveLandingSettings({ apkUrl: 'javascript:alert(1)' }, null, 'ar', 'http://example.test/file').apkUrl, undefined)
 })
 
-test('landing reflects languages, complete FAQ translations and the mockup switch', () => {
+test('landing is Arabic only: stored English copy is ignored on purpose, complete FAQs and the mockup switch', () => {
+  // Ahmed 2026-12-15: «الموقع عربي بس». English fields may still sit in stored
+  // settings, but resolveLandingSettings must never surface them, whatever
+  // language is requested. This asserts the ignoring, not just its absence.
   const config = {
     landingTitle: ' دليل رفيق ', landingTitleEn: ' Rafeeq guide ',
-    landingSubtitle: 'عربي بس',
+    landingSubtitle: 'عربي بس', landingSubtitleEn: 'Arabic only',
     landingShowMockups: false,
     customFaqs: [null, { q: 'سؤال', a: 'إجابة', qEn: 'Question', aEn: 'Answer' }, { q: 'سؤال تاني', a: 'إجابة تانية', qEn: 'Incomplete' }]
   }
   const ar = resolveLandingSettings(config, null, 'ar', apk)
   const en = resolveLandingSettings(config, null, 'en', apk)
   assert.equal(ar.copy.landingTitle, 'دليل رفيق')
-  assert.equal(en.copy.landingTitle, 'Rafeeq guide')
-  assert.equal(en.copy.landingSubtitle, '')
+  assert.equal(en.copy.landingTitle, 'دليل رفيق', 'an English request still gets the Arabic title')
+  assert.equal(en.copy.landingSubtitle, 'عربي بس', 'the stored English subtitle is ignored')
+  assert.equal(JSON.stringify(en).includes('Rafeeq guide'), false, 'no stored English copy leaks into the result')
+  assert.equal(JSON.stringify(en).includes('Question'), false, 'no stored English FAQ leaks into the result')
   // 2026-12-14: removed by owner decision - the mockup always shows. The switch is gone from
   // src/site/settings.js (showMockups is true unconditionally).
+  assert.equal(ar.showMockups, true)
   assert.equal(ar.customFaqs.length, 2)
-  assert.deepEqual(en.customFaqs, [['Question', 'Answer']])
+  assert.deepEqual(en.customFaqs, [['سؤال', 'إجابة'], ['سؤال تاني', 'إجابة تانية']], 'FAQs stay Arabic and complete-pair filtering uses the Arabic fields')
 })
 
 test('independent pricing takes priority over older landing prices', () => {

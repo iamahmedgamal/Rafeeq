@@ -5,7 +5,7 @@ const read = path => fs.readFileSync(new URL('../' + path, import.meta.url), 'ut
 
 test('Quick Actions modal lock follows rendered visibility and clears stale open/drag state', () => {
   const source = read('src/components/LifeTimeline.jsx')
-  assert.match(source, /const hasActions = \['worship','bills','family','vault','transit'\]\.some/)
+  assert.match(source, /const hasActions = \['worship','bills','vault','transit'\]\.some/)
   assert.match(source, /const visible = open && hasActions/)
   assert.match(source, /useModal\(visible,/)
   assert.match(source, /if \(hasActions\) return\s+setOpen\(false\)\s+dragRef\.current\.active = false/)

@@ -146,7 +146,7 @@ Licence: none. Trademark, shown only to identify the company or product. See the
 
 Marks owned by their owners, shown for identification only.
 
-61 file(s):
+60 file(s):
 - `assets/public/brand-logos/firstparty-amazon.svg`
 - `assets/public/brand-logos/firstparty-ariel.png`
 - `assets/public/brand-logos/firstparty-cadbury.svg`
@@ -202,7 +202,6 @@ Marks owned by their owners, shown for identification only.
 - `assets/public/brand-logos/batch2-olympic-electric.png`
 - `assets/public/brand-logos/batch2-oxi.png`
 - `assets/public/brand-logos/batch2-pampers.png`
-- `assets/public/brand-logos/batch2-panda.png`
 - `assets/public/brand-logos/batch2-papia.png`
 - `assets/public/brand-logos/batch2-signal.png`
 - `assets/public/brand-logos/batch2-tiger.png`

@@ -10,7 +10,7 @@ export const MAX_TITLE = 80
 export const MAX_BODY = 400
 export const SEND_CONCURRENCY = 25
 export const MAX_BROADCAST_TOKENS = 5000
-export const NOTIFY_TABS = ['home', 'bills', 'vault', 'inbox', 'support', 'community', 'services', 'worship', 'family', 'transit', 'abroad']
+export const NOTIFY_TABS = ['home', 'bills', 'vault', 'inbox', 'support', 'community', 'services', 'worship', 'transit', 'abroad']
 
 // Broadcast to everyone needs the "outbound" permission. "tickets" staff may only notify specific users.
 export function canSend(staffPerms, all) {

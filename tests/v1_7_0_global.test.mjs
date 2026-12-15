@@ -90,7 +90,7 @@ test('V1.7.0 Dashboard Web Data Extraction Studio & Brand Identity v2.0', () => 
   assert.ok(APP_THEMES.length >= 13, 'themes: ' + APP_THEMES.length)
   assert.equal( getAvatarById('av_25').shape, 'nile_felucca')
   assert.equal( getAvatarById('av_26').shape, 'islamic_lantern')
-  assert.equal( getAvatarById('av_29').shape, 'doctor_care')
+  assert.equal(AVATARS.some(a => a.id === 'av_29'), false) // family doctor removed with «بيتك»
   assert.equal(PRAYER_VOICES.Fajr.channelId, 'rafeeq_prayer_voice_fajr_v7')
   assert.equal(APP_TONES[0].channelId, 'rafeeq_family_default_v2') // custom tones removed 05/12/2026
   assert.ok(LEGACY_NOTIFICATION_CHANNELS.includes('rafeeq_prayer_voice_fajr_v4'))

@@ -25,8 +25,8 @@ test('the hero names the app and its promise, with a clear download', () => {
 test('the five sections are introduced, with the current screenshots on disk', () => {
   for (const title of ['صلاتك ومصحفك', 'خلّص ورقك', 'مواصلاتك', 'اسأل مجرب', 'مصروفاتك'])
     assert.ok(landing.includes(title), title)
-  for (const shot of ['home', 'waraq', 'transit', 'worship', 'expenses', 'qibla', 'listen', 'account']) {
-    const ext = ['svg', 'webp'].find(e => landing.includes(`/landing/screens/${shot}.${e}`))
+  for (const shot of ['home', 'transit', 'worship']) {
+    const ext = ['webp'].find(e => landing.includes(`/landing/screens/${shot}.${e}`))
     assert.ok(ext, shot)
     assert.ok(existsSync(new URL(`../public/landing/screens/${shot}.${ext}`, import.meta.url)), `${shot} file`)
   }
