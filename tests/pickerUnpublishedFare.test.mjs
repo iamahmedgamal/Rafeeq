@@ -20,9 +20,9 @@ test('no row carries a fare field that is not an amount', () => {
 test('a row with no published fare says so and prints no price', () => {
   const unpublished = PUBLIC_BUSES.filter(row => row.fareUnpublished === true && !row.hidden)
   // Corridor 910 was merged into 912 because the 2021 and 2025 editions printed the same route twice, removed rather than hidden.
-  assert.equal(unpublished.length, 206)
+  assert.equal(unpublished.length, 201)
   // plus the hidden rows, which are out of the list and carry no amount either
-  assert.equal(PUBLIC_BUSES.filter(row => row.fareUnpublished === true && row.hidden).length, 16)
+  assert.equal(PUBLIC_BUSES.filter(row => row.fareUnpublished === true && row.hidden).length, 21)
   for (const row of unpublished) {
     assert.equal(row.fare, undefined, `${row.id} keeps a fare while marked unpublished`)
     const shown = fareDisplay(row)
@@ -40,7 +40,7 @@ test('the missing fare is explained once for the section, not once per row', () 
   assert.match(CTA_FARE_SECTION_NOTE, /لا تطبع أجرة/)
   // Only the rows whose note says something the section line cannot say keep a per-row sentence.
   const noted = PUBLIC_BUSES.filter(row => row.fareUnpublished === true && row.fareNote && !row.hidden)
-  assert.deepEqual(noted.map(row => row.id).sort(), ['pubbus_057', 'pubbus_058', 'pubbus_060'])
+  assert.deepEqual(noted.map(row => row.id).sort(), ['pubbus_058', 'pubbus_060'])
   for (const row of noted) assert.equal(/السعر غير مؤكد/.test(row.fareNote), false, row.id)
 })
 

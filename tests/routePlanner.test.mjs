@@ -66,11 +66,13 @@ test('«أرخص طريقة»: أرخص أجرة معلنة أولًا', () => {
 })
 
 test('البديل بخط الأتوبيس بيرجع بيانات منظمة، مش جوه الجملة', () => {
-  const answer = answerRouteQuery('من الجيزة للمعادي')
+  // The M10 route was corrected on 15 December 2026: it never served Giza-Maadi, so the planner no longer offers it
+  // there. The query moved to a pair a published line does serve, and the assertions stay on the structured shape.
+  const answer = answerRouteQuery('من التحرير لحدائق الأهرام')
   assert.ok(Array.isArray(answer.alternatives) && answer.alternatives.length > 0)
   const bus = answer.alternatives[0]
   assert.equal(bus.mode, 'bus')
-  assert.match(bus.line, /M10|نقل جماعي/)
+  assert.ok(answer.alternatives.some(a => /^M\d+$/.test(a.line)), 'خط مواصلات مصر المصحح يظهر كبديل منظم')
   assert.equal(bus.scheduleKnown, false)
   assert.doesNotMatch(answer.sentence, /وفيه كمان خط أتوبيس/, 'البديل ما يتكررش في الجملة')
 })

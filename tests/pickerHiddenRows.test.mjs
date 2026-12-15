@@ -31,7 +31,10 @@ test('no hidden row is a Giza row carrying a fare', () => {
 })
 
 test('a hidden row prints no amount anywhere, not just in its fare field', () => {
-  const price = /\d+\s*(ج|جنيه|ج\.م)/
+  // An amount is a number and a currency word: «13 ج», «13 جنيه», «13 ج.م». A bare «ج» that opens an Arabic
+  // word is a place name, not money — «707 جاردينيا سيتي» is Gardenia City on line 707, and reading it as a
+  // price hid a real leak behind a false one.
+  const price = /\d+\s*(?:جنيه|ج\.م|ج(?![\u0621-\u064A]))/
   const leaks = PUBLIC_BUSES.filter(r => r.hidden).filter(r => price.test(JSON.stringify({
     route: r.route, no: r.no, from: r.from, to: r.to, note: r.note,
     hiddenReason: r.hiddenReason, hiddenSourceReason: r.hiddenSourceReason, fare: r.fare,

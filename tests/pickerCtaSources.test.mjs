@@ -36,6 +36,7 @@ test('the rows no official document prints are out of the list and recorded verb
     'pubbus_059', 'pubbus_072', 'pubbus_062', 'pubbus_073',
     'pubbus_new_1101', 'pubbus_new_1010', 'pubbus_new_982', 'pubbus_new_988',
     'pubbus_new_120', 'pubbus_new_andalus', 'pubbus_078',
+    'pubbus_057', 'egy_only_ng117', 'egy_only_ng341', 'egy_only_mbQ22', 'egy_only_mb',
   ].sort()
   // hide, do not delete: the row keeps every field and the app leaves it out of the list
   const hidden = PUBLIC_BUSES.filter(row => row.hidden).map(row => row.id).sort()
@@ -49,7 +50,7 @@ test('the rows no official document prints are out of the list and recorded verb
 })
 
 test('the count is the count', () => {
-  // 637 in the bundle, 621 in the list: 16 unsourced rows are hidden, not gone. Corridor 910 was merged into 912 because the 2021 and 2025 editions printed the same route twice, removed rather than hidden.
+  // 637 in the bundle, 616 in the list: 21 unsourced rows are hidden, not gone. Corridor 910 was merged into 912 because the 2021 and 2025 editions printed the same route twice, removed rather than hidden.
   assert.ok(PUBLIC_BUSES.length >= 637, `bus rows dropped to ${PUBLIC_BUSES.length}`)
-  assert.equal(PUBLIC_BUSES.filter(row => !row.hidden).length, 621)
+  assert.equal(PUBLIC_BUSES.filter(row => !row.hidden).length, 616)
 })

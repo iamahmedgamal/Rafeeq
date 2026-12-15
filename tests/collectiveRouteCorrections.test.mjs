@@ -15,7 +15,17 @@ test('ten exact collective family route corrections retain source page/date and 
 // 626 moved to 638: 13 rows added and one duplicate dropped across the Cairo and Giza collective corrections.
 // Corridor 910 was merged into 912 because the 2021 and 2025 editions printed the same route twice, removed rather than hidden.
 test('96 Cairo and Giza dated route additions do not invent current operations, fares, pins or schedules',()=>{const rows=PUBLIC_BUSES.filter(x=>x.id?.startsWith('cairo_collective_'));assert.equal(rows.length,96);assert.ok(PUBLIC_BUSES.length>=637,`bus rows dropped to ${PUBLIC_BUSES.length}`);assert.equal(new Set(rows.map(x=>x.id)).size,96);for(const r of rows){assert.equal(r.currentOperationConfirmed,false);assertNoFare(r);assert.equal(r.lat,undefined);assert.equal(r.dep,undefined);assert.equal(r.schedule,undefined);assert.equal(r.sourceDocumentDate,'2026-03-12');assert.ok(r.route.includes(r.from));assert.ok(r.route.includes(r.to));assert.equal(PUBLIC_BUSES.filter(x=>x.no===r.no).length,1)}assert.equal(get('G1').from,'حدائق أكتوبر');assert.equal(get('G2').from,'حدائق أكتوبر');assert.equal(get('2001').to,'غرب شبرا الخيمة');assert.equal(get('2002').to,'هضبة الهرم');assert.equal(get('74').reviewedAt,'2026-11-26');assertNoFare(get('74'))})
-test('unbound operator route conflicts are not silently merged by number',()=>{assert.equal(PUBLIC_BUSES.filter(x=>x.no==='M7').length,1);assert.ok(PUBLIC_BUSES.find(x=>x.no==='M7').route.includes('الرحاب'));assert.equal(PUBLIC_BUSES.find(x=>x.no==='M10').sourceDocumentDate,undefined)})
+test('unbound operator route conflicts are not silently merged by number',()=>{
+  assert.equal(PUBLIC_BUSES.filter(x=>x.no==='M7').length,1)
+  // 15 December 2026: the five M lines kept their numbers but their routes were wrong, so the published corridor
+  // replaced them and the old route is kept in routePrevious. The assertion follows the correction instead of
+  // pinning the corridor that was never published.
+  const m7=PUBLIC_BUSES.find(x=>x.no==='M7')
+  assert.ok(m7.route.includes('حدائق الأهرام'))
+  assert.ok(m7.routePrevious.includes('الرحاب'))
+  assert.equal(m7.sources.length,3)
+  assert.equal(PUBLIC_BUSES.find(x=>x.no==='M10').sourceDocumentDate,undefined)
+})
 
 test('page-eight airport, Giza and October references keep explicit source date without current fare claims',()=>{for(const no of ['333','380','381','404','421','424','505','555','606','700','701','702','705','706','707','755']){const r=get(no);assert.equal(r.sourcePage,8);assert.equal(r.sourceDocumentDate,'2026-03-12');assert.equal(r.currentOperationConfirmed,false);assertNoFare(r);assert.equal(r.fareVerifiedAt,undefined);assert.equal(PUBLIC_BUSES.filter(x=>x.no===r.no).length,1)}assert.equal(get('606').from,'البراجيل');assert.ok(get('606').route.includes('محطة قطارات بشتيل'));assert.equal(get('381').from,'مطار القاهرة');assert.equal(get('700').to,'الحي السادس بمدينة 6 أكتوبر');assert.equal(get('701').to,'مطار القاهرة');assert.equal(get('707').to,'ميدان الجيزة')})
 
