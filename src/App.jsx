@@ -2083,23 +2083,26 @@ export default function SuperApp(){
       {t:'صلاتك ومصحفك أوفلاين',d:'مصحف كامل، بيحمّل الصفحات وقت القراءة، مواقيت الصلاة والأذان، وإذاعة القرآن.'}
     ]
     const curSlide=slides[onbStep]||slides[0]
-    return <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center p-6 text-right" dir="rtl">
-      <div className="mb-2 flex justify-start">
-        <button type="button" onClick={handleDisclaimerAgree} className="inline-flex min-h-11 items-center rounded-xl border border-slate-400/40 px-3.5 text-[13px] font-bold text-slate-500 dark:text-slate-400">تخطّي</button>
+    // Ahmed, 15 Dec (after 2.11.2/455: «الألوان تعبانة»): the first screen a person meets is dark, not a white card
+    // floating in a pale page. The card fills the space between the skip row and the legal line instead of sitting in
+    // the middle of two large empty bands, and the one action is the app's green.
+    return <div className="mx-auto flex min-h-[100dvh] w-full max-w-md flex-col bg-[#091D20] p-4 text-right" dir="rtl">
+      <div className="flex justify-start">
+        <button type="button" onClick={handleDisclaimerAgree} className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-3.5 text-[13px] font-bold text-slate-300">تخطّي</button>
       </div>
-      <div className="rounded-[28px] border border-softgray bg-white p-6 shadow-sm dark:border-night-line dark:bg-night-2">
+      <div className="mt-2 flex min-h-0 flex-1 flex-col justify-center rounded-[28px] border border-white/10 bg-white/5 p-6">
         <div className="mb-4 flex justify-center"><Logo s={72}/></div>
-        <h1 className="text-center text-2xl font-bold text-ink dark:text-softgray">{curSlide.t}</h1>
-        <p className="mt-2 text-center text-xs leading-6 text-slate-600 dark:text-slate-300">{curSlide.d}</p>
-        <div className="mt-4 flex justify-center gap-1.5">{slides.map((_,i)=><span key={i} className={'h-2 rounded-full transition-all '+(onbStep===i?'w-6 bg-brand':'w-2 bg-slate-200 dark:bg-slate-700')}/>)}</div>
+        <h1 className="text-center text-2xl font-bold text-white">{curSlide.t}</h1>
+        <p className="mt-2 text-center text-xs leading-6 text-slate-300">{curSlide.d}</p>
+        <div className="mt-4 flex justify-center gap-1.5">{slides.map((_,i)=><span key={i} className={'h-2 rounded-full transition-all '+(onbStep===i?'w-6 bg-brand':'w-2 bg-white/20')}/>)}</div>
         <div className="mt-5 flex gap-2">
           {onbStep<2
             ?<button type="button" className="w-full rounded-2xl bg-brand py-3.5 text-sm font-bold text-white" onClick={()=>setOnbStep(s=>s+1)}>التالي</button>
-            :<button type="button" className="w-full rounded-2xl bg-nile py-3.5 text-sm font-bold text-white dark:bg-brand" onClick={handleDisclaimerAgree}>موافق، يلا بينا</button>}
+            :<button type="button" className="w-full rounded-2xl bg-brand py-3.5 text-sm font-bold text-white" onClick={handleDisclaimerAgree}>موافق، يلا بينا</button>}
         </div>
       </div>
       {/* Ahmed, 8 Dec: the legal line sat inside the promise. It stands alone now, under the card. */}
-      <p className="mt-4 text-center text-xs leading-6 text-slate-500 dark:text-slate-400">رفيق تطبيق مصري مستقل ولا يمثل جهة رسمية.</p>
+      <p className="mt-3 text-center text-xs leading-6 text-slate-400">رفيق تطبيق مصري مستقل ولا يمثل جهة رسمية.</p>
     </div>
   }
 

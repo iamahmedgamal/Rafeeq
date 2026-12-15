@@ -21,17 +21,17 @@ function Row({ icon: I, title, note, hint, state, busy, actionLabel, onAction, a
   const granted = state === 'granted'
   return (
     <li className="flex items-start gap-3 py-3">
-      <span className={'grid h-10 w-10 shrink-0 place-items-center rounded-xl ' + (granted ? 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-brand-light' : 'bg-mint-wash text-brand-ink dark:bg-brand/15 dark:text-brand-light')}><I size={19} /></span>
+      <span className={'grid h-10 w-10 shrink-0 place-items-center rounded-xl ' + (granted ? 'bg-brand/20 text-brand-light' : 'bg-white/10 text-brand-light')}><I size={19} /></span>
       <div className="min-w-0 flex-1">
-        <p className="text-[14px] font-bold text-nile dark:text-white">{title}</p>
-        <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{note}</p>
-        {!granted && !error && hint && <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{hint}</p>}
+        <p className="text-[14px] font-bold text-white">{title}</p>
+        <p className="mt-0.5 text-xs leading-5 text-slate-300">{note}</p>
+        {!granted && !error && hint && <p className="mt-0.5 text-xs leading-5 text-slate-300">{hint}</p>}
         {!granted && state !== 'checking' && (action || <button type="button" disabled={busy} aria-busy={busy || undefined} onClick={onAction} className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-brand/30 bg-mint-wash px-4 text-xs font-bold text-brand-ink transition active:scale-[0.99] disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400 dark:border-brand/40 dark:bg-brand/15 dark:text-brand-light">{busy ? <><Loader2 size={14} className="motion-safe:animate-spin" aria-hidden="true" />{actionLabel}</> : actionLabel}</button>)}
         {/* The reason a permission was refused belongs in the row it happened in, where the person is
             looking, not in a toast that leaves before they have read it. */}
-        {error && <p role="alert" className="mt-1.5 text-xs font-bold leading-5 text-rose-600 dark:text-rose-400">{error}</p>}
+        {error && <p role="alert" className="mt-1.5 text-xs font-bold leading-5 text-rose-400">{error}</p>}
       </div>
-      {granted && <CheckCircle2 size={18} className="mt-2 shrink-0 text-brand dark:text-brand-light" />}
+      {granted && <CheckCircle2 size={18} className="mt-2 shrink-0 text-brand-light" />}
     </li>
   )
 }
@@ -179,11 +179,14 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-5" role="dialog" aria-modal="true" aria-label={en ? 'App permissions' : 'صلاحيات التطبيق'}>
-      <div ref={panel} tabIndex={-1} dir={en ? 'ltr' : 'rtl'} className="flex max-h-[85vh] w-full max-w-sm flex-col overflow-hidden rounded-3xl bg-white text-start shadow-xl dark:bg-night-2">
-        <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-2 pt-6">
-        <h3 className="text-lg font-bold text-nile dark:text-white">{en ? 'Let us set Rafeeq up on your phone' : 'خلينا نظبط رفيق على موبايلك'}</h3>
-        <p className="mb-2 mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{en ? 'A quick setup so the important services work properly. You can skip it now and come back any time from «Account».' : 'شوية ظبط سريع عشان الخدمات المهمة تشتغل صح. تقدر تتخطى دلوقتي وترجع لهم في أي وقت من «حسابي».'}</p>
-        <ul className="divide-y divide-line dark:divide-night-line">
+      <div ref={panel} tabIndex={-1} dir={en ? 'ltr' : 'rtl'} className="flex max-h-[85vh] w-full max-w-sm flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#091D20] text-start text-white shadow-xl">
+        <div className="flex justify-start px-6 pt-4">
+          <button type="button" onClick={() => onClose('skip')} className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-3.5 text-xs font-semibold text-slate-300">{en ? 'Skip' : 'تخطي'}</button>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-2 pt-2">
+        <h3 className="text-lg font-bold text-white">{en ? 'Let us set Rafeeq up on your phone' : 'خلينا نظبط رفيق على موبايلك'}</h3>
+        <p className="mb-2 mt-1 text-xs leading-5 text-slate-300">{en ? 'A quick setup so the important services work properly. You can skip it now and come back any time from «Account».' : 'شوية ظبط سريع عشان الخدمات المهمة تشتغل صح. تقدر تتخطى دلوقتي وترجع لهم في أي وقت من «حسابي».'}</p>
+        <ul className="divide-y divide-white/10">
           <Row icon={MapPin} title={en ? 'Location (GPS)' : 'الموقع (GPS)'} note={en ? 'So prayer times and the weather match your exact place.' : 'عشان مواقيت الصلاة والطقس يتظبطوا على مكانك بالظبط.'} state={loc} busy={busy === 'loc'} hint={native && loc === 'denied' ? refusedBefore : ''} actionLabel={native && loc === 'denied' ? (en ? 'Open settings' : 'افتح الإعدادات') : (en ? 'Allow location' : 'اسمح بالموقع')} onAction={askLocation} error={locErr} />
           {native && sdk >= 31 && exact === 'off' && <Row icon={AlarmClock} title={en ? 'Alarms and reminders' : 'المنبهات والتذكيرات'} note={en ? 'Without it Android can delay the adhan and your reminders by minutes. It is asked together with the notifications, and you can change it any time from Account.' : 'من غيرها أندرويد ممكن يأخر الأذان وتذكيراتك دقايق. بنطلبها مع الإشعارات في نفس الخطوة، وتقدر تغيّرها في أي وقت من «حسابك».'} state={exact === 'ok' ? 'granted' : 'unknown'} busy={busy === 'exact'} actionLabel={notifBlocked ? (en ? 'Open settings' : 'افتح الإعدادات') : (en ? 'Allow exact alarms' : 'اسمح بالمنبهات الدقيقة')} onAction={notifBlocked ? openNotificationSettings : askExactAlarms} error={notifBlocked ? exactBlockedNote : ''} />}
           <Row icon={BellRing} title={en ? 'Notifications' : 'الإشعارات'} note={en ? 'So the adhan alert and your important reminders arrive on time.' : 'عشان يوصلك تنبيه الأذان وتنبيهاتك المهمة في ميعادها.'} state={notif} busy={busy === 'notif'} hint={native && notif === 'denied' ? refusedBefore : ''} actionLabel={native && notif === 'denied' ? (en ? 'Open settings' : 'افتح الإعدادات') : (en ? 'Allow notifications' : 'اسمح بالإشعارات')} onAction={askNotifications} error={notifErr} />
@@ -207,8 +210,7 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
           </p>
         )}
         </div>
-        <div className="flex items-center justify-between gap-2 border-t border-line px-6 py-3 dark:border-night-line">
-          <button type="button" onClick={() => onClose('skip')} className="inline-flex min-h-11 items-center px-2 text-xs font-semibold text-slate-500">{en ? 'Skip' : 'تخطي'}</button>
+        <div className="flex items-center justify-end gap-2 border-t border-white/10 px-6 py-3">
           <button type="button" onClick={() => onClose('start')} className="min-h-11 rounded-xl bg-brand px-5 py-2.5 text-xs font-bold text-white">{en ? "Let's start" : 'يلا نبدأ'}</button>
         </div>
       </div>
