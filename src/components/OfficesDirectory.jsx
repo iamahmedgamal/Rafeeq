@@ -11,6 +11,7 @@ import {collection,doc,getDocFromServer,getDocsFromServer,limit,orderBy,query,st
 import {db} from '../firebase'
 import {OFFICE_PAGE_LIMIT,OFFICE_SOURCE_TIMEOUT_MS,mergeOfficeRows,officeSliceFilters,officeSliceText} from '../utils/officeCatalogSource'
 import {publishedPoint} from '../utils/coordQuality'
+import {PUBLISHED_ADDRESSES} from '../data/publishedAddresses'
 import PlaceLocationQuality from './PlaceLocationQuality'
 
 const CAT_LABEL={civil:'سجلات مدنية',traffic:'مرور',tax:'مأموريات ضرائب',courts:'محاكم'}
@@ -39,7 +40,8 @@ export default function OfficesDirectory({id,lang='ar'}){
   const [showAll,setShowAll]=useState(false)
   const cursor=useRef(null),epoch=useRef(0),lock=useRef(false)
   // The bundled directory is the fallback, not the source: it loads only when the server read fails.
-  const loadBundle=()=>import('../data/officesDirectory').then(m=>m.OFFICES_DIRECTORY).catch(()=>[])
+  // عنوان منشور على نطاق جهة بياخد أولوية على العنوان الفاضي، ومصدره بيفضل معاه
+  const loadBundle=()=>import('../data/officesDirectory').then(m=>m.OFFICES_DIRECTORY.map(r=>{const a=PUBLISHED_ADDRESSES[r.id];return a&&!r.address?{...r,address:a.address,publishedAddress:{src:a.src,page:a.page}}:r})).catch(()=>[])
   const loadSlice=async(append=false)=>{
     if(!cat||lock.current||(append&&!cursor.current))return
     lock.current=true
@@ -104,6 +106,7 @@ export default function OfficesDirectory({id,lang='ar'}){
           <div className="flex items-start justify-between gap-2"><b className="min-w-0 break-words text-[13px]">{fixHamza(r.name)}</b><span className={'shrink-0 rounded-full px-2 py-0.5 text-xs font-bold '+(r.official?'bg-brand/15 text-brand':'bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300')}>{r.official?trEn('مصدر رسمي', lang):trEn('أكتر من مصدر', lang)}</span></div>
           {r.group&&<p className="mt-0.5 text-slate-500 dark:text-slate-400">{r.group}</p>}
           {r.address&&<p className="mt-1 break-words">{r.address}</p>}
+          {r.publishedAddress&&<p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{trEn('العنوان من:', lang)} <a href={r.publishedAddress.src} target="_blank" rel="noopener noreferrer" className="underline">{trEn('كتيب وزارة العدل — الشهر العقاري والتوثيق', lang)}</a> <bdi className="rf-num">· {trEn('ص', lang)} {r.publishedAddress.page}</bdi></p>}
           {r.hours&&<p className="mt-1">{trEn('المواعيد:', lang)} {r.hours}</p>}
           {r.phone&&<p className="mt-1">{trEn('تليفون:', lang)} <bdi dir="ltr">{r.phone}</bdi></p>}
           {point
