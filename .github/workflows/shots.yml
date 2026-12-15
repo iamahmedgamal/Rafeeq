@@ -1,0 +1,62 @@
+name: shots
+on:
+  workflow_dispatch:
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: fetch the signed apk from the trial build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download 49651269385 --repo "$GITHUB_REPOSITORY" -n "Rafeeq-v2.11.2-Build-455-Signed-APK" -D /tmp/apk
+          ls -l /tmp/apk
+          sha256sum /tmp/apk/app-release.apk
+      - name: enable kvm
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: boot the emulator and take the frames
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            set -uo pipefail
+            adb install -r /tmp/apk/app-release.apk
+            mkdir -p shots
+            adb shell settings put global window_animation_scale 0 || true
+            adb shell am start -n eg.rafeeq.app/.MainActivity || adb shell monkey -p eg.rafeeq.app -c android.intent.category.LAUNCHER 1
+            sleep 12
+            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml shots/ui-home.xml >/dev/null 2>&1
+            adb shell screencap -p /sdcard/s.png; adb pull /sdcard/s.png shots/00-home.png >/dev/null 2>&1
+            cp shots/ui-home.xml /tmp/ui.xml
+            i=1
+            for label in "المواصلات" "ميكروباص" "المنتجات" "الباقات" "رفيق برو" "المصحف" "الخدمات"; do
+              xy=$(python3 scripts/tap-label.py /tmp/ui.xml "$label" || true)
+              if [ -n "${xy:-}" ]; then
+                set -- $xy
+                adb shell input tap "$1" "$2"
+                sleep 4
+                adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
+                cp /tmp/ui.xml "shots/ui-$i.xml"
+                adb shell screencap -p /sdcard/s.png; adb pull /sdcard/s.png "shots/$(printf '%02d' $i)-$label.png" >/dev/null 2>&1
+                echo "tapped $label at $xy"
+              else
+                echo "no label $label on screen $i"
+              fi
+              i=$((i+1))
+            done
+            ls -l shots
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: shots-2.11.2-455
+          path: shots/
+          if-no-files-found: warn
