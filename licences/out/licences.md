@@ -224,6 +224,15 @@ Al-Azhar photograph by Muhamad Guruh Budi Hartono via Pexels. The licence does n
 1 file(s):
 - `assets/public/prayer-cards/al-azhar-night.svg`
 
+## بيانات المنتجات من Open Food Facts / Product data from Open Food Facts
+Licence: Open Database License 1.0
+
+Product data from Open Food Facts (https://world.openfoodfacts.org), available under the Open Database License (ODbL) 1.0; individual contents under the Database Contents License (DbCL) 1.0. Product images come from the same source under CC BY-SA and Rafeeq stores only their links.
+
+2 file(s):
+- `src/data/productsOpenFoodFacts.json`
+- `open-data-archive/egypt-products-open-food-facts.json`
+
 ## Licence texts
 
 - SIL Open Font License 1.1 — https://openfontlicense.org/ — `texts/OFL-1.1.txt`
@@ -235,6 +244,7 @@ Al-Azhar photograph by Muhamad Guruh Budi Hartono via Pexels. The licence does n
 - Creative Commons Attribution-ShareAlike 3.0 — https://creativecommons.org/licenses/by-sa/3.0/ — `texts/CC-BY-SA-3.0.txt`
 - Creative Commons Attribution-ShareAlike 4.0 — https://creativecommons.org/licenses/by-sa/4.0/ — `texts/CC-BY-SA-4.0.txt`
 - Pexels License — https://www.pexels.com/license/ — `texts/Pexels.txt`
+- Open Database License 1.0 — https://opendatacommons.org/licenses/odbl/1-0/ — `texts/ODbL-1.0.txt`
 
 ## Trademarks
 

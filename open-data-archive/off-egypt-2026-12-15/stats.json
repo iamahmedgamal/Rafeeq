@@ -2,23 +2,23 @@
  "dumpDate": "2026-12-15",
  "rawLines": 5798,
  "badJsonLines": 0,
- "finalProducts": 2405,
+ "finalProducts": 3902,
  "dropped": {
   "not_egypt": 900,
   "no_name": 853,
   "invalid_barcode": 55,
-  "no_brand": 1535,
-  "duplicate_brand_name": 95
+  "duplicate_brand_name": 193
  },
  "distinctBrands": 1059,
- "withImage": 924,
- "withArabicName": 226,
+ "brandMissing": 1497,
+ "withImage": 1609,
+ "withArabicName": 852,
  "withOwner": 23,
  "categories": {
-  "food": 370,
-  "drinks": 168,
-  "(none)": 1857,
-  "personal": 9,
+  "food": 470,
+  "drinks": 203,
+  "(none)": 3217,
+  "personal": 11,
   "cleaning": 1
  },
  "topBrands": [
