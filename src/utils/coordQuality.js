@@ -2,6 +2,7 @@ import {hasCatalogCoordinates} from './catalogBrowse.js'
 import {isValidHttpsUrl} from './dataValidation.js'
 import {COORD_QUALITY_OVERRIDES} from '../data/coordQualityOverrides.js'
 import {PUBLISHED_POINTS} from '../data/publishedPoints.js'
+import {OFFICIAL_POINTS} from '../data/officialPoints.js'
 
 // درجة دقة الموقع: القيمة اللي جاية من ملف الإحداثيات (coord_quality) لو موجودة،
 // وإلا تتشتق من الحقول اللي المكان بيحملها أصلاً (coordinatesVerified + coordinateSourceUrl).
@@ -15,7 +16,7 @@ function hostOf(url){
 }
 
 // نقطة منشورة لمكتب مالوش lat/lng في الداتا. مفتاحها id الصف، وكل نقطة معاها رابط مصدرها.
-export function publishedPoint(id){return PUBLISHED_POINTS[id]||null}
+export function publishedPoint(id){return OFFICIAL_POINTS[id]||PUBLISHED_POINTS[id]||null}
 
 // الإحداثي اللي الشاشة تستخدمه: إحداثي الصف نفسه لو موجود، وإلا النقطة المنشورة، وإلا مفيش.
 export function resolvePlaceCoordinates(place){
