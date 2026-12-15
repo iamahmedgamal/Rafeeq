@@ -21,7 +21,7 @@ test('the row column is not called a user when a guest sits in it', () => {
 // the truth by the next person. What carries the limit now is a number on the screen: how many Google rows sit inside
 // how many loaded rows, plus the server's total, printed on every render whatever the filter is.
 test('the users screen opens on Google and says how much of the population that is', () => {
-  assert.ok(users.includes("const [prov, setProv] = useState('google.com')"), 'the provider filter opens on Google')
+  assert.ok(users.includes("const [prov, setProv] = useState('all')"), 'the provider filter opens on everyone')
   assert.ok(!users.includes('Opens on everyone'), 'the comment that argued for the old default is gone')
   assert.ok(users.includes('<option value="all">كل طرق التسجيل</option>'), 'every provider is still one click away')
   const line = users.split('\n').find(row => row.includes('users-count-line')) || ''

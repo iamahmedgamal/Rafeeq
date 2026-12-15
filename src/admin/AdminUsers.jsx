@@ -54,11 +54,10 @@ const byLastSeen = (a, b) => {
 export default function AdminUsers({ d, loading, reload, openUser360, exportCsv, isOwner = false, pageInfo, onLoadMore, paging }) {
   const metricNow = useMetricClock()
   const [q, setQ] = useState('')
-  // Opens on Google: Ahmed asked for it («عايز الديفولت هو جوجل يظهرلي بدال كله», 9 Dec). A later review wanted «الكل»
-  // on open, but flipping a default he asked for is his call, not a review's, so it stays until he says otherwise. The
-  // count line under the toolbar prints the slice and the server total on every render whatever the filter is, and an
-  // active filter shows as a chip that clears in one press, so the default costs nothing either way.
-  const [prov, setProv] = useState('google.com')
+  // Opens on «الكل». It opened on Google because that was asked for once («عايز الديفولت هو جوجل يظهرلي بدال كله»), but
+  // the review Ahmed put in charge of these decisions reversed it: a filter applied on open hides the rest of the
+  // records behind a chip nobody pressed. The count line prints the slice and the server total whatever the filter is.
+  const [prov, setProv] = useState('all')
   // A provider filter that counts the first page only would print «6 من 50» and read as 12% of the population. While a
   // provider is selected the screen pages the rest in by itself, up to a guard, so the number under the toolbar is a
   // count over every loaded record; until it finishes, the line says pages are still missing.
