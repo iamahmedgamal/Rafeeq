@@ -229,8 +229,10 @@ Licence: Open Database License 1.0
 
 Product data from Open Food Facts (https://world.openfoodfacts.org), available under the Open Database License (ODbL) 1.0; individual contents under the Database Contents License (DbCL) 1.0. Product images come from the same source under CC BY-SA and Rafeeq stores only their links.
 
-2 file(s):
+4 file(s):
 - `src/data/productsOpenFoodFacts.json`
+- `src/data/productsOffEgypt.json`
+- `src/data/productsOffEgypt622.json`
 - `open-data-archive/egypt-products-open-food-facts.json`
 
 ## Licence texts

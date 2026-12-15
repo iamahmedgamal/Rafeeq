@@ -112,3 +112,7 @@ The country tag is not enough on its own. Egyptian companies' products are often
 A 622 prefix means GS1 Egypt issued the code to a company registered in Egypt. It does not prove where the product is made, nor that it is on a shelf today.
 
 Together the two files hold **6,407 products**. Of the 42 real Egyptian barcodes tested on 15 December, 16 resolve against the app's current product data and 38 resolve once both files are loaded; the four that still miss are Lux soap, Sunsilk shampoo, Signal toothpaste and Bounty wafer.
+
+## Shipped copies
+
+The app loads the same two files from `src/data/productsOffEgypt.json` and `src/data/productsOffEgypt622.json`, both as lazy chunks next to `src/data/productsOpenFoodFacts.json`. Keep the two copies identical when the extract is rebuilt.

@@ -445,6 +445,8 @@
       "source": "https://world.openfoodfacts.org",
       "assets": [
         "src/data/productsOpenFoodFacts.json",
+        "src/data/productsOffEgypt.json",
+        "src/data/productsOffEgypt622.json",
         "open-data-archive/egypt-products-open-food-facts.json"
       ]
     }
