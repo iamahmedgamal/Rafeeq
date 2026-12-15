@@ -33,7 +33,8 @@ function firstRunTheme(){
   const saved=readTheme()
   if(saved)return saved
   try{if(!localStorage.getItem('rfq_theme_intro_done'))localStorage.setItem('rfq_theme_intro_pending','1')}catch{}
-  return 'light'
+  // Variant A, for the owner to choose: a new install opens dark.
+  return 'dark'
 }
 function useTheme(){
   const [theme,setTheme]=useState(firstRunTheme)
