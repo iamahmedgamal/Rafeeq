@@ -63,17 +63,30 @@ export const suggestionDay = (now = Date.now()) => Math.floor(Number(now) / 8640
 
 const segment = (value, max) => String(value || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, max)
 
-// The document id for one suggestion. Fixed by who sent it, what it is about and the words used, on one day:
-// a double tap, a retry, or the same correction sent twice in a day collides with the row already there instead
-// of adding a second one for a reviewer to reject as a duplicate.
-export function suggestionDocId({ uid, type, target = {}, text, now = Date.now() } = {}) {
+// The subject of a suggestion, normalised: the barcode when there is one, then the product name, then the row the
+// suggestion is about. The words a person typed are not part of it — a retry with one word changed is the same
+// request, and the reviewer should not get two rows for it.
+export function suggestionSubject({ target = {}, payload = {} } = {}) {
+  const code = String(payload?.gtin || '').replace(/\D/g, '')
+  if (code) return 'g' + code
+  const name = String(payload?.name || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')
+  if (name) return 'n' + name.slice(0, 40)
+  const id = String(target?.id || '').trim()
+  if (id) return 't' + segment(id, 40)
+  return ''
+}
+
+// The document id for one suggestion: who sent it, what it is about, on one UTC day. Nothing that changes between
+// two attempts goes in — a double tap, a retry, or the same product suggested twice in a day lands on the row that
+// is already there. Only a suggestion with no subject at all (a general idea about the app) falls back to its
+// words, because otherwise every general idea that day would collide with the first one.
+export function suggestionDocId({ uid, type, target = {}, payload = {}, text = '', now = Date.now() } = {}) {
   const parts = [
     segment(uid, 40),
     suggestionDay(now),
     segment(type, 12),
     segment(target.kind, 10),
-    segment(target.id, 30),
-    shortHash(text)
+    suggestionSubject({ target, payload }) || shortHash(text)
   ].filter(Boolean)
   return parts.join('_').slice(0, 128)
 }

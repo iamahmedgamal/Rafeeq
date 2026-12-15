@@ -25,11 +25,6 @@ async function put(path, obj) {
 const hoursAgo = h => new Date(Date.now() - h * 3600 * 1000).toISOString()
 
 const rows = [
-  ['suggestions/s_demo_product', {
-    type: 'product', text: 'جبنة رومي «الأسرة» مش موجودة في الدليل، ومكتوب عليها منتج مصري. الباركود 6223000758565.',
-    target: { kind: 'product', id: 'p-romy-osra', label: 'جبنة رومي الأسرة' }, payload: { gtin: '6223000758565', name: 'جبنة رومي الأسرة' },
-    uid: 'u_demo_sara', name: 'سارة', status: 'pending', createdAt: hoursAgo(5)
-  }],
   ['suggestions/s_demo_edit', {
     type: 'edit', text: 'خط 954 مكتوب إنه من الجيزة لوسط البلد، لكنه بقى بيقف عند محطة مترو الدقي ومش بيكمل. الأجرة 6 جنيه مش 5.',
     target: { kind: 'route', id: '954', label: 'خط 954' }, uid: 'u_demo_mahmoud', name: 'محمود', status: 'pending', createdAt: hoursAgo(3)
@@ -49,6 +44,14 @@ const miss = (code, name, count, hours) => [`barcodeMisses/${createHash('sha256'
   gtin: code, ...(name ? { name } : {}), count, ts: hoursAgo(hours), lastAt: hoursAgo(hours / 2)
 }]
 
+async function clear(collection) {
+  const listed = await (await fetch(`${BASE}/${collection}`, { headers: { Authorization: 'Bearer owner' } })).json().catch(() => ({}))
+  for (const doc of listed.documents || []) {
+    const id = doc.name.split('/').pop()
+    await fetch(`${BASE}/${collection}/${id}`, { method: 'DELETE', headers: { Authorization: 'Bearer owner' } })
+  }
+}
+for (const collection of ['suggestions', 'barcodeMisses', 'pointsLedger', 'messages', 'communityProfiles', 'pointsBalances']) await clear(collection)
 for (const [path, obj] of rows) await put(path, obj)
 for (const [path, obj] of [miss('6221007007050', 'شاي العروسة 250 جم', 7, 6), miss('6221037090019', '', 2, 4)]) await put(path, obj)
 console.log('seeded', rows.length, 'suggestions and 2 barcode misses')

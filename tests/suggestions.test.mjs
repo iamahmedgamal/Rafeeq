@@ -9,15 +9,22 @@ import { toFsDoc } from '../server/_firebaseAdmin.js'
 
 // A suggestion's id is what stops one person's double tap from becoming two rows for a reviewer: fixed by the sender,
 // the subject and the words, on one UTC day.
-test('one suggestion, one id — same words twice in a day collide, a new day is a new row', () => {
-  const base = { uid: 'u1', type: 'product', target: { kind: 'product', id: 'p-9' }, text: 'منتج ناقص من الدليل', now: Date.UTC(2026, 11, 15, 9) }
+test('one suggestion, one id — the words can change, the subject cannot', () => {
+  const base = { uid: 'u1', type: 'product', target: { kind: 'product', id: 'p-9' }, payload: { gtin: '6223000758565', name: 'جبنة رومي' }, text: 'منتج ناقص من الدليل', now: Date.UTC(2026, 11, 15, 9) }
   const id = suggestionDocId(base)
   assert.equal(id, suggestionDocId({ ...base, now: Date.UTC(2026, 11, 15, 21) }))
+  // A retry with different words, or a second person's attempt after the text box was edited, is the same request.
+  assert.equal(id, suggestionDocId({ ...base, text: 'منتج تاني خالص', now: Date.UTC(2026, 11, 15, 18) }))
+  assert.equal(id, suggestionDocId({ ...base, payload: { gtin: '6223000758565' } }))
   assert.notEqual(id, suggestionDocId({ ...base, now: Date.UTC(2026, 11, 16, 9) }))
-  assert.notEqual(id, suggestionDocId({ ...base, text: 'منتج تاني خالص' }))
-  assert.notEqual(id, suggestionDocId({ ...base, target: { kind: 'product', id: 'p-10' } }))
+  // A different row about the same barcode is still the same subject: the barcode is what identifies the product.
+  assert.equal(id, suggestionDocId({ ...base, target: { kind: 'product', id: 'p-10' } }))
+  assert.notEqual(id, suggestionDocId({ ...base, payload: { gtin: '6223000758566' } }))
   assert.match(id, /^[A-Za-z0-9_-]+$/)
   assert.ok(id.length <= 128)
+  // A general idea has no subject but its words, so two different ideas in a day are two rows.
+  const idea = { uid: 'u1', type: 'general', target: { kind: 'app', id: '' }, now: Date.UTC(2026, 11, 15, 9) }
+  assert.notEqual(suggestionDocId({ ...idea, text: 'تنبيه ميزانية' }), suggestionDocId({ ...idea, text: 'وضع ليلي' }))
   assert.equal(shortHash('abc'), shortHash('abc'))
   assert.notEqual(shortHash('abc'), shortHash('abd'))
 })

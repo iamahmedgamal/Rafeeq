@@ -6,7 +6,7 @@ import { SUGGESTION_STATUSES, SUGGESTION_TYPES } from '../utils/suggestions.js'
 // What happened to what I sent. A person who was told «لو اتقبل بتاخد نقاط» has to be able to see the answer, or the
 // points arrive with no visible reason. Read by the owner only (firestore.rules: read when uid == auth.uid); the
 // query filters on uid alone and sorts on the phone, so it needs no composite index.
-export default function MySuggestions({ uid, lang = 'ar' }) {
+export default function MySuggestions({ uid, lang = 'ar', refreshKey = 0 }) {
   const en = lang === 'en'
   const tr = (ar, english) => (en ? english : ar)
   const [rows, setRows] = useState(null)
@@ -26,7 +26,7 @@ export default function MySuggestions({ uid, lang = 'ar' }) {
       })
       .catch(() => { if (live) setState('error') })
     return () => { live = false }
-  }, [uid])
+  }, [uid, refreshKey])
 
   if (!uid || state === 'idle') return null
   if (state === 'loading') return <p role="status" className="px-1 text-xs text-slate-500 dark:text-slate-400">{tr('جاري تحميل اقتراحاتك…', 'Loading your suggestions…')}</p>
