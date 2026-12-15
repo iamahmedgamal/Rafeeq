@@ -1,4 +1,5 @@
 import ConnectionNotice from './admin/ConnectionNotice'
+import AdminSuggestions from './admin/AdminSuggestions'
 import AdminAudio from './admin/AdminAudio'
 import {ticketStatusLabel} from './utils/ticketLabels.js'
 import {LAUNCH_CUTOFF_DATE,LAUNCH_CUTOFF_ISO} from './admin/launchCutoff.js'
@@ -127,7 +128,7 @@ const AdminReleases=lazy(()=>import('./admin/AdminGrowth').then(m=>({default:m.A
 const NotifyTools=lazy(()=>import('./admin/AdminGrowth').then(m=>({default:m.NotifyTools})))
 import {adminApi} from './admin/api'
 import {Bot,Download,ChevronsUpDown,LogOut,Menu,Moon,Rocket,Search,Share2,Sun,UserRound,X as XIcon} from 'lucide-react'
-import {CalendarDays,LayoutDashboard,Landmark,BadgeDollarSign,Radio,LifeBuoy,Users,Bell,Activity,Shield,Train,Ticket,Settings,PanelRightClose,PanelRightOpen,GraduationCap,LockKeyhole,UserX,Globe,Volume2,MessageSquareText,Package,Bus,Ban,ShoppingBag,Gift,FileText,Image,SlidersHorizontal,BookOpen,CreditCard,Images} from 'lucide-react'
+import {CalendarDays,LayoutDashboard,Landmark,BadgeDollarSign,Radio,LifeBuoy,Users,Bell,Activity,Shield,Train,Ticket,Settings,PanelRightClose,PanelRightOpen,GraduationCap,LockKeyhole,UserX,Globe,Volume2,MessageSquareText,Package,Bus,Ban,ShoppingBag,Gift,FileText,Image,SlidersHorizontal,BookOpen,CreditCard,Images,Lightbulb} from 'lucide-react'
 
 export const PERMS={
   services:'تعديل الخدمات والأسعار',
@@ -806,6 +807,7 @@ function AdminSession({s}){
     // «التحكم» beside the screens they describe.
     ['home','نظرة عامة','today',true],
     ['tickets',`الدعم الفني`,'today',can(s,'tickets'),openCount],
+    ['suggestions','اقتراحات المستخدمين','today',can(s,'catalog')||can(s,'services')],
     ['community','المجتمع','today',canUseCommunityAdmin(s)],
     ['promos','الاشتراكات والمدفوعات','today',can(s,'settings')||can(s,'payments')],
     ['deletions','طلبات حذف الحساب','today',top],
@@ -856,7 +858,7 @@ function AdminSession({s}){
   const tabs=NAV.map(([k,l])=>[k,l])
   // What the sidebar draws, in order: a heading and the group ids under it. 'hidden' is drawn nowhere.
   const NAV_SECTIONS=[['شغل اليوم',['today']],['المستخدمون',['users']],['المحتوى',['content']],['التحكم',['control']]]
-  const TAB_ICONS={home:LayoutDashboard,tickets:LifeBuoy,community:Users,promos:CreditCard,users:UserRound,referrals:Share2,msgs:Bell,notifs:MessageSquareText,staff:Shield,services:Landmark,prices:BadgeDollarSign,cairoBusFares:Bus,brands:Ban,products:ShoppingBag,rewards:Gift,radar:Radio,data:BookOpen,transit:Train,schools:GraduationCap,family:LockKeyhole,deletions:UserX,appContent:FileText,siteContent:FileText,website:Globe,cards:Images,prayerCard:Images,profileAssets:Image,social:Share2,audio:Volume2,live:SlidersHorizontal,set:Settings,ai:Bot,releases:Rocket,packs:Package,automation:Activity,hijri:CalendarDays,export:Download,entitlements:Ticket,health:Activity,guide:BookOpen}
+  const TAB_ICONS={home:LayoutDashboard,tickets:LifeBuoy,suggestions:Lightbulb,community:Users,promos:CreditCard,users:UserRound,referrals:Share2,msgs:Bell,notifs:MessageSquareText,staff:Shield,services:Landmark,prices:BadgeDollarSign,cairoBusFares:Bus,brands:Ban,products:ShoppingBag,rewards:Gift,radar:Radio,data:BookOpen,transit:Train,schools:GraduationCap,family:LockKeyhole,deletions:UserX,appContent:FileText,siteContent:FileText,website:Globe,cards:Images,prayerCard:Images,profileAssets:Image,social:Share2,audio:Volume2,live:SlidersHorizontal,set:Settings,ai:Bot,releases:Rocket,packs:Package,automation:Activity,hijri:CalendarDays,export:Download,entitlements:Ticket,health:Activity,guide:BookOpen}
 
 
 
@@ -1196,6 +1198,7 @@ function AdminSession({s}){
           {tab==='transit'&&can(s,'catalog')&&<AdminTransit go={go} publishedBuild={latestBuild}/>}
           {tab==='promos'&&<AdminPromos canApprove={role==='owner'} canManagePricing={role==='owner'} managePricing={can(s,'settings')}/>}
           {tab==='tickets'&&can(s,'tickets')&&<AdminDesk onOpenUser={uid=>{const u=d.users.find(x=>x.uid===uid)||{uid,email:'',name:''};openUser360(u.uid||uid)}}/>}
+          {tab==='suggestions'&&(can(s,'catalog')||can(s,'services'))&&<AdminSuggestions canClearWatchers={can(s,'outbound')||can(s,'catalog')}/>}
           {tab==='community'&&canUseCommunityAdmin(s)&&<AdminCommunity onInspectUser={openUser360} canGrantPro={role==='owner'}/>}
           {tab==='msgs'&&can(s,'outbound')&&<div className="space-y-4"><NotifyTools setMsg={setMsg}/><AdminAudience canReadTickets={can(s,'tickets')}/></div>}
           {tab==='deletions'&&top&&<AdminDeletionQueue setMsg={setMsg}/>}

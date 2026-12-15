@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Flag, Share2, X } from 'lucide-react'
+import { Flag, Lightbulb, Share2, X } from 'lucide-react'
 import { alternativesFor, currentProductClassification, isValidProductImage, nameLineExtras, PRODUCT_CATEGORIES, productBrandFallback } from '../utils/products'
 import { brandCardPresentation } from '../utils/brandPresentation.js'
 import { isValidHttpsUrl } from '../utils/dataValidation'
@@ -8,6 +8,7 @@ import { reportBarcodeMiss } from '../utils/barcodeMiss'
 import { CPA_COMPLAINT_URL, rightsChecklist, changeReportTarget, sendProductReport, takeChangeReportSlot } from '../utils/productRights'
 import { arDate } from '../utils/dateFormat.js'
 import SourcesLink from './SourcesLink'
+import SuggestionSheet from './SuggestionSheet'
 
 // Bottom sheet shown when a product is tapped or a barcode is scanned.
 // Same record the directory card uses; everything the record holds is on one screen.
@@ -22,6 +23,7 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
   const en = lang === 'en'
   const tr = (ar, english) => en ? english : ar
   const [reportState, setReportState] = useState('')
+  const [sugOpen, setSugOpen] = useState(false)
   useEffect(() => {
     const onKey = event => { if (event.key === 'Escape') onClose() }
     document.addEventListener('keydown', onKey)
@@ -125,6 +127,10 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
         {reportState === 'limit' && <p role="status" className="rounded-xl bg-amber-50 p-2.5 font-semibold text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">{tr('وصلنا الحد اليومي للبلاغات من الجهاز ده. جرّب تاني بكرة.', 'The daily report limit for this device is reached. Try again tomorrow.')}</p>}
         {reportState === 'failed' && <p role="alert" className="rounded-xl bg-rose-50 p-2.5 font-semibold text-rose-800 dark:bg-rose-950/30 dark:text-rose-200">{tr('البلاغ ما اتبعتش. اتأكد من النت وجرّب تاني.', 'It did not send. Check your connection and try again.')}</p>}
       </div>}
+      <button type="button" onClick={() => setSugOpen(true)} className="rf-tap mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-line px-3 py-2 text-xs font-bold text-slate-600 dark:border-night-line dark:text-slate-300">
+        <Lightbulb size={14} aria-hidden="true"/>{tr('اقترح تعديل على بيانات المنتج (مع التفاصيل)', 'Suggest a correction with details')}
+      </button>
+      {sugOpen && <SuggestionSheet open onClose={() => setSugOpen(false)} initialType="edit" target={{ kind: 'product', id: row.id || row.gtin || '', label: displayName }} lang={lang} />}
     </div>
   </div>
   // The sheet goes through a portal in the browser so the transformed tab container cannot trap it; a render with

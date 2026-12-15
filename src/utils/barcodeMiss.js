@@ -43,18 +43,27 @@ export const silentAutoReportState = result => {
 // Returns 'sent' | 'skipped' | 'signin' | 'failed'. Never throws.
 // 'skipped' means this device already sent this code. 'signin' means the queue only takes a real
 // account, so the screen must ask for sign-in instead of claiming the code went anywhere.
-export async function reportBarcodeMiss(code, { storage, send, getUser, name } = {}) {
+export async function reportBarcodeMiss(code, { storage, send, getUser, name, appVersion } = {}) {
   if (!validMissCode(code)) return 'skipped'
   if (readSentMisses(storage).includes(code)) return 'skipped'
   const label = reportName(name)
   try {
-    const id = await sha256Hex(code)
-    if (send) await send(id, code, label)
-    else {
+    if (send) {
+      const id = await sha256Hex(code)
+      await send(id, code, label)
+    } else {
       const user = getUser ? await getUser() : await (await import('../firebase')).ensureAuth()
       if (!user || user.isAnonymous) return 'signin'
-      const [{ doc, setDoc, serverTimestamp }, { db }] = await Promise.all([import('firebase/firestore'), import('../firebase')])
-      await setDoc(doc(db, 'barcodeMisses', id), { gtin: code, ...(label ? { name: label } : {}), ts: serverTimestamp() })
+      // The report goes through the API rather than straight to Firestore: a code is one row with a counter, and
+      // only the server can move that counter without letting a client write whatever number it likes.
+      const [{ apiUrl }, token] = await Promise.all([import('./apiBase'), user.getIdToken()])
+      const response = await fetch(apiUrl('/api/suggestions'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+        body: JSON.stringify({ action: 'barcode_miss', gtin: code, ...(label ? { name: label } : {}), ...(appVersion ? { appVersion } : {}) })
+      })
+      if (response.status === 401 || response.status === 403) return 'signin'
+      if (!response.ok) throw new Error(`barcode-miss-${response.status}`)
     }
     rememberMiss(code, storage)
     return 'sent'

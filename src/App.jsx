@@ -5,6 +5,8 @@ import { arCount } from './utils/arPlural'
 import { REQUEST_TYPE_COUNT, UNPUBLISHED_TRIP_COUNT, REQUIRED_TRIP_COUNT } from './utils/arabicCount'
 import HolidaysCard from './components/HolidaysCard'
 import SupportChoiceDialog from './components/SupportChoiceDialog'
+import SuggestionSheet from './components/SuggestionSheet'
+import MySuggestions from './components/MySuggestions'
 import {feedbackDue} from './utils/feedbackTiming.js'
 import {tripToastText,TRIP_TOAST_MS} from './utils/tripNotice'
 import SocialLinks from './components/SocialLinks'
@@ -66,7 +68,7 @@ import SourcesPage from './components/SourcesPage'
 import PfPage from './components/PfPage'
 import IndependenceBanner from './components/IndependenceBanner'
 import {serviceOfficialLinks} from './utils/officialLinks'
-import {Wallet,BellOff,Ban,Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight,LayoutGrid, Camera, Crown} from 'lucide-react'
+import {Wallet,BellOff,Ban,Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight,LayoutGrid, Camera, Crown, Lightbulb} from 'lucide-react'
 import {IcWallet,IcBag,IcCard,IcAsk,IcBolt,IcPapers,IcTransit,IcWorship,IcFamily,IcVault,IcSchool,IcEmergency,IcGoals,IcAbroad,IcHome,IcProfile} from './components/homeIcons'
 import {loadRefCollection} from './utils/refCache'
 import {runUserDataSync,startUserDataSync,RESTORED_EVENT} from './utils/userDataSyncRunner'
@@ -1388,6 +1390,7 @@ function Support({tickets,listState='loading',retryTickets,capped=true,hasOlder=
   const [busy,setBusy]=useState(false)
   const u=auth.currentUser
   const [f,setF]=useState({kind:'اقتراح خدمة',name:u?.displayName||'',email:u?.email||'',text:''}),[st,setSt]=useState('')
+  const [sug,setSug]=useState(false)
   const cur=tickets.find(x=>x.id===sel)
   const thread=threadSource.ticketId===sel?threadSource.items:[]
   const threadState=threadSource.ticketId===sel?threadSource.state:'loading'
@@ -1447,6 +1450,12 @@ function Support({tickets,listState='loading',retryTickets,capped=true,hasOlder=
     {canReplyToTicket(cur)&&<div className="flex gap-2"><input disabled={busy} maxLength={900} className={box} placeholder="اكتب رسالتك..." value={draft} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>e.key==='Enter'&&reply()}/><button disabled={busy||!draft.trim()} onClick={reply} className="shrink-0 rounded-xl bg-brand px-5 text-sm font-bold text-white">{busy?'جاري الإرسال…':'إرسال'}</button></div>}
   </div>
   return <div className="space-y-3">
+    <div className={cardCls+' flex items-center justify-between gap-2'}>
+      <div><h2 className="flex items-center gap-2 font-bold"><Lightbulb size={18} className="text-brand"/>{lang==='en'?'Suggest or report':'اقترح أو بلّغ'}</h2><p className="text-xs text-slate-500 dark:text-slate-400">{lang==='en'?'A missing product, a correction to a line or a service, a wrong fact, or an idea.':'منتج ناقص، تعديل على خط أو خدمة، معلومة غلط، أو فكرة.'}</p></div>
+      <button disabled={busy} onClick={()=>setSug(true)} className="shrink-0 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white">{lang==='en'?'New suggestion':'اقتراح جديد'}</button>
+    </div>
+    {sug&&<SuggestionSheet open onClose={()=>setSug(false)} initialType="general" lang={lang}/>}
+    <MySuggestions uid={u?.uid} lang={lang}/>
     <div className={cardCls+' flex items-center justify-between gap-2'}>
       <div><h2 className="flex items-center gap-2 font-bold"><MessageSquare size={18} className="text-emerald"/>تواصل معانا</h2><p className="text-xs text-slate-500 dark:text-slate-400">اقتراح، مشكلة، أو سؤال؟ ابعت وهنرد عليك هنا في المحادثة.</p></div>
       <button disabled={busy} onClick={()=>setNw(v=>!v)} className="shrink-0 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white">{nw?'إلغاء':'رسالة جديدة'}</button>

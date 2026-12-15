@@ -1,0 +1,77 @@
+import { applyCors } from '../server/_cors.js'
+import { requireStaff } from '../server/_auth.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, partialUpdateWrite, serverError, verifyUserToken } from '../server/_firebaseAdmin.js'
+import { countBarcodeMiss, reviewSuggestion } from '../server/_suggestions.js'
+
+// How many barcode reports one account may add in an hour. The counter is what a reviewer sorts the queue by, so it
+// is worth keeping honest, and the limit lives on the account rather than on the code: the stored row never says
+// who reported a barcode.
+const BARCODE_WINDOW_MS = 60 * 60 * 1000
+const BARCODE_MAX_PER_WINDOW = 20
+
+export default async function handler(req, res) {
+  if (applyCors(req, res, 'POST, OPTIONS')) return
+  if (req.method === 'OPTIONS') return res.status(204).end()
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
+  const sa = getServiceAccount()
+  if (!sa) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })
+
+  const path = `projects/${sa.project_id}/databases/(default)/documents`
+  const base = `https://firestore.googleapis.com/v1/${path}`
+  const { action } = req.body || {}
+
+  if (action === 'review') {
+    const staff = await requireStaff(req, 'catalog')
+    if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
+    try {
+      const token = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
+      const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
+      const { id, decision, source = '', reasonCode = '', note = '', expected = '' } = req.body || {}
+      const result = await reviewSuggestion({
+        base, path, headers, suggestionId: String(id || ''), decision, source, reasonCode, note, staff, expected
+      })
+      if (result.error) return res.status(result.status).json({ error: result.error })
+      return res.status(200).json({ ok: true, points: result.points })
+    } catch (error) { return serverError(res, error) }
+  }
+
+  if (action === 'barcode_miss') {
+    const user = await verifyUserToken(req)
+    if (!user) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
+    // Anonymous sessions are free to mint, so they cannot add to a counter a reviewer uses to order the queue.
+    if (user.isAnonymous || !user.email) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل عشان يتحسب بلاغك', code: 'login_required' })
+    try {
+      const token = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
+      const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
+      const now = Date.now()
+      const limitId = `bcm_${user.uid}`
+      const limitResponse = await fetch(`${base}/rateLimits/${encodeURIComponent(limitId)}`, { headers })
+      const limitRaw = limitResponse.ok ? await limitResponse.json() : null
+      const limit = limitRaw ? fromFsDoc(limitRaw) : null
+      const windowStart = Number(limit?.windowStartMs || 0)
+      const inWindow = now - windowStart < BARCODE_WINDOW_MS
+      const used = inWindow ? Number(limit?.count || 0) : 0
+      if (used >= BARCODE_MAX_PER_WINDOW) {
+        return res.status(429).json({ error: 'بلّغت عن باركودات كتير في وقت قصير. جرّب بعد شوية.', code: 'rate_limited' })
+      }
+      const limitWrite = partialUpdateWrite(`${path}/rateLimits/${limitId}`, {
+        uid: user.uid,
+        windowStartMs: inWindow ? windowStart : now,
+        count: used + 1,
+        updatedAt: new Date(now).toISOString()
+      })
+      await fetch(`${base}:commit`, { method: 'POST', headers, body: JSON.stringify({ writes: [limitWrite] }) }).catch(() => null)
+
+      const result = await countBarcodeMiss({
+        base, path, headers,
+        gtin: req.body?.gtin,
+        name: req.body?.name,
+        appVersion: req.body?.appVersion
+      })
+      if (result.error) return res.status(result.status).json({ error: result.error })
+      return res.status(200).json({ ok: true, count: result.count })
+    } catch (error) { return serverError(res, error) }
+  }
+
+  return res.status(400).json({ error: 'طلب غير معروف' })
+}

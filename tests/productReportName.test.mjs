@@ -44,8 +44,12 @@ test('the send carries the name beside the code, and an empty name is not sent a
 
 test('the stored document takes the code, an optional name, and nothing else', () => {
   const source = fs.readFileSync(new URL('../src/utils/barcodeMiss.js', import.meta.url), 'utf8')
-  const payload = source.slice(source.indexOf("setDoc(doc(db, 'barcodeMisses'"), source.indexOf('rememberMiss(code, storage)'))
-  assert.match(payload, /\{ gtin: code, \.\.\.\(label \? \{ name: label \} : \{\}\), ts: serverTimestamp\(\) \}/)
+  // 2026-12-15: the report now goes through /api/suggestions so one code is one row with a counter. What
+  // the request carries is still the code, an optional name and an optional app version - no uid, no device,
+  // nothing about the person - and the document the server writes is bounded by the same rule as before.
+  const payload = source.slice(source.indexOf("action: 'barcode_miss'"), source.indexOf('rememberMiss(code, storage)'))
+  assert.match(payload, /gtin: code/)
+  assert.match(payload, /\.\.\.\(label \? \{ name: label \} : \{\}\)/)
   assert.doesNotMatch(payload, /uid|deviceId|email|phone/)
   const rules = fs.readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8')
   const block = rules.slice(rules.indexOf('match /barcodeMisses/{id}'), rules.indexOf('match /barcodeWatchers/{id}'))
