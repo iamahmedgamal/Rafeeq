@@ -153,7 +153,11 @@ export default function AdminSuggestions({ canClearWatchers = false }) {
             {row.target?.kind && <span className="text-xs text-slate-500">{TARGET_KIND_LABELS[row.target.kind] || row.target.kind}{row.target.id ? ` · ${row.target.id}` : ''}</span>}
             <span className="text-xs text-slate-500">{when(row.createdAt)}</span>
             {row.uid && <span className="text-xs text-slate-400">من {row.name ? row.name : String(row.uid).slice(0, 8)}</span>}
-            {item.same > 1 && <span data-testid="same-request" className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900">{item.samePeople > 1 ? `${item.samePeople} أشخاص طلبوا نفس الحاجة (${item.same} مرة)` : `اتطلب ${item.same} مرات`}</span>}
+            {item.same > 1 && <span data-testid="same-request" className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900">
+              {/* Two numbers, not one: how many people asked, and how many times. They are not the same fact, and a
+                  reviewer who reads one as the other will think a single person's retry is demand. */}
+              {item.samePeople > 1 ? `${item.samePeople} أشخاص · ${item.same} طلب` : `طلب واحد · ${item.same} محاولة`}
+            </span>}
           </div>
           <p className="mt-2 whitespace-pre-wrap break-words leading-6">{row.text}</p>
           {row.payload?.gtin && <p className="mt-1 text-xs text-slate-500" dir="ltr">GTIN {row.payload.gtin}</p>}
