@@ -539,7 +539,7 @@ function AdminSession({s}){
     finally{image?.close()}
   }
 
-  const currentSettingsForm=()=>({...buildSettingsPayload(),...Object.fromEntries(LANDING_COPY_KEYS.map(key=>[key+'En',(landingEnglish[key]||'').trim()]))})
+  const currentSettingsForm=()=>({...buildSettingsPayload()})
   useEffect(()=>{if(settingsCapture.current){settingsForm.current=currentSettingsForm();settingsCapture.current=false}})
   const settingsDirty=settingsReady&&settingsForm.current&&Object.keys(changedSettings(settingsForm.current,currentSettingsForm())).length>0
   useAdminDraftProtection(!!settingsReview||!!settingsDirty,saving&&!!settingsReview)
@@ -556,7 +556,7 @@ function AdminSession({s}){
     }catch(e){console.warn('settings propose failed:',e?.code||e);setMsg(/[\u0600-\u06FF]/.test(failureText(e, 'ar', ''))?e.message:'مش عرفنا نراجع الإعدادات، جرّب تاني')}
   }
   const saveAllSettings=(section='الإعدادات')=>proposeSettings(section,Object.keys(buildSettingsPayload()))
-  const saveWebsiteSettings=()=>proposeSettings('الموقع',[...LANDING_COPY_KEYS,...LANDING_COPY_KEYS.map(key=>key+'En'),'landingShowMockups','landingShowPlans','landingShowFaq','landingShowSupport','fbUrl','igUrl','ttUrl','ytUrl','threadsUrl','xUrl','customFaqs','shareMessage','shareUrl','proPriceMonthly','proPriceYearly'])
+  const saveWebsiteSettings=()=>proposeSettings('الموقع',[...LANDING_COPY_KEYS,'landingShowMockups','landingShowPlans','landingShowFaq','landingShowSupport','fbUrl','igUrl','ttUrl','ytUrl','threadsUrl','xUrl','customFaqs','shareMessage','shareUrl','proPriceMonthly','proPriceYearly'])
   const confirmSettings=async()=>{
     if(pendingAction.current||!settingsReview||settingsError)return
     pendingAction.current=true;setSaving(true)
@@ -1204,7 +1204,7 @@ function AdminSession({s}){
             {!staticLoading&&!settingsReady&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">إعدادات الموقع ما اتحمّلتش. <Button size="sm" onClick={loadStatic}>حاول تاني</Button></p>}
             {settingsReady&&![landingTitle,landingSubtitle,landingNotice,landingBadge,landingCta,...Object.values(landingEnglish||{})].some(v=>String(v||'').trim())&&<p role="status" className="mb-3 rounded-xl bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">القراءة نجحت، بس مفيش نصوص للموقع متخزّنة. الموقع بيعرض نصه الافتراضي دلوقتي. اكتب نص في أي خانة والحفظ هيتفتح.</p>}
             <Segmented value={websiteSection} onChange={setWebsiteSection} options={ [['copy','النصوص'],['sections','الأقسام والأسئلة'],['links','الروابط والأسعار']] }/>
-            {websiteSection==='copy'&&<Card title="النصوص بالعربي والإنجليزي">
+            {websiteSection==='copy'&&<Card title="النصوص بالعربي">
               <div className="grid gap-3 sm:grid-cols-2">
                 {[
                   ['landingTitle','العنوان الرئيسي',landingTitle,setLandingTitle],
@@ -1214,12 +1214,9 @@ function AdminSession({s}){
                   ['landingCta','زر التحميل',landingCta,setLandingCta]
                 ].map(([key,label,value,setValue])=>{
                   const arDefault = landingCopyDefault(key,'ar')
-                  const enDefault = landingCopyDefault(key,'en')
                   return <div key={key} className="grid gap-2 rounded-xl bg-paper p-3 dark:bg-night">
                   <label className="grid gap-1 text-xs font-bold">{label} بالعربي<input className={inp} value={value} placeholder={settingsReady?arDefault:''} onChange={e=>setValue(e.target.value)} /></label>
                   {settingsReady&&!String(value||'').trim()&&<span className="text-xs font-normal text-slate-500 dark:text-slate-400" data-testid="inherited-copy">{arDefault?<>الموروث: «<bdi>{arDefault}</bdi>» — ده اللي الزائر بيشوفه دلوقتي.</>:'مفيش نص مخزّن، والموقع مش بيعرض حاجة هنا.'}</span>}
-                  <label className="grid gap-1 text-xs font-bold">{label} بالإنجليزي<input className={inp} dir="ltr" lang="en" value={landingEnglish[key]||''} placeholder={settingsReady?enDefault:''} onChange={e=>setLandingEnglish(old=>({...old,[key]:e.target.value}))} /></label>
-                  {settingsReady&&!String(landingEnglish[key]||'').trim()&&<span className="text-xs font-normal text-slate-500 dark:text-slate-400" data-testid="inherited-copy-en">{enDefault?<>الموروث بالإنجليزي: «<bdi dir="ltr">{enDefault}</bdi>» — ده اللي الزائر بيشوفه دلوقتي.</>:'مفيش نص إنجليزي مخزّن، والموقع مش بيعرض حاجة هنا.'}</span>}
                 </div>})}
               </div>
             </Card>}

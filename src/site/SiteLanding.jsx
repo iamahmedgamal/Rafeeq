@@ -229,7 +229,8 @@ export default function SiteLanding() {
   // «نقرات تحميل» (download clicks, not downloads or installs): at most one per version per browser session.
   // Fire-and-forget and only for a visitor who already has a session: no sign-in is started here, so it never delays the download and adds no reads.
   const trackDl = event => { lastDownload.current = event.currentTarget; logDownloadClick(androidRelease?.version); setInstallHelp(true) }
-  const socials = [['Facebook', 'فيسبوك', cfg.fbUrl], ['Instagram', 'إنستجرام', cfg.igUrl], ['TikTok', 'تيك توك', cfg.ttUrl], ['Threads', 'ثريدز', cfg.threadsUrl], ['X', 'إكس', cfg.xUrl], ['YouTube', 'يوتيوب', cfg.ytUrl]].filter(([, , href]) => isValidHttpsUrl(href))
+  // Ahmed confirmed 2026-12-15 these are his official accounts; a dashboard value still wins.
+  const socials = [['Facebook', 'فيسبوك', cfg.fbUrl || 'https://www.facebook.com/app.rafeeq'], ['Instagram', 'إنستجرام', cfg.igUrl || 'https://www.instagram.com/app.rafeeq/'], ['TikTok', 'تيك توك', cfg.ttUrl || 'https://www.tiktok.com/@app.rafeeq'], ['Threads', 'ثريدز', cfg.threadsUrl || 'https://www.threads.com/@app.rafeeq'], ['X', 'إكس', cfg.xUrl || 'https://x.com/app_rafeeq'], ['YouTube', 'يوتيوب', cfg.ytUrl]].filter(([, , href]) => isValidHttpsUrl(href))
 
   // The five things the app is for, in the app's own words. Copy the dashboard already holds for a section
   // still wins where it exists, and a section the dashboard hid or put under maintenance stays that way.
