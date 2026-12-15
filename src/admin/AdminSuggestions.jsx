@@ -6,7 +6,7 @@ import { Button, Card, Empty, inputCls } from './ui'
 import { BarcodeMissRow } from './BarcodeMissesPanel'
 import {
   REJECT_REASONS, SUGGESTION_STATUSES, SUGGESTION_TYPES, TARGET_KIND_LABELS,
-  suggestionPoints
+  suggestionPoints, suggestionSubject
 } from '../utils/suggestions.js'
 
 // Everything people send us about Rafeeq's own data, in one queue: a missing product, a barcode the app could not
@@ -29,7 +29,7 @@ const timeOf = value => {
 const when = value => {
   const at = timeOf(value)
   if (!at) return ''
-  return new Date(at).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Cairo' })
+  return new Date(at).toLocaleString('ar-EG-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Cairo' })
 }
 const statusTone = { pending: 'bg-amber-100 text-amber-900', accepted: 'bg-emerald-100 text-emerald-900', rejected: 'bg-slate-200 text-slate-700' }
 
@@ -64,7 +64,27 @@ export default function AdminSuggestions({ canClearWatchers = false }) {
         ...suggestions.docs.map(d => ({ source: 'suggestion', id: d.id, kind: d.data().type, status: d.data().status || 'pending', at: timeOf(d.data().createdAt), row: { id: d.id, ...d.data() } })),
         ...misses.docs.map(d => ({ source: 'barcode', id: d.id, kind: 'barcode', status: 'pending', at: timeOf(d.data().ts), row: { id: d.id, ...d.data() } }))
       ].sort((a, b) => b.at - a.at)
-      setRows(list)
+      // The same request from several people is one row for the reviewer: the newest one is drawn, with how many
+      // people asked for it. Two rows saying «جبنة رومي الأسرة ناقصة» are not two decisions, they are one request
+      // that five people made.
+      const groups = new Map()
+      for (const item of list) {
+        if (item.source !== 'suggestion') continue
+        const key = [item.row.type, item.row.target?.kind || '', suggestionSubject(item.row), item.status].join('|')
+        const group = groups.get(key)
+        if (group) { group.count += 1; group.uids.add(String(item.row.uid || '')) } else groups.set(key, { count: 1, uids: new Set([String(item.row.uid || '')]) })
+        item.groupKey = key
+      }
+      const seen = new Set()
+      const merged = list.filter(item => {
+        if (item.source !== 'suggestion') return true
+        if (seen.has(item.groupKey)) return false
+        seen.add(item.groupKey)
+        item.same = groups.get(item.groupKey)?.count || 1
+        item.samePeople = groups.get(item.groupKey)?.uids.size || 1
+        return true
+      })
+      setRows(merged)
       import('../data/productsSeed').then(m => setSeed(m.EGYPT_PRODUCTS_SEED || [])).catch(() => {})
     } catch {
       setMsg('تعذّر تحميل الطابور. راجع الصلاحيات والاتصال.')
@@ -133,6 +153,7 @@ export default function AdminSuggestions({ canClearWatchers = false }) {
             {row.target?.kind && <span className="text-xs text-slate-500">{TARGET_KIND_LABELS[row.target.kind] || row.target.kind}{row.target.id ? ` · ${row.target.id}` : ''}</span>}
             <span className="text-xs text-slate-500">{when(row.createdAt)}</span>
             {row.uid && <span className="text-xs text-slate-400">من {row.name ? row.name : String(row.uid).slice(0, 8)}</span>}
+            {item.same > 1 && <span data-testid="same-request" className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900">{item.samePeople > 1 ? `${item.samePeople} أشخاص طلبوا نفس الحاجة (${item.same} مرة)` : `اتطلب ${item.same} مرات`}</span>}
           </div>
           <p className="mt-2 whitespace-pre-wrap break-words leading-6">{row.text}</p>
           {row.payload?.gtin && <p className="mt-1 text-xs text-slate-500" dir="ltr">GTIN {row.payload.gtin}</p>}

@@ -12,7 +12,7 @@ import { SUGGESTION_LIMITS, SUGGESTION_TYPES, SUGGESTION_TYPE_KEYS, suggestionDo
 // The row is written with an id fixed by the sender, the subject and the words (src/utils/suggestions.js), so a double
 // tap or the same suggestion twice in a day lands on the row already there instead of a second one. The write is
 // confirmed against the server before the screen says it arrived: a queued write is not a delivered suggestion.
-export default function SuggestionSheet({ open, onClose, initialType = 'general', target = { kind: 'app', id: '', label: '' }, lang = 'ar' }) {
+export default function SuggestionSheet({ open, onClose, onSent = () => {}, initialType = 'general', target = { kind: 'app', id: '', label: '' }, lang = 'ar' }) {
   const en = lang === 'en'
   const tr = (ar, english) => (en ? english : ar)
   const [type, setType] = useState(initialType)
@@ -39,10 +39,16 @@ export default function SuggestionSheet({ open, onClose, initialType = 'general'
         return
       }
       const body = text.replace(/\s+/g, ' ').trim()
+      // A product suggestion is about the product, even when it was started from the support tab: the target carries
+      // the barcode and the name the person typed, so the row groups with every other request for the same product
+      // instead of arriving as a nameless idea about the app.
+      const targetFor = isProduct
+        ? { kind: 'product', id: gtin.trim() || '', label: productName.trim() }
+        : target
       const payload = {
         type,
         text: body,
-        target: { kind: target.kind, id: String(target.id || '').slice(0, SUGGESTION_LIMITS.targetIdMax), label: String(target.label || '').slice(0, SUGGESTION_LIMITS.targetLabelMax) },
+        target: { kind: targetFor.kind, id: String(targetFor.id || '').slice(0, SUGGESTION_LIMITS.targetIdMax), label: String(targetFor.label || '').slice(0, SUGGESTION_LIMITS.targetLabelMax) },
         uid: user.uid,
         status: 'pending',
         createdAt: serverTimestamp()
@@ -53,10 +59,11 @@ export default function SuggestionSheet({ open, onClose, initialType = 'general'
           ...(gtin.trim() ? { gtin: gtin.trim().slice(0, 14) } : {})
         }
       }
-      const ref = doc(db, 'suggestions', suggestionDocId({ uid: user.uid, type, target, text: body }))
+      const ref = doc(db, 'suggestions', suggestionDocId({ uid: user.uid, type, target: targetFor, payload: payload.payload, text: body }))
       await setDoc(ref, payload)
       if (!(await confirmDocument({ getDocFromServer }, ref))) throw new Error('not-confirmed')
       setDone(true)
+      onSent()
     } catch (error) {
       setMsg(error?.code === 'permission-denied'
         ? tr('الاقتراح ده وصلنا قبل كده النهاردة.', 'This suggestion already reached us today.')
@@ -88,10 +95,12 @@ export default function SuggestionSheet({ open, onClose, initialType = 'general'
           {subject ? tr(`عن: ${subject}`, `About: ${subject}`) : tr('كل اقتراح بيتراجع قبل ما يتحط، ولو اتقبل بتاخد نقاط.', 'Every suggestion is reviewed before it goes in, and an accepted one earns points.')}
         </p>
 
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {SUGGESTION_TYPE_KEYS.map(key => <button key={key} type="button" onClick={() => { setType(key); setMsg('') }}
+        {/* Five kinds on two balanced lines (three, then two), not a ragged wrap: the last chip alone on its own line
+            read as a sixth, separate thing. */}
+        <div className="mt-3 grid grid-cols-6 gap-1.5">
+          {SUGGESTION_TYPE_KEYS.map((key, index) => <button key={key} type="button" onClick={() => { setType(key); setMsg('') }}
             aria-pressed={type === key}
-            className={'min-h-10 rounded-full px-3 text-xs font-bold ' + (type === key ? 'bg-brand text-white' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>
+            className={(index < 3 ? 'col-span-2 ' : 'col-span-3 ') + 'min-h-10 rounded-full px-2 text-xs font-bold ' + (type === key ? 'bg-brand text-white' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>
             {SUGGESTION_TYPES[key]}
           </button>)}
         </div>
@@ -105,7 +114,7 @@ export default function SuggestionSheet({ open, onClose, initialType = 'general'
 
         {msg && <p role="alert" className="mt-2 rounded-xl bg-rose-50 p-2.5 text-xs font-semibold text-rose-800 dark:bg-rose-950/30 dark:text-rose-200">{msg}</p>}
 
-        <button type="button" disabled={busy} onClick={submit} className="mt-3 w-full rounded-xl bg-brand py-2.5 text-sm font-bold text-white disabled:opacity-60">
+        <button type="button" disabled={busy} onClick={submit} className="mt-3 w-full rounded-xl bg-brand py-2.5 text-sm font-bold text-white disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">
           {busy ? tr('جاري الإرسال…', 'Sending…') : tr('إرسال الاقتراح', 'Send suggestion')}
         </button>
         <p className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">{tr('مش بنطلبش منك بيانات زيادة عن حسابك، ومفيش حاجة بتتنشر باسمك.', 'Nothing beyond your account is asked for, and nothing is published under your name.')}</p>

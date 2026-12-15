@@ -1391,6 +1391,7 @@ function Support({tickets,listState='loading',retryTickets,capped=true,hasOlder=
   const u=auth.currentUser
   const [f,setF]=useState({kind:'اقتراح خدمة',name:u?.displayName||'',email:u?.email||'',text:''}),[st,setSt]=useState('')
   const [sug,setSug]=useState(false)
+  const [sugSent,setSugSent]=useState(0)
   const cur=tickets.find(x=>x.id===sel)
   const thread=threadSource.ticketId===sel?threadSource.items:[]
   const threadState=threadSource.ticketId===sel?threadSource.state:'loading'
@@ -1454,8 +1455,8 @@ function Support({tickets,listState='loading',retryTickets,capped=true,hasOlder=
       <div><h2 className="flex items-center gap-2 font-bold"><Lightbulb size={18} className="text-brand"/>{lang==='en'?'Suggest or report':'اقترح أو بلّغ'}</h2><p className="text-xs text-slate-500 dark:text-slate-400">{lang==='en'?'A missing product, a correction to a line or a service, a wrong fact, or an idea.':'منتج ناقص، تعديل على خط أو خدمة، معلومة غلط، أو فكرة.'}</p></div>
       <button disabled={busy} onClick={()=>setSug(true)} className="shrink-0 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white">{lang==='en'?'New suggestion':'اقتراح جديد'}</button>
     </div>
-    {sug&&<SuggestionSheet open onClose={()=>setSug(false)} initialType="general" lang={lang}/>}
-    <MySuggestions uid={u?.uid} lang={lang}/>
+    {sug&&<SuggestionSheet open onClose={()=>setSug(false)} onSent={()=>setSugSent(n=>n+1)} initialType="general" lang={lang}/>}
+    <MySuggestions uid={u?.uid} lang={lang} refreshKey={sugSent}/>
     <div className={cardCls+' flex items-center justify-between gap-2'}>
       <div><h2 className="flex items-center gap-2 font-bold"><MessageSquare size={18} className="text-emerald"/>تواصل معانا</h2><p className="text-xs text-slate-500 dark:text-slate-400">اقتراح، مشكلة، أو سؤال؟ ابعت وهنرد عليك هنا في المحادثة.</p></div>
       <button disabled={busy} onClick={()=>setNw(v=>!v)} className="shrink-0 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white">{nw?'إلغاء':'رسالة جديدة'}</button>
