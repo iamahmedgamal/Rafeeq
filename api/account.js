@@ -365,18 +365,10 @@ return async function handler(req, res) {
         docs.push(...page)
         pageToken = typeof body.nextPageToken === 'string' ? body.nextPageToken : ''
       } while (pageToken)
-      const rows = docs.map(d => publicRequest(fromFsDoc(d)))
-      // An account with no email (an anonymous session) would otherwise be listed by its uid, which names nobody.
-      // Only those rows cost a read, and the name comes from the same record the rest of the console shows.
-      for (const row of rows) {
-        if (row.email || !isSafeId(row.uid)) continue
-        try {
-          const u = await getDocOrNull(base, headers, `users/${row.uid}`, fetcher)
-          const name = String(u?.data?.name || '').trim()
-          if (name) row.name = name.slice(0, 80)
-        } catch { /* the row still lists; a missing name is not a failed read */ }
-      }
-      return rows.sort((a, b) => String(a.scheduledFor).localeCompare(String(b.scheduledFor)))
+      // The queue returns what the request itself recorded. Names are resolved on screen, for the rows that are drawn
+      // and only once each, because a name is a read and this list can be long: a lookup here would cost one read per
+      // row on every open, whether or not anyone looked at it.
+      return docs.map(d => publicRequest(fromFsDoc(d))).sort((a, b) => String(a.scheduledFor).localeCompare(String(b.scheduledFor)))
     }
     async function staffOrCron() {
       const secret = cronSecret()

@@ -93,7 +93,9 @@ test('admin/automatic queue listing follows pagination beyond the first page', a
   await handler({ method: 'POST', body: { action: 'admin_list_deletions' }, headers: {} }, res)
   assert.equal(res.code, 200)
   assert.deepEqual(res.body.requests.map(r => r.uid), ['u1', 'u2'])
-  // Two page reads plus one name read per row: a request with no email is listed by its uid, which names nobody.
-  assert.equal(urls.length, 4)
-  assert.equal(urls.filter(u => u.includes('/users/')).length, 2)
+  // Two page reads and nothing else. Names are resolved on the screen now, for the rows it draws and once per
+  // account per session; the listing itself must not read users/ at all, because a read per row on every open is
+  // what spent the Firestore quota.
+  assert.equal(urls.length, 2)
+  assert.equal(urls.filter(u => u.includes('/users/')).length, 0)
 })
