@@ -89,6 +89,7 @@ export default function OfficesDirectory({id,lang='ar'}){
     {state==='loading'&&<p role="status" className="mt-2 text-slate-500">{tx('offices-loading')}</p>}
     {(state==='ready'||state==='failed')&&<div className="mt-2 space-y-2">
       <p className="leading-6 text-slate-500 dark:text-slate-400">{trEn('مكاتب مؤكدة من مصدر رسمي أو من مصدرين. مفيش لها موقع على الخريطة، وبعضها من غير مواعيد أو تليفون. راجع المكتب قبل ما تروح.', lang)}</p>
+      <p data-testid="offices-no-coordinates" className="rounded-xl bg-slate-100 px-2.5 py-2 text-xs leading-6 text-slate-700 dark:bg-white/10 dark:text-slate-200">{trEn('مفيش إحداثيات لأي مكتب في القايمة دي: مفيش دبوس ولا اتجاهات، والاسم والعنوان هما اللي تعتمد عليهم. لو محتاج أقرب مكتب بموقع، استخدم «أقرب مكتب ليا».', lang)}</p>
       <div className="grid grid-cols-2 gap-2">
         <select aria-label={cat==='tax'?tx('offices-region-label'):tx('offices-governorate-label')} value={group} onChange={e=>{setGroup(e.target.value);loadSlice(false)}} className="min-h-11 rounded-xl border border-slate-300 bg-white px-2 dark:border-night-line dark:bg-night"><option value="">{cat==='tax'?tx('offices-all-regions'):tx('offices-all-governorates')}</option>{groupOptions.map(g=><option key={g} value={g}>{g}</option>)}</select>
         <input aria-label={tx('offices-search-label')} placeholder={tx('offices-search-placeholder')} value={q} onChange={e=>setQ(e.target.value)} className="min-h-11 rounded-xl border border-slate-300 bg-white px-2 dark:border-night-line dark:bg-night"/>

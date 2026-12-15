@@ -18,6 +18,7 @@ import { haversineKm } from '../utils/placesSchema'
 import { cachedSchoolPayload, readSchoolSource, schoolBulkPayload, mergeManagedSchoolPage, SCHOOL_MANAGED_LIMIT } from '../utils/schoolSourceRead'
 import { arDate } from '../utils/dateFormat.js'
 import { trEn } from '../utils/i18nContent'
+import PlaceLocationQuality from './PlaceLocationQuality'
 import { fixHamza } from '../utils/arabicHamza'
 import { schoolPortalLabel } from '../utils/officialGovernmentHost'
 import SourcesLink from './SourcesLink'
@@ -397,6 +398,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
                 <div>
                   <h4 dir="auto" className="break-words text-base font-bold leading-snug text-nile dark:text-white">{schoolDisplayName(s.name)}</h4>
                   {s.type && <span className="mt-0.5 inline-block text-xs font-semibold text-brand">{s.type}</span>}
+                  <div className="mt-1"><PlaceLocationQuality place={s} areaLabel={s.area} lang={lang} showHint={false} testId="school-row-quality"/></div>
                 </div>
                 <span className="shrink-0 rounded-xl bg-emerald/15 px-2.5 py-1 text-xs font-bold text-brand-ink dark:text-mint">{s.area}</span>
               </div>
