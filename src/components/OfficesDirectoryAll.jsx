@@ -1,11 +1,12 @@
 import {useMemo,useState} from 'react'
+import {OFFICE_COUNTS,OFFICE_TOTAL} from '../data/officesIndex'
 import {publishedPoint} from '../utils/coordQuality'
 import {PUBLISHED_ADDRESSES} from '../data/publishedAddresses'
 import PlaceLocationQuality from './PlaceLocationQuality'
 import {isValidHttpsUrl} from '../utils/dataValidation'
 import {trEn} from '../utils/i18nContent'
 
-// ترتيب الأقسام زي ما اتحدد: الخدمات الأكتر استخدامًا الأول، وبعدها الأقسام التانية بالعدد.
+// ترتيب الأقسام زي ما اتحدد. العدد جاي من ملف الأعداد، مش من تحميل الصفوف.
 const ORDER=[
   {cat:'labour',label:'مكاتب العمل'},
   {cat:'insurance',label:'التأمينات'},
@@ -19,53 +20,77 @@ const ORDER=[
   {cat:'civil',label:'الأحوال المدنية'},
   {cat:'tax',label:'الضرائب'}
 ]
-const EXTRA_LABEL={health_teaching:'مستشفيات تعليمية',labour_training:'تدريب العمالة',moss:'القوى العاملة',police:'الشرطة',school:'مدارس (دليل المكاتب)',passport:'الجوازات',government:'جهات حكومية',ambulance:'الإسعاف',post:'البريد',labour_abroad:'العمل بالخارج',courts:'المحاكم',traffic:'المرور (مكاتب)'}
+const EXTRA_LABEL={health_teaching:'مستشفيات تعليمية',labour_training:'تدريب العمالة',moss:'القوى العاملة',police:'الشرطة',school:'مدارس (دليل المكاتب)',passport:'الجوازات',government:'جهات حكومية',ambulance:'الإسعاف',post:'البريد',labour_abroad:'العمل بالخارج',courts:'المحاكم',traffic:'المرور (مكاتب)',other:'أقسام تانية'}
 const PAGE=40
+
+// الصفوف بتتحمّل عند فتح القسم بس، ملف لوحده لكل قسم.
+const LOADERS={
+  labour:()=>import('../data/offices/labour.js'),insurance:()=>import('../data/offices/insurance.js'),
+  notary:()=>import('../data/offices/notary.js'),health:()=>import('../data/offices/health.js'),
+  electricity:()=>import('../data/offices/electricity.js'),rta:()=>import('../data/offices/rta.js'),
+  water:()=>import('../data/offices/water.js'),directorate:()=>import('../data/offices/directorate.js'),
+  gas:()=>import('../data/offices/gas.js'),civil:()=>import('../data/offices/civil.js'),
+  tax:()=>import('../data/offices/tax.js'),health_teaching:()=>import('../data/offices/health_teaching.js'),
+  labour_training:()=>import('../data/offices/labour_training.js'),moss:()=>import('../data/offices/moss.js'),
+  police:()=>import('../data/offices/police.js'),school:()=>import('../data/offices/school.js'),
+  passport:()=>import('../data/offices/passport.js'),traffic:()=>import('../data/offices/traffic.js'),government:()=>import('../data/offices/government.js'),
+  ambulance:()=>import('../data/offices/ambulance.js'),post:()=>import('../data/offices/post.js'),
+  labour_abroad:()=>import('../data/offices/labour_abroad.js'),
+  traffic:()=>import('../data/offices/traffic.js')
+}
 
 function Row({r,lang}){
   const point=publishedPoint(r.id)
   const pub=PUBLISHED_ADDRESSES[r.id]
   const address=r.address||pub?.address||''
-  const links=(r.sources||[]).filter(s=>s.linkShown!==false&&isValidHttpsUrl(s.url)).slice(0,1)
+  const link=(r.sources||[]).filter(s=>s.linkShown!==false&&isValidHttpsUrl(s.url))[0]
   return <li data-testid="office-all-row" className="rounded-xl border border-slate-200/80 p-2.5 dark:border-night-line">
     <b className="block break-words text-[13px]">{r.name}</b>
     {r.group&&<p className="mt-0.5 text-slate-500 dark:text-slate-400">{r.group}</p>}
     {address&&<p className="mt-1 break-words">{address}</p>}
     {pub&&!r.address&&<p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{trEn('العنوان من:',lang)} <a href={pub.src} target="_blank" rel="noopener noreferrer" className="underline">{trEn('كتيب وزارة العدل',lang)}</a> <bdi className="rf-num">· {trEn('ص',lang)} {pub.page}</bdi></p>}
-    {point
-      ?<div className="mt-1 space-y-1">
-        <PlaceLocationQuality place={{...r,lat:point.lat,lng:point.lng,coord_quality:point.q,category:point.c}} lang={lang} showHint={false} testId="office-all-quality"/>
-        <a data-testid="office-all-map" href={`https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lng}`} target="_blank" rel="noopener noreferrer" className="text-xs font-bold underline">{trEn('افتح الخريطة',lang)}</a>
-      </div>
-      :<p data-testid="office-all-nomap" className="mt-1 text-xs text-slate-500 dark:text-slate-400">{trEn('مفيش موقع على الخريطة — الاسم والعنوان هو اللي تعتمد عليه.',lang)}</p>}
-    {links.map((s,i)=><a key={i} href={s.url} target="_blank" rel="noopener noreferrer" className="mt-1 block text-xs underline">{trEn('المصدر',lang)}</a>)}
+    {point&&<div className="mt-1 space-y-1">
+      <PlaceLocationQuality place={{...r,lat:point.lat,lng:point.lng,coord_quality:point.q,category:point.c}} lang={lang} showHint={false} testId="office-all-quality"/>
+      <a data-testid="office-all-map" href={`https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lng}`} target="_blank" rel="noopener noreferrer" className="text-xs font-bold underline">{trEn('افتح الخريطة',lang)}</a>
+    </div>}
+    {link&&<a href={link.url} target="_blank" rel="noopener noreferrer" className="mt-1 block text-xs underline">{trEn('المصدر',lang)}</a>}
   </li>
 }
 
 export default function OfficesDirectoryAll({lang='ar'}){
-  const [rows,setRows]=useState(null)
-  const [open,setOpen]=useState('')
-  const [shown,setShown]=useState({})
-  const load=()=>{if(rows)return;import('../data/officesDirectory').then(m=>setRows(m.OFFICES_DIRECTORY)).catch(()=>setRows([]))}
   const sections=useMemo(()=>{
-    if(!rows)return []
-    const by={}
-    for(const r of rows){const c=r.cat||'';if(!c)continue;(by[c]=by[c]||[]).push(r)}
     const out=[]
-    for(const o of ORDER){const list=by[o.cat];if(list&&list.length){out.push({cat:o.cat,label:o.label,list});delete by[o.cat]}}
-    const rest=Object.entries(by).map(([cat,list])=>({cat,label:EXTRA_LABEL[cat]||cat,list})).sort((a,b)=>b.list.length-a.list.length)
-    return [...out,...rest.filter(s=>s.list.length)]
-  },[rows])
-  const total=rows?rows.length:0
-  return <details data-testid="offices-all" onToggle={e=>{if(e.currentTarget.open)load()}} className="rounded-2xl border border-line bg-white px-3 py-2 text-xs dark:border-night-line dark:bg-night-2">
-    <summary className="cursor-pointer select-none font-extrabold text-nile dark:text-white">{trEn('دليل المكاتب',lang)}{total?<bdi className="rf-num"> · {total}</bdi>:null}</summary>
-    {!rows&&<p className="mt-2 text-slate-500">{trEn('بيتحمّل…',lang)}</p>}
-    {rows&&<div className="mt-2 space-y-1.5">
-      {sections.map(s=><details key={s.cat} data-testid={`office-section-${s.cat}`} open={open===s.cat} onToggle={e=>{if(e.currentTarget.open){setOpen(s.cat);setShown(v=>v[s.cat]?v:{...v,[s.cat]:PAGE})}else if(open===s.cat)setOpen('')}} className="rounded-xl border border-slate-200/80 px-2.5 py-2 dark:border-night-line">
-        <summary className="flex cursor-pointer items-center justify-between gap-2 font-bold text-nile dark:text-white"><span>{trEn(s.label,lang)}</span><bdi className="rf-num text-slate-500">{s.list.length}</bdi></summary>
-        {open===s.cat&&<ul className="mt-2 space-y-2">{s.list.slice(0,shown[s.cat]||PAGE).map(r=><Row key={r.id} r={r} lang={lang}/>)}</ul>}
-        {open===s.cat&&s.list.length>(shown[s.cat]||PAGE)&&<button type="button" onClick={()=>setShown(v=>({...v,[s.cat]:(v[s.cat]||PAGE)+PAGE}))} className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 py-2 font-bold text-brand dark:border-night-line">{trEn('اعرض المزيد',lang)}</button>}
-      </details>)}
-    </div>}
+    for(const o of ORDER){const n=OFFICE_COUNTS[o.cat];if(n)out.push({cat:o.cat,label:o.label,count:n})}
+    const listed=new Set(ORDER.map(o=>o.cat))
+    const rest=Object.entries(OFFICE_COUNTS).filter(([c,n])=>n&&!listed.has(c)).map(([cat,count])=>({cat,label:EXTRA_LABEL[cat]||cat,count})).sort((a,b)=>b.count-a.count)
+    return [...out,...rest]
+  },[])
+  const [open,setOpen]=useState('')
+  const [rows,setRows]=useState({})
+  const [shown,setShown]=useState({})
+  const load=cat=>{
+    if(rows[cat]||!LOADERS[cat])return
+    LOADERS[cat]().then(m=>setRows(v=>({...v,[cat]:m.ROWS}))).catch(()=>setRows(v=>({...v,[cat]:[]})))
+  }
+  const toggle=(cat,isOpen)=>{if(isOpen){setOpen(cat);setShown(v=>v[cat]?v:{...v,[cat]:PAGE});load(cat)}else if(open===cat)setOpen('')}
+  return <details data-testid="offices-all" className="rounded-2xl border border-line bg-white px-3 py-2 text-xs dark:border-night-line dark:bg-night-2">
+    <summary className="cursor-pointer select-none font-extrabold text-nile dark:text-white">{trEn('دليل المكاتب',lang)} <bdi className="rf-num">· {OFFICE_TOTAL}</bdi></summary>
+    <div className="mt-2 space-y-1.5">
+      {sections.map(s=>{
+        const list=rows[s.cat]
+        const withPoint=list?list.filter(r=>publishedPoint(r.id)).length:null
+        return <details key={s.cat} data-testid={`office-section-${s.cat}`} open={open===s.cat} onToggle={e=>toggle(s.cat,e.currentTarget.open)} className="rounded-xl border border-slate-200/80 px-2.5 py-2 dark:border-night-line">
+          <summary className="flex cursor-pointer items-center justify-between gap-2 font-bold text-nile dark:text-white"><span>{trEn(s.label,lang)}</span><bdi className="rf-num text-slate-500">{s.count}</bdi></summary>
+          {open===s.cat&&<div className="mt-2">
+            {!list&&<p className="text-slate-500">{trEn('بيتحمّل…',lang)}</p>}
+            {list&&<p data-testid="office-section-note" className="rounded-xl bg-slate-100 px-2.5 py-2 leading-6 text-slate-700 dark:bg-white/10 dark:text-slate-200">{withPoint
+              ? trEn('الصفوف اللي عليها شارة ليها موقع منشور. الباقي الاسم والعنوان هو اللي تعتمد عليه.',lang)
+              : trEn('مكاتب القسم ده بلا موقع على الخريطة، الاسم والعنوان هو اللي تعتمد عليه.',lang)}</p>}
+            {list&&<ul className="mt-2 space-y-2">{list.slice(0,shown[s.cat]||PAGE).map(r=><Row key={r.id} r={r} lang={lang}/>)}</ul>}
+            {list&&list.length>(shown[s.cat]||PAGE)&&<button type="button" onClick={()=>setShown(v=>({...v,[s.cat]:(v[s.cat]||PAGE)+PAGE}))} className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 py-2 font-bold text-brand dark:border-night-line">{trEn('اعرض المزيد',lang)}</button>}
+          </div>}
+        </details>
+      })}
+    </div>
   </details>
 }

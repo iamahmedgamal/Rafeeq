@@ -1,0 +1,2 @@
+// صفوف قسم واحد (post) — بتتحمّل لوحدها لما القسم يتفتح، عشان الدليل الكبير ميتقلش الشاشة.
+export const ROWS = [{"id":"office-3646","cat":"post","group":"جنوب سيناء","name":"البريد المصري","address":"شارع البنوك، مدينة  طور سيناء، جنوب سيناء","hours":"","phone":"01099986052","official":true,"coordinatesNote":"المصدر الرسمي مش بينشر إحداثي","sources":[{"url":"https://www.southsinai.gov.eg/Directory","kind":"official:southsinai.gov.eg","checkedAt":"2026-12-01"}],"note":"من الدليل الرسمي لبوابة محافظة جنوب سيناء؛ مدير/مسؤول: أ/فايز عبد العزيز محمد؛ بدون مواعيد."}]
