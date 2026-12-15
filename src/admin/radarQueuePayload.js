@@ -13,7 +13,6 @@ export function radarQueuePayload(item,{reviewer,timestamp}){
   if(!Array.isArray(stops)||stops.length<2||stops.length>100||stops.some(stop=>typeof stop!=='string'||!stop.trim()||stop.length>200))throw Error('راجع محطتين نصيتين على الأقل قبل نشر القطار.')
   return[{collection:'transitData',data:{...common,type:'train',no:required('no'),line:required('route'),dep:typeof item.dep==='string'?item.dep:'',arr:typeof item.arr==='string'?item.arr:'',stops:[...stops],currentOperationConfirmed:false}}]
  }
- if(item.mode==='family'){const description=required('summary'),age=required('ageGroup');return[{collection:'familyTips',data:{...common,title,description,ageGroup:age}},{collection:'familyGuides',data:{...common,type:'qa',age,q:title,a:description,source:sourceUrl}}]}
  if(item.mode==='tips')return[{collection:'messages',data:{title,body:required('summary'),sourceUrl,kind:'inbox',to:'all',from:reviewer,ts:timestamp}}]
  if(item.mode==='gov')return[{collection:'services',data:{...common,name:title,online:'',docs:[],note:required('summary'),steps:[],fees:[],link:sourceUrl,source:sourceUrl}}]
  throw Error('نوع نتيجة غير مدعوم للنشر العام.')

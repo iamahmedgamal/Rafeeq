@@ -785,7 +785,6 @@ const EN_UI = {
   'الرد كـ رفيق الرسمي ✓': 'Reply as Official Rafeeq ✓',
   'الرد كحساب «رفيق» الرسمي الموثّق': 'Reply as Verified Official Rafeeq',
   // Family
-  'بيتك وأسرتك': 'Your Home & Family',
   'إضافة فرد': 'Add Member',
   'مشاركة العائلة (Family Pro)': 'Family Sharing (Family Pro)',
   'زوج': 'Husband',

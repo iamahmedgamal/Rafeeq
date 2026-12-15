@@ -216,7 +216,7 @@ Object.assign(HUMANS, PRO_HUMANS)
 
 export const OBJECT_MOTION = {
   nile_felucca: 'rfa-bob', islamic_lantern: 'rfa-flicker', palm_oasis: 'rfa-sway', pharaoh_crown: 'rfa-shine',
-  lotus: 'rfa-breathe-slow', astronaut: 'rfa-floaty', compass: 'rfa-spin', engineer_helmet: 'rfa-tilt', doctor_care: 'rfa-beat'
+  lotus: 'rfa-breathe-slow', astronaut: 'rfa-floaty', compass: 'rfa-spin', engineer_helmet: 'rfa-tilt'
 }
 export const ANIMATED_SHAPES = [...Object.keys(ANIMALS), ...Object.keys(HUMANS)]
 export function AnimatedGlyph({ shape, fg, accent, still = false }) {

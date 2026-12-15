@@ -212,7 +212,7 @@ test('V1.1.0 Complete Polish: InstaPay PNG, Quran Fit-Screen & Audio, Tasbih Tab
   const ca = fs.readFileSync('api/community.js', 'utf8')
   assert.ok(cm.includes('commentOfficial') && ca.includes('deleted_by_user') && ca.includes('isOfficialRafeeq'))
   const rd = fs.readFileSync('api/radar.js', 'utf8')
-  assert.ok(rd.includes('CURATED_FAMILY_TIPS') && rd.includes('egyptschools.info/wp-json/wp/v2/school'))
+  assert.ok(!rd.includes('CURATED_FAMILY_TIPS') && rd.includes('egyptschools.info/wp-json/wp/v2/school'))
   const ad = fs.readFileSync('src/Admin.jsx', 'utf8')
   assert.ok(fs.readFileSync('src/admin/AdminStaff.jsx','utf8').includes('community_mod') && ad.includes('حذف بيانات المستخدم'))
 })

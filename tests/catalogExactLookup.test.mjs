@@ -18,9 +18,8 @@ test('collection editor lifetime and list-loading fences remain explicit',async(
  for(const source of [transit,schools])assert.match(source,/<CatalogExactLookup[^>]+disabled=\{historyReview\|\|busy\|\|state==='loading'/)
  const parent=readFileSync(new URL('../src/AdminTransit.jsx',import.meta.url),'utf8');assert.match(parent,/<AdminTransitRecords[^>]*\bcanEdit\b[^>]*collectionName="transitData"/);assert.match(parent,/<AdminTransitRecords[^>]*\bcanEdit\b[^>]*collectionName="intercityData"/)
 })
-test('family exact lookup permits supported QA only without coercing legacy fields',async()=>{
+test('familyGuides exact lookup is gone with Baytak',async()=>{
  const {catalogLookupEditable:e}=await import('../src/admin/catalogIdentity.js')
- assert.equal(e({type:'qa',q:'Question',a:'Answer',extra:{kept:true}},'familyGuides'),true)
- for(const row of [...[false,0,''].map(type=>({type,q:'Q',a:'A'})),{q:{bad:true},a:'Answer'},{q:'Q',a:['A']},{type:'medical',q:'Q',a:'A'},{q:'Q',a:'A',age:[]},{q:'Q',a:'A',contentEdit:{sourceDate:{bad:true}}}])assert.equal(e(row,'familyGuides'),false)
+ assert.equal(e({type:'qa',q:'Question',a:'Answer'},'familyGuides'),false)
 })
 

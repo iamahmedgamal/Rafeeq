@@ -14,7 +14,6 @@ function inferTargetUrl(title, body, data) {
   if (data && data.targetTab) return '/?tab=' + encodeURIComponent(data.targetTab);
   const txt = ((title || '') + ' ' + (body || '')).toLowerCase();
   if (/صلاة|أذان|الفجر|الظهر|العصر|المغرب|العشاء|الأذكار|القرآن|مصحف/.test(txt)) return '/?tab=worship';
-  if (/دواء|جرعة|تطعيم|حرارة|أسرتك|بيتك|طفل/.test(txt)) return '/?tab=family';
   if (/رد جديد من فريق رفيق|تذكرة|الدعم/.test(txt)) return '/?tab=support';
   if (/ذكرك|منشن|علق على منشورك|المجتمع/.test(txt)) return '/?tab=community';
   return '/';

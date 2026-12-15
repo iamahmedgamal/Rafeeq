@@ -338,7 +338,7 @@ function AdminSession({s}){
   const [advQuietOn,setAdvQuietOn]=useState(true)
   const [advQuietFrom,setAdvQuietFrom]=useState('23:00')
   const [advQuietTo,setAdvQuietTo]=useState('06:30')
-  const [advCats,setAdvCats]=useState({smartAdhkar:'silent',smartFasting:'silent',smartServices:'off',smartFamily:'off',smartGeneral:'off'})
+  const [advCats,setAdvCats]=useState({smartAdhkar:'silent',smartFasting:'silent',smartServices:'off',smartGeneral:'off'})
   const [updText,setUpdText]=useState('')
   const [prayerAudioOverrides,setPrayerAudioOverrides]=useState({Fajr:'',Dhuhr:'',Asr:'',Maghrib:'',Isha:''})
   const [disabledTones,setDisabledTones]=useState([])
@@ -1170,7 +1170,7 @@ function AdminSession({s}){
 
           {tab==='services'&&<AdminServices canEdit={can(s,'services')}/>}
 
-          {tab==='radar'&&can(s,'services')&&<AdminRadar canPublishFamily={can(s,'catalog')||can(s,'settings')} canPublishTips={can(s,'outbound')}/>}
+          {tab==='radar'&&can(s,'services')&&<AdminRadar canPublishTips={can(s,'outbound')}/>}
           {tab==='automation'&&(can(s,'services')||can(s,'settings'))&&<AdminAutomation canReviewSchools={can(s,'catalog')||can(s,'services')} canReviewCommunity={can(s,'community')} setMsg={setMsg}/>}
           {tab==='transit'&&can(s,'catalog')&&<AdminTransit go={go} publishedBuild={latestBuild}/>}
           {tab==='promos'&&<AdminPromos canApprove={role==='owner'} canManagePricing={role==='owner'} managePricing={can(s,'settings')}/>}

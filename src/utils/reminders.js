@@ -109,7 +109,7 @@ export async function syncGroup(group, items) {
       body: i.body,
       ...ANDROID_NOTIFICATION_BRAND,
       channelId: getFamilyChannelId(),
-          extra: i.extra || { targetTab: group === 'wor' ? 'worship' : group === 'vault' ? 'services' : 'family', serviceId: i.serviceId || '' },
+          extra: i.extra || { targetTab: group === 'wor' ? 'worship' : group === 'vault' ? 'services' : 'services', serviceId: i.serviceId || '' },
       schedule: canExact ? { at: i.at, allowWhileIdle: true } : { at: i.at }
     }))
     if (notifs.length) {

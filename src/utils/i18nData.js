@@ -6,7 +6,6 @@ export const DICT={
     services:'ورقك',
     transit:'مواصلات',
     worship:'صلاتك',
-    family:'بيتك',
     profile:'حسابي',
     community:'اسأل مجرب',
     bills:'فواتيرك',

@@ -78,7 +78,7 @@ test('assistant is a visible named floating button with a real tap target and co
   assert.match(read('src/App.jsx'), /flex min-w-0 flex-1 items-center gap-1"/)
   assert.doesNotMatch(fab, /rounded-s-none|opacity-90/)
   const rooms = read('src/utils/communityProfile.js')
-  for (const label of ['ورقك ومصالحك', 'مواصلاتك', 'بيتك وأسرتك']) assert.ok(rooms.includes(label), label)
+  for (const label of ['ورقك ومصالحك', 'مواصلاتك']) assert.ok(rooms.includes(label), label)
   for (const id of ["'services'", "'transit'", "'family'"]) assert.ok(rooms.includes('id: ' + id), id)
 })
 

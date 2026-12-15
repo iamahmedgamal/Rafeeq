@@ -28,8 +28,8 @@ const RADAR_STAGE_CAP = 8
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 
-export default function AdminRadar({ canPublishFamily, canPublishTips }) {
-  const [section, setSection] = useState('gov') // gov | transit | trains | family | schools | tips
+export default function AdminRadar({ canPublishTips }) {
+  const [section, setSection] = useState('gov') // gov | transit | trains | schools | tips
   const [rss, setRss] = useState({ loading: false, items: [], checkedAt: '' })
   const [queue, setQueue] = useState([])
   const [staged, setStaged] = useState([])
@@ -351,7 +351,6 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
     gov: 'المصالح الحكومية والرسوم',
     transit: 'خطوط المواصلات والمترو والأتوبيس السريع',
     trains: 'القطارات ومواعيد السكة الحديد',
-    family: 'الأسرة والطفل والبيت',
     schools: 'المدارس والتنسيق',
     tips: 'النصائح الذكية اليومية'
   }
@@ -386,7 +385,6 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
           ['gov', 'مصالح حكومية'],
           ['transit', 'مواصلات وخطوط جديدة'],
           ['trains', 'القطارات والسكة الحديد'],
-          ['family', 'الأسرة والطفل (حسب العمر)'],
           ['schools', 'مدارس'],
           ['tips', 'نصائح ذكية للبيت والمشاوير']
         ].map(([k, l]) => {
@@ -458,8 +456,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
                 <p className="text-xs text-slate-500">{item.ageGroup ? `الفئة: ${item.ageGroup} · ` : ''}{item.sourceName} · {item.isVerifiedSource ? '✓ مصدر رسمي موثق' : 'يحتاج تحقق المشرف'}</p>
               </div>
               <div className="flex min-w-0 max-w-full flex-wrap gap-1.5">
-                <button disabled={reviewBusy||pageState.radarQueue?.state!=='ready'||(item.mode==='family'&&!canPublishFamily)||(item.mode==='tips'&&!canPublishTips)} onClick={() => {if(item.knowledgeCandidate)review(()=>approveQueueItem(item));else{setQueueReview(item);try{radarQueuePayload(item,{reviewer:'',timestamp:null});setQueueReviewError('')}catch(e){setQueueReviewError(failureText(e, 'ar'))}}}} className="min-h-11 sm:min-h-9 rounded-lg bg-brand px-3 py-1.5 font-bold text-white">اعتماد وإضافة للتطبيق</button>
-                {item.mode==='family'&&!canPublishFamily&&<p className="w-full text-xs text-slate-500">النشر لده محتاج صلاحية «المدارس والمواصلات» أو «إعدادات التطبيق».</p>}
+                <button disabled={reviewBusy||pageState.radarQueue?.state!=='ready'||(item.mode==='tips'&&!canPublishTips)} onClick={() => {if(item.knowledgeCandidate)review(()=>approveQueueItem(item));else{setQueueReview(item);try{radarQueuePayload(item,{reviewer:'',timestamp:null});setQueueReviewError('')}catch(e){setQueueReviewError(failureText(e, 'ar'))}}}} className="min-h-11 sm:min-h-9 rounded-lg bg-brand px-3 py-1.5 font-bold text-white">اعتماد وإضافة للتطبيق</button>
                 {item.mode==='tips'&&!canPublishTips&&<p className="w-full text-xs text-slate-500">النشر لصندوق الرسائل محتاج صلاحية «الرسائل والإشعارات».</p>}
                 {section === 'gov' && <button onClick={() => setForm(f => ({ ...f, newInfo: item.title || f.newInfo, officialSourceUrl: item.sourceUrl || f.officialSourceUrl, sourceAuthority: item.sourceName || f.sourceAuthority }))} className="min-h-11 sm:min-h-9 rounded-lg bg-slate-100 px-2.5 py-1.5 font-bold text-nile dark:bg-night dark:text-slate-200">مقارنة قبل/بعد</button>}
                 <button disabled={reviewBusy||pageState.radarQueue?.state!=='ready'} onClick={() => {setConfirmRemove(item);setRemoveError('')}} className="min-h-11 sm:min-h-9 rounded-lg bg-rose-50 px-2.5 py-1.5 font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">تجاهل</button>

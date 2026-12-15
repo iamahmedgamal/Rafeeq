@@ -71,7 +71,7 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                   <p className="text-xs text-slate-500 sm:col-span-3">دي القيم الافتراضية لمن لم يضبط ساعاته بنفسه. اختيار المستخدم المحفوظ على جهازه بيغلبها. الصلاة وتذكيراته بره الموضوع.</p>
                 </div>
                 <div className="grid gap-2 rounded-xl border border-softgray p-2 sm:col-span-3 sm:grid-cols-5 dark:border-night-line">
-                  {[['smartAdhkar','الأذكار'],['smartFasting','الصيام'],['smartServices','الخدمات'],['smartFamily','الأسرة'],['smartGeneral','عام']].map(([k,l])=><label key={k} className="flex flex-col gap-1 font-bold">{l}<select className={inp} value={advCats[k]} onChange={e=>setAdvCats(c=>({...c,[k]:e.target.value}))}><option value="sound">بصوت</option><option value="silent">صامت</option><option value="off">إيقاف</option></select></label>)}
+                  {[['smartAdhkar','الأذكار'],['smartFasting','الصيام'],['smartServices','الخدمات'],['smartGeneral','عام']].map(([k,l])=><label key={k} className="flex flex-col gap-1 font-bold">{l}<select className={inp} value={advCats[k]} onChange={e=>setAdvCats(c=>({...c,[k]:e.target.value}))}><option value="sound">بصوت</option><option value="silent">صامت</option><option value="off">إيقاف</option></select></label>)}
                   <p className="text-xs text-slate-500 sm:col-span-5">الحالة الافتراضية لكل نوع نصائح لمن لم يختر بنفسه. اختيار المستخدم المحفوظ بيغلبها.</p>
                 </div>
                 <label className="flex flex-col gap-1 font-bold sm:col-span-3">نص إشعار التحديث (اختياري، 100 حرف، استخدم {'{version}'} للإصدار)<input className={inp} maxLength={100} value={updText} onChange={e=>setUpdText(e.target.value)} placeholder="الإصدار {version} جاهز. افتح رفيق وحدّث من حسابي."/></label>
@@ -107,7 +107,7 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                         <input type="number" min="0" max="59" className={inp} dir="ltr" value={tpl.minute??0} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,minute:Number(e.target.value)||0}:x))}/>
                       </div>
                       <select className={inp} value={tpl.targetTab||'worship'} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,targetTab:e.target.value}:x))}>
-                        {[['worship','يفتح: صلاتك والأذكار'],['family','يفتح: بيتك وولادك'],['services','يفتح: ورقك والمصالح'],['bills','يفتح: فواتيرك'],['vault','يفتح: الخزنة'],['transit','يفتح: المواصلات'],['community','يفتح: المجتمع']].map(([k,l])=><option key={k} value={k}>{l}</option>)}
+                        {[['worship','يفتح: صلاتك والأذكار'],['services','يفتح: ورقك والمصالح'],['bills','يفتح: فواتيرك'],['vault','يفتح: الخزنة'],['transit','يفتح: المواصلات'],['community','يفتح: المجتمع']].map(([k,l])=><option key={k} value={k}>{l}</option>)}
                       </select>
                     </div>
                     <input className={inp} value={tpl.body||''} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,body:e.target.value}:x))} placeholder="نص الإشعار"/>
@@ -132,7 +132,7 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                 <div className="grid gap-2 sm:grid-cols-3">
                   <input className={inp+' sm:col-span-2'} value={newTplTitle} onChange={e=>setNewTplTitle(e.target.value)} placeholder="عنوان الإشعار الذكي"/>
                   <select className={inp} value={newTplTab} onChange={e=>setNewTplTab(e.target.value)}>
-                    {[['worship','يفتح: صلاتك والأذكار'],['family','يفتح: بيتك وولادك'],['services','يفتح: ورقك والمصالح'],['bills','يفتح: فواتيرك'],['vault','يفتح: الخزنة'],['transit','يفتح: المواصلات']].map(([k,l])=><option key={k} value={k}>{l}</option>)}
+                    {[['worship','يفتح: صلاتك والأذكار'],['services','يفتح: ورقك والمصالح'],['bills','يفتح: فواتيرك'],['vault','يفتح: الخزنة'],['transit','يفتح: المواصلات']].map(([k,l])=><option key={k} value={k}>{l}</option>)}
                   </select>
                 </div>
                 <input className={inp} value={newTplBody} onChange={e=>setNewTplBody(e.target.value)} placeholder="نص الإشعار الذكي..."/>

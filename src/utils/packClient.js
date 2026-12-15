@@ -9,8 +9,7 @@ export const PACK_TTL_MS = Object.freeze({
   brandReference: 6 * 3600e3,
   services: 24 * 3600e3,
   transitData: 24 * 3600e3,
-  intercityData: 24 * 3600e3,
-  familyGuides: 48 * 3600e3
+  intercityData: 24 * 3600e3
 })
 export const PACK_REQUEST_TIMEOUT_MS = 12000
 
