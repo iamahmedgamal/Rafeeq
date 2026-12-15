@@ -7,7 +7,7 @@ import fs from 'node:fs'
 const src = fs.readFileSync(new URL('../src/components/Places.jsx', import.meta.url), 'utf8')
 
 test('an unverified pin says what to do in one short line', () => {
-  assert.match(src, /data-testid="place-coordinate-unverified"[^>]*>\{trEn\('الإحداثيات مش متحققة — راجع المكتب أو اتصل قبل ما تروح', lang\)\}/)
+  assert.match(src, /data-testid="place-coordinate-unverified"[^>]*>\{trEn\('النقطة مش من مصدر منشور للمكان — راجع المكتب أو اتصل قبل ما تروح', lang\)\}/)
   assert.ok(!src.includes('فمفيش ودّيني للدبوس ده'), 'the long sentence is no longer what the reader meets first')
 })
 

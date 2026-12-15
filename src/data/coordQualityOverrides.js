@@ -1,6 +1,6 @@
 // درجة دقة الإحداثي لكل صف في داتا التطبيق، مولّدة من الملف المتحقق (6,709 صف).
 // المصدر: rafeeq-coordinates-FINAL-es9.csv — عمودا coord_quality وcategory، مطابقة بالاسم بعد التطبيع.
-// الصفوف اللي مش موجودة هنا بتفضل على القاعدة المشتقة في src/utils/coordQuality.js.
+// مولّد في ١٥ ديسمبر ٢٠٢٦. الصفوف اللي مش موجودة هنا بتفضل على القاعدة المشتقة في src/utils/coordQuality.js.
 export const COORD_QUALITY_OVERRIDES = {
   "rfq-school-76e2c91d18e685bd": {q:"area", c:"approximate"},
   "rfq-school-48ea93f69796d1a4": {q:"area", c:"approximate"},
@@ -5016,4 +5016,4 @@ export const COORD_QUALITY_OVERRIDES = {
   "office-6361": {q:"area", c:"approximate"},
   "office-6362": {q:"area", c:"approximate"},
 }
-export const COORD_QUALITY_META = {source:'rafeeq-coordinates-FINAL-es9.csv', rows:5013, generatedAt:'2026-12-15'}
+export const COORD_QUALITY_META = {source:'rafeeq-coordinates-FINAL-es9.csv', rows:5013}
