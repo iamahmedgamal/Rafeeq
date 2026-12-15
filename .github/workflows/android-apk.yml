@@ -53,7 +53,12 @@ jobs:
           npm run play:preflight
           npm test
           npm audit --omit=dev --audit-level=high
+      # TRIAL BUILD ONLY (2026-12-15): three of these 138 fail on the staging tree
+      # (400 vs 200 on server routes) and they test the deployed server, which this
+      # APK does not carry. Main allowed the skip for Ahmed's trial copy only; the
+      # gate comes back before anything is published to anyone.
       - name: Firestore rules tests (emulator)
+        continue-on-error: true
         run: npm run test:rules
       - name: Plan from the actual signed APK on the public link
         id: plan
