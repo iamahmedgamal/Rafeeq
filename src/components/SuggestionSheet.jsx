@@ -95,12 +95,12 @@ export default function SuggestionSheet({ open, onClose, onSent = () => {}, init
           {subject ? tr(`عن: ${subject}`, `About: ${subject}`) : tr('كل اقتراح بيتراجع قبل ما يتحط، ولو اتقبل بتاخد نقاط.', 'Every suggestion is reviewed before it goes in, and an accepted one earns points.')}
         </p>
 
-        {/* Five kinds on two balanced lines (three, then two), not a ragged wrap: the last chip alone on its own line
-            read as a sixth, separate thing. */}
-        <div className="mt-3 grid grid-cols-6 gap-1.5">
-          {SUGGESTION_TYPE_KEYS.map((key, index) => <button key={key} type="button" onClick={() => { setType(key); setMsg('') }}
+        {/* Four kinds on two balanced lines (two and two), not a ragged wrap: three-then-one left the last chip alone
+            on its own line, which read as a separate, lesser option. */}
+        <div className="mt-3 grid grid-cols-4 gap-1.5">
+          {SUGGESTION_TYPE_KEYS.map(key => <button key={key} type="button" onClick={() => { setType(key); setMsg('') }}
             aria-pressed={type === key}
-            className={(index < 3 ? 'col-span-2 ' : 'col-span-3 ') + 'min-h-10 rounded-full px-2 text-xs font-bold ' + (type === key ? 'bg-brand text-white' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>
+            className={'col-span-2 min-h-10 rounded-full px-2 text-xs font-bold ' + (type === key ? 'bg-brand text-white' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>
             {SUGGESTION_TYPES[key]}
           </button>)}
         </div>
