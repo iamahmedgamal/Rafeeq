@@ -1,7 +1,7 @@
 import { vaultTransaction, VAULT_DOCUMENTS } from '../utils/vaultStorage'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { BookOpen, CalendarClock, ChevronLeft, FileWarning, Pill, Sparkles, Syringe, Train, X, Mic, Lock } from 'lucide-react'
+import { BookOpen, CalendarClock, ChevronLeft, FileWarning, Sparkles, Syringe, Train, X, Mic, Lock } from 'lucide-react'
 import { arabicCount, DAY_COUNT, SCHEDULE_COUNT } from '../utils/arabicCount'
 import { METRO_STATIONS } from '../data/transit'
 import { getCurrentCoords } from '../utils/location'
@@ -34,7 +34,7 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
   // moved station reaches it too. Importing the compiled data here was why it could disagree with them.
   const content = usePublishedConfig('appContent', normalizeAppContent)
   const metroCoords = useMemo(() => Object.fromEntries(mergeMetroStationOverrides(METRO_STATIONS, content?.items).map(st => [st.name, [st.lat, st.lng]])), [content])
-  const hasActions = ['worship','bills','family','vault','transit'].some(id => !disabledSections.includes(id))
+  const hasActions = ['worship','bills','vault','transit'].some(id => !disabledSections.includes(id))
   const visible = open && hasActions
   const panelRef = useModal(visible, () => setOpen(false))
   useEffect(() => {
@@ -180,13 +180,6 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
                 <div className="min-w-0">
                   <p className="truncate text-xs font-extrabold text-nile dark:text-white">مصروف بالصوت</p>
                   <p className="text-xs text-slate-500">سجّل مصاريفك</p>
-                </div>
-              </button>}
-              {enabled('family')&&<button type="button" onClick={() => go('family')} className="flex items-center gap-2.5 rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night">
-                <Pill size={18} aria-hidden="true"/>
-                <div className="min-w-0">
-                  <p className="truncate text-xs font-extrabold text-nile dark:text-white">حرارة / دواء</p>
-                  <p className="text-xs text-slate-500">ملف الأسرة</p>
                 </div>
               </button>}
               {enabled('vault')&&<button type="button" onClick={() => go('vault')} className="flex items-center gap-2.5 rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night">

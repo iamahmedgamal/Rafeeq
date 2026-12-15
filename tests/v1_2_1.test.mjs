@@ -6,7 +6,7 @@ import { TRAINS } from '../src/data/transit.js'
 import { AVATARS } from '../src/utils/communityProfile.js'
 
 test('v1.2.1 provides idiomatic English translations for all tabs, cards, and feedback popup', () => {
-  for (const key of ['home', 'services', 'transit', 'worship', 'family', 'profile', 'community', 'fbTitle', 'fbRate', 'card_services_t']) {
+  for (const key of ['home', 'services', 'transit', 'worship', 'profile', 'community', 'fbTitle', 'fbRate', 'card_services_t']) {
     assert.ok(DICT.ar[key] && DICT.en[key], `Missing key: ${key}`)
     assert.notEqual(DICT.ar[key], DICT.en[key], `Untranslated key: ${key}`)
   }

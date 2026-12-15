@@ -414,6 +414,6 @@ urls.push('/privacy', '/delete-account')
 
 // No <lastmod>: every page is regenerated on each build, so a lastmod that always says
 // "today" is an unreliable signal and Google may ignore it.
-writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${ORIGIN}${u}</loc></url>`).join('\n')}\n</urlset>\n`)
-writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`)
+writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.filter(u => !/^\/(services|schools|transit)\//.test(u)).map(u => `<url><loc>${ORIGIN}${u}</loc></url>`).join('\n')}\n</urlset>\n`)
+writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\nDisallow: /services/\nDisallow: /schools/\nDisallow: /transit/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`)
 console.log('pages:', urls.length)

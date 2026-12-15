@@ -28,7 +28,7 @@ import { checkProfanity, DEFAULT_BLOCKED_WORDS, REVIEW_WORD_ADDITIONS } from '..
 import { AVATARS, AVATAR_FRAMES, canGrantBadgeManually, computeEarnedBadges } from '../src/utils/communityProfile.js'
 
 const OWNERS = new Set(['iamahmedgamal.ag@gmail.com', 'rafeeqapp.eg@gmail.com', 'ahmedgamalhq@gmail.com'])
-export const ALLOWED_ROOMS = new Set(['services', 'transit', 'family'])
+export const ALLOWED_ROOMS = new Set(['services', 'transit'])
 export const ALLOWED_TAGS = new Set(['question', 'experience', 'warning', 'fee_update'])
 export const ALLOWED_GENDERS = new Set(['male', 'female', 'unspecified'])
 export const ALLOWED_REPORT_REASONS = new Set(['spam', 'abuse', 'misleading', 'personal_info'])

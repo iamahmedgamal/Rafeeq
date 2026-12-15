@@ -7,7 +7,7 @@ const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'
 
 test('the radar publish names the missing permission instead of leaving a dead button', () => {
   const radar = read('src/AdminRadar.jsx')
-  assert.match(radar, /item\.mode==='family'&&!canPublishFamily&&<p[^>]*>النشر لده محتاج صلاحية «المدارس والمواصلات» أو «إعدادات التطبيق»\./)
+  assert.ok(!radar.includes('canPublishFamily'), 'family radar removed with Baytak')
   assert.match(radar, /item\.mode==='tips'&&!canPublishTips&&<p[^>]*>النشر لصندوق الرسائل محتاج صلاحية «الرسائل والإشعارات»\./)
 })
 

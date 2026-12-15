@@ -103,13 +103,6 @@ const TOPICS = [
   { cat: 'availability', catAr: 'إتاحة وتوقف', q: 'توقف أو إجازة مكاتب الأحوال المدنية والمرور مصر' }
 ]
 
-export const CURATED_FAMILY_TIPS = [
-  { mode: 'family', ageGroup: '0-3 شهور', cat: 'family_0_3m', catAr: 'رضيع 0-3 شهور', title: 'الرضاعة وتنظيم النوم الآمن (0–3 شهور)', summary: 'رضاعة كل 2-3 ساعات حسب الطلب، نوم الطفل على ظهره فقط على مرتبة ثابتة بدون وسائد، ومتابعة تطعيم الدرن وشلل الأطفال وفيتامين D يومياً (400 وحدة) بعد استشارة الطبيب.', source: 'دليل صحة الطفل — وزارة الصحة', isVerifiedSource: true, link: 'https://www.mohp.gov.eg' },
-  { mode: 'family', ageGroup: '3-6 شهور', cat: 'family_3_6m', catAr: 'رضيع 3-6 شهور', title: 'تطعيمات الشهر الرابع والسادس وبداية التسنين', summary: 'تأكد من جرعات الخماسي وشلل الأطفال (4 و6 شهور) بمكتب الصحة، راقب زيادة اللعاب أو فرك اللثة بجل/عضاضة باردة نظيفة، وتجنب إعطاء عسل أو لبن بقري قبل إتمام السنة.', source: 'جدول التطعيمات المصري', isVerifiedSource: true, link: 'https://www.mohp.gov.eg' },
-  { mode: 'family', ageGroup: '6-12 شهر', cat: 'family_6_12m', catAr: 'طفل 6-12 شهر', title: 'إدخال الطعام التكميلي من الشهر السادس', summary: 'ابدأ بوجبة مهروسة واحدة يومياً (كوسة، جزر، بطاطس، أو سيريال أرز) وراقب أي حساسية لـ 3 أيام قبل إضافة صنف جديد، مع الاستمرار في الرضاعة وشرب مياه مغلية مبردة.', source: 'إرشادات تغذية الرضع', isVerifiedSource: true, link: 'https://www.mohp.gov.eg' },
-  { mode: 'family', ageGroup: '1-3 سنوات', cat: 'family_1_3y', catAr: 'طفل 1-3 سنوات', title: 'تطوير اللغة والحركة وفحص الأنيميا', summary: 'شجع الطفل على نطق كلمات قصيرة وقلل الشاشات لأقل من ساعة يومياً، وأجرِ فحص صورة دم/هيموجلوبين عند عمر سنة ونصف مع وجبات غنية بالحديد وفيتامين C.', source: 'دليل نمو الطفل', isVerifiedSource: true, link: 'https://www.mohp.gov.eg' },
-  { mode: 'family', ageGroup: 'الكل', cat: 'family_home_meds', catAr: 'تنظيم البيت والأدوية', title: 'مراجعة صلاحية أدوية البيت وحفظها بعيداً عن الرطوبة', summary: 'افرز خزانة الأدوية كل 3 شهور، دوّن تاريخ فتح زجاجات الشراب والقطرات (تنتهي غالباً خلال 14-30 يوماً من الفتح)، واحفظها في مكان مرتفع وجاف بعيداً عن المطبخ والحمام.', source: 'هيئة الدواء المصرية', isVerifiedSource: true, link: 'https://www.edaegypt.gov.eg' }
-]
 
 export const CURATED_TRANSIT_EXTRACTS = [
   { mode: 'transit', transitType: 'bus', no: 'BRT-Ring', title: 'الأتوبيس الترددي الدائري (المرحلة الأولى — 30 محطة)', route: 'الإسكندرية الزراعي ← شبرا بنها ← مسطرد ← المرج ← عدلي منصور ← طريق السويس ← المشير طنطاوي ← المعادي ← البحر الأعظم ← المريوطية ← صن كابيتال', fare: '5 - 35 ج حسب عدد المحطات', summary: 'تشغيل 30 محطة على الطريق الدائري بتقاطر 5-10 دقائق وربط تبادلي مع الخط الأول والثالث للمترو وقطار العاصمة LRT والمونوريل.', source: 'الهيئة القومية للأنفاق / وزارة النقل', isVerifiedSource: true, link: 'https://www.nat.gov.eg' },
@@ -211,7 +204,7 @@ export function extractStructuredWebItems(htmlOrText = '', targetMode = 'transit
     seen.add(line)
     out.push({
       mode: targetMode,
-      catAr: targetMode === 'transit' ? 'استخراج مواصلات وخطوط' : targetMode === 'trains' ? 'استخراج قطارات' : targetMode === 'family' ? 'استخراج إرشادات أسرة' : 'استخراج ويب ذكي',
+      catAr: targetMode === 'transit' ? 'استخراج مواصلات وخطوط' : targetMode === 'trains' ? 'استخراج قطارات' : 'استخراج ويب ذكي',
       title: line.slice(0, 110),
       summary: line,
       source: pageTitle || (sourceUrl ? new URL(sourceUrl).hostname : 'استخراج ويب'),
@@ -242,7 +235,7 @@ export default async function handler(req, res) {
     const targetMode = String(body.targetMode || 'transit')
     const targetUrl = String(body.url || '').trim()
     const rawText = String(body.rawText || '').trim()
-    if(!['gov','transit','trains','family','schools','tips'].includes(targetMode)||Buffer.byteLength(rawText)>PUBLIC_PAGE_MAX_BYTES)return res.status(400).json({error:'Unsupported extraction request'})
+    if(!['gov','transit','trains','schools','tips'].includes(targetMode)||Buffer.byteLength(rawText)>PUBLIC_PAGE_MAX_BYTES)return res.status(400).json({error:'Unsupported extraction request'})
     let htmlContent = rawText,sourceUrl=targetUrl
     if (!htmlContent && targetUrl) {
       try {
@@ -265,9 +258,6 @@ export default async function handler(req, res) {
   const items = []
   const seen = new Set()
 
-  if (mode === 'family') {
-    return res.status(200).json({ items: CURATED_FAMILY_TIPS, verifiedSources: VERIFIED_SOURCES, checkedAt: new Date().toISOString(), mode, topicCount: CURATED_FAMILY_TIPS.length })
-  }
   if (mode === 'transit') {
     return res.status(200).json({ items: CURATED_TRANSIT_EXTRACTS, verifiedSources: VERIFIED_SOURCES, checkedAt: new Date().toISOString(), mode, topicCount: CURATED_TRANSIT_EXTRACTS.length })
   }

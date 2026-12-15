@@ -399,6 +399,13 @@ async function handle(context) {
   let path = url.pathname;
   if (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
 
+  // Ahmed 2026-12-15: the site is a download-focused introduction, not a browsable copy of the app.
+  // Old browsable pages redirect permanently to the download page instead of 404ing published links.
+  if (/^\/(services|schools|transit)(\/|$)/.test(path)) {
+    const target = new URL('/install', url);
+    return Response.redirect(target.toString(), 301);
+  }
+
   const installAlias = INSTALL_ALIASES[path.toLowerCase()];
   if (installAlias) {
     const target = new URL(installAlias, url);

@@ -12,7 +12,7 @@ import { dmy } from '../utils/dateFormat.js'
 
 // Deployed protocol/rules preflight passed. Readiness, role and revision checks still gate every save.
 const PUBLISH_ENABLED = true
-const LABELS = { services: 'المصالح الحكومية', transit: 'المواصلات', worship: 'الصلاة والمصحف', family: 'بيتك وولادك', cards: 'بطاقات رفيق', products: 'دليل المنتجات', ai: 'مساعد رفيق' }
+const LABELS = { services: 'المصالح الحكومية', transit: 'المواصلات', worship: 'الصلاة والمصحف', cards: 'بطاقات رفيق', products: 'دليل المنتجات', ai: 'مساعد رفيق' }
 const COPY_FIELDS = { title: 'العنوان بالعربي', titleEn: 'العنوان بالإنجليزي', body: 'الوصف بالعربي', bodyEn: 'الوصف بالإنجليزي' }
 const emptyFeature = { title: '', body: '', titleEn: '', bodyEn: '' }
 const empty = { schemaVersion: 1, features: {}, trainNotes: {} }

@@ -408,21 +408,4 @@ export const BATCH2_BRAND_LOGOS = {
     "transformation": "resized to 256x256 PNG on white background",
     "guidelines": null
   },
-  "panda": {
-    "src": "/brand-logos/batch2-panda.png",
-    "title": "Panda",
-    "source": "https://savola.blob.core.windows.net/website/docs/default-source/custom-azure-uploads/panda-logo.png?sfvrsn=2c6bdcd7_1&Status=Master",
-    "identitySource": "https://www.savola.com/",
-    "provenance": "first-party",
-    "license": {
-      "type": "Trademark artwork; no separate reuse license supplied",
-      "restrictions": "Trademark rights remain with their owners. Identification does not imply endorsement."
-    },
-    "retrievedAt": "2026-11-26",
-    "background": "#ffffff",
-    "originalSha256": "fd1d72d6a34c7427942f65a04f12ae52530d4e6cf4ef221df06c0150784aea7c",
-    "displaySha256": "fd1d72d6a34c7427942f65a04f12ae52530d4e6cf4ef221df06c0150784aea7c",
-    "transformation": "resized to 256x256 PNG on white background",
-    "guidelines": null
-  }
 }

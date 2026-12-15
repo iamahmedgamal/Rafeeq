@@ -53,7 +53,7 @@ test('notifications: advice is opt-in, capped per day, quiet at night; prayer an
   globalThis.window = { dispatchEvent() {}, Capacitor: { isNativePlatform: () => false } }
   const N = await import('../src/utils/notificationPrefs.js')
   const d = N.DEFAULT_NOTIF_PREFS
-  assert.deepEqual([d.smartFamily, d.smartServices, d.smartGeneral], ['off', 'off', 'off'])
+  assert.deepEqual([d.smartServices, d.smartGeneral], ['off', 'off'])
   assert.equal(d.quietHours.enabled, true)
   assert.ok(Object.values(d.prayers).every(v => v === 'adhan'))
   assert.equal(d.family, true)
@@ -87,14 +87,14 @@ test('notifications: first launch of this version switches saved advice categori
   const N = await import('../src/utils/notificationPrefs.js')
   localStorage.setItem('rfq_notif_prefs', JSON.stringify({ prayers: { Fajr: 'silent', Dhuhr: 'adhan', Asr: 'adhan', Maghrib: 'adhan', Isha: 'off' }, smartFamily: 'sound', smartServices: 'sound', smartGeneral: 'sound', smartAdhkar: 'sound', family: true, general: true }))
   const first = N.getNotifPrefs()
-  assert.deepEqual([first.smartFamily, first.smartServices, first.smartGeneral], ['off', 'off', 'off'])
+  assert.deepEqual([first.smartServices, first.smartGeneral], ['off', 'off'])
   assert.equal(first.prayers.Fajr, 'silent')
   assert.equal(first.prayers.Isha, 'off')
   assert.equal(first.smartAdhkar, 'sound')
   assert.equal(first.family, true)
   // the user then opts in: it must stick on the next read
-  localStorage.setItem('rfq_notif_prefs', JSON.stringify({ ...first, smartFamily: 'silent' }))
-  assert.equal(N.getNotifPrefs().smartFamily, 'silent')
+  localStorage.setItem('rfq_notif_prefs', JSON.stringify({ ...first, smartServices: 'silent' }))
+  assert.equal(N.getNotifPrefs().smartServices, 'silent')
 })
 
 test('update notification: only for a valid build and only once per build', async () => {
@@ -146,7 +146,7 @@ test('advice policy: quiet hours, category defaults and update text are sanitize
   const { sanitizeAdvicePolicy } = await import('../src/utils/notificationPrefs.js')
   const d = sanitizeAdvicePolicy({})
   assert.deepEqual(d.quiet, { enabled: true, from: '23:00', to: '06:30' })
-  assert.deepEqual(d.categoryDefaults, { smartAdhkar: 'silent', smartFasting: 'silent', smartServices: 'off', smartFamily: 'off', smartGeneral: 'off' })
+  assert.deepEqual(d.categoryDefaults, { smartAdhkar: 'silent', smartFasting: 'silent', smartServices: 'off', smartGeneral: 'off' })
   assert.equal(d.updateText, '')
   const w = sanitizeAdvicePolicy({ maxPerDay: 9, quiet: { enabled: false, from: '25:99', to: '05:00' }, categoryDefaults: { smartAdhkar: 'loud', smartGeneral: 'sound' }, updateText: '  <b>الإصدار {version}</b>\n\n جاهز  ' })
   assert.equal(w.maxPerDay, 3)

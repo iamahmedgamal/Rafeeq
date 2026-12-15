@@ -20,7 +20,7 @@ export function isRafeeqPlayLink(value) {
 }
 
 export function resolveLandingSettings(config, pricing, lang, fallbackApk) {
-  const english = lang === 'en'
+  const english = false // Ahmed 2026-12-15: Arabic only; stored English copy is ignored
   const copy = Object.fromEntries(LANDING_COPY_KEYS
     .map(key => [key, clean(config[english ? key + 'En' : key])]))
   const customFaqs = Array.isArray(config.customFaqs) ? config.customFaqs

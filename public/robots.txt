@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /services/
+Disallow: /schools/
+Disallow: /transit/
 
 Sitemap: https://rafeeq-eg.pages.dev/sitemap.xml

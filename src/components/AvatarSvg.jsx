@@ -179,14 +179,6 @@ function ShapeGlyph({ shape, fg, accent }) {
           <circle cx="20" cy="19" r="2" fill="#FFFBEB" />
         </g>
       )
-    case 'doctor_care':
-      return (
-        <g>
-          <rect x="11" y="13" width="18" height="16" rx="4" fill="#fff" stroke={fg} strokeWidth="1.6" />
-          <path d="M16 13v-2a4 4 0 018 0v2" fill="none" stroke={fg} strokeWidth="1.6" />
-          <path d="M20 17v8M16 21h8" stroke={accent} strokeWidth="2.6" strokeLinecap="round" />
-        </g>
-      )
     case 'engineer_helmet':
       return (
         <g>
