@@ -1,7 +1,7 @@
 // نقاط نشرتها مصادر منشورة للمكاتب اللي مفيهاش إحداثي في داتا التطبيق.
 // كل نقطة معاها رابط مصدرها بالحرف. المصدر هنا OpenStreetMap = بيانات مستخدمين، فالدرجة community
 // والشارة في الشاشة «غير رسمي» — ممنوع تتكتب «موقع دقيق».
-// الصفوف اللي مش هنا مالهاش نقطة، ومفيش دقة مكانها.
+// مولّد في ١٥ ديسمبر ٢٠٢٦. الصفوف اللي مش هنا مالهاش نقطة، ومفيش دقة مكانها.
 export const PUBLISHED_POINTS = {
   "office-2183": {lat:30.052392, lng:31.27479, q:"exact", c:"community", src:"https://www.openstreetmap.org/node/6430520529", osm:"الإدارة العامة لتصاريح العمل"},
   "office-2189": {lat:30.071054, lng:31.288003, q:"exact", c:"community", src:"https://www.openstreetmap.org/node/5219617825", osm:"الإدارة العامة لتحقيق الأدلة الجنائية"},
@@ -38,4 +38,4 @@ export const PUBLISHED_POINTS = {
   "office-5322": {lat:30.126939, lng:31.307752, q:"exact", c:"community", src:"https://www.openstreetmap.org/node/2268006755", osm:"مستشفى النور المحمدى"},
   "office-5327": {lat:30.018459, lng:31.224836, q:"exact", c:"community", src:"https://www.openstreetmap.org/way/775160247", osm:"مستشفى الندى"},
 }
-export const PUBLISHED_POINTS_META = {generatedAt:'2026-12-15', source:'OpenStreetMap', rows:34}
+export const PUBLISHED_POINTS_META = {source:'OpenStreetMap', rows:34}

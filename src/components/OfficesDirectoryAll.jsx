@@ -3,7 +3,6 @@ import {OFFICE_COUNTS,OFFICE_TOTAL} from '../data/officesIndex'
 import {publishedPoint} from '../utils/coordQuality'
 import {PUBLISHED_ADDRESSES} from '../data/publishedAddresses'
 import PlaceLocationQuality from './PlaceLocationQuality'
-import {isValidHttpsUrl} from '../utils/dataValidation'
 import {trEn} from '../utils/i18nContent'
 
 // ترتيب الأقسام زي ما اتحدد. العدد جاي من ملف الأعداد، مش من تحميل الصفوف.
@@ -35,15 +34,13 @@ const LOADERS={
   police:()=>import('../data/offices/police.js'),school:()=>import('../data/offices/school.js'),
   passport:()=>import('../data/offices/passport.js'),traffic:()=>import('../data/offices/traffic.js'),government:()=>import('../data/offices/government.js'),
   ambulance:()=>import('../data/offices/ambulance.js'),post:()=>import('../data/offices/post.js'),
-  labour_abroad:()=>import('../data/offices/labour_abroad.js'),
-  traffic:()=>import('../data/offices/traffic.js')
+  labour_abroad:()=>import('../data/offices/labour_abroad.js')
 }
 
 function Row({r,lang}){
   const point=publishedPoint(r.id)
   const pub=PUBLISHED_ADDRESSES[r.id]
   const address=r.address||pub?.address||''
-  const link=(r.sources||[]).filter(s=>s.linkShown!==false&&isValidHttpsUrl(s.url))[0]
   return <li data-testid="office-all-row" className="rounded-xl border border-slate-200/80 p-2.5 dark:border-night-line">
     <b className="block break-words text-[13px]">{r.name}</b>
     {r.group&&<p className="mt-0.5 text-slate-500 dark:text-slate-400">{r.group}</p>}
@@ -53,7 +50,6 @@ function Row({r,lang}){
       <PlaceLocationQuality place={{...r,lat:point.lat,lng:point.lng,coord_quality:point.q,category:point.c}} lang={lang} showHint={false} testId="office-all-quality"/>
       <a data-testid="office-all-map" href={`https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lng}`} target="_blank" rel="noopener noreferrer" className="text-xs font-bold underline">{trEn('افتح الخريطة',lang)}</a>
     </div>}
-    {link&&<a href={link.url} target="_blank" rel="noopener noreferrer" className="mt-1 block text-xs underline">{trEn('المصدر',lang)}</a>}
   </li>
 }
 
