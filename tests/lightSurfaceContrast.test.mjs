@@ -32,10 +32,12 @@ for (const [name, bg] of [['page', LIGHT.page], ['card', LIGHT.card], ['mint row
   })
 }
 
-// Brand is a fill colour: as text it fails the page, and that is exactly why brand-ink exists.
-test('brand stays a fill on the light page, and the ink is what carries text there', () => {
+// 16 Dec: the light page is Porcelain #F4F7F6, not the grey-green #D4DCD7 it was. On the lighter page brand measures
+// 5.09:1, so it now clears AA as text where it did not before (4.31:1 on the old page). That does not change what the
+// app paints: the text answer is still brand-ink, and the tests below hold every place that reads it.
+test('brand clears AA on the Porcelain page, and the ink is still what carries text there', () => {
   const onPage = contrast(parseHex(brand), parseHex(LIGHT.page))
-  assert.ok(onPage < 4.5, `brand on the page is ${onPage.toFixed(2)}:1, so it cannot carry text there`)
+  assert.ok(onPage >= 4.5, `brand on the page is ${onPage.toFixed(2)}:1 - on Porcelain it clears AA`)
   assert.ok(contrast(parseHex(brandInk), parseHex(LIGHT.page)) >= 4.5, 'the ink is the text answer')
 })
 

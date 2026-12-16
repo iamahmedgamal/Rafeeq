@@ -41,10 +41,19 @@ test('every theme keeps the card at least 1.25:1 above the page it sits on', () 
 })
 
 test('classic, the theme the app ships in, is measured through its app override', () => {
-  const m = /html\.rf-app-on\[data-theme="classic"\]:not\(\.dark\)\{--c-paper:(\d+) (\d+) (\d+)[^}]*--rf-surface:(#[0-9A-Fa-f]{6})/.exec(css)
-  assert.ok(m, 'the classic app override declares both the page and the card surface')
-  const ratio = contrast([Number(m[1]), Number(m[2]), Number(m[3])], hex(m[4]))
-  assert.ok(ratio >= 1.25, `classic: page vs card is ${ratio.toFixed(2)}:1`)
+  // 16 Dec, the owner's spec: the light app page is Porcelain #F4F7F6 from the brand kit and its cards are white.
+  // White on Porcelain is 1.0779:1 on the fill alone, which is the whole point of porcelain - it is a paper, not a
+  // plane to separate from. So the card is held by its hairline instead, and the hairline has to clear 1.10 against
+  // the page or the card would have no edge at all. Both halves are measured here.
+  const m = /html\.rf-app-on\[data-theme="classic"\]:not\(\.dark\)\{--c-paper:(\d+) (\d+) (\d+);--c-line:(\d+) (\d+) (\d+)[^}]*--rf-surface:(#[0-9A-Fa-f]{6})/.exec(css)
+  assert.ok(m, 'the classic app override declares the page, its hairline and the card surface together')
+  const page = [Number(m[1]), Number(m[2]), Number(m[3])]
+  const line = [Number(m[4]), Number(m[5]), Number(m[6])]
+  assert.equal(m[7].toUpperCase(), '#FFFFFF', 'the light app card is white')
+  const fill = contrast(page, hex(m[7]))
+  assert.ok(fill >= 1.05, `classic: page vs card is ${fill.toFixed(4)}:1 - below 1.05 the white card disappears into the page`)
+  const edge = contrast(line, page)
+  assert.ok(edge >= 1.10, `classic: the card hairline against the page is ${edge.toFixed(4)}:1`)
 })
 
 test('the hairline moves with the page, so a border drawn on the page is still a border', () => {
@@ -75,12 +84,12 @@ test('the darker page keeps body text readable in every theme', () => {
 test('the card surface itself was left alone', () => {
   assert.ok(/--rf-surface: #FFFFFF;/.test(css), 'light cards are still #FFFFFF')
   assert.ok(/\.dark \{\s*--rf-bg: rgb\(var\(--c-night\)\);\s*--rf-surface: rgb\(var\(--c-night-2\)\);/.test(css), 'dark cards still read --c-night-2')
-  assert.ok(/html\.rf-app-on\[data-theme="classic"\]:not\(\.dark\)\{[^}]*--rf-surface:#F0F4F2\}/.test(css), 'the classic app card is still #F0F4F2')
+  assert.ok(/html\.rf-app-on\[data-theme="classic"\]:not\(\.dark\)\{[^}]*--rf-surface:#FFFFFF\}/.test(css), 'the classic app card is white on Porcelain')
 })
 
 test('dark mode: the page drops under the cards, and the edge carries the rest', () => {
-  // 9 Dec: classic's dark page sat at 1.14:1 under its card - the same one-plane problem in the other mode. The page
-  // token drops to 5 17 19 (1.2549:1 measured at 390) and every theme got the same 0.58 step. Five themes clear 1.25
+  // 16 Dec: the page token is back on 9 29 32 (#091D20, the owner's default), and the card surface moved with it to
+  // 15 50 45, which measures 1.2535:1 - the smallest change that keeps the page under the cards. Five themes clear 1.25
   // on the fill alone. The other eight cannot: their own card surface is already dark, so the page would have to go to
   // black to get there, and that kills the colour the theme was picked for. For those eight the edge does the work: the
   // card's own dark border, in the theme's own border token, sits between the fill and the page.

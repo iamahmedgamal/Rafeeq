@@ -17,7 +17,7 @@ const ProductsDirectory = LANDING_ONLY ? null : lazy(() => import('./components/
 const PLAY_BUILD = import.meta.env.VITE_PLAY_BUILD === '1'
 const Admin = LANDING_ONLY || PLAY_BUILD ? null : lazy(() => import('./Admin'))
 
-// The admin preview shows the app as a user first sees it: the app's own default (light since 9 Dec), never the
+// The admin preview shows the app as a user first sees it: the app's own default (dark since 16 Dec), never the
 // dashboard's saved theme. It also never writes the shared 'theme' key, or opening the preview would change the dashboard.
 const isAdminPreview=()=>{try{return new URLSearchParams(location.search).get('admin_preview')==='1'}catch{return false}}
 // Ahmed, 9 Dec (17:11 video): the app is white now. The first run used to come up dark, and the Nov 30 default
@@ -26,7 +26,7 @@ const isAdminPreview=()=>{try{return new URLSearchParams(location.search).get('a
 // 16 Dec: the modes are back on the owner's word, so there is no one-way pass any more. A stored 'dark', 'amoled' or
 // 'system' is what the app runs with, and a phone with nothing stored still starts light.
 function firstRunTheme(){
-  if(isAdminPreview())return 'light'
+  if(isAdminPreview())return 'dark'
   // 16 Dec: the two one-way migrations are gone. Each of them rewrote a stored choice to light, and the owner wants
   // the choice back, so a saved 'dark', 'amoled' or 'system' is now what the app runs with. Nothing is rewritten
   // here: a phone keeps the value it already has, and a phone with no value still starts light.
@@ -67,8 +67,9 @@ function LoadingScreen({ admin = false, inline = false }) {
   // The theme class lands in an effect after the first paint, so the loader reads the saved theme itself
   // instead of waiting for it: a dark-mode user must not get a white flash before the first screen.
   const savedTheme = readTheme()
-  // 9 Dec: with no saved theme the loader is white too, so the first paint and the app agree.
-  const dark = savedTheme === 'dark' || savedTheme === 'amoled' ? true : savedTheme === 'light' ? false : savedTheme ? !!window.matchMedia?.('(prefers-color-scheme: dark)')?.matches : false
+  // 16 Dec: the app's default is dark, so a phone with no saved theme gets the dark loader - the first paint and the
+  // app agree, and neither asks the device what it thinks. A saved 'system' still follows the phone.
+  const dark = savedTheme === 'light' ? false : savedTheme === 'system' ? !!window.matchMedia?.('(prefers-color-scheme: dark)')?.matches : true
   // Inline: a chunk loading inside a screen that already painted gets one line and a small mark,
   // never the viewport, so opening a lazy screen does not look like the app restarting.
   if (inline) return <div role="status" dir="rtl" className="flex flex-col items-center justify-center gap-2 px-6 py-8 text-center" style={{ color: dark ? '#94a3b8' : '#64748b' }}>
