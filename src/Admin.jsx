@@ -120,6 +120,19 @@ function ReadGate({ label, onOpen }) {
     </div>
   )
 }
+// The two site screens are tabs of one entry. The report found «الموقع» drawn twice in the sidebar and its tabs
+// unreachable, so this strip is the way between them and it says which one is open.
+const SITE_TABS=[['website','إعدادات الموقع'],['siteContent','محتوى الموقع']]
+function SiteTabs({tab,onSelect}){
+  return (
+    <div role="tablist" aria-label="الموقع" className="flex flex-wrap gap-1.5 rounded-xl border border-line bg-white p-1.5 dark:border-night-line dark:bg-night-2">
+      {SITE_TABS.map(([key,label])=>(
+        <button key={key} type="button" role="tab" aria-selected={tab===key} onClick={()=>onSelect(key)}
+          className={'min-h-11 flex-1 rounded-lg px-3 text-sm font-bold sm:min-h-9 '+(tab===key?'bg-brand text-white':'text-slate-600 hover:bg-paper dark:text-slate-300 dark:hover:bg-night')}>{label}</button>
+      ))}
+    </div>
+  )
+}
 const AdminUsers=lazy(()=>import('./admin/AdminUsers'))
 const AdminDeletionQueue=lazy(()=>import('./admin/AdminDeletionQueue'))
 const AdminAI=lazy(()=>import('./admin/AdminAI'))
@@ -792,7 +805,7 @@ function AdminSession({s}){
   if(loading)return shell(<p className="py-24 text-center text-sm text-slate-400">جاري التحميل…</p>)
   if(s.error)return shell(<RoleSourceError retry={s.retry}/>)
   if(!user||!user.email)return shell(<div className="rf-admin-gate-card rounded-[26px] p-9 text-center"><div className="rf-admin-gate-logo mx-auto"><img src="/icon.svg" alt="" className="h-20 w-20 rounded-[22px]"/></div><h1 className="mt-6 text-[22px] font-extrabold tracking-tight text-white">لوحة تحكم رفيق</h1><p className="mt-2 text-[13px] leading-6 text-slate-300">للفريق المصرّح له فقط</p>
-    <button className="rf-admin-gate-btn mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl text-sm font-bold text-white" onClick={login}>الدخول بحساب Google</button><p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-slate-400"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-3 w-3" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>جوجل بتراجع هويتك، ومفيش كلمة سر بتوصلنا أو بتتخزن عندنا.</p>{import.meta.env.VITE_FIREBASE_EMULATORS==='1'&&<button className="mt-3 min-h-11 w-full rounded-xl border border-dashed border-night-line text-xs font-semibold text-slate-400 sm:h-10 sm:min-h-0" onClick={()=>window.__rfqDevSignIn?.('iamahmedgamal.ag@gmail.com','local-dev-only-123').catch(e=>setMsg(failureText(e, 'ar')))}>دخول تجريبي على المحاكي المحلي</button>}{msg&&<p className="mt-3 text-sm text-rose-400">{msg}</p>}</div>)
+    <button className="rf-admin-gate-btn mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl text-sm font-bold text-white" onClick={login}>الدخول بحساب Google</button><p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-slate-400"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-3 w-3" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>جوجل بتراجع هويتك، ومفيش كلمة سر بتوصلنا أو بتتخزن عندنا.</p>{import.meta.env.VITE_FIREBASE_EMULATORS==='1'&&import.meta.env.VITE_DEV_ADMIN_EMAIL&&import.meta.env.VITE_DEV_ADMIN_PASSWORD&&<button className="mt-3 min-h-11 w-full rounded-xl border border-dashed border-night-line text-xs font-semibold text-slate-400 sm:h-10 sm:min-h-0" onClick={()=>window.__rfqDevSignIn?.(import.meta.env.VITE_DEV_ADMIN_EMAIL,import.meta.env.VITE_DEV_ADMIN_PASSWORD).catch(e=>setMsg(failureText(e, 'ar')))}>دخول تجريبي على المحاكي المحلي</button>}{msg&&<p className="mt-3 text-sm text-rose-400">{msg}</p>}</div>)
   if(!role)return shell(<div className="rf-admin-gate-card rounded-[26px] p-9 text-center"><p className="text-sm leading-7 text-slate-300">هذا الحساب <span dir="ltr" className="font-semibold text-brand-light">{user.email}</span> غير مصرّح له بالدخول.</p><button className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-2xl border border-night-line text-sm font-semibold text-slate-300 transition-colors hover:bg-night-line/40" onClick={()=>signOut(auth)}>تسجيل الخروج</button></div>)
 
   const top=role==='owner'||role==='superadmin'
@@ -827,8 +840,10 @@ function AdminSession({s}){
     ['schools','المدارس','content',can(s,'catalog')||can(s,'services')],
     ['family','تنبيهات الخزنة','content',can(s,'settings')],
     ['appContent','محتوى التطبيق','content',can(s,'settings')],
+    // «الموقع» is one row in the sidebar with two tabs inside it: the landing settings and the published site content.
+    // Both keys stay in NAV so each tab resolves its title, group and icon; AdminNavigation draws the parent only.
     ['siteContent','محتوى الموقع','content',can(s,'settings')],
-    ['website','إعدادات الموقع','content',can(s,'settings')],
+    ['website','الموقع','content',can(s,'settings')],
     ['cards','بطاقات رفيق','content',can(s,'settings')],
     ['prayerCard','خلفية كارت الصلاة','content',can(s,'settings')],
     ['profileAssets','ملفات البروفايل','content',can(s,'settings')],
@@ -966,7 +981,7 @@ function AdminSession({s}){
     setMobileNavOpen(false)
     window.scrollTo({top:0})
   }
-  const sidebar=<AdminNavigation sidebarCollapsed={sidebarCollapsed} hiddenKeys={NAV_HIDDEN} NAV={NAV} NAV_GROUPS={NAV_GROUPS} SECTIONS={NAV_SECTIONS} TAB_ICONS={TAB_ICONS} tab={tab} go={go} user={user} role={role} onSignOut={()=>{if(allowAdminNavigation())signOut(auth)}}/>
+  const sidebar=<AdminNavigation sidebarCollapsed={sidebarCollapsed} hiddenKeys={NAV_HIDDEN} childKeys={['siteContent']} NAV={NAV} NAV_GROUPS={NAV_GROUPS} SECTIONS={NAV_SECTIONS} TAB_ICONS={TAB_ICONS} tab={tab} go={go} user={user} role={role} onSignOut={()=>{if(allowAdminNavigation())signOut(auth)}}/>
   return <div className={(adminDark?'dark ':'')+'rf-admin-shell min-h-screen bg-paper text-nile dark:bg-night dark:text-slate-100'} dir={lang==='ar'?'rtl':'ltr'}>
     <a href="#admin-main" onClick={e=>{e.preventDefault();document.getElementById('admin-main')?.focus()}} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3">انتقل إلى المحتوى</a>
     <aside className={'rf-admin-sidebar fixed inset-y-0 z-40 hidden bg-nile lg:block '+(sidebarCollapsed?'w-[72px]':'w-[248px]')} style={{insetInlineStart:0}}>{sidebar}</aside>
@@ -1225,6 +1240,7 @@ function AdminSession({s}){
             <AdminSchools canEdit={can(s,'catalog')||can(s,'services')}/>
           </div>}
           {tab==='website'&&can(s,'settings')&&<div className="space-y-4">
+            <SiteTabs tab={tab} onSelect={go}/>
             <PageHeader title="إعدادات الموقع" subtitle="عدّل النصوص والأقسام والروابط اللي بتظهر للزوّار."
               actions={<><Button disabled={saving||staticLoading||!!settingsReview} onClick={()=>loadStatic(false,['settings'],true)}>{staticLoading?'جاري القراءة…':'تحديث من السيرفر'}</Button><Button variant="primary" onClick={saveWebsiteSettings} disabled={saving||staticLoading||!settingsReady||![landingTitle,landingSubtitle,landingNotice,landingBadge,landingCta,...Object.values(landingEnglish||{})].some(v=>String(v||'').trim())}>{saving?'جاري الحفظ…':'حفظ إعدادات الموقع'}</Button></>}/>
             {!staticLoading&&!settingsReady&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">إعدادات الموقع ما اتحمّلتش. <Button size="sm" onClick={loadStatic}>حاول تاني</Button></p>}
@@ -1320,7 +1336,7 @@ function AdminSession({s}){
           {tab==='cards'&&<AdminCardsStudio/>}
           {tab==='prayerCard'&&can(s,'settings')&&<AdminPrayerCard/>}
           {tab==='profileAssets'&&<AdminProfileAssets/>}
-          {tab==='siteContent'&&<AdminSiteContent/>}
+          {tab==='siteContent'&&<div className="space-y-4"><SiteTabs tab={tab} onSelect={go}/><AdminSiteContent/></div>}
           {tab==='appContent'&&can(s,'settings')&&<AdminAppContent/>}
           {tab==='brands'&&can(s,'settings')&&<AdminBrandReference/>}
           {tab==='cairoBusFares'&&can(s,'settings')&&<AdminCairoBusFares/>}
