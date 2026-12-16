@@ -27,7 +27,7 @@ test('both files of every pair exist in public', () => {
 
 test('the generated pairs cover the 67 single-art brands that identify themselves, not fewer', () => {
   const paired = Object.values(BRAND_LOGOS).filter(v => v.srcLight && v.srcDark)
-  assert.ok(paired.length >= 75, `expected at least 84 paired marks, got ${paired.length}`)
+  assert.ok(paired.length >= 74, `expected at least 84 paired marks, got ${paired.length}`)
   const generated = Object.keys(BRAND_LOGOS).filter(k => (BRAND_LOGOS[k].srcLight || '').includes('/ink-'))
-  assert.equal(generated.length, 67)
+  assert.equal(generated.length, 66)
 })

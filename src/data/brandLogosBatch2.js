@@ -125,7 +125,8 @@ export const BATCH2_BRAND_LOGOS = {
     "guidelines": null
   },
   "papia": {
-    "src": "/brand-logos/batch2-papia.png",
+    "src": "/brand-logos/batch2-papia-trim.png",
+    "background": "#ffffff",
     "title": "Papia",
     "source": "https://www.papia.com.tr/dist/media/img/layout/header/papia-logo.png",
     "identitySource": "https://www.papia.com.tr/",
@@ -212,7 +213,8 @@ export const BATCH2_BRAND_LOGOS = {
     "guidelines": null
   },
   "olympicelectric": {
-    "src": "/brand-logos/batch2-olympic-electric.png",
+    "src": "/brand-logos/batch2-olympic-electric-trim.png",
+    "background": "#ffffff",
     "title": "Olympic Electric",
     "source": "https://olympic-electric.com/cdn/shop/files/OE_EN.png?v=1678967389&width=600",
     "identitySource": "https://olympic-electric.com/",
@@ -248,7 +250,8 @@ export const BATCH2_BRAND_LOGOS = {
     "guidelines": null
   },
   "molped": {
-    "src": "/brand-logos/batch2-molped.png",
+    "src": "/brand-logos/batch2-molped-trim.png",
+    "background": "#ffffff",
     "title": "Molped",
     "source": "https://www.molped.com.tr/dist/media/img/header/molped-logo.png",
     "identitySource": "https://www.molped.com.tr/",
@@ -265,7 +268,8 @@ export const BATCH2_BRAND_LOGOS = {
     "guidelines": null
   },
   "vanish": {
-    "src": "/brand-logos/batch2-vanish.png",
+    "src": "/brand-logos/batch2-vanish-trim.png",
+    "background": "#ffffff",
     "title": "Vanish",
     "source": "https://www.reckitt.com/contact-us/media-assets/",
     "identitySource": "https://www.reckitt.com/",
@@ -373,7 +377,8 @@ export const BATCH2_BRAND_LOGOS = {
     "guidelines": null
   },
   "tiger": {
-    "src": "/brand-logos/batch2-tiger.png",
+    "src": "/brand-logos/batch2-tiger-trim.png",
+    "background": "#ffffff",
     "title": "Tiger",
     "source": "https://egyptfoodsgroup.com/wp-content/uploads/2026/07/tiger-core-2048x845.jpg",
     "identitySource": "https://egyptfoodsgroup.com/",

@@ -225,8 +225,6 @@ export const FIRST_PARTY_BRAND_LOGOS = {
   },
   "larocheposay": {
     "src": "/brand-logos/firstparty-larocheposay.png",
-    "srcLight": "/brand-logos/ink-larocheposay.png",
-    "srcDark": "/brand-logos/white-larocheposay.png",
     "title": "La Roche-Posay",
     "source": "https://www.laroche-posay.com/-/media/Project/Loreal/Brand-Sites/LRP/EMEA/INTER/Social-icons/v_logo-lrp.png",
     "provenance": "first-party",
