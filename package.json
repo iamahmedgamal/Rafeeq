@@ -1,7 +1,7 @@
 {
   "name": "rafeeq",
   "private": true,
-  "version": "2.10.56",
+  "version": "2.11.4",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -76,5 +76,5 @@
   "overrides": {
     "@grpc/grpc-js": "^1.14.7"
   },
-  "buildNumber": 398
+  "buildNumber": 457
 }

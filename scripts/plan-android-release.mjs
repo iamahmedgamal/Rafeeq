@@ -46,7 +46,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const args=process.argv.slice(2)
   const flag=name=>{const at=args.indexOf(name);return at>=0?args[at+1]:undefined}
   const positional=args.filter((arg,i)=>!arg.startsWith('--')&&!(i>0&&args[i-1].startsWith('--')))
-  const [, , baselineVersion, baselineBuild, out, baselineApk, channelsFile]=positional
+  const [baselineVersion, baselineBuild, out, baselineApk, channelsFile]=positional
   if(!channelsFile)throw new Error('All-channel inventory required for release')
   const plan=planAndroidRelease(
     {version:baselineVersion,build:Number(baselineBuild)},
