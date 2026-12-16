@@ -119,7 +119,7 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], chi
           {!sidebarCollapsed && <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white/10 text-xs font-bold text-white">{(user.email || '?')[0].toUpperCase()}</span>}
           {!sidebarCollapsed && (
             <div className="min-w-0 flex-1 leading-tight">
-              <p className="truncate text-xs font-medium text-white/85" dir="ltr" style={{ textAlign: 'start' }}>{user.email}</p>
+              <p className="truncate text-xs font-medium text-white/85" dir="ltr" style={{ textAlign: 'start' }} title={user.email}>{user.email}</p>
               <p className="text-xs text-white/45">{{ owner: 'المالك', superadmin: 'مدير عام', admin: 'مشرف', moderator: 'مراقب', community_mod: 'مشرف مجتمع' }[role] || role}</p>
             </div>
           )}

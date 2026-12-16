@@ -397,18 +397,24 @@ export default function AdminPromos({ managePricing, canApprove = false, canMana
           <div key={rq.id} className="rounded-xl border border-slate-200 p-3 text-xs space-y-2 dark:border-night-line dark:bg-night">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span className="font-extrabold text-brand" dir="rtl">طلب {rq.requestId || rq.id}</span>
-                {' · '}
                 <span className="font-bold">{rq.displayName || 'مستخدم'}</span>
                 {rq.username && <span className="mr-1 text-slate-400" dir="ltr">@{rq.username}</span>}
+                {/* The request id used to sit in front of the name, so the row read «طلب p0 محمد علي». The name is what
+                    the owner looks for; the id is a technical key, so it follows the name in its own monospace run. */}
+                <span className="ms-2 font-mono text-[11px] font-normal text-slate-600 dark:text-slate-300" dir="ltr">{rq.requestId || rq.id}</span>
               </div>
               <span className={'rounded-full px-2.5 py-0.5 text-xs font-bold ' + (rq.delivered ? 'bg-emerald/15 text-brand' : rq.status === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-900')}>
                 {rq.status === 'refunded' ? 'مسترد' : rq.delivered ? (rq.status === 'code_sent' ? `تم إرسال الكود (${rq.sentCode}) ✓` : 'تم التفعيل ✓') : rq.status === 'rejected' ? 'مرفوض' : rq.status==='needs_info'?'مطلوب استكمال':rq.status==='processing'?'قيد المراجعة':'جديد'}
               </span>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              <bdi dir="ltr">{rq.email}</bdi> · معرّف الحساب: <bdi dir="ltr">{rq.uid || 'مش مسجّل'}</bdi> · {rq.plan} ({rq.days} يوم) · {rq.method} ({paymentAmount(rq)})
+              <bdi dir="ltr">{rq.email}</bdi> · {rq.plan} ({rq.days} يوم) · {rq.method} ({paymentAmount(rq)})
             </p>
+            {/* The account id is a diagnostic key, not something the owner needs on the first look at a request. */}
+            <details className="text-xs text-slate-600 dark:text-slate-300">
+              <summary className="cursor-pointer">تفاصيل تقنية</summary>
+              <p className="mt-1">معرّف الحساب: <bdi dir="ltr">{rq.uid || 'مش مسجّل'}</bdi> · معرّف الطلب: <bdi dir="ltr">{rq.requestId || rq.id}</bdi></p>
+            </details>
             <p className="text-xs text-slate-500 dark:text-slate-400">تاريخ إرسال الإثبات: <bdi>{paymentDay(rq.createdAt) || 'مش مسجّل'}</bdi></p>
             {(rq.handledBy || rq.reviewedBy) && <p className="text-xs text-slate-500 dark:text-slate-400">آخر قرار من: <bdi dir="ltr">{rq.handledBy || rq.reviewedBy}</bdi>{paymentDay(rq.handledAt || rq.reviewedAt) ? <> · <bdi>{paymentDay(rq.handledAt || rq.reviewedAt)}</bdi></> : null}</p>}
             <div className="grid gap-2 sm:grid-cols-3">
