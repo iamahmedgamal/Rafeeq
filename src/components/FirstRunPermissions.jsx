@@ -186,7 +186,11 @@ export default function FirstRunPermissions({ onClose, lang = 'ar', initialStep 
       <div ref={panel} tabIndex={-1} dir={en ? 'ltr' : 'rtl'} className="flex w-full max-w-sm flex-col rounded-3xl border border-white/10 bg-[#091D20] text-start text-white shadow-xl">
         <div className="flex items-center justify-between px-6 pt-4">
           <button type="button" onClick={() => onClose('skip')} className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-3.5 text-xs font-semibold text-slate-300">{en ? 'Skip' : 'تخطي'}</button>
-          <span className="text-xs font-bold text-slate-400">{en ? `Step ${step} of 2` : `${step} من 2`}</span>
+          {/* Flex row in RTL, not a bidi run: the order of the three parts is fixed by the box, so «1 من 2» always reads with
+              the step on the right. Muse caught the reversed counter in the screenshot. */}
+          {en
+            ? <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-400"><bdi>{step}</bdi><span>of</span><bdi>2</bdi></span>
+            : <span dir="rtl" className="inline-flex items-center gap-1 text-xs font-bold text-slate-400"><bdi>{step}</bdi><span>من</span><bdi>2</bdi></span>}
         </div>
         <div className="px-6 pb-2 pt-2">
         <h3 className="text-lg font-bold text-white">{step === 1 ? (en ? 'Let us set Rafeeq up on your phone' : 'خلينا نظبط رفيق على موبايلك') : (en ? 'Your account and battery' : 'حسابك والبطارية')}</h3>

@@ -87,7 +87,7 @@ test('overlay stays usable on small screens and large font scales', () => {
   // two steps, so it carries no scroll container; what still has to hold is the modal contract and the step count.
   assert.ok(first.includes('aria-modal="true"'))
   assert.ok(!first.includes('overflow-y-auto'), 'a scroll container came back')
-  assert.ok(first.includes('من ٢') || first.includes('of 2'), 'the sheet does not say which step it is on')
+  assert.ok(first.includes('>من<') || first.includes('>of<'), 'the sheet does not say which step it is on')
 })
 
 test('getLocationPermissionState only reads state and never prompts', () => {
