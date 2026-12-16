@@ -42,7 +42,11 @@ export async function commitHubEdit({transaction,ref,auditRef,expected,after,act
 }
 
 export function busForm(row){return{route:row?.route||'',note:row?.note||'',sourceUrl:row?.contentEdit?.sourceUrl||'',sourceDate:row?.contentEdit?.sourceDate||''}}
-export function validBoundBus(before){return before?.type==='bus'&&typeof before.targetNo==='string'&&/^نقل جماعي (?:\d{1,4}|G[12])$/.test(before.targetNo)&&before.no===before.targetNo&&PUBLIC_BUSES.filter(row=>row.no===before.targetNo).length===1&&isValidHttpsUrl(before.source)&&isValidIsoDate(before.sourceDocumentDate)}
+// A correction binds to a bundled row by its number, and the number no longer has to look like «نقل جماعي 49»: that
+// shape was the only row family the editor would let anyone correct, so 464 of the 640 rows could not be edited at all.
+// What still decides is the binding: the row says which number it targets, it prints that same number, exactly one
+// bundled row prints it, and the source it carries is an https document with a real date.
+export function validBoundBus(before){return before?.type==='bus'&&typeof before.targetNo==='string'&&!!before.targetNo.trim()&&before.no===before.targetNo&&PUBLIC_BUSES.filter(row=>row.no===before.targetNo).length===1&&isValidHttpsUrl(before.source)&&isValidIsoDate(before.sourceDocumentDate)}
 export function busDraft(form,before,today=new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})){
  if(before?.type!=='bus'||before.targetNo!==undefined&&!validBoundBus(before)||typeof before.no!=='string'||!before.no||typeof before.route!=='string'||before.note!=null&&typeof before.note!=='string')throw Error('السجل لازم يكون خط مستقل سليم أو تصحيح مرتبط بهوية نقل جماعي أصلية ومصدر مؤرخ. الهوية والمصدر الأصلي مش بيتغيروا هنا.')
  const route=String(form.route??'').trim(),note=String(form.note??'').trim()
