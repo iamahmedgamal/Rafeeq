@@ -3,6 +3,7 @@ import {collection,getDocsFromServer,query,orderBy,limit} from 'firebase/firesto
 import {auth,db} from '../firebase'
 import {adminApi} from './api'
 import {OWNER_EMAILS} from '../config'
+import {exchangeUpdatedLabel} from '../utils/exchangeDisplay'
 import {Button,Card,Field,inputCls} from './ui'
 
 // Granting an owner used to be a code change and a deploy. It is a row now, written by the server in one
@@ -63,7 +64,7 @@ export default function AdminOwnerGrants(){
       {audit===null?<p className="mt-2 text-xs text-slate-500 dark:text-slate-400">السجل ما اتقرأش.</p>:
         audit.length===0?<p className="mt-2 text-sm">مفيش أحداث في السجل.</p>:
         <div className="mt-2 space-y-1">{audit.map((row,i)=><p key={i} className="text-xs">
-          <b>{row.action==='owner_grant'?'منح':row.action==='owner_revoke'?'إلغاء':String(row.action||'')}</b> · <bdi dir="ltr" className="break-all">{row.email}</bdi> · بواسطة <bdi dir="ltr">{row.by}</bdi> · {String(row.at||'').replace('T',' ').slice(0,16)}
+          <b>{row.action==='owner_grant'?'منح':row.action==='owner_revoke'?'إلغاء':String(row.action||'')}</b> · <bdi dir="ltr" className="break-all">{row.email}</bdi> · بواسطة <bdi dir="ltr">{row.by}</bdi> · {exchangeUpdatedLabel(row.at)}
         </p>)}</div>}
     </div>
   </Card>

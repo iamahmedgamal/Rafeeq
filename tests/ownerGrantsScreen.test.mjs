@@ -33,6 +33,9 @@ test('the audit trail is read from its own collection, newest first and bounded'
   assert.ok(src.includes("query(collection(db,'ownerAudit'),orderBy('at','desc'),limit(20))"), 'the trail is read from ownerAudit, ordered by time and capped')
   assert.ok(src.includes('آخر أحداث السجل'))
   assert.ok(src.includes('مش بتتمسح لما منحة تتشال'))
+  // The stored value is UTC; the screen prints Cairo like every other screen, and only the display moves.
+  assert.ok(src.includes('exchangeUpdatedLabel(row.at)'), 'the trail prints Cairo time')
+  assert.ok(!src.includes("replace('T',' ')"), 'no raw UTC string is printed')
 })
 
 test('the staff screen renders the grant screen', () => {
