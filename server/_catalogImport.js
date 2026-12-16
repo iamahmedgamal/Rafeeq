@@ -9,13 +9,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { requireStaff } from './_auth.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
 import { CATALOG_TYPES } from '../src/utils/catalogImport.js'
-// The guide kind is served by this API but deliberately kept out of the dashboard's catalog tree - the dashboard
-// reads CATALOG_TYPES, and tests/packPublishDoor.test.mjs holds the line that family guides are not in it. So the
-// server extends the map instead of the shared one, and both readers get what they were promised.
-const SERVER_TYPES = {
-  ...CATALOG_TYPES,
-  guides: { collection: 'familyGuides', label: 'دليل الأسرة (سؤال وجواب)', fields: ['type', 'q', 'a', 'age', 'source', 'sourceUrl', 'verifiedAt', 'note'], required: ['q'] }
-}
+
 import { PUBLIC_BUSES } from '../src/data/transit.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
 import { normalizeProduct, productBrowseKeys, productSearchKeys } from '../src/utils/products.js'
@@ -25,8 +19,8 @@ const listFields=new Set(['docs','steps','stops','stopTimes'])
 const text=(value,max)=>typeof value==='string'&&value.trim()&&value.length<=max?value.trim():null
 const clock=value=>typeof value==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(value)
 export function normalizeCatalogRow(kind,row) {
-  if(!Object.hasOwn(SERVER_TYPES,kind)||!row||Object.getPrototypeOf(row)!==Object.prototype)return null
-  const target=SERVER_TYPES[kind]
+  if(!Object.hasOwn(CATALOG_TYPES,kind)||!row||Object.getPrototypeOf(row)!==Object.prototype)return null
+  const target=CATALOG_TYPES[kind]
   if(kind==='products'){
     if(Object.keys(row).some(key=>!['id','source','verifiedAt',...target.fields].includes(key)))return null
     let alts=row.alternatives, aliases=row.aliases
@@ -141,7 +135,7 @@ export async function handleCatalogImport(req,res){
   const staff=await requireStaff(req,'catalog')
   if(!staff.ok)return res.status(staff.status).json({error:'تحتاج صلاحية إدارة الدليل.'})
   const fail=(status,error)=>res.status(status).json({error})
-  if(!Object.hasOwn(SERVER_TYPES,kind))return fail(400,'نوع البيانات غير صالح.')
+  if(!Object.hasOwn(CATALOG_TYPES,kind))return fail(400,'نوع البيانات غير صالح.')
   if(['services','guides'].includes(kind)){
     const content=await requireStaff(req,kind==='services'?'services':'settings')
     if(!content.ok)return fail(content.status,'تحتاج صلاحية تعديل المحتوى كمان.')
@@ -207,7 +201,7 @@ export async function handleCatalogImport(req,res){
       const result=await send(':commit',{headers,method:'POST',body:JSON.stringify({writes})})
       return result.ok
     }
-    const c=SERVER_TYPES[kind].collection
+    const c=CATALOG_TYPES[kind].collection
     const now=new Date().toISOString()
     if(action==='catalog_preview'){
       if(!Array.isArray(rows)||!rows.length||rows.length>25)return fail(400,'كل دفعة من 1 لحد 25 صف.')
