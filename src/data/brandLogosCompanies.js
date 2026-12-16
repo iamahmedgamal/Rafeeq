@@ -2,6 +2,8 @@
 export const COMPANY_BRAND_LOGOS = {
   "juhayna": {
     "src": "/brand-logos/company-juhayna.webp",
+    "srcLight": "/brand-logos/ink-juhayna.png",
+    "srcDark": "/brand-logos/white-juhayna.png",
     "title": "Juhayna",
     "source": "https://www.juhayna.com/app/uploads/2025/09/Footer.svg",
     "identitySource": "https://www.juhayna.com/about-us/",
@@ -29,6 +31,8 @@ export const COMPANY_BRAND_LOGOS = {
   },
   "domty": {
     "src": "/brand-logos/company-domty.webp",
+    "srcLight": "/brand-logos/ink-domty.png",
+    "srcDark": "/brand-logos/white-domty.png",
     "title": "Domty",
     "source": "https://domty.org/wp-content/uploads/2026/05/Domty-Logo-White.png",
     "identitySource": "https://domty.org/about-us/",
@@ -55,6 +59,8 @@ export const COMPANY_BRAND_LOGOS = {
   },
   "abuauf": {
     "src": "/brand-logos/company-abuauf.webp",
+    "srcLight": "/brand-logos/ink-abuaufundefined",
+    "srcDark": "/brand-logos/white-abuaufundefined",
     "title": "Abu Auf",
     "source": "https://www.abuauf.com/images/logo_white.webp",
     "identitySource": "https://www.abuauf.com/en",
@@ -107,6 +113,8 @@ export const COMPANY_BRAND_LOGOS = {
   },
   "coronachocolate": {
     "src": "/brand-logos/company-corona-chocolate.webp",
+    "srcLight": "/brand-logos/ink-coronachocolateundefined",
+    "srcDark": "/brand-logos/white-coronachocolateundefined",
     "title": "Corona (chocolate)",
     "source": "https://www.corona.eg/wp-content/uploads/2026/11/corona-logo-red.webp",
     "identitySource": "https://www.corona.eg/about/",
@@ -133,6 +141,8 @@ export const COMPANY_BRAND_LOGOS = {
   },
   "obourland": {
     "src": "/brand-logos/company-obourland.webp",
+    "srcLight": "/brand-logos/ink-obourland.png",
+    "srcDark": "/brand-logos/white-obourland.png",
     "title": "Obour Land",
     "source": "https://obourland.com/wp-content/uploads/2024/07/Asset-1obourland-1.png",
     "identitySource": "https://ir.obourland.com/en/about",
@@ -187,6 +197,8 @@ export const COMPANY_BRAND_LOGOS = {
   },
   "lamar": {
     "src": "/brand-logos/company-lamar.webp",
+    "srcLight": "/brand-logos/ink-lamar.png",
+    "srcDark": "/brand-logos/white-lamar.png",
     "title": "Lamar",
     "source": "https://lamaregypt.com/images/logo/logo@2x.png",
     "identitySource": "https://lamaregypt.com/en",
@@ -213,6 +225,8 @@ export const COMPANY_BRAND_LOGOS = {
   },
   "beyti": {
     "src": "/brand-logos/company-beyti.webp",
+    "srcLight": "/brand-logos/ink-beyti.png",
+    "srcDark": "/brand-logos/white-beyti.png",
     "title": "Beyti",
     "source": "https://beyti.eg/_next/static/media/beyti-logo-Almarai-Subsidiary-logo.3a828672.png",
     "identitySource": "https://beyti.eg/corporate/about-beyti/",
@@ -267,6 +281,8 @@ export const COMPANY_BRAND_LOGOS = {
   },
   "spirospathis": {
     "src": "/brand-logos/company-spiro-spathis.webp",
+    "srcLight": "/brand-logos/ink-spirospathis.svg",
+    "srcDark": "/brand-logos/white-spirospathis.svg",
     "title": "Spiro Spathis",
     "source": "https://www.spirospathis.com/wp-content/uploads/2026/06/Logo-Text-English-1.png",
     "identitySource": "https://www.spirospathis.com/about-spiro-spathis/",
@@ -293,6 +309,8 @@ export const COMPANY_BRAND_LOGOS = {
   },
   "v7": {
     "src": "/brand-logos/company-v7.webp",
+    "srcLight": "/brand-logos/ink-v7.png",
+    "srcDark": "/brand-logos/white-v7.png",
     "title": "V7",
     "source": "https://v7-benefits.com/wp-content/uploads/2025/03/logo.png",
     "identitySource": "https://v7-benefits.com/about-us/",

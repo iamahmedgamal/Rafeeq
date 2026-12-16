@@ -4,6 +4,8 @@
 export const MUSE_BRAND_LOGOS = {
   "abuauf": {
     src: "/brand-logos/brand-abuauf-dark.png",
+    srcLight: "/brand-logos/ink-abuaufundefined",
+    srcDark: "/brand-logos/white-abuaufundefined",
     srcLight: "/brand-logos/brand-abuauf-light.png",
     srcDark: "/brand-logos/brand-abuauf-dark.png",
     title: "Abu Auf",
@@ -19,6 +21,8 @@ export const MUSE_BRAND_LOGOS = {
   },
   "herodelicia": {
     src: "/brand-logos/muse-herodelicia.webp",
+    srcLight: "/brand-logos/ink-herodelicia.png",
+    srcDark: "/brand-logos/white-herodelicia.png",
     title: "Hero",
     source: "https://herostore.com.eg/en/shop/hero-spreads/30",
     identitySource: "https://herostore.com.eg/en/shop/hero-spreads/30",
@@ -32,6 +36,8 @@ export const MUSE_BRAND_LOGOS = {
   },
   "isisorganic": {
     src: "/brand-logos/muse-isisorganic.png",
+    srcLight: "/brand-logos/ink-isisorganic.png",
+    srcDark: "/brand-logos/white-isisorganic.png",
     title: "Isis",
     source: "https://www.isisorganic.com/shop/",
     identitySource: "https://www.isisorganic.com/shop/",
@@ -45,6 +51,8 @@ export const MUSE_BRAND_LOGOS = {
   },
   "spirospathis": {
     src: "/brand-logos/muse-spirospathis.svg",
+    srcLight: "/brand-logos/ink-spirospathis.svg",
+    srcDark: "/brand-logos/white-spirospathis.svg",
     title: "Spiro Spathis",
     source: "https://www.spirospathis.com/about-spiro-spathis/",
     identitySource: "https://www.spirospathis.com/about-spiro-spathis/",
@@ -58,6 +66,8 @@ export const MUSE_BRAND_LOGOS = {
   },
   "lays": {
     src: "/brand-logos/muse-lays.png",
+    srcLight: "/brand-logos/ink-lays.png",
+    srcDark: "/brand-logos/white-lays.png",
     title: "Lay's",
     source: "https://www.pepsico.com/newsroom/stories/2025/From-potato-to-chip-The-next-chapter-of-Lays",
     identitySource: "https://www.pepsico.com/newsroom/stories/2025/From-potato-to-chip-The-next-chapter-of-Lays",
@@ -71,6 +81,8 @@ export const MUSE_BRAND_LOGOS = {
   },
   "dinafarms": {
     src: "/brand-logos/muse-dinafarms.png",
+    srcLight: "/brand-logos/ink-dinafarms.png",
+    srcDark: "/brand-logos/white-dinafarms.png",
     title: "Dina Farms",
     source: "https://www.dinafarms.com/",
     identitySource: "https://www.dinafarms.com/",
@@ -123,6 +135,8 @@ export const MUSE_BRAND_LOGOS = {
   },
   "pril": {
     src: "/brand-logos/muse-pril.webp",
+    srcLight: "/brand-logos/ink-pril.png",
+    srcDark: "/brand-logos/white-pril.png",
     title: "Pril",
     source: "https://www.henkel.com/our-businesses/pril-27222",
     identitySource: "https://www.henkel.com/our-businesses/pril-27222",
@@ -149,6 +163,8 @@ export const MUSE_BRAND_LOGOS = {
   },
   "corona": {
     src: "/brand-logos/brand-corona-dark.png",
+    srcLight: "/brand-logos/ink-coronaundefined",
+    srcDark: "/brand-logos/white-coronaundefined",
     srcLight: "/brand-logos/brand-corona-light.png",
     srcDark: "/brand-logos/brand-corona-dark.png",
     title: "Corona",
@@ -177,6 +193,8 @@ export const MUSE_BRAND_LOGOS = {
   },
   "cocacola": {
     src: "/brand-logos/muse-cocacola.svg",
+    srcLight: "/brand-logos/ink-cocacola.svg",
+    srcDark: "/brand-logos/white-cocacola.svg",
     title: "Coca-Cola",
     source: "https://www.coca-colacompany.com",
     identitySource: "https://www.coca-colacompany.com",
@@ -203,6 +221,8 @@ export const MUSE_BRAND_LOGOS = {
   },
   "vitrac": {
     src: "/brand-logos/muse-vitrac.svg",
+    srcLight: "/brand-logos/ink-vitrac.svg",
+    srcDark: "/brand-logos/white-vitrac.svg",
     title: "Vitrac",
     source: "https://vitrac.heromea.com/about-us",
     identitySource: "https://vitrac.heromea.com/about-us",
@@ -216,6 +236,8 @@ export const MUSE_BRAND_LOGOS = {
   },
   "elano": {
     src: "/brand-logos/brand-elano-dark.svg",
+    srcLight: "/brand-logos/ink-elanoundefined",
+    srcDark: "/brand-logos/white-elanoundefined",
     srcLight: "/brand-logos/brand-elano-light.svg",
     srcDark: "/brand-logos/brand-elano-dark.svg",
     title: "Elano",
@@ -244,6 +266,8 @@ export const MUSE_BRAND_LOGOS = {
   },
   "coronachocolate": {
     src: "/brand-logos/brand-corona-dark.png",
+    srcLight: "/brand-logos/ink-coronachocolateundefined",
+    srcDark: "/brand-logos/white-coronachocolateundefined",
     srcLight: "/brand-logos/brand-corona-light.png",
     srcDark: "/brand-logos/brand-corona-dark.png",
     title: "Corona (chocolate)",
@@ -272,6 +296,8 @@ export const MUSE_BRAND_LOGOS = {
   },
   "farmfrites": {
     src: "/brand-logos/muse-farmfrites.png",
+    srcLight: "/brand-logos/ink-farmfrites.png",
+    srcDark: "/brand-logos/white-farmfrites.png",
     title: "Farm Frites",
     source: "https://www.farmfrites.com/en-eg/about-us/our-story/",
     identitySource: "https://www.farmfrites.com/en-eg/about-us/our-story/",
@@ -285,6 +311,8 @@ export const MUSE_BRAND_LOGOS = {
   },
   "imtenan": {
     src: "/brand-logos/muse-imtenan.png",
+    srcLight: "/brand-logos/ink-imtenan.png",
+    srcDark: "/brand-logos/white-imtenan.png",
     title: "Imtenan",
     source: "https://www.imtenan.com/vision-mission",
     identitySource: "https://www.imtenan.com/vision-mission",
@@ -298,6 +326,8 @@ export const MUSE_BRAND_LOGOS = {
   },
   "atyab": {
     src: "/brand-logos/muse-atyab.png",
+    srcLight: "/brand-logos/ink-atyab.png",
+    srcDark: "/brand-logos/white-atyab.png",
     title: "Atyab",
     source: "https://atyab-foods.com/",
     identitySource: "https://atyab-foods.com/",
@@ -311,6 +341,8 @@ export const MUSE_BRAND_LOGOS = {
   },
   "hayatwater": {
     src: "/brand-logos/muse-hayatwater.webp",
+    srcLight: "/brand-logos/ink-hayatwater.png",
+    srcDark: "/brand-logos/white-hayatwater.png",
     title: "Hayat",
     source: "https://mmd.mansourgroup.com/manufacturing/",
     identitySource: "https://mmd.mansourgroup.com/manufacturing/",
@@ -324,6 +356,8 @@ export const MUSE_BRAND_LOGOS = {
   },
   "nutella": {
     src: "/brand-logos/brand-nutella-light.png",
+    srcLight: "/brand-logos/ink-nutellaundefined",
+    srcDark: "/brand-logos/white-nutellaundefined",
     srcLight: "/brand-logos/brand-nutella-light.png",
     srcDark: "/brand-logos/brand-nutella-dark.png",
     title: "Nutella",
@@ -339,6 +373,8 @@ export const MUSE_BRAND_LOGOS = {
   },
   "tictac": {
     src: "/brand-logos/brand-tictac.png",
+    srcLight: "/brand-logos/ink-tictacundefined",
+    srcDark: "/brand-logos/white-tictacundefined",
     srcLight: "/brand-logos/brand-tictac.png",
     srcDark: "/brand-logos/brand-tictac.png",
     title: "Tic Tac",
@@ -367,6 +403,8 @@ export const MUSE_BRAND_LOGOS = {
   },
   "evian": {
     src: "/brand-logos/muse-evian.png",
+    srcLight: "/brand-logos/ink-evian.png",
+    srcDark: "/brand-logos/white-evian.png",
     title: "Evian",
     source: "https://www.evian.com/en_int/about-evian/evian-x-sports/",
     identitySource: "https://www.evian.com/en_int/about-evian/evian-x-sports/",
@@ -380,6 +418,8 @@ export const MUSE_BRAND_LOGOS = {
   },
   "obourland": {
     src: "/brand-logos/muse-obourland.png",
+    srcLight: "/brand-logos/ink-obourland.png",
+    srcDark: "/brand-logos/white-obourland.png",
     title: "Obour Land",
     source: "https://obourland.com/",
     identitySource: "https://obourland.com/",
@@ -406,6 +446,8 @@ export const MUSE_BRAND_LOGOS = {
   },
   "closeup": {
     src: "/brand-logos/brand-closeup-light.svg",
+    srcLight: "/brand-logos/ink-closeupundefined",
+    srcDark: "/brand-logos/white-closeupundefined",
     srcLight: "/brand-logos/brand-closeup-light.svg",
     srcDark: "/brand-logos/brand-closeup-dark.png",
     title: "Close Up",
@@ -421,6 +463,8 @@ export const MUSE_BRAND_LOGOS = {
   },
   "eva": {
     src: "/brand-logos/muse-eva.png",
+    srcLight: "/brand-logos/ink-eva.png",
+    srcDark: "/brand-logos/white-eva.png",
     title: "EVA Cosmetics",
     source: "https://eva-cosmetics.com/",
     identitySource: "https://eva-cosmetics.com/",
