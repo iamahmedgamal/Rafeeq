@@ -114,3 +114,7 @@ test('barcode misses stay create-only for the app and readable by the catalog re
   await assertSucceeds(getDoc(doc(reviewer, 'barcodeMisses', 'abc123')))
   await assertFails(updateDoc(doc(a1, 'barcodeMisses', 'abc123'), { count: 99 }))
 })
+
+// The environment was opened and never closed, so the process stayed alive after the last test: the file looked
+// hung, it was only waiting on its own open connection.
+test.after(async () => { await env.cleanup() })
