@@ -1,7 +1,21 @@
 export const CATALOG_TYPES = {
   intercity:{collection:'intercityData',label:'السفر وسوبر جيت',fields:['company','route','from','to','schedule','duration','url'],required:['company','route','from','to']},
   schools:{collection:'schoolsCatalog',label:'المدارس',fields:['name','gov','area','address','type','phone','fees','url','lat','lng'],required:['name','gov']},
-  transit:{collection:'transitData',label:'المواصلات',fields:['type','no','targetNo','from','to','source','sourcePage','sourceTier','sourceDocumentDate','trainClass','line','route','hub','dep','arr','fare','price','stops','stopTimes'],required:['type']},
+  transit:{collection:'transitData',label:'المواصلات',fields:[
+    // The shape a transit row really has, written out one by one. The whitelist refuses any key it does not name, so a
+    // key missing here is a row the dashboard silently cannot import - which is what happened to every one of the 640
+    // bus rows, and what tests/catalogTransitFields.test.mjs now fails on instead.
+    'type','no','targetNo','from','to','source','sourcePage','sourceTier','sourceDocumentDate','trainClass','line','route','hub','dep','arr','fare','price','stops','stopTimes',
+    // what the row says about its own provenance and its own absence
+    'sourceTierNote','sourceDateUnrecorded','sourceDocumentTitle','sourceEdition','sourceCheckedAt','reviewedAt','note',
+    'sources','verification','verificationNote','sourceStatus','mergedFromNote','routePrevious','routeNote',
+    // what the row says about its fare, and where the fare came from
+    'fareUnpublished','fareSource','fareSourceNote','fareSourceDocumentDate','fareSourceOfficial','fareDocument','fareSourceLabel','fareRestored','fareConfirmed','fareNote','fareWithheld',
+    // whether it may be shown at all
+    'hidden','hiddenReason','hiddenSourceReason',
+    // the rest of the row
+    'currentOperationConfirmed','routesStopsFaresConfirmed','unconfirmed','airConditioned','hours'
+  ],required:['type']},
   services:{collection:'services',label:'الخدمات والأسعار',fields:['name','online','docs','steps','fees','link','note'],required:['name']},
   products:{collection:'products',label:'المنتجات والبدائل',fields:['name','nameEn','gtin','brand','parent','origin','manufacture','ownership','category','classification','campaign','reason','campaignSource','alternatives','aliases','imageUrl'],required:['name']}
 }

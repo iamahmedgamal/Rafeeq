@@ -84,6 +84,7 @@ export function CompactBusRow({ row }) {
         <BusFare row={row}/>
       </div>
       <p className="mt-1 truncate text-xs text-slate-600 dark:text-slate-300">{row.from} {'←'} {row.to}</p>
+      <BusSourceTierLine row={row}/>
       <details className="mt-1 text-xs">
         <summary className="cursor-pointer font-bold text-slate-600 dark:text-slate-300">التفاصيل</summary>
         <p className="mt-1 leading-5 text-slate-600 dark:text-slate-300">{row.route}</p>
@@ -92,6 +93,19 @@ export function CompactBusRow({ row }) {
   )
 }
 
+
+// Where a row comes from, when it does not come from a document. 133 of the collective rows rest on more
+// than one independent mention rather than on printed paper, and the card says so once, quietly: not a
+// warning colour, not a badge, and not part of the text the search reads. A row the app does not show
+// says nothing, because nobody sees it.
+export function BusSourceTierLine({ row }) {
+  if (!row || row.hidden === true || row.sourceTier !== 'community') return null
+  return (
+    <span data-testid="bus-community-source" className="mt-0.5 block text-[11px] font-normal leading-4 text-slate-400 dark:text-slate-500">
+      مصدر مجتمعي · مش ورق رسمي
+    </span>
+  )
+}
 
 // The route as the document gave it: ordered stops where the page had them, the two endpoints where
 // it did not. A row is never given stops it does not have, and never dressed up as a corridor.

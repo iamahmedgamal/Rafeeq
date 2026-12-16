@@ -20,7 +20,7 @@ import { tripPricesFor } from '../utils/intercityTripPrice'
 import intercityTripPrices from '../data/intercityTripPrices.json'
 import { gizaBusRows } from '../utils/gizaLines'
 import { groupBusRuns } from '../utils/provenance.js'
-import { BusFare, BusRouteDetail, BusProvenanceGroup, BusProvenanceNote, BusBadge, BusOperator, BusPrintedRoute, BusSourceStatus, CompactBusRow } from './BusRowParts'
+import { BusFare, BusRouteDetail, BusProvenanceGroup, BusProvenanceNote, BusBadge, BusOperator, BusPrintedRoute, BusSourceStatus, BusSourceTierLine, CompactBusRow } from './BusRowParts'
 import { METRO_LINE_STYLE as LINE_STYLE } from '../utils/metroPresentation'
 import MetroRouteSummary from './MetroRouteSummary'
 import { normalizeTransitHub, hubMatchesCity, hubMatchesSearch, hubLabelCollisions, hubLabelKey, placeAddsNothing } from '../utils/transitHubs'
@@ -746,7 +746,7 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
                 </span>
                 <BusFare row={b}/>
               </div>
-              {String(b.route||'').trim()&&<p className="text-xs text-slate-600 dark:text-slate-300 leading-5">{b.route}</p>}
+              {String(b.route||'').trim()?<p className="text-xs text-slate-600 dark:text-slate-300 leading-5">{b.route}<BusSourceTierLine row={b}/></p>:<BusSourceTierLine row={b}/>}
               <BusRouteDetail row={b}/>
               <BusPrintedRoute row={b}/>
               {b.note&&<p className="text-xs text-slate-500 dark:text-slate-400">{b.note}</p>}
