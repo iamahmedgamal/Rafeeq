@@ -490,3 +490,15 @@
   }
   .rs-reveal { opacity: 1; transform: none; }
 }
+
+/* Plans (16 Dec 2026): the site had no pricing section, so the entitlements banner had nothing to sit above. The
+   cards carry the approved numbers as they are; the banner sits directly above the grid. */
+.rs-plans .rs-plans-banner { max-width: 1180px; margin: 0 auto 18px; border-radius: 14px; }
+.rs-plans-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.rs-plan-card { background: #fff; border: 1px solid var(--rs-line); border-radius: 18px; padding: 22px 20px; box-shadow: 0 2px 10px rgb(18 63 70 / .06); }
+.rs-plan-name { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--rs-nile); }
+.rs-plan-price { margin: 0; font-size: 30px; font-weight: 900; color: var(--rs-nile); line-height: 1.2; }
+.rs-plan-price span { font-size: 14px; font-weight: 800; }
+.rs-plan-days { margin: 2px 0 12px; font-size: 13px; color: #4b5c5e; }
+.rs-plan-alt { margin: 4px 0 0; font-size: 13px; color: #3d4f51; }
+.rs-plan-foot { margin: 16px 0 0; font-size: 12.5px; color: #5b6b6d; }

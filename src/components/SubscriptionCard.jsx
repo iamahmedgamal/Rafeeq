@@ -259,7 +259,9 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     }
   }
 
-  const plans = getProPlans(pricing).filter(plan => plan.id !== 'quarterly')
+  // Muse 16 Dec: the quarterly plan is offered in Egypt only. InstaPay pays in EGP, so it is the Egypt path; a
+  // PayPal payment is in USD and keeps the two plans that carry a USD price.
+  const plans = getProPlans(pricing).filter(plan => selMethod === 'paypal' ? plan.id !== 'quarterly' : true)
   const planDetails = plans.find(plan => plan.id === selPlan) || plans[0]
   const paymentLabels = {
     activated: ['تم التفعيل', 'Activated'],
@@ -280,6 +282,12 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     if (selMethod==='instapay' && pricing.instapayEnabled===false && pricing.paypalEnabled!==false) setSelMethod('paypal')
     if (selMethod==='paypal' && pricing.paypalEnabled===false && pricing.instapayEnabled!==false) setSelMethod('instapay')
   },[selMethod,pricing.instapayEnabled,pricing.paypalEnabled])
+
+  // Switching to PayPal takes the quarterly plan out of the list, so a plan picked under InstaPay must not stay
+  // selected with a price that is no longer offered.
+  useEffect(() => {
+    if (selMethod === 'paypal' && selPlan === 'quarterly') setSelPlan('monthly')
+  }, [selMethod, selPlan])
 
   // Both links come from settings/pricing through the shared resolver, so the app and the approval screen agree.
   const resolveInstaUrl = () => instapayUrlFor(pricing)

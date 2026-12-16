@@ -16,7 +16,7 @@ import { InstaPayLogo, PayPalLogo } from '../components/PayBrandLogos'
 import { resolveLandingSettings } from './settings'
 import { numberRevealGroups, startCounters } from './motion'
 import { landingCopyDefault, landingCopyLines } from './landingCopy'
-import { PLAN_PRICES } from '../utils/planPricing.js'
+import { PLAN_PRICES, PLAY_PLAN_PRICES, getProPlans } from '../utils/planPricing.js'
 import { normalizeSiteContent, featureCopy } from '../utils/siteContent'
 import './site.css'
 import { apiUrl } from '../utils/apiBase.js'
@@ -257,6 +257,7 @@ export default function SiteLanding() {
     ['#features', tx('المزايا', 'Features')],
     ['#screens', tx('شوف التطبيق', 'See the app')],
     ['#how', tx('إزاي تبدأ', 'Get started')],
+    cfg.landingShowPlans !== false && ['#plans', tx('الباقات', 'Plans')],
     cfg.landingShowFaq !== false && ['#faq', tx('الأسئلة', 'FAQ')],
     ['#support', tx('ادعم رفيق', 'Support Rafeeq')]
   ].filter(Boolean)
@@ -282,7 +283,6 @@ export default function SiteLanding() {
   return (
     <div className="rs-site" dir={en ? 'ltr' : 'rtl'} lang={en ? 'en' : 'ar'}>
       <a href="#site-content" onClick={e=>{e.preventDefault();document.getElementById('site-content')?.focus()}} className="rs-skip">{tx('تخطّى للمحتوى', 'Skip to content')}</a>
-      {liveNotice&&<p className="rs-notice rs-notice-live">{liveNotice}</p>}
       {copy.landingNotice && <div className="rs-notice rs-notice-cfg">{copy.landingNotice}</div>}
 
       <header className="rs-nav" onKeyDown={closeMenuOnEscape}>
@@ -410,6 +410,36 @@ export default function SiteLanding() {
           </ol>
         </div>
       </section>
+
+      {/* Muse 16 Dec: the site had no plans section at all — landingShowPlans was a setting nothing rendered, so the
+          banner had no cards to sit above. The cards carry the approved numbers unchanged (Egypt in EGP, Google Play
+          as listed in the store, PayPal in USD), and the quarterly plan is offered in Egypt only. */}
+      {cfg.landingShowPlans !== false && <section id="plans" className="rs-section rs-plans" tabIndex={-1}>
+        <div className="rs-wrap">
+          <header className="rs-sec-head rs-reveal">
+            <p className="rs-eyebrow">{tx('الباقات', 'Plans')}</p>
+            <h2 className="rs-h2">{tx('اختار الباقة اللي تناسبك', 'Pick the plan that fits')}</h2>
+            <p className="rs-lead">{tx('الأسعار بالجنيه للدفع في مصر، وأسعار Google Play زي ما هي في المتجر، والدولار عبر PayPal.', 'Prices in Egyptian pounds for payments in Egypt, Google Play prices as listed in the store, and US dollars through PayPal.')}</p>
+          </header>
+          {liveNotice && <p className="rs-notice rs-notice-live rs-plans-banner">{liveNotice}</p>}
+          <div className="rs-plans-grid" role="list" aria-label={tx('باقات رفيق', 'Rafeeq plans')}>
+            {getProPlans(pricing || {}).map(plan => {
+              const label = { monthly: tx('شهري', 'Monthly'), quarterly: tx('3 شهور', '3 months'), yearly: tx('سنوي', 'Yearly') }[plan.id]
+              const egp = Number(plan.egp).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+              const play = PLAY_PLAN_PRICES[plan.id + 'Egp']
+              return <article className="rs-plan-card rs-reveal" role="listitem" key={plan.id}>
+                <h3 className="rs-plan-name">{label}</h3>
+                <p className="rs-plan-price"><bdi dir="ltr">{egp}</bdi> <span>{tx('ج.م', 'EGP')}</span></p>
+                <p className="rs-plan-days">{plan.days === 30 ? tx('30 يوم', '30 days') : plan.days === 90 ? tx('90 يوم', '90 days') : tx('365 يوم', '365 days')}</p>
+                {plan.id !== 'quarterly' && play ? <p className="rs-plan-alt">{tx('أو من Google Play', 'Or on Google Play')}: <bdi dir="ltr">{Number(play).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</bdi> {tx('ج.م', 'EGP')}</p> : null}
+                {plan.id !== 'quarterly' && plan.usd ? <p className="rs-plan-alt">{tx('أو عبر PayPal', 'Or with PayPal')}: <bdi dir="ltr">${Number(plan.usd).toLocaleString('en-US')}</bdi></p> : null}
+                {plan.id === 'quarterly' ? <p className="rs-plan-alt">{tx('مصر بس', 'Egypt only')}</p> : null}
+              </article>
+            })}
+          </div>
+          <p className="rs-plan-foot">{tx('الدفع في التطبيق. أسعار Google Play بتظهر في المتجر وقت الشراء.', 'Payment happens in the app. Google Play shows its own price at checkout.')}</p>
+        </div>
+      </section>}
 
       {cfg.landingShowFaq !== false && <section id="faq" className="rs-section rs-faq-section" tabIndex={-1}>
         <div className="rs-wrap">
