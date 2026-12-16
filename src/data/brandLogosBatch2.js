@@ -55,8 +55,6 @@ export const BATCH2_BRAND_LOGOS = {
   },
   "dinafarms": {
     "src": "/brand-logos/batch2-dina-farms.png",
-    "srcLight": "/brand-logos/ink-dinafarms.png",
-    "srcDark": "/brand-logos/white-dinafarms.png",
     "title": "Dina Farms",
     "source": "https://www.qalaaholdings.com/media/Qalaa%20Holding/Images/13052025063930-Dina-Final-Logo-2.png",
     "identitySource": "https://www.qalaaholdings.com/",
@@ -74,8 +72,6 @@ export const BATCH2_BRAND_LOGOS = {
   },
   "harpic": {
     "src": "/brand-logos/batch2-harpic.png",
-    "srcLight": "/brand-logos/ink-harpic.png",
-    "srcDark": "/brand-logos/white-harpic.png",
     "title": "Harpic",
     "source": "https://www.reckitt.com/contact-us/media-assets/",
     "identitySource": "https://www.reckitt.com/",
@@ -93,8 +89,6 @@ export const BATCH2_BRAND_LOGOS = {
   },
   "oxi": {
     "src": "/brand-logos/batch2-oxi.png",
-    "srcLight": "/brand-logos/ink-oxi.png",
-    "srcDark": "/brand-logos/white-oxi.png",
     "title": "Oxi",
     "source": "https://static.wixstatic.com/media/323294_ceaa7405753f42568754be5f57d23e30~mv2.png/v1/fill/w_486,h_486,al_c,q_90/oxi.png",
     "identitySource": "https://www.armacorporate.com/brands",
@@ -132,8 +126,6 @@ export const BATCH2_BRAND_LOGOS = {
   },
   "papia": {
     "src": "/brand-logos/batch2-papia.png",
-    "srcLight": "/brand-logos/ink-papia.png",
-    "srcDark": "/brand-logos/white-papia.png",
     "title": "Papia",
     "source": "https://www.papia.com.tr/dist/media/img/layout/header/papia-logo.png",
     "identitySource": "https://www.papia.com.tr/",
@@ -170,8 +162,6 @@ export const BATCH2_BRAND_LOGOS = {
   },
   "faragalla": {
     "src": "/brand-logos/batch2-faragalla.png",
-    "srcLight": "/brand-logos/ink-faragalla.png",
-    "srcDark": "/brand-logos/white-faragalla.png",
     "title": "Faragalla",
     "source": "https://faragalla.com/wp-content/themes/faragalla/images/faragalla-logo-red-2x.png",
     "identitySource": "https://faragalla.com/",
@@ -189,8 +179,6 @@ export const BATCH2_BRAND_LOGOS = {
   },
   "fresh": {
     "src": "/brand-logos/batch2-fresh.png",
-    "srcLight": "/brand-logos/ink-fresh.png",
-    "srcDark": "/brand-logos/white-fresh.png",
     "title": "Fresh",
     "source": "https://fresh.com.eg/img/logo.svg",
     "identitySource": "https://fresh.com.eg/",
@@ -208,8 +196,6 @@ export const BATCH2_BRAND_LOGOS = {
   },
   "signal": {
     "src": "/brand-logos/batch2-signal.png",
-    "srcLight": "/brand-logos/ink-signal.png",
-    "srcDark": "/brand-logos/white-signal.png",
     "title": "Signal",
     "source": "https://www.unilever-arabia.com/content-images/92ui5egz/production/eaad95a8b8d4aeea8df298c06baf96f2f9cf33ff-1080x1080.jpg?w=160&h=160&fit=crop&auto=format",
     "identitySource": "https://www.unilever-arabia.com/",
@@ -263,8 +249,6 @@ export const BATCH2_BRAND_LOGOS = {
   },
   "molped": {
     "src": "/brand-logos/batch2-molped.png",
-    "srcLight": "/brand-logos/ink-molped.png",
-    "srcDark": "/brand-logos/white-molped.png",
     "title": "Molped",
     "source": "https://www.molped.com.tr/dist/media/img/header/molped-logo.png",
     "identitySource": "https://www.molped.com.tr/",
@@ -282,8 +266,6 @@ export const BATCH2_BRAND_LOGOS = {
   },
   "vanish": {
     "src": "/brand-logos/batch2-vanish.png",
-    "srcLight": "/brand-logos/ink-vanish.png",
-    "srcDark": "/brand-logos/white-vanish.png",
     "title": "Vanish",
     "source": "https://www.reckitt.com/contact-us/media-assets/",
     "identitySource": "https://www.reckitt.com/",
@@ -301,8 +283,6 @@ export const BATCH2_BRAND_LOGOS = {
   },
   "kiriazi": {
     "src": "/brand-logos/batch2-kiriazi.png",
-    "srcLight": "/brand-logos/ink-kiriazi.png",
-    "srcDark": "/brand-logos/white-kiriazi.png",
     "title": "Kiriazi",
     "source": "https://kiriazi.com/assets/softextwo/images/logo.svg",
     "identitySource": "https://kiriazi.com/",
@@ -358,8 +338,6 @@ export const BATCH2_BRAND_LOGOS = {
   },
   "lifebuoy": {
     "src": "/brand-logos/batch2-lifebuoy.png",
-    "srcLight": "/brand-logos/ink-lifebuoy.png",
-    "srcDark": "/brand-logos/white-lifebuoy.png",
     "title": "Lifebuoy",
     "source": "https://www.unilever.com/news/press-and-media/media-assets/",
     "identitySource": "https://www.unilever.com/",
@@ -396,8 +374,6 @@ export const BATCH2_BRAND_LOGOS = {
   },
   "tiger": {
     "src": "/brand-logos/batch2-tiger.png",
-    "srcLight": "/brand-logos/ink-tiger.png",
-    "srcDark": "/brand-logos/white-tiger.png",
     "title": "Tiger",
     "source": "https://egyptfoodsgroup.com/wp-content/uploads/2026/07/tiger-core-2048x845.jpg",
     "identitySource": "https://egyptfoodsgroup.com/",
@@ -415,8 +391,6 @@ export const BATCH2_BRAND_LOGOS = {
   },
   "molfix": {
     "src": "/brand-logos/batch2-molfix.png",
-    "srcLight": "/brand-logos/ink-molfix.png",
-    "srcDark": "/brand-logos/white-molfix.png",
     "title": "Molfix",
     "source": "https://www.molfix.com.tr/dist/media/img/footer-logo.png",
     "identitySource": "https://www.molfix.com.tr/",

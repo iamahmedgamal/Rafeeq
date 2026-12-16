@@ -36,8 +36,6 @@ export const MUSE_BRAND_LOGOS = {
   },
   "isisorganic": {
     src: "/brand-logos/muse-isisorganic.png",
-    srcLight: "/brand-logos/ink-isisorganic.png",
-    srcDark: "/brand-logos/white-isisorganic.png",
     title: "Isis",
     source: "https://www.isisorganic.com/shop/",
     identitySource: "https://www.isisorganic.com/shop/",
@@ -66,8 +64,6 @@ export const MUSE_BRAND_LOGOS = {
   },
   "lays": {
     src: "/brand-logos/muse-lays.png",
-    srcLight: "/brand-logos/ink-lays.png",
-    srcDark: "/brand-logos/white-lays.png",
     title: "Lay's",
     source: "https://www.pepsico.com/newsroom/stories/2025/From-potato-to-chip-The-next-chapter-of-Lays",
     identitySource: "https://www.pepsico.com/newsroom/stories/2025/From-potato-to-chip-The-next-chapter-of-Lays",
@@ -81,8 +77,6 @@ export const MUSE_BRAND_LOGOS = {
   },
   "dinafarms": {
     src: "/brand-logos/muse-dinafarms.png",
-    srcLight: "/brand-logos/ink-dinafarms.png",
-    srcDark: "/brand-logos/white-dinafarms.png",
     title: "Dina Farms",
     source: "https://www.dinafarms.com/",
     identitySource: "https://www.dinafarms.com/",
@@ -135,8 +129,6 @@ export const MUSE_BRAND_LOGOS = {
   },
   "pril": {
     src: "/brand-logos/muse-pril.webp",
-    srcLight: "/brand-logos/ink-pril.png",
-    srcDark: "/brand-logos/white-pril.png",
     title: "Pril",
     source: "https://www.henkel.com/our-businesses/pril-27222",
     identitySource: "https://www.henkel.com/our-businesses/pril-27222",
@@ -221,8 +213,6 @@ export const MUSE_BRAND_LOGOS = {
   },
   "vitrac": {
     src: "/brand-logos/muse-vitrac.svg",
-    srcLight: "/brand-logos/ink-vitrac.svg",
-    srcDark: "/brand-logos/white-vitrac.svg",
     title: "Vitrac",
     source: "https://vitrac.heromea.com/about-us",
     identitySource: "https://vitrac.heromea.com/about-us",
@@ -296,8 +286,6 @@ export const MUSE_BRAND_LOGOS = {
   },
   "farmfrites": {
     src: "/brand-logos/muse-farmfrites.png",
-    srcLight: "/brand-logos/ink-farmfrites.png",
-    srcDark: "/brand-logos/white-farmfrites.png",
     title: "Farm Frites",
     source: "https://www.farmfrites.com/en-eg/about-us/our-story/",
     identitySource: "https://www.farmfrites.com/en-eg/about-us/our-story/",
@@ -326,8 +314,6 @@ export const MUSE_BRAND_LOGOS = {
   },
   "atyab": {
     src: "/brand-logos/muse-atyab.png",
-    srcLight: "/brand-logos/ink-atyab.png",
-    srcDark: "/brand-logos/white-atyab.png",
     title: "Atyab",
     source: "https://atyab-foods.com/",
     identitySource: "https://atyab-foods.com/",
@@ -341,8 +327,6 @@ export const MUSE_BRAND_LOGOS = {
   },
   "hayatwater": {
     src: "/brand-logos/muse-hayatwater.webp",
-    srcLight: "/brand-logos/ink-hayatwater.png",
-    srcDark: "/brand-logos/white-hayatwater.png",
     title: "Hayat",
     source: "https://mmd.mansourgroup.com/manufacturing/",
     identitySource: "https://mmd.mansourgroup.com/manufacturing/",
@@ -403,8 +387,6 @@ export const MUSE_BRAND_LOGOS = {
   },
   "evian": {
     src: "/brand-logos/muse-evian.png",
-    srcLight: "/brand-logos/ink-evian.png",
-    srcDark: "/brand-logos/white-evian.png",
     title: "Evian",
     source: "https://www.evian.com/en_int/about-evian/evian-x-sports/",
     identitySource: "https://www.evian.com/en_int/about-evian/evian-x-sports/",
@@ -418,8 +400,6 @@ export const MUSE_BRAND_LOGOS = {
   },
   "obourland": {
     src: "/brand-logos/muse-obourland.png",
-    srcLight: "/brand-logos/ink-obourland.png",
-    srcDark: "/brand-logos/white-obourland.png",
     title: "Obour Land",
     source: "https://obourland.com/",
     identitySource: "https://obourland.com/",

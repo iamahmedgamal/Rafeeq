@@ -80,8 +80,6 @@ export const COMMONS_BRAND_LOGOS = {
   },
   "maggi": {
     "src": "/brand-logos/commons-maggi.svg",
-    "srcLight": "/brand-logos/ink-maggi.svg",
-    "srcDark": "/brand-logos/white-maggi.svg",
     "source": "https://commons.wikimedia.org/wiki/File:Maggi_logo.svg",
     "downloadSource": "https://upload.wikimedia.org/wikipedia/commons/8/83/Maggi_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "license": {
@@ -96,8 +94,6 @@ export const COMMONS_BRAND_LOGOS = {
   },
   "oreo": {
     "src": "/brand-logos/commons-oreo.svg",
-    "srcLight": "/brand-logos/ink-oreo.svg",
-    "srcDark": "/brand-logos/white-oreo.svg",
     "source": "https://commons.wikimedia.org/wiki/File:Oreo_Logo_2014.svg",
     "downloadSource": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Oreo_Logo_2014.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "license": {
@@ -112,8 +108,6 @@ export const COMMONS_BRAND_LOGOS = {
   },
   "fanta": {
     "src": "/brand-logos/commons-fanta.svg",
-    "srcLight": "/brand-logos/ink-fanta.svg",
-    "srcDark": "/brand-logos/white-fanta.svg",
     "source": "https://commons.wikimedia.org/wiki/File:Fanta_2023.svg",
     "downloadSource": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Fanta_2023.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "license": {
@@ -218,8 +212,6 @@ export const COMMONS_BRAND_LOGOS = {
   },
   "snickers": {
     "src": "/brand-logos/commons-snickers.svg",
-    "srcLight": "/brand-logos/ink-snickers.svg",
-    "srcDark": "/brand-logos/white-snickers.svg",
     "source": "https://commons.wikimedia.org/wiki/File:Snickers_2025.svg",
     "downloadSource": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Snickers_2025.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "license": {
@@ -282,8 +274,6 @@ export const COMMONS_BRAND_LOGOS = {
   },
   "kraft": {
     "src": "/brand-logos/commons-kraft.svg",
-    "srcLight": "/brand-logos/ink-kraft.svg",
-    "srcDark": "/brand-logos/white-kraft.svg",
     "source": "https://commons.wikimedia.org/wiki/File:Kraft_logo_2009.svg",
     "downloadSource": "https://upload.wikimedia.org/wikipedia/commons/8/81/Kraft_logo_2009.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "license": {
@@ -404,8 +394,6 @@ export const COMMONS_BRAND_LOGOS = {
   },
   "sunsilk": {
     "src": "/brand-logos/commons-sunsilk.webp",
-    "srcLight": "/brand-logos/ink-sunsilk.png",
-    "srcDark": "/brand-logos/white-sunsilk.png",
     "source": "https://commons.wikimedia.org/wiki/File:Sunsilk_(2022).png",
     "downloadSource": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Sunsilk_%282022%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "license": {
@@ -482,8 +470,6 @@ export const COMMONS_BRAND_LOGOS = {
   },
   "marvel": {
     "src": "/brand-logos/commons-marvel.svg",
-    "srcLight": "/brand-logos/ink-marvel.svg",
-    "srcDark": "/brand-logos/white-marvel.svg",
     "source": "https://commons.wikimedia.org/wiki/File:Marvel_Logo.svg",
     "downloadSource": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Marvel_Logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "license": {

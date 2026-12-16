@@ -2,8 +2,6 @@
 export const FIRST_PARTY_BRAND_LOGOS = {
   "teva": {
     "src": "/brand-logos/firstparty-teva.svg",
-    "srcLight": "/brand-logos/ink-teva.svg",
-    "srcDark": "/brand-logos/white-teva.svg",
     "title": "Teva",
     "source": "https://www.tevapharm.com/globalassets/scs-branded-images/generic/teva-logo.svg",
     "provenance": "first-party",
@@ -19,8 +17,6 @@ export const FIRST_PARTY_BRAND_LOGOS = {
   },
   "sodastream": {
     "src": "/brand-logos/firstparty-sodastream.png",
-    "srcLight": "/brand-logos/ink-sodastream.png",
-    "srcDark": "/brand-logos/white-sodastream.png",
     "title": "SodaStream",
     "source": "https://sodastream.com/cdn/shop/files/LogoPreview_2_1.png",
     "provenance": "first-party",
@@ -37,8 +33,6 @@ export const FIRST_PARTY_BRAND_LOGOS = {
   },
   "remax": {
     "src": "/brand-logos/firstparty-remax.svg",
-    "srcLight": "/brand-logos/ink-remax.svg",
-    "srcDark": "/brand-logos/white-remax.svg",
     "title": "RE/MAX",
     "source": "https://static-images.remax.com/assets/web/branding/REMAX-logo.svg?format=auto",
     "provenance": "first-party",
@@ -73,8 +67,6 @@ export const FIRST_PARTY_BRAND_LOGOS = {
   },
   "dominos": {
     "src": "/brand-logos/firstparty-dominos.svg",
-    "srcLight": "/brand-logos/ink-dominos.svg",
-    "srcDark": "/brand-logos/white-dominos.svg",
     "title": "Domino's",
     "source": "https://www.dominos.com.eg/assets/2026.1116.2/assets/build/images/img/dpz-logo-2025-refresh.svg",
     "provenance": "first-party",
@@ -109,8 +101,6 @@ export const FIRST_PARTY_BRAND_LOGOS = {
   },
   "krispykreme": {
     "src": "/brand-logos/firstparty-krispykreme.svg",
-    "srcLight": "/brand-logos/ink-krispykreme.svg",
-    "srcDark": "/brand-logos/white-krispykreme.svg",
     "title": "Krispy Kreme",
     "source": "https://cdn.sanity.io/images/9tlw6prn/production/f46105b8143448db799e96bda8fc1c5fba8c68c5-366x126.svg?auto=format",
     "provenance": "first-party",
@@ -323,8 +313,6 @@ export const FIRST_PARTY_BRAND_LOGOS = {
   },
   "schweppes": {
     "src": "/brand-logos/firstparty-schweppes.svg",
-    "srcLight": "/brand-logos/ink-schweppes.svg",
-    "srcDark": "/brand-logos/white-schweppes.svg",
     "title": "Schweppes",
     "source": "https://www.schweppes.eu/img/logo.svg",
     "provenance": "first-party",
@@ -341,8 +329,6 @@ export const FIRST_PARTY_BRAND_LOGOS = {
   },
   "glad": {
     "src": "/brand-logos/firstparty-glad.png",
-    "srcLight": "/brand-logos/ink-glad.png",
-    "srcDark": "/brand-logos/white-glad.png",
     "title": "Glad",
     "source": "https://glad.com/_next/static/immutable/media/Glad-slogan-lockup.3ckcr-oqavsdn.png",
     "provenance": "first-party",
@@ -377,8 +363,6 @@ export const FIRST_PARTY_BRAND_LOGOS = {
   },
   "lays": {
     "src": "/brand-logos/firstparty-lays.svg",
-    "srcLight": "/brand-logos/ink-lays.png",
-    "srcDark": "/brand-logos/white-lays.png",
     "title": "Lay's",
     "source": "https://www.lays.com/img/logo.svg",
     "provenance": "first-party",
