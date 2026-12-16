@@ -49,6 +49,8 @@ export const FIRST_PARTY_BRAND_LOGOS = {
   },
   "papajohns": {
     "src": "/brand-logos/firstparty-papajohns.png",
+    "srcLight": "/brand-logos/ink-papajohns.png",
+    "srcDark": "/brand-logos/white-papajohns.png",
     "title": "Papa John's",
     "source": "https://www.papajohnsegypt.com/images/papalogo.png",
     "provenance": "first-party",
@@ -81,6 +83,8 @@ export const FIRST_PARTY_BRAND_LOGOS = {
   },
   "amazon": {
     "src": "/brand-logos/firstparty-amazon.svg",
+    "srcLight": "/brand-logos/ink-amazon.svg",
+    "srcDark": "/brand-logos/white-amazon.svg",
     "title": "Amazon",
     "source": "https://m.media-amazon.com/images/G/01/sell/navigation/amazon-logo-squid-menu.svg",
     "provenance": "first-party",
@@ -113,6 +117,8 @@ export const FIRST_PARTY_BRAND_LOGOS = {
   },
   "hardees": {
     "src": "/brand-logos/firstparty-hardees.svg",
+    "srcLight": "/brand-logos/ink-hardees.svg",
+    "srcDark": "/brand-logos/white-hardees.svg",
     "title": "Hardee's",
     "source": "https://www.hardees.com/getContentAsset/ada9e385-b2aa-4cfe-b9de-7cb2eb716344/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/hardees_logo.svg?language=en-US",
     "provenance": "first-party",
@@ -145,6 +151,8 @@ export const FIRST_PARTY_BRAND_LOGOS = {
   },
   "ariel": {
     "src": "/brand-logos/firstparty-ariel.png",
+    "srcLight": "/brand-logos/ink-ariel.png",
+    "srcDark": "/brand-logos/white-ariel.png",
     "title": "Ariel",
     "source": "https://www.ariel.co.uk/en-gb/static/images/logo.png",
     "provenance": "first-party",
@@ -161,6 +169,8 @@ export const FIRST_PARTY_BRAND_LOGOS = {
   },
   "omo": {
     "src": "/brand-logos/firstparty-omo.png",
+    "srcLight": "/brand-logos/ink-omo.png",
+    "srcDark": "/brand-logos/white-omo.png",
     "title": "Omo",
     "source": "https://www.omo.com/br/static/ef99eb91cebed18eb32585d874ebc875/8b9c2/omo-logo.png",
     "provenance": "first-party",
@@ -177,6 +187,8 @@ export const FIRST_PARTY_BRAND_LOGOS = {
   },
   "sunlight": {
     "src": "/brand-logos/brand-sunlight-light.png",
+    "srcLight": "/brand-logos/ink-sunlightundefined",
+    "srcDark": "/brand-logos/white-sunlightundefined",
     "srcLight": "/brand-logos/brand-sunlight-light.png",
     "srcDark": "/brand-logos/brand-sunlight-dark.png",
     "title": "Sunlight",
@@ -195,6 +207,8 @@ export const FIRST_PARTY_BRAND_LOGOS = {
   },
   "pepsico": {
     "src": "/brand-logos/firstparty-pepsico.png",
+    "srcLight": "/brand-logos/ink-pepsico.png",
+    "srcDark": "/brand-logos/white-pepsico.png",
     "title": "PepsiCo",
     "source": "https://digitalassets.pepsico.com/transform/fe5c5aad-b8cd-4dd5-a1b2-d79302ff1f1c/PepsiCo-Logo-header",
     "provenance": "first-party",
@@ -227,6 +241,8 @@ export const FIRST_PARTY_BRAND_LOGOS = {
   },
   "johnsonjohnson": {
     "src": "/brand-logos/firstparty-johnsonjohnson.svg",
+    "srcLight": "/brand-logos/ink-johnsonjohnson.svg",
+    "srcDark": "/brand-logos/white-johnsonjohnson.svg",
     "title": "Johnson & Johnson",
     "source": "https://jnj-content-lab2.brightspotcdn.com/ac/25/bd2078f54d5992dd486ed26140ce/johnson-johnson-logo.svg",
     "provenance": "first-party",
@@ -243,6 +259,8 @@ export const FIRST_PARTY_BRAND_LOGOS = {
   },
   "cadbury": {
     "src": "/brand-logos/firstparty-cadbury.svg",
+    "srcLight": "/brand-logos/ink-cadbury.svg",
+    "srcDark": "/brand-logos/white-cadbury.svg",
     "title": "Cadbury",
     "source": "https://images.ctfassets.net/pmzhtobns06n/2lwDnQV5TUAx15z7Z2FYWw/63e169e6c0155db88194f2a506b260e8/Cadbury_GlobalNavigation_BrandLogo_Desktop.svg?q=80",
     "provenance": "first-party",
@@ -275,6 +293,8 @@ export const FIRST_PARTY_BRAND_LOGOS = {
   },
   "nescafe": {
     "src": "/brand-logos/firstparty-nescafe.png",
+    "srcLight": "/brand-logos/ink-nescafe.png",
+    "srcDark": "/brand-logos/white-nescafe.png",
     "title": "Nescafe",
     "source": "https://www.nescafe.com/us/sites/g/files/jgfbjl306/files/gdn_brand/visualasset_nesc_brandlogowhite-red_rgb.png",
     "provenance": "first-party",
@@ -323,6 +343,8 @@ export const FIRST_PARTY_BRAND_LOGOS = {
   },
   "headshoulders": {
     "src": "/brand-logos/firstparty-headshoulders.svg",
+    "srcLight": "/brand-logos/ink-headshoulders.svg",
+    "srcDark": "/brand-logos/white-headshoulders.svg",
     "title": "Head & Shoulders",
     "source": "https://headandshoulders.com/cdn/shop/files/h_s_logo.svg?v=1785762403&width=320",
     "provenance": "first-party",

@@ -2,6 +2,8 @@
 export const BATCH2_BRAND_LOGOS = {
   "heinz": {
     "src": "/brand-logos/batch2-heinz.png",
+    "srcLight": "/brand-logos/ink-heinz.png",
+    "srcDark": "/brand-logos/white-heinz.png",
     "title": "Heinz",
     "source": "https://res.cloudinary.com/kraft-heinz-whats-cooking-ca/dxp-images/heinz/global/heinz-logo-black.png",
     "identitySource": "https://www.heinz.com",
@@ -105,6 +107,8 @@ export const BATCH2_BRAND_LOGOS = {
   },
   "eva": {
     "src": "/brand-logos/batch2-eva.png",
+    "srcLight": "/brand-logos/ink-eva.png",
+    "srcDark": "/brand-logos/white-eva.png",
     "title": "EVA",
     "source": "https://eva-cosmetics.com/wp-content/uploads/2026/01/eva-logo-1.png",
     "identitySource": "https://eva-cosmetics.com/",
@@ -121,7 +125,8 @@ export const BATCH2_BRAND_LOGOS = {
     "guidelines": null
   },
   "papia": {
-    "src": "/brand-logos/batch2-papia.png",
+    "src": "/brand-logos/batch2-papia-trim.png",
+    "background": "#ffffff",
     "title": "Papia",
     "source": "https://www.papia.com.tr/dist/media/img/layout/header/papia-logo.png",
     "identitySource": "https://www.papia.com.tr/",
@@ -139,6 +144,8 @@ export const BATCH2_BRAND_LOGOS = {
   },
   "dettol": {
     "src": "/brand-logos/batch2-dettol.png",
+    "srcLight": "/brand-logos/ink-dettol.png",
+    "srcDark": "/brand-logos/white-dettol.png",
     "title": "Dettol",
     "source": "https://www.reckitt.com/contact-us/media-assets/",
     "identitySource": "https://www.reckitt.com/",
@@ -206,7 +213,8 @@ export const BATCH2_BRAND_LOGOS = {
     "guidelines": null
   },
   "olympicelectric": {
-    "src": "/brand-logos/batch2-olympic-electric.png",
+    "src": "/brand-logos/batch2-olympic-electric-trim.png",
+    "background": "#ffffff",
     "title": "Olympic Electric",
     "source": "https://olympic-electric.com/cdn/shop/files/OE_EN.png?v=1678967389&width=600",
     "identitySource": "https://olympic-electric.com/",
@@ -224,6 +232,8 @@ export const BATCH2_BRAND_LOGOS = {
   },
   "finish": {
     "src": "/brand-logos/batch2-finish.png",
+    "srcLight": "/brand-logos/ink-finish.png",
+    "srcDark": "/brand-logos/white-finish.png",
     "title": "Finish",
     "source": "https://www.reckitt.com/contact-us/media-assets/",
     "identitySource": "https://www.reckitt.com/",
@@ -240,7 +250,8 @@ export const BATCH2_BRAND_LOGOS = {
     "guidelines": null
   },
   "molped": {
-    "src": "/brand-logos/batch2-molped.png",
+    "src": "/brand-logos/batch2-molped-trim.png",
+    "background": "#ffffff",
     "title": "Molped",
     "source": "https://www.molped.com.tr/dist/media/img/header/molped-logo.png",
     "identitySource": "https://www.molped.com.tr/",
@@ -257,7 +268,8 @@ export const BATCH2_BRAND_LOGOS = {
     "guidelines": null
   },
   "vanish": {
-    "src": "/brand-logos/batch2-vanish.png",
+    "src": "/brand-logos/batch2-vanish-trim.png",
+    "background": "#ffffff",
     "title": "Vanish",
     "source": "https://www.reckitt.com/contact-us/media-assets/",
     "identitySource": "https://www.reckitt.com/",
@@ -292,6 +304,8 @@ export const BATCH2_BRAND_LOGOS = {
   },
   "axe": {
     "src": "/brand-logos/batch2-axe.png",
+    "srcLight": "/brand-logos/ink-axe.png",
+    "srcDark": "/brand-logos/white-axe.png",
     "title": "Axe",
     "source": "https://www.unilever.com/content-images/92ui5egz/production/7aae584d0c5a7eb1bb638e958dc5a763ffa9e5ab-1080x1080.svg?w=160&h=160&fit=crop&auto=format",
     "identitySource": "https://www.unilever.com/",
@@ -309,6 +323,8 @@ export const BATCH2_BRAND_LOGOS = {
   },
   "comfort": {
     "src": "/brand-logos/batch2-comfort.png",
+    "srcLight": "/brand-logos/ink-comfort.png",
+    "srcDark": "/brand-logos/white-comfort.png",
     "title": "Comfort",
     "source": "https://www.unilever.com/content-images/92ui5egz/production/da2dc626cea09650e13d22095becbee438dfe220-1080x1080.svg?w=160&h=160&fit=crop&auto=format",
     "identitySource": "https://www.unilever.com/",
@@ -343,6 +359,8 @@ export const BATCH2_BRAND_LOGOS = {
   },
   "olay": {
     "src": "/brand-logos/batch2-olay.png",
+    "srcLight": "/brand-logos/ink-olay.png",
+    "srcDark": "/brand-logos/white-olay.png",
     "title": "Olay",
     "source": "https://www.olay.com/cdn/shop/files/olay-logo.webp?v=1779268456&width=600",
     "identitySource": "https://www.olay.com/",
@@ -359,7 +377,8 @@ export const BATCH2_BRAND_LOGOS = {
     "guidelines": null
   },
   "tiger": {
-    "src": "/brand-logos/batch2-tiger.png",
+    "src": "/brand-logos/batch2-tiger-trim.png",
+    "background": "#ffffff",
     "title": "Tiger",
     "source": "https://egyptfoodsgroup.com/wp-content/uploads/2026/07/tiger-core-2048x845.jpg",
     "identitySource": "https://egyptfoodsgroup.com/",

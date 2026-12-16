@@ -7,6 +7,8 @@ import { COMMONS_BRAND_LOGOS } from './brandLogosCommons.js'
 const SIMPLE_ICONS_BRAND_LOGOS = {
   "intel": {
     "src": "/brand-logos/intel.svg",
+    "srcLight": "/brand-logos/ink-intel.svg",
+    "srcDark": "/brand-logos/white-intel.svg",
     "title": "Intel",
     "source": "https://www.intel.com/content/www/us/en/newsroom/resources/press-kits-intel-overview.html",
     "license": null,
@@ -15,6 +17,8 @@ const SIMPLE_ICONS_BRAND_LOGOS = {
   },
   "dell": {
     "src": "/brand-logos/dell.svg",
+    "srcLight": "/brand-logos/ink-dell.svg",
+    "srcDark": "/brand-logos/white-dell.svg",
     "title": "Dell",
     "source": "https://www.dell.com",
     "license": null,
@@ -23,6 +27,8 @@ const SIMPLE_ICONS_BRAND_LOGOS = {
   },
   "siemens": {
     "src": "/brand-logos/siemens.svg",
+    "srcLight": "/brand-logos/ink-siemens.svg",
+    "srcDark": "/brand-logos/white-siemens.svg",
     "title": "Siemens",
     "source": "https://siemens.com",
     "license": null,
@@ -39,6 +45,8 @@ const SIMPLE_ICONS_BRAND_LOGOS = {
   },
   "carrefour": {
     "src": "/brand-logos/carrefour.svg",
+    "srcLight": "/brand-logos/ink-carrefour.svg",
+    "srcDark": "/brand-logos/white-carrefour.svg",
     "title": "Carrefour",
     "source": "https://www.carrefour.com/en",
     "license": null,
@@ -47,6 +55,8 @@ const SIMPLE_ICONS_BRAND_LOGOS = {
   },
   "reebok": {
     "src": "/brand-logos/reebok.svg",
+    "srcLight": "/brand-logos/ink-reebok.svg",
+    "srcDark": "/brand-logos/white-reebok.svg",
     "title": "Reebok",
     "source": "https://www.reebok.com/us",
     "license": null,
@@ -55,6 +65,8 @@ const SIMPLE_ICONS_BRAND_LOGOS = {
   },
   "mcdonalds": {
     "src": "/brand-logos/mcdonalds.svg",
+    "srcLight": "/brand-logos/ink-mcdonalds.svg",
+    "srcDark": "/brand-logos/white-mcdonalds.svg",
     "title": "McDonald's",
     "source": "https://www.mcdonalds.com/gb/en-gb/newsroom.html",
     "license": null,
@@ -63,6 +75,8 @@ const SIMPLE_ICONS_BRAND_LOGOS = {
   },
   "cocacola": {
     "src": "/brand-logos/cocacola.svg",
+    "srcLight": "/brand-logos/ink-cocacola.svg",
+    "srcDark": "/brand-logos/white-cocacola.svg",
     "title": "Coca-Cola",
     "source": "https://commons.wikimedia.org/wiki/File:Coca-Cola_logo.svg",
     "license": null,
@@ -79,6 +93,8 @@ const SIMPLE_ICONS_BRAND_LOGOS = {
   },
   "wix": {
     "src": "/brand-logos/wix.svg",
+    "srcLight": "/brand-logos/ink-wix.svg",
+    "srcDark": "/brand-logos/white-wix.svg",
     "title": "Wix",
     "source": "https://www.wix.com/about/design-assets",
     "license": null,
@@ -87,6 +103,8 @@ const SIMPLE_ICONS_BRAND_LOGOS = {
   },
   "google": {
     "src": "/brand-logos/google.svg",
+    "srcLight": "/brand-logos/ink-google.svg",
+    "srcDark": "/brand-logos/white-google.svg",
     "title": "Google",
     "source": "https://partnermarketinghub.withgoogle.com",
     "license": null,
@@ -103,6 +121,8 @@ const SIMPLE_ICONS_BRAND_LOGOS = {
   },
   "airbnb": {
     "src": "/brand-logos/airbnb.svg",
+    "srcLight": "/brand-logos/ink-airbnb.svg",
+    "srcDark": "/brand-logos/white-airbnb.svg",
     "title": "Airbnb",
     "source": "https://www.airbnb.com",
     "license": null,
@@ -119,6 +139,8 @@ const SIMPLE_ICONS_BRAND_LOGOS = {
   },
   "kfc": {
     "src": "/brand-logos/kfc.svg",
+    "srcLight": "/brand-logos/ink-kfc.svg",
+    "srcDark": "/brand-logos/white-kfc.svg",
     "title": "KFC",
     "source": "https://global.kfc.com/",
     "license": null,
@@ -127,6 +149,8 @@ const SIMPLE_ICONS_BRAND_LOGOS = {
   },
   "starbucks": {
     "src": "/brand-logos/starbucks.svg",
+    "srcLight": "/brand-logos/ink-starbucks.svg",
+    "srcDark": "/brand-logos/white-starbucks.svg",
     "title": "Starbucks",
     "source": "https://starbucks.com",
     "license": null,
@@ -135,6 +159,8 @@ const SIMPLE_ICONS_BRAND_LOGOS = {
   },
   "tide": {
     "src": "/brand-logos/tide.svg",
+    "srcLight": "/brand-logos/ink-tide.svg",
+    "srcDark": "/brand-logos/white-tide.svg",
     "title": "Tide",
     "source": "https://www.tide.co/newsroom",
     "license": null,
@@ -143,6 +169,8 @@ const SIMPLE_ICONS_BRAND_LOGOS = {
   },
   "adidas": {
     "src": "/brand-logos/adidas.svg",
+    "srcLight": "/brand-logos/ink-adidas.svg",
+    "srcDark": "/brand-logos/white-adidas.svg",
     "title": "Adidas",
     "source": "https://www.adidas.com",
     "license": null,
@@ -151,6 +179,8 @@ const SIMPLE_ICONS_BRAND_LOGOS = {
   },
   "nike": {
     "src": "/brand-logos/nike.svg",
+    "srcLight": "/brand-logos/ink-nike.svg",
+    "srcDark": "/brand-logos/white-nike.svg",
     "title": "Nike",
     "source": "https://www.nike.com",
     "license": null,
@@ -159,6 +189,8 @@ const SIMPLE_ICONS_BRAND_LOGOS = {
   },
   "zara": {
     "src": "/brand-logos/zara.svg",
+    "srcLight": "/brand-logos/ink-zara.svg",
+    "srcDark": "/brand-logos/white-zara.svg",
     "title": "Zara",
     "source": "https://www.zara.com",
     "license": null,
@@ -167,6 +199,8 @@ const SIMPLE_ICONS_BRAND_LOGOS = {
   },
   "hm": {
     "src": "/brand-logos/handm.svg",
+    "srcLight": "/brand-logos/ink-hm.svg",
+    "srcDark": "/brand-logos/white-hm.svg",
     "title": "H&M",
     "source": "https://www2.hm.com/en_gb/index.html",
     "license": null,
@@ -175,6 +209,8 @@ const SIMPLE_ICONS_BRAND_LOGOS = {
   },
   "unilever": {
     "src": "/brand-logos/unilever.svg",
+    "srcLight": "/brand-logos/ink-unilever.svg",
+    "srcDark": "/brand-logos/white-unilever.svg",
     "title": "Unilever",
     "source": "https://www.unilever.com/our-company/the-logo",
     "license": null,
@@ -183,6 +219,8 @@ const SIMPLE_ICONS_BRAND_LOGOS = {
   },
   "netflix": {
     "src": "/brand-logos/netflix.svg",
+    "srcLight": "/brand-logos/ink-netflix.svg",
+    "srcDark": "/brand-logos/white-netflix.svg",
     "title": "Netflix",
     "source": "https://brand.netflix.com/en/assets/logos",
     "license": null,
