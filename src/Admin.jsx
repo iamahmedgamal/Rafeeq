@@ -103,11 +103,12 @@ import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,POST_TAGS} from './utils/com
 import AvatarSvg from './components/AvatarSvg'
 const AdminOverview=lazy(()=>import('./admin/AdminOverview'))
 
-// Every screen except home opens unread on purpose. A screen's own mount effects are the reads, and the free
-// daily quota is what ran out: opening the dashboard and clicking through ten tabs used to read every one of
-// them whether or not anyone looked. The screen is not mounted until the button is pressed, so its effects -
-// and its reads - do not run. Home keeps its automatic reads, on a small set, because the home numbers are
-// what the console is opened for.
+// Opening a tab mounts its screen, and a screen's own mount effects are the reads. The free daily quota is what
+// ran out once: clicking through ten tabs used to read every one of them whether or not anyone looked. So the
+// four sections whose cold open costs a page of documents - users (50 people and two counts), ai and referrals
+// (50 users and 50 profiles), releases (50 users and a count), which is TAB_SOURCES in admin/readBudget.js -
+// still ask before they mount, and everything else opens and loads in one step with no button in the way.
+// Home reads a count and the settings doc, so it loads on open like the rest.
 function ReadGate({ label, onOpen }) {
   return (
     <div className="rounded-2xl border border-dashed border-line bg-white p-8 text-center dark:border-night-line dark:bg-night-2">
@@ -116,6 +117,19 @@ function ReadGate({ label, onOpen }) {
         القسم مش بيتقرأ غير لما تفتحه، عشان كل قراءة بتاخد من حصة Firestore المجانية اليومية. الفتحة دي مرة واحدة في الجلسة.
       </p>
       <Button className="mt-4" onClick={onOpen}>قراءة بيانات القسم</Button>
+    </div>
+  )
+}
+// The two site screens are tabs of one entry. The report found «الموقع» drawn twice in the sidebar and its tabs
+// unreachable, so this strip is the way between them and it says which one is open.
+const SITE_TABS=[['website','إعدادات الموقع'],['siteContent','محتوى الموقع']]
+function SiteTabs({tab,onSelect}){
+  return (
+    <div role="tablist" aria-label="الموقع" className="flex flex-wrap gap-1.5 rounded-xl border border-line bg-white p-1.5 dark:border-night-line dark:bg-night-2">
+      {SITE_TABS.map(([key,label])=>(
+        <button key={key} type="button" role="tab" aria-selected={tab===key} onClick={()=>onSelect(key)}
+          className={'min-h-11 flex-1 rounded-lg px-3 text-sm font-bold sm:min-h-9 '+(tab===key?'bg-brand text-white':'text-slate-600 hover:bg-paper dark:text-slate-300 dark:hover:bg-night')}>{label}</button>
+      ))}
     </div>
   )
 }
@@ -827,8 +841,10 @@ function AdminSession({s}){
     ['schools','المدارس','content',can(s,'catalog')||can(s,'services')],
     ['family','تنبيهات الخزنة','content',can(s,'settings')],
     ['appContent','محتوى التطبيق','content',can(s,'settings')],
+    // «الموقع» is one row in the sidebar with two tabs inside it: the landing settings and the published site content.
+    // Both keys stay in NAV so each tab resolves its title, group and icon; AdminNavigation draws the parent only.
     ['siteContent','محتوى الموقع','content',can(s,'settings')],
-    ['website','إعدادات الموقع','content',can(s,'settings')],
+    ['website','الموقع','content',can(s,'settings')],
     ['cards','بطاقات رفيق','content',can(s,'settings')],
     ['prayerCard','خلفية كارت الصلاة','content',can(s,'settings')],
     ['profileAssets','ملفات البروفايل','content',can(s,'settings')],
@@ -854,6 +870,10 @@ function AdminSession({s}){
   // the owner cannot see is a control he does not have. Nothing is hidden here; a screen that should not exist is
   // deleted from the code instead of being half-present.
   const NAV_HIDDEN=[]
+  // The four sections that read a page of documents on a cold open. Keep this in step with TAB_SOURCES in
+  // admin/readBudget.js: a section added there with more than the settings doc belongs here too, and a section
+  // that reads only settings must not be gated. tests/adminReadGateScope.test.mjs fails if they drift.
+  const GATED_TABS=new Set(['users','ai','referrals','releases'])
   const tabs=NAV.map(([k,l])=>[k,l])
   // What the sidebar draws, in order: a heading and the group ids under it. 'hidden' is drawn nowhere.
   const NAV_SECTIONS=[['شغل اليوم',['today']],['المستخدمون',['users']],['المحتوى',['content']],['التحكم',['control']]]
@@ -962,7 +982,7 @@ function AdminSession({s}){
     setMobileNavOpen(false)
     window.scrollTo({top:0})
   }
-  const sidebar=<AdminNavigation sidebarCollapsed={sidebarCollapsed} hiddenKeys={NAV_HIDDEN} NAV={NAV} NAV_GROUPS={NAV_GROUPS} SECTIONS={NAV_SECTIONS} TAB_ICONS={TAB_ICONS} tab={tab} go={go} user={user} role={role} onSignOut={()=>{if(allowAdminNavigation())signOut(auth)}}/>
+  const sidebar=<AdminNavigation sidebarCollapsed={sidebarCollapsed} hiddenKeys={NAV_HIDDEN} childKeys={['siteContent']} NAV={NAV} NAV_GROUPS={NAV_GROUPS} SECTIONS={NAV_SECTIONS} TAB_ICONS={TAB_ICONS} tab={tab} go={go} user={user} role={role} onSignOut={()=>{if(allowAdminNavigation())signOut(auth)}}/>
   return <div className={(adminDark?'dark ':'')+'rf-admin-shell min-h-screen bg-paper text-nile dark:bg-night dark:text-slate-100'} dir={lang==='ar'?'rtl':'ltr'}>
     <a href="#admin-main" onClick={e=>{e.preventDefault();document.getElementById('admin-main')?.focus()}} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3">انتقل إلى المحتوى</a>
     <aside className={'rf-admin-sidebar fixed inset-y-0 z-40 hidden bg-nile lg:block '+(sidebarCollapsed?'w-[72px]':'w-[248px]')} style={{insetInlineStart:0}}>{sidebar}</aside>
@@ -1173,7 +1193,7 @@ function AdminSession({s}){
         <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>go('home')}>
           <Suspense fallback={<div role="status" className="rounded-2xl border border-line bg-white p-8 text-center text-sm dark:border-night-line dark:bg-night-2">جاري تحميل القسم…</div>}>
           {queueIntent&&<div role="status" data-testid="queue-intent" className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold leading-6 text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><span>{`جاي من طابور الرئيسية: «${queueIntent.label}». السيرفر عدّ ${queueIntent.count == null ? 'العناصر المستنية' : queueIntent.count}، والقسم ده بيقرا صفحته لوحده، فالمعروض هنا ممكن يكون أقل لحد ما تحمّل.`}</span><button type="button" onClick={()=>{clearQueueIntent();setIntentTick(x=>x+1)}} className="min-h-11 shrink-0 rounded-lg border border-amber-400 px-3 py-1 dark:border-amber-700 sm:min-h-9">إخفاء</button></div>}
-          {tab==='home'||openedTabs.has(tab)?(<>
+          {tab==='home'||!GATED_TABS.has(tab)||openedTabs.has(tab)?(<>
           {tab==='home'&&<div className="space-y-4">
             <AdminOverview canCleanNotifications={role==='owner'} allowedTabs={NAV.map(([key])=>key)} d={d} canReadAuthStats={can(s,'analytics')||can(s,'settings')} proUsersCount={proUsersCount} proUsersLoaded={Number.isFinite(d.st?.subsCount)} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} aiWindow={aiWindow} setTab={go} sourceBusy={staticLoading} onRefresh={sources=>loadStatic(false,sources)} lang={lang}/>
             <div className={card}>
@@ -1222,6 +1242,7 @@ function AdminSession({s}){
             <AdminSchools canEdit={can(s,'catalog')||can(s,'services')}/>
           </div>}
           {tab==='website'&&can(s,'settings')&&<div className="space-y-4">
+            <SiteTabs tab={tab} onSelect={go}/>
             <PageHeader title="إعدادات الموقع" subtitle="عدّل النصوص والأقسام والروابط اللي بتظهر للزوّار."
               actions={<><Button disabled={saving||staticLoading||!!settingsReview} onClick={()=>loadStatic(false,['settings'],true)}>{staticLoading?'جاري القراءة…':'تحديث من السيرفر'}</Button><Button variant="primary" onClick={saveWebsiteSettings} disabled={saving||staticLoading||!settingsReady||![landingTitle,landingSubtitle,landingNotice,landingBadge,landingCta,...Object.values(landingEnglish||{})].some(v=>String(v||'').trim())}>{saving?'جاري الحفظ…':'حفظ إعدادات الموقع'}</Button></>}/>
             {!staticLoading&&!settingsReady&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">إعدادات الموقع ما اتحمّلتش. <Button size="sm" onClick={loadStatic}>حاول تاني</Button></p>}
@@ -1317,7 +1338,7 @@ function AdminSession({s}){
           {tab==='cards'&&<AdminCardsStudio/>}
           {tab==='prayerCard'&&can(s,'settings')&&<AdminPrayerCard/>}
           {tab==='profileAssets'&&<AdminProfileAssets/>}
-          {tab==='siteContent'&&<AdminSiteContent/>}
+          {tab==='siteContent'&&<div className="space-y-4"><SiteTabs tab={tab} onSelect={go}/><AdminSiteContent/></div>}
           {tab==='appContent'&&can(s,'settings')&&<AdminAppContent/>}
           {tab==='brands'&&can(s,'settings')&&<AdminBrandReference/>}
           {tab==='cairoBusFares'&&can(s,'settings')&&<AdminCairoBusFares/>}

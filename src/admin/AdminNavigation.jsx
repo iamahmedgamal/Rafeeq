@@ -10,7 +10,7 @@ import { setPendingContentSearch } from './contentSearchHandoff'
 // Hidden screens (guide, health, entitlements) stay out of the list but search still finds them.
 const OPEN_BY_DEFAULT = ['شغل اليوم', 'المستخدمون']
 
-export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], NAV, NAV_GROUPS, SECTIONS, TAB_ICONS, tab, go, user, role, onSignOut }) {
+export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], childKeys = [], NAV, NAV_GROUPS, SECTIONS, TAB_ICONS, tab, go, user, role, onSignOut }) {
   const [search, setSearch] = useState('')
   const [toggledGroups, setToggledGroups] = useState({})
   const activeGroup = (NAV.find(([key]) => key === tab) || [])[2]
@@ -20,7 +20,10 @@ export default function AdminNavigation({ sidebarCollapsed, hiddenKeys = [], NAV
   const searchId = useId()
   const needle = catalogSearchKey(search)
   const canSearchContent = NAV.some(([key]) => key === 'appContent')
-  const matches = sidebarCollapsed ? NAV : NAV.filter(([key, label]) => catalogSearchKey(label).includes(needle) || key.toLowerCase().includes(needle.toLowerCase()))
+  // childKeys are screens that live inside another entry as a tab (the site content is a tab of «الموقع»). They keep
+  // their NAV row so the title, group and icon resolve, but the sidebar draws the parent only.
+  const listed = NAV.filter(([key]) => !childKeys.includes(key))
+  const matches = sidebarCollapsed ? listed : listed.filter(([key, label]) => catalogSearchKey(label).includes(needle) || key.toLowerCase().includes(needle.toLowerCase()))
   const drawn = matches.filter(([key, , group]) => !hiddenKeys.includes(key) && sections.some(([, ids]) => ids.includes(group)))
 
   const row = ([k, l, , , badge]) => {
