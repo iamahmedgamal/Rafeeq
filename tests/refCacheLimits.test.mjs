@@ -21,3 +21,14 @@ test('the transit collection fits the cache byte cap with room to grow', () => {
   assert.ok(bytes < 2000000, `transit rows serialise to ${bytes} bytes`)
   assert.ok(bytes * 2 < 2000000, 'the cap leaves less than 2x headroom')
 })
+
+// The cap is named MAX_BYTES, so it has to be bytes. Arabic is one UTF-16 unit and two UTF-8 bytes per character,
+// so the old length check accepted a payload at roughly twice the cap it claimed to enforce.
+test('the byte cap rejects Arabic text whose byte length is over it while its code-unit length fits', async () => {
+  const { refCacheFits, REF_CACHE_MAX_BYTES } = await import('../src/utils/refCache.js')
+  const over = 'ط'.repeat(1200000)          // 1.2M UTF-16 units, 2.4M UTF-8 bytes
+  assert.ok(over.length < REF_CACHE_MAX_BYTES, 'under the cap when counted as code units, which is the old bug')
+  assert.ok(Buffer.byteLength(over, 'utf8') > REF_CACHE_MAX_BYTES, 'and over it in bytes')
+  assert.equal(refCacheFits(over), false, 'so it is refused')
+  assert.equal(refCacheFits('ط'.repeat(1000)), true, 'and ordinary text still fits')
+})

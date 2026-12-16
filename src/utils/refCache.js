@@ -16,6 +16,10 @@ export const REF_BACKOFF_MS = 15 * 60 * 1000          // after a failed read, do
 const MAX_DOCS = 2000
 const MAX_BYTES = 2000000
 const PREFIX = 'rfq_refcache_v1:'
+// The byte cap has to be measured in bytes: one Arabic character is one UTF-16 unit and two UTF-8 bytes, so a
+// string length check let a payload through at twice the cap. Exported so the limit can be asserted directly.
+export const REF_CACHE_MAX_BYTES = MAX_BYTES
+export const refCacheFits = txt => new TextEncoder().encode(txt).length <= REF_CACHE_MAX_BYTES
 export const REF_READ_TIMEOUT_MS = 12000
 const generations = new Map()
 const inflight = new Map()
@@ -96,7 +100,12 @@ export function readRefCache(name, now = Date.now()) {
 
 function writeRefCache(name, docs, now, v = null) {
   const s = store(); if (!s) return
-  try { const txt = JSON.stringify({ at: now, docs, ...(typeof v === 'string' ? { v } : {}) }); if (txt.length <= MAX_BYTES) s.setItem(PREFIX + name, txt) } catch {}
+  try {
+    const txt = JSON.stringify({ at: now, docs, ...(typeof v === 'string' ? { v } : {}) })
+    // Bytes, not UTF-16 code units. Arabic is one unit and two bytes per character, so a length check let a payload
+    // through at roughly twice the cap MAX_BYTES claims to enforce: a limit that does not limit is worse than none.
+    if (refCacheFits(txt)) s.setItem(PREFIX + name, txt)
+  } catch {}
 }
 
 export function invalidateRefCache(name) {
