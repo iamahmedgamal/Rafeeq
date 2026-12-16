@@ -1,0 +1,192 @@
+[
+ {
+  "id": "gobus-7-87-GoMini-2026-12-16",
+  "operator": "Go Bus",
+  "origin": "El Gouna Gate",
+  "destination": "The 5th Settlement, Air Force Hospital",
+  "originAr": "بوابه الجونة",
+  "destinationAr": "التجمع الخامس, المستشفى الجوى - ش التسعين",
+  "stopsAr": [
+   "بوابه الجونة",
+   "التجمع الخامس, المستشفى الجوى - ش التسعين"
+  ],
+  "serviceClass": "GoMini",
+  "earliestDeparture": "11:30",
+  "priceTravelDate": "2026-12-16",
+  "priceFetchedAt": "2026-12-16",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=7&to=87&tripDate=16%2F12%2F2026",
+  "startFrom": 785,
+  "departureCount": 4
+ },
+ {
+  "id": "gobus-7-42-GoMini-2026-12-16",
+  "operator": "Go Bus",
+  "origin": "El Gouna Gate",
+  "destination": "El Rehab, Gate 6, The Corner Mall",
+  "originAr": "بوابه الجونة",
+  "destinationAr": "الرحاب، بوابة ٦،  كورنر مول",
+  "stopsAr": [
+   "بوابه الجونة",
+   "الرحاب، بوابة ٦،  كورنر مول"
+  ],
+  "serviceClass": "GoMini",
+  "earliestDeparture": "11:30",
+  "priceTravelDate": "2026-12-16",
+  "priceFetchedAt": "2026-12-16",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=7&to=42&tripDate=16%2F12%2F2026",
+  "startFrom": 785,
+  "departureCount": 4
+ },
+ {
+  "id": "gobus-7-61-GoMini-2026-12-16",
+  "operator": "Go Bus",
+  "origin": "El Gouna Gate",
+  "destination": "Almaza",
+  "originAr": "بوابه الجونة",
+  "destinationAr": "الماظة",
+  "stopsAr": [
+   "بوابه الجونة",
+   "الماظة"
+  ],
+  "serviceClass": "GoMini",
+  "earliestDeparture": "11:30",
+  "priceTravelDate": "2026-12-16",
+  "priceFetchedAt": "2026-12-16",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=7&to=61&tripDate=16%2F12%2F2026",
+  "startFrom": 785,
+  "departureCount": 4
+ },
+ {
+  "id": "gobus-7-378-GoMini-2026-12-16",
+  "operator": "Go Bus",
+  "origin": "El Gouna Gate",
+  "destination": "Port Said, Downtown",
+  "originAr": "بوابه الجونة",
+  "destinationAr": "بورسعيد, وسط البلد",
+  "stopsAr": [
+   "بوابه الجونة",
+   "بورسعيد, وسط البلد"
+  ],
+  "serviceClass": "GoMini",
+  "earliestDeparture": "13:30",
+  "priceTravelDate": "2026-12-16",
+  "priceFetchedAt": "2026-12-16",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=7&to=378&tripDate=16%2F12%2F2026",
+  "startFrom": 830,
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-7-64-GoMini-2026-12-16",
+  "operator": "Go Bus",
+  "origin": "El Gouna Gate",
+  "destination": "Smouha",
+  "originAr": "بوابه الجونة",
+  "destinationAr": "سيدى جابر, سموحة",
+  "stopsAr": [
+   "بوابه الجونة",
+   "سيدى جابر, سموحة"
+  ],
+  "serviceClass": "GoMini",
+  "earliestDeparture": "12:29",
+  "priceTravelDate": "2026-12-16",
+  "priceFetchedAt": "2026-12-16",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=7&to=64&tripDate=16%2F12%2F2026",
+  "startFrom": 830,
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-7-9-GoMini-2026-12-16",
+  "operator": "Go Bus",
+  "origin": "El Gouna Gate",
+  "destination": "Nasr City (Nadi El-Sekka)",
+  "originAr": "بوابه الجونة",
+  "destinationAr": "مدينة نصر (نادي السكة)",
+  "stopsAr": [
+   "بوابه الجونة",
+   "مدينة نصر (نادي السكة)"
+  ],
+  "serviceClass": "GoMini",
+  "earliestDeparture": "11:30",
+  "priceTravelDate": "2026-12-16",
+  "priceFetchedAt": "2026-12-16",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=7&to=9&tripDate=16%2F12%2F2026",
+  "startFrom": 785,
+  "departureCount": 4
+ },
+ {
+  "id": "gobus-7-43-GoMini-2026-12-16",
+  "operator": "Go Bus",
+  "origin": "El Gouna Gate",
+  "destination": "Madinaty, Gate 1",
+  "originAr": "بوابه الجونة",
+  "destinationAr": "مدينتى، بوابة ١",
+  "stopsAr": [
+   "بوابه الجونة",
+   "مدينتى، بوابة ١"
+  ],
+  "serviceClass": "GoMini",
+  "earliestDeparture": "11:30",
+  "priceTravelDate": "2026-12-16",
+  "priceFetchedAt": "2026-12-16",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=7&to=43&tripDate=16%2F12%2F2026",
+  "startFrom": 785,
+  "departureCount": 4
+ },
+ {
+  "id": "gobus-7-635-GoMini-2026-12-16",
+  "operator": "Go Bus",
+  "origin": "El Gouna Gate",
+  "destination": "Go Bus Office 21",
+  "originAr": "بوابه الجونة",
+  "destinationAr": "مكتب جو باص 21",
+  "stopsAr": [
+   "بوابه الجونة",
+   "مكتب جو باص 21"
+  ],
+  "serviceClass": "GoMini",
+  "earliestDeparture": "12:29",
+  "priceTravelDate": "2026-12-16",
+  "priceFetchedAt": "2026-12-16",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=7&to=635&tripDate=16%2F12%2F2026",
+  "startFrom": 830,
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-7-18-GoMini-2026-12-16",
+  "operator": "Go Bus",
+  "origin": "El Gouna Gate",
+  "destination": "Moharram Bek Bus Station",
+  "originAr": "بوابه الجونة",
+  "destinationAr": "موقف محرم بك الجديد",
+  "stopsAr": [
+   "بوابه الجونة",
+   "موقف محرم بك الجديد"
+  ],
+  "serviceClass": "GoMini",
+  "earliestDeparture": "12:29",
+  "priceTravelDate": "2026-12-16",
+  "priceFetchedAt": "2026-12-16",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=7&to=18&tripDate=16%2F12%2F2026",
+  "startFrom": 830,
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-7-145-GoMini-2026-12-16",
+  "operator": "Go Bus",
+  "origin": "El Gouna Gate",
+  "destination": "Miami, 45 St.",
+  "originAr": "بوابه الجونة",
+  "destinationAr": "ميامى، ش٤٥",
+  "stopsAr": [
+   "بوابه الجونة",
+   "ميامى، ش٤٥"
+  ],
+  "serviceClass": "GoMini",
+  "earliestDeparture": "12:29",
+  "priceTravelDate": "2026-12-16",
+  "priceFetchedAt": "2026-12-16",
+  "sourceUrl": "https://go-bus.com/api/getTrips?from=7&to=145&tripDate=16%2F12%2F2026",
+  "startFrom": 830,
+  "departureCount": 1
+ }
+]

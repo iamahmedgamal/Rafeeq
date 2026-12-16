@@ -10,10 +10,10 @@ const rowsOf = s => originsOf(s).flatMap(o => JSON.parse(readFileSync(`src/data/
 const all = sets.flatMap(rowsOf)
 
 test('buses are one dated set per travel date, each carrying its own origins', () => {
-  // 2026-12-15 (read on 15 Dec 2026) is the one travel day the index carries now. 2026-12-07 and 2026-12-12 left on
+  // 2026-12-16 (read on 16 Dec 2026) is the one travel day the index carries now. 2026-12-07 and 2026-12-12 left on
   // 12 and 13 Dec 2026, 2026-12-13 left on 14 Dec 2026, and 2026-12-14 left on 15 Dec 2026, each with its chunks,
   // because its travel date had passed. The assertion still pins the set the index carries rather than accepting any list.
-  assert.deepEqual(sets.map(s => s.date), ['2026-12-15'])
+  assert.deepEqual(sets.map(s => s.date), ['2026-12-16'])
   for (const s of sets) {
     assert.equal(s.travelDate, s.date)
     assert.ok(originsOf(s).length > 0, s.date)

@@ -1,7 +1,7 @@
 // What our bus fares actually cover, and what they do not.
-// Recomputed on 15 December 2026 from the Go Bus read of the 15 December 2026 travel date: 746 rows carrying a fare,
-// across 528 ordered pairs of stations. That is the one travel day Go Bus is read for now, so the covered count is
-// counted over that day only, never over every set day the index holds. 528 of the 3,782 ordered pairs on the
+// Recomputed on 16 December 2026 from the Go Bus read of the 16 December 2026 travel date: 697 rows carrying a fare,
+// across 485 ordered pairs of stations. That is the one travel day Go Bus is read for now, so the covered count is
+// counted over that day only, never over every set day the index holds. 485 of the 3,782 ordered pairs on the
 // operator's network carry a fare of ours; the rest have none, and the screen says so rather than letting a person
 // believe the list is complete.
 // The network size (62 stations, 57 selling online) is the operator's own station list as read on 8 December 2026. It
@@ -9,15 +9,15 @@
 export const BUS_FARE_COVERAGE = {
   operator: 'Go Bus',
   operatorAr: 'جوباص',
-  readAt: '2026-12-15',
-  travelDate: '2026-12-15',
-  pairsCovered: 528,
+  readAt: '2026-12-16',
+  travelDate: '2026-12-16',
+  pairsCovered: 485,
   // every ordered pair of the 62 stations the operator lists (62 x 61); 57 of those sell online
   pairsPossible: 3782,
   stationsSellable: 57,
   stationsListed: 62,
   stationsListedReadAt: '2026-12-08',
-  rows: 746,
+  rows: 697,
   classes: 8,
   fareMinEgp: 160,
   fareMaxEgp: 1450,

@@ -1,0 +1,78 @@
+[
+ {
+  "id": "superjet-145-6-5stars-2026-12-16",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "البلينا",
+  "destination": "الجيزة",
+  "originAr": "البلينا",
+  "destinationAr": "الجيزة",
+  "stopsAr": [
+   "البلينا",
+   "الجيزة"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "17:15",
+  "priceTravelDate": "2026-12-16",
+  "priceFetchedAt": "2026-12-16",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=145&station_to_id=6&date=2026-12-16",
+  "startFrom": 410,
+  "departureCount": 3
+ },
+ {
+  "id": "superjet-145-3-5stars-2026-12-16",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "البلينا",
+  "destination": "رمسيس",
+  "originAr": "البلينا",
+  "destinationAr": "رمسيس",
+  "stopsAr": [
+   "البلينا",
+   "رمسيس"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "17:15",
+  "priceTravelDate": "2026-12-16",
+  "priceFetchedAt": "2026-12-16",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=145&station_to_id=3&date=2026-12-16",
+  "startFrom": 410,
+  "departureCount": 3
+ },
+ {
+  "id": "superjet-145-188-5stars-2026-12-16",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "البلينا",
+  "destination": "عدلي منصور",
+  "originAr": "البلينا",
+  "destinationAr": "عدلي منصور",
+  "stopsAr": [
+   "البلينا",
+   "عدلي منصور"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "17:15",
+  "priceTravelDate": "2026-12-16",
+  "priceFetchedAt": "2026-12-16",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=145&station_to_id=188&date=2026-12-16",
+  "startFrom": 410,
+  "departureCount": 3
+ },
+ {
+  "id": "superjet-145-144-5stars-2026-12-16",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "البلينا",
+  "destination": "نادي السكة",
+  "originAr": "البلينا",
+  "destinationAr": "نادي السكة",
+  "stopsAr": [
+   "البلينا",
+   "نادي السكة"
+  ],
+  "serviceClass": "5stars",
+  "earliestDeparture": "17:15",
+  "priceTravelDate": "2026-12-16",
+  "priceFetchedAt": "2026-12-16",
+  "sourceUrl": "https://superjet-eg.com/api/booking/search-trips?station_from_id=145&station_to_id=144&date=2026-12-16",
+  "startFrom": 410,
+  "departureCount": 3
+ }
+]
