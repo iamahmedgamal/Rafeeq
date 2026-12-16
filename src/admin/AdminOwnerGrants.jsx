@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react'
-import {collection,getDocsFromServer} from 'firebase/firestore'
+import {collection,getDocsFromServer,query,orderBy,limit} from 'firebase/firestore'
 import {auth,db} from '../firebase'
 import {adminApi} from './api'
 import {OWNER_EMAILS} from '../config'
@@ -11,14 +11,18 @@ import {Button,Card,Field,inputCls} from './ui'
 const isRootOwner = email => OWNER_EMAILS.includes(String(email || '').trim().toLowerCase())
 
 export default function AdminOwnerGrants(){
-  const [email,setEmail]=useState(''),[note,setNote]=useState(''),[owners,setOwners]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState('')
+  const [email,setEmail]=useState(''),[note,setNote]=useState(''),[owners,setOwners]=useState(null),[audit,setAudit]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState('')
   const signedIn=String(auth.currentUser?.email||'').toLowerCase()
   const allowed=isRootOwner(signedIn)
   const load=async()=>{
     try{
       const snap=await getDocsFromServer(collection(db,'ownerGrants'))
       setOwners(snap.docs.map(row=>({email:row.id,...row.data()})).sort((a,b)=>(a.email>b.email?1:-1)))
-    }catch{setOwners(null);setError('قائمة المنح ما اتقرأتش. اللي معروض مش دليل على إن مفيش منح.')}
+      // The trail is read from the collection itself, newest first and bounded, so the record of who granted
+      // or took back authority is visible to the people who must use it instead of only written.
+      const trail=await getDocsFromServer(query(collection(db,'ownerAudit'),orderBy('at','desc'),limit(20)))
+      setAudit(trail.docs.map(row=>row.data()))
+    }catch{setOwners(null);setAudit(null);setError('قائمة المنح ما اتقرأتش. اللي معروض مش دليل على إن مفيش منح.')}
   }
   useEffect(()=>{if(allowed)load()},[allowed]) // eslint-disable-line react-hooks/exhaustive-deps
   const send=async action=>{
@@ -52,5 +56,15 @@ export default function AdminOwnerGrants(){
     {owners===null?<p className="mt-2 text-xs text-slate-500 dark:text-slate-400">المنح لسه ما اتقرأتش.</p>:
       owners.length===0?<p className="mt-2 text-sm">مفيش منح مسجلة. السلطة دلوقتي للتلاتة الأساسيين بس.</p>:
       <div className="mt-2 space-y-1">{owners.map(row=><p key={row.email} className="text-xs"><bdi dir="ltr" className="break-all">{row.email}</bdi> · {row.active===true?'شغالة':'ملغية'}{row.grantedBy?` · منحها ${row.grantedBy}`:''}{row.revokedBy?` · شالها ${row.revokedBy}`:''}</p>)}</div>}
+
+    <div className="mt-4 border-t border-softgray pt-3 dark:border-night-line">
+      <h4 className="text-sm font-bold">آخر أحداث السجل</h4>
+      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">آخر 20 حدث، الأحدث الأول، مقروءة من مجموعة السجل نفسها. الأحداث دي مش بتتمسح لما منحة تتشال — دي سجل.</p>
+      {audit===null?<p className="mt-2 text-xs text-slate-500 dark:text-slate-400">السجل ما اتقرأش.</p>:
+        audit.length===0?<p className="mt-2 text-sm">مفيش أحداث في السجل.</p>:
+        <div className="mt-2 space-y-1">{audit.map((row,i)=><p key={i} className="text-xs">
+          <b>{row.action==='owner_grant'?'منح':row.action==='owner_revoke'?'إلغاء':String(row.action||'')}</b> · <bdi dir="ltr" className="break-all">{row.email}</bdi> · بواسطة <bdi dir="ltr">{row.by}</bdi> · {String(row.at||'').replace('T',' ').slice(0,16)}
+        </p>)}</div>}
+    </div>
   </Card>
 }

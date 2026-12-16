@@ -28,6 +28,13 @@ test('the screen is only shown to a root owner, and it never claims a grant it d
   assert.ok(src.includes('مفيش حاجة اتغيّرت'))
 })
 
+test('the audit trail is read from its own collection, newest first and bounded', () => {
+  const src = read('src/admin/AdminOwnerGrants.jsx')
+  assert.ok(src.includes("query(collection(db,'ownerAudit'),orderBy('at','desc'),limit(20))"), 'the trail is read from ownerAudit, ordered by time and capped')
+  assert.ok(src.includes('آخر أحداث السجل'))
+  assert.ok(src.includes('مش بتتمسح لما منحة تتشال'))
+})
+
 test('the staff screen renders the grant screen', () => {
   const src = read('src/admin/AdminStaff.jsx')
   assert.ok(src.includes("import AdminOwnerGrants from './AdminOwnerGrants'"))
