@@ -1,4 +1,7 @@
 // The copy a person actually receives, kept in one place so the panel can change it without a build.
+// The wording is Muse's final text of 16 Dec 2026: a short title that says what happened, one body line that says
+// what it is about. Titles 7 and 8 now differ (a post like and a comment like), and the suggestion reward no longer
+// prints its raw {type} code at the reader.
 //
 // Every template keeps a code string in the repo. The panel may store a replacement in
 // settings/notificationTemplates; when it has not, or when what it stored is not usable, the code string is what goes
@@ -11,8 +14,8 @@ export const NOTIFICATION_TEMPLATES = Object.freeze([
     key: 'payment_activated',
     label: 'تفعيل رفيق Pro بعد تأكيد الدفع',
     where: 'صندوق المستخدم بعد مراجعة الدفع',
-    title: 'تم تفعيل رفيق Pro',
-    body: 'تم تأكيد طلب الدفع ({requestId}) وتفعيل رفيق Pro لحد {until}.',
+    title: 'رفيق Pro اتفعّل',
+    body: 'اشتراكك شغال لحد {until}. طلبك رقم {requestId}.',
     params: { requestId: 'REQ-1042', until: '2027-01-15' },
     required: ['requestId', 'until']
   },
@@ -20,8 +23,8 @@ export const NOTIFICATION_TEMPLATES = Object.freeze([
     key: 'transit_reward',
     label: 'مكافأة اعتماد خط مواصلات',
     where: 'صندوق صاحب الخط بعد المراجعة',
-    title: 'مكافأة مساهمة (+{points} نقطة)',
-    body: 'تم اعتماد خط المواصلات «{route}» وإضافة النقاط لحسابك.',
+    title: '+{points} نقطة',
+    body: 'خط «{route}» اتعتمد، والنقاط دخلت حسابك.',
     params: { points: '15', route: 'المعادي - التحرير' },
     required: ['points', 'route']
   },
@@ -29,17 +32,17 @@ export const NOTIFICATION_TEMPLATES = Object.freeze([
     key: 'suggestion_reward',
     label: 'مكافأة اقتراح مقبول',
     where: 'صندوق صاحب الاقتراح بعد ما فريق رفيق يقبله',
-    title: 'مكافأة اقتراح (+{points} نقطة)',
-    body: 'قبلنا اقتراحك «{type}» وأضفنا النقاط لحسابك. شكراً على مساعدتك.',
-    params: { points: '20', type: 'منتج ناقص' },
-    required: ['points', 'type']
+    title: '+{points} نقطة',
+    body: 'اقتراحك اتقبل، والنقاط دخلت حسابك. شكرًا إنك بتكبّر رفيق.',
+    params: { points: '20' },
+    required: ['points']
   },
   {
     key: 'community_mention',
     label: 'منشن في المجتمع',
     where: 'صندوق العضو اللي اتذكر',
-    title: 'منشن جديد في المجتمع من {name}',
-    body: 'ذكرك {name} في المجتمع: «{text}». افتح المشاركة ورد عليه.',
+    title: '{name} ذكرك في المجتمع',
+    body: '«{text}»',
     params: { name: 'سارة', text: 'ممكن حد يقولي مواعيد مترو العتبة؟' },
     required: ['name', 'text']
   },
@@ -47,8 +50,8 @@ export const NOTIFICATION_TEMPLATES = Object.freeze([
     key: 'community_reply',
     label: 'رد على تعليق العضو',
     where: 'صندوق صاحب التعليق',
-    title: 'رد جديد من {name}',
-    body: 'رد عليك {name} على تعليقك: «{text}».',
+    title: '{name} رد عليك',
+    body: '«{text}»',
     params: { name: 'سارة', text: 'أنا جربتها امبارح وكانت مزدحمة.' },
     required: ['name', 'text']
   },
@@ -56,8 +59,8 @@ export const NOTIFICATION_TEMPLATES = Object.freeze([
     key: 'community_comment',
     label: 'تعليق على مشاركة العضو',
     where: 'صندوق صاحب المشاركة',
-    title: 'تعليق جديد على مشاركتك من {name}',
-    body: 'علّق {name} على مشاركتك: «{text}».',
+    title: '{name} علّق على مشاركتك',
+    body: '«{text}»',
     params: { name: 'سارة', text: 'شكرًا على المعلومة، استفدت منها.' },
     required: ['name', 'text']
   },
@@ -65,8 +68,8 @@ export const NOTIFICATION_TEMPLATES = Object.freeze([
     key: 'community_like_post',
     label: 'إعجاب بمشاركة',
     where: 'صندوق صاحب المشاركة',
-    title: 'إعجاب جديد من {name}',
-    body: 'أعجب {name} بمشاركتك: «{text}».',
+    title: '{name} أعجب بمشاركتك',
+    body: '«{text}»',
     params: { name: 'سارة', text: 'مواعيد مترو العتبة' },
     required: ['name', 'text']
   },
@@ -74,8 +77,8 @@ export const NOTIFICATION_TEMPLATES = Object.freeze([
     key: 'community_like_comment',
     label: 'إعجاب بتعليق',
     where: 'صندوق صاحب التعليق',
-    title: 'إعجاب جديد من {name}',
-    body: 'أعجب {name} بتعليقك: «{text}».',
+    title: '{name} أعجب بتعليقك',
+    body: '«{text}»',
     params: { name: 'سارة', text: 'أنا جربتها امبارح' },
     required: ['name', 'text']
   }
@@ -110,9 +113,11 @@ export function validNotificationTemplate(key, value) {
   if (!body) return { ok: false, error: `${tpl.label}: النص فاضي.` }
   if (title.length > NOTIFICATION_TEMPLATE_LIMITS.title) return { ok: false, error: `${tpl.label}: العنوان أطول من ${NOTIFICATION_TEMPLATE_LIMITS.title} حرف.` }
   if (body.length > NOTIFICATION_TEMPLATE_LIMITS.body) return { ok: false, error: `${tpl.label}: النص أطول من ${NOTIFICATION_TEMPLATE_LIMITS.body} حرف.` }
-  // A body that is nothing but placeholders reaches the reader as code: «{text}» was the whole message for three of
-  // these templates. A sentence has to survive when every placeholder is filled with nothing.
-  if (!body.replace(/\{[a-zA-Z0-9_]+\}/g, '').replace(/[\s«»:.,،؛\-]/g, '')) return { ok: false, error: `${tpl.label}: النص كله متغيرات، لازم تفضل فيه جملة.` }
+  // A body that is nothing but placeholders reaches the reader as code. The one approved shape that is a value on
+  // its own is a quoted one — «{text}» is Muse's final body for the community notices, and the reader sees a
+  // quotation rather than a token. Anything else with no words left is still refused.
+  const wordsLeft = body.replace(/\{[a-zA-Z0-9_]+\}/g, '').replace(/[\s«»:.,،؛\-]/g, '')
+  if (!wordsLeft && !/^«\{\w+\}»$/.test(body)) return { ok: false, error: `${tpl.label}: النص كله متغيرات، لازم تفضل فيه جملة.` }
   const known = new Set(Object.keys(tpl.params))
   const unknown = [...templateTokens(title), ...templateTokens(body)].filter(token => !known.has(token))
   if (unknown.length) return { ok: false, error: `${tpl.label}: ${unknown.map(t => `{${t}}`).join(' ')} مش متغير معروف.` }

@@ -12,8 +12,9 @@ const payment = { requestId: 'REQ-1042', until: '2027-01-15' }
 test('with nothing stored the code string is what goes out', () => {
   const out = renderNotification('payment_activated', payment, {})
   assert.equal(out.source, 'code')
-  assert.equal(out.title, 'تم تفعيل رفيق Pro')
-  assert.equal(out.body, 'تم تأكيد طلب الدفع (REQ-1042) وتفعيل رفيق Pro لحد 2027-01-15.')
+  // 16 Dec 2026, Muse's final copy: the Pro notice says what happened and carries the request number.
+  assert.equal(out.title, 'رفيق Pro اتفعّل')
+  assert.equal(out.body, 'اشتراكك شغال لحد 2027-01-15. طلبك رقم REQ-1042.')
 })
 
 test('a stored template replaces the code string and keeps the values', () => {
@@ -78,7 +79,7 @@ test('the store never throws for a caller that has no service account', async ()
     const { storedNotification } = await import('../server/_notificationTemplatesStore.js')
     const out = await storedNotification('transit_reward', { points: 5, route: 'المعادي' })
     assert.equal(out.source, 'code')
-    assert.equal(out.body, 'تم اعتماد خط المواصلات «المعادي» وإضافة النقاط لحسابك.')
+    assert.equal(out.body, 'خط «المعادي» اتعتمد، والنقاط دخلت حسابك.')
   } finally {
     if (saved !== undefined) process.env.FIREBASE_SERVICE_ACCOUNT = saved
   }

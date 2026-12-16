@@ -149,7 +149,10 @@ test('accepting a suggestion writes the decision, the ledger row, the balance an
     const message = writes.find(w => w.update.name.includes('/messages/'))
     assert.deepEqual(message.update.fields.toUids.arrayValue.values.map(v => v.stringValue), ['u1'])
     assert.match(message.update.fields.title.stringValue, /15/)
-    assert.match(message.update.fields.body.stringValue, /منتج ناقص/)
+    // 16 Dec 2026, Muse's final copy: the reward message no longer prints the raw suggestion type at the reader,
+    // so the body is the approved line and the type must not appear in it.
+    assert.equal(message.update.fields.body.stringValue, 'اقتراحك اتقبل، والنقاط دخلت حسابك. شكرًا إنك بتكبّر رفيق.')
+    assert.equal(message.update.fields.body.stringValue.includes('منتج ناقص'), false)
     assert.ok(writes.some(w => w.update.name.includes('/auditLog/')))
   } finally { stub.restore() }
 })

@@ -16,7 +16,8 @@ test('a template nobody touched and never stored sends the code text and counts 
   assert.equal(state.differs, false)
   assert.equal(state.problem, '')
   assert.equal(state.value.title, code.title)
-  assert.equal(state.preview.body, 'تم تأكيد طلب الدفع (REQ-1042) وتفعيل رفيق Pro لحد 2027-01-15.')
+  // 16 Dec 2026, Muse's final copy for the Pro notice.
+  assert.equal(state.preview.body, 'اشتراكك شغال لحد 2027-01-15. طلبك رقم REQ-1042.')
 })
 
 test('a stored row is what the preview shows and what goes out', () => {
