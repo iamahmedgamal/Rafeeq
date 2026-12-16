@@ -1,7 +1,7 @@
 export const CATALOG_TYPES = {
   intercity:{collection:'intercityData',label:'السفر وسوبر جيت',fields:['company','route','from','to','schedule','duration','url'],required:['company','route','from','to']},
   schools:{collection:'schoolsCatalog',label:'المدارس',fields:['name','gov','area','address','type','phone','fees','url','lat','lng'],required:['name','gov']},
-  transit:{collection:'transitData',label:'المواصلات',fields:['type','no','targetNo','sourceDocumentDate','trainClass','line','route','hub','dep','arr','fare','price','stops','stopTimes'],required:['type']},
+  transit:{collection:'transitData',label:'المواصلات',fields:['type','no','targetNo','from','to','source','sourcePage','sourceTier','sourceDocumentDate','trainClass','line','route','hub','dep','arr','fare','price','stops','stopTimes'],required:['type']},
   services:{collection:'services',label:'الخدمات والأسعار',fields:['name','online','docs','steps','fees','link','note'],required:['name']},
   products:{collection:'products',label:'المنتجات والبدائل',fields:['name','nameEn','gtin','brand','parent','origin','manufacture','ownership','category','classification','campaign','reason','campaignSource','alternatives','aliases','imageUrl'],required:['name']}
 }
