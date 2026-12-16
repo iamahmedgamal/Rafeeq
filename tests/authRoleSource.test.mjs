@@ -16,3 +16,64 @@ test('identity switch, teardown and pending auth timeout ignore old callbacks',(
 test('unverified identity never starts privileged role resolution and auth failure is retriable error',()=>{
  const x=setup();x.auth({...user,emailVerified:false});assert.equal(x.role(),undefined);assert.equal(x.states.at(-1).role,null);x.authError();assert.equal(x.states.at(-1).error,'unavailable');x.stop()
 })
+
+test('a granted owner is an owner without a staff record, and a revocation ends the session', async () => {
+  const { watchAuthRole } = await import('../src/admin/authRoleSource.js')
+  const states = []
+  const revoked = []
+  let grantNext = null
+  const stop = watchAuthRole({
+    watchAuth: next => { next({ email: 'granted.owner@example.test', emailVerified: true }); return () => {} },
+    watchRole: (email, next) => { next({ metadata: { fromCache: false }, data: () => null }); return () => {} },
+    watchGrant: (email, next) => { grantNext = next; return () => {} },
+    isOwner: () => false,
+    onRevoked: email => revoked.push(email),
+    onState: state => states.push(state),
+    setTimer: () => 1,
+    clearTimer: () => {}
+  })
+  grantNext({ metadata: { fromCache: false }, data: () => ({ active: true }) })
+  assert.equal(states.at(-1).role, 'owner')
+  grantNext({ metadata: { fromCache: false }, data: () => ({ active: false }) })
+  assert.equal(states.at(-1).role, null)
+  assert.deepEqual(revoked, ['granted.owner@example.test'])
+  stop()
+})
+
+test('a missing grant row is "no grant", not a failure: the staff record still decides', async () => {
+  const { watchAuthRole } = await import('../src/admin/authRoleSource.js')
+  const states = []
+  let grantNext = null
+  const stop = watchAuthRole({
+    watchAuth: next => { next({ email: 'staffer@example.test', emailVerified: true }); return () => {} },
+    watchRole: (email, next) => { next({ metadata: { fromCache: false }, data: () => ({ role: 'admin', perms: { tickets: true } }) }); return () => {} },
+    watchGrant: (email, next) => { grantNext = next; return () => {} },
+    isOwner: () => false,
+    onRevoked: () => { throw new Error('nothing was revoked') },
+    onState: state => states.push(state),
+    setTimer: () => 1,
+    clearTimer: () => {}
+  })
+  grantNext({ metadata: { fromCache: false }, data: () => undefined })
+  assert.equal(states.at(-1).role, 'admin')
+  assert.equal(states.at(-1).error, null)
+  stop()
+})
+
+test('a root owner never reads a grant row at all', async () => {
+  const { watchAuthRole } = await import('../src/admin/authRoleSource.js')
+  const states = []
+  let grants = 0
+  const stop = watchAuthRole({
+    watchAuth: next => { next({ email: 'iamahmedgamal.ag@gmail.com', emailVerified: true }); return () => {} },
+    watchRole: () => { throw new Error('a root owner must not need a staff record'); },
+    watchGrant: () => { grants += 1; return () => {} },
+    isOwner: () => true,
+    onState: state => states.push(state),
+    setTimer: () => 1,
+    clearTimer: () => {}
+  })
+  assert.equal(states.at(-1).role, 'owner')
+  assert.equal(grants, 0)
+  stop()
+})
