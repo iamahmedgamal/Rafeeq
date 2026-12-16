@@ -66,7 +66,29 @@ export function rowUsable(row) {
 
 // What the transit screen actually switches on (Transit.jsx): a hub, a managed train, a metro entry. Anything else
 // falls through every branch there and renders as an empty row.
-export const TRANSIT_TYPES = Object.freeze(['hub', 'train', 'metro', 'bus'])
+// Four kinds, plus the operator names the transit table actually carries. There is no `operator` field: the published
+// app reads `type` as the operator label for a bus row (it is in the search text and the row heading) and as the
+// kind for a hub or a metro station, so the shape of the data is the contract and this list follows it. The list is
+// explicit rather than "any string" so a new operator arriving by accident fails here instead of shipping.
+export const TRANSIT_TYPES = Object.freeze([
+  'hub', 'train', 'metro', 'bus',
+  'هيئة النقل العام (CTA)',
+  'هيئة النقل العام (CTA) / جهاز القاهرة الجديدة',
+  'شركات النقل الجماعي',
+  'نقل جماعي',
+  'مواصلات مصر (مكيف)',
+  'نقل عام (CTA)',
+  'نقل عام (CTA مكيف)',
+  'نقل عام / شاتل',
+  'أتوبيس العاصمة / نقل عام',
+  'ميني باص',
+  'خطوط محافظة الجيزة (حي الهرم)',
+  'خطوط محافظة الجيزة (حي جنوب الجيزة)',
+  'خطوط محافظة الجيزة (حي الوراق)',
+  'خطوط محافظة الجيزة (حي العجوزة)',
+  'خطوط محافظة الجيزة (حي بولاق الدكرور)',
+  'خطوط محافظة الجيزة (حي العمرانية)'
+])
 const coordinate = value => typeof value === 'number' && Number.isFinite(value) && value !== 0
 
 export const ROW_RULES = Object.freeze({
@@ -78,6 +100,9 @@ export const ROW_RULES = Object.freeze({
   },
   transitData(row) {
     if (row.type !== undefined && !TRANSIT_TYPES.includes(row.type)) return false
+    // A row with no document date is allowed only when the row says so. The flag is the reason; a blank date without
+    // it is a row nobody can trace, and adding the field to OPTIONAL_BLANK would let that pass silently.
+    if ((row.sourceDocumentDate === undefined || !String(row.sourceDocumentDate).trim()) && row.sourceDateUnrecorded !== true) return false
     if (row.type === 'train' && !(typeof row.no === 'string' && row.no.trim())) return false
     const hasLat = row.lat !== undefined && row.lat !== null
     const hasLng = row.lng !== undefined && row.lng !== null
@@ -116,11 +141,35 @@ export function rowPasses(name, row) {
 
 // A dropped row is a fact about the publish, not a detail to swallow: the caller gets the id and the reason and says
 // them out loud. `dropped` stays the count so every existing caller keeps working.
+// An empty key inside a source entry is not a value: 103 transit rows carry `sources[].route: ''` because the source
+// page printed no route. The key is dropped rather than the row, and the row keeps the rest of the entry.
+function dropBlankSourceKeys(row) {
+  if (!row || typeof row !== 'object') return row
+  // Two more blanks are an absence rather than a value, and both are already how the app spells them: a document date
+  // the row itself marks as unrecorded, and a terminal the row never had (the planner reads a missing from/to as null).
+  const cleaned = { ...row }
+  if (row.sourceDateUnrecorded === true && (cleaned.sourceDocumentDate === null || (typeof cleaned.sourceDocumentDate === 'string' && !cleaned.sourceDocumentDate.trim()))) delete cleaned.sourceDocumentDate
+  for (const key of ['from', 'to']) if (typeof cleaned[key] === 'string' && !cleaned[key].trim()) delete cleaned[key]
+  if (!Array.isArray(row.sources)) return cleaned
+  row = cleaned
+  const sources = row.sources.map(entry => {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return entry
+    const kept = {}
+    for (const [key, value] of Object.entries(entry)) {
+      if (typeof value === 'string' && !value.trim()) continue
+      kept[key] = value
+    }
+    return kept
+  })
+  return { ...row, sources }
+}
+
 export function sanitizeRows(name, rows) {
   if (!Array.isArray(rows)) return { docs: [], dropped: 0, droppedRows: [] }
   const docs = []
   const droppedRows = []
-  for (const row of rows) {
+  for (const raw of rows) {
+    const row = dropBlankSourceKeys(raw)
     const problem = rowProblem(name, row)
     if (problem) droppedRows.push({ id: typeof row?.id === 'string' ? row.id : '', name: typeof row?.name === 'string' ? row.name : '', reason: problem })
     else docs.push(row)
