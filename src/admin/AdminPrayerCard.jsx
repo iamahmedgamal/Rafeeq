@@ -190,8 +190,8 @@ export default function AdminPrayerCard() {
             {!preset.ready && <span className="block text-[12px] text-slate-500 dark:text-slate-400">مستنية الصورة المرخّصة</span>}
           </button>)}
           <button type="button" onClick={() => pickImage('default')} className={'rounded-xl border p-2 text-start ' + (chosenDefault === 'upload' ? 'border-brand ring-2 ring-brand/30' : 'border-line dark:border-night-line')}>
-            {value.default?.image ? <img src={value.default.image} alt="" className="h-16 w-full rounded-lg object-cover" /> : <span className="grid h-16 w-full place-items-center rounded-lg border border-dashed border-line text-xs dark:border-night-line">ارفع صورة</span>}
-            <span className="mt-1.5 block text-xs font-bold">صورة من جهازي</span>
+            {value.default?.image ? <img src={value.default.image} alt="" className="h-16 w-full rounded-lg object-cover" /> : <span aria-hidden="true" className="grid h-16 w-full place-items-center rounded-lg border border-dashed border-line text-lg font-bold dark:border-night-line">+</span>}
+            <span className="mt-1.5 block text-xs font-bold">ارفع صورة من جهازك</span>
           </button>
         </div>
         {value.default?.image && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">وزن الصورة المرفوعة: {kb(value.default.image)} من أصل {PRAYER_CARD_MAX_BYTES / 1024} كيلوبايت.</p>}

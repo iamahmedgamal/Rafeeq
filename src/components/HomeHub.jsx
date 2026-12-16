@@ -380,14 +380,14 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                   surplus under the text: measured at 390 and 320, the button was 51dp tall inside a 104dp card
                   with 40dp of dead space under it and 13dp above. The card hugs its content now (77dp), and
                   nothing inside it changed. */}
-              {ask&&<div data-testid="home-ask-card" className={'flex flex-col bg-mint-wash dark:bg-brand/15 '+shell}>
+              {ask&&<div data-testid="home-ask-card" className={'flex flex-col bg-white dark:bg-brand/15 '+shell}>
                   <button type="button" onClick={()=>openPortal('community')} className={'rf-tap '+TAP+' block w-full text-start'}>
                     <span className="flex items-center gap-2"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/70 text-nile dark:bg-brand/25 dark:text-mint"><AskIcon size={17}/></span><span className="block min-w-0 text-[13px] font-bold text-nile dark:text-mint">{ask.liveTitle||cardTitle(ask)}</span></span>
                     <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{ask.liveDescription||cardDesc(ask)}</span>
                   </button>
                 </div>}
               <div data-testid="home-lead-cards" className="space-y-1.5 rounded-[18px] border border-line bg-white p-2.5 text-start dark:border-night-line dark:bg-night-2">
-                {ex&&<div data-testid="home-expenses-row" className="rounded-xl bg-mint-wash p-2.5 dark:bg-brand/15">
+                {ex&&<div data-testid="home-expenses-row" className="rounded-xl bg-paper p-2.5 dark:bg-brand/15">
                   {/* 9 Dec, measured at 320: «مصروف الدورة من 1 ديسمبر · لسه مفيش مصروفات» was 369dp of text
                       in a 133dp box beside «سجّل مصروف», so it broke into three short ragged lines. The summary
                       takes the card's whole width now and the button sits under it: 246dp, two lines at 320 and

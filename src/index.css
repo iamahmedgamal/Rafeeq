@@ -888,6 +888,18 @@ html.rf-app-on[data-theme="classic"]:not(.dark){--c-paper:244 247 246;--c-line:2
 html.rf-app-on[data-theme="classic"]:not(.dark) .bg-white{background-color:#FFFFFF}
 html.rf-app-on[data-theme="classic"]:not(.dark) body{color:#1E2B28}
 
+/* 16 Dec (Ahmed, 18:04, option ب): on a main screen the bar is Nile Night in the light theme too, with the word
+   and the mark in white - the mark is the nile tile's own white R, so it reads as a white logo on this ground.
+   Measured on #123F46: white 11.51:1, the mint Pro line (#BDE5D9) 8.42:1. The home cards stay white on
+   Porcelain, so mint is a touch on the page and never a surface. */
+html.rf-app-on[data-theme="classic"]:not(.dark) .rf-appbar{background:#123F46;border-bottom-color:rgb(255 255 255 / .12)}
+html.rf-app-on[data-theme="classic"]:not(.dark) .rf-appbar p,
+html.rf-app-on[data-theme="classic"]:not(.dark) .rf-appbar h1,
+html.rf-app-on[data-theme="classic"]:not(.dark) .rf-appbar .rf-icon-btn{color:#fff}
+html.rf-app-on[data-theme="classic"]:not(.dark) .rf-appbar [data-pro-badge="appbar"]{color:#BDE5D9}
+html.rf-app-on[data-theme="classic"]:not(.dark) .rf-appbar .rf-icon-btn:hover{background:rgb(255 255 255 / .12)}
+html.rf-app-on[data-theme="classic"]:not(.dark) .rf-home-intro{background:#FFFFFF}
+
 /* Release 2.10.49 — shared, accessible surface system. Keep existing component behavior. */
 .rf-home-intro { padding: 16px; border: 1px solid rgb(var(--c-line)); border-radius: 24px; background: linear-gradient(145deg, rgb(var(--c-mint-wash) / .8), rgb(var(--c-paper))); }
 .dark .rf-home-intro { border-color: rgb(var(--c-night-line)); background: linear-gradient(145deg, rgb(var(--c-brand) / .17), rgb(var(--c-night-2))); }
