@@ -39,7 +39,7 @@ export const NOTIFICATION_TEMPLATES = Object.freeze([
     label: 'منشن في المجتمع',
     where: 'صندوق العضو اللي اتذكر',
     title: 'منشن جديد في المجتمع من {name}',
-    body: '{text}',
+    body: 'ذكرك {name} في المجتمع: «{text}». افتح المشاركة ورد عليه.',
     params: { name: 'سارة', text: 'ممكن حد يقولي مواعيد مترو العتبة؟' },
     required: ['name', 'text']
   },
@@ -48,7 +48,7 @@ export const NOTIFICATION_TEMPLATES = Object.freeze([
     label: 'رد على تعليق العضو',
     where: 'صندوق صاحب التعليق',
     title: 'رد جديد من {name}',
-    body: '{text}',
+    body: 'رد عليك {name} على تعليقك: «{text}».',
     params: { name: 'سارة', text: 'أنا جربتها امبارح وكانت مزدحمة.' },
     required: ['name', 'text']
   },
@@ -57,7 +57,7 @@ export const NOTIFICATION_TEMPLATES = Object.freeze([
     label: 'تعليق على مشاركة العضو',
     where: 'صندوق صاحب المشاركة',
     title: 'تعليق جديد على مشاركتك من {name}',
-    body: '{text}',
+    body: 'علّق {name} على مشاركتك: «{text}».',
     params: { name: 'سارة', text: 'شكرًا على المعلومة، استفدت منها.' },
     required: ['name', 'text']
   },
@@ -110,6 +110,9 @@ export function validNotificationTemplate(key, value) {
   if (!body) return { ok: false, error: `${tpl.label}: النص فاضي.` }
   if (title.length > NOTIFICATION_TEMPLATE_LIMITS.title) return { ok: false, error: `${tpl.label}: العنوان أطول من ${NOTIFICATION_TEMPLATE_LIMITS.title} حرف.` }
   if (body.length > NOTIFICATION_TEMPLATE_LIMITS.body) return { ok: false, error: `${tpl.label}: النص أطول من ${NOTIFICATION_TEMPLATE_LIMITS.body} حرف.` }
+  // A body that is nothing but placeholders reaches the reader as code: «{text}» was the whole message for three of
+  // these templates. A sentence has to survive when every placeholder is filled with nothing.
+  if (!body.replace(/\{[a-zA-Z0-9_]+\}/g, '').replace(/[\s«»:.,،؛\-]/g, '')) return { ok: false, error: `${tpl.label}: النص كله متغيرات، لازم تفضل فيه جملة.` }
   const known = new Set(Object.keys(tpl.params))
   const unknown = [...templateTokens(title), ...templateTokens(body)].filter(token => !known.has(token))
   if (unknown.length) return { ok: false, error: `${tpl.label}: ${unknown.map(t => `{${t}}`).join(' ')} مش متغير معروف.` }
