@@ -1,7 +1,9 @@
-import { applyCors } from '../server/_cors.js'
-import { requireStaff } from '../server/_auth.js'
-import { fromFsDoc, getGoogleAccessToken, getServiceAccount, partialUpdateWrite, serverError, verifyUserToken } from '../server/_firebaseAdmin.js'
-import { countBarcodeMiss, discardRow, reviewSuggestion } from '../server/_suggestions.js'
+// Actions for the suggestion queue: a reviewer's decision, a reviewer's discard, and a person reporting a barcode the
+// app could not place.
+import { applyCors } from './_cors.js'
+import { requireStaff } from './_auth.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, partialUpdateWrite, serverError, verifyUserToken } from './_firebaseAdmin.js'
+import { countBarcodeMiss, discardRow, reviewSuggestion } from './_suggestions.js'
 
 // How many barcode reports one account may add in an hour. The counter is what a reviewer sorts the queue by, so it
 // is worth keeping honest, and the limit lives on the account rather than on the code: the stored row never says
@@ -9,7 +11,10 @@ import { countBarcodeMiss, discardRow, reviewSuggestion } from '../server/_sugge
 const BARCODE_WINDOW_MS = 60 * 60 * 1000
 const BARCODE_MAX_PER_WINDOW = 20
 
-export default async function handler(req, res) {
+// The suggestion queue's API lives here, not in its own file under api/: the Hobby plan allows twelve serverless
+// functions and the shared account function is the one that dispatches these actions. The Cloudflare router keeps the
+// /api/suggestions path pointing here as well, so a client that was shipped before this move keeps working.
+export async function handleSuggestions(req, res) {
   if (applyCors(req, res, 'POST, OPTIONS')) return
   if (req.method === 'OPTIONS') return res.status(204).end()
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })

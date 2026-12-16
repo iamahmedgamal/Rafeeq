@@ -14,6 +14,7 @@ import { handleHijriMonths } from '../server/_hijriMonthsApi.js'
 import { handleNotificationTemplates } from '../server/_notificationTemplatesApi.js'
 import { docPath, fcmMessage, fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, verifyUserToken } from '../server/_firebaseAdmin.js'
 import { requireStaff } from '../server/_auth.js'
+import { handleSuggestions } from '../server/_suggestionsApi.js'
 
 export const config = { maxDuration: 60 }
 
@@ -298,6 +299,9 @@ return async function handler(req, res) {
   if ((req.body || {}).action === 'auth_stats') return handleAuthStats(req, res)
   if ((req.body || {}).action === 'stats_snapshot') return handleStatsSnapshot(req, res)
   if ((req.body || {}).action === 'stats_summary') return handleStatsSummary(req, res)
+  // The suggestion queue: a decision, a discard, and a barcode a person could not place. One handler, because api/
+  // is capped at twelve functions and these are actions on the account service, not a service of their own.
+  if (['review', 'discard', 'barcode_miss'].includes(req.body?.action)) return handleSuggestions(req, res)
   const action = (req.body || {}).action
   const QUEUE_ACTIONS = ['request_deletion', 'delete_account', 'deletion_status', 'cancel_deletion', 'admin_list_deletions', 'admin_execute_deletion', 'admin_cancel_deletion', 'run_deletions']
   if (!QUEUE_ACTIONS.includes(action)) return res.status(400).json({ error: 'Unknown action' })
