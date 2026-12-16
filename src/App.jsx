@@ -2089,19 +2089,23 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
     // Ahmed, 15 Dec (after 2.11.2/455: «الألوان تعبانة»): the first screen a person meets is dark, not a white card
     // floating in a pale page. The card fills the space between the skip row and the legal line instead of sitting in
     // the middle of two large empty bands, and the one action is the app's green.
-    return <div className="mx-auto flex min-h-[100dvh] w-full max-w-md flex-col bg-[#091D20] p-4 text-right" dir="rtl">
+    return <div className="mx-auto flex min-h-[100dvh] w-full max-w-md flex-col justify-center bg-[#091D20] p-4 text-right" dir="rtl">
       <div className="flex justify-start">
         <button type="button" onClick={handleDisclaimerAgree} className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-3.5 text-[13px] font-bold text-slate-300">تخطّي</button>
       </div>
-      <div className="mt-2 flex min-h-0 flex-1 flex-col justify-center rounded-[28px] border border-white/10 bg-white/5 p-6">
-        <div className="mb-4 flex justify-center"><Logo s={72}/></div>
-        <h1 className="text-center text-2xl font-bold text-white">{curSlide.t}</h1>
-        <p className="mt-2 text-center text-xs leading-6 text-slate-300">{curSlide.d}</p>
-        <div className="mt-4 flex justify-center gap-1.5">{slides.map((_,i)=><span key={i} className={'h-2 rounded-full transition-all '+(onbStep===i?'w-6 bg-brand':'w-2 bg-white/20')}/>)}</div>
-        <div className="mt-5 flex gap-2">
-          {onbStep<2
-            ?<button type="button" className="w-full rounded-2xl bg-brand py-3.5 text-sm font-bold text-white" onClick={()=>setOnbStep(s=>s+1)}>التالي</button>
-            :<button type="button" className="w-full rounded-2xl bg-brand py-3.5 text-sm font-bold text-white" onClick={handleDisclaimerAgree}>موافق، يلا بينا</button>}
+      <div className="mt-2 rounded-[28px] border border-white/10 bg-white/5 p-6">
+        <div>
+          <div className="mb-4 flex justify-center"><Logo s={72}/></div>
+          <h1 className="text-center text-2xl font-bold text-white">{curSlide.t}</h1>
+          <p className="mt-2 text-center text-xs leading-6 text-slate-300">{curSlide.d}</p>
+        </div>
+        <div>
+          <div className="flex justify-center gap-1.5">{slides.map((_,i)=><span key={i} className={'h-2 rounded-full transition-all '+(onbStep===i?'w-6 bg-brand':'w-2 bg-white/20')}/>)}</div>
+          <div className="mt-4 flex gap-2">
+            {onbStep<2
+              ?<button type="button" className="w-full rounded-2xl bg-brand py-3.5 text-sm font-bold text-white" onClick={()=>setOnbStep(s=>s+1)}>التالي</button>
+              :<button type="button" className="w-full rounded-2xl bg-brand py-3.5 text-sm font-bold text-white" onClick={handleDisclaimerAgree}>موافق، يلا بينا</button>}
+          </div>
         </div>
       </div>
       {/* Ahmed, 8 Dec: the legal line sat inside the promise. It stands alone now, under the card. */}

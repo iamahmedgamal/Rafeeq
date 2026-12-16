@@ -178,7 +178,7 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
     : 'الإشعارات مرفوضة، فمش هنقدر نظبط منبه دقيق غير لما تسمح بيها.'
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-5" role="dialog" aria-modal="true" aria-label={en ? 'App permissions' : 'صلاحيات التطبيق'}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#04121A]/95 p-5" role="dialog" aria-modal="true" aria-label={en ? 'App permissions' : 'صلاحيات التطبيق'}>
       <div ref={panel} tabIndex={-1} dir={en ? 'ltr' : 'rtl'} className="flex max-h-[85vh] w-full max-w-sm flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#091D20] text-start text-white shadow-xl">
         <div className="flex justify-start px-6 pt-4">
           <button type="button" onClick={() => onClose('skip')} className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-3.5 text-xs font-semibold text-slate-300">{en ? 'Skip' : 'تخطي'}</button>
