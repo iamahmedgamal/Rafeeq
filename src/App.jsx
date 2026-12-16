@@ -2135,8 +2135,8 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
   // corner of whatever sat beneath it. Bottom padding could only protect the end of the page, never the middle. The
   // app is a fixed viewport now with one scroller inside it, and the mark's shelf and the tab bar are laid out under
   // that scroller instead of floating over it, so nothing can pass under either of them. Only the scroller scrolls.
-  return <div className={"mx-auto flex h-[100dvh] w-full max-w-xl flex-col overflow-hidden "+(tab==='products'?'px-2':'px-4')} lang={lang} dir={lang==='en'?'ltr':'rtl'}>
-    <div ref={shellScrollRef} data-testid="app-scroller" className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+  return <div className={"relative mx-auto flex h-[100dvh] w-full max-w-xl flex-col overflow-hidden "+(tab==='products'?'px-2':'px-4')} lang={lang} dir={lang==='en'?'ltr':'rtl'}>
+    <div ref={shellScrollRef} data-testid="app-scroller" className={"min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"+(askEntryShown?' [&_main>*:last-child]:pb-16':'')}>
     <a href="#app-content" onClick={e=>{e.preventDefault();document.getElementById('app-content')?.focus()}} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 dark:focus:bg-night-2">{lang==='en'?'Skip to content':'انتقل إلى المحتوى'}</a>
     {topToast&&<div className="rf-toast-down fixed inset-x-4 top-3 z-50 mx-auto flex max-w-md items-center gap-1 rounded-2xl border border-brand/30 bg-nile text-white shadow-xl">
       <button type="button" onClick={()=>{const pid=topToast.postId||'';const cid=topToast.commentId||'';const isComm=topToast.from==='community_mention'||topToast.from==='community_reply'||topToast.from==='community_like'||!!pid;setTopToast(null);if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}))}openPortal(isComm?'community':'inbox')}} className="flex min-w-0 flex-1 items-center gap-3 px-3 py-3 text-start">
@@ -2352,7 +2352,7 @@ export default function SuperApp({theme='light',setTheme=()=>{}}){
     <ConfirmHost/>
     {/* The mark's shelf: an opaque strip the scroller ends above, so the mark has a place of its own instead of
         sitting on top of a card. Drawn only when the mark is, and it leaves with the mark while a keyboard is up. */}
-    {askEntryShown&&!keyboardOpen&&!(permsIntro&&ok&&!themeIntro)&&<div data-testid="ask-shelf" className="shrink-0 self-start px-4 py-2"><div className="flex items-center justify-start"><AskEntry inline onOpen={()=>openPortal('ask')}/></div></div>}
+    {askEntryShown&&!keyboardOpen&&!(permsIntro&&ok&&!themeIntro)&&<div data-testid="ask-shelf" className="pointer-events-none absolute bottom-[93px] right-4 z-40"><div className="pointer-events-auto"><AskEntry inline onOpen={()=>openPortal('ask')}/></div></div>}
     <nav className={'rf-tabbar relative z-30 shrink-0 transition-transform duration-200 border-t border-line bg-white pb-[max(env(safe-area-inset-bottom,0px),24px)] dark:border-night-line dark:bg-night-2 '+(keyboardOpen?'translate-y-full opacity-0 pointer-events-none':'')+(permsIntro&&ok&&!themeIntro?' invisible pointer-events-none':'')} aria-label={lang==='en'?'Main':'التنقل الرئيسي'} aria-hidden={(keyboardOpen||(permsIntro&&ok&&!themeIntro))||undefined}>
       <div className="mx-auto flex max-w-xl">
         {tabs.map(([k,l,I])=>{
