@@ -1,7 +1,10 @@
 import {sameService} from './serviceEditor.js'
+import {OWNER_EMAILS} from '../config.js'
 export const STAFF_PERMS={users:'توثيق الحسابات، مع صلاحية التذاكر لفتح الملف',ai:'سجل وإدارة المساعد (بيانات خاصة)',services:'تعديل الخدمات والأسعار',catalog:'المدارس والمواصلات',payments:'مراجعة طلبات الدفع',tickets:'التذاكر وخدمة العملاء',outbound:'الرسائل والإشعارات',community:'مراجعة المجتمع وسجل النقاط',analytics:'الاطلاع على الإحصائيات',settings:'إعدادات التطبيق'}
 export const STAFF_PRESETS={support:{tickets:true,outbound:true,analytics:true},editor:{services:true,catalog:true,analytics:true},full:{services:true,catalog:true,tickets:true,outbound:true,analytics:true,payments:true,settings:true}}
-const owners=new Set(['iamahmedgamal.ag@gmail.com','rafeeqapp.eg@gmail.com','ahmedgamalhq@gmail.com'])
+// The root list is imported, not copied: a second copy of the three addresses is a second thing to keep in step,
+// and this one decides whether an owner's staff record can be edited at all.
+const owners=new Set(OWNER_EMAILS.map(value=>String(value).trim().toLowerCase()))
 export const staffEmail=v=>String(v||'').trim().toLowerCase()
 export function staffDraft({email,role,perms},before,actor){
  email=staffEmail(email)
