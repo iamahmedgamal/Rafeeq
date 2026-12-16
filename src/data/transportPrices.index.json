@@ -798,6 +798,6 @@
     ]
    }
   },
-  "note": "two bus sets, one per travel date (2026-12-13, 2026-12-14). Each set carries its own origins and files; a row never appears under a date it was not read for. The 2026-12-07 and 2026-12-12 sets were removed on 2026-12-11 and 2026-12-13 with their chunk files, for the same reason: a travel date that has passed is not a price anyone can use. The scalar pair names the newest set, so the screen opens on the newest day we hold."
+  "note": "one bus set, one travel date (2026-12-16, read 2026-12-16). The set carries its own origins and files; a row never appears under a date it was not read for. The 2026-12-07, 2026-12-12, 2026-12-13, 2026-12-14 and 2026-12-15 sets were removed on 2026-12-11, 2026-12-13, 2026-12-14, 2026-12-15 and 2026-12-16 with their chunk files, for the same reason: a travel date that has passed is not a price anyone can use. The scalar pair names the newest set, so the screen opens on the newest day we hold."
  }
 }
