@@ -61,7 +61,7 @@ export function buildAdhanPlan({ prefs, days, now = new Date(), coveredUntil = 0
         prayer: key,
         label,
         title: `حان الآن موعد أذان ${label}`,
-        body: 'حافظ على صلاتك في وقتها — رفيق معاك في كل خطوة.',
+        body: 'رفيق معاك في كل خطوة.',
         channelId: channel.id,
         channelName: `تنبيه صلاة ${(PRAYER_VOICES[key] || {}).label || label}`,
         channelSound: String(channel.sound || ''),

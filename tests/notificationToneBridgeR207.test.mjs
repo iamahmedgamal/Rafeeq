@@ -57,7 +57,11 @@ test('native prayer test queues matching raw sound and checks pending result; fa
  reset();store.set('rfq_notif_prefs',JSON.stringify({appTone:'tone6',vibration:false,adhanStyle:'voice'}))
  const result=await prefs.scheduleTestNotification();assert.equal(result.ok,true)
  const prayer=calls.scheduled.at(-1).notifications[0];assert.equal(prayer.channelId,'rafeeq_prayer_voice_fajr_v7_novib');assert.equal(prayer.sound,'prayer_fajr');assert.equal(prayer.schedule.allowWhileIdle,true)
- await reminders.testReminder();const family=calls.scheduled.at(-1).notifications[0];assert.equal(family.channelId,'rafeeq_family_default_v2_novib')
+ // 16 Dec 2026, Muse: the reminder trial is retired with the family/medication copy it demoed, so this pins the
+ // family channel through the real reminder path (syncGroup) instead of through the deleted trial.
+ assert.equal(typeof reminders.testReminder,'undefined')
+ await reminders.syncGroup('fam',[{key:'fixture',title:'Local fixture',body:'Local fixture',at:new Date(Date.now()+60000)}])
+ const family=calls.scheduled.at(-1).notifications[0];assert.equal(family.channelId,'rafeeq_family_default_v2_novib')
  assert.ok(calls.channels.some(c=>c.id===family.channelId&&!c.sound))
 })
 test('denied native permission schedules nothing and exact scheduling rejection falls back to an inexact schedule',async()=>{

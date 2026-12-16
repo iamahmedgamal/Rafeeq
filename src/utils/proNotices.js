@@ -13,9 +13,12 @@ export function proExpiryReminders(expiresAt, graceDays, policy = {}, opts = {})
   const day = 86400000
   const final = policy.proNoticeFinalDays ?? 1
   const out = []
-  if (opts.optIn && final > 0) out.push([final, `اشتراكك هينتهي بعد ${final} يوم. راجع خيارات التجديد من حسابك.`])
+  // Muse 16 Dec: «باقي N يوم على انتهاء Pro» on two notices only, seven days out and one day out.
+  if (opts.optIn && final > 0) {
+    for (const days of [7, final]) if (!out.some(([d]) => d === days)) out.push([days, `باقي ${days} يوم على انتهاء Pro. جدّد من حسابك عشان ما يقفش.`])
+  }
   return out.sort(([a], [b]) => b - a)
-    .map(([days, body]) => ({ key: 'pro:' + end + ':-' + days, at: new Date(end - days * day), title: 'انتهاء الاشتراك', body, extra: { targetTab: 'profile' } }))
+    .map(([days, body]) => ({ key: 'pro:' + end + ':-' + days, at: new Date(end - days * day), title: 'اشتراكك بيخلص', body, extra: { targetTab: 'profile' } }))
 }
 
 // Independent of the prayer/general notification toggle: only the opt-in switch controls the extra notice.

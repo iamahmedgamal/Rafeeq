@@ -75,7 +75,7 @@ export function dueLiveNotice({ now = new Date(), snapshot = {}, calendar = [], 
     const notice = {
       key: `prayer-${today}-${key}`,
       title: `حان الآن موعد أذان ${label}`,
-      body: 'حافظ على صلاتك في وقتها — رفيق معاك في كل خطوة.',
+      body: 'رفيق معاك في كل خطوة.',
       targetTab: 'worship'
     }
     return notice.key === seenKey ? null : notice

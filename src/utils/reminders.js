@@ -135,31 +135,7 @@ export function takeMissed(group) {
   return missed
 }
 
-export async function testReminder() {
-  const perm = await ensurePermission()
-  if (!perm.ok) return perm.msg
-  const at = new Date(Date.now() + 5000)
-  if (isNative()) {
-    const p = ln()
-    await ensureFamilyChannels(p)
-    await p.cancel({ notifications: [{ id: 7 }] }).catch(() => {})
-    const notif = { ...ANDROID_NOTIFICATION_BRAND, id: 7,
-      channelId: getFamilyChannelId(), title: 'رفيق — تجربة التذكير', body: 'التذكير التجريبي وصل بنجاح! إشعارات الأسرة والأدوية شغالة.', schedule: { at, allowWhileIdle: true } }
-    let exact = true
-    try { const ex = await p.checkExactNotificationSetting?.(); if (ex?.exact_alarm && ex.exact_alarm !== 'granted') exact = false } catch {}
-    try {
-      await p.schedule({ notifications: [notif] })
-      if (!exact) return { ok: false, needsExact: true, msg: 'التذكير اتجدول، بس ممكن يتأخر دقايق لأن «المنبهات والتذكيرات» مقفولة لرفيق. فعّلها عشان مواعيد الدوا توصل بالظبط.' }
-      return 'هيوصلك إشعار تجريبي بعد 5 ثواني. اقفل الشاشة وشوف.'
-    } catch {
-      try {
-        await p.schedule({ notifications: [{ ...notif, schedule: { at } }] })
-        return 'هيوصلك إشعار تجريبي بعد 5 ثواني.'
-      } catch (e) {
-        return 'مقدرتش أجدول التذكير التجريبي: ' + (e?.message || '')
-      }
-    }
-  }
-  setTimeout(() => webShow('رفيق — تجربة التذكير', 'التذكير التجريبي وصل بنجاح!'), 5000)
-  return 'هيوصلك إشعار تجريبي بعد 5 ثواني (سيب التطبيق مفتوح).'
-}
+// Muse 16 Dec: the reminder trial is retired. Its body promised family and medication
+// reminders, which the health hub's removal already took out of the app, so the notice demoed a feature that no
+// longer exists. Nothing schedules it and nothing calls it, so it is gone rather than left as dead copy.
+

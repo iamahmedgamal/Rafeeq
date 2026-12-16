@@ -111,6 +111,8 @@ export function dailyCardReminders(config,now,isQuiet=()=>false) {
     const at=new Date(local+offset)
     const card=dailyCardOn(config,date)
     if(!card||at.getTime()<=now+2000||isQuiet(at))return []
-    return [{key:date,title:'بطاقة رفيق النهاردة',body:card.title,at,extra:{targetTab:'cards',cardId:card.id}}]
+    // Muse 16 Dec: the notice's title is the card's own title and the body is its first line. «بطاقة رفيق النهاردة»
+    // says nothing a reader can act on, so it is gone.
+    return [{key:date,title:card.title,body:String(card.body||'').split('\n')[0],at,extra:{targetTab:'cards',cardId:card.id}}]
   })
 }

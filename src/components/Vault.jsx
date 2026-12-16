@@ -403,10 +403,10 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       daysArr.forEach(off=>{
         const at=new Date(exp.getTime()-Number(off)*86400000)
         if(at.getTime()<=now+2000)return
-        const msg=off===0?`انتهت صلاحية «${d.title}» اليوم!`:off===1?`مستند «${d.title}» هينتهي بكرة (${arDate(d.expiry)})`:`تذكير: «${d.title}» هينتهي خلال ${off} يوم (${arDate(d.expiry)})`
+        const msg=`«${d.title}» ${off===0?'النهاردة':off===1?'بكرة':`خلال ${off} يوم`}. جدّده قبل ما يقف.`
         const svcMap={'بطاقة الرقم القومي (وجه وظهر)':'id-card','جواز السفر':'passport','رخصة القيادة':'driving','رخصة السيارة':'car-license-renewal','شهادة الميلاد':'birth-cert'}
         const serviceId=svcMap[d.cat]||''
-        items.push({key:`v_${d.id}_${off}`,at,title:'تذكير مستندات الخزنة',body:msg,serviceId,extra:{targetTab:serviceId?'services':'vault',serviceId}})
+        items.push({key:`v_${d.id}_${off}`,at,title:'صلاحية مستندك بتخلص',body:msg,serviceId,extra:{targetTab:serviceId?'services':'vault',serviceId}})
       })
     })
     if(!items.length){setRemBlocked(false);return}
