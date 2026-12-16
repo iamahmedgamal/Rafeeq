@@ -103,11 +103,12 @@ import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,POST_TAGS} from './utils/com
 import AvatarSvg from './components/AvatarSvg'
 const AdminOverview=lazy(()=>import('./admin/AdminOverview'))
 
-// Every screen except home opens unread on purpose. A screen's own mount effects are the reads, and the free
-// daily quota is what ran out: opening the dashboard and clicking through ten tabs used to read every one of
-// them whether or not anyone looked. The screen is not mounted until the button is pressed, so its effects -
-// and its reads - do not run. Home keeps its automatic reads, on a small set, because the home numbers are
-// what the console is opened for.
+// Opening a tab mounts its screen, and a screen's own mount effects are the reads. The free daily quota is what
+// ran out once: clicking through ten tabs used to read every one of them whether or not anyone looked. So the
+// four sections whose cold open costs a page of documents - users (50 people and two counts), ai and referrals
+// (50 users and 50 profiles), releases (50 users and a count), which is TAB_SOURCES in admin/readBudget.js -
+// still ask before they mount, and everything else opens and loads in one step with no button in the way.
+// Home reads a count and the settings doc, so it loads on open like the rest.
 function ReadGate({ label, onOpen }) {
   return (
     <div className="rounded-2xl border border-dashed border-line bg-white p-8 text-center dark:border-night-line dark:bg-night-2">
@@ -853,6 +854,10 @@ function AdminSession({s}){
   // the owner cannot see is a control he does not have. Nothing is hidden here; a screen that should not exist is
   // deleted from the code instead of being half-present.
   const NAV_HIDDEN=[]
+  // The four sections that read a page of documents on a cold open. Keep this in step with TAB_SOURCES in
+  // admin/readBudget.js: a section added there with more than the settings doc belongs here too, and a section
+  // that reads only settings must not be gated. tests/adminReadGateScope.test.mjs fails if they drift.
+  const GATED_TABS=new Set(['users','ai','referrals','releases'])
   const tabs=NAV.map(([k,l])=>[k,l])
   // What the sidebar draws, in order: a heading and the group ids under it. 'hidden' is drawn nowhere.
   const NAV_SECTIONS=[['شغل اليوم',['today']],['المستخدمون',['users']],['المحتوى',['content']],['التحكم',['control']]]
@@ -1172,7 +1177,7 @@ function AdminSession({s}){
         <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>go('home')}>
           <Suspense fallback={<div role="status" className="rounded-2xl border border-line bg-white p-8 text-center text-sm dark:border-night-line dark:bg-night-2">جاري تحميل القسم…</div>}>
           {queueIntent&&<div role="status" data-testid="queue-intent" className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold leading-6 text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><span>{`جاي من طابور الرئيسية: «${queueIntent.label}». السيرفر عدّ ${queueIntent.count == null ? 'العناصر المستنية' : queueIntent.count}، والقسم ده بيقرا صفحته لوحده، فالمعروض هنا ممكن يكون أقل لحد ما تحمّل.`}</span><button type="button" onClick={()=>{clearQueueIntent();setIntentTick(x=>x+1)}} className="min-h-11 shrink-0 rounded-lg border border-amber-400 px-3 py-1 dark:border-amber-700 sm:min-h-9">إخفاء</button></div>}
-          {tab==='home'||openedTabs.has(tab)?(<>
+          {tab==='home'||!GATED_TABS.has(tab)||openedTabs.has(tab)?(<>
           {tab==='home'&&<div className="space-y-4">
             <AdminOverview canCleanNotifications={role==='owner'} allowedTabs={NAV.map(([key])=>key)} d={d} canReadAuthStats={can(s,'analytics')||can(s,'settings')} proUsersCount={proUsersCount} proUsersLoaded={Number.isFinite(d.st?.subsCount)} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} aiWindow={aiWindow} setTab={go} sourceBusy={staticLoading} onRefresh={sources=>loadStatic(false,sources)} lang={lang}/>
             <div className={card}>
