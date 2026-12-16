@@ -57,7 +57,7 @@ test('v1.3.0 fixes Worship SURAH_START_PAGES import, currency-isolated Subscript
   // number that has to be kept in step with the bars. The intent - content never sits under the nav or the mark - is
   // what the assertions below check.
   assert.match(app, /flex h-\[100dvh\] w-full max-w-xl flex-col overflow-hidden/)
-  assert.match(app, /data-testid="app-scroller" className="min-h-0 flex-1 overflow-y-auto/)
+  assert.match(app, /data-testid="app-scroller" className=\{*"min-h-0 flex-1 overflow-y-auto/)
   assert.ok(!app.includes('dark:bg-[#111C21]/92') && app.includes('playNotificationChime'))
   assert.ok(prm.includes('admin_revoke_sub'))
   assert.ok(rad.includes('OFF_TOPIC_RE'))
