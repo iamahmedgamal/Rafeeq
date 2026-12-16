@@ -83,9 +83,11 @@ test('notification settings path is taken only on hard denial; success links the
 })
 
 test('overlay stays usable on small screens and large font scales', () => {
-  assert.ok(first.includes('max-h-[85vh]'))
-  assert.ok(first.includes('overflow-y-auto'))
+  // 16 Dec: Ahmed's 9 Dec rule for this sheet - «لا سكرول ولا تقصير — لو المحتوى مش داخل، قسّمه صفحات». The sheet is
+  // two steps, so it carries no scroll container; what still has to hold is the modal contract and the step count.
   assert.ok(first.includes('aria-modal="true"'))
+  assert.ok(!first.includes('overflow-y-auto'), 'a scroll container came back')
+  assert.ok(first.includes('من ٢') || first.includes('of 2'), 'the sheet does not say which step it is on')
 })
 
 test('getLocationPermissionState only reads state and never prompts', () => {

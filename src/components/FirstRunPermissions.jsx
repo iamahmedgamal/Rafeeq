@@ -36,7 +36,7 @@ function Row({ icon: I, title, note, hint, state, busy, actionLabel, onAction, a
   )
 }
 
-export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
+export default function FirstRunPermissions({ onClose, lang = 'ar', initialStep = 1 }) {
   const en = lang === 'en'
   const panel = useModal(true, () => onClose('skip'))
   const native = isNativeApp()
@@ -50,6 +50,10 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
   const [exact, setExact] = useState('unknown') // 'ok' | 'off' | 'unknown' (native only)
   const [sdk, setSdk] = useState(0)
   const [busy, setBusy] = useState('')
+  // Two steps, because the sheet must not scroll: Ahmed, 9 Dec 00:55 on this screen - «لا سكرول ولا تقصير — لو المحتوى
+  // مش داخل، قسّمه صفحات بدل ما تقص النص أو تخليه يسكرول». Step one is what makes the app work; step two is the
+  // account and the battery pointer.
+  const [step, setStep] = useState(initialStep === 2 ? 2 : 1)
   // 'guest' | 'signed' — an anonymous session is a guest, not an account: it syncs nothing.
   // Seeded from the session that already exists so the row is never buttonless while auth settles.
   const [acct, setAcct] = useState(() => (auth.currentUser && !auth.currentUser.isAnonymous && auth.currentUser.email) ? 'signed' : 'guest')
@@ -179,17 +183,21 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#04121A]/95 p-5" role="dialog" aria-modal="true" aria-label={en ? 'App permissions' : 'صلاحيات التطبيق'}>
-      <div ref={panel} tabIndex={-1} dir={en ? 'ltr' : 'rtl'} className="flex max-h-[85vh] w-full max-w-sm flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#091D20] text-start text-white shadow-xl">
-        <div className="flex justify-start px-6 pt-4">
+      <div ref={panel} tabIndex={-1} dir={en ? 'ltr' : 'rtl'} className="flex w-full max-w-sm flex-col rounded-3xl border border-white/10 bg-[#091D20] text-start text-white shadow-xl">
+        <div className="flex items-center justify-between px-6 pt-4">
           <button type="button" onClick={() => onClose('skip')} className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-3.5 text-xs font-semibold text-slate-300">{en ? 'Skip' : 'تخطي'}</button>
+          <span className="text-xs font-bold text-slate-400">{en ? `Step ${step} of 2` : `${step} من 2`}</span>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-2 pt-2">
-        <h3 className="text-lg font-bold text-white">{en ? 'Let us set Rafeeq up on your phone' : 'خلينا نظبط رفيق على موبايلك'}</h3>
-        <p className="mb-2 mt-1 text-xs leading-5 text-slate-300">{en ? 'A quick setup so the important services work properly. You can skip it now and come back any time from «Account».' : 'شوية ظبط سريع عشان الخدمات المهمة تشتغل صح. تقدر تتخطى دلوقتي وترجع لهم في أي وقت من «حسابي».'}</p>
+        <div className="px-6 pb-2 pt-2">
+        <h3 className="text-lg font-bold text-white">{step === 1 ? (en ? 'Let us set Rafeeq up on your phone' : 'خلينا نظبط رفيق على موبايلك') : (en ? 'Your account and battery' : 'حسابك والبطارية')}</h3>
+        <p className="mb-2 mt-1 text-xs leading-5 text-slate-300">{step === 1 ? (en ? 'A quick setup so the important services work properly. You can skip it now and come back any time from «Account».' : 'شوية ظبط سريع عشان الخدمات المهمة تشتغل صح. تقدر تتخطى دلوقتي وترجع لهم في أي وقت من «حسابي».') : (en ? 'Optional, and changeable later from «Account».' : 'اختياري، وتقدر تغيّره في أي وقت من «حسابي».')}</p>
         <ul className="divide-y divide-white/10">
+          {step === 1 && <>
           <Row icon={MapPin} title={en ? 'Location (GPS)' : 'الموقع (GPS)'} note={en ? 'So prayer times and the weather match your exact place.' : 'عشان مواقيت الصلاة والطقس يتظبطوا على مكانك بالظبط.'} state={loc} busy={busy === 'loc'} hint={native && loc === 'denied' ? refusedBefore : ''} actionLabel={native && loc === 'denied' ? (en ? 'Open settings' : 'افتح الإعدادات') : (en ? 'Allow location' : 'اسمح بالموقع')} onAction={askLocation} error={locErr} />
           {native && sdk >= 31 && exact === 'off' && <Row icon={AlarmClock} title={en ? 'Alarms and reminders' : 'المنبهات والتذكيرات'} note={en ? 'Without it Android can delay the adhan and your reminders by minutes. It is asked together with the notifications, and you can change it any time from Account.' : 'من غيرها أندرويد ممكن يأخر الأذان وتذكيراتك دقايق. بنطلبها مع الإشعارات في نفس الخطوة، وتقدر تغيّرها في أي وقت من «حسابك».'} state={exact === 'ok' ? 'granted' : 'unknown'} busy={busy === 'exact'} actionLabel={notifBlocked ? (en ? 'Open settings' : 'افتح الإعدادات') : (en ? 'Allow exact alarms' : 'اسمح بالمنبهات الدقيقة')} onAction={notifBlocked ? openNotificationSettings : askExactAlarms} error={notifBlocked ? exactBlockedNote : ''} />}
           <Row icon={BellRing} title={en ? 'Notifications' : 'الإشعارات'} note={en ? 'So the adhan alert and your important reminders arrive on time.' : 'عشان يوصلك تنبيه الأذان وتنبيهاتك المهمة في ميعادها.'} state={notif} busy={busy === 'notif'} hint={native && notif === 'denied' ? refusedBefore : ''} actionLabel={native && notif === 'denied' ? (en ? 'Open settings' : 'افتح الإعدادات') : (en ? 'Allow notifications' : 'اسمح بالإشعارات')} onAction={askNotifications} error={notifErr} />
+          </>}
+          {step === 2 && <>
           <Row icon={User} title={acct === 'signed' ? (en ? 'Your account' : 'حسابك') : (en ? 'Sign in' : 'سجّل دخولك')} note={acct === 'signed' ? <span dir="ltr">{acctEmail}</span> : (en ? 'The app works without an account. If you sign in with Google, our replies and your messages reach you on any device, and you get an invite code and points.' : 'التطبيق شغال من غير حساب. لو سجّلت بجوجل هتوصلك ردودنا ورسائلك على أي جهاز، وتاخد كود دعوة ونقاط.')} state={acct === 'signed' ? 'granted' : acct} busy={busy === 'acct'} actionLabel={en ? 'Continue with Google' : 'المتابعة بجوجل'} onAction={askAccount} action={acct === 'signed' ? null : <div className="mt-2"><GoogleSignInButton busy={busy === 'acct'} onClick={askAccount} lang={en ? 'en' : 'ar'} label={en ? 'Continue with Google' : 'المتابعة بجوجل'} /><p className="mt-1.5 text-center text-[12px] leading-5 text-slate-500 dark:text-slate-400">{en ? 'Signing in is optional: «Let\'s start» works without an account.' : 'مش لازم تسجّل دلوقتي — تقدر تكمّل من غير حساب وتفتح التطبيق.'}</p></div>} />
           {native && (
             <li className="flex items-start gap-3 py-3">
@@ -203,6 +211,7 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
               {battery === 'ok' && <CheckCircle2 size={18} className="mt-2 shrink-0 text-brand dark:text-brand-light" />}
             </li>
           )}
+          </>}
         </ul>
         {acctErr && (
           <p ref={acctErrRef} role="alert" className="mt-2 text-xs font-bold text-rose-600">
@@ -211,7 +220,9 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
         )}
         </div>
         <div className="flex items-center justify-end gap-2 border-t border-white/10 px-6 py-3">
-          <button type="button" onClick={() => onClose('start')} className="min-h-11 rounded-xl bg-brand px-5 py-2.5 text-xs font-bold text-white">{en ? "Let's start" : 'يلا نبدأ'}</button>
+          {step === 1
+            ? <button type="button" onClick={() => setStep(2)} className="min-h-11 rounded-xl bg-brand px-5 py-2.5 text-xs font-bold text-white">{en ? 'Next' : 'التالي'}</button>
+            : <button type="button" onClick={() => onClose('start')} className="min-h-11 rounded-xl bg-brand px-5 py-2.5 text-xs font-bold text-white">{en ? "Let's start" : 'يلا نبدأ'}</button>}
         </div>
       </div>
     </div>
