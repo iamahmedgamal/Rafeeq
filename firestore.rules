@@ -8,7 +8,16 @@ service cloud.firestore {
     function myEmail() { return request.auth.token.get('email', '').lower(); }
     function verified() { return authed() && request.auth.token.email_verified == true; }
     function email() { return request.auth.token.email.lower(); }
-    function isOwner() { return verified() && (email() == 'iamahmedgamal.ag@gmail.com' || email() == 'rafeeqapp.eg@gmail.com' || email() == 'ahmedgamalhq@gmail.com'); }
+    // Owner authority: three addresses are the root of trust (they can hand out and take back a grant), and anyone
+    // else is an owner only while ownerGrants/<email> says active. The || is a cost rule as much as a logic one:
+    // a root owner is answered without touching Firestore, and only an address outside the list costs a read.
+    function rootOwner() { return ['iamahmedgamal.ag@gmail.com', 'rafeeqapp.eg@gmail.com', 'ahmedgamalhq@gmail.com'].hasAny([email()]); }
+    function rootOwnerId(id) { return ['iamahmedgamal.ag@gmail.com', 'rafeeqapp.eg@gmail.com', 'ahmedgamalhq@gmail.com'].hasAny([id]); }
+    // exists() first, not get() alone: a get() on a document that is not there raises a service-call error here, which
+    // denies the whole rule - including the create a root owner is allowed to make for an address with no grant row.
+    function grantedOwner(e) { return exists(/databases/$(database)/documents/ownerGrants/$(e)) && get(/databases/$(database)/documents/ownerGrants/$(e)).data.get('active', false) == true; }
+    function isOwner() { return verified() && (rootOwner() || grantedOwner(email())); }
+    function ownerTargetAllowed(id) { return !rootOwnerId(id) && !grantedOwner(id); }
     function hasStaff() { return verified() && exists(/databases/$(database)/documents/admins/$(email())); }
     function staffDoc() { return get(/databases/$(database)/documents/admins/$(email())).data; }
     function staffPerms() { return staffDoc().get('perms', {}); }
@@ -424,9 +433,25 @@ service cloud.firestore {
       // A staff account may read its own record (the dashboard needs its own role and permissions). Reading the whole
       // staff list, permissions included, is the owner's and the superadmin's: any staffer used to read every row.
       allow read: if isOwner() || isSuper() || (verified() && id == email());
-      allow create: if isOwner() || (isSuper() && request.resource.data.role in ['admin','moderator'] && id != 'iamahmedgamal.ag@gmail.com' && id != 'rafeeqapp.eg@gmail.com' && id != 'ahmedgamalhq@gmail.com');
-      allow update: if isOwner() || (isSuper() && resource.data.role in ['admin','moderator'] && request.resource.data.role in ['admin','moderator']);
-      allow delete: if isOwner() || (isSuper() && resource.data.role in ['admin','moderator']);
+      // An owner - root or granted - never takes a staff row, and a superadmin never edits one: the two authorities
+      // stay separate, so a grant cannot be turned into a role and a role cannot be turned into a grant.
+      // An owner is never the target of a staff row: not a root address and not a granted one. The exclusion sits in
+      // front of both branches, because an owner reaching the first branch would otherwise skip it.
+      allow create: if ownerTargetAllowed(id) && (isOwner() || (isSuper() && request.resource.data.role in ['admin','moderator']));
+      allow update: if ownerTargetAllowed(id) && (isOwner() || (isSuper() && resource.data.role in ['admin','moderator'] && request.resource.data.role in ['admin','moderator']));
+      allow delete: if ownerTargetAllowed(id) && (isOwner() || (isSuper() && resource.data.role in ['admin','moderator']));
+    }
+
+    // Owner grants. The row carries the current state and is never deleted, so a revocation stays readable as an
+    // event instead of erasing the fact that a grant existed. Clients never write here: the endpoint writes the
+    // grant and its audit event in one transaction with the service account, which these rules do not govern.
+    match /ownerGrants/{id} {
+      allow read: if isOwner() || (verified() && id == email());
+      allow write: if false;
+    }
+    match /ownerAudit/{id} {
+      allow read: if isOwner();
+      allow write: if false;
     }
 
     // Pro Subscriptions, Promo Codes & Backend Rate Limits (server-authoritative)
