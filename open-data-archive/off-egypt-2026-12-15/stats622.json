@@ -1,0 +1,125 @@
+{
+ "dumpDate": "2026-12-15",
+ "rawLines": 6359,
+ "badJsonLines": 0,
+ "finalProducts": 2505,
+ "dropped": {
+  "already_in_egypt_file": 2691,
+  "no_name": 975,
+  "invalid_barcode": 46,
+  "duplicate_brand_name": 275
+ },
+ "distinctBrands": 604,
+ "brandMissing": 1363,
+ "withImage": 1463,
+ "withArabicName": 443,
+ "withOwner": 22,
+ "categories": {
+  "food": 330,
+  "drinks": 138,
+  "personal": 12,
+  "(none)": 2025
+ },
+ "topBrands": [
+  [
+   "Nestlé",
+   31
+  ],
+  [
+   "Galaxy",
+   26
+  ],
+  [
+   "Lay's",
+   22
+  ],
+  [
+   "Kellogg's",
+   20
+  ],
+  [
+   "Abu Auf",
+   18
+  ],
+  [
+   "Twix",
+   16
+  ],
+  [
+   "Maggi",
+   16
+  ],
+  [
+   "Heinz",
+   15
+  ],
+  [
+   "Ulker",
+   14
+  ],
+  [
+   "Doritos",
+   13
+  ],
+  [
+   "McVitie's",
+   13
+  ],
+  [
+   "Lino",
+   13
+  ],
+  [
+   "Sekem",
+   12
+  ],
+  [
+   "Hero",
+   11
+  ],
+  [
+   "Juhayna",
+   11
+  ],
+  [
+   "Faragello",
+   11
+  ],
+  [
+   "Zero",
+   10
+  ],
+  [
+   "Almarai",
+   9
+  ],
+  [
+   "Real",
+   9
+  ],
+  [
+   "Halo",
+   8
+  ],
+  [
+   "McVities",
+   8
+  ],
+  [
+   "قتيلو",
+   8
+  ],
+  [
+   "Bounty",
+   7
+  ],
+  [
+   "Americana",
+   7
+  ],
+  [
+   "Vitrac",
+   7
+  ]
+ ]
+}

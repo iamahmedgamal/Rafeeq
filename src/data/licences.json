@@ -1,6 +1,6 @@
 {
   "schema": "rafeeq-licences/2",
-  "generated": "2026-12-05",
+  "generated": "2026-12-15",
   "app": {
     "name": "Rafeeq",
     "version": "2.10.54",
@@ -62,6 +62,12 @@
       "name": "Pexels License",
       "url": "https://www.pexels.com/license/",
       "text": "texts/Pexels.txt"
+    },
+    {
+      "id": "ODbL-1.0",
+      "name": "Open Database License 1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "text": "texts/ODbL-1.0.txt"
     }
   ],
   "statement": {
@@ -421,11 +427,33 @@
       "assets": [
         "assets/public/prayer-cards/al-azhar-night.svg"
       ]
+    },
+    {
+      "id": "open-food-facts",
+      "title": {
+        "ar": "بيانات المنتجات من Open Food Facts",
+        "en": "Product data from Open Food Facts"
+      },
+      "licence": {
+        "id": "ODbL-1.0"
+      },
+      "attributionRequired": true,
+      "credit": {
+        "ar": "بيانات المنتجات من Open Food Facts (https://world.openfoodfacts.org)، متاحة تحت Open Database License (ODbL) 1.0، ومحتوياتها الفردية تحت Database Contents License (DbCL) 1.0. صور المنتجات من نفس المصدر تحت CC BY-SA، ورفيق بيخزّن روابطها بس.",
+        "en": "Product data from Open Food Facts (https://world.openfoodfacts.org), available under the Open Database License (ODbL) 1.0; individual contents under the Database Contents License (DbCL) 1.0. Product images come from the same source under CC BY-SA and Rafeeq stores only their links."
+      },
+      "source": "https://world.openfoodfacts.org",
+      "assets": [
+        "src/data/productsOpenFoodFacts.json",
+        "src/data/productsOffEgypt.json",
+        "src/data/productsOffEgypt622.json",
+        "open-data-archive/egypt-products-open-food-facts.json"
+      ]
     }
   ],
   "about": {
-    "ar": "يستخدم رفيق أعمالًا لآخرين تحت تراخيص مفتوحة: خط الإسكندرية (OFL 1.1)، وأيقونات Lucide (ISC وMIT)، وأيقونات Simple Icons (CC0)، وثلاثة شعارات من ويكيميديا كومنز (CC BY وCC BY-SA)، وشعارات شركات تُعرض للتعريف فقط. التفاصيل الكاملة والنصوص في صفحة التراخيص.",
-    "en": "Rafeeq uses third-party work under open licences: the Alexandria typeface (OFL 1.1), Lucide icons (ISC and MIT), Simple Icons (CC0), three logos from Wikimedia Commons (CC BY and CC BY-SA), and company marks shown for identification only. Full details and licence texts are on the licences page.",
+    "ar": "يستخدم رفيق أعمالًا لآخرين تحت تراخيص مفتوحة: خط الإسكندرية (OFL 1.1)، وأيقونات Lucide (ISC وMIT)، وأيقونات Simple Icons (CC0)، وثلاثة شعارات من ويكيميديا كومنز (CC BY وCC BY-SA)، وشعارات شركات تُعرض للتعريف فقط، وبيانات المنتجات من Open Food Facts (ODbL). التفاصيل الكاملة والنصوص في صفحة التراخيص.",
+    "en": "Rafeeq uses third-party work under open licences: the Alexandria typeface (OFL 1.1), Lucide icons (ISC and MIT), Simple Icons (CC0), three logos from Wikimedia Commons (CC BY and CC BY-SA), company marks shown for identification only, and product data from Open Food Facts (ODbL). Full details and licence texts are on the licences page.",
     "page": "/licences"
   }
 }

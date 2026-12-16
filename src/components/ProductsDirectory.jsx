@@ -66,10 +66,16 @@ const seedProductsList = EGYPT_PRODUCTS_SEED.map(row => ({
   browseKeys: productBrowseKeys(row)
 }))
 // Neutral catalogue rows (classification 'unknown', no campaign label) taken from Open Food Facts
-// (ODbL). Loaded as a separate chunk the first time the directory opens.
-const offReady = import('../data/productsOpenFoodFacts.json').then(m => {
-  // Identity is the barcode, not the id: see productMerge.js for why.
-  const merged = mergeProductSources(EGYPT_PRODUCTS_SEED, m.default)
+// (ODbL). Three chunks, all lazy so none of them sits in the main bundle: the original Open Food
+// Facts rows, the Egypt-tagged extract and the 622 (GS1 Egypt) extract, the last two built from
+// the 15 Dec 2026 dump. Identity is the barcode, so mergeProductSources folds them into one list
+// without duplicates; the richer Egypt rows go first so their images and categories fill the gaps.
+const offReady = Promise.all([
+  import('../data/productsOpenFoodFacts.json'),
+  import('../data/productsOffEgypt.json'),
+  import('../data/productsOffEgypt622.json')
+]).then(([base, egypt, gs1]) => {
+  const merged = mergeProductSources(EGYPT_PRODUCTS_SEED, [...egypt.default, ...gs1.default, ...base.default])
   seedProductsList.length = 0
   for (const row of merged) seedProductsList.push({ ...row, searchKeys: productSearchKeys(row), browseKeys: productBrowseKeys(row) })
 }).catch(() => {})
