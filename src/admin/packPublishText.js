@@ -12,6 +12,8 @@ export const PACK_LABELS = Object.freeze({
   appContent: 'محتوى التطبيق',
   brandReference: 'مرجع الهوية والألوان',
   cairoBusTariff: 'أسعار أتوبيس النقل العام',
+  // 17 Dec 2026: the daily cards the studio publishes are a pack class now, so the console has to name them.
+  cardTemplates: 'البطاقات اليومية',
   prayerCard: 'خلفية كارت الصلاة',
   services: 'الخدمات الحكومية',
   transitData: 'بيانات المواصلات',

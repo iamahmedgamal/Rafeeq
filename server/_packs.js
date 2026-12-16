@@ -28,7 +28,10 @@ export const PACK_INDEX_PATH = 'settings/packIndex'
 // whole. A truncated pack is worse than no pack: it looks complete and silently drops rows, so the cap blocks.
 export const PACK_ROW_CAP = 600
 export const PACK_COLLECTIONS = ['services', 'transitData', 'intercityData']
-export const PACK_DOCUMENTS = ['appContent', 'brandReference', 'cairoBusTariff', 'prayerCard']
+// The published settings documents that travel as packs. `cardTemplates` is here because the daily cards the owner
+// edits in the studio are the one document the native reader already reads off this channel: without a class of its
+// own it never left Firestore, so a card edit waited for the six-hour read on the device instead of minutes.
+export const PACK_DOCUMENTS = ['appContent', 'brandReference', 'cairoBusTariff', 'cardTemplates', 'prayerCard']
 export const packDocPath = (name, version) => `packs/${name}_${version}`
 
 const VERSION = /^[a-f0-9]{16,64}$/i
