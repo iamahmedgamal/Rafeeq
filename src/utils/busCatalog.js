@@ -113,3 +113,21 @@ export function mergeBusCatalogReport(bundled = [], remote = []) {
 export function mergeBusCatalog(bundled = [], remote = []) {
   return mergeBusCatalogReport(bundled, remote).rows
 }
+
+// The three fields a person fills to correct a bundled row, checked before anything is sent. A blank field is not a
+// value: the form asks for the document date and the source because 196 bundled rows carry no date and 128 carry an
+// http source, so the correction has to bring its own evidence. Nothing here invents a date or a link.
+export function correctionDraftProblem(form = {}) {
+  const problem = {}
+  const route = String(form.route ?? '').trim()
+  if (!route) problem.route = 'اكتب المسار اللي هيتحفظ.'
+  else if (route.length > 450) problem.route = 'المسار أطول من 450 حرف.'
+  const date = String(form.sourceDocumentDate ?? '').trim()
+  if (!date) problem.sourceDocumentDate = 'اكتب تاريخ المستند: التصحيح لازم يقول هو مستند إيه.'
+  else if (!isValidIsoDate(date)) problem.sourceDocumentDate = 'التاريخ لازم يكون سنة-شهر-يوم.'
+  else if (date > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })) problem.sourceDocumentDate = 'التاريخ في المستقبل.'
+  const url = String(form.sourceUrl ?? '').trim()
+  if (!url) problem.sourceUrl = 'اكتب رابط المصدر: 128 صف مدمج مصدره http ومش هيتقبل.'
+  else if (!isValidHttpsUrl(url)) problem.sourceUrl = 'المصدر لازم يكون رابط https.'
+  return problem
+}
