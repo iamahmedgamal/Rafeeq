@@ -3,6 +3,7 @@ import {collection,doc,runTransaction,serverTimestamp} from 'firebase/firestore'
 import {db,auth} from '../firebase'
 import {PUBLIC_BUSES} from '../data/transit'
 import {correctionArrival,correctionDraftProblem} from '../utils/busCatalog'
+import {apiUrl} from '../utils/apiBase'
 import {commitTransportChange} from './transportHistory.js'
 import {afterRefChange} from './packAutoPublish'
 import {Button,Card,inputCls} from './ui'
@@ -17,7 +18,7 @@ const norm = (value) => String(value ?? '').replace(/\s+/g, ' ').trim()
 const searchKey = (value) => norm(value).toLowerCase()
 
 export default function AdminBundledBusCorrection({disabled}){
- const [q,setQ]=useState(''),[picked,setPicked]=useState(null),[form,setForm]=useState(null),[review,setReview]=useState(false),[saved,setSaved]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(false)
+ const [q,setQ]=useState(''),[picked,setPicked]=useState(null),[form,setForm]=useState(null),[review,setReview]=useState(false),[saved,setSaved]=useState(null),[publish,setPublish]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(false)
  const needle=searchKey(q)
  const results=needle?PUBLIC_BUSES.filter(row=>[row.no,row.type,row.route].some(value=>searchKey(value).includes(needle))).slice(0,20):[]
  const sameNumber=(row)=>PUBLIC_BUSES.filter(other=>other.no===row.no)
@@ -25,7 +26,10 @@ export default function AdminBundledBusCorrection({disabled}){
  const problem=form?correctionDraftProblem(form):{}
  const blocked=Object.keys(problem).length>0
  const after=()=>({type:'bus',id:picked.id,no:picked.no,targetNo:picked.no,route:String(form.route).trim(),source:String(form.sourceUrl).trim(),sourceDocumentDate:String(form.sourceDocumentDate).trim(),note:String(form.note||'').trim(),currentOperationConfirmed:false,contentEdit:{sourceUrl:String(form.sourceUrl).trim(),sourceDate:String(form.sourceDocumentDate).trim(),fields:['route'],verification:'unconfirmed'}})
- const save=async()=>{if(busy||!review||blocked)return;setBusy(true);setError('');try{const value=after();await runTransaction(db,transaction=>commitTransportChange({transaction,collectionName:'transitData',versionRef:doc(collection(db,'transportVersions')),ref:doc(collection(db,'transitData'),picked.id),auditRef:doc(collection(db,'auditLog')),expected:null,after:value,actor:auth.currentUser?.email||'',timestamp:serverTimestamp()}));afterRefChange('transitData');setSaved({row:value,arrival:correctionArrival(PUBLIC_BUSES,value,[value])});setReview(false)}catch(e){setError(e.message||'تعذر الحفظ. المسودة موجودة.')}finally{setBusy(false)}}
+ // Saving publishes: afterRefChange asks the server to republish the class, so the honest sentence is «خلال دقايق», and
+ // the panel then watches the manifest it just asked to change instead of promising a result it has not read.
+ const manifestAt=async()=>{try{const r=await fetch(apiUrl('/api/account?action=pack_manifest'),{cache:'no-store'});const j=await r.json();return typeof j?.publishedAt==='string'?j.publishedAt:null}catch{return null}}
+ const save=async()=>{if(busy||!review||blocked)return;setBusy(true);setError('');try{const value=after();const before=await manifestAt();await runTransaction(db,transaction=>commitTransportChange({transaction,collectionName:'transitData',versionRef:doc(collection(db,'transportVersions')),ref:doc(collection(db,'transitData'),picked.id),auditRef:doc(collection(db,'auditLog')),expected:null,after:value,actor:auth.currentUser?.email||'',timestamp:serverTimestamp()}));afterRefChange('transitData');setSaved({row:value,arrival:correctionArrival(PUBLIC_BUSES,value,[value])});setReview(false);setPublish({state:'waiting'});for(let n=0;n<12;n++){await new Promise(r=>setTimeout(r,10000));const now=await manifestAt();if(now&&now!==before){setPublish({state:'live',at:now});break}if(n===11)setPublish({state:'pending',at:now})}}catch(e){setError(e.message||'تعذر الحفظ. المسودة موجودة.')}finally{setBusy(false)}}
  return <Card title="صحّح صف مدمج" subtitle="تصحيح صف من الحزمة المدمجة من غير بناء نسخة. الحفظ بيسجّل إدخال يدوي غير مؤكد، والتطبيق بياخده بعد النشر.">
   <label className="grid gap-1 text-sm">ابحث برقم الخط أو المشغّل أو المسار<input aria-label="ابحث في الصفوف المدمجة" className={inputCls} type="search" value={q} onChange={e=>{setQ(e.target.value);setPicked(null);setForm(null);setSaved(null)}}/></label>
   {needle&&!results.length&&<p role="status" className="text-xs">مفيش صف مدمج بالرقم أو الاسم ده.</p>}
@@ -50,7 +54,8 @@ export default function AdminBundledBusCorrection({disabled}){
   </fieldset>}
   {error&&!review&&<p role="alert">{error}</p>}
   {saved&&<div role="status" data-testid="correction-saved" className="my-3 space-y-1 rounded-xl border border-line p-3 text-sm dark:border-night-line">
-   <p className="font-bold">اتحفظ. هيوصل للتطبيق بعد النشر.</p>
+   <p className="font-bold">اتحفظ. هيظهر للمستخدمين خلال دقايق.</p>
+   <p data-testid="correction-publish">{publish?.state==='live'?'ظهر للمستخدمين · آخر نشر '+publish.at:publish?.state==='pending'?'لسه. المنيفست ما اتغيّرش لحد دلوقتي — التحديث هيكمّل لوحده.':'بيقرأ المنيفست…'}</p>
    <p data-testid="correction-arrival">وضع الوصول للتطبيق: {saved.arrival.message}</p>
    <p className="text-xs text-slate-500">الهوية: <bdi dir="ltr">{saved.row.id}</bdi> · المسار الجديد: {saved.row.route}</p>
   </div>}

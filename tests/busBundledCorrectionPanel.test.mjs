@@ -17,7 +17,9 @@ test('the panel asks for the evidence a correction has to bring, and invents non
 })
 
 test('the save says what it did, not that the change arrived', () => {
-  assert.ok(panel.includes('اتحفظ. هيوصل للتطبيق بعد النشر.'), 'the save message promises delivery')
+  assert.ok(panel.includes('اتحفظ. هيظهر للمستخدمين خلال دقايق.'), 'the save message does not say what actually happens')
+  assert.ok(panel.includes('ظهر للمستخدمين'), 'the panel never reports the manifest it watched')
+  assert.ok(panel.includes('pack_manifest'), 'the panel does not read the manifest after saving')
   assert.ok(!panel.includes('تم الحفظ'), 'the save message claims completion')
   assert.ok(panel.includes('data-testid="correction-arrival"'), 'the panel does not print where the row will land')
 })
