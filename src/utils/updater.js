@@ -1,11 +1,11 @@
 import { SITE_ORIGIN } from '../site/siteOrigin.js'
 import { STORE_BUILD } from './buildFlavours.js'
 
-export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.10.56'
+export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.11.3'
 // Google Play build: the store owns updates, so the in-app APK self-update path stays off.
 export const IS_PLAY_BUILD = import.meta.env?.VITE_PLAY_BUILD === '1'
-export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 398
-export const APP_RELEASE_NOTES = ""
+export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 456
+export const APP_RELEASE_NOTES = "خطوط ميكروباص بين المواقف، شعارات منتجات أكتر، مواقع ضرائب، وتحسينات في الأسعار والشكل."
 
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
   return Number(remoteBuild) > Number(currentBuild)
