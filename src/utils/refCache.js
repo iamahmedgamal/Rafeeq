@@ -9,8 +9,12 @@ export const REF_TTL_MS = Object.freeze({ services: 24 * 3600e3, transitData: 24
 export const REF_FRESH_MS = 48 * 3600e3
 export const REF_MANUAL_MIN_MS = 5 * 60 * 1000        // a manual refresh is allowed at most once per 5 min per collection
 export const REF_BACKOFF_MS = 15 * 60 * 1000          // after a failed read, do not retry for this long
-const MAX_DOCS = 600
-const MAX_BYTES = 900 * 1024
+// Measured, not chosen: the 640 transit rows serialise to 771,963 bytes (754 KB, largest single row 2,456 bytes), so a
+// 600-document cap cut 40 of them and a 900 KB cap left 146 KB of headroom for a collection that will keep growing.
+// The cap exists to stop an unbounded read, not to drop data: 2000 documents and 2,000,000 bytes is 2.6x the measured
+// payload, and tests/refCacheLimits.test.mjs asserts the whole transit collection passes both.
+const MAX_DOCS = 2000
+const MAX_BYTES = 2000000
 const PREFIX = 'rfq_refcache_v1:'
 export const REF_READ_TIMEOUT_MS = 12000
 const generations = new Map()
