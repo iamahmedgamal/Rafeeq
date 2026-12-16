@@ -17,6 +17,9 @@ export const CATALOG_TYPES = {
     'currentOperationConfirmed','routesStopsFaresConfirmed','unconfirmed','airConditioned','hours'
   ],required:['type']},
   services:{collection:'services',label:'الخدمات والأسعار',fields:['name','online','docs','steps','fees','link','note'],required:['name']},
+  // The guide kind was reachable in the dashboard (a builder, a permission branch and a safety module all named it)
+  // but the type map had no entry, so catalog_preview refused every guide row with a bare 400 before any of that ran.
+  guides:{collection:'familyGuides',label:'دليل الأسرة (سؤال وجواب)',fields:['type','q','a','age','source','sourceUrl','verifiedAt','note'],required:['q']},
   products:{collection:'products',label:'المنتجات والبدائل',fields:['name','nameEn','gtin','brand','parent','origin','manufacture','ownership','category','classification','campaign','reason','campaignSource','alternatives','aliases','imageUrl'],required:['name']}
 }
 
