@@ -31,7 +31,9 @@ export async function handleOwnerGrant(req, res, { requireStaffFn = requireStaff
         headers,
         body: JSON.stringify({
           writes: writes.map(write => ({
-            update: { name: `${base}/${write.path}`, fields: toFields(write.value) }
+            // The document name is a resource path (projects/...), not the request URL: a URL here is
+            // rejected with INVALID_ARGUMENT 'lacks "projects" at index 0' and nothing is written.
+            update: { name: `${root}/${write.path}`, fields: toFields(write.value) }
           }))
         })
       })
