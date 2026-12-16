@@ -74,4 +74,21 @@ test('the audit trail is readable by owners only', async () => {
   await assertFails(getDocs(collection(as(REVOKED), 'ownerAudit')))
 })
 
+test('a revoked owner who tries to grant is refused and leaves no row behind', async () => {
+  const db = as(REVOKED)
+  const target = 'fresh.grant@example.test'
+  await assertFails(setDoc(doc(db, 'ownerGrants', target), { email: target, active: true, grantedAt: '2026-12-16T12:00:00.000Z', grantedBy: REVOKED }))
+  await assertFails(setDoc(doc(db, 'ownerAudit', 'revoked-attempt'), { action: 'owner_grant', email: target, by: REVOKED }))
+  // Nothing was written: the refusal is not a silent partial write.
+  let grant = null
+  let audit = null
+  await env.withSecurityRulesDisabled(async c => {
+    const admin = c.firestore()
+    grant = await getDoc(doc(admin, 'ownerGrants', target))
+    audit = await getDoc(doc(admin, 'ownerAudit', 'revoked-attempt'))
+  })
+  assert.equal(grant.exists(), false)
+  assert.equal(audit.exists(), false)
+})
+
 test.after(async () => { await env.cleanup() })
