@@ -1,7 +1,8 @@
 import { getWebApiKey } from './_firebaseAdmin.js'
+import { isOwnerEmail, readOwnerGrant } from './_ownerGrants.js'
 
 const PROJECT = process.env.FIREBASE_PROJECT_ID || 'rafeeq-22196'
-const OWNERS = new Set(['iamahmedgamal.ag@gmail.com', 'rafeeqapp.eg@gmail.com', 'ahmedgamalhq@gmail.com'])
+const DOCS = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`
 
 // يتحقق إن اللي بينادي مشرف مسجّل (بريد موثّق) وعنده الصلاحية المطلوبة.
 // perm = null → لازم يكون مالك أو superadmin.
@@ -22,7 +23,11 @@ export async function requireStaff(req, perm = null) {
     if (!u || !u.email || !u.emailVerified) return { ok: false, status: 401, error: 'Unauthorized' }
     const email = u.email.toLowerCase()
     const uid = u.localId || ''
-    if (OWNERS.has(email)) return { ok: true, email, uid, role: 'owner' }
+    // Owner authority comes from one place now: the three root addresses, then the ownerGrants row. The read uses
+    // the caller's own token, which the rules allow for their own row, so the server never needs the service account
+    // to answer "is this person an owner".
+    const owner = await isOwnerEmail(email, e => readOwnerGrant(e, { base: DOCS, headers: { Authorization: `Bearer ${token}` } }))
+    if (owner) return { ok: true, email, uid, role: 'owner' }
     const d = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/admins/${encodeURIComponent(email)}`, {
       headers: { Authorization: `Bearer ${token}` }
     })

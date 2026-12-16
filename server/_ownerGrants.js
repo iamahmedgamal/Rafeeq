@@ -51,3 +51,54 @@ export function planOwnerGrantWrite({ email, action, actor, at, note = '' }) {
   const audit = { action: action === 'grant' ? 'owner_grant' : 'owner_revoke', email: target, by, at: timestamp }
   return { ok: true, grant, audit }
 }
+
+// The Firestore shape of a grant, read through whatever credential the caller has: the rules let an owner read
+// their own row, and the service account reads anyone's. One reader keeps every caller on the same definition of
+// "active" instead of three slightly different ones.
+export async function readOwnerGrant(email, { base, headers, fetcher = globalThis.fetch } = {}) {
+  const target = normalizeEmail(email)
+  if (!target || !base || !headers || typeof fetcher !== 'function') return null
+  // Never throws. A lookup that fails is "no grant", which is the safe direction: the root list is still checked
+  // first by the caller, and a broken read must not turn a 403 into a 500 on every staff path.
+  try {
+    const response = await fetcher(`${base}/ownerGrants/${encodeURIComponent(target)}`, { headers })
+    if (!response || !response.ok) return null
+    const fields = (await response.json()).fields || {}
+    return { active: !!(fields.active && fields.active.booleanValue === true) }
+  } catch {
+    return null
+  }
+}
+
+// Everyone who holds owner authority right now: the root list, plus every grant row that is still active. The
+// payment alerts address their messages by email, so they need the whole set rather than one answer.
+export async function listOwnerEmails({ base, headers, fetcher = globalThis.fetch } = {}) {
+  const emails = new Set(ROOT_OWNER_EMAILS)
+  if (!base || !headers || typeof fetcher !== 'function') return [...emails]
+  // The whole lookup is one guarded block, not just the request: a response body that fails to parse is the same
+  // kind of broken lookup as an offline fetcher, and a payment alert must lose the extra recipients, never throw.
+  try {
+    const response = await fetcher(`${base}:runQuery`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        structuredQuery: {
+          from: [{ collectionId: OWNER_GRANT_COLLECTION }],
+          where: { fieldFilter: { field: { fieldPath: 'active' }, op: 'EQUAL', value: { booleanValue: true } } },
+          limit: 50
+        }
+      })
+    })
+    if (!response || !response.ok) return [...emails]
+    const rows = await response.json()
+    for (const row of Array.isArray(rows) ? rows : []) {
+      const name = row && row.document && row.document.name
+      if (!name) continue
+      const id = decodeURIComponent(String(name).split('/').pop() || '')
+      if (id) emails.add(normalizeEmail(id))
+    }
+  } catch {
+    return [...emails]
+  }
+  return [...emails]
+}

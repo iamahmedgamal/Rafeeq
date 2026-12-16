@@ -63,3 +63,30 @@ test('a grant needs a real target, a real actor and a real action', () => {
   assert.equal(planOwnerGrantWrite({ email: 'a@b.test', action: 'grant', actor: root, at: '' }).reason, 'missing-time')
   assert.equal(planOwnerGrantWrite({ email: root, action: 'revoke', actor: root, at: '2026-12-16T12:00:00.000Z' }).reason, 'self-change')
 })
+
+test('the grant reader follows the row and treats a refusal as no grant', async () => {
+  const { readOwnerGrant } = await import('../server/_ownerGrants.js')
+  const ok = async () => ({ ok: true, json: async () => ({ fields: { active: { booleanValue: true } } }) })
+  const off = async () => ({ ok: true, json: async () => ({ fields: { active: { booleanValue: false } } }) })
+  const missing = async () => ({ ok: false, json: async () => ({}) })
+  assert.deepEqual(await readOwnerGrant('A@B.test', { base: 'https://fs.test', headers: {}, fetcher: ok }), { active: true })
+  assert.deepEqual(await readOwnerGrant('a@b.test', { base: 'https://fs.test', headers: {}, fetcher: off }), { active: false })
+  assert.equal(await readOwnerGrant('a@b.test', { base: 'https://fs.test', headers: {}, fetcher: missing }), null)
+  assert.equal(await readOwnerGrant('', { base: 'https://fs.test', headers: {}, fetcher: ok }), null)
+})
+
+test('the owner list is the root list plus the active grants, and a broken lookup loses only the grants', async () => {
+  const { listOwnerEmails, ROOT_OWNER_EMAILS: roots } = await import('../server/_ownerGrants.js')
+  const withGrants = async () => ({ ok: true, json: async () => ([
+    { document: { name: 'projects/p/databases/(default)/documents/ownerGrants/granted@example.test' } },
+    { document: { name: 'projects/p/databases/(default)/documents/ownerGrants/Second@Example.test' } }
+  ]) })
+  const list = await listOwnerEmails({ base: 'https://fs.test', headers: {}, fetcher: withGrants })
+  assert.equal(list.length, roots.length + 2)
+  assert.ok(list.includes('granted@example.test'))
+  assert.ok(list.includes('second@example.test'))
+  const broken = await listOwnerEmails({ base: 'https://fs.test', headers: {}, fetcher: async () => { throw new Error('offline') } })
+  assert.deepEqual(broken, [...roots])
+  const unparsable = await listOwnerEmails({ base: 'https://fs.test', headers: {}, fetcher: async () => ({ ok: true, json: async () => { throw new Error('bad body') } }) })
+  assert.deepEqual(unparsable, [...roots])
+})
