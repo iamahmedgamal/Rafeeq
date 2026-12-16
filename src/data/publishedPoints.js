@@ -62,4 +62,3 @@ export const PUBLISHED_POINTS = {
   "rfq-nursery-gov-d5aa909580": {lat:30.0554518, lng:31.2136158, q:"area", c:"community", src:"https://www.openstreetmap.org/way/1003961947"},
   "office-3238": {lat:30.071498, lng:31.278747, q:"exact", c:"community", src:"https://www.openstreetmap.org/way/952642438"},
 }
-export const PUBLISHED_POINTS_META = {source:'OpenStreetMap', rows:34}
