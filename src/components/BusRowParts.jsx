@@ -94,15 +94,17 @@ export function CompactBusRow({ row }) {
 }
 
 
-// Where a row comes from, when it does not come from a document. 133 of the collective rows rest on more
-// than one independent mention rather than on printed paper, and the card says so once, quietly: not a
-// warning colour, not a badge, and not part of the text the search reads. A row the app does not show
-// says nothing, because nobody sees it.
+// Where a row comes from, when it does not come from a document. A community row carries one sentence and only one:
+// the tier, and what to do about it. The note about the unprinted fare, the amber "unconfirmed" warning and the
+// provenance line all said a piece of this, so on these rows they give way to it instead of stacking three greys on a
+// card. What the card says about the fare itself stays - that is about money, not about where the row came from.
+export const COMMUNITY_SOURCE_LINE = 'مصدر مجتمعي غير رسمي — اتأكد من التشغيل قبل ما تتحرك'
+
 export function BusSourceTierLine({ row }) {
   if (!row || row.hidden === true || row.sourceTier !== 'community') return null
   return (
-    <span data-testid="bus-community-source" className="mt-0.5 block text-[11px] font-normal leading-4 text-slate-400 dark:text-slate-500">
-      مصدر مجتمعي · مش ورق رسمي
+    <span data-testid="bus-community-source" className="mt-0.5 block text-[11px] font-normal leading-4 text-slate-500 dark:text-slate-400">
+      {COMMUNITY_SOURCE_LINE}
     </span>
   )
 }

@@ -749,11 +749,11 @@ export default function Transit({onOpenCommunity,onOpenSources,remoteCfg={},lang
               {String(b.route||'').trim()?<p className="text-xs text-slate-600 dark:text-slate-300 leading-5">{b.route}<BusSourceTierLine row={b}/></p>:<BusSourceTierLine row={b}/>}
               <BusRouteDetail row={b}/>
               <BusPrintedRoute row={b}/>
-              {b.note&&<p className="text-xs text-slate-500 dark:text-slate-400">{b.note}</p>}
+              {b.note&&b.sourceTier!=='community'&&<p className="text-xs text-slate-500 dark:text-slate-400">{b.note}</p>}
               {b.contentEdit&&<p data-testid="bus-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · <bdi dir="auto" className="whitespace-nowrap">{arDate(b.contentEdit.sourceDate)}</bdi>. المصدر القديم مش تأكيد للمسار الجديد.</p>}
-              {b.unconfirmed&&!b.contentEdit&&<p data-testid="bus-unconfirmed" className="text-xs text-amber-800 dark:text-amber-200">بيانات الخط غير مؤكدة رسمياً — اتأكد من التشغيل قبل التحرك.</p>}
+              {b.unconfirmed&&!b.contentEdit&&b.sourceTier!=='community'&&<p data-testid="bus-unconfirmed" className="text-xs text-amber-800 dark:text-amber-200">بيانات الخط غير مؤكدة رسمياً — اتأكد من التشغيل قبل التحرك.</p>}
               <BusSourceStatus row={b}/>
-              <BusProvenanceNote row={b} grouped={!!run.groupNote}/>
+              {b.sourceTier!=='community'&&<BusProvenanceNote row={b} grouped={!!run.groupNote}/>}
             </div>
             ))}
           </Fragment>)}
