@@ -41,7 +41,10 @@ export function correctionVerdict(local, item, context = {}) {
   const manual = item.contentEdit?.verification === 'unconfirmed'
   if (item.contentEdit && (!manual || !isValidHttpsUrl(item.contentEdit.sourceUrl) || !isValidIsoDate(item.contentEdit.sourceDate) || Date.parse(item.contentEdit.sourceDate) > Date.now() || !Array.isArray(item.contentEdit.fields) || !item.contentEdit.fields.length || item.contentEdit.fields.some((field) => !['route', 'note'].includes(field)))) return { ok: false, reason: 'content-edit' }
   const route = item.route.trim()
-  const stops = route.split(/\s+[–−—]\s+/)
+  // The separator is whatever the printed route uses: the en and em dashes, and the plain hyphen the 146 collective
+  // rows print («عرب الطويلة - شارع التروللي - ...»). Splitting on the dashes alone left those rows with from and to
+  // both equal to the whole route, so a correction to one of them rewrote both ends into the full text.
+  const stops = route.split(/\s+[-–−—]\s+/)
   return {
     ok: true,
     row: {

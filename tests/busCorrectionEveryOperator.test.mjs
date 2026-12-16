@@ -71,3 +71,14 @@ test('the dashboard prints the arrival line for a cloud bus row', async () => {
   assert.match(admin, /correctionArrival\(PUBLIC_BUSES/, 'the arrival line is not computed from the bundled rows')
   assert.ok((admin.match(/arrivalLine\(r\)/g) || []).length >= 2, 'the arrival line is missing from one of the two views')
 })
+
+test('the ends of a corrected row come from its own separators, not from a dash the row does not use', async () => {
+  const { correctionVerdict } = await import('../src/utils/busCatalog.js')
+  const row = PUBLIC_BUSES.find((r) => r.id === 'cairo_collective_129')
+  assert.equal(row.from, 'عرب الطوايلة')
+  const route = 'عرب الطويلة - شارع التروللي - ميدان المطرية - العتبة (الجراج)'
+  const verdict = correctionVerdict(row, { type: 'bus', no: row.no, targetNo: row.no, route, source: row.source, sourceDocumentDate: row.sourceDocumentDate }, { targets: new Map([[row.no, 1]]) })
+  assert.equal(verdict.ok, true)
+  assert.equal(verdict.row.from, 'عرب الطويلة', 'the first stop is the start of the route')
+  assert.equal(verdict.row.to, 'العتبة (الجراج)', 'the last stop is the end of the route')
+})
