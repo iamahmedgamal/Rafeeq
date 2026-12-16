@@ -24,9 +24,11 @@ export const packLabel = name => PACK_LABELS[name] || name
 export const packVersionText = version =>
   typeof version === 'string' && /^[a-f0-9]{16,64}$/i.test(version) ? version.slice(0, 8) : 'لسه ما اتنشرتش'
 
+// null is not a broken date, it is the truth: nothing was ever published. A screen that printed a date here invented it.
 export const publishedAtText = value => {
-  const date = typeof value?.toDate === 'function' ? value.toDate() : value ? new Date(value) : null
-  return date && Number.isFinite(date.getTime()) ? arDateTime(date, { time: true, timeZone: 'Africa/Cairo' }) : 'وقت النشر مش مسجّل'
+  if (value === null || value === undefined || value === '') return 'لسه ما اتنشرش'
+  const date = typeof value?.toDate === 'function' ? value.toDate() : new Date(value)
+  return Number.isFinite(date.getTime()) ? arDateTime(date, { time: true, timeZone: 'Africa/Cairo' }) : 'وقت النشر مش مسجّل'
 }
 
 export const publisherText = value => (typeof value === 'string' && value ? value : 'الناشر مش مسجّل')

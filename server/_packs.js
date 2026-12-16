@@ -97,9 +97,9 @@ export function buildPackDocument(name, document, publishedAt) {
 }
 
 // An absent switch is not an error: it means nothing has been withdrawn, and every section keeps the state it has.
-export function buildLiveControl(raw, publishedAt) {
+export function buildLiveControl(raw, publishedAt, published = false) {
   const config = liveConfiguration(raw) || { schemaVersion: 1, cards: [], banner: {} }
-  return { schemaVersion: 1, publishedAt, config }
+  return { schemaVersion: 1, publishedAt, published: published === true, config }
 }
 
 // ---------- endpoints ----------
@@ -111,11 +111,14 @@ export async function handlePackManifest(req, res, { readDoc, now = () => new Da
   let doc
   try { doc = await readDoc(PACK_INDEX_PATH) } catch { return readFailure(res) }
   if (!doc || doc.ok === false) {
-    if (doc && doc.status === 404) return sendJson(req, res, buildManifest({}, now()), { seconds: MANIFEST_CACHE_SECONDS })
+    if (doc && doc.status === 404) return sendJson(req, res, buildManifest({}, null), { seconds: MANIFEST_CACHE_SECONDS })
     return readFailure(res)
   }
   const data = doc.data || {}
-  return sendJson(req, res, buildManifest(data.packs, typeof data.publishedAt === 'string' ? data.publishedAt : now()), { seconds: MANIFEST_CACHE_SECONDS })
+  // A stored index always carries the publish time it was written with. A missing one is reported as missing: the
+  // fallback to "now" made the endpoint answer a publish that never happened, and a dashboard reading it told the
+  // owner his edits were live.
+  return sendJson(req, res, buildManifest(data.packs, typeof data.publishedAt === 'string' ? data.publishedAt : null), { seconds: MANIFEST_CACHE_SECONDS })
 }
 
 export async function handlePack(req, res, { readDoc } = {}) {
@@ -147,12 +150,14 @@ export async function handlePack(req, res, { readDoc } = {}) {
 // release; a day of cache would turn that promise into "tomorrow", and a per-device read is a few dozen bytes.
 export const APP_UPDATE_CACHE_SECONDS = 60
 
-export function buildAppUpdate(raw, publishedAt) {
+export function buildAppUpdate(raw, publishedAt, published = false) {
   const src = raw && typeof raw === 'object' ? raw : {}
   const mode = ['optional', 'mandatory', 'silent'].includes(src.updateMode) ? src.updateMode : 'optional'
   const rawMin = Number(src.minSupportedBuild)
   const minSupportedBuild = Number.isFinite(rawMin) && rawMin > 0 ? Math.trunc(rawMin) : 0
-  return { schemaVersion: 1, publishedAt, updateMode: mode, minSupportedBuild }
+  // `published` is the fact the screen needs: false means the owner never published this document, so the values
+  // here are the app's own defaults and not a decision anyone made.
+  return { schemaVersion: 1, publishedAt, published: published === true, updateMode: mode, minSupportedBuild }
 }
 
 export async function handleAppUpdate(req, res, { readDoc, now = () => new Date().toISOString() } = {}) {
@@ -161,7 +166,8 @@ export async function handleAppUpdate(req, res, { readDoc, now = () => new Date(
   try { doc = await readDoc('settings/app') } catch { return readFailure(res) }
   // A missing document is not an error: it means nothing has been published, and the app's own floor decides.
   const data = doc && doc.ok === true && doc.data ? doc.data : {}
-  return sendJson(req, res, buildAppUpdate(data, now()), { seconds: APP_UPDATE_CACHE_SECONDS })
+  const published = Boolean(doc && doc.ok === true && doc.data)
+  return sendJson(req, res, buildAppUpdate(data, published && typeof data.publishedAt === 'string' ? data.publishedAt : null, published), { seconds: APP_UPDATE_CACHE_SECONDS })
 }
 
 export async function handleLiveControl(req, res, { readDoc, now = () => new Date().toISOString() } = {}) {
@@ -169,10 +175,12 @@ export async function handleLiveControl(req, res, { readDoc, now = () => new Dat
   let doc
   try { doc = await readDoc('settings/liveControl') } catch { return readFailure(res) }
   if (!doc || doc.ok === false) {
-    if (doc && doc.status === 404) return sendJson(req, res, buildLiveControl(null, now()), { seconds: LIVE_CONTROL_CACHE_SECONDS })
+    if (doc && doc.status === 404) return sendJson(req, res, buildLiveControl(null, null, false), { seconds: LIVE_CONTROL_CACHE_SECONDS })
     return readFailure(res)
   }
-  return sendJson(req, res, buildLiveControl(doc.data, now()), { seconds: LIVE_CONTROL_CACHE_SECONDS })
+  const data = doc.data || {}
+  const published = Boolean(doc.ok === true && doc.data)
+  return sendJson(req, res, buildLiveControl(data, published && typeof data.publishedAt === 'string' ? data.publishedAt : null, published), { seconds: LIVE_CONTROL_CACHE_SECONDS })
 }
 
 // ---------- publishing ----------

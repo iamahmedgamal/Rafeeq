@@ -22,7 +22,10 @@ const isIso = value => typeof value === 'string' && Number.isFinite(Date.parse(v
 // starts publishing a class this build does not know yet cannot break the manifest for everything else.
 export function validateManifest(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
-  if (raw.schemaVersion !== 1 || !isIso(raw.publishedAt)) return null
+  // An empty manifest may carry no publish time at all: the server now says `publishedAt: null` when no index was ever
+  // written, and that answer means "nothing is published", which the reader handles by falling through to the bundle.
+  const neverPublished = raw.publishedAt === null && raw.packs && typeof raw.packs === 'object' && Object.keys(raw.packs).length === 0
+  if (raw.schemaVersion !== 1 || (!isIso(raw.publishedAt) && !neverPublished)) return null
   const source = raw.packs && typeof raw.packs === 'object' && !Array.isArray(raw.packs) ? raw.packs : {}
   const packs = {}
   for (const [name, hash] of Object.entries(source)) {

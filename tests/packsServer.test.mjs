@@ -4,7 +4,7 @@ import {
   MANIFEST_CACHE_SECONDS, PACK_CACHE_SECONDS, LIVE_CONTROL_CACHE_SECONDS, PACK_INDEX_PATH, packDocPath,
   packHash, stableJson, etagOf, cacheControl, ifNoneMatch, notModified,
   buildManifest, buildPack, buildPackDocument, buildLiveControl, renderPacks,
-  handlePackManifest, handlePack, handleLiveControl
+  handlePackManifest, handlePack, handleLiveControl, handleAppUpdate
 } from '../server/_packs.js'
 
 const res = () => {
@@ -54,6 +54,43 @@ test('no index document yet is an empty manifest, not an error', async () => {
   assert.equal(r.statusCode, 200)
   assert.deepEqual(body(r).packs, {})
   assert.match(r.headers['cache-control'], /s-maxage=300/)
+})
+
+test('an empty manifest carries no publish time, because nothing was ever published', async () => {
+  const r = res()
+  await handlePackManifest(req(), r, { readDoc: async () => ({ ok: false, status: 404 }), now: fixedNow })
+  // The fallback to now() printed a publish date for a database that never published: a dashboard read it as "your
+  // edits are live". Null is the fact, and the screen turns it into «لسه ما اتنشرش».
+  assert.equal(body(r).publishedAt, null)
+})
+
+test('a stored index with no publish time is reported as none, not as now', async () => {
+  const r = res()
+  await handlePackManifest(req(), r, { readDoc: async () => ({ ok: true, data: { packs: { services: V1 } } }), now: fixedNow })
+  assert.equal(body(r).publishedAt, null)
+  assert.deepEqual(body(r).packs, { services: V1 })
+})
+
+test('the app-update document says whether it was ever published, and carries no invented date', async () => {
+  const missing = res()
+  await handleAppUpdate(req(), missing, { readDoc: async () => ({ ok: false, status: 404 }), now: fixedNow })
+  assert.equal(missing.statusCode, 200)
+  assert.equal(body(missing).published, false)
+  assert.equal(body(missing).publishedAt, null)
+  const published = res()
+  await handleAppUpdate(req(), published, { readDoc: async () => ({ ok: true, data: { updateMode: 'mandatory', minSupportedBuild: 400, publishedAt: '2026-12-09T10:00:00.000Z' } }), now: fixedNow })
+  assert.equal(body(published).published, true)
+  assert.equal(body(published).publishedAt, '2026-12-09T10:00:00.000Z')
+  assert.equal(body(published).updateMode, 'mandatory')
+  assert.equal(body(published).minSupportedBuild, 400)
+})
+
+test('the kill-switch says it was never published instead of stamping the request time', async () => {
+  const r = res()
+  await handleLiveControl(req(), r, { readDoc: async () => ({ ok: false, status: 404 }), now: fixedNow })
+  assert.equal(r.statusCode, 200)
+  assert.equal(body(r).published, false)
+  assert.equal(body(r).publishedAt, null)
 })
 
 test('the manifest is rendered from the index document', async () => {
