@@ -17,14 +17,12 @@
   --c-brass: 244 185 66;      /* #F4B942 Pro accent */
   --c-brass-deep: 131 101 41; /* #836529 - was #8A6A2B, which sat at 4.27:1 on the light paper */
   --c-ink: 23 42 46;          /* #172A2E body text */
-  /* 16 Dec, the owner's word through Muse: the app is dark by default on #091D20, the page it had until 9 Dec, with the
-     cards dark surfaces with it. So the night token goes back to 9 29 32 - it was moved to 5 17 19 on 9 Dec to put the
-     page 1.255:1 under the cards, and on the lighter page that same card tone measures only 1.1384:1.
-     The card surface moves with the page instead: 15 41 45 -> 15 50 45 (#0F322D), the smallest change that puts the
-     page back 1.2535:1 under the cards, so the cards still read as surfaces and the fill still clears 1.25.
-     The border token stays: 44 78 84 measures 1.92:1 against the new page. AMOLED is still the only mode at pure black. */
-  --c-night: 9 29 32;
-  --c-night-2: 15 50 45;      /* #0F322D deep teal surface, 1.2535:1 under #091D20 */
+  /* 9 Dec, measured at 390: the page sat at 1.14:1 under the cards - the same one-plane problem as light mode. The
+     card is untouched and the page drops to 5 17 19, which is 1.2549:1. Each theme below carries its own night and got
+     the same 0.58 step; AMOLED mode is still the only one that goes to pure black.
+     16 Dec: the dark theme is left exactly as it was. The light page is what was wrong, and it is fixed above. */
+  --c-night: 5 17 19;
+  --c-night-2: 15 41 45;      /* #0F292D deep teal surface, 1.2549:1 under the night page */
   --c-night-line: 44 78 84;   /* #2C4E54 dark teal borders, about 13% lighter than the base */
   --rf-grad: linear-gradient(135deg, rgb(var(--c-nile)) 0%, rgb(var(--c-brand)) 100%);
   --c-success: 16 185 129;    /* #10B981 */
