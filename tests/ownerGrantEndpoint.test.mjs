@@ -82,3 +82,15 @@ test('an unknown action and a missing session are refused before anything is rea
   assert.equal(h.calls.length, 0)
   assert.equal(h.reads.length, 0)
 })
+
+test('granting or revoking a root owner is refused in Arabic before any read or write', async () => {
+  for (const action of ['owner_grant', 'owner_revoke']) {
+    const h = harness({ existing: { active: true } })
+    const result = await runOwnerGrant({ action, target: rootTwo, actor: root, at: AT, readGrant: h.readGrant, commit: h.commit })
+    assert.equal(result.ok, false)
+    assert.equal(result.status, 400)
+    assert.match(result.error, /مالك أساسي/)
+    assert.equal(h.reads.length, 0)
+    assert.equal(h.calls.length, 0)
+  }
+})

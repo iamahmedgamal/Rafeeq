@@ -42,13 +42,22 @@ export function planOwnerGrantWrite({ email, action, actor, at, note = '' }) {
   if (!target || !by) return { ok: false, reason: 'missing-identity' }
   if (!isRootOwner(by)) return { ok: false, reason: 'not-root-owner' }
   if (target === by) return { ok: false, reason: 'self-change' }
+  // A root address is already an owner without a row, and revoking a row cannot take that authority away.
+  // Refuse both directions instead of writing an audit event that claims a change which never happened.
+  if (isRootOwner(target)) return { ok: false, reason: 'root-owner' }
+  // The target becomes a Firestore document id. Anything that is not one plain email address is not a grant
+  // target, and a slash in it must never be allowed to reshape the document path.
+  if (!/^[^\s@/]+@[^\s@/]+\.[^\s@/]+$/.test(target)) return { ok: false, reason: 'invalid-email' }
   if (action !== 'grant' && action !== 'revoke') return { ok: false, reason: 'unknown-action' }
   const timestamp = at instanceof Date ? at.toISOString() : String(at || '')
   if (!timestamp) return { ok: false, reason: 'missing-time' }
+  const reason = String(note || '').trim().slice(0, 300)
   const grant = action === 'grant'
-    ? { email: target, active: true, grantedAt: timestamp, grantedBy: by, ...(note ? { note: String(note).slice(0, 300) } : {}) }
-    : { email: target, active: false, revokedAt: timestamp, revokedBy: by, ...(note ? { note: String(note).slice(0, 300) } : {}) }
-  const audit = { action: action === 'grant' ? 'owner_grant' : 'owner_revoke', email: target, by, at: timestamp }
+    ? { email: target, active: true, grantedAt: timestamp, grantedBy: by, ...(reason ? { note: reason } : {}) }
+    : { email: target, active: false, revokedAt: timestamp, revokedBy: by, ...(reason ? { note: reason } : {}) }
+  // The screen promises that the reason is recorded in the audit log, so the event itself carries it. The grant
+  // row is replaced by the next event; the audit event is the part that must still explain this one later.
+  const audit = { action: action === 'grant' ? 'owner_grant' : 'owner_revoke', email: target, by, at: timestamp, ...(reason ? { note: reason } : {}) }
   return { ok: true, grant, audit }
 }
 

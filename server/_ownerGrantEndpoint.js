@@ -10,6 +10,16 @@ import { planOwnerGrantWrite } from './_ownerGrants.js'
 // it). A refusal writes nothing at all.
 export const OWNER_GRANT_ACTIONS = { owner_grant: 'grant', owner_revoke: 'revoke' }
 
+const PLAN_ERRORS = {
+  'missing-identity': 'اكتب بريد المالك الأول.',
+  'not-root-owner': 'المنح للمالك الأساسي بس.',
+  'self-change': 'ما تقدرش تغيّر صلاحيتك بنفسك من هنا.',
+  'root-owner': 'ده مالك أساسي أصلًا، وسلطته مش من منحة فمش بتتغيّر من هنا.',
+  'invalid-email': 'اكتب بريد إلكتروني صحيح.',
+  'unknown-action': 'العملية غير معروفة.',
+  'missing-time': 'الطلب ما اتنفذش، جرّب تاني.'
+}
+
 export async function runOwnerGrant({
   action,
   target,
@@ -26,7 +36,7 @@ export async function runOwnerGrant({
   const verb = OWNER_GRANT_ACTIONS[action]
   if (!verb) return { ok: false, status: 400, error: 'العملية غير معروفة.' }
   const planned = planOwnerGrantWrite({ email: target, action: verb, actor, at, note })
-  if (!planned.ok) return { ok: false, status: 400, error: planned.reason }
+  if (!planned.ok) return { ok: false, status: 400, error: PLAN_ERRORS[planned.reason] || 'الطلب ما اتنفذش.' }
   const current = typeof readGrant === 'function' ? await readGrant(planned.grant.email) : null
   if (verb === 'grant' && current && current.active === true) return { ok: false, status: 409, error: 'المنحة موجودة بالفعل.' }
   if (verb === 'revoke' && (!current || current.active !== true)) return { ok: false, status: 409, error: 'مفيش منحة شغالة تتشال.' }

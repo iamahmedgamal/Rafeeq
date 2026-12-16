@@ -90,3 +90,26 @@ test('the owner list is the root list plus the active grants, and a broken looku
   const unparsable = await listOwnerEmails({ base: 'https://fs.test', headers: {}, fetcher: async () => ({ ok: true, json: async () => { throw new Error('bad body') } }) })
   assert.deepEqual(unparsable, [...roots])
 })
+
+test('a root owner cannot be granted or revoked through a grant row', () => {
+  const [, otherRoot] = ROOT_OWNER_EMAILS
+  for (const action of ['grant', 'revoke']) {
+    const planned = planOwnerGrantWrite({ email: otherRoot.toUpperCase(), action, actor: root, at: '2026-12-16T12:00:00.000Z' })
+    assert.equal(planned.ok, false)
+    assert.equal(planned.reason, 'root-owner')
+    assert.equal(planned.grant, undefined)
+    assert.equal(planned.audit, undefined)
+  }
+})
+
+test('the grant target has to be one plain email address', () => {
+  for (const email of ['not-an-email', 'a/b@example.test', 'a@example', 'a b@example.test']) {
+    assert.equal(planOwnerGrantWrite({ email, action: 'grant', actor: root, at: '2026-12-16T12:00:00.000Z' }).reason, 'invalid-email')
+  }
+})
+
+test('the reason is carried by the audit event, not only by the replaceable grant row', () => {
+  const planned = planOwnerGrantWrite({ email: 'new@example.test', action: 'grant', actor: root, at: '2026-12-16T12:00:00.000Z', note: '  شريك تشغيل  ' })
+  assert.equal(planned.grant.note, 'شريك تشغيل')
+  assert.equal(planned.audit.note, 'شريك تشغيل')
+})
