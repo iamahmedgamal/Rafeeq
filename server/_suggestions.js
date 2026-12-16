@@ -162,3 +162,39 @@ export async function reviewSuggestion({
   }
   return { status: 503, error: 'تعذر حفظ القرار. جرّب تاني بعد ما تتأكد من الاتصال.' }
 }
+
+// Discarding is not deleting. A row a reviewer removes keeps its text, its author and the reason it went: the queue
+// can answer «who dropped this and why» a month later, which a deleted document cannot. Works for a suggestion and
+// for a barcode report, which is why the collection is a parameter.
+export async function discardRow({ base, path, headers, collection, id, reason = '', staff, now = new Date().toISOString() }) {
+  const name = String(collection || '')
+  if (!['suggestions', 'barcodeMisses'].includes(name)) return { status: 400, error: 'الصف المطلوب مش من الطابور' }
+  if (!isSafeId(id)) return { status: 400, error: 'معرّف الصف غير صالح' }
+  const loaded = await readDoc(base, `${name}/${id}`, headers)
+  if (loaded.failed) return { status: 503, error: 'تعذر تحميل الصف' }
+  if (loaded.missing) return { status: 404, error: 'الصف مش موجود' }
+  const row = fromFsDoc(loaded.raw)
+  if (row.status === 'discarded') return { status: 409, error: 'الصف مشطوب قبل كده' }
+  if (name === 'suggestions' && (row.status || 'pending') !== 'pending') {
+    return { status: 409, error: 'الاقتراح اتراجع قبل كده — المشطوب للصفوف المستنية بس' }
+  }
+  const at = now
+  const by = String(staff?.email || '').slice(0, 120)
+  const note = String(reason || '').trim().slice(0, 300)
+  const writes = [
+    partialUpdateWrite(`${path}/${name}/${id}`, { status: 'discarded', discardedBy: by, discardedAt: at, ...(note ? { discardReason: note } : {}) }, { updateTime: loaded.raw.updateTime }),
+    partialUpdateWrite(`${path}/auditLog/${randomUUID()}`, {
+      action: name === 'suggestions' ? 'suggestion_discard' : 'barcode_miss_discard',
+      detail: `${id}${note ? ` — ${note}` : ''}`,
+      by,
+      ts: at
+    }, { exists: false })
+  ]
+  const committed = await fetch(`${base}:commit`, { method: 'POST', headers, body: JSON.stringify({ writes }) })
+  if (committed.ok) return { status: 200 }
+  const failure = await committed.json().catch(() => null)
+  if (committed.status === 409 || failure?.error?.status === 'FAILED_PRECONDITION') {
+    return { status: 409, error: 'الصف اتغيّر أثناء الشطب. حدّث القائمة وجرّب تاني.' }
+  }
+  return { status: 503, error: 'تعذر شطب الصف. جرّب تاني.' }
+}

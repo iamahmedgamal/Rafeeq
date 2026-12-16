@@ -51,6 +51,19 @@ export function BarcodeMissRow({ row, seed = [], canClearWatchers = false, onDon
     setBusy('')
   }
 
+  // A discarded row is kept: it leaves the queue with who dropped it and why, instead of disappearing.
+  const discardRow = async () => {
+    if (busy) return
+    const reason = window.prompt('سبب الشطب (اختياري)') || ''
+    setBusy(row.gtin); setMsg('')
+    try {
+      const result = await adminApi('/api/suggestions', { action: 'discard', collection: 'barcodeMisses', id: row.id, reason })
+      if (!result.ok) throw new Error(result.error || 'failed')
+      setMsg('اتشطب. الصف لسه محفوظ في «مشطوب».')
+      onDone({ ...row, discarded: true })
+    } catch { setMsg('الشطب ما اتحفظش.') }
+    setBusy('')
+  }
   const done = async () => {
     if (busy || (watchers[row.gtin] || []).length) return
     setBusy(row.gtin)
@@ -79,6 +92,7 @@ export function BarcodeMissRow({ row, seed = [], canClearWatchers = false, onDon
     </>}
     {!!(watchers[row.gtin] || []).length && !canClearWatchers && <p className="w-full text-xs text-slate-500">إرسال الشكر وشطب المنتظرين محتاج صلاحية «الرسائل والإشعارات» أو «المدارس والمواصلات».</p>}
     <Button size="sm" variant="ghost" onClick={done} disabled={!!busy || !!(watchers[row.gtin] || []).length}>اتضاف، اشطبه</Button>
+    <Button size="sm" variant="ghost" onClick={discardRow} disabled={!!busy}>شطبه</Button>
     {msg && <p role="status" className="w-full text-xs">{msg}</p>}
   </li>
 }

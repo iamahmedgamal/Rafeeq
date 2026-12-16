@@ -21,6 +21,7 @@ import {
 
 const PAGE = 50
 const KIND_LABELS = { ...SUGGESTION_TYPES, barcode: 'باركود مش موجود' }
+const STATUS_KEYS = ['pending', 'accepted', 'rejected', 'discarded']
 
 const timeOf = value => {
   const date = value?.toDate ? value.toDate() : typeof value === 'string' ? new Date(value) : null
@@ -117,6 +118,18 @@ export default function AdminSuggestions({ canClearWatchers = false }) {
     setBusy('')
   }
 
+  // Discarding keeps the row: it leaves the default queue and stays visible under «مشطوب» with who dropped it and
+  // why. Deleting it would leave a reviewer unable to answer «what happened to that report» a month later.
+  const discard = async (item, collection) => {
+    if (busy) return
+    const reason = window.prompt('سبب الشطب (اختياري)') || ''
+    setBusy(item.id); setMsg('')
+    const result = await adminApi('/api/suggestions', { action: 'discard', collection, id: item.id, reason })
+    if (!result.ok) { setMsg(result.error || 'الشطب ما اتحفظش.'); setBusy(''); return }
+    setRows(list => (list || []).map(row => row.id === item.id ? { ...row, status: 'discarded', row: { ...row.row, status: 'discarded', discardReason: reason } } : row))
+    setMsg('اتشطب. الصف لسه محفوظ وبيظهر في فلتر «مشطوب».')
+    setBusy('')
+  }
   const dropBarcode = row => setRows(list => (list || []).filter(item => item.id !== row.id))
   const pending = (rows || []).filter(item => item.status === 'pending').length
   const shown = (rows || []).filter(item => (status === 'all' || item.status === status) && (kind === 'all' || item.kind === kind))
@@ -132,7 +145,7 @@ export default function AdminSuggestions({ canClearWatchers = false }) {
     {msg && <p role="status" className="mb-3 text-sm">{msg}</p>}
     {rows && <>
       <div className="mb-2 flex flex-wrap items-center gap-1.5">
-        {['pending', 'accepted', 'rejected'].map(key => <button key={key} type="button" onClick={() => setStatus(key)} className={'min-h-9 rounded-full px-3 text-xs font-semibold ' + (status === key ? 'bg-nile text-white dark:bg-white dark:text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{SUGGESTION_STATUSES[key]} ({rows.filter(item => item.status === key).length})</button>)}
+        {STATUS_KEYS.map(key => <button key={key} type="button" onClick={() => setStatus(key)} className={'min-h-9 rounded-full px-3 text-xs font-semibold ' + (status === key ? 'bg-nile text-white dark:bg-white dark:text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{SUGGESTION_STATUSES[key]} ({rows.filter(item => item.status === key).length})</button>)}
       </div>
       <div className="mb-3 flex flex-wrap items-center gap-1.5">
         {['all', ...Object.keys(KIND_LABELS)].map(key => <button key={key} type="button" onClick={() => setKind(key)} className={'min-h-9 rounded-full px-3 text-xs font-semibold ' + (kind === key ? 'bg-brand text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{key === 'all' ? 'كل الأنواع' : KIND_LABELS[key]}</button>)}
@@ -177,6 +190,7 @@ export default function AdminSuggestions({ canClearWatchers = false }) {
               </select>
               <input className={inputCls} placeholder="ملاحظة (اختياري)" value={draft.note || ''} onChange={e => setDraft(row.id, { note: e.target.value })} />
               <Button size="sm" onClick={() => decide(item, 'rejected')} disabled={!!busy}>رفض</Button>
+              <Button size="sm" variant="ghost" onClick={() => discard(item, 'suggestions')} disabled={!!busy}>شطبه</Button>
             </div>
           </div>}
         </li>

@@ -1,7 +1,7 @@
 import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, partialUpdateWrite, serverError, verifyUserToken } from '../server/_firebaseAdmin.js'
-import { countBarcodeMiss, reviewSuggestion } from '../server/_suggestions.js'
+import { countBarcodeMiss, discardRow, reviewSuggestion } from '../server/_suggestions.js'
 
 // How many barcode reports one account may add in an hour. The counter is what a reviewer sorts the queue by, so it
 // is worth keeping honest, and the limit lives on the account rather than on the code: the stored row never says
@@ -32,6 +32,20 @@ export default async function handler(req, res) {
       })
       if (result.error) return res.status(result.status).json({ error: result.error })
       return res.status(200).json({ ok: true, points: result.points })
+    } catch (error) { return serverError(res, error) }
+  }
+
+  if (action === 'discard') {
+    const staff = await requireStaff(req, 'catalog')
+    if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
+    try {
+      const token = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
+      const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
+      const result = await discardRow({
+        base, path, headers, collection: String(req.body?.collection || 'suggestions'), id: String(req.body?.id || ''), reason: String(req.body?.reason || ''), staff
+      })
+      if (result.error) return res.status(result.status).json({ error: result.error })
+      return res.status(200).json({ ok: true })
     } catch (error) { return serverError(res, error) }
   }
 

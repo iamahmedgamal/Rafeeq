@@ -19,7 +19,7 @@ export const TARGET_KIND_LABELS = Object.freeze({
   product: 'منتج', route: 'خط مواصلات', service: 'خدمة', school: 'مدرسة', app: 'التطبيق'
 })
 
-export const SUGGESTION_STATUSES = Object.freeze({ pending: 'مستني المراجعة', accepted: 'مقبول', rejected: 'مرفوض' })
+export const SUGGESTION_STATUSES = Object.freeze({ pending: 'مستني المراجعة', accepted: 'مقبول', rejected: 'مرفوض', discarded: 'مشطوب' })
 
 export const REJECT_REASONS = Object.freeze({
   duplicate: 'مكرر',

@@ -221,3 +221,46 @@ test('a barcode that is not a barcode is refused', async () => {
   const result = await countBarcodeMiss({ base, path, headers, gtin: '12ab' })
   assert.equal(result.status, 400)
 })
+
+// ---------- discarding ----------
+test('discarding keeps the row: status, who, when, why, and an audit line — in one commit', async () => {
+  const { discardRow } = await import('../server/_suggestions.js')
+  const stub = stubFetch({ suggestion: { uid: 'u1', type: 'product', text: 'منتج ناقص', status: 'pending' } })
+  try {
+    const result = await discardRow({ base, path, headers, collection: 'suggestions', id: 's1', reason: 'مكرر', staff: { email: 'owner@rafeeq' }, now: '2026-12-16T08:00:00.000Z' })
+    assert.equal(result.status, 200)
+    const writes = stub.calls.commits[0].writes
+    const row = writes.find(w => w.update.name.endsWith('/suggestions/s1'))
+    assert.equal(row.update.fields.status.stringValue, 'discarded')
+    assert.equal(row.update.fields.discardedBy.stringValue, 'owner@rafeeq')
+    assert.equal(row.update.fields.discardedAt.stringValue, '2026-12-16T08:00:00.000Z')
+    assert.equal(row.update.fields.discardReason.stringValue, 'مكرر')
+    assert.equal(row.currentDocument.updateTime, '2026-12-15T18:00:00.000000Z')
+    assert.ok(!row.updateMask.fieldPaths.includes('text'), 'the text a reviewer read is never rewritten')
+    const audit = writes.find(w => w.update.name.includes('/auditLog/'))
+    assert.equal(audit.update.fields.action.stringValue, 'suggestion_discard')
+  } finally { stub.restore() }
+})
+
+test('a row that was already discarded, or already reviewed, is not discarded again', async () => {
+  const { discardRow } = await import('../server/_suggestions.js')
+  const gone = stubFetch({ suggestion: { uid: 'u1', type: 'product', text: 'x', status: 'discarded' } })
+  try {
+    assert.equal((await discardRow({ base, path, headers, collection: 'suggestions', id: 's1', staff: { email: 'a@b' } })).status, 409)
+  } finally { gone.restore() }
+  const accepted = stubFetch({ suggestion: { uid: 'u1', type: 'product', text: 'x', status: 'accepted' } })
+  try {
+    assert.equal((await discardRow({ base, path, headers, collection: 'suggestions', id: 's1', staff: { email: 'a@b' } })).status, 409)
+  } finally { accepted.restore() }
+})
+
+test('a barcode report can be discarded too, and an unknown collection is refused', async () => {
+  const { discardRow } = await import('../server/_suggestions.js')
+  const stub = stubFetch({ barcode: { gtin: '6221007007050', count: 2 } })
+  try {
+    assert.equal((await discardRow({ base, path, headers, collection: 'barcodeMisses', id: 'abc', staff: { email: 'a@b' } })).status, 200)
+    const row = stub.calls.commits[0].writes.find(w => w.update.name.endsWith('/barcodeMisses/abc'))
+    assert.equal(row.update.fields.status.stringValue, 'discarded')
+  } finally { stub.restore() }
+  assert.equal((await discardRow({ base, path, headers, collection: 'products', id: 'x', staff: { email: 'a@b' } })).status, 400)
+})
