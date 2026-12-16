@@ -2,7 +2,7 @@ import { ENTITLEMENT_DEFAULTS } from '../utils/entitlements'
 import { arDateTime, arDate } from '../utils/dateFormat'
 import { isReceiptImage, isReceiptPdf, MAX_RECEIPT_PDF_BYTES } from '../utils/receiptImage'
 import { isValidHttpsUrl } from '../utils/dataValidation'
-import { getProPlans, PLAN_PRICES } from '../utils/planPricing'
+import { getProPlans, PLAN_PRICES, PLAY_PLAN_PRICES } from '../utils/planPricing'
 import { trEn } from '../utils/i18nContent'
 import { apiUrl } from '../utils/apiBase'
 import { submitPaymentReply } from '../utils/paymentReply.js'
@@ -490,7 +490,8 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
                     <p className="text-slate-500">{label}</p>
                     {selMethod === 'paypal'
                       ? <p className="mt-0.5 text-sm font-extrabold text-brand tabular-nums" dir="ltr">${usd}</p>
-                      : <p className="mt-0.5 text-sm font-extrabold text-brand tabular-nums">{egp} ج</p>}
+                      : <><p className="mt-0.5 text-sm font-extrabold text-brand tabular-nums">{egp} ج</p>
+                        {PLAY_PLAN_PRICES[id + 'Egp'] ? <p className="mt-0.5 text-[11px] leading-4 text-slate-500 dark:text-slate-400">أو {PLAY_PLAN_PRICES[id + 'Egp']} ج من Google Play</p> : null}</>}
                   </button>
                 ))}
               </div>
