@@ -8,5 +8,5 @@ test('no 11px text is left on the home screen', () => {
 })
 
 test('the footnote that carries the counts is on the type scale', () => {
-  assert.match(src, /mt-4 flex items-center gap-1\.5 text-xs text-slate-400/)
+  assert.match(src, /mt-4 flex items-center gap-1\.5 text-xs text-slate-600/)
 })

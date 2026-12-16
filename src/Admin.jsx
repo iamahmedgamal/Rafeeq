@@ -828,7 +828,7 @@ function AdminSession({s}){
     ['family','تنبيهات الخزنة','content',can(s,'settings')],
     ['appContent','محتوى التطبيق','content',can(s,'settings')],
     ['siteContent','محتوى الموقع','content',can(s,'settings')],
-    ['website','الموقع','content',can(s,'settings')],
+    ['website','إعدادات الموقع','content',can(s,'settings')],
     ['cards','بطاقات رفيق','content',can(s,'settings')],
     ['prayerCard','خلفية كارت الصلاة','content',can(s,'settings')],
     ['profileAssets','ملفات البروفايل','content',can(s,'settings')],
@@ -1202,7 +1202,7 @@ function AdminSession({s}){
           {tab==='msgs'&&can(s,'outbound')&&<div className="space-y-4"><NotifyTools setMsg={setMsg}/><AdminAudience canReadTickets={can(s,'tickets')}/></div>}
           {tab==='deletions'&&top&&<AdminDeletionQueue setMsg={setMsg}/>}
           {tab==='users'&&<AdminUsers d={d} loading={staticLoading} reload={reloadUsers} openUser360={openUser360} exportCsv={exportCsv} isOwner={role==='owner'} pageInfo={pageInfo} onLoadMore={appendPage} paging={paging} pageTick={pageTick}/>}
-          {tab==='ai'&&<AdminAI users={d.users||[]} profiles={d.cProfs||[]} openUser360={openUser360} exportCsv={exportCsv} settingsReady={settingsReady} reloadSettings={()=>loadStatic(false,['settings'],true)} aiOn={aiOn} setAiOn={setAiOn} aiFreeLim={aiFreeLim} setAiFreeLim={setAiFreeLim} aiProLim={aiProLim} setAiProLim={setAiProLim} onSave={()=>saveAllSettings('المساعد الذكي')} aiDiag={aiDiag} aiLogs={d.ai} aiLogsState={d.sources?.ai} aiPage={pageInfo('ai')} onLoadMore={appendPage} paging={paging} runDiagnostic={async()=>{setAiDiag('جاري الفحص…');const r=await adminApi('/api/ai',{action:'ask',question:'اختبار سريع: ما عاصمة مصر؟'},30000);setAiDiag(r.ok&&r.answer?`يعمل — ${r.model||'Gemini'}`:`لا يعمل — ${r.reason||r.error||'سبب غير معروف'}${r.reason==='no_key'?' (أضف GEMINI_API_KEY في Vercel)':''}`)}}/>}
+          {tab==='ai'&&<AdminAI users={d.users||[]} profiles={d.cProfs||[]} openUser360={openUser360} exportCsv={exportCsv} settingsReady={settingsReady} reloadSettings={()=>loadStatic(false,['settings'],true)} aiOn={aiOn} setAiOn={setAiOn} aiFreeLim={aiFreeLim} setAiFreeLim={setAiFreeLim} aiProLim={aiProLim} setAiProLim={setAiProLim} onSave={()=>saveAllSettings('المساعد الذكي')} aiDiag={aiDiag} aiLogs={d.ai} aiLogsState={d.sources?.ai ?? 'not_requested'} aiPage={pageInfo('ai')} onLoadMore={appendPage} paging={paging} runDiagnostic={async()=>{setAiDiag('جاري الفحص…');const r=await adminApi('/api/ai',{action:'ask',question:'اختبار سريع: ما عاصمة مصر؟'},30000);setAiDiag(r.ok&&r.answer?`يعمل — ${r.model||'Gemini'}`:`لا يعمل — ${r.reason||r.error||'سبب غير معروف'}${r.reason==='no_key'?' (أضف GEMINI_API_KEY في Vercel)':''}`)}}/>}
           {tab==='referrals'&&<AdminReferrals d={d} openUser360={openUser360} pageInfo={pageInfo} onLoadMore={appendPage} paging={paging}/>}
           {tab==='releases'&&<AdminReleases d={d} setMsg={setMsg}/>}
           {tab==='prices'&&can(s,'services')&&<AdminPrices/>}

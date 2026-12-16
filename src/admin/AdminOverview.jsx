@@ -5,6 +5,7 @@ import { arDateTime } from '../utils/dateFormat.js'
 import {requireMetricCount,apkDownloadsSince,latestPublishedRelease,newestBuildTag,isVersionLabel} from './metricCounts'
 import {LAUNCH_CUTOFF_MS,LAUNCH_DOWNLOAD_CUTOFF_MS,LAUNCH_LABEL} from './launchCutoff.js'
 import {overviewFamily} from './overviewFamilies'
+import { versionSplit } from './versionSplit.js'
 import {EVENTS_SAMPLE_LIGHT,EVENTS_SAMPLE_LARGE,largeSampleLabel,canRefresh,afterRefresh,waitText} from './refreshPolicy.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { collection, getCountFromServer, getDocsFromServer, limit, orderBy, query, where } from 'firebase/firestore'
@@ -223,12 +224,8 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
   // scope is named in each foot: a 1,000-row cap can never fire on a 50-row page, so it warned nobody.
   const userScope = usersScope(users.length, d.st?.usersTotal)
   // Per-version split is counted on the server per version (see userCounts in Admin.jsx): top six, then "other" = records with a version minus those six.
-  const versions = useMemo(() => {
-    if (!uc) return []
-    const top = uc.versions.slice(0, 6).map(r => ({ label: 'v' + r.v, value: r.n }))
-    const rest = uc.withVer - top.reduce((a, r) => a + r.value, 0)
-    return rest > 0 ? [...top, { label: 'غير ذلك', value: rest }] : top
-  }, [uc])
+  // One denominator for the whole card, decided in versionSplit.js so the arithmetic is tested without React.
+  const versionSplitData = useMemo(() => versionSplit(uc), [uc])
   const total = d.st?.usersTotal
   // One version for the whole card: the newest published release from GitHub, and only the stored release record when
   // that read has not landed. Every line that says "آخر إصدار منشور" reads this, so two lines cannot name two versions.
@@ -238,8 +235,11 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
     if (cur.length < 2 || cur.some(Number.isNaN)) return null
     const older = v => { const p = String(v).split('.').map(n => parseInt(n, 10)); for (let i = 0; i < cur.length; i++) { const x = Number.isNaN(p[i]) ? 0 : (p[i] || 0); if (x !== cur[i]) return x < cur[i] }; return false }
     if (!uc) return null
-    return { old: uc.versions.filter(r => older(r.v)).reduce((a, r) => a + r.n, 0), of: uc.versions.reduce((a, r) => a + r.n, 0) }
-  }, [uc, androidRelease, publishedRelease])
+    // One denominator for the whole card. It was the sum of the NAMED versions here while «غير ذلك» was computed
+    // against every record that carries a version, so the sentence read «499 من 1079» under bars that add up to
+    // 1242: two populations, one card. withVer is the population, and the bucket below is its remainder.
+    return { old: uc.versions.filter(r => older(r.v)).reduce((a, r) => a + r.n, 0), of: versionSplitData?.denom ?? uc.versions.reduce((a, r) => a + r.n, 0) }
+  }, [uc, androidRelease, publishedRelease, versionSplitData])
   // Latest published version against the one before it. Installs only, from the same userCounts load the bars use,
   // so the headline and the foot are two readings of one field set and cannot disagree. Web sessions are their own
   // number: a session is not an install, and mixing them is how this screen once reported visitors as phones.
@@ -392,7 +392,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
           used to live far below it - the chart under the release strip and a collapsed details block, the version
           split in the bottom row of cards. */}
 
-      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 items-start gap-4 xl:grid-cols-3">
         <div className="min-w-0 xl:col-span-2">
           <Card actions={<div className="flex flex-wrap items-center gap-2"><span className="text-xs text-slate-500 dark:text-slate-400">نطاق الرسم</span><Segmented value={range} onChange={setRange} options={[['launch', 'من الإطلاق'], ['7', '7 أيام'], ['30', '30 يوم'], ['90', '90 يوم']]} /></div>} title={chartView === 'first' ? (serverFirst ? 'أول فتح للتطبيق يومياً' : 'أول ظهور في السجلات يومياً') : 'نشاط التطبيق يومياً'} subtitle={chartView === 'first' ? `${rangeLabel} بتوقيت القاهرة ${serverRows?(seriesIsProd?(chartIsFlat?'من العدّ اليومي على الخادم، بيئة الإنتاج بس':`من العدّ اليومي على الخادم، بيئة الإنتاج بس من ${ENV_STAMPED_FROM.version} (${ENV_STAMPED_FROM.date})`):'من العدّ اليومي على الخادم'):'من سجلات التطبيق المحمّلة'}، مش تاريخ إنشاء الحساب` : `أحداث استخدام مسجلة، مش أشخاص فريدين · ${rangeLabel} بتوقيت القاهرة ${serverRows?(seriesIsProd?'من العدّ اليومي على الخادم، بيئة الإنتاج بس':'من العدّ اليومي على الخادم'):`من أحدث ${eventsCap} حدث، بيئة الإنتاج بس`}`}>
             <div className="mb-3 inline-flex rounded-xl border border-line p-0.5 text-xs font-bold dark:border-night-line" role="group" aria-label="نوع الرسم">
@@ -404,7 +404,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
             {storedSeries?.unreadable && <p role="status" className="mt-2 text-xs leading-5 text-amber-700 dark:text-amber-300">العدّ اليومي على الخادم ما اتقراش المرة دي. اللي تحت من سجلات التطبيق المحمّلة، مش من عدّ الخادم.</p>}
           </Card>
         </div>
-        <Card title="إصدارات التطبيق المستخدمة" subtitle="تثبيتات التطبيق لكل إصدار · «غير ذلك» = الباقي"><div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-paper px-2.5 py-1.5 text-xs text-slate-600 dark:bg-night dark:text-slate-300"><b>آخر Android منشور</b> {androidRelease?<> <bdi>v{androidRelease.version} · Build {androidRelease.build}</bdi> {androidRelease.publishedAt&&<time dateTime={androidRelease.publishedAt}>{arDateTime(new Date(androidRelease.publishedAt))}</time>} <a className="inline-flex min-h-11 items-center underline sm:min-h-0" href={androidRelease.apkUrl}>تحميل APK</a> {androidRelease.workflowRunId&&<a className="inline-flex min-h-11 items-center underline sm:min-h-0" href={`https://github.com/iamahmedgamal/Rafeeq/actions/runs/${androidRelease.workflowRunId}`}>تشغيل النشر المتحقق</a>} </>:<span className="text-slate-500">بيانات النشر المتحقق منها مش متاحة حاليًا.</span>}</div>{uc && outdated && outdated.of > 0 && <p data-testid="outdated-versions" className="mb-2 rounded-xl bg-paper p-2 text-xs font-bold dark:bg-night">{outdated.old} من {outdated.of} سجل فيه رقم إصدار مقروء على إصدار أقدم من <bdi dir="ltr">v{publishedVersion}</bdi></p>}{unpublishedVersion && <p data-testid="unpublished-version" className="mb-2 rounded-xl bg-amber-50 p-2 text-xs font-bold leading-6 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200"><bdi dir="ltr">v{unpublishedVersion.v}</bdi> مش إصدار منشور على GitHub، و{fmtNum(unpublishedVersion.n)} سجل بيقولوا إنهم عليه{unpublishedVersion.installs != null ? `، منهم ${fmtNum(unpublishedVersion.installs)} سجل مثبّت عليه التطبيق` : ''}{unpublishedVersion.web ? ` و${fmtNum(unpublishedVersion.web)} جلسة ويب` : ''}. السجل بيقول إصدار مش موجود في الإصدارات، فده محتاج مراجعة مش تفسير.</p>}{uc ? <BarList items={versions} total={uc.withVer} scaleToTotal emptyText="لا توجد بيانات إصدار" /> : <Empty title={status('userCounts')} />}{/* The sentence reads versionCompare, so it carries the same guard the block it came from had: a null compare
+        <Card title="إصدارات التطبيق المستخدمة" subtitle="تثبيتات التطبيق لكل إصدار · «غير ذلك» = الباقي"><div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-paper px-2.5 py-1.5 text-xs text-slate-600 dark:bg-night dark:text-slate-300"><b>آخر Android منشور</b> {androidRelease?<> <bdi>v{androidRelease.version} · Build {androidRelease.build}</bdi> {androidRelease.publishedAt&&<time dateTime={androidRelease.publishedAt}>{arDateTime(new Date(androidRelease.publishedAt))}</time>} <a className="inline-flex min-h-11 items-center underline sm:min-h-0" href={androidRelease.apkUrl}>تحميل APK</a> {androidRelease.workflowRunId&&<a className="inline-flex min-h-11 items-center underline sm:min-h-0" href={`https://github.com/iamahmedgamal/Rafeeq/actions/runs/${androidRelease.workflowRunId}`}>تشغيل النشر المتحقق</a>} </>:<span className="text-slate-500">بيانات النشر المتحقق منها مش متاحة حاليًا.</span>}</div>{uc && outdated && outdated.of > 0 && <p data-testid="outdated-versions" className="mb-2 rounded-xl bg-paper p-2 text-xs font-bold dark:bg-night">{outdated.old} من {outdated.of} سجل فيه رقم إصدار مقروء على إصدار أقدم من <bdi dir="ltr">v{publishedVersion}</bdi></p>}{unpublishedVersion && <p data-testid="unpublished-version" className="mb-2 rounded-xl bg-amber-50 p-2 text-xs font-bold leading-6 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200"><bdi dir="ltr">v{unpublishedVersion.v}</bdi> مش إصدار منشور على GitHub، و{fmtNum(unpublishedVersion.n)} سجل بيقولوا إنهم عليه{unpublishedVersion.installs != null ? `، منهم ${fmtNum(unpublishedVersion.installs)} سجل مثبّت عليه التطبيق` : ''}{unpublishedVersion.web ? ` و${fmtNum(unpublishedVersion.web)} جلسة ويب` : ''}. السجل بيقول إصدار مش موجود في الإصدارات، فده محتاج مراجعة مش تفسير.</p>}{uc && versionSplitData && versionSplitData.gap > 0 && <p role="status" className="mb-2 rounded-xl bg-amber-50 p-2 text-xs font-bold leading-6 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">مجموع الإصدارات المسماة ({fmtNum(versionSplitData.named)}) أكبر من عدّ السجلات اللي فيها رقم إصدار ({fmtNum(versionSplitData.withVer)}) بـ{fmtNum(versionSplitData.gap)} — العدّين من استعلامين مختلفين على نفس المجموعة، فالنسب هنا محسوبة على مجموع الأجزاء، والفرق محتاج مراجعة.</p>}{uc && versionSplitData ? <BarList items={versionSplitData.items} total={versionSplitData.denom} scaleToTotal emptyText="لا توجد بيانات إصدار" /> : <Empty title={status('userCounts')} />}{uc && versionSplitData && <p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">السجل = صف واحد في مجموعة <bdi dir="ltr">users</bdi>. «فيه رقم إصدار» = السجل اللي الحقل <bdi dir="ltr">appVersion</bdi> بتاعه مش فاضي: {fmtNum(versionSplitData.denom)} سجل، منهم {fmtNum(uc.native)} مثبّت عليه التطبيق (<bdi dir="ltr">native = true</bdi>) و{fmtNum(Math.max(0, versionSplitData.denom - uc.native))} جلسة ويب. النسبة جوه كل صف من نفس المقام.</p>}{/* The sentence reads versionCompare, so it carries the same guard the block it came from had: a null compare
               (userCounts not loaded, or no version rows) took the whole home section down on 2026-12-11. */}
               {versionCompare && <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">جلسات الويب (native false) مش محسوبة هنا{versionCompare.webLatest != null ? `: على آخر إصدار ${fmtNum(versionCompare.webLatest)} جلسة` : ''}.</p>}</Card>
       </div>
@@ -483,7 +483,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
           {METRIC_DEFINITIONS.map(([label, definition]) => <div key={label}><dt className="font-bold">{label}</dt><dd className="mt-1 leading-7 text-slate-600 dark:text-slate-300">{definition}</dd></div>)}
         </dl>
       </details>
-      <p className="mt-4 flex items-center gap-1.5 text-xs text-slate-400"><Bell size={12} />سجلات التطبيق المحمّلة: {d.usersLoaded?fmtNum(users.length):'لسه ما اتقرأتش'} · الإجمالي المحفوظ: {total==null?'لسه ما اتقراش':fmtNum(total)}.</p>
+      <p className="mt-4 flex items-center gap-1.5 text-xs text-slate-600"><Bell size={12} />سجلات التطبيق المحمّلة: {d.usersLoaded?fmtNum(users.length):'لسه ما اتقرأتش'} · الإجمالي المحفوظ: {total==null?'لسه ما اتقراش':fmtNum(total)}.</p>
       </details>
     </div>
   )

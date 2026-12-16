@@ -1,3 +1,4 @@
+import { arDateTime as arDate } from '../utils/dateFormat'
 import {resolveStudioSnapshot} from './studioSnapshot'
 import {readSettingsVersionPage} from './settingsVersionPages'
 import { useEffect, useRef, useState } from 'react'
@@ -116,7 +117,7 @@ export default function AdminCardsStudio(){
     <PageHeader title="استوديو بطاقات رفيق" subtitle="البطاقات المنشورة علنية. استخدم نصوص عامة من مصدر موثوق ومن غير بيانات شخصية." actions={<Button onClick={()=>{if(abandon(true)){setDraft(empty);setEditing('');setPreview(null);refresh()}}} disabled={busy||loading||!!review}>تحديث</Button>}/>
     <fieldset disabled={busy||loading||!!review} className="min-w-0 space-y-4">
     <Card title="البطاقات">
-      <div className="flex flex-wrap gap-2"><Button onClick={()=>choose(null)}>بطاقة جديدة</Button>{templates.map(row=><Button key={row.id} onClick={()=>choose(row)}>{row.title} · {row.published?'منشورة':'مسودة'}{row.updatedAt?` · ${row.updatedAt.slice(0,10)}`:''}</Button>)}</div>
+      <div className="flex flex-wrap gap-2"><Button onClick={()=>choose(null)}>بطاقة جديدة</Button>{templates.map(row=><Button key={row.id} onClick={()=>choose(row)}>{row.title} · {row.published?'منشورة':'مسودة'}{row.updatedAt?` · ${arDate(row.updatedAt)}`:''}</Button>)}</div>
     </Card>
     <Card title="بطاقة رفيق اليوم">
       <div className="grid gap-3 sm:grid-cols-2">

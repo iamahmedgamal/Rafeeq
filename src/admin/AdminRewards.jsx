@@ -1,3 +1,4 @@
+import { arDateTime as arDate } from '../utils/dateFormat'
 import BestAnswerPolicySettings from './BestAnswerPolicySettings'
 import { useEffect, useRef, useState } from 'react'
 import ConfirmModal from '../components/ui/ConfirmModal'
@@ -48,7 +49,7 @@ export default function AdminRewards(){
       if(!result.ok){setReviewError((result.error||'تعذر الحفظ.')+' لو الاتصال انقطع، راجع النتيجة قبل ما تعيد العملية.');return}
       setReview(null)
       if(captured.kind==='save'){baseline.current=empty;setId('');setDraft(empty);setStatus('تم حفظ المكافأة. حدّث القائمة لقراءة أحدث نسخة.');setSource('stale')}
-      else{setGrant(value=>({...value,uid:''}));setStatus('اتسجلت المنحة لحد '+String(result.expiresAt||'').slice(0,10))}
+      else{setGrant(value=>({...value,uid:''}));setStatus('اتسجلت المنحة لحد '+arDate(result.expiresAt))}
     }finally{lock.current=false;if(mounted.current)setBusy(false)}
   }
   const locked=busy||!!review||source!=='ready'

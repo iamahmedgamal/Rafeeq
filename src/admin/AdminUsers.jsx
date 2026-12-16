@@ -54,10 +54,11 @@ const byLastSeen = (a, b) => {
 export default function AdminUsers({ d, loading, reload, openUser360, exportCsv, isOwner = false, pageInfo, onLoadMore, paging }) {
   const metricNow = useMetricClock()
   const [q, setQ] = useState('')
-  // Opens on «الكل». It opened on Google because that was asked for once («عايز الديفولت هو جوجل يظهرلي بدال كله»), but
-  // the review Ahmed put in charge of these decisions reversed it: a filter applied on open hides the rest of the
-  // records behind a chip nobody pressed. The count line prints the slice and the server total whatever the filter is.
-  const [prov, setProv] = useState('all')
+  // Opens on Google. Ahmed asked for this on 9 Dec 2026: «عايز الديفولت هو جوجل يظهرلي بدال كله». A review series
+  // flipped it back to «الكل» on 15 Dec on the argument that a filter applied on open hides the rest of the records;
+  // the owner asked for Google, so Google is the default and the test that records his words pins it. The count line
+  // still prints the slice and the server total whatever the filter is, and «شوف الكل» drops the filter in one press.
+  const [prov, setProv] = useState('google.com')
   // A provider filter that counts the first page only would print «6 من 50» and read as 12% of the population. While a
   // provider is selected the screen pages the rest in by itself, up to a guard, so the number under the toolbar is a
   // count over every loaded record; until it finishes, the line says pages are still missing.
@@ -151,7 +152,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
         </p>
         <div className="flex flex-col gap-2 border-b border-line p-3 dark:border-night-line sm:flex-row sm:flex-wrap sm:items-center">
           <div className="relative w-full min-w-0 sm:flex-1 sm:basis-56">
-            <Search size={15} className="pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-400 [inset-inline-start:12px]" />
+            <Search size={15} className="pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-600 [inset-inline-start:12px]" />
             <input type="search" dir="auto" aria-label="بحث في السجلات المحمّلة" value={q} onChange={e => setQ(e.target.value)} placeholder="بحث في المحمّل: بالاسم أو البريد أو المعرّف" className={inputCls + ' ps-9'} />
           </div>
           <select value={prov} onChange={e => setProv(e.target.value)} className={inputCls.replace('w-full', 'w-full sm:w-auto sm:min-w-[170px]')} aria-label="طريقة التسجيل">

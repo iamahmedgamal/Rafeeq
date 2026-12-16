@@ -1,3 +1,4 @@
+import { arDateTime as arDate } from '../utils/dateFormat'
 import { useState } from 'react'
 import { collection, deleteDoc, doc, getDocsFromServer, limit, orderBy, query, where } from 'firebase/firestore'
 import { db } from '../firebase'
@@ -84,7 +85,7 @@ export function BarcodeMissRow({ row, seed = [], canClearWatchers = false, onDon
     {!row.name && <span className="text-xs text-slate-500 dark:text-slate-400">بلاغ من غير اسم منتج — السجل فيه الباركود والتاريخ بس</span>}
     {Number(row.count) > 1 && <span data-testid="miss-count" className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{Number(row.count)} بلاغ</span>}
     <span data-testid="miss-label" className={'rounded-full px-2 py-0.5 text-xs font-bold ' + (missLabel(row.gtin, seed).inBundle ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-700')}>{missLabel(row.gtin, seed).text}</span>
-    <span className="text-xs text-slate-500">{row.ts?.toDate ? row.ts.toDate().toISOString().slice(0, 10) : ''}</span>
+    <span className="text-xs text-slate-500">{row.ts?.toDate ? arDate(row.ts.toDate()) : ''}</span>
     <Button size="sm" onClick={loadWatchers} disabled={!!busy}>المنتظرين{watchers[row.gtin] ? ` (${watchers[row.gtin].length})` : ''}</Button>
     {!!(watchers[row.gtin] || []).length && canClearWatchers && <>
       <input className="min-w-0 rounded-lg border border-line px-2 py-1 text-xs dark:border-night-line dark:bg-night" placeholder="اسم المنتج للإشعار (اختياري)" maxLength={60} value={names[row.gtin] || ''} onChange={e => setNames(n => ({ ...n, [row.gtin]: e.target.value }))} />

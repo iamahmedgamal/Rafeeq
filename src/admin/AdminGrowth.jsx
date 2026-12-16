@@ -194,7 +194,7 @@ export function AdminReferrals({ d, openUser360, pageInfo, onLoadMore, paging })
           empty={<Empty title={!d.profilesLoaded?"ملفات أصحاب الأكواد غير متاحة، مش نتيجة فاضية":ledger===null?"سجل الدعوات غير متاح، عدادات الملفات منفصلة":"مفيش أكواد مطابقة في العينة المحمّلة"} body="النتيجة تخص المصادر والعينة الموضحة، مش كل الأعضاء أو تاريخ الدعوات." />}
           initialSort={{ key: 'count', dir: 'desc' }} pageSize={PAGE_SIZE}
           columns={[
-            { key: 'name', label: 'العضو (صاحب الكود)', render: r => <button className="inline-flex min-h-11 items-center font-semibold text-brand hover:underline sm:min-h-0" onClick={e => { e.stopPropagation(); openUser360(r.uid) }}>{r.name} <span className="text-xs text-slate-400" dir="ltr">{r.username !== '—' ? `(${r.username})` : ''}</span></button> },
+            { key: 'name', label: 'العضو (صاحب الكود)', render: r => <button className="inline-flex min-h-11 items-center font-semibold text-brand hover:underline sm:min-h-0" onClick={e => { e.stopPropagation(); openUser360(r.uid) }}>{r.name} <span className="text-xs text-slate-600" dir="ltr">{r.username !== '—' ? `(${r.username})` : ''}</span></button> },
             { key: 'code', label: 'كود الدعوة', render: r => r.code === '—' ? <span className="text-xs text-slate-500">مفيش كود</span> : <span className="rounded-lg bg-paper px-2.5 py-1 font-mono text-xs font-bold text-nile dark:bg-night dark:text-mint" dir="ltr">{r.code}</span> },
             { key: 'count', label: 'دعوات في السجل المحمّل', render: r => r.count === null ? <span className="text-xs text-slate-500">مش متاح</span> : <Badge tone={r.count > 0 ? 'good' : 'neutral'}>{fmtNum(r.count)}</Badge> },
             { key: 'profileCount', label: 'عداد الملف المسجل', render: r => r.profileCount === null ? <span className="text-xs text-slate-500">{d.profilesLoaded ? 'مفيش عداد مسجل' : 'مش متاح'}</span> : fmtNum(r.profileCount) },
@@ -428,7 +428,7 @@ export function AdminReleases({ d, setMsg }) {
               <p className="text-xs font-semibold text-brand" style={{ textAlign: 'start' }}>{r.latestVersion ? <span dir="ltr">v{r.latestVersion}</span> : 'من غير رقم إصدار في المسودة'}</p>
               <p className="mt-1 font-bold text-nile dark:text-white">الجديد في رفيق</p>
               <ul className="mt-2 space-y-1.5 text-[13px] text-ink dark:text-slate-200">{(r.releaseNotesAr || '').split('\n').filter(Boolean).slice(0, 8).map((n, i) => <li key={i} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />{n.replace(/^[-•*]\s*/, '')}</li>)}</ul>
-              {!r.releaseNotesAr && <p className="mt-2 text-xs text-slate-400">اكتب الجديد على اليمين وهيظهر هنا.</p>}
+              {!r.releaseNotesAr && <p className="mt-2 text-xs text-slate-600">اكتب الجديد على اليمين وهيظهر هنا.</p>}
             </div>
           </Card>
         </div>
