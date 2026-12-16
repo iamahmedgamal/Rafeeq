@@ -58,7 +58,12 @@ export function usePublishedConfig(kind, normalize, withStatus=false) {
     // this falls back once to the listener the app has always used, so a build ahead of the deploy still has a
     // working switch.
     if(kind==='liveControl'){
-      const client=createLiveControlClient({ url:()=>apiUrl('/api/account?action=live_control'), validate:normalize, storageKey:key })
+      // The endpoint answers with an envelope: { schemaVersion, publishedAt, config }. Handing the envelope to the
+      // config's own validator read `raw.cards` and `raw.banner` off the wrapper, found neither, and returned a
+      // valid-but-empty config — so a published banner (or any card edit) reached the app as nothing. The
+      // config is what gets validated; the envelope is only how it travels.
+      const validatePayload=raw=>normalize(raw && typeof raw==='object' && raw.config ? raw.config : raw)
+      const client=createLiveControlClient({ url:()=>apiUrl('/api/account?action=live_control'), validate:validatePayload, storageKey:key })
       let unsubscribe=null
       let stopped=false
       const applyValue=value=>{
