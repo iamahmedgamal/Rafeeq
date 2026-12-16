@@ -60,6 +60,20 @@ test('a granted owner - or a plain staffer - cannot grant, and nothing is commit
   }
 })
 
+test('a revoked owner cannot grant: 403 and no commit, the same refusal a granted owner gets', async () => {
+  const r = res()
+  const b = boundary({ staff: { ok: true, email: 'revoked.owner@example.test', role: 'owner' } })
+  await handleOwnerGrant({ body: { action: 'owner_grant', email: 'friend@example.test' } }, r, b.deps)
+  assert.equal(r.statusCode, 403)
+  assert.equal(b.commits.length, 0)
+  // A revoked owner cannot revoke either: the refusal happens before the action is even read.
+  const r2 = res()
+  const b2 = boundary({ staff: { ok: true, email: 'revoked.owner@example.test', role: 'owner' }, existing: { active: true } })
+  await handleOwnerGrant({ body: { action: 'owner_revoke', email: 'granted.owner@example.test' } }, r2, b2.deps)
+  assert.equal(r2.statusCode, 403)
+  assert.equal(b2.commits.length, 0)
+})
+
 test('no session is 401 and an unavailable service account is 503, both without a write', async () => {
   const r401 = res()
   const b401 = boundary({ staff: { ok: false, status: 401, error: 'Unauthorized' } })
