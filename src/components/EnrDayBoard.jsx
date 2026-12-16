@@ -346,9 +346,9 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
         </article>)}
       </>}
 
-      {result.skipped > 0 && <p data-testid="enr-day-skipped" className="text-xs leading-6 text-amber-800 dark:text-amber-200">{trEn('{count} قطار في اليوم ده ماقدرناش نقرا مقاعده من الرد، فمش معروض هنا.', lang, { count: result.skipped })}</p>}
+      {result?.skipped > 0 && <p data-testid="enr-day-skipped" className="text-xs leading-6 text-amber-800 dark:text-amber-200">{trEn('{count} قطار في اليوم ده ماقدرناش نقرا مقاعده من الرد، فمش معروض هنا.', lang, { count: result.skipped })}</p>}
 
-      <p data-testid="enr-day-attribution" className="text-xs leading-5 text-slate-600 dark:text-slate-300">{trEn('القطارات والمقاعد والأسعار دي، آخر قراءة', lang)} <bdi dir="auto">{cairoReadWords(result.readAt)}</bdi>. {trEn('المقاعد ممكن تتغيّر بعد القراءة، فاتأكد وقت الحجز.', lang)} <SourcesLink lang={lang} className="text-xs" /></p>
+      <p data-testid="enr-day-attribution" className="text-xs leading-5 text-slate-600 dark:text-slate-300">{trEn('القطارات والمقاعد والأسعار دي، آخر قراءة', lang)} <bdi dir="auto">{cairoReadWords(result?.readAt || timetable?.readAt)}</bdi>. {trEn('المقاعد ممكن تتغيّر بعد القراءة، فاتأكد وقت الحجز.', lang)} <SourcesLink lang={lang} className="text-xs" /></p>
     </div>}
 
     {result?.state === 'empty' && <div className="space-y-2">
