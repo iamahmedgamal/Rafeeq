@@ -17,6 +17,10 @@ import { afterRefChange } from './packAutoPublish'
 import { adminApi } from './api'
 import ConfirmModal from '../components/ui/ConfirmModal'
 import PrayerCardFace from '../components/PrayerCardFace'
+import { formatPrayerTime } from '../utils/prayerCalendar'
+import { prayerLocation, readPrayerSchedule } from '../utils/prayerSchedule'
+import { getDatedPrayerState } from '../utils/worshipHelpers'
+import { remainingAr, remainingClock } from '../utils/dateFormat'
 import DateInput from '../components/ui/DateInput.jsx'
 import { useAdminDraftProtection } from './useAdminDraftProtection'
 import { Button, Card, PageHeader, inputCls } from './ui'
@@ -28,11 +32,19 @@ const srcOf = row => row?.image || PRAYER_CARD_PRESETS.find(item => item.id === 
 const kb = value => `${(dataUrlByteSize(value) / 1024).toFixed(1)} كيلوبايت`
 
 // The card the app draws, drawn by the app's own component: one definition of the prayer card, so this preview cannot
-// show a shape the app does not have. The numbers are a sample - this is a look, not a claim about today's prayer time.
+// show a shape the app does not have. The face carries the app's own next prayer for Cairo, read through the same
+// schedule the home card reads: the sample numbers this used to print («العصر 3:47» at ten at night) read as the
+// screen's real state to the person opening the dashboard.
 function CardLook({ src, label }) {
+  const now = new Date()
+  const schedule = readPrayerSchedule(prayerLocation('Cairo', null), now)
+  const dated = getDatedPrayerState(schedule.snapshot, schedule.calendar, now)
+  const next = dated.next
+  const [prayerClock, prayerPeriod] = next ? formatPrayerTime(next.time, 'ar').split(' ') : ['', '']
+  const msLeft = next ? Math.max(0, next.at - now.getTime()) : null
   return <div>
     <div className="mx-auto w-full max-w-[390px]" dir="rtl">
-      <PrayerCardFace photo={src} np={{ label: 'العصر' }} prayerClock="3:47" prayerPeriod="م" clockText="01:12" remainingLabel="باقي ساعة و12 دقيقة" prayerProgress={{ pct: 62 }} emptyText="مواقيت الصلاة" onOpen={() => {}} />
+      <PrayerCardFace photo={src} np={next ? { label: next.label } : null} prayerClock={prayerClock} prayerPeriod={prayerPeriod} clockText={msLeft === null ? '' : remainingClock(msLeft)} remainingLabel={next ? remainingAr(next.minsLeft) : ''} prayerProgress={dated.progress} emptyText="مواقيت الصلاة" onOpen={() => {}} />
     </div>
     <p className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">{label}</p>
   </div>
