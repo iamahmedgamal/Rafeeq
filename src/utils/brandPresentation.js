@@ -138,13 +138,11 @@ export function brandCardPresentation(row, detail = brandPresentation(row)) {
   return { ...detail, ar: 'لا توجد في قوائم المقاطعة', en: 'Not on boycott lists' }
 }
 
-// The admin review list has to name the status of every row it shows, including the rows whose card face is
-// deliberately blank: a reviewer cannot choose a tier while the cell in front of them says nothing. This word is
-// internal to the dashboard. Nothing a shopper reads takes it: the card and the product sheet read
-// brandCardPresentation above, which keeps returning nothing for a row nobody ruled on.
+// The admin list shows the same word the card shows, and nothing when nobody ruled on the row. It used to fall back
+// to «مش عارف» so a reviewer always had something in the cell; that word is gone from the product by decision
+// (Muse, 16 December 2026: nothing appears in place of an unknown verdict), so the cell stays empty like the card.
 export function brandAdminVerdictWord(row) {
-  const word = brandCardPresentation(row || null).ar
-  return word || NOT_RULED_LABEL_AR
+  return brandCardPresentation(row || null).ar
 }
 
 // Fixed prominence order for default (not searched) lists: the best-known boycott targets first.

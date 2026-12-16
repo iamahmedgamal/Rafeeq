@@ -21,21 +21,29 @@ test('a BDS priority row reads as a boycott in the review list, not as unknown',
   assert.equal(brandCardPresentation({ brand: 'Test Brand', tier: 'bds-pressure' }).ar, 'مقاطعة')
 })
 
-test('every tier has a verdict word and none of them falls back to the unknown placeholder', () => {
-  for (const tier of Object.keys(BOYCOTT_TIERS)) {
+// Muse, 16 Dec 2026: nothing appears in place of an unknown verdict, in the app or in the dashboard. A tier nobody
+// ruled on therefore has no word in either place, so this test now checks the ruled tiers only and checks that no
+// tier prints the removed placeholder.
+test('every ruled tier has a verdict word and no tier falls back to the unknown placeholder', () => {
+  const unruled = new Set(['not-ruled', 'brand-identity', 'egypt-press-documented', 'egypt-press-reported-list'])
+  for (const tier of Object.keys(BOYCOTT_TIERS).filter(t => !unruled.has(t))) {
     const word = brandAdminVerdictWord({ brand: 'Tier Probe', tier })
     assert.ok(word && word.trim(), tier + ' has no word')
-    assert.notEqual(word, 'غير محدد', tier + ' falls back to the unknown placeholder')
+  }
+  for (const tier of Object.keys(BOYCOTT_TIERS)) {
+    assert.notEqual(brandAdminVerdictWord({ brand: 'Tier Probe', tier }), 'مش عارف', tier + ' still prints the removed placeholder')
+    assert.notEqual(brandAdminVerdictWord({ brand: 'Tier Probe', tier }), 'غير محدد', tier + ' falls back to an unknown placeholder')
   }
 })
 
-// Ahmed, 15 Dec: a boycott line reads yes or no with a source, never "not sure". The card face therefore prints
-// nothing for a row nobody ruled on, while the dashboard keeps a word so a reviewer can still name the row.
-test('a tier nobody ruled on has an admin word and prints nothing on the card face', () => {
+// Ahmed, 15 Dec: a boycott line reads yes or no with a source, never "not sure". Muse, 16 Dec: nothing appears in
+// place of an unknown verdict. So a row nobody ruled on prints nothing on the card face and nothing in the dashboard
+// either; the row itself stays in the list.
+test('a tier nobody ruled on prints nothing on the card face and nothing in the dashboard', () => {
   const unruled = ['not-ruled', 'brand-identity', 'egypt-press-documented', 'egypt-press-reported-list']
   for (const tier of unruled) {
     assert.equal(brandCardPresentation({ brand: 'Tier Probe', tier }).ar, '', tier + ' prints a word to a shopper')
-    assert.ok(brandAdminVerdictWord({ brand: 'Tier Probe', tier }).trim(), tier + ' has no admin word')
+    assert.equal(brandAdminVerdictWord({ brand: 'Tier Probe', tier }), '', tier + ' prints a word in the dashboard')
   }
   for (const tier of ['owner-ruling', 'bds-priority', 'egypt-local-verified']) {
     assert.equal(brandAdminVerdictWord({ brand: 'Tier Probe', tier }), brandCardPresentation({ brand: 'Tier Probe', tier }).ar, tier + ' reads differently in the dashboard than on the card')
