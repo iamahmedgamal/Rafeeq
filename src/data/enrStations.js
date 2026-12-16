@@ -101,6 +101,37 @@ const carriesWords = (words, key) => {
   return false
 }
 
+// The official station list the booking site and the timetable feed both use carries 667 stations; the 39 above are
+// the ones this app can name with no network. A name the picker offers must also be a name the board can ask about,
+// so once the official list is in memory its stations join the same resolver - otherwise the picker would offer a
+// station that resolves to nothing and the board would silently refuse to ask.
+export function rememberOfficialStations(names) {
+  if (!names || typeof names.forEach !== 'function') return 0
+  let added = 0
+  names.forEach((row, id) => {
+    const ar = String(row?.ar || '').trim()
+    const en = String(row?.en || '').trim()
+    const key = String(id ?? '').trim()
+    if (!key || (!ar && !en)) return
+    const station = { ar: ar || en, en, id: key, code: String(row?.code || '').trim() }
+    for (const name of [ar, en]) {
+      const cleaned = normalise(name)
+      if (!cleaned || BY_KEY.has(cleaned)) continue
+      BY_KEY.set(cleaned, station)
+      added += 1
+    }
+  })
+  return added
+}
+
+// Every station the app can resolve right now, one row per id: the 39 it ships with first, then whatever the official
+// list added. The picker searches this; it never renders all of it.
+export function allEnrStations() {
+  const byId = new Map()
+  for (const station of BY_KEY.values()) if (!byId.has(station.id)) byId.set(station.id, station)
+  return [...byId.values()]
+}
+
 export function enrStationId(name) {
   const cleaned = normalise(String(name ?? '').replace(PARENTHETICAL, ' '))
   if (!cleaned) return null

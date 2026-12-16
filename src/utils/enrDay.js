@@ -22,7 +22,7 @@ import { arDate } from './dateFormat.js'
 //   45 of 45) while the same day sold seats the other way. The screen says the railway is not offering
 //   seats on that segment instead of stamping «نفدت» on every row.
 
-import { ENR_STATIONS, enrStationId } from '../data/enrStations.js'
+import { ENR_STATIONS, allEnrStations, enrStationId, rememberOfficialStations } from '../data/enrStations.js'
 import { enrRouteLink } from './enrSeats.js'
 import { dmyToIso, isoToDmy } from './dateFormat.js'
 
@@ -415,6 +415,9 @@ export function loadEnrStationNames() {
         const code = String(row?.description ?? '').trim()
         if (ar || en) names.set(id, { ar, en, code })
       }
+      // The picker and the resolver read one station map: the official list is what makes a station outside the 39
+      // answerable, so it is remembered here, where it is fetched, and not only inside the board that asked for it.
+      rememberOfficialStations(names)
       return names
     } finally {
       clearTimeout(timer)

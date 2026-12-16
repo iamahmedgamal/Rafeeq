@@ -1,10 +1,10 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowLeftRight, Search, SlidersHorizontal } from 'lucide-react'
 import DatePicker from './ui/DatePicker'
-import { ENR_STATIONS } from '../data/enrStations.js'
+import { ENR_STATIONS, allEnrStations } from '../data/enrStations.js'
 import { trEn } from '../utils/i18nContent'
-import { enrPlaceAr } from '../utils/enrDay.js'
+import { enrPlaceAr, loadEnrStationNames } from '../utils/enrDay.js'
 import { todayIso } from '../utils/dateFormat.js'
 
 // One route and one day for the whole trains tab. Before this, the day board and the catalogue search each had
@@ -30,12 +30,22 @@ export default function TrainsSearch({ lang = 'ar', from = '', to = '', date = '
   const sheetStyle = sheetTall ? { height: '92vh', maxHeight: '92vh' } : { maxHeight: '70vh' }
   const sheetDrag = useRef(null)
   const [query, setQuery] = useState('')
+  // The sheet opens on the stations the app ships with, and a typed search reaches the railway's own list: 667
+  // stations, not the 39. Before this the picker offered 39 of them, so 98 of the day's 201 lines could not be
+  // chosen at all. Nothing renders the full list - the search is the only way in, and the sheet stays short.
+  const [officialReady, setOfficialReady] = useState(false)
+  useEffect(() => {
+    let live = true
+    loadEnrStationNames().then(() => { if (live) setOfficialReady(true) }).catch(() => {})
+    return () => { live = false }
+  }, [])
   const options = useMemo(() => {
     const q = searchKey(query)
     // A station answers to the names people use for it, not only its ENR name: «بشتيل» finds «صعيد مصر».
-    return ENR_STATIONS.filter(station => !q || searchKey(station.ar).includes(q) || searchKey(station.en).includes(q)
-      || (station.also || []).some(name => searchKey(name).includes(q)))
-  }, [query])
+    const pool = q && officialReady ? allEnrStations() : ENR_STATIONS
+    return pool.filter(station => !q || searchKey(station.ar).includes(q) || searchKey(station.en).includes(q)
+      || (station.also || []).some(name => searchKey(name).includes(q))).slice(0, 40)
+  }, [query, officialReady])
   const set = patch => onChange?.({ from, to, date, ...patch })
   const pick = name => {
     if (picker === 'from') set({ from: name })
