@@ -445,12 +445,21 @@ export const TRAIN_CLASSES=[
   {id:'ثالثة مكيفة',label:'ثالثة مكيفة'},
   {id:'مكيف',label:'أسباني / ثانية مكيفة'},
   {id:'تهوية',label:'روسي تهوية / تحيا مصر'},
+  {id:'روسي',label:'روسي'},
+  {id:'تحيا مصر',label:'تحيا مصر'},
   {id:'نوم',label:'قطارات النوم'}
   ,
 // The railway's own class name is «PRIMUM VIP» in its API and the filter matches on that name, so the id keeps the
 // railway's spelling; only the label a person reads is Arabic, like every other class in this list.
   {id:'PRIMUM VIP',label:'بريميوم VIP'}
 ]
+
+// Two of the railway's own train families are named by people, not by the booking portal: «روسي» is the
+// ventilated third-class stock and «تحيا مصر» is the ordinary passenger train. The portal files both under
+// its own type «Third Good Air» with class GA 2 — checked on the live search for train 974, Cairo to Sohag,
+// 17 ديسمبر 2026: one class, GA 2, id 1210059. So the portal cannot tell them apart, and the chips below
+// match on the train numbers our sourced rows name, not on a class the portal never prints.
+const trainNumbersOf = test => TRAINS.filter(row => test(row.type || '')).map(row => String(row.no || '').match(/\d{1,5}/)?.[0]).filter(Boolean)
 
 export const TRAINS=[
 {"no":"986","type":"ثانية مكيفة","line":"القاهرة ← أسيوط","dep":"غير مؤكد","arr":"12:45 ص","price":"للأقصر: أولى 410 ج · ثانية 290 ج · لأسيوط: أولى 290 ج · ثانية 210 ج","stops":["القاهرة (رمسيس)","الجيزة","بني سويف","المنيا","أسيوط"],"source":"https://obs.enr.gov.eg/o-city/obs/enr/railway/ar/booktickets?from=606534187276566625&to=606535391914229829&trip=oneway&departure=2026-11-27","checkedAt":"2026-11-26","sampleDate":"2026-11-27"},
@@ -702,6 +711,10 @@ export const TRAINS=[
 {"no":"3016","type":"ثالثة مكيفة بحري","line":"بورسعيد ← القاهرة","dep":"03:15 م","arr":"07:20 م","price":"ثالثة مكيفة 110 ج","stops":["بورسعيد","القاهرة"],"source":"https://obs.enr.gov.eg/o-city/obs/enr/railway/ar/booktickets","checkedAt":"2026-11-26","sampleDate":"2026-11-27"},
 {"no":"960","type":"ثالثة تهوية","line":"بورسعيد ← القاهرة","dep":"06:35 م","arr":"11:05 م","price":"ثالثة تهوية 65 ج","stops":["بورسعيد","القاهرة"],"source":"https://obs.enr.gov.eg/o-city/obs/enr/railway/ar/booktickets","checkedAt":"2026-11-26","sampleDate":"2026-11-27"},
 ]
+
+// The chips in the train filter read these, so a chip can never show a train our data does not name.
+export const RUSSIAN_TRAIN_NUMBERS = trainNumbersOf(type => type.includes('روسي'))
+export const TAHYA_MISR_TRAIN_NUMBERS = trainNumbersOf(type => type.includes('تحيا مصر'))
 
 const BRT_STATION_ROWS = [
   ['الإسكندرية الزراعي'], ['العقيد أحمد عبد الرحيم'], ['شبرا - بنها'], ['بهتيم'], ['مسطرد'],

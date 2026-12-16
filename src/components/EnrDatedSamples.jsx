@@ -3,6 +3,7 @@ import {durationAr,minutesBetween} from '../utils/durationAr'
 import {dmyAge} from '../utils/readAge'
 import {useMemo,useState} from 'react'
 import {ENR_DATED_READS as evidence} from '../data/enrDatedReads'
+import {RUSSIAN_TRAIN_NUMBERS,TAHYA_MISR_TRAIN_NUMBERS} from '../data/transit'
 import {catalogSearchKey,trainDeparturePeriod} from '../utils/catalogBrowse'
 import {ENR_SAMPLE_FARES} from '../data/enrSampleFares'
 import {fareText,mergeTrainSample} from '../utils/trainSampleRows'
@@ -39,6 +40,10 @@ const CLASS_FILTERS={
   'ثالثة مكيفة':row=>row.fares.some(([label])=>label==='AC 3'),
   'مكيف':row=>row.fares.some(([label])=>label==='AC 2'),
   'تهوية':row=>row.fares.some(([label])=>label==='GA 2'),
+  // The portal files these two under GA 2 like every ventilated train, so the match is on the train number
+  // our sourced rows name, never on a class word the portal does not print.
+  'روسي':row=>RUSSIAN_TRAIN_NUMBERS.includes(String(row.no)),
+  'تحيا مصر':row=>TAHYA_MISR_TRAIN_NUMBERS.includes(String(row.no)),
   'نوم':()=>false
 }
 const BOOKING_URL='https://obs.enr.gov.eg/o-city/obs/enr/railway/en/booktickets'
