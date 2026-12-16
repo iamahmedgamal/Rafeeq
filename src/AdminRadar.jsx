@@ -37,7 +37,11 @@ const serviceTitle = row => {
 }
 
 export default function AdminRadar({ canPublishTips }) {
-  const [section, setSection] = useState('gov') // gov | transit | trains | schools | tips
+  const [section, setSection] = useState('gov') // gov | transit | trains | schools | tips | __other
+  // Every mode a record can carry. A row written with anything else used to belong to no tab at all: the counter said
+  // five loaded, every tab said zero, and the record could not be reached, reviewed or removed. Anything outside this
+  // list now has its own tab instead of disappearing.
+  const QUEUE_MODES = ['gov','transit','trains','schools','tips']
   const [rss, setRss] = useState({ loading: false, items: [], checkedAt: '' })
   const [queue, setQueue] = useState([])
   const [staged, setStaged] = useState([])
@@ -153,6 +157,8 @@ export default function AdminRadar({ canPublishTips }) {
   }
 
   const scanOnline = async () => {
+    // «غير مصنّف» is a view of records already here, not a source: there is no feed to scan into it.
+    if (section === '__other') { setMsg('القسم «غير مصنّف» بيعرض سجلات موجودة. اختار قسم قبل الاستخراج.'); return }
     setRss(r => ({ ...r, loading: true }))
     setMsg('')
     try {
@@ -186,6 +192,7 @@ export default function AdminRadar({ canPublishTips }) {
 
   const runDirectWebExtraction = async e => {
     e.preventDefault()
+    if (section === '__other') { setMsg('القسم «غير مصنّف» بيعرض سجلات موجودة. اختار قسم قبل الاستخراج.'); return }
     if (!extractUrl.trim() && !extractRaw.trim()) return
     setExtractBusy(true)
     setMsg('')
@@ -355,7 +362,8 @@ export default function AdminRadar({ canPublishTips }) {
     }catch(e){setRollbackError(failureText(e, 'ar', 'تعذر الاسترجاع.'))}
   }
 
-  const visibleQueue = queue.filter(q => q.mode === section && !['published','rejected'].includes(q.status))
+  const isUnfiled = q => !QUEUE_MODES.includes(q.mode)
+  const visibleQueue = queue.filter(q => (section === '__other' ? isUnfiled(q) : q.mode === section) && !['published','rejected'].includes(q.status))
 
   const SECTION_LABELS = {
     gov: 'المصالح الحكومية والرسوم',
@@ -399,12 +407,13 @@ export default function AdminRadar({ canPublishTips }) {
           ['transit', 'مواصلات وخطوط جديدة'],
           ['trains', 'القطارات والسكة الحديد'],
           ['schools', 'مدارس'],
-          ['tips', 'نصائح ذكية للبيت والمشاوير']
+          ['tips', 'نصائح ذكية للبيت والمشاوير'],
+          ['__other', 'غير مصنّف']
         ].map(([k, l]) => {
           // Counted from the rows this page has already read, not from the server: the total the overview card shows is
           // a count query of its own, and the two are allowed to differ while a page is partly read. The caption under
           // the tabs says which one these are, so a reader is never left comparing two numbers that count different things.
-          const loadedHere = queue.filter(q => q.mode === k).length
+          const loadedHere = queue.filter(q => (k === '__other' ? isUnfiled(q) : q.mode === k)).length
           return (
             <button key={k} onClick={() => setSection(k)} className={'rounded-xl px-3.5 py-2 text-xs font-bold transition ' + (section === k ? 'bg-nile text-white dark:bg-brand' : 'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{l}{pageReadState(pageState.radarQueue) === 'counted' ? ` · ${loadedHere}` : ''}</button>
           )
