@@ -432,11 +432,10 @@ export default function SiteLanding() {
                 <p className="rs-plan-price"><bdi dir="ltr">{egp}</bdi> <span>{tx('ج.م', 'EGP')}</span></p>
                 <p className="rs-plan-days">{plan.days === 30 ? tx('30 يوم', '30 days') : plan.days === 90 ? tx('90 يوم', '90 days') : tx('365 يوم', '365 days')}</p>
                 {/* Muse 17 Dec: the quarterly plan is not missing from Google Play — it is offered there in Egypt only,
-                    so the card shows both its prices (manual 89.99 and Play 99.99) under one «Egypt only» note, and no
-                    PayPal line because the USD path does not carry it. */}
-                {play ? <p className="rs-plan-alt">{plan.id === 'quarterly' ? tx('أو من Google Play (مصر فقط)', 'Or on Google Play (Egypt only)') : tx('أو من Google Play', 'Or on Google Play')}: <bdi dir="ltr">{Number(play).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</bdi> {tx('ج.م', 'EGP')}</p> : null}
-                {plan.id !== 'quarterly' && plan.usd ? <p className="rs-plan-alt">{tx('أو عبر PayPal', 'Or with PayPal')}: <bdi dir="ltr">${Number(plan.usd).toLocaleString('en-US')}</bdi></p> : null}
-                {plan.id === 'quarterly' ? <p className="rs-plan-alt">{tx('مصر فقط', 'Egypt only')}</p> : null}
+                    so it shows both prices with the Egypt note on the Google Play line. Second review (Muse, 17 Dec): the note
+                    appeared twice on the quarterly card, so its own line is gone, and the price follows «بـ» instead of a colon. */}
+                {play ? <p className="rs-plan-alt">{plan.id === 'quarterly' ? tx('أو من Google Play (مصر فقط) بـ', 'Or on Google Play (Egypt only) at ') : tx('أو من Google Play بـ', 'Or on Google Play at ')}<bdi dir="ltr">{Number(play).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</bdi> {tx('ج.م', 'EGP')}</p> : null}
+                {plan.id !== 'quarterly' && plan.usd ? <p className="rs-plan-alt">{tx('أو عبر PayPal بـ', 'Or with PayPal at ')}<bdi dir="ltr">${Number(plan.usd).toLocaleString('en-US')}</bdi></p> : null}
               </article>
             })}
           </div>
