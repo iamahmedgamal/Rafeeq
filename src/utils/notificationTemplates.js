@@ -66,7 +66,7 @@ export const NOTIFICATION_TEMPLATES = Object.freeze([
     label: 'إعجاب بمشاركة',
     where: 'صندوق صاحب المشاركة',
     title: 'إعجاب جديد من {name}',
-    body: 'أعجب بمشاركتك: {text}',
+    body: 'أعجب {name} بمشاركتك: «{text}».',
     params: { name: 'سارة', text: 'مواعيد مترو العتبة' },
     required: ['name', 'text']
   },
@@ -75,7 +75,7 @@ export const NOTIFICATION_TEMPLATES = Object.freeze([
     label: 'إعجاب بتعليق',
     where: 'صندوق صاحب التعليق',
     title: 'إعجاب جديد من {name}',
-    body: 'أعجب بتعليقك: {text}',
+    body: 'أعجب {name} بتعليقك: «{text}».',
     params: { name: 'سارة', text: 'أنا جربتها امبارح' },
     required: ['name', 'text']
   }
