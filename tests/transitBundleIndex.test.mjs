@@ -43,7 +43,10 @@ test('counts', () => {
   console.log(`bundled_rows=${PUBLIC_BUSES.length} indexed=${TRANSIT_BUNDLE_INDEX.length} unindexed=${unindexed.length} no_line_number=${noNumber.length} one_endpoint_only=${oneEnd.length}`)
   assert.equal(unindexed.length, noNumber.length + oneEnd.length)
   // The operator's 2021 and 2025 editions print corridor 910 and 912 as the same route, so 910 was merged into 912, removed rather than hidden.
-  assert.equal(TRANSIT_BUNDLE_INDEX.length + unindexed.length, 637)
+  // 640, not 637: on 16 Dec the three printed M routes (M5, M7, M10) were added to PUBLIC_BUSES as
+  // their own rows, each carrying its endpoints, so the index covers 640 rows. The literal is kept because a
+  // row that vanishes from the bundle is what this line is here to catch.
+  assert.equal(TRANSIT_BUNDLE_INDEX.length + unindexed.length, 640)
 
   assert.ok(noNumber.every(row => !lineNumberKey(row.no)))
   assert.ok(oneEnd.every(row => lineNumberKey(row.no) && !endpointHash(row)))
