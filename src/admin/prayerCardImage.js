@@ -1,6 +1,6 @@
 import { PRAYER_CARD_HEIGHT, PRAYER_CARD_WIDTH, prayerCardImageProblem } from '../utils/prayerCardBackground.js'
 
-// A picture the owner picks becomes the one image the card can carry: 1170x450, WebP, inside the weight budget.
+// A picture the owner picks becomes the one image the card can carry: 1200x498, WebP, inside the weight budget.
 // Cropped to cover rather than letterboxed, so the card's full width is filled with the picture instead of bars;
 // the quality ladder stops at the first setting that fits, so a photograph never loses more than the budget needs.
 const QUALITIES = [0.86, 0.8, 0.74, 0.68, 0.62, 0.56, 0.5, 0.44, 0.38]

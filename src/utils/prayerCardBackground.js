@@ -10,8 +10,8 @@
 // later takes the card, so a newer occasion does not need a list reordered.
 import { hasArabicIndicDigits, isValidIsoDate } from './dataValidation.js'
 
-export const PRAYER_CARD_WIDTH = 1170
-export const PRAYER_CARD_HEIGHT = 450
+export const PRAYER_CARD_WIDTH = 1200
+export const PRAYER_CARD_HEIGHT = 498
 // The weight budget. People open this app every day on Egyptian mobile data, so a background is 50 KB of WebP at
 // most, and the dashboard refuses anything heavier before it can be published.
 export const PRAYER_CARD_MAX_BYTES = 50 * 1024
@@ -32,10 +32,13 @@ export const PRAYER_CARD_NAME_LIMIT = 60
 // Nothing generated or borrowed goes in these slots. An image ships inside a commercial app only with a licence behind
 // it, and that licence is recorded with the file.
 export const PRAYER_CARD_PRESETS = Object.freeze([
-  { id: 'al-azhar-night', name: 'الأزهر ليلاً', nameEn: 'Al-Azhar at night', src: '/prayer-cards/al-azhar-night.svg', ready: true },
-  { id: 'ramadan-lights', name: 'أنوار رمضان', nameEn: 'Ramadan lights', src: '/prayer-cards/ramadan-lights.webp', ready: false },
-  { id: 'nile-dusk', name: 'غروب النيل', nameEn: 'Nile at dusk', src: '/prayer-cards/nile-dusk.webp', ready: false },
-  { id: 'minaret-dawn', name: 'فجر المآذن', nameEn: 'Minarets at dawn', src: '/prayer-cards/minaret-dawn.webp', ready: false }
+  // The owner's four photographs, already cropped to the card's real ratio by Muse from his originals at 1344x756: each
+  // one gave up a different amount of top or bottom, so none of them is a stretched copy of another. The card measures
+  // 361x150dp = 2.41:1 on the device, and 1200x498 is that ratio; the old 1170x450 was 2.60:1 and wrong.
+  { id: 'al-azhar-night', name: 'الأزهر ليلاً', nameEn: 'Al-Azhar at night', src: '/prayer-cards/azhar-night.jpg', ready: true },
+  { id: 'muhammad-ali', name: 'محمد علي — القلعة', nameEn: 'Muhammad Ali Mosque', src: '/prayer-cards/muhammad-ali.jpg', ready: true },
+  { id: 'sultan-rifai', name: 'السلطان حسن والرفاعي', nameEn: 'Sultan Hassan and Al-Rifai', src: '/prayer-cards/sultan-rifai.jpg', ready: true },
+  { id: 'qaitbay', name: 'قايتباي — الإسكندرية', nameEn: 'Qaitbay, Alexandria', src: '/prayer-cards/qaitbay.jpg', ready: true }
 ])
 
 export const presetById = id => PRAYER_CARD_PRESETS.find(row => row.id === id) || null

@@ -5,7 +5,7 @@
 // itself, and the app reading the whole thing from the same published settings document it already reads. Nothing set
 // here is the flat card exactly as it is today.
 //
-// The upload is turned into the one image the card accepts before it is published: 1170x450, WebP, inside 50 KB. A
+// The upload is turned into the one image the card accepts before it is published: 1200x498, WebP, inside 50 KB. A
 // picture that is too heavy is refused on this screen rather than by the device that has to download it every day.
 import { readSettingsVersionPage } from './settingsVersionPages'
 import { useEffect, useRef, useState } from 'react'
@@ -117,7 +117,7 @@ export default function AdminPrayerCard() {
       const row = { image: dataUrl }
       if (target === 'default') setDefault(row)
       else patchRow(target, { ...row, preset: '' })
-      setMessage(`الصورة جاهزة: WebP بمقاس 1170×450 ووزن ${kb(dataUrl)}. مش منشورة لسه.`)
+      setMessage(`الصورة جاهزة: WebP بمقاس 1200×498 ووزن ${kb(dataUrl)}. مش منشورة لسه.`)
     } catch (error) { setMessage(PRAYER_CARD_IMAGE_ERRORS[error?.message] || PRAYER_CARD_IMAGE_ERRORS.broken) } finally { setBusy(false) }
   }
 

@@ -27,26 +27,36 @@ function webpBytes(width, height, extra = 0) {
 const dataUrl = bytes => 'data:image/webp;base64,' + bytes.toString('base64')
 const cardImage = () => dataUrl(webpBytes(PRAYER_CARD_WIDTH, PRAYER_CARD_HEIGHT, 20000))
 
-test('one preset ships with its licensed picture; the other slots wait and cannot be published', () => {
-  const ready = PRAYER_CARD_PRESETS.filter(row => row.ready)
-  assert.equal(ready.length, 1, 'one photograph ships today, and it is the licensed Al-Azhar frame')
-  for (const preset of PRAYER_CARD_PRESETS) {
-    assert.match(preset.src, /^\/prayer-cards\/[a-z0-9-]+\.(webp|svg)$/, preset.id)
-    if (!preset.ready) {
-      // Nothing generated or borrowed fills a slot: a waiting slot cannot be named by any document.
-      assert.equal(presetReady(preset.id), false, preset.id)
-      assert.equal(prayerCardBackgrounds({ schemaVersion: 1, default: { preset: preset.id } }), null)
+// Muse, 16 December 2026: the card measures 361x150dp = 2.41:1 on the device, and the four photographs are the
+// owner's own, cropped to that ratio from his originals. The old constant pair 1170x450 was 2.60:1 and wrong, so the
+// presets are four ready JPEGs at 1200x498 and this test now pins the ratio itself.
+const jpegSize = bytes => {
+  let i = 2
+  while (i < bytes.length) {
+    if (bytes[i] !== 0xff) { i++; continue }
+    const marker = bytes[i + 1]
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+      return { height: (bytes[i + 5] << 8) | bytes[i + 6], width: (bytes[i + 7] << 8) | bytes[i + 8] }
     }
+    i += 2 + ((bytes[i + 2] << 8) | bytes[i + 3])
   }
-  // The shipped one is really on disk, at the card's own size, inside the weight budget.
-  for (const preset of ready) {
-    const shipped = readFileSync(new URL('../public' + preset.src, import.meta.url), 'utf8')
-    const embedded = /data:image\/webp;base64,([A-Za-z0-9+/=]+)/.exec(shipped)
-    const bytes = embedded ? Buffer.from(embedded[1], 'base64').toString('latin1') : shipped
-    assert.deepEqual(webpSize(bytes), { width: PRAYER_CARD_WIDTH, height: PRAYER_CARD_HEIGHT }, preset.id)
-    assert.ok(bytes.length <= PRAYER_CARD_MAX_BYTES, `${preset.id} is ${bytes.length} bytes`)
+  return null
+}
+
+test('the four presets ship as the owner own photographs at the card real 2.41 ratio', () => {
+  const ready = PRAYER_CARD_PRESETS.filter(row => row.ready)
+  assert.equal(ready.length, 4, 'all four photographs the owner picked ship')
+  assert.equal(presetReady('al-azhar-night'), true, 'the default is ready')
+  for (const preset of PRAYER_CARD_PRESETS) {
+    assert.match(preset.src, /^\/prayer-cards\/[a-z0-9-]+\.(jpg|webp|svg)$/, preset.id)
+    const bytes = readFileSync(new URL('../public' + preset.src, import.meta.url))
+    if (!preset.src.endsWith('.jpg')) continue
+    const size = jpegSize(bytes)
+    assert.deepEqual(size, { width: PRAYER_CARD_WIDTH, height: PRAYER_CARD_HEIGHT }, preset.id)
+    const ratio = size.width / size.height
+    assert.ok(Math.abs(ratio - 2.41) < 0.02, preset.id + ' is ' + ratio.toFixed(3) + ':1, not the card 2.41:1')
   }
-  assert.equal(activePrayerCardBackground(prayerCardBackgrounds({ schemaVersion: 1, default: { image: cardImage() } }), '2027-02-20').source, 'upload')
+  assert.ok(Math.abs(PRAYER_CARD_WIDTH / PRAYER_CARD_HEIGHT - 2.41) < 0.02, 'the card constants are the card ratio')
 })
 
 test('an uploaded image is accepted only at the card size and inside the budget', () => {

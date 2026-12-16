@@ -429,6 +429,28 @@
       ]
     },
     {
+      "id": "prayer-card-photos-owner",
+      "title": {
+        "ar": "صور خلفية كارت الصلاة (صور المالك)",
+        "en": "Prayer card background photographs (owner's own)"
+      },
+      "licence": {
+        "id": "Owner-provided"
+      },
+      "attributionRequired": false,
+      "credit": {
+        "ar": "أربع صور مقدَّمة من مالك التطبيق نفسه، مقصوصة على نسبة الكارت 2.41:1.",
+        "en": "Four photographs supplied by the app owner, cropped to the card's 2.41:1 ratio."
+      },
+      "source": "owner-supplied",
+      "assets": [
+        "assets/public/prayer-cards/azhar-night.jpg",
+        "assets/public/prayer-cards/muhammad-ali.jpg",
+        "assets/public/prayer-cards/sultan-rifai.jpg",
+        "assets/public/prayer-cards/qaitbay.jpg"
+      ]
+    },
+    {
       "id": "open-food-facts",
       "title": {
         "ar": "بيانات المنتجات من Open Food Facts",
