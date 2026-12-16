@@ -161,7 +161,9 @@ service cloud.firestore {
         && str(request.resource.data.get('appVersion', ''), 40)
         && str(request.resource.data.get('deviceModel', ''), 120)
         && str(request.resource.data.get('screenRes', ''), 20);
-      allow read: if can('tickets') || (authed() && resource.data.uid == request.auth.uid);
+      // The owner's own ticket first, the staff lookup second: || short-circuits, so the cheap and certain
+      // test runs and can() (which costs a read of ownerGrants and admins) is only asked when it can matter.
+      allow read: if (authed() && resource.data.uid == request.auth.uid) || can('tickets');
       // The ticket owner may acknowledge a staff reply without reopening or editing the ticket.
       allow update: if (authed() && resource.data.uid == request.auth.uid
         && resource.data.get('unreadUser', false) == true
@@ -172,7 +174,7 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','lastBy','updatedAt','unreadUser'])
         && request.resource.data.status == 'open');
       match /thread/{mid} {
-        allow read: if can('tickets') || (authed() && get(/databases/$(database)/documents/tickets/$(id)).data.uid == request.auth.uid);
+        allow read: if (authed() && get(/databases/$(database)/documents/tickets/$(id)).data.uid == request.auth.uid) || can('tickets');
         allow create: if (can('tickets') && request.resource.data.by == 'staff')
           || (authed()
               && get(/databases/$(database)/documents/tickets/$(id)).data.uid == request.auth.uid
@@ -220,7 +222,7 @@ service cloud.firestore {
         && str(request.resource.data.get('lastIp', ''), 64)
         && firstSeenHeld()
         && lastSeenNow();
-      allow read: if can('outbound') || can('tickets') || (authed() && request.auth.uid == uid);
+      allow read: if (authed() && request.auth.uid == uid) || can('outbound') || can('tickets');
 
       // The user's own records: expenses, budgets, khatma, family, meds. One document per entry,
       // readable and writable only by the signed-in owner, so nothing here is ever shared with a
