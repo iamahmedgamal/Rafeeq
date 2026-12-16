@@ -19,10 +19,12 @@ export async function runOwnerGrant({
   readGrant,
   commit
 }) {
-  const verb = OWNER_GRANT_ACTIONS[action]
-  if (!verb) return { ok: false, status: 400, error: 'العملية غير معروفة.' }
+  // Session first, then authority, then the action: a caller who is not a root owner is refused the same way
+  // whatever they sent, so a malformed body cannot become a way to ask "does this action exist".
   if (!actor) return { ok: false, status: 401, error: 'مفيش جلسة.' }
   if (!isRootOwner(actor)) return { ok: false, status: 403, error: 'المنح للمالك الأساسي بس.' }
+  const verb = OWNER_GRANT_ACTIONS[action]
+  if (!verb) return { ok: false, status: 400, error: 'العملية غير معروفة.' }
   const planned = planOwnerGrantWrite({ email: target, action: verb, actor, at, note })
   if (!planned.ok) return { ok: false, status: 400, error: planned.reason }
   const current = typeof readGrant === 'function' ? await readGrant(planned.grant.email) : null

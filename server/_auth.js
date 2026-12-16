@@ -8,12 +8,12 @@ const DOCS = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/
 // perm = null → لازم يكون مالك أو superadmin.
 // بيرجّع كمان uid بتاع الحساب نفسه: قرار على حساب معيّن لازم يقدر يقارن الفاعل بالهدف،
 // والصلاحية لوحدها مش هوية.
-export async function requireStaff(req, perm = null) {
+export async function requireStaff(req, perm = null, { fetcher = globalThis.fetch } = {}) {
   const h = req.headers.authorization || ''
   const token = h.startsWith('Bearer ') ? h.slice(7) : ''
   if (!token) return { ok: false, status: 401, error: 'Unauthorized' }
   try {
-    const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${getWebApiKey()}`, {
+    const r = await fetcher(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${getWebApiKey()}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ idToken: token })
@@ -26,9 +26,9 @@ export async function requireStaff(req, perm = null) {
     // Owner authority comes from one place now: the three root addresses, then the ownerGrants row. The read uses
     // the caller's own token, which the rules allow for their own row, so the server never needs the service account
     // to answer "is this person an owner".
-    const owner = await isOwnerEmail(email, e => readOwnerGrant(e, { base: DOCS, headers: { Authorization: `Bearer ${token}` } }))
+    const owner = await isOwnerEmail(email, e => readOwnerGrant(e, { base: DOCS, headers: { Authorization: `Bearer ${token}` }, fetcher }))
     if (owner) return { ok: true, email, uid, role: 'owner' }
-    const d = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/admins/${encodeURIComponent(email)}`, {
+    const d = await fetcher(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/admins/${encodeURIComponent(email)}`, {
       headers: { Authorization: `Bearer ${token}` }
     })
     if (!d.ok) return { ok: false, status: 403, error: 'Forbidden' }
