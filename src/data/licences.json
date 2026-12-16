@@ -68,6 +68,12 @@
       "name": "Open Database License 1.0",
       "url": "https://opendatacommons.org/licenses/odbl/1-0/",
       "text": "texts/ODbL-1.0.txt"
+    },
+    {
+      "id": "Owner-provided",
+      "name": "صورة من مالك التطبيق (حقوق محفوظة له)",
+      "url": "https://github.com/iamahmedgamal/Rafeeq",
+      "text": "texts/Owner-provided.txt"
     }
   ],
   "statement": {

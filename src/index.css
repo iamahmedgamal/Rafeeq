@@ -879,12 +879,12 @@ button.rf-a-card:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -1
 #app-content { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
 
 /* Light theme eye comfort (app only, classic theme): off-white cards on a soft grey-green page, no large pure white areas */
-/* 16 Dec: the light app page was a grey-green #D4DCD7 with near-white #F0F4F2 cards, and it is the page the owner
-   saw and rejected. Muse set the page a shade deeper than Porcelain on the owner's word: #E9F0ED, with white cards.
-   Measured on that pair: page vs card 1.1569:1 (it was 1.0779 on Porcelain, so the cards stand out more), the card
-   hairline 1.1573:1 on the page (the deeper page had thinned it to 1.1020, so the hairline goes 6 steps darker to
-   put the edge back), and the body ink 12.90:1. The mint stays a small touch, not the colour of a page. */
-html.rf-app-on[data-theme="classic"]:not(.dark){--c-paper:233 240 237;--c-line:214 225 222;--c-ink:30 43 40;--c-mint-wash:222 236 230;--rf-surface:#FFFFFF}
+/* 16 Dec, settled: the light app page is Porcelain #F4F7F6 with white cards. An earlier change took the page a shade
+   deeper (#E9F0ED) on the reading that the owner had asked for it; Muse checked with the owner and he had rejected it
+   ("no, the colour is ugly") and picked the brand kit, so the page is back on Porcelain and the hairline is back on
+   the Porcelain value. Measured on this pair: page vs card 1.0779:1, the card hairline 1.1828:1 on the page, the body
+   ink 13.61:1 on the page and 14.67:1 on a white card. The mint stays a small touch, not the colour of a page. */
+html.rf-app-on[data-theme="classic"]:not(.dark){--c-paper:244 247 246;--c-line:220 230 227;--c-ink:30 43 40;--c-mint-wash:222 236 230;--rf-surface:#FFFFFF}
 html.rf-app-on[data-theme="classic"]:not(.dark) .bg-white{background-color:#FFFFFF}
 html.rf-app-on[data-theme="classic"]:not(.dark) body{color:#1E2B28}
 

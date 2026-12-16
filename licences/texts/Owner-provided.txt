@@ -1,0 +1,9 @@
+Owner-provided material
+
+The prayer-card photographs in public/prayer-cards/ were supplied by the owner of the application.
+They are not third-party stock material and carry no open licence.
+
+Copyright (c) the application owner. All rights reserved.
+
+Used inside the app only as optional prayer-card backgrounds. No redistribution is granted by this
+entry; it records where the files came from and who holds the rights.

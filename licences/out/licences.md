@@ -224,6 +224,17 @@ Al-Azhar photograph by Muhamad Guruh Budi Hartono via Pexels. The licence does n
 1 file(s):
 - `assets/public/prayer-cards/al-azhar-night.svg`
 
+## صور خلفية كارت الصلاة (صور المالك) / Prayer card background photographs (owner's own)
+Licence: صورة من مالك التطبيق (حقوق محفوظة له)
+
+Four photographs supplied by the app owner, cropped to the card's 2.41:1 ratio.
+
+4 file(s):
+- `assets/public/prayer-cards/azhar-night.jpg`
+- `assets/public/prayer-cards/muhammad-ali.jpg`
+- `assets/public/prayer-cards/sultan-rifai.jpg`
+- `assets/public/prayer-cards/qaitbay.jpg`
+
 ## بيانات المنتجات من Open Food Facts / Product data from Open Food Facts
 Licence: Open Database License 1.0
 
@@ -247,6 +258,7 @@ Product data from Open Food Facts (https://world.openfoodfacts.org), available u
 - Creative Commons Attribution-ShareAlike 4.0 — https://creativecommons.org/licenses/by-sa/4.0/ — `texts/CC-BY-SA-4.0.txt`
 - Pexels License — https://www.pexels.com/license/ — `texts/Pexels.txt`
 - Open Database License 1.0 — https://opendatacommons.org/licenses/odbl/1-0/ — `texts/ODbL-1.0.txt`
+- صورة من مالك التطبيق (حقوق محفوظة له) — https://github.com/iamahmedgamal/Rafeeq — `texts/Owner-provided.txt`
 
 ## Trademarks
 
