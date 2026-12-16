@@ -10,6 +10,7 @@ import { visibleProfileAsset } from '../utils/profileAssets'
 import { filterPostsByRoom } from '../utils/communityRooms.js'
 import { readCachedProfiles, writeCachedProfiles } from '../utils/communityProfileCache.js'
 import { communityFeedErrorText } from '../utils/communityFeedError.js'
+import { isCommunityAdmin } from '../utils/communityAdmin.js'
 import { publicAppearance } from '../utils/cosmetics'
 import RewardsCenter from './RewardsCenter'
 import { SimilarPostsHint } from './ui/SimilarPostsHint.jsx'
@@ -343,8 +344,16 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     const current = () => active && savedState.current === scope && auth.currentUser?.uid === user?.uid
     if (!user?.email) { setProfile(null); setIsAdminUser(false); return }
     const em = user.email.toLowerCase()
-    if (em === OWNER_EMAIL || OWNER_EMAILS.includes(em)) setIsAdminUser(true)
-    else getDoc(doc(db, 'admins', em)).then(s => { if (current()) setIsAdminUser(s.exists()) }).catch(() => { if (current()) setIsAdminUser(false) })
+    // Root list first (no read), then the grant row, then the staff record: the same order and the same sources the
+    // rules use, so a granted owner is an admin here instead of holding authority the screen never shows.
+    if (isCommunityAdmin({ email: em, ownerEmails: OWNER_EMAILS, ownerEmail: OWNER_EMAIL })) setIsAdminUser(true)
+    else getDoc(doc(db, 'ownerGrants', em)).then(grant => {
+      if (!current()) return
+      const grantActive = grant.exists() && grant.data()?.active === true
+      return getDoc(doc(db, 'admins', em)).then(staff => {
+        if (current()) setIsAdminUser(isCommunityAdmin({ email: em, grantActive, staffExists: staff.exists() }))
+      })
+    }).catch(() => { if (current()) setIsAdminUser(false) })
     getDoc(doc(db, 'communityProfiles', user.uid)).then(s => {
       if (!current()) return
       setProfile(s.exists() ? s.data() : {
