@@ -41,7 +41,10 @@ test('services: a fees field that is not a list is refused, a list is kept', () 
 })
 
 test('transit: an unknown type, a train with no number, and half a coordinate are all refused', () => {
-  assert.deepEqual([...TRANSIT_TYPES], ['hub', 'train', 'metro', 'bus'])
+  // The four kinds the app knows, plus the operator names the bus rows carry in the same field. A type outside the
+  // list is still refused - that is what the assertion below checks.
+  for (const kind of ['hub', 'train', 'metro', 'bus']) assert.ok(TRANSIT_TYPES.includes(kind), kind)
+  assert.equal(TRANSIT_TYPES.includes('plane'), false)
   assert.equal(rowPasses('transitData', { id: 'a', type: 'hub', name: 'محطة' }), true)
   assert.equal(rowPasses('transitData', { id: 'a', type: 'train', no: '986' }), true)
   assert.equal(rowPasses('transitData', { id: 'a', type: 'train' }), false)

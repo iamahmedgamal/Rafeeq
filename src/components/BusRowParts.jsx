@@ -103,7 +103,7 @@ export const COMMUNITY_SOURCE_LINE = 'مصدر مجتمعي غير رسمي — 
 export function BusSourceTierLine({ row }) {
   if (!row || row.hidden === true || row.sourceTier !== 'community') return null
   return (
-    <span data-testid="bus-community-source" className="mt-0.5 block text-[11px] font-normal leading-4 text-slate-500 dark:text-slate-400">
+    <span data-testid="bus-community-source" className="mt-0.5 block text-xs font-normal leading-4 text-slate-500 dark:text-slate-400">
       {COMMUNITY_SOURCE_LINE}
     </span>
   )

@@ -105,8 +105,12 @@ export const ROW_RULES = Object.freeze({
     // there is no date to read), or the row is not shown at all (hidden) and makes no claim to trace. A row that is
     // shown, claims an official document, and carries a blank date with no flag is a row nobody can trace: it still
     // fails here, and it is not in OPTIONAL_BLANK, so silence never passes for a reason.
+    // The rule is about a row that claims a document, not about every row that travels in the collection: a hub, a
+    // station or a train carries no document date and never claimed one. A row that names a source or a tier is the
+    // one that has to say why its date is blank.
+    const claimsDocument = row.source !== undefined || row.sourcePage !== undefined || row.sourceTier !== undefined
     const noDocumentDate = row.sourceDocumentDate === undefined || row.sourceDocumentDate === null || !String(row.sourceDocumentDate).trim()
-    if (noDocumentDate && row.sourceDateUnrecorded !== true && row.sourceTier !== 'community' && row.hidden !== true) return false
+    if (noDocumentDate && claimsDocument && row.sourceDateUnrecorded !== true && row.sourceTier !== 'community' && row.hidden !== true) return false
     if (row.type === 'train' && !(typeof row.no === 'string' && row.no.trim())) return false
     const hasLat = row.lat !== undefined && row.lat !== null
     const hasLng = row.lng !== undefined && row.lng !== null

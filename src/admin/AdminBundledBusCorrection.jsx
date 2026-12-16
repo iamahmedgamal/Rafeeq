@@ -37,7 +37,7 @@ export default function AdminBundledBusCorrection({disabled}){
     return <li key={row.id} data-testid="bundled-row" className="space-y-1 rounded-xl border border-line p-2 text-xs dark:border-night-line">
      <p className="font-bold">{row.no} · {row.type}</p>
      <p className="text-slate-600 dark:text-slate-300">{norm(row.route).slice(0,160)}</p>
-     <p dir="ltr" className="break-all text-[11px] text-slate-500">{row.id}</p>
+     <p dir="ltr" className="break-all text-xs text-slate-500">{row.id}</p>
      {hidden?<p data-testid="bundled-row-hidden" className="font-bold text-amber-800 dark:text-amber-200">صف مخفي، مالوش مصدر. مفيش تصحيح لحد ما يبقى ليه مصدر.</p>
       :dupes.length>1?<div className="space-y-1"><p data-testid="bundled-row-duplicate" className="font-bold text-amber-800 dark:text-amber-200">الرقم ده مطبوع في {dupes.length} صفوف. اختار الصف اللي هتصحّحه:</p><div className="flex flex-wrap gap-1">{dupes.map(other=><Button key={other.id} size="sm" disabled={disabled||busy} onClick={()=>start(other)}>{other.id}</Button>)}</div></div>
       :<Button size="sm" disabled={disabled||busy} onClick={()=>start(row)}>صحّح الصف المدمج</Button>}

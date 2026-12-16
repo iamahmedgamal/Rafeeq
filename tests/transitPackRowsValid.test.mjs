@@ -17,16 +17,20 @@ test('every bundled transit row passes the validator the app runs on a pack', ()
   assert.equal(docs.length, PUBLIC_BUSES.length)
 })
 
-test('a row with no document date needs the row itself to say why it has none', () => {
+test('a row that claims a document and has no date has to say why it has none', () => {
   const base = {id: 'x', type: 'bus', no: '1', route: 'a - b'}
-  assert.notEqual(rowProblem('transitData', {...base, sourceDocumentDate: '2026-03-12'}), 'rule')
-  // shown, no date, nothing said: refused
-  assert.equal(rowProblem('transitData', {...base}), 'rule')
-  assert.equal(rowProblem('transitData', {...base, source: 'https://www.cairo.gov.eg/x.pdf', sourcePage: 3}), 'rule')
+  const cited = {...base, source: 'https://www.cairo.gov.eg/x.pdf', sourcePage: 3}
+  assert.notEqual(rowProblem('transitData', {...cited, sourceDocumentDate: '2026-03-12'}), 'rule')
+  // cites a document, no date, nothing said: refused
+  assert.equal(rowProblem('transitData', {...cited}), 'rule')
+  assert.equal(rowProblem('transitData', {...base, sourceTier: 'official'}), 'rule')
   // each of the three honest answers passes on its own
-  assert.notEqual(rowProblem('transitData', {...base, sourceDateUnrecorded: true}), 'rule')
-  assert.notEqual(rowProblem('transitData', {...base, sourceTier: 'community'}), 'rule')
-  assert.notEqual(rowProblem('transitData', {...base, hidden: true}), 'rule')
+  assert.notEqual(rowProblem('transitData', {...cited, sourceDateUnrecorded: true}), 'rule')
+  assert.notEqual(rowProblem('transitData', {...cited, sourceTier: 'community'}), 'rule')
+  assert.notEqual(rowProblem('transitData', {...cited, hidden: true}), 'rule')
+  // a hub, a station or a train claims no document and is not asked for a date
+  assert.notEqual(rowProblem('transitData', {id: 'h', type: 'hub', hub: 'موقف'}), 'rule')
+  assert.notEqual(rowProblem('transitData', {id: 't', type: 'train', no: '986'}), 'rule')
 })
 
 test('a row that passes only because it is hidden has no source at all and is not in the list', () => {
