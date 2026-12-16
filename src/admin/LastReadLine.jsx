@@ -17,7 +17,9 @@ export default function LastRead({ at, state = 'ready', className = '' }) {
   if (!label) return null
   return (
     <p className={'text-xs leading-6 text-slate-500 dark:text-slate-400 ' + className}>
-      {state === 'error' ? 'آخر قراءة ناجحة: ' : 'آخر قراءة: '}{label}
+      {state === 'error' ? 'آخر قراءة ناجحة: ' : 'آخر قراءة: '}
+      {/* The time is isolated and left-to-right: in an RTL line «20:19» reads as 2019, and the clock is Cairo's. */}
+      <bdi dir="ltr">{label}</bdi> بتوقيت القاهرة
     </p>
   )
 }
