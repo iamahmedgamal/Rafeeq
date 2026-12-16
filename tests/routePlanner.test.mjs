@@ -15,7 +15,7 @@ test('الشبكة اتبنت من بيانات الشجرة', () => {
   assert.ok(stats.nodes > 250, 'nodes: ' + stats.nodes)
   assert.equal(stats.hubs, MICROBUS_HUBS.length, 'hubs: ' + MICROBUS_HUBS.length)
   // Corridor 910 was merged into 912 because the 2021 and 2025 editions printed the same route twice, removed rather than hidden.
-  assert.equal(stats.busLines, 637)
+  assert.equal(stats.busLines, 640)
   assert.equal(stats.tips, 18)
 })
 

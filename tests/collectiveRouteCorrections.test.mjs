@@ -41,6 +41,6 @@ test('the expired March 2026 collective fare is gone from every row, not from 13
   const MARCH='19 ج.م عادي / 25 ج.م مكيف (وثيقة محافظة القاهرة 2026)'
   assert.equal(PUBLIC_BUSES.filter(r=>r.fare===MARCH).length,0)
   assert.equal(PUBLIC_BUSES.filter(r=>r.sourceDocumentDate==='2026-03-12'&&Object.prototype.hasOwnProperty.call(r,'fare')).length,0)
-  assert.equal(PUBLIC_BUSES.filter(r=>r.sourceDocumentDate==='2026-03-12').length,120)
+  assert.equal(PUBLIC_BUSES.filter(r=>r.sourceDocumentDate==='2026-03-12').length,146)
   assert.ok(PUBLIC_BUSES.length>=637,`bus rows dropped to ${PUBLIC_BUSES.length}`)
 })

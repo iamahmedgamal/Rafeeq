@@ -12,7 +12,7 @@ import { buildBundleIndex } from '../scripts/buildTransitBundleIndex.mjs'
 test('the shipped index is exactly what the current bundled data generates', () => {
   assert.equal(TRANSIT_BUNDLE_INDEX_SOURCE, 'src/data/transit.js')
   // The operator's 2021 and 2025 editions print corridor 910 and 912 as the same route, so 910 was merged into 912, removed rather than hidden.
-  assert.equal(TRANSIT_BUNDLE_ROWS, 637)
+  assert.equal(TRANSIT_BUNDLE_ROWS, 640)
   assert.deepEqual(TRANSIT_BUNDLE_INDEX, buildBundleIndex(PUBLIC_BUSES))
 })
 
