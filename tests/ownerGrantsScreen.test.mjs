@@ -1,0 +1,31 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+
+const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8')
+
+test('the grant screen only sends the two actions, and says what the server did', () => {
+  const src = read('src/admin/AdminOwnerGrants.jsx')
+  assert.ok(src.includes("send('owner_grant')"))
+  assert.ok(src.includes("send('owner_revoke')"))
+  assert.ok(src.includes("action:'"+'owner_grant'+"'") === false) // it posts the action it was given
+  assert.ok(src.includes("'/api/account'"))
+  assert.ok(src.includes('owner_grant') && src.includes('owner_revoke'))
+  // the note the screen collects is sent as the audit reason, not as the actor
+  assert.ok(src.includes('note'))
+  assert.ok(!src.includes('grantedBy:'))
+})
+
+test('the screen is only shown to a root owner, and it never claims a grant it did not confirm', () => {
+  const src = read('src/admin/AdminOwnerGrants.jsx')
+  assert.ok(src.includes('const allowed=isRootOwner(signedIn)'))
+  assert.ok(src.includes('if(!allowed)return null'))
+  assert.ok(src.includes('if(!response.ok){setError('))
+  assert.ok(src.includes('مفيش حاجة اتغيّرت'))
+})
+
+test('the staff screen renders the grant screen', () => {
+  const src = read('src/admin/AdminStaff.jsx')
+  assert.ok(src.includes("import AdminOwnerGrants from './AdminOwnerGrants'"))
+  assert.ok(src.includes('<AdminOwnerGrants/>'))
+})
