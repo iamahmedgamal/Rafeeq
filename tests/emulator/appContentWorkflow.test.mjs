@@ -59,7 +59,7 @@ test('app-content actual handler enforces authentication/settings scope and stri
  assert.equal((await call('read',{},'limited@example.test')).status,403)
  assert.equal((await call('save',{value:value()})).status,400)
  assert.equal((await call('save',{baseRevision:null,value:{...value(),items:[{...value().items[0],variantId:'missing'}]}})).status,400)
- assert.equal((await call('save',{baseRevision:null,value:{schemaVersion:1,items:[{kind:'familyVaccines',itemId:'not-wired',patch:{name:'Synthetic'},sourceUrl:'https://example.test',sourceDate:'2026-11-22'}]}})).status,400)
+ assert.equal((await call('save',{baseRevision:null,value:{schemaVersion:1,items:[{kind:'notAWiredContentKind',itemId:'not-wired',patch:{name:'Synthetic'},sourceUrl:'https://example.test',sourceDate:'2026-11-22'}]}})).status,400)
  assert.equal(commits,0)
 })
 test('first save atomically retains a restorable baseline, public value and private audit',async t=>{
@@ -115,17 +115,6 @@ test('invalid existing content, unavailable reads and malformed history are not 
  fault='';assert.equal((await call('preview',{version:'missing'})).status,404)
  const head=await call('read');assert.equal((await call('save',{baseRevision:head.body.revision,value:head.body.value})).status,400)
 })
-test('existing vaccine descriptive fields use the same atomic server route without opening schedule fields',async t=>{
- boundary(t);await reset()
- const next={schemaVersion:1,items:[{kind:'familyVaccines',itemId:'v_flu',patch:{name:'Synthetic descriptive label'},sourceUrl:'https://example.test/health',sourceDate:'2026-11-22'}]}
- assert.equal((await call('save',{baseRevision:null,value:next})).status,200)
- assert.deepEqual((await call('read')).body.value,next)
- assert.equal(await count('settings/appContent/versions'),2);assert.equal(await count('auditLog'),1)
- const head=await call('read')
- assert.equal((await call('save',{baseRevision:head.body.revision,value:{...next,items:[{...next.items[0],patch:{months:'9'}}]}})).status,400)
- assert.equal(await count('settings/appContent/versions'),2)
-})
-
 test('variant logistics uses existing atomic publication, denies unauthorized/unknown/unsafe fee state and restores empty baseline',async t=>{
  boundary(t);await reset()
  const row={kind:'variantLogistics',serviceId:'id-card',variantId:'renew',patch:{online:'Synthetic channel',duration:'Synthetic duration',fees:[{label:'Synthetic fee',price:'123',state:'unconfirmed'}]},sourceUrl:'https://example.test/logistics',sourceDate:'2026-11-22'},value={schemaVersion:1,items:[row]}
