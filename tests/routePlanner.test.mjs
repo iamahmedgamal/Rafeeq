@@ -72,7 +72,10 @@ test('البديل بخط الأتوبيس بيرجع بيانات منظمة، 
   assert.ok(Array.isArray(answer.alternatives) && answer.alternatives.length > 0)
   const bus = answer.alternatives[0]
   assert.equal(bus.mode, 'bus')
-  assert.ok(answer.alternatives.some(a => /^M\d+$/.test(a.line)), 'خط مواصلات مصر المصحح يظهر كبديل منظم')
+  // The M lines are their own rows now, so the Cairo collective one prints with its operator in front of the number
+  // («نقل جماعي M7») instead of a bare «M7» - the screen shows the operator beside the badge, and the planner keeps
+  // the same text so the two M7 lines cannot look identical. The assertion follows that shape.
+  assert.ok(answer.alternatives.some(a => /(?:^|\s)M\d+$/.test(a.line)), 'خط مواصلات مصر المصحح يظهر كبديل منظم')
   assert.equal(bus.scheduleKnown, false)
   assert.doesNotMatch(answer.sentence, /وفيه كمان خط أتوبيس/, 'البديل ما يتكررش في الجملة')
 })
