@@ -15,7 +15,7 @@ const boundary = ({ staff, existing = null, commitOk = true }) => {
   const fetcher = async (url, init = {}) => {
     if (String(url).includes(':commit')) {
       commits.push(JSON.parse(init.body).writes)
-      return { ok: commitOk }
+      return { ok: commitOk, status: commitOk ? 200 : 403, text: async () => 'PERMISSION_DENIED: caller lacks datastore write' }
     }
     if (existing === null) return { ok: false }
     return { ok: true, json: async () => ({ fields: { active: { booleanValue: existing.active === true } } }) }
@@ -72,6 +72,16 @@ test('a revoked owner cannot grant: 403 and no commit, the same refusal a grante
   await handleOwnerGrant({ body: { action: 'owner_revoke', email: 'granted.owner@example.test' } }, r2, b2.deps)
   assert.equal(r2.statusCode, 403)
   assert.equal(b2.commits.length, 0)
+})
+
+test('a refused commit reports the upstream status and message, and still commits nothing', async () => {
+  const r = res()
+  const b = boundary({ staff: { ok: true, email: root, role: 'owner' }, commitOk: false })
+  await handleOwnerGrant({ body: { action: 'owner_grant', email: 'refused@example.test' } }, r, b.deps)
+  assert.equal(r.statusCode, 409)
+  assert.equal(r.body.commit.status, 403)
+  assert.match(r.body.commit.message, /PERMISSION_DENIED/)
+  assert.equal(b.commits.length, 1)
 })
 
 test('no session is 401 and an unavailable service account is 503, both without a write', async () => {

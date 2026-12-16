@@ -23,7 +23,8 @@ test('the screen is only shown to a root owner, and it never claims a grant it d
   // The screen goes through adminApi (API base + signed-in token + preview guard), and it only reports a result
   // after the server answered ok.
   assert.ok(src.includes("adminApi('/api/account'"))
-  assert.ok(src.includes('if(!result.ok){setError('))
+  // A refusal is reported with the commit's own status when the server sent one, so the reason is visible.
+  assert.ok(src.includes('if(!result.ok){const c=result.commit;setError('))
   assert.ok(src.includes('مفيش حاجة اتغيّرت'))
 })
 

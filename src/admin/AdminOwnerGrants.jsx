@@ -29,7 +29,9 @@ export default function AdminOwnerGrants(){
       // Every other admin call goes through adminApi: it resolves the API base, attaches the signed-in token and
       // keeps the preview-readonly guard. A raw fetch here was the reason the server answered Unauthorized.
       const result=await adminApi('/api/account',{action,email:target,note})
-      if(!result.ok){setError(result.error||'الطلب ما اتنفذش.');return}
+      // A refused write says why: the commit's own status and the message Firestore printed travel back with the
+      // error, so «ما اتأكدتش» stops being the whole answer.
+      if(!result.ok){const c=result.commit;setError((result.error||'الطلب ما اتنفذش.')+(c&&c.status?` (commit ${c.status}${c.message?': '+c.message:''})`:''));return}
       setMessage(action==='owner_grant'?`اتمنح. ${target} بقى مالك، والحدث اتسجل في سجل التدقيق.`:`اتلغت منحة ${target}. الصلاحية بتسقط من أول طلب، والحدث اتسجل.`)
       setEmail('');setNote('');await load()
     }catch{setError('الطلب ما وصلش. مفيش حاجة اتغيّرت.')}

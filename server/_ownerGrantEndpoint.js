@@ -35,6 +35,12 @@ export async function runOwnerGrant({
     { path: `ownerAudit/${randomUUID()}`, value: planned.audit }
   ]
   const committed = await commit(writes)
-  if (!committed) return { ok: false, status: 409, error: 'الكتابة ما اتأكدتش.' }
+  // A boolean still means "committed or not"; an object carries the reason so a refusal can be diagnosed
+  // instead of guessed at.
+  const landed = committed === true || committed?.ok === true
+  if (!landed) {
+    const commit = committed && typeof committed === 'object' ? { status: committed.status ?? null, message: committed.message ?? null } : null
+    return { ok: false, status: 409, error: 'الكتابة ما اتأكدتش.', commit }
+  }
   return { ok: true, status: 200, grant: planned.grant, audit: planned.audit }
 }

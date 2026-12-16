@@ -22,6 +22,9 @@ export async function handleOwnerGrant(req, res, { requireStaffFn = requireStaff
     note: typeof req.body?.note === 'string' ? req.body.note : '',
     at: new Date().toISOString(),
     readGrant: email => readOwnerGrant(email, { base, headers, fetcher }),
+    // The commit's own answer is kept, not flattened to a boolean: when Firestore refuses, the status and its
+    // message are the only way to tell a missing permission from a malformed write. No key material and no
+    // token ever leaves this function - only the upstream status and the message Firestore printed.
     commit: async writes => {
       const response = await fetcher(`${base}:commit`, {
         method: 'POST',
@@ -32,10 +35,15 @@ export async function handleOwnerGrant(req, res, { requireStaffFn = requireStaff
           }))
         })
       })
-      return !!(response && response.ok)
+      const ok = !!(response && response.ok)
+      if (ok) return { ok: true, status: response.status || 200, message: null }
+      let message = null
+      try { message = String(await response.text()).replace(/[^\x20-\x7E\u0600-\u06FF]+/g, ' ').slice(0, 300) } catch {}
+      console.error('owner_grant_commit_failed', response && response.status, message)
+      return { ok: false, status: (response && response.status) || 0, message }
     }
   })
-  if (!result.ok) return res.status(result.status).json({ error: result.error })
+  if (!result.ok) return res.status(result.status).json({ error: result.error, ...(result.commit ? { commit: result.commit } : {}) })
   return res.status(200).json({ ok: true, grant: result.grant, audit: result.audit })
 }
 
