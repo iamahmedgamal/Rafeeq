@@ -3,10 +3,17 @@ import { canonicalBrandKey } from '../data/brandAliases'
 
 export default function BrandMark({ brand, size = 'h-16 w-28' }) {
   const logo = BRAND_LOGOS[canonicalBrandKey(brand)]
-  // The plate a brand logo sits on is a surface, not a fixed white: rf-logo-plate keeps it light enough for the
-  // artwork while following the mode (white in light, dimmed in dark, dimmer still in AMOLED). The brand's own
-  // background still wins where the data supplies one.
-  return <span style={logo?.background ? { backgroundColor: logo.background } : undefined} className={`rf-logo-plate flex ${size} max-w-full shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line p-2 dark:border-night-line`} aria-label={logo?.src ? undefined : `اسم ${brand}، لا يتوفر شعار مراجع`}>
-    {logo?.src ? <img src={logo.src} alt={`شعار ${brand}`} className="max-h-full max-w-full object-contain" loading="lazy" decoding="async" /> : <span className="break-words text-center text-xs font-extrabold text-slate-600" dir="auto">{brand}</span>}
+  // 16 Dec, Muse on the owner's word: a brand whose artwork comes in two colours carries both, and the screen picks
+  // one with the mode - an ink mark on the light card, the white mark on the dark one. Those brands sit straight on
+  // the card surface, with no plate of their own. A brand with a single file keeps the plate, because its artwork may
+  // be dark and a dark mark on a dark card would vanish.
+  const paired = Boolean(logo?.srcLight && logo?.srcDark)
+  const plate = paired ? '' : 'rf-logo-plate'
+  return <span style={!paired && logo?.background ? { backgroundColor: logo.background } : undefined} className={`${plate} flex ${size} max-w-full shrink-0 items-center justify-center overflow-hidden rounded-xl p-2 ${paired ? '' : 'border border-line dark:border-night-line'}`} aria-label={logo?.src ? undefined : `اسم ${brand}، لا يتوفر شعار مراجع`}>
+    {logo?.src
+      ? paired
+        ? <><img src={logo.srcLight} alt={`شعار ${brand}`} className="max-h-full max-w-full object-contain dark:hidden" loading="lazy" decoding="async"/><img src={logo.srcDark} alt={`شعار ${brand}`} className="hidden max-h-full max-w-full object-contain dark:block" loading="lazy" decoding="async"/></>
+        : <img src={logo.src} alt={`شعار ${brand}`} className="max-h-full max-w-full object-contain" loading="lazy" decoding="async"/>
+      : <span className="break-words text-center text-xs font-extrabold text-slate-600" dir="auto">{brand}</span>}
   </span>
 }

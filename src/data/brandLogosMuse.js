@@ -3,12 +3,13 @@
 // pageOnly: الصفحة الرسمية موجودة بس مفيش شعار نازل — الشارة بتعرض اسم العلامة نصًّا.
 export const MUSE_BRAND_LOGOS = {
   "abuauf": {
-    src: "/brand-logos/muse-abuauf.png",
+    src: "/brand-logos/brand-abuauf-dark.png",
+    srcLight: "/brand-logos/brand-abuauf-light.png",
+    srcDark: "/brand-logos/brand-abuauf-dark.png",
     title: "Abu Auf",
     source: "https://www.abuauf.com/en",
     identitySource: "https://www.abuauf.com/en",
     provenance: 'first-party',
-    background: '#181818',
     license: {"type":"Trademark artwork; no separate reuse license supplied","restrictions":"Trademark rights remain with their owners. Identification does not imply endorsement."},
     retrievedAt: '2026-12-15',
     originalSha256: "51f03d180835b834fc424344ebbf9c5a5579ae579616a738b5b5db9654f8555b",
@@ -147,12 +148,13 @@ export const MUSE_BRAND_LOGOS = {
     guidelines: null
   },
   "corona": {
-    src: "/brand-logos/muse-corona.png",
+    src: "/brand-logos/brand-corona-dark.png",
+    srcLight: "/brand-logos/brand-corona-light.png",
+    srcDark: "/brand-logos/brand-corona-dark.png",
     title: "Corona",
     source: "https://www.corona.eg/products/bimbo/",
     identitySource: "https://www.corona.eg/products/bimbo/",
     provenance: 'first-party',
-    background: '#181818',
     license: {"type":"Trademark artwork; no separate reuse license supplied","restrictions":"Trademark rights remain with their owners. Identification does not imply endorsement."},
     retrievedAt: '2026-12-15',
     originalSha256: "5cf87c72fbd1e117810447a4a7fadf90c342e2c67380e535fc8fc6fd61855498",
@@ -213,12 +215,13 @@ export const MUSE_BRAND_LOGOS = {
     guidelines: null
   },
   "elano": {
-    src: "/brand-logos/muse-elano.png",
+    src: "/brand-logos/brand-elano-dark.svg",
+    srcLight: "/brand-logos/brand-elano-light.svg",
+    srcDark: "/brand-logos/brand-elano-dark.svg",
     title: "Elano",
     source: "https://elanowater.com/Home/About",
     identitySource: "https://elanowater.com/Home/About",
     provenance: 'first-party',
-    background: '#181818',
     license: {"type":"Trademark artwork; no separate reuse license supplied","restrictions":"Trademark rights remain with their owners. Identification does not imply endorsement."},
     retrievedAt: '2026-12-15',
     originalSha256: "ddd87dc26529d36f50bfc9e8f3ae37195149122dc825ef3d945a2a8122666d79",
@@ -240,12 +243,13 @@ export const MUSE_BRAND_LOGOS = {
     guidelines: null
   },
   "coronachocolate": {
-    src: "/brand-logos/muse-coronachocolate.png",
+    src: "/brand-logos/brand-corona-dark.png",
+    srcLight: "/brand-logos/brand-corona-light.png",
+    srcDark: "/brand-logos/brand-corona-dark.png",
     title: "Corona (chocolate)",
     source: "https://www.corona.eg/products/bimbo/",
     identitySource: "https://www.corona.eg/products/bimbo/",
     provenance: 'first-party',
-    background: '#181818',
     license: {"type":"Trademark artwork; no separate reuse license supplied","restrictions":"Trademark rights remain with their owners. Identification does not imply endorsement."},
     retrievedAt: '2026-12-15',
     originalSha256: "5cf87c72fbd1e117810447a4a7fadf90c342e2c67380e535fc8fc6fd61855498",
