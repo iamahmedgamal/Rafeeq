@@ -4,8 +4,6 @@
 export const MUSE_BRAND_LOGOS = {
   "abuauf": {
     src: "/brand-logos/brand-abuauf-dark.png",
-    srcLight: "/brand-logos/ink-abuaufundefined",
-    srcDark: "/brand-logos/white-abuaufundefined",
     srcLight: "/brand-logos/brand-abuauf-light.png",
     srcDark: "/brand-logos/brand-abuauf-dark.png",
     title: "Abu Auf",
@@ -155,8 +153,6 @@ export const MUSE_BRAND_LOGOS = {
   },
   "corona": {
     src: "/brand-logos/brand-corona-dark.png",
-    srcLight: "/brand-logos/ink-coronaundefined",
-    srcDark: "/brand-logos/white-coronaundefined",
     srcLight: "/brand-logos/brand-corona-light.png",
     srcDark: "/brand-logos/brand-corona-dark.png",
     title: "Corona",
@@ -226,8 +222,6 @@ export const MUSE_BRAND_LOGOS = {
   },
   "elano": {
     src: "/brand-logos/brand-elano-dark.svg",
-    srcLight: "/brand-logos/ink-elanoundefined",
-    srcDark: "/brand-logos/white-elanoundefined",
     srcLight: "/brand-logos/brand-elano-light.svg",
     srcDark: "/brand-logos/brand-elano-dark.svg",
     title: "Elano",
@@ -256,8 +250,6 @@ export const MUSE_BRAND_LOGOS = {
   },
   "coronachocolate": {
     src: "/brand-logos/brand-corona-dark.png",
-    srcLight: "/brand-logos/ink-coronachocolateundefined",
-    srcDark: "/brand-logos/white-coronachocolateundefined",
     srcLight: "/brand-logos/brand-corona-light.png",
     srcDark: "/brand-logos/brand-corona-dark.png",
     title: "Corona (chocolate)",
@@ -340,8 +332,6 @@ export const MUSE_BRAND_LOGOS = {
   },
   "nutella": {
     src: "/brand-logos/brand-nutella-light.png",
-    srcLight: "/brand-logos/ink-nutellaundefined",
-    srcDark: "/brand-logos/white-nutellaundefined",
     srcLight: "/brand-logos/brand-nutella-light.png",
     srcDark: "/brand-logos/brand-nutella-dark.png",
     title: "Nutella",
@@ -357,8 +347,6 @@ export const MUSE_BRAND_LOGOS = {
   },
   "tictac": {
     src: "/brand-logos/brand-tictac.png",
-    srcLight: "/brand-logos/ink-tictacundefined",
-    srcDark: "/brand-logos/white-tictacundefined",
     srcLight: "/brand-logos/brand-tictac.png",
     srcDark: "/brand-logos/brand-tictac.png",
     title: "Tic Tac",
@@ -426,8 +414,6 @@ export const MUSE_BRAND_LOGOS = {
   },
   "closeup": {
     src: "/brand-logos/brand-closeup-light.svg",
-    srcLight: "/brand-logos/ink-closeupundefined",
-    srcDark: "/brand-logos/white-closeupundefined",
     srcLight: "/brand-logos/brand-closeup-light.svg",
     srcDark: "/brand-logos/brand-closeup-dark.png",
     title: "Close Up",

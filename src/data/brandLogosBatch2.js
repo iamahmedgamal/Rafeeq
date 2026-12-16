@@ -136,7 +136,6 @@ export const BATCH2_BRAND_LOGOS = {
       "restrictions": "Trademark rights remain with their owners. Identification does not imply endorsement."
     },
     "retrievedAt": "2026-11-26",
-    "background": "#ffffff",
     "originalSha256": "af64598322dc1dfc28fba9fbe84fe87c0c6eaaafba5dcaa59f4662178966ea3c",
     "displaySha256": "af64598322dc1dfc28fba9fbe84fe87c0c6eaaafba5dcaa59f4662178966ea3c",
     "transformation": "resized to 256x256 PNG on white background",
@@ -224,7 +223,6 @@ export const BATCH2_BRAND_LOGOS = {
       "restrictions": "Trademark rights remain with their owners. Identification does not imply endorsement."
     },
     "retrievedAt": "2026-11-26",
-    "background": "#ffffff",
     "originalSha256": "57d13042ece12963c3cdfc7247ec932c1995da7a7474e686a3cb7588238a94a3",
     "displaySha256": "57d13042ece12963c3cdfc7247ec932c1995da7a7474e686a3cb7588238a94a3",
     "transformation": "resized to 256x256 PNG on white background",
@@ -261,7 +259,6 @@ export const BATCH2_BRAND_LOGOS = {
       "restrictions": "Trademark rights remain with their owners. Identification does not imply endorsement."
     },
     "retrievedAt": "2026-11-26",
-    "background": "#ffffff",
     "originalSha256": "1a69dbca8f4532a3c98f850c2cd9731bf48341da1253096cca22a5cba88eeb31",
     "displaySha256": "1a69dbca8f4532a3c98f850c2cd9731bf48341da1253096cca22a5cba88eeb31",
     "transformation": "resized to 256x256 PNG on white background",
@@ -279,7 +276,6 @@ export const BATCH2_BRAND_LOGOS = {
       "restrictions": "Trademark rights remain with their owners. Identification does not imply endorsement."
     },
     "retrievedAt": "2026-11-26",
-    "background": "#ffffff",
     "originalSha256": "29542e1f0996d3db97526320dd1e61f87344ad9d267deac8a7aa64d973f004d8",
     "displaySha256": "29542e1f0996d3db97526320dd1e61f87344ad9d267deac8a7aa64d973f004d8",
     "transformation": "resized to 256x256 PNG on white background",
@@ -388,7 +384,6 @@ export const BATCH2_BRAND_LOGOS = {
       "restrictions": "Trademark rights remain with their owners. Identification does not imply endorsement."
     },
     "retrievedAt": "2026-11-26",
-    "background": "#ffffff",
     "originalSha256": "fc06b89bc0543568fa2349780f32e40e342a92a5f47354beef76a08f578e9e28",
     "displaySha256": "fc06b89bc0543568fa2349780f32e40e342a92a5f47354beef76a08f578e9e28",
     "transformation": "resized to 256x256 PNG on white background",

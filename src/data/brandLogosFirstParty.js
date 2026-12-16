@@ -187,8 +187,6 @@ export const FIRST_PARTY_BRAND_LOGOS = {
   },
   "sunlight": {
     "src": "/brand-logos/brand-sunlight-light.png",
-    "srcLight": "/brand-logos/ink-sunlightundefined",
-    "srcDark": "/brand-logos/white-sunlightundefined",
     "srcLight": "/brand-logos/brand-sunlight-light.png",
     "srcDark": "/brand-logos/brand-sunlight-dark.png",
     "title": "Sunlight",
