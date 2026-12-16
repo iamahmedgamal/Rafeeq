@@ -12,12 +12,12 @@ test('the restore confirmation names the version and dates it the way the versio
   assert.equal(/\{review\.publishedAt\}/.test(settings), false, 'the raw publish timestamp is not printed')
   assert.equal(/الإصدار \{review\.restore\}/.test(settings), false, 'the bare version id is not printed as the version name')
   assert.match(settings, /versionPublishedAt\(history\.find\(row=>row\.id===review\.restore\)\?\.publishedAt\|\|review\.publishedAt\)/, 'the publish date comes through the formatter')
-  assert.match(settings, /معرّف النسخة <bdi className="break-all">\{versionIdText\(review\.restore\)\}<\/bdi>/, 'the id is labelled the way the versions list labels it')
+  assert.match(settings, /\{at\('معرّف النسخة'\)\} <bdi className="break-all">\{at\(versionIdText\(review\.restore\)\)\}<\/bdi>/, 'the id is labelled the way the versions list labels it')
 })
 
 test('the review stamp is a formatted time, not the stored value', () => {
   assert.equal(/\{review\.value\.reviewedAt\}/.test(settings), false, 'the raw review timestamp is not printed')
-  assert.match(settings, /versionStamp\(review\.value\.reviewedAt, 'وقت المراجعة مش مسجّل'\)/, 'the review time comes through the formatter with its own missing-value wording')
+  assert.match(settings, /versionStamp\(review\.value\.reviewedAt, at\('وقت المراجعة مش مسجّل'\)\)/, 'the review time comes through the formatter with its own missing-value wording')
 })
 
 test('one formatter serves every stamp, with the caller naming what is missing', () => {

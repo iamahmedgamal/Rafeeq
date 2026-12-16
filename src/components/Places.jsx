@@ -35,7 +35,7 @@ export default function Places({id,lang='ar',autoLocate=0}){
   const [gov,setGov]=useState('الكل')
   const [eveOnly,setEveOnly]=useState(false)
   const [favOnly,setFavOnly]=useState(false)
-  const [favPlaces,setFavPlaces]=useState(()=>{try{return JSON.parse(localStorage.getItem('rfq_fav_places')||'[]')}catch{return []}})
+  const [favPlaces,setFavPlaces]=useState(()=>{try{const v=JSON.parse(localStorage.getItem('rfq_fav_places')||'[]');return Array.isArray(v)?v.filter(x=>typeof x==='string'):[]}catch{return []}})
   const [sheetValue,setSheet]=useState(null)
   // مسار المكان غير الرسمي: تحذير قبل فتح الاتجاهات، مرة واحدة لكل مكان (مش كل ضغطة).
   const [warnRoute,setWarnRoute]=useState(null)

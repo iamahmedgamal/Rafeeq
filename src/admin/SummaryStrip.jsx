@@ -2,9 +2,9 @@ import { Badge, Card, fmtNum } from './ui'
 import { ageLabel, isStale, nullState, readCount, readLine, windowLine } from './summaryModel.js'
 
 const fmt = v => fmtNum(v)
-// The numbers the strip has to read before it can call itself complete. Installs is counted here even though it has
-// no cell of its own: it is stated inside the events number, so an unread installs still leaves a real gap.
-const COUNTED = ['usersTotal', 'usersGoogle', 'usersAnonymous', 'usersPassword', 'usersUnsplit', 'installs']
+// The account numbers the strip has to read before it can call itself complete; the opens figure
+// joins them at render time, as whichever of installsProd/installs is actually shown.
+const COUNTED = ['usersTotal', 'usersGoogle', 'usersAnonymous', 'usersPassword', 'usersUnsplit']
 
 // One cell: a label, the number or the state that replaced it, and at most one line under it. A cell that could not
 // be read says one thing in one line; the cause the server gave rides along as the cell's tooltip.
@@ -28,16 +28,22 @@ function Cell({ label, value, why, foot }) {
 export const ENV_STAMPED_FROM = { version: '2.10.55', date: '06/12/2026' }
 export default function SummaryStrip({ summary, state, onRetry }) {
   if (!summary) {
+    // No summary is a state with a way out, not a dead sentence: loading says so, a failed
+    // first read offers the retry instead of leaving the strip empty until the next open.
     return (
-      <Card className="mb-4"><p role="status" className="text-sm text-slate-500 dark:text-slate-400">
-        {state === 'loading' ? 'جاري تحميل الملخص…' : 'الملخص لسه مش متاح. الأرقام هتظهر مع أول قراءة ناجحة.'}
-      </p></Card>)
+      <Card className="mb-4">
+        <p role={state === 'loading' ? 'status' : 'alert'} className="text-sm text-slate-500 dark:text-slate-400">
+          {state === 'loading' ? 'جاري تحميل الملخص…' : 'الملخص لسه مش متاح. الأرقام هتظهر مع أول قراءة ناجحة.'}
+        </p>
+        {onRetry && <p className="mt-2"><button type="button" onClick={onRetry} disabled={state === 'loading'}
+          className="inline-flex min-h-11 items-center rounded-lg border border-line px-3 py-1 text-xs font-bold text-brand disabled:opacity-50 sm:min-h-9 dark:border-night-line dark:text-mint">
+          {state === 'loading' ? 'بيتحمّل…' : 'حاول تاني'}</button></p>}
+      </Card>)
   }
   const s = summary, live = s.live === true
   // A key the server could not count says why, instead of leaving a dash the reader has to interpret. The wording
   // lives in summaryModel, so a cause the server sends with detail still reads the same on every screen.
   const whyOf = key => (s.reason && s.reason[key]) || ''
-  const counts = readCount(COUNTED.map(key => s[key]))
   const total = nullState(s.usersTotal, whyOf('usersTotal'))
   const unsplit = nullState(s.usersUnsplit, whyOf('usersUnsplit'))
   // First opens count production rows only once the server can say so. Until then the number on screen is the old one,
@@ -45,6 +51,10 @@ export default function SummaryStrip({ summary, state, onRetry }) {
   const prodOpens = Number.isFinite(s.installsProd)
   const shownOpens = prodOpens ? s.installsProd : s.installs
   const opens = nullState(shownOpens, prodOpens ? '' : whyOf('installs'))
+  // Completeness counts the opens figure actually on screen: installsProd when the server sent
+  // it, installs otherwise. Counting installs unconditionally called the strip incomplete while
+  // a real production figure was showing (and complete while only the old figure was).
+  const counts = readCount([...COUNTED.map(key => s[key]), shownOpens])
   return (
     <Card className="mb-4">
       <p className="mb-1.5 text-xs font-bold text-slate-600 dark:text-slate-400">الاستخدام</p>

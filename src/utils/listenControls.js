@@ -1,3 +1,4 @@
+import { wt } from './worshipI18n.js'
 // The one button on the listening screen: what it says, and what pressing it does.
 //
 // Ahmed's complaint on the recorded build was that stopping and starting again put the recitation back at the
@@ -8,9 +9,9 @@
 // queue. Nothing here decides the audio itself; the screen maps `action` onto the player.
 export function listenButtonState(state = {}) {
   // Playing is checked first: a stale paused flag must never turn a playing recitation into a resume.
-  if (state.playing) return { label: 'إيقاف', labelEn: 'Stop', action: 'pause' }
-  if (state.paused) return { label: 'استكمال', labelEn: 'Resume', action: 'resume' }
-  return { label: 'تشغيل', labelEn: 'Play', action: 'play' }
+  if (state.playing) return { label: wt("إيقاف"), labelEn: 'Stop', action: 'pause' }
+  if (state.paused) return { label: wt("استكمال"), labelEn: 'Resume', action: 'resume' }
+  return { label: wt("تشغيل"), labelEn: 'Play', action: 'play' }
 }
 
 // Only a fresh start hands the player a new queue. Resuming keeps the one it already has, which is what holds

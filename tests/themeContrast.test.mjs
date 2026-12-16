@@ -72,7 +72,7 @@ test('neither home date line keeps the 80% slate alpha', () => {
 })
 
 test('brass-deep is the darkened value that clears AA on the light paper', () => {
-  assert.match(css, /--c-brass-deep: 131 101 41/)
+  assert.match(css, /--c-brass-deep: 124 95 38/)
 })
 
 test('the profile name goes through the lift, not the raw picker colour', () => {

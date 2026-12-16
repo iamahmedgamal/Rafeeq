@@ -26,7 +26,7 @@ test('the payment row speaks Arabic and never leaves a dash where a state belong
   assert.ok(!src.includes('UID:'), 'no UID: label')
   assert.ok(!/\(\{rq\.days\}d\)/.test(src), 'no latin d suffix on days')
   assert.match(src, /معرّف الحساب:/)
-  assert.match(src, /\(\{rq\.days\} يوم\)/)
+  assert.match(src, /\(\{rq\.days\} \{at\('يوم'\)\}\)/)
   // the two inventory headings name loading and failure instead of printing a dash
   assert.ok(!/filteredCodes\.length:'—'/.test(src))
   assert.ok(!/redemptions\.length:'—'/.test(src))

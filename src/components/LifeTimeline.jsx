@@ -1,7 +1,7 @@
 import { vaultTransaction, VAULT_DOCUMENTS } from '../utils/vaultStorage'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { BookOpen, CalendarClock, ChevronLeft, FileWarning, Sparkles, Syringe, Train, X, Mic, Lock } from 'lucide-react'
+import { BookOpen, CalendarClock, ChevronLeft, FileWarning, Zap, Syringe, Train, X, Mic, Lock } from 'lucide-react'
 import { arabicCount, DAY_COUNT, SCHEDULE_COUNT } from '../utils/arabicCount'
 import { METRO_STATIONS } from '../data/transit'
 import { getCurrentCoords } from '../utils/location'
@@ -144,7 +144,7 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
         style={{ left: pos.x, bottom: pos.y, touchAction: 'none' }}
         className="fixed z-40 grid h-[52px] w-[52px] place-items-center rounded-full border-2 border-white/80 bg-brand text-white shadow-xl transition-transform active:scale-95 dark:border-night-line"
       >
-        <Sparkles size={20} />
+        <Zap size={20} />
         {items.length > 0 && (
           <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-[16px] place-items-center rounded-full bg-amber-500 px-1 text-xs font-extrabold text-nile ring-2 ring-white dark:ring-night">
             {items.length}
@@ -158,7 +158,7 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
             <div className="mx-auto h-1 w-10 rounded-full bg-slate-200 dark:bg-night-line" />
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="grid h-8 w-8 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/20"><Sparkles size={16} /></span>
+                <span className="grid h-8 w-8 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/20"><Zap size={16} /></span>
                 <div>
                   <h3 className="text-sm font-extrabold text-nile dark:text-white">إجراءات سريعة</h3>
                   <p className="text-xs text-slate-500">اختصاراتك اليومية في ضغطة واحدة</p>

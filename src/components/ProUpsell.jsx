@@ -1,3 +1,4 @@
+import { pt } from '../utils/proTravelI18n.js'
 import { createPortal } from 'react-dom'
 import { useEffect, useState } from 'react'
 import { Crown, Lock, X } from 'lucide-react'
@@ -40,7 +41,7 @@ export const OPEN_SUBSCRIPTION_EVENT = OPEN_SUB_EVENT
 
 export function ProLockIcon({ size = 12 }) {
   if (!PRO_UPSELL_ENABLED) return null
-  return <Lock size={size} aria-label="رفيق Pro" className="shrink-0 text-brass" />
+  return <Lock size={size} aria-label={pt('رفيق Pro')} className="shrink-0 text-brass" />
 }
 
 // Mounted once in App. Opens when a locked Pro item is tapped.
@@ -66,7 +67,7 @@ export function ProUpsellHost({ policy, goToAccount, lang = 'ar' }) {
       </div>
       {label&&<p data-pro-locked={label} className="rounded-xl bg-brass/15 px-2.5 py-1.5 text-xs font-extrabold text-nile dark:text-brass">{en ? `«${label}» is Pro` : `«${label}» ضمن رفيق Pro`}</p>}
       <p className="text-xs font-bold">{en ? 'This feature is part of Rafeeq Pro. Subscribe and it opens:' : 'الميزة دي ضمن رفيق Pro. اشترك وهتفتح:'}</p>
-      <ul className="space-y-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{proBenefits(policy).map(line => <li key={line}>• {line}</li>)}</ul>
+      <ul className="space-y-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{proBenefits(policy, lang).map(line => <li key={line}>• {line}</li>)}</ul>
       <button type="button" onClick={() => requestOpenSubscription()} className="rf-grad-btn min-h-11 w-full rounded-xl py-2.5 text-xs font-bold">{en ? 'See the plans and subscribe' : 'شوف الباقات واشترك'}</button>
       <button type="button" onClick={() => setOpen(false)} className="min-h-11 w-full rounded-xl bg-paper py-2 text-xs font-bold text-slate-600 dark:bg-night dark:text-slate-300">{en ? 'Not now' : 'مش دلوقتي'}</button>
     </div>

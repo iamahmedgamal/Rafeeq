@@ -1,4 +1,5 @@
 import { calcQiblaAngle } from './worshipHelpers.js'
+import { wt } from './worshipI18n.js'
 
 const norm360 = (v) => ((v % 360) + 360) % 360
 
@@ -114,7 +115,7 @@ export function qiblaCardState({ coordTag = '', heading = null, headingAt = null
   const declination = knownDeclination ? declinationDeg : 0
   const northRef = knownDeclination ? 'true' : 'magnetic'
   const trueHeading = fresh ? ((heading + declination) % 360 + 360) % 360 : null
-  const northWordsAr = northRef === 'true' ? 'من الشمال' : 'من الشمال المغناطيسي'
+  const northWordsAr = northRef === 'true' ? wt("من الشمال") : wt("من الشمال المغناطيسي")
   const northWordsEn = northRef === 'true' ? 'from north' : 'from magnetic north'
   // The card can report eight reasons, each a state of the device rather than a mood:
   //   live / rough   the sensor is reporting and the number on the card is being followed
@@ -142,14 +143,14 @@ export function qiblaCardState({ coordTag = '', heading = null, headingAt = null
   // sensor that is not there, and no button that fixes a figure-eight.
   const action = reason === 'permission' ? 'enable' : reason === 'denied' || reason === 'stalled' ? 'retry' : null
   const tailAr = {
-    live: ' لفّ الموبايل لحد ما السهم يطلع لفوق.',
-    rough: ' لفّ الموبايل لحد ما السهم يطلع لفوق. البوصلة مش مضبوطة، حرّك الموبايل في الهوا على شكل ٨.',
-    calibrate: ' البوصلة مش مضبوطة، فمفيش سهم دلوقتي. حرّك الموبايل في الهوا على شكل ٨ وبعدها هيرجع.',
-    permission: ' دوس «فعّل البوصلة» عشان يظهر السهم.',
-    denied: ' صلاحية البوصلة مقفولة، فمفيش سهم. افتحها من إعدادات المتصفح للموقع، وبعدين دوس «جرّب تاني».',
-    'no-sensor': ' الموبايل ده مفيهوش بوصلة، فمفيش سهم هنا، والدرجة اللي فوق هي اتجاه القبلة من الشمال.',
-    silent: ' البوصلة ساكتة، مفيش قراءة واصلة منها، فمفيش سهم هنا.',
-    stalled: ' قراءة البوصلة وقفت، فشلت السهم. جرّب تاني، ولو ما اشتغلتش قرّب الموبايل من شباك أو مكان مفتوح.'
+    live: wt(" لفّ الموبايل لحد ما السهم يطلع لفوق."),
+    rough: wt(" لفّ الموبايل لحد ما السهم يطلع لفوق. البوصلة مش مضبوطة، حرّك الموبايل في الهوا على شكل 8."),
+    calibrate: wt(" البوصلة مش مضبوطة، فمفيش سهم دلوقتي. حرّك الموبايل في الهوا على شكل 8 وبعدها هيرجع."),
+    permission: wt(" دوس «فعّل البوصلة» عشان يظهر السهم."),
+    denied: wt(" صلاحية البوصلة مقفولة، فمفيش سهم. افتحها من إعدادات المتصفح للموقع، وبعدين دوس «جرّب تاني»."),
+    'no-sensor': wt(" الموبايل ده مفيهوش بوصلة، فمفيش سهم هنا، والدرجة اللي فوق هي اتجاه القبلة من الشمال."),
+    silent: wt(" البوصلة ساكتة، مفيش قراءة واصلة منها، فمفيش سهم هنا."),
+    stalled: wt(" قراءة البوصلة وقفت، فشلت السهم. جرّب تاني، ولو ما اشتغلتش قرّب الموبايل من شباك أو مكان مفتوح.")
   }
   const tailEn = {
     live: ' Turn the phone until the arrow points up.',
@@ -172,7 +173,7 @@ export function qiblaCardState({ coordTag = '', heading = null, headingAt = null
     trueHeading,
     northRef,
     rotationDeg: fresh ? ((degrees - trueHeading) % 360 + 360) % 360 : null,
-    sentenceAr: `القبلة على ${degrees}° ${northWordsAr}، يعني ناحية ${dirLabel}.${tailAr[reason]}`,
+    sentenceAr: wt("القبلة على {degrees}° {north}، يعني ناحية {dir}.{tail}", {degrees: (degrees), north: (northWordsAr), dir: (dirLabel), tail: (tailAr[reason])}),
     sentenceEn: `The qibla is ${degrees} degrees ${northWordsEn}.${tailEn[reason]}`
   }
 }

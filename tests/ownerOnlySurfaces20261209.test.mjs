@@ -25,7 +25,7 @@ test('the staff screen never loads the list for anyone else, so it cannot show a
 
 test('the Pro grant button is only on screen for the owner', () => {
   assert.ok(admin.includes("canGrantPro={role==='owner'}"), 'the owner flag reaches the community tab')
-  assert.ok(community.includes('export default function AdminCommunity({ onInspectUser, canGrantPro = false })'), 'and defaults to no')
+  assert.ok(community.includes('export default function AdminCommunity({ onInspectUser, canGrantPro = false, lang = \'ar\' })'), 'and defaults to no')
   const calls = community.split('onClick={() => planGrant(uid)}').length - 1
   assert.equal(calls, 1, 'there is exactly one grant button')
   assert.ok(community.includes('{canGrantPro && <button disabled={grantSaving} onClick={() => planGrant(uid)}'), 'and it sits behind the owner flag')

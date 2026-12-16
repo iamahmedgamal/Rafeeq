@@ -9,7 +9,7 @@ test('no dashboard screen decides Pro from the stored profile flag', () => {
   const users = read('src/admin/AdminUsers.jsx')
   const overview = read('src/admin/AdminOverview.jsx')
   // the user panel's badge is derived from the subscription record, the way the app decides it
-  assert.match(admin, /const user360Pro=user360\?proStatusOf\(user360\.sub\):null/)
+  assert.match(admin, /const user360Pro=user360\?proStatusOf\(user360\.sub,lang\):null/)
   assert.match(admin, /const status=computeSubscriptionStatus\(sub\)/)
   assert.ok(!admin.includes("user360.cp.isPro?'PRO':'مجاني'"))
   // a stored flag that disagrees with the record is reported, not silently trusted

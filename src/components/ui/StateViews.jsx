@@ -27,7 +27,7 @@ export function FreshnessBadge({ status, label }) {
   return <StatusBadge label={text} tone={tone} />
 }
 
-export function OfflineBanner({ message = 'أنت تعمل الآن بدون اتصال — يتم عرض البيانات المحفوظة محلياً.' }) {
+export function OfflineBanner({ message = 'مفيش نت دلوقتي، شغال من المحفوظ على موبايلك.' }) {
   return (
     <div className="flex items-center gap-2 rounded-2xl border border-amber-300/70 bg-amber-50 px-3.5 py-2.5 text-xs font-semibold text-amber-950 dark:border-amber-500/30 dark:bg-amber-950/30 dark:text-amber-100">
       <WifiOff aria-hidden="true" size={15} className="shrink-0" />
@@ -111,18 +111,18 @@ export function SectionSwitch({ label, value, onChange, options, grid = false, s
   </div>
 }
 
-export function LoadingState({ text = 'جاري التحميل...' }) {
+export function LoadingState({ text = 'بنجهّزها…' }) {
   return (
     <div className="space-y-3">
-      <div role="status" className="flex items-center justify-center gap-2 rounded-3xl border border-softgray bg-white p-5 text-center shadow-sm dark:border-night-line dark:bg-night-2">
+      <div role="status" className="flex items-center justify-center gap-2 rounded-[20px] border border-softgray bg-white p-5 text-center shadow-sm dark:border-night-line dark:bg-night-2">
         <Loader2 aria-hidden="true" size={18} className="motion-safe:animate-spin text-emerald" />
         <p className="text-xs font-semibold text-slate-500 dark:text-slate-300">{text}</p>
       </div>
       <div className="grid grid-cols-2 gap-3">
-        <div className="rf-skeleton h-24 rounded-3xl" />
-        <div className="rf-skeleton h-24 rounded-3xl" />
+        <div className="rf-skeleton h-24 rounded-[20px]" />
+        <div className="rf-skeleton h-24 rounded-[20px]" />
       </div>
-      <div className="rf-skeleton h-20 rounded-3xl" />
+      <div className="rf-skeleton h-20 rounded-[20px]" />
     </div>
   )
 }
@@ -136,7 +136,7 @@ export function LoadingState({ text = 'جاري التحميل...' }) {
 // sentence under an English heading. A caller that does not pass lang keeps the Arabic default it had before.
 export function EmptyState({ title = 'لسه مفيش حاجة هنا.', description = '', action = null, lang = 'ar' }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-2 rounded-3xl border border-softgray bg-white p-6 text-center shadow-sm dark:border-night-line dark:bg-night-2">
+    <div className="flex flex-col items-center justify-center gap-2 rounded-[20px] border border-softgray bg-white p-6 text-center shadow-sm dark:border-night-line dark:bg-night-2">
       <Inbox size={24} className="text-emerald" />
       <p className="text-sm font-bold text-ink dark:text-softgray">{trEn(title, lang)}</p>
       {description && <p className="max-w-xs text-xs leading-6 text-slate-500 dark:text-slate-400">{trEn(description, lang)}</p>}
@@ -147,7 +147,7 @@ export function EmptyState({ title = 'لسه مفيش حاجة هنا.', descrip
 
 export function ErrorState({ title = 'تعذر إتمام الطلب', description = '', onRetry = null, lang = 'ar' }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-2 rounded-3xl border border-coral/40 bg-white p-6 text-center shadow-sm dark:border-coral/30 dark:bg-night-2">
+    <div className="flex flex-col items-center justify-center gap-2 rounded-[20px] border border-coral/40 bg-white p-6 text-center shadow-sm dark:border-coral/30 dark:bg-night-2">
       <AlertCircle size={24} className="text-coral" />
       <p className="text-sm font-bold text-ink dark:text-softgray">{trEn(title, lang)}</p>
       {description && <p className="max-w-xs text-xs leading-6 text-slate-500 dark:text-slate-400">{trEn(description, lang)}</p>}

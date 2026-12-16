@@ -1,3 +1,5 @@
+import { proTravelText } from './proTravelI18n.js'
+
 // Plain-language Free versus Pro copy. Numbers come from the entitlement policy so they never drift from the limits.
 // Existing data is never removed when a limit is reached.
 export function proComparisonRows(policy, lang = 'ar') {
@@ -19,22 +21,23 @@ export function proLimitMessage(kind, policy, lang = 'ar', isPro = false) {
   const text = (LIMIT_TEXT[key] || LIMIT_TEXT.child || LIMIT_TEXT.document)(policy)
   return lang === 'en' ? text.en : text.ar
 }
-export function proBenefits(policy = {}) {
+export function proBenefits(policy = {}, lang = 'ar') {
   const docs = policy.proDocuments ?? 40
   return Object.freeze([
-  `مستندات أكتر في الخزنة (لحد ${docs}) مع فلتر حسب نوع المستند.`,
-  'حد يومي أعلى لأسئلة مساعد رفيق.',
-  'سمات ألوان وأفاتارات وإطارات حصرية، اسم متوهج، وشارة «رفيق Pro».',
-  'أشكال إضافية لبطاقات رفيق (ذهبي، زمردي، ليلي).',
-  'تعديل منشوراتك في المجتمع في أي وقت (المجاني: أول 15 دقيقة بعد النشر).',
-  'تصدير مصروفاتك كملف CSV وتقرير PDF شهري، ونسخة احتياطية مشفرة للخزنة والمصروفات.'
+  proTravelText(lang, 'مستندات أكتر في الخزنة (لحد {proDocuments}) مع فلتر حسب نوع المستند.', { proDocuments: docs }),
+  proTravelText(lang, 'حد يومي أعلى لأسئلة مساعد رفيق.'),
+  proTravelText(lang, 'سمات ألوان وأفاتارات وإطارات حصرية، اسم متوهج، وشارة «رفيق Pro».'),
+  proTravelText(lang, 'أشكال إضافية لبطاقات رفيق (ذهبي، زمردي، ليلي).'),
+  proTravelText(lang, 'تعديل منشوراتك في المجتمع في أي وقت (المجاني: أول 15 دقيقة بعد النشر).'),
+  proTravelText(lang, 'تصدير مصروفاتك كملف CSV وتقرير PDF شهري، ونسخة احتياطية مشفرة للخزنة والمصروفات.')
 ])
 }
 export const PRO_BENEFITS_AR = proBenefits()
-// Payment requests, plan picker, pay button, proof form and promo code are for Free users, expired users
-// and people in renewal grace. An active Pro user sees no payment UI until Pro actually ends.
-export function shouldShowPayment({ isPro = false, inRenewalGrace = false } = {}) {
-  return !isPro || Boolean(inRenewalGrace)
+// Plans stay visible for everyone, including an active Pro user: renewing or extending must be
+// possible before expiry, not only after Pro ends or inside renewal grace. Callers still hide
+// this while subscription state is loading.
+export function shouldShowPayment() {
+  return true
 }
 
 // Data-stays-saved line under the comparison. The 7-day transition for extra medication schedules exists only where medication features exist.

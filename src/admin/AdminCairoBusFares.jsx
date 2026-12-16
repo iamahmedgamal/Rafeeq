@@ -98,6 +98,7 @@ export default function AdminCairoBusFares() {
       </div>
       <div className="mt-3 space-y-3">
         {loading && <p role="status">جاري التحميل…</p>}
+        {!loading && query.trim() && !shown.length && <p role="status" className="text-sm">مفيش سطر مطابق لبحثك في الجدول المطبوع. امسح البحث تشوف كل السطور.</p>}
         {!loading && shown.map(draft => {
           const problems = draftProblems(draft)
           const changed = draftChanged(draft)

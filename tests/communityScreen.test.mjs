@@ -14,22 +14,22 @@ test('every button on the community screen states a 44 floor', () => {
 
 // A number next to a tab name reads as a total. These are counts of what is loaded, and the line says so.
 test('the tab strip shows server totals, each named as what it counts', () => {
-  assert.match(src, /البوستات\$\{counts\?` \(\$\{counts\.posts\} إجمالي\)`/, 'posts total')
-  assert.match(src, /البلاغات\$\{counts\?` \(\$\{counts\.openReports\} مفتوح\)`/, 'open reports')
-  assert.match(src, /الأعضاء\$\{counts\?` \(\$\{counts\.members\} إجمالي\)`/, 'members total')
-  assert.match(src, /الفلاتر والمحجوز\$\{counts\?` \(\$\{counts\.pendingReviews\} معلّق\)`/, 'pending reviews')
+  assert.match(src, /counts\?at\('البوستات \(\{count\} إجمالي\)',\{count:counts\.posts\}\)/, 'posts total')
+  assert.match(src, /counts\?at\('البلاغات \(\{count\} مفتوح\)',\{count:counts\.openReports\}\)/, 'open reports')
+  assert.match(src, /counts\?at\('الأعضاء \(\{count\} إجمالي\)',\{count:counts\.members\}\)/, 'members total')
+  assert.match(src, /counts\?at\('الفلاتر والمحجوز \(\{count\} معلّق\)',\{count:counts\.pendingReviews\}\)/, 'pending reviews')
 })
 
 // The member-edit review printed each value through JSON.stringify, so the reviewer read quotes and nulls.
 test('the member-edit review shows values, not JSON', () => {
-  assert.match(src, /const valueText=v=>/, 'a readable value helper exists')
-  assert.match(src, /\{valueText\(profileReview\.patch\.expected\[key\]\.value\?\?'غير مسجل'\)\} ← \{valueText\(profileReview\.patch\.after\[key\]\)\}/, 'both sides of the change go through it')
+  assert.match(src, /const valueText=\(v,at\)=>/, 'a readable value helper exists')
+  assert.match(src, /\{valueText\(profileReview\.patch\.expected\[key\]\.value\?\?at\('غير مسجل'\),at\)\} ← \{valueText\(profileReview\.patch\.after\[key\],at\)\}/, 'both sides of the change go through it')
 })
 
 // Arabic dialogs were printing raw English record values.
 test('no raw English status in an Arabic dialog', () => {
-  assert.match(src, /الحالة المقروءة: \{codeLabel\(COMMUNITY_STATUS_LABELS,controlReview\.post\.status\)\}/, 'post status is named in Arabic')
-  assert.match(src, /الهدف: \{\(\{post:'منشور',comment:'تعليق'\}\)\[filterDecision\.review\.targetType\]/, 'target type is named in Arabic')
+  assert.match(src, /at\('الحالة المقروءة:'\)\} \{codeLabel\(COMMUNITY_STATUS_LABELS,controlReview\.post\.status,at\)\}/, 'post status is named in Arabic')
+  assert.match(src, /at\('الهدف:'\)\} \{\(\{post:at\('منشور'\),comment:at\('تعليق'\)\}\)\[filterDecision\.review\.targetType\]/, 'target type is named in Arabic')
 })
 
 // Awarding points moves a member's balance for good. It asks in the panel's own dialog, names the member and the post,
@@ -37,11 +37,11 @@ test('no raw English status in an Arabic dialog', () => {
 test('the points award is a reviewed, named action', () => {
   assert.ok(!/window\.confirm\('اعتماد المنشور كمساهمة مفيدة؟'\)/.test(src), 'the post award no longer asks in the browser')
   assert.ok(!/window\.confirm\('تأكيد إن البلاغ كشف معلومة غلط؟'\)/.test(src), 'the report award no longer asks in the browser')
-  assert.match(src, /<ConfirmModal open=\{!!reportAwardReview\} title="اعتماد بلاغ صحيح"/, 'the report award is a ConfirmModal too')
-  assert.match(src, /<ConfirmModal open=\{!!awardReview\} title="اعتماد مساهمة مفيدة"/, 'the award is a ConfirmModal')
-  assert.match(src, /confirmText="اعتمد المساهمة وامنح النقاط"/, 'the button says what it does')
+  assert.match(src, /<ConfirmModal dir=\{adminDir\(lang\)\} open=\{!!reportAwardReview\} title=\{at\('اعتماد بلاغ صحيح'\)\}/, 'the report award is a ConfirmModal too')
+  assert.match(src, /<ConfirmModal dir=\{adminDir\(lang\)\} open=\{!!awardReview\} title=\{at\('اعتماد مساهمة مفيدة'\)\}/, 'the award is a ConfirmModal')
+  assert.match(src, /confirmText=\{at\('اعتمد المساهمة وامنح النقاط'\)\}/, 'the button says what it does')
   assert.match(src, /awardReview\.post\.authorName\|\|awardReview\.post\.uid/, 'the member is named')
-  assert.match(src, /awardReview\.post\.title\|\|'بدون عنوان'/, 'the post is named')
+  assert.match(src, /awardReview\.post\.title\|\|at\('بدون عنوان'\)/, 'the post is named')
   assert.match(src, /السبب المسجّل: مساهمة مفيدة في المجتمع/, 'the reason is stated')
   assert.match(src, /const commitAward=async\(\)=>\{[\s\S]{0,200}action:'points_post_award',reference:post\.id\}/, 'the confirm calls the award action once')
 })
@@ -57,14 +57,14 @@ test('the numbers explanation is not two sentences run together', () => {
 test('no browser confirm is left, and every discard says what it loses', () => {
   assert.ok(!/window\.confirm/.test(src), 'no window.confirm anywhere on the screen')
   assert.match(src, /const \[discardAsk,setDiscardAsk\]=useState\(null\)/, 'one ask state')
-  assert.match(src, /<ConfirmModal open=\{!!discardAsk\}/, 'the ask is a ConfirmModal')
-  assert.match(src, /cancelText="رجّعني للمسودة"/, 'the safe answer is named and focused')
+  assert.match(src, /<ConfirmModal dir=\{adminDir\(lang\)\} open=\{!!discardAsk\}/, 'the ask is a ConfirmModal')
+  assert.match(src, /cancelText=\{at\('رجّعني للمسودة'\)\}/, 'the safe answer is named and focused')
   for (const kind of ['lists', 'member', 'memberReload', 'dm']) {
     assert.ok(src.includes(`kind:'${kind}'`), `the ${kind} discard opens the ask`)
   }
-  assert.match(src, /lists:'فيه مسودة قوائم مراجعة غير محفوظة/, 'the lists ask names the moderation lists')
-  assert.match(src, /member:'التعديلات على ملف العضو ما اتحفظتش وهتضيع/, 'the member ask says the edits are lost')
-  assert.match(src, /dm:'نص الرسالة اللي كتبته هيتشال/, 'the message ask says the text is lost')
+  assert.match(src, /lists:at\('فيه مسودة قوائم مراجعة غير محفوظة/, 'the lists ask names the moderation lists')
+  assert.match(src, /member:at\('التعديلات على ملف العضو ما اتحفظتش وهتضيع/, 'the member ask says the edits are lost')
+  assert.match(src, /dm:at\('نص الرسالة اللي كتبته هيتشال/, 'the message ask says the text is lost')
 })
 
 // Closing a panel with Escape is the same discard as the cancel button, and it used to be a browser dialog too.

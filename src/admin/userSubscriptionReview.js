@@ -3,7 +3,7 @@ export function captureSubscriptionAction({uid,name='',email='',action,days=30,r
  const addDays=Number(days)
  if(action==='admin_extend'&&(!Number.isInteger(addDays)||addDays<1||addDays>365))throw Error('عدد الأيام لازم يكون من1 إلى365.')
  const written=String(reason||'').trim()
- if(action==='admin_revoke_sub'&&written.length<5)throw Error('سبب سحب Pro مطلوب (٥ حروف على الأقل) وبينتسجل في سجل Pro.')
+ if(action==='admin_revoke_sub'&&written.length<5)throw Error('سبب سحب Pro مطلوب (5 حروف على الأقل) وبينتسجل في سجل Pro.')
  return Object.freeze({uid:String(uid),name:String(name),email:String(email),action,...(action==='admin_extend'?{addDays}:{reason:written})})
 }
 export function subscriptionActionReview(value){

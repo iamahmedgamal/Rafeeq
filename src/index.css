@@ -15,7 +15,7 @@
   --c-mint: 189 229 217;      /* #BDE5D9 */
   --c-mint-wash: 228 242 238; /* #E4F2EE icon tiles */
   --c-brass: 244 185 66;      /* #F4B942 Pro accent */
-  --c-brass-deep: 131 101 41; /* #836529 - was #8A6A2B, which sat at 4.27:1 on the light paper */
+  --c-brass-deep: 124 95 38; /* #7C5F26 — #836529 was 4.29–4.32:1 on the Pro themes darker paper (audit 2026-12-17); this clears 4.5 on every paper */
   --c-ink: 23 42 46;          /* #172A2E body text */
   /* 9 Dec, measured at 390: the page sat at 1.14:1 under the cards - the same one-plane problem as light mode. The
      card is untouched and the page drops to 5 17 19, which is 1.2549:1. Each theme below carries its own night and got
@@ -72,7 +72,9 @@ html.dark { --c-brand-ink: var(--c-brand-light); }
 .dark .text-slate-500:not([class*="dark:text-"]) { color: #8FA8AC; }
 .dark { --rf-brand-text: var(--c-brand-light); }
 /* Muted body text sat at 4.41:1 on white, just under AA; one step darker keeps the hierarchy and clears it */
-.text-slate-500 { color: #5B6B7D; }
+.text-slate-500 { color: #4E666A; } /* was #5B6B7D: 4.31–4.34:1 on the 12 Pro papers, which are darker than classic */
+/* brand as light-mode text: raw brand is 4.19–4.49:1 on six Pro papers; brand-ink is the same hue stepped for text */
+html:not(.dark) .text-brand, html:not(.dark) .text-emerald { color: rgb(var(--c-brand-ink)); }
 /* Coral is not a theme token: it is one hardcoded hex in tailwind.config, so it cannot follow the theme.
    #B4553F carries white at 4.87:1 as a fill; coral used as text needs its own value per mode.
    These two rules must stay below @tailwind utilities: same specificity, last wins, so moving them up
@@ -176,7 +178,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .rf-primary, .rf-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; border-radius: 15px; padding: 12px 18px; font-size: 12px; font-weight: 800; text-decoration: none; }
 .rf-primary { background: var(--rf-emerald); color: white; box-shadow: 0 8px 20px rgba(22,139,120,.18); }
 .rf-secondary { border: 1px solid var(--rf-border); background: var(--rf-surface); color: var(--rf-teal); }
-.rf-proof { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 26px; color: #708083; font-size: 11px; }
+.rf-proof { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 26px; color: #52707A; font-size: 12.5px; }
 .rf-proof span { display: inline-flex; align-items: center; gap: 7px; }
 .rf-proof svg { color: var(--rf-emerald); }
 .rf-hero-art { position: relative; display: flex; align-items: center; justify-content: center; min-height: 350px; border: 1px solid #DDE5E0; border-radius: 36px; background: #EEF3EF; padding: 22px; }
@@ -184,24 +186,24 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .rf-art-note { position: absolute; right: -14px; bottom: 22px; display: flex; align-items: center; gap: 10px; border: 1px solid var(--rf-border); border-radius: 16px; background: var(--rf-surface); padding: 11px 14px; box-shadow: var(--rf-shadow); }
 .rf-note-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; background: #E2F1EC; color: var(--rf-emerald); }
 .rf-art-note b, .rf-art-note small { display: block; }
-.rf-art-note b { color: var(--rf-teal); font-size: 11px; }
-.rf-art-note small { margin-top: 3px; color: #778689; font-size: 9px; }
+.rf-art-note b { color: var(--rf-teal); font-size: 12.5px; }
+.rf-art-note small { margin-top: 3px; color: #52707A; font-size: 12px; }
 .rf-intro-strip { display: flex; align-items: center; justify-content: space-between; gap: 20px; max-width: 1132px; margin: 0 auto 76px; border: 1px solid var(--rf-border); border-radius: 20px; background: var(--rf-surface); padding: 17px 22px; }
 .rf-intro-strip div { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .rf-intro-strip b { color: var(--rf-teal); font-size: 12px; }
-.rf-intro-strip span { color: #718083; font-size: 11px; line-height: 1.8; }
+.rf-intro-strip span { color: #52707A; font-size: 12.5px; line-height: 1.8; }
 .rf-strip-mark { display: grid; flex: 0 0 34px; height: 34px; place-items: center; border-radius: 11px; background: var(--rf-teal); color: white !important; font-weight: 800; }
 .rf-section { max-width: 1132px; margin: auto; padding: 0 24px 86px; }
 .rf-section-heading { margin-bottom: 28px; text-align: center; }
 .rf-section-heading h2, .rf-how h2, .rf-install h2 { margin: 10px 0 8px; color: var(--rf-teal); font-size: clamp(24px, 3vw, 34px); font-weight: 800; }
-.rf-section-heading p, .rf-how > div:first-child p, .rf-install p { color: #718083; font-size: 12px; line-height: 2; }
+.rf-section-heading p, .rf-how > div:first-child p, .rf-install p { color: #52707A; font-size: 12px; line-height: 2; }
 .rf-feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
 .rf-feature { position: relative; min-height: 190px; overflow: hidden; border: 1px solid var(--rf-border); border-radius: 23px; background: var(--rf-surface); padding: 20px; transition: transform .2s ease, box-shadow .2s ease; }
 .rf-feature:hover { transform: translateY(-3px); box-shadow: var(--rf-shadow); }
 .rf-feature-icon { display: grid; width: 43px; height: 43px; place-items: center; border-radius: 14px; color: var(--rf-emerald); background: #E5F2EE; }
 .rf-tone-1 { color: #8175AD; background: #F0EDF7; } .rf-tone-2 { color: #D77E6D; background: #FAEEEA; } .rf-tone-3 { color: #B18A43; background: #F7F1E4; } .rf-tone-4 { color: #6488B9; background: #EDF2F8; } .rf-tone-5 { color: #4F8C70; background: #EAF2EC; }
 .rf-feature h3 { margin-top: 15px; color: var(--rf-teal); font-size: 13px; font-weight: 800; }
-.rf-feature p { margin-top: 7px; color: #718083; font-size: 11px; line-height: 1.9; }
+.rf-feature p { margin-top: 7px; color: #52707A; font-size: 12.5px; line-height: 1.9; }
 .rf-feature-index { position: absolute; left: 16px; bottom: 10px; color: #DDE5E0; font-size: 22px; font-weight: 800; }
 .rf-how { display: grid; grid-template-columns: .9fr 1.1fr; gap: 55px; align-items: center; background: #EAF1ED; padding: 64px max(24px, calc((100% - 1084px)/2)); }
 .rf-steps { display: grid; gap: 11px; }
@@ -209,31 +211,31 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .rf-steps > div > b { color: var(--rf-emerald); font-size: 18px; }
 .rf-steps strong, .rf-steps small { display: block; }
 .rf-steps strong { color: var(--rf-teal); font-size: 12px; }
-.rf-steps small { margin-top: 4px; color: #718083; font-size: 10px; }
+.rf-steps small { margin-top: 4px; color: #52707A; font-size: 12.5px; }
 .rf-install { display: flex; align-items: center; justify-content: space-between; gap: 35px; max-width: 1084px; margin: auto; padding: 76px 24px; }
 .rf-install > div:first-child { max-width: 610px; }
 .rf-install .rf-primary { margin-top: 18px; }
 .rf-install-card { display: flex; min-width: 185px; flex-direction: column; align-items: center; border: 1px solid var(--rf-border); border-radius: 24px; background: var(--rf-surface); padding: 22px; box-shadow: var(--rf-shadow); }
 .rf-install-card img { width: 76px; height: 76px; border-radius: 21px; }
 .rf-install-card strong { margin-top: 10px; color: var(--rf-teal); font-size: 16px; }
-.rf-install-card span { margin-top: 4px; color: var(--rf-emerald); font-size: 10px; font-weight: 700; }
-.rf-install-card small { margin-top: 12px; color: #849194; font-size: 9px; }
+.rf-install-card span { margin-top: 4px; color: var(--rf-emerald); font-size: 12px; font-weight: 700; }
+.rf-install-card small { margin-top: 12px; color: #52707A; font-size: 12px; }
 .rf-privacy { max-width: 1084px; margin: 0 auto 65px; border: 1px solid var(--rf-border); border-radius: 22px; background: var(--rf-surface); padding: 20px; }
 .rf-privacy > div:first-child { display: flex; align-items: flex-start; gap: 13px; }
 .rf-privacy > div:first-child > svg { flex: 0 0 auto; color: var(--rf-emerald); }
 .rf-privacy h2 { color: var(--rf-teal); font-size: 13px; font-weight: 800; }
-.rf-privacy p { margin-top: 6px; color: #718083; font-size: 11px; line-height: 1.9; }
-.rf-privacy > button { display: inline-flex; align-items: center; gap: 7px; margin: 14px 34px 0; color: var(--rf-emerald); font-size: 11px; font-weight: 800; }
+.rf-privacy p { margin-top: 6px; color: #52707A; font-size: 12.5px; line-height: 1.9; }
+.rf-privacy > button { display: inline-flex; align-items: center; gap: 7px; margin: 14px 34px 0; color: var(--rf-emerald); font-size: 12.5px; font-weight: 800; }
 .rf-privacy-detail { margin-top: 12px; border-top: 1px solid var(--rf-border); padding-top: 12px; }
 .rf-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; border-top: 1px solid var(--rf-border); padding: 25px max(24px, calc((100% - 1084px)/2)); }
 .rf-footer-brand { display: flex; align-items: center; gap: 9px; }
 .rf-footer-brand img { width: 38px; height: 38px; border-radius: 12px; }
 .rf-footer-brand b, .rf-footer-brand small { display: block; }
 .rf-footer-brand b { color: var(--rf-teal); font-size: 13px; }
-.rf-footer-brand small { margin-top: 3px; color: #718083; font-size: 9px; }
-.rf-footer-links { display: flex; gap: 16px; font-size: 10px; font-weight: 700; }
+.rf-footer-brand small { margin-top: 3px; color: #52707A; font-size: 12px; }
+.rf-footer-links { display: flex; gap: 16px; font-size: 12.5px; font-weight: 700; }
 .rf-footer-links a { color: var(--rf-emerald); text-decoration: none; }
-.rf-footer > p { width: 100%; color: #879396; font-size: 9px; }
+.rf-footer > p { width: 100%; color: #52707A; font-size: 12px; }
 @media (max-width: 760px) {
   .rf-hero { grid-template-columns: 1fr; gap: 34px; min-height: 0; padding-top: 40px; }
   .rf-hero h1 { font-size: clamp(36px, 10vw, 48px); }
@@ -331,25 +333,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
    the movement goes. */
 /* 10 Dec: the mark sat 6px above the tab bar and a tap on its lower half landed on the tab underneath it, so the
    assistant opened the profile screen. It now clears the bar by a full button height and sits above the nav. */
-.rf-ask-entry { position: fixed; inset-inline-end: 14px; bottom: calc(env(safe-area-inset-bottom, 0px) + 104px); z-index: 45; display: block; }
-.rf-ask-entry-btn { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
-  border: 1px solid rgb(var(--c-line)); background: #fff; box-shadow: 0 8px 20px rgb(18 63 70 / .18); }
-.dark .rf-ask-entry-btn { border-color: rgb(var(--c-night-line)); background: rgb(var(--c-night-2)); }
-@keyframes rf-ask-pulse { 0% { transform: scale(1); opacity: .55; } 70%, 100% { transform: scale(1.45); opacity: 0; } }
+.rf-ask-entry-btn { position: relative; display: inline-flex; align-items: center; gap: 8px; min-width: 44px; min-height: 48px; padding-block: 6px; padding-inline: 12px 16px; border-radius: 999px;
+  border: 1px solid rgb(var(--c-brand)); background: rgb(var(--c-nile)); color: #fff; box-shadow: 0 8px 20px rgb(18 63 70 / .25); cursor: pointer; }
+.rf-ask-entry-label { font-size: 15px; font-weight: 800; line-height: 1; white-space: nowrap; }
+.dark .rf-ask-entry-btn { border-color: rgb(var(--c-mint, 189 229 217)); background: rgb(var(--c-nile)); color: #fff; }
 /* 10 Dec, Ahmed: the ask mark floats above the tab bar with a slow ring that grows and fades, so it reads as a
    live door and not a badge. It stops with the same reduced-motion switch as the inner pulse. */
-@keyframes rf-ask-fab { 0% { box-shadow: 0 0 0 0 rgb(var(--c-brand) / .45); } 70%, 100% { box-shadow: 0 0 0 14px rgb(var(--c-brand) / 0); } }
-.rf-ask-fab { animation: rf-ask-fab 2.8s cubic-bezier(.2,.7,.3,1) infinite; }
-.rf-ask-entry-pulse { position: absolute; inset: -1px; border-radius: 50%; border: 2px solid rgb(var(--c-brand) / .55);
-  opacity: 0; pointer-events: none; animation: rf-ask-pulse 2.6s cubic-bezier(.2,.7,.3,1) infinite; }
-/* Inside the shelf the mark is laid out, not floating: static position, and the hint sits beside it on the start
-   side instead of above it, where the shelf has no room and the card above must stay clear. */
+/* Ahmed 17 Dec: no permanent pulse — the labelled pill says what it is. */
+/* Inside the shelf the pill is laid out, not floating: static position. */
 .rf-ask-entry-inline { position: static; inset: auto; display: flex; align-items: center; gap: 8px; }
-.rf-ask-entry-inline .rf-ask-entry-hint { position: static; inset-inline-end: auto; bottom: auto; order: -1; box-shadow: none; }
-.rf-ask-entry-hint { position: absolute; inset-inline-end: 0; bottom: calc(100% + 8px); width: max-content; max-width: 10rem;
-  border-radius: 12px; background: rgb(var(--c-nile)); color: #fff; padding: 6px 10px; font-size: 12px; font-weight: 700;
-  line-height: 18px; box-shadow: 0 6px 16px rgb(18 63 70 / .25); pointer-events: none; }
-@media (prefers-reduced-motion: reduce) { .rf-ask-entry-pulse { animation: none; opacity: 0; } }
 @keyframes rf-pulse-ring { 0%, 100% { box-shadow: 0 0 0 0 rgba(244,185,66,.55); } 50% { box-shadow: 0 0 0 5px rgba(244,185,66,0); } }
 @keyframes rf-float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-2px) rotate(3deg); } }
 .rf-av-flame { animation: rf-flame 1.9s ease-in-out infinite; }
@@ -430,8 +422,13 @@ html.amoled {
   padding: 19px 16px 15px; border: 1px solid rgb(var(--c-line)); border-bottom: 1px solid rgb(var(--c-brass) / .55); border-radius: 20px;
   background: rgb(var(--c-nile)); color: #fff;
   background-image: var(--rf-card-overlay, none), var(--rf-card-photo, none);
-  background-size: cover; background-position: center; }
-.rf-prayer-body.rf-has-photo { --rf-card-overlay: linear-gradient(180deg, rgb(0 0 0 / .20), rgb(0 0 0 / .55)); }
+  /* Muse, 16 Dec: the agreed 1200x498 crop is never re-cropped by cover. The photo keeps the
+     card's full height and its building edge; a wider card extends the empty sky on the right,
+     and a narrower one loses sky only, so the minaret stays complete at every width. */
+  background-repeat: no-repeat;
+  background-size: 100% 100%, auto 100%;
+  background-position: center, left center; }
+.rf-prayer-body.rf-has-photo { background-color: #07131B; --rf-card-overlay: linear-gradient(180deg, rgb(0 0 0 / .20), rgb(0 0 0 / .55)); }
 .dark .rf-prayer-body { border-color: rgb(var(--c-night-line)); border-bottom-color: rgb(var(--c-brass) / .45); }
 /* Keep every descendant legible over the brand surface, even when it has a local text-color utility. */
 .rf-prayer-body * { color: #fff !important; }
@@ -507,7 +504,9 @@ html.amoled {
 }
 
 /* V1.5.0 OLED Pure Black Mode & Pro Frame Animations */
-.dark[data-oled="true"] {
+/* Audit 2026-12-17: RafeeqRoot toggles the `amoled` class, never data-oled — the pure-black
+   surfaces below were unreachable and AMOLED rendered as ordinary dark. */
+html.amoled.dark, .dark[data-oled="true"] {
   --c-night: 0 0 0;
   --c-night-2: 10 10 12;
   --c-night-line: 32 34 38;
@@ -602,8 +601,11 @@ html.amoled {
 }
 /* Contrast floor inside the dashboard. Muted text there was Tailwind's slate-400 (#94a3b8): 2.56:1 on white and
    2.9:1 on the paper surface, both under the 4.5:1 minimum for body text, which is why small grey labels read as
-   washed out. #5b6b7f measures 5.43:1 on white and 4.94:1 on paper. The dark theme keeps its own light tone. */
-.rf-admin-shell:not(.dark) .text-slate-400 { color: #5b6b7f; }
+   washed out. #546C70 measures 5.43:1 on white and 4.94:1 on paper. The dark theme keeps its own light tone. */
+.rf-admin-shell:not(.dark) .text-slate-400 { color: #546C70; }
+/* Same measured floor for the light app itself (accessibility audit 16 Dec): slate-400 body text
+   outside the dashboard measured the same 2.56:1 on white. Dark keeps its own tone above. */
+html:not(.dark) .text-slate-400 { color: #546C70; }
 .rf-admin-shell {
   background:
     radial-gradient(ellipse at 100% 0%, rgb(var(--c-brand) / .08), transparent 38%),
@@ -901,7 +903,7 @@ html.rf-app-on[data-theme="classic"]:not(.dark) .rf-appbar .rf-icon-btn:hover{ba
 html.rf-app-on[data-theme="classic"]:not(.dark) .rf-home-intro{background:#FFFFFF}
 
 /* Release 2.10.49 — shared, accessible surface system. Keep existing component behavior. */
-.rf-home-intro { padding: 16px; border: 1px solid rgb(var(--c-line)); border-radius: 24px; background: linear-gradient(145deg, rgb(var(--c-mint-wash) / .8), rgb(var(--c-paper))); }
+.rf-home-intro { padding: 14px; border: 1px solid rgb(var(--c-line)); border-radius: 24px; background: linear-gradient(145deg, rgb(var(--c-mint-wash) / .8), rgb(var(--c-paper))); }
 .dark .rf-home-intro { border-color: rgb(var(--c-night-line)); background: linear-gradient(145deg, rgb(var(--c-brand) / .17), rgb(var(--c-night-2))); }
 html.amoled .rf-home-intro { background: #080808; border-color: #282828; }
 /* AMOLED is a mode, not a dark skin: the page and every card sit at true black, and separation comes from a
@@ -1497,7 +1499,7 @@ button.rf-a-card:hover { transform: none; box-shadow: none !important; }
    colons are half-opacity in their own narrow cell. tabular-nums alone is not enough (v5 spec §1.2). */
 .rf-prayer-timer { display: flex; align-items: center; direction: ltr; font-size: 32px; font-weight: 700; letter-spacing: 0; font-variant-numeric: tabular-nums; color: #fff; }
 .rf-prayer-digit { display: inline-block; width: .63em; text-align: center; }
-.rf-prayer-colon { display: inline-block; width: .32em; text-align: center; opacity: .5; font-weight: 600; }
+.rf-prayer-colon { display: inline-block; width: .32em; text-align: center; opacity: .78; font-weight: 600; }
 /* The live line: one 20dp line in a fixed 326dp box, so a Friday and a fasting day do not move the card. */
 .rf-prayer-live { width: 100%; max-width: 100%; height: 32px; line-height: 32px; font-size: 14px; font-weight: 500; letter-spacing: .1px; color: #fff; text-align: right; white-space: nowrap; }
 /* Muse, 13 Dec: the live line is white all the way through; the occasion keeps its weight, not a colour of its own. */

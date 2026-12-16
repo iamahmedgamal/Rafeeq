@@ -12,6 +12,11 @@ const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/C
 // figure, a date or a claim about the world does, and the source is the reviewer's answer to "how do you know".
 const LIVE_FACTUAL = /\d|حكوم|وزار|جهة رسمية|قانون|رسمي|بموجب|يجب|ممنوع|مسموح|جنيه|%/
 const FIELDS = ['title', 'titleEn', 'description', 'descriptionEn', 'maintenance', 'maintenanceEn']
+// Ahmed 2026-12-17: one calm name per family. A dashboard title saved before the
+// unification must not resurrect a retired label on the home cards.
+export const BANNED_LABELS = ['بدّل منتجك', 'دليل المنتجات والمقاطعة', 'مقاطعة المنتجات', 'دليل المنتجات والبدائل', 'ورقك ومصالحك', 'ورقك والمصالح']
+export const isBannedLabel = value => typeof value === 'string' && BANNED_LABELS.includes(value.trim())
+const label = (value, limit) => { const v = text(value, limit); return isBannedLabel(v) ? '' : v }
 export const liveNeedsSource = row => FIELDS.some(key => typeof row?.[key] === 'string' && LIVE_FACTUAL.test(row[key]))
 
 // Who last reviewed these labels and when, taken from the session rather than typed.
@@ -40,7 +45,7 @@ export function liveConfiguration(raw) {
     cards.push({
       id:row.id, hidden:row.hidden===true && !['emergency','services','worship'].includes(row.id),
       ...(state ? { state, maintenance:text(row.maintenance,180), maintenanceEn:text(row.maintenanceEn,180) } : {}),
-      title:text(row.title,65), titleEn:text(row.titleEn,65),
+      title:label(row.title,65), titleEn:label(row.titleEn,65),
       description:text(row.description,140), descriptionEn:text(row.descriptionEn,140),
       ...(isValidHttpsUrl(row.source) ? { source: row.source } : {})
     })

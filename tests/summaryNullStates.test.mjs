@@ -22,7 +22,7 @@ test('the strip renders the state instead of a dash and carries the count of rea
   assert.ok(!strip.includes("'—'"), 'no bare dash is left standing for an unread number')
   assert.ok(strip.includes('nullState(value, why)'), 'the cell renders the state through the one helper')
   assert.ok(strip.includes('{readLine(counts)}'))
-  assert.ok(strip.includes('readCount(COUNTED'), 'the read count covers every number the strip states')
+  assert.ok(strip.includes('readCount([...COUNTED.map(key => s[key]), shownOpens])'), 'the read count covers every number the strip states, counting the opens figure actually shown')
 })
 
 test('a key waiting on other keys reads as blocked, not as a failure', () => {

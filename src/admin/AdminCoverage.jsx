@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { adminDir, adminText } from './adminI18n.js'
 
 // Read-only, static map of what staff can change from the dashboard vs what needs an app release.
 // Hand-maintained from the source tree: it is not a live check and not a guarantee for every field.
@@ -6,7 +7,6 @@ export const EDITABLE_COVERAGE = [
   { area: 'الخدمات والأسعار والأوراق', where: 'الأسعار / الرادار / الاستيراد', live: true, note: 'التعديل بيتدمج فوق بيانات التطبيق. حالات الخدمة المتفرعة ليها نص خاص ممكن مايتأثرش.' },
   { area: 'دليل المدارس (القائمة)', where: 'المدارس / الاستيراد', live: true, note: 'القراءة على دفعات 100 سجل. البحث في الدفعات المحمّلة. إزالة السجل السحابي بمراجعة تعارض، مش إخفاء المدرسة من كل المصادر.' },
   { area: 'المواصلات والقطارات والخطوط', where: 'المواصلات', live: true, note: '' },
-  { area: 'أدلة العائلة', where: 'العائلة / الرادار', live: true, note: '' },
   { area: 'المنتجات', where: 'المنتجات', live: true, note: '' },
   { area: 'الصلاة والإعدادات', where: 'الإعدادات', live: true, note: '' },
   { area: 'كروت الموقع ورسائل القطارات', where: 'محتوى الموقع', live: true, note: 'سبع كروت وملاحظات القطارات فقط.' },
@@ -20,21 +20,22 @@ export const EDITABLE_COVERAGE = [
   { area: 'الصفحة الرئيسية للموقع: العنوان والأسئلة والأسعار والتحميل والتذييل', where: 'الموقع / الإعدادات / الإصدارات', live: true, note: 'الحقول المعروضة فقط. صفحات الخصوصية والحذف والقوالب المولدة تحتاج نشر ويب، مش APK.' },
 ]
 
-export default function AdminCoverage() {
+export default function AdminCoverage({lang='ar'}={}) {
+  const at=(ar,vars)=>adminText(lang,ar,vars)
   const [open, setOpen] = useState(false)
   return (
-    <div className="rounded-2xl border border-brass/40 bg-brass/10 p-3 text-xs" data-testid="admin-coverage">
+    <div dir={adminDir(lang)} className="rounded-2xl border border-brass/40 bg-brass/10 p-3 text-xs" data-testid="admin-coverage">
       <button type="button" onClick={() => setOpen(o => !o)} className="w-full text-start font-bold text-nile dark:text-brass">
-        إيه اللي يتعدل من اللوحة وإيه اللي محتاج إصدار؟ {open ? '▲' : '▼'}
+        {at('إيه اللي يتعدل من اللوحة وإيه اللي محتاج إصدار؟')} {open ? '▲' : '▼'}
       </button>
       {open && (
         <div className="mt-2 space-y-1.5">
-          <p className="opacity-80">قائمة يدوية للقراءة بس، مش فحص حي. مش معناها إن كل حقل في القسم قابل للتعديل.</p>
+          <p className="opacity-80">{at('قائمة يدوية للقراءة بس، مش فحص حي. مش معناها إن كل حقل في القسم قابل للتعديل.')}</p>
           {EDITABLE_COVERAGE.map(r => (
             <div key={r.area} className="space-y-1 rounded-xl bg-white/60 p-2 dark:bg-white/5">
-              <div className="font-bold">{r.area}</div>
-              <span className={'inline-block max-w-full rounded-full px-2 py-0.5 font-bold ' + (r.live ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800')}>{r.live ? 'من اللوحة: ' + r.where : 'إصدار فقط'}</span>
-              {r.note && <div className="opacity-75">{r.note}</div>}
+              <div className="font-bold">{at(r.area)}</div>
+              <span className={'inline-block max-w-full rounded-full px-2 py-0.5 font-bold ' + (r.live ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800')}>{r.live ? at('من اللوحة: {where}',{where:at(r.where)}) : at('إصدار فقط')}</span>
+              {r.note && <div className="opacity-75">{at(r.note)}</div>}
             </div>
           ))}
         </div>

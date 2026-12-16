@@ -1,6 +1,7 @@
 // بطاقات بتتحسب من بيانات المستخدم نفسه على الجهاز. مفيش رقم منشور بيتكتب هنا كأنه معلن: كل رقم جاي من
 // صف محفوظ، والبطاقة بتقول تاريخ الصف. ولو الصف مش موجود البطاقة ما بتطلعش خالص، بدل ما تطلع فاضية.
 import { missingTripDocs } from './tripPapers.js'
+import { loadGoals } from './goalsStore.js'
 
 // العربي مش بيقول «3 مشوار»: واحد، اتنين، من 3 لـ10، وبعد كده مفرد.
 const count = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : n >= 3 && n <= 10 ? `${n} ${few}` : `${n} ${many}`)
@@ -130,7 +131,7 @@ export function readPersonalCards(today) {
   return personalCards({
     budget: read('rfq_household_budget_history', []),
     transit: read('rfq_transit_expense_log', []),
-    goals: read('rafeeq_life_goals_v1', []),
+    goals: loadGoals(),
     khatmah: read('rfq_khatmah_done', {})
   }, today)
 }

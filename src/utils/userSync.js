@@ -16,8 +16,10 @@ export const SYNC_COLLECTIONS = Object.freeze({
   expenses: 'expenses',   // one document per spent amount
   budgets: 'budgets',     // one document per month, single-value settings only
   khatma: 'khatma',       // one document per day read
-  family: 'family',       // one document per family record
-  meds: 'meds',           // one document per medication
+  // family/meds («بيتك», cancelled in both variants 2026-12-13) are deliberately
+  // absent: no local source writes them, and reading them every sync only
+  // resurrects counts of a removed section. Old remote docs stay untouched
+  // until account deletion removes them.
 })
 
 // The local keys that hold user data today. Each entry says where the value goes.

@@ -1,4 +1,5 @@
 import { durationAr } from '../utils/durationAr.js'
+import { getSavedLang } from '../utils/i18nData'
 import SourcesLink from './SourcesLink'
 import { arDate } from '../utils/dateFormat'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -8,10 +9,14 @@ import { ActiveFiltersChip } from './ui/ActiveFiltersChip'
 import { fetchEnrSeats } from '../utils/enrSeats.js'
 import { enrStationId } from '../data/enrStations.js'
 import { trEn } from '../utils/i18nContent'
+import ShareCardButton from './ShareCardButton'
+import { trainCardSpec } from '../utils/shareCardSpecs'
 import {
   ENR_CLASS_ORDER, cairoReadWords, cairoStamp, dayHasNothingOnSale, enrClassAr, enrPlaceAr, enrSeatsLabel,
   boardCanShowRows, fetchEnrDay, fetchEnrTimetable, loadEnrStationNames, matchTripStops, timetableRouteTrips,
 } from '../utils/enrDay.js'
+
+const ts = (ar, values) => trEn(ar, getSavedLang(), values)
 
 const BOOKING_URL = 'https://obs.enr.gov.eg/o-city/obs/enr/railway/en/booktickets'
 const CAIRO_DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' })
@@ -36,8 +41,8 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
   const today = CAIRO_DAY.format(new Date())
   // The route and the day belong to the tab's one search box, not to this board: two lists on one screen must
   // never answer about two different journeys. The board only asks the question.
-  const [fromName] = useState('القاهره')
-  const [toName] = useState('الاسكندريه')
+  const [fromName] = useState(ts('القاهره'))
+  const [toName] = useState(ts('الاسكندريه'))
   const [dateState, setDate] = useState(today)
   const fromNameValue = fromProp ?? fromName
   const toNameValue = toProp ?? toName
@@ -265,7 +270,7 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
       </div>}
       {/* The number says what it counts: the trains the railway answered with, and — once a filter is on —
           how many of them are left. A filtered count labelled as the day's trains is a wrong number. */}
-      <p data-testid="enr-day-count" className="text-sm font-extrabold">{filtersOn ? `${trEn('بيظهر', lang)} ${rows.length} ${trEn('من', lang)} ${soldCount} ${trEn('قطار', lang)}` : dayRows ? (soldCount ? `${dayRows.length} ${trEn('رحلة في جدول اليوم', lang)} · ${soldCount} ${trEn('منهم معروضين للبيع', lang)}` : `${dayRows.length} ${trEn('رحلة في جدول اليوم', lang)}`) : `${soldCount} ${trEn('قطار معروض للبيع دلوقتي', lang)}`} · <bdi dir="auto">{arDate(date)}</bdi></p>
+      <p data-testid="enr-day-count" className="text-sm font-extrabold">{filtersOn ? ts('{showing} {shown} {of} {total} {trains}', {showing: trEn('بيظهر', lang), shown: rows.length, of: trEn('من', lang), total: soldCount, trains: trEn('قطار', lang)}) : dayRows ? (soldCount ? ts('{count} {tripsInDaySchedule} · {onSaleCount} {ofThemOnSale}', {count: dayRows.length, tripsInDaySchedule: trEn('رحلة في جدول اليوم', lang), onSaleCount: soldCount, ofThemOnSale: trEn('منهم معروضين للبيع', lang)}) : ts('{clock} {ampm}', {clock: dayRows.length, ampm: trEn('رحلة في جدول اليوم', lang)})) : ts('{clock} {ampm}', {clock: soldCount, ampm: trEn('قطار معروض للبيع دلوقتي', lang)})} · <bdi dir="auto">{arDate(date)}</bdi></p>
       {filtersOn > 0 && !rows.length && <div className="space-y-2">
         <p role="status" data-testid="enr-day-filtered-empty" className="text-xs leading-6 text-amber-800 dark:text-amber-200">{trEn('مفيش قطار في اليوم ده بالاختيارات دي. جرّب تشيل الفلتر أو تغيّر الدرجة.', lang)}</p>
         <ActiveFiltersChip count={filtersOn} hasRows={rows.length > 0} onClear={clearFilters} lang={lang}/>
@@ -283,10 +288,10 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
           {/* The times are the biggest thing on the card: that is the question a passenger has. The number and
               the class rows follow it, and the stops are one tap away instead of a fold inside every card. */}
           <div className="flex items-start justify-between gap-2">
-            <div className="flex items-baseline gap-1.5">
-              <bdi dir="ltr" className="text-2xl font-extrabold leading-none text-nile dark:text-white">{timeCairo(train.departIso)}</bdi>
+            <div className="flex items-end gap-1.5">
+              <span className="flex flex-col"><span className="text-xs font-bold text-slate-500 dark:text-slate-400">{trEn('قيام', lang)}</span><bdi dir="ltr" className="text-2xl font-extrabold leading-none text-nile dark:text-white">{timeCairo(train.departIso)}</bdi></span>
               <span aria-hidden="true" className="text-slate-400 rtl:-scale-x-100">→</span>
-              <bdi dir="ltr" className="text-2xl font-extrabold leading-none text-nile dark:text-white">{timeCairo(train.arriveIso)}</bdi>
+              <span className="flex flex-col"><span className="text-xs font-bold text-slate-500 dark:text-slate-400">{trEn('وصول', lang)}</span><bdi dir="ltr" className="text-2xl font-extrabold leading-none text-nile dark:text-white">{timeCairo(train.arriveIso)}</bdi></span>
             </div>
             <span className="shrink-0 rounded-full bg-brand/10 px-2 py-0.5 text-xs font-bold text-brand-ink dark:bg-mint/10 dark:text-mint">{trEn('قطار', lang)} <bdi dir="ltr">{train.no}</bdi></span>
           </div>
@@ -307,7 +312,7 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
               </div>
             ))}
           </div>
-          <button type="button" onClick={() => { stopsFor(train); setStopsTrain(train) }} className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-1 rounded-xl border border-line text-xs font-bold text-brand dark:border-night-line dark:text-mint">
+          <button type="button" onClick={() => { stopsFor(train); setStopsTrain(train) }} className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-1 rounded-xl border border-line px-2 text-xs font-bold text-brand dark:border-night-line dark:text-mint min-[420px]:w-[calc(50%-0.25rem)]">
             {trEn('محطات القطار ومواعيدها', lang)}{entry?.state === 'ok' ? ` (${entry.rows.length})` : ''}
           </button>
           <button type="button" data-testid="enr-day-seatcheck" disabled={seats[key]?.busy} onClick={async () => {
@@ -315,13 +320,14 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
             setSeats(cur => ({ ...cur, [key]: { busy: true } }))
             const answer = await fetchEnrSeats({ from: fromNameValue, to: toNameValue, trainNumber: train.no, date })
             setSeats(cur => ({ ...cur, [key]: { busy: false, answer } }))
-          }} className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-1 rounded-xl bg-brand/10 text-xs font-bold text-brand-ink dark:bg-mint/10 dark:text-mint">
-            <Ticket size={14} aria-hidden="true"/> {trEn(seats[key]?.busy ? 'بنسأل الموقع الرسمي…' : 'اتأكد من المقاعد دلوقتي', lang)}
+          }} className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-1 rounded-xl bg-brand/10 px-2 text-xs font-bold text-brand-ink dark:bg-mint/10 dark:text-mint min-[420px]:ms-2 min-[420px]:w-[calc(50%-0.25rem)]">
+            <Ticket size={14} aria-hidden="true"/> {trEn(seats[key]?.busy ? ts('بنسأل الموقع الرسمي…') : ts('اتأكد من المقاعد دلوقتي'), lang)}
           </button>
+          <ShareCardButton className="mt-2" label={trEn('شارك القطار', lang)} filename={`rafeeq-train-${train.no}.png`} title={`${trEn('قطار', lang)} ${train.no}`} spec={() => trainCardSpec({ no: train.no, from: enrPlaceAr(fromNameValue), to: enrPlaceAr(toNameValue), dateLabel: arDate(date), depart: timeCairo(train.departIso), arrive: timeCairo(train.arriveIso), duration: durationAr(train.durationMin), classes: shown.filter(row => row.fare !== null).map(row => ({ label: enrClassAr(row.name), value: `${row.fare.toLocaleString('en-US')} ${trEn('ج.م', lang)}` })) })} />
           {seats[key]?.answer && (() => {
             const answer = seats[key].answer
             const readAt = answer.readAt ? new Date(answer.readAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : ''
-            if (answer.state !== 'ok') return <p data-testid="enr-day-seats" className="mt-2 rounded-xl bg-amber-50 p-2 text-xs leading-5 text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">{trEn('التوافر مش متأكد', lang)}{readAt ? ` · ${trEn('آخر قراءة', lang)} ${readAt}` : ''} · <a href={answer.link} target="_blank" rel="noreferrer" className="font-bold underline">{trEn('الحجز الرسمي', lang)}</a></p>
+            if (answer.state !== 'ok') return <p data-testid="enr-day-seats" className="mt-2 rounded-xl bg-amber-50 p-2 text-xs leading-5 text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">{trEn('التوافر مش متأكد', lang)}{readAt ? ts(' · {lastRead} {readAt}', {lastRead: trEn('آخر قراءة', lang), readAt: readAt}) : ''} · <a href={answer.link} target="_blank" rel="noreferrer" className="font-bold underline">{trEn('الحجز الرسمي', lang)}</a></p>
             return <div data-testid="enr-day-seats" className="mt-2 space-y-1 rounded-xl bg-mint-wash p-2 text-xs dark:bg-night">
               {answer.classes.map(row => <p key={row.name} className="flex items-center justify-between gap-2"><span className="font-bold">{enrClassAr(row.name)}</span><span className="font-extrabold">{seatsText(row.seats)}</span></p>)}
               <p className="flex items-center justify-between gap-2 pt-1 text-slate-600 dark:text-slate-300"><span>{trEn('آخر قراءة', lang)} <bdi dir="ltr">{readAt}</bdi></span><a href={answer.link} target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">{trEn('الحجز الرسمي', lang)}</a></p>
@@ -335,14 +341,15 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
         <p data-testid="enr-day-timetable-note" className="text-xs leading-5 text-slate-600 dark:text-slate-300">{trEn('مواعيدها من جدول السكة الحديد الرسمي، آخر قراءة', lang)} <bdi dir="auto">{cairoReadWords(timetable?.readAt)}</bdi>. {trEn('مفيش سعر ولا مقاعد ليها في رد الحجز، فمفيش رقم بنعرضه.', lang)}</p>
         {otherRows.map(row => <article key={`tt-${row.no}|${row.departIso}`} data-testid="enr-day-train-timetable" className="rounded-2xl border border-dashed border-line bg-white px-3 py-2 dark:border-night-line dark:bg-night-2">
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-baseline gap-1.5">
-              <bdi dir="ltr" className="text-base font-extrabold leading-none text-nile dark:text-white">{timeCairo(row.departIso)}</bdi>
+            <div className="flex items-end gap-1.5">
+              <span className="flex flex-col"><span className="text-xs font-bold text-slate-500 dark:text-slate-400">{trEn('قيام', lang)}</span><bdi dir="ltr" className="text-base font-extrabold leading-none text-nile dark:text-white">{timeCairo(row.departIso)}</bdi></span>
               <span aria-hidden="true" className="text-slate-400 rtl:-scale-x-100">→</span>
-              <bdi dir="ltr" className="text-base font-extrabold leading-none text-nile dark:text-white">{timeCairo(row.arriveIso)}</bdi>
+              <span className="flex flex-col"><span className="text-xs font-bold text-slate-500 dark:text-slate-400">{trEn('وصول', lang)}</span><bdi dir="ltr" className="text-base font-extrabold leading-none text-nile dark:text-white">{timeCairo(row.arriveIso)}</bdi></span>
             </div>
             <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600 dark:bg-night dark:text-slate-300">{trEn('قطار', lang)} <bdi dir="ltr">{row.no}</bdi></span>
           </div>
           <p className="mt-1 text-xs font-bold text-slate-500 dark:text-slate-400">{[durationAr(row.durationMin), nothingOnSale ? '' : trEn('مش معروض للبيع دلوقتي', lang)].filter(Boolean).join(' · ')}</p>
+          <ShareCardButton className="mt-2" label={trEn('شارك القطار', lang)} filename={`rafeeq-train-${row.no}.png`} title={`${trEn('قطار', lang)} ${row.no}`} spec={() => trainCardSpec({ no: row.no, from: enrPlaceAr(fromNameValue), to: enrPlaceAr(toNameValue), dateLabel: arDate(date), depart: timeCairo(row.departIso), arrive: timeCairo(row.arriveIso), duration: durationAr(row.durationMin), classes: [] })} />
         </article>)}
       </>}
 
@@ -361,7 +368,7 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
 
     {result?.state === 'error' && <p data-testid="enr-day-error" className="text-xs leading-6 text-amber-800 dark:text-amber-200"><b>{trEn('التوافر مش متأكد', lang)}</b> ({trEn('آخر قراءة', lang)} <bdi dir="auto">{cairoReadWords(result.readAt)}</bdi>) — {trEn('معرفناش نقرا قطارات اليوم ده من الحجز الرسمي دلوقتي، أو الرد جه بشكل مش متوقع. مفيش رقم بنعرضه.', lang)}</p>}
 
-    <a href={result?.link || 'https://obs.enr.gov.eg/o-city/obs/enr/railway/en/booktickets'} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-brand dark:text-mint">{trEn('الحجز الرسمي للخط والتاريخ ده', lang)} <ExternalLink size={12} aria-hidden="true"/></a>
+    <a href={result?.link || 'https://obs.enr.gov.eg/o-city/obs/enr/railway/en/booktickets'} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 text-xs font-bold text-brand dark:text-mint">{trEn('الحجز الرسمي للخط والتاريخ ده', lang)} <ExternalLink size={12} aria-hidden="true"/></a>
 
     {/* Portaled to the body like the trains search sheets: a position:fixed box inside the tab's transformed
         page container (rf-page-enter carries a transform) is laid out against that box, not the screen, so this
@@ -373,7 +380,7 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
             <p className="text-base font-extrabold text-nile dark:text-white">{trEn('محطات القطار', lang)} <bdi dir="ltr">{stopsTrain.no}</bdi></p>
             <p className="text-xs font-bold text-slate-500 dark:text-slate-400">{enrPlaceAr(fromNameValue)} ← {enrPlaceAr(toNameValue)} · <bdi dir="auto">{arDate(date)}</bdi></p>
           </div>
-          <button type="button" onClick={() => setStopsTrain(null)} aria-label={trEn('إغلاق', lang)} className="rounded-xl bg-slate-100 px-2.5 py-1 text-sm dark:bg-night">×</button>
+          <button type="button" onClick={() => setStopsTrain(null)} aria-label={trEn('إغلاق', lang)} className="grid min-h-11 min-w-11 place-items-center rounded-xl bg-slate-100 px-2.5 py-1 text-sm dark:bg-night">×</button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">{stopsBody(stops[`${stopsTrain.no}|${stopsTrain.departIso}`], stopsTrain)}</div>
       </div>

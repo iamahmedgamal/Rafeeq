@@ -33,15 +33,12 @@ test('the fixed bonus rules read one rule per line', () => {
   assert.equal((block.match(/<li>/g) || []).length, 7, 'seven rules, seven lines')
 })
 
-test('the inherited site text is printed, not left in a placeholder, and English is gone on purpose', () => {
-  // Ahmed 2026-12-15: «الموقع عربي بس». The English inherited line and its
-  // fields were removed from the dashboard on purpose; this asserts they stay
-  // removed rather than quietly dropping the old expectation.
+test('the inherited site text is printed in both languages (Ahmed 2026-12-17: full English site)', () => {
   assert.equal(/المكتوب فوق/.test(admin), false, 'the note no longer points at something above it')
   assert.match(admin, /الموروث: «<bdi>\{arDefault\}<\/bdi>» — ده اللي الزائر بيشوفه دلوقتي\./, 'the Arabic inherited value is shown')
-  assert.equal(/الموروث بالإنجليزي/.test(admin), false, 'no English inherited line: Arabic only by decision')
-  assert.equal(/enDefault/.test(admin), false, 'no English inherited value is computed or shown')
-  assert.equal(/landingTitleEn/.test(admin), false, 'no English landing fields in site settings')
+  assert.match(admin, /الموروث بالإنجليزي/, 'the English inherited line is shown')
+  assert.match(admin, /landingCopyDefault\(key,'en'\)/, 'the English inherited value is computed and shown')
+  assert.match(admin, /key\+'En'/, 'English landing fields exist in site settings')
 })
 
 test('the landing section switches are a labelled group that says what a tick means', () => {

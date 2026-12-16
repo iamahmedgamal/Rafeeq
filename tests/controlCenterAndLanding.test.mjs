@@ -7,44 +7,41 @@ const apk = 'https://downloads.example.test/rafeeq.apk'
 const play = 'https://play.google.com/store/apps/details?id=eg.rafeeq.app'
 
 test('landing uses the approved download configuration with an HTTPS fallback', () => {
-  const fallback = resolveLandingSettings({ apkUrl: 'https://secret@example.test/rafeeq.apk', playStoreUrl: play, playStoreEnabled: false }, null, 'ar', apk)
+  const fallback = resolveLandingSettings({ apkUrl: 'https://secret@example.test/rafeeq.apk', playStoreUrl: play, playStoreEnabled: false }, 'ar', apk)
   assert.equal(fallback.playStoreUrl, '')
   assert.equal(fallback.apkUrl, apk)
-  const legacy = resolveLandingSettings({ apkUrl: apk, playStoreUrl: play }, null, 'en', '')
+  const legacy = resolveLandingSettings({ apkUrl: apk, playStoreUrl: play }, 'en', '')
   assert.equal(legacy.playStoreUrl, play)
-  assert.equal(resolveLandingSettings({ apkUrl: 'javascript:alert(1)' }, null, 'ar', 'http://example.test/file').apkUrl, undefined)
+  assert.equal(resolveLandingSettings({ apkUrl: 'javascript:alert(1)' }, 'ar', 'http://example.test/file').apkUrl, undefined)
 })
 
-test('landing is Arabic only: stored English copy is ignored on purpose, complete FAQs and the mockup switch', () => {
-  // Ahmed 2026-12-15: «الموقع عربي بس». English fields may still sit in stored
-  // settings, but resolveLandingSettings must never surface them, whatever
-  // language is requested. This asserts the ignoring, not just its absence.
+test('landing serves each language its own stored copy, complete FAQs and the mockup switch', () => {
+  // Ahmed 2026-12-17 superseded «الموقع عربي بس»: full English site. Stored English
+  // fields surface only in English, Arabic fields only in Arabic, never mixed.
   const config = {
     landingTitle: ' دليل رفيق ', landingTitleEn: ' Rafeeq guide ',
     landingSubtitle: 'عربي بس', landingSubtitleEn: 'Arabic only',
     landingShowMockups: false,
     customFaqs: [null, { q: 'سؤال', a: 'إجابة', qEn: 'Question', aEn: 'Answer' }, { q: 'سؤال تاني', a: 'إجابة تانية', qEn: 'Incomplete' }]
   }
-  const ar = resolveLandingSettings(config, null, 'ar', apk)
-  const en = resolveLandingSettings(config, null, 'en', apk)
+  const ar = resolveLandingSettings(config, 'ar', apk)
+  const en = resolveLandingSettings(config, 'en', apk)
   assert.equal(ar.copy.landingTitle, 'دليل رفيق')
-  assert.equal(en.copy.landingTitle, 'دليل رفيق', 'an English request still gets the Arabic title')
-  assert.equal(en.copy.landingSubtitle, 'عربي بس', 'the stored English subtitle is ignored')
-  assert.equal(JSON.stringify(en).includes('Rafeeq guide'), false, 'no stored English copy leaks into the result')
-  assert.equal(JSON.stringify(en).includes('Question'), false, 'no stored English FAQ leaks into the result')
+  assert.equal(en.copy.landingTitle, 'Rafeeq guide', 'an English request gets the stored English title')
+  assert.equal(en.copy.landingSubtitle, 'Arabic only', 'the stored English subtitle surfaces in English')
+  assert.equal(JSON.stringify(ar).includes('Rafeeq guide'), false, 'no stored English copy leaks into Arabic')
+  assert.equal(JSON.stringify(ar).includes('Question'), false, 'no stored English FAQ leaks into Arabic')
   // 2026-12-14: removed by owner decision - the mockup always shows. The switch is gone from
   // src/site/settings.js (showMockups is true unconditionally).
   assert.equal(ar.showMockups, true)
   assert.equal(ar.customFaqs.length, 2)
-  assert.deepEqual(en.customFaqs, [['سؤال', 'إجابة'], ['سؤال تاني', 'إجابة تانية']], 'FAQs stay Arabic and complete-pair filtering uses the Arabic fields')
+  assert.deepEqual(en.customFaqs, [['Question', 'Answer']], 'English FAQs use the English fields and incomplete pairs drop')
 })
 
-test('independent pricing takes priority over older landing prices', () => {
-  const config = { proPriceMonthly: 47, proPriceYearly: 400 }
-  assert.equal(resolveLandingSettings(config, null, 'ar', apk).monthly.egp, 47)
-  const result = resolveLandingSettings(config, { monthlyEgp: 60, yearlyEgp: 470 }, 'ar', apk)
-  assert.equal(result.monthly.egp, 60)
-  assert.equal(result.yearly.egp, 470)
+test('no plan prices reach the landing settings, whatever is stored (Ahmed 2026-12-17)', () => {
+  const result = resolveLandingSettings({ proPriceMonthly: 47, proPriceYearly: 400, landingShowPlans: true }, 'ar', apk)
+  assert.equal('monthly' in result, false)
+  assert.equal('yearly' in result, false)
 })
 
 test('report exports include aggregate totals and exclude personal fields', () => {

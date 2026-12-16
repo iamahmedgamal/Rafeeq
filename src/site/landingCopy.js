@@ -7,13 +7,16 @@
 // its promise, and the sections below it show what is inside. No service is searched or browsed from here.
 export const DEFAULT_LANDING_COPY = {
   landingTitle: {
-    ar: ['رفيق', 'معاك في كل خطوة']
+    ar: ['رفيق', 'معاك في كل خطوة'],
+    en: ['Rafeeq', 'with you at every step']
   },
   landingSubtitle: {
-    ar: 'صلاتك ومصحفك، ورقك، مواصلاتك، مصروفاتك، وناس جرّبت قبلك. كل ده في تطبيق مصري واحد، خفيف وبيشتغل من غير حساب.'
+    ar: 'صلاتك ومصحفك، خلّص ورقك، مواصلاتك، مصروفاتك، وناس جرّبت قبلك. كل ده في تطبيق مصري واحد بيشتغل من غير حساب.',
+    en: 'Your prayer and Mushaf, your papers, your transit, your spending, and people who tried before you. All in one Egyptian app that works without an account.'
   },
   landingCta: {
-    ar: 'حمّل التطبيق لأندرويد'
+    ar: 'حمّل التطبيق لأندرويد',
+    en: 'Download for Android'
   }
 }
 
@@ -21,7 +24,8 @@ export const DEFAULT_LANDING_COPY = {
 export function landingCopyLines(key, lang) {
   const entry = DEFAULT_LANDING_COPY[key]
   if (!entry) return []
-  const value = entry.ar // Arabic only (Ahmed 2026-12-15)
+  const value = lang === 'en' ? entry.en : entry.ar
+  if (value == null) return []
   return Array.isArray(value) ? value : [value]
 }
 

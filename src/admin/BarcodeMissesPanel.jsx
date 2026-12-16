@@ -4,6 +4,7 @@ import { collection, deleteDoc, doc, getDocsFromServer, limit, orderBy, query, w
 import { db } from '../firebase'
 import { adminApi } from './api'
 import { Button, Card } from './ui'
+import { adminDir, adminText } from './adminI18n.js'
 import { missLabel } from './barcodeMissLabel'
 import { readDocumentNow } from '../utils/confirmedWrite'
 import { thanksOutcome } from './barcodeThanks'
@@ -17,7 +18,8 @@ export const thanksBody = name => `ضفنا المنتج اللي بلّغت ع�
 // Exported because the review queue draws this same row inside its own list: a barcode miss is one of the kinds of
 // thing people send us, not a second screen. Reads happen only on the buttons (50 misses, then 200 watchers for one
 // code); nothing is subscribed.
-export function BarcodeMissRow({ row, seed = [], canClearWatchers = false, onDone = () => {} }) {
+export function BarcodeMissRow({ row, seed = [], canClearWatchers = false, onDone = () => {}, lang='ar' }) {
+  const at=(ar,vars)=>adminText(lang,ar,vars)
   const [busy, setBusy] = useState('')
   const [msg, setMsg] = useState('')
   const [watchers, setWatchers] = useState({})
@@ -28,14 +30,14 @@ export function BarcodeMissRow({ row, seed = [], canClearWatchers = false, onDon
     try {
       const snap = await getDocsFromServer(query(collection(db, 'barcodeWatchers'), where('gtin', '==', row.gtin), limit(200)))
       setWatchers(w => ({ ...w, [row.gtin]: snap.docs.map(d => ({ id: d.id, uid: d.data().uid })) }))
-    } catch { setMsg('تعذّر تحميل المنتظرين.') }
+    } catch { setMsg(at('تعذّر تحميل المنتظرين.')) }
     setBusy('')
   }
 
   const thank = async () => {
     const list = watchers[row.gtin] || []
     if (!list.length || busy) return
-    if (!window.confirm(`إرسال إشعار شكر إلى ${list.length} مستخدم عن ${row.gtin}؟ بعدها يتحذف طلب الإشعار.`)) return
+    if (!window.confirm(at('إرسال إشعار شكر إلى {n} مستخدم عن {gtin}؟ بعدها يتحذف طلب الإشعار.',{n:list.length,gtin:row.gtin}))) return
     setBusy(row.gtin); setMsg('')
     try {
       const uids = [...new Set(list.map(w => w.uid))]
@@ -47,22 +49,22 @@ export function BarcodeMissRow({ row, seed = [], canClearWatchers = false, onDon
       if (!outcome.ok) throw new Error(outcome.error)
       for (const w of list) await deleteDoc(doc(db, 'barcodeWatchers', w.id))
       setWatchers(x => ({ ...x, [row.gtin]: [] }))
-      setMsg(`اتبعت الشكر لـ ${uids.length} مستخدم. خدمة الإشعارات قبلت ${outcome.sent} طلب إرسال، مش تأكيد وصول.`)
-    } catch { setMsg('الإرسال ما اكتملش. طلبات الإشعار لسه موجودة، جرّب تاني.') }
+      setMsg(at('اتبعت الشكر لـ {n} مستخدم. خدمة الإشعارات قبلت {sent} طلب إرسال، مش تأكيد وصول.',{n:uids.length,sent:outcome.sent}))
+    } catch { setMsg(at('الإرسال ما اكتملش. طلبات الإشعار لسه موجودة، جرّب تاني.')) }
     setBusy('')
   }
 
   // A discarded row is kept: it leaves the queue with who dropped it and why, instead of disappearing.
   const discardRow = async () => {
     if (busy) return
-    const reason = window.prompt('سبب الشطب (اختياري)') || ''
+    const reason = window.prompt(at('سبب الشطب (اختياري)')) || ''
     setBusy(row.gtin); setMsg('')
     try {
       const result = await adminApi('/api/suggestions', { action: 'discard', collection: 'barcodeMisses', id: row.id, reason })
       if (!result.ok) throw new Error(result.error || 'failed')
-      setMsg('اتشطب. الصف لسه محفوظ في «مشطوب».')
+      setMsg(at('اتشطب. الصف لسه محفوظ في «مشطوب».'))
       onDone({ ...row, discarded: true })
-    } catch { setMsg('الشطب ما اتحفظش.') }
+    } catch { setMsg(at('الشطب ما اتحفظش.')) }
     setBusy('')
   }
   const done = async () => {
@@ -74,31 +76,32 @@ export function BarcodeMissRow({ row, seed = [], canClearWatchers = false, onDon
       // A queued delete resolves on the phone; the row leaves the screen only once the server's copy is gone.
       if (await readDocumentNow(ref)) throw new Error('miss-not-deleted')
       onDone(row)
-    } catch { setMsg('ما اتشالش.') }
+    } catch { setMsg(at('ما اتشالش.')) }
     setBusy('')
   }
 
   return <li className="flex flex-wrap items-center gap-2 rounded-xl border border-line p-3 text-sm dark:border-night-line">
-    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700 dark:bg-night dark:text-slate-300">باركود مش موجود</span>
+    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700 dark:bg-night dark:text-slate-300">{at('باركود مش موجود')}</span>
     <bdi dir="ltr" className="font-mono font-bold">{row.gtin}</bdi>
     {row.name && <bdi dir="auto" className="min-w-0 break-words text-xs font-semibold">{row.name}</bdi>}
-    {!row.name && <span className="text-xs text-slate-500 dark:text-slate-400">بلاغ من غير اسم منتج — السجل فيه الباركود والتاريخ بس</span>}
-    {Number(row.count) > 1 && <span data-testid="miss-count" className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{Number(row.count)} بلاغ</span>}
-    <span data-testid="miss-label" className={'rounded-full px-2 py-0.5 text-xs font-bold ' + (missLabel(row.gtin, seed).inBundle ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-700')}>{missLabel(row.gtin, seed).text}</span>
-    <span className="text-xs text-slate-500">{row.ts?.toDate ? arDate(row.ts.toDate()) : ''}</span>
-    <Button size="sm" onClick={loadWatchers} disabled={!!busy}>المنتظرين{watchers[row.gtin] ? ` (${watchers[row.gtin].length})` : ''}</Button>
+    {!row.name && <span className="text-xs text-slate-500 dark:text-slate-400">{at('بلاغ من غير اسم منتج — السجل فيه الباركود والتاريخ بس')}</span>}
+    {Number(row.count) > 1 && <span data-testid="miss-count" className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{at('{n} بلاغ',{n:Number(row.count)})}</span>}
+    <span data-testid="miss-label" className={'rounded-full px-2 py-0.5 text-xs font-bold ' + (missLabel(row.gtin, seed).inBundle ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-700')}>{at(missLabel(row.gtin, seed).text)}</span>
+    <span className="text-xs text-slate-500">{row.ts?.toDate ? arDate(row.ts.toDate(),{lang}) : ''}</span>
+    <Button size="sm" onClick={loadWatchers} disabled={!!busy}>{at('المنتظرين')}{watchers[row.gtin] ? ` (${watchers[row.gtin].length})` : ''}</Button>
     {!!(watchers[row.gtin] || []).length && canClearWatchers && <>
-      <input className="min-w-0 rounded-lg border border-line px-2 py-1 text-xs dark:border-night-line dark:bg-night" placeholder="اسم المنتج للإشعار (اختياري)" maxLength={60} value={names[row.gtin] || ''} onChange={e => setNames(n => ({ ...n, [row.gtin]: e.target.value }))} />
-      <Button size="sm" variant="primary" onClick={thank} disabled={!!busy}>ابعت شكر</Button>
+      <input className="min-w-0 rounded-lg border border-line px-2 py-1 text-xs dark:border-night-line dark:bg-night" placeholder={at('اسم المنتج للإشعار (اختياري)')} maxLength={60} value={names[row.gtin] || ''} onChange={e => setNames(n => ({ ...n, [row.gtin]: e.target.value }))} />
+      <Button size="sm" variant="primary" onClick={thank} disabled={!!busy}>{at('ابعت شكر')}</Button>
     </>}
-    {!!(watchers[row.gtin] || []).length && !canClearWatchers && <p className="w-full text-xs text-slate-500">إرسال الشكر وشطب المنتظرين محتاج صلاحية «الرسائل والإشعارات» أو «المدارس والمواصلات».</p>}
-    <Button size="sm" variant="ghost" onClick={done} disabled={!!busy || !!(watchers[row.gtin] || []).length}>اتضاف، اشطبه</Button>
-    <Button size="sm" variant="ghost" onClick={discardRow} disabled={!!busy}>شطبه</Button>
+    {!!(watchers[row.gtin] || []).length && !canClearWatchers && <p className="w-full text-xs text-slate-500">{at('إرسال الشكر وشطب المنتظرين محتاج صلاحية «الرسائل والإشعارات» أو «المدارس والمواصلات».')}</p>}
+    <Button size="sm" variant="ghost" onClick={done} disabled={!!busy || !!(watchers[row.gtin] || []).length}>{at('اتضاف، اشطبه')}</Button>
+    <Button size="sm" variant="ghost" onClick={discardRow} disabled={!!busy}>{at('شطبه')}</Button>
     {msg && <p role="status" className="w-full text-xs">{msg}</p>}
   </li>
 }
 
-export default function BarcodeMissesPanel({ canClearWatchers = false }) {
+export default function BarcodeMissesPanel({ canClearWatchers = false, lang='ar' }) {
+  const at=(ar,vars)=>adminText(lang,ar,vars)
   const [rows, setRows] = useState(null), [busy, setBusy] = useState(''), [msg, setMsg] = useState('')
   const [seed, setSeed] = useState([])
   const load = async () => {
@@ -107,16 +110,16 @@ export default function BarcodeMissesPanel({ canClearWatchers = false }) {
       const snap = await getDocsFromServer(query(collection(db, 'barcodeMisses'), orderBy('ts', 'desc'), limit(50)))
       setRows(snap.docs.map(d => ({ id: d.id, ...d.data() })))
       import('../data/productsSeed').then(m => setSeed(m.EGYPT_PRODUCTS_SEED || [])).catch(() => {})
-    } catch { setMsg('تعذّر تحميل الباركودات. راجع الصلاحيات والاتصال.') }
+    } catch { setMsg(at('تعذّر تحميل الباركودات. راجع الصلاحيات والاتصال.')) }
     setBusy('')
   }
   const drop = row => setRows(r => r.filter(x => x.id !== row.id))
-  return <Card title="باركودات مش موجودة" subtitle="الباركودات اللي المستخدمين مسحوها ومش في الدليل، وبلاغات «المعلومة اتغيّرت» على منتجات موجودة (راجع سجل المنتج الأول). أضف المنتج في الحزمة، ابعت الشكر للي طلب إشعار، وبعدها اشطب الباركود.">
-    <Button variant="primary" onClick={load} disabled={!!busy}>{rows ? 'حدّث القائمة' : 'حمّل آخر 50 باركود'}</Button>
+  return <div dir={adminDir(lang)}><Card title={at('باركودات مش موجودة')} subtitle={at('الباركودات اللي المستخدمين مسحوها ومش في الدليل، وبلاغات «المعلومة اتغيّرت» على منتجات موجودة (راجع سجل المنتج الأول). أضف المنتج في الحزمة، ابعت الشكر للي طلب إشعار، وبعدها اشطب الباركود.')}>
+    <Button variant="primary" onClick={load} disabled={!!busy}>{rows ? at('حدّث القائمة') : at('حمّل آخر 50 باركود')}</Button>
     {msg && <p role="status" className="mt-2 text-sm">{msg}</p>}
-    {rows && !rows.length && <p className="mt-3 text-sm">مفيش باركودات مستنية.</p>}
+    {rows && !rows.length && <p className="mt-3 text-sm">{at('مفيش باركودات مستنية.')}</p>}
     <ul className="mt-3 space-y-2">
-      {(rows || []).map(row => <BarcodeMissRow key={row.id} row={row} seed={seed} canClearWatchers={canClearWatchers} onDone={drop} />)}
+      {(rows || []).map(row => <BarcodeMissRow key={row.id} row={row} seed={seed} canClearWatchers={canClearWatchers} onDone={drop} lang={lang} />)}
     </ul>
-  </Card>
+  </Card></div>
 }

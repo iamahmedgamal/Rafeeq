@@ -1,0 +1,104 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { EN_WORSHIP_CHROME, worshipText } from '../src/utils/worshipI18n.js'
+
+// Worship chrome coverage (Ahmed, 17 Dec 2026): every Arabic UI string AROUND the
+// Quran/adhkar/duas in the worship surfaces — web and native — must have an English
+// entry. The Quran/adhkar/dua text itself and surah/reciter/city proper names are
+// out of scope by decision; the exclusions below are exactly those, nothing else.
+const ARABIC = /[\u0600-\u06FF]/
+const WEB_FILES = [
+  'src/components/Worship.jsx', 'src/components/QiblaCard.jsx',
+  'src/components/MushafOfflineBar.jsx', 'src/components/MushafLinkNote.jsx',
+  'src/components/PrayerCardFace.jsx',
+  'src/utils/qiblaCard.js', 'src/utils/worshipHelpers.js', 'src/utils/adhkarPeriod.js',
+  'src/utils/adhkarOrder.js', 'src/utils/prayerCalendar.js', 'src/utils/highLatitude.js',
+  'src/utils/asrSchool.js', 'src/utils/dateFormat.js', 'src/utils/dailyEvents.js',
+  'src/utils/wirdResume.js', 'src/utils/listenControls.js',
+]
+const NATIVE_ROOT = '../../native-widgets/app/src/main/java/eg/rafeeq/app'
+const NATIVE_FILES = [
+  ...fs.readdirSync(new URL(`${NATIVE_ROOT}/worship/ui/`, import.meta.url))
+    .filter(f => f.endsWith('.kt')).map(f => `worship/ui/${f}`),
+  'worship/qibla/QiblaScreen.kt', 'worship/qibla/Qibla.kt', 'mushaf/MushafReaderScreen.kt',
+  'worship/WorshipHelpers.kt', 'worship/PrayerCalendar.kt', 'worship/WorshipDateFormat.kt',
+  'worship/AsrSchool.kt', 'worship/HighLatitude.kt', 'worship/PrayerPicker.kt',
+  'worship/KhatmaReminder.kt', 'worship/DhikrCardImage.kt', 'worship/Khatma.kt',
+  'mushaf/MushafTafsir.kt', 'mushaf/MushafSettings.kt',
+  'widget/PrayerWidgetProvider.kt', 'widget/PrayerWidgetLogic.kt', 'widget/PrayerCountdown.kt',
+]
+// Not chrome: hamza/letter search-normalization keys, place-matching keys in
+// PrayerWidgetLogic.isEgyptPlace (compared, never displayed), and the tasbih
+// dhikr texts themselves (the words being counted, which stay Arabic by decision).
+const EXCLUDED = new Set([
+  'إ', 'أ', 'آ', 'ٱ', 'ا', 'ى', 'ي', 'ة', 'ه', 'ؤ', 'و', 'ئ',
+  'محافظة $label',
+  'سُبْحَانَ اللَّهِ', 'الْحَمْدُ لِلَّهِ', 'اللَّهُ أَكْبَرُ',
+  'لَا إِلَهَ إِلَّا اللَّهُ', 'أَسْتَغْفِرُ اللَّهَ', 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ',
+])
+
+function literals(text, jsx = false) {
+  const clean = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
+  const out = []
+  for (const m of clean.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)) {
+    const s = m[1] ?? m[2] ?? m[3]
+    if (ARABIC.test(s)) out.push(s)
+  }
+  // JSX text nodes only in .jsx files: in Kotlin, `-> x < y` is not a text node.
+  for (const m of jsx ? clean.matchAll(/>([^<>{}]+)</g) : []) {
+    const s = m[1].trim()
+    if (ARABIC.test(s) && s.length > 1 && !/["'`()]/.test(s)) out.push(s) // code between > and < (Kotlin -> tr("…") <) is not JSX text
+  }
+  return out
+}
+// A fragment of a nested template (unbalanced ${, or a piece starting mid-expression)
+// is not a string the user ever sees alone; its full sentence is in the dictionary
+// as a {placeholder} template and is asserted by the placeholder test below.
+const isFragment = s =>
+  s.startsWith(')}') || s.startsWith('}') || s.startsWith('"') || s.trimStart().startsWith(':') || s.includes('\\n') ||
+  (s.includes('${') && (s.split('${').length !== s.split('}').length))
+const norm = s => s.replace(/\$\{[^}]*\}/g, '{}').replace(/\$[A-Za-z_]\w*/g, '{}')
+  .replace(/\{[^}]+\}/g, '{}').trim()
+
+test('every worship chrome string in web + native has an English entry', () => {
+  const dictNorm = new Set(Object.keys(EN_WORSHIP_CHROME).map(norm))
+  const missing = []
+  let checked = 0
+  const scan = (label, text) => {
+    for (const s of new Set(literals(text, label.endsWith('.jsx')))) {
+      if (EXCLUDED.has(s) || isFragment(s)) continue
+      checked += 1
+      if (!dictNorm.has(norm(s))) missing.push(`${label}: ${s}`)
+    }
+  }
+  for (const f of WEB_FILES) scan(f, fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'))
+  for (const f of NATIVE_FILES) scan(f, fs.readFileSync(new URL(`${NATIVE_ROOT}/${f}`, import.meta.url), 'utf8'))
+  assert.ok(checked >= 400, `only ${checked} chrome strings scanned — extractor broke`)
+  assert.deepEqual(missing, [])
+})
+
+test('dictionary is complete, clean English, placeholders preserved', () => {
+  const entries = Object.entries(EN_WORSHIP_CHROME)
+  assert.ok(entries.length >= 539, `entries ${entries.length}`)
+  for (const [ar, en] of entries) {
+    assert.ok(!ARABIC.test(en), `Arabic leaked into English value for: ${ar}`)
+    // English may drop a placeholder whose Arabic word it absorbs (e.g. a unit
+    // noun), but it may never invent one the Arabic template does not supply.
+    const arPh = new Set([...ar.matchAll(/\{(\w+)\}/g)].map(m => m[1]))
+    for (const m of en.matchAll(/\{(\w+)\}/g))
+      assert.ok(arPh.has(m[1]), `invented placeholder {${m[1]}}: ${ar}`)
+  }
+  assert.equal(worshipText('en', 'المواقيت'), 'Prayer times')
+  assert.equal(worshipText('ar', 'المواقيت'), 'المواقيت')
+  assert.equal(worshipText('en', 'صفحة {n}', { n: 293 }), 'Page 293')
+  assert.equal(worshipText('en', 'أذكار الصباح'), 'Morning adhkar')
+})
+
+test('native mirror carries the same entries as the web dictionary', () => {
+  const kt = fs.readFileSync(new URL(`${NATIVE_ROOT}/i18n/WorshipChrome.kt`, import.meta.url), 'utf8')
+  const pairs = [...kt.matchAll(/^\s+"((?:[^"\\]|\\.)*)" to "((?:[^"\\]|\\.)*)",$/gm)]
+    .map(m => [m[1].replace(/\\(.)/g, '$1'), m[2].replace(/\\(.)/g, '$1')])
+  assert.equal(pairs.length, Object.keys(EN_WORSHIP_CHROME).length)
+  for (const [ar, en] of pairs) assert.equal(EN_WORSHIP_CHROME[ar], en, `native/web drift: ${ar}`)
+})

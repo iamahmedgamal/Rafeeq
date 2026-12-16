@@ -32,7 +32,7 @@ const when = value => {
   if (!at) return ''
   return new Date(at).toLocaleString('ar-EG-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Cairo' })
 }
-const statusTone = { pending: 'bg-amber-100 text-amber-900', accepted: 'bg-emerald-100 text-emerald-900', rejected: 'bg-slate-200 text-slate-700' }
+const statusTone = { pending: 'bg-amber-100 text-amber-900', accepted: 'bg-emerald-100 text-emerald-900', rejected: 'bg-slate-200 text-slate-700', discarded: 'bg-slate-100 text-slate-500 line-through' }
 
 export default function AdminSuggestions({ canClearWatchers = false }) {
   const [rows, setRows] = useState(null)
@@ -50,7 +50,7 @@ export default function AdminSuggestions({ canClearWatchers = false }) {
       const check = suggestionPoints(snap.exists() ? snap.data() : {})
       setAward(check.ok ? check.points : null)
       if (!check.ok) setMsg(check.error)
-    } catch { setAward(null) }
+    } catch { setAward(null); setMsg('قيمة نقاط القبول ما اتقرأتش، فمش معروضة هنا. القبول لسه بيسجّل نقاطه من إعدادات الخادم.') }
   }
   useEffect(() => { loadAward() }, [])
 
@@ -104,6 +104,8 @@ export default function AdminSuggestions({ canClearWatchers = false }) {
     const note = String(draft.note || '').trim()
     if (decision === 'accepted' && source.length < 10) { setMsg('اكتب مصدر القبول (رابط أو وثيقة) قبل ما تقبل.'); return }
     if (decision === 'rejected' && reasonCode === 'other' && !note) { setMsg('اكتب سبب الرفض.'); return }
+    // Acceptance writes points and messages the person; it is not undone from this screen.
+    if (decision === 'accepted' && !window.confirm(`قبول الاقتراح${award !== null ? ` وتسجيل ${award} نقطة لصاحبه` : ' وتسجيل نقاطه من إعدادات الخادم'} وإرسال رسالة له؟`)) return
     setBusy(row.id); setMsg('')
     const result = await adminApi('/api/suggestions', { action: 'review', id: row.id, decision, source, reasonCode, note })
     if (!result.ok) { setMsg(result.error || 'القرار ما اتحفظش.'); setBusy(''); return }
@@ -122,7 +124,8 @@ export default function AdminSuggestions({ canClearWatchers = false }) {
   // why. Deleting it would leave a reviewer unable to answer «what happened to that report» a month later.
   const discard = async (item, collection) => {
     if (busy) return
-    const reason = window.prompt('سبب الشطب (اختياري)') || ''
+    const reason = window.prompt('سبب الشطب (اختياري)')
+    if (reason === null) return // cancelling the prompt cancels the discard, it does not confirm it
     setBusy(item.id); setMsg('')
     const result = await adminApi('/api/suggestions', { action: 'discard', collection, id: item.id, reason })
     if (!result.ok) { setMsg(result.error || 'الشطب ما اتحفظش.'); setBusy(''); return }
@@ -138,7 +141,7 @@ export default function AdminSuggestions({ canClearWatchers = false }) {
     title="اقتراحات وبلاغات المستخدمين"
     subtitle={`خمسة أنواع في طابور واحد: منتج ناقص، تعديل على بيانات موجودة، معلومة غلط، اقتراح عام، وباركود مش موجود. القبول بيسجّل النقاط في دفتر النقاط${award !== null ? ` (${award} نقطة للاقتراح)` : ''}.`}
     actions={<>
-      {rows && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900">{pending} مستني</span>}
+      {rows && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900">{pending} مستني في المحمّل</span>}
       <Button size="sm" variant="primary" onClick={load} disabled={!!busy}>{rows ? 'حدّث الطابور' : 'حمّل الطابور'}</Button>
     </>}
   >
@@ -151,7 +154,7 @@ export default function AdminSuggestions({ canClearWatchers = false }) {
         {['all', ...Object.keys(KIND_LABELS)].map(key => <button key={key} type="button" onClick={() => setKind(key)} className={'min-h-9 rounded-full px-3 text-xs font-semibold ' + (kind === key ? 'bg-brand text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{key === 'all' ? 'كل الأنواع' : KIND_LABELS[key]}</button>)}
       </div>
     </>}
-    {rows && !shown.length && <Empty title={status === 'pending' ? 'مفيش حاجة مستنية' : 'مفيش صفوف بالحالة دي'} body={status === 'pending' ? 'كل اللي وصل اتراجع.' : ''} />}
+    {rows && !shown.length && <Empty title={kind !== 'all' ? 'مفيش صفوف بالنوع والحالة دول في المحمّل' : status === 'pending' ? 'مفيش حاجة مستنية في المحمّل' : 'مفيش صفوف بالحالة دي في المحمّل'} body={kind !== 'all' ? 'جرّب «كل الأنواع» أو حدّث الطابور؛ المحمّل أحدث 50 من كل مصدر بس.' : status === 'pending' ? 'اللي في المحمّل اتراجع. المحمّل أحدث 50 من كل مصدر بس.' : ''} />}
     <ul className="space-y-2">
       {shown.map(item => {
         if (item.source === 'barcode') return <BarcodeMissRow key={item.id} row={item.row} seed={seed} canClearWatchers={canClearWatchers} onDone={dropBarcode} />

@@ -24,7 +24,7 @@ test('first-open permissions screen shows once, is skippable, and sets the once-
   assert.ok(app.includes('<FirstRunPermissions onClose={closePermsIntro} lang={lang}/>'))
   // The label was shortened to «تخطي» on 9 Dec so both footer buttons stay on one line at 320px
   // (Ahmed's note on the 320 render). The exit itself is unchanged, so the test follows the words.
-  assert.ok(first.includes("{en ? 'Skip' : 'تخطي'}"))
+  assert.ok(first.includes("{en ? 'Skip for now' : 'تخطى دلوقتي'}"))
   assert.ok(first.includes("onClose('skip')"))
 })
 
@@ -62,8 +62,8 @@ test('deny-state cards on the prayers screen re-request or deep-link to app sett
 })
 
 test('the profile can reopen the same rows at any time — the overlay copy must not lie', () => {
-  assert.ok(app.includes("label={en?'App permissions':'أذونات التطبيق'}"))
-  assert.ok(app.includes('onOpenPermissions={()=>setPermsIntro(true)}'))
+  assert.ok(app.includes("label={en?'App permissions':homeProfileText(lang, \"أذونات التطبيق\")}"))
+  assert.ok(app.includes("onOpenPermissions={()=>{setTab('home');ls.set('rfq_last_tab','home');setPermsIntro(true)}}"))
   assert.ok(app.includes('onClick={onOpenPermissions}/>'))
 })
 
@@ -94,4 +94,17 @@ test('getLocationPermissionState only reads state and never prompts', () => {
   const fn = loc.slice(loc.indexOf('export async function getLocationPermissionState'))
   const body = fn.slice(0, fn.indexOf('\n}\n'))
   assert.ok(!body.includes('requestPermissions') && !body.includes('getCurrentPosition'))
+})
+
+
+test('welcome step precedes permissions on first run only, with a clear secondary skip', () => {
+  assert.ok(first.includes('أهلًا بيك في رفيق'))
+  assert.ok(first.includes('صلاتك وخدماتك ومواصلاتك في مكان واحد.'))
+  assert.ok(first.includes('Welcome to Rafeeq'))
+  assert.ok(first.includes("localStorage.getItem('rfq_perms_done') !== '1'"))
+  assert.ok(first.includes('firstRun ? 0 : 1'))
+  assert.ok(first.includes("onClick={() => setStep(1)}"))
+  assert.ok(first.includes('ظبط الأذونات'))
+  // contextual re-ask promise is stated, and the qibla/offices paths exist in worship
+  assert.ok(first.includes('هنطلب كل إذن تاني بس لما تحتاجه فعلًا'))
 })

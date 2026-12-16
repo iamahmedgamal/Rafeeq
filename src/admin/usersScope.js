@@ -1,3 +1,4 @@
+import { adminText } from './adminI18n.js'
 // A figure counted in the browser covers the records this browser loaded, not the collection. Naming that boundary is
 // the difference between a sample and a false total: the overview printed a 50-row count under a sentence that said it
 // was counted over every record since launch, and the cap that was meant to warn («وصلنا لحد 1000 سجل») could never
@@ -21,7 +22,10 @@ export function usersScope(loaded, total) {
 
 // The sentence under a number counted in the browser. Complete: it is the whole set and the copy says so. Partial: it
 // is the loaded page, said in one clause, and the caller can add where the whole number lives.
-export function scopeFoot(scope, whole, partialTail = '') {
+export function scopeFoot(scope, whole, partialTail = '', lang = 'ar') {
   if (scope.complete) return whole
-  return `على ${scope.label} بس${partialTail ? ' · ' + partialTail : ''}`
+  const label = scope.all == null
+    ? adminText(lang, '{have} سجل محمّل، والإجمالي مش متاح', { have: scope.have })
+    : adminText(lang, '{have} سجل محمّل من أصل {all}', { have: scope.have, all: scope.all })
+  return adminText(lang, 'على {label} بس', { label }) + (partialTail ? ' · ' + partialTail : '')
 }

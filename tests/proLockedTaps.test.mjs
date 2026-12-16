@@ -13,7 +13,7 @@ test('one shared entry point names the locked thing and opens the subscription d
   assert.match(upsell, /«\$\{label\}» ضمن رفيق Pro/)
 })
 
-test('every locked control says «للبرو» and routes to the subscription dialog', () => {
+test('every locked control says «Pro» and routes to the subscription dialog', () => {
   const places = {
     'src/components/CardsGallery.jsx': 'cards-style-label',
     'src/components/Expenses.jsx': 'تصدير المصروفات'

@@ -141,8 +141,8 @@ export function brandCardPresentation(row, detail = brandPresentation(row)) {
 // The admin list shows the same word the card shows, and nothing when nobody ruled on the row. It used to fall back
 // to «مش عارف» so a reviewer always had something in the cell; that word is gone from the product by decision
 // (Muse, 16 December 2026: nothing appears in place of an unknown verdict), so the cell stays empty like the card.
-export function brandAdminVerdictWord(row) {
-  return brandCardPresentation(row || null).ar
+export function brandAdminVerdictWord(row, lang='ar') {
+  const p=brandCardPresentation(row || null); return lang==='en'?(p.en||p.ar):p.ar
 }
 
 // Fixed prominence order for default (not searched) lists: the best-known boycott targets first.

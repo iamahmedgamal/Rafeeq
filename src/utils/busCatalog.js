@@ -65,7 +65,7 @@ export function correctionVerdict(local, item, context = {}) {
 // What the app will do with one cloud row, said in one line the dashboard can print next to it. The dashboard lists a
 // cloud row and offers «تعديل»; without this, an edit that cannot land looks exactly like one that can, and the person
 // who typed it never learns otherwise.
-export function correctionArrival(bundled = [], item = null, remote = []) {
+export function correctionArrival(bundled = [], item = null, remote = [], lang = 'ar') {
   if (!item || item.type !== 'bus') return { ok: false, message: CORRECTION_REASONS['not-bus'] }
   const targets = new Map()
   for (const other of remote) if (other?.targetNo !== undefined) targets.set(other.targetNo, (targets.get(other.targetNo) || 0) + 1)
@@ -78,7 +78,7 @@ export function correctionArrival(bundled = [], item = null, remote = []) {
   }
   if (!local) return { ok: false, message: 'السجل مش مربوط بصف مدمج: التطبيق هيعرضه كسطر إضافي، مش كتصحيح لصف موجود.' }
   const verdict = correctionVerdict(local, item, { targets })
-  return verdict.ok ? { ok: true, message: 'التعديل ده هيوصل للتطبيق على صف «' + local.no + '».' } : { ok: false, message: CORRECTION_REASONS[verdict.reason] || String(verdict.reason) }
+  return verdict.ok ? { ok: true, message: lang === 'en' ? 'This edit will reach the app on row “' + local.no + '”.' : 'التعديل ده هيوصل للتطبيق على صف «' + local.no + '».' } : { ok: false, message: CORRECTION_REASONS[verdict.reason] || String(verdict.reason) }
 }
 
 // The same merge as before, plus the list of corrections it refused and why. The app reads the rows; the dashboard

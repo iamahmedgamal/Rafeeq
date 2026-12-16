@@ -16,6 +16,7 @@
 import { vaultTransaction, VAULT_DOCUMENTS } from './vaultStorage.js'
 import { VAULT_KEY_NAMES, getVaultScope, vaultKey } from './vaultScope.js'
 import { lastVaultBackupAt, shouldWarnBeforeWipe, wipeWarningLine } from './vaultBackupGuard.js'
+import { vt } from './vaultI18n.js'
 
 // A count that cannot be read is treated as "nothing to lose" only because the caller must never be
 // blocked from deleting an account by a storage error; the wipe itself would fail the same way.
@@ -35,7 +36,7 @@ export async function vaultWipeGuard(storage = globalThis.localStorage, scope = 
   if (!shouldWarnBeforeWipe({ documents, lastBackupAt: lastVaultBackupAt(storage, vaultKey(VAULT_KEY_NAMES.backupAt, scope)) })) return null
   const line = wipeWarningLine(documents)
   // The dialog has two buttons and neither of them says what it does, so the text says it for them.
-  const confirmText = `${line} موافق: احذف من غير نسخة. إلغاء: ارجع ونزّل النسخة الأول.`
+  const confirmText = vt('{line} موافق: احذف من غير نسخة. إلغاء: ارجع ونزّل النسخة الأول.', { line })
   return { documents, line, confirmText }
 }
 

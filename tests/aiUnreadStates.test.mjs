@@ -18,9 +18,9 @@ test('the assistant counts name an unread source instead of a dash', () => {
   // sentence (159px at 19px) and it overflowed the 139px stat cell, which pushed the whole page sideways on a
   // 390px screen. The value is now the state word and the same sentence is the card's foot, so the count still
   // names an unread source instead of printing a dash that reads as zero.
-  assert.match(src, /const convCount = field => conversationCounts == null \? 'لسه' : conversationCounts\[field\] == null \? 'مفيش' : fmtNum\(conversationCounts\[field\]\)/)
+  assert.match(src, /const convCount = field => conversationCounts == null \? at\('لسه'\) : conversationCounts\[field\] == null \? at\('مفيش'\) : fmtNum\(conversationCounts\[field\], lang\)/)
 
-  assert.match(src, /const convCountFoot = \(field, normal\) => conversationCounts == null \? 'لسه ما اتقرأش من الخادم' : conversationCounts\[field\] == null \? 'مفيش عدّاد مؤكد في السجل المحمّل' : normal/)
+  assert.match(src, /const convCountFoot = \(field, normal\) => conversationCounts == null \? at\('لسه ما اتقرأش من الخادم'\) : conversationCounts\[field\] == null \? at\('مفيش عدّاد مؤكد في السجل المحمّل'\) : normal/)
   assert.doesNotMatch(src, /\? fmtNum\(c\.questions\) : '—'/)
   assert.match(src, /عدد رسائلها مش مسجل/)
   assert.match(src, /العدد لسه ما اتقرأش/)

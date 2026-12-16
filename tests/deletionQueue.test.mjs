@@ -99,3 +99,24 @@ test('admin/automatic queue listing follows pagination beyond the first page', a
   assert.equal(urls.length, 2)
   assert.equal(urls.filter(u => u.includes('/users/')).length, 0)
 })
+
+test('an anonymous session cannot use the deletion queue', async () => {
+  const handler = createAccountHandler({
+    fetcher: async () => response({}, 404),
+    serviceAccount: () => ({ project_id: 'test' }),
+    verifyToken: async () => ({ uid: 'anon1', email: '', isAnonymous: true }),
+    accessToken: async () => 'offline',
+    requireStaffFn: async () => ({ ok: false, status: 403 }),
+    cronSecret: () => 'secret',
+    nowFn: () => new Date('2026-12-12T00:00:00Z')
+  })
+  for (const body of [
+    { action: 'request_deletion', confirm: true },
+    { action: 'deletion_status' },
+    { action: 'cancel_deletion' },
+  ]) {
+    const res = { code: 200, setHeader() {}, status(n) { this.code = n; return this }, json(b) { this.body = b; return this }, end() {} }
+    await handler({ method: 'POST', body, headers: {} }, res)
+    assert.equal(res.code, 401, body.action)
+  }
+})

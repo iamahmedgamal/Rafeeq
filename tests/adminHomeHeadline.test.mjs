@@ -75,7 +75,7 @@ test('a share is only printed when both sides were read', () => {
   const noDenominator = headlineNumbers({ versionCompare: { latestCount: 10, installs: null } })
   assert.equal(noDenominator.latest, 10)
   assert.equal(noDenominator.latestFoot.includes('%'), false)
-  assert.match(noDenominator.latestFoot, /من — سجل مثبّت عليه التطبيق/)
+  assert.match(noDenominator.latestFoot, /لسه ما اتقراش/)
   // Both sides read: the share is stated once, rounded to a whole percent.
   const share = headlineNumbers({ versionCompare: { latestCount: 1, installs: 3 } })
   assert.match(share.latestFoot, / · 33%$/)

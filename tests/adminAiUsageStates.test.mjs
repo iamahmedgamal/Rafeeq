@@ -7,17 +7,17 @@ import {readFileSync} from 'node:fs'
 const source = readFileSync(new URL('../src/admin/AdminAI.jsx', import.meta.url), 'utf8')
 
 test('a missing read and a zero window are named differently', () => {
-  assert.match(source, /usage == null \? 'مش مقروء' : !\(usage\.total > 0\) \? 'مفيش طلبات في الفترة'/)
+  assert.match(source, /usage == null \? at\('مش مقروء'\) : !\(usage\.total > 0\) \? at\('مفيش طلبات في الفترة'\)/)
 })
 
 test('a missing latency sample is named', () => {
   // 12 Dec 2026: the figure became the median over the seven-day window. The property is unchanged - a missing
   // sample is named, never a dash - and the window is in the label now.
-  assert.match(source, /const latencyValue = usage == null \? 'مش مقروء' : usage\.medianMs == null \? 'مفيش قياس صالح'/)
+  assert.match(source, /const latencyValue = usage == null \? at\('مش مقروء'\) : usage\.medianMs == null \? at\('مفيش قياس صالح'\)/)
 })
 
 test('the latency card uses the named value, not a dash', () => {
-  assert.match(source, /label="وسيط زمن مسجّل صالح · آخر 7 أيام" value=\{latencyValue\}/)
+  assert.match(source, /label=\{at\('وسيط زمن مسجّل صالح · آخر 7 أيام'\)\} value=\{latencyValue\}/)
   assert.doesNotMatch(source, /avgMs==null\?'—'/)
 })
 

@@ -1,6 +1,6 @@
 import { ENTITLEMENT_DEFAULTS } from '../utils/entitlements'
 import { arDateTime, arDate } from '../utils/dateFormat'
-import { isReceiptImage, isReceiptPdf, MAX_RECEIPT_PDF_BYTES } from '../utils/receiptImage'
+import { isReceiptImage, isReceiptPdf, MAX_RECEIPT_IMAGE_BYTES, MAX_RECEIPT_PDF_BYTES } from '../utils/receiptImage'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { getProPlans, PLAN_PRICES, PLAY_PLAN_PRICES } from '../utils/planPricing'
 import { trEn } from '../utils/i18nContent'
@@ -21,6 +21,7 @@ import { IS_PLAY_BUILD } from '../utils/updater'
 import { OPEN_SUBSCRIPTION_EVENT, consumeOpenSubscription } from './ProUpsell'
 import { PLAY_STORE_URL, buyPlayPlan, isAndroidApp, loadPlayPlans, playProductIds, restorePlayPurchase } from '../utils/playBilling'
 import { duplicateProofText } from '../utils/paymentDuplicateText'
+import { pt } from '../utils/proTravelI18n.js'
 
 // Play build: Pro is bought only through Google Play Billing, nothing manual is visible.
 // Direct APK (not Play): manual InstaPay/PayPal purchase with proof review from the dashboard (Ahmed, 02/12/2026).
@@ -39,7 +40,7 @@ const fmtDate = iso => {
 }
 
 // The date is part of the good news, so it is only said when the server sent one.
-const untilOf = iso => (Number.isFinite(Date.parse(String(iso || ''))) ? ` حتى ${fmtDate(iso)}` : '')
+const untilOf = iso => (Number.isFinite(Date.parse(String(iso || ''))) ? ` ${pt('حتى {date}', { date: fmtDate(iso) })}` : '')
 
 function compressReceiptImage(file) {
   return new Promise((resolve) => {
@@ -47,12 +48,14 @@ function compressReceiptImage(file) {
     reader.onload = () => {
       const img = new Image()
       img.onload = () => {
+        if (img.width > 8192 || img.height > 8192 || img.width * img.height > 32000000) { resolve(''); return }
         const maxEdge = 950
         const scale = Math.min(1, maxEdge / Math.max(1, img.width, img.height))
         const canvas = document.createElement('canvas')
         canvas.width = Math.round(img.width * scale)
         canvas.height = Math.round(img.height * scale)
         const ctx = canvas.getContext('2d')
+        if (!ctx) { resolve(''); return }
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
         resolve(canvas.toDataURL('image/jpeg', 0.68))
       }
@@ -76,6 +79,7 @@ async function readReceipt(file, lang = 'ar') {
     return data
   }
   if (!/^image\/(?:jpeg|png|webp|gif|avif|bmp)$/.test(file.type)) throw new Error(en ? 'The receipt has to be a JPG/PNG image or a PDF.' : 'الإيصال لازم يكون صورة JPG أو PNG أو PDF.')
+  if (file.size > MAX_RECEIPT_IMAGE_BYTES) throw new Error(en ? 'The receipt photo is larger than 12 MB. Crop it or take a smaller photo and try again.' : 'صورة الإيصال أكبر من 12 ميجا. اقصّها أو صوّر صورة أصغر وجرّب تاني.')
   // A receipt photographed on a phone is 2-4 MB. It is shrunk first, and the size that decides is the one after
   // that, because that is what is sent and what is stored. Judging the file's own size turned away every real
   // phone photo before it was ever read.
@@ -180,7 +184,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     setPlayBusy(true); setPlayMsg('')
     try {
       const r = await buyPlayPlan(plan.productId, { getIdToken })
-      setPlayMsg(`تم تفعيل رفيق Pro بنجاح${untilOf(r?.expiresAt)}`)
+      setPlayMsg(`${pt('تم تفعيل رفيق Pro بنجاح')}${untilOf(r?.expiresAt)}`)
     } catch (e) { setPlayMsg(failureText(e, lang, lang==='en'?'The purchase did not complete.':'العملية اتلغت أو ما اكتملتش')) } finally { setPlayBusy(false) }
   }
   const playRestore = async () => {
@@ -188,7 +192,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     setPlayBusy(true); setPlayMsg('')
     try {
       const r = await restorePlayPurchase({ getIdToken })
-      setPlayMsg(r ? `تم استرجاع اشتراكك${untilOf(r?.expiresAt)}` : 'مش لاقيين اشتراك نربطه من الموبايل ده. لو اشتركت بحساب رفيق تاني، سجّل الدخول بيه وهيظهر اشتراكك تلقائي.')
+      setPlayMsg(r ? `${pt('تم استرجاع اشتراكك')}${untilOf(r?.expiresAt)}` : pt('مش لاقيين اشتراك نربطه من الموبايل ده. لو اشتركت بحساب رفيق تاني، سجّل الدخول بيه وهيظهر اشتراكك تلقائي.'))
     } catch (e) { setPlayMsg(failureText(e, lang, lang==='en'?'The subscription could not be restored.':'تعذر استرجاع الاشتراك')) } finally { setPlayBusy(false) }
   }
   useEffect(() => {
@@ -250,8 +254,8 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
       const r = await redeemPromoCode(code)
       setCode('')
       // The code is active on his account; the family copy is a second write that can fail on its own.
-      const familyNote = r?.familySynced === false ? ' صلاحية الأسرة ما اتزامنتش مع الحساب ده — هنحاول تاني لما تفتح صفحة «الأسرة»، ولو فضلت المشكلة كلّمنا من «تواصل معانا».' : ''
-      setMsg({ type: 'ok', text: `تم تفعيل باقة ${r.packageName ? displayPackageName(r.packageName) : 'Pro'} بنجاح${untilOf(r?.expiresAt)}${familyNote}` })
+      const familyNote = r?.familySynced === false ? ' ' + pt('صلاحية الأسرة ما اتزامنتش مع الحساب ده — هنحاول تاني لما تفتح صفحة «الأسرة»، ولو فضلت المشكلة كلّمنا من «تواصل معانا».') : ''
+      setMsg({ type: 'ok', text: `${pt('تم تفعيل باقة {package} بنجاح', { package: r.packageName ? displayPackageName(r.packageName) : 'Pro' })}${untilOf(r?.expiresAt)}${familyNote}` })
     } catch (err) {
       setMsg({ type: 'err', text: failureText(err, lang, lang==='en'?'The code was not activated. Try again.':'الكود ما اتفعّلش. جرّب تاني.') })
     } finally {
@@ -312,14 +316,14 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
   const submitDirectProof = async () => {
     const u = auth.currentUser
     if (!u || u.isAnonymous || !u.email) {
-      setMsg({ type: 'err', text: 'سجّل الدخول بحساب Google أولاً لإرسال إثبات الدفع.' })
+      setMsg({ type: 'err', text: pt('سجّل الدخول بحساب Google أولاً لإرسال إثبات الدفع.') })
       return
     }
     if (payerAccount.trim().length < 2) {
-      setMsg({ type: 'err', text: 'اكتب حساب إنستا باي أو إيميل باي بال اللي حوّلت منه.' })
+      setMsg({ type: 'err', text: pt('اكتب حساب إنستا باي أو إيميل باي بال اللي حوّلت منه.') })
       return
     }
-    if (!receiptData) { setMsg({type:'err',text:'ارفق صورة إيصال أو PDF قبل إرسال الطلب.'});return }
+    if (!receiptData) { setMsg({type:'err',text:pt('ارفق صورة إيصال أو PDF قبل إرسال الطلب.')});return }
     if (proofLock.current) return
     proofLock.current = true
     setProofBusy(true)
@@ -347,7 +351,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
         })
       })
       const j = await r.json().catch(() => ({}))
-      if (!r.ok || !j.ok || !j.requestId) throw new Error(j.error || 'تعذر تأكيد حفظ طلب الدفع')
+      if (!r.ok || !j.ok || !j.requestId) throw new Error(j.error || pt('تعذر تأكيد حفظ طلب الدفع'))
       pendingProof.current = null
 
       const recipients = String(pricing.paymentEmails || 'rafeeqapp.eg@gmail.com').split(/[,\s]+/).map(x => x.trim()).filter(Boolean).join(',')
@@ -355,7 +359,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
       setLastProofText(bodyText)
       setPayerAccount('')
       setReceiptData('')
-      setMsg({ type: 'ok', text: j.duplicate ? duplicateProofText({ requestId: j.requestId, previousStatus: j.previousStatus }) : `اتسجل طلب الدفع (${j.requestId}) للمراجعة. المراجعة يدوية، وهنبعتلك أول ما تخلص. إيميل الدعم: ${recipients}` })
+      setMsg({ type: 'ok', text: j.duplicate ? duplicateProofText({ requestId: j.requestId, previousStatus: j.previousStatus, lang }) : `${pt('اتسجل طلب الدفع ({requestId}) للمراجعة. المراجعة يدوية، وهنبعتلك أول ما تخلص.', { requestId: j.requestId })} ${pt('إيميل الدعم: {email}', { email: recipients })}` })
     } catch (err) {
       setMsg({ type: 'err', text: failureText(err, lang, lang==='en'?'The payment request was not saved. Try again.':'طلب الدفع ما اتسجلش. جرّب تاني.') })
     } finally {
@@ -384,8 +388,8 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     setMsg({
       type: 'ok',
       text: typedAccount
-        ? `تم تجهيز الإيميل ببيانات التحويل ونسخ عنوان الدعم (${recipients}).`
-        : `تم فتح الإيميل ونسخ عنوان الدعم (${recipients}) — لا تنس كتابة حساب إنستا باي المحول منه وإرفاق الإيصال.`
+        ? pt('تم تجهيز الإيميل ببيانات التحويل ونسخ عنوان الدعم ({recipients}).', { recipients })
+        : pt('تم فتح الإيميل ونسخ عنوان الدعم ({recipients}) — لا تنس كتابة حساب إنستا باي المحول منه وإرفاق الإيصال.', { recipients })
     })
   }
 
@@ -404,20 +408,20 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
           </div>
           <div className="min-w-0">
             {loading ? (
-              <p className="text-xs font-bold text-slate-500">جاري التحقق من الباقة...</p>
+              <p className="text-xs font-bold text-slate-500">{pt('جاري التحقق من الباقة...')}</p>
             ) : isPro ? (
               <p className="text-xs font-extrabold leading-5 text-nile dark:text-white">
-                {packageName || 'رفيق Pro'} ✓ <span className="whitespace-nowrap font-normal text-slate-500 dark:text-slate-400">· حتى <bdi dir="ltr">{fmtDate(expiresAt)}</bdi></span>
+                {pt(packageName || 'رفيق Pro')} ✓ <span className="whitespace-nowrap font-normal text-slate-500 dark:text-slate-400">{pt('· حتى')} <bdi dir="ltr">{fmtDate(expiresAt)}</bdi></span>
               </p>
             ) : (
               <p className="text-xs font-extrabold text-nile dark:text-white leading-snug">
-                {tier === 'expired' ? 'انتهت باقة Pro' : 'الباقة الأساسية'}
+                {tier === 'expired' ? pt('انتهت باقة Pro') : pt('الباقة الأساسية')}
               </p>
             )}
           </div>
         </div>
         <span className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-nile dark:text-mint">
-          {loading ? null : isPro ? 'التفاصيل' : 'الباقات'}
+          {loading ? null : isPro ? pt('التفاصيل والتجديد') : pt('الباقات')}
           {expanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
         </span>
       </button>
@@ -427,8 +431,8 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
         <div className="border-t border-slate-200/70 p-4 space-y-3 dark:border-night-line">
           <div className="rounded-2xl bg-paper p-3 text-xs leading-6 text-slate-600 dark:bg-night dark:text-slate-300">
             <p className="font-bold text-nile dark:text-white">{trEn('مزايا رفيق Pro:', lang)}</p>
-            {proBenefits(policy).map(line=><p key={line}>• {line}</p>)}
-            {viaFamily && <p className="mt-1 font-bold text-brand">• مفعّل لك تلقائياً عبر اشتراك الأسرة المشتركة.</p>}
+            {proBenefits(policy, lang).map(line=><p key={line}>• {line}</p>)}
+            {viaFamily && <p className="mt-1 font-bold text-brand">• {pt('مفعّل لك تلقائياً عبر اشتراك الأسرة المشتركة.')}</p>}
           </div>
 
           <table className="w-full text-xs" aria-label={lang==='en'?'Free versus Pro':'مقارنة المجاني وPro'}>
@@ -437,15 +441,24 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
           </table>
           <p className="text-xs">{proDataNote(policy,lang)}</p>
           {inRenewalGrace&&<p className="rounded-lg bg-paper p-2 text-xs dark:bg-night">{lang==='en'?'Your temporary renewal grace ends':'مهلة التجديد المؤقتة بتنتهي'} <bdi>{arDateTime(expiresAt)}</bdi></p>}
+          {isPro && (
+            <div className="space-y-1.5 rounded-2xl border border-slate-200/70 bg-paper p-3 text-xs dark:border-night-line dark:bg-night">
+              {startsAt && <div className="flex justify-between"><span className="text-slate-500">{pt('تاريخ البداية')}</span><span className="font-bold">{fmtDate(startsAt)}</span></div>}
+              <div className="flex justify-between"><span className="text-slate-500">{pt('تاريخ الانتهاء')}</span><span className="font-bold">{fmtDate(expiresAt)}</span></div>
+              <div className="flex justify-between"><span className="text-slate-500">{pt('المدة المتبقية')}</span><span className="inline-flex items-center gap-1 font-bold text-brand tabular-nums"><Clock size={13} /> {pt('{days} يوم', { days: daysRemaining })}</span></div>
+              {isExpiringSoon && <button type="button" onClick={() => rootRef.current?.querySelector('[data-pro-plans]')?.scrollIntoView({ block: 'start', behavior: 'smooth' })} className="mt-2 flex w-full items-center gap-1.5 rounded-xl bg-brass/15 p-2 text-start text-xs font-bold text-[#B45309] dark:text-brass"><AlertTriangle size={14} /> {lang==='en' ? `Your subscription ends in ${daysRemaining} days. Renew or extend from the plans below.` : `اشتراكك قرب ينتهي خلال ${daysRemaining} أيام. جدّد أو مدّد من الباقات اللي تحت.`}</button>}
+            </div>
+          )}
+
           {showPayment && IS_PLAY_BUILD && <>
-            <section className="space-y-2 rounded-2xl border border-slate-200/70 bg-paper p-3 text-xs dark:border-night-line dark:bg-night" aria-label="الاشتراك عبر جوجل بلاي">
-              <p className="font-bold text-nile dark:text-white">اشترك في رفيق Pro عبر جوجل بلاي</p>
+            <section data-pro-plans className="space-y-2 rounded-2xl border border-slate-200/70 bg-paper p-3 text-xs dark:border-night-line dark:bg-night" aria-label={pt('الاشتراك عبر جوجل بلاي')}>
+              <p className="font-bold text-nile dark:text-white">{isPro ? pt('جدّد أو مدّد رفيق Pro عبر جوجل بلاي') : pt('اشترك في رفيق Pro عبر جوجل بلاي')}</p>
               {onAndroid ? <>
-                {playPlans.length === 0 && <p className="text-slate-500 dark:text-slate-400">جاري تحميل الباقات من جوجل بلاي...</p>}
-                <div className="grid grid-cols-2 gap-2">{playPlans.map(plan => <button key={plan.id} type="button" disabled={playBusy} onClick={() => playBuy(plan)} className="rf-grad-btn rounded-xl px-3 py-2.5 text-xs font-bold disabled:opacity-50">{plan.id === 'yearly' ? 'سنوي' : 'شهري'} · {plan.priceString}</button>)}</div>
-                <button type="button" disabled={playBusy} onClick={playRestore} className="w-full rounded-xl bg-white py-2 text-xs font-bold text-slate-600 dark:bg-night-2 dark:text-slate-300">استرجاع اشتراكي</button>
-                <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">الدفع والتجديد والإلغاء بيتم من جوجل بلاي. تقدر تلغي في أي وقت من اشتراكاتك في Google Play.</p>
-              </> : <a href={PLAY_STORE_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3 py-2 font-bold text-white"><ExternalLink size={13} />الاشتراك من تطبيق رفيق على جوجل بلاي</a>}
+                {playPlans.length === 0 && <p className="text-slate-500 dark:text-slate-400">{pt('جاري تحميل الباقات من جوجل بلاي...')}</p>}
+                <div className="grid grid-cols-2 gap-2">{playPlans.map(plan => <button key={plan.id} type="button" disabled={playBusy} onClick={() => playBuy(plan)} className="rf-grad-btn rounded-xl px-3 py-2.5 text-xs font-bold disabled:opacity-50">{plan.id === 'yearly' ? pt('سنوي') : pt('شهري')} · {plan.priceString}</button>)}</div>
+                <button type="button" disabled={playBusy} onClick={playRestore} className="w-full rounded-xl bg-white py-2 text-xs font-bold text-slate-600 dark:bg-night-2 dark:text-slate-300">{pt('استرجاع اشتراكي')}</button>
+                <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{pt('الدفع والتجديد والإلغاء بيتم من جوجل بلاي. تقدر تلغي في أي وقت من اشتراكاتك في Google Play.')}</p>
+              </> : <a href={PLAY_STORE_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3 py-2 font-bold text-white"><ExternalLink size={13} />{pt('الاشتراك من تطبيق رفيق على جوجل بلاي')}</a>}
               {playMsg && <p role="status" className="font-semibold text-brand">{playMsg}</p>}
             </section>
           </>}
@@ -470,78 +483,69 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
           </>}
 
           {showPayment && <>
-          {LEGACY_MANUAL_PAYMENT && !pricing.showPlans && <p role="status" className="rounded-2xl bg-paper p-3 text-xs text-slate-500 dark:bg-night dark:text-slate-400">الاشتراك مش متاح دلوقتي. جرّب تاني بعدين.</p>}
+          {LEGACY_MANUAL_PAYMENT && !pricing.showPlans && <p data-pro-plans role="status" className="rounded-2xl bg-paper p-3 text-xs text-slate-500 dark:bg-night dark:text-slate-400">{pt('الاشتراك مش متاح دلوقتي. جرّب تاني بعدين.')}</p>}
           {LEGACY_MANUAL_PAYMENT && pricing.showPlans && (pricing.instapayEnabled!==false||pricing.paypalEnabled!==false) && (
-            <div className="space-y-3 rounded-2xl border border-slate-200/70 bg-paper p-3 dark:border-night-line dark:bg-night">
+            <div data-pro-plans className="space-y-3 rounded-2xl border border-slate-200/70 bg-paper p-3 dark:border-night-line dark:bg-night">
+              <p className="text-xs font-bold text-nile dark:text-white">{isPro ? pt('جدّد أو مدّد اشتراكك') : pt('اختر الباقة')}</p>
               <div className="grid grid-cols-2 gap-2 text-xs">
                 {pricing.instapayEnabled!==false&&<button type="button" onClick={() => setSelMethod('instapay')} aria-pressed={selMethod === 'instapay'} className={'flex items-center gap-2 rounded-xl border p-2.5 text-right ' + (selMethod === 'instapay' ? 'border-brand bg-white dark:bg-night-2' : 'border-transparent bg-white/60 dark:bg-night-2/60')}>
                   <InstaPayLogo className="h-5 w-5 shrink-0" />
-                  <div><p className="font-bold">InstaPay</p><p className="text-xs text-slate-400">بالجنيه المصري</p></div>
+                  <div><p className="font-bold">InstaPay</p><p className="text-xs text-slate-400">{pt('بالجنيه المصري')}</p></div>
                 </button>}
                 {pricing.paypalEnabled!==false&&<button type="button" onClick={() => setSelMethod('paypal')} aria-pressed={selMethod === 'paypal'} className={'flex items-center gap-2 rounded-xl border p-2.5 text-right ' + (selMethod === 'paypal' ? 'border-brand bg-white dark:bg-night-2' : 'border-transparent bg-white/60 dark:bg-night-2/60')}>
                   <PayPalLogo className="h-5 w-5 shrink-0" />
-                  <div><p className="font-bold">PayPal</p><p className="text-xs text-slate-400">بالدولار (USD)</p></div>
+                  <div><p className="font-bold">PayPal</p><p className="text-xs text-slate-400">{pt('بالدولار (USD)')}</p></div>
                 </button>}
               </div>
 
               <div className="grid grid-cols-2 gap-1.5 text-center text-xs">
                 {plans.map(({ id, label, egp, usd }) => (
                   <button type="button" key={id} onClick={() => setSelPlan(id)} aria-pressed={selPlan === id} className={'rounded-xl p-2.5 transition ' + (selPlan === id ? 'border-2 border-brand bg-white shadow-sm dark:bg-night-2' : 'bg-white/60 dark:bg-night-2/60')}>
-                    <p className="text-slate-500">{label}</p>
+                    <p className="text-slate-500">{pt(label)}</p>
                     {selMethod === 'paypal'
                       ? <p className="mt-0.5 text-sm font-extrabold text-brand tabular-nums" dir="ltr">${usd}</p>
-                      : <><p className="mt-0.5 text-sm font-extrabold text-brand tabular-nums">{egp} ج</p>
-                        {PLAY_PLAN_PRICES[id + 'Egp'] ? <p className="mt-0.5 text-[12px] leading-4 text-slate-500 dark:text-slate-400">أو من Google Play{id === 'quarterly' ? ' (مصر فقط)' : ''} بـ{PLAY_PLAN_PRICES[id + 'Egp']} ج</p> : null}</>}
+                      : <p className="mt-0.5 text-sm font-extrabold text-brand tabular-nums">{egp} {pt('ج.م')}</p>}
                   </button>
                 ))}
               </div>
 
               <button type="button" onClick={openPaymentLink} className="rf-grad-btn flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold">
                 <ExternalLink size={14} />
-                ادفع الآن ({selMethod === 'paypal' ? `$${planDetails.usd} عبر PayPal` : `${planDetails.egp} ج عبر InstaPay`})
+                {pt('ادفع الآن')} ({selMethod === 'paypal' ? pt('{amount} عبر PayPal', { amount: `$${planDetails.usd}` }) : pt('{amount} عبر InstaPay', { amount: `${planDetails.egp} ${pt('ج.م')}` })})
               </button>
 
               <div className="space-y-2 rounded-xl border border-brand/30 bg-white p-3 dark:bg-night-2">
-                <p className="text-xs font-bold text-nile dark:text-white">بعد التحويل، أرسل إثبات الدفع مباشرة من هنا:</p>
+                <p className="text-xs font-bold text-nile dark:text-white">{pt('بعد التحويل، أرسل إثبات الدفع مباشرة من هنا:')}</p>
                 <input
                   value={payerAccount}
                   onChange={e => setPayerAccount(e.target.value)}
-                  placeholder={selMethod === 'paypal' ? 'إيميل PayPal اللي حوّلت منه' : 'حساب/رقم InstaPay اللي حوّلت منه (مثال: name@instapay)'}
+                  placeholder={selMethod === 'paypal' ? pt('إيميل PayPal اللي حوّلت منه') : pt('حساب/رقم InstaPay اللي حوّلت منه (مثال: name@instapay)')}
                   className="w-full rounded-xl border border-slate-200 bg-paper px-3 py-2 text-xs outline-none focus:border-brand dark:border-night-line dark:bg-night"
                 />
                 <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-brand/50 bg-paper px-3 py-2 text-xs font-bold text-brand dark:bg-night">
                   <Upload size={14} />
-                  <span>{receiptData ? 'الإيصال مرفق · اضغط للتغيير' : 'ارفق صورة أو PDF للإيصال'}</span>
+                  <span>{receiptData ? pt('الإيصال مرفق · اضغط للتغيير') : pt('ارفق صورة أو PDF للإيصال')}</span>
                   <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/bmp,application/pdf" onChange={onPickReceipt} className="hidden" />
                 </label>
                 <button type="button" onClick={submitDirectProof} disabled={proofBusy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-nile py-2.5 text-xs font-bold text-brass disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">
-                  <Send size={14} />{proofBusy ? 'جاري إرسال الإثبات...' : 'تأكيد إرسال إثبات الدفع'}
+                  <Send size={14} />{proofBusy ? pt('جاري إرسال الإثبات...') : pt('تأكيد إرسال إثبات الدفع')}
                 </button>
                 <div className="flex gap-2">
                   <button type="button" onClick={openEmailFallback} className="flex flex-1 items-center justify-center gap-1 rounded-xl bg-paper py-1.5 text-xs font-bold text-slate-600 dark:bg-night dark:text-slate-300">
-                    <Mail size={12} /> فتح الإيميل
+                    <Mail size={12} /> {pt('فتح الإيميل')}
                   </button>
-                  <button type="button" onClick={() => { const em = String(pricing.paymentEmails || 'rafeeqapp.eg@gmail.com').split(/[,\s]+/)[0]; navigator.clipboard?.writeText(em); setMsg({ type: 'ok', text: `تم نسخ الإيميل: ${em}` }) }} className="flex flex-1 items-center justify-center gap-1 rounded-xl bg-paper py-1.5 text-xs font-bold text-brand dark:bg-night">
-                    <Copy size={12} /> نسخ الإيميل
+                  <button type="button" onClick={() => { const em = String(pricing.paymentEmails || 'rafeeqapp.eg@gmail.com').split(/[,\s]+/)[0]; navigator.clipboard?.writeText(em); setMsg({ type: 'ok', text: pt('تم نسخ الإيميل: {email}', { email: em }) }) }} className="flex flex-1 items-center justify-center gap-1 rounded-xl bg-paper py-1.5 text-xs font-bold text-brand dark:bg-night">
+                    <Copy size={12} /> {pt('نسخ الإيميل')}
                   </button>
                 </div>
               </div>
-              {pricing.note && <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{pricing.note}</p>}
+              {pricing.note && <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{pt(pricing.note)}</p>}
             </div>
           )}
 
           </>}
 
-          {isPro && (
-            <div className="space-y-1.5 rounded-2xl border border-slate-200/70 bg-paper p-3 text-xs dark:border-night-line dark:bg-night">
-              {startsAt && <div className="flex justify-between"><span className="text-slate-500">تاريخ البداية</span><span className="font-bold">{fmtDate(startsAt)}</span></div>}
-              <div className="flex justify-between"><span className="text-slate-500">تاريخ الانتهاء</span><span className="font-bold">{fmtDate(expiresAt)}</span></div>
-              <div className="flex justify-between"><span className="text-slate-500">المدة المتبقية</span><span className="inline-flex items-center gap-1 font-bold text-brand tabular-nums"><Clock size={13} /> {daysRemaining} يوم</span></div>
-              {isExpiringSoon && <p className="mt-2 flex items-center gap-1.5 rounded-xl bg-brass/15 p-2 text-xs font-bold text-[#B45309] dark:text-brass"><AlertTriangle size={14} /> اشتراكك قرب ينتهي خلال {daysRemaining} أيام.</p>}
-            </div>
-          )}
-
-          {showPayment && <form onSubmit={handleRedeem} className="space-y-2">
+          {showPayment && <form data-pro-plans onSubmit={handleRedeem} className="space-y-2">
             <label className="block text-xs font-bold text-nile dark:text-slate-200">{trEn('تفعيل كود برومو', lang)}</label>
             <div className="flex gap-2">
               <div className="relative flex-1">
@@ -549,13 +553,13 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
                 <input
                   value={code}
                   onChange={e => setCode(e.target.value.toUpperCase())}
-                  placeholder="مثال: RAFEEQ-PRO-30"
+                  placeholder={pt('مثال: RAFEEQ-PRO-30')}
                   dir="ltr"
                   className="w-full rounded-xl border border-slate-200 bg-paper py-2.5 pl-3 pr-9 text-xs font-bold uppercase outline-none focus:border-brand dark:border-night-line dark:bg-night"
                 />
               </div>
               <button type="submit" disabled={busy || code.trim().length < 4} className="rf-grad-btn shrink-0 rounded-xl px-4 py-2.5 text-xs font-bold disabled:opacity-50">
-                {busy ? 'جاري التفعيل...' : 'تفعيل'}
+                {busy ? pt('جاري التفعيل...') : pt('تفعيل')}
               </button>
             </div>
             {msg.text && (

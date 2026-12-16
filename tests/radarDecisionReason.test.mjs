@@ -2,6 +2,7 @@
 // reason longer than the field allows is refused instead of silently truncated.
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { commitRadarDecision, RADAR_DECISION_REASON_MAX } from '../src/admin/radarDecision.js'
 
 const change = { serviceId: 'fixture', newInfo: 'Fictional proposed note', officialSourceUrl: 'https://source.example/record', reviewStatus: 'pending' }
@@ -39,4 +40,15 @@ test('an empty reason writes nothing rather than an empty field', async () => {
 
 test('a reason longer than the field allows is refused, not truncated', async () => {
   await assert.rejects(() => run('x'.repeat(RADAR_DECISION_REASON_MAX + 1)), /أطول من/)
+})
+
+// 17 Dec 2026: the merge with Muse's bundle kept the reason field inside her i18n rewrite of the decision modal, and
+// this pins the wiring end to end: the input is bound to the state, the state reaches commitRadarDecision as `reason`.
+// Without it the field could disappear again in a later rewrite and the reason would be stored empty with no failure.
+test('the decision screen wires the typed reason into the commit', () => {
+  const source = readFileSync(new URL('../src/AdminRadar.jsx', import.meta.url), 'utf8')
+  assert.ok(source.includes('سبب القرار (اختياري)'), 'the field is on the decision modal')
+  assert.ok(/value=\{decisionReason\}/.test(source), 'the input is bound to the state')
+  assert.ok(/setDecisionReason\(event\.target\.value\)/.test(source), 'typing updates the state')
+  assert.ok(/reason:decisionReason/.test(source), 'the commit carries the reason')
 })

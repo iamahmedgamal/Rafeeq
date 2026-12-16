@@ -18,7 +18,7 @@ test('the limits tab shows the live values beside the draft, in two readable col
 })
 
 test('the draft is labelled as a draft that has not reached users', () => {
-  assert.ok(block.includes('>مسودة<'), 'a draft badge')
+  assert.ok(block.includes("{at('مسودة')}"), 'a draft badge')
   assert.ok(block.includes('مش واصلة للمستخدمين لحد النشر'))
 })
 

@@ -12,12 +12,12 @@ const users = readFileSync(new URL('../src/admin/AdminUsers.jsx', import.meta.ur
 // the queue card's permission gate and tickets shortcut, the once-per-session load and the user labels.
 
 test('the sidebar search is a form: Enter opens the single match, and a clear button empties it', () => {
-  assert.match(nav, /<form role="search" aria-label="بحث في أقسام لوحة التحكم"[^>]*onSubmit=\{event\s*=>\s*\{\s*event\.preventDefault\(\);\s*if\s*\(needle\s*&&\s*matches\.length\s*===\s*1\)\s*go\(matches\[0\]\[0\]\)\s*\}\}/, 'Enter opens a single result and never a guess')
+  assert.match(nav, /<form role="search" aria-label=\{at\('بحث في أقسام لوحة التحكم'\)\}[^>]*onSubmit=\{event\s*=>\s*\{\s*event\.preventDefault\(\);\s*if\s*\(needle\s*&&\s*matches\.length\s*===\s*1\)\s*go\(matches\[0\]\[0\]\)\s*\}\}/, 'Enter opens a single result and never a guess')
   assert.match(nav, /enterKeyHint="go"/, 'the phone keyboard offers Go')
-  assert.match(nav, /aria-label="امسح البحث"/, 'the clear button is named')
+  assert.match(nav, /aria-label=\{at\('امسح البحث'\)\}/, 'the clear button is named')
   assert.match(nav, /event\.currentTarget\.form\?\.querySelector\('input'\)\?\.focus\(\);\s*setSearch\(''\)/, 'clearing returns focus to the field')
   assert.match(nav, /نتيجة واحدة · Enter للفتح/, 'one result says Enter opens it')
-  assert.match(nav, /\$\{matches\.length\} نتائج/, 'more than one result shows the count')
+  assert.match(nav, /at\('\{count\} نتائج', \{ count: matches\.length \}\)/, 'more than one result shows the count')
 })
 
 test('the sidebar list scrolls itself, and its sections are separated', () => {

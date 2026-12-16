@@ -3,7 +3,9 @@ import {trEn} from '../utils/i18nContent'
 
 const TONES={
  ok:'bg-emerald/10 text-emerald-800 border-emerald/30 dark:text-emerald-200',
- warn:'bg-amber-50 text-amber-900 border-amber-300 dark:bg-amber-950/40 dark:text-amber-200',
+ // Unofficial is a repeated status, not an alarm: mint wash, teal edge, nile text.
+ // Gold stays reserved for the next prayer and its progress bar (2026-12-17).
+ warn:'bg-mint-wash text-nile border-brand dark:text-white dark:border-brand-light',
  info:'bg-sky-50 text-sky-900 border-sky-300 dark:bg-sky-950/40 dark:text-sky-200',
  muted:'bg-slate-100 text-slate-600 border-slate-300 dark:bg-night-2 dark:text-slate-300'
 }
