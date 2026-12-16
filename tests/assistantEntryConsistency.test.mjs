@@ -42,8 +42,13 @@ test('nothing can scroll under the mark or the tab bar', () => {
   // 16 Dec, Muse (option ج): the mark floats on the physical right, 16px from the edge and 12px above the tab bar,
   // and the content reaches the bar with 12px of padding. What keeps a card from hiding under it is the last block
   // growing 64px inside itself while the mark is shown, so the mark sits over that block's own empty bottom.
-  assert.match(app, /data-testid="ask-shelf" className="pointer-events-none absolute bottom-\[93px\] right-4 z-40"/, 'the mark floats on the physical right')
-  assert.ok(app.includes(' [&_main>*:last-child]:pb-16'), 'the last block grows while the mark is shown')
+  assert.match(app, /data-testid="ask-shelf"[^>]*absolute bottom-\[93px\] right-4/, 'the mark floats 16px from the physical right and 12px above the bar')
+  // 16 Dec, Muse's final word: the mark hides while the page moves, returns when it stops, and stays hidden when the
+  // stop is at the end of the content. So the gap is 12px on every screen and the space does not come from padding.
+  assert.match(app, /setMarkHidden\(atEnd\(\)\)/, 'the mark stays hidden at the end of the content')
+  assert.match(app, /onScroll=\(\)=>\{setMarkHidden\(true\);settle\(\)\}/, 'and hides while the page moves')
+  assert.match(app, /el\.scrollHeight>el\.clientHeight\+12&&el\.scrollTop\+el\.clientHeight>=el\.scrollHeight-12/, 'end of the content is the last 12px of a page that can scroll')
+  assert.equal(app.includes('pb-16'), false, 'a block still grows to make room for the mark')
   assert.ok(!/rf-tabbar fixed inset-x-0 bottom-0/.test(app), 'the tab bar is laid out, not floating over the content')
   assert.match(app, /const askEntryShown=liveSection\(live,'ask'\)\.state==='active'&&tab!=='ask'/, 'the shelf follows the mark')
 })
