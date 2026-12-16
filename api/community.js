@@ -23,11 +23,11 @@ import { postEditAllowed, POST_EDIT_LOCKED_MESSAGE } from '../src/utils/postEdit
 import crypto from 'node:crypto'
 import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
+import { isOwnerEmail, readOwnerGrant } from '../server/_ownerGrants.js'
 import { docPath, fcmMessage, fromFsDoc, getGoogleAccessToken, getServiceAccount, isDeadTokenResponse, isSafeId, partialUpdateWrite, patchFields, serverError, toFsDoc, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
 import { checkProfanity, DEFAULT_BLOCKED_WORDS, REVIEW_WORD_ADDITIONS } from '../src/utils/profanityFilter.js'
 import { AVATARS, AVATAR_FRAMES, canGrantBadgeManually, computeEarnedBadges } from '../src/utils/communityProfile.js'
 
-const OWNERS = new Set(['iamahmedgamal.ag@gmail.com', 'rafeeqapp.eg@gmail.com', 'ahmedgamalhq@gmail.com'])
 export const ALLOWED_ROOMS = new Set(['services', 'transit'])
 export const ALLOWED_TAGS = new Set(['question', 'experience', 'warning', 'fee_update'])
 export const ALLOWED_GENDERS = new Set(['male', 'female', 'unspecified'])
@@ -174,7 +174,7 @@ export function computeNextVoteState(prevVote = 0, requestedVote = 1) {
 async function isStaffOrOwner(base, fsHeaders, user) {
   const email = user && user.emailVerified ? user.email : ''
   if (!email) return false
-  if (OWNERS.has(email.toLowerCase())) return true
+  if (await isOwnerEmail(email, e => readOwnerGrant(e, { base, headers: fsHeaders }))) return true
   const r = await fetch(`${base}/admins/${encodeURIComponent(email.toLowerCase())}`, { headers: fsHeaders })
   return r.ok
 }
@@ -1412,7 +1412,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
     if (action === 'admin_cleanup_orphan_notifications') {
       // Owner only. Deletes inbox notifications whose post/comment is deleted or gone. Nothing else.
       const ownerEmail = user && user.emailVerified ? String(user.email || '').toLowerCase() : ''
-      if (!OWNERS.has(ownerEmail)) return res.status(403).json({ error: 'للمالك فقط' })
+      if (!(await isOwnerEmail(ownerEmail, e => readOwnerGrant(e, { base, headers: fsHeaders })))) return res.status(403).json({ error: 'للمالك فقط' })
       const qRes = await fetch(`${base}:runQuery`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'messages' }], where: { fieldFilter: { field: { fieldPath: 'postId' }, op: 'GREATER_THAN', value: { stringValue: '' } } }, limit: 300 } }) })
       if (!qRes.ok) return res.status(502).json({ error: 'تعذر قراءة الإشعارات' })
       const rows = (await qRes.json()).map(row => row?.document).filter(Boolean)

@@ -20,7 +20,8 @@ test('orphan notification cleanup is owner only and only deletes dead targets', 
   const i = api.indexOf("action === 'admin_cleanup_orphan_notifications'")
   assert.ok(i > 0)
   const block = api.slice(i, i + 3000)
-  assert.ok(block.includes('OWNERS.has(ownerEmail)'))
+  // The owner check moved to the shared reader: the same three root addresses, plus any active grant.
+  assert.ok(block.includes('isOwnerEmail(ownerEmail'))
   assert.ok(block.includes("['deleted', 'deleted_by_user']"))
   assert.ok(block.includes('dryRun'))
 })

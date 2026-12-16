@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { handleProducts, handlePublicProducts } from '../server/_products.js'
 import { handleCatalogImport } from '../server/_catalogImport.js'
+import { handleOwnerGrant } from '../server/_ownerGrantHandler.js'
 import { handlePublishedSettings } from '../server/_publishedSettings.js'
 import { handleAuthDirectory } from '../server/_authDirectory.js'
 import { handleCustomerExport } from '../server/_customerExport.js'
@@ -280,6 +281,7 @@ return async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
   if (typeof req.body?.action === 'string' && req.body.action.startsWith('offices_catalog_')) return handleOfficeCatalog(req, res)
   if (typeof req.body?.action === 'string' && req.body.action.startsWith('catalog_')) return handleCatalogImport(req,res)
+  if (req.body?.action === 'owner_grant' || req.body?.action === 'owner_revoke') return handleOwnerGrant(req,res)
   if (typeof req.body?.action === 'string' && req.body.action.startsWith('product_')) return handleProducts(req, res)
   if (typeof req.body?.action === 'string' && req.body.action.startsWith('hijri_')) return handleHijriMonths(req, res)
   if (typeof req.body?.action === 'string' && req.body.action.startsWith('notification_templates_')) return handleNotificationTemplates(req, res)

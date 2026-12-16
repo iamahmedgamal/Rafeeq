@@ -1,8 +1,14 @@
 import { fromFsDoc, partialUpdateWrite } from './_firebaseAdmin.js'
+import { ROOT_OWNER_EMAILS, listOwnerEmails } from './_ownerGrants.js'
 
 // The people who can actually approve a payment. Kept here rather than imported from the auth module so the
 // alert does not depend on a request being in flight.
-export const PAYMENT_OWNER_EMAILS = ['iamahmedgamal.ag@gmail.com', 'rafeeqapp.eg@gmail.com', 'ahmedgamalhq@gmail.com']
+// Kept as a name for the root owners, who are always on the list: a caller that wants the current holders asks
+// listOwnerEmails, which adds the active grants to these three.
+export const PAYMENT_OWNER_EMAILS = ROOT_OWNER_EMAILS
+
+// The alert goes to whoever holds owner authority now: the root addresses plus every active grant, resolved by the
+// shared reader instead of a second copy of the three addresses that could drift from the rules.
 
 const ownerUids = async ({ base, headers, fetcher, email }) => {
   const response = await fetcher(`${base}:runQuery`, {
@@ -31,7 +37,7 @@ export async function notifyOwnersOfProof({ base, projectId, headers, requestId,
     const isReply = kind === 'reply'
     const writes = []
     const told = new Set()
-    for (const ownerEmail of PAYMENT_OWNER_EMAILS) {
+    for (const ownerEmail of await listOwnerEmails({ base, headers, fetcher })) {
       for (const uid of await ownerUids({ base, headers, fetcher, email: ownerEmail })) {
         // Two addresses that resolve to the same account must not produce the same document twice: the second
         // write would fail the whole commit and the alert would reach nobody.
