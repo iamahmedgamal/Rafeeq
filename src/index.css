@@ -880,9 +880,10 @@ button.rf-a-card:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -1
 
 /* Light theme eye comfort (app only, classic theme): off-white cards on a soft grey-green page, no large pure white areas */
 /* 16 Dec: the light app page was a grey-green #D4DCD7 with near-white #F0F4F2 cards, and it is the page the owner
-   saw and rejected. The brand kit's light page is Porcelain #F4F7F6 and the cards are white; the mint stays a
-   small touch, not the colour of a page. */
-html.rf-app-on[data-theme="classic"]:not(.dark){--c-paper:244 247 246;--c-line:220 230 227;--c-ink:30 43 40;--c-mint-wash:222 236 230;--rf-surface:#FFFFFF}
+   saw and rejected. Muse set the page a shade deeper than Porcelain on the owner's word: #E9F0ED, with white cards.
+   Measured on that pair: page vs card 1.1569:1 (it was 1.0779 on Porcelain, so the cards stand out more), the card
+   hairline 1.1020:1 on the page, and the body ink 12.90:1. The mint stays a small touch, not the colour of a page. */
+html.rf-app-on[data-theme="classic"]:not(.dark){--c-paper:233 240 237;--c-line:220 230 227;--c-ink:30 43 40;--c-mint-wash:222 236 230;--rf-surface:#FFFFFF}
 html.rf-app-on[data-theme="classic"]:not(.dark) .bg-white{background-color:#FFFFFF}
 html.rf-app-on[data-theme="classic"]:not(.dark) body{color:#1E2B28}
 

@@ -38,7 +38,11 @@ test('nothing can scroll under the mark or the tab bar', () => {
   // either of them at any scroll position, which is the requirement this test now states.
   assert.match(app, /flex h-\[100dvh\] w-full max-w-xl flex-col overflow-hidden/, 'the app is a fixed viewport')
   assert.match(app, /data-testid="app-scroller" className="min-h-0 flex-1 overflow-y-auto/, 'with one scroller inside it')
-  assert.match(app, /data-testid="ask-shelf" className="shrink-0 border-t/, 'the mark sits in a laid-out shelf')
+  // 16 Dec, Muse: the shelf is only as wide as the mark and sits on the start side (the right in Arabic), so the
+  // band no longer paints the column's full width. What this line protects is unchanged: the mark is laid out under
+  // the scroller, never floating over the content.
+  assert.match(app, /data-testid="ask-shelf" className="shrink-0 self-start/, 'the mark sits in a laid-out shelf')
+  assert.match(app, /<div className="flex items-center justify-start"><AskEntry inline/, 'and the row starts on the start side')
   assert.ok(!/rf-tabbar fixed inset-x-0 bottom-0/.test(app), 'the tab bar is laid out, not floating over the content')
   assert.match(app, /const askEntryShown=liveSection\(live,'ask'\)\.state==='active'&&tab!=='ask'/, 'the shelf follows the mark')
 })
