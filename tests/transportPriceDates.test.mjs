@@ -92,7 +92,7 @@ test('the cache key differs between two sets with different dates', () => {
   // The key is the set's own dates, not the kind. On the live index the two sections are dated apart now (buses travel
   // 2026-12-15 read 2026-12-15, trains travel 2026-12-15 read 2026-12-14), so the keys differ and each section still
   // stores under its own storage key, so neither can read the other's cache entry.
-  assert.equal(snapshotKey(idx, 'bus'), '2026-12-16|2026-12-16|2026-12-16')
+  assert.equal(snapshotKey(idx, 'bus'), '2026-12-17|2026-12-16|2026-12-16')
   assert.equal(snapshotKey(idx, 'train'), '2026-12-17|2026-12-16|2026-12-16')
 })
 

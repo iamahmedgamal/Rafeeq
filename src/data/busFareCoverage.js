@@ -1,8 +1,9 @@
 // What our bus fares actually cover, and what they do not.
-// Recomputed on 16 December 2026 from the Go Bus read of the 16 December 2026 travel date: 697 rows carrying a fare,
-// across 485 ordered pairs of stations. That is the one travel day Go Bus is read for now, so the covered count is
-// counted over that day only, never over every set day the index holds. 485 of the 3,782 ordered pairs on the
-// operator's network carry a fare of ours; the rest have none, and the screen says so rather than letting a person
+// Recomputed on 16 December 2026 from the Go Bus read of the 17 December 2026 travel date: 863 rows carrying a fare,
+// across 565 ordered pairs of stations. The set is read for the next travel day, because the operator is still
+// publishing today's departures early in the morning. That is the one travel day Go Bus is read for now, so the covered
+// count is counted over that day only, never over every set day the index holds. 565 of the 3,782 ordered pairs
+// on the operator's network carry a fare of ours; the rest have none, and the screen says so rather than letting a person
 // believe the list is complete.
 // The network size (62 stations, 57 selling online) is the operator's own station list as read on 8 December 2026. It
 // is the denominator, not a count of our rows, and it is dated separately on the screen so the two cannot be confused.
@@ -10,15 +11,15 @@ export const BUS_FARE_COVERAGE = {
   operator: 'Go Bus',
   operatorAr: 'جوباص',
   readAt: '2026-12-16',
-  travelDate: '2026-12-16',
-  pairsCovered: 485,
+  travelDate: '2026-12-17',
+  pairsCovered: 565,
   // every ordered pair of the 62 stations the operator lists (62 x 61); 57 of those sell online
   pairsPossible: 3782,
   stationsSellable: 57,
   stationsListed: 62,
   stationsListedReadAt: '2026-12-08',
-  rows: 697,
-  classes: 8,
+  rows: 863,
+  classes: 9,
   fareMinEgp: 160,
   fareMaxEgp: 1450,
   sourcePattern: 'https://go-bus.com/api/getTrips?from=<station>&to=<station>&tripDate=dd%2FMM%2Fyyyy'
