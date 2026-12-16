@@ -29,6 +29,9 @@ export default function AdminOwnerGrants(){
   const send=async action=>{
     const target=String(email||'').trim().toLowerCase()
     if(busy||!target)return
+    // The server refuses this too. Saying it here keeps the screen from ever reporting that a root owner was
+    // granted or revoked when their authority never came from a grant row in the first place.
+    if(isRootOwner(target)){setMessage('');setError('ده مالك أساسي أصلًا، وسلطته مش من منحة فمش بتتغيّر من هنا.');return}
     setBusy(true);setError('');setMessage('')
     try{
       // Every other admin call goes through adminApi: it resolves the API base, attaches the signed-in token and

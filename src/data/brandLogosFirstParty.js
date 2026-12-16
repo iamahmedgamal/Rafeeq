@@ -10,7 +10,6 @@ export const FIRST_PARTY_BRAND_LOGOS = {
       "restrictions": "Trademark rights remain with their owners. Identification does not imply endorsement."
     },
     "retrievedAt": "2026-11-22",
-    "background": "#ffffff",
     "originalSha256": "a2348f0ebdd58ba89d9b6057ead8c96b18b432f86533d98699a37c7ad0fd4c1f",
     "displaySha256": "a2348f0ebdd58ba89d9b6057ead8c96b18b432f86533d98699a37c7ad0fd4c1f",
     "transformation": "none",
@@ -177,19 +176,21 @@ export const FIRST_PARTY_BRAND_LOGOS = {
     "guidelines": null
   },
   "sunlight": {
-    "src": "/brand-logos/firstparty-sunlight.jpg",
+    "src": "/brand-logos/brand-sunlight-light.png",
+    "srcLight": "/brand-logos/brand-sunlight-light.png",
+    "srcDark": "/brand-logos/brand-sunlight-dark.png",
     "title": "Sunlight",
-    "source": "https://www.sunlight.co.za/images/h0nadbhvm6m4/7EQDyRbZ4mYbL6qE0sbiF1/e3a74bb5912d178329e1451c72de5d92/TG9nby5wbmc/512w-224h/sunlight-logo.jpg",
+    "source": "https://www.sunlight.co.za/images/h0nadbhvm6m4/7EQDyRbZ4mYbL6qE0sbiF1/e3a74bb5912d178329e1451c72de5d92/TG9nby5wbmc/320w-140h/sunlight-logo.png",
     "provenance": "first-party",
     "license": {
       "type": "Trademark artwork; no separate reuse license supplied",
       "restrictions": "Trademark rights remain with their owners. Identification does not imply endorsement."
     },
-    "retrievedAt": "2026-11-22",
+    "retrievedAt": "2026-12-16",
     "background": "#ffffff",
-    "originalSha256": "3001df7ad95680a63a2b8b4fb34c418e466fd232208eac073736052e7d4b7e11",
-    "displaySha256": "3001df7ad95680a63a2b8b4fb34c418e466fd232208eac073736052e7d4b7e11",
-    "transformation": "none",
+    "originalSha256": "328b05868049420ceff0d8204f40810606c084e15111885e16ac3e3316c5b76f",
+    "displaySha256": "328b05868049420ceff0d8204f40810606c084e15111885e16ac3e3316c5b76f",
+    "transformation": "Alpha kept as published; padding untouched. The dark-mode file is the same artwork with the navy letterforms recoloured white by hand (the yellow butterfly is unchanged)",
     "guidelines": null
   },
   "pepsico": {
