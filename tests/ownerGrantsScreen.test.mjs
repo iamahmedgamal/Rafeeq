@@ -20,7 +20,10 @@ test('the screen is only shown to a root owner, and it never claims a grant it d
   const src = read('src/admin/AdminOwnerGrants.jsx')
   assert.ok(src.includes('const allowed=isRootOwner(signedIn)'))
   assert.ok(src.includes('if(!allowed)return null'))
-  assert.ok(src.includes('if(!response.ok){setError('))
+  // The screen goes through adminApi (API base + signed-in token + preview guard), and it only reports a result
+  // after the server answered ok.
+  assert.ok(src.includes("adminApi('/api/account'"))
+  assert.ok(src.includes('if(!result.ok){setError('))
   assert.ok(src.includes('مفيش حاجة اتغيّرت'))
 })
 
