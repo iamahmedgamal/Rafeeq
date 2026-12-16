@@ -2,7 +2,7 @@ import { apiUrl } from './utils/apiBase'
 import {installedAppVersion} from './utils/updater'
 import {eventDocId,eventMeta} from './utils/eventMeta.js'
 import {initializeApp} from 'firebase/app'
-import {browserLocalPersistence,connectAuthEmulator,getAuth,indexedDBLocalPersistence,setPersistence,signInAnonymously,signInWithEmailAndPassword} from 'firebase/auth'
+import {browserLocalPersistence,connectAuthEmulator,getAuth,indexedDBLocalPersistence,setPersistence,signInAnonymously} from 'firebase/auth'
 import {addDoc,collection,connectFirestoreEmulator,deleteDoc,doc,initializeFirestore,memoryLocalCache,persistentLocalCache,persistentMultipleTabManager,runTransaction,serverTimestamp,setDoc} from 'firebase/firestore'
 import { readDocumentNow } from './utils/confirmedWrite'
 // firebase/messaging loads only when push is used, so the landing page and first open skip it.
@@ -17,7 +17,6 @@ export const db=initializeFirestore(app,{localCache:USE_EMULATORS?memoryLocalCac
 if(USE_EMULATORS){
   connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true})
   connectFirestoreEmulator(db,'127.0.0.1',8085)
-  window.__rfqDevSignIn=(email,password)=>signInWithEmailAndPassword(auth,email,password)
 }
 export const ensureAuth=async()=>{try{await auth.authStateReady?.()}catch{};return auth.currentUser||(await signInAnonymously(auth)).user}
 // Every row says which environment, which platform and which browser wrote it, so a count can be read for what it is.
