@@ -25,6 +25,7 @@ import { failureText } from './utils/failureText'
 
 // A scan stages at most this many results, so every message after it has to say what was left out.
 const RADAR_STAGE_CAP = 8
+import {radarSourceUrl} from './admin/radarSource.js'
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 
@@ -139,7 +140,7 @@ export default function AdminRadar({ canPublishTips }) {
         arr: item.arr || '',
         stops: Array.isArray(item.stops) ? item.stops : [],
         ageGroup: item.ageGroup || '',
-        sourceUrl: item.link || item.sourceUrl || '',
+        sourceUrl: radarSourceUrl(item),
         sourceName: item.source || 'مصدر ويب',
         isVerifiedSource: !!item.isVerifiedSource,
         workflowStage: item.isVerifiedSource ? 'needs_verification' : 'detected',
