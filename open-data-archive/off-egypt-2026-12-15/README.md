@@ -116,3 +116,17 @@ Together the two files hold **6,407 products**. Of the 42 real Egyptian barcodes
 ## Shipped copies
 
 The app loads the same two files from `src/data/productsOffEgypt.json` and `src/data/productsOffEgypt622.json`, both as lazy chunks next to `src/data/productsOpenFoodFacts.json`. Keep the two copies identical when the extract is rebuilt.
+
+## Device-shaped scan proof, 16 December 2026
+
+`harness-local/barcode-scan-proof.cjs` puts a real EAN-13 in front of Chrome's fake camera, opens the app's
+own scan screen and walks it: camera frame → steady read → «هات المنتج» → product card. Three barcodes,
+screenshots kept with the run:
+
+| scanned | what the card showed | where the row comes from |
+|---|---|---|
+| 6223000350065 | «لبن جهينة كامل الدسم 1 لتر» + «الحكم على العلامة: Juhayna — مش مقاطعة» | Egypt-tag file, brand verdict from the brand reference |
+| 6221134014495 | «باونتي 50 جم» + «مقاطعة», source and review date printed | the curated seed row with that GTIN wins the merge |
+| 6221048048302 (Lux soap) | «منتج غير معروف · منتج مش مسجل عندنا · الباركود ده مسجل في مصر (GS1 622)» with «بلّغ» and «ضيف بيانات المنتج» | not in either extract, so nothing is invented |
+
+The last row is the rule working: a barcode with no source stays unknown and asks for a contribution.
