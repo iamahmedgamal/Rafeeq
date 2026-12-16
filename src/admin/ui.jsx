@@ -70,7 +70,7 @@ export function Stat({ label, value, sample, delta, deltaLabel, foot, icon: Icon
   return (
     <Tag onClick={onClick} className={cx('rf-a-stat flex h-full min-h-[108px] flex-col justify-between gap-3 rounded-xl border border-line bg-white p-4 text-start dark:border-night-line dark:bg-night-2', unread && 'rf-a-stat-empty border-dashed', onClick && 'rf-a-card transition-colors hover:border-brand/40')}>
       <div className="flex items-center gap-1.5">
-        {Icon && <Icon size={14} aria-hidden="true" className="shrink-0 text-slate-400 dark:text-slate-500" />}
+        {Icon && <Icon size={14} aria-hidden="true" className="shrink-0 text-slate-600 dark:text-slate-500" />}
         <p className="rf-a-stat-label text-[13px] font-medium text-slate-600 dark:text-slate-300">{label}</p>
       </div>
       {/* Equal heights are kept on purpose: a row of cards that ends ragged reads as broken. The free space is
@@ -95,7 +95,7 @@ export function Stat({ label, value, sample, delta, deltaLabel, foot, icon: Icon
 export function Empty({ title, body, action }) {
   return (
     <div className="flex flex-col items-center justify-center gap-2 px-4 py-10 text-center">
-      <span className="grid h-11 w-11 place-items-center rounded-2xl bg-paper text-slate-400 dark:bg-night"><Inbox size={20} /></span>
+      <span className="grid h-11 w-11 place-items-center rounded-2xl bg-paper text-slate-600 dark:bg-night"><Inbox size={20} /></span>
       <p className="text-sm font-semibold text-nile dark:text-white">{title}</p>
       {body && <p className="max-w-sm text-xs leading-6 text-slate-500 dark:text-slate-400">{body}</p>}
       {action}
@@ -245,7 +245,7 @@ export function BarList({ items, total, emptyText = 'لا توجد بيانات'
       {rows.map((r, i) => (
         <li key={`${r.label}-${i}`} title={`${r.label}: ${format(r.value)}`}>
           <div className="mb-1 flex items-baseline justify-between gap-2 text-[13px]">
-            <span className="truncate font-medium text-nile dark:text-slate-200">{r.label}{r.hint && <span className="ms-1.5 text-xs font-normal text-slate-400">{r.hint}</span>}</span>
+            <span className="truncate font-medium text-nile dark:text-slate-200">{r.label}{r.hint && <span className="ms-1.5 text-xs font-normal text-slate-600">{r.hint}</span>}</span>
             <span className="shrink-0 text-slate-500 rf-num dark:text-slate-400" dir="ltr"><b className="font-semibold text-nile dark:text-white">{format(r.value)}</b> · {sum ? Math.round((r.value / sum) * 100) : 0}%</span>
           </div>
           <div className="h-2 overflow-hidden rounded-full bg-paper dark:bg-night"><div className="h-full rounded-full bg-brand dark:bg-brand-light" style={{ width: `${scaleToTotal ? Math.min(100, Math.max(0, sum ? (r.value / sum) * 100 : 0)) : Math.max(2, (r.value / max) * 100)}%` }} /></div>

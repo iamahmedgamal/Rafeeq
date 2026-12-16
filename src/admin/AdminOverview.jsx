@@ -483,7 +483,7 @@ export default function AdminOverview({ canCleanNotifications = false, allowedTa
           {METRIC_DEFINITIONS.map(([label, definition]) => <div key={label}><dt className="font-bold">{label}</dt><dd className="mt-1 leading-7 text-slate-600 dark:text-slate-300">{definition}</dd></div>)}
         </dl>
       </details>
-      <p className="mt-4 flex items-center gap-1.5 text-xs text-slate-400"><Bell size={12} />سجلات التطبيق المحمّلة: {d.usersLoaded?fmtNum(users.length):'لسه ما اتقرأتش'} · الإجمالي المحفوظ: {total==null?'لسه ما اتقراش':fmtNum(total)}.</p>
+      <p className="mt-4 flex items-center gap-1.5 text-xs text-slate-600"><Bell size={12} />سجلات التطبيق المحمّلة: {d.usersLoaded?fmtNum(users.length):'لسه ما اتقرأتش'} · الإجمالي المحفوظ: {total==null?'لسه ما اتقراش':fmtNum(total)}.</p>
       </details>
     </div>
   )

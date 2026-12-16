@@ -152,7 +152,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
         </p>
         <div className="flex flex-col gap-2 border-b border-line p-3 dark:border-night-line sm:flex-row sm:flex-wrap sm:items-center">
           <div className="relative w-full min-w-0 sm:flex-1 sm:basis-56">
-            <Search size={15} className="pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-400 [inset-inline-start:12px]" />
+            <Search size={15} className="pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-600 [inset-inline-start:12px]" />
             <input type="search" dir="auto" aria-label="بحث في السجلات المحمّلة" value={q} onChange={e => setQ(e.target.value)} placeholder="بحث في المحمّل: بالاسم أو البريد أو المعرّف" className={inputCls + ' ps-9'} />
           </div>
           <select value={prov} onChange={e => setProv(e.target.value)} className={inputCls.replace('w-full', 'w-full sm:w-auto sm:min-w-[170px]')} aria-label="طريقة التسجيل">

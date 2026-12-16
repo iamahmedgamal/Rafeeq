@@ -45,7 +45,7 @@ const ago = v => {
 function Thread({ conv, who, onClose, onUser, onAllForUser }) {
   const endRef = useRef(null)
   useEffect(() => { const el = endRef.current; if (el) el.scrollTop = el.scrollHeight }, [conv])
-  if (!conv) return <div className="hidden h-full flex-col items-center justify-center gap-2 p-8 text-center text-sm text-slate-400 lg:flex"><MessageSquare size={30} className="opacity-50" />اختار محادثة من القائمة</div>
+  if (!conv) return <div className="hidden h-full flex-col items-center justify-center gap-2 p-8 text-center text-sm text-slate-600 lg:flex"><MessageSquare size={30} className="opacity-50" />اختار محادثة من القائمة</div>
   const asText = () => [`${conv.title || 'محادثة'} — ${who.name} (${conv.uid})`, ...(conv.messages || []).map(m => `[${toDate(m.ts)?.toLocaleString('en-GB') || ''}] ${m.role === 'user' ? 'المستخدم' : 'رفيق'}: ${m.text}`)].join('\n\n')
   const download = () => { const b = new Blob([asText()], { type: 'text/plain;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `rafeeq-chat-${conv.docId}.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000) }
   return (
@@ -63,7 +63,7 @@ function Thread({ conv, who, onClose, onUser, onAllForUser }) {
         <Button size="sm" variant="ghost" onClick={download} aria-label="تحميل"><Download size={13} /></Button>
       </header>
       <div ref={endRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain bg-paper p-4 dark:bg-night">
-        <p className="text-center text-xs text-slate-400">{arDateTime(toDate(conv.createdAt)) || ''} · {(conv.messages || []).length} رسالة</p>
+        <p className="text-center text-xs text-slate-600">{arDateTime(toDate(conv.createdAt)) || ''} · {(conv.messages || []).length} رسالة</p>
         {(conv.messages || []).map((m, i) => {
           const fb = String(m.model || '').startsWith('fallback')
           return (
@@ -228,7 +228,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
           <div className="flex flex-wrap items-center gap-2 border-b border-line p-3 dark:border-night-line">
             <label className="w-full text-xs font-bold">نطاق سجل المحادثات<select aria-label="نطاق سجل المحادثات" disabled={busy} value={convScope} onChange={e=>loadConvs({scope:e.target.value})} className={inputCls}><option value="recent">الأحدث بالتاريخ</option><option value="all">كل السجلات بالهوية</option></select></label>
             <form onSubmit={runSearch} className="relative min-w-[220px] flex-1">
-              <Search size={15} className="pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-400 [inset-inline-start:12px]" />
+              <Search size={15} className="pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-600 [inset-inline-start:12px]" />
               <input aria-label="بحث في المحادثات المحملة" value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث في نص المحادثات (اضغط Enter)" className={inputCls + ' ps-9'} />
             </form>
             <div className="w-full [&>div]:flex-wrap [&_button]:whitespace-nowrap"><Segmented value={seg} onChange={setSeg} options={[['all', 'الكل'], ['members', 'مسجلين'], ['guests', 'زوار'], ['fallback', 'رد احتياطي']]} /></div>
@@ -250,9 +250,9 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
                       <button onClick={() => open(c)} className={cx('flex w-full items-start gap-3 border-b border-line px-3.5 py-3 text-start transition-colors dark:border-night-line', on ? 'bg-mint-wash/60 dark:bg-brand/15' : 'hover:bg-paper dark:hover:bg-night')}>
                         <span className={cx('grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-bold', c.anonymous ? 'bg-slate-100 text-slate-500 dark:bg-night dark:text-slate-400' : 'bg-mint-wash text-brand dark:bg-brand/15')}>{w.initial}</span>
                         <span className="min-w-0 flex-1">
-                          <span className="flex items-center gap-2"><span className="truncate text-[13px] font-bold text-nile dark:text-white">{w.name}</span><span className="ms-auto shrink-0 text-xs text-slate-400">{openingId === c.docId ? '…' : ago(c.updatedAt)}</span></span>
+                          <span className="flex items-center gap-2"><span className="truncate text-[13px] font-bold text-nile dark:text-white">{w.name}</span><span className="ms-auto shrink-0 text-xs text-slate-600">{openingId === c.docId ? '…' : ago(c.updatedAt)}</span></span>
                           <span className="mt-0.5 block truncate text-[12px] text-slate-600 dark:text-slate-300">{c.match || c.lastQuestion || c.title}</span>
-                          <span className="mt-1 flex items-center gap-1.5 text-xs text-slate-400"><span className="rf-num">{Number.isSafeInteger(c.questions) && c.questions >= 0 ? `${fmtNum(c.questions)} رسالة مستخدم محفوظة` : 'عدد رسائلها مش مسجل'}</span>{c.fallbacks > 0 && <Badge tone="warn">احتياطي {c.fallbacks}</Badge>}{c.anonymous && <span>· زائر</span>}</span>
+                          <span className="mt-1 flex items-center gap-1.5 text-xs text-slate-600"><span className="rf-num">{Number.isSafeInteger(c.questions) && c.questions >= 0 ? `${fmtNum(c.questions)} رسالة مستخدم محفوظة` : 'عدد رسائلها مش مسجل'}</span>{c.fallbacks > 0 && <Badge tone="warn">احتياطي {c.fallbacks}</Badge>}{c.anonymous && <span>· زائر</span>}</span>
                         </span>
                       </button>
                     </li>) })}
@@ -266,7 +266,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
           </div>
           {convScope==='all'&&allMore&&!shown.length&&<Button disabled={busy} onClick={()=>loadConvs({more:true})}>شوف المزيد</Button>}
         </Card>
-        <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-400"><ShieldCheck size={12} />فتح أي محادثة بيتسجل في سجل التدقيق باسمك. المستخدمين متبلّغين في سياسة الخصوصية وجوه المساعد إن المحادثات بتتحفظ.</p>
+        <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-600"><ShieldCheck size={12} />فتح أي محادثة بيتسجل في سجل التدقيق باسمك. المستخدمين متبلّغين في سياسة الخصوصية وجوه المساعد إن المحادثات بتتحفظ.</p>
       </>}
 
       {view === 'usage' && <>

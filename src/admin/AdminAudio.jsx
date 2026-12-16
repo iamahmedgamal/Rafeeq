@@ -168,7 +168,7 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                 {customAdhkar.map(item=>(
                   <div key={item.id} className="flex items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 text-xs dark:bg-night">
                     <div className="min-w-0 flex-1">
-                      <span className="font-bold text-brand">[{item.cat}]</span> <span className="truncate">{item.text}</span> <span className="text-xs text-slate-400">({item.count}× · {item.ref})</span>
+                      <span className="font-bold text-brand">[{item.cat}]</span> <span className="truncate">{item.text}</span> <span className="text-xs text-slate-600">({item.count}× · {item.ref})</span>
                     </div>
                     <button type="button" onClick={()=>setCustomAdhkar(p=>p.filter(x=>x.id!==item.id))} className="text-rose-600 font-bold">حذف</button>
                   </div>
