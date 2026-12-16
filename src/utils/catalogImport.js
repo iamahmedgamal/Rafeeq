@@ -16,7 +16,10 @@ export const CATALOG_TYPES = {
     // the rest of the row
     'currentOperationConfirmed','routesStopsFaresConfirmed','unconfirmed','airConditioned','hours'
   ],required:['type']},
-  services:{collection:'services',label:'الخدمات والأسعار',fields:['name','online','docs','steps','fees','link','note'],required:['name']},
+  // A service row carries its own source, exactly like the editor: the editor refuses to save a service without one,
+  // so an import that could write rows with none would be the back door around that rule. `source` is the field the
+  // editor's form uses; `note` stays a human note.
+  services:{collection:'services',label:'الخدمات والأسعار',fields:['name','nameEn','online','channel','channelNote','where','office','duration','warning','source','sourceNote','link','note','docs','steps','fees'],required:['name','source']},
   products:{collection:'products',label:'المنتجات والبدائل',fields:['name','nameEn','gtin','brand','parent','origin','manufacture','ownership','category','classification','campaign','reason','campaignSource','alternatives','aliases','imageUrl'],required:['name']}
 }
 
