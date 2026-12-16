@@ -100,9 +100,13 @@ export const ROW_RULES = Object.freeze({
   },
   transitData(row) {
     if (row.type !== undefined && !TRANSIT_TYPES.includes(row.type)) return false
-    // A row with no document date is allowed only when the row says so. The flag is the reason; a blank date without
-    // it is a row nobody can trace, and adding the field to OPTIONAL_BLANK would let that pass silently.
-    if ((row.sourceDocumentDate === undefined || !String(row.sourceDocumentDate).trim()) && row.sourceDateUnrecorded !== true) return false
+    // A row with no document date has to say why it has none, in its own fields. Three answers are honest: the row
+    // marks the date unrecorded (sourceDateUnrecorded), its source is not a document at all (sourceTier community, so
+    // there is no date to read), or the row is not shown at all (hidden) and makes no claim to trace. A row that is
+    // shown, claims an official document, and carries a blank date with no flag is a row nobody can trace: it still
+    // fails here, and it is not in OPTIONAL_BLANK, so silence never passes for a reason.
+    const noDocumentDate = row.sourceDocumentDate === undefined || row.sourceDocumentDate === null || !String(row.sourceDocumentDate).trim()
+    if (noDocumentDate && row.sourceDateUnrecorded !== true && row.sourceTier !== 'community' && row.hidden !== true) return false
     if (row.type === 'train' && !(typeof row.no === 'string' && row.no.trim())) return false
     const hasLat = row.lat !== undefined && row.lat !== null
     const hasLng = row.lng !== undefined && row.lng !== null

@@ -49,8 +49,9 @@ test('every card under a group note is an undated page and nothing else', () => 
 
 test('every undated card either sits under a group note or carries the full sentence itself', () => {
   const undated = allBuses.filter((row) => row.sourceDateUnrecorded === true)
-  // 128 undated Giza neighbourhood rows plus the 4 CTA rows whose own document prints no date.
-  assert.equal(undated.length, 132)
+  // 128 undated Giza neighbourhood rows, the 4 CTA rows whose own document prints no date, and the 66 further
+  // CTA rows that cite the same undated bus document with a page number: 198 rows say the date was not recorded.
+  assert.equal(undated.length, 198)
   const covered = new Set(
     groupBusRuns(allBuses)
       .filter((r) => r.groupNote)
@@ -75,9 +76,9 @@ test('the group note names Giza only for a run that is entirely Giza pages', () 
   const undated = allBuses.filter((row) => row.sourceDateUnrecorded === true)
   const gizaOnly = undated.filter((row) => String(row.type || '').includes('خطوط محافظة الجيزة ('))
   assert.equal(gizaOnly.length, 128)
-  // The other undated rows are CTA rows from the undated bus document, and no run that holds one
+  // The other 70 undated rows are CTA rows from the undated bus document, and no run that holds one
   // of them may name a governorate it does not belong to.
-  assert.equal(undated.length - gizaOnly.length, 4)
+  assert.equal(undated.length - gizaOnly.length, 70)
   for (const run of groupBusRuns(allBuses).filter((r) => r.groupNote)) {
     const allGiza = run.rows.every((row) => String(row.type || '').includes('خطوط محافظة الجيزة ('))
     assert.equal(run.groupNote, allGiza ? UNDATED_PAGE_GROUP_NOTE : UNDATED_PAGE_GENERIC_NOTE)
