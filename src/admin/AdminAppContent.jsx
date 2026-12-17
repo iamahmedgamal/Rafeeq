@@ -215,7 +215,7 @@ export default function AdminAppContent({ lang = 'ar' } = {}) {
     if (lock.current || !ready || !allowDraftBoundary()) return
     lock.current = true; setBusy(true)
     const result = await appContentApi('preview', { version: row.id })
-    if (mounted.current) { if (result.ok) propose(result.value, at('استرجاع نسخة {date}', { date: versionPublishedAt(row.publishedAt) }), row.id); else setMessage(result.error); setBusy(false) }
+    if (mounted.current) { if (result.ok) propose(result.value, at('استرجاع نسخة {date}', { date: versionPublishedAt(row.publishedAt, lang) }), row.id); else setMessage(result.error); setBusy(false) }
     lock.current = false
   }
   return <fieldset dir={adminDir(lang)} disabled={busy || loading} className="min-w-0 space-y-4">
@@ -238,7 +238,7 @@ export default function AdminAppContent({ lang = 'ar' } = {}) {
       {historyError && <p role="alert" className="mb-2 text-xs">{at('سجل النسخ مش متاح حاليًا. آخر قائمة محمّلة مش دليل على عدم وجود نسخ أحدث.')}</p>}
       {loading && <p role="status" className="text-sm text-slate-500 dark:text-slate-400">{at('جاري تحميل النسخ المحفوظة من الخادم…')}</p>}
       {!loading && !historyError && !history.length && <p className="text-sm">{at('مفيش نسخ محفوظة لسه.')}</p>}
-      {history.map(row => <div key={row.id} className="flex flex-wrap items-center justify-between gap-2 border-b py-2 text-xs"><span><bdi>{versionPublishedAt(row.publishedAt)}</bdi> · {at('{count} تعديل', { count: row.itemCount })} {row.source === 'baseline' ? at('· نقطة البداية') : ''} {row.id === version ? at('· الحالية') : ''}</span><Button data-version={row.id} disabled={busy || !ready || row.id === version || historyError} onClick={() => previewVersion(row)}>{at('معاينة النسخة')}</Button></div>)}
+      {history.map(row => <div key={row.id} className="flex flex-wrap items-center justify-between gap-2 border-b py-2 text-xs"><span><bdi>{versionPublishedAt(row.publishedAt, lang)}</bdi> · {at('{count} تعديل', { count: row.itemCount })} {row.source === 'baseline' ? at('· نقطة البداية') : ''} {row.id === version ? at('· الحالية') : ''}</span><Button data-version={row.id} disabled={busy || !ready || row.id === version || historyError} onClick={() => previewVersion(row)}>{at('معاينة النسخة')}</Button></div>)}
     {(historyMore||historyError)&&<Button disabled={busy||historyBusy} onClick={appendHistory}>{historyBusy?at('جاري تحميل النسخ…'):historyError?at('إعادة محاولة سجل النسخ'):at('تحميل 20 نسخة أقدم')}</Button>}</Card>
     <PublishReview proposal={proposal} items={items} busy={busy} ready={ready} message={message} at={at} lang={lang} onClose={() => { if (!busy) setProposal(null) }} onConfirm={publish}/>
   </fieldset>

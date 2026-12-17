@@ -7,6 +7,7 @@
 const PAGE_ROUTES = new Set([
   "/",
   "/about",
+  "/en",
   "/en/about",
   "/en/install",
   "/en/help",

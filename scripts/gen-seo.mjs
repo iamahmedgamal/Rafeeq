@@ -409,6 +409,9 @@ urls.push('/support/')
 // English site (Ahmed 2026-12-17): the same introduction pages in English, LTR, no prices and no paid tier
 // anywhere. Guide data pages (services/schools rows) stay Arabic proper names; these are the site pages.
 const simpleEn = [
+  // Ahmed 17 Dec (Muse's call): /en is a small English home, not a redirect. It was answering the Arabic 404 page, so
+  // a crawler or a shared link saw Arabic on the English address. One line about Rafeeq and the three doors that exist.
+  ['/en/', 'Rafeeq - with you at every step', 'Rafeeq is an independent Egyptian app for government services, transit and worship. Free on Android, and what you save works offline.', '<h1>Rafeeq</h1><p>One app for government papers, transit and worship in Egypt. It is free, and what you save stays readable offline.</p><p><a class="cta" href="/en/install/">Download the app</a></p><h2>Where to go next</h2><ul><li><a href="/en/about/">About Rafeeq</a></li><li><a href="/en/install/">Install on Android</a></li><li><a href="/en/schools/">Schools guide</a></li></ul>'],
   ['/en/transit/', 'Transit guide inside Rafeeq', 'Cairo Metro, the electric train, the monorail, BRT, trains and SuperJet.', '<h1>Transit guide inside Rafeeq</h1><p>Browse the metro, electric train, monorail and BRT guides, and dated train readings, inside Rafeeq. Coverage, times and fares are not all verified or live; check the operator before travelling.</p>'
     + '<h2>What it covers</h2><ul><li>Cairo Metro: the lines, each line\'s route and stations.</li><li>The light rail transit (LRT) and the monorail.</li><li>BRT, trains and SuperJet.</li></ul>'
     + '<h2>What you can do</h2><p>Open the line you ride and see its route and stations in order, read dated train readings, and find the official operator link in place where a line has one.</p>'

@@ -76,7 +76,7 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                   {[['smartAdhkar','الأذكار'],['smartFasting','الصيام'],['smartServices','الخدمات'],['smartGeneral','عام']].map(([k,l])=><label key={k} className="flex flex-col gap-1 font-bold">{at(l)}<select className={inp} value={advCats[k]} onChange={e=>setAdvCats(c=>({...c,[k]:e.target.value}))}><option value="sound">{at('بصوت')}</option><option value="silent">{at('صامت')}</option><option value="off">{at('إيقاف')}</option></select></label>)}
                   <p className="text-xs text-slate-500 sm:col-span-5">{at('الحالة الافتراضية لكل نوع نصائح لمن لم يختر بنفسه. اختيار المستخدم المحفوظ بيغلبها.')}</p>
                 </div>
-                <label className="flex flex-col gap-1 font-bold sm:col-span-3">نص إشعار التحديث (اختياري، 100 حرف، استخدم {'{version}'} للإصدار)<input className={inp} maxLength={100} value={updText} onChange={e=>setUpdText(e.target.value)} placeholder={at('الإصدار {version} جاهز. افتح رفيق وحدّث من حسابي.')}/></label>
+                <label className="flex flex-col gap-1 font-bold sm:col-span-3">{at('نص إشعار التحديث (اختياري، 100 حرف، استخدم {version} للإصدار)')}<input className={inp} maxLength={100} value={updText} onChange={e=>setUpdText(e.target.value)} placeholder={at('الإصدار {version} جاهز. افتح رفيق وحدّث من حسابي.')}/></label>
                 <p className="text-xs text-slate-500 sm:col-span-3">{at('الصلاة وتذكيرات المستخدم نفسه (دوا وأسرة ووثائق) مش بتتأثر بالإعدادات دي. اضغط «حفظ إعدادات الأصوات والإشعارات» اللي فوق عشان تتطبق.')}</p>
               </div>
               {(()=>{
