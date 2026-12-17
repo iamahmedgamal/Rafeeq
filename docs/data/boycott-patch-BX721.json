@@ -1,0 +1,455 @@
+{
+ "batch": "BX721",
+ "date": "2026-12-17",
+ "rows": [
+  {
+   "id": "BX721-001",
+   "name": "Cleo Foods (rice-cake snacks, Egypt)",
+   "display": "Cleo Foods",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Cleo Foods (Egypt) — rice-cake snack maker founded by Ahmed Ismail, presented on Shark Tank Egypt season 3",
+   "sources": [
+    "https://cleo-foods.com/en",
+    "https://www.youm7.com/story/2025/1/29/%D8%B5%D8%A7%D8%AD%D8%A8-%D9%85%D8%B4%D8%B1%D9%88%D8%B9-Cleo-Foods-%D9%84%D8%AF%D9%8A%D9%86%D8%A7-36-%D9%85%D9%86%D8%AA%D8%AC-%D9%88%D8%AD%D9%82%D9%82%D9%86%D8%A7-15-%D9%85%D9%84%D9%8A%D9%88%D9%86/6864960"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Cleo Foods sells its rice-cake snacks from its own store in Egyptian pounds, with an Egyptian mobile number and a cleofoods.com address (cleo-foods.com/en), and Egypt's Youm7 carried the founder Ahmed Ismail's project story — 36 products, EGP 15m of sales in 2024 (youm7.com, 29 January 2025). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «CLEO FOODS» is Cleo's Rice Cake Minis cheese. Egyptian, so not boycotted. Not Cleo's Dates, which the corpus answers separately.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX721)",
+   "sourceGrade": "company-own-page + press",
+   "sourceGradeBasis": "The brand's own store plus Egyptian business press on its founder and sales; confidence high"
+  },
+  {
+   "id": "BX721-002",
+   "name": "Dr. Foods (Arabic gum and health foods, Egypt)",
+   "display": "Dr. Foods",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Dr. Foods (Cairo, Egypt) — office in Nasr City, factory in the Cairo industrial zone",
+   "sources": [
+    "https://drfoodsglobal.com/ar/about/",
+    "https://drfoodsglobal.com/ar/contact/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Dr. Foods lists an office at 29 El-Lewaa Ali Amer St, off Makram Ebeid, Nasr City, Cairo, with its factory in the Cairo industrial zone, and runs its own Arabic store for gluten-free and health foods across Egyptian governorates (drfoodsglobal.com/ar/contact, /ar/about). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «DR. FOODS» is Dr. Foods' Natural Arabic Gum powder. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX721)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own about and contact pages, giving the Cairo office and factory; confidence high"
+  },
+  {
+   "id": "BX721-003",
+   "name": "Enany Company (Rose Tea, Egypt)",
+   "display": "Rose Tea",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Al Enany Co. for commodities food (Rose Tea), Egypt — the Enany family's tea company, trading since 1955, packing tea since 1979",
+   "sources": [
+    "https://elwardatea.com/en/about-us/",
+    "https://www.egypt-business.com/company/details/al-enany-co-for-commodities-food-rose-tea"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Rose Tea is the Enany family's Egyptian tea brand: the brand's own site traces the family trading company from 1955 and the Rose Tea brand from 1974 in Egypt (elwardatea.com/en/about-us), and Egypt Business lists Al Enany Co. for commodities food (Rose Tea) as established in 1979. Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Enany Company» is Rose Tea. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX721)",
+   "sourceGrade": "company-own-page + business directory",
+   "sourceGradeBasis": "The brand's own history page plus an independent Egyptian business directory; confidence high"
+  },
+  {
+   "id": "BX721-004",
+   "name": "Farm Foods (frozen fruit and vegetables, Alexandria)",
+   "display": "Farm Foods",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Farm Foods (Alexandria, Egypt) — frozen fruit and vegetable exporter, 6 Talaat Harb St, El Raml",
+   "sources": [
+    "https://farmfoodsegypt.com/en"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. farmfoodsegypt.com is the company's own site: an Alexandria address at 6 Talaat Harb, El Raml station, with export contact for frozen fruit and vegetables. Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Farm Foods» is Farm Foods' frozen strawberries. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX721)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own site with its Alexandria address and frozen range; confidence high"
+  },
+  {
+   "id": "BX721-005",
+   "name": "Shana Apiaries group (honey, Egypt)",
+   "display": "Shana",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Shana (Egypt) — honey and natural products company with its own travelling apiaries",
+   "sources": [
+    "https://www.shanahoney.net/about-us"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Shana's own about page describes it as an Egyptian company producing and distributing natural healthy products to food-safety standards, with a set of travelling apiaries (shanahoney.net/about-us). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Shana Apiaries group» is Shana's mixed-flower and clover honey. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX721)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own about page naming it Egyptian and its apiaries; confidence high"
+  },
+  {
+   "id": "BX721-006",
+   "name": "Uni Smart Group (honey and supplements, Egypt)",
+   "display": "Uni Smart",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Uni Smart Group (Cairo, Egypt) — registered with GAFI in April 2012",
+   "sources": [
+    "https://unismartgroup.com/about-us/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Uni Smart's own about page states it was founded in April 2012 and registered under Egypt's General Authority for Investment and Free Zones (GAFI), affiliated with the Ministry of Trade and Industry, packaging honey and supplements (unismartgroup.com/about-us). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Uni Smart Group» is the Mo Uni – VIP supplement. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX721)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own about page with its GAFI registration and 2012 founding; confidence high"
+  },
+  {
+   "id": "BX721-007",
+   "name": "Advanced Nutrition (ASN power bar, Egypt)",
+   "display": "Advanced Nutrition",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Advanced Sports Nutrition (ASN), Egypt — sports-nutrition maker since 1993",
+   "sources": [
+    "https://www.asnegypt.com/about"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. The peanut-butter power bar is made by Advanced Sports Nutrition (ASN), which has worked in Egypt since 1993 and sells the Advanced Protein Bar on its own site (asnegypt.com/about). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Advanced Nutrition» is ASN's Peanut Butter Power Bar. Egyptian, so not boycotted. Not the «ADVANCED» row, which is a different company.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX721)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The maker's own about page with its 1993 start in Egypt and the bar in its catalogue; confidence high"
+  },
+  {
+   "id": "BX721-008",
+   "name": "Agro Foody (canned vegetables, Egypt)",
+   "display": "Agro Foody",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Foody / AgroCorp (Maadi, Cairo, Egypt) — canned and frozen vegetables",
+   "sources": [
+    "https://foodyegypt.com/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. foodyegypt.com carries the Foody and AgroCorp marks, the Agro Foody canned range (fava beans, sweet corn, tomato sauce, chick peas) and a head office at 17 El-Canal St, Sakanat El Maadi, Cairo. Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Agro Foody» is Agro Foody's black beans. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX721)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own site with its Cairo head office and the canned range; confidence high"
+  },
+  {
+   "id": "BX721-009",
+   "name": "Delicia Masreya (pasta, Pasta Regina, Egypt)",
+   "display": "Delicia Masreya",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Pasta Regina (Cairo, Egypt) — Delicia Masreya is one of its pasta brands",
+   "sources": [
+    "https://pastaregina.com/corporate/our-brands/delicia-masreya/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Delicia Masreya is listed on Pasta Regina's own brands page as one of its brands, and Regina has made pasta in Egypt since 1986 (pastaregina.com/corporate/our-brands/delicia-masreya). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Delicia Masreya» is its spaghetti. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX721)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The owner's own brand page naming Delicia Masreya; confidence high"
+  },
+  {
+   "id": "BX721-010",
+   "name": "Golden Mills (pasta, Pasta Regina, Egypt)",
+   "display": "Golden Mills",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Pasta Regina (Cairo, Egypt) — Golden Mills is one of its pasta brands",
+   "sources": [
+    "https://pastaregina.com/corporate/our-brands/golden-mills/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Golden Mills is on Pasta Regina's own brands page as a brand the Egyptian pasta maker produces (pastaregina.com/corporate/our-brands/golden-mills). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Golden Mills» is its rigatoni. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX721)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The owner's own brand page naming Golden Mills; confidence high"
+  },
+  {
+   "id": "BX721-011",
+   "name": "Daily J (fresh juice, Daily Needs, Egypt)",
+   "display": "Daily J",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Daily Needs (Ismailia, Egypt) — fresh drinks and salads factory",
+   "sources": [
+    "https://dailyneedsgroups.com/product/daily-j/",
+    "https://dailyneedsgroups.com/about/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Daily J is a Daily Needs product, and Daily Needs' own site puts its factory in the Ismailia Agricultural Road industrial zone in Egypt (dailyneedsgroups.com/about, /product/daily-j). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Daily J» is Daily Needs' fresh orange juice. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX721)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The maker's own product and about pages with its Egyptian factory address; confidence high"
+  },
+  {
+   "id": "BX721-012",
+   "name": "Fresh J (fresh juice, Daily Needs, Egypt)",
+   "display": "Fresh J",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Daily Needs (Ismailia, Egypt) — fresh drinks and salads factory",
+   "sources": [
+    "https://dailyneedsgroups.com/product/fresh-j/",
+    "https://dailyneedsgroups.com/about/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Fresh J is a second Daily Needs juice line, made at the same Egyptian factory in the Ismailia Agricultural Road industrial zone (dailyneedsgroups.com/product/fresh-j, /about). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Fresh J» is Daily Needs' mango juice. Egyptian, so not boycotted. A separate catalogue token from «Daily J», answered by its own row.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX721)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The maker's own product and about pages with its Egyptian factory address; confidence high"
+  },
+  {
+   "id": "BX721-013",
+   "name": "El-Sherouk Dates (dates, Giza)",
+   "display": "Elsherouk Dates",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Elsherouk Dates (Giza, Egypt) — date packing, chocolate dates and maamoul",
+   "sources": [
+    "https://elsherouk-dates.com/en",
+    "https://elsherouk-dates.com/ar/contact"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Elsherouk Dates sells its own date range from elsherouk-dates.com with an address at 22 El-Sharika El-Alamia St, Marioutia, Faisal, Giza, Egypt (elsherouk-dates.com/ar/contact). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «El-Sherouk Dates» is its chocolate-covered Oreo-stuffed dates. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX721)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own catalogue and contact pages with its Giza address; confidence high"
+  },
+  {
+   "id": "BX721-014",
+   "name": "Green Farm (frozen vegetables, Egypt)",
+   "display": "Green Farm",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Green Farm EG (Al-Salheya Al-Gedida, Zagazig, Egypt) — frozen vegetables and french fries",
+   "sources": [
+    "https://greenfarmegypt.com/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Green Farm's own site describes Egyptian farms, Egypt's groundwater and the export of Egyptian produce (greenfarmegypt.com), and Egyptian trade listings place Green Farm EG in Al-Salheya Al-Gedida, Zagazig, as a frozen french-fries maker. Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Green Farm» is Green Farm's frozen mixed vegetables. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX721)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own site plus an Egyptian trade profile with its Zagazig address; confidence high"
+  },
+  {
+   "id": "BX721-015",
+   "name": "Happy Sweet (Kamara sweets, Egypt)",
+   "display": "Happy Sweet",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Happy Sweet (Egypt) — sweets and biscuits maker, Kamara brand",
+   "sources": [
+    "https://happysweet.co/",
+    "https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/%D9%83%D9%85%D8%A7%D8%B1%D8%A7-%D9%82%D8%B5%D8%A9-%D9%86%D8%AC%D8%A7%D8%AD-%D9%85%D9%86-%D9%87%D8%A7%D8%A8%D9%8A-%D8%B3%D9%88%D9%8A%D8%AA-%D9%81%D9%8A-%D8%A3%D8%B3%D9%88%D8%A7%D9%82-30-%D8%AF%D9%88%D9%84%D8%A9-%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA-%D9%85%D8%B5%D8%B1-10692"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Happy Sweet makes the Kamara biscuits and candies sold on its own site (happysweet.co), and Egyptian food-industry press tells Kamara's story as a Happy Sweet brand selling in 30 markets (foodtodayeg.com, 24 April 2022). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Happy Sweet» is its Kamara tornado sweets. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX721)",
+   "sourceGrade": "company-own-page + press",
+   "sourceGradeBasis": "The maker's own site plus Egyptian food-industry press on the Kamara brand; confidence high"
+  },
+  {
+   "id": "BX721-016",
+   "name": "Castello Di Battipaglia (Italian tomato preserves)",
+   "display": "Castello di Battipaglia",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Castello di Battipaglia (Italy) — tomato preserves, founded by two Italian entrepreneurs",
+   "sources": [
+    "https://www.castellodibattipaglia.ch/azienda/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. The company's own site says it was founded by two Italian entrepreneurs with long agro-industrial experience and that its foods are 100% made in Italy (castellodibattipaglia.ch/azienda). Italian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Castello Di Battipaglia» is its peeled tomatoes. Italian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX721)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own company page with its Italian founding and made-in-Italy range; confidence high"
+  },
+  {
+   "id": "BX721-017",
+   "name": "Henri Willig (Dutch Gouda cheese)",
+   "display": "Henri Willig",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Henri Willig (Netherlands) — Gouda cheese maker since 1974",
+   "sources": [
+    "https://www.henriwillig.com/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. Henri Willig's own site describes the Dutch cheese family making Gouda since 1974 and running more than 30 branded stores (henriwillig.com). Dutch; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Henri Willig» is its cheese. Dutch, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX721)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The cheesemaker's own site with its Dutch Gouda history since 1974; confidence high"
+  },
+  {
+   "id": "BX721-018",
+   "name": "Peter Larsen Kaffe (Danish coffee)",
+   "display": "Peter Larsen Kaffe",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Peter Larsen Kaffe (Denmark) — coffee roaster since 1902",
+   "sources": [
+    "https://peterlarsenkaffe.dk/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. The roaster's own Danish site says it has made coffee since 1902 (peterlarsenkaffe.dk). Danish; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Peter Larsen Kaffe» is its iced coffee latte. Danish, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX721)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The roaster's own site with its 1902 history; confidence high"
+  },
+  {
+   "id": "BX721-019",
+   "name": "Cleo's Dates (Medjool dates, Ancient Grove US)",
+   "display": "Cleo's Dates",
+   "aliases": [],
+   "bo": "yes",
+   "action": "add",
+   "owner": "Ancient Grove, Inc. (US) — Cleo's Dates is its trademark for fresh palm dates",
+   "sources": [
+    "https://cleosdates.com/pages/about-us"
+   ],
+   "price_source": null,
+   "tier": "us-parent-rule",
+   "tier_basis": "YES. Cleo's Dates' own about page says the brand is the trademark of Ancient Grove, Inc., a US company, for its line of fresh palm date products (cleosdates.com/pages/about-us). An American owner is a sufficient reason under R-13.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «cleo's dates» is its Medjool dates. American owner, so boycotted. Not Cleo Foods, which the corpus answers separately.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX721)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The brand's own about page naming its US owner Ancient Grove, Inc.; confidence high"
+  },
+  {
+   "id": "BX721-020",
+   "name": "Naturelle Food (gluten-free pasta, US company in Egypt)",
+   "display": "Naturelle Food",
+   "aliases": [],
+   "bo": "yes",
+   "action": "add",
+   "owner": "Naturelle Food — an American company producing gluten-free and low-protein pasta, with its plant in the 6 October City industrial zone in Egypt",
+   "sources": [
+    "https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/%D8%B4%D8%B1%D9%83%D8%A9-%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%D8%A9-%D8%AA%D8%B7%D8%B1%D8%AD-%D9%85%D9%83%D8%B1%D9%88%D9%86%D8%A9-%D8%B5%D8%AD%D9%8A%D8%A9-%D9%84%D9%85%D8%B1%D8%B6%D9%89-%D8%A7%D9%84%D8%AA%D9%88%D8%AD%D8%AF-%D9%88%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9-%D8%A5%D9%8A%D9%87-%D8%A7%D9%84%D9%82%D8%B5%D8%A9-6290",
+    "https://www.grocery10.com/EG/Cairo/399186937316397/Naturelle-Food"
+   ],
+   "price_source": null,
+   "tier": "us-parent-rule",
+   "tier_basis": "YES. Egyptian food-industry press introduces the gluten-free, low-protein pasta as the product of «شركة Naturelle Food الأمريكية» — the American company Naturelle Food — brought to Egypt (foodtodayeg.com, 9 March 2022), and a Cairo business listing places Naturelle Food in the 6 October City industrial zone. The owner is American, which is a sufficient reason under R-13; an Egyptian plant is production, and the company's own nationality stays American.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Naturelle Food» is its Creste Di Gallo pasta. American company, so boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX721)",
+   "sourceGrade": "press + business directory",
+   "sourceGradeBasis": "Egyptian trade press naming it an American company, plus an Egyptian business listing for its plant; confidence medium-high, the American ownership resting on the press description"
+  },
+  {
+   "id": "BX721-021",
+   "name": "Mont Asie (T&T Foods sauces, France)",
+   "display": "Mont Asie",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "T&T Foods (France) — Mont Asie is its Asian-sauce brand",
+   "sources": [
+    "https://www.ttfoods.fr/marques-produits-copy/",
+    "https://www.ttfoods.fr/notre-histoire/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. T&T Foods, a French importer and distributor created in 2002, lists Mont Asie among the brands it owns and distributes (ttfoods.fr/marques-produits-copy, ttfoods.fr/notre-histoire). French; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Mont Asie» is its oyster sauce. French brand, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX721)",
+   "sourceGrade": "owner-corporate-page",
+   "sourceGradeBasis": "The owner's own brand and history pages naming Mont Asie and the 2002 French company; confidence high"
+  },
+  {
+   "id": "BX721-022",
+   "name": "Les vergers Boiron (French fruit purées)",
+   "display": "Les Vergers Boiron",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Les Vergers Boiron (France, Ardèche) — fruit purées since 1942",
+   "sources": [
+    "https://les-vergers-boiron.com/en/more-than-80-years-of-history/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. The company's own history page places its fruit business in Ardèche, France since 1942 (les-vergers-boiron.com/en/more-than-80-years-of-history). French; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Les vergers Boiron» is its lime purée. French, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX721)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own history page with its French origin since 1942; confidence high"
+  }
+ ]
+}

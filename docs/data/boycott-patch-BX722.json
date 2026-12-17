@@ -1,0 +1,254 @@
+{
+ "batch": "BX722",
+ "date": "2026-12-17",
+ "rows": [
+  {
+   "id": "BX722-001",
+   "name": "Selah Eltelmeez (school books, Egypt)",
+   "display": "Selah Eltelmeez",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Modern Arab Company / Egypt Education Platform (Cairo, Egypt) — Selah El Telmeez has published school content since 1960",
+   "sources": [
+    "https://www.modernarabcompany.com/HISTORY",
+    "https://egypteducationplatform.com/our-streams/selah-el-telmeez/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Selah El Telmeez is the Egyptian school-book series of the Modern Arab Company, whose own history page dates the company to 1960, and Egypt Education Platform lists it as its educational-content stream (modernarabcompany.com/HISTORY, egypteducationplatform.com). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Selah Eltelmeez» is the grade-6 maths book. Egyptian publisher, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX722)",
+   "sourceGrade": "company-own-page + publisher listing",
+   "sourceGradeBasis": "The publisher's own company history plus the education platform's stream page; confidence high"
+  },
+  {
+   "id": "BX722-002",
+   "name": "El Sabah (juices and nectars, Egypt)",
+   "display": "El Sabah",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "EL-Sabah Food Industries Company S.A.E. (Egypt) — juices and nectars, established 2010",
+   "sources": [
+    "https://www.elsabah.net/about-us/",
+    "https://www.elsabah.net/products/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. El Sabah's own site introduces EL-Sabah Food Industries Company S.A.E., established in 2010 to produce and manufacture juices, and lists the banana nectar in its own product catalogue (elsabah.net/about-us, /products). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «El Sabah» is El Sabah's banana nectar. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX722)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own about and product pages with the S.A.E. registration and 2010 founding; confidence high"
+  },
+  {
+   "id": "BX722-003",
+   "name": "Shamadan red (El Shamadan biscuits, Alexandria)",
+   "display": "El Shamadan",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Shamadan for Food Industries S.A.E. (Dekheila, Alexandria, Egypt) — biscuits, wafers and crackers",
+   "sources": [
+    "https://www.atlasdatabase.com/company/4752/shamadan-for-food-industries-sae",
+    "https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/%D8%A8%D8%B3%D9%83%D9%88%D9%8A%D8%AA-%D9%88-%D9%88%D9%8A%D9%81%D8%B1-%D8%A7%D9%84%D8%B4%D9%85%D8%B9%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%A3%D9%83%D8%AB%D8%B1-%D8%A7%D9%86%D8%AA%D8%B4%D8%A7%D8%B1%D8%A7-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%88%D9%82%D9%8A%D9%85%D8%A9-%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%AC%D9%86%D9%8A%D9%87-%D9%88%D8%AA%D9%88%D8%B3%D8%B9%D8%A7%D8%AA-%D8%B9%D8%A7%D8%A8%D8%B1%D8%A9-%D9%84%D9%84%D8%AD%D8%AF%D9%88%D8%AF-29521"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Shamadan for Food Industries S.A.E. is a biscuit, wafer and cracker factory in Dekheila, Alexandria, Egypt (atlasdatabase.com company record), and Egyptian food-industry press describes El Shamadan biscuits and wafers as the most widespread in Egypt with EGP 1bn of sales (foodtodayeg.com). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Shamadan red» is El Shamadan's red biscuit pack. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX722)",
+   "sourceGrade": "business directory + press",
+   "sourceGradeBasis": "An Egyptian business directory record of the Alexandria factory plus Egyptian industry press on the brand; confidence high"
+  },
+  {
+   "id": "BX722-004",
+   "name": "Bisk Light (Elshamedan oat biscuits, Egypt)",
+   "display": "Bisk Light",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Shamadan for Food Industries S.A.E. (Alexandria, Egypt) — Light Bisk is its sugar-free oat biscuit line",
+   "sources": [
+    "https://www.amazon.eg/%D8%A8%D8%B3%D9%83%D9%88%D9%8A%D8%AA-%D8%A8%D8%AF%D9%82%D9%8A%D9%82-%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84-%D9%88%D8%A7%D9%84%D8%B4%D9%88%D9%81%D8%A7%D9%86-%D8%A7%D9%84%D8%B4%D9%85%D8%B9%D8%AF%D8%A7%D9%86%D8%8C/dp/B0F79V3WQS",
+    "https://www.atlasdatabase.com/company/4752/shamadan-for-food-industries-sae"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. The Light Bisk sugar-free oat biscuits carry the ElShamedan name on their Egyptian retail listing (amazon.eg), and ElShamedan is Shamadan for Food Industries S.A.E. of Dekheila, Alexandria (atlasdatabase.com). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Bisk Light» is ElShamedan's Light Bisk oat biscuit. Egyptian, so not boycotted. A separate token from «Shamadan red», same Alexandria factory, and the two rows agree.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX722)",
+   "sourceGrade": "retail listing + business directory",
+   "sourceGradeBasis": "The Egyptian retail listing naming ElShamedan plus the factory's business-directory record; confidence medium-high"
+  },
+  {
+   "id": "BX722-005",
+   "name": "Mahmoud Elfar (own-brand frozen produce, Egypt)",
+   "display": "Mahmoud Elfar",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Mahmoud Elfar Markets (Egypt) — grocery chain selling its own frozen fruit and vegetables",
+   "sources": [
+    "https://mahmoudelfar.com/products/%D9%85%D8%AD%D9%85%D9%88%D8%AF-%D8%A7%D9%84%D9%81%D8%A7%D8%B1-%D9%81%D8%B1%D8%A7%D9%88%D9%84%D9%87-%D9%85%D8%AC%D9%85%D8%AF%D9%87-1-%D9%83%D9%8A%D9%84%D9%88-6222004197225"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Mahmoud Elfar is an Egyptian grocery chain selling its own frozen strawberry pack in Egyptian pounds from its own store (mahmoudelfar.com), with the frozen produce run for its private label shown by the packing partner. Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Mahmoud Elfar» is the chain's own frozen strawberry pack. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX722)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The retailer's own product page with its Egyptian price and own-brand pack; confidence high"
+  },
+  {
+   "id": "BX722-006",
+   "name": "Fresh Freeze (frozen seasoning cubes, Egypt)",
+   "display": "Fresh Freeze",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Fresh Freeze (Egypt) — frozen garlic, herb and seasoning cubes",
+   "sources": [
+    "https://www.freshfreeze.co/about-1",
+    "https://www.gulfood.com/gulfood-2026-press-releases/fresh-freeze-showcases-premium-egyptian-frozen-garlic-cubes-at-gulfood-2026"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Fresh Freeze's own site describes a frozen-food company making pre-portioned frozen seasoning cubes (freshfreeze.co/about-1), and Gulfood 2026 carries its release on premium Egyptian frozen garlic cubes. Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Fresh Freeze» is its frozen minced garlic. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX722)",
+   "sourceGrade": "company-own-page + trade-fair release",
+   "sourceGradeBasis": "The company's own about page plus a Gulfood release naming its Egyptian production; confidence high"
+  },
+  {
+   "id": "BX722-007",
+   "name": "Green Valley (Krinko popcorn, Egypt)",
+   "display": "Green Valley",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "GreenValley (Al-Salihiya, Sharqia, Egypt) — snacks, including the Krinko Pops popcorn line",
+   "sources": [
+    "https://greenvalley-eg.com/en/about-us/",
+    "https://greenvalley-eg.com/en/projects/krinko-pops/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. GreenValley's own site gives an Egyptian address at 36 Al-Harbi Road, Al-Salihiya, next to the Al-Salihiya checkpoint, and lists Krinko Pops popcorn as its own line (greenvalley-eg.com/en/about-us, /projects/krinko-pops). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Green Valley» is its Krinko Pops popcorn. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX722)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own about page with its Egyptian address and the popcorn line; confidence high"
+  },
+  {
+   "id": "BX722-008",
+   "name": "El Doha Selections (oat flakes, Egypt)",
+   "display": "El Doha Selections",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Al Doha for Food Industries (Egypt) — oats, flakes and dry goods",
+   "sources": [
+    "https://www.aldohagroup.com/",
+    "https://foodsfromegypt.org/exhibitors/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Al Doha's own group site presents its food range (aldohagroup.com), and Foods From Egypt lists Aldoha for Food Industries among Egyptian exhibitors (foodsfromegypt.org/exhibitors). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «El Doha Selections» is Al Doha's oat flakes. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX722)",
+   "sourceGrade": "company-own-page + export-council listing",
+   "sourceGradeBasis": "The group's own site plus the Egyptian export council's exhibitor list; confidence high"
+  },
+  {
+   "id": "BX722-009",
+   "name": "Riyadh Chocolate (Saudi dates and chocolate)",
+   "display": "Riyadh Chocolate",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Riyadh Chocolate (Saudi Arabia) — date-filled chocolate",
+   "sources": [
+    "https://riyadhchocolate.com/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. The brand's own site introduces Riyadh Chocolate as coming «from the heart of Saudi Arabia», working dates and chocolate (riyadhchocolate.com). Saudi; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Riyadh Chocolate» is its own chocolate. Saudi, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX722)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The brand's own site stating its Saudi origin; confidence high"
+  },
+  {
+   "id": "BX722-010",
+   "name": "Palestine Drink (Safad Food, Sweden)",
+   "display": "Palestine Drink",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Safad Food AB (Malmö, Sweden, org. no 5593437741) — the company behind the Palestine drinks",
+   "sources": [
+    "https://www.palestinedrinks.com/en"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. The brand's own site carries the company footer Safad Food AB, organisation number 5593437741, Bariumgatan 15, Malmö, Sweden (palestinedrinks.com/en). The owner is Swedish, which is not one of the sufficient reasons; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Palestine Drink» is the Palestine lemon soft drink. The maker is a Swedish company, so not boycotted on the ownership criterion; the name alone is not a verdict.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX722)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The brand's own site with the Swedish company name, registration number and Malmö address; confidence high"
+  },
+  {
+   "id": "BX722-011",
+   "name": "Mima Gardens (dairy and frozen, Egypt)",
+   "display": "Mima Gardens",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Mima Foods (Egypt) — Mima Gardens is its sub-brand across dairy, frozen fruit, vegetables and seafood",
+   "sources": [
+    "https://mimagardens.net/our-products/",
+    "https://mimafoods.net/about-us/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Mima Gardens is a sub-brand of Mima Foods, whose own site describes an Egyptian IQF frozen-food manufacturer and exporter with Mima Gardens and Oceana as its sub-lines (mimafoods.net/about-us), and the Mima Gardens portfolio covers dairy, frozen fruit, vegetables and seafood (mimagardens.net/our-products). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Mima Gardens» is its natural Roomi cheese. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX722)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The owner's own about page and the sub-brand's portfolio page; confidence high"
+  },
+  {
+   "id": "BX722-012",
+   "name": "Heaven Gardens (rice flour, Egypt)",
+   "display": "Heaven Gardens",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Heaven's Innovative Food Industries S.A.E. (Egypt) — gluten-free flours and baking mixes",
+   "sources": [
+    "https://globy.com/b2bmarket/company/heavens-innovative-food-industries-sae-207f58"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. The rice flour is supplied by Heaven's Innovative Food Industries S.A.E., an Egyptian joint-stock company, on its wholesale listing (globy.com B2B company page). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Heaven Gardens» is its rice flour. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX722)",
+   "sourceGrade": "B2B marketplace company page",
+   "sourceGradeBasis": "The supplier's own company page on a wholesale marketplace, giving the S.A.E. form; confidence medium, since the brand-to-company link rests on the product listing"
+  }
+ ]
+}

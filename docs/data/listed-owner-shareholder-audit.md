@@ -43,9 +43,9 @@ Three rows still need one more pass:
 
 | row | owner | the document to read |
 |---|---|---|
-| BX75-007 Domty | Arabian Food Industries (EGX: DOMT) | the EGX disclosure form for the board and shareholder structure; the corpus already records the El-Damaty family as the owner |
+| BX75-007 Domty | Arabian Food Industries (EGX: DOMT) | the EGX disclosure form for the board and shareholder structure; the corpus already records the El-Damaty family as the owner. domty.org/ar/disclosures was opened and serves its forms as links that do not resolve to a plain PDF, so the form has to come through the exchange |
 | BX62-004 Watania Poultry | Watania Poultry (Egypt) | no public register found. The ticker NATP is National Poultry on the Amman exchange, a Jordanian company with the same name — a collision, not this owner. Watania Poultry Egypt is private. |
-| BX541-135 Rhodes | RFG Foods (JSE: RFG) | the integrated annual report |
+| BX541-135 Rhodes | RFG Foods (JSE: RFG) | the 2025 Integrated Report on rfg.com/investors. The investor page lists it, but the PDF text did not come through the fetch; it needs downloading and reading |
 
 Two YES rows in the same set need nothing: BX80-001 Duracell (Berkshire Hathaway) and MIG462-077 Puritan's
 Pride (Nestlé Health Science) are already boycotted on their parent.

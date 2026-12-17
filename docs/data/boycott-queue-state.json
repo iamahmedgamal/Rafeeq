@@ -1,0 +1,3487 @@
+{
+ "file": "boycott-queue-state.json",
+ "generated": "2026-12-17",
+ "project": "Rafeeq brand verdict corpus — the 544-brand gap",
+ "repo": {
+  "path": "/tmp/main-check",
+  "remote": "https://github.com/iamahmedgamal/Rafeeq.git",
+  "branch": "data/boycott-bx702",
+  "base": "4e8f5b4",
+  "pushed": false,
+  "note": "The branch is local only and has never been pushed. Everything is in the bundle sent with this file. main at the time of writing is 4e8f5b4; the branch is that plus every commit listed below."
+ },
+ "numbers": {
+  "live_rows": 2038,
+  "verdicts": {
+   "no": 1490,
+   "yes": 952,
+   "not_ruled": 1
+  },
+  "pending_brands": 4,
+  "pending_records": 6,
+  "single_record_brands": 3,
+  "non_brand_tokens": 36,
+  "non_brand_records": 43,
+  "fragment_tokens": 7
+ },
+ "pinned_tests": {
+  "tests/sourcesPageProducts.test.mjs": {
+   "field": "data.brands.length and the .read count",
+   "current": 2575
+  },
+  "tests/dataDaysInWords.test.mjs": {
+   "field": "register entry for src/data/boycottBrandReference.js",
+   "current": 2351
+  },
+  "note": "Both move whenever a row is added. Update them in the same commit as the data, not after. The values here are the ones the branch passes with today."
+ },
+ "how_to_apply_a_batch": [
+  "Write docs/data/boycott-patch-<BATCH>.json with rows: {id,name,display,aliases,bo,owner,action:\"add\",sources[],price_source:null,tier,tier_basis,checkedAt,note,tierSource,sourceGrade,sourceGradeBasis}",
+  "Write docs/data/boycott-aliases-<BATCH>.json: {date,batch,note,aliases:[]} — empty is fine",
+  "Copy scripts/apply-brand-patch-bx720.mjs to scripts/apply-brand-patch-<BATCH>.mjs and change the three BX720/BX713 literals at the top",
+  "node scripts/apply-brand-patch-<BATCH>.mjs",
+  "npm run brand:generate   (rebuilds src/data/boycottBrandReference.js and src/data/brandAliases.js from the corpus — never edit those by hand)",
+  "Update the two pinned counts above, then: node scripts/brand-suite.mjs  (must print 104 pass · 0 fail), npm run brand:check, npm run brand:agreement, npm run check:generated",
+  "node scripts/brand-gap.mjs  (prints the new pending count)"
+ ],
+ "rules_that_decide_a_row": {
+  "R-02": "a boycotted parent makes the brand boycotted (Nestle, Unilever, Mondelez, PepsiCo, Coca-Cola, Danone, Ferrero, Kellanova, Americana)",
+  "R-03": "any ownership share held by a boycotted company counts, controlling or not",
+  "R-05": "owner proof is the owner's own brand list, a filing, or reporting on an ownership transaction. A retailer page, directory, Wikipedia or LinkedIn is context only",
+  "R-13": "American or Israeli company = boycotted; these are sufficient reasons, not competing tests",
+  "R-17": "nationality is origin and operations, not the country of registration",
+  "R-18": "an Emirati company is boycotted like an American or Israeli one",
+  "R-19": "any Emirati share counts, controlling or not",
+  "R-20": "the Emirati share counts directly or indirectly. Dina Farms (BX285-004) is a named exception by Ahmed's ruling; a new case of the same shape goes to him before it is flipped",
+  "verdict_shape": "yes or no only, never unconfirmed. No working source = not_ruled with a written reason, never a guess"
+ },
+ "done": [
+  {
+   "id": "BX713-001",
+   "name": "Chocapic (Nestlé breakfast cereal)",
+   "verdict": "yes",
+   "tier": "owner-ruling",
+   "owner": "Société des Produits Nestlé S.A. (Switzerland) — Chocapic is carried on Nestlé's own cereals site",
+   "source": "https://www.nestle-cereals.com/global/cereals/chocapic"
+  },
+  {
+   "id": "BX713-002",
+   "name": "Côte d'Or (Belgian chocolate)",
+   "verdict": "yes",
+   "tier": "us-parent-rule",
+   "owner": "Mondelez International (US) — Côte d'Or sits on Mondelez's own brand list",
+   "source": "https://www.mondelezinternational.com/our-brands/cote-d-or/"
+  },
+  {
+   "id": "BX713-004",
+   "name": "Kirkland Signature (Costco own brand)",
+   "verdict": "yes",
+   "tier": "us-parent-rule",
+   "owner": "Costco Wholesale Corporation (US) — Kirkland Signature is Costco's own brand",
+   "source": "https://www.costco.com/f/-/about-kirkland-signature"
+  },
+  {
+   "id": "BX713-006",
+   "name": "Hacendado (Mercadona own brand)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Mercadona S.A. (Spain) — Hacendado is Mercadona's own brand",
+   "source": "https://info.mercadona.es/es/actualidad/mas-de-15-anos-con-hacendado-deliplus-bosque-verde-y-compy/news"
+  },
+  {
+   "id": "BX713-007",
+   "name": "Kikkoman (soy sauce, Japan)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Kikkoman Corporation (Japan, Noda, Chiba)",
+   "source": "https://www.kikkoman.com/en/corporate/about/profile/"
+  },
+  {
+   "id": "BX713-008",
+   "name": "Lee Kum Kee (oyster and soy sauces)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Lee Kum Kee (China/Hong Kong) — founded 1888 in Nanshui, Zhuhai, Guangdong",
+   "source": "https://corporate.lkk.com/en/about-lkk/overview"
+  },
+  {
+   "id": "MIG462-046",
+   "name": "Kroger",
+   "verdict": "yes",
+   "tier": "us-parent-rule",
+   "owner": "The Kroger Co. (US, Cincinnati, Ohio) — Kroger is the store's own brand",
+   "source": "https://www.kroger.com/p/kroger-original-nice-n-cheesy-pasteurized-prepared-cheese-product/0001111001731"
+  },
+  {
+   "id": "MIG462-060",
+   "name": "Morrisons",
+   "verdict": "yes",
+   "tier": "us-parent-rule",
+   "owner": "Wm Morrison Supermarkets Limited (UK, Bradford), owned by Clayton, Dubilier & Rice (US) since 27 October 2021",
+   "source": "https://assets.publishing.service.gov.uk/media/62e15d018fa8f50335b35d6f/Full_text_decision.pdf"
+  },
+  {
+   "id": "BX102-002",
+   "name": "Cetaphil / سيتافيل (skincare, Egypt)",
+   "verdict": "yes",
+   "tier": "parent-company-rule",
+   "owner": "Galderma (Switzerland, SIX-listed) - Cetaphil on Galderma's own site",
+   "source": "https://www.amazon.eg/-/en/Beauty-Cetaphil/s?rh=n%3A18017988031%2Cp_4%3ACetaphil"
+  },
+  {
+   "id": "BX285-004",
+   "name": "Dina Farms / دينا فارمز (dairy, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Dina Farms (Egypt), a Qalaa Holdings company",
+   "source": "https://www.dinafarms.com/about"
+  },
+  {
+   "id": "BX720-001",
+   "name": "Casino (French store brand)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Plesio Group (France, formerly Groupe Casino) — Casino is one of its store brands",
+   "source": "https://www.plesio.fr/en/group/presentation/"
+  },
+  {
+   "id": "BX720-002",
+   "name": "Jardin BiO étic (organic food, France)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Léa Nature (France) — Jardin BiO étic is one of its brands",
+   "source": "https://www.leanature.com/fr_fr/nos-marques/jardin-bio-etic/a-propos/la-marque.html"
+  },
+  {
+   "id": "BX720-003",
+   "name": "Charles & Alice (compotes, France)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Charles & Alice (France); Crédit Mutuel Equity led the 2021 capital restructuring, with management holding 50%",
+   "source": "https://www.creditmutuel-equity.eu/fr/actualites/communiques-de-presse/charles-et-alice-continue-dinvestir-pour-le-futur-et-la-transition-ecologique.html"
+  },
+  {
+   "id": "BX720-004",
+   "name": "Mont Blanc (desserts, France)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Bel Group (France) — acquired Mont Blanc Materne from LBO France in 2016",
+   "source": "https://www.unquote.com/france/official-record/3001654/bel-acquires-mont-blanc-materne-from-lbo-france"
+  },
+  {
+   "id": "BX721-001",
+   "name": "Cleo Foods (rice-cake snacks, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Cleo Foods (Egypt) — rice-cake snack maker founded by Ahmed Ismail, presented on Shark Tank Egypt season 3",
+   "source": "https://cleo-foods.com/en"
+  },
+  {
+   "id": "BX721-002",
+   "name": "Dr. Foods (Arabic gum and health foods, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Dr. Foods (Cairo, Egypt) — office in Nasr City, factory in the Cairo industrial zone",
+   "source": "https://drfoodsglobal.com/ar/about/"
+  },
+  {
+   "id": "BX721-003",
+   "name": "Enany Company (Rose Tea, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Al Enany Co. for commodities food (Rose Tea), Egypt — the Enany family's tea company, trading since 1955, packing tea since 1979",
+   "source": "https://elwardatea.com/en/about-us/"
+  },
+  {
+   "id": "BX721-004",
+   "name": "Farm Foods (frozen fruit and vegetables, Alexandria)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Farm Foods (Alexandria, Egypt) — frozen fruit and vegetable exporter, 6 Talaat Harb St, El Raml",
+   "source": "https://farmfoodsegypt.com/en"
+  },
+  {
+   "id": "BX721-005",
+   "name": "Shana Apiaries group (honey, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Shana (Egypt) — honey and natural products company with its own travelling apiaries",
+   "source": "https://www.shanahoney.net/about-us"
+  },
+  {
+   "id": "BX721-006",
+   "name": "Uni Smart Group (honey and supplements, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Uni Smart Group (Cairo, Egypt) — registered with GAFI in April 2012",
+   "source": "https://unismartgroup.com/about-us/"
+  },
+  {
+   "id": "BX721-007",
+   "name": "Advanced Nutrition (ASN power bar, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Advanced Sports Nutrition (ASN), Egypt — sports-nutrition maker since 1993",
+   "source": "https://www.asnegypt.com/about"
+  },
+  {
+   "id": "BX721-008",
+   "name": "Agro Foody (canned vegetables, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Foody / AgroCorp (Maadi, Cairo, Egypt) — canned and frozen vegetables",
+   "source": "https://foodyegypt.com/"
+  },
+  {
+   "id": "BX721-009",
+   "name": "Delicia Masreya (pasta, Pasta Regina, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Pasta Regina (Cairo, Egypt) — Delicia Masreya is one of its pasta brands",
+   "source": "https://pastaregina.com/corporate/our-brands/delicia-masreya/"
+  },
+  {
+   "id": "BX721-010",
+   "name": "Golden Mills (pasta, Pasta Regina, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Pasta Regina (Cairo, Egypt) — Golden Mills is one of its pasta brands",
+   "source": "https://pastaregina.com/corporate/our-brands/golden-mills/"
+  },
+  {
+   "id": "BX721-011",
+   "name": "Daily J (fresh juice, Daily Needs, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Daily Needs (Ismailia, Egypt) — fresh drinks and salads factory",
+   "source": "https://dailyneedsgroups.com/product/daily-j/"
+  },
+  {
+   "id": "BX721-012",
+   "name": "Fresh J (fresh juice, Daily Needs, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Daily Needs (Ismailia, Egypt) — fresh drinks and salads factory",
+   "source": "https://dailyneedsgroups.com/product/fresh-j/"
+  },
+  {
+   "id": "BX721-013",
+   "name": "El-Sherouk Dates (dates, Giza)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Elsherouk Dates (Giza, Egypt) — date packing, chocolate dates and maamoul",
+   "source": "https://elsherouk-dates.com/en"
+  },
+  {
+   "id": "BX721-014",
+   "name": "Green Farm (frozen vegetables, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Green Farm EG (Al-Salheya Al-Gedida, Zagazig, Egypt) — frozen vegetables and french fries",
+   "source": "https://greenfarmegypt.com/"
+  },
+  {
+   "id": "BX721-015",
+   "name": "Happy Sweet (Kamara sweets, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Happy Sweet (Egypt) — sweets and biscuits maker, Kamara brand",
+   "source": "https://happysweet.co/"
+  },
+  {
+   "id": "BX721-016",
+   "name": "Castello Di Battipaglia (Italian tomato preserves)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Castello di Battipaglia (Italy) — tomato preserves, founded by two Italian entrepreneurs",
+   "source": "https://www.castellodibattipaglia.ch/azienda/"
+  },
+  {
+   "id": "BX721-017",
+   "name": "Henri Willig (Dutch Gouda cheese)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Henri Willig (Netherlands) — Gouda cheese maker since 1974",
+   "source": "https://www.henriwillig.com/"
+  },
+  {
+   "id": "BX721-018",
+   "name": "Peter Larsen Kaffe (Danish coffee)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Peter Larsen Kaffe (Denmark) — coffee roaster since 1902",
+   "source": "https://peterlarsenkaffe.dk/"
+  },
+  {
+   "id": "BX721-019",
+   "name": "Cleo's Dates (Medjool dates, Ancient Grove US)",
+   "verdict": "yes",
+   "tier": "us-parent-rule",
+   "owner": "Ancient Grove, Inc. (US) — Cleo's Dates is its trademark for fresh palm dates",
+   "source": "https://cleosdates.com/pages/about-us"
+  },
+  {
+   "id": "BX721-020",
+   "name": "Naturelle Food (gluten-free pasta, US company in Egypt)",
+   "verdict": "yes",
+   "tier": "us-parent-rule",
+   "owner": "Naturelle Food — an American company producing gluten-free and low-protein pasta, with its plant in the 6 October City industrial zone in Egypt",
+   "source": "https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/%D8%B4%D8%B1%D9%83%D8%A9-%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%D8%A9-%D8%AA%D8%B7%D8%B1%D8%AD-%D9%85%D9%83%D8%B1%D9%88%D9%86%D8%A9-%D8%B5%D8%AD%D9%8A%D8%A9-%D9%84%D9%85%D8%B1%D8%B6%D9%89-%D8%A7%D9%84%D8%AA%D9%88%D8%AD%D8%AF-%D9%88%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9-%D8%A5%D9%8A%D9%87-%D8%A7%D9%84%D9%82%D8%B5%D8%A9-6290"
+  },
+  {
+   "id": "BX721-021",
+   "name": "Mont Asie (T&T Foods sauces, France)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "T&T Foods (France) — Mont Asie is its Asian-sauce brand",
+   "source": "https://www.ttfoods.fr/marques-produits-copy/"
+  },
+  {
+   "id": "BX721-022",
+   "name": "Les vergers Boiron (French fruit purées)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Les Vergers Boiron (France, Ardèche) — fruit purées since 1942",
+   "source": "https://les-vergers-boiron.com/en/more-than-80-years-of-history/"
+  },
+  {
+   "id": "BX722-001",
+   "name": "Selah Eltelmeez (school books, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Modern Arab Company / Egypt Education Platform (Cairo, Egypt) — Selah El Telmeez has published school content since 1960",
+   "source": "https://www.modernarabcompany.com/HISTORY"
+  },
+  {
+   "id": "BX722-002",
+   "name": "El Sabah (juices and nectars, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "EL-Sabah Food Industries Company S.A.E. (Egypt) — juices and nectars, established 2010",
+   "source": "https://www.elsabah.net/about-us/"
+  },
+  {
+   "id": "BX722-003",
+   "name": "Shamadan red (El Shamadan biscuits, Alexandria)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Shamadan for Food Industries S.A.E. (Dekheila, Alexandria, Egypt) — biscuits, wafers and crackers",
+   "source": "https://www.atlasdatabase.com/company/4752/shamadan-for-food-industries-sae"
+  },
+  {
+   "id": "BX722-004",
+   "name": "Bisk Light (Elshamedan oat biscuits, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Shamadan for Food Industries S.A.E. (Alexandria, Egypt) — Light Bisk is its sugar-free oat biscuit line",
+   "source": "https://www.amazon.eg/%D8%A8%D8%B3%D9%83%D9%88%D9%8A%D8%AA-%D8%A8%D8%AF%D9%82%D9%8A%D9%82-%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84-%D9%88%D8%A7%D9%84%D8%B4%D9%88%D9%81%D8%A7%D9%86-%D8%A7%D9%84%D8%B4%D9%85%D8%B9%D8%AF%D8%A7%D9%86%D8%8C/dp/B0F79V3WQS"
+  },
+  {
+   "id": "BX722-005",
+   "name": "Mahmoud Elfar (own-brand frozen produce, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Mahmoud Elfar Markets (Egypt) — grocery chain selling its own frozen fruit and vegetables",
+   "source": "https://mahmoudelfar.com/products/%D9%85%D8%AD%D9%85%D9%88%D8%AF-%D8%A7%D9%84%D9%81%D8%A7%D8%B1-%D9%81%D8%B1%D8%A7%D9%88%D9%84%D9%87-%D9%85%D8%AC%D9%85%D8%AF%D9%87-1-%D9%83%D9%8A%D9%84%D9%88-6222004197225"
+  },
+  {
+   "id": "BX722-006",
+   "name": "Fresh Freeze (frozen seasoning cubes, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Fresh Freeze (Egypt) — frozen garlic, herb and seasoning cubes",
+   "source": "https://www.freshfreeze.co/about-1"
+  },
+  {
+   "id": "BX722-007",
+   "name": "Green Valley (Krinko popcorn, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "GreenValley (Al-Salihiya, Sharqia, Egypt) — snacks, including the Krinko Pops popcorn line",
+   "source": "https://greenvalley-eg.com/en/about-us/"
+  },
+  {
+   "id": "BX722-008",
+   "name": "El Doha Selections (oat flakes, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Al Doha for Food Industries (Egypt) — oats, flakes and dry goods",
+   "source": "https://www.aldohagroup.com/"
+  },
+  {
+   "id": "BX722-009",
+   "name": "Riyadh Chocolate (Saudi dates and chocolate)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Riyadh Chocolate (Saudi Arabia) — date-filled chocolate",
+   "source": "https://riyadhchocolate.com/"
+  },
+  {
+   "id": "BX722-010",
+   "name": "Palestine Drink (Safad Food, Sweden)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Safad Food AB (Malmö, Sweden, org. no 5593437741) — the company behind the Palestine drinks",
+   "source": "https://www.palestinedrinks.com/en"
+  },
+  {
+   "id": "BX722-011",
+   "name": "Mima Gardens (dairy and frozen, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Mima Foods (Egypt) — Mima Gardens is its sub-brand across dairy, frozen fruit, vegetables and seafood",
+   "source": "https://mimagardens.net/our-products/"
+  },
+  {
+   "id": "BX722-012",
+   "name": "Heaven Gardens (rice flour, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Heaven's Innovative Food Industries S.A.E. (Egypt) — gluten-free flours and baking mixes",
+   "source": "https://globy.com/b2bmarket/company/heavens-innovative-food-industries-sae-207f58"
+  },
+  {
+   "id": "BX723-001",
+   "name": "Al Arafa (Haj Arafa dates, Al Arafa El Attar Group)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Al Arafa El Attar Group (Egypt) — food and cosmetics, trading since 1968, Haj Arafa is its food brand",
+   "source": "https://hajarafa.com/en/pages/about-us"
+  },
+  {
+   "id": "BX723-002",
+   "name": "Canadian Beef (Canada Beef)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Canada Beef — the Canadian beef marketing organisation (Canadian Beef Cattle Research, Market Development and Promotion Agency)",
+   "source": "https://canadabeef.ca/corporate/"
+  },
+  {
+   "id": "BX723-003",
+   "name": "Go On (Sante protein crisp, Poland)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Sante (Poland) — a family food company since 1992; GO ON Protein Crisp is its bar line",
+   "source": "https://sante.pl/o-firmie/"
+  },
+  {
+   "id": "BX723-004",
+   "name": "FRUITS ROUGES & Co. (French fruit)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "FRUITS ROUGES & Co. (France) — fresh, frozen fruit, purées and coulis since 1990",
+   "source": "https://fruitsrougesandco.com/a-propos/"
+  },
+  {
+   "id": "BX723-005",
+   "name": "Lino Cereal (4A Nutrition oats, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "4A Nutrition (Egypt) — Lino Oats is its oat brand",
+   "source": "https://linooats.com/business/"
+  },
+  {
+   "id": "BX723-006",
+   "name": "Lino Rolled Oats (4A Nutrition oats, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "4A Nutrition (Egypt) — Lino Oats is its oat brand",
+   "source": "https://linooats.com/"
+  },
+  {
+   "id": "BX724-001",
+   "name": "Al Mahaseel (Mahaseel Masr, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Mahaseel Masr (Egypt) — agricultural trading platform and supplier, Giza",
+   "source": "https://www.mahaseel.net/ar-EG"
+  },
+  {
+   "id": "BX724-002",
+   "name": "En Life (Enlife Healthcare, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "Enlife Healthcare (Cairo, Egypt) — supplements and health foods, maker of BarWhey",
+   "source": "https://www.enlifehealthcare.com/"
+  },
+  {
+   "id": "BX724-003",
+   "name": "Mr. Bakery (Lesaffre Egypt yeast)",
+   "verdict": "no",
+   "tier": "not-boycotted-verified",
+   "owner": "Lesaffre Egypt — Mr. Bakery is its instant dry yeast brand; Lesaffre is a French yeast company",
+   "source": "https://lesaffre.eg/produit/mr-bakery/"
+  },
+  {
+   "id": "BX724-004",
+   "name": "Seafood NOUR (SOBH, Egypt)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "SOBH For Food Industries and Cold Stores (6th of October City, Egypt) — smoked and salted seafood since 1972",
+   "source": "https://www.nour-foods.com/about"
+  },
+  {
+   "id": "BX725-001",
+   "name": "TVN",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «TVN»; the pack is registered under a GS1 Egypt barcode (6224011266161)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-002",
+   "name": "GRO",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «GRO»; the pack is registered under a GS1 Egypt barcode (6225000473713)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-003",
+   "name": "Naturesta",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Naturesta»; the pack is registered under a GS1 Egypt barcode (6223013870048)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-004",
+   "name": "Alda",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Alda»; the pack is registered under a GS1 Egypt barcode (6223005620927)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-005",
+   "name": "Blox",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Blox»; the pack is registered under a GS1 Egypt barcode (6222024106788)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-006",
+   "name": "free",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «free»; the pack is registered under a GS1 Egypt barcode (6224008845195)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-007",
+   "name": "Nordic",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Nordic»; the pack is registered under a GS1 Egypt barcode (6225001209922)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-008",
+   "name": "PANAMA",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «PANAMA»; the pack is registered under a GS1 Egypt barcode (6224000282288)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-009",
+   "name": "MBH Company",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «MBH Company»; the pack is registered under a GS1 Egypt barcode (6224003250192)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-010",
+   "name": "Shanda for foodstuffs",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Shanda for foodstuffs»; the pack is registered under a GS1 Egypt barcode (6224000702878)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-011",
+   "name": "Sure Good Foods",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Sure Good Foods»; the pack is registered under a GS1 Egypt barcode (6224008530466)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-012",
+   "name": "inci",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «inci»; the pack is registered under a GS1 Egypt barcode (6223001147398)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-013",
+   "name": "Adams Gardem",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Adams Gardem»; the pack is registered under a GS1 Egypt barcode (6223015161076)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-014",
+   "name": "Ahl Al Khair",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Ahl Al Khair»; the pack is registered under a GS1 Egypt barcode (6225000661226)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-015",
+   "name": "Alsham Nebras",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Alsham Nebras»; the pack is registered under a GS1 Egypt barcode (6224008640561)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-016",
+   "name": "Arabic Something",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Arabic Something»; the pack is registered under a GS1 Egypt barcode (6224008698180)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-017",
+   "name": "Aria Cheese",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Aria Cheese»; the pack is registered under a GS1 Egypt barcode (6223007944380)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-018",
+   "name": "B white",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «B white»; the pack is registered under a GS1 Egypt barcode (6223004373428)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-019",
+   "name": "Besty Food",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Besty Food»; the pack is registered under a GS1 Egypt barcode (6224008161523)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-020",
+   "name": "Bon Dushi",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Bon Dushi»; the pack is registered under a GS1 Egypt barcode (6221022003419)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-021",
+   "name": "Breakfast Coffee",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Breakfast Coffee»; the pack is registered under a GS1 Egypt barcode (6221295001600)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-022",
+   "name": "Broukli congle",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Broukli congle»; the pack is registered under a GS1 Egypt barcode (6222000401586)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-023",
+   "name": "By Luck",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «By Luck»; the pack is registered under a GS1 Egypt barcode (6223005408013)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-024",
+   "name": "ca va",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «ca va»; the pack is registered under a GS1 Egypt barcode (6223005621573)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-025",
+   "name": "Carb Add",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Carb Add»; the pack is registered under a GS1 Egypt barcode (6223007820462)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-026",
+   "name": "Cargo Brown",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Cargo Brown»; the pack is registered under a GS1 Egypt barcode (6224000038373)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-027",
+   "name": "Chef's Dirty",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Chef's Dirty»; the pack is registered under a GS1 Egypt barcode (6222035267713)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-028",
+   "name": "Chew Chee",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Chew Chee»; the pack is registered under a GS1 Egypt barcode (6223016370590)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-029",
+   "name": "Chew Chew",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Chew Chew»; the pack is registered under a GS1 Egypt barcode (6223016370019)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-030",
+   "name": "Choco cake",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Choco cake»; the pack is registered under a GS1 Egypt barcode (6223000551769)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-031",
+   "name": "City One",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «City One»; the pack is registered under a GS1 Egypt barcode (6222016705869)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-032",
+   "name": "CRE ADD",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «CRE ADD»; the pack is registered under a GS1 Egypt barcode (6223007822817)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-033",
+   "name": "Daily sensitivity protection+ strong teeth & healthy gums",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Daily sensitivity protection+ strong teeth & healthy gums»; the pack is registered under a GS1 Egypt barcode (6223013530898)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-034",
+   "name": "Dairy plus",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Dairy plus»; the pack is registered under a GS1 Egypt barcode (6223000204696)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-035",
+   "name": "Dan GoPro Hipro",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Dan GoPro Hipro»; the pack is registered under a GS1 Egypt barcode (6223002389636)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-036",
+   "name": "Derby original",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Derby original»; the pack is registered under a GS1 Egypt barcode (6224008532019)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-037",
+   "name": "Diet Food",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Diet Food»; the pack is registered under a GS1 Egypt barcode (6222023704794)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-038",
+   "name": "Dolcito Gelateria",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Dolcito Gelateria»; the pack is registered under a GS1 Egypt barcode (6221295047615)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-039",
+   "name": "Dr Salt",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Dr Salt»; the pack is registered under a GS1 Egypt barcode (6224007250082)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-040",
+   "name": "E.IPICO MED SRL",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «E.IPICO MED SRL»; the pack is registered under a GS1 Egypt barcode (6221032314468)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-041",
+   "name": "Egypt Trade",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Egypt Trade»; the pack is registered under a GS1 Egypt barcode (6224000124199)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-042",
+   "name": "El Dinamo",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «El Dinamo»; the pack is registered under a GS1 Egypt barcode (6225000788022)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-043",
+   "name": "El Gassar",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «El Gassar»; the pack is registered under a GS1 Egypt barcode (6221999900018)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-044",
+   "name": "El tor",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «El tor»; the pack is registered under a GS1 Egypt barcode (6224009812493)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-045",
+   "name": "Eljoker dessert",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Eljoker dessert»; the pack is registered under a GS1 Egypt barcode (6224008264347)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-046",
+   "name": "Food Club",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Food Club»; the pack is registered under a GS1 Egypt barcode (6224000856700)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-047",
+   "name": "Frozy Pina Colada",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Frozy Pina Colada»; the pack is registered under a GS1 Egypt barcode (6225000871144)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-048",
+   "name": "GB Farms",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «GB Farms»; the pack is registered under a GS1 Egypt barcode (6222011301806)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-001",
+   "name": "Guilt Free",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Guilt Free»; the pack is registered under a GS1 Egypt barcode (6222023703315)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-002",
+   "name": "Harvest food",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Harvest food»; the pack is registered under a GS1 Egypt barcode (6223000762073)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-003",
+   "name": "Harvestina King",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Harvestina King»; the pack is registered under a GS1 Egypt barcode (6223007435024)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-004",
+   "name": "Healthy Zero",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Healthy Zero»; the pack is registered under a GS1 Egypt barcode (6224003814233)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-005",
+   "name": "Herbal Tea",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Herbal Tea»; the pack is registered under a GS1 Egypt barcode (6223004491313)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-006",
+   "name": "Hydro Add",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Hydro Add»; the pack is registered under a GS1 Egypt barcode (6223007822329)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-007",
+   "name": "it‘s a boom",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «it‘s a boom»; the pack is registered under a GS1 Egypt barcode (6224011288026)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-008",
+   "name": "K Eats",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «K Eats»; the pack is registered under a GS1 Egypt barcode (6223003119973)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-009",
+   "name": "Kemet Eats",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Kemet Eats»; the pack is registered under a GS1 Egypt barcode (6224009812134)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-010",
+   "name": "King of Egg",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «King of Egg»; the pack is registered under a GS1 Egypt barcode (6223000680759)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-011",
+   "name": "Kippis Kettle Cooked Chips",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Kippis Kettle Cooked Chips»; the pack is registered under a GS1 Egypt barcode (6224003517264)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-012",
+   "name": "Les Secrets",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Les Secrets»; the pack is registered under a GS1 Egypt barcode (6224011721462)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-013",
+   "name": "Limes Gardens",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Limes Gardens»; the pack is registered under a GS1 Egypt barcode (6224010936300)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-014",
+   "name": "Look Me",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Look Me»; the pack is registered under a GS1 Egypt barcode (6224002536952)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-015",
+   "name": "Max Iso Meal",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Max Iso Meal»; the pack is registered under a GS1 Egypt barcode (6224009096954)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-016",
+   "name": "MEISTER BEER",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «MEISTER BEER»; the pack is registered under a GS1 Egypt barcode (6223000085301)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-017",
+   "name": "Mr. Food",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Mr. Food»; the pack is registered under a GS1 Egypt barcode (6224009179411)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-018",
+   "name": "MULTI Care",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «MULTI Care»; the pack is registered under a GS1 Egypt barcode (6224007326176)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-019",
+   "name": "Munch A Bunch",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Munch A Bunch»; the pack is registered under a GS1 Egypt barcode (6223000227077)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-020",
+   "name": "Nadoo fruit drink",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Nadoo fruit drink»; the pack is registered under a GS1 Egypt barcode (6224007509722)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-021",
+   "name": "New Time Brunch",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «New Time Brunch»; the pack is registered under a GS1 Egypt barcode (6223003192006)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-022",
+   "name": "Niveau Farms",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Niveau Farms»; the pack is registered under a GS1 Egypt barcode (6223003740306)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-023",
+   "name": "Nougat Delights",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Nougat Delights»; the pack is registered under a GS1 Egypt barcode (6223011430671)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-024",
+   "name": "OG Original Grandma’s",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «OG Original Grandma’s»; the pack is registered under a GS1 Egypt barcode (6223000416112)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-025",
+   "name": "Omara Land",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Omara Land»; the pack is registered under a GS1 Egypt barcode (6224008313618)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-026",
+   "name": "Paradise Fun",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Paradise Fun»; the pack is registered under a GS1 Egypt barcode (6223000030929)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-027",
+   "name": "PONTE VECCHIO",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «PONTE VECCHIO»; the pack is registered under a GS1 Egypt barcode (6223009320281)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-028",
+   "name": "Poppin Hearts",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Poppin Hearts»; the pack is registered under a GS1 Egypt barcode (6224002300089)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-029",
+   "name": "Premium quality",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Premium quality»; the pack is registered under a GS1 Egypt barcode (6223004490330)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-030",
+   "name": "Pro Protein",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Pro Protein»; the pack is registered under a GS1 Egypt barcode (6224001746093)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-031",
+   "name": "Real Nutrition",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Real Nutrition»; the pack is registered under a GS1 Egypt barcode (6224011749237)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-032",
+   "name": "Richie way",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Richie way»; the pack is registered under a GS1 Egypt barcode (6224003116047)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-033",
+   "name": "riffle chips",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «riffle chips»; the pack is registered under a GS1 Egypt barcode (6222035202615)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-034",
+   "name": "RIVA Pharma",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «RIVA Pharma»; the pack is registered under a GS1 Egypt barcode (6221079001024)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-035",
+   "name": "Roarz Jaguar",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Roarz Jaguar»; the pack is registered under a GS1 Egypt barcode (6222035240068)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-036",
+   "name": "Sama Cream",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Sama Cream»; the pack is registered under a GS1 Egypt barcode (6225000238930)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-037",
+   "name": "sauce'n saucer",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «sauce'n saucer»; the pack is registered under a GS1 Egypt barcode (6223005084903)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-038",
+   "name": "Seapoint farms",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Seapoint farms»; the pack is registered under a GS1 Egypt barcode (6224475004217)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-039",
+   "name": "Seniora Plus",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Seniora Plus»; the pack is registered under a GS1 Egypt barcode (6224011823678)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-040",
+   "name": "Siford products",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Siford products»; the pack is registered under a GS1 Egypt barcode (6223001631446)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-041",
+   "name": "Silo food",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Silo food»; the pack is registered under a GS1 Egypt barcode (6223007946414)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-042",
+   "name": "So Much",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «So Much»; the pack is registered under a GS1 Egypt barcode (6221065004176)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-043",
+   "name": "Sun cone",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Sun cone»; the pack is registered under a GS1 Egypt barcode (6224009431281)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-044",
+   "name": "Sweet & Slim",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Sweet & Slim»; the pack is registered under a GS1 Egypt barcode (6223004404375)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-045",
+   "name": "Sweet Lemon",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Sweet Lemon»; the pack is registered under a GS1 Egypt barcode (6222035231189)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-046",
+   "name": "Tasty Bites",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Tasty Bites»; the pack is registered under a GS1 Egypt barcode (6223000370001)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-047",
+   "name": "Tayba Gourmet",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Tayba Gourmet»; the pack is registered under a GS1 Egypt barcode (6224008054344)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-048",
+   "name": "Teyab Shana",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Teyab Shana»; the pack is registered under a GS1 Egypt barcode (6224001234880)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-049",
+   "name": "The hub",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «The hub»; the pack is registered under a GS1 Egypt barcode (6224003064409)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-050",
+   "name": "Three Chefs",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Three Chefs»; the pack is registered under a GS1 Egypt barcode (6222006201883)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-051",
+   "name": "Times garden",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Times garden»; the pack is registered under a GS1 Egypt barcode (6224010936133)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-052",
+   "name": "Tom (The Other Milk)",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Tom (The Other Milk)»; the pack is registered under a GS1 Egypt barcode (6224008637431)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-053",
+   "name": "top chef",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «top chef»; the pack is registered under a GS1 Egypt barcode (6224007691236)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-054",
+   "name": "top jelly",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «top jelly»; the pack is registered under a GS1 Egypt barcode (6223004965050)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-055",
+   "name": "Top Value",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Top Value»; the pack is registered under a GS1 Egypt barcode (6224000389116)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-056",
+   "name": "Utah Truffles",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Utah Truffles»; the pack is registered under a GS1 Egypt barcode (6224321131869)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-057",
+   "name": "Vanilla Flavor Wafer",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Vanilla Flavor Wafer»; the pack is registered under a GS1 Egypt barcode (6223000411537)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-058",
+   "name": "Veggie Chips",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Veggie Chips»; the pack is registered under a GS1 Egypt barcode (6222035267690)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-059",
+   "name": "Vida Celeiro",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Vida Celeiro»; the pack is registered under a GS1 Egypt barcode (622442617136)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-060",
+   "name": "Wadowice Skawina",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Wadowice Skawina»; the pack is registered under a GS1 Egypt barcode (6224222828202)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-061",
+   "name": "West End Cuisine",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «West End Cuisine»; the pack is registered under a GS1 Egypt barcode (622998316804)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-062",
+   "name": "White seeds",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «White seeds»; the pack is registered under a GS1 Egypt barcode (6220373703535)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-063",
+   "name": "Wonder I’ll",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Wonder I’ll»; the pack is registered under a GS1 Egypt barcode (6224009922161)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-064",
+   "name": "Yalla Koffi",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Yalla Koffi»; the pack is registered under a GS1 Egypt barcode (6223004405327)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-065",
+   "name": "Yopo Flip",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Yopo Flip»; the pack is registered under a GS1 Egypt barcode (6224010623262)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-066",
+   "name": "Zaina Farms",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Zaina Farms»; the pack is registered under a GS1 Egypt barcode (6224008308164)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-067",
+   "name": "Zero Popped Protein",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Zero Popped Protein»; the pack is registered under a GS1 Egypt barcode (6224001925290)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-068",
+   "name": "Zero Treat",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Zero Treat»; the pack is registered under a GS1 Egypt barcode (6224002352347)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-069",
+   "name": "Zooty Pop",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Zooty Pop»; the pack is registered under a GS1 Egypt barcode (6222020806002)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-070",
+   "name": "Zuleika silk",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Zuleika silk»; the pack is registered under a GS1 Egypt barcode (6220001276660)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-071",
+   "name": "Aerahova",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Aerahova»; the pack is registered under a GS1 Egypt barcode (622314181970)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-072",
+   "name": "Ägypthen",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Ägypthen»; the pack is registered under a GS1 Egypt barcode (6223000662052)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-073",
+   "name": "Ahmed",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Ahmed»; the pack is registered under a GS1 Egypt barcode (6223003693947)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-074",
+   "name": "Ajoilo",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Ajoilo»; the pack is registered under a GS1 Egypt barcode (6224000045050)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-075",
+   "name": "Al-Riff",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Al-Riff»; the pack is registered under a GS1 Egypt barcode (6224009850242)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-076",
+   "name": "Amara",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Amara»; the pack is registered under a GS1 Egypt barcode (6223007520706)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-077",
+   "name": "Aoyasuiye",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Aoyasuiye»; the pack is registered under a GS1 Egypt barcode (6225480185885)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-078",
+   "name": "Athena",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Athena»; the pack is registered under a GS1 Egypt barcode (6224010543126)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-079",
+   "name": "Atona",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Atona»; the pack is registered under a GS1 Egypt barcode (6224000250126)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-080",
+   "name": "Baladi",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Baladi»; the pack is registered under a GS1 Egypt barcode (6225000114883)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-081",
+   "name": "Balckhawk",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Balckhawk»; the pack is registered under a GS1 Egypt barcode (6225000482319)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-082",
+   "name": "bf4thbcb",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «bf4thbcb»; the pack is registered under a GS1 Egypt barcode (6223013840829)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-083",
+   "name": "Blackhawk",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Blackhawk»; the pack is registered under a GS1 Egypt barcode (6225000468528)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-084",
+   "name": "Boom",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Boom»; the pack is registered under a GS1 Egypt barcode (6224011288460)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-085",
+   "name": "Breakfast",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Breakfast»; the pack is registered under a GS1 Egypt barcode (6221295010138)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-086",
+   "name": "byluk",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «byluk»; the pack is registered under a GS1 Egypt barcode (6223012615305)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-087",
+   "name": "canarya",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «canarya»; the pack is registered under a GS1 Egypt barcode (6224008506065)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-088",
+   "name": "Chicketita",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Chicketita»; the pack is registered under a GS1 Egypt barcode (6224007892756)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-089",
+   "name": "Chipsee",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Chipsee»; the pack is registered under a GS1 Egypt barcode (6221031490118)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-090",
+   "name": "Cler",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Cler»; the pack is registered under a GS1 Egypt barcode (6221155058447)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-091",
+   "name": "cocktail",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «cocktail»; the pack is registered under a GS1 Egypt barcode (6223000036648)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-092",
+   "name": "com@",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «com@»; the pack is registered under a GS1 Egypt barcode (6224000788124)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-093",
+   "name": "Cranky",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Cranky»; the pack is registered under a GS1 Egypt barcode (6229090832054)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-094",
+   "name": "CUEL",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «CUEL»; the pack is registered under a GS1 Egypt barcode (6224002352590)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-095",
+   "name": "D'amore",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «D'amore»; the pack is registered under a GS1 Egypt barcode (6224001053030)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-096",
+   "name": "Daboo",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Daboo»; the pack is registered under a GS1 Egypt barcode (6223005580443)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-097",
+   "name": "Dairymaid",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Dairymaid»; the pack is registered under a GS1 Egypt barcode (6222020806026)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-098",
+   "name": "Danypain",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Danypain»; the pack is registered under a GS1 Egypt barcode (6223002381661)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-099",
+   "name": "Dara",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Dara»; the pack is registered under a GS1 Egypt barcode (6223003395445)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX726-100",
+   "name": "Delicious",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Delicious»; the pack is registered under a GS1 Egypt barcode (6221168988243)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX727-001",
+   "name": "Coffee Craze (Starbucks-branded wafers)",
+   "verdict": "yes",
+   "tier": "bds-priority",
+   "owner": "Starbucks Corporation (US) — the pack carries Starbucks branding; the wafers are made locally in Egypt under that brand",
+   "source": "https://bdsmovement.net/"
+  },
+  {
+   "id": "BX727-002",
+   "name": "Coffee Graze (Starbucks-branded wafers)",
+   "verdict": "yes",
+   "tier": "bds-priority",
+   "owner": "Starbucks Corporation (US) — the pack carries Starbucks branding; the wafers are made locally in Egypt under that brand",
+   "source": "https://bdsmovement.net/"
+  },
+  {
+   "id": "BX728-001",
+   "name": "Delta",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Delta»; the pack is registered under a GS1 Egypt barcode (6224000484309)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-002",
+   "name": "Dido's",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Dido's»; the pack is registered under a GS1 Egypt barcode (6224003288089)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-003",
+   "name": "Dooda",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Dooda»; the pack is registered under a GS1 Egypt barcode (6224008528647)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-004",
+   "name": "Dose",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Dose»; the pack is registered under a GS1 Egypt barcode (6225001135610)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-005",
+   "name": "Eipico",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Eipico»; the pack is registered under a GS1 Egypt barcode (6221032222664)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-006",
+   "name": "Eishna",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Eishna»; the pack is registered under a GS1 Egypt barcode (6225000957312)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-007",
+   "name": "El-king",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «El-king»; the pack is registered under a GS1 Egypt barcode (6224009001422)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-008",
+   "name": "Elmtnkh",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Elmtnkh»; the pack is registered under a GS1 Egypt barcode (6223000663691)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-009",
+   "name": "Elzohour",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Elzohour»; the pack is registered under a GS1 Egypt barcode (6224000807078)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-010",
+   "name": "Emilco",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Emilco»; the pack is registered under a GS1 Egypt barcode (6224007235188)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-011",
+   "name": "Epec",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Epec»; the pack is registered under a GS1 Egypt barcode (6225000030824)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-012",
+   "name": "Episab",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Episab»; the pack is registered under a GS1 Egypt barcode (6223007532242)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-013",
+   "name": "Everest",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Everest»; the pack is registered under a GS1 Egypt barcode (6224007227626)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-014",
+   "name": "Excellence",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Excellence»; the pack is registered under a GS1 Egypt barcode (6222035262565)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-015",
+   "name": "Fabri",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Fabri»; the pack is registered under a GS1 Egypt barcode (6224001600012)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-016",
+   "name": "Faith",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Faith»; the pack is registered under a GS1 Egypt barcode (6224008527541)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-017",
+   "name": "Falcon",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Falcon»; the pack is registered under a GS1 Egypt barcode (6224009096985)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-018",
+   "name": "Farha",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Farha»; the pack is registered under a GS1 Egypt barcode (6225000267886)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-019",
+   "name": "Findus",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Findus»; the pack is registered under a GS1 Egypt barcode (62265669)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-020",
+   "name": "Flona",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Flona»; the pack is registered under a GS1 Egypt barcode (6223005051615)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-021",
+   "name": "Foodigo",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Foodigo»; the pack is registered under a GS1 Egypt barcode (6224000234287)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-022",
+   "name": "Foodprint",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Foodprint»; the pack is registered under a GS1 Egypt barcode (6224008265931)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-023",
+   "name": "foodway",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «foodway»; the pack is registered under a GS1 Egypt barcode (6223006721012)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-024",
+   "name": "FORK",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «FORK»; the pack is registered under a GS1 Egypt barcode (6224009320189)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-025",
+   "name": "forno",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «forno»; the pack is registered under a GS1 Egypt barcode (6221333002927)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-026",
+   "name": "Fransoma",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Fransoma»; the pack is registered under a GS1 Egypt barcode (6223000039311)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-027",
+   "name": "freee",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «freee»; the pack is registered under a GS1 Egypt barcode (6224008845386)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-028",
+   "name": "Fromarsac",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Fromarsac»; the pack is registered under a GS1 Egypt barcode (6222710093590)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-029",
+   "name": "Frutties",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Frutties»; the pack is registered under a GS1 Egypt barcode (6224010616363)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-030",
+   "name": "FUEL",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «FUEL»; the pack is registered under a GS1 Egypt barcode (6224002352576)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-031",
+   "name": "Gastromer",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Gastromer»; the pack is registered under a GS1 Egypt barcode (622559663392)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-032",
+   "name": "Gebnalco",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Gebnalco»; the pack is registered under a GS1 Egypt barcode (6224007500477)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-033",
+   "name": "Gersey",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Gersey»; the pack is registered under a GS1 Egypt barcode (6224007717394)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-034",
+   "name": "Ghaleb",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Ghaleb»; the pack is registered under a GS1 Egypt barcode (6222000400398)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-035",
+   "name": "Giant",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Giant»; the pack is registered under a GS1 Egypt barcode (622267559932)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-036",
+   "name": "Ginni's",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Ginni's»; the pack is registered under a GS1 Egypt barcode (6224704666612)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-037",
+   "name": "GL20",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «GL20»; the pack is registered under a GS1 Egypt barcode (6224002017017)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-038",
+   "name": "Goodprotein",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Goodprotein»; the pack is registered under a GS1 Egypt barcode (62200516)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-039",
+   "name": "Grand",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Grand»; the pack is registered under a GS1 Egypt barcode (6223005594389)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-040",
+   "name": "Hayah",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Hayah»; the pack is registered under a GS1 Egypt barcode (6224008838067)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-041",
+   "name": "hfub",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «hfub»; the pack is registered under a GS1 Egypt barcode (6224007704240)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-042",
+   "name": "Hia",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Hia»; the pack is registered under a GS1 Egypt barcode (6222000506410)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-043",
+   "name": "Hinto",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Hinto»; the pack is registered under a GS1 Egypt barcode (6223006210035)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-044",
+   "name": "Hipta",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Hipta»; the pack is registered under a GS1 Egypt barcode (6224002083012)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-045",
+   "name": "Hunni",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Hunni»; the pack is registered under a GS1 Egypt barcode (6224000491758)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-046",
+   "name": "Icon",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Icon»; the pack is registered under a GS1 Egypt barcode (6225000854826)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-047",
+   "name": "Ishin",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Ishin»; the pack is registered under a GS1 Egypt barcode (6224003597242)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-048",
+   "name": "jnggmmbb",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «jnggmmbb»; the pack is registered under a GS1 Egypt barcode (6225000425637)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-049",
+   "name": "Jump",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Jump»; the pack is registered under a GS1 Egypt barcode (6224000887612)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-050",
+   "name": "Kabaely",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Kabaely»; the pack is registered under a GS1 Egypt barcode (6224000945282)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-051",
+   "name": "Kaldini",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Kaldini»; the pack is registered under a GS1 Egypt barcode (6223000710746)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-052",
+   "name": "karim",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «karim»; the pack is registered under a GS1 Egypt barcode (62211819)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-053",
+   "name": "kebs",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «kebs»; the pack is registered under a GS1 Egypt barcode (6221022226177)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-054",
+   "name": "KEEJO",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «KEEJO»; the pack is registered under a GS1 Egypt barcode (6223006311145)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-055",
+   "name": "kelly",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «kelly»; the pack is registered under a GS1 Egypt barcode (6224008756293)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-056",
+   "name": "KHagag",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «KHagag»; the pack is registered under a GS1 Egypt barcode (6224007772423)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-057",
+   "name": "KIK",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «KIK»; the pack is registered under a GS1 Egypt barcode (6224010076204)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-058",
+   "name": "Kreija",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Kreija»; the pack is registered under a GS1 Egypt barcode (6223000226100)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-059",
+   "name": "L.M",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «L.M»; the pack is registered under a GS1 Egypt barcode (62211611)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-060",
+   "name": "Lamsa",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Lamsa»; the pack is registered under a GS1 Egypt barcode (6224010968189)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-061",
+   "name": "Landgarten",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Landgarten»; the pack is registered under a GS1 Egypt barcode (62273695)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-062",
+   "name": "Lilia",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Lilia»; the pack is registered under a GS1 Egypt barcode (6223000418451)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-063",
+   "name": "Lopez",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Lopez»; the pack is registered under a GS1 Egypt barcode (6223004222214)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-064",
+   "name": "Luxor",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Luxor»; the pack is registered under a GS1 Egypt barcode (6222000431873)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-065",
+   "name": "Machine",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Machine»; the pack is registered under a GS1 Egypt barcode (6225000617162)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-066",
+   "name": "macro",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «macro»; the pack is registered under a GS1 Egypt barcode (6224007384497)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-067",
+   "name": "Magical",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Magical»; the pack is registered under a GS1 Egypt barcode (6224008528869)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-068",
+   "name": "Mama’schoice",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Mama’schoice»; the pack is registered under a GS1 Egypt barcode (622127006620)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-069",
+   "name": "Mansour",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Mansour»; the pack is registered under a GS1 Egypt barcode (6223000717004)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-070",
+   "name": "Manutti",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Manutti»; the pack is registered under a GS1 Egypt barcode (6223016701271)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-071",
+   "name": "matera",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «matera»; the pack is registered under a GS1 Egypt barcode (6223005500243)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-072",
+   "name": "MEGAW",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «MEGAW»; the pack is registered under a GS1 Egypt barcode (6225000279384)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-073",
+   "name": "Meloky",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Meloky»; the pack is registered under a GS1 Egypt barcode (6224008959687)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-074",
+   "name": "Melts",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Melts»; the pack is registered under a GS1 Egypt barcode (6223015783919)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-075",
+   "name": "Meri",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Meri»; the pack is registered under a GS1 Egypt barcode (6223001055693)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-076",
+   "name": "Milano",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Milano»; the pack is registered under a GS1 Egypt barcode (6224008372226)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-077",
+   "name": "Miller's",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Miller's»; the pack is registered under a GS1 Egypt barcode (6223000912867)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-078",
+   "name": "MIMA",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «MIMA»; the pack is registered under a GS1 Egypt barcode (6224009905515)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-079",
+   "name": "miro",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «miro»; the pack is registered under a GS1 Egypt barcode (6224000178130)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-080",
+   "name": "Mitco",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Mitco»; the pack is registered under a GS1 Egypt barcode (6223000671788)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-081",
+   "name": "Mixy",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Mixy»; the pack is registered under a GS1 Egypt barcode (6223001200215)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-082",
+   "name": "Nadoo",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Nadoo»; the pack is registered under a GS1 Egypt barcode (6224007509760)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-083",
+   "name": "Nawras",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Nawras»; the pack is registered under a GS1 Egypt barcode (6223012015334)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-084",
+   "name": "nistli",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «nistli»; the pack is registered under a GS1 Egypt barcode (6221007020981)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-085",
+   "name": "Oatexi",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Oatexi»; the pack is registered under a GS1 Egypt barcode (6224002146663)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-086",
+   "name": "Odess",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Odess»; the pack is registered under a GS1 Egypt barcode (6224009210657)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-087",
+   "name": "Optima",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Optima»; the pack is registered under a GS1 Egypt barcode (6224008073413)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-088",
+   "name": "oronge",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «oronge»; the pack is registered under a GS1 Egypt barcode (6224008227113)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-089",
+   "name": "OSO",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «OSO»; the pack is registered under a GS1 Egypt barcode (6224010934580)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-090",
+   "name": "Ovsanie",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Ovsanie»; the pack is registered under a GS1 Egypt barcode (62217927)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-091",
+   "name": "PeriPella",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «PeriPella»; the pack is registered under a GS1 Egypt barcode (6223005906366)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-092",
+   "name": "Pido",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Pido»; the pack is registered under a GS1 Egypt barcode (6224003078406)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-093",
+   "name": "Pokito",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Pokito»; the pack is registered under a GS1 Egypt barcode (6223000035580)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-094",
+   "name": "Poplay",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Poplay»; the pack is registered under a GS1 Egypt barcode (6224009598809)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-095",
+   "name": "Promis",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Promis»; the pack is registered under a GS1 Egypt barcode (622380000748)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-096",
+   "name": "Puffster",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Puffster»; the pack is registered under a GS1 Egypt barcode (6224002858191)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-097",
+   "name": "Punky",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Punky»; the pack is registered under a GS1 Egypt barcode (6223000227183)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-098",
+   "name": "Ranim",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Ranim»; the pack is registered under a GS1 Egypt barcode (6224009126781)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-099",
+   "name": "Ray",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Ray»; the pack is registered under a GS1 Egypt barcode (6223015761795)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX728-100",
+   "name": "REQAF",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «REQAF»; the pack is registered under a GS1 Egypt barcode (6224002402134)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-001",
+   "name": "Romano",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Romano»; the pack is registered under a GS1 Egypt barcode (6224000065867)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-002",
+   "name": "Rotus",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Rotus»; the pack is registered under a GS1 Egypt barcode (6224009543434)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-003",
+   "name": "SALMA",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «SALMA»; the pack is registered under a GS1 Egypt barcode (6224008341109)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-004",
+   "name": "Sama",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Sama»; the pack is registered under a GS1 Egypt barcode (6223013132405)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-005",
+   "name": "Seropipe",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Seropipe»; the pack is registered under a GS1 Egypt barcode (6224008073932)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-006",
+   "name": "Shahed",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Shahed»; the pack is registered under a GS1 Egypt barcode (6223002611669)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-007",
+   "name": "Shahia",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Shahia»; the pack is registered under a GS1 Egypt barcode (6223005363305)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-008",
+   "name": "shahya",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «shahya»; the pack is registered under a GS1 Egypt barcode (6224000481803)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-009",
+   "name": "Shipsey",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Shipsey»; the pack is registered under a GS1 Egypt barcode (6221031491177)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-010",
+   "name": "show",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «show»; the pack is registered under a GS1 Egypt barcode (6224007788264)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-011",
+   "name": "Silva",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Silva»; the pack is registered under a GS1 Egypt barcode (6225000092433)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-012",
+   "name": "SMAX",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «SMAX»; the pack is registered under a GS1 Egypt barcode (6223000500194)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-013",
+   "name": "Snackit",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Snackit»; the pack is registered under a GS1 Egypt barcode (6224001832024)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-014",
+   "name": "Snakdip",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Snakdip»; the pack is registered under a GS1 Egypt barcode (6224000582081)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-015",
+   "name": "Sofianopoulo",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Sofianopoulo»; the pack is registered under a GS1 Egypt barcode (6224000803278)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-016",
+   "name": "SojaSun",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «SojaSun»; the pack is registered under a GS1 Egypt barcode (6223290082080)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-017",
+   "name": "Solymar",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Solymar»; the pack is registered under a GS1 Egypt barcode (6224010239791)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-018",
+   "name": "Sommer",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Sommer»; the pack is registered under a GS1 Egypt barcode (6223000351314)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-019",
+   "name": "sparkle",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «sparkle»; the pack is registered under a GS1 Egypt barcode (6221009001452)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-020",
+   "name": "Spring",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Spring»; the pack is registered under a GS1 Egypt barcode (6223013120877)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-021",
+   "name": "squares",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «squares»; the pack is registered under a GS1 Egypt barcode (6223004772832)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-022",
+   "name": "Squizz",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Squizz»; the pack is registered under a GS1 Egypt barcode (6222020807474)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-023",
+   "name": "Stockmeyer",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Stockmeyer»; the pack is registered under a GS1 Egypt barcode (6221125002289)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-024",
+   "name": "Tabuny",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Tabuny»; the pack is registered under a GS1 Egypt barcode (6223000439555)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-025",
+   "name": "Tassimo",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Tassimo»; the pack is registered under a GS1 Egypt barcode (62265577)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-026",
+   "name": "Tazij",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Tazij»; the pack is registered under a GS1 Egypt barcode (6221053025558)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-027",
+   "name": "TBS",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «TBS»; the pack is registered under a GS1 Egypt barcode (6224009337446)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-028",
+   "name": "Tempura",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Tempura»; the pack is registered under a GS1 Egypt barcode (6223005083531)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-029",
+   "name": "ten",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «ten»; the pack is registered under a GS1 Egypt barcode (6224003517042)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-030",
+   "name": "This",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «This»; the pack is registered under a GS1 Egypt barcode (6223000228807)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-031",
+   "name": "Tido",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Tido»; the pack is registered under a GS1 Egypt barcode (6223000553657)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-032",
+   "name": "Tobias",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Tobias»; the pack is registered under a GS1 Egypt barcode (6223009320489)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-033",
+   "name": "Totchy",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Totchy»; the pack is registered under a GS1 Egypt barcode (6224004722162)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-034",
+   "name": "Triple-B",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Triple-B»; the pack is registered under a GS1 Egypt barcode (6225000443631)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-035",
+   "name": "Tristevia",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Tristevia»; the pack is registered under a GS1 Egypt barcode (6225000458512)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-036",
+   "name": "Tunayo",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Tunayo»; the pack is registered under a GS1 Egypt barcode (6223005801302)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-037",
+   "name": "turbo",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «turbo»; the pack is registered under a GS1 Egypt barcode (6225000008380)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-038",
+   "name": "türkische",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «türkische»; the pack is registered under a GS1 Egypt barcode (6222002300214)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-039",
+   "name": "UPI",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «UPI»; the pack is registered under a GS1 Egypt barcode (6225000273139)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-040",
+   "name": "Valerno",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Valerno»; the pack is registered under a GS1 Egypt barcode (6224003593497)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-041",
+   "name": "vegietut",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «vegietut»; the pack is registered under a GS1 Egypt barcode (6224001333026)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-042",
+   "name": "Vie",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Vie»; the pack is registered under a GS1 Egypt barcode (6224002622013)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-043",
+   "name": "Virtac",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Virtac»; the pack is registered under a GS1 Egypt barcode (6221024230110)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-044",
+   "name": "Viva",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Viva»; the pack is registered under a GS1 Egypt barcode (6221046022144)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-045",
+   "name": "Vixis",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Vixis»; the pack is registered under a GS1 Egypt barcode (6224003668515)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-046",
+   "name": "vodo",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «vodo»; the pack is registered under a GS1 Egypt barcode (6224003035027)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-047",
+   "name": "wanxing",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «wanxing»; the pack is registered under a GS1 Egypt barcode (6222848132000)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-048",
+   "name": "WatchMe",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «WatchMe»; the pack is registered under a GS1 Egypt barcode (6225000581852)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-049",
+   "name": "weal's",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «weal's»; the pack is registered under a GS1 Egypt barcode (6223009653235)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-050",
+   "name": "Wimzy",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Wimzy»; the pack is registered under a GS1 Egypt barcode (6224009922673)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-051",
+   "name": "Yalla",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Yalla»; the pack is registered under a GS1 Egypt barcode (6223004404955)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-052",
+   "name": "Yeeda",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Yeeda»; the pack is registered under a GS1 Egypt barcode (6224004929257)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-053",
+   "name": "Yollo’s",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Yollo’s»; the pack is registered under a GS1 Egypt barcode (6224010074026)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-054",
+   "name": "Yumminess",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Yumminess»; the pack is registered under a GS1 Egypt barcode (6223005200259)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-055",
+   "name": "Zaghloul",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Zaghloul»; the pack is registered under a GS1 Egypt barcode (6224000531959)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-056",
+   "name": "Zazio",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Zazio»; the pack is registered under a GS1 Egypt barcode (6224007516577)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-057",
+   "name": "ابن الاصول",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «ابن الاصول»; the pack is registered under a GS1 Egypt barcode (6224011385053)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-058",
+   "name": "البيت الشامي",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «البيت الشامي»; the pack is registered under a GS1 Egypt barcode (6223005360182)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-059",
+   "name": "الريف المصري",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «الريف المصري»; the pack is registered under a GS1 Egypt barcode (6224001170287)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-060",
+   "name": "الله اعلم",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «الله اعلم»; the pack is registered under a GS1 Egypt barcode (6224008913146)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-061",
+   "name": "المطبخ المصري",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «المطبخ المصري»; the pack is registered under a GS1 Egypt barcode (6223000663653)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-062",
+   "name": "اوليفار شانه",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «اوليفار شانه»; the pack is registered under a GS1 Egypt barcode (6224009247660)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-063",
+   "name": "ست البيت",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «ست البيت»; the pack is registered under a GS1 Egypt barcode (6223006620476)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-064",
+   "name": "سي خالد",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «سي خالد»; the pack is registered under a GS1 Egypt barcode (6224008292609)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-065",
+   "name": "صافولا مصر الادبية السويس",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «صافولا مصر الادبية السويس»; the pack is registered under a GS1 Egypt barcode (6223000264126)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-066",
+   "name": "قروسه 9",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «قروسه 9»; the pack is registered under a GS1 Egypt barcode (6224008195092)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-067",
+   "name": "كامل اسواق",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «كامل اسواق»; the pack is registered under a GS1 Egypt barcode (6224007537879)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-068",
+   "name": "كنور نارميتل",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «كنور نارميتل»; the pack is registered under a GS1 Egypt barcode (6221048810169)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-069",
+   "name": "ماركة مسجلة",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «ماركة مسجلة»; the pack is registered under a GS1 Egypt barcode (6223000494103)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-070",
+   "name": "مايت سينما",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «مايت سينما»; the pack is registered under a GS1 Egypt barcode (6222045501098)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-071",
+   "name": "محمد جمعه",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «محمد جمعه»; the pack is registered under a GS1 Egypt barcode (6224010282223)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-072",
+   "name": "مربى التين",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «مربى التين»; the pack is registered under a GS1 Egypt barcode (6223000055168)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-073",
+   "name": "مسسة العساف",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «مسسة العساف»; the pack is registered under a GS1 Egypt barcode (6223000090190)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-074",
+   "name": "أحمر",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «أحمر»; the pack is registered under a GS1 Egypt barcode (6221155079343)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-075",
+   "name": "أقرفس",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «أقرفس»; the pack is registered under a GS1 Egypt barcode (6223001362159)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-076",
+   "name": "افندي",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «افندي»; the pack is registered under a GS1 Egypt barcode (6224010414822)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-077",
+   "name": "الأصدقاء",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «الأصدقاء»; the pack is registered under a GS1 Egypt barcode (6224003056725)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-078",
+   "name": "الصقر",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «الصقر»; the pack is registered under a GS1 Egypt barcode (6224000323486)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-079",
+   "name": "العين",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «العين»; the pack is registered under a GS1 Egypt barcode (6224001130397)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-080",
+   "name": "الو",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «الو»; the pack is registered under a GS1 Egypt barcode (6229852456771)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-081",
+   "name": "بطاطا",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «بطاطا»; the pack is registered under a GS1 Egypt barcode (6224008126386)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-082",
+   "name": "بونو",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «بونو»; the pack is registered under a GS1 Egypt barcode (6224000121143)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-083",
+   "name": "تلةنم",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «تلةنم»; the pack is registered under a GS1 Egypt barcode (6223001930044)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-084",
+   "name": "جلانس",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «جلانس»; the pack is registered under a GS1 Egypt barcode (6224000693909)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-085",
+   "name": "جنيه",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «جنيه»; the pack is registered under a GS1 Egypt barcode (6223000710067)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-086",
+   "name": "رنا",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «رنا»; the pack is registered under a GS1 Egypt barcode (6222024102469)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-087",
+   "name": "زبادى",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «زبادى»; the pack is registered under a GS1 Egypt barcode (6223001365921)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-088",
+   "name": "سجائر",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «سجائر»; the pack is registered under a GS1 Egypt barcode (6221004503364)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-089",
+   "name": "شبيب",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «شبيب»; the pack is registered under a GS1 Egypt barcode (6221031003981)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-090",
+   "name": "صابعين",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «صابعين»; the pack is registered under a GS1 Egypt barcode (6221134010985)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-091",
+   "name": "صغير",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «صغير»; the pack is registered under a GS1 Egypt barcode (6221134010954)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-092",
+   "name": "عادي",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «عادي»; the pack is registered under a GS1 Egypt barcode (6224009991211)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-093",
+   "name": "فرست",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «فرست»; the pack is registered under a GS1 Egypt barcode (6224000354671)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-094",
+   "name": "فريدا",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «فريدا»; the pack is registered under a GS1 Egypt barcode (6224009893287)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-095",
+   "name": "فودي",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «فودي»; the pack is registered under a GS1 Egypt barcode (6224000856809)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-096",
+   "name": "كابتن",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «كابتن»; the pack is registered under a GS1 Egypt barcode (6224000349615)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-097",
+   "name": "كاتشب",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «كاتشب»; the pack is registered under a GS1 Egypt barcode (6224001581274)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-098",
+   "name": "كنزي",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «كنزي»; the pack is registered under a GS1 Egypt barcode (6223005120502)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-099",
+   "name": "لبن",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «لبن»; the pack is registered under a GS1 Egypt barcode (6224010157279)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX731-001",
+   "name": "مارينا",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «مارينا»; the pack is registered under a GS1 Egypt barcode (6224010092419)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX731-002",
+   "name": "مصريه",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «مصريه»; the pack is registered under a GS1 Egypt barcode (6222055400046)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX731-003",
+   "name": "مكڤتيز",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «مكڤتيز»; the pack is registered under a GS1 Egypt barcode (6222024106344)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX731-004",
+   "name": "ميرسين",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «ميرسين»; the pack is registered under a GS1 Egypt barcode (6222000415415)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX731-005",
+   "name": "نور",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «نور»; the pack is registered under a GS1 Egypt barcode (6224007250020)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX731-006",
+   "name": "هيلثي",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «هيلثي»; the pack is registered under a GS1 Egypt barcode (6224008470304)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX731-007",
+   "name": "ويوء",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «ويوء»; the pack is registered under a GS1 Egypt barcode (6223000470121)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX731-008",
+   "name": "（株）エスエルジャパン",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «（株）エスエルジャパン»; the pack is registered under a GS1 Egypt barcode (6224008372974)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX731-009",
+   "name": "エスエルジャパン",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «エスエルジャパン»; the pack is registered under a GS1 Egypt barcode (6224008372981)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX733-001",
+   "name": "Phillip Morr (Merit cigarettes)",
+   "verdict": "yes",
+   "tier": "bds-priority",
+   "owner": "Philip Morris International (US) — Merit is a Philip Morris cigarette brand",
+   "source": "https://bdsmovement.net/"
+  },
+  {
+   "id": "BX733-002",
+   "name": "Seven-Up (PepsiCo, made in Egypt)",
+   "verdict": "yes",
+   "tier": "bds-priority",
+   "owner": "PepsiCo (US) — Seven-Up is bottled in Egypt under PepsiCo, which sits on the boycott lists",
+   "source": "https://bdsmovement.net/"
+  },
+  {
+   "id": "BX733-003",
+   "name": "Volvic (Danone water)",
+   "verdict": "yes",
+   "tier": "bds-priority",
+   "owner": "Danone (France) — Volvic is a Danone water brand; Ahmed ruled Danone boycotted on its stake in Strauss",
+   "source": "https://bdsmovement.net/"
+  }
+ ],
+ "remaining": [
+  {
+   "brand": "Westland Kaasexport B.V.",
+   "records": 1,
+   "samples": [
+    "Gouda Old Amsterdam - Mild"
+   ],
+   "priorityScore": 7
+  },
+  {
+   "brand": "Streets",
+   "records": 1,
+   "samples": [
+    "Matzah"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "WAITROSE",
+   "records": 1,
+   "samples": [
+    "Chipotle Salsa"
+   ],
+   "priorityScore": 5
+  },
+  {
+   "brand": "هارفست فوودز (ش.م.م)",
+   "records": 1,
+   "samples": [
+    "البوادي"
+   ],
+   "priorityScore": 2
+  },
+  {
+   "brand": "1",
+   "records": 3,
+   "samples": [
+    "فاين",
+    "اسبانجاه"
+   ],
+   "priorityScore": -10
+  }
+ ],
+ "notes_for_the_next_agent": [
+  "WAITROSE and Westland Kaasexport B.V. are retired rows (action retire, withdrawn true) that the catalogue still carries. Flipping their verdict by hand fails the retirement guard («retirements that name no live target and are not marked withdrawn»), so reinstating them needs the guard's own path, not a bo edit. 17 December 2026.",
+  "Arabic legal-form parentheses were a matching hole, now closed: the alias fold keeps parentheses while the patch writer's fold strips them, so «هارفست فوودز (ش.م.م)» never reached BX284-003. The token is an explicit alias on that row and tests/brandAliasSpelling.test.mjs pins it. Check any Arabic company token with a legal form the same way.",
+  "Streets (sample «Matzah») is a data case, not a verdict: the only Streets brand with a page is Unilever's ice cream, which does not match a matzah pack, so the token and the product disagree. Leave it pending until someone can read the actual pack. 17 December 2026.",
+  "The queue is down to a handful of tokens. «Streets» (sample Matzah) is still open: the only Streets brand with a page is the Unilever ice-cream line, which does not fit a matzah pack, so it needs a real source before a verdict. «هارفست فوودز (ش.م.م)» is the same company as BX284-003 but the Arabic parentheses keep the token from folding to the alias key, so it stays pending until the fold is fixed.",
+  "Before running the list-absence pass over the next chunk, hold back any token whose product is a listed foreign brand, even when the token name looks local: Seven-Up (PepsiCo), Volvic (Danone), Streets and كنور/Knorr (Unilever) sit in the next 100 and take the brand's verdict, not «no». Check the sample product, not just the token.",
+  "BX727 answered the two Starbucks-branded wafer tokens YES on the printed brand (main ruling 17 Dec 2026): a pack that prints a listed foreign brand takes that brand, and the Egyptian factory is a note, not the verdict.",
+  "BX726 held four tokens back from the list-absence pass because the sample product carries a big foreign brand: Phillip Morr (Merit cigarettes), Seapoint farms, Utah Truffles. A pack that prints a listed foreign brand takes the brand's verdict, not the local maker's, and needs its own row.",
+  "BX726 ran main's list-absence method: a brand whose pack carries a GS1 Egypt barcode, that appears on neither albadeel.org nor the BDS lists (checked 17 December 2026) and with no boycotted parent found, takes «no» with those two lists as its sources and the date in the basis. Two tokens were held back from that pass because their sample products are Starbucks wafers (Coffee Craze, Coffee Graze): a licensed foreign brand is not the same question as an unknown local one.",
+  "BX726 left no verdict on tokens whose maker could not be tied to the pack in two passes; they stay pending with the reason in this list rather than becoming rows: Ahl Al Khair (Alkhair Dairies sells Rumi cheese but no page ties the two names), Adams Gardem (Azzam Group distributes in Egypt, ownership of the brand not shown), Besty Food (El Nems «Best Food» halva fits the product but not the token), Aria Cheese (no maker page), Bon Dushi (the only «Bon Dushi» page is a Bonaire shop), Phillip Morr (Merit is a Philip Morris brand in the trade press and on Wikipedia, but neither Altria's nor PMI's own brand pages name it).",
+  "A token that is a pack descriptor rather than a brand rides on the row for the brand: «Shamadan red» is El Shamadan, and «Corona Egypt» was BX154-002. Check the display key before adding a row; a display that folds to the bare brand name can hijack a different company.",
+  "BX725 ran main's list-absence method: a brand whose pack carries a GS1 Egypt barcode, that appears on neither albadeel.org nor the BDS lists (checked 17 December 2026) and with no boycotted parent found, takes «no» with those two lists as its sources and the date in the basis. Two tokens were held back from that pass because their sample products are Starbucks wafers (Coffee Craze, Coffee Graze): a licensed foreign brand is not the same question as an unknown local one.",
+  "BX725 left no verdict on tokens whose maker could not be tied to the pack in two passes; they stay pending with the reason in this list rather than becoming rows: Ahl Al Khair (Alkhair Dairies sells Rumi cheese but no page ties the two names), Adams Gardem (Azzam Group distributes in Egypt, ownership of the brand not shown), Besty Food (El Nems «Best Food» halva fits the product but not the token), Aria Cheese (no maker page), Bon Dushi (the only «Bon Dushi» page is a Bonaire shop), Phillip Morr (Merit is a Philip Morris brand in the trade press and on Wikipedia, but neither Altria's nor PMI's own brand pages name it).",
+  "A token that is a pack descriptor rather than a brand rides on the row for the brand: «Shamadan red» is El Shamadan, and «Corona Egypt» was BX154-002. Check the display key before adding a row; a display that folds to the bare brand name can hijack a different company.",
+  "BX724 left no verdict on tokens whose maker could not be tied to the pack in two passes; they stay pending with the reason in this list rather than becoming rows: Ahl Al Khair (Alkhair Dairies sells Rumi cheese but no page ties the two names), Adams Gardem (Azzam Group distributes in Egypt, ownership of the brand not shown), Besty Food (El Nems «Best Food» halva fits the product but not the token), Aria Cheese (no maker page), Bon Dushi (the only «Bon Dushi» page is a Bonaire shop), Phillip Morr (Merit is a Philip Morris brand in the trade press and on Wikipedia, but neither Altria's nor PMI's own brand pages name it).",
+  "A token that is a pack descriptor rather than a brand rides on the row for the brand: «Shamadan red» is El Shamadan, and «Corona Egypt» was BX154-002. Check the display key before adding a row; a display that folds to the bare brand name can hijack a different company.",
+  "BX723 left no verdict on tokens whose maker could not be tied to the pack in two passes; they stay pending with the reason in this list rather than becoming rows: Ahl Al Khair (Alkhair Dairies sells Rumi cheese but no page ties the two names), Adams Gardem (Azzam Group distributes in Egypt, ownership of the brand not shown), Besty Food (El Nems «Best Food» halva fits the product but not the token), Aria Cheese (no maker page), Bon Dushi (the only «Bon Dushi» page is a Bonaire shop), Phillip Morr (Merit is a Philip Morris brand in the trade press and on Wikipedia, but neither Altria's nor PMI's own brand pages name it).",
+  "A token that is a pack descriptor rather than a brand rides on the row for the brand: «Shamadan red» is El Shamadan, and «Corona Egypt» was BX154-002. Check the display key before adding a row; a display that folds to the bare brand name can hijack a different company.",
+  "BX722 left no verdict on tokens whose maker could not be tied to the pack in two passes; they stay pending with the reason in this list rather than becoming rows: Ahl Al Khair (Alkhair Dairies sells Rumi cheese but no page ties the two names), Adams Gardem (Azzam Group distributes in Egypt, ownership of the brand not shown), Besty Food (El Nems «Best Food» halva fits the product but not the token), Aria Cheese (no maker page), Bon Dushi (the only «Bon Dushi» page is a Bonaire shop), Phillip Morr (Merit is a Philip Morris brand in the trade press and on Wikipedia, but neither Altria's nor PMI's own brand pages name it).",
+  "A token that is a pack descriptor rather than a brand rides on the row for the brand: «Shamadan red» is El Shamadan, and «Corona Egypt» was BX154-002. Check the display key before adding a row; a display that folds to the bare brand name can hijack a different company.",
+  "BX721 resolved a company-named token through an alias, not a new row: «Enany Company», «Shana Apiaries group» and «Uni Smart Group» each ride on the row whose display carries the brand a shopper sees. Do the same whenever the token is the maker, not the pack.",
+  "«Corona Egypt» folds to the chocolate company already at BX154-002, so it is an alias there. A row displayed as «Corona» breaks the identity test that keeps bare «Corona» unassigned: always check tests/companyIdentityReference.test.mjs before naming a display.",
+  "Left without a verdict after a first pass in BX721 (do not spend the next pass on them without a new angle): Bio skincare, Organic company, MBH Company, Shanda for foodstuffs, Sure Good Foods, inci, Adams Gardem, Ahl Al Khair, Dr Salt, Dairy plus, El Doha Selections, Alsham Nebras, By Luck, Bisk Light, Bon Dushi, Aria Cheese, Besty Food, ca va, City One, Dolcito Gelateria, El Dinamo, Taj El Tomoor, Heaven Gardens, Guilt Free, Go Fresh, Derby original, El Gassar, Seapoint Farms, Shirakiku, Good Seoul.",
+  "Open question for Ahmed, not a verdict: Mahaseel Masr (token «Al Mahaseel») signed a partnership with Emirates International Investment Company in December 2022 to fund its platform (albayan.ae, 27/12/2022). The report describes medium-term financing, not a share, so R-19 has nothing to measure yet; if it turns out to be equity it is a Dina Farms-shaped case and goes to him before a row is written.",
+  "The catalogue token decides which product row you are answering: a name that matches is not enough (weal's zaatar vs Wall's ice cream, forno herbs vs Chipsy Forno, matera tektak vs Materna, Excellence chips vs L'Oreal).",
+  "Run node scripts/brand-dup-check.mjs before adding any row: the duplicate guard folds names only, so «Dacco bello»/«Daco Bello» and Arabic spelling variants slip past it.",
+  "src/data/brandNonTokens.js holds the 36 tokens that are not brands and the 7 fragments; they are counted apart and need no verdict.",
+  "A withdrawn row that the catalogue still carries gets a verdict, not silence (BX714: Kroger, Morrisons). A withdrawn row whose token belongs to another live row is retired into that row (BX713: Froneri into BX601-066).",
+  "Ahmed's rule: nothing is removed from the app. A wrong withdrawal gets corrected with a verdict.",
+  "Already tried and left without a verdict: Fit (5 records), TVN (5), GRO (4), Naturesta (4), Alda (2), Blox (2), Madina (2), Nordic (2), PANAMA (2). Each was read from three or four angles and no ownership source turned up. Do not spend the first pass on them; start below that line and come back only with a new angle."
+ ],
+ "priority_note": "remaining is sorted by priorityScore: multi-record brands, Latin-script names, names carrying a company word, and names with more than one word come first; numeric junk and single fragments come last. It is a reading order, not a verdict order."
+}

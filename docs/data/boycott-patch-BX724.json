@@ -1,0 +1,89 @@
+{
+ "batch": "BX724",
+ "date": "2026-12-17",
+ "rows": [
+  {
+   "id": "BX724-001",
+   "name": "Al Mahaseel (Mahaseel Masr, Egypt)",
+   "display": "Al Mahaseel",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Mahaseel Masr (Egypt) — agricultural trading platform and supplier, Giza",
+   "sources": [
+    "https://www.mahaseel.net/ar-EG",
+    "https://www.albayan.ae/economy/uae/2022-12-27-1.4587993"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Mahaseel Masr is an Egyptian company: its own platform runs in Egypt with a Cairo phone line (mahaseel.net/ar-EG), and the December 2022 Albayan report describes Emirates International Investment Company signing a partnership to provide medium-term financing for its platform (albayan.ae, 27/12/2022). That is finance, not an ownership share, so R-19 has nothing to measure; on ownership the company is Egyptian, with no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Al Mahaseel» is Mahaseel Masr's product. Egyptian, so not boycotted. The Emirati link on record is medium-term financing, not a share; if a share ever appears this row is a Dina Farms-shaped case and goes to Ahmed before it is flipped.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX724)",
+   "sourceGrade": "company-own-page + press",
+   "sourceGradeBasis": "The company's own platform plus the UAE press report on the financing partnership; confidence high on the financing reading, and the verdict does not rest on it"
+  },
+  {
+   "id": "BX724-002",
+   "name": "En Life (Enlife Healthcare, Egypt)",
+   "display": "En Life",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Enlife Healthcare (Cairo, Egypt) — supplements and health foods, maker of BarWhey",
+   "sources": [
+    "https://www.enlifehealthcare.com/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. Enlife Healthcare's own site lists Bar Whey among its products and gives an Egyptian landline (+20 2 2448 1222) for its Cairo operation (enlifehealthcare.com). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «En Life» is Enlife Healthcare's BarWhey apple-cider protein bar. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX724)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own about page with its Cairo contact and product range; confidence high"
+  },
+  {
+   "id": "BX724-003",
+   "name": "Mr. Bakery (Lesaffre Egypt yeast)",
+   "display": "Mr. Bakery",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "Lesaffre Egypt — Mr. Bakery is its instant dry yeast brand; Lesaffre is a French yeast company",
+   "sources": [
+    "https://lesaffre.eg/produit/mr-bakery/",
+    "https://lesaffre.eg/our-brands/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. Lesaffre Egypt's own site carries Mr. Bakery instant dry yeast as one of its brands (lesaffre.eg/produit/mr-bakery, /our-brands). The owner is Lesaffre, a French company; French ownership is not one of the sufficient reasons, and no Israeli entity, boycotted parent or boycotted-company stake was found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Mr. Bakery» is Lesaffre Egypt's instant dry yeast. French owner, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX724)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The owner's own product and brand pages; confidence high"
+  },
+  {
+   "id": "BX724-004",
+   "name": "Seafood NOUR (SOBH, Egypt)",
+   "display": "Seafood NOUR",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "SOBH For Food Industries and Cold Stores (6th of October City, Egypt) — smoked and salted seafood since 1972",
+   "sources": [
+    "https://www.nour-foods.com/about",
+    "https://www.nour-foods.com/factory"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. SOBH for Food Industries and Cold Stores describes its journey from 1972 and runs a smoked-seafood factory in 6th of October City, Egypt, with its own site and menu (nour-foods.com/about, /factory). Egyptian; no boycotted parent, Israeli entity or boycotted-company stake found.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Seafood NOUR» is SOBH's smoked salmon. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX724)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own about and factory pages with its 1972 start and Egyptian plant; confidence high"
+  }
+ ]
+}

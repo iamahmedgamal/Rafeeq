@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-17",
+ "batch": "BX732-aliases",
+ "note": "Two tokens are companies the corpus already answers, so they ride on those rows instead of adding a second row.",
+ "aliases": [
+  {
+   "token": "Westland Kaasexport B.V.",
+   "target_row": "MIG462-097"
+  },
+  {
+   "token": "WAITROSE",
+   "target_row": "MIG462-096"
+  }
+ ]
+}

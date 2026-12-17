@@ -1,0 +1,11 @@
+{
+ "date": "2026-12-17",
+ "batch": "BX722-aliases",
+ "note": "One token names the pack colour, so it rides on the row whose display is the brand a shopper reads.",
+ "aliases": [
+  {
+   "token": "Shamadan red",
+   "target_row": "NEW:Shamadan red"
+  }
+ ]
+}

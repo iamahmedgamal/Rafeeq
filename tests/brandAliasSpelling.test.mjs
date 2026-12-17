@@ -45,3 +45,16 @@ test('an entry that matches nothing fails the build',()=>{
     assert.match(r.stderr,/spelling entries that match no generated key/)
   } finally { rmSync(dir,{recursive:true,force:true}) }
 })
+
+// A catalogue token can be the company's legal name, parenthesis included — «هارفست فوودز (ش.م.م)».
+// The alias table folds punctuation but keeps parentheses, while the patch writer's fold strips them,
+// so a row whose name already answered the company silently left this token unresolved (17 Dec 2026).
+// The token is now an explicit alias; this test keeps the class of bug from coming back silently.
+test('a company token carrying an Arabic legal-form parenthesis resolves to its row', async () => {
+  const { findBrandReference } = await import('../src/utils/brandPresentation.js')
+  const withParenthesis = findBrandReference('هارفست فوودز (ش.م.م)')
+  const withoutParenthesis = findBrandReference('هارفست فوودز')
+  assert.ok(withParenthesis, 'the legal-form token must resolve, not fall through as a gap')
+  assert.equal(withParenthesis.id, withoutParenthesis.id)
+  assert.equal(findBrandReference('Corona'), null)
+})
