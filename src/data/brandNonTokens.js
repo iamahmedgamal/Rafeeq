@@ -17,6 +17,7 @@
 // Compiled 17 December 2026 from the 31 tokens the BX701 pass found unresolved and could not name as
 // brands. A token that later turns out to be a brand comes off this list and gets a verdict.
 export const BRAND_NON_TOKENS = [
+  { token: '1', kind: 'not-a-brand', why: 'a bare number in the brand field' },
   { token: 'Egypt', kind: 'not-a-brand', why: 'country name in the brand field' },
   { token: 'Egyptian', kind: 'not-a-brand', why: 'adjective in the brand field' },
   { token: 'Healthy', kind: 'not-a-brand', why: 'plain adjective' },

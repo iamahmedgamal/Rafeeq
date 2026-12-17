@@ -69,8 +69,10 @@ test('latest product identities retain source country evidence without category 
   const fs = await import('node:fs')
   const rows = JSON.parse(fs.readFileSync(new URL('../src/data/productsOpenFoodFacts.json', import.meta.url)))
   const additions = rows.filter(row => row.evidence?.searchBackend === 'search.openfoodfacts.org (search-a-licious)')
-  assert.equal(additions.length, 347)
-  assert.equal(additions.filter(row => !row.category).length, 346)
+  // 347 → 346 on 17 December 2026: the Waitrose Chipotle Salsa row left the catalogue, since no
+  // Egyptian retailer lists the brand (see docs/data/boycott-queue-state.json).
+  assert.equal(additions.length, 346)
+  assert.equal(additions.filter(row => !row.category).length, 345)
   for (const row of additions) {
     assert.ok(row.evidence.countriesTags.includes('en:egypt'))
     assert.equal(row.classification, 'unknown')
@@ -98,7 +100,7 @@ test('latest quality floor holds missing brands and unusable names without rewri
   const additions = rows.filter(row => row.evidence?.searchBackend === 'search.openfoodfacts.org (search-a-licious)')
   for (const row of additions) assert.ok(row.brand.trim())
   for (const gtin of ['06223007945332','03600531324513','08991389830581','06225000425637','06224008913146']) assert.ok(!additions.some(row => row.gtin === gtin))
-  assert.equal(rows.length, 2562)
+  assert.equal(rows.length, 2561)
   assert.equal(rows.filter(row => !row.brand).length, 829)
   const metadata = JSON.parse(fs.readFileSync(new URL('../open-data-archive/EXTRACTION_SEARCHALICIOUS_2026_11_22.json', import.meta.url)))
   assert.equal(metadata.acceptedRows, 347)

@@ -26124,6 +26124,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'inferred-from-note'
   },
   {
+    id: 'MIG462-097',
+    brand: 'Westland Kaasexport B.V.',
+    company: 'Westland Holding BV (100% family-owned) (NL)',
+    tier: 'not-boycotted-verified',
+    source: 'https://gourmetegypt.com/westland-old-amsterdam-cheese',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Westland Kaasexport B.V.» is the Old Amsterdam Gouda sold in Egypt. Reinstated 17 December 2026 with the Egyptian retail listings as the source; Dutch, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX735)'
+  },
+  {
     id: 'MIG462-098',
     brand: 'White Castle',
     company: 'White Castle System, Inc. (US)',

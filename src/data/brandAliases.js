@@ -1663,6 +1663,7 @@ export const BRAND_ALIASES = {
   'unionair': ['Union Air', 'union air'],
   'venusgillette': ['Venus', 'فينوس', 'فينوس جيليت', 'venus gillette'],
   'victoriassecretفيكتورياسيكريت': ['Victoria’s Secret', 'Victoria’s Secret فيكتوريا سيكريت'],
+  'westlandkaasexportbv': ['Westland Kaasexport B.V.'],
   'wrigley': ['Mars Wrigley'],
   'kerastaseparisكريستاسباريس': ['kerastase Paris', 'kerastase Paris كريستاس باريس'],
   'lancomeparisلانكومباريس': ['lancome paris', 'lancome paris لانكوم باريس'],
