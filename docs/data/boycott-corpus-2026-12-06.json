@@ -4697,7 +4697,8 @@
    "aliases": [
     "شيبسي",
     "Chipsy شيبسي",
-    "Forno Chipsy"
+    "Forno Chipsy",
+    "Chepsy"
    ],
    "bo": "yes",
    "owner": "PepsiCo (US - Chipsy is PepsiCo Egypt's chips brand; basis: PepsiCo's own 10-K, BX89)",
@@ -7140,7 +7141,8 @@
     "كورونا للشوكولاتة",
     "Corona Chocolate & Biscuits",
     "Corona Dark Chocolate",
-    "كورونا شوكولاتة"
+    "كورونا شوكولاتة",
+    "Corona Milk chocolate"
    ],
    "bo": "no",
    "owner": "Sami Saad / Sonid Group (Egypt)",
@@ -7156,7 +7158,7 @@
    "tier": "egypt-local-verified",
    "tier_basis": "NO. Corona (founded 1919, Alexandria) is owned by Sami Saad's Sonid Group, Egyptian (ar.wikipedia + company LinkedIn). Egyptian-owned = NO. Retails on amazon.eg. Ownership documented by the Egyptian Businessmen’s Association company record (eba.org.eg, comp_id 344), which names Sonid, Saad and Corona together, and by two press accounts of Corona’s revival (Ahram Online and Business Forward, each naming Corona with Saad) - both read live 5 December 2026 (BX393-CORONA). The brand has no corporate site naming its owner: corona.eg is the product site and does not mention Sonid. The basis therefore rests on the association record and the press, not on a company page. The bundled identity row for this brand named the company as \"Alexandria Confectionery & Chocolate (Soneed Group)\": the same company under two spellings of Sonid, which the company history (privatised 2000, bought by Sonid Group / Eng. Sami Saad) records, so this row replaces it rather than sitting beside it.",
    "checkedAt": "2026-12-05",
-   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX393-CORONA, 2026-12-05): the Egyptian Businessmen’s Association record and two press pieces; no Sonid corporate site exists to cite. Verdict untouched. Duplicate resolved 2026-12-05: the corpus row and the bundled identity row name one company (Alexandria Confectionery & Chocolate = Sonid Group, Eng. Sami Saad); the corpus row wins and the bundled row is replaced, so the brand ships once. Product-style aliases added 2026-12-06 (BX485): the writer lane removed the brand-only product rows, and these names stopped resolving, so the spellings a product row carries are aliases on this row. Bare-name rule set 2026-12-06 (BX494): a search for the bare Latin word Corona must not answer for the chocolate company, because Corona is also a beer brand with a different owner. The row keeps كورونا and Corona Chocolate & Biscuits, and a bare Corona returns nothing rather than a wrong answer. Display name restored to the app's own brand string, Corona (chocolate), on 2026-12-06 (BX498): the repo test pins that exact string and requires the bare name Corona to resolve to nothing, so the bare Arabic spelling كورونا came off the alias list and only كورونا للشوكولاتة stays. Verdict, tier, owner and sources unchanged. (BX511-ALIAS-07: a bare Latin «Corona» was added and withdrawn the same day; Corona is also a beer brand with a different owner, so the bare word stays unanswered.) Basis check 2026-12-10 (weak-source sweep): the source stays as it is, but it is a secondary encyclopedia article, not an ownership document. No readable ownership document was found: the brand domain does not resolve, and Egypt's commercial registry has no free public search. Verdict unchanged; listed for a data decision.",
+   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX393-CORONA, 2026-12-05): the Egyptian Businessmen’s Association record and two press pieces; no Sonid corporate site exists to cite. Verdict untouched. Duplicate resolved 2026-12-05: the corpus row and the bundled identity row name one company (Alexandria Confectionery & Chocolate = Sonid Group, Eng. Sami Saad); the corpus row wins and the bundled row is replaced, so the brand ships once. Product-style aliases added 2026-12-06 (BX485): the writer lane removed the brand-only product rows, and these names stopped resolving, so the spellings a product row carries are aliases on this row. Bare-name rule set 2026-12-06 (BX494): a search for the bare Latin word Corona must not answer for the chocolate company, because Corona is also a beer brand with a different owner. The row keeps كورونا and Corona Chocolate & Biscuits, and a bare Corona returns nothing rather than a wrong answer. Display name restored to the app's own brand string, Corona (chocolate), on 2026-12-06 (BX498): the repo test pins that exact string and requires the bare name Corona to resolve to nothing, so the bare Arabic spelling كورونا came off the alias list and only كورونا للشوكولاتة stays. Verdict, tier, owner and sources unchanged. (BX511-ALIAS-07: a bare Latin «Corona» was added and withdrawn the same day; Corona is also a beer brand with a different owner, so the bare word stays unanswered.) Basis check 2026-12-10 (weak-source sweep): the source stays as it is, but it is a secondary encyclopedia article, not an ownership document. No readable ownership document was found: the brand domain does not resolve, and Egypt's commercial registry has no free public search. Verdict unchanged; listed for a data decision. 2026-12-17 (BX703): the bare token «Corona» stays unanswered; the two catalogue rows that carried it were narrowed to «Corona Chocolate», which reaches this row through its display name.",
    "app_brand": "Corona (chocolate)",
    "tierSource": "inferred-from-note",
    "display": "Corona (chocolate)"
@@ -7640,7 +7642,9 @@
    "aliases": [
     "فرج الله",
     "فرجالو",
-    "faragello"
+    "faragello",
+    "Fargello",
+    "Fragello"
    ],
    "bo": "no",
    "owner": "Faragalla Group (Egypt)",
@@ -7730,7 +7734,8 @@
    "id": "BX161-004",
    "name": "Novartis / نوفارتيس (parent)",
    "aliases": [
-    "نوفارتيس"
+    "نوفارتيس",
+    "نوفارتس"
    ],
    "bo": "yes",
    "owner": "Novartis (Switzerland)",
@@ -30062,7 +30067,8 @@
     "هارفيست",
     "هارفست",
     "Harvest",
-    "Harvest Foods"
+    "Harvest Foods",
+    "هارفست فوودز"
    ],
    "bo": "no",
    "owner": "Harvest Foods (Egypt, private shareholding company founded 1998)",
@@ -30136,7 +30142,8 @@
    "aliases": [
     "إيطاليانو",
     "ايطاليانو",
-    "Italiano"
+    "Italiano",
+    "Italiano Plus"
    ],
    "bo": "no",
    "owner": "Savola Group (Saudi Arabia)",
@@ -30210,7 +30217,8 @@
     "Dina Farms",
     "Dina Farm",
     "Dina farms juic3",
-    "مزارع دينا"
+    "مزارع دينا",
+    "DINA'S FARM"
    ],
    "bo": "no",
    "owner": "Dina Farms (Egypt), a Qalaa Holdings company",
@@ -30505,7 +30513,8 @@
    "aliases": [
     "جهينة",
     "Juhayna",
-    "Juhayna Pure"
+    "Juhayna Pure",
+    "Juhaina"
    ],
    "bo": "no",
    "owner": "Juhayna Food Industries (Egypt, listed on the Egyptian exchange as JUFO)",
@@ -31150,7 +31159,8 @@
     "كاليفورنيا جاردن",
     "حدائق كاليفورنيا",
     "California Garden",
-    "California Gardens"
+    "California Gardens",
+    "حداءق كاليفورنيا"
    ],
    "bo": "yes",
    "owner": "Americana Foods / Americana Solutions (Americana Group), acquired 2024",
@@ -31925,7 +31935,8 @@
    "aliases": [
     "دولفين",
     "دولفين تونة",
-    "Dolphin"
+    "Dolphin",
+    "Dolohin"
    ],
    "bo": "no",
    "owner": "AM Group Misr (Egyptian trading and food company, Cairo, established 1995)",
@@ -34906,7 +34917,9 @@
     "Good France by Ilou",
     "Ilou",
     "Good France",
-    "جود فرانس"
+    "جود فرانس",
+    "Good Francs",
+    "Good Franco"
    ],
    "bo": "no",
    "owner": "Soreal (France), through Soreal ME&NA, its Egyptian factory",
@@ -38087,7 +38100,8 @@
    "id": "BX52-002",
    "name": "Jaguar / جاجوار (snacks, Egypt)",
    "aliases": [
-    "جاجوار"
+    "جاجوار",
+    "Jaguar Prime"
    ],
    "bo": "no",
    "owner": "Egypt Foods Group",
@@ -38758,7 +38772,8 @@
    "checkedAt": "2026-12-05",
    "aliases": [
     "Himalaya",
-    "هيمالايا"
+    "هيمالايا",
+    "HlmalaYa"
    ],
    "tierSource": "transcript",
    "display": "Himalaya"
@@ -41243,7 +41258,8 @@
     "Cadbury Dairy Milk",
     "كادبوري",
     "كادبوري ديري ميلك",
-    "Cadbury"
+    "Cadbury",
+    "كادبري"
    ],
    "bo": "yes",
    "owner": "Mondelez International, Inc. (US - incorporated in Virginia, HQ 905 West Fulton Market, Chicago, Illinois, per its own 10-K cover)",
@@ -41839,7 +41855,8 @@
    "aliases": [
     "McVitie's",
     "ماكفيتيز",
-    "بسكويت ماكفيتيز"
+    "بسكويت ماكفيتيز",
+    "Mcvitirs"
    ],
    "bo": "no",
    "owner": "pladis (Yildiz Holding, Turkey) - per pladis' own about page",
@@ -41967,7 +41984,8 @@
    "name": "Indomie / اندومي (instant noodles, Egypt)",
    "aliases": [
     "اندومي",
-    "إندومي"
+    "إندومي",
+    "Indome"
    ],
    "bo": "no",
    "owner": "Indofood Sukses Makmur (Indonesia); Egyptian market served by licensed local manufacture (Salem Wazran Abu Atta) per the brand's own Egyp...",
@@ -47751,7 +47769,8 @@
     "نستله",
     "نسلة",
     "nestlé",
-    "Nestle nutrition"
+    "Nestle nutrition",
+    "Nesle"
    ],
    "tierSource": "transcript",
    "display": "Nestlé",
@@ -50251,7 +50270,8 @@
    "aliases": [
     "Flaminco Snacks",
     "Krispers by Flaminco",
-    "Flamineo"
+    "Flamineo",
+    "Krispers by Flamingo"
    ],
    "bo": "no",
    "owner": "Flaminco Snack Manufacturing Co. (Egypt)",
@@ -51149,7 +51169,8 @@
    "display": "Kettle Cooked Potatoes Jalapeno",
    "note": "Barcode 6223015761825 passes the EAN check digit. Open Food Facts records it under the brand string \"Raw\" and the country Egypt. Verdict, owner and tier are brand row BX511-010's, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row's name or an alias, not a substring of a longer brand, and the product name matches the row's category.",
    "aliases": [
-    "kettle cooked potatoes"
+    "kettle cooked potatoes",
+    "Raw Kettle Cooked potatoes"
    ]
   },
   {
@@ -53437,7 +53458,9 @@
    "id": "BX601-054",
    "name": "El Shanawany",
    "display": "El Shanawany",
-   "aliases": [],
+   "aliases": [
+    "Shanawany"
+   ],
    "bo": "no",
    "owner": "Shanawany Group (Egypt)",
    "action": "add",
@@ -54039,7 +54062,9 @@
    "id": "BX601-083",
    "name": "الحارة",
    "display": "الحارة",
-   "aliases": [],
+   "aliases": [
+    "اليحارة"
+   ],
    "bo": "no",
    "owner": "Al Hara (Egypt)",
    "action": "add",
@@ -54844,7 +54869,9 @@
    "id": "BX601-122",
    "name": "Challenger Nutrition",
    "display": "Challenger Nutrition",
-   "aliases": [],
+   "aliases": [
+    "Challenger"
+   ],
    "bo": "yes",
    "owner": "Challenger Nutrition LLC (Wilmington, Delaware, US)",
    "action": "add",
@@ -55887,7 +55914,9 @@
    "id": "BX541-179",
    "name": "Al Tahhan",
    "display": "Al Tahhan",
-   "aliases": [],
+   "aliases": [
+    "Al Tahhan Golden Dates"
+   ],
    "bo": "no",
    "owner": "El Tahan Golden Dates (New Valley, Egypt)",
    "action": "add",
@@ -56157,7 +56186,9 @@
    "id": "BX541-028",
    "name": "The Good Habits",
    "display": "The Good Habits",
-   "aliases": [],
+   "aliases": [
+    "The Good Habits BOOST"
+   ],
    "bo": "no",
    "owner": "Capi Foods International (headquartered in the UK; Egypt headquarters and production facility)",
    "action": "add",
@@ -56704,7 +56735,9 @@
    "id": "BX541-207",
    "name": "Novogen",
    "display": "Novogen",
-   "aliases": [],
+   "aliases": [
+    "Novogen Pharma"
+   ],
    "bo": "no",
    "owner": "Novogen Pharma (Egypt)",
    "action": "add",
@@ -57460,7 +57493,10 @@
    "id": "BX541-047",
    "name": "Delimore",
    "display": "Delimore",
-   "aliases": [],
+   "aliases": [
+    "Delomore",
+    "Delimere"
+   ],
    "bo": "no",
    "owner": "Forresters Ltd, Warrington, United Kingdom",
    "action": "add",
@@ -57522,7 +57558,9 @@
    "id": "BX541-053",
    "name": "Elmtbkh Elmasry",
    "display": "Elmtbkh Elmasry",
-   "aliases": [],
+   "aliases": [
+    "Elmtbkh"
+   ],
    "bo": "no",
    "owner": "Al Doha Co. for Food Stuff, 10th of Ramadan, Sharqia, Egypt",
    "action": "add",
@@ -58513,7 +58551,9 @@
    "id": "BX541-104",
    "name": "Wunder",
    "display": "Wunder",
-   "aliases": [],
+   "aliases": [
+    "Wunder Chocolate"
+   ],
    "bo": "no",
    "owner": "LifeSnacks (Egypt) - Wunder and Scrunch brands",
    "action": "add",
@@ -58554,7 +58594,9 @@
    "id": "BX541-106",
    "name": "Dara’s Ice Cream",
    "display": "Dara’s Ice Cream",
-   "aliases": [],
+   "aliases": [
+    "Dara's"
+   ],
    "bo": "no",
    "owner": "Dara's Ice Cream, Egypt (since 2018)",
    "action": "add",
@@ -59376,7 +59418,9 @@
    "id": "BX701-010",
    "name": "Healthy Spread (Egypt)",
    "display": "Healthy Spread",
-   "aliases": [],
+   "aliases": [
+    "Healthy Spread Kids"
+   ],
    "bo": "no",
    "owner": "Healthy Spread (Egypt)",
    "action": "add",
@@ -59445,7 +59489,9 @@
    "id": "BX701-013",
    "name": "Skin Clinic (Eva Cosmetics, Egypt)",
    "display": "Skin Clinic",
-   "aliases": [],
+   "aliases": [
+    "Eva skin Clinic"
+   ],
    "bo": "no",
    "owner": "Eva Cosmetics / EVA Group (Cairo, Egypt)",
    "action": "add",
@@ -59699,7 +59745,9 @@
    "id": "BX702-011",
    "name": "Las Vegan (Egypt)",
    "display": "Las Vegan",
-   "aliases": [],
+   "aliases": [
+    "LAS VEGAB"
+   ],
    "bo": "no",
    "owner": "Las Vegan (Egypt, founded 2021)",
    "action": "add",
@@ -60063,6 +60111,116 @@
     "https://www.flourmasters.com/our-brands"
    ],
    "kind": "decision"
+  },
+  {
+   "name": "Taanayel (dairy)",
+   "reason": "The token is the Lebanese Taanayel Les Fermes name, but the only product under it carries no readable name («ca»), so nothing shows the pack is theirs. Held until a pack is read.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "matera (snack)",
+   "reason": "The name is one letter from the Israeli Materna baby formula, but the product under the token is «tektak», which is not formula. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "weal's (zaatar)",
+   "reason": "The spelling is close to Wall's ice cream, but the product is a zaatar pack — a different maker entirely. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "افندي (popcorn)",
+   "reason": "The spelling matches the Fendi fashion house, but the product is popcorn. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "El Doha Selections",
+   "reason": "The name suggests Al Doha's selection line, but the only product under the token is oat flakes, which Al Doha (rice, pasta, pulses) does not clearly make. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Halawani (snacks)",
+   "reason": "The product is a crunchy spicy strip, and Halwani Bros (halawa, tahini, jam) does not clearly make it. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "هارفست فوودز (ش.م.م)",
+   "reason": "The token folds to Harvest Foods, but its only product is «البوادي», another brand. Held until a pack settles which company made it.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Tasty Bites (mixed vegetables)",
+   "reason": "Frozen mixed vegetables under a name close to the corpus row «Tasty», whose owner imports a different product range. Held until the pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Chipsee (salt chips)",
+   "reason": "A chips brand whose name is close to Chipseco but no record ties the two. Held until the pack or a company record names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Vita Celeiro",
+   "reason": "A Portuguese-sounding name close to Celeiro; no record ties the token to that company. Held until the pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Madina (dates)",
+   "reason": "The token carries Ajwa date packs and the date trade is full of shops selling under the city name; the closest corpus row is ELMADINA, a different company. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Milano (biscuits)",
+   "reason": "The closest row is Deborah Milano, a cosmetics company, which cannot be the maker of a biscuit. Held until the pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Delicia Masreya",
+   "reason": "Close to the corpus row «Masreya» but not the same name, and the product does not settle it. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "New Time Brunch",
+   "reason": "Close to the corpus row «Brunch» but the name carries a second word that may be a different company. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Roarz Jaguar",
+   "reason": "Carries «Jaguar», which the corpus answers as Egypt Foods Group snacks, but the leading word may name another company. Held until a pack settles it.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Yumminess",
+   "reason": "Close to «Yummies» but not the same name. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Cler",
+   "reason": "Close to «Clear» but two letters short and the product does not settle it. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "هيلثي",
+   "reason": "The word means «healthy» and sits next to a corpus row for «هيلتي», a different brand. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "كيتكو",
+   "reason": "Close to «كيكو» but not the same name. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "مارينا",
+   "reason": "Close to «ميرينا» but not the same name. Held until a pack names the producer.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "الصقر للصناعات الغذائيو",
+   "reason": "The leading word (falcon) differs from the corpus row «الضحى للصناعات الغذائية» (duha); the rest of the name is the generic «for food industries». Held until a pack names the company.",
+   "kind": "verdict-gap"
+  },
+  {
+   "name": "Foodigo",
+   "reason": "Close to «Foodico» but not the same name. Held until a pack names the producer.",
+   "kind": "verdict-gap"
   }
  ],
  "flags": [
