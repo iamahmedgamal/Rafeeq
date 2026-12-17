@@ -137,7 +137,7 @@
    "aliases": [
     "سيتافيل"
    ],
-   "bo": "no",
+   "bo": "not_ruled",
    "owner": "Galderma (Switzerland, SIX-listed) - Cetaphil on Galderma's own site",
    "action": "correct",
    "sources": [
@@ -145,11 +145,11 @@
     "https://www.galderma.com/cetaphil"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
+   "tier": "not-ruled",
    "tier_basis": "NO. Cetaphil is Galderma's brand (galderma.com), and Galderma is Swiss: its own contact page gives its headquarters as Zug, Switzerland, and the company has been independent since 2019. Swiss ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.",
-   "tierSource": "transcript",
+   "note": "Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. 2026-12-17 (BX715): moved from NO to not_ruled, not flipped. The owner Galderma has an Emirati shareholder one level up: ADIA (Abu Dhabi Investment Authority) co-led, through a wholly owned subsidiary, the consortium that bought Galderma from Nestle in October 2019 for CHF 10.2 billion, and ADIA lists Galderma in its own private equity portfolio (adia.ae, read live 17 December 2026). The size of ADIA's current stake is not published on that page. Under R-20 an Emirati share counts directly or indirectly, so the verdict is no longer NO; whether it is YES is Ahmed's to say, so the row waits as not_ruled with the shareholder and the source written down.",
+   "tierSource": "shareholder audit 17 Dec 2026 (BX715)",
    "display": "Cetaphil"
   },
   {

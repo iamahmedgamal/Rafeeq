@@ -153,11 +153,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
     id: 'BX102-002',
     brand: 'Cetaphil',
     company: 'Galderma (Switzerland, SIX-listed) - Cetaphil on Galderma\'s own site',
-    tier: 'not-boycotted-verified',
+    tier: 'not-ruled',
     source: 'https://www.galderma.com/cetaphil',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
-    tierSource: 'transcript'
+    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 5 December 2026). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. 17 December 2026 (BX715): moved from NO to not_ruled, not flipped. The owner Galderma has an Emirati shareholder one level up: ADIA (Abu Dhabi Investment Authority) co-led, through a wholly owned subsidiary, the consortium that bought Galderma from Nestle in October 2019 for CHF 10.2 billion, and ADIA lists Galderma in its own private equity portfolio (adia.ae, read live 17 December 2026). The size of ADIA\'s current stake is not published on that page. Under R-20 an Emirati share counts directly or indirectly, so the verdict is no longer NO; whether it is YES is Ahmed\'s to say, so the row waits as not_ruled with the shareholder and the source written down.',
+    tierSource: 'shareholder audit 17 Dec 2026 (BX715)'
   },
   {
     id: 'BX102-003',
