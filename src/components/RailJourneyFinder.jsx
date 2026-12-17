@@ -11,6 +11,9 @@ const ts = (ar, values) => trEn(ar, getSavedLang(), values)
 // train number cannot show two different prices on one screen. The station list comes from the sample's own rows,
 // so a station nobody recorded cannot be offered.
 const chunks = import.meta.glob('../data/transportPrices/train/*.json')
+// The same runtime refresh the prices section uses: the bundled index renders, and a newer copy from the site
+// can replace it without a new build. The lazy import stays, so the index is still a chunk of its own.
+import { refreshPriceIndex } from '../utils/transportPriceIndex.js'
 const BOOKING_URL = 'https://obs.enr.gov.eg/o-city/obs/enr/railway/en/booktickets'
 const CAIRO_DAY = new Intl.DateTimeFormat('en-CA', {timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit'})
 let indexJob
@@ -34,6 +37,7 @@ const field = 'block min-h-11 w-full min-w-0 rounded-xl border border-line bg-pa
 // route (or for a train number) and says which day its times were read for.
 export default function RailJourneyFinder({lang = 'ar', from = '', to = '', date = '', searchTick = 0}) {
   const [index, setIndex] = useState(null)
+  const [stale, setStale] = useState('')
   const [loadError, setLoadError] = useState(false)
   const [rows, setRows] = useState([])
   const [pending, setPending] = useState(false)
@@ -46,7 +50,14 @@ export default function RailJourneyFinder({lang = 'ar', from = '', to = '', date
   const alive = useRef(true)
   useEffect(() => {
     alive.current = true
-    loadIndex().then(data => { if (alive.current) setIndex(data) }).catch(() => { if (alive.current) setLoadError(true) })
+    loadIndex().then(data => {
+      if (alive.current) setIndex(data)
+      return refreshPriceIndex({ bundled: data })
+    }).then(r => {
+      if (!alive.current || !r) return
+      if (r.data) setIndex(r.data)
+      if (r.failed) setStale(r.failed)
+    }).catch(() => { if (alive.current) setLoadError(true) })
     return () => { alive.current = false }
   }, [])
   const stations = useMemo(() => {
@@ -114,6 +125,7 @@ export default function RailJourneyFinder({lang = 'ar', from = '', to = '', date
     </details>
     {loadError && <p role="alert">{trEn('دليل القطارات ما اتحمّلش.', lang)} <button className="underline" type="button" onClick={() => { setLoadError(false); loadIndex().then(setIndex).catch(() => setLoadError(true)) }}>{trEn('جرّب تاني', lang)}</button></p>}
     {!index && !loadError && <p role="status">{trEn('جاري تحميل دليل القطارات…', lang)}</p>}
+    {stale && <p role="status" data-testid="rail-price-stale" className="mt-1 rounded-xl bg-amber-50 p-2 leading-6 text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">{trEn('الأسعار دي محزّمة مع النسخة، ومحاولة تحديثها من الشبكة فشلت — يعني ممكن تكون أقدم من النهاردة.', lang)}</p>}
     {index && <form className="space-y-3" onSubmit={event => { event.preventDefault(); runSearch() }}>
       <label className="space-y-1 text-sm font-bold">{trEn('رقم القطار', lang)}<input className={field} type="search" inputMode="numeric" value={number} onChange={event => setNumber(event.target.value)} placeholder={trEn('مثال 2025', lang)} /></label>
       <button type="submit" className="min-h-11 w-full rounded-xl bg-brand px-3 text-sm font-bold text-white disabled:opacity-50" disabled={pastDate || (!number.trim() && !(from && to))}>{trEn('اعرض القطارات', lang)}</button>
