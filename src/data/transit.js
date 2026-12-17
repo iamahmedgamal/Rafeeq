@@ -3,6 +3,7 @@
 // مونوريل شرق النيل (22 محطة) وغرب النيل (13 محطة)، وقطارات سكك حديد مصر + المواقف والنقل الجماعي.
 // المصادر: الهيئة القومية للأنفاق (nat.gov.eg)، شركة مترو القاهرة (cairometro.gov.eg)،
 // RATP Dev Mobility Cairo، وسكك حديد مصر (obs.enr.gov.eg).
+import { TAHYA_MISR_TRAINS } from './tahyaMisrTrains.js'
 
 export const TRANSIT_SOURCES={
   metro:{source:'الهيئة القومية للأنفاق (nat.gov.eg) وشركة مترو القاهرة و RATP Dev Mobility Cairo',verifiedAt:'نوفمبر 2026',note:'عدد المحطات العاملة بالخطوط الثلاثة 89 محطة (35 أول + 20 ثاني + 34 ثالث، بينها محطات تبادلية مشتركة). الخط الرابع قيد التنفيذ. مواعيد التوقيت الشتوي من 29 أكتوبر 2026 (الهيئة القومية للأنفاق عبر وزارة النقل): أول قطار 05:15 للخطين الأول والثاني والخط الثالث (05:20 من عدلي منصور نحو محور روض الفرج). آخر قطار: الأول 23:40 من حلوان والمرج الجديدة، الثاني 23:55 من شبرا الخيمة و00:05 من المنيب، الثالث بين 23:29 و23:55 حسب الاتجاه. آخر التقاء لقطارات الخطوط في محطات التبادل: السادات 00:25، جمال عبد الناصر 00:00، العتبة 00:00، جامعة القاهرة 23:45 (نفس جدول التوقيت الشتوي). نصف التذكرة لكبار السن فوق 60 سنة والجيش والشرطة 5/6/8/10 ج حسب الشريحة، وذوو الاحتياجات الخاصة 5 ج ثابتة (cairo.gov.eg، تحديث يونيو 2026)؛ التقاطر على مدار اليوم: الخط الأول 4 دقائق والخط الثاني من 2.45 إلى 3 دقائق (cairometro.gov.eg).'},
@@ -730,7 +731,7 @@ export const TRAINS=[
 {"no":"956","type":"ثالثة تهوية","line":"بورسعيد ← القاهرة","dep":"01:20 م","arr":"05:50 م","price":"ثالثة تهوية 65 ج","stops":["بورسعيد","القاهرة"],"source":"https://obs.enr.gov.eg/o-city/obs/enr/railway/ar/booktickets","checkedAt":"2026-11-26","sampleDate":"2026-11-27"},
 {"no":"3016","type":"ثالثة مكيفة بحري","line":"بورسعيد ← القاهرة","dep":"03:15 م","arr":"07:20 م","price":"ثالثة مكيفة 110 ج","stops":["بورسعيد","القاهرة"],"source":"https://obs.enr.gov.eg/o-city/obs/enr/railway/ar/booktickets","checkedAt":"2026-11-26","sampleDate":"2026-11-27"},
 {"no":"960","type":"ثالثة تهوية","line":"بورسعيد ← القاهرة","dep":"06:35 م","arr":"11:05 م","price":"ثالثة تهوية 65 ج","stops":["بورسعيد","القاهرة"],"source":"https://obs.enr.gov.eg/o-city/obs/enr/railway/ar/booktickets","checkedAt":"2026-11-26","sampleDate":"2026-11-27"},
-]
+...TAHYA_MISR_TRAINS]
 
 // The chips in the train filter read these, so a chip can never show a train our data does not name.
 export const RUSSIAN_TRAIN_NUMBERS = trainNumbersOf(type => type.includes('روسي'))

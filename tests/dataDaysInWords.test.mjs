@@ -83,6 +83,9 @@ const MACHINE = new Map([
   ['src/data/serviceSourceMap.js', 109],
   ['src/data/superjetSample.js', 1],
   ['src/data/superjetSample24.js', 2],
+  // 17 Dec 2026: the bundle's generated «تحيا مصر» timetable — 551 trains, each carrying its own read date
+  // and source URL, 1,653 machine dates in all. Reader text in the same file is spelled (see VISIBLE).
+  ['src/data/tahyaMisrTrains.js', 1653],
   ['src/data/transferTips.js', 36],
   // 17 Dec 2026: the night bundle's refreshed train timetable adds 18 reads stamped 2026-12-17 and
   // 3 sample days on 2026-12-20, and drops a few November reads (11-26 483->480, 11-27 263->257,

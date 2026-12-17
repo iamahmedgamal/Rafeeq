@@ -1100,6 +1100,10 @@ export const EN_TRANSIT_SERVICES_CHROME = {
   "الخط الساخن 5900": "Hotline 5900",
   "مفيش أرقام بنعرضها من عندنا.": "We show no numbers of our own.",
   "قطار وأتوبيس وميكروباص ومترو في مكان واحد": "Train, coach, microbus and metro in one place",
+  // The LRT interchange notice and the operator label: the native screen prints both (RailCalcTabs.kt),
+  // and the web renders the same sentence at Transit.jsx:666, so the two dictionaries carry one set.
+  "{stations} تبادلية مع المونوريل، وتعريفة المونوريل مش معلنة على صفحة رسمية — السعر فوق تذكرة {operator} لوحده، ولو كملت بالمونوريل دي تذكرة تانية.": "{stations} is an interchange with the monorail, and the monorail fare is not published on an official page — the price above is the {operator} ticket only, and continuing by monorail is a second ticket.",
+  "القطار الكهربائي": "electric train",
 }
 
 export function transitServicesText(lang, ar, values = {}) {
