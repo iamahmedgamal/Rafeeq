@@ -66,16 +66,17 @@ test('the white ask page under the sheet is gone, and closing the sheet returns 
   assert.match(ai, /if \(wasOpen\.current\) \{ wasOpen\.current = false; onClosed\?\.\(\) \}/, 'a sheet that never opened can still pull the person off their screen')
 })
 
-// Ahmed, 17 Dec: the pill carries its name permanently, so the one-time
-// hint that named the old unlabelled mark is retired entirely — no hint
-// element, state, polling, or storage key left behind.
-test('the one-time hint is retired; the labelled pill names itself', () => {
+// Ahmed (recorded 7 Dec, confirmed 13 Dec): circular R logo, no text
+// pill; the one-time hint stays retired — no hint element, state,
+// polling, or storage key left behind.
+test('the one-time hint is retired; the circular mark carries its name', () => {
   assert.ok(!ai.includes('assistant-entry-hint'), 'the duplicate hint is back')
   assert.ok(!ai.includes('ASK_HINT_KEY') && !ai.includes('setHint'), 'dead hint machinery is back')
   assert.ok(!css.includes('rf-ask-entry-hint'), 'dead hint styles are back')
-  assert.match(ai, /rf-ask-entry-label/, 'the pill has no permanent label')
-  assert.match(ai, /aria-label=\{label\}/, 'the accessible name is not the visible label')
+  assert.match(ai, /rf-ask-entry-disc/, 'the entry is not the circular disc')
+  assert.ok(!ai.includes('rf-ask-entry-label'), 'the label pill is back')
+  assert.match(ai, /aria-label=\{label\}/, 'the accessible name is missing')
   assert.ok(ai.includes('اسأل رفيق'), 'the label copy changed without a decision')
   // Hidden while scrolling means unfocusable too, not an invisible tab stop.
-  assert.match(app, /markHidden\?'invisible opacity-0':'visible opacity-100'/, 'the hidden pill stays in the tab order')
+  assert.match(app, /markHidden\?'invisible opacity-0':'visible opacity-100'/, 'the hidden circle stays in the tab order')
 })

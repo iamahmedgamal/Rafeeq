@@ -133,6 +133,10 @@ export const EN_VAULT = {
   "حالة قفل الخزنة اتغيرت في صفحة تانية. أعد فتح الصفحة قبل استخدام الملفات.": "The vault lock changed in another page. Reopen the page before using your files.",
   "تعذر قراءة الخزنة.": "Could not read the vault.",
   "انتهت صلاحية «{title}» اليوم!": "“{title}” expired today!",
+  "صلاحية مستندك بتخلص": "Your document is expiring",
+  "«{title}» بيخلص النهاردة. جدّده قبل ما يقف.": "\u201c{title}\u201d expires today. Renew it before it stops.",
+  "«{title}» بيخلص بكرة. جدّده قبل ما يقف.": "\u201c{title}\u201d expires tomorrow. Renew it before it stops.",
+  "«{title}» بيخلص خلال {days} يوم. جدّده قبل ما يقف.": "\u201c{title}\u201d expires in {days} days. Renew it before it stops.",
   "مستند «{title}» هينتهي بكرة ({date})": "“{title}” expires tomorrow ({date})",
   "تذكير: «{title}» هينتهي خلال {days} يوم ({date})": "Reminder: “{title}” expires in {days} days ({date})",
   "تذكير مستندات الخزنة": "Vault document reminder",
@@ -241,7 +245,7 @@ export const EN_VAULT = {
   "ملف مستندات الخزنة مش قابل للقراءة": "The vault documents file cannot be read",
   "الملف المحفوظ على الجهاز تالف أو مش بالشكل المتوقع، فمش هنعتبر الخزنة فاضية. مفيش حاجة اتمسحت ومفيش حاجة اتكتبت فوق الملف. احتفظ بنسختك الاحتياطية أو نسخة درايف، ومتحاولش تضيف أو تستورد مستندات لحد ما الملف يتراجع.": "The file saved on this device is damaged or not in the expected shape, so we will not treat the vault as empty. Nothing was deleted and nothing was written over the file. Keep your backup or Drive copy, and do not add or import documents until the file is reviewed.",
   "احفظ صور مستنداتك المهمة هنا: بطاقة، جواز سفر، رخصة، أو أي ورقة. عيّن الرقم السري الأول، وبعدها اضغط «إضافة مستند» واختار نوعه وصوره.": "Keep photos of your important documents here: an ID card, passport, licence, or any paper. Set the PIN first, then tap “Add Document” and choose its type and photos.",
-  "المستند بيتحفظ على جهازك مشفّر بالرقم السري ده، ومش بيترفع على سيرفرات رفيق. من غير الرقم السري مفيش مستند بيتحفظ في الخزنة.": "The document is saved on your device encrypted with this PIN, and it is not uploaded to Rafeeq servers. Without the PIN, no document is saved in the vault.",
+  "المستند بيتحفظ على جهازك مشفّر بالرقم السري ده، ومش بيترفع على سيرفرات رفيق إلا لو فعّلت النسخة السحابية المشفّرة بنفسك. من غير الرقم السري مفيش مستند بيتحفظ في الخزنة.": "The document is saved on your device encrypted with this PIN, and it is not uploaded to Rafeeq servers unless you turn on the encrypted cloud copy yourself. Without the PIN, no document is saved in the vault.",
   "عيّن رقم سري للخزنة": "Set a vault PIN",
   "6 أرقام على الأقل": "At least 6 digits",
   "فعّل القفل": "Turn the lock on",
@@ -290,10 +294,6 @@ export const EN_VAULT = {
   "ابدأ بصورة بطاقتك أو أي ورقة مهمة: اضغط «إضافة مستند» واختار الصورة. المستند بيتحفظ على جهازك مشفّر بالرقم السري بتاع الخزنة.": "Start with a photo of your ID card or any important paper: tap “Add Document” and choose the photo. The document is saved on your device encrypted with the vault PIN.",
   "مستنداتك": "Your documents",
   "حذف المستند من الجهاز؟ اضغط تاني للحذف": "Delete this document from the device? Tap again to delete",
-  "صلاحية مستندك بتخلص": "Your document is expiring",
-  "«{title}» النهاردة. جدّده قبل ما يقف.": "“{title}” expires today. Renew it before it stops.",
-  "«{title}» بكرة. جدّده قبل ما يقف.": "“{title}” expires tomorrow. Renew it before it stops.",
-  "«{title}» خلال {days} يوم. جدّده قبل ما يقف.": "“{title}” expires in {days} days. Renew it before it stops.",
 }
 
 export function vaultText(lang, ar, values = {}) {

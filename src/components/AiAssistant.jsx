@@ -79,19 +79,16 @@ function ServiceAnswer({ data, isEn, onOpen }) {
   )
 }
 
-// Ahmed, 17 Dec: the entry is a permanently labelled pill «اسأل رفيق» with
-// the R mark — it must read as tappable and say what it is, with no
-// permanent pulse and no one-time hint duplicating its own label. The
-// entry lives with the assistant, so its label comes from the same
-// editable key the assistant already reads, translated for English; the
-// accessible name is that same visible label, never the Arabic key alone.
+// Ahmed's recorded decision (7 Dec, confirmed 13 Dec): a circular R-logo
+// button, 44px visual inside a 48px touch target — no text pill. The
+// accessible name is «اسأل رفيق» from the assistant's editable key,
+// translated for English, never the Arabic key alone.
 export function AskEntry({ onOpen }) {
   const tx = uiTextMap(usePublishedConfig('appContent', normalizeAppContent))
   const label = homeProfileText(getSavedLang(), tx('ai-ask'))
   return <span className="rf-ask-entry-inline">
     <button type="button" onClick={onOpen} aria-label={label} data-testid="assistant-bottom-entry" className="rf-ask-entry-btn rf-tap">
-      <img src="/icon.svg" alt="" width={30} height={30} className="rounded-full"/>
-      <span className="rf-ask-entry-label">{label}</span>
+      <span className="rf-ask-entry-disc"><img src="/icon.svg" alt="" width={22} height={22} className="rounded-full"/></span>
     </button>
   </span>
 }

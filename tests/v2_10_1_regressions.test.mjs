@@ -76,7 +76,7 @@ test('assistant is a visible named floating button with a real tap target and co
   assert.match(fab, /export function AskEntry\(\{ onOpen \}\)/)
   assert.match(fab, /className="rf-ask-entry-btn rf-tap"/)
   const sheetCss = read('src/index.css')
-  assert.match(sheetCss, /\.rf-ask-entry-btn \{[^}]*min-height: 48px/, 'the labelled pill is 48px tall, over the 44dp minimum')
+  assert.match(sheetCss, /\.rf-ask-entry-btn \{[^}]*min-height: 48px/, 'the touch target is 48px around the 44px circle')
   assert.doesNotMatch(fab, /-mx-[0-9]/)
   assert.match(read('src/App.jsx'), /flex min-w-0 flex-1 items-center gap-1"/)
   assert.doesNotMatch(fab, /rounded-s-none|opacity-90/)
