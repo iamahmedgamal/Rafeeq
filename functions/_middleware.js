@@ -402,6 +402,14 @@ async function handle(context) {
   let path = url.pathname;
   if (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
 
+  // Ahmed 17 Dec: the panel is a route inside the app (#admin), so a hand-typed /admin lands there instead of
+  // the 404 the PAGE_ROUTES gate below would answer it with.
+  if (/^\/admin(\/|$)/i.test(path)) {
+    const target = new URL('/', url);
+    target.hash = '#admin';
+    return Response.redirect(target.toString(), 301);
+  }
+
   // Ahmed 2026-12-15: the site is a download-focused introduction, not a browsable copy of the app.
   // Old browsable pages redirect permanently to the download page instead of 404ing published links.
   if (/^\/(services|schools|transit)(\/|$)/.test(path)) {

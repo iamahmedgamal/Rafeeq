@@ -94,6 +94,21 @@ test('browsable pages redirect permanently to the download page (Ahmed 2026-12-1
   assert.match(src, /new URL\('\/install', url\)/)
 })
 
+// Ahmed 17 Dec: the panel is a route inside the app (#admin), so a hand-typed /admin lands there instead of the
+// 404 the route gate answers every unlisted path with. Measured on the live site before this: /admin returned 404.
+test('a hand-typed /admin lands on the in-app panel route', async () => {
+  const { onRequest } = await import('../functions/_middleware.js')
+  const ctx = path => ({ request: new Request('https://rafeeq-eg.pages.dev' + path), next: async () => new Response('<html><body>ok</body></html>', { headers: { 'content-type': 'text/html' } }) })
+  for (const path of ['/admin', '/admin/', '/Admin']) {
+    const response = await onRequest(ctx(path))
+    assert.equal(response.status, 301, path)
+    assert.equal(response.headers.get('location'), 'https://rafeeq-eg.pages.dev/#admin', path)
+  }
+  // It is a redirect, not a new open route: the panel itself is still served by the app, not by this middleware.
+  const gate = await onRequest(ctx('/adminx'))
+  assert.notEqual(gate.status, 301)
+})
+
 // Muse 17 Dec: three English pages are published (about, help, support); the schools and transit guides are not —
 // they redirect to the download page, the same decision the Arabic /schools and /transit already follow. This test
 // pins that split in both directions: the three must be routable, the two must redirect, and any other English path
