@@ -3620,7 +3620,7 @@
    "aliases": [
     "الحرمين"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Al Haramain Perfumes (UAE - per its own about page)",
    "action": "correct",
    "sources": [
@@ -3628,10 +3628,10 @@
     "https://ahp.alharamainperfumes.com/about-us/"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Al Haramain Perfumes is a UAE perfume house (trading since 1970 on its own about page). UAE ownership is not boycotted under the criteria. The Israeli register was searched and the candidates read live (Or Haraam, Pesga of Haramah, Al Haram for General Trade) are name collisions: no entity of this brand exists there, so no Israeli tie was found. Egyptian retail on amazon.eg.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Al Haramain Perfumes — Emirati perfumer, Ajman/Dubai). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Al Haramain Perfumes is a UAE perfume house (trading since 1970 on its own about page). UAE ownership is not boycotted under the criteria. The Israeli register was searched and the candidates read live (Or Haraam, Pesga of Haramah, Al Haram for General Trade) are name collisions: no entity of this brand exists there, so no Israeli tie was found. Egyptian retail on amazon.eg.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.",
+   "note": "Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "display": "Al Haramain"
   },
@@ -3641,7 +3641,7 @@
    "aliases": [
     "أجمل"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Ajmal Perfumes (UAE - per its own site)",
    "action": "correct",
    "sources": [
@@ -3649,10 +3649,10 @@
     "https://en-ae.ajmal.com/"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Ajmal Perfumes is a UAE perfume house (its own UAE storefront carries the brand). UAE ownership is not boycotted under the criteria. The Israeli register was searched and the candidates read live (Ajmal Diamonds, Ajami Properties, Jamal Bros painting) are name collisions: no entity of this brand exists there, so no Israeli tie was found. Egyptian retail on amazon.eg.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Ajmal Perfumes — Emirati perfumer, Dubai). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Ajmal Perfumes is a UAE perfume house (its own UAE storefront carries the brand). UAE ownership is not boycotted under the criteria. The Israeli register was searched and the candidates read live (Ajmal Diamonds, Ajami Properties, Jamal Bros painting) are name collisions: no entity of this brand exists there, so no Israeli tie was found. Egyptian retail on amazon.eg.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.",
+   "note": "Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "display": "Ajmal"
   },
@@ -3662,7 +3662,7 @@
    "aliases": [
     "سويس أريبيان"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Swiss Arabian Perfumes (UAE - per its own site)",
    "action": "correct",
    "sources": [
@@ -3670,10 +3670,10 @@
     "https://uae.swissarabian.com/"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Swiss Arabian Perfumes is a UAE perfume house (its own UAE storefront carries the brand). UAE ownership is not boycotted under the criteria. The Israeli register was searched and the candidates read live (Swiss Bar Aviation, Arabians Horses, D.S. Arabians) are name collisions: no entity of this brand exists there, so no Israeli tie was found. Egyptian retail on amazon.eg.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Swiss Arabian — Emirati perfumer, Dubai). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Swiss Arabian Perfumes is a UAE perfume house (its own UAE storefront carries the brand). UAE ownership is not boycotted under the criteria. The Israeli register was searched and the candidates read live (Swiss Bar Aviation, Arabians Horses, D.S. Arabians) are name collisions: no entity of this brand exists there, so no Israeli tie was found. Egyptian retail on amazon.eg.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.",
+   "note": "Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "display": "Swiss Arabian"
   },
@@ -5158,7 +5158,7 @@
    "sources": [
     "https://www.telegram.org/faq"
    ],
-   "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.",
+   "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. 2026-12-17 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Telegram FZ-LLC is a Dubai free-zone registration; the company was founded in Russia and operates worldwide. Registration is not origin (R-17), so on origin and operations Telegram is not Emirati. The verdict stays NO.",
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Dubai-based company founded by Pavel Durov (telegram.org/faq). Israeli registry search 'Telegram' read live: all candidates are name-collisions (Text-Time Communication 515237139, Gilat Telecom Global 520041674, Telran Immediate Messages 514003631).",
    "checkedAt": "2026-12-07",
@@ -7326,7 +7326,7 @@
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Noon is backed by Saudi Arabia's Public Investment Fund, whose own portfolio page lists the Noon investment, and by Mohamed Alabbar of the UAE. The Israeli register was searched for Noon and every candidate read live is a name collision (Noon Aesthetics 514720192, Mem.Shin.Noon 5154195 and similar), so no Noon entity exists there. Saudi and UAE ownership is not boycotted under the criteria.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.",
+   "note": "Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out. 2026-12-17 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Noon AD Holdings is held by Saudi PIF and the Emirati founder Mohamed Alabbar. Mixed Saudi and Emirati ownership: the largest holder is Saudi, so the Emirati leg alone does not decide it. The verdict stays NO.",
    "tierSource": "transcript",
    "display": "Noon",
    "sourceGrade": "registry-or-filing",
@@ -8156,7 +8156,7 @@
    "aliases": [
     "أمون"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "ADQ / Arcera Life Sciences (Abu Dhabi, UAE) - bought from Bausch Health in 2021",
    "action": "refresh",
    "sources": [
@@ -8165,11 +8165,11 @@
     "https://www.arceralifesciences.com/news/article/adq-launches-holding-company-arcera-to-build-a-global-life-sciences-powerhouse-anchored-in-abu-dhabi/"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Amoun is not Egyptian-owned: Bausch Health own release (2 Aug 2021) says it completed the sale of all its equity interests in Amoun Pharmaceutical Company S.A.E. to Abu Dhabi based ADQ, and Arcera own release (1 Apr 2024) says ADQ shareholdings in Acino International, Birgi Mefar Group and Amoun were consolidated under Arcera. Non-American ownership, no link to the occupation, not in the references we rely on.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Amoun — owned by ADQ/Arcera Life Sciences, Abu Dhabi sovereign fund). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Amoun is not Egyptian-owned: Bausch Health own release (2 Aug 2021) says it completed the sale of all its equity interests in Amoun Pharmaceutical Company S.A.E. to Abu Dhabi based ADQ, and Arcera own release (1 Apr 2024) says ADQ shareholdings in Acino International, Birgi Mefar Group and Amoun were consolidated under Arcera. Non-American ownership, no link to the occupation, not in the references we rely on.",
    "checkedAt": "2026-12-09",
-   "note": "Ownership corrected 9 December 2026: the row said Egyptian-owned (tier egypt-local-verified, taken from the Dec 4 retroactive table). The seller own release (Bausch Health, 2 Aug 2021) records the sale of all its equity interests in Amoun Pharmaceutical Company S.A.E. to Abu Dhabi based ADQ, and Arcera own release (1 Apr 2024) records ADQ shareholdings in Acino International, Birgi Mefar Group and Amoun being consolidated under Arcera. Tier moved to not-boycotted-verified: foreign owner, not American, no link to the occupation, not in the references we rely on. Verdict unchanged (NO). The cited source page had died and was replaced the same day with the owner own about page.",
-   "tierSource": "ownership re-check 9 Dec",
+   "note": "Ownership corrected 9 December 2026: the row said Egyptian-owned (tier egypt-local-verified, taken from the Dec 4 retroactive table). The seller own release (Bausch Health, 2 Aug 2021) records the sale of all its equity interests in Amoun Pharmaceutical Company S.A.E. to Abu Dhabi based ADQ, and Arcera own release (1 Apr 2024) records ADQ shareholdings in Acino International, Birgi Mefar Group and Amoun being consolidated under Arcera. Tier moved to not-boycotted-verified: foreign owner, not American, no link to the occupation, not in the references we rely on. Verdict unchanged (NO). The cited source page had died and was replaced the same day with the owner own about page. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
+   "tierSource": "transcript",
    "display": "Amoun",
    "sourceGrade": "issuer release + owner own page",
    "sourceGradeBasis": "Bausch Health investor release (seller) and Arcera release (owner) both read 9 Dec 2026, plus amoun.com own about page."
@@ -8202,17 +8202,17 @@
    "aliases": [
     "أدول"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Julphar (UAE)",
    "action": "refresh",
    "sources": [
     "https://julphar.net/en"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Adol is a Julphar (Gulf Pharmaceutical Industries, UAE) brand (julphar.net). Gulf-owned = NO.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Adol — Julphar, Ras Al Khaimah). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Adol is a Julphar (Gulf Pharmaceutical Industries, UAE) brand (julphar.net). Gulf-owned = NO.",
    "checkedAt": "2026-12-05",
-   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
+   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "display": "Adol",
    "sourceGrade": "company-own-page",
@@ -10157,17 +10157,17 @@
    "aliases": [
     "اتصالات"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "e& (UAE)",
    "action": "refresh",
    "sources": [
     "https://www.eand.ae/en/c/etisalat-corporation.html"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Etisalat is Emirati (e&). Israeli registry search read live: candidates are collisions (Etia Capital 514983980, E-Travel Israel 515833556, Intelsat Israel 516011046).",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Etisalat — e&, UAE telecom). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Etisalat is Emirati (e&). Israeli registry search read live: candidates are collisions (Etia Capital 514983980, E-Travel Israel 515833556, Intelsat Israel 516011046).",
    "checkedAt": "2026-12-05",
-   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
+   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "display": "Etisalat",
    "sourceGrade": "company-own-page",
@@ -10233,7 +10233,7 @@
    "tier": "egypt-local-verified",
    "tier_basis": "NO. Swvl is an Egyptian-founded company (swvl.com). Not boycotted.",
    "checkedAt": "2026-12-05",
-   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. Tier label corrected to egypt-local-verified: the basis says Egyptian ownership, which is what that string means.",
+   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. Tier label corrected to egypt-local-verified: the basis says Egyptian ownership, which is what that string means. 2026-12-17 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Swvl is recorded as «Egypt/UAE» with no single origin stated. Egyptian founders, Dubai listing and HQ: ambiguous. The verdict stays NO.",
    "tierSource": "transcript",
    "display": "Swvl",
    "sourceGrade": "company-own-page",
@@ -12034,7 +12034,7 @@
    "aliases": [
     "الاتحاد"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Etihad Airways (UAE, state-owned)",
    "action": "refresh",
    "sources": [
@@ -12042,11 +12042,11 @@
     "https://centreforaviation.com/data/profiles/airlines/etihad-airways-ey"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Etihad is Emirati state-owned. Israeli registry search read live: collisions only (A.S-Etad 514913789, Etihad Sport 515536704).",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Etihad Airways — UAE state-owned airline). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Etihad is Emirati state-owned. Israeli registry search read live: collisions only (A.S-Etad 514913789, Etihad Sport 515536704).",
    "checkedAt": "2026-12-07",
-   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
-   "tierSource": "lane-A pass 3",
+   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
+   "tierSource": "transcript",
    "display": "Etihad Airways",
    "sourceGrade": "company-own-page",
    "sourceGradeBasis": "Only source is etihad.com. Grade: company own page.",
@@ -12156,17 +12156,17 @@
    "aliases": [
     "روتانا"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Rotana Hotel Management (UAE)",
    "action": "refresh",
    "sources": [
     "https://www.rotana.com/"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Rotana is Emirati. Israeli registry search read live: only collision (Rotana Tobacco & Hookahs 515454510). Hotels in Egypt.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Rotana — UAE hotel group). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Rotana is Emirati. Israeli registry search read live: only collision (Rotana Tobacco & Hookahs 515454510). Hotels in Egypt.",
    "checkedAt": "2026-12-05",
-   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
+   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "display": "Rotana",
    "sourceGrade": "company-own-page",
@@ -13153,17 +13153,17 @@
     "هوم سنتر",
     "بيبي شوب"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Landmark Group (UAE)",
    "action": "correct",
    "sources": [
     "https://helpeg.babyshopstores.com/en/support/solutions/folders/44001228847"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Splash, Babyshop, Max Fashion, Centrepoint and Home Centre are Landmark Group brands (UAE). Gulf-owned = NO. All operate in Egypt.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Splash/Babyshop/Max — Landmark Group, Dubai). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Splash, Babyshop, Max Fashion, Centrepoint and Home Centre are Landmark Group brands (UAE). Gulf-owned = NO. All operate in Egypt.",
    "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "display": "Splash",
    "sourceGrade": "company-own-page",
@@ -13727,18 +13727,18 @@
    "aliases": [
     "بنك الإمارات دبي الوطني"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Emirates NBD (UAE)",
    "action": "refresh",
    "sources": [
     "https://www.emiratesnbd.com/en"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Emirates NBD is Emirati. Not boycotted. Operates in Egypt.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Emirates NBD — UAE bank). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Emirates NBD is Emirati. Not boycotted. Operates in Egypt.",
    "checkedAt": "2026-12-06",
-   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
-   "tierSource": "lane-A pass 2",
+   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
+   "tierSource": "transcript",
    "display": "Emirates NBD",
    "sourceGrade": "company-own-page",
    "sourceGradeBasis": "Only source is emiratesnbd.com. Grade: company own page.",
@@ -13753,17 +13753,17 @@
    "aliases": [
     "بنك أبوظبي الإسلامي"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Abu Dhabi Islamic Bank (UAE)",
    "action": "refresh",
    "sources": [
     "https://www.adib.ae/en"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. ADIB is Emirati. Not boycotted. Operates in Egypt.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (ADIB — Abu Dhabi Islamic Bank). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: ADIB is Emirati. Not boycotted. Operates in Egypt.",
    "checkedAt": "2026-12-05",
-   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
+   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "display": "ADIB",
    "sourceGrade": "company-own-page",
@@ -13863,17 +13863,17 @@
    "aliases": [
     "بنك المشرق"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Mashreq (UAE)",
    "action": "refresh",
    "sources": [
     "https://www.mashreq.com/en/uae/about-us/"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Mashreq is Emirati (mashreq.com own about page). Not boycotted.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Mashreq — UAE bank). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Mashreq is Emirati (mashreq.com own about page). Not boycotted.",
    "checkedAt": "2026-12-05",
-   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
+   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "display": "Mashreq",
    "sourceGrade": "company-own-page",
@@ -14314,17 +14314,17 @@
    "aliases": [
     "لولو"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Lulu Group International (UAE)",
    "action": "refresh",
    "sources": [
     "https://www.luluhypermarket.com/en-eg"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Lulu is Emirati (Lulu Group International). Gulf-owned = NO. Operates in Egypt.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Lulu — Lulu Group International, Abu Dhabi). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Lulu is Emirati (Lulu Group International). Gulf-owned = NO. Operates in Egypt.",
    "checkedAt": "2026-12-05",
-   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
+   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "display": "Lulu Hypermarket",
    "sourceGrade": "company-own-page",
@@ -14353,17 +14353,17 @@
    "aliases": [
     "شويترام"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Choithram Group (UAE)",
    "action": "refresh",
    "sources": [
     "https://choithramsgcc.com/en/"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Choithram is a UAE-based grocery group. Gulf-owned = NO.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Choithram — UAE trading group, Dubai). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Choithram is a UAE-based grocery group. Gulf-owned = NO.",
    "checkedAt": "2026-12-05",
-   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
+   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "display": "Choithram",
    "sourceGrade": "company-own-page",
@@ -15511,7 +15511,7 @@
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Fitness First in Egypt is a franchise of the British fitness brand, run across MENA by Landmark Group of the UAE and India. Not American, not Israeli, with no Israeli subsidiary, no own Israeli operations and no BDS listing, so the verdict is NO. The franchise tag that used to sit on this row is gone: it never carried a definition anywhere in the corpus, and the verdict here rests on the parent test, which gives NO.",
    "checkedAt": "2026-12-10",
-   "note": "Basis line rewritten (BX365-BASIS-REPAIR-6, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source. Source upgrade 2026-12-10 (weak-source sweep): the source was a Gulf News article, not an ownership document. Replaced with the franchise operator own page at https://www.fitnessfirstme.com/about-us, read live, which states that Fitness First Middle East is part of Landmark Group and operates 44 clubs across 35 locations in the UAE, Bahrain, Kuwait and Qatar, and which carries a section describing Landmark Group, founded 1973 in Bahrain. The ownership statement is the operator own, not a news report.",
+   "note": "Basis line rewritten (BX365-BASIS-REPAIR-6, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept so a reviewer can see what was ruled out. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source. Source upgrade 2026-12-10 (weak-source sweep): the source was a Gulf News article, not an ownership document. Replaced with the franchise operator own page at https://www.fitnessfirstme.com/about-us, read live, which states that Fitness First Middle East is part of Landmark Group and operates 44 clubs across 35 locations in the UAE, Bahrain, Kuwait and Qatar, and which carries a section describing Landmark Group, founded 1973 in Bahrain. The ownership statement is the operator own, not a news report. 2026-12-17 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Fitness First is a brand owned by another company; Landmark Group holds the MENA franchise. A franchise is not ownership (R-01), so the Emirati franchisee does not make the brand Emirati. The verdict stays NO.",
    "tierSource": "transcript",
    "display": "Fitness First",
    "sourceGrade": "press",
@@ -18422,17 +18422,17 @@
    "aliases": [
     "يونيكاي"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Unikai Foods PJSC (UAE)",
    "action": "correct",
    "sources": [
     "https://www.unikai.com/"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Unikai Foods is a UAE dairy and juice company - no Israeli subsidiary, no own operations, no BDS listing. Registry collisions rejected: Unicko Technologies 516436847, Unica Digital 516282324.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Unikai Foods PJSC — Dubai dairy). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Unikai Foods is a UAE dairy and juice company - no Israeli subsidiary, no own operations, no BDS listing. Registry collisions rejected: Unicko Technologies 516436847, Unica Digital 516282324.",
    "checkedAt": "2026-12-05",
-   "note": "Tier correction (BX338-CORR). The BX332 pass pulled the string 'israeli-registered-subsidiary' out of this row's own basis line and stored it as the tier, so a NO row carried a boycott tier and would have rendered as مقاطعة - the opposite of its basis. Verdict unchanged (NO); only the tier string is corrected to not-boycotted-verified. Original note: Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
+   "note": "Tier correction (BX338-CORR). The BX332 pass pulled the string 'israeli-registered-subsidiary' out of this row's own basis line and stored it as the tier, so a NO row carried a boycott tier and would have rendered as مقاطعة - the opposite of its basis. Verdict unchanged (NO); only the tier string is corrected to not-boycotted-verified. Original note: Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "display": "Unikai",
    "sourceGrade": "company-own-page",
@@ -18444,17 +18444,17 @@
    "aliases": [
     "لاكنور"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Lacnor / National Food Products Company (UAE, Sharjah)",
    "action": "correct",
    "sources": [
     "https://www.lacnor.com/en/about"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Lacnor is a UAE dairy and juice producer based in Sharjah - no Israeli subsidiary, no own operations, no BDS listing. Registry collisions rejected: Loginor 515855062, Aynor 516088176, Galnor Medical 512075284.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Lacnor — National Food Products Company, Sharjah). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Lacnor is a UAE dairy and juice producer based in Sharjah - no Israeli subsidiary, no own operations, no BDS listing. Registry collisions rejected: Loginor 515855062, Aynor 516088176, Galnor Medical 512075284.",
    "checkedAt": "2026-12-05",
-   "note": "Tier correction (BX338-CORR). The BX332 pass pulled the string 'israeli-registered-subsidiary' out of this row's own basis line and stored it as the tier, so a NO row carried a boycott tier and would have rendered as مقاطعة - the opposite of its basis. Verdict unchanged (NO); only the tier string is corrected to not-boycotted-verified. Original note: Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
+   "note": "Tier correction (BX338-CORR). The BX332 pass pulled the string 'israeli-registered-subsidiary' out of this row's own basis line and stored it as the tier, so a NO row carried a boycott tier and would have rendered as مقاطعة - the opposite of its basis. Verdict unchanged (NO); only the tier string is corrected to not-boycotted-verified. Original note: Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "display": "Lacnor",
    "sourceGrade": "company-own-page",
@@ -23889,17 +23889,17 @@
    "aliases": [
     "أو إس إن"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "OSN (UAE)",
    "action": "correct",
    "sources": [
     "https://www.osn.com/en-eg"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO, UAE-owned, verdict unchanged. An Egyptian country page exists (osn.com/en-eg, titled OSNtv Egypt, read live on 4 December 2026) but no plan price is readable in the page text, so the EGP price still needs a browser read before this row claims one. OSN is UAE-based, with no Israeli subsidiary, no own Israeli operations and no BDS listing.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (OSN — Dubai media company). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: NO, UAE-owned, verdict unchanged. An Egyptian country page exists (osn.com/en-eg, titled OSNtv Egypt, read live on 4 December 2026) but no plan price is readable in the page text, so the EGP price still needs a browser read before this row claims one. OSN is UAE-based, with no Israeli subsidiary, no own Israeli operations and no BDS listing.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX367-BASIS-REPAIR-7, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry.",
+   "note": "Basis line rewritten (BX367-BASIS-REPAIR-7, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "display": "OSN",
    "sourceGrade": "company-own-page",
@@ -23921,7 +23921,7 @@
    "tier": "not-boycotted-verified",
    "tier_basis": "NO, Lebanese/UAE-owned, verdict unchanged. The Anghami Plus page returned nothing readable, so availability in Egypt is not verified to the new standard. Needs the browser.",
    "checkedAt": "2026-12-05",
-   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
+   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. 2026-12-17 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Anghami was founded in Lebanon and is headquartered in Abu Dhabi. A head office is not an origin (R-17), so its nationality is Lebanese by origin, Emirati by HQ: ambiguous. The verdict stays NO.",
    "tierSource": "transcript",
    "display": "Anghami",
    "sourceGrade": "company-own-page",
@@ -29959,7 +29959,7 @@
     "Abu Auf",
     "Abo auf"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Abu Auf (Egypt), part of Agthia Group PJSC (Abu Dhabi, UAE) since 2022",
    "action": "correct",
    "sources": [
@@ -29967,10 +29967,10 @@
     "https://www.agthia.com/sites/default/files/2026-04/FY%202025%20-%20Audited%20Financial%20Statements_EN.pdf"
    ],
    "price_source": "https://www.carrefouregypt.com/mafegy/en/peanut-butter/abu-auf-peanut-butter-330g/p/485770",
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. The parent is Emirati, not American: Agthia Group PJSC's own audited financial statements say it was incorporated as a Public Joint Stock Company in the Emirate of Abu Dhabi and give its registered office there. The brand leg is Abu Auf's own About page, which says that in 2022 it became an official part of Agthia Group. No US parent, no Israeli registration and no boycotted stake appears in either document.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Abu Auf — owned by Agthia Group PJSC, Abu Dhabi). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: The parent is Emirati, not American: Agthia Group PJSC's own audited financial statements say it was incorporated as a Public Joint Stock Company in the Emirate of Abu Dhabi and give its registered office there. The brand leg is Abu Auf's own About page, which says that in 2022 it became an official part of Agthia Group. No US parent, no Israeli registration and no boycotted stake appears in either document.",
    "checkedAt": "2026-12-08",
-   "note": "The row's owner line named Abu Auf (Egypt) alone. Abu Auf's own page shows it joined Agthia Group in 2022, so the parent is Agthia, and Agthia's filing is the nationality leg. This is why the row could not be closed on the Abu Auf page alone.",
+   "note": "The row's owner line named Abu Auf (Egypt) alone. Abu Auf's own page shows it joined Agthia Group in 2022, so the parent is Agthia, and Agthia's filing is the nationality leg. This is why the row could not be closed on the Abu Auf page alone. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "display": "Abu Auf",
    "prefixes": [
@@ -31351,7 +31351,7 @@
     "Terra",
     "Terra Food"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Carrefour own-label brand of Majid Al Futtaim Retail (UAE retailer), sold in its Egyptian stores",
    "action": "correct",
    "sources": [
@@ -31361,10 +31361,10 @@
     "https://www.carrefouregypt.com/mafegy/en/green-olives/terra-green-olives-pitted-650g/p/665246"
    ],
    "price_source": "https://www.carrefouregypt.com/mafegy/en/green-olives/terra-green-olives-pitted-650g/p/665246",
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Retailer own label: the brand sits inside Carrefour Egypt's own Carrefour Products category, and Majid Al Futtaim's help centre says Carrefour Brands are exclusive private-label products operated by its retail business. No Israeli owner or stake was found, and a UAE retailer's own label is not a boycott condition.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Terra — Majid Al Futtaim own label, Dubai). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Retailer own label: the brand sits inside Carrefour Egypt's own Carrefour Products category, and Majid Al Futtaim's help centre says Carrefour Brands are exclusive private-label products operated by its retail business. No Israeli owner or stake was found, and a UAE retailer's own label is not a boycott condition.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.",
+   "note": "Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "display": "Terra"
   },
@@ -32708,7 +32708,7 @@
     "اميرة",
     "Amira"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "IFFCO (UAE multinational), made by IFFCO Egypt, established 1999, with a refining plant in Suez",
    "action": "correct",
    "sources": [
@@ -32716,10 +32716,10 @@
     "https://iffco.com/wp-content/uploads/2026/01/IFFCO-Egypt-Business-Profile_compressed.pdf"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. IFFCO's own Egypt page lists Amira among its oils and fats brands and describes IFFCO Egypt as its operation with a Suez plant established in 1999. IFFCO is headquartered in the United Arab Emirates, UAE ownership is not a boycott condition, and no Israeli owner, plant or stake was found.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Amira — IFFCO, UAE multinational). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: IFFCO's own Egypt page lists Amira among its oils and fats brands and describes IFFCO Egypt as its operation with a Suez plant established in 1999. IFFCO is headquartered in the United Arab Emirates, UAE ownership is not a boycott condition, and no Israeli owner, plant or stake was found.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.",
+   "note": "Basis line rewritten (BX373-BASIS-REPAIR-13, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "display": "Amira"
   },
@@ -38265,7 +38265,7 @@
     "https://enterpriseam.com/egypt/2024/09/11/kellanova-to-sell-its-entire-stake-in-bisco-misr-to-uae-based-hsa-group/",
     "https://hashemlaw.com/zh-advises-hsa-group-on-acquisition-of-kellanovas-shares-in-bisco-misr/"
    ],
-   "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Catalog spelling alias added 2026-12-06 (BX504-MISMATCH): the bundled catalog writes the brand as Bisco, which folded to a key no row carried.",
+   "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Catalog spelling alias added 2026-12-06 (BX504-MISMATCH): the bundled catalog writes the brand as Bisco, which folded to a key no row carried. 2026-12-17 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Bisco Misr is owned by Arma Group / Hayel Saeed Anam, a Yemeni group with a UAE presence. Yemeni origin, so not Emirati on R-17; the UAE leg needs its own evidence. The verdict stays NO.",
    "tier": "not-boycotted-verified",
    "tier_basis": "Supersedes BX52-007. Kellanova sold its ENTIRE Bisco Misr stake to HSA Group via Arma Group: agreement 10 Sep 2024 (Arma's own announcement, counsel Zaki Hashem, Daily News Egypt, Enterprise), completion confirmed by HSA's own announcement that Arma started operations at Bisco Misr (23 Jun 2025). HSA (Hayel Saeed Anam Group) is a Yemeni/UAE family conglomerate with no Israeli operations or boycotted-company stake found. This matches Ahmed's 29/11/2026 ruling. My BX52-007 relied on 2015 Kellogg acquisition coverage and is withdrawn.",
    "action": "correct",
@@ -38687,7 +38687,7 @@
    "aliases": [
     "أسيل"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "IFFCO (UAE, Allana family group), IFFCO Egypt operations",
    "action": "refresh",
    "sources": [
@@ -38695,10 +38695,10 @@
     "https://iffco.com/ar/brands/"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "IFFCO's own site documents its Egypt operations and its brand portfolio (Aseel among them). UAE family-owned group, not American/Israeli, no Israeli operations found. NO. (aseeleg.com is an unrelated honey brand.)",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Aseel — IFFCO, UAE multinational). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: IFFCO's own site documents its Egypt operations and its brand portfolio (Aseel among them). UAE family-owned group, not American/Israeli, no Israeli operations found. NO. (aseeleg.com is an unrelated honey brand.)",
    "checkedAt": "2026-12-05",
-   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
+   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "display": "Aseel"
   },
@@ -41163,17 +41163,17 @@
     "أطياب",
     "اطياب"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Agthia Group PJSC (UAE) - acquired Ismailia Investments ('Atyab') Feb 2026",
    "action": "correct",
    "sources": [
     "https://www.agthia.com/en/media-hub/agthia-group-completes-acquisition-renowned-egyptian-processed-meat-producer"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Atyab is Ismailia Investments, the Egyptian processed-meat producer, and Agthia Group PJSC of Abu Dhabi completed the acquisition of a majority stake in it, announced 15 September 2021 - a majority stake, not the whole company, and 2021 rather than 2026, which the earlier line had wrong. UAE ownership is not boycotted under the criteria, and no Israeli or boycotted-company link was found. Atyab is not Cairo Poultry Company (POUL.CA): separate company, separate ownership.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Atyab — Agthia Group PJSC, Abu Dhabi). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Atyab is Ismailia Investments, the Egyptian processed-meat producer, and Agthia Group PJSC of Abu Dhabi completed the acquisition of a majority stake in it, announced 15 September 2021 - a majority stake, not the whole company, and 2021 rather than 2026, which the earlier line had wrong. UAE ownership is not boycotted under the criteria, and no Israeli or boycotted-company link was found. Atyab is not Cairo Poultry Company (POUL.CA): separate company, separate ownership.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line completed (BX359-BASIS-REPAIR-1, 2026-12-05). The earlier builder had cut this line at 220 characters, so it stopped mid-sentence; the fact is unchanged and every source was re-read live today. The acquisition date and stake size are corrected here: majority stake, September 2021.",
+   "note": "Basis line completed (BX359-BASIS-REPAIR-1, 2026-12-05). The earlier builder had cut this line at 220 characters, so it stopped mid-sentence; the fact is unchanged and every source was re-read live today. The acquisition date and stake size are corrected here: majority stake, September 2021. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "display": "Atyab",
    "sourceGrade": "company-own-page",
@@ -43035,7 +43035,7 @@
     "صنى",
     "Sunny"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "IFFCO (United Arab Emirates multinational)",
    "action": "add",
    "sources": [
@@ -43044,12 +43044,12 @@
     "https://www.carrefouregypt.com/mafegy/en/search?keyword=oil"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Sunny is IFFCO's cooking-oil brand: IFFCO's own brand page presents Sunny as its cooking oil and states that Sunny Oil is manufactured in facilities in India, Egypt, the UAE and Saudi Arabia. IFFCO is headquartered in the United Arab Emirates, UAE ownership is not a boycott condition, and no Israeli owner, plant or stake was found. Carrefour Egypt lists Sunny cooking and frying oil.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Sunny — IFFCO, UAE multinational). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Sunny is IFFCO's cooking-oil brand: IFFCO's own brand page presents Sunny as its cooking oil and states that Sunny Oil is manufactured in facilities in India, Egypt, the UAE and Saudi Arabia. IFFCO is headquartered in the United Arab Emirates, UAE ownership is not a boycott condition, and no Israeli owner, plant or stake was found. Carrefour Egypt lists Sunny cooking and frying oil.",
    "checkedAt": "2026-12-05",
-   "note": "New brand from the Carrefour Egypt cooking-oil shelf read on 5 December 2026. No price_source: the brand was read on a Carrefour Egypt search page, not a product page, so no price is recorded.",
+   "note": "New brand from the Carrefour Egypt cooking-oil shelf read on 5 December 2026. No price_source: the brand was read on a Carrefour Egypt search page, not a product page, so no price is recorded. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "type": "brand",
-   "tierSource": "inferred-from-note",
+   "tierSource": "transcript",
    "display": "Sunny"
   },
   {
@@ -43059,7 +43059,7 @@
     "فيرن",
     "Fern"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "IFFCO (United Arab Emirates multinational), which acquired Fern in 2006",
    "action": "add",
    "sources": [
@@ -43068,12 +43068,12 @@
     "https://www.carrefouregypt.com/mafegy/en/search?keyword=ghee"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Fern is an IFFCO brand: IFFCO's own brand page states that in 2006 IFFCO acquired Fern, Egypt's leading pure butter ghee, and presents the Fern butter range. IFFCO is headquartered in the United Arab Emirates, UAE ownership is not a boycott condition, and no Israeli owner, plant or stake was found. Carrefour Egypt lists Fern natural and pure butter ghee.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Fern — IFFCO, UAE multinational). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Fern is an IFFCO brand: IFFCO's own brand page states that in 2006 IFFCO acquired Fern, Egypt's leading pure butter ghee, and presents the Fern butter range. IFFCO is headquartered in the United Arab Emirates, UAE ownership is not a boycott condition, and no Israeli owner, plant or stake was found. Carrefour Egypt lists Fern natural and pure butter ghee.",
    "checkedAt": "2026-12-05",
-   "note": "New brand from the Carrefour Egypt ghee shelf read on 5 December 2026. No price_source: the brand was read on a Carrefour Egypt search page, not a product page, so no price is recorded.",
+   "note": "New brand from the Carrefour Egypt ghee shelf read on 5 December 2026. No price_source: the brand was read on a Carrefour Egypt search page, not a product page, so no price is recorded. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "type": "brand",
-   "tierSource": "inferred-from-note",
+   "tierSource": "transcript",
    "display": "Fern"
   },
   {
@@ -43639,7 +43639,7 @@
     "هيرمان",
     "Herman"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Gulf Processing Industries LLC (Dubai, United Arab Emirates), established by Sharaf Group in 2004 as a joint venture with MH Enterprises",
    "action": "add",
    "sources": [
@@ -43648,12 +43648,12 @@
     "https://www.carrefouregypt.com/mafegy/en/search?keyword=mayonnaise"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "No leg of Ahmed's criteria is met: the owner line is stated from Herman, Our Story, read live and neither names an Israeli owner nor a parent link to one.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Herman — Gulf Processing Industries, Dubai). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: No leg of Ahmed's criteria is met: the owner line is stated from Herman, Our Story, read live and neither names an Israeli owner nor a parent link to one.",
    "checkedAt": "2026-12-07",
-   "note": "New brand from the Carrefour Egypt mayonnaise shelf read on 5 December 2026, diffed against the live corpus before research. No price_source: the brand was read on a Carrefour Egypt search page, not a product page, so no price is recorded.",
+   "note": "New brand from the Carrefour Egypt mayonnaise shelf read on 5 December 2026, diffed against the live corpus before research. No price_source: the brand was read on a Carrefour Egypt search page, not a product page, so no price is recorded. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "type": "brand",
-   "tierSource": "inferred-from-note",
+   "tierSource": "transcript",
    "display": "Herman"
   },
   {
@@ -45081,7 +45081,7 @@
     "Tiffany",
     "Tiffany Chunkos"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "IFFCO Group (UAE) - Tiffany is on IFFCO's own brands page",
    "action": "add",
    "sources": [
@@ -45091,10 +45091,10 @@
     "https://www.carrefouregypt.com/mafegy/en/cookies/tiffany-chunko-chocolate-cookies40g/p/444365"
    ],
    "price_source": "https://www.carrefouregypt.com/mafegy/en/cookies/tiffany-chunko-chocolate-cookies40g/p/444365",
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Tiffany sits on IFFCO Group's own brands page, which presents the Tiffany biscuit and chocolate range as one of the group's brands, and Tiffany's own site describes itself as a UAE biscuit and snacks brand. IFFCO Group is a UAE company and the UAE is not on the boycott criteria; nothing read shows an American or Israeli parent.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Tiffany — IFFCO Group, UAE). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Tiffany sits on IFFCO Group's own brands page, which presents the Tiffany biscuit and chocolate range as one of the group's brands, and Tiffany's own site describes itself as a UAE biscuit and snacks brand. IFFCO Group is a UAE company and the UAE is not on the boycott criteria; nothing read shows an American or Israeli parent.",
    "checkedAt": "2026-12-05",
-   "note": "New brand from the Carrefour Egypt cookie shelf, diffed against the live corpus first: Tiffany Chunko's choco-chip cookies were on the shelf and no Tiffany row existed. Owner evidence is IFFCO's own brand page. Price EGP 19.99 for the 40 g pack from the Carrefour product page, read today.",
+   "note": "New brand from the Carrefour Egypt cookie shelf, diffed against the live corpus first: Tiffany Chunko's choco-chip cookies were on the shelf and no Tiffany row existed. Owner evidence is IFFCO's own brand page. Price EGP 19.99 for the 40 g pack from the Carrefour product page, read today. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "type": "brand",
    "tierSource": "transcript",
    "display": "Tiffany"
@@ -45507,7 +45507,7 @@
     "Armaf",
     "Armaf Club de Nuit"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Sterling Perfumes Industries (Dubai, UAE)",
    "action": "add",
    "sources": [
@@ -45516,12 +45516,12 @@
     "https://www.carrefouregypt.com/mafegy/en/men-deodorant-spray/armaf-ody-montagne-200ml/p/685591"
    ],
    "price_source": "https://www.carrefouregypt.com/mafegy/en/men-deodorant-spray/armaf-ody-montagne-200ml/p/685591",
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. The brand's own about page titles itself ARMAF - STERLING PERFUMES: it describes the Fakhruddin family building Sterling Perfumes Industry, now producing around 250,000 pieces a day, and states that Armaf has established itself as one of the leading perfume brands in the UAE. The owner is an Emirati fragrance manufacturer, and nothing in its own record points to an American or Israeli parent or stake.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Armaf — Sterling Perfumes Industries, Dubai). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: The brand's own about page titles itself ARMAF - STERLING PERFUMES: it describes the Fakhruddin family building Sterling Perfumes Industry, now producing around 250,000 pieces a day, and states that Armaf has established itself as one of the leading perfume brands in the UAE. The owner is an Emirati fragrance manufacturer, and nothing in its own record points to an American or Israeli parent or stake.",
    "checkedAt": "2026-12-05",
-   "note": "The Carrefour perfume shelf is dominated by Armaf body sprays and its Odyssey line. Owner from the brand's own about page. Price EGP 199.99 for the 200 ml Odyssey Eau de Montagne body spray, read on the product page today.",
+   "note": "The Carrefour perfume shelf is dominated by Armaf body sprays and its Odyssey line. Owner from the brand's own about page. Price EGP 199.99 for the 200 ml Odyssey Eau de Montagne body spray, read on the product page today. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "type": "brand",
-   "tierSource": "inferred-from-note",
+   "tierSource": "transcript",
    "display": "Armaf"
   },
   {
@@ -45804,7 +45804,7 @@
     "الزيتونة",
     "Zitouna"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "IFFCO Group (UAE) - SDA Zitouna, Tunisia",
    "action": "add",
    "sources": [
@@ -45813,12 +45813,12 @@
     "https://www.carrefouregypt.com/mafegy/en/olive-oil/zitouna-ex-virgin-olive-oil-1l/p/529128"
    ],
    "price_source": "https://www.carrefouregypt.com/mafegy/en/olive-oil/zitouna-ex-virgin-olive-oil-1l/p/529128",
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. IFFCO's own page on its Tunisian operations says the group acquired SDA Zitouna in 2017, describing it as one of the world's most advanced olive groves with its own processing mill, alongside its Cogia olive-oil plant in Tunisia. The owner is IFFCO Group of the UAE, which is not on the boycott criteria, and nothing in that record points to an American or Israeli parent or stake.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Zitouna — IFFCO Group, UAE (Tunisian brand)). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: IFFCO's own page on its Tunisian operations says the group acquired SDA Zitouna in 2017, describing it as one of the world's most advanced olive groves with its own processing mill, alongside its Cogia olive-oil plant in Tunisia. The owner is IFFCO Group of the UAE, which is not on the boycott criteria, and nothing in that record points to an American or Israeli parent or stake.",
    "checkedAt": "2026-12-05",
-   "note": "The brand reads Tunisian and the owner is Emirati: IFFCO's own page states the acquisition and the mill. Price EGP 643.99 for the 1 litre extra virgin, read on the product page today.",
+   "note": "The brand reads Tunisian and the owner is Emirati: IFFCO's own page states the acquisition and the mill. Price EGP 643.99 for the 1 litre extra virgin, read on the product page today. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "type": "brand",
-   "tierSource": "inferred-from-note",
+   "tierSource": "transcript",
    "display": "Zitouna"
   },
   {
@@ -45954,15 +45954,15 @@
   {
    "id": "MIG462-002",
    "name": "Abu Auf - Coffe & chocolate",
-   "bo": "no",
+   "bo": "yes",
    "owner": "Agthia Group (ADQ), about 80% of Auf Group; Auf family founders remain shareholders (UAE / Egypt)",
    "action": "add",
    "sources": [
     "https://www.agthia.com/en/media-hub/agthia-group-consolidates-additional-10-stake-egyptian-healthy-snacks-and-coffee-company-abu-auf-group"
    ],
-   "note": "",
-   "tier": "not-boycotted-verified",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
+   "note": " 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Abu Auf coffee — Agthia Group, Abu Dhabi). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-11-30",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
@@ -45980,15 +45980,15 @@
   {
    "id": "MIG462-003",
    "name": "Abu Auf Instant Coffee Gold",
-   "bo": "no",
+   "bo": "yes",
    "owner": "Agthia Group (ADQ), about 80% of Auf Group; Auf family founders remain shareholders (UAE / Egypt)",
    "action": "add",
    "sources": [
     "https://www.agthia.com/en/media-hub/agthia-group-consolidates-additional-10-stake-egyptian-healthy-snacks-and-coffee-company-abu-auf-group"
    ],
-   "note": "",
-   "tier": "not-boycotted-verified",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
+   "note": " 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Abu Auf instant coffee — Agthia Group, Abu Dhabi). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-11-30",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
@@ -47321,15 +47321,15 @@
   {
    "id": "MIG462-050",
    "name": "London Dairy",
-   "bo": "no",
+   "bo": "yes",
    "owner": "IFFCO (UAE)",
    "action": "add",
    "sources": [
     "https://iffco.com/brands/london-dairy/"
    ],
-   "note": "London Dairy ice cream is a brand of IFFCO, based in the UAE. Second source: https://www.bloomberg.com/news/articles/2025-10-03/london-diary-owner-iffco-taps-rothschild-for-2-billion-debt-rejig",
-   "tier": "not-boycotted-verified",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
+   "note": "London Dairy ice cream is a brand of IFFCO, based in the UAE. Second source: https://www.bloomberg.com/news/articles/2025-10-03/london-diary-owner-iffco-taps-rothschild-for-2-billion-debt-rejig 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (London Dairy — IFFCO, UAE). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-02",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
@@ -47339,7 +47339,7 @@
     "old_source": "https://iffco.com/brands/london-dairy/"
    },
    "aliases": [],
-   "tierSource": "inferred-from-note",
+   "tierSource": "transcript",
    "display": "London Dairy",
    "sourceGrade": "company-own-page",
    "sourceGradeBasis": "Only source is iffco.com. Grade: company own page."
@@ -49175,15 +49175,15 @@
   {
    "id": "MIG462-112",
    "name": "تيفاني بريك Tiffany Break",
-   "bo": "no",
+   "bo": "yes",
    "owner": "IFFCO (UAE)",
    "action": "correct",
    "sources": [
     "https://albadeel.org/%d8%aa%d9%8a%d9%81%d8%a7%d9%86%d9%8a-%d8%a8%d8%b1%d9%8a%d9%83-tiffany-break/"
    ],
-   "note": "Corrected during the albadeel check of the migrated rows. Old verdict (boycott, 2026-12-01) was wrong against its own cited page.",
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. Checked against the cited albadeel page on 2026-12-05 (22:37 EET): the page's title answers «لا». Tiffany Break is made by IFFCO (UAE) and is not among the boycotted companies; the page separates it from the unrelated Turkish Break brand (page dated 2024-10-17). The old row said boycott, which the same page contradicts.",
+   "note": "Corrected during the albadeel check of the migrated rows. Old verdict (boycott, 2026-12-01) was wrong against its own cited page. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Tiffany Break — IFFCO, UAE). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Checked against the cited albadeel page on 2026-12-05 (22:37 EET): the page's title answers «لا». Tiffany Break is made by IFFCO (UAE) and is not among the boycotted companies; the page separates it from the unrelated Turkish Break brand (page dated 2024-10-17). The old row said boycott, which the same page contradicts.",
    "checkedAt": "2026-12-05",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
@@ -50758,8 +50758,8 @@
   {
    "id": "BX511-007",
    "name": "AFI (snacks, biscuits and confectionery, Egypt)",
-   "bo": "no",
-   "tier": "egypt-local-verified",
+   "bo": "yes",
+   "tier": "owner-ruling",
    "action": "add",
    "owner": "AFI - Egyptian FMCG manufacturer since 2003, plant of 53,000 sqm in an Egyptian industrial zone; Agthia Group (Abu Dhabi) holds a majority",
    "sources": [
@@ -50771,8 +50771,8 @@
     "AFI",
     "أفي"
    ],
-   "note": "Ruled from the company's own about page (BX511-07). It says AFI is «founded in 2003 and became a leading Snacks, Biscuits and Confectionery manufacturer ... with a vast facility over a size of 53,000 sqm in a prominent location in one of the biggest industrial zones in Egypt». Ownership note: Agthia Group of Abu Dhabi took a majority holding, reported by Just Food, and an Emirati parent is not a boycotted entity under the adopted rule, so the verdict stays NO either way.",
-   "tier_basis": "Ruled from the company's own about page (BX511-07). It says AFI is «founded in 2003 and became a leading Snacks, Biscuits and Confectionery manufacturer ... with a vast facility over a size of 53,000 sqm in a prominent location in one of the biggest industrial zones in Egypt». Ownership note: Agthia Group of Abu Dhabi took a majority holding, reported by Just Food, and an Emirati parent is not a boycotted entity under the adopted rule, so the verdict stays NO either way.",
+   "note": "Ruled from the company's own about page (BX511-07). It says AFI is «founded in 2003 and became a leading Snacks, Biscuits and Confectionery manufacturer ... with a vast facility over a size of 53,000 sqm in a prominent location in one of the biggest industrial zones in Egypt». Ownership note: Agthia Group of Abu Dhabi took a majority holding, reported by Just Food, and an Emirati parent is not a boycotted entity under the adopted rule, so the verdict stays NO either way. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (AFI — Agthia Group, Abu Dhabi). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: Ruled from the company's own about page (BX511-07). It says AFI is «founded in 2003 and became a leading Snacks, Biscuits and Confectionery manufacturer ... with a vast facility over a size of 53,000 sqm in a prominent location in one of the biggest industrial zones in Egypt». Ownership note: Agthia Group of Abu Dhabi took a majority holding, reported by Just Food, and an Emirati parent is not a boycotted entity under the adopted rule, so the verdict stays NO either way.",
    "sourceGrade": "company-own-page",
    "sourceGradeBasis": "Only source is afi-eg.com. Grade: company own page."
   },
@@ -53199,7 +53199,7 @@
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. جنسية الشركة: إماراتية — Delancey مقرها الشارقة. Wholesale listing gives a UAE head office and a +971 number; not a company statement, so medium.",
    "checkedAt": "2026-12-17",
-   "note": "Wholesale listing gives a UAE head office and a +971 number; not a company statement, so medium.",
+   "note": "Wholesale listing gives a UAE head office and a +971 number; not a company statement, so medium. 2026-12-17 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Delancey sits at Sharjah Media City, a free zone: a registration address, not an origin. Ambiguous. The verdict stays NO.",
    "tierSource": "transcript",
    "sourceGrade": "directory",
    "sourceGradeBasis": "evidence_class recorded by the 17 December 2026 verdict pass; confidence medium"
@@ -53879,7 +53879,7 @@
    "name": "LOS PINOS",
    "display": "LOS PINOS",
    "aliases": [],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Venus Group Food Stuff Trading (UAE)",
    "action": "add",
    "sources": [
@@ -53887,10 +53887,10 @@
     "https://www.linkedin.com/posts/venus-group-food-stuff-trading_los"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. جنسية الشركة: إماراتية — Los Pinos تُباع من Venus Group في الإمارات. UAE retail and the trading company's own post; no owner statement, so medium.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (LOS PINOS — Venus Group Food Stuff Trading, UAE). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: جنسية الشركة: إماراتية — Los Pinos تُباع من Venus Group في الإمارات. UAE retail and the trading company's own post; no owner statement, so medium.",
    "checkedAt": "2026-12-17",
-   "note": "UAE retail and the trading company's own post; no owner statement, so medium.",
+   "note": "UAE retail and the trading company's own post; no owner statement, so medium. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "sourceGrade": "retailer-listing",
    "sourceGradeBasis": "evidence_class recorded by the 17 December 2026 verdict pass; confidence medium"
@@ -53952,7 +53952,7 @@
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. جنسية الشركة: إماراتية — Primo's مقرها الإمارات وفرعها في المعادي. Wholesale profile gives a UAE head office and an Egypt branch in Maadi; no owner statement, so medium.",
    "checkedAt": "2026-12-17",
-   "note": "Wholesale profile gives a UAE head office and an Egypt branch in Maadi; no owner statement, so medium.",
+   "note": "Wholesale profile gives a UAE head office and an Egypt branch in Maadi; no owner statement, so medium. 2026-12-17 (BX711): not Emirati by origin under R-17, so R-18 does not apply — Primo's is recorded as «UAE head office; Cairo branch» and nothing states where the company is from. Ambiguous. The verdict stays NO.",
    "tierSource": "transcript",
    "sourceGrade": "directory",
    "sourceGradeBasis": "evidence_class recorded by the 17 December 2026 verdict pass; confidence medium"
@@ -54315,7 +54315,7 @@
    "name": "Aqua Premium",
    "display": "Aqua Premium",
    "aliases": [],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Aqua Premium Foods (UAE, with Egypt operations)",
    "action": "add",
    "sources": [
@@ -54323,10 +54323,10 @@
     "https://www.pureosho-trading.com/aqua-premium"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. جنسية الشركة: إماراتية — Aqua Premium Foods (الإمارات ومصر). Own site covers UAE and Egypt; a UAE wholesaler also lists the brand. UAE is not a boycotted nationality.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Aqua Premium — Aqua Premium Foods, UAE). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: جنسية الشركة: إماراتية — Aqua Premium Foods (الإمارات ومصر). Own site covers UAE and Egypt; a UAE wholesaler also lists the brand. UAE is not a boycotted nationality.",
    "checkedAt": "2026-12-17",
-   "note": "Own site covers UAE and Egypt; a UAE wholesaler also lists the brand. UAE is not a boycotted nationality.",
+   "note": "Own site covers UAE and Egypt; a UAE wholesaler also lists the brand. UAE is not a boycotted nationality. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "sourceGrade": "company-own-page",
    "sourceGradeBasis": "evidence_class recorded by the 17 December 2026 verdict pass; confidence medium"
@@ -54809,7 +54809,7 @@
    "name": "Arshia Singh",
    "display": "Arshia Singh",
    "aliases": [],
-   "bo": "no",
+   "bo": "yes",
    "owner": "DouArt Bakery Products Manufacturing L.L.C (UAE)",
    "action": "add",
    "sources": [
@@ -54817,10 +54817,10 @@
     "https://nutrifoodindex.com/product/protein-bread-6229920003432"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. جنسية الشركة: إماراتية — صاحب العلامة DouArt Bakery Products Manufacturing L.L.C في الإمارات. The person named on the brand is the owner of a UAE bakery manufacturer; the product record shows it sold in Egypt. Medium because LinkedIn is the only ownership source.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Arshia Singh — DouArt Bakery Products Manufacturing, UAE). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: جنسية الشركة: إماراتية — صاحب العلامة DouArt Bakery Products Manufacturing L.L.C في الإمارات. The person named on the brand is the owner of a UAE bakery manufacturer; the product record shows it sold in Egypt. Medium because LinkedIn is the only ownership source.",
    "checkedAt": "2026-12-17",
-   "note": "The person named on the brand is the owner of a UAE bakery manufacturer; the product record shows it sold in Egypt. Medium because LinkedIn is the only ownership source.",
+   "note": "The person named on the brand is the owner of a UAE bakery manufacturer; the product record shows it sold in Egypt. Medium because LinkedIn is the only ownership source. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "sourceGrade": "directory",
    "sourceGradeBasis": "evidence_class recorded by the 17 December 2026 verdict pass; confidence medium"
@@ -55834,7 +55834,7 @@
    "name": "Big Ramy",
    "display": "Big Ramy",
    "aliases": [],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Nature's Rule (Abu Dhabi, UAE) - Big Ramy Labs Egypt",
    "action": "add",
    "sources": [
@@ -55842,10 +55842,10 @@
     "https://www.altasemper.com/investments/natures-rule/"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. nationality: UAE-based owner, no US or Israeli ownership",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Big Ramy — Nature's Rule, Abu Dhabi). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: nationality: UAE-based owner, no US or Israeli ownership",
    "checkedAt": "2026-12-15",
-   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.",
+   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "sourceGrade": "owner terms page + investor portfolio",
    "sourceGradeBasis": "source_grade recorded by the previous pass"
@@ -55980,17 +55980,17 @@
    "name": "Neubar",
    "display": "Neubar",
    "aliases": [],
-   "bo": "no",
+   "bo": "yes",
    "owner": "International Foodstuffs Co. LLC (IFFCO), Sharjah, UAE",
    "action": "add",
    "sources": [
     "https://ised-isde.canada.ca/cipo/trademark-search/2318866"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. nationality: UAE company, no US or Israeli ownership",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Neubar — IFFCO, Sharjah). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: nationality: UAE company, no US or Israeli ownership",
    "checkedAt": "2026-12-15",
-   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.",
+   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "sourceGrade": "trademark register (CIPO)",
    "sourceGradeBasis": "source_grade recorded by the previous pass"
@@ -56235,7 +56235,7 @@
    "name": "Hunter's Gourmet",
    "display": "Hunter's Gourmet",
    "aliases": [],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Hunter Foods, Dubai, United Arab Emirates",
    "action": "add",
    "sources": [
@@ -56243,10 +56243,10 @@
     "https://www.hunterfoods.com/brand/hunters-gourmet/"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. nationality: UAE manufacturer; independent source: free-zone authority record of the UAE company",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Hunter's Gourmet — Hunter Foods, Dubai). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: nationality: UAE manufacturer; independent source: free-zone authority record of the UAE company",
    "checkedAt": "2026-12-15",
-   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.",
+   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "sourceGrade": "registry-or-filing",
    "sourceGradeBasis": "source_grade recorded by the previous pass"
@@ -56866,7 +56866,7 @@
    "name": "Red Rex",
    "display": "Red Rex",
    "aliases": [],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Nature's Rule (Abu Dhabi, UAE) - Big Ramy Labs, Red Rex brand",
    "action": "add",
    "sources": [
@@ -56875,10 +56875,10 @@
     "https://www.altasemper.com/investments/natures-rule/"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. nationality: UAE-based owner, no US or Israeli ownership",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Red Rex — Nature's Rule, Abu Dhabi). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: nationality: UAE-based owner, no US or Israeli ownership",
    "checkedAt": "2026-12-16",
-   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.",
+   "note": "Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
    "tierSource": "transcript",
    "sourceGrade": "press + owner terms + investor portfolio",
    "sourceGradeBasis": "source_grade recorded by the previous pass"
@@ -59472,7 +59472,7 @@
     "Hunter's Gourmet",
     "هنترز جورميه"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Hunter Foods LLC (Dubai, UAE) — Hunter's Gourmet",
    "action": "add",
    "sources": [
@@ -59480,11 +59480,11 @@
     "https://www.amazon.eg/-/en/Hunters-Gourmet-Cooked-Potato-Chips/dp/B07PJ7RB5K"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. nationality: Emirati — Hunter Foods' own profile says it is based in Dubai, U.A.E., since 1985; Hunter's Gourmet hand-cooked chips are sold in Egypt through Amazon.eg.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (هنترز — Hunter Foods LLC, Dubai). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: nationality: Emirati — Hunter Foods' own profile says it is based in Dubai, U.A.E., since 1985; Hunter's Gourmet hand-cooked chips are sold in Egypt through Amazon.eg.",
    "checkedAt": "2026-12-17",
-   "note": "Catalogue token «هنترز» is Hunter's Gourmet hand-cooked chips (Korean pepper flavour). UAE company, so not boycotted.",
-   "tierSource": "verdict pass 17 Dec 2026 (BX701)",
+   "note": "Catalogue token «هنترز» is Hunter's Gourmet hand-cooked chips (Korean pepper flavour). UAE company, so not boycotted. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
+   "tierSource": "transcript",
    "sourceGrade": "company-own-page + retail listing",
    "sourceGradeBasis": "Hunter Foods' own overview page plus the Egyptian retail listing; confidence high"
   },
@@ -59920,18 +59920,18 @@
    "name": "Emirates Gardens (cheese, Abu Dhabi)",
    "display": "Emirates Gardens",
    "aliases": [],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Emirates Gardens Agricultural Sole Proprietorship L.L.C. (Abu Dhabi, UAE)",
    "action": "add",
    "sources": [
     "https://emirates-gardens.com/en/contact.php"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. nationality: Emirati — the company's own contact page gives an Abu Dhabi address, a UAE phone and a UAE PO box.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company that owns the brand is Emirati (Emirates Gardens — Abu Dhabi agricultural company). Ahmed ruled on 17 December 2026 that the UAE is counted with the boycott and that an Emirati company is boycotted (R-18). Ownership evidence: nationality: Emirati — the company's own contact page gives an Abu Dhabi address, a UAE phone and a UAE PO box.",
    "checkedAt": "2026-12-17",
-   "note": "Catalogue token «Emirates Gardens» is the Abu Dhabi dairy company's cheese. Emirati, so not boycotted. Not the «Emirates» row, which is a different company.",
-   "tierSource": "verdict pass 17 Dec 2026 (BX706)",
+   "note": "Catalogue token «Emirates Gardens» is the Abu Dhabi dairy company's cheese. Emirati, so not boycotted. Not the «Emirates» row, which is a different company. 2026-12-17 (BX711): verdict moved NO -> YES on R-18 — Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Owner and sources unchanged; only the factor the verdict turns on changed.",
+   "tierSource": "transcript",
    "sourceGrade": "company-own-page",
    "sourceGradeBasis": "The company's own contact page with the Abu Dhabi address; confidence high"
   },
