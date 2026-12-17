@@ -36,7 +36,6 @@ export function cleanPricingPatch(input = {}) {
   patch.paypalEnabled = input.paypalEnabled !== false
   const text = (value, max) => String(value ?? '').trim().slice(0, max)
   patch.instapayHandle = text(input.instapayHandle, 120)
-  patch.paymentEmails = text(input.paymentEmails, 300)
   patch.note = text(input.note, 300)
   const paypalUrl = text(input.paypalUrl, 300)
   if (paypalUrl && !/^https:\/\/[^\s]+$/i.test(paypalUrl)) return { error: 'رابط PayPal لازم يبدأ بـ HTTPS ويكون رابط صالح.' }

@@ -80,8 +80,14 @@ test('V13.3 Payment logos, hidden-by-default Pro plans, mailto proof & paymentRe
   assert.ok(logos.includes('InstaPayLogo') && logos.includes('PayPalLogo'))
   assert.ok(app.includes('InstaPayLogo') && app.includes('PayPalLogo'))
   assert.ok(rules.includes('match /paymentRequests/{rid}'))
-  assert.ok(ap.includes('showPlans: false') && ap.includes('paymentEmails') && ap.includes('paymentRequests'))
-  assert.ok(sc.includes('showPlans: false') && sc.includes('mailto:') && (sc.includes('paymentRequests') || sc.includes('submit_payment_proof')))
+  // Ahmed, 17 December 2026: the two email buttons and the paymentEmails list came off both screens. The receipt is
+  // uploaded inside the app and retried there, so no mail path is offered any more. The assertions below keep the
+  // parts that still describe the product — plans hidden by default, and the proof still landing in paymentRequests —
+  // and now pin the removal instead of the old mailto fallback.
+  assert.ok(ap.includes('showPlans: false') && ap.includes('paymentRequests'))
+  assert.equal(ap.includes('paymentEmails'), false)
+  assert.ok(sc.includes('showPlans: false') && (sc.includes('paymentRequests') || sc.includes('submit_payment_proof')))
+  assert.equal(sc.includes('mailto:'), false)
   assert.equal(sc.includes('فودافون كاش'), false)
   assert.equal(ap.includes('فودافون كاش'), false)
 })

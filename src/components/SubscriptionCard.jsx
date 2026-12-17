@@ -10,7 +10,7 @@ import { failureText } from '../utils/failureText'
 import { useEffect, useRef, useState } from 'react'
 import { onAuthStateChanged } from 'firebase/auth'
 import { collection, doc, getDocFromServer, getDocsFromServer, limit, onSnapshot, orderBy, query, where } from 'firebase/firestore'
-import { Crown, CheckCircle2, Clock, AlertTriangle, Mail, Ticket, ExternalLink, ChevronDown, ChevronUp, Copy, Upload, Send } from 'lucide-react'
+import { Crown, CheckCircle2, Clock, AlertTriangle, Ticket, ExternalLink, ChevronDown, ChevronUp, Upload, Send } from 'lucide-react'
 import { auth, db, ensureAuth } from '../firebase'
 import { instapayUrlFor, paypalUrlFor } from '../utils/paymentLinks.js'
 import { redeemPromoCode, useSubscription } from '../utils/pro'
@@ -153,7 +153,6 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     ...PLAN_PRICES,
     instapayHandle: '',
     paypalUrl: '',
-    paymentEmails: 'rafeeqapp.eg@gmail.com, iamahmedgamal.ag@gmail.com',
     note: ''
   })
   const [selPlan, setSelPlan] = useState('monthly')
@@ -163,7 +162,6 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
   const [proofBusy, setProofBusy] = useState(false)
   const pendingProof = useRef(null)
   const proofLock = useRef(false)
-  const [lastProofText, setLastProofText] = useState('')
   const onAndroid = isAndroidApp()
   const [playPlans, setPlayPlans] = useState([])
   const [playBusy, setPlayBusy] = useState(false)
@@ -354,43 +352,15 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
       if (!r.ok || !j.ok || !j.requestId) throw new Error(j.error || pt('تعذر تأكيد حفظ طلب الدفع'))
       pendingProof.current = null
 
-      const recipients = String(pricing.paymentEmails || 'rafeeqapp.eg@gmail.com').split(/[,\s]+/).map(x => x.trim()).filter(Boolean).join(',')
-      const bodyText = `رقم الطلب: ${j.requestId}\nالحساب المحول منه: ${payerAccount.trim()}\nالباقة: ${planDetails.label} (${amountVal} ${currencyVal})`
-      setLastProofText(bodyText)
       setPayerAccount('')
       setReceiptData('')
-      setMsg({ type: 'ok', text: j.duplicate ? duplicateProofText({ requestId: j.requestId, previousStatus: j.previousStatus, lang }) : `${pt('اتسجل طلب الدفع ({requestId}) للمراجعة. المراجعة يدوية، وهنبعتلك أول ما تخلص.', { requestId: j.requestId })} ${pt('إيميل الدعم: {email}', { email: recipients })}` })
+      setMsg({ type: 'ok', text: j.duplicate ? duplicateProofText({ requestId: j.requestId, previousStatus: j.previousStatus, lang }) : `${pt('اتسجل طلب الدفع ({requestId}) للمراجعة. المراجعة يدوية، وهنبعتلك أول ما تخلص.', { requestId: j.requestId })}` })
     } catch (err) {
       setMsg({ type: 'err', text: failureText(err, lang, lang==='en'?'The payment request was not saved. Try again.':'طلب الدفع ما اتسجلش. جرّب تاني.') })
     } finally {
       proofLock.current = false
       setProofBusy(false)
     }
-  }
-
-  const openEmailFallback = () => {
-    const u = auth.currentUser
-    const typedAccount = payerAccount.trim()
-    const accountLine = typedAccount || (u?.email ? `${u.email} (اكتب هنا رقم/حساب إنستا باي المحول منه)` : '(اكتب هنا حساب إنستا باي أو الرقم المحول منه)')
-    const methodLabel = selMethod === 'paypal' ? 'PayPal' : 'InstaPay'
-    const amountVal = selMethod === 'paypal' ? `${planDetails.usd} USD` : `${planDetails.egp} ج.م`
-    const recipients = String(pricing.paymentEmails || 'rafeeqapp.eg@gmail.com').split(/[,\s]+/).map(x => x.trim()).filter(Boolean).join(',')
-    const subject = encodeURIComponent(`[Rafeeq Pro] إثبات دفع باقة ${planDetails.label} (${amountVal})`)
-    const bodyText = lastProofText || [
-      `الحساب المحول منه (${methodLabel}): ${accountLine}`,
-      `الباقة المطلوبة: ${planDetails.label} (${amountVal})`,
-      u?.email ? `إيميل حسابي في تطبيق رفيق: ${u.email}` : '',
-      u?.uid ? `معرف الحساب (UID): ${u.uid}` : '',
-      'مرفق صورة إيصال التحويل للتفعيل.'
-    ].filter(Boolean).join('\n')
-    try { navigator.clipboard?.writeText(recipients) } catch {}
-    window.open(`mailto:${recipients}?subject=${subject}&body=${encodeURIComponent(bodyText)}`, '_system')
-    setMsg({
-      type: 'ok',
-      text: typedAccount
-        ? pt('تم تجهيز الإيميل ببيانات التحويل ونسخ عنوان الدعم ({recipients}).', { recipients })
-        : pt('تم فتح الإيميل ونسخ عنوان الدعم ({recipients}) — لا تنس كتابة حساب إنستا باي المحول منه وإرفاق الإيصال.', { recipients })
-    })
   }
 
   return (
@@ -530,14 +500,6 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
                 <button type="button" onClick={submitDirectProof} disabled={proofBusy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-nile py-2.5 text-xs font-bold text-brass disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400">
                   <Send size={14} />{proofBusy ? pt('جاري إرسال الإثبات...') : pt('تأكيد إرسال إثبات الدفع')}
                 </button>
-                <div className="flex gap-2">
-                  <button type="button" onClick={openEmailFallback} className="flex flex-1 items-center justify-center gap-1 rounded-xl bg-paper py-1.5 text-xs font-bold text-slate-600 dark:bg-night dark:text-slate-300">
-                    <Mail size={12} /> {pt('فتح الإيميل')}
-                  </button>
-                  <button type="button" onClick={() => { const em = String(pricing.paymentEmails || 'rafeeqapp.eg@gmail.com').split(/[,\s]+/)[0]; navigator.clipboard?.writeText(em); setMsg({ type: 'ok', text: pt('تم نسخ الإيميل: {email}', { email: em }) }) }} className="flex flex-1 items-center justify-center gap-1 rounded-xl bg-paper py-1.5 text-xs font-bold text-brand dark:bg-night">
-                    <Copy size={12} /> {pt('نسخ الإيميل')}
-                  </button>
-                </div>
               </div>
               {pricing.note && <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{pt(pricing.note)}</p>}
             </div>
