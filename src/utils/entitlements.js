@@ -10,15 +10,20 @@ export const ENTITLEMENT_BOUNDS = Object.freeze({
   proNoticeLeadDays:[0,30], proNoticeFinalDays:[0,14], proNoticeAtExpiry:[0,1], proNoticeFollowUpDays:[0,30]
 })
 
-// Limits the dashboard used to publish as live that no code reads. They stay in the schema so older published
-// versions still validate, and they are no longer shown on the screen: a limit the operator can set and nothing
-// enforces reads as control the operator does not have (the same rule that removed the site banner switch).
+// Limits the dashboard used to publish as live that nothing on that screen enforces. They stay in the schema so older
+// published versions still validate, and they are no longer shown on the screen: a limit the operator can set and
+// nothing enforces reads as control the operator does not have (the same rule that removed the site banner switch).
+// One of them is not dead code — freeChildren is read, and the note under it says where.
 //   freeReminders, proReminders   the medication counters of the health hub, removed on 2026-12-11
 //   proNoticeLeadDays, proNoticeAtExpiry, proNoticeFollowUpDays
 //                                 proNotices.js reads proNoticeFinalDays only, so these three change nothing
-//   freeChildren                  nothing enforces it: the app never reads it, and api/family.js checks proMembers
-//                                 alone. Whether Free has a child limit at all is a product decision, so the number
-//                                 is off the screen until that is answered rather than pretending to be live.
+//   freeChildren                  the earlier note here said nothing enforces it and the app never reads it. That was
+//                                 wrong, and reminderEntitlements below is where it is read: selectionWithinLimit picks
+//                                 which children's medication reminders a Free account keeps, so the number does cap
+//                                 those reminders. It is not applied when a child is added — api/family.js checks
+//                                 proMembers alone for that. The key stays on this list because the dashboard still
+//                                 does not show it, which is a screen decision Muse has not answered yet, not a claim
+//                                 that the number is dead.
 export const UNWIRED_ENTITLEMENT_KEYS = Object.freeze(['freeChildren', 'freeReminders', 'proReminders', 'proNoticeLeadDays', 'proNoticeAtExpiry', 'proNoticeFollowUpDays'])
 
 // What the limits screen must not publish: a value that is not a number, or one outside the bounds the field itself
