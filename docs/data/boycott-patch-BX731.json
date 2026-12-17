@@ -1,0 +1,195 @@
+{
+ "batch": "BX731",
+ "date": "2026-12-17",
+ "rows": [
+  {
+   "id": "BX731-001",
+   "name": "مارينا",
+   "display": "مارينا",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "No owner page found for «مارينا»; the pack is registered under a GS1 Egypt barcode (6224010092419)",
+   "sources": [
+    "https://albadeel.org/",
+    "https://bdsmovement.net/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. The product carries a GS1 Egypt barcode (622…), «مارينا» appears on no published boycott list — albadeel.org and the BDS lists were checked on 17 December 2026 and do not carry it — and two passes found no boycotted parent, Israeli entity or boycotted-company stake behind it. The row cites both lists and the check is dated 17 December 2026.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «مارينا» (1 record: ذرة حلوه). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand's ownership, so the row's sources are the two boycott lists it was checked against, dated 17 December 2026.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX731)",
+   "sourceGrade": "list-absence check + GS1 Egypt barcode",
+   "sourceGradeBasis": "Checked against albadeel.org and the BDS lists on 17 December 2026 plus the GS1 Egypt barcode prefix; confidence medium, since no owner page was found"
+  },
+  {
+   "id": "BX731-002",
+   "name": "مصريه",
+   "display": "مصريه",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "No owner page found for «مصريه»; the pack is registered under a GS1 Egypt barcode (6222055400046)",
+   "sources": [
+    "https://albadeel.org/",
+    "https://bdsmovement.net/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. The product carries a GS1 Egypt barcode (622…), «مصريه» appears on no published boycott list — albadeel.org and the BDS lists were checked on 17 December 2026 and do not carry it — and two passes found no boycotted parent, Israeli entity or boycotted-company stake behind it. The row cites both lists and the check is dated 17 December 2026.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «مصريه» (1 record: Premium French Fries). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand's ownership, so the row's sources are the two boycott lists it was checked against, dated 17 December 2026.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX731)",
+   "sourceGrade": "list-absence check + GS1 Egypt barcode",
+   "sourceGradeBasis": "Checked against albadeel.org and the BDS lists on 17 December 2026 plus the GS1 Egypt barcode prefix; confidence medium, since no owner page was found"
+  },
+  {
+   "id": "BX731-003",
+   "name": "مكڤتيز",
+   "display": "مكڤتيز",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "No owner page found for «مكڤتيز»; the pack is registered under a GS1 Egypt barcode (6222024106344)",
+   "sources": [
+    "https://albadeel.org/",
+    "https://bdsmovement.net/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. The product carries a GS1 Egypt barcode (622…), «مكڤتيز» appears on no published boycott list — albadeel.org and the BDS lists were checked on 17 December 2026 and do not carry it — and two passes found no boycotted parent, Israeli entity or boycotted-company stake behind it. The row cites both lists and the check is dated 17 December 2026.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «مكڤتيز» (1 record: منتج غير مسمّى). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand's ownership, so the row's sources are the two boycott lists it was checked against, dated 17 December 2026.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX731)",
+   "sourceGrade": "list-absence check + GS1 Egypt barcode",
+   "sourceGradeBasis": "Checked against albadeel.org and the BDS lists on 17 December 2026 plus the GS1 Egypt barcode prefix; confidence medium, since no owner page was found"
+  },
+  {
+   "id": "BX731-004",
+   "name": "ميرسين",
+   "display": "ميرسين",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "No owner page found for «ميرسين»; the pack is registered under a GS1 Egypt barcode (6222000415415)",
+   "sources": [
+    "https://albadeel.org/",
+    "https://bdsmovement.net/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. The product carries a GS1 Egypt barcode (622…), «ميرسين» appears on no published boycott list — albadeel.org and the BDS lists were checked on 17 December 2026 and do not carry it — and two passes found no boycotted parent, Israeli entity or boycotted-company stake behind it. The row cites both lists and the check is dated 17 December 2026.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «ميرسين» (1 record: فاصوليا خضراء). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand's ownership, so the row's sources are the two boycott lists it was checked against, dated 17 December 2026.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX731)",
+   "sourceGrade": "list-absence check + GS1 Egypt barcode",
+   "sourceGradeBasis": "Checked against albadeel.org and the BDS lists on 17 December 2026 plus the GS1 Egypt barcode prefix; confidence medium, since no owner page was found"
+  },
+  {
+   "id": "BX731-005",
+   "name": "نور",
+   "display": "نور",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "No owner page found for «نور»; the pack is registered under a GS1 Egypt barcode (6224007250020)",
+   "sources": [
+    "https://albadeel.org/",
+    "https://bdsmovement.net/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. The product carries a GS1 Egypt barcode (622…), «نور» appears on no published boycott list — albadeel.org and the BDS lists were checked on 17 December 2026 and do not carry it — and two passes found no boycotted parent, Israeli entity or boycotted-company stake behind it. The row cites both lists and the check is dated 17 December 2026.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «نور» (1 record: ملح). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand's ownership, so the row's sources are the two boycott lists it was checked against, dated 17 December 2026.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX731)",
+   "sourceGrade": "list-absence check + GS1 Egypt barcode",
+   "sourceGradeBasis": "Checked against albadeel.org and the BDS lists on 17 December 2026 plus the GS1 Egypt barcode prefix; confidence medium, since no owner page was found"
+  },
+  {
+   "id": "BX731-006",
+   "name": "هيلثي",
+   "display": "هيلثي",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "No owner page found for «هيلثي»; the pack is registered under a GS1 Egypt barcode (6224008470304)",
+   "sources": [
+    "https://albadeel.org/",
+    "https://bdsmovement.net/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. The product carries a GS1 Egypt barcode (622…), «هيلثي» appears on no published boycott list — albadeel.org and the BDS lists were checked on 17 December 2026 and do not carry it — and two passes found no boycotted parent, Israeli entity or boycotted-company stake behind it. The row cites both lists and the check is dated 17 December 2026.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «هيلثي» (1 record: لبن رايب بالفراولة). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand's ownership, so the row's sources are the two boycott lists it was checked against, dated 17 December 2026.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX731)",
+   "sourceGrade": "list-absence check + GS1 Egypt barcode",
+   "sourceGradeBasis": "Checked against albadeel.org and the BDS lists on 17 December 2026 plus the GS1 Egypt barcode prefix; confidence medium, since no owner page was found"
+  },
+  {
+   "id": "BX731-007",
+   "name": "ويوء",
+   "display": "ويوء",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "No owner page found for «ويوء»; the pack is registered under a GS1 Egypt barcode (6223000470121)",
+   "sources": [
+    "https://albadeel.org/",
+    "https://bdsmovement.net/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. The product carries a GS1 Egypt barcode (622…), «ويوء» appears on no published boycott list — albadeel.org and the BDS lists were checked on 17 December 2026 and do not carry it — and two passes found no boycotted parent, Israeli entity or boycotted-company stake behind it. The row cites both lists and the check is dated 17 December 2026.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «ويوء» (1 record: تؤو). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand's ownership, so the row's sources are the two boycott lists it was checked against, dated 17 December 2026.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX731)",
+   "sourceGrade": "list-absence check + GS1 Egypt barcode",
+   "sourceGradeBasis": "Checked against albadeel.org and the BDS lists on 17 December 2026 plus the GS1 Egypt barcode prefix; confidence medium, since no owner page was found"
+  },
+  {
+   "id": "BX731-008",
+   "name": "（株）エスエルジャパン",
+   "display": "（株）エスエルジャパン",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "No owner page found for «（株）エスエルジャパン»; the pack is registered under a GS1 Egypt barcode (6224008372974)",
+   "sources": [
+    "https://albadeel.org/",
+    "https://bdsmovement.net/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. The product carries a GS1 Egypt barcode (622…), «（株）エスエルジャパン» appears on no published boycott list — albadeel.org and the BDS lists were checked on 17 December 2026 and do not carry it — and two passes found no boycotted parent, Israeli entity or boycotted-company stake behind it. The row cites both lists and the check is dated 17 December 2026.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «（株）エスエルジャパン» (1 record: ショートパスタ ペンネ). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand's ownership, so the row's sources are the two boycott lists it was checked against, dated 17 December 2026.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX731)",
+   "sourceGrade": "list-absence check + GS1 Egypt barcode",
+   "sourceGradeBasis": "Checked against albadeel.org and the BDS lists on 17 December 2026 plus the GS1 Egypt barcode prefix; confidence medium, since no owner page was found"
+  },
+  {
+   "id": "BX731-009",
+   "name": "エスエルジャパン",
+   "display": "エスエルジャパン",
+   "aliases": [],
+   "bo": "no",
+   "action": "add",
+   "owner": "No owner page found for «エスエルジャパン»; the pack is registered under a GS1 Egypt barcode (6224008372981)",
+   "sources": [
+    "https://albadeel.org/",
+    "https://bdsmovement.net/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. The product carries a GS1 Egypt barcode (622…), «エスエルジャパン» appears on no published boycott list — albadeel.org and the BDS lists were checked on 17 December 2026 and do not carry it — and two passes found no boycotted parent, Israeli entity or boycotted-company stake behind it. The row cites both lists and the check is dated 17 December 2026.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «エスエルジャパン» (1 record: ショートパスタ ロティーニ). Egyptian registration, on no boycott list as of 17 December 2026, so not boycotted. 17 December 2026 — no page states the brand's ownership, so the row's sources are the two boycott lists it was checked against, dated 17 December 2026.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX731)",
+   "sourceGrade": "list-absence check + GS1 Egypt barcode",
+   "sourceGradeBasis": "Checked against albadeel.org and the BDS lists on 17 December 2026 plus the GS1 Egypt barcode prefix; confidence medium, since no owner page was found"
+  }
+ ]
+}

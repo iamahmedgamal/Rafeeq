@@ -13,13 +13,13 @@
  "numbers": {
   "live_rows": 2038,
   "verdicts": {
-   "no": 1481,
+   "no": 1490,
    "yes": 949,
    "not_ruled": 1
   },
-  "pending_brands": 148,
-  "pending_records": 155,
-  "single_record_brands": 145,
+  "pending_brands": 139,
+  "pending_records": 146,
+  "single_record_brands": 136,
   "non_brand_tokens": 36,
   "non_brand_records": 43,
   "fragment_tokens": 7
@@ -27,7 +27,7 @@
  "pinned_tests": {
   "tests/sourcesPageProducts.test.mjs": {
    "field": "data.brands.length and the .read count",
-   "current": 2432
+   "current": 2441
   },
   "tests/dataDaysInWords.test.mjs": {
    "field": "register entry for src/data/boycottBrandReference.js",
@@ -3311,6 +3311,78 @@
    "tier": "egypt-local-verified",
    "owner": "No owner page found for «لبن»; the pack is registered under a GS1 Egypt barcode (6224010157279)",
    "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX731-001",
+   "name": "مارينا",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «مارينا»; the pack is registered under a GS1 Egypt barcode (6224010092419)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX731-002",
+   "name": "مصريه",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «مصريه»; the pack is registered under a GS1 Egypt barcode (6222055400046)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX731-003",
+   "name": "مكڤتيز",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «مكڤتيز»; the pack is registered under a GS1 Egypt barcode (6222024106344)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX731-004",
+   "name": "ميرسين",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «ميرسين»; the pack is registered under a GS1 Egypt barcode (6222000415415)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX731-005",
+   "name": "نور",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «نور»; the pack is registered under a GS1 Egypt barcode (6224007250020)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX731-006",
+   "name": "هيلثي",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «هيلثي»; the pack is registered under a GS1 Egypt barcode (6224008470304)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX731-007",
+   "name": "ويوء",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «ويوء»; the pack is registered under a GS1 Egypt barcode (6223000470121)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX731-008",
+   "name": "（株）エスエルジャパン",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «（株）エスエルジャパン»; the pack is registered under a GS1 Egypt barcode (6224008372974)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX731-009",
+   "name": "エスエルジャパン",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «エスエルジャパン»; the pack is registered under a GS1 Egypt barcode (6224008372981)",
+   "source": "https://albadeel.org/"
   }
  ],
  "remaining": [
@@ -4397,30 +4469,6 @@
    "priorityScore": 0
   },
   {
-   "brand": "مارينا",
-   "records": 1,
-   "samples": [
-    "ذرة حلوه"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "مصريه",
-   "records": 1,
-   "samples": [
-    "Premium French Fries"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "مكڤتيز",
-   "records": 1,
-   "samples": [
-    "منتج غير مسمّى"
-   ],
-   "priorityScore": 0
-  },
-  {
    "brand": "منضفات",
    "records": 1,
    "samples": [
@@ -4429,42 +4477,10 @@
    "priorityScore": 0
   },
   {
-   "brand": "ميرسين",
-   "records": 1,
-   "samples": [
-    "فاصوليا خضراء"
-   ],
-   "priorityScore": 0
-  },
-  {
    "brand": "نعناع",
    "records": 1,
    "samples": [
     "سكوتش"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "نور",
-   "records": 1,
-   "samples": [
-    "ملح"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "هيلثي",
-   "records": 1,
-   "samples": [
-    "لبن رايب بالفراولة"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "ويوء",
-   "records": 1,
-   "samples": [
-    "تؤو"
    ],
    "priorityScore": 0
   },
@@ -4478,26 +4494,10 @@
    "priorityScore": -10
   },
   {
-   "brand": "（株）エスエルジャパン",
-   "records": 1,
-   "samples": [
-    "ショートパスタ ペンネ"
-   ],
-   "priorityScore": -20
-  },
-  {
    "brand": "24",
    "records": 1,
    "samples": [
     "TeeMo"
-   ],
-   "priorityScore": -20
-  },
-  {
-   "brand": "エスエルジャパン",
-   "records": 1,
-   "samples": [
-    "ショートパスタ ロティーニ"
    ],
    "priorityScore": -20
   }
