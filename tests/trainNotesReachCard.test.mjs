@@ -40,7 +40,7 @@ test('a note with no words in it is nothing, not an empty line', () => {
   assert.equal(trainNoteFor(null, '2025'), null)
 })
 
-test('the note text reaches the card markup, with its source', async () => {
+test('the note text reaches the card markup, and the card prints no source line', async () => {
   const note = trainNoteFor(normalizeSiteContent(published), '2025')
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'train-note-'))
   const entry = `import React from 'react';import {renderToStaticMarkup as render} from 'react-dom/server';
@@ -55,7 +55,10 @@ export const empty=render(<TrainNoteRow note={null} lang="ar"/>);`
   })
   const { html, empty } = require(out)
   assert.ok(html.includes('القطار متوقف في طنطا 20 دقيقة.'), 'the published sentence is on the card')
-  assert.ok(html.includes('https://enr.gov.eg/notice'), 'the source the dashboard recorded travels with it')
+  // Ahmed, 9 Dec: no screen prints a source line beside a row; the citation lives on the sources page. The note
+  // still carries its source in the config, and the card does not print it.
+  assert.ok(!html.includes('https://enr.gov.eg/notice'), 'the card does not link the row to its source')
+  assert.ok(!html.includes('<a '), 'the note row is text, not a link')
   assert.equal(empty, '', 'no note, no markup')
 })
 

@@ -39,12 +39,13 @@ const classChip = on => `min-h-11 whitespace-nowrap rounded-full border px-3 tex
 // boarding departure and alighting arrival match the times the booking answer printed for that train;
 // anything that cannot be read says so in words instead of borrowing a number from somewhere else.
 // A note the dashboard published for this train, on the card it belongs to. Renders nothing at all when there is no
-// note: a heading with no sentence under it is worse than silence.
-export function TrainNoteRow({ note, lang = 'ar' }) {
+// note: a heading with no sentence under it is worse than silence. The note carries no source line: Ahmed, 9 Dec,
+// «هشيلهم من كل الشاشات، وأخلي صفحة المصادر هي المرجع الوحيد» — the citation lives on the sources page this screen
+// already links to, and noInlineSourceLines.test.mjs holds that.
+export function TrainNoteRow({ note }) {
   if (!note?.note) return null
   return <p data-testid="enr-day-train-note" className="mt-2 break-words rounded-xl bg-amber-50 px-2 py-1.5 text-xs leading-5 text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">
     {note.note}
-    {note.source && <> · <a href={note.source} target="_blank" rel="noreferrer" className="font-bold underline">{trEn('المصدر', lang)}</a></>}
   </p>
 }
 
@@ -310,7 +311,7 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
             <span>{enrPlaceAr(fromNameValue)} ← {enrPlaceAr(toNameValue)}</span>
             {durationAr(train.durationMin) && <><span aria-hidden="true">·</span><span className="inline-flex items-center gap-1"><Clock size={12} aria-hidden="true"/>{durationAr(train.durationMin)}</span></>}
           </p>
-          <TrainNoteRow note={trainNoteFor({ trainNotes }, train.no)} lang={lang}/>
+          <TrainNoteRow note={trainNoteFor({ trainNotes }, train.no)}/>
           <div className="mt-2 divide-y divide-line/70 dark:divide-night-line/70">
             {shown.map(row => (
               <div key={row.name} className="flex items-center justify-between gap-2 py-1.5 text-xs">
@@ -361,7 +362,7 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
             <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600 dark:bg-night dark:text-slate-300">{trEn('قطار', lang)} <bdi dir="ltr">{row.no}</bdi></span>
           </div>
           <p className="mt-1 text-xs font-bold text-slate-500 dark:text-slate-400">{[durationAr(row.durationMin), nothingOnSale ? '' : trEn('مش معروض للبيع دلوقتي', lang)].filter(Boolean).join(' · ')}</p>
-          <TrainNoteRow note={trainNoteFor({ trainNotes }, row.no)} lang={lang}/>
+          <TrainNoteRow note={trainNoteFor({ trainNotes }, row.no)}/>
           <ShareCardButton className="mt-2" label={trEn('شارك القطار', lang)} filename={`rafeeq-train-${row.no}.png`} title={`${trEn('قطار', lang)} ${row.no}`} spec={() => trainCardSpec({ no: row.no, from: enrPlaceAr(fromNameValue), to: enrPlaceAr(toNameValue), dateLabel: arDate(date), depart: timeCairo(row.departIso), arrive: timeCairo(row.arriveIso), duration: durationAr(row.durationMin), classes: [] })} />
         </article>)}
       </>}
