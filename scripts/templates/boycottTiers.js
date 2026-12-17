@@ -12,6 +12,12 @@ export const BOYCOTT_TIERS = {
     "kind": "boycott",
     "tone": "boycott"
   },
+  "parent-company-rule": {
+    "ar": "مقاطعة وفق قاعدة الشركة الأم: العلامة تابعة لشركة أم مقاطعة",
+    "en": "Boycotted under the parent-company rule: the brand belongs to a boycotted parent",
+    "kind": "boycott",
+    "tone": "boycott"
+  },
   "us-parent-rule": {
     "ar": "شركة أمريكية أو مملوكة لشركة أمريكية ، مقاطعة وفق قاعدة التصنيف المعتمدة (الأمريكي أو الإسرائيلي = مقاطعة)",
     "en": "American company or owned by an American parent, boycotted under the adopted classification rule",

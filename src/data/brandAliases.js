@@ -1185,7 +1185,7 @@ export const BRAND_ALIASES = {
   'olivetta': ['أوليفيتا', 'Olivetta'],
   'maram': ['مرام', 'Maram'],
   'sultanbaci': ['سلطان باجي', 'Sultan Baci'],
-  'iliada': ['إليادا', 'Iliada'],
+  'iliada': ['إليادا', 'Iliada', 'ILIADA', 'Iliaa'],
   'borges': ['بورجيس', 'Borges'],
   'rafaelsalgado': ['رافائيل سالجادو', 'Rafael Salgado'],
   'tunato': ['توناتو', 'Tunato'],
@@ -1465,6 +1465,7 @@ export const BRAND_ALIASES = {
   'notfried': ['Not Fried Foods'],
   'هنترز': ['Hunters', 'Hunter\'s Gourmet', 'هنترز جورميه', 'هنترز'],
   'florentine': ['Florentine Foods'],
+  'danisa': ['Danisa'],
   'pampers': ['بامبرز', 'Pampers'],
   'olay': ['أولاي', 'Olay'],
   'lenor': ['لينور', 'Lenor'],
@@ -1594,6 +1595,7 @@ export const BRAND_ALIASES = {
   'كريمنيفياniveacream': ['Nivea cream', 'كريم نيفيا Nivea cream'],
   'كيندرkinderchocolate': ['كيندر Kinder Chocolate'],
   'ليجوريliguori': ['Liguori', 'ليجوري Liguori'],
+  'dacobello': ['Daco Bello', 'Dacco bello'],
 }
 const aliasKey = value => String(value || '').normalize('NFKD').replace(/\+/g, 'plus').replace(/\p{M}/gu, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
 export const normalizeBrandAlias = aliasKey

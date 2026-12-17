@@ -13,6 +13,7 @@ export const PRIMARY_VERDICTS = [
   ['not-boycotted-verified', 'مش مشمول (اتأكد)'],
 ]
 export const WIDER_VERDICTS = [
+  ['parent-company-rule', 'قاعدة الشركة الأم المقاطعة'],
   ['us-parent-rule', 'قاعدة الشركة الأم الأمريكية'],
   ['albadeel-boycott-list', 'قائمة البديل'],
   ['community-boycott-list', 'قائمة مقاطعة مجتمعية'],

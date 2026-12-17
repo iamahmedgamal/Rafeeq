@@ -1,0 +1,234 @@
+{
+ "batch": "BX702",
+ "date": "2026-12-17",
+ "rows": [
+  {
+   "id": "BX702-001",
+   "name": "Lacura (ALDI own brand, Germany)",
+   "display": "Lacura",
+   "aliases": [],
+   "bo": "no",
+   "owner": "ALDI Nord (Germany) — Lacura is its own cosmetics brand",
+   "action": "add",
+   "sources": [
+    "https://www.aldi-nord.de/sortiment/aldi-eigenmarken/lacura.html"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. nationality: German — ALDI Nord's own site lists Lacura as its cosmetics own-brand («Die Kosmetik-Eigenmarke bei ALDI Nord»). German retailer, no US or Israeli owner in the record.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Lacura» is ALDI's own cosmetics brand. German, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX702)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "ALDI Nord's own brand page names Lacura as its own brand; confidence high"
+  },
+  {
+   "id": "BX702-002",
+   "name": "Damla (Tayaş Gıda, Turkey)",
+   "display": "Damla",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Tayaş Gıda (Turkey) — Damla is its soft-candy brand",
+   "action": "add",
+   "sources": [
+    "https://www.tayas.com.tr/urunler/kategori/sekerler/yumusak-sekerler/damla/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. nationality: Turkish — Tayaş Gıda's own product page carries Damla under its soft-candy range. Turkish company, no US or Israeli owner in the record.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Damla» is Tayaş's sour-belt candy. Turkish, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX702)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Tayaş Gıda's own product page for Damla; confidence high"
+  },
+  {
+   "id": "BX702-003",
+   "name": "Dacco bello (Daco Bello, France)",
+   "display": "Dacco bello",
+   "aliases": [
+    "Daco Bello"
+   ],
+   "bo": "no",
+   "owner": "Daco Bello (France) — dried fruit and nuts, since 1974",
+   "action": "add",
+   "sources": [
+    "https://dacobello.com/pages/amandes-de-france",
+    "https://dacobello.com/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. nationality: French — the company's own site presents Daco Bello as a French dried-fruit house since 1974, built on a French almond supply chain («Amandes de France»). French company, no US or Israeli owner in the record.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Dacco bello» is the French Daco Bello dried-fruit brand (blanched almonds). French, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX702)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Daco Bello's own site states the 1974 French company and the French almond chain; confidence high"
+  },
+  {
+   "id": "BX702-004",
+   "name": "Iliaa (ILIADA, Agrovim, Greece)",
+   "display": "Iliaa",
+   "aliases": [
+    "ILIADA",
+    "Iliada"
+   ],
+   "bo": "no",
+   "owner": "Agrovim S.A. (Greece) — ILIADA is its olive-oil brand",
+   "action": "add",
+   "sources": [
+    "https://www.agrovim.gr/iliada-olive-oil/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. nationality: Greek — Agrovim's own site carries ILIADA olive oils and olives. Greek company, no US or Israeli owner in the record.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Iliaa» is the Greek ILIADA extra-virgin olive oil (the pack carries «Iliaaa»). Greek, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX702)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Agrovim's own ILIADA page; confidence high"
+  },
+  {
+   "id": "BX702-005",
+   "name": "Donath (Donath-Mühle, Germany)",
+   "display": "Donath",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Donath-Mühle, Bad Wörishofen (Germany)",
+   "action": "add",
+   "sources": [
+    "https://donath-muehle.de/"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. nationality: German — Donath-Mühle's own site is the Bad Wörishofen mill, organic and biodynamic for over 70 years. German company, no US or Israeli owner in the record.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Donath» is Donath-Mühle's oats. German, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX702)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The mill's own site names Bad Wörishofen and the 70-year organic mill; confidence high"
+  },
+  {
+   "id": "BX702-006",
+   "name": "danisa (Danisa butter cookies, Mayora, Indonesia)",
+   "display": "danisa",
+   "aliases": [
+    "Danisa"
+   ],
+   "bo": "no",
+   "owner": "Mayora Group (Indonesia) — Danisa is its butter-cookie brand",
+   "action": "add",
+   "sources": [
+    "https://www.mayora.com/en/our-brands/biscuit/danisa"
+   ],
+   "price_source": null,
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. nationality: Indonesian — Mayora's own brand page carries Danisa butter cookies. Indonesian company, no US or Israeli owner in the record.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «danisa» is Mayora's Danisa butter cookies (a Danish recipe made by the Indonesian group, not a Danish company). Indonesian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX702)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Mayora's own brand page; confidence high"
+  },
+  {
+   "id": "BX702-007",
+   "name": "Empower (electrolyte drinks, Egypt)",
+   "display": "Empower",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Empower (Egypt)",
+   "action": "add",
+   "sources": [
+    "https://empower.eg/pages/about-us"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — the brand's own about page describes Egyptian-made hydration drinks and Egyptian craftsmanship.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Empower» is the Egyptian electrolyte drink. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX702)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The brand's own about page; confidence high"
+  },
+  {
+   "id": "BX702-008",
+   "name": "Golden Nuts (Egypt)",
+   "display": "Golden Nuts",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Golden Nuts for Agricultural Development (Abu Hammad, Sharqia, Egypt)",
+   "action": "add",
+   "sources": [
+    "https://goldenuts-egy.com/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — the company's own site gives an Egyptian address and phone (Abu Hammad, Sharqia) and sells peanuts and nuts from Egyptian agriculture.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Golden Nuts» is the Egyptian nut company. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX702)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The company's own site with its Sharqia address; confidence high"
+  },
+  {
+   "id": "BX702-009",
+   "name": "Good Inside (prebiotic water, Egypt)",
+   "display": "Good Inside",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Good Inside (Egypt)",
+   "action": "add",
+   "sources": [
+    "https://www.goodinside.life/ar/pages/about-us"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — the brand's own about page calls it Egypt's first prebiotic-fibre water and marks it «صنع في مصر».",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Good Inside» is the Egyptian prebiotic water. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX702)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The brand's own about page with the made-in-Egypt line; confidence high"
+  },
+  {
+   "id": "BX702-010",
+   "name": "Hot & Crispy (IFCG, Egypt)",
+   "display": "Hot & Crispy",
+   "aliases": [],
+   "bo": "no",
+   "owner": "IFCG (Egypt) — Hot & Crispy is its potato-wedge line",
+   "action": "add",
+   "sources": [
+    "https://ifcgegypt.com/product/hot-crispy-wedges/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — IFCG's own site carries the Hot & Crispy wedges as one of its products, from an Egyptian food company.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Hot & Crispy» is IFCG's frozen potato-wedge line. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX702)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "IFCG's own product page; confidence medium-high"
+  },
+  {
+   "id": "BX702-011",
+   "name": "Las Vegan (Egypt)",
+   "display": "Las Vegan",
+   "aliases": [],
+   "bo": "no",
+   "owner": "Las Vegan (Egypt, founded 2021)",
+   "action": "add",
+   "sources": [
+    "https://lasvegan.io/"
+   ],
+   "price_source": null,
+   "tier": "egypt-local-verified",
+   "tier_basis": "NO. nationality: Egyptian — the brand's own site describes a plant-based food business starting its work in Egypt.",
+   "checkedAt": "2026-12-17",
+   "note": "Catalogue token «Las Vegan» is the Egyptian plant-based meat brand. Egyptian, so not boycotted.",
+   "tierSource": "verdict pass 17 Dec 2026 (BX702)",
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "The brand's own site; confidence medium-high"
+  }
+ ]
+}

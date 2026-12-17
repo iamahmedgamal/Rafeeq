@@ -15,16 +15,15 @@ test('the product and brand counts are pinned to the data', () => {
   assert.equal(data.products.filter(r => r.read).length, 375)
   // 1,997 brand rows from the corpus plus the one Open Food Facts summary row. The BX601 verdict batch
   // (17 December 2026) added 124 rows, the BX541 batch added 207 the BX701 pass added 12 and BX702 retired two duplicate rows (Veet Pure, Wilkinson), so the numbers below moved with them.
-  assert.equal(data.brands.length, 2008)
-  assert.equal(data.brands.filter(r => r.read).length, 2008)
-  // Three brands have no page and say so: «صنع في مصر» and «السركه», whose first source is a plain-http
+  assert.equal(data.brands.length, 2017)
+  assert.equal(data.brands.filter(r => r.read).length, 2017)
+  // Two brands have no page and say so: «صنع في مصر» and «السركه», whose first source is a plain-http
   // page on a host that serves no TLS (badawygroup.net, expoegypt.gov.eg — both already in the
-  // brand-reference allowlist), so the sources page prints no link even though the row cites a page; and
-  // Puritan's Pride, whose citation was removed as wrong in BX-CITE-01 and whose verdict is held for a
-  // decision (its owner is Nestlé Health Science, which does not support the US-parent basis it carries).
-  // Flake and Milky Way left this set on 17 December 2026 (BX702) with real pages, and the duplicate
-  // Veet Pure and Wilkinson rows were retired into the rows that already answered them.
-  assert.equal(data.brands.filter(r => !r.url).length, 3, 'three brands have no page and say so')
+  // brand-reference allowlist), so the sources page prints no link even though the row cites a page.
+  // Puritan's Pride left this set on 17 December 2026 when BX702 sourced it to Nestlé Health Science's
+  // own brand page; Flake and Milky Way left it the same day with real pages, and four duplicate rows
+  // (Veet Pure, Wilkinson, Dacco bello, Iliaa) were retired into the rows that already answered them.
+  assert.equal(data.brands.filter(r => !r.url).length, 2, 'two brands have no page and say so')
   assert.equal(data.offSummary.count, 2562)
   assert.equal(data.offSummary.read, '2026-12-01')
   assert.deepEqual(data.offSummary.earlier, ['2026-11-21', '2026-11-22', '2026-11-26'])

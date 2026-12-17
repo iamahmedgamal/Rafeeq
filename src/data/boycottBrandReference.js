@@ -15,6 +15,12 @@ export const BOYCOTT_TIERS = {
     "kind": "boycott",
     "tone": "boycott"
   },
+  "parent-company-rule": {
+    "ar": "مقاطعة وفق قاعدة الشركة الأم: العلامة تابعة لشركة أم مقاطعة",
+    "en": "Boycotted under the parent-company rule: the brand belongs to a boycotted parent",
+    "kind": "boycott",
+    "tone": "boycott"
+  },
   "us-parent-rule": {
     "ar": "شركة أمريكية أو مملوكة لشركة أمريكية ، مقاطعة وفق قاعدة التصنيف المعتمدة (الأمريكي أو الإسرائيلي = مقاطعة)",
     "en": "American company or owned by an American parent, boycotted under the adopted classification rule",
@@ -12380,7 +12386,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.agrovim.gr/iliada-olive-oil/',
     checkedAt: '2026-12-05',
-    note: 'New brand from the Carrefour Egypt olive-oil shelf read on 5 December 2026, diffed against the live corpus before research. No price_source: the brand was read on a Carrefour Egypt search page, not a product page, so no price is recorded.',
+    note: 'New brand from the Carrefour Egypt olive-oil shelf read on 5 December 2026, diffed against the live corpus before research. No price_source: the brand was read on a Carrefour Egypt search page, not a product page, so no price is recorded. 17 December 2026 (BX702): the catalogue spelling «Iliaa» resolves here; no verdict or source change.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -15218,7 +15224,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.ui-investissement.com/investissement/daco-bello/',
     checkedAt: '2026-12-15',
-    note: 'Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source.',
+    note: 'Carried from the previous verdict pass (verdicts-c22cc937.csv, 16 December 2026); converted to the corpus row shape on 17 December 2026 with no change to the verdict or the source. 17 December 2026 (BX702): the catalogue spelling «Dacco bello» resolves to this row; the company\'s own site was added as a second source (it states the 1974 French dried-fruit house and the French almond chain). Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -19020,6 +19026,96 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'verdict pass 17 Dec 2026 (BX701)'
   },
   {
+    id: 'BX702-001',
+    brand: 'Lacura',
+    company: 'ALDI Nord (Germany) — Lacura is its own cosmetics brand',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.aldi-nord.de/sortiment/aldi-eigenmarken/lacura.html',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Lacura» is ALDI\'s own cosmetics brand. German, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX702)'
+  },
+  {
+    id: 'BX702-002',
+    brand: 'Damla',
+    company: 'Tayaş Gıda (Turkey) — Damla is its soft-candy brand',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.tayas.com.tr/urunler/kategori/sekerler/yumusak-sekerler/damla/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Damla» is Tayaş\'s sour-belt candy. Turkish, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX702)'
+  },
+  {
+    id: 'BX702-005',
+    brand: 'Donath',
+    company: 'Donath-Mühle, Bad Wörishofen (Germany)',
+    tier: 'not-boycotted-verified',
+    source: 'https://donath-muehle.de/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Donath» is Donath-Mühle\'s oats. German, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX702)'
+  },
+  {
+    id: 'BX702-006',
+    brand: 'danisa',
+    company: 'Mayora Group (Indonesia) — Danisa is its butter-cookie brand',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.mayora.com/en/our-brands/biscuit/danisa',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «danisa» is Mayora\'s Danisa butter cookies (a Danish recipe made by the Indonesian group, not a Danish company). Indonesian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX702)'
+  },
+  {
+    id: 'BX702-007',
+    brand: 'Empower',
+    company: 'Empower (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://empower.eg/pages/about-us',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Empower» is the Egyptian electrolyte drink. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX702)'
+  },
+  {
+    id: 'BX702-008',
+    brand: 'Golden Nuts',
+    company: 'Golden Nuts for Agricultural Development (Abu Hammad, Sharqia, Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://goldenuts-egy.com/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Golden Nuts» is the Egyptian nut company. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX702)'
+  },
+  {
+    id: 'BX702-009',
+    brand: 'Good Inside',
+    company: 'Good Inside (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://www.goodinside.life/ar/pages/about-us',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Good Inside» is the Egyptian prebiotic water. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX702)'
+  },
+  {
+    id: 'BX702-010',
+    brand: 'Hot & Crispy',
+    company: 'IFCG (Egypt) — Hot & Crispy is its potato-wedge line',
+    tier: 'egypt-local-verified',
+    source: 'https://ifcgegypt.com/product/hot-crispy-wedges/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Hot & Crispy» is IFCG\'s frozen potato-wedge line. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX702)'
+  },
+  {
+    id: 'BX702-011',
+    brand: 'Las Vegan',
+    company: 'Las Vegan (Egypt, founded 2021)',
+    tier: 'egypt-local-verified',
+    source: 'https://lasvegan.io/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Las Vegan» is the Egyptian plant-based meat brand. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX702)'
+  },
+  {
     id: 'BX71-001',
     brand: 'Pampers',
     company: 'Procter & Gamble Co. (US)',
@@ -20302,10 +20398,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
     id: 'MIG462-077',
     brand: 'Puritan\'s Pride',
     company: 'Puritan\'s Pride (Holbrook NY; listed under Nestlé Health Science) (US)',
-    tier: 'us-parent-rule',
-    source: '',
+    tier: 'parent-company-rule',
+    source: 'https://www.nestlehealthscience.com/brands/puritans-pride',
     checkedAt: '2026-12-10',
-    note: 'Wrong citation removed 6 December 2026 (BX-CITE-01), no page exists to put in its place. albadeel carries no Puritan\'s Pride page. The Nestle water page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead. Basis check 10 December 2026 (weak-source sweep): this row has no source at all, and no readable ownership document was found for it either, so the verdict rests on the same basis as before and the row is listed for a data decision.',
+    note: 'Factor that decided it: the parent, Nestlé Health Science (Nestlé), which Ahmed ruled boycotted. Source restored 17 December 2026 (BX702): Nestlé Health Science\'s own brand page lists Puritan\'s Pride, so the page proves the ownership the rule turns on. The row was on us-parent-rule, which was the wrong basis — the parent is Swiss, not American; the verdict does not change, only the factor recorded for it. The page removed in BX-CITE-01 was a Nestlé water page for a different product and is not reused.',
     tierSource: 'inferred-from-note'
   },
   {
