@@ -14,7 +14,7 @@ import { adminApi } from './api'
 import { Button, Card, PageHeader, inputCls } from './ui'
 import { readAdminSource, sourceMessage } from './sourceStatus'
 import { productReviewBatch, PRODUCT_REVIEW_LEADS } from '../utils/productReviewBatch'
-import { dmy } from '../utils/dateFormat.js'
+import { arDate } from '../utils/dateFormat.js'
 import { orderByPriority, orderLine, ATTENTION_ORDER } from './listOrder'
 import { adminText, adminDir } from './adminI18n'
 
@@ -254,7 +254,7 @@ export default function AdminProducts({ canSetCriteria=false, canClearWatchers =
       </div>
       {preview&&(normalized?<div className="mt-3 space-y-2 rounded-xl bg-paper p-3 dark:bg-night">
         <p className="break-words font-bold">{normalized.name||normalized.nameEn}</p>
-        <p className="break-words text-sm"><bdi>{dmy(normalized.verifiedAt)}</bdi> · <a className="underline" href={normalized.source} target="_blank" rel="noreferrer">{at('مصدر بيانات المنتج')}</a></p>
+        <p className="break-words text-sm"><bdi>{arDate(normalized.verifiedAt, lang)}</bdi> · <a className="underline" href={normalized.source} target="_blank" rel="noreferrer">{at('مصدر بيانات المنتج')}</a></p>
         {normalized.campaign&&<p className="break-words text-sm"><a className="underline" href={normalized.campaignSource} target="_blank" rel="noreferrer">{normalized.campaign}</a> · {normalized.reason}</p>}
         <ProductReview product={normalized} evidence={reviewEvidence||{}} lang={lang}/>
         <label className="flex min-h-11 items-center gap-2 text-sm accent-brand"><input type="checkbox" checked={reviewed} onChange={event=>setReviewed(event.target.checked)}/> {at('راجعت التصنيف والمصادر وحقوق الاستخدام والبدائل قبل النشر.')}</label>

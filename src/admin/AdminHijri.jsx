@@ -3,7 +3,7 @@ import { doc, getDocFromServer } from 'firebase/firestore'
 import { db } from '../firebase'
 import { adminApi } from './api'
 import { Button, Card, PageHeader, inputCls } from './ui'
-import { dmy, arDate, arDateTime, dmyToIso, isoToDmy, HIJRI_MONTHS_AR } from '../utils/dateFormat.js'
+import { arDate, arDateTime, dmyToIso, isoToDmy, HIJRI_MONTHS_AR } from '../utils/dateFormat.js'
 import { mergeMonthRows, monthRow, HIJRI_MONTHS_DOC } from '../utils/hijriMonths.js'
 import { REVISION_UNREAD, saveBlockedReason } from './hijriSaveGate.js'
 import CardState from './CardState'
@@ -147,7 +147,7 @@ export default function AdminHijri({lang='ar'}={}) {
           <Button disabled={busy || !watch} onClick={toggleWatch}>{watch?.enabled === false ? at('تشغيل الفحص') : at('إيقاف الفحص')}</Button>
         </div>
       </Card>
-      {missed && <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{at('البيان ماجاش في ليلة {night}. الشهر لسه مش محدد.',{night:dmy(missed.night)})}</div>}
+      {missed && <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{at('البيان ماجاش في ليلة {night}. الشهر لسه مش محدد.',{night:arDate(missed.night,lang)})}</div>}
       <Card title={at('الشهور المحفوظة')}>
         <div className="divide-y">
           <CardState
@@ -163,7 +163,7 @@ export default function AdminHijri({lang='ar'}={}) {
             return (
               <div key={`${row.hy}-${row.hm}`} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
                 <span>{monthName ? `${at(monthName)} ${row.hy}` : `${row.hm}/${row.hy}`}</span>
-                <span>{dmy(row.start)}</span>
+                <span>{arDate(row.start, lang)}</span>
                 {/* The statement link is stored with the row and was never shown, so nobody could check where a month came from. */}
                 {row.source && /^https?:\/\//.test(row.source) && <a className="text-brand underline" href={row.source} target="_blank" rel="noreferrer">{at('البيان')}</a>}
                 <span className="text-slate-500">{row.sourceKind === 'manual' ? at('تحديد يدوي') : at('بيان دار الإفتاء')}</span>

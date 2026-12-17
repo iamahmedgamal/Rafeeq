@@ -33,7 +33,7 @@ import { useModal } from '../utils/useModal'
 import { appContentApi } from './appContentApi'
 import { Button, Card, Field, PageHeader, inputCls, textareaCls } from './ui'
 import DateInput from '../components/ui/DateInput.jsx'
-import { dmy } from '../utils/dateFormat.js'
+import { arDate } from '../utils/dateFormat.js'
 import { adminText, adminDir } from './adminI18n'
 
 // Deployed protocol/rules preflight passed. Readiness, role and revision checks still gate every save.
@@ -86,13 +86,13 @@ function itemTitle(item, at = ar => ar) {
   if (item.kind === 'visaDocument' && type) { const prep = visaPreparation(guide.id, type); const row = [...prep.documents, ...prep.guidance].find(row => visaRowId(row) === item.rowId); return title + ' / ' + (row?.text || item.rowId) }
   return title
 }
-function ItemValue({ item, at }) {
+function ItemValue({ item, at, lang = 'ar' }) {
  const states={current:at('مؤرخة من مصدر رسمي'),unconfirmed:at('غير مؤكدة'),undated:at('غير مؤرخة'),conflict:at('تعارض'),unknown:at('غير متاح'),'source-stated':at('مبلغ مذكور بالمصدر، مش عرض سعر')}
  const costKinds={base:at('رسم أساسي'),appointment:at('رسم موعد، مش فحص'),extra:at('رسم إضافي'),total:at('إجمالي مذكور بالمصدر، مش محسوب'),other:at('أخرى')}
  const rowText=row=>typeof row==='string'?row:`${row.label}: ${row.amount||row.price} (${states[row.state]||row.state})${row.kind?' · '+costKinds[row.kind]:''}${row.note?' · '+row.note:''}`
  return item ? <div className="space-y-1 break-words text-xs leading-6">
     {Object.entries(item.patch).map(([key, value]) => <div key={key}><b>{at(fieldNames[key] || key)}: </b><span className="whitespace-pre-wrap">{Array.isArray(value) ? value.map(rowText).join('\n') : key === 'classification' ? ({document:at('ورقة للتجهيز'),guidance:at('شرط أو تنبيه، مش ورقة')}[value] || value) : value}</span></div>)}
-    <p><a className="font-bold text-brand underline" href={item.sourceUrl} target="_blank" rel="noreferrer">{at('المصدر')}</a> · <bdi dir="ltr">{dmy(item.sourceDate)}</bdi></p>
+    <p><a className="font-bold text-brand underline" href={item.sourceUrl} target="_blank" rel="noreferrer">{at('المصدر')}</a> · <bdi>{arDate(item.sourceDate, lang)}</bdi></p>
   </div> : <p className="text-xs">{at('النص الأصلي بدون تعديل منشور.')}</p>
 }
 function changesBetween(before, after) {
@@ -232,7 +232,7 @@ export default function AdminAppContent({ lang = 'ar' } = {}) {
     </Card> : mode === 'variantLogistics' ? <VariantLogisticsEditor lang={lang} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : mode === 'visaDocument' ? <VisaDocumentEditor lang={lang} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : mode === 'consularGuide' ? <ConsularGuideEditor lang={lang} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : ['travelOverview','travelCenter','visaContact'].includes(mode) ? <TravelReferenceEditor lang={lang} key={mode} kind={mode} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : mode === 'visaPractical' ? <VisaPracticalEditor lang={lang} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : mode === 'visaEligibility' ? <VisaEligibilityEditor lang={lang} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : mode === 'visaProcedure' ? <VisaProcedureEditor lang={lang} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)}/> : <NoteEditor key={mode} spec={NOTE_KINDS.find(row => row.kind === mode)} items={items} ready={ready} busy={busy} propose={propose} setMessage={setMessage} abandon={abandon} markDirty={() => setDirty(true)} at={at}/>}
     <Card title={at('التعديلات المنشورة')} subtitle={ready ? at('{count} تعديل في النسخة المؤكدة', { count: items.length }) : at('آخر نسخة محمّلة، غير مؤكدة حاليًا')}>
       {!items.length && ready && <p className="text-sm">{at('مفيش تعديلات. التطبيق بيعرض النص الأصلي.')}</p>}
-      {items.map(item => <div key={keyText(item)} className="mb-2 space-y-2 rounded-xl border p-3"><p className="text-sm font-bold" title={keyText(item)}>{itemTitle(item, at)}</p><ItemValue item={item} at={at}/><Button disabled={busy || !ready || !PUBLISH_ENABLED} onClick={() => { if (allowDraftBoundary()) propose({ schemaVersion: 1, items: removeContentItem(items,item) }, at('إزالة تعديل {title}', { title: itemTitle(item, at) })) }}>{at('مراجعة إزالة التعديل')}</Button></div>)}
+      {items.map(item => <div key={keyText(item)} className="mb-2 space-y-2 rounded-xl border p-3"><p className="text-sm font-bold" title={keyText(item)}>{itemTitle(item, at)}</p><ItemValue item={item} at={at} lang={lang}/><Button disabled={busy || !ready || !PUBLISH_ENABLED} onClick={() => { if (allowDraftBoundary()) propose({ schemaVersion: 1, items: removeContentItem(items,item) }, at('إزالة تعديل {title}', { title: itemTitle(item, at) })) }}>{at('مراجعة إزالة التعديل')}</Button></div>)}
     </Card>
     <Card title={at('النسخ المحفوظة')} subtitle={at('20 نسخة في الدفعة، حمّل الأقدم للتاريخ. المعاينة لوحدها مش بتنشر حاجة.')}>
       {historyError && <p role="alert" className="mb-2 text-xs">{at('سجل النسخ مش متاح حاليًا. آخر قائمة محمّلة مش دليل على عدم وجود نسخ أحدث.')}</p>}

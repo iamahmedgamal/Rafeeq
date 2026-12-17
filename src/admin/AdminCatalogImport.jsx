@@ -11,7 +11,7 @@ import { csvCell } from '../utils/csvCell'
 import { adminApi } from './api'
 import { Button,Card,inputCls,PageHeader } from './ui'
 import OfficeCatalogSync from './OfficeCatalogSync'
-import { dmy, arDateTime } from '../utils/dateFormat.js'
+import { arDate, arDateTime } from '../utils/dateFormat.js'
 import { failureText } from '../utils/failureText'
 import {adminText,adminDir} from './adminI18n'
 const download=(name,content,type)=>{
@@ -134,7 +134,7 @@ export default function AdminCatalogImport({services,settings,initialKind='schoo
           {row.error&&<p role="alert" className="mt-2 text-xs leading-5 text-red-700 dark:text-red-300">{row.error}</p>}
           {['new','changed'].includes(row.status)&&<label className="mt-2 flex gap-2 text-xs accent-brand"><input disabled={busy} type="checkbox" checked={draft.selected.includes(row.id)} onChange={e=>setDrafts(items=>items.map((item,i)=>i===index?{...item,selected:e.target.checked?[...item.selected,row.id]:item.selected.filter(id=>id!==row.id)}:item))}/> {at('اعتماد الصف ده')}</label>}
           {row.bundledPrevious&&<p className="mt-2 text-xs leading-5 text-slate-500">{at('ده تصحيح لخط مدمج موجود، مش خط إضافي. «جديد» معناها مفيش تعديل بعيد محفوظ للهوية دي. الأجرة القديمة مش اعتماد سعر حالي.')}</p>}
-          {row.bundledPrevious?.sourceDocumentDate&&<p className="mt-1 text-xs text-slate-500">{at('تاريخ وثيقة المسار المدمج:')}{' '}<bdi dir="ltr" className="whitespace-nowrap">{dmy(row.bundledPrevious.sourceDocumentDate)}</bdi></p>}
+          {row.bundledPrevious?.sourceDocumentDate&&<p className="mt-1 text-xs text-slate-500">{at('تاريخ وثيقة المسار المدمج:')}{' '}<bdi className="whitespace-nowrap">{arDate(row.bundledPrevious.sourceDocumentDate, lang)}</bdi></p>}
           {row.value&&<pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-paper p-2 text-xs dark:bg-night" dir="auto">{JSON.stringify({...row.bundledPrevious?{[at('المسار_المدمج_قبل_التصحيح')]:row.bundledPrevious.route}:{},[at('التعديل_البعيد_السابق')]:row.previous,[at('بعد')]:row.value},null,2)}</pre>}
         </details>)}
       </div>

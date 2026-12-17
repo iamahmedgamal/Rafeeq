@@ -8,7 +8,7 @@ import { siteContentApi } from './siteContentApi'
 import { versionPublishedAt } from './versionRowText'
 import { Button, Card, Field, PageHeader, inputCls, textareaCls } from './ui'
 import DateInput from '../components/ui/DateInput.jsx'
-import { dmy } from '../utils/dateFormat.js'
+import { arDate } from '../utils/dateFormat.js'
 import { adminDir, adminText } from './adminI18n.js'
 
 // Deployed protocol/rules preflight passed. Readiness, role and revision checks still gate every save.
@@ -27,7 +27,7 @@ function Value({ value, kind, lang='ar' }) {
   const at=(ar,vars)=>adminText(lang,ar,vars)
   if (!value) return <p className="text-xs">{kind === 'feature' ? at('بدون تعديل. النص الأصلي هو اللي بيظهر.') : at('بدون ملاحظة إضافية.')}</p>
   if (kind === 'feature') return <div className="space-y-2 text-xs leading-5">{Object.entries(COPY_FIELDS).map(([key, label]) => <p key={key}><b>{at(label)}: </b><span dir={key.endsWith('En') ? 'ltr' : undefined}>{value[key] || at('النص الأصلي')}</span></p>)}</div>
-  return <div className="space-y-2 text-xs leading-5"><p>{value.note}</p><p>{at('تاريخ المراجعة:')} <bdi>{dmy(value.reviewedAt)}</bdi></p>{value.source ? <a href={value.source} target="_blank" rel="noreferrer" className="font-bold text-brand underline">{at('المصدر')}</a> : <p>{at('المراجعة دي مش مسجلة بمصدر.')}</p>}</div>
+  return <div className="space-y-2 text-xs leading-5"><p>{value.note}</p><p>{at('تاريخ المراجعة:')} <bdi>{arDate(value.reviewedAt, lang)}</bdi></p>{value.source ? <a href={value.source} target="_blank" rel="noreferrer" className="font-bold text-brand underline">{at('المصدر')}</a> : <p>{at('المراجعة دي مش مسجلة بمصدر.')}</p>}</div>
 }
 function Review({ proposal, current, busy, ready, message, close, confirm, lang='ar' }) {
   const at=(ar,vars)=>adminText(lang,ar,vars)

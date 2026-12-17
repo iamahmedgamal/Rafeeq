@@ -10,7 +10,10 @@ const panel = fs.readFileSync(new URL('../src/admin/AdminCatalogImport.jsx', imp
 test('the history row shows a readable date, not the stored timestamp', () => {
   assert.ok(!panel.includes('>{row.at}<'), 'the raw ISO timestamp is not a date a person can read')
   assert.ok(panel.includes('arDateTime(row.at,{lang})'), 'the history row formats the batch time')
-  assert.ok(panel.includes("import { dmy, arDateTime } from '../utils/dateFormat.js'"))
+  // The bundled-route date on this screen used to print dd/mm/yyyy through dmy(); the dashboard now spells every
+  // date out (Muse's review, item 15), so the file imports arDate in its place. The guard still checks that the
+  // dates on this screen come from the shared date helpers and never from the stored value itself.
+  assert.ok(panel.includes("import { arDate, arDateTime } from '../utils/dateFormat.js'"))
 })
 
 test('the history row names how many rows the batch holds', () => {
