@@ -19196,6 +19196,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'verdict pass 17 Dec 2026 (BX706)'
   },
   {
+    id: 'BX707-001',
+    brand: 'Nutrifits',
+    company: 'Nutrifits (New Cairo, Egypt) — its own factory in the 3rd Settlement industrial zone',
+    tier: 'egypt-local-verified',
+    source: 'https://www.nutrifits.com/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Nutrifits» is Nutrifits\' protein water. Egyptian, so not boycotted.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX707)'
+  },
+  {
     id: 'BX71-001',
     brand: 'Pampers',
     company: 'Procter & Gamble Co. (US)',

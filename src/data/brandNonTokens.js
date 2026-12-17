@@ -58,4 +58,9 @@ export const BRAND_NON_TOKENS = [
   { token: 'Vitamin Sparkling Drink', kind: 'not-a-brand', why: 'product type' },
   { token: 'Healthy snack', kind: 'not-a-brand', why: 'product description' },
   { token: 'American quality', kind: 'not-a-brand', why: 'marketing description, not a brand' },
+  // Added 17 December 2026 (BX707) from the same pass: the token is the product, spelled out.
+  { token: 'Mango juice', kind: 'not-a-brand', why: 'product type' },
+  { token: 'Mango dring', kind: 'not-a-brand', why: 'product type, misspelled in the extract' },
+  { token: 'Egyptian Rice', kind: 'not-a-brand', why: 'product type' },
+  { token: 'بسكويت', kind: 'not-a-brand', why: 'product type (biscuits)' },
 ]
