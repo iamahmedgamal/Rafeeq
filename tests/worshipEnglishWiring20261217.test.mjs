@@ -39,6 +39,8 @@ const CANONICAL = new Map([
     'حنفي', 'العصر لما ظل الحاجة يبقى ضعف طولها']],
   ['src/utils/dateFormat.js', null], // month tables, wrapped where a date is printed
   ['widget/PrayerWidgetLogic.kt', ['مصر']], // isEgyptPlace match key, never displayed
+  // 17 Dec 2026: place comparison on the branch built from 6350056d — matched against the stored place, never shown.
+  ['worship/WorshipHelpers.kt', ['مصر', 'القاهرة']],
 ])
 
 function unwrapped(label, text) {

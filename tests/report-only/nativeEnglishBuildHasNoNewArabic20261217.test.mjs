@@ -67,16 +67,26 @@ function nativeUiStrings() {
     return e.isDirectory() ? walk(full) : (e.name.endsWith('.kt') ? [full] : [])
   })
   const untranslated = new Map()
+  const inlineSeen = new Set()
   let scanned = 0
   for (const file of walk(ROOT)) {
     if (!isUi(file)) continue
     scanned += 1
-    for (const text of kotlinStrings(fs.readFileSync(file, 'utf8'))) {
-      if (!arabic.test(text) || dict.has(text)) continue
+    const src = fs.readFileSync(file, 'utf8')
+    // The second mechanism in this codebase: if (english) "EN" else "AR", where the English branch carries no
+    // Arabic. The link is between the string and its own branch, never between the string and the file, so an
+    // Arabic string in the same file that has no English branch still counts as untranslated (Ahmed, 17 Dec 2026).
+    const inline = new Set()
+    for (const m of src.matchAll(/if\s*\(\s*(?:english|en|isEn|lang\s*==\s*"en")\s*\)\s*\{?\s*"((?:[^"\\]|\\.)*)"[\s\S]{0,600}?else\s*\{?\s*"((?:[^"\\]|\\.)*)"/g)) {
+      if (!arabic.test(m[1]) && arabic.test(m[2])) { inline.add(m[2]); inlineSeen.add(m[2]) }
+    }
+    for (const text of kotlinStrings(src)) {
+      if (!arabic.test(text) || dict.has(text) || inline.has(text)) continue
       if (!untranslated.has(text)) untranslated.set(text, path.relative(NATIVE, file))
     }
   }
   assert.ok(scanned > 50, 'too few UI files were scanned: ' + scanned)
+  untranslated.inlinePairs = inlineSeen.size
   return untranslated
 }
 
@@ -92,7 +102,9 @@ test('the English widget build carries no Arabic interface text', () => {
   const detail = ui.slice(0, 10).map(([text, file]) => `  ${file}: ${text.slice(0, 60)}`).join('\n')
   if (grew.length) console.log(`content entries no longer in the source: ${grew.length}`)
   // Report-only: the number goes to the log on every run, pass or fail, so a reader sees it without opening a diff.
-  console.log(`Arabic interface strings with no English entry: ${ui.length} (recorded ${baseline.ui.count} on ${baseline._measured})`)
+  console.log(`Arabic interface strings with no English entry: ${ui.length} (recorded ${baseline.ui.count} on ${baseline._measured}); ` +
+    `content excluded: ${Object.keys(baseline.content.strings || {}).length} (${baseline.content.count} registered); ` +
+    `ui baseline: ${baseline.ui.count}, if (english) branches: ${now.inlinePairs}`)
   assert.equal(ui.length, 0,
     `${ui.length} Arabic interface strings have no English entry (recorded ${baseline.ui.count} on ${baseline._measured}, ` +
     `content allowed ${baseline.content.count}). First ten:\n${detail}`)
