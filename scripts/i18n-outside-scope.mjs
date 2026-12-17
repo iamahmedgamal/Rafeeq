@@ -43,6 +43,13 @@ const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
   return e.isDirectory() ? walk(full) : (e.name.endsWith('.kt') ? [full] : [])
 })
 
+// A string the dictionary already carries is translated even when its file is outside the gate's scope, so it is not
+// a leak: count only Arabic that has no dictionary entry.
+const dict = new Set()
+for (const name of fs.readdirSync(path.join(ROOT, 'i18n')).filter(n => n.endsWith('.kt'))) {
+  for (const text of kotlinStrings(fs.readFileSync(path.join(ROOT, 'i18n', name), 'utf8'))) dict.add(text)
+}
+
 const perFile = new Map()
 for (const file of walk(ROOT)) {
   // A file in scope is the gate's business, and a file SKIP excludes is a dictionary, a normaliser or a data table:
@@ -50,7 +57,7 @@ for (const file of walk(ROOT)) {
   if (isUi(file) || SKIP.test(file)) continue
   const seen = new Set()
   for (const text of kotlinStrings(fs.readFileSync(file, 'utf8'))) {
-    if (arabic.test(text) && text.trim().length > 1) seen.add(text)
+    if (arabic.test(text) && text.trim().length > 1 && !dict.has(text)) seen.add(text)
   }
   if (seen.size) perFile.set(path.relative(NATIVE, file), seen.size)
 }
