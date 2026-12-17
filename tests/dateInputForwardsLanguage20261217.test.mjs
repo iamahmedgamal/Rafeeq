@@ -18,8 +18,13 @@ test('DateInput passes the caller language to the picker instead of pinning Arab
 test('every admin date field names its language', () => {
   // Both places admin screens live: src/admin/ and the two root files Admin.jsx and AdminPromos.jsx. The first
   // version of this test only scanned src/admin, which is why General settings kept its Arabic placeholder.
-  const files = fs.readdirSync('src/admin').filter(n => n.endsWith('.jsx')).map(n => path.join('src/admin', n))
-    .concat(fs.readdirSync('src').filter(n => /^Admin.*\.jsx$/.test(n)).map(n => path.join('src', n)))
+  // Every file whose name starts with Admin, anywhere under src/. Scanning one directory left the root files
+  // unguarded, which is exactly how General settings kept its Arabic placeholder after the first fix.
+  const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
+    const full = path.join(dir, e.name)
+    return e.isDirectory() ? walk(full) : (/^Admin.*\.jsx$/.test(e.name) ? [full] : [])
+  })
+  const files = walk('src')
   const offenders = []
   for (const file of files) {
     const src = fs.readFileSync(file, 'utf8')
