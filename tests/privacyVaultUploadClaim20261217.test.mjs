@@ -12,9 +12,10 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8'
 // The claim in the words the surfaces use: "we do not upload them" followed by the exception, or the
 // copy described as optional and off by default.
 const ARABIC_QUALIFIERS = [/مش بنرفعها على خوادمنا إلا/, /مش بتترفع على خوادمنا إلا/, /اختيارية ومقفولة افتراضيًا/]
-const ARABIC_DENIALS = [/مش بنرفعها على خوادمنا(?!\s*إلا)/, /مش بتترفع على خوادمنا(?!\s*إلا)/]
+// A denial is any of these phrases with no «إلا»/"unless" close behind it, wherever it appears on the page.
+const ARABIC_DENIALS = [/(?:مش بنرفعها|مش بتترفع|مش بيترفع)(?![\s\S]{0,60}إلا)/]
 const ENGLISH_QUALIFIERS = [/unless you turn on/i, /off by default/i]
-const ENGLISH_DENIALS = [/not uploaded to our servers(?!\s+unless)/i]
+const ENGLISH_DENIALS = [/not uploaded(?![\s\S]{0,40}unless)/i]
 
 const ARABIC_SURFACES = [
   'src/privacyCopy.js', 'public/privacy.html', 'public/privacy-play.html',

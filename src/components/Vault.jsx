@@ -408,7 +408,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
         const shownTitle=CATS.includes(d.title)?vt(d.title):d.title
         // Ahmed/Muse approved wording (16 Dec) kept inside the English template, with the English entries Muse
         // approved on 17 Dec: the three date forms and the title go through vt() so both languages render.
-        const msg=off===0?vt('«{title}» النهاردة. جدّده قبل ما يقف.',{title:shownTitle}):off===1?vt('«{title}» بكرة. جدّده قبل ما يقف.',{title:shownTitle}):vt('«{title}» خلال {days} يوم. جدّده قبل ما يقف.',{title:shownTitle,days:off})
+        const msg=off===0?vt('«{title}» بيخلص النهاردة. جدّده قبل ما يقف.',{title:shownTitle}):off===1?vt('«{title}» بيخلص بكرة. جدّده قبل ما يقف.',{title:shownTitle}):vt('«{title}» بيخلص خلال {days} يوم. جدّده قبل ما يقف.',{title:shownTitle,days:off})
         const svcMap={'بطاقة الرقم القومي (وجه وظهر)':'id-card','جواز السفر':'passport','رخصة القيادة':'driving','رخصة السيارة':'car-license-renewal','شهادة الميلاد':'birth-cert'}
         const serviceId=svcMap[d.cat]||''
         items.push({key:`v_${d.id}_${off}`,at,title:vt('صلاحية مستندك بتخلص'),body:msg,serviceId,extra:{targetTab:serviceId?'services':'vault',serviceId}})
