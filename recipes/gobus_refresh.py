@@ -119,8 +119,11 @@ def main():
             rows.append({
                 "origin": res["pair"][0],
                 "dest": res["pair"][1],
+                "originAr": trip.get("TripOfficeFrom_NameA"),
+                "destAr": trip.get("TripOfficeTo_NameA"),
                 "depart": trip.get("TripDateTime"),
                 "service": trip.get("TripServKind_Code"),
+                "serviceName": trip.get("TripServKind_NameA"),
                 "price": trip.get("TripPrice"),
                 "company": trip.get("CompanyID"),
                 "tripSubDataId": trip.get("TripSubData_Id"),
