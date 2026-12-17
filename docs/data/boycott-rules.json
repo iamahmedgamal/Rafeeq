@@ -1,6 +1,6 @@
 {
   "file": "rafeeq_corpus_rules",
-  "version": "1.8",
+  "version": "1.9",
   "dated": "2026-12-17",
   "project": "Rafeeq brand verdict corpus",
   "rules": [
@@ -124,6 +124,13 @@
       "text": "Nationality is decided by a company's origin and where it operates, not by the country where it is registered. A corporate office or incorporation in Delaware, the BVI, Panama or any other registry does not make a company American, and registering elsewhere does not make an American company something else. Read the owner's actual origin and the countries its factories, offices and sales run from. Where a row's basis is a registration address, restate the basis as origin and operations before relying on it.",
       "evidence": "Muse, 17 December 2026, on Wrap & Roll: «Wrap & Roll إماراتية، والقاعدة بالمنشأ والعمليات مش مكان التسجيل». HMH Holding keeps a Delaware corporate office while Flour Masters manufactures and distributes from the UAE; the brand is NO on its Emirati origin and operations. Ahmed's earlier criterion (brand country, owner nationality and support for Israel all count, 7 December 2026) is read with this rule, not against it.",
       "decided_by": "Muse (via main), 2026-12-17"
+    },
+    {
+      "id": "R-18",
+      "name": "emirati-nationality-is-boycotted",
+      "text": "An Emirati company is boycotted, on the same footing as an American or Israeli one. Where the company that owns the brand is Emirati, the brand is YES. This is a rule about nationality, so it is read with R-17: R-17 decides which nationality a company actually has (origin and operations, not the country of registration), and R-18 decides what an Emirati nationality means for the verdict.",
+      "evidence": "Ahmed, 17 December 2026: «الإمارات مش داعمة لفلسطين، فهي أنا بحسبها تبع المقاطعة. لما الشركة بتكون إماراتية فهي تبقى مقاطعة. فامشي على النهج ده.» First applied to Wrap & Roll (BX709-001), which moved NO -> YES the same day.",
+      "decided_by": "Ahmed, 2026-12-17"
     }
   ],
   "open_questions": [
@@ -183,6 +190,11 @@
       "version": "1.8",
       "date": "2026-12-17",
       "change": "R-17 added: nationality is origin and operations, not place of registration (Muse on Wrap & Roll). The 44 corpus rows that name a registration jurisdiction were re-read against it: 42 name Delaware, 1 Jersey (Merck, US operations), 1 Cayman (Xiaomi, Chinese operations); none changes its verdict."
+    },
+    {
+      "version": "1.9",
+      "date": "2026-12-17",
+      "change": "R-18 added: Emirati nationality is a boycott reason (Ahmed, 17 December 2026). Measured before applying: 51 corpus rows are bo=no with an Emirati owner and become YES; 3 rows mention the UAE only as a market and do not move; 25 rows already YES mention the UAE. The 51 wait for Ahmed to see the size of the change before they are flipped."
     }
   ]
 }

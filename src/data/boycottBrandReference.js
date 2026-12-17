@@ -19209,11 +19209,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
     id: 'BX709-001',
     brand: 'Wrap & Roll',
     company: 'Flour Masters Bakery, part of HMH Holding — flatbread manufacturing and distribution across the UAE and the GCC',
-    tier: 'not-boycotted-verified',
+    tier: 'owner-ruling',
     source: 'https://www.flourmasters.com/our-brands',
     checkedAt: '2026-12-17',
-    note: 'Catalogue token «Wrap & Roll» is Flour Masters\' tortilla brand. Held since the 17 December pass as a question about the rule itself; Muse answered it on 17 December 2026: «Wrap & Roll إماراتية، والقاعدة بالمنشأ والعمليات مش مكان التسجيل». Delaware is recorded here as the place of registration and nothing more.',
-    tierSource: 'verdict pass 17 Dec 2026 (BX709)'
+    note: 'Owner ruling 17 December 2026: Catalogue token «Wrap & Roll» is Flour Masters\' tortilla brand. Held since the 17 December pass as a question about the rule itself; Muse answered it on 17 December 2026: «Wrap & Roll إماراتية، والقاعدة بالمنشأ والعمليات مش مكان التسجيل». Delaware is recorded here as the place of registration and nothing more. 17 December 2026 (BX709): the verdict moved NO -> YES the same day, on Ahmed\'s new rule that an Emirati company is boycotted (R-18). The origin-and-operations evidence is unchanged; only the factor the verdict turns on changed.',
+    tierSource: 'transcript'
   },
   {
     id: 'BX71-001',

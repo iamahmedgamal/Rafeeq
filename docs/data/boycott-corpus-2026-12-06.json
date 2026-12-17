@@ -59982,7 +59982,7 @@
    "aliases": [
     "Wrap and Roll"
    ],
-   "bo": "no",
+   "bo": "yes",
    "owner": "Flour Masters Bakery, part of HMH Holding — flatbread manufacturing and distribution across the UAE and the GCC",
    "action": "add",
    "sources": [
@@ -59990,11 +59990,11 @@
     "https://hmhholding.com/business-verticals/flour-masters/"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "NO. origin and operations: the brand belongs to Flour Masters, whose tortilla manufacturing, distribution and brand portfolio are run out of the United Arab Emirates and the GCC (Flour Masters' own brands page and HMH Holding's own vertical page). The group keeps a corporate office in Delaware, which is a place of registration, not the company's origin or where it operates; under the rule Muse set on 17 December 2026 (origin and operations, not place of registration) the Emirati origin and operations decide.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. factor that decided it: nationality — the company is Emirati. Flour Masters, part of HMH Holding, manufactures, distributes and runs its brand portfolio from the United Arab Emirates and the GCC. Ahmed ruled on 17 December 2026 that the UAE is not supportive of Palestine and is counted with the boycott («الإمارات مش داعمة لفلسطين، فهي أنا بحسبها تبع المقاطعة. لما الشركة بتكون إماراتية فهي تبقى مقاطعة»). The Delaware corporate office is a place of registration only (R-17) and is not the reason for this verdict.",
    "checkedAt": "2026-12-17",
-   "note": "Catalogue token «Wrap & Roll» is Flour Masters' tortilla brand. Held since the 17 December pass as a question about the rule itself; Muse answered it on 17 December 2026: «Wrap & Roll إماراتية، والقاعدة بالمنشأ والعمليات مش مكان التسجيل». Delaware is recorded here as the place of registration and nothing more.",
-   "tierSource": "verdict pass 17 Dec 2026 (BX709)",
+   "note": "Catalogue token «Wrap & Roll» is Flour Masters' tortilla brand. Held since the 17 December pass as a question about the rule itself; Muse answered it on 17 December 2026: «Wrap & Roll إماراتية، والقاعدة بالمنشأ والعمليات مش مكان التسجيل». Delaware is recorded here as the place of registration and nothing more. 2026-12-17 (BX709): the verdict moved NO -> YES the same day, on Ahmed's new rule that an Emirati company is boycotted (R-18). The origin-and-operations evidence is unchanged; only the factor the verdict turns on changed.",
+   "tierSource": "transcript",
    "sourceGrade": "company-own-page",
    "sourceGradeBasis": "Flour Masters' own brands page and HMH Holding's own vertical page; confidence medium-high"
   }
