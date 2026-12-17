@@ -207,6 +207,9 @@ for (const r of live) {
     fields.push(['prefixBasis', `{ source: ${q(r.prefixBasis.source || '')}, counts: { ${counts} } }`])
   }
   for (const key of ['identityNoteAr', 'identityNoteEn']) if (r[key]) fields.push([key, q(r[key])])
+  // The row's own Arabic factor, when it carries one: the sentence a clear row shows before the tier's
+  // general wording, so the reason the verdict turned on reaches the card in the reader's language.
+  if (r.factorAr) fields.push(['factorAr', q(r.factorAr)])
   if (r.card_line) fields.push(['cardLine', q(r.card_line)])
   if (r.card_line_ar) fields.push(['cardLineAr', q(r.card_line_ar)])
   const rel = r.relationship || relByKey.get(nameKey(brand)) || relByKey.get(nameKey(r.name || ''))

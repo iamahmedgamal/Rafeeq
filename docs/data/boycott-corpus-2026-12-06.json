@@ -30234,7 +30234,8 @@
    "checkedAt": "2026-12-05",
    "note": "Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Catalog spelling alias added 2026-12-06 (BX504-MISMATCH): the bundled catalog writes the brand as Dina Farm, which folded to a key no row carried. 2026-12-17 (BX718): settled by Ahmed and written so a shopper can see why. He ruled that Dina Farms stays not boycotted even though Dubai Holding holds 3.8% of Qalaa Holdings, which owns it, and the brief he was given carried ten sources, none of which counts the company as boycotted. The basis line now states the factor in the open: an Egyptian company by origin and operations (founded in Egypt in 1987, 10,000 acres farmed in Egypt, owned since 2007 by Qalaa Holdings, an EGX-listed Egyptian investment company), with Ahmed's ruling as the reason the indirect 3.8% does not move it. The row is a named exception to R-20, not a reading of it, and a new case of the same shape goes to him before it is flipped.",
    "tierSource": "transcript",
-   "display": "Dina Farms"
+   "display": "Dina Farms",
+   "factorAr": "دينا فارمز شركة مصرية بالمنشأ والعمليات: اتأسست في مصر سنة ١٩٨٧، وبتزرع ١٠ آلاف فدان في مصر، ومملوكة من ٢٠٠٧ لشركة Qalaa Holdings المصرية المقيدة في البورصة المصرية. وحكم أحمد في ١٧ ديسمبر ٢٠٢٦ إنها تفضل مش مقاطعة رغم إن دبي القابضة ماسكة ٣٫٨٪ من Qalaa بشكل غير مباشر."
   },
   {
    "id": "BX285-005",
