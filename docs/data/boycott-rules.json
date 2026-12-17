@@ -1,6 +1,6 @@
 {
   "file": "rafeeq_corpus_rules",
-  "version": "2.1",
+  "version": "2.2",
   "dated": "2026-12-17",
   "project": "Rafeeq brand verdict corpus",
   "rules": [
@@ -148,9 +148,10 @@
       "basis": "R-19 (any Emirati share counts, controlling or not) read with the any-stake rule of 2 December 2026 (R-03), which never said the share had to be direct.",
       "evidence": "Muse (via main), 17 December 2026: «أي نسبة مباشرة أو غير مباشرة تبقى مقاطعة، ودينا فارمز مقاطعة. قيسوا وابعتوا الأرقام قبل القلب.»",
       "decided_by": "Muse (via main), 2026-12-17",
-      "status": "Written and measured, not applied. No row was flipped on this rule.",
-      "not_applied_to": "Dina Farms (BX285-004): the row it was written for, and one Ahmed ruled on himself on 2 December 2026 («معتقدش إن مزارع دينا ولا رشيد الميزان مقاطعة», relayed by main). A rule that reverses a verdict Ahmed gave on the row himself is his to give, so the row stays NO until he answers. El Rashidi El Mizan (BX322-003) is the other row in that same ruling; it is NO and owned 100% by Olayan Group of Saudi Arabia, so nothing in R-20 reaches it.",
-      "what_it_needs": "The owner's own shareholder register, one level above the owner the corpus records. The corpus holds that for 21 of 2,032 live rows, so the rule cannot be applied at scale from the data that exists; it needs ownership research row by row."
+      "status": "In force, with one row excepted by name.",
+      "what_it_needs": "The owner's own shareholder register, one level above the owner the corpus records. The corpus holds that for 21 of 2,032 live rows, so the rule cannot be applied at scale from the data that exists; it needs ownership research row by row.",
+      "named_exception": "Dina Farms (BX285-004) stays NO by Ahmed's own ruling of 17 December 2026. He decided it stays not boycotted even though Dubai Holding holds 3.8% of Qalaa Holdings, which owns it, and the brief he was given carried ten sources, none of which counts the company as boycotted. This is an exception to R-20 for that row by name, not a repeal of the rule: R-20 stays in force for every other row.",
+      "new_cases": "A new case of the same shape — an Egyptian company with an indirect Emirati shareholder — goes to Ahmed before it is flipped. Dina Farms is not a precedent for it, and the exception is not a reading of the rule."
     }
   ],
   "open_questions": [
@@ -225,6 +226,11 @@
       "version": "2.1",
       "date": "2026-12-17",
       "change": "R-20 added: an Emirati share counts directly or indirectly (Muse, 17 December 2026), read with R-19 and R-03. Measured before applying: of the 21 live rows that record a shareholder structure, 2 have an Emirati holder (MIG462-002 and MIG462-003, Abu Auf under Agthia/ADQ) and both were already YES, so no NO row in the corpus records an Emirati holder at any depth. 2 of the 21 have a Gulf holder that is not Emirati (BX322-003 Olayan of Saudi Arabia as the owner; MIG462-053 Juhayna with Baladna of Qatar at 16.3%), and neither is a boycott reason. The indirect reading cannot be applied from the corpus: it needs the owner's shareholder register, which the corpus records for 21 rows out of 2,032."
+    },
+    {
+      "version": "2.2",
+      "date": "2026-12-17",
+      "change": "Ahmed ruled Dina Farms (BX285-004) stays NO (17 December 2026), and R-20 records the row as a named exception rather than a repeal: the rule stays in force for every other row, and a new case of the same shape goes to him before it is flipped."
     }
   ]
 }
