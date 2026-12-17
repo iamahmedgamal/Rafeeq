@@ -13,13 +13,13 @@
  "numbers": {
   "live_rows": 2038,
   "verdicts": {
-   "no": 1134,
+   "no": 1182,
    "yes": 947,
    "not_ruled": 1
   },
-  "pending_brands": 497,
-  "pending_records": 519,
-  "single_record_brands": 486,
+  "pending_brands": 449,
+  "pending_records": 456,
+  "single_record_brands": 446,
   "non_brand_tokens": 36,
   "non_brand_records": 43,
   "fragment_tokens": 7
@@ -519,6 +519,390 @@
    "tier": "egypt-local-verified",
    "owner": "SOBH For Food Industries and Cold Stores (6th of October City, Egypt) — smoked and salted seafood since 1972",
    "source": "https://www.nour-foods.com/about"
+  },
+  {
+   "id": "BX725-001",
+   "name": "TVN",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «TVN»; the pack is registered under a GS1 Egypt barcode (6224011266161)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-002",
+   "name": "GRO",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «GRO»; the pack is registered under a GS1 Egypt barcode (6225000473713)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-003",
+   "name": "Naturesta",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Naturesta»; the pack is registered under a GS1 Egypt barcode (6223013870048)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-004",
+   "name": "Alda",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Alda»; the pack is registered under a GS1 Egypt barcode (6223005620927)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-005",
+   "name": "Blox",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Blox»; the pack is registered under a GS1 Egypt barcode (6222024106788)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-006",
+   "name": "free",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «free»; the pack is registered under a GS1 Egypt barcode (6224008845195)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-007",
+   "name": "Nordic",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Nordic»; the pack is registered under a GS1 Egypt barcode (6225001209922)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-008",
+   "name": "PANAMA",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «PANAMA»; the pack is registered under a GS1 Egypt barcode (6224000282288)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-009",
+   "name": "MBH Company",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «MBH Company»; the pack is registered under a GS1 Egypt barcode (6224003250192)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-010",
+   "name": "Shanda for foodstuffs",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Shanda for foodstuffs»; the pack is registered under a GS1 Egypt barcode (6224000702878)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-011",
+   "name": "Sure Good Foods",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Sure Good Foods»; the pack is registered under a GS1 Egypt barcode (6224008530466)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-012",
+   "name": "inci",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «inci»; the pack is registered under a GS1 Egypt barcode (6223001147398)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-013",
+   "name": "Adams Gardem",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Adams Gardem»; the pack is registered under a GS1 Egypt barcode (6223015161076)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-014",
+   "name": "Ahl Al Khair",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Ahl Al Khair»; the pack is registered under a GS1 Egypt barcode (6225000661226)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-015",
+   "name": "Alsham Nebras",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Alsham Nebras»; the pack is registered under a GS1 Egypt barcode (6224008640561)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-016",
+   "name": "Arabic Something",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Arabic Something»; the pack is registered under a GS1 Egypt barcode (6224008698180)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-017",
+   "name": "Aria Cheese",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Aria Cheese»; the pack is registered under a GS1 Egypt barcode (6223007944380)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-018",
+   "name": "B white",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «B white»; the pack is registered under a GS1 Egypt barcode (6223004373428)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-019",
+   "name": "Besty Food",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Besty Food»; the pack is registered under a GS1 Egypt barcode (6224008161523)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-020",
+   "name": "Bon Dushi",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Bon Dushi»; the pack is registered under a GS1 Egypt barcode (6221022003419)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-021",
+   "name": "Breakfast Coffee",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Breakfast Coffee»; the pack is registered under a GS1 Egypt barcode (6221295001600)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-022",
+   "name": "Broukli congle",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Broukli congle»; the pack is registered under a GS1 Egypt barcode (6222000401586)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-023",
+   "name": "By Luck",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «By Luck»; the pack is registered under a GS1 Egypt barcode (6223005408013)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-024",
+   "name": "ca va",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «ca va»; the pack is registered under a GS1 Egypt barcode (6223005621573)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-025",
+   "name": "Carb Add",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Carb Add»; the pack is registered under a GS1 Egypt barcode (6223007820462)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-026",
+   "name": "Cargo Brown",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Cargo Brown»; the pack is registered under a GS1 Egypt barcode (6224000038373)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-027",
+   "name": "Chef's Dirty",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Chef's Dirty»; the pack is registered under a GS1 Egypt barcode (6222035267713)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-028",
+   "name": "Chew Chee",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Chew Chee»; the pack is registered under a GS1 Egypt barcode (6223016370590)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-029",
+   "name": "Chew Chew",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Chew Chew»; the pack is registered under a GS1 Egypt barcode (6223016370019)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-030",
+   "name": "Choco cake",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Choco cake»; the pack is registered under a GS1 Egypt barcode (6223000551769)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-031",
+   "name": "City One",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «City One»; the pack is registered under a GS1 Egypt barcode (6222016705869)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-032",
+   "name": "CRE ADD",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «CRE ADD»; the pack is registered under a GS1 Egypt barcode (6223007822817)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-033",
+   "name": "Daily sensitivity protection+ strong teeth & healthy gums",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Daily sensitivity protection+ strong teeth & healthy gums»; the pack is registered under a GS1 Egypt barcode (6223013530898)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-034",
+   "name": "Dairy plus",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Dairy plus»; the pack is registered under a GS1 Egypt barcode (6223000204696)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-035",
+   "name": "Dan GoPro Hipro",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Dan GoPro Hipro»; the pack is registered under a GS1 Egypt barcode (6223002389636)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-036",
+   "name": "Derby original",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Derby original»; the pack is registered under a GS1 Egypt barcode (6224008532019)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-037",
+   "name": "Diet Food",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Diet Food»; the pack is registered under a GS1 Egypt barcode (6222023704794)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-038",
+   "name": "Dolcito Gelateria",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Dolcito Gelateria»; the pack is registered under a GS1 Egypt barcode (6221295047615)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-039",
+   "name": "Dr Salt",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Dr Salt»; the pack is registered under a GS1 Egypt barcode (6224007250082)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-040",
+   "name": "E.IPICO MED SRL",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «E.IPICO MED SRL»; the pack is registered under a GS1 Egypt barcode (6221032314468)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-041",
+   "name": "Egypt Trade",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Egypt Trade»; the pack is registered under a GS1 Egypt barcode (6224000124199)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-042",
+   "name": "El Dinamo",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «El Dinamo»; the pack is registered under a GS1 Egypt barcode (6225000788022)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-043",
+   "name": "El Gassar",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «El Gassar»; the pack is registered under a GS1 Egypt barcode (6221999900018)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-044",
+   "name": "El tor",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «El tor»; the pack is registered under a GS1 Egypt barcode (6224009812493)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-045",
+   "name": "Eljoker dessert",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Eljoker dessert»; the pack is registered under a GS1 Egypt barcode (6224008264347)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-046",
+   "name": "Food Club",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Food Club»; the pack is registered under a GS1 Egypt barcode (6224000856700)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-047",
+   "name": "Frozy Pina Colada",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Frozy Pina Colada»; the pack is registered under a GS1 Egypt barcode (6225000871144)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX725-048",
+   "name": "GB Farms",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «GB Farms»; the pack is registered under a GS1 Egypt barcode (6222011301806)",
+   "source": "https://albadeel.org/"
   }
  ],
  "remaining": [
@@ -532,83 +916,11 @@
    "priorityScore": 15
   },
   {
-   "brand": "TVN",
-   "records": 5,
-   "samples": [
-    "Isolate Barre proteinée",
-    "TVN Whey Isolate Protein Bar Chocolate"
-   ],
-   "priorityScore": 15
-  },
-  {
-   "brand": "GRO",
-   "records": 4,
-   "samples": [
-    "Almond Milk (Unsweetened)",
-    "Barista Coconut Milk"
-   ],
-   "priorityScore": 15
-  },
-  {
-   "brand": "Naturesta",
-   "records": 4,
-   "samples": [
-    "Tomato Paste Low Calories",
-    "Sweet Chili Lime Sauce"
-   ],
-   "priorityScore": 15
-  },
-  {
-   "brand": "Alda",
-   "records": 2,
-   "samples": [
-    "Pasta",
-    "Spaghetti"
-   ],
-   "priorityScore": 15
-  },
-  {
-   "brand": "Blox",
-   "records": 2,
-   "samples": [
-    "Tea Biscuits",
-    "wafer blox"
-   ],
-   "priorityScore": 15
-  },
-  {
-   "brand": "free",
-   "records": 2,
-   "samples": [
-    "free gluten",
-    "Stevia Dark Chocolate"
-   ],
-   "priorityScore": 15
-  },
-  {
    "brand": "Madina",
    "records": 2,
    "samples": [
     "Madina Ajwa Dates Jumbo Gift Box 300g",
     "Agwa Dates"
-   ],
-   "priorityScore": 15
-  },
-  {
-   "brand": "Nordic",
-   "records": 2,
-   "samples": [
-    "Fillet Salmon",
-    "Peeled Shrimps Large"
-   ],
-   "priorityScore": 15
-  },
-  {
-   "brand": "PANAMA",
-   "records": 2,
-   "samples": [
-    "Jus de mangue",
-    "Panama goyave"
    ],
    "priorityScore": 15
   },
@@ -621,14 +933,6 @@
    "priorityScore": 12
   },
   {
-   "brand": "MBH Company",
-   "records": 1,
-   "samples": [
-    "Mango Drink"
-   ],
-   "priorityScore": 12
-  },
-  {
    "brand": "Organic company",
    "records": 1,
    "samples": [
@@ -637,186 +941,10 @@
    "priorityScore": 12
   },
   {
-   "brand": "Shanda for foodstuffs",
-   "records": 1,
-   "samples": [
-    "Oat Choco"
-   ],
-   "priorityScore": 12
-  },
-  {
-   "brand": "Sure Good Foods",
-   "records": 1,
-   "samples": [
-    "Mixed Vegetables"
-   ],
-   "priorityScore": 12
-  },
-  {
-   "brand": "inci",
-   "records": 1,
-   "samples": [
-    "Whole Green Olives"
-   ],
-   "priorityScore": 10
-  },
-  {
-   "brand": "Adams Gardem",
-   "records": 1,
-   "samples": [
-    "Peanut Butter (Crunchy)"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Ahl Al Khair",
-   "records": 1,
-   "samples": [
-    "Aged Rumi Cheese"
-   ],
-   "priorityScore": 7
-  },
-  {
    "brand": "Al Yassin",
    "records": 1,
    "samples": [
     "تشکر سکری"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Alsham Nebras",
-   "records": 1,
-   "samples": [
-    "Pizza Sauce"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Arabic Something",
-   "records": 1,
-   "samples": [
-    "Okra"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Aria Cheese",
-   "records": 1,
-   "samples": [
-    "Feta Cheese"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "B white",
-   "records": 1,
-   "samples": [
-    "B white"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Besty Food",
-   "records": 1,
-   "samples": [
-    "Halva"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Bon Dushi",
-   "records": 1,
-   "samples": [
-    "ELBOW/MACARONI/CODITOS"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Breakfast Coffee",
-   "records": 1,
-   "samples": [
-    "TURKEY & CHEESE"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Broukli congle",
-   "records": 1,
-   "samples": [
-    "Montana"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "By Luck",
-   "records": 1,
-   "samples": [
-    "By Luck Date Bar"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "ca va",
-   "records": 1,
-   "samples": [
-    "spaghetti"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Carb Add",
-   "records": 1,
-   "samples": [
-    "Carb Powder"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Cargo Brown",
-   "records": 1,
-   "samples": [
-    "Brown Rice"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Chef's Dirty",
-   "records": 1,
-   "samples": [
-    "Veggie Chips"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Chew Chee",
-   "records": 1,
-   "samples": [
-    "Peach Sour Candy"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Chew Chew",
-   "records": 1,
-   "samples": [
-    "Worms"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Choco cake",
-   "records": 1,
-   "samples": [
-    "Twinkies"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "City One",
-   "records": 1,
-   "samples": [
-    "Cappuccino - hazelnut flavor"
    ],
    "priorityScore": 7
   },
@@ -837,70 +965,6 @@
    "priorityScore": 7
   },
   {
-   "brand": "CRE ADD",
-   "records": 1,
-   "samples": [
-    "Creatine Monohydrate"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Daily sensitivity protection+ strong teeth & healthy gums",
-   "records": 1,
-   "samples": [
-    "Sensodyne"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Dairy plus",
-   "records": 1,
-   "samples": [
-    "Feta"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Dan GoPro Hipro",
-   "records": 1,
-   "samples": [
-    "Hipro cookies& cream"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Derby original",
-   "records": 1,
-   "samples": [
-    "Derby"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Diet Food",
-   "records": 1,
-   "samples": [
-    "Peach Jam Zero Added Sugar"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Dolcito Gelateria",
-   "records": 1,
-   "samples": [
-    "Dolcito Gelateria Lite"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Dr Salt",
-   "records": 1,
-   "samples": [
-    "Salt"
-   ],
-   "priorityScore": 7
-  },
-  {
    "brand": "dr. vitamin",
    "records": 1,
    "samples": [
@@ -913,54 +977,6 @@
    "records": 1,
    "samples": [
     "Light Meat Tuna"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "E.IPICO MED SRL",
-   "records": 1,
-   "samples": [
-    "hidrocortizon"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Egypt Trade",
-   "records": 1,
-   "samples": [
-    "March"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "El Dinamo",
-   "records": 1,
-   "samples": [
-    "Energy Drink"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "El Gassar",
-   "records": 1,
-   "samples": [
-    "Sugar Can Molasses"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "El tor",
-   "records": 1,
-   "samples": [
-    "Chicken shawarma frozen"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Eljoker dessert",
-   "records": 1,
-   "samples": [
-    "Jola"
    ],
    "priorityScore": 7
   },
@@ -985,30 +1001,6 @@
    "records": 1,
    "samples": [
     "Mini eau de parfum mujer Ms Mistery"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Food Club",
-   "records": 1,
-   "samples": [
-    "Golden Sweet Whole Kernel Corn"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "Frozy Pina Colada",
-   "records": 1,
-   "samples": [
-    "Healthy Egyptian Pouch"
-   ],
-   "priorityScore": 7
-  },
-  {
-   "brand": "GB Farms",
-   "records": 1,
-   "samples": [
-    "Seedless Grapes"
    ],
    "priorityScore": 7
   },
@@ -4511,6 +4503,9 @@
   }
  ],
  "notes_for_the_next_agent": [
+  "BX725 ran main's list-absence method: a brand whose pack carries a GS1 Egypt barcode, that appears on neither albadeel.org nor the BDS lists (checked 17 December 2026) and with no boycotted parent found, takes «no» with those two lists as its sources and the date in the basis. Two tokens were held back from that pass because their sample products are Starbucks wafers (Coffee Craze, Coffee Graze): a licensed foreign brand is not the same question as an unknown local one.",
+  "BX725 left no verdict on tokens whose maker could not be tied to the pack in two passes; they stay pending with the reason in this list rather than becoming rows: Ahl Al Khair (Alkhair Dairies sells Rumi cheese but no page ties the two names), Adams Gardem (Azzam Group distributes in Egypt, ownership of the brand not shown), Besty Food (El Nems «Best Food» halva fits the product but not the token), Aria Cheese (no maker page), Bon Dushi (the only «Bon Dushi» page is a Bonaire shop), Phillip Morr (Merit is a Philip Morris brand in the trade press and on Wikipedia, but neither Altria's nor PMI's own brand pages name it).",
+  "A token that is a pack descriptor rather than a brand rides on the row for the brand: «Shamadan red» is El Shamadan, and «Corona Egypt» was BX154-002. Check the display key before adding a row; a display that folds to the bare brand name can hijack a different company.",
   "BX724 left no verdict on tokens whose maker could not be tied to the pack in two passes; they stay pending with the reason in this list rather than becoming rows: Ahl Al Khair (Alkhair Dairies sells Rumi cheese but no page ties the two names), Adams Gardem (Azzam Group distributes in Egypt, ownership of the brand not shown), Besty Food (El Nems «Best Food» halva fits the product but not the token), Aria Cheese (no maker page), Bon Dushi (the only «Bon Dushi» page is a Bonaire shop), Phillip Morr (Merit is a Philip Morris brand in the trade press and on Wikipedia, but neither Altria's nor PMI's own brand pages name it).",
   "A token that is a pack descriptor rather than a brand rides on the row for the brand: «Shamadan red» is El Shamadan, and «Corona Egypt» was BX154-002. Check the display key before adding a row; a display that folds to the bare brand name can hijack a different company.",
   "BX723 left no verdict on tokens whose maker could not be tied to the pack in two passes; they stay pending with the reason in this list rather than becoming rows: Ahl Al Khair (Alkhair Dairies sells Rumi cheese but no page ties the two names), Adams Gardem (Azzam Group distributes in Egypt, ownership of the brand not shown), Besty Food (El Nems «Best Food» halva fits the product but not the token), Aria Cheese (no maker page), Bon Dushi (the only «Bon Dushi» page is a Bonaire shop), Phillip Morr (Merit is a Philip Morris brand in the trade press and on Wikipedia, but neither Altria's nor PMI's own brand pages name it).",
