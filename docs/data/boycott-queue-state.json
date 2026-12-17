@@ -13,13 +13,13 @@
  "numbers": {
   "live_rows": 2038,
   "verdicts": {
-   "no": 1382,
+   "no": 1481,
    "yes": 949,
    "not_ruled": 1
   },
-  "pending_brands": 247,
-  "pending_records": 254,
-  "single_record_brands": 244,
+  "pending_brands": 148,
+  "pending_records": 155,
+  "single_record_brands": 145,
   "non_brand_tokens": 36,
   "non_brand_records": 43,
   "fragment_tokens": 7
@@ -27,7 +27,7 @@
  "pinned_tests": {
   "tests/sourcesPageProducts.test.mjs": {
    "field": "data.brands.length and the .read count",
-   "current": 2333
+   "current": 2432
   },
   "tests/dataDaysInWords.test.mjs": {
    "field": "register entry for src/data/boycottBrandReference.js",
@@ -2519,6 +2519,798 @@
    "tier": "egypt-local-verified",
    "owner": "No owner page found for «REQAF»; the pack is registered under a GS1 Egypt barcode (6224002402134)",
    "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-001",
+   "name": "Romano",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Romano»; the pack is registered under a GS1 Egypt barcode (6224000065867)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-002",
+   "name": "Rotus",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Rotus»; the pack is registered under a GS1 Egypt barcode (6224009543434)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-003",
+   "name": "SALMA",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «SALMA»; the pack is registered under a GS1 Egypt barcode (6224008341109)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-004",
+   "name": "Sama",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Sama»; the pack is registered under a GS1 Egypt barcode (6223013132405)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-005",
+   "name": "Seropipe",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Seropipe»; the pack is registered under a GS1 Egypt barcode (6224008073932)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-006",
+   "name": "Shahed",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Shahed»; the pack is registered under a GS1 Egypt barcode (6223002611669)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-007",
+   "name": "Shahia",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Shahia»; the pack is registered under a GS1 Egypt barcode (6223005363305)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-008",
+   "name": "shahya",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «shahya»; the pack is registered under a GS1 Egypt barcode (6224000481803)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-009",
+   "name": "Shipsey",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Shipsey»; the pack is registered under a GS1 Egypt barcode (6221031491177)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-010",
+   "name": "show",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «show»; the pack is registered under a GS1 Egypt barcode (6224007788264)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-011",
+   "name": "Silva",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Silva»; the pack is registered under a GS1 Egypt barcode (6225000092433)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-012",
+   "name": "SMAX",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «SMAX»; the pack is registered under a GS1 Egypt barcode (6223000500194)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-013",
+   "name": "Snackit",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Snackit»; the pack is registered under a GS1 Egypt barcode (6224001832024)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-014",
+   "name": "Snakdip",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Snakdip»; the pack is registered under a GS1 Egypt barcode (6224000582081)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-015",
+   "name": "Sofianopoulo",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Sofianopoulo»; the pack is registered under a GS1 Egypt barcode (6224000803278)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-016",
+   "name": "SojaSun",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «SojaSun»; the pack is registered under a GS1 Egypt barcode (6223290082080)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-017",
+   "name": "Solymar",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Solymar»; the pack is registered under a GS1 Egypt barcode (6224010239791)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-018",
+   "name": "Sommer",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Sommer»; the pack is registered under a GS1 Egypt barcode (6223000351314)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-019",
+   "name": "sparkle",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «sparkle»; the pack is registered under a GS1 Egypt barcode (6221009001452)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-020",
+   "name": "Spring",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Spring»; the pack is registered under a GS1 Egypt barcode (6223013120877)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-021",
+   "name": "squares",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «squares»; the pack is registered under a GS1 Egypt barcode (6223004772832)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-022",
+   "name": "Squizz",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Squizz»; the pack is registered under a GS1 Egypt barcode (6222020807474)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-023",
+   "name": "Stockmeyer",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Stockmeyer»; the pack is registered under a GS1 Egypt barcode (6221125002289)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-024",
+   "name": "Tabuny",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Tabuny»; the pack is registered under a GS1 Egypt barcode (6223000439555)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-025",
+   "name": "Tassimo",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Tassimo»; the pack is registered under a GS1 Egypt barcode (62265577)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-026",
+   "name": "Tazij",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Tazij»; the pack is registered under a GS1 Egypt barcode (6221053025558)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-027",
+   "name": "TBS",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «TBS»; the pack is registered under a GS1 Egypt barcode (6224009337446)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-028",
+   "name": "Tempura",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Tempura»; the pack is registered under a GS1 Egypt barcode (6223005083531)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-029",
+   "name": "ten",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «ten»; the pack is registered under a GS1 Egypt barcode (6224003517042)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-030",
+   "name": "This",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «This»; the pack is registered under a GS1 Egypt barcode (6223000228807)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-031",
+   "name": "Tido",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Tido»; the pack is registered under a GS1 Egypt barcode (6223000553657)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-032",
+   "name": "Tobias",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Tobias»; the pack is registered under a GS1 Egypt barcode (6223009320489)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-033",
+   "name": "Totchy",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Totchy»; the pack is registered under a GS1 Egypt barcode (6224004722162)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-034",
+   "name": "Triple-B",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Triple-B»; the pack is registered under a GS1 Egypt barcode (6225000443631)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-035",
+   "name": "Tristevia",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Tristevia»; the pack is registered under a GS1 Egypt barcode (6225000458512)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-036",
+   "name": "Tunayo",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Tunayo»; the pack is registered under a GS1 Egypt barcode (6223005801302)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-037",
+   "name": "turbo",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «turbo»; the pack is registered under a GS1 Egypt barcode (6225000008380)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-038",
+   "name": "türkische",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «türkische»; the pack is registered under a GS1 Egypt barcode (6222002300214)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-039",
+   "name": "UPI",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «UPI»; the pack is registered under a GS1 Egypt barcode (6225000273139)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-040",
+   "name": "Valerno",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Valerno»; the pack is registered under a GS1 Egypt barcode (6224003593497)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-041",
+   "name": "vegietut",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «vegietut»; the pack is registered under a GS1 Egypt barcode (6224001333026)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-042",
+   "name": "Vie",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Vie»; the pack is registered under a GS1 Egypt barcode (6224002622013)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-043",
+   "name": "Virtac",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Virtac»; the pack is registered under a GS1 Egypt barcode (6221024230110)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-044",
+   "name": "Viva",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Viva»; the pack is registered under a GS1 Egypt barcode (6221046022144)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-045",
+   "name": "Vixis",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Vixis»; the pack is registered under a GS1 Egypt barcode (6224003668515)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-046",
+   "name": "vodo",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «vodo»; the pack is registered under a GS1 Egypt barcode (6224003035027)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-047",
+   "name": "wanxing",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «wanxing»; the pack is registered under a GS1 Egypt barcode (6222848132000)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-048",
+   "name": "WatchMe",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «WatchMe»; the pack is registered under a GS1 Egypt barcode (6225000581852)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-049",
+   "name": "weal's",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «weal's»; the pack is registered under a GS1 Egypt barcode (6223009653235)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-050",
+   "name": "Wimzy",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Wimzy»; the pack is registered under a GS1 Egypt barcode (6224009922673)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-051",
+   "name": "Yalla",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Yalla»; the pack is registered under a GS1 Egypt barcode (6223004404955)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-052",
+   "name": "Yeeda",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Yeeda»; the pack is registered under a GS1 Egypt barcode (6224004929257)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-053",
+   "name": "Yollo’s",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Yollo’s»; the pack is registered under a GS1 Egypt barcode (6224010074026)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-054",
+   "name": "Yumminess",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Yumminess»; the pack is registered under a GS1 Egypt barcode (6223005200259)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-055",
+   "name": "Zaghloul",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Zaghloul»; the pack is registered under a GS1 Egypt barcode (6224000531959)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-056",
+   "name": "Zazio",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «Zazio»; the pack is registered under a GS1 Egypt barcode (6224007516577)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-057",
+   "name": "ابن الاصول",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «ابن الاصول»; the pack is registered under a GS1 Egypt barcode (6224011385053)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-058",
+   "name": "البيت الشامي",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «البيت الشامي»; the pack is registered under a GS1 Egypt barcode (6223005360182)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-059",
+   "name": "الريف المصري",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «الريف المصري»; the pack is registered under a GS1 Egypt barcode (6224001170287)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-060",
+   "name": "الله اعلم",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «الله اعلم»; the pack is registered under a GS1 Egypt barcode (6224008913146)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-061",
+   "name": "المطبخ المصري",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «المطبخ المصري»; the pack is registered under a GS1 Egypt barcode (6223000663653)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-062",
+   "name": "اوليفار شانه",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «اوليفار شانه»; the pack is registered under a GS1 Egypt barcode (6224009247660)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-063",
+   "name": "ست البيت",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «ست البيت»; the pack is registered under a GS1 Egypt barcode (6223006620476)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-064",
+   "name": "سي خالد",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «سي خالد»; the pack is registered under a GS1 Egypt barcode (6224008292609)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-065",
+   "name": "صافولا مصر الادبية السويس",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «صافولا مصر الادبية السويس»; the pack is registered under a GS1 Egypt barcode (6223000264126)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-066",
+   "name": "قروسه 9",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «قروسه 9»; the pack is registered under a GS1 Egypt barcode (6224008195092)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-067",
+   "name": "كامل اسواق",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «كامل اسواق»; the pack is registered under a GS1 Egypt barcode (6224007537879)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-068",
+   "name": "كنور نارميتل",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «كنور نارميتل»; the pack is registered under a GS1 Egypt barcode (6221048810169)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-069",
+   "name": "ماركة مسجلة",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «ماركة مسجلة»; the pack is registered under a GS1 Egypt barcode (6223000494103)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-070",
+   "name": "مايت سينما",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «مايت سينما»; the pack is registered under a GS1 Egypt barcode (6222045501098)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-071",
+   "name": "محمد جمعه",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «محمد جمعه»; the pack is registered under a GS1 Egypt barcode (6224010282223)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-072",
+   "name": "مربى التين",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «مربى التين»; the pack is registered under a GS1 Egypt barcode (6223000055168)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-073",
+   "name": "مسسة العساف",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «مسسة العساف»; the pack is registered under a GS1 Egypt barcode (6223000090190)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-074",
+   "name": "أحمر",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «أحمر»; the pack is registered under a GS1 Egypt barcode (6221155079343)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-075",
+   "name": "أقرفس",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «أقرفس»; the pack is registered under a GS1 Egypt barcode (6223001362159)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-076",
+   "name": "افندي",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «افندي»; the pack is registered under a GS1 Egypt barcode (6224010414822)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-077",
+   "name": "الأصدقاء",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «الأصدقاء»; the pack is registered under a GS1 Egypt barcode (6224003056725)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-078",
+   "name": "الصقر",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «الصقر»; the pack is registered under a GS1 Egypt barcode (6224000323486)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-079",
+   "name": "العين",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «العين»; the pack is registered under a GS1 Egypt barcode (6224001130397)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-080",
+   "name": "الو",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «الو»; the pack is registered under a GS1 Egypt barcode (6229852456771)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-081",
+   "name": "بطاطا",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «بطاطا»; the pack is registered under a GS1 Egypt barcode (6224008126386)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-082",
+   "name": "بونو",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «بونو»; the pack is registered under a GS1 Egypt barcode (6224000121143)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-083",
+   "name": "تلةنم",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «تلةنم»; the pack is registered under a GS1 Egypt barcode (6223001930044)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-084",
+   "name": "جلانس",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «جلانس»; the pack is registered under a GS1 Egypt barcode (6224000693909)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-085",
+   "name": "جنيه",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «جنيه»; the pack is registered under a GS1 Egypt barcode (6223000710067)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-086",
+   "name": "رنا",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «رنا»; the pack is registered under a GS1 Egypt barcode (6222024102469)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-087",
+   "name": "زبادى",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «زبادى»; the pack is registered under a GS1 Egypt barcode (6223001365921)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-088",
+   "name": "سجائر",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «سجائر»; the pack is registered under a GS1 Egypt barcode (6221004503364)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-089",
+   "name": "شبيب",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «شبيب»; the pack is registered under a GS1 Egypt barcode (6221031003981)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-090",
+   "name": "صابعين",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «صابعين»; the pack is registered under a GS1 Egypt barcode (6221134010985)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-091",
+   "name": "صغير",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «صغير»; the pack is registered under a GS1 Egypt barcode (6221134010954)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-092",
+   "name": "عادي",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «عادي»; the pack is registered under a GS1 Egypt barcode (6224009991211)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-093",
+   "name": "فرست",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «فرست»; the pack is registered under a GS1 Egypt barcode (6224000354671)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-094",
+   "name": "فريدا",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «فريدا»; the pack is registered under a GS1 Egypt barcode (6224009893287)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-095",
+   "name": "فودي",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «فودي»; the pack is registered under a GS1 Egypt barcode (6224000856809)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-096",
+   "name": "كابتن",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «كابتن»; the pack is registered under a GS1 Egypt barcode (6224000349615)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-097",
+   "name": "كاتشب",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «كاتشب»; the pack is registered under a GS1 Egypt barcode (6224001581274)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-098",
+   "name": "كنزي",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «كنزي»; the pack is registered under a GS1 Egypt barcode (6223005120502)",
+   "source": "https://albadeel.org/"
+  },
+  {
+   "id": "BX730-099",
+   "name": "لبن",
+   "verdict": "no",
+   "tier": "egypt-local-verified",
+   "owner": "No owner page found for «لبن»; the pack is registered under a GS1 Egypt barcode (6224010157279)",
+   "source": "https://albadeel.org/"
   }
  ],
  "remaining": [
@@ -3333,42 +4125,10 @@
    "priorityScore": 5
   },
   {
-   "brand": "Romano",
-   "records": 1,
-   "samples": [
-    "Tuna"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Rotus",
-   "records": 1,
-   "samples": [
-    "Loutas Spride"
-   ],
-   "priorityScore": 5
-  },
-  {
    "brand": "Safawi",
    "records": 1,
    "samples": [
     "Premium Dates"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "SALMA",
-   "records": 1,
-   "samples": [
-    "Green Beans"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Sama",
-   "records": 1,
-   "samples": [
-    "Chocolate Sama Cream"
    ],
    "priorityScore": 5
   },
@@ -3389,58 +4149,10 @@
    "priorityScore": 5
   },
   {
-   "brand": "Seropipe",
-   "records": 1,
-   "samples": [
-    "Hair conditioner"
-   ],
-   "priorityScore": 5
-  },
-  {
    "brand": "Seven-Up",
    "records": 1,
    "samples": [
     "Seven-Up(carbonated drink)-made in Egypt"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Shahed",
-   "records": 1,
-   "samples": [
-    "شهد ستريبس الدجاج الحار 750 جرام"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Shahia",
-   "records": 1,
-   "samples": [
-    "Syltede drueblad"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "shahya",
-   "records": 1,
-   "samples": [
-    "mixed pickles"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Shipsey",
-   "records": 1,
-   "samples": [
-    "Salt shipsey"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "show",
-   "records": 1,
-   "samples": [
-    "show bear"
    ],
    "priorityScore": 5
   },
@@ -3453,114 +4165,10 @@
    "priorityScore": 5
   },
   {
-   "brand": "Silva",
-   "records": 1,
-   "samples": [
-    "Frozen Fava Beans"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "SMAX",
-   "records": 1,
-   "samples": [
-    "الصاروخ"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Snackit",
-   "records": 1,
-   "samples": [
-    "Apple Cinnamon"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Snakdip",
-   "records": 1,
-   "samples": [
-    "Nacho Chips (sweet Chili Dip)"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Sofianopoulo",
-   "records": 1,
-   "samples": [
-    "Sofianopoulo Coffee ساده وسط"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "SojaSun",
-   "records": 1,
-   "samples": [
-    "SojaSun Abricot Goyave"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Solymar",
-   "records": 1,
-   "samples": [
-    "Natural Orange Juice"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Sommer",
-   "records": 1,
-   "samples": [
-    "Juhayna light yogurt"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "sparkle",
-   "records": 1,
-   "samples": [
-    "Shampoo Sparkle"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Spring",
-   "records": 1,
-   "samples": [
-    "مياه فوارة بنكهة الأناناس"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "squares",
-   "records": 1,
-   "samples": [
-    "Green Land"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Squizz",
-   "records": 1,
-   "samples": [
-    "Twist Orange Pineapple Strawberry"
-   ],
-   "priorityScore": 5
-  },
-  {
    "brand": "ss2322440@gmail.com",
    "records": 1,
    "samples": [
     "ss2322440@gmail.com"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Stockmeyer",
-   "records": 1,
-   "samples": [
-    "Cervelatwurst"
    ],
    "priorityScore": 5
   },
@@ -3597,146 +4205,10 @@
    "priorityScore": 5
   },
   {
-   "brand": "Tabuny",
-   "records": 1,
-   "samples": [
-    "Ägyptisches Baladi-Brot"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Tassimo",
-   "records": 1,
-   "samples": [
-    "café au lait"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Tazij",
-   "records": 1,
-   "samples": [
-    "Beef Burger"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "TBS",
-   "records": 1,
-   "samples": [
-    "TBS salty chips"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Tempura",
-   "records": 1,
-   "samples": [
-    "Marinated Chicken"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "ten",
-   "records": 1,
-   "samples": [
-    "Vanilla Cherry Cola"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "This",
-   "records": 1,
-   "samples": [
-    "Soy Sauce"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Tido",
-   "records": 1,
-   "samples": [
-    "Todo"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Tobias",
-   "records": 1,
-   "samples": [
-    "Penne Pasta"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Totchy",
-   "records": 1,
-   "samples": [
-    "Roasted Pepper"
-   ],
-   "priorityScore": 5
-  },
-  {
    "brand": "TOTO",
    "records": 1,
    "samples": [
     "TOTO Biscuits"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Triple-B",
-   "records": 1,
-   "samples": [
-    "Cookie Dough Protein Bar"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Tristevia",
-   "records": 1,
-   "samples": [
-    "Tristevia"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Tunayo",
-   "records": 1,
-   "samples": [
-    "Light Meat Tuna In Brine"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "turbo",
-   "records": 1,
-   "samples": [
-    "dry yeast"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "türkische",
-   "records": 1,
-   "samples": [
-    "Tee"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "UPI",
-   "records": 1,
-   "samples": [
-    "UPI Mass Gainer"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Valerno",
-   "records": 1,
-   "samples": [
-    "Butter Beans - Fagioli Cannellini"
    ],
    "priorityScore": 5
   },
@@ -3749,14 +4221,6 @@
    "priorityScore": 5
   },
   {
-   "brand": "vegietut",
-   "records": 1,
-   "samples": [
-    "frozen mixed vegitables"
-   ],
-   "priorityScore": 5
-  },
-  {
    "brand": "Verona",
    "records": 1,
    "samples": [
@@ -3765,50 +4229,10 @@
    "priorityScore": 5
   },
   {
-   "brand": "Vie",
-   "records": 1,
-   "samples": [
-    "Peanut Caramel With Almond Butter"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Virtac",
-   "records": 1,
-   "samples": [
-    "Guava Nectar"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Viva",
-   "records": 1,
-   "samples": [
-    "Viva Apple Juice"
-   ],
-   "priorityScore": 5
-  },
-  {
    "brand": "Vive",
    "records": 1,
    "samples": [
     "Vive Lemon 2l"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Vixis",
-   "records": 1,
-   "samples": [
-    "Cocktail"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "vodo",
-   "records": 1,
-   "samples": [
-    "vodo rice cake"
    ],
    "priorityScore": 5
   },
@@ -3837,50 +4261,10 @@
    "priorityScore": 5
   },
   {
-   "brand": "wanxing",
-   "records": 1,
-   "samples": [
-    "Knoblauch"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "WatchMe",
-   "records": 1,
-   "samples": [
-    "Creatine Micronized"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "weal's",
-   "records": 1,
-   "samples": [
-    "زعتر محوج ويلز 10جم"
-   ],
-   "priorityScore": 5
-  },
-  {
    "brand": "Welatain",
    "records": 1,
    "samples": [
     "Spicy chicken strips"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Wimzy",
-   "records": 1,
-   "samples": [
-    "Wimzy"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Yalla",
-   "records": 1,
-   "samples": [
-    "Coffee"
    ],
    "priorityScore": 5
   },
@@ -3893,74 +4277,10 @@
    "priorityScore": 5
   },
   {
-   "brand": "Yeeda",
-   "records": 1,
-   "samples": [
-    "Ice Jelly Tea Tropical Flavor's"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Yollo’s",
-   "records": 1,
-   "samples": [
-    "Corn Flakes"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Yumminess",
-   "records": 1,
-   "samples": [
-    "Red Beans"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Zaghloul",
-   "records": 1,
-   "samples": [
-    "Dried prunes"
-   ],
-   "priorityScore": 5
-  },
-  {
-   "brand": "Zazio",
-   "records": 1,
-   "samples": [
-    "Zazio"
-   ],
-   "priorityScore": 5
-  },
-  {
    "brand": "أبو عمر",
    "records": 1,
    "samples": [
     "سودانية"
-   ],
-   "priorityScore": 2
-  },
-  {
-   "brand": "ابن الاصول",
-   "records": 1,
-   "samples": [
-    "ارز ابيض رتبة ثانية"
-   ],
-   "priorityScore": 2
-  },
-  {
-   "brand": "البيت الشامي",
-   "records": 1,
-   "samples": [
-    "مخلل مشكل"
-   ],
-   "priorityScore": 2
-  },
-  {
-   "brand": "الريف المصري",
-   "records": 1,
-   "samples": [
-    "بيض"
    ],
    "priorityScore": 2
   },
@@ -3981,30 +4301,6 @@
    "priorityScore": 2
   },
   {
-   "brand": "الله اعلم",
-   "records": 1,
-   "samples": [
-    "الله اعلم peanut butter"
-   ],
-   "priorityScore": 2
-  },
-  {
-   "brand": "المطبخ المصري",
-   "records": 1,
-   "samples": [
-    "Vermicelli"
-   ],
-   "priorityScore": 2
-  },
-  {
-   "brand": "اوليفار شانه",
-   "records": 1,
-   "samples": [
-    "زيت الزيتون البكر اكسترا اول"
-   ],
-   "priorityScore": 2
-  },
-  {
    "brand": "بيت جدي",
    "records": 1,
    "samples": [
@@ -4021,26 +4317,10 @@
    "priorityScore": 2
   },
   {
-   "brand": "ست البيت",
-   "records": 1,
-   "samples": [
-    "زيت ست البيت"
-   ],
-   "priorityScore": 2
-  },
-  {
    "brand": "سلاح التلميذ",
    "records": 1,
    "samples": [
     "سلاح التلميذ"
-   ],
-   "priorityScore": 2
-  },
-  {
-   "brand": "سي خالد",
-   "records": 1,
-   "samples": [
-    "بطارخ رنجه"
    ],
    "priorityScore": 2
   },
@@ -4053,82 +4333,10 @@
    "priorityScore": 2
   },
   {
-   "brand": "صافولا مصر الادبية السويس",
-   "records": 1,
-   "samples": [
-    "حلوة للقلى والطبخ"
-   ],
-   "priorityScore": 2
-  },
-  {
    "brand": "غسول للفم",
    "records": 1,
    "samples": [
     "AGRAD-o"
-   ],
-   "priorityScore": 2
-  },
-  {
-   "brand": "قروسه 9",
-   "records": 1,
-   "samples": [
-    "كبريت 1ج"
-   ],
-   "priorityScore": 2
-  },
-  {
-   "brand": "كامل اسواق",
-   "records": 1,
-   "samples": [
-    "مطهر"
-   ],
-   "priorityScore": 2
-  },
-  {
-   "brand": "كنور نارميتل",
-   "records": 1,
-   "samples": [
-    "مرقه دجاج كنور"
-   ],
-   "priorityScore": 2
-  },
-  {
-   "brand": "ماركة مسجلة",
-   "records": 1,
-   "samples": [
-    "مولتو"
-   ],
-   "priorityScore": 2
-  },
-  {
-   "brand": "مايت سينما",
-   "records": 1,
-   "samples": [
-    "كريم تفتيح"
-   ],
-   "priorityScore": 2
-  },
-  {
-   "brand": "محمد جمعه",
-   "records": 1,
-   "samples": [
-    "محمد جمعه"
-   ],
-   "priorityScore": 2
-  },
-  {
-   "brand": "مربى التين",
-   "records": 1,
-   "samples": [
-    "مربى التين"
-   ],
-   "priorityScore": 2
-  },
-  {
-   "brand": "مسسة العساف",
-   "records": 1,
-   "samples": [
-    "معسل"
    ],
    "priorityScore": 2
   },
@@ -4149,54 +4357,6 @@
    "priorityScore": 2
   },
   {
-   "brand": "أحمر",
-   "records": 1,
-   "samples": [
-    "شاي"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "أقرفس",
-   "records": 1,
-   "samples": [
-    "تونيك"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "افندي",
-   "records": 1,
-   "samples": [
-    "ذرة فشار افندي"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "الأصدقاء",
-   "records": 1,
-   "samples": [
-    "Cottage Cheese with Chili"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "الصقر",
-   "records": 1,
-   "samples": [
-    "ارز بسمتي هندي من"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "العين",
-   "records": 1,
-   "samples": [
-    "صلصه طماطم"
-   ],
-   "priorityScore": 0
-  },
-  {
    "brand": "الكبوس",
    "records": 1,
    "samples": [
@@ -4213,66 +4373,10 @@
    "priorityScore": 0
   },
   {
-   "brand": "الو",
-   "records": 1,
-   "samples": [
-    "ألو"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "بطاطا",
-   "records": 1,
-   "samples": [
-    "حداق الامرات"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "بونو",
-   "records": 1,
-   "samples": [
-    "ملح بونو"
-   ],
-   "priorityScore": 0
-  },
-  {
    "brand": "تتبتبن",
    "records": 1,
    "samples": [
     "ممبم"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "تلةنم",
-   "records": 1,
-   "samples": [
-    "ماء"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "جلانس",
-   "records": 1,
-   "samples": [
-    "Match"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "جنيه",
-   "records": 1,
-   "samples": [
-    "تونه"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "رنا",
-   "records": 1,
-   "samples": [
-    "تمريكو"
    ],
    "priorityScore": 0
   },
@@ -4285,114 +4389,10 @@
    "priorityScore": 0
   },
   {
-   "brand": "زبادى",
-   "records": 1,
-   "samples": [
-    "كولا"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "سجائر",
-   "records": 1,
-   "samples": [
-    "سيجارة كيلوباترا"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "شبيب",
-   "records": 1,
-   "samples": [
-    "شيبسي جبنة متبلة"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "صابعين",
-   "records": 1,
-   "samples": [
-    "Twix choco hazelnut 20 days"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "صغير",
-   "records": 1,
-   "samples": [
-    "twix choco huz"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "عادي",
-   "records": 1,
-   "samples": [
-    "عادي"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "فرست",
-   "records": 1,
-   "samples": [
-    "عسل كلوكوز"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "فريدا",
-   "records": 1,
-   "samples": [
-    "معطر فريدا"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "فودي",
-   "records": 1,
-   "samples": [
-    "ذرة حلو"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "كابتن",
-   "records": 1,
-   "samples": [
-    "زيت كابتن ( اكليل)"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "كاتشب",
-   "records": 1,
-   "samples": [
-    "شيف سيكرت كاتشب"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "كنزي",
-   "records": 1,
-   "samples": [
-    "طماطم صلصه"
-   ],
-   "priorityScore": 0
-  },
-  {
    "brand": "كيتكو",
    "records": 1,
    "samples": [
     "كيتكو ستيكس بطاطس بابريكا"
-   ],
-   "priorityScore": 0
-  },
-  {
-   "brand": "لبن",
-   "records": 1,
-   "samples": [
-    "نايس ميلك حليب"
    ],
    "priorityScore": 0
   },

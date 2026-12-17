@@ -1,0 +1,11 @@
+{
+ "date": "2026-12-17",
+ "batch": "BX730-aliases",
+ "note": "One token is the same company the corpus already answers, so it rides on that row.",
+ "aliases": [
+  {
+   "token": "هارفست فوودز (ش.م.م)",
+   "target_row": "BX284-003"
+  }
+ ]
+}
