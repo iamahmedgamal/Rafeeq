@@ -262,5 +262,12 @@
     "src/admin/AdminPrayerCard.jsx": 1,
     "src/admin/AdminProducts.jsx": 1,
     "src/components/DataBackupCard.jsx": 1
-  }
+  },
+  "client_site_reasons": {
+    "src/admin/AdminPrayerCard.jsx": "reads error.message only as a key into PRAYER_CARD_IMAGE_ERRORS and falls back to a localized line; nothing raw is shown",
+    "src/admin/AdminProducts.jsx": "compares error.message against the literal \"file\" to pick a localized message; the message itself is never displayed",
+    "src/components/DataBackupCard.jsx": "compares error.message against known codes (restore_incomplete, restore_failed, wrong_password, short_password, bad_file) and falls back to a localized line"
+  },
+  "_covered_client_sites": 26,
+  "_client_sites_total": 29
 }
