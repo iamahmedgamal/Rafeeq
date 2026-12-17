@@ -47213,16 +47213,17 @@
   {
    "id": "MIG462-046",
    "name": "Kroger",
-   "bo": "withdrawn",
-   "owner": "The Kroger Co. (United States)",
-   "action": "retire",
+   "bo": "yes",
+   "owner": "The Kroger Co. (US, Cincinnati, Ohio) — Kroger is the store's own brand",
+   "action": "correct",
    "sources": [
-    "https://www.thekrogerco.com/about/our-business/"
+    "https://www.kroger.com/p/kroger-original-nice-n-cheesy-pasteurized-prepared-cheese-product/0001111001731",
+    "https://www.thekrogerco.com/about/"
    ],
-   "note": "Kroger is a United States grocery chain with no Egyptian store and no pack on an Egyptian shelf. The name is the shop, not the brand. (BX523-A)",
+   "note": "Withdrawn in BX523-A on the ground that Kroger is an American chain with no Egyptian shelf. That ground does not hold: the catalogue product is recorded as sold in Egypt, and Ahmed's rule is that nothing is taken out of the app. The row is reinstated with a verdict instead of a withdrawal. 2026-12-17 (BX714).",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-30",
+   "tier_basis": "YES. factor that decided it: nationality — the catalogue product under this token, «Nice 'n Cheesy Original», is Kroger's own brand: Kroger's own product page lists it as «Kroger® Original Nice'N Cheesy® Pasteurized Prepared Cheese Product» with Brand: Kroger (read live 17 December 2026), and Open Food Facts records the same barcode (0011110017314) as sold in Egypt. The Kroger Co.'s own site gives its address as 1014 Vine Street, Cincinnati, Ohio, so the brand is American and boycotted (R-13).",
+   "checkedAt": "2026-12-17",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -47231,10 +47232,10 @@
     "old_source": "https://www.thekrogerco.com/about/our-business/"
    },
    "aliases": [],
-   "tierSource": "transcript",
+   "tierSource": "verdict pass 17 Dec 2026 (BX714)",
    "display": "Kroger",
-   "withdrawn": true,
-   "withdrawal_reason": "Kroger is a United States grocery chain with no Egyptian store and no pack on an Egyptian shelf. The name is the shop, not the brand."
+   "sourceGrade": "company-own-page",
+   "sourceGradeBasis": "Kroger's own product page and the company's own about page; the Egypt shelf comes from Open Food Facts on the same barcode"
   },
   {
    "id": "MIG462-047",
@@ -47612,16 +47613,17 @@
   {
    "id": "MIG462-060",
    "name": "Morrisons",
-   "bo": "withdrawn",
-   "owner": "Clayton, Dubilier & Rice (CD&R) (US (owner) / UK)",
-   "action": "retire",
+   "bo": "yes",
+   "owner": "Wm Morrison Supermarkets Limited (UK, Bradford), owned by Clayton, Dubilier & Rice (US) since 27 October 2021",
+   "action": "correct",
    "sources": [
-    "https://en.wikipedia.org/wiki/Morrisons"
+    "https://assets.publishing.service.gov.uk/media/62e15d018fa8f50335b35d6f/Full_text_decision.pdf",
+    "https://www.cdr.com/contact"
    ],
-   "note": "Morrisons is a United Kingdom grocery chain with no Egyptian store and no pack on an Egyptian shelf. (BX523-A)",
+   "note": "Withdrawn in BX523-A on the ground that Morrisons is a UK chain with no Egyptian shelf. That ground does not hold: the catalogue product is recorded as sold in Egypt, and Ahmed's rule is that nothing is taken out of the app. The row is reinstated with a verdict instead of a withdrawal. The earlier row already recorded CD&R as the owner but carried it as a note, not as the deciding factor. 2026-12-17 (BX714).",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-11-30",
+   "tier_basis": "YES. factor that decided it: an American fund owns the brand's owner — the Competition and Markets Authority's decision records that «On 27 October 2021, Clayton, Dubilier & Rice Holdings, LLC (CD&R) acquired Wm Morrison Supermarkets Limited (Morrisons)» (CMA ME/6966/21, read live 17 December 2026), and CD&R's own contact page gives its head office as 550 Madison Avenue, New York, NY 10022 (read live the same day). A fund holding the brand's owner flips the brand, controlling or not (R-03), and the catalogue product «2 chocolate cupcakes» is recorded as sold in Egypt on Open Food Facts.",
+   "checkedAt": "2026-12-17",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -47630,10 +47632,10 @@
     "old_source": "https://en.wikipedia.org/wiki/Morrisons"
    },
    "aliases": [],
-   "tierSource": "transcript",
+   "tierSource": "verdict pass 17 Dec 2026 (BX714)",
    "display": "Morrisons",
-   "withdrawn": true,
-   "withdrawal_reason": "Morrisons is a United Kingdom grocery chain with no Egyptian store and no pack on an Egyptian shelf."
+   "sourceGrade": "filing",
+   "sourceGradeBasis": "The CMA's own decision on the completed acquisition, plus CD&R's own contact page for its New York head office"
   },
   {
    "id": "MIG462-061",

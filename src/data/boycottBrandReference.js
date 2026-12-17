@@ -20324,6 +20324,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'transcript'
   },
   {
+    id: 'MIG462-046',
+    brand: 'Kroger',
+    company: 'The Kroger Co. (US, Cincinnati, Ohio) — Kroger is the store\'s own brand',
+    tier: 'us-parent-rule',
+    source: 'https://www.kroger.com/p/kroger-original-nice-n-cheesy-pasteurized-prepared-cheese-product/0001111001731',
+    checkedAt: '2026-12-17',
+    note: 'Withdrawn in BX523-A on the ground that Kroger is an American chain with no Egyptian shelf. That ground does not hold: the catalogue product is recorded as sold in Egypt, and Ahmed\'s rule is that nothing is taken out of the app. The row is reinstated with a verdict instead of a withdrawal. 17 December 2026 (BX714).',
+    tierSource: 'verdict pass 17 Dec 2026 (BX714)'
+  },
+  {
     id: 'MIG462-047',
     brand: 'LOL Surprise',
     company: 'MGA Entertainment (United States)',
@@ -20417,6 +20427,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-01',
     note: 'Wrong citation replaced 6 December 2026 (BX-CITE-01). The Oreo biscuit page was a page for a different product. The Moro page names Mondelez and states in its own words that Mondelez invests in food start-ups of the occupying entity.',
     tierSource: 'transcript'
+  },
+  {
+    id: 'MIG462-060',
+    brand: 'Morrisons',
+    company: 'Wm Morrison Supermarkets Limited (UK, Bradford), owned by Clayton, Dubilier & Rice (US) since 27 October 2021',
+    tier: 'us-parent-rule',
+    source: 'https://assets.publishing.service.gov.uk/media/62e15d018fa8f50335b35d6f/Full_text_decision.pdf',
+    checkedAt: '2026-12-17',
+    note: 'Withdrawn in BX523-A on the ground that Morrisons is a UK chain with no Egyptian shelf. That ground does not hold: the catalogue product is recorded as sold in Egypt, and Ahmed\'s rule is that nothing is taken out of the app. The row is reinstated with a verdict instead of a withdrawal. The earlier row already recorded CD&R as the owner but carried it as a note, not as the deciding factor. 17 December 2026 (BX714).',
+    tierSource: 'verdict pass 17 Dec 2026 (BX714)'
   },
   {
     id: 'MIG462-061',
