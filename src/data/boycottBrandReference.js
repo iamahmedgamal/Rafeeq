@@ -19373,6 +19373,46 @@ export const BOYCOTT_BRAND_REFERENCE = [
     cardLineAr: 'لها فرع مسجل في إسرائيل'
   },
   {
+    id: 'BX720-001',
+    brand: 'Casino',
+    company: 'Plesio Group (France, formerly Groupe Casino) — Casino is one of its store brands',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.plesio.fr/en/group/presentation/',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Casino» on a sardine fillet listing. French store brand, so NO.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX720)'
+  },
+  {
+    id: 'BX720-002',
+    brand: 'Jardin Bio',
+    company: 'Léa Nature (France) — Jardin BiO étic is one of its brands',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.leanature.com/fr_fr/nos-marques/jardin-bio-etic/a-propos/la-marque.html',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Jardin Bio» on a beef bouillon cube. French organic brand, so NO.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX720)'
+  },
+  {
+    id: 'BX720-003',
+    brand: 'Charles & Alice',
+    company: 'Charles & Alice (France); Crédit Mutuel Equity led the 2021 capital restructuring, with management holding 50%',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.creditmutuel-equity.eu/fr/actualites/communiques-de-presse/charles-et-alice-continue-dinvestir-pour-le-futur-et-la-transition-ecologique.html',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Charles & Alice» on a compote. French, so NO.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX720)'
+  },
+  {
+    id: 'BX720-004',
+    brand: 'Mont Blanc',
+    company: 'Bel Group (France) — acquired Mont Blanc Materne from LBO France in 2016',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.unquote.com/france/official-record/3001654/bel-acquires-mont-blanc-materne-from-lbo-france',
+    checkedAt: '2026-12-17',
+    note: 'Catalogue token «Mont Blanc» on a dark chocolate dessert. The product is the French dessert brand, so the name collision with the pen maker does not apply.',
+    tierSource: 'verdict pass 17 Dec 2026 (BX720)'
+  },
+  {
     id: 'BX73-001',
     brand: 'Sanex',
     company: 'Colgate-Palmolive Company (US)',
