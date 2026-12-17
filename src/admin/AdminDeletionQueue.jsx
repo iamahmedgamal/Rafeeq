@@ -129,7 +129,9 @@ export default function AdminDeletionQueue({ setMsg, lang='ar' }) {
             {r.state === 'failed' && r.lastError && at(' · آخر خطأ: {error}',{error:r.lastError})}
           </p>
           <details className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-            <summary className="flex min-h-11 cursor-pointer select-none items-center font-bold sm:min-h-9">{at('معرّف الحساب (UID) للتشخيص')}</summary>
+            {/* 17 Dec 2026 (Ahmed): the eight characters belong in the summary, not only inside the folded body. A
+                closed row that promises a value and shows none reads like a card with a missing field. */}
+            <summary className="flex min-h-11 cursor-pointer select-none items-center font-bold sm:min-h-9">{at('معرّف الحساب (UID): {short}',{short:r.uid ? String(r.uid).slice(0, 8) : '—'})}</summary>
             <bdi className="mt-1 block break-all" dir="ltr">{r.uid}</bdi>
           </details>
           {['requested', 'failed'].includes(r.state) && (

@@ -36,6 +36,8 @@ export const ADMIN_EN_DELETION_AUTH_CASES = {
   'مستني التنفيذ': 'Waiting execution',
   'معاده جه': 'Its time came',
   'معرّف الحساب (UID) للتشخيص': 'Account id (UID) for diagnosis',
+  // The folded row carries the value in its summary line (Ahmed, 17 Dec 2026), so the label needs the placeholder.
+  'معرّف الحساب (UID): {short}': 'Account id (UID): {short}',
   'مفيش طلبات حذف مسجلة': 'No recorded deletion requests',
   'من': 'from',
   'من قراءة السيرفر الحالية': 'From current server read',

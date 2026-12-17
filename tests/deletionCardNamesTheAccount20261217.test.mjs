@@ -24,3 +24,13 @@ test('eight characters is enough and no more', () => {
   assert.ok(m, 'no slice length found')
   assert.equal(Number(m[1]), 8)
 })
+
+// The folded uid row promised a value and showed none until it was opened, so the eight characters go in the summary
+// itself (Ahmed, 17 Dec 2026). Mutation-checked: removing the slice from the summary line turns this red.
+test('the folded uid row carries the eight characters before it is opened', () => {
+  const src = fs.readFileSync(new URL('../src/admin/AdminDeletionQueue.jsx', import.meta.url), 'utf8')
+  const summary = src.split('\n').find(l => l.includes('<summary') && l.includes('UID'))
+  assert.ok(summary, 'no uid summary line found')
+  assert.match(summary, /String\(r\.uid\)\.slice\(0, 8\)/, 'the summary must show eight characters of the uid')
+  assert.ok(!/at\('معرّف الحساب \(UID\) للتشخيص'\)/.test(summary), 'the summary must not be the bare label again')
+})
